@@ -1,0 +1,10 @@
+- Create WORKLOG.md
+- Create managed expo project with Ignite Bowser
+- Fix issue with react-native-safe-area-context
+- Remove excessive components and screens
+- Show app version on the home screen
+- Integrate app-specific fonts
+- Create splash screen
+- Create animated splash screen
+- Integrate debug screen
+- Integrate login screen
