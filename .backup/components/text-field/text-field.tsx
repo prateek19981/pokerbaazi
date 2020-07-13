@@ -1,10 +1,10 @@
-import React, {FunctionComponent as Component} from "react"
-import {TextInput, TextStyle, View, ViewStyle} from "react-native"
-import {color, spacing, typography} from "../../theme"
-import {translate} from "../../i18n"
-import {Text} from "../text/text"
-import {TextFieldProps} from "./text-field.props"
-import {flatten, mergeAll} from "ramda"
+import React, {FunctionComponent as Component} from 'react'
+import {TextInput, TextStyle, View, ViewStyle} from 'react-native'
+import {color, spacing, typography} from '../../theme'
+import {translate} from '../../i18n'
+import {Text} from '../text/text'
+import {TextFieldProps} from './text-field.props'
+import {flatten, mergeAll} from 'ramda'
 
 // the base styling for the container
 const CONTAINER: ViewStyle = {
@@ -38,7 +38,7 @@ export const TextField: Component<TextFieldProps> = props => {
     placeholder,
     labelTx,
     label,
-    preset = "default",
+    preset = 'default',
     style: styleOverride,
     inputStyle: inputStyleOverride,
     forwardedRef,
@@ -53,7 +53,7 @@ export const TextField: Component<TextFieldProps> = props => {
 
   return (
     <View style={containerStyle}>
-      <Text preset="fieldLabel" tx={labelTx} text={label} />
+      <Text preset="fieldLabel" tx={labelTx} text={label}/>
       <TextInput
         placeholder={actualPlaceholder}
         placeholderTextColor={color.palette.lighterGrey}

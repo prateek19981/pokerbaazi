@@ -1,1 +1,1 @@
-console.log("Test trigger TravisCI - 02");
+console.log('Test trigger TravisCI - 02')

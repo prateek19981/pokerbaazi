@@ -1,1 +1,1 @@
-export * from "./debug-screen"
+export * from './debug-screen'

@@ -1,6 +1,6 @@
-import React, {FunctionComponent as Component} from "react"
-import {StatusBar, StyleSheet, Text, View, ViewStyle} from "react-native"
-import {color} from "../theme"
+import React, {FunctionComponent as Component} from 'react'
+import {StatusBar, StyleSheet, Text, View, ViewStyle} from 'react-native'
+import {color} from '../theme'
 
 const style = StyleSheet.create({
   Container: {

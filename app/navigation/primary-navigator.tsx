@@ -4,9 +4,9 @@
  *
  * You'll likely spend most of your time in this file.
  */
-import React from "react"
-import {createStackNavigator} from "@react-navigation/stack"
-import {DebugScreen} from "../screens"
+import React from 'react'
+import {createStackNavigator} from '@react-navigation/stack'
+import {DebugScreen} from '../screens'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -49,5 +49,5 @@ export function PrimaryNavigator() {
  *
  * `canExit` is used in ./app/app.tsx in the `useBackButtonHandler` hook.
  */
-const exitRoutes = ["debug"]
+const exitRoutes = ['debug']
 export const canExit = (routeName: string) => exitRoutes.includes(routeName)

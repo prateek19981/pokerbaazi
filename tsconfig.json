@@ -17,6 +17,12 @@
     ],
     "skipLibCheck": true
   },
-  "exclude": ["node_modules"],
-  "include": ["index.js", "app", "test", "storybook"]
+  "exclude": [
+    "node_modules"
+  ],
+  "include": [
+    "app",
+    "test",
+    "storybook"
+  ]
 }

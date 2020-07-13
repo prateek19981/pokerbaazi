@@ -1,12 +1,12 @@
 /* eslint-disable react-native/no-inline-styles */
 /* eslint-disable react-native/no-color-literals */
 
-import * as React from "react"
-import {storiesOf} from "@storybook/react-native"
-import {Story, StoryScreen, UseCase} from "../../../storybook/views"
-import {Text, TextField} from "../"
-import {State} from "react-powerplug"
-import {Alert, TextStyle, ViewStyle} from "react-native"
+import * as React from 'react'
+import {storiesOf} from '@storybook/react-native'
+import {Story, StoryScreen, UseCase} from '../../../storybook/views'
+import {Text, TextField} from '../'
+import {State} from 'react-powerplug'
+import {Alert, TextStyle, ViewStyle} from 'react-native'
 
 declare var module
 
@@ -14,27 +14,27 @@ const styleArray: ViewStyle[] = [{paddingHorizontal: 30}, {borderWidth: 30}]
 
 const inputStyleArray: TextStyle[] = [
   {
-    backgroundColor: "rebeccapurple",
-    color: "white",
+    backgroundColor: 'rebeccapurple',
+    color: 'white',
     padding: 40,
   },
   {
     borderWidth: 10,
     borderRadius: 4,
-    borderColor: "#7fff00",
+    borderColor: '#7fff00',
   },
 ]
 var alertWhenFocused = true
 
-storiesOf("TextField", module)
+storiesOf('TextField', module)
   .addDecorator(fn => <StoryScreen>{fn()}</StoryScreen>)
-  .add("Labelling", () => (
+  .add('Labelling', () => (
     <Story>
       <UseCase text="Normal text" usage="Use placeholder and label to set the text.">
-        <State initial={{ value: "" }}>
-          {({ state, setState }) => (
+        <State initial={{value: ''}}>
+          {({state, setState}) => (
             <TextField
-              onChangeText={value => setState({ value })}
+              onChangeText={value => setState({value})}
               value={state.value}
               label="Name"
               placeholder="omg your name"
@@ -44,10 +44,10 @@ storiesOf("TextField", module)
       </UseCase>
 
       <UseCase text="i18n text" usage="Use placeholderTx and labelTx for i18n lookups">
-        <State initial={{ value: "" }}>
-          {({ state, setState }) => (
+        <State initial={{value: ''}}>
+          {({state, setState}) => (
             <TextField
-              onChangeText={value => setState({ value })}
+              onChangeText={value => setState({value})}
               value={state.value}
               placeholderTx="storybook.placeholder"
               labelTx="storybook.field"
@@ -57,30 +57,30 @@ storiesOf("TextField", module)
       </UseCase>
     </Story>
   ))
-  .add("Style Overrides", () => (
+  .add('Style Overrides', () => (
     <Story>
       <UseCase
         noPad
         text="Container Styles"
         usage="Useful for applying margins when laying out a form to remove padding if the form brings its own."
       >
-        <State initial={{ value: "Inigo" }}>
-          {({ state, setState }) => (
+        <State initial={{value: 'Inigo'}}>
+          {({state, setState}) => (
             <TextField
-              onChangeText={value => setState({ value })}
+              onChangeText={value => setState({value})}
               value={state.value}
               label="First Name"
-              style={{ paddingTop: 0, paddingHorizontal: 40 }}
+              style={{paddingTop: 0, paddingHorizontal: 40}}
             />
           )}
         </State>
-        <State initial={{ value: "Montoya" }}>
-          {({ state, setState }) => (
+        <State initial={{value: 'Montoya'}}>
+          {({state, setState}) => (
             <TextField
-              onChangeText={value => setState({ value })}
+              onChangeText={value => setState({value})}
               value={state.value}
               label="Last Name"
-              style={{ paddingBottom: 0 }}
+              style={{paddingBottom: 0}}
             />
           )}
         </State>
@@ -89,31 +89,31 @@ storiesOf("TextField", module)
         text="Input Styles"
         usage="Useful for 1-off exceptions.  Try to steer towards presets for this kind of thing."
       >
-        <State initial={{ value: "fancy colour" }}>
-          {({ state, setState }) => (
+        <State initial={{value: 'fancy colour'}}>
+          {({state, setState}) => (
             <TextField
-              onChangeText={value => setState({ value })}
+              onChangeText={value => setState({value})}
               value={state.value}
               label="Name"
               inputStyle={{
-                backgroundColor: "rebeccapurple",
-                color: "white",
+                backgroundColor: 'rebeccapurple',
+                color: 'white',
                 padding: 40,
                 borderWidth: 10,
                 borderRadius: 4,
-                borderColor: "hotpink",
+                borderColor: 'hotpink',
               }}
             />
           )}
         </State>
-        <Text text="* attention designers:  i am so sorry" preset="secondary" />
+        <Text text="* attention designers:  i am so sorry" preset="secondary"/>
       </UseCase>
 
       <UseCase text="Style array" usage="Useful for 1-off exceptions, but using style arrays.">
-        <State initial={{ value: "fancy colour" }}>
-          {({ state, setState }) => (
+        <State initial={{value: 'fancy colour'}}>
+          {({state, setState}) => (
             <TextField
-              onChangeText={value => setState({ value })}
+              onChangeText={value => setState({value})}
               value={state.value}
               label="Name"
               style={styleArray}
@@ -121,39 +121,39 @@ storiesOf("TextField", module)
             />
           )}
         </State>
-        <Text text="* attention designers:  i am so sorry" preset="secondary" />
+        <Text text="* attention designers:  i am so sorry" preset="secondary"/>
       </UseCase>
     </Story>
   ))
-  .add("Ref Forwarding", () => (
+  .add('Ref Forwarding', () => (
     <Story>
       <UseCase text="Ref Forwarding" usage="">
-        <State initial={{ value: "fancy colour" }}>
-          {({ state, setState }) => (
+        <State initial={{value: 'fancy colour'}}>
+          {({state, setState}) => (
             <TextField
-              onChangeText={value => setState({ value })}
+              onChangeText={value => setState({value})}
               value={state.value}
               label="Name"
               inputStyle={{
-                backgroundColor: "rebeccapurple",
-                color: "white",
+                backgroundColor: 'rebeccapurple',
+                color: 'white',
                 padding: 40,
                 borderWidth: 10,
                 borderRadius: 4,
-                borderColor: "hotpink",
+                borderColor: 'hotpink',
               }}
               forwardedRef={ref => ref}
               onFocus={() => {
                 if (alertWhenFocused) {
                   // Prevent text field focus from being repeatedly triggering alert
                   alertWhenFocused = false
-                  Alert.alert("Text field focuesed with forwarded ref!")
+                  Alert.alert('Text field focuesed with forwarded ref!')
                 }
               }}
             />
           )}
         </State>
-        <Text text="* attention designers:  i am so sorry" preset="secondary" />
+        <Text text="* attention designers:  i am so sorry" preset="secondary"/>
       </UseCase>
     </Story>
   ))

@@ -80,14 +80,20 @@ echo "----------------------------------------------------------"
 echo "Installing NPM Packages with Yarn"
 echo "----------------------------------------------------------"
 
-yarn || { echo "NPM Packages could not be installed!"; exit 1; };
+yarn || {
+  echo "NPM Packages could not be installed!"
+  exit 1
+}
 
 echo "----------------------------------------------------------"
 echo "Installing CocoaPods"
 echo "----------------------------------------------------------"
 
 cd ios/ && {
-  pod install || { echo "CocoaPods could not be installed!"; exit 1; };
+  pod install || {
+    echo "CocoaPods could not be installed!"
+    exit 1
+  }
   cd -
 }
 

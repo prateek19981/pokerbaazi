@@ -1,9 +1,9 @@
-import * as React from "react"
-import {TouchableOpacity} from "react-native"
-import {Text} from "../text/text"
-import {textPresets, viewPresets} from "./button.presets"
-import {ButtonProps} from "./button.props"
-import {flatten, mergeAll} from "ramda"
+import * as React from 'react'
+import {TouchableOpacity} from 'react-native'
+import {Text} from '../text/text'
+import {textPresets, viewPresets} from './button.presets'
+import {ButtonProps} from './button.props'
+import {flatten, mergeAll} from 'ramda'
 
 /**
  * For your text displaying needs.
@@ -13,7 +13,7 @@ import {flatten, mergeAll} from "ramda"
 export function Button(props: ButtonProps) {
   // grab the props
   const {
-    preset = "primary",
+    preset = 'primary',
     tx,
     text,
     style: styleOverride,
@@ -27,7 +27,7 @@ export function Button(props: ButtonProps) {
     flatten([textPresets[preset] || textPresets.primary, textStyleOverride]),
   )
 
-  const content = children || <Text tx={tx} text={text} style={textStyle} />
+  const content = children || <Text tx={tx} text={text} style={textStyle}/>
 
   return (
     <TouchableOpacity style={viewStyle} {...rest}>

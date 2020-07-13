@@ -1,13 +1,13 @@
-import * as React from "react"
-import {storiesOf} from "@storybook/react-native"
-import {Story, StoryScreen, UseCase} from "../../../storybook/views"
-import {Wallpaper} from "./wallpaper"
+import * as React from 'react'
+import {storiesOf} from '@storybook/react-native'
+import {Story, StoryScreen, UseCase} from '../../../storybook/views'
+import {Wallpaper} from './wallpaper'
 
 declare var module
 
-storiesOf("Wallpaper", module)
+storiesOf('Wallpaper', module)
   .addDecorator(fn => <StoryScreen>{fn()}</StoryScreen>)
-  .add("Style Presets", () => (
+  .add('Style Presets', () => (
     <Story>
       <UseCase text="default/stretch" usage="Full screen wallpaper image.">
         <Wallpaper/>

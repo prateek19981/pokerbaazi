@@ -4,8 +4,7 @@
 + Fix npm audit warnings
 + Remove redundant components and screens
 + Add toolset configs
-
-- Sync WebStorm configs (test with push)
++ Sync WebStorm configs (test with push)
 
 * Dependency setup
   + Enable immersive mode
@@ -23,3 +22,5 @@
   - Show app version on the home screen
 
 - Integrate login screen
+
+- Create development menu

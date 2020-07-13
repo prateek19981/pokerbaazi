@@ -1,8 +1,8 @@
-import { Api } from "../services/api"
+import {Api} from '../services/api'
 
 let ReactotronDev = undefined
 if (__DEV__) {
-  const { Reactotron } = require("../services/reactotron")
+  const {Reactotron} = require('../services/reactotron')
   ReactotronDev = Reactotron
 }
 
@@ -11,6 +11,15 @@ if (__DEV__) {
  * models live.  They are made available to every model via dependency injection.
  */
 export class Environment {
+  /**
+   * Reactotron is only available in dev.
+   */
+  reactotron: typeof ReactotronDev
+  /**
+   * Our api.
+   */
+  api: Api
+
   constructor() {
     // create each service
     if (__DEV__) {
@@ -27,14 +36,4 @@ export class Environment {
     }
     await this.api.setup()
   }
-
-  /**
-   * Reactotron is only available in dev.
-   */
-  reactotron: typeof ReactotronDev
-
-  /**
-   * Our api.
-   */
-  api: Api
 }
