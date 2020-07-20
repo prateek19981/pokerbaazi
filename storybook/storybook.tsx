@@ -1,8 +1,8 @@
-import React, {FunctionComponent, useEffect} from 'react'
-import {configure, getStorybookUI} from '@storybook/react-native'
-import {initFonts} from '../app/theme/fonts'
+import React, { FunctionComponent, useEffect } from 'react'
+import { configure, getStorybookUI } from '@storybook/react-native'
+import { initFonts } from '../app/theme/fonts'
 
-declare var module
+declare let module
 
 configure(() => {
   require('./storybook-registry')

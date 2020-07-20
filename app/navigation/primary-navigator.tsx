@@ -5,8 +5,8 @@
  * You'll likely spend most of your time in this file.
  */
 import React from 'react'
-import {createStackNavigator} from '@react-navigation/stack'
-import {DebugScreen} from '../screens'
+import { createStackNavigator } from '@react-navigation/stack'
+import { IntroScreen, DebugScreen } from '../screens'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -21,6 +21,7 @@ import {DebugScreen} from '../screens'
  *   https://reactnavigation.org/docs/typescript#type-checking-the-navigator
  */
 export type PrimaryParamList = {
+  intro: undefined
   debug: undefined
 }
 
@@ -35,7 +36,8 @@ export function PrimaryNavigator() {
         gestureEnabled: true,
       }}
     >
-      <Stack.Screen name="debug" component={DebugScreen}/>
+      <Stack.Screen name="intro" component={IntroScreen} />
+      <Stack.Screen name="debug" component={DebugScreen} />
     </Stack.Navigator>
   )
 }
@@ -49,5 +51,5 @@ export function PrimaryNavigator() {
  *
  * `canExit` is used in ./app/app.tsx in the `useBackButtonHandler` hook.
  */
-const exitRoutes = ['debug']
+const exitRoutes = ['intro']
 export const canExit = (routeName: string) => exitRoutes.includes(routeName)

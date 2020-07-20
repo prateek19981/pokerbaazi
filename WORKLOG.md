@@ -6,21 +6,29 @@
 + Add toolset configs
 + Sync WebStorm configs (test with push)
 
-* Dependency setup
++ Dependency setup
   + Enable immersive mode
-  - Disable font scaling
-  - Integrate fonts
-  - Add SVG support
-  - Add lottie support
+  + Disable font scaling
+  + Integrate fonts
+  + Add SVG support
+  + Add lottie support
+  + Add audio support
 
-- Integrate intro screen
-  - Create native splash screen
-  - Create animated splash screen
+* Integrate intro screen
+  + Fix font family
+  + Create native splash screen
+  * Create animated splash screen
+  - Wait till font loads before use (useFont?)
 
 - Integrate debug screen
-  - Co-align on iOS/Android
-  - Show app version on the home screen
+  + Show app version on debug screen
+  - Co-align layout on iOS/Android
+  - Create development menu
 
 - Integrate login screen
 
-- Create development menu
+- Check navigation
+
+- Remove all console.logs
+
+- Import colors

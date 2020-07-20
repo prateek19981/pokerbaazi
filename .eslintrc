@@ -49,6 +49,7 @@
     "react-native/no-raw-text": 0,
     "react/display-name": 0,
     "react-native/no-inline-styles": 0,
+    "react-native/sort-styles": 0,
     "space-before-function-paren": 0,
     "@typescript-eslint/ban-ts-ignore": 0,
     "@typescript-eslint/indent": 0,
@@ -59,6 +60,7 @@
     "@typescript-eslint/no-object-literal-type-assertion": 0,
     "@typescript-eslint/no-empty-interface": 0,
     "@typescript-eslint/no-var-requires": 0,
-    "@typescript-eslint/no-unused-vars": 0
+    "@typescript-eslint/no-unused-vars": 0,
+    "@typescript-eslint/no-empty-function": 0
   }
 }

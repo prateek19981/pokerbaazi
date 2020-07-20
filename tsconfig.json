@@ -3,6 +3,7 @@
     "allowJs": false,
     "allowSyntheticDefaultImports": true,
     "experimentalDecorators": true,
+    "resolveJsonModule": true,
     "jsx": "react-native",
     "module": "es2015",
     "moduleResolution": "node",
@@ -23,6 +24,7 @@
   "include": [
     "app",
     "test",
-    "storybook"
+    "storybook",
+    "custom.d.ts"
   ]
 }

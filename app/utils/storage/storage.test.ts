@@ -1,5 +1,5 @@
-import {AsyncStorage} from 'react-native'
-import {clear, load, loadString, remove, save, saveString} from './storage'
+import { AsyncStorage } from 'react-native'
+import { clear, load, loadString, remove, save, saveString } from './storage'
 
 jest.mock('react-native', () => ({
   AsyncStorage: {

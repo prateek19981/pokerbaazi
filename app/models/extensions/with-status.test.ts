@@ -1,6 +1,6 @@
-import {withStatus} from './with-status'
-import {types} from 'mobx-state-tree'
-import {isObservableProp, reaction} from 'mobx'
+import { withStatus } from './with-status'
+import { types } from 'mobx-state-tree'
+import { isObservableProp, reaction } from 'mobx'
 
 const ThingModel = types
   .model('Thing')

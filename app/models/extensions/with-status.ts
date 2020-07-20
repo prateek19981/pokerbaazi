@@ -1,4 +1,4 @@
-import {IObservableValue, observable} from 'mobx'
+import { IObservableValue, observable } from 'mobx'
 
 export type StatusType = 'idle' | 'pending' | 'done' | 'error'
 
