@@ -74,14 +74,20 @@ const FOOTER_CONTENT: ViewStyle = {
   paddingVertical: spacing[4],
   paddingHorizontal: spacing[4],
 }
-
+import LottieView from 'lottie-react-native'
 export const WelcomeScreen: Component = observer(function WelcomeScreen() {
   const navigation = useNavigation()
   const nextScreen = () => navigation.navigate("demo")
 
   return (
     <View style={FULL}>
-      <Wallpaper />
+
+      <LottieView
+        source={require("./lottie-files/LineAnimation.json")}
+        autoPlay
+        loop
+      />
+      {/* <Wallpaper />
       <Screen style={CONTAINER} preset="scroll" backgroundColor={color.transparent}>
         <Header headerTx="welcomeScreen.poweredBy" style={HEADER} titleStyle={HEADER_TITLE} />
         <Text style={TITLE_WRAPPER}>
@@ -109,7 +115,7 @@ export const WelcomeScreen: Component = observer(function WelcomeScreen() {
             onPress={nextScreen}
           />
         </View>
-      </SafeAreaView>
+      </SafeAreaView> */}
     </View>
   )
 })
