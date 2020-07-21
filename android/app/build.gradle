@@ -192,8 +192,10 @@ android {
 
 dependencies {
     implementation project(':lottie-react-native')
+    implementation project(':react-native-branch')
     implementation fileTree(dir: "libs", include: ["*.jar"])
     //noinspection GradleDynamicVersion
+    implementation "io.branch.sdk.android:library:3.0.4"
     implementation "com.facebook.react:react-native:+"  // From node_modules
     implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0"
     debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {

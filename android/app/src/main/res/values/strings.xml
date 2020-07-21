@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">NewPokerBase</string>
     <string moduleConfig="true" name="CodePushDeploymentKey">CodePushDeploymentKey</string>
+    <string moduleConfig="true" name="BranchKey">key_live_mfMXhwEBSEBjyD3hRnbeOolaFtm1AfnS</string>
 </resources>

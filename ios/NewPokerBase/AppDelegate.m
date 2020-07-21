@@ -11,6 +11,7 @@
 #import <UMCore/UMModuleRegistryProvider.h>
 
 #import <CodePush/CodePush.h>
+#import <RNBranch/RNBranch.h>
 
 #if DEBUG
 #import <FlipperKit/FlipperClient.h>
@@ -57,6 +58,10 @@ static void InitializeFlipper(UIApplication *application) {
     [controller startAndShowLaunchScreen:self.window];
   #endif
 
+  // BranchIO
+  [RNBranch useTestInstance];
+  [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
+
   [super application:application didFinishLaunchingWithOptions:launchOptions];
 
   return YES;
@@ -98,5 +103,9 @@ static void InitializeFlipper(UIApplication *application) {
 //   EXSplashScreenService *splashScreenService = (EXSplashScreenService *)[UMModuleRegistryProvider getSingletonModuleForClass:[EXSplashScreenService class]];
 //   [splashScreenService showSplashScreenFor:self.window.rootViewController];
 // }
+
+-(BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity restorationHandler:(void (^)(NSArray *restorableObjects))restorationHandler {
+  return [RNBranch continueUserActivity:userActivity];
+}
 
 @end

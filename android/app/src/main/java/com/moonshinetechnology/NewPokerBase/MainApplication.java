@@ -30,6 +30,7 @@ import javax.annotation.Nullable;
 
 import com.airbnb.android.react.lottie.LottiePackage;
 import com.microsoft.codepush.react.CodePush;
+import io.branch.rnbranch.RNBranchModule;
 
 public class MainApplication extends Application implements ReactApplication {
   private final ReactModuleRegistryProvider mModuleRegistryProvider = new ReactModuleRegistryProvider(
@@ -93,11 +94,11 @@ public class MainApplication extends Application implements ReactApplication {
   public void onCreate() {
     super.onCreate();
     SoLoader.init(this, /* native exopackage */ false);
+    RNBranchModule.getAutoInstance(this);
 
     // if (!BuildConfig.DEBUG) {
     //   UpdatesController.initialize(this);
     // }
-
     initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
   }
 
