@@ -8,6 +8,7 @@
 //
 // It's easier just to leave it here.
 import App from "./app/app.tsx"
+import codePush from 'react-native-code-push'
 
 // Should we show storybook instead of our app?
 //
@@ -21,4 +22,9 @@ if (__DEV__ && SHOW_STORYBOOK) {
   RootComponent = StorybookUIRoot
 }
 
-export default RootComponent
+const codePushOptions = {
+  checkFrequency: codePush.CheckFrequency.MANUAL,
+  installMode: codePush.InstallMode.ON_NEXT_RESTART,
+}
+const CodePushedApp = codePush(codePushOptions)(RootComponent)
+export default CodePushedApp

@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">NewPokerBase</string>
+    <string moduleConfig="true" name="CodePushDeploymentKey">CodePushDeploymentKey</string>
 </resources>
