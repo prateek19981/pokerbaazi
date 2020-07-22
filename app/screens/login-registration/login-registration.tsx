@@ -1,5 +1,4 @@
 import React, {useRef, useState} from 'react'
-import {Color} from '../../../utils/colors'
 import {
   Keyboard,
   KeyboardAvoidingView,
@@ -10,13 +9,14 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
-import {LoginInput} from '../../../components'
+// import {LoginInput} from '../../../components'
 import CardView from 'react-native-cardview'
+import {SafeAreaView} from 'react-native-safe-area-context'
+
 import Facebook from '../login-credentials/assets/facebook-logo.svg'
 import Google from '../login-credentials/assets/google-logo.svg'
 import styles from './login-registration.styles'
-import {TouchableFont} from '../../../components/'
-import {SafeAreaView} from 'react-native-safe-area-context'
+import { palette } from '../../theme/palette'
 
 export interface LoginRegistrationScreenProps {
 }
@@ -76,14 +76,14 @@ export const LoginRegistration: React.FunctionComponent<LoginRegistrationScreenP
 
   return (
     <SafeAreaView style={styles.Wrapper} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={Color.BLUE_04}/>
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={ palette.blue_04 }/>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         keyboardVerticalOffset={64}
         style={styles.KeyboardAvoidingViewStyle}
       >
         <ScrollView
-          contentContainerStyle={styles.scrollViewContentContainer}
+          contentContainerStyle={styles.ScrollViewContentContainer}
           keyboardShouldPersistTaps={'handled'}
         >
           <CardView
@@ -122,59 +122,55 @@ export const LoginRegistration: React.FunctionComponent<LoginRegistrationScreenP
               </CardView>
             </View>
             <Text style={styles.OptionDivider}>or</Text>
-            <LoginInput
-              placeholder={'Mobile No.'}
-              keyboardType={'number-pad'}
-              maxLength={maxLengthMobNumber}
-              returnKeyType={'done'}
-              descriptiveText="You’ll receive an OTP for verification"
-              isError={errorMsgForMobile}
-              errorText={"errorText"}
-              value={mobile}
-              onChangeText={handleMobileTextChange}
-              reference={mobileRef}
-              onSubmitEditing={handleMobileSubmitEditing}
-            />
-            <LoginInput
-              placeholder={'Email'}
-              keyboardType={'email-address'}
-              value={email}
-              returnKeyType={'next'}
-              descriptiveText="No spam, we promise!"
-              isError={errorMsgForEmail}
-              errorText={"errorText"}
-              onChangeText={handleEmailTextChanges}
-              reference={emailRef}
-              onSubmitEditing={handleEmailSubmitEditing}
-            />
-            <LoginInput
-              placeholder={'Password'}
-              iconVisible={true}
-              value={password}
-              returnKeyType={'done'}
-              secureTextEntry={true}
-              descriptiveText="Must be 8 to 16 characters with 1 number, 1 alphabet & 1 symbol"
-              isError={errorMsgForPassword}
-              errorText={"errorText"}
-              onChangeText={handlePasswordChanges}
-              reference={passwordRef}
-              onSubmitEditing={handlePasswordSubmitEditing}
-            />
-            <TouchableFont
-              onPressRelease={onSubmit}
-              buttonStyle={styles.RegistrationButton}
-              text={'REGISTER'}
-              textStyle={styles.RegisterButtonText}
-            />
+            {/*<LoginInput*/}
+            {/*  placeholder={'Mobile No.'}*/}
+            {/*  keyboardType={'number-pad'}*/}
+            {/*  maxLength={maxLengthMobNumber}*/}
+            {/*  returnKeyType={'done'}*/}
+            {/*  descriptiveText="You’ll receive an OTP for verification"*/}
+            {/*  isError={errorMsgForMobile}*/}
+            {/*  errorText={"errorText"}*/}
+            {/*  value={mobile}*/}
+            {/*  onChangeText={handleMobileTextChange}*/}
+            {/*  reference={mobileRef}*/}
+            {/*  onSubmitEditing={handleMobileSubmitEditing}*/}
+            {/*/>*/}
+            {/*<LoginInput*/}
+            {/*  placeholder={'Email'}*/}
+            {/*  keyboardType={'email-address'}*/}
+            {/*  value={email}*/}
+            {/*  returnKeyType={'next'}*/}
+            {/*  descriptiveText="No spam, we promise!"*/}
+            {/*  isError={errorMsgForEmail}*/}
+            {/*  errorText={"errorText"}*/}
+            {/*  onChangeText={handleEmailTextChanges}*/}
+            {/*  reference={emailRef}*/}
+            {/*  onSubmitEditing={handleEmailSubmitEditing}*/}
+            {/*/>*/}
+            {/*<LoginInput*/}
+            {/*  placeholder={'Password'}*/}
+            {/*  iconVisible={true}*/}
+            {/*  value={password}*/}
+            {/*  returnKeyType={'done'}*/}
+            {/*  secureTextEntry={true}*/}
+            {/*  descriptiveText="Must be 8 to 16 characters with 1 number, 1 alphabet & 1 symbol"*/}
+            {/*  isError={errorMsgForPassword}*/}
+            {/*  errorText={"errorText"}*/}
+            {/*  onChangeText={handlePasswordChanges}*/}
+            {/*  reference={passwordRef}*/}
+            {/*  onSubmitEditing={handlePasswordSubmitEditing}*/}
+            {/*/>*/}
+            <TouchableOpacity
+              activeOpacity={1}
+              style={styles.RegistrationButton}
+              onPress={onSubmit}
+            >
+              <Text style={styles.RegisterButtonText}>REGISTER</Text>
+            </TouchableOpacity>
             <TouchableOpacity
               activeOpacity={buttonActiveOpacity}
-              style={{
-                paddingVertical: 16,
-                marginVertical: 9,
-                alignSelf: 'center',
-                paddingHorizontal: 16,
-              }}
-              onPress={() => console.warn('handleTNCBtn')}
+              style={styles.TNCButton}
+              onPress={() => console.warn('handleTNCButton')}
             >
               <Text style={styles.TermsTextOne}>
                 By registering, I agree to PokerBaazi's{' '}
@@ -192,7 +188,7 @@ export const LoginRegistration: React.FunctionComponent<LoginRegistrationScreenP
           </TouchableOpacity>
           <View style={styles.LoginContainer}>
             <TouchableOpacity
-              hitSlop={styles.hitSlop}
+              hitSlop={styles.HitSlop}
               activeOpacity={buttonActiveOpacity}
               onPress={goToRegisterationWithInvite}
             >
@@ -200,7 +196,7 @@ export const LoginRegistration: React.FunctionComponent<LoginRegistrationScreenP
               <Text style={styles.LoginTextTwo}>Enter Code</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              hitSlop={styles.hitSlop}
+              hitSlop={styles.HitSlop}
               activeOpacity={buttonActiveOpacity}
               onPress={goToLogin}
             >
