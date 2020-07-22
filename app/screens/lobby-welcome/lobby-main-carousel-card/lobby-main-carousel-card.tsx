@@ -1,13 +1,13 @@
 import * as React from 'react'
 
-import {Animated, Easing, Image, Text, TouchableOpacity, View} from 'react-native'
-import {useObserver} from 'mobx-react-lite'
+import { Animated, Easing, Image, Text, TouchableOpacity, View } from 'react-native'
+import { useObserver } from 'mobx-react-lite'
 import CardView from 'react-native-cardview'
-import {useIsFocused} from '@react-navigation/native'
+import { useIsFocused } from '@react-navigation/native'
 
-import {formatDecimal} from '../../utils/format'
-import {lobbyMainCarouselCardStyles as styles} from './lobby-main-carousel-card.styles'
-import {LobbyMainCarouselCardProps} from './lobby-main-carousel-card.props'
+import { formatDecimal } from '../../../utils/format'
+import { lobbyMainCarouselCardStyles as styles } from './lobby-main-carousel-card.styles'
+import { LobbyMainCarouselCardProps } from './lobby-main-carousel-card.props'
 import Presets from './lobby-main-carousel-card.presets'
 
 import OnlinePlayersCountIcon from './assets/icons/online-players-count-icon.svg'
@@ -72,25 +72,25 @@ export const LobbyMainCarouselCard: React.FunctionComponent<LobbyMainCarouselCar
     const getToolTipIcon = (preset, showImage) => {
       if (preset !== 'freerolls') {
         if (preset === 'open-face') {
-          return (showImage ? <ToolTipOfc/> : <ToolTipIcon style={styles.svgIconWhite}/>)
+          return (showImage ? <ToolTipOfc/> : <ToolTipIcon style={styles.SvgIconWhite}/>)
         } else {
-          return (<ToolTipIcon style={styles.svgIconWhite}/>)
+          return (<ToolTipIcon style={styles.SvgIconWhite}/>)
         }
       } else {
-        return (<ToolTipIcon style={styles.svgIconBlack}/>)
+        return (<ToolTipIcon style={styles.SvgIconBlack}/>)
       }
     }
 
     return useObserver(() => (
       <Animated.View
         style={{
-          transform: [{scale: scale}],
+          transform: [{ scale: scale }],
         }}
       >
         <CardView
           style={[
             styles.Wrapper,
-            {backgroundColor: customProps.backgroundColor, maxHeight: cardViewParams.maxHeight},
+            { backgroundColor: customProps.backgroundColor, maxHeight: cardViewParams.maxHeight },
           ]}
           cornerOverlap={true}
           cornerRadius={cardViewParams.cornerRadius}
@@ -100,7 +100,7 @@ export const LobbyMainCarouselCard: React.FunctionComponent<LobbyMainCarouselCar
           <View onStartShouldSetResponder={() => true} onResponderRelease={navigate}>
             {toolTip && enabled && (
               <View style={[styles.ToolTip, (!showImage && styles.ToolTipCorrection)]}>
-                <Text style={styles.ToolTipText}>{customProps.tooolTipText}</Text>
+                <Text style={styles.ToolTipText}>{customProps.toolTipText}</Text>
                 <View style={styles.Triangle}/>
               </View>
             )}
@@ -125,30 +125,30 @@ export const LobbyMainCarouselCard: React.FunctionComponent<LobbyMainCarouselCar
 
             <View style={styles.TextContainer}>
               <View style={[styles.Title, (!showImage && styles.TitleCorrection)]}>
-                <View style={[styles.TitleUnder, {borderBottomColor: customProps.contentTextColor}]}>
-                  <Text style={[styles.TitleText, {color: customProps.contentTextColor}]}>
+                <View style={[styles.TitleUnder, { borderBottomColor: customProps.contentTextColor }]}>
+                  <Text style={[styles.TitleText, { color: customProps.contentTextColor }]}>
                     {customProps.titleOne}
                   </Text>
                 </View>
-                <Text style={[styles.TitleText, {color: customProps.contentTextColor}]}>
+                <Text style={[styles.TitleText, { color: customProps.contentTextColor }]}>
                   {customProps.titleTwo}
                 </Text>
               </View>
               {showStats && (
                 <View style={[styles.Content, (!showImage && styles.ContentCorrection)]}>
                   {preset !== 'freerolls' ? (
-                    <OnlinePlayersCountIcon style={styles.ContentIcon}/>
+                    <OnlinePlayersCountIcon style={styles.ContentIcon as {}}/>
                   ) : (
-                    <OnlinePlayersCountDarkIcon style={styles.ContentIcon}/>
+                    <OnlinePlayersCountDarkIcon style={styles.ContentIcon as {}}/>
                   )}
-                  <Text style={[styles.ContentText, {color: customProps.contentTextColor}]}>
+                  <Text style={[styles.ContentText, { color: customProps.contentTextColor }]}>
                     Now Playing
                   </Text>
                   <Text
                     style={[
                       styles.ContentValue,
                       (!showImage && styles.ContentValueCorrection),
-                      {color: customProps.contentTextColor},
+                      { color: customProps.contentTextColor },
                     ]}>
                     {formatDecimal(totalPlayersCount)}
                   </Text>
@@ -179,7 +179,7 @@ export const LobbyMainCarouselCard: React.FunctionComponent<LobbyMainCarouselCar
                 ]}
                 onPress={() => setTimeout(onSeatTapped, 0)}
               >
-                <Text style={[styles.QuickSeatText, {color: customProps.buttonTextColor}]}>
+                <Text style={[styles.QuickSeatText, { color: customProps.buttonTextColor }]}>
                   {`${customProps.buttonText} `}
                 </Text>
               </TouchableOpacity>

@@ -12,7 +12,7 @@ export default {
     buttonBorderColor: '#FFFFFF',
     buttonTextColor: '#FFFFFF',
     showEyeButton: false,
-    tooolTipText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod mpor incididunt ut labore et dolore magna aliqua.'
+    toolTipText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod mpor incididunt ut labore et dolore magna aliqua.'
   },
   'tournaments': {
     titleOne: 'Tour',
@@ -25,7 +25,7 @@ export default {
     buttonBorderColor: '#FFFFFF',
     buttonTextColor: '#FFFFFF',
     showEyeButton: false,
-    tooolTipText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod mpor incididunt ut labore et dolore magna aliqua.'
+    toolTipText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod mpor incididunt ut labore et dolore magna aliqua.'
   },
   'freerolls': {
     titleOne: 'Freerolls',
@@ -38,7 +38,7 @@ export default {
     buttonBorderColor: '#14151A',
     buttonTextColor: '#14151A',
     showEyeButton: false,
-    tooolTipText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod mpor incididunt ut labore et dolore magna aliqua.'
+    toolTipText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod mpor incididunt ut labore et dolore magna aliqua.'
   },
   'open-face': {
     titleOne: 'Open',
@@ -51,7 +51,7 @@ export default {
     buttonBorderColor: '#D9FFFC',
     buttonTextColor: '#D9FFFC',
     showEyeButton: false,
-    tooolTipText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod mpor incididunt ut labore et dolore magna aliqua.'
+    toolTipText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod mpor incididunt ut labore et dolore magna aliqua.'
   },
   'sit-and-go': {
     titleOne: 'Sit',
@@ -64,6 +64,6 @@ export default {
     buttonBorderColor: '#E6FFFC',
     buttonTextColor: '#E6FFFC',
     showEyeButton: false,
-    tooolTipText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod mpor incididunt ut labore et dolore magna aliqua.'
+    toolTipText: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod mpor incididunt ut labore et dolore magna aliqua.'
   },
 }

@@ -1,5 +1,5 @@
-import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from 'react-native'
-import {Color} from '../../utils/colors'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { palette } from '../../../theme/palette'
 
 export const lobbyMainCarouselCardStyles = StyleSheet.create({
 
@@ -30,16 +30,14 @@ export const lobbyMainCarouselCardStyles = StyleSheet.create({
     paddingLeft: 24,
     fontSize: 14,
     lineHeight: 36,
-    // fontFamily: 'FiraSans-Regular',
     opacity: 0.9,
-    color: Color.WHITE,
+    color: palette.white,
   } as TextStyle,
 
   ContentValue: {
     paddingLeft: 24,
     fontSize: 16,
-    // fontFamily: 'FiraSans-Regular',
-    color: Color.WHITE,
+    color: palette.white,
   } as TextStyle,
 
   ContentValueCorrection: {
@@ -49,7 +47,7 @@ export const lobbyMainCarouselCardStyles = StyleSheet.create({
   EyeButton: {
     height: 32,
     borderWidth: 1,
-    borderColor: Color.WHITE,
+    borderColor: palette.white,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 16,
@@ -76,7 +74,7 @@ export const lobbyMainCarouselCardStyles = StyleSheet.create({
   } as ViewStyle,
 
   ImageContainerBackground: {
-    backgroundColor: Color.WHITE,
+    backgroundColor: palette.white,
   } as ViewStyle,
 
   ModalTouchable: {
@@ -86,7 +84,7 @@ export const lobbyMainCarouselCardStyles = StyleSheet.create({
   QuickSeatButtonContainer: {
     flex: 1,
     borderWidth: 1,
-    borderColor: Color.WHITE,
+    borderColor: palette.white,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -95,7 +93,7 @@ export const lobbyMainCarouselCardStyles = StyleSheet.create({
 
   QuickSeatText: {
     fontSize: 14,
-    // fontFamily: 'FiraSans-Medium',
+    fontWeight: "600",
     lineHeight: 30,
   } as TextStyle,
 
@@ -126,12 +124,12 @@ export const lobbyMainCarouselCardStyles = StyleSheet.create({
   TitleText: {
     lineHeight: 26,
     fontSize: 22,
-    // fontFamily: 'FiraSans-Bold',
+    fontWeight: "800",
   } as TextStyle,
 
   TitleUnder: {
     borderBottomWidth: 2,
-    borderBottomColor: Color.WHITE,
+    borderBottomColor: palette.white,
   } as ViewStyle,
 
   ToolTip: {
@@ -144,9 +142,9 @@ export const lobbyMainCarouselCardStyles = StyleSheet.create({
     alignItems: 'center',
     width: 150,
     borderRadius: 10,
-    backgroundColor: Color.WHITE,
+    backgroundColor: palette.white,
 
-    shadowColor: Color.SHADOW_COLOR,
+    shadowColor: palette.shadowColor,
     shadowOffset: {
       width: 0,
       height: 10,
@@ -185,10 +183,10 @@ export const lobbyMainCarouselCardStyles = StyleSheet.create({
     top: 10,
     left: '100%',
     borderWidth: 10,
-    borderLeftColor: Color.WHITE,
-    borderRightColor: Color.TRANSPARENT,
-    borderBottomColor: Color.TRANSPARENT,
-    borderTopColor: Color.TRANSPARENT,
+    borderLeftColor: palette.white,
+    borderRightColor: palette.transparent,
+    borderBottomColor: palette.transparent,
+    borderTopColor: palette.transparent,
   } as TextStyle,
 
   Wrapper: {
@@ -200,11 +198,11 @@ export const lobbyMainCarouselCardStyles = StyleSheet.create({
     // TO DO: need to add a shadow
   } as ViewStyle,
 
-  svgIconBlack: {
-    color: Color.BLACK,
-  } as ViewStyle,
+  SvgIconBlack: {
+    color: palette.black,
+  },
 
-  svgIconWhite: {
-    color: Color.WHITE,
-  } as ViewStyle
+  SvgIconWhite: {
+    color: palette.white,
+  },
 })

@@ -1,5 +1,5 @@
-import React, {Ref} from 'react'
-import {GestureResponderEvent} from 'react-native'
+import React, { Ref } from 'react'
+import { GestureResponderEvent } from 'react-native'
 
 export interface LobbyMainCarouselCardProps {
   ref?: Ref<{ enable: any, disable: any }>
