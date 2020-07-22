@@ -1,5 +1,5 @@
-import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from 'react-native'
-import {Color} from '../../utils/colors'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { palette } from '../../../theme/palette'
 
 export const lobbyTinyCarouselStyles = StyleSheet.create({
 
@@ -11,7 +11,7 @@ export const lobbyTinyCarouselStyles = StyleSheet.create({
   LottieLabel: {
     marginTop: 12,
     fontSize: 10,
-    color: Color.BLACK,
+    color: palette.black,
   } as TextStyle,
 
   LottieView: {

@@ -9,4 +9,5 @@ export const palette = {
   angry: '#dd3333',
   shadowColor: '#000',
   transparent: 'transparent',
+  grey_4F: '#4F5266',
 }

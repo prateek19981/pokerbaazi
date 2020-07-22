@@ -9,7 +9,7 @@ interface Props {
 
 export const LobbyTinyCarouselSlide: React.FunctionComponent<Props> = memo(
   (props: Props) => {
-    const {lotties} = props
+    const { lotties } = props
 
     const lottiesRef = lotties.map(() => ({
       ref: React.useRef(null),

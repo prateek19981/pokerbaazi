@@ -1,8 +1,8 @@
 import * as React from 'react'
-import {Text, View} from 'react-native'
-import {useObserver} from 'mobx-react-lite'
-import {lobbyMainCarouselCardWelcomeStyles as styles} from './lobby-main-carousel-card-welcome.styles'
-import {LobbyMainCarouselCardWelcomeProps} from './lobby-main-carousel-card-welcome.props'
+import { Text, View } from 'react-native'
+import { useObserver } from 'mobx-react-lite'
+import { lobbyMainCarouselCardWelcomeStyles as styles } from './lobby-main-carousel-card-welcome.styles'
+import { LobbyMainCarouselCardWelcomeProps } from './lobby-main-carousel-card-welcome.props'
 import ArrowLeftCircleIcon from './assets/arrow-left-circle-icon.svg'
 
 export const LobbyMainCarouselCardWelcome: React.FunctionComponent<LobbyMainCarouselCardWelcomeProps> = (props) => {

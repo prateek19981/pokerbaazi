@@ -1,5 +1,5 @@
 import {StyleSheet, TextStyle, ViewStyle} from 'react-native'
-import {Color} from '../../utils/colors'
+import { palette } from '../../../theme/palette'
 
 export const lobbyMainCarouselCardWelcomeStyles = StyleSheet.create({
   ArrowIcon: {
@@ -9,29 +9,27 @@ export const lobbyMainCarouselCardWelcomeStyles = StyleSheet.create({
   GreetingText: {
     fontSize: 12,
     lineHeight: 24,
-    color: Color.GREY_4F,
-    // fontFamily: 'FiraSans-Light',
+    color: palette.grey_4F,
   } as TextStyle,
 
   TipDayText: {
     fontSize: 12,
     lineHeight: 14,
-    color: Color.GREY_4F,
-    // fontFamily: 'FiraSans-Light',
+    color: palette.grey_4F,
   } as TextStyle,
 
   TipText: {
     fontSize: 10,
     lineHeight: 16,
-    color: Color.GREY_4F,
-    // fontFamily: 'FiraSans-Medium',
+    color: palette.grey_4F,
+    fontWeight: "600",
   } as TextStyle,
 
   WelcomeText: {
     fontSize: 19,
     lineHeight: 32,
-    color: Color.GREY_4F,
-    // fontFamily: 'FiraSans-Medium',
+    color: palette.grey_4F,
+    fontWeight: "600",
   } as TextStyle,
 
   WelcomeTextContainer: {
