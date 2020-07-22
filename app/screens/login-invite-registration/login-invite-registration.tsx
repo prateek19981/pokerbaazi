@@ -9,14 +9,13 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
-import {LoginInput} from '../../../components'
+// import {LoginInput} from '../../../components'
 
 import styles from './login-invite-registration.styles'
 import CardView from 'react-native-cardview'
 import WalletIcon from './assets/wallet-icon.svg'
-import {useNavigation} from '@react-navigation/native'
-import {TouchableFont} from '../../../components/'
-import {Color} from '../../../utils/colors'
+import { useNavigation } from '@react-navigation/native'
+import { palette } from '../../theme/palette'
 import {SafeAreaView} from 'react-native-safe-area-context'
 
 export interface LoginRegistrationInviteScreenProps {
@@ -101,14 +100,14 @@ export const LoginInviteRegistration: React.FunctionComponent<LoginRegistrationI
 
   return (
     <SafeAreaView style={styles.Wrapper} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={Color.BLUE_04}/>
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={ palette.blue_04 }/>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         keyboardVerticalOffset={64}
-        style={styles.fill}
+        style={styles.Fill}
       >
         <ScrollView
-          contentContainerStyle={styles.scrollContainer}
+          contentContainerStyle={styles.ScrollContainer}
           keyboardShouldPersistTaps={'handled'}
         >
           <View style={styles.RegistrationBonusContainer}>
@@ -125,65 +124,66 @@ export const LoginInviteRegistration: React.FunctionComponent<LoginRegistrationI
             cornerRadius={cardSettings.cornerRadius}
             style={styles.Form}
           >
-            <LoginInput
-              placeholder={'Invite Code'}
-              value={inviteCode}
-              maxLength={codLength.max}
-              returnKeyType={'next'}
-              descriptiveText="Your invite code given to you by your friend."
-              isError={errorMsgForInviteCode}
-              errorText={"errorText"}
-              onChangeText={handleTextChange}
-              reference={inviteCodeRef}
-              onSubmitEditing={handleSubmitEditing}
-            />
-            <LoginInput
-              placeholder={'Mobile No.'}
-              keyboardType={'number-pad'}
-              maxLength={phoneLength.max}
-              returnKeyType={'done'}
-              descriptiveText="You’ll receive an OTP for verification"
-              isError={errorMsgForMobile}
-              errorText={"errorText"}
-              value={mobile}
-              onChangeText={handleMobileChange}
-              reference={mobileRef}
-              onSubmitEditing={handleMobileSubmitEditing}
-            />
-            <LoginInput
-              placeholder={'Email'}
-              keyboardType={'email-address'}
-              value={email}
-              returnKeyType={'next'}
-              descriptiveText="No spam, we promise!"
-              isError={errorMsgForEmail}
-              errorText={"errorText"}
-              onChangeText={handleEmailTextChange}
-              reference={emailRef}
-              onSubmitEditing={handleEmailSubmitEditing}
-            />
-            <LoginInput
-              placeholder={'Password'}
-              iconVisible={true}
-              value={password}
-              returnKeyType={'done'}
-              secureTextEntry={true}
-              descriptiveText="Must be 8 to 16 characters with 1 number, 1 alphabet & 1 symbol"
-              isError={errorMsgForPassword}
-              errorText={"errorText"}
-              onChangeText={handlePasswordChange}
-              reference={passwordRef}
-              onSubmitEditing={handlePasswordSubmitEditing}
-            />
-            <TouchableFont
-              onPressRelease={onSubmit}
-              buttonStyle={styles.RegistrationButton}
-              text={'REGISTER'}
-              textStyle={styles.RegisterButtonText}
-            />
+            {/*<LoginInput*/}
+            {/*  placeholder={'Invite Code'}*/}
+            {/*  value={inviteCode}*/}
+            {/*  maxLength={codLength.max}*/}
+            {/*  returnKeyType={'next'}*/}
+            {/*  descriptiveText="Your invite code given to you by your friend."*/}
+            {/*  isError={errorMsgForInviteCode}*/}
+            {/*  errorText={"errorText"}*/}
+            {/*  onChangeText={handleTextChange}*/}
+            {/*  reference={inviteCodeRef}*/}
+            {/*  onSubmitEditing={handleSubmitEditing}*/}
+            {/*/>*/}
+            {/*<LoginInput*/}
+            {/*  placeholder={'Mobile No.'}*/}
+            {/*  keyboardType={'number-pad'}*/}
+            {/*  maxLength={phoneLength.max}*/}
+            {/*  returnKeyType={'done'}*/}
+            {/*  descriptiveText="You’ll receive an OTP for verification"*/}
+            {/*  isError={errorMsgForMobile}*/}
+            {/*  errorText={"errorText"}*/}
+            {/*  value={mobile}*/}
+            {/*  onChangeText={handleMobileChange}*/}
+            {/*  reference={mobileRef}*/}
+            {/*  onSubmitEditing={handleMobileSubmitEditing}*/}
+            {/*/>*/}
+            {/*<LoginInput*/}
+            {/*  placeholder={'Email'}*/}
+            {/*  keyboardType={'email-address'}*/}
+            {/*  value={email}*/}
+            {/*  returnKeyType={'next'}*/}
+            {/*  descriptiveText="No spam, we promise!"*/}
+            {/*  isError={errorMsgForEmail}*/}
+            {/*  errorText={"errorText"}*/}
+            {/*  onChangeText={handleEmailTextChange}*/}
+            {/*  reference={emailRef}*/}
+            {/*  onSubmitEditing={handleEmailSubmitEditing}*/}
+            {/*/>*/}
+            {/*<LoginInput*/}
+            {/*  placeholder={'Password'}*/}
+            {/*  iconVisible={true}*/}
+            {/*  value={password}*/}
+            {/*  returnKeyType={'done'}*/}
+            {/*  secureTextEntry={true}*/}
+            {/*  descriptiveText="Must be 8 to 16 characters with 1 number, 1 alphabet & 1 symbol"*/}
+            {/*  isError={errorMsgForPassword}*/}
+            {/*  errorText={"errorText"}*/}
+            {/*  onChangeText={handlePasswordChange}*/}
+            {/*  reference={passwordRef}*/}
+            {/*  onSubmitEditing={handlePasswordSubmitEditing}*/}
+            {/*/>*/}
+            <TouchableOpacity
+              activeOpacity={1}
+              style={styles.RegistrationButton}
+              onPress={onSubmit}
+            >
+              <Text style={styles.RegisterButtonText}>REGISTER</Text>
+            </TouchableOpacity>
             <TouchableOpacity
               activeOpacity={btnActiveOpacity}
-              style={styles.tNCBtnContainer}
+              style={styles.TNCBtnContainer}
               onPress={handleTNCBtn}
             >
               <Text style={styles.TermsTextOne}>
@@ -202,7 +202,7 @@ export const LoginInviteRegistration: React.FunctionComponent<LoginRegistrationI
           </TouchableOpacity>
           <View style={styles.LoginContainer}>
             <TouchableOpacity
-              hitSlop={styles.hitSlop}
+              hitSlop={styles.HitSlop}
               activeOpacity={btnActiveOpacity}
               onPress={goToLoginCredScreen}
             >

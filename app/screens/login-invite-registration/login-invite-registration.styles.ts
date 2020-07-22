@@ -1,13 +1,8 @@
 import {StyleSheet, TextStyle, ViewStyle} from 'react-native'
-import {Color} from '../../../utils/colors'
+import { palette } from '../../theme/palette'
 
 export default StyleSheet.create({
-  BtnStyle: {
-    bottom: 5,
-    left: 5,
-    right: 5,
-    top: 5,
-  },
+
   ContactTextContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -15,26 +10,29 @@ export default StyleSheet.create({
     width: 124,
     alignSelf: 'center',
   } as ViewStyle,
+
   ContactTextOne: {
     fontSize: 12,
-    fontFamily: 'FiraSans-Regular',
-    color: Color.GREY_90,
+    color: palette.grey_90,
   } as TextStyle,
+
   ContactTextTwo: {
     paddingLeft: 2,
     fontSize: 12,
-    fontFamily: 'FiraSans-Regular',
-    color: Color.BLUE_01,
+    color: palette.blue_01,
   } as TextStyle,
+
   Form: {
-    backgroundColor: Color.WHITE,
+    backgroundColor: palette.white,
     borderRadius: 6,
     marginHorizontal: 20,
     marginTop: 24,
   } as ViewStyle,
+
   FormControl: {
     paddingHorizontal: 10,
   } as ViewStyle,
+
   LoginContainer: {
     flex: 1,
     flexDirection: 'column-reverse',
@@ -42,84 +40,98 @@ export default StyleSheet.create({
     alignItems: 'flex-end',
     paddingBottom: 14,
   } as ViewStyle,
+
   LoginHeaderStyle: {
     zIndex: 1000,
   } as ViewStyle,
+
   LoginTextOne: {
     fontSize: 13,
-    fontFamily: 'FiraSans-Regular',
-    color: Color.GREY_57,
+    color: palette.grey_57,
   } as TextStyle,
+
   LoginTextTwo: {
     fontSize: 14,
-    fontFamily: 'FiraSans-Medium',
-    color: Color.BLACK_27,
+    fontWeight: '600',
+    color: palette.black_27,
     textAlign: 'right'
   } as TextStyle,
+
   RegisterButtonText: {
     fontSize: 16,
-    fontFamily: 'FiraSans-Regular',
-    color: Color.WHITE,
+    color: palette.white,
     textAlign: 'center',
     lineHeight: 50,
   } as TextStyle,
+
   RegistrationBonusContainer: {
     flexDirection: 'row',
     marginTop: 25,
     marginLeft: 26,
   } as ViewStyle,
+
   RegistrationBonusTextContainer: {
     paddingLeft: 10,
   } as ViewStyle,
+
   RegistrationBonusTextOne: {
     lineHeight: 20,
     fontSize: 18,
-    fontFamily: 'FiraSans-Regular',
   } as ViewStyle,
+
   RegistrationBonusTextTwo: {
     lineHeight: 20,
-    color: Color.GREY_90,
+    color: palette.grey_90,
     fontSize: 10,
-    fontFamily: 'FiraSans-Regular',
   } as ViewStyle,
+
   RegistrationButton: {
     marginHorizontal: 10,
     marginTop: 25,
-    backgroundColor: Color.BLUE_04,
+    backgroundColor: palette.blue_04,
     borderRadius: 5,
   } as ViewStyle,
+
   ScrollViewStyle: {
     flexGrow: 1
   } as ViewStyle,
+
   TermsTextOne: {
     textAlign: 'center',
     fontSize: 10,
-    color: Color.GREY_47,
-    fontFamily: 'FiraSans-Regular',
+    color: palette.grey_47,
   } as TextStyle,
+
   TermsTextTwo: {
-    fontFamily: 'FiraSans-Medium',
-    color: Color.GREY_47,
+    fontWeight: '600',
+    color: palette.grey_47,
   } as TextStyle,
+
   Wrapper: {
     flex: 1,
-    backgroundColor: Color.GREY_FAB,
+    backgroundColor: palette.grey_FA,
   } as ViewStyle,
-  fill: {
+
+  Fill: {
     flex: 1
   },
-  headerContainer: {
-    zIndex: 1000
+
+  HitSlop: {
+    bottom: 5,
+    left: 5,
+    right: 5,
+    top: 5,
   },
-  hitSlop: {bottom: 5, left: 5, right: 5, top: 5},
-  scrollContainer: {
+
+  ScrollContainer: {
     flexGrow: 1
   },
-  tNCBtnContainer: {
+
+  TNCBtnContainer: {
     alignSelf: 'center',
     marginHorizontal: 20,
     marginVertical: 9,
     paddingHorizontal: 20,
     paddingVertical: 16,
-  }
+  },
 })
