@@ -6,7 +6,7 @@
  */
 import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
-import {DebugScreen} from '../screens'
+import {TestsScreen} from '../screens'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -21,8 +21,7 @@ import {DebugScreen} from '../screens'
  *   https://reactnavigation.org/docs/typescript#type-checking-the-navigator
  */
 export type PrimaryParamList = {
-  intro: undefined
-  debug: undefined
+  tests: undefined
 }
 
 // Documentation: https://reactnavigation.org/docs/stack-navigator/
@@ -36,7 +35,7 @@ export function PrimaryNavigator() {
         gestureEnabled: true,
       }}
     >
-      <Stack.Screen name="debug" component={DebugScreen} />
+      <Stack.Screen name="tests" component={TestsScreen}/>
     </Stack.Navigator>
   )
 }

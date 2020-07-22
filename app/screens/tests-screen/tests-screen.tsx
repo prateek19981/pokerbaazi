@@ -10,11 +10,10 @@ import styles from './tests-screen.styles'
 import Card from './assets/card.svg'
 import Lottie from './assets/lottie.json'
 
-const soundFlop = require('./../../assets/sounds/board-animation-flop.mp3')
-const soundTurn = require('./../../assets/sounds/board-animation-turn.mp3')
-const soundRiver = require('./../../assets/sounds/board-animation-river.mp3')
-const soundWin = require('./../../assets/sounds/board-animation-win.mp3')
-
+const soundFlop = require('./assets/sounds/board-animation-flop.mp3')
+const soundTurn = require('./assets/sounds/board-animation-turn.mp3')
+const soundRiver = require('./assets/sounds/board-animation-river.mp3')
+const soundWin = require('./assets/sounds/board-animation-win.mp3')
 
 export const TestsScreen: Component = () => {
 
