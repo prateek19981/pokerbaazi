@@ -1,10 +1,11 @@
 import * as React from 'react'
-import {Image, Platform, StatusBar, Text, TouchableOpacity, View} from 'react-native'
+import { Image, Platform, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
+
 import styles from './login-welcome-styles'
+
 import PokerBaaziText from './assets/pokerbaazi-text.svg'
 import images from './assets'
-import {TouchableFont} from '../../../components/'
-import {SafeAreaView} from 'react-native-safe-area-context'
 
 export interface LoginWelcomeScreenProps {
 }
@@ -28,15 +29,16 @@ export const LoginWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = pr
             <Image style={styles.PlayerIcon} source={images.player_icon}/>
           </View>
           <View style={styles.BottomContainer}>
-            <TouchableFont
-              onPressRelease={() => console.warn('navigateToRegistration')}
-              buttonStyle={styles.ButtonStyle}
-              text={'REGISTER'}
-              textStyle={styles.RegisterText}
-            />
+            <TouchableOpacity
+              activeOpacity={1}
+              style={styles.ButtonStyle}
+              onPress={() => console.warn('navigateToRegistration')}
+            >
+              <Text style={styles.RegisterText}>REGISTER</Text>
+            </TouchableOpacity>
             <View style={styles.LoginContainer}>
               <TouchableOpacity
-                hitSlop={styles.hitSlop}
+                hitSlop={styles.HitSlop}
                 activeOpacity={buttonActiveOpacity}
                 onPress={() => console.warn('navigateToRegistrationWithInvite')}
               >
@@ -44,7 +46,7 @@ export const LoginWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = pr
                 <Text style={styles.LoginTextTwo}>Enter Code</Text>
               </TouchableOpacity>
               <TouchableOpacity
-                hitSlop={styles.hitSlop}
+                hitSlop={styles.HitSlop}
                 activeOpacity={buttonActiveOpacity}
                 onPress={() => console.warn('navigateToLoginCred')}
               >
