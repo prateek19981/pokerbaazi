@@ -3,8 +3,8 @@
     <style>
       .a{fill:none;stroke:#aeb2b5;stroke-width:0.5px;}.b{clip-path:url(#c);}.c{fill:#4285f4;}.d{fill:#34a853;}.e{fill:#fbbc04;}.f{fill:#ea4335;}.g{filter:url(#a);}
     </style>
-    <filter id="a" x="-9" y="-6" width="36" height="36" filterUnits="userSpaceOnUse">
-      <feOffset dy="3" input="SourceAlpha"/>
+    <filter id="a" x="-9" y="-6" width="36" height="36">
+      <feOffset dy="3"/>
       <feGaussianBlur stdDeviation="3" result="b"/>
       <feFlood flood-opacity="0.161"/>
       <feComposite operator="in" in2="b"/>

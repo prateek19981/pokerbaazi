@@ -1,16 +1,10 @@
 import {StyleSheet, TextStyle, ViewStyle} from 'react-native'
-import {Color} from '../../../utils/colors'
+import { palette } from '../../theme/palette'
 
 export const loginCredentialsStyles = StyleSheet.create({
-  BtnStyle: {
-    bottom: 5,
-    left: 5,
-    right: 5,
-    top: 5,
-  },
 
   CardWrapper: {
-    backgroundColor: Color.WHITE,
+    backgroundColor: palette.white,
     borderRadius: 6,
     marginTop: 13,
     marginHorizontal: 20,
@@ -26,15 +20,13 @@ export const loginCredentialsStyles = StyleSheet.create({
 
   ContactTextOne: {
     fontSize: 12,
-    fontFamily: 'FiraSans-Regular',
-    color: Color.GREY_90,
+    color: palette.grey_90,
   } as TextStyle,
 
   ContactTextTwo: {
     paddingLeft: 2,
     fontSize: 12,
-    fontFamily: 'FiraSans-Regular',
-    color: Color.BLUE_01,
+    color: palette.blue_01,
   } as TextStyle,
 
   FacebookButtonContainer: {
@@ -48,7 +40,7 @@ export const loginCredentialsStyles = StyleSheet.create({
     marginLeft: 10,
     marginRight: 15,
     height: 35,
-    borderColor: Color.GREY_E2,
+    borderColor: palette.grey_E2,
     borderWidth: 0.5,
     justifyContent: 'center',
     alignItems: 'center',
@@ -61,18 +53,17 @@ export const loginCredentialsStyles = StyleSheet.create({
     marginRight: 15,
     flexDirection: 'row',
     height: 35,
-    borderColor: Color.GREY_E2,
+    borderColor: palette.grey_E2,
     borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 4,
-    backgroundColor: Color.WHITE,
+    backgroundColor: palette.white,
   } as ViewStyle,
 
   FacebookText: {
     fontSize: 12,
-    fontFamily: 'FiraSans-Regular',
-    color: Color.BLACK,
+    color: palette.black,
     marginHorizontal: 7,
   } as TextStyle,
 
@@ -88,7 +79,7 @@ export const loginCredentialsStyles = StyleSheet.create({
   GoogleCardViewContainer: {
     flex: 1,
     height: 35,
-    borderColor: Color.GREY_E2,
+    borderColor: palette.grey_E2,
     borderWidth: 0.5,
     justifyContent: 'center',
     alignItems: 'center',
@@ -100,18 +91,17 @@ export const loginCredentialsStyles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     height: 35,
-    borderColor: Color.GREY_E2,
+    borderColor: palette.grey_E2,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
     borderRadius: 4,
-    backgroundColor: Color.TRANSPARENT,
+    backgroundColor: palette.transparent,
   } as ViewStyle,
 
   GoogleText: {
     fontSize: 12,
-    fontFamily: 'FiraSans-Regular',
-    color: Color.BLACK,
+    color: palette.black,
     marginHorizontal: 7,
   } as TextStyle,
 
@@ -143,27 +133,24 @@ export const loginCredentialsStyles = StyleSheet.create({
     marginHorizontal: 10,
     borderRadius: 5,
     height: 50,
-    backgroundColor: Color.BLUE_04,
+    backgroundColor: palette.blue_04,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
 
   NextText: {
-    color: Color.WHITE,
-    fontFamily: 'FiraSans-Regular',
+    color: palette.white,
     fontSize: 16,
   } as TextStyle,
 
   NotMemberText: {
-    fontFamily: 'FiraSans-Regular',
     fontSize: 13,
-    color: Color.GREY_57,
+    color: palette.grey_57,
     marginRight: 18,
   } as TextStyle,
 
   OptionDivider: {
-    color: Color.GREY_71,
-    fontFamily: 'FiraSans-Regular',
+    color: palette.grey_71,
     fontSize: 12,
     textAlign: 'center',
   } as TextStyle,
@@ -176,9 +163,9 @@ export const loginCredentialsStyles = StyleSheet.create({
   } as ViewStyle,
 
   RegisterText: {
-    fontFamily: 'FiraSans-Medium',
+    fontWeight: '600',
     fontSize: 14,
-    color: Color.BLACK_27,
+    color: palette.black_27,
     marginRight: 18,
     lineHeight: 20,
     textAlign: 'right'
@@ -190,40 +177,36 @@ export const loginCredentialsStyles = StyleSheet.create({
 
   UsernameTextInput: {
     borderBottomWidth: 1,
-    borderBottomColor: Color.GREY_DB,
+    borderBottomColor: palette.grey_DB,
     height: 35,
   } as TextStyle,
 
-  fill: {
+  Fill: {
     flex: 1
   },
 
-  loginBtnContainer: {
+  LoginButtonWrapperContainer: {
     marginBottom: 22,
     marginTop: 12
-  },
+  } as ViewStyle,
 
-  loginHeader: {
-    zIndex: 1000,
-  },
-
-  marginH10: {
+  MarginH10: {
     marginHorizontal: 10,
-  },
+  } as ViewStyle,
 
-  parentContainer: {
-    backgroundColor: Color.GREY_FAB,
+  ParentContainer: {
+    backgroundColor: palette.grey_FA,
     flex: 1
-  },
+  } as ViewStyle,
 
-  registerBtnHitSlop: {
+  RegisterBtnHitSlop: {
     bottom: 5,
     left: 5,
     right: 5,
     top: 5
   },
 
-  scrollContainer: {
+  ScrollContainer: {
     flexGrow: 1
   }
 })

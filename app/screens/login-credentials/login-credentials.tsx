@@ -12,16 +12,14 @@ import {
 } from 'react-native'
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
-import {LoginInput} from '../../../components'
+// import { LoginInput } from '../../../components'
 import CardView from 'react-native-cardview'
 import {loginCredentialsStyles as styles} from './login-credentials.styles'
 
-import {TouchableFont} from '../../../components/'
-import {Color} from '../../../utils/colors'
-import {SafeAreaView} from 'react-native-safe-area-context'
+import { palette } from '../../theme/palette'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
-export interface LoginCredentialsProps {
-}
+export interface LoginCredentialsProps {}
 
 const buttonActiveOpacity = 0.6
 
@@ -52,15 +50,15 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
   }
 
   return (
-    <SafeAreaView style={styles.parentContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={Color.BLUE_04}/>
+    <SafeAreaView style={styles.ParentContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={ palette.blue_04 }/>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         keyboardVerticalOffset={64}
-        style={styles.fill}
+        style={styles.Fill}
       >
         <ScrollView
-          contentContainerStyle={styles.scrollContainer}
+          contentContainerStyle={styles.ScrollContainer}
           keyboardShouldPersistTaps={'handled'}
         >
           <CardView
@@ -101,25 +99,26 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
             <View>
               <Text style={styles.OptionDivider}>or</Text>
             </View>
-            <View style={styles.marginH10}>
-              <LoginInput
-                placeholder={'Email/Mobile/Username'}
-                value={emailMobileUsername}
-                returnKeyType={'next'}
-                isError={errorMsgForEmailMobileUsername}
-                errorText={"errorText"}
-                onChangeText={handleOnTextChange}
-                reference={emailMobileUsernameRef}
-                onSubmitEditing={handleSubmitEditing}
-              />
+            <View style={styles.MarginH10}>
+              {/*<LoginInput*/}
+              {/*  placeholder={'Email/Mobile/Username'}*/}
+              {/*  value={emailMobileUsername}*/}
+              {/*  returnKeyType={'next'}*/}
+              {/*  isError={errorMsgForEmailMobileUsername}*/}
+              {/*  errorText={"errorText"}*/}
+              {/*  onChangeText={handleOnTextChange}*/}
+              {/*  reference={emailMobileUsernameRef}*/}
+              {/*  onSubmitEditing={handleSubmitEditing}*/}
+              {/*/>*/}
             </View>
-            <View style={styles.loginBtnContainer}>
-              <TouchableFont
-                onPressRelease={onSubmit}
-                buttonStyle={styles.NextButtonContainer}
-                text={'Login'}
-                textStyle={styles.NextText}
-              />
+            <View style={styles.LoginButtonWrapperContainer}>
+              <TouchableOpacity
+                activeOpacity={1}
+                style={styles.NextButtonContainer}
+                onPress={onSubmit}
+              >
+                <Text style={styles.NextText}>Login</Text>
+              </TouchableOpacity>
             </View>
           </CardView>
           <TouchableOpacity
@@ -132,7 +131,7 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
           </TouchableOpacity>
           <View style={styles.RegisterContainer}>
             <TouchableOpacity
-              hitSlop={styles.registerBtnHitSlop}
+              hitSlop={styles.RegisterBtnHitSlop}
               activeOpacity={buttonActiveOpacity}
               onPress={() => console.warn('navigateToRegister')}
             >
