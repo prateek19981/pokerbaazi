@@ -1,5 +1,5 @@
 import React, { memo, useState } from "react"
-import { Text, View, TouchableOpacity, ActivityIndicator } from 'react-native'
+import { Text, TouchableOpacity, ActivityIndicator } from 'react-native'
 import { Box } from '../components/box'
 import { styles } from '../services-screen.styles'
 import { Updater } from '../../../services/updater'
@@ -9,62 +9,92 @@ export interface UpdaterServiceProps {
 
 const update = new Updater({
     apk: {
-      enabled: false,
-      url: '',
+      enabled: true,
+      url: 'http://192.168.1.189:3000/public/version-apk.json',
     },
     ipa: {
-      enabled: false,
-      url: '',
+      enabled: true,
+      url: 'http://192.168.1.189:3000/public/version-ipa.json',
     },
     app: {
-      enabled: false,
+      enabled: true,
     },
   })
  
 
 export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo(() => {
     const [hasLoading, setLoading] = useState<boolean>(false)
-    const [version, setVersion] = useState<string>(null)
-    // const [progress, setProgress] = useState<number>(0)
+    const [isDownload, setDownload] = useState<boolean>(false)
+    const [info, setInfo] = useState<any>(null)
+    const [progress, setProgress] = useState<number>(0)
 
     
-    // const buttonConfirm = async () => {
-    //     if (update.isDownload) {
-    //       await update.download()
-    //     } else {
-    //       await update.install()
-    //     }
-    // }
+    const onDownload = async () => {
+        await update.download()
+    }
+    const onInstall = async () => {
+        setProgress(0)
+        await update.install()
+    }
+
+
     const onCheck = async () => {
         setLoading(true)
         await update.checkForUpdate()
         if (update.isUpdate) {
-            setVersion(update.version)
+            setInfo({ 
+                version: update.version,
+                isDownload: update.isDownload,
+            })
         }
         setLoading(false)
     }
-    // update.on('skip', () => () => null)
-    // update.on('error', () => () => null)
-    // update.on('download-start', async () => { })
-    // update.on('download-progress', number => setProgress(number))
-    // update.on('download-end', () => {  })
-  return (
-    <Box
+    update.on('download-progress', number => setProgress(Number((number * 100).toFixed(2))))
+    update.on('download-end', () => setDownload(true))
+    return (
+        <Box
         title={'Updater'}
         subTitle={
             !hasLoading
-              ? (<Text style={styles.subTitle} >{ version && `(${version})`}</Text>)
+              ? (<Text style={styles.subTitle} >{ info && `(${info.version})`}</Text>)
               : (<ActivityIndicator animating size="small" style={{ marginLeft: 10, marginRight: 10 }}/>)
         }
         headerRight={(
-            <TouchableOpacity
-              onPress={onCheck}
-              delayPressIn={0}
-              activeOpacity={0.3}
-              accessibilityRole="button"
-            >
-              <Text style={{ textAlign: 'right' }}>Update</Text>
-            </TouchableOpacity>
+                !info ? (
+                    <TouchableOpacity
+                        onPress={onCheck}
+                        delayPressIn={0}
+                        activeOpacity={0.3}
+                        accessibilityRole="button"
+                    >
+                        <Text style={{ textAlign: 'right' }}> Update </Text>
+                    </TouchableOpacity>
+                ): (
+                    (!info.isDownload || isDownload) ? (
+                        <TouchableOpacity
+                            onPress={onInstall}
+                            delayPressIn={0}
+                            activeOpacity={0.3}
+                            accessibilityRole="button"
+                        >
+                            <Text style={{ textAlign: 'right' }}> Install </Text>
+                        </TouchableOpacity>
+                    ) : (
+                        progress > 0 ? (
+                            <Text style={{ textAlign: 'right' }}> {progress}% </Text>
+                        ) : (
+                            <TouchableOpacity
+                                onPress={onDownload}
+                                delayPressIn={0}
+                                activeOpacity={0.3}
+                                accessibilityRole="button"
+                            >
+                                <Text style={{ textAlign: 'right' }}> Dwnload </Text>
+                            </TouchableOpacity>
+                            )
+                        
+                        )
+                    )
           )}
     />
   )

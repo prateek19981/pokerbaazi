@@ -62,5 +62,10 @@
 	<string>pokerneo.app.link</string>
 	<key>branch_key</key>
 	<string>key_live_mfMXhwEBSEBjyD3hRnbeOolaFtm1AfnS</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>itms-apps</string>
+		<string>itms</string>
+	</array>
 </dict>
 </plist>

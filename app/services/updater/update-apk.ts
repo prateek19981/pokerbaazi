@@ -37,7 +37,7 @@ export async function checkUpdate (
   ) {
     return null
   }
-
+  
   return remote
 }
 

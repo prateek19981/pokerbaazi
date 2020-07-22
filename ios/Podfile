@@ -79,7 +79,8 @@ target 'NewPokerBase' do
   pod 'Folly', :podspec => '../node_modules/react-native/third-party-podspecs/Folly.podspec'
 
   pod 'react-native-branch', path: '../node_modules/react-native-branch'
-
+  pod 'RNFS', :path => '../node_modules/react-native-fs'
+  
   use_unimodules!
   use_native_modules!
 
