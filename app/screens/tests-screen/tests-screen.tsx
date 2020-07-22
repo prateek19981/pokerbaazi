@@ -1,6 +1,6 @@
 import React, {FunctionComponent as Component, useEffect} from 'react'
 import {StatusBar, Text, TouchableOpacity, View} from 'react-native'
-import {Audio} from 'expo-av'
+// import {Audio} from 'expo-av'
 import LottieView from 'lottie-react-native'
 import getVersion from '../../utils/version'
 import isStandalone from '../../utils/standalone'
@@ -22,7 +22,7 @@ export const TestsScreen: Component = () => {
 
   const loadAudio = async (id, src) => {
     if (!allSounds[id])
-      allSounds[id] = await Audio.Sound.createAsync(src);
+      // allSounds[id] = await Audio.Sound.createAsync(src);
     return allSounds[id]
   }
 

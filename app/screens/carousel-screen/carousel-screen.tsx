@@ -1,11 +1,11 @@
 import * as React from 'react'
-import {View} from 'react-native'
-import {ScrollView} from 'react-native-gesture-handler'
+import { View } from 'react-native'
+import { ScrollView } from 'react-native-gesture-handler'
 
-import {carouselStyles as styles} from './carousel-screen.styles'
-import {CarouselProps} from './carousel-screen.props'
-import {LobbyMainCarouselCard, LobbyMainCarouselCardWelcome, LobbyTinyCarouselSlide} from "../../components"
-import Presets from '../../components/lobby-tiny-carousel-slider/lobby-tiny-carousel.presets'
+import { carouselStyles as styles } from './carousel-screen.styles'
+import { CarouselProps } from './carousel-screen.props'
+import { LobbyMainCarouselCard, LobbyMainCarouselCardWelcome, LobbyTinyCarouselSlide } from "../../screens"
+import Presets from '../../screens/lobby-welcome/lobby-tiny-carousel-slider/lobby-tiny-carousel.presets'
 
 const slidesArray = [
   // 'welcome': null,
