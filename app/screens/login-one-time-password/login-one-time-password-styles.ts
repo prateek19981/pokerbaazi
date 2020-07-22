@@ -1,5 +1,5 @@
 import {StyleSheet, TextStyle, ViewStyle} from 'react-native'
-import {Color} from '../../../utils/colors'
+import { palette } from '../../theme/palette'
 
 export default StyleSheet.create({
   BottomContainerView: {
@@ -13,8 +13,7 @@ export default StyleSheet.create({
   ContactUsText: {
     paddingLeft: 2,
     fontSize: 12,
-    color: Color.BLUE_01,
-    fontFamily: 'FiraSans-Regular',
+    color: palette.blue_01,
   } as TextStyle,
 
   ContainerView: {
@@ -36,21 +35,21 @@ export default StyleSheet.create({
   ContextText: {
     width: 0,
     height: 0,
-    backgroundColor: Color.TRANSPARENT,
+    backgroundColor: palette.transparent,
     borderStyle: 'solid',
     borderLeftWidth: 8,
     borderRightWidth: 8,
     borderBottomWidth: 8,
-    borderLeftColor: Color.TRANSPARENT,
-    borderRightColor: Color.TRANSPARENT,
-    borderBottomColor: Color.GREY_36,
+    borderLeftColor: palette.transparent,
+    borderRightColor: palette.transparent,
+    borderBottomColor: palette.grey_36,
     transform: [{rotate: '180deg'}],
     margin: 0,
     marginLeft: 8,
   } as TextStyle,
 
   EnterText: {
-    color: Color.GREY_9B,
+    color: palette.grey_9B,
     fontSize: 12,
     lineHeight: 14,
   } as TextStyle,
@@ -62,10 +61,9 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   ErrorText: {
-    color: Color.RED_AE,
+    color: palette.red_AE,
     fontSize: 10,
     lineHeight: 18,
-    fontFamily: 'FiraSans-Regular',
     alignSelf: 'flex-start',
     marginLeft: 26,
     marginTop: -28,
@@ -80,7 +78,7 @@ export default StyleSheet.create({
     top: '51%',
     width: '100%',
     height: 32,
-    color: Color.GREEN_00,
+    color: palette.green_00,
     lineHeight: 1,
     fontSize: 1,
     zIndex: 100,
@@ -94,14 +92,12 @@ export default StyleSheet.create({
 
   NeedHelpText: {
     fontSize: 12,
-    color: Color.GREY_9B,
-    fontFamily: 'FiraSans-Regular',
+    color: palette.grey_9B,
   } as TextStyle,
 
   NoOtpText: {
     fontSize: 12,
-    color: Color.GREY_8B,
-    fontFamily: 'FiraSans-Regular',
+    color: palette.grey_8B,
   } as TextStyle,
 
   NumberView: {
@@ -120,7 +116,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   OutputText: {
-    color: Color.BLACK,
+    color: palette.black,
     fontSize: 14,
     fontWeight: '400',
     textAlign: 'center',
@@ -129,22 +125,21 @@ export default StyleSheet.create({
   OutputView: {
     height: 32,
     width: 32,
-    backgroundColor: Color.WHITE,
-    borderColor: Color.GREY_BF,
+    backgroundColor: palette.white,
+    borderColor: palette.grey_BF,
     borderWidth: 1,
     justifyContent: 'center',
   } as ViewStyle,
 
   PasteText: {
-    backgroundColor: Color.GREY_36,
+    backgroundColor: palette.grey_36,
     borderRadius: 2,
     padding: 5,
   } as TextStyle,
 
   ResendOtpText: {
     fontSize: 12,
-    color: Color.BLUE_01,
-    fontFamily: 'FiraSans-Regular',
+    color: palette.blue_01,
   } as TextStyle,
 
   Root: {
@@ -158,8 +153,8 @@ export default StyleSheet.create({
     marginHorizontal: 24,
     fontSize: 1,
     lineHeight: 0,
-    backgroundColor: Color.TRANSPARENT,
-    color: Color.TRANSPARENT,
+    backgroundColor: palette.transparent,
+    color: palette.transparent,
   } as TextStyle,
 
   TextOutput: {
@@ -169,8 +164,7 @@ export default StyleSheet.create({
   } as TextStyle,
 
   TimerText: {
-    color: Color.RED_C2,
-    fontFamily: 'FiraSans-Regular',
+    color: palette.red_C2,
     fontSize: 12,
   } as TextStyle,
 
@@ -180,8 +174,9 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   TouchableText: {} as TextStyle,
+
   Wrapper: {
-    backgroundColor: Color.WHITE,
+    backgroundColor: palette.white,
     flex: 1,
   } as ViewStyle,
 
@@ -190,7 +185,7 @@ export default StyleSheet.create({
   },
 
   otpContainer: {
-    backgroundColor: Color.WHITE,
+    backgroundColor: palette.white,
     height: 96,
     marginHorizontal: 7,
     marginTop: 20

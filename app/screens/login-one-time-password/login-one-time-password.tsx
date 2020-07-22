@@ -13,7 +13,7 @@ import {
 import styles from './login-one-time-password-styles'
 import CardView from 'react-native-cardview'
 import {useFocusEffect, useNavigation} from '@react-navigation/native'
-import {Color} from '../../../utils/colors'
+import { palette } from '../../theme/palette'
 
 export interface LoginOneTimePasswordScreenProps {
 }
@@ -111,7 +111,7 @@ export const Otp = props => {
           keyboardAppearance="dark"
           ref={autoFocus}
           contextMenuHidden={true}
-          selectionColor={Color.BLACK_0E}
+          selectionColor={palette.black_0E}
           selectTextOnFocus={false}
           onTouchStart={handleTouchStart}
         />
@@ -157,7 +157,7 @@ export const LoginOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
 
   return (
     <View style={styles.Wrapper}>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={Color.BLUE_04}/>
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue_04}/>
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         <View style={styles.OtpNumberView}>
           <Text>OTP sent to 9090909090</Text>
