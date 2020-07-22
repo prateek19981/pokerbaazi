@@ -139,7 +139,7 @@ export class Updater {
       force: isCodePush.isMandatory,
       type: 'codepush',
       promo: isCodePush.description.split(';'),
-      version: '',
+      version: isCodePush.label,
       download: async (download: Download) => {
         return isCodePush.download((p) => download && download(p.receivedBytes / p.totalBytes))
       },
