@@ -10,19 +10,20 @@
  * if you're interested in adding screens and navigators.
  */
 import './i18n'
-import './utils/ignore-warnings'
-import React, { FunctionComponent as Component, useEffect, useRef, useState } from 'react'
-import { NavigationContainerRef } from '@react-navigation/native'
-import { initialWindowSafeAreaInsets, SafeAreaProvider } from 'react-native-safe-area-context'
-import { initFonts } from './theme/fonts'
+import './utils/warnings'
+import React, {FunctionComponent as Component, useEffect, useRef, useState} from 'react'
+import {NavigationContainerRef} from '@react-navigation/native'
+import {initialWindowSafeAreaInsets, SafeAreaProvider} from 'react-native-safe-area-context'
+import {initFonts} from './theme/fonts'
 import * as storage from './utils/storage'
-import { canExit, RootNavigator, setRootNavigation, useBackButtonHandler, useNavigationPersistence, } from './navigation'
-import { RootStore, RootStoreProvider, setupRootStore } from './models'
-
+import {canExit, RootNavigator, setRootNavigation, useBackButtonHandler, useNavigationPersistence,} from './navigation'
+import {RootStore, RootStoreProvider, setupRootStore} from './models'
+import * as SplashScreen from 'expo-splash-screen';
+import {IntroScreen} from "./screens";
 // This puts screens in a native ViewController or Activity. If you want fully native
 // stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
 // https://github.com/kmagiera/react-native-screens#using-native-stack-navigator
-import { enableScreens } from 'react-native-screens'
+import {enableScreens} from 'react-native-screens'
 
 enableScreens()
 
@@ -34,10 +35,11 @@ export const NAVIGATION_PERSISTENCE_KEY = 'NAVIGATION_STATE'
 const App: Component<{}> = () => {
   const navigationRef = useRef<NavigationContainerRef>()
   const [rootStore, setRootStore] = useState<RootStore | undefined>(undefined)
+  const [hideIntro, setHideIntro] = useState(false)
 
   setRootNavigation(navigationRef)
   useBackButtonHandler(navigationRef, canExit)
-  const { initialNavigationState, onNavigationStateChange } = useNavigationPersistence(
+  const {initialNavigationState, onNavigationStateChange} = useNavigationPersistence(
     storage,
     NAVIGATION_PERSISTENCE_KEY,
   )
@@ -45,8 +47,9 @@ const App: Component<{}> = () => {
   // Kick off initial async loading actions, like loading fonts and RootStore
   useEffect(() => {
     ;(async () => {
+      await SplashScreen.preventAutoHideAsync()
       await initFonts()
-      setupRootStore().then(setRootStore)
+      await setupRootStore(setRootStore)
     })()
   }, [])
 
@@ -65,6 +68,7 @@ const App: Component<{}> = () => {
           initialState={initialNavigationState}
           onStateChange={onNavigationStateChange}
         />
+        {hideIntro || (<IntroScreen onFinished={() => setHideIntro(true)}/>)}
       </SafeAreaProvider>
     </RootStoreProvider>
   )

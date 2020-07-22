@@ -5,8 +5,8 @@
  * You'll likely spend most of your time in this file.
  */
 import React from 'react'
-import { createStackNavigator } from '@react-navigation/stack'
-import { IntroScreen, DebugScreen } from '../screens'
+import {createStackNavigator} from '@react-navigation/stack'
+import {DebugScreen} from '../screens'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -36,7 +36,6 @@ export function PrimaryNavigator() {
         gestureEnabled: true,
       }}
     >
-      <Stack.Screen name="intro" component={IntroScreen} />
       <Stack.Screen name="debug" component={DebugScreen} />
     </Stack.Navigator>
   )
