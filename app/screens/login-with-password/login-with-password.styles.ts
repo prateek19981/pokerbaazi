@@ -1,5 +1,5 @@
 import {StyleSheet, TextStyle, ViewStyle} from 'react-native'
-import {Color} from '../../../utils/colors'
+import { palette } from '../../theme/palette'
 
 export default StyleSheet.create({
   CardViewParentView: {
@@ -7,24 +7,22 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   ContactText: {
-    color: Color.BLUE_01,
+    color: palette.blue_01,
     fontSize: 12,
-    fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
   EmailText: {
-    color: Color.GREY_71,
+    color: palette.grey_71,
     fontSize: 12,
     lineHeight: 14,
-    fontFamily: 'FiraSans-Regular',
     marginLeft: 10,
   } as TextStyle,
 
   ForgetPasswordText: {
-    color: Color.BLACK_30,
+    color: palette.black_30,
     fontSize: 12,
     lineHeight: 14,
-    fontFamily: 'FiraSans-Medium',
+    fontWeight: '600',
   } as TextStyle,
 
   ForgotPasswordView: {
@@ -46,9 +44,8 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   HelpText: {
-    color: Color.GREY_9B,
+    color: palette.grey_9B,
     fontSize: 12,
-    fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
   InputContainer: {
@@ -58,12 +55,11 @@ export default StyleSheet.create({
 
   InputText: {
     height: 30,
-    borderColor: Color.GREY_36,
+    borderColor: palette.grey_36,
     borderBottomWidth: 1,
-    color: Color.GREY_36,
+    color: palette.grey_36,
     fontSize: 14,
     lineHeight: 17,
-    fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
   LoginHeaderStyle: {
@@ -72,10 +68,9 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   LoginText: {
-    color: Color.BLUE_01,
+    color: palette.blue_01,
     fontSize: 14,
     lineHeight: 14,
-    fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
   LoginView: {
@@ -96,14 +91,13 @@ export default StyleSheet.create({
     marginHorizontal: 10,
     borderRadius: 5,
     height: 50,
-    backgroundColor: Color.BLUE_04,
+    backgroundColor: palette.blue_04,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
 
   NextText: {
-    color: Color.WHITE,
-    fontFamily: 'FiraSans-Regular',
+    color: palette.white,
     fontSize: 16,
     lineHeight: 19,
   } as TextStyle,
@@ -113,13 +107,13 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   TopContainer: {
-    backgroundColor: Color.WHITE,
+    backgroundColor: palette.white,
     borderRadius: 6,
     marginHorizontal: 20,
   } as ViewStyle,
 
   Wrapper: {
-    backgroundColor: Color.GREY_FAB,
+    backgroundColor: palette.grey_FA,
     flex: 1,
     justifyContent: 'center',
   } as ViewStyle,

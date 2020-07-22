@@ -1,19 +1,18 @@
 import * as React from 'react'
-import {useRef, useState} from 'react'
-import {observer} from 'mobx-react-lite'
-import {Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View,} from 'react-native'
-import {LoginInput} from '../../../components'
-import styles from '../login-with-password/login-with-password.styles'
+import { useRef, useState } from 'react'
+import { observer } from 'mobx-react-lite'
+import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import CardView from 'react-native-cardview'
-import {TouchableFont} from '../../../components/'
-import {Color} from '../../../utils/colors'
+
+// import {LoginInput} from '../../../components'
+import styles from '../login-with-password/login-with-password.styles'
+import { palette } from '../../theme/palette'
 
 export interface LoginWithPasswordScreenProps {
   route: any
 }
 
 const buttonActiveOpacity = 0.6
-const helpURI = 'https://pokerbaazi.com'
 
 const cardSettings = {
   cardElevation: 12,
@@ -44,7 +43,7 @@ export const LoginWithPassword: React.FunctionComponent<LoginWithPasswordScreenP
 
     return (
       <View style={styles.Wrapper}>
-        <StatusBar barStyle="light-content" translucent={false} backgroundColor={Color.BLUE_04}/>
+        <StatusBar barStyle="light-content" translucent={false} backgroundColor={ palette.blue_04 }/>
         <ScrollView
           contentContainerStyle={styles.ScrollViewStyle}
           keyboardShouldPersistTaps={'handled'}
@@ -59,29 +58,28 @@ export const LoginWithPassword: React.FunctionComponent<LoginWithPasswordScreenP
               <View style={styles.FormContainer}>
                 <View style={styles.InputContainer}>
                   <Text style={styles.EmailText}>{username}</Text>
-                  <LoginInput
-                    placeholder={'Enter Password'}
-                    iconVisible={true}
-                    value={password}
-                    returnKeyType={'done'}
-                    secureTextEntry={true}
-                    isError={errorMsgForPassword}
-                    errorText={"errorText"}
-                    onChangeText={handleTextChange}
-                    reference={passwordRef}
-                    onSubmitEditing={handleSubmitEditing}
-                  />
+                  {/*<LoginInput*/}
+                  {/*  placeholder={'Enter Password'}*/}
+                  {/*  iconVisible={true}*/}
+                  {/*  value={password}*/}
+                  {/*  returnKeyType={'done'}*/}
+                  {/*  secureTextEntry={true}*/}
+                  {/*  isError={errorMsgForPassword}*/}
+                  {/*  errorText={"errorText"}*/}
+                  {/*  onChangeText={handleTextChange}*/}
+                  {/*  reference={passwordRef}*/}
+                  {/*  onSubmitEditing={handleSubmitEditing}*/}
+                  {/*/>*/}
                 </View>
                 <View style={styles.LoginView}>
-                  <TouchableFont
-                    onPressRelease={async () => {
-                      await onSubmit()
-                    }}
-                    buttonStyle={styles.NextButtonContainer}
-                    text={'Login'}
-                    textStyle={styles.NextText}
-                    isEnabled={buttonEnabled}
-                  />
+                  <TouchableOpacity
+                    activeOpacity={1}
+                    style={styles.NextButtonContainer}
+                    onPress={onSubmit}
+                    disabled={buttonEnabled}
+                  >
+                    <Text style={styles.NextText}>Login</Text>
+                  </TouchableOpacity>
                 </View>
               </View>
             </CardView>
