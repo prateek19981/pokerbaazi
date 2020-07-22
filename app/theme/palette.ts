@@ -34,4 +34,5 @@ export const palette = {
   blue_04: '#041b67',
   red_AE: '#ae2617',
   red_C2: '#C26C61',
+  red_FF: '#FF2800',
 }

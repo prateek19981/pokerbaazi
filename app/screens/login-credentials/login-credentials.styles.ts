@@ -208,5 +208,18 @@ export const loginCredentialsStyles = StyleSheet.create({
 
   ScrollContainer: {
     flexGrow: 1
-  }
+  },
+
+  ErrorText: {
+    marginHorizontal: 10,
+    marginTop: 5,
+    fontSize: 10,
+    color: palette.red_FF,
+  } as TextStyle,
+
+  TextInput: {
+    height: 50,
+    backgroundColor: palette.transparent,
+    fontSize: 14,
+  },
 })

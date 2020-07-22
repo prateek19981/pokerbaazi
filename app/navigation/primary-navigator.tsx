@@ -6,7 +6,7 @@
  */
 import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
-import { CarouselScreen } from '../screens'
+import { CarouselScreen, LoginCredentials } from '../screens'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -36,7 +36,8 @@ export function PrimaryNavigator() {
         gestureEnabled: true,
       }}
     >
-      <Stack.Screen name="intro" component={CarouselScreen} />
+      {/*<Stack.Screen name="intro" component={CarouselScreen} />*/}
+      <Stack.Screen name="intro" component={LoginCredentials} />
     </Stack.Navigator>
   )
 }
