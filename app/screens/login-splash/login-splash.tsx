@@ -1,13 +1,14 @@
 import * as React from 'react'
-import {useEffect} from 'react'
-// import { observer } from 'mobx-react-lite'
-import {Image, Text, View} from 'react-native'
-import styles from './login-splash.styles'
+import { useEffect } from 'react'
+import { Image, Text, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+
 import CertifiedRNGIcon from './assets/certified_rng.svg'
 import FastWithdrawalIcon from './assets/fast_withdrawals.svg'
 import CleanGamePlayIcon from './assets/clean_gameplay.svg'
 import SecureAppIcon from './assets/secure_app.svg'
-import {useNavigation} from '@react-navigation/native'
+
+import styles from './login-splash.styles'
 
 const logo = require('./assets/logo.png')
 const bgImage = require('./assets/bg.png')

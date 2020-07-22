@@ -1,5 +1,5 @@
-import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from 'react-native'
-import {Color} from '../../../utils/colors'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { palette } from '../../theme/palette'
 
 export default StyleSheet.create({
   FooterContainer: {
@@ -13,8 +13,7 @@ export default StyleSheet.create({
   FooterText: {
     fontSize: 8,
     lineHeight: 9,
-    fontFamily: 'FiraSans-Regular',
-    color: Color.GREY_47,
+    color: palette.grey_47,
   } as TextStyle,
 
   LogoContainer: {
@@ -32,21 +31,20 @@ export default StyleSheet.create({
   PokerDarkerText: {
     fontSize: 16,
     lineHeight: 19,
-    fontFamily: 'FiraSans-Bold',
-    color: Color.BLACK_30,
+    fontWeight: '800',
+    color: palette.black_30,
     overflow: 'visible'
   } as TextStyle,
 
   PokerText: {
     fontSize: 16,
     lineHeight: 19,
-    fontFamily: 'FiraSans-Regular',
-    color: Color.GREY_70,
+    color: palette.grey_70,
     overflow: 'visible'
   } as TextStyle,
 
   Wrapper: {
-    backgroundColor: Color.WHITE,
+    backgroundColor: palette.white,
     flex: 1,
     justifyContent: 'center',
   } as ViewStyle,
@@ -126,13 +124,13 @@ export default StyleSheet.create({
 
   logoSuperscriptText: {
     fontSize: 8,
-    color: Color.GREY_47,
+    color: palette.grey_47,
     lineHeight: 12,
   } as TextStyle,
 
   logoText: {
     fontSize: 24,
-    color: Color.GREY_47,
+    color: palette.grey_47,
     lineHeight: 36,
   } as TextStyle,
 
