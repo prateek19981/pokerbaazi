@@ -32,7 +32,7 @@ export const LoginResetPassword: React.FunctionComponent<LoginForgotPasswordScre
       >
         <Text style={styles.ResendBlueText}>Resend Email</Text>
       </TouchableOpacity>
-      <View style={{flex: 1, justifyContent: 'flex-end'}}>
+      <View style={styles.BottomContactContainer}>
         <View style={styles.BottomContactView}>
           <MailBox style={styles.MailIcon}/>
           <View>

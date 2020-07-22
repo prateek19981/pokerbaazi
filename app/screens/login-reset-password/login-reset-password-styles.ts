@@ -8,6 +8,11 @@ export default StyleSheet.create({
     paddingLeft: 2,
   } as TextStyle,
 
+  BottomContactContainer: {
+    flex: 1,
+    justifyContent: 'flex-end',
+  } as ViewStyle,
+
   BottomContactView: {
     position: 'absolute',
     right: 7,
