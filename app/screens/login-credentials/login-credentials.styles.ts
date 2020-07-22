@@ -8,6 +8,16 @@ export const loginCredentialsStyles = StyleSheet.create({
     borderRadius: 6,
     marginTop: 13,
     marginHorizontal: 20,
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+
+    elevation: 5,
   } as ViewStyle,
 
   ContactTextContainer: {
@@ -82,10 +92,19 @@ export const loginCredentialsStyles = StyleSheet.create({
     borderColor: palette.grey_E2,
     borderWidth: 0.5,
     justifyContent: 'center',
-    alignItems: 'center',
     marginRight: 10,
     borderRadius: 4,
-  } as ViewStyle,
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.23,
+    shadowRadius: 2.62,
+
+    elevation: 7,
+  },
 
   GoogleSignInButton: {
     flex: 1,
@@ -218,7 +237,7 @@ export const loginCredentialsStyles = StyleSheet.create({
   } as TextStyle,
 
   TextInput: {
-    height: 50,
+    height: 60,
     backgroundColor: palette.transparent,
     fontSize: 14,
   },

@@ -15,7 +15,7 @@ import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
 
 import CardView from 'react-native-cardview'
-import { TextInput } from 'react-native-paper';
+import { TextInput, Card } from 'react-native-paper';
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { loginCredentialsStyles as styles } from './login-credentials.styles'
@@ -57,16 +57,12 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
           contentContainerStyle={styles.ScrollContainer}
           keyboardShouldPersistTaps={'handled'}
         >
-          <CardView
-            cardElevation={cardSettings.mainCardElevation}
-            cornerRadius={cardSettings.mainCornerRadius}
+          <View
             style={styles.CardWrapper}
           >
             <View style={styles.LoginButtonContainer}>
-              <CardView
-                cardMaxElevation={cardSettings.cardMaxElevation}
+              <Card
                 style={styles.GoogleCardViewContainer}
-                cardElevation={cardSettings.cardElevation}
               >
                 <TouchableOpacity
                   activeOpacity={buttonActiveOpacity}
@@ -76,11 +72,9 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
                   <Facebook/>
                   <Text style={styles.FacebookText}>Facebook</Text>
                 </TouchableOpacity>
-              </CardView>
-              <CardView
-                cardMaxElevation={cardSettings.cardMaxElevation}
+              </Card>
+              <Card
                 style={styles.GoogleCardViewContainer}
-                cardElevation={cardSettings.cardElevation}
               >
                 <TouchableOpacity
                   activeOpacity={buttonActiveOpacity}
@@ -90,7 +84,7 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
                   <Google/>
                   <Text style={styles.GoogleText}>Google</Text>
                 </TouchableOpacity>
-              </CardView>
+              </Card>
             </View>
             <View>
               <Text style={styles.OptionDivider}>or</Text>
@@ -117,7 +111,7 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
                 <Text style={styles.NextText}>Login</Text>
               </TouchableOpacity>
             </View>
-          </CardView>
+          </View>
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
             style={styles.ContactTextContainer}
