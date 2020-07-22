@@ -1,5 +1,5 @@
 import * as React from 'react'
-import {useRef, useState} from 'react'
+import { useState } from 'react'
 import {
   Keyboard,
   KeyboardAvoidingView,
@@ -32,11 +32,9 @@ const cardSettings = {
   mainCornerRadius: 6,
 }
 
-export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = props => {
+export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = () => {
   const [emailMobileUsername, setEmailMobileUsername] = useState('')
   const [errorMsgForEmailMobileUsername, setErrorMsgForEmailMobileUsername] = useState('')
-
-  const emailMobileUsernameRef = useRef(null)
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -45,10 +43,6 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
   const handleOnTextChange = text => {
     setEmailMobileUsername(text)
     setErrorMsgForEmailMobileUsername('')
-  }
-
-  const handleSubmitEditing = () => {
-    Keyboard.dismiss()
   }
 
   return (
@@ -107,7 +101,7 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
                 error={false}
                 style={styles.TextInput}
                 value={emailMobileUsername}
-                onChangeText={text => setEmailMobileUsername(text)}
+                onChangeText={text => handleOnTextChange(text)}
                 focusable={true}
                 showSoftInputOnFocus={false}
                 accessibilityValue={null}
