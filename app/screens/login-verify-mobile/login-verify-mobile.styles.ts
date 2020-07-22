@@ -1,12 +1,11 @@
 import {StyleSheet, TextStyle, ViewStyle} from 'react-native'
-import {Color} from '../../../utils/colors'
+import { palette } from '../../theme/palette'
 
 export default StyleSheet.create({
   ErrorText: {
-    color: Color.RED_AE,
+    color: palette.red_AE,
     fontSize: 8,
     lineHeight: 18,
-    fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
   FormContainer: {
@@ -19,16 +18,15 @@ export default StyleSheet.create({
     position: 'absolute',
     height: 40,
     left: 32,
-    color: Color.TRANSPARENT,
+    color: palette.transparent,
     fontSize: 14,
     lineHeight: 17,
-    fontFamily: 'FiraSans-Regular',
     width: '92%',
-    backgroundColor: Color.TRANSPARENT,
+    backgroundColor: palette.transparent,
   } as TextStyle,
 
   MiddleContainer: {
-    backgroundColor: Color.WHITE,
+    backgroundColor: palette.white,
     borderRadius: 6,
     marginHorizontal: 20,
     marginTop: 13,
@@ -40,33 +38,30 @@ export default StyleSheet.create({
     marginBottom: 14,
     borderRadius: 5,
     height: 50,
-    backgroundColor: Color.BLUE_04,
+    backgroundColor: palette.blue_04,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
 
   NextText: {
-    color: Color.WHITE,
-    fontFamily: 'FiraSans-Regular',
+    color: palette.white,
     fontSize: 16,
     lineHeight: 19,
   } as TextStyle,
 
   OtpText: {
-    color: Color.GREY_90,
+    color: palette.grey_90,
     fontSize: 8,
     lineHeight: 18,
-    fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
   PrefixText: {
     height: 40,
-    borderColor: Color.GREY_36,
+    borderColor: palette.grey_36,
     borderBottomWidth: 1,
-    color: Color.GREY_36,
+    color: palette.grey_36,
     fontSize: 14,
     lineHeight: 17,
-    fontFamily: 'FiraSans-Regular',
     width: 32,
   } as TextStyle,
 
@@ -76,17 +71,16 @@ export default StyleSheet.create({
 
   ViewInput: {
     height: 40,
-    color: Color.GREY_36,
+    color: palette.grey_36,
     fontSize: 14,
     lineHeight: 17,
-    fontFamily: 'FiraSans-Regular',
-    borderColor: Color.GREY_36,
+    borderColor: palette.grey_36,
     borderBottomWidth: 1,
 
   } as TextStyle,
 
   Wrapper: {
-    backgroundColor: Color.WHITE,
+    backgroundColor: palette.white,
     flex: 1,
   } as ViewStyle,
 

@@ -1,11 +1,11 @@
 import * as React from 'react'
-import {useRef, useState} from 'react'
-import {Keyboard, ScrollView, StatusBar, View} from 'react-native'
-import styles from './login-verify-mobile.styles'
+import { useRef, useState } from 'react'
+import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from "react-native"
 import CardView from 'react-native-cardview'
-import {LoginInput} from '../../../components'
-import {TouchableFont} from '../../../components/'
-import {Color} from '../../../utils/colors'
+
+import styles from './login-verify-mobile.styles'
+// import {LoginInput} from '../../../components'
+import { palette } from '../../theme/palette'
 
 export interface LoginVerifyMobileScreenProps {
 }
@@ -39,7 +39,7 @@ export const LoginVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
 
   return (
     <View style={styles.Wrapper}>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={Color.BLUE_04}/>
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={ palette.blue_04 }/>
       <ScrollView
         contentContainerStyle={styles.scrollContainer}
         keyboardShouldPersistTaps={'handled'}
@@ -52,26 +52,27 @@ export const LoginVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
         >
           <View style={styles.FormContainer}>
             <View style={styles.InputContainer}>
-              <LoginInput
-                placeholder={'Mobile No.'}
-                keyboardType={'number-pad'}
-                maxLength={MAX_LENGTH}
-                returnKeyType={'done'}
-                descriptiveText="OTP will be sent to this number"
-                isError={errorMsgForMobile}
-                errorText={"errorText"}
-                value={mobile}
-                onChangeText={handleTextChange}
-                reference={mobileRef}
-                onSubmitEditing={handleSubmitEditing}
-              />
+              {/*<LoginInput*/}
+              {/*  placeholder={'Mobile No.'}*/}
+              {/*  keyboardType={'number-pad'}*/}
+              {/*  maxLength={MAX_LENGTH}*/}
+              {/*  returnKeyType={'done'}*/}
+              {/*  descriptiveText="OTP will be sent to this number"*/}
+              {/*  isError={errorMsgForMobile}*/}
+              {/*  errorText={"errorText"}*/}
+              {/*  value={mobile}*/}
+              {/*  onChangeText={handleTextChange}*/}
+              {/*  reference={mobileRef}*/}
+              {/*  onSubmitEditing={handleSubmitEditing}*/}
+              {/*/>*/}
             </View>
-            <TouchableFont
-              onPressRelease={onSubmit}
-              buttonStyle={styles.NextButtonContainer}
-              text={'GET OTP'}
-              textStyle={styles.NextText}
-            />
+            <TouchableOpacity
+              activeOpacity={1}
+              style={styles.NextButtonContainer}
+              onPress={onSubmit}
+            >
+              <Text style={styles.NextText}>GET OTP</Text>
+            </TouchableOpacity>
           </View>
         </CardView>
       </ScrollView>
