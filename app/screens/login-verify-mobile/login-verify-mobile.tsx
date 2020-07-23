@@ -1,10 +1,10 @@
 import * as React from 'react'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from "react-native"
 import CardView from 'react-native-cardview'
 
 import styles from './login-verify-mobile.styles'
-// import {LoginInput} from '../../../components'
+import { TextInput } from 'react-native-paper'
 import { palette } from '../../theme/palette'
 
 export interface LoginVerifyMobileScreenProps {
@@ -21,14 +21,10 @@ export const LoginVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [mobile, setMobile] = useState('')
 
-  const mobileRef = useRef(null)
-
   const onSubmit = async () => {
     Keyboard.dismiss()
     setErrorMsgForMobile('')
   }
-
-  const handleSubmitEditing = () => Keyboard.dismiss()
 
   const handleTextChange = text => {
     if (/^\d*$/.test(text)) {
@@ -41,30 +37,28 @@ export const LoginVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
     <View style={styles.Wrapper}>
       <StatusBar barStyle="light-content" translucent={false} backgroundColor={ palette.blue_04 }/>
       <ScrollView
-        contentContainerStyle={styles.scrollContainer}
+        contentContainerStyle={styles.ScrollContainer}
         keyboardShouldPersistTaps={'handled'}
       >
-        <CardView
+        <View
           style={styles.MiddleContainer}
-          cardElevation={cardSettings.cardElevation}
-          maxElevation={cardSettings.maxElevation}
-          cornerRadius={cardSettings.cornerRadius}
         >
           <View style={styles.FormContainer}>
             <View style={styles.InputContainer}>
-              {/*<LoginInput*/}
-              {/*  placeholder={'Mobile No.'}*/}
-              {/*  keyboardType={'number-pad'}*/}
-              {/*  maxLength={MAX_LENGTH}*/}
-              {/*  returnKeyType={'done'}*/}
-              {/*  descriptiveText="OTP will be sent to this number"*/}
-              {/*  isError={errorMsgForMobile}*/}
-              {/*  errorText={"errorText"}*/}
-              {/*  value={mobile}*/}
-              {/*  onChangeText={handleTextChange}*/}
-              {/*  reference={mobileRef}*/}
-              {/*  onSubmitEditing={handleSubmitEditing}*/}
-              {/*/>*/}
+              <TextInput
+                label="Mobile No."
+                error={false}
+                keyboardType={'number-pad'}
+                maxLength={MAX_LENGTH}
+                //descriptiveText="OTP will be sent to this number"
+                style={styles.TextInput}
+                value={mobile}
+                onChangeText={text => handleTextChange(text)}
+                focusable={true}
+                showSoftInputOnFocus={false}
+                accessibilityValue={null}
+              />
+              { errorMsgForMobile.length > 0 && (<Text style={styles.ErrorText}>{errorMsgForMobile}</Text>) }
             </View>
             <TouchableOpacity
               activeOpacity={1}
@@ -74,7 +68,7 @@ export const LoginVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
               <Text style={styles.NextText}>GET OTP</Text>
             </TouchableOpacity>
           </View>
-        </CardView>
+        </View>
       </ScrollView>
     </View>
   )

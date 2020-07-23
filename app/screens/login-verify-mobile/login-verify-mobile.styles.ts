@@ -29,7 +29,17 @@ export default StyleSheet.create({
     backgroundColor: palette.white,
     borderRadius: 6,
     marginHorizontal: 20,
-    marginTop: 13,
+    marginTop: 14,
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+
+    elevation: 5,
   } as ViewStyle,
 
   NextButtonContainer: {
@@ -84,12 +94,20 @@ export default StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
-  headerContainer: {
-    elevation: 100,
-    zIndex: 1010,
+  ScrollContainer: {
+    flexGrow: 1
   },
 
-  scrollContainer: {
-    flexGrow: 1
-  }
+  ErrorTextForTextInput: {
+    marginHorizontal: 10,
+    marginTop: 5,
+    fontSize: 10,
+    color: palette.red_FF,
+  } as TextStyle,
+
+  TextInput: {
+    height: 60,
+    backgroundColor: palette.transparent,
+    fontSize: 14,
+  },
 })
