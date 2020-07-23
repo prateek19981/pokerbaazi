@@ -1,5 +1,4 @@
 import * as React from 'react'
-import { observer } from 'mobx-react-lite'
 import {
   View,
   StatusBar,
@@ -27,8 +26,7 @@ export interface LobbyAddCashScreenProps {}
 
 const buttonActiveOpacity = 0.6
 
-export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps> = observer(
-  () => {
+export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps> = () => {
     const [value, onChangeText] = useState('')
     const [couponApplied, setCoupon] = useState(true)
     const _amount = useRef(null)
@@ -358,5 +356,4 @@ export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps
         </KeyboardAvoidingView>
       </View>
     )
-  },
-)
+  }

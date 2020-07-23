@@ -1,5 +1,4 @@
 import * as React from 'react'
-// import { observer } from 'mobx-react-lite'
 import {
   Dimensions,
   InteractionManager,
@@ -9,26 +8,18 @@ import {
   Text,
   TextInput,
   View,
-  ViewStyle,
-  KeyboardAvoidingView,
-  Platform,
 } from 'react-native'
-import { LoginHeader } from '../../components'
 import styles from './lobby-offers.styles'
-import CardView from 'react-native-cardview'
-import { NavigationContainer, useFocusEffect, useNavigation } from '@react-navigation/native'
+import { NavigationContainer, useFocusEffect } from '@react-navigation/native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { useRef, useState } from 'react'
-import { Color } from '../../utils/colors'
+import { useRef } from 'react'
+import { palette } from '../../theme/palette'
 
 const Tab = createMaterialTopTabNavigator()
 
 export interface LobbyOffersProps {}
 
-export const LobbyOffers: React.FunctionComponent<LobbyOffersProps> = (props => {
-  // const { someStore } = useStores()
-  const navigation = useNavigation()
-
+export const LobbyOffers: React.FunctionComponent<LobbyOffersProps> = (() => {
   const couponRef = useRef(null)
 
   useFocusEffect(
@@ -45,46 +36,36 @@ export const LobbyOffers: React.FunctionComponent<LobbyOffersProps> = (props => 
     Keyboard.dismiss()
   }
 
-  function AllOffers(props) {
+  const AllOffers = () => {
     return (
       <ScrollView
         onStartShouldSetResponder={() => {
           keyboardHandler()
           return true
         }}
-      ></ScrollView>
+      />
     )
   }
 
-  function MyOffers(props) {
+  const MyOffers = () => {
     return (
       <ScrollView
         onStartShouldSetResponder={() => {
           keyboardHandler()
           return true
         }}
-      ></ScrollView>
+      />
     )
   }
 
-  const [couponCode, setCouponCode] = useState('')
   const { width } = Dimensions.get('window')
-  // const headerHeight = 44 + insets.top
 
   return (
     <View style={{ flexGrow: 1 }}>
-      <StatusBar barStyle="light-content" translucent={true} backgroundColor={Color.BLUE_04} />
-      {/*<LoginHeader*/}
-      {/*  title={'Offers'}*/}
-      {/*  navigation={navigation}*/}
-      {/*  style={{*/}
-      {/*    zIndex: 1010,*/}
-      {/*    elevation: 100,*/}
-      {/*  }}*/}
-      {/*/>*/}
+      <StatusBar barStyle="light-content" translucent={true} backgroundColor={ palette.blue_04} />
       <View
         style={styles.TopContainer}
-        onStartShouldSetResponder={e => {
+        onStartShouldSetResponder={() => {
           keyboardHandler()
           return true
         }}
@@ -93,7 +74,7 @@ export const LobbyOffers: React.FunctionComponent<LobbyOffersProps> = (props => 
           <TextInput
             placeholder={'Enter Coupon Code'}
             style={styles.CouponInputText}
-            onChangeText={text => setCouponCode(text)}
+            onChangeText={text => console.warn(text)}
             ref={couponRef}
             returnKeyType={'done'}
           />
@@ -101,7 +82,6 @@ export const LobbyOffers: React.FunctionComponent<LobbyOffersProps> = (props => 
         </View>
       </View>
       <View style={styles.TabsContainer}>
-        {/*<CardView style={styles.TabsShadowContainer} cardElevation={8}>*/}
         <NavigationContainer independent={true}>
           <Tab.Navigator
             initialLayout={{ width: width, height: 43 }}
@@ -110,36 +90,31 @@ export const LobbyOffers: React.FunctionComponent<LobbyOffersProps> = (props => 
               indicatorStyle: {
                 height: 3,
                 width: 107,
-                backgroundColor: Color.BLUE_04,
+                backgroundColor: palette.blue_04,
                 marginHorizontal: (width / 2 - 107) / 2,
               },
               showIcon: true,
-              activeTintColor: Color.BLUE_04,
+              activeTintColor: palette.blue_04,
               inactiveTintColor: 'grey',
               labelStyle: {
                 fontSize: 12,
                 lineHeight: 17,
-                fontFamily: 'FiraSans-Medium',
                 justifyContent: 'center',
                 alignItems: 'center',
               },
               pressColor: 'transparent',
-              // upperCaseLabel: false,
             }}
           >
             <Tab.Screen
               name="All Offers"
               component={AllOffers}
-              // initialParams={{ handler: keyboardHandler }}
             />
             <Tab.Screen
               name="My Offers"
               component={MyOffers}
-              // initialParams={{ handler: keyboardHandler }}
             />
           </Tab.Navigator>
         </NavigationContainer>
-        {/*</CardView>*/}
       </View>
     </View>
   )

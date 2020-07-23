@@ -154,7 +154,7 @@ export const LobbyCashier: React.FunctionComponent<LobbyCashierProps> = props =>
       >
         <View style={styles.WithdrawCashView}>
           <Image source={require('./assets/buyIn/buyIn.png')} />
-          <Text style={styles.GreyStaticText}>Withdrawable</Text>
+          <Text style={styles.GreyStaticText}>With drawable</Text>
           <InfoIcon style={{ marginLeft: 5 }} />
           <View style={{ flex: 1, alignItems: 'flex-end' }}>
             <Text style={styles.StaticText}>{'\u20B9'}14,000</Text>
