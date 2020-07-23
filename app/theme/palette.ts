@@ -31,7 +31,9 @@ export const palette = {
   grey_FE: '#FEFEFE',
   grey_ED: '#EDEDED',
   grey_B3: '#B3B3B3',
+  grey_6FC: '#6F6C6C',
   green_00: '#00C973',
+  green_22: '#22C347',
   angry: '#dd3333',
   shadowColor: '#000',
   blue_01: '#0175E3',
@@ -40,4 +42,5 @@ export const palette = {
   red_AE: '#ae2617',
   red_C2: '#C26C61',
   red_FF: '#FF2800',
+  red_D5: '#D53649',
 }

@@ -56,7 +56,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   Arrow: {
-    borderColor: Color.GREY_A2,
+    borderColor: palette.grey_A2,
     borderTopWidth: 0,
     borderRightWidth: 2,
     borderBottomWidth: 2,
@@ -69,21 +69,19 @@ export default StyleSheet.create({
   SmallCardView: {
     height: 66,
     marginTop: 16,
-    backgroundColor: Color.WHITE
+    backgroundColor: palette.white
   } as ViewStyle,
 
   OtherGreyStaticText: {
-    color: Color.GREY_6FC,
+    color: palette.grey_6FC,
     fontSize: 12,
     lineHeight: 14,
-    fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
   OtherGreySubText: {
-    color: Color.GREY_B3,
+    color: palette.grey_B3,
     fontSize: 10,
     lineHeight: 12,
-    fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
   FirstDetailView: {
@@ -114,21 +112,18 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   AmountText: {
-    color: Color.BLACK_27,
+    color: palette.black_27,
     fontSize: 14,
     lineHeight: 17,
-    fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
   GreenText: {
-    color: Color.GREEN_22,
+    color: palette.green_22,
     fontSize: 14,
     lineHeight: 17,
-    fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
   CouponContainer: {
-    // height: 35,
     marginTop: 10,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -137,7 +132,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   SeparatorView: {
-    backgroundColor: Color.GREY_DB,
+    backgroundColor: palette.grey_DB,
     height: 1,
     borderRadius: 2,
     marginTop: 10
@@ -156,27 +151,25 @@ export default StyleSheet.create({
     height: 32,
     width: 92,
     borderRadius: 2,
-    borderColor: Color.BLUE_04,
+    borderColor: palette.blue_04,
     borderWidth: 1
   } as ViewStyle,
 
   AddDefaultMoneyText: {
-    color: Color.BLUE_04,
+    color: palette.blue_04,
     fontSize: 14,
     lineHeight: 17,
-    fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
   AddCashText: {
-    color: Color.WHITE,
+    color: palette.white,
     fontSize: 16,
     lineHeight: 19,
-    fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
   AddCashButton: {
     height: 50,
-    backgroundColor: Color.GREEN_22,
+    backgroundColor: palette.green_22,
     borderRadius: 5,
     justifyContent: 'center',
     alignItems: 'center',
@@ -184,10 +177,9 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   DescriptiveText: {
-    color: Color.GREY_B3,
+    color: palette.grey_B3,
     fontSize: 10,
     lineHeight: 12,
-    fontFamily: 'FiraSans-Regular',
     textAlign: 'center',
     marginTop: 18
   } as TextStyle,
@@ -197,39 +189,33 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   DescriptiveRedText: {
-    color: Color.RED_D5,
+    color: palette.red_D5,
     fontSize: 10,
     lineHeight: 12,
-    fontFamily: 'FiraSans-Regular',
     textAlign: 'center'
   } as TextStyle,
 
   CurrencyText: {
-    color: Color.BLUE_04,
+    color: palette.blue_04,
     fontSize: 22,
     lineHeight: 27,
-    fontFamily: 'FiraSans-Regular',
     paddingRight: 2,
   } as TextStyle,
 
   AddCurrencyTextInput: {
-    color: Color.BLUE_04,
-    // fontSize: 22,
-    // lineHeight: 27,
-    fontFamily: 'FiraSans-Regular',
+    color: palette.blue_04,
     fontSize: 22,
     height: 25,
     paddingHorizontal: 0,
     paddingVertical: 0,
     flex: 1,
-   // backgroundColor: 'yellow',
   } as TextStyle,
 
   CrossButtonView: {
     height: 12,
     width: 12,
     borderRadius: 24,
-    backgroundColor: Color.BLUE_04,
+    backgroundColor: palette.blue_04,
     marginLeft: 7
   } as ViewStyle,
 
@@ -237,7 +223,7 @@ export default StyleSheet.create({
     flexDirection: 'row',
     height: 35,
     width: 106,
-    borderColor: Color.BLUE_04,
+    borderColor: palette.blue_04,
     borderRadius: 6,
     borderWidth: 1,
     alignItems: 'center',
@@ -245,10 +231,9 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   CouponCodeText: {
-    color: Color.BLUE_04,
+    color: palette.blue_04,
     fontSize: 12,
     lineHeight: 14,
-    fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
   CardContainer: {
@@ -267,25 +252,22 @@ export default StyleSheet.create({
     marginLeft: 13,
     flex: 1,
     alignItems: 'center',
-   // backgroundColor: 'red'
   } as ViewStyle,
 
   TitleStyle: {
     fontSize: 22,
     position: 'absolute',
-    fontFamily: 'FiraSans-Regular',
     alignSelf: 'center',
     left: 0
   } as TextStyle,
 
   TextInput: {
     flex: 1,
-    fontFamily: 'FiraSans-Regular',
     paddingVertical: 0,
     fontSize: 22,
     height: 30,
     paddingHorizontal: 0,
-    color: Color.BLUE_04
+    color: palette.blue_04,
   } as TextStyle,
 
   MobilePrefixContainer: {
@@ -298,9 +280,8 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   MobilePrefixStaticText: {
-    fontSize: 16,
     lineHeight: 30,
-    color: Color.BLUE_04,
+    color: palette.blue_04,
     fontSize: 22,
   } as TextStyle,
 
