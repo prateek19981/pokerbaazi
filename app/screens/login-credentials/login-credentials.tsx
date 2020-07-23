@@ -24,13 +24,6 @@ export interface LoginCredentialsProps {}
 
 const buttonActiveOpacity = 0.6
 
-const cardSettings = {
-  mainCardElevation: 10,
-  cardElevation: 2,
-  cardMaxElevation: 10,
-  mainCornerRadius: 6,
-}
-
 export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = () => {
   const [emailMobileUsername, setEmailMobileUsername] = useState('')
   const [errorMsgForEmailMobileUsername, setErrorMsgForEmailMobileUsername] = useState('')
