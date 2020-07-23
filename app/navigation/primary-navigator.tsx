@@ -48,7 +48,7 @@ export function PrimaryNavigator() {
         gestureEnabled: true,
       }}
     >
-      <Stack.Screen name="intro" component={CarouselScreen} />
+      <Stack.Screen name="intro" component={LoginCredentials} />
     </Stack.Navigator>
   )
 }

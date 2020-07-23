@@ -62,6 +62,8 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
             <View style={styles.LoginButtonContainer}>
               <Card
                 style={styles.GoogleCardViewContainer}
+                focusable={false}
+                accessibilityValue={null}
               >
                 <TouchableOpacity
                   activeOpacity={buttonActiveOpacity}
@@ -74,6 +76,8 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
               </Card>
               <Card
                 style={styles.GoogleCardViewContainer}
+                focusable={false}
+                accessibilityValue={null}
               >
                 <TouchableOpacity
                   activeOpacity={buttonActiveOpacity}

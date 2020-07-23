@@ -74,6 +74,8 @@ export const LoginRegistration: React.FunctionComponent<LoginRegistrationScreenP
             <View style={styles.LoginButtonContainer}>
               <Card
                 style={[styles.GoogleCardViewContainer, {marginRight: 10}]}
+                focusable={false}
+                accessibilityValue={null}
               >
                 <TouchableOpacity
                   activeOpacity={buttonActiveOpacity}
@@ -86,6 +88,8 @@ export const LoginRegistration: React.FunctionComponent<LoginRegistrationScreenP
               </Card>
               <Card
                 style={styles.GoogleCardViewContainer}
+                focusable={false}
+                accessibilityValue={null}
               >
                 <TouchableOpacity
                   activeOpacity={buttonActiveOpacity}
