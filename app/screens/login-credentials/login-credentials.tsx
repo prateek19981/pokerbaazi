@@ -14,8 +14,7 @@ import {
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
 
-import CardView from 'react-native-cardview'
-import { TextInput, Card } from 'react-native-paper';
+import { TextInput, Card } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { loginCredentialsStyles as styles } from './login-credentials.styles'
@@ -100,7 +99,7 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
                 showSoftInputOnFocus={false}
                 accessibilityValue={null}
               />
-              { errorMsgForEmailMobileUsername.length > 0 && (<Text style={styles.ErrorText}>{'errorText'}</Text>) }
+              { errorMsgForEmailMobileUsername.length > 0 && (<Text style={styles.ErrorText}>{errorMsgForEmailMobileUsername}</Text>) }
             </View>
             <View style={styles.LoginButtonWrapperContainer}>
               <TouchableOpacity

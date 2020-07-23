@@ -27,6 +27,16 @@ export default StyleSheet.create({
     borderRadius: 6,
     marginHorizontal: 20,
     marginTop: 24,
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+
+    elevation: 5,
   } as ViewStyle,
 
   FormControl: {
@@ -133,5 +143,18 @@ export default StyleSheet.create({
     marginVertical: 9,
     paddingHorizontal: 20,
     paddingVertical: 16,
+  },
+
+  ErrorText: {
+    marginHorizontal: 10,
+    marginTop: 5,
+    fontSize: 10,
+    color: palette.red_FF,
+  } as TextStyle,
+
+  TextInput: {
+    height: 60,
+    backgroundColor: palette.transparent,
+    fontSize: 14,
   },
 })

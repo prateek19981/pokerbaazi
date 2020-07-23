@@ -6,7 +6,19 @@
  */
 import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
-import { CarouselScreen, LoginCredentials } from '../screens'
+import {
+  CarouselScreen,
+  LoginCredentials,
+  LoginInviteRegistration,
+  LoginOneTimePassword,
+  LoginRegistration,
+  LoginResetPassword,
+  LoginSplash,
+  LoginVerifyMobile,
+  LoginWelcome,
+  LoginWithPassword,
+} from '../screens'
+
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -37,7 +49,7 @@ export function PrimaryNavigator() {
       }}
     >
       {/*<Stack.Screen name="intro" component={CarouselScreen} />*/}
-      <Stack.Screen name="intro" component={LoginCredentials} />
+      <Stack.Screen name="intro" component={LoginInviteRegistration} />
     </Stack.Navigator>
   )
 }
