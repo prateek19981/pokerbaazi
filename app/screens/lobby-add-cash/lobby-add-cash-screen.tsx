@@ -15,14 +15,13 @@ import {
   KeyboardAvoidingView,
 } from 'react-native'
 import styles from './lobby-add-cash-screen.styles'
-import { TouchableFont } from '../../components'
 import CardView from 'react-native-cardview'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { useRef, useState } from 'react'
+import { useState, useRef } from 'react'
 import { TouchableCard } from '../../components/touchable-card/touchable-card'
-import { Color } from '../../utils/colors'
+import { palette } from '../../theme/palette'
 
 export interface LobbyAddCashScreenProps {}
 
@@ -30,15 +29,15 @@ const buttonActiveOpacity = 0.6
 
 export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps> = observer(
   props => {
-    const [value, onChangeText] = React.useState('')
-    const [couponApplied, setCoupon] = React.useState(true)
+    const [value, onChangeText] = useState('')
+    const [couponApplied, setCoupon] = useState(true)
     const navigation = useNavigation()
-    const _amount = React.useRef(null)
-    // const headerHeight = 44 + insets.top
+    const _amount = useRef(null)
 
     let [isFieldActive, setIsFieldActive] = useState(false)
     const titlePosition = new Animated.Value(isFieldActive ? 1 : 0)
     let [isFieldColorActive, setIsFieldColorActive] = useState(false)
+    const [cardBackground, triggerCardBackground] = useState(false)
 
     useFocusEffect(
       React.useCallback(() => {
@@ -173,7 +172,7 @@ export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps
                   style={[styles.TextInput, { flex: 1 }]}
                   maxLength={5}
                   ref={_amount}
-                  underlineColorAndroid={'transparent'}
+                  underlineColorAndroid={palette.transparent}
                   onFocus={handleFocus}
                   onBlur={handleBlur}
                   value={value.replace(/\s/g, '')}
@@ -232,21 +231,12 @@ export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps
             </TouchableOpacity>
           </View>
 
-          <TouchableFont
-            onPressRelease={() => {
-              Keyboard.dismiss()
-            }}
-            buttonStyle={styles.AddCashButton}
-            text={'ADD CASH'}
-            textStyle={styles.AddCashText}
-          />
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
-            style={styles.NextButtonContainer}
-            onPress={onSubmit}
-            disabled={buttonEnabled}
+            style={styles.AddCashButton}
+            onPress={() => Keyboard.dismiss()}
           >
-            <Text style={styles.NextText}>Login</Text>
+            <Text style={styles.AddCashText}>ADD CASH</Text>
           </TouchableOpacity>
 
           <Text style={styles.DescriptiveText}>
@@ -270,12 +260,15 @@ export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps
           cardElevation={2}
           cardMaxElevation={2}
         >
-          {/* eslint-disable-next-line @typescript-eslint/no-empty-function */}
-          <TouchableCard
-            style={{ flex: 1, flexDirection: 'row', alignItems: 'center', borderRadius: 8 }}
-            onCardPress={() => {
-              navigation.navigate('Offers')
-            }}
+          <TouchableOpacity
+            activeOpacity={buttonActiveOpacity}
+            style={[
+              styles.FirstTouchableCard,
+              { backgroundColor: cardBackground ? palette.grey_ED : palette.white }
+            ]}
+            onPressIn={() => triggerCardBackground(true)}
+            onPressOut={() => triggerCardBackground(false)}
+            onPress={() => console.warn('navigate to Offers')}
           >
             <OfferIcon style={{ marginLeft: 16 }} />
             <View style={{ marginLeft: 10 }}>
@@ -285,7 +278,7 @@ export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps
             <View style={styles.ArrowContainer}>
               <View style={styles.Arrow} />
             </View>
-          </TouchableCard>
+          </TouchableOpacity>
         </CardView>
       )
     }
@@ -300,7 +293,6 @@ export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps
           cardElevation={2}
           cardMaxElevation={2}
         >
-          {/* eslint-disable-next-line @typescript-eslint/no-empty-function */}
           <TouchableCard
             style={{ flex: 1, flexDirection: 'row', alignItems: 'center', borderRadius: 8 }}
             onCardPress={() => {}}
@@ -320,14 +312,7 @@ export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps
 
     return (
       <View style={styles.Root}>
-        <StatusBar barStyle="light-content" translucent={true} backgroundColor={'transparent'} />
-        {/*<LoginHeader*/}
-        {/*  title={'Add Cash'}*/}
-        {/*  navigation={navigation}*/}
-        {/*  style={{*/}
-        {/*    zIndex: 1000,*/}
-        {/*  }}*/}
-        {/*/>*/}
+        <StatusBar barStyle="light-content" translucent={true} backgroundColor={palette.transparent} />
         <KeyboardAvoidingView
           behavior={Platform.OS == 'ios' ? 'padding' : 'height'}
           style={{ flex: 1 }}

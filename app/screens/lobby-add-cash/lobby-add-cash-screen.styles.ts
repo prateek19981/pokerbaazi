@@ -209,6 +209,13 @@ export default StyleSheet.create({
     fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
+  FirstTouchableCard: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 8,
+  },
+
   Input: {
     flexDirection: 'row',
     marginLeft: 13,
