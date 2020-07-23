@@ -49,7 +49,7 @@ export function PrimaryNavigator() {
       }}
     >
       {/*<Stack.Screen name="intro" component={CarouselScreen} />*/}
-      <Stack.Screen name="intro" component={LoginInviteRegistration} />
+      <Stack.Screen name="intro" component={LoginOneTimePassword} />
     </Stack.Navigator>
   )
 }

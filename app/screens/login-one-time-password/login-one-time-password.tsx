@@ -12,14 +12,13 @@ import {
 } from 'react-native'
 import styles from './login-one-time-password-styles'
 import CardView from 'react-native-cardview'
-import {useFocusEffect, useNavigation} from '@react-navigation/native'
+import { useFocusEffect } from '@react-navigation/native'
 import { palette } from '../../theme/palette'
 
 export interface LoginOneTimePasswordScreenProps {
 }
 
 export const Otp = props => {
-  const navigation = useNavigation()
   const {navigateToScreen = null, shouldAutoFocus = true} = props
   const autoFocus = React.useRef(null)
   const [flag, setFlag] = useState(false)
@@ -31,7 +30,6 @@ export const Otp = props => {
   const [value, setValue] = useState('')
   const [errorMsg, setErrorMsg] = useState('')
   const nextScreen = () => {
-    navigation.navigate(navigateToScreen)
   }
   const [form, setFormState] = useState({
     otp: '',
@@ -162,9 +160,9 @@ export const LoginOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
         <View style={styles.OtpNumberView}>
           <Text>OTP sent to 9090909090</Text>
         </View>
-        <CardView cardElevation={10} cornerRadius={6} style={styles.otpContainer}>
+        <View style={styles.otpContainer}>
           <Otp navigateToScreen={'DrawerNavigation'}/>
-        </CardView>
+        </View>
         <View style={styles.MiddleContainer}>
           <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
           {timerValue > 0 ? (

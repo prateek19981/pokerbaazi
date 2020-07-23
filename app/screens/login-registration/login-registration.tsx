@@ -11,7 +11,7 @@ import {
 } from 'react-native'
 // import {LoginInput} from '../../../components'
 import CardView from 'react-native-cardview'
-import {SafeAreaView} from 'react-native-safe-area-context'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 import Facebook from '../login-credentials/assets/facebook-logo.svg'
 import Google from '../login-credentials/assets/google-logo.svg'

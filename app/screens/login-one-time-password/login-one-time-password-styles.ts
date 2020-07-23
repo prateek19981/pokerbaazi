@@ -188,7 +188,17 @@ export default StyleSheet.create({
     backgroundColor: palette.white,
     height: 96,
     marginHorizontal: 7,
-    marginTop: 20
+    marginTop: 20,
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+
+    elevation: 5,
   },
 
   scrollContainer: {
