@@ -140,7 +140,7 @@ export const LoginRegistration: React.FunctionComponent<LoginRegistrationScreenP
             { errorMsgForPassword.length > 0 && (<Text style={styles.ErrorTextForTextInput}>{errorMsgForPassword}</Text>) }
 
             <TouchableOpacity
-              activeOpacity={1}
+              activeOpacity={buttonActiveOpacity}
               style={styles.RegistrationButton}
               onPress={onSubmit}
             >

@@ -110,6 +110,16 @@ export default StyleSheet.create({
     backgroundColor: palette.white,
     borderRadius: 6,
     marginHorizontal: 20,
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+
+    elevation: 5,
   } as ViewStyle,
 
   Wrapper: {
@@ -118,4 +128,16 @@ export default StyleSheet.create({
     justifyContent: 'center',
   } as ViewStyle,
 
+  ErrorText: {
+    marginHorizontal: 10,
+    marginTop: 5,
+    fontSize: 10,
+    color: palette.red_FF,
+  } as TextStyle,
+
+  TextInput: {
+    height: 60,
+    backgroundColor: palette.transparent,
+    fontSize: 14,
+  },
 })

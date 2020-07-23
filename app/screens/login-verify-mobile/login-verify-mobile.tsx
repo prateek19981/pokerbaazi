@@ -1,7 +1,6 @@
 import * as React from 'react'
 import { useState } from 'react'
 import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from "react-native"
-import CardView from 'react-native-cardview'
 
 import styles from './login-verify-mobile.styles'
 import { TextInput } from 'react-native-paper'
@@ -10,12 +9,8 @@ import { palette } from '../../theme/palette'
 export interface LoginVerifyMobileScreenProps {
 }
 
+const buttonActiveOpacity = 0.6
 const MAX_LENGTH = 10
-const cardSettings = {
-  cardElevation: 12,
-  maxElevation: 12,
-  cornerRadius: 6,
-}
 
 export const LoginVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenProps> = props => {
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
@@ -61,7 +56,7 @@ export const LoginVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
               { errorMsgForMobile.length > 0 && (<Text style={styles.ErrorText}>{errorMsgForMobile}</Text>) }
             </View>
             <TouchableOpacity
-              activeOpacity={1}
+              activeOpacity={buttonActiveOpacity}
               style={styles.NextButtonContainer}
               onPress={onSubmit}
             >

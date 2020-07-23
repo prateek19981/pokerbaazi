@@ -48,8 +48,7 @@ export function PrimaryNavigator() {
         gestureEnabled: true,
       }}
     >
-      {/*<Stack.Screen name="intro" component={CarouselScreen} />*/}
-      <Stack.Screen name="intro" component={LoginVerifyMobile} />
+      <Stack.Screen name="intro" component={CarouselScreen} />
     </Stack.Navigator>
   )
 }

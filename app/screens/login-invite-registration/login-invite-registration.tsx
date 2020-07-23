@@ -161,7 +161,7 @@ export const LoginInviteRegistration: React.FunctionComponent<LoginRegistrationI
             { errorMsgForPassword.length > 0 && (<Text style={styles.ErrorText}>{errorMsgForPassword}</Text>) }
 
             <TouchableOpacity
-              activeOpacity={1}
+              activeOpacity={btnActiveOpacity}
               style={styles.RegistrationButton}
               onPress={onSubmit}
             >

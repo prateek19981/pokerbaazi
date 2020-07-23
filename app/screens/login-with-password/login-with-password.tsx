@@ -1,12 +1,11 @@
 import * as React from 'react'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
-import CardView from 'react-native-cardview'
 
-// import {LoginInput} from '../../../components'
 import styles from '../login-with-password/login-with-password.styles'
 import { palette } from '../../theme/palette'
+import { TextInput } from "react-native-paper"
 
 export interface LoginWithPasswordScreenProps {
   route: any
@@ -14,15 +13,9 @@ export interface LoginWithPasswordScreenProps {
 
 const buttonActiveOpacity = 0.6
 
-const cardSettings = {
-  cardElevation: 12,
-  maxElevation: 12,
-  cornerRadius: 6,
-}
-
 export const LoginWithPassword: React.FunctionComponent<LoginWithPasswordScreenProps> = observer(
   props => {
-    const username = props.route.params.username
+    const username = 'username'
     const [password, setPassword] = useState('')
     const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
     const [buttonEnabled, setButtonEnabled] = useState(false)
@@ -32,14 +25,10 @@ export const LoginWithPassword: React.FunctionComponent<LoginWithPasswordScreenP
       Keyboard.dismiss()
     }
 
-    const passwordRef = useRef(null)
-
     const handleTextChange = text => {
       setPassword(text)
       setErrorMsgForPassword('')
     }
-
-    const handleSubmitEditing = () => Keyboard.dismiss()
 
     return (
       <View style={styles.Wrapper}>
@@ -49,40 +38,36 @@ export const LoginWithPassword: React.FunctionComponent<LoginWithPasswordScreenP
           keyboardShouldPersistTaps={'handled'}
         >
           <View style={styles.CardViewParentView}>
-            <CardView
+            <View
               style={styles.TopContainer}
-              cardElevation={cardSettings.cardElevation}
-              maxElevation={cardSettings.maxElevation}
-              cornerRadius={cardSettings.cornerRadius}
             >
               <View style={styles.FormContainer}>
                 <View style={styles.InputContainer}>
                   <Text style={styles.EmailText}>{username}</Text>
-                  {/*<LoginInput*/}
-                  {/*  placeholder={'Enter Password'}*/}
-                  {/*  iconVisible={true}*/}
-                  {/*  value={password}*/}
-                  {/*  returnKeyType={'done'}*/}
-                  {/*  secureTextEntry={true}*/}
-                  {/*  isError={errorMsgForPassword}*/}
-                  {/*  errorText={"errorText"}*/}
-                  {/*  onChangeText={handleTextChange}*/}
-                  {/*  reference={passwordRef}*/}
-                  {/*  onSubmitEditing={handleSubmitEditing}*/}
-                  {/*/>*/}
+                  <TextInput
+                    label="Enter Password"
+                    error={false}
+                    style={styles.TextInput}
+                    value={password}
+                    secureTextEntry
+                    onChangeText={text => handleTextChange(text)}
+                    focusable={true}
+                    showSoftInputOnFocus={false}
+                    accessibilityValue={null}
+                  />
+                  { errorMsgForPassword.length > 0 && (<Text style={styles.ErrorText}>{errorMsgForPassword}</Text>) }
                 </View>
                 <View style={styles.LoginView}>
                   <TouchableOpacity
-                    activeOpacity={1}
+                    activeOpacity={buttonActiveOpacity}
                     style={styles.NextButtonContainer}
                     onPress={onSubmit}
-                    disabled={buttonEnabled}
                   >
                     <Text style={styles.NextText}>Login</Text>
                   </TouchableOpacity>
                 </View>
               </View>
-            </CardView>
+            </View>
           </View>
           <View style={styles.MiddleContainer}>
             <TouchableOpacity
