@@ -12,12 +12,10 @@ import {
 } from 'react-native'
 import {
   InternetConnectionErrorState,
-  LobbyGamesHeader,
   LobbyOfcList,
   LobbyTournamentFilterButtonsPanel,
   LobbyLoader,
 } from '../../components'
-// import { useStores } from "../models/root-store"
 import { color } from '../../theme'
 
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
@@ -40,9 +38,7 @@ import { Color } from '../../utils/colors'
 
 export interface LobbyOfcScreenProps {}
 
-const ROOT: ViewStyle = {
-  backgroundColor: color.palette.black,
-}
+const buttonActiveOpacity = 0.6
 
 const customProps = {
   title: 'OFC',
@@ -65,7 +61,6 @@ const customProps = {
 }
 
 export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(props => {
-  // const { someStore } = useStores()
   const { width: viewportWidth, height: viewportHeight } = Dimensions.get('window')
 
   const isFocused = useIsFocused()
@@ -79,32 +74,18 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
   const [itemVar, setItemVar] = useState(null)
   const navigation = useNavigation()
   const [loader, setLoader] = useState(true)
+
   useEffect(() => {
     if (isFocused) {
       NetInfo.fetch().then(state => {
         setInternetConnectionStatus(!state.isConnected)
         setConnected(state.isConnected)
       })
-      //
     }
     setTimeout(() => {
       setLoader(false)
     }, 1000)
   }, [isFocused])
-
-  // NOTE: These values are consistent with YouTube
-  // header/footer, this is approved by Avneet. Do
-  // not change.
-  // let headerHeight = 44 + insets.top
-  // const footerHeight = 50 + (insets.bottom === 0 ? 12 : 0)
-
-  // This is an experimentally defined fix for Android without notches.
-  // if (headerHeight <= 68) headerHeight += 10
-  // let headerHeight = 60 + insets.top
-  // const windowHeight = Dimensions.get('window').height
-  // if (windowHeight < 660) {
-  //   headerHeight = 40 + insets.top
-  // }
 
   const blurModalToggle = () => {
     setNavigationScreen(true)
@@ -114,7 +95,6 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
   }
 
   useEffect(() => {
-    // navigation.setOptions({ toggleDropDown: infoActionMethod, toggleModal: blurModalToggle })
     navigation.setOptions({
       headerCenter: () => (
         <TouchableOpacity
@@ -128,14 +108,14 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
       headerRight: () => (
         <View style={modalStyles.ActionsContainer}>
           <TouchableOpacity
-            activeOpacity={0.6}
+            activeOpacity={buttonActiveOpacity}
             style={modalStyles.IconStyle}
             hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
           >
             <customProps.headerIcon2 />
           </TouchableOpacity>
           <TouchableOpacity
-            activeOpacity={0.6}
+            activeOpacity={buttonActiveOpacity}
             onPress={infoActionMethod}
             style={modalStyles.IconStyle}
             hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
@@ -152,6 +132,7 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
       setInternetConnectionStatus(!state.isConnected)
     })
   }
+
   let dataArr: any = [
     { title: 'Home', key: 'home' },
     {
@@ -166,18 +147,15 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
     },
     { title: 'Sit & Go', key: 'sitAndGo' },
   ]
+
   const scrollToOffset = offset => {
-    // eslint-disable-next-line no-unused-expressions
-    flatListRef.current !== null
-      ? flatListRef.current.scrollToOffset({ animated: false, offset })
-      : null
+    flatListRef.current !== null && flatListRef.current.scrollToOffset({ animated: false, offset })
   }
-  const navigatingToScreens = () => {
-    setNavigationScreen(false)
-  }
+
+  const navigatingToScreens = () => setNavigationScreen(false)
+
   const _renderListItem = ({ item }) => {
     return (
-      // <View style={modalStyles.FlatListItem}>
       <TouchableWithoutFeedback
         style={modalStyles.FlatListItem}
         onPress={() => {
@@ -190,7 +168,7 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
             customProps.title === item.title
               ? {
                   ...modalStyles.NavigationTextNormal,
-                  ...{ fontFamily: 'FiraSans-Medium', fontSize: 20 },
+                  ...{ fontSize: 20 },
                 }
               : modalStyles.NavigationTextNormal
           }
@@ -198,50 +176,9 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
           {item.title}
         </Text>
       </TouchableWithoutFeedback>
-      // </View>
     )
   }
-  const switchToCashGames = React.useMemo(
-    () => () => {
-      setItemVar(null)
-      navigation.navigate('LobbyCashGames')
-    },
-    [navigation],
-  )
 
-  const switchToTournament = React.useMemo(
-    () => () => {
-      setItemVar(null)
-      navigation.navigate('LobbyTournament')
-    },
-    [navigation],
-  )
-
-  const switchToWelcome = React.useMemo(
-    () => () => {
-      setItemVar(null)
-      navigation.navigate('DrawerNavigation')
-    },
-    [navigation],
-  )
-  const switchToOfc = React.useMemo(
-    () => () => {
-      setItemVar(null)
-      navigation.navigate('LobbyOfc')
-    },
-    [navigation],
-  )
-  const navigationMethod = () => {
-    if (itemVar && itemVar.title === 'Home') {
-      switchToWelcome()
-    } else if (itemVar && itemVar.title === 'Cash Games') {
-      switchToCashGames()
-    } else if (itemVar && itemVar.title === 'Tournaments') {
-      switchToTournament()
-    } else if (itemVar && itemVar.title === 'OFC') {
-      switchToOfc()
-    }
-  }
   const addingValuesInListOnEndReached = () => {
     const i = dataArr.length
     dataArr.push({ title: 'Home', key: 'home' + i })
@@ -264,11 +201,13 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
     contentOffsetY = newOffset
     scrollToOffset(newOffset)
   }
+
   const onScrollMomentum = e => {
     const contentOffset = e.nativeEvent.contentOffset.y
     contentOffsetY < contentOffset ? addingValuesInListOnEndReached() : loadMoreOnTop()
     contentOffsetY = contentOffset
   }
+
   const blurModal = () => (
     <Modal
       isVisible={navigationScreen}
@@ -285,7 +224,6 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
           modalStyles.BlurStyle,
           { height: viewportHeight + 300, width: viewportWidth + 100 },
         ]}
-        // viewRef={navigationScreen}
         blurType="dark"
         blurAmount={20}
         reducedTransparencyFallbackColor="white"
@@ -300,7 +238,6 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
           showsVerticalScrollIndicator={false}
           refreshing={false}
           ref={flatListRef}
-          // onRefresh={loadMoreOnTop}
           overScrollMode={'never'}
           bounces={false}
           removeClippedSubviews={true}
@@ -323,15 +260,6 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
   return (
     <View style={[styles.Root, { padding: 0 }]}>
       <StatusBar barStyle="light-content" translucent={false} backgroundColor={Color.BLUE_04} />
-      {/*<LobbyGamesHeader*/}
-      {/*  preset="open-face"*/}
-      {/*  infoIconAction={() => infoActionMethod}*/}
-      {/*  blurModalToggle={() => blurModalToggle}*/}
-      {/*  style={{*/}
-      {/*    zIndex: 2,*/}
-      {/*    // height: headerHeight,*/}
-      {/*  }}*/}
-      {/*/>*/}
       <Modal
         style={{ justifyContent: 'flex-start', zIndex: 10 }}
         animationIn="fadeIn"
@@ -346,7 +274,6 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
         animationOut="fadeOut"
         onBackdropPress={() => setTooltip(false)}
       >
-        {/*, top: headerHeight - 33*/}
         <View style={{ position: 'absolute', right: -10 }}>
           <View style={modalStyles.Triangle} />
           <CardView
@@ -362,24 +289,24 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
             cardElevation={20}
             cardMaxElevation={20}
           >
-            <TouchableOpacity activeOpacity={0.6} style={modalStyles.DropDownChildView}>
+            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={modalStyles.DropDownChildView}>
               <customProps.dropDownIcon1 style={modalStyles.DropDownIcon} />
               <Text style={modalStyles.DropDownText}>{customProps.dropDownText1}</Text>
             </TouchableOpacity>
-            <TouchableOpacity activeOpacity={0.6} style={modalStyles.DropDownChildView}>
+            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={modalStyles.DropDownChildView}>
               <customProps.dropDownIcon2 style={modalStyles.DropDownIcon} />
               <Text style={modalStyles.DropDownText}>{customProps.dropDownText2}</Text>
             </TouchableOpacity>
-            <TouchableOpacity activeOpacity={0.6} style={modalStyles.DropDownChildView}>
+            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={modalStyles.DropDownChildView}>
               <customProps.dropDownIcon3 style={modalStyles.DropDownIcon} />
               <Text style={modalStyles.DropDownText}>{customProps.dropDownText3}</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity activeOpacity={0.6} style={modalStyles.DropDownChildView}>
+            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={modalStyles.DropDownChildView}>
               <customProps.dropDownIcon4 style={modalStyles.DropDownIcon} />
               <Text style={modalStyles.DropDownText}>{customProps.dropDownText4}</Text>
             </TouchableOpacity>
-            <TouchableOpacity activeOpacity={0.6} style={modalStyles.DropDownChildView}>
+            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={modalStyles.DropDownChildView}>
               <customProps.dropDownIcon5 style={modalStyles.DropDownIcon} />
               <Text style={modalStyles.DropDownText}>{customProps.dropDownText5}</Text>
             </TouchableOpacity>

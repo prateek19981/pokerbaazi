@@ -9,17 +9,8 @@ import {
   FlatList,
   TouchableWithoutFeedback,
 } from 'react-native'
-import {
-  LobbyGamesHeader,
-  LobbyTournamentsList,
-  LobbyTournamentFilterButtonsPanel,
-  LobbyTournamentBanner,
-  LobbyTournamentTabs,
-  InternetConnectionErrorState,
-} from '../../components'
 import styles from '../lobby-welcome/lobby-welcome.styles'
 import { useEffect, useState, useRef } from 'react'
-import NetInfo from '@react-native-community/netinfo'
 import AllActiveIcon from './assets/all-active-icon.svg'
 import SatellitesIcon from './assets/satellites-icon.svg'
 import NpsIcon from './assets/nps-icon.svg'
@@ -383,21 +374,13 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
       </Modal>
 
       {blurModal()}
-      {/*, height: footerHeight*/}
       <View style={{ flex: 1 }}>
         <Tab.Navigator
-          // SEE: https://reactnavigation.org/docs/material-top-tab-navigator#initiallayout
           initialLayout={{ width: width, height: 100 }}
           tabBarOptions={{
-            style: {
-              // ...styles.shadow.primary,
-              // borderBottomLeftRadius: 24,
-              // borderBottomRightRadius: 24,
-            },
             indicatorStyle: {
               height: 3,
               width: 52,
-              // borderRadius: 4,
               backgroundColor: Color.BLUE_04,
               marginHorizontal: (width / 4 - 52) / 2,
             },
@@ -407,7 +390,6 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
             labelStyle: { fontSize: 10, justifyContent: 'center', alignItems: 'center' },
             iconStyle: { height: 20, justifyContent: 'center', alignItems: 'center' },
             pressColor: 'transparent',
-            // pressOpacity: 1,
           }}
         >
           <Tab.Screen
