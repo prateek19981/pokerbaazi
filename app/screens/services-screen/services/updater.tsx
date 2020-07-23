@@ -3,24 +3,25 @@ import { Text, TouchableOpacity, ActivityIndicator } from 'react-native'
 import { Box } from '../components/box'
 import { styles } from '../services-screen.styles'
 import { Updater } from '../../../services/updater'
+import env from '../../../config/env'
 
 export interface UpdaterServiceProps {
 }
 
 const update = new Updater({
     apk: {
-      enabled: true,
-      url: 'http://192.168.1.189:3000/public/version-apk.json',
+      enabled: env.CHECK_UPDATES_APK,
+      url: `${env.UPDATE_APK_URL}?time=${new Date().getTime()}`,
     },
     ipa: {
-      enabled: true,
-      url: 'http://192.168.1.189:3000/public/version-ipa.json',
+      enabled: env.CHECK_UPDATES_IPA,
+      url: `${env.UPDATE_IPA_URL}?time=${new Date().getTime()}`,
     },
     app: {
-      enabled: true,
+      enabled: env.CHECK_UPDATES_APP,
     },
-  })
- 
+})
+
 
 export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo(() => {
     const [hasLoading, setLoading] = useState<boolean>(false)
