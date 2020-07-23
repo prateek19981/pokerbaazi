@@ -1,11 +1,21 @@
 import { ViewStyle, TextStyle, StyleSheet } from 'react-native'
-import { Color } from '../../utils/colors'
+import { palette } from '../../theme/palette'
 
 export default StyleSheet.create({
 
   Root: {
     flex: 1,
-    backgroundColor: Color.GREY_F2
+    backgroundColor: palette.grey_F2,
+  } as ViewStyle,
+
+  CashBalanceTitle: {
+    flex: 0.5,
+    alignItems: 'flex-start',
+  } as ViewStyle,
+
+  CashBalanceValue: {
+    flex: 0.5,
+    alignItems: 'flex-end',
   } as ViewStyle,
 
   CashBalanceHeader: {
@@ -15,21 +25,29 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   StaticText: {
-    color: Color.BLACK_27,
+    color: palette.black_27,
     fontSize: 16,
     lineHeight: 19,
-    fontFamily: 'FiraSans-Regular'
   } as TextStyle,
 
   BalanceText: {
-    color: Color.BLACK_27,
+    color: palette.black_27,
     fontSize: 18,
     lineHeight: 22,
-    fontFamily: 'FiraSans-Medium'
+    fontWeight: '600',
   } as TextStyle,
 
-  CardView: {
-    backgroundColor: Color.WHITE
+  MainCardView: {
+    backgroundColor: palette.white,
+    height: 273,
+    marginTop: 7,
+    paddingHorizontal: 14,
+  } as ViewStyle,
+
+  InternalCardView: {
+    backgroundColor: palette.white,
+    height: 113,
+    marginTop: 16,
   } as ViewStyle,
 
   ArrowContainer: {
@@ -49,6 +67,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   SmallCardView: {
+    height: 66,
     marginTop: 16,
     backgroundColor: Color.WHITE
   } as ViewStyle,
@@ -67,12 +86,31 @@ export default StyleSheet.create({
     fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
-  DetailView: {
+  FirstDetailView: {
+    marginTop: 14,
     marginRight: 11,
     marginLeft: 12,
     flexDirection: 'row',
     justifyContent: 'space-between',
     height: 17
+  } as ViewStyle,
+
+  SecondDetailView: {
+    marginTop: 17,
+    marginRight: 11,
+    marginLeft: 12,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    height: 17,
+  } as ViewStyle,
+
+  ThirdDetailView: {
+    marginTop: 16,
+    marginRight: 11,
+    marginLeft: 12,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    height: 17,
   } as ViewStyle,
 
   AmountText: {
@@ -154,6 +192,10 @@ export default StyleSheet.create({
     marginTop: 18
   } as TextStyle,
 
+  DescriptionCardContainer: {
+    marginLeft: 10
+  } as ViewStyle,
+
   DescriptiveRedText: {
     color: Color.RED_D5,
     fontSize: 10,
@@ -209,11 +251,15 @@ export default StyleSheet.create({
     fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
-  FirstTouchableCard: {
+  CardContainer: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     borderRadius: 8,
+  },
+
+  CardIconOffset: {
+    marginLeft: 16,
   },
 
   Input: {
@@ -225,12 +271,15 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   TitleStyle: {
+    fontSize: 22,
     position: 'absolute',
     fontFamily: 'FiraSans-Regular',
     alignSelf: 'center',
     left: 0
   } as TextStyle,
+
   TextInput: {
+    flex: 1,
     fontFamily: 'FiraSans-Regular',
     paddingVertical: 0,
     fontSize: 22,
@@ -238,10 +287,23 @@ export default StyleSheet.create({
     paddingHorizontal: 0,
     color: Color.BLUE_04
   } as TextStyle,
+
+  MobilePrefixContainer: {
+    flexDirection: 'row',
+  } as ViewStyle,
+
   MobilePrefix: {
     flex: 0.08,
     justifyContent: 'center'
   } as ViewStyle,
+
+  MobilePrefixStaticText: {
+    fontSize: 16,
+    lineHeight: 30,
+    color: Color.BLUE_04,
+    fontSize: 22,
+  } as TextStyle,
+
   AnimatedView: {
     flex: 1,
     alignSelf: 'flex-end',
