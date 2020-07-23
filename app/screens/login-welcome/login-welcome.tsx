@@ -12,7 +12,7 @@ export interface LoginWelcomeScreenProps {
 
 const buttonActiveOpacity = 0.6
 
-export const LoginWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = props => {
+export const LoginWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = () => {
   return (
     <SafeAreaView style={styles.Root} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
       <View style={styles.Root}>

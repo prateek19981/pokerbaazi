@@ -15,7 +15,7 @@ const bgImage = require('./assets/bg.png')
 export interface SplashScreenProps {
 }
 
-export const LoginSplash: React.FunctionComponent<SplashScreenProps> = (props) => {
+export const LoginSplash: React.FunctionComponent<SplashScreenProps> = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       clearInterval(interval)

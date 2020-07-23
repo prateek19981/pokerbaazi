@@ -11,7 +11,6 @@ import {
   View,
 } from 'react-native'
 import styles from './login-one-time-password-styles'
-import CardView from 'react-native-cardview'
 import { useFocusEffect } from '@react-navigation/native'
 import { palette } from '../../theme/palette'
 
@@ -31,13 +30,6 @@ export const Otp = props => {
   const [errorMsg, setErrorMsg] = useState('')
   const nextScreen = () => {
   }
-  const [form, setFormState] = useState({
-    otp: '',
-  })
-
-  const onSubmit = async () => {
-    setErrorMsg('')
-  }
 
   const isFocus = index => {
     return hasFocus && index === input.length
@@ -48,7 +40,6 @@ export const Otp = props => {
   const changeText = value => {
     flag && setFlag(false)
     if (/^\d*$/.test(value)) {
-      setFormState({otp: value})
       setValue(value)
       setInput(value.split(''))
       if (value.length === 6) navigateToScreen && nextScreen()
@@ -138,7 +129,7 @@ export const Otp = props => {
     </View>
   )
 }
-export const LoginOneTimePassword: React.FunctionComponent<LoginOneTimePasswordScreenProps> = (props) => {
+export const LoginOneTimePassword: React.FunctionComponent<LoginOneTimePasswordScreenProps> = () => {
   const [timerValue, setTimerValue] = useState(25)
 
   useEffect(() => {

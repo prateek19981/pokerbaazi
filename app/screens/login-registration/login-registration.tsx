@@ -23,7 +23,7 @@ export interface LoginRegistrationScreenProps {
 const buttonActiveOpacity = 0.6
 const maxLengthMobNumber = 10
 
-export const LoginRegistration: React.FunctionComponent<LoginRegistrationScreenProps> = (props) => {
+export const LoginRegistration: React.FunctionComponent<LoginRegistrationScreenProps> = () => {
   const [mobile, setMobile] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')

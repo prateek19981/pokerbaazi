@@ -12,7 +12,7 @@ export interface LoginVerifyMobileScreenProps {
 const buttonActiveOpacity = 0.6
 const MAX_LENGTH = 10
 
-export const LoginVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenProps> = props => {
+export const LoginVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenProps> = () => {
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [mobile, setMobile] = useState('')
 

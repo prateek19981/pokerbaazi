@@ -10,7 +10,7 @@ import {
   View,
 } from 'react-native'
 
-import { TextInput, Card } from 'react-native-paper'
+import { TextInput } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 
@@ -27,7 +27,7 @@ const btnActiveOpacity = 0.6
 const codLength = {min: 10, max: 10}
 const phoneLength = {min: 10, max: 10}
 
-export const LoginInviteRegistration: React.FunctionComponent<LoginRegistrationInviteScreenProps> = (props) => {
+export const LoginInviteRegistration: React.FunctionComponent<LoginRegistrationInviteScreenProps> = () => {
   const navigation = useNavigation()
 
   const [inviteCode, setInviteCode] = useState('')

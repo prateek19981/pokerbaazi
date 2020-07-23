@@ -14,7 +14,7 @@ export interface LoginWithPasswordScreenProps {
 const buttonActiveOpacity = 0.6
 
 export const LoginWithPassword: React.FunctionComponent<LoginWithPasswordScreenProps> = observer(
-  props => {
+  () => {
     const username = 'username'
     const [password, setPassword] = useState('')
     const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
@@ -62,6 +62,7 @@ export const LoginWithPassword: React.FunctionComponent<LoginWithPasswordScreenP
                     activeOpacity={buttonActiveOpacity}
                     style={styles.NextButtonContainer}
                     onPress={onSubmit}
+                    disabled={buttonEnabled}
                   >
                     <Text style={styles.NextText}>Login</Text>
                   </TouchableOpacity>

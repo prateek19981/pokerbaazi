@@ -13,7 +13,7 @@ export interface LoginForgotPasswordScreenProps {
 
 const buttonActiveOpacity = 0.6
 
-export const LoginResetPassword: React.FunctionComponent<LoginForgotPasswordScreenProps> = (props) => {
+export const LoginResetPassword: React.FunctionComponent<LoginForgotPasswordScreenProps> = () => {
   const handleResendEmail = () => Alert.alert('Under Development')
 
   return (
