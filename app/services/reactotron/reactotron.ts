@@ -1,6 +1,6 @@
 import Tron from 'reactotron-react-native'
 import { AsyncStorage } from 'react-native'
-import { RootStore } from '../../models/root-store/root-store'
+import { RootStore } from '../../models'
 import { onSnapshot } from 'mobx-state-tree'
 import { DEFAULT_REACTOTRON_CONFIG, ReactotronConfig } from './reactotron-config'
 import { mst } from 'reactotron-mst'
@@ -81,6 +81,7 @@ export class Reactotron {
    * Hook into the root store for doing awesome state-related things.
    *
    * @param rootStore The root store
+   * @param initialData Data to initially import into the store
    */
   setRootStore(rootStore: any, initialData: any) {
     if (__DEV__) {
@@ -142,7 +143,7 @@ export class Reactotron {
       // Register Custom Commands
       Tron.onCustomCommand({
         title: 'Reset Root Store',
-        description: 'Resets the MST store',
+        Instructions: 'Resets the MST store',
         command: 'resetStore',
         handler: () => {
           console.tron.log('resetting store')
@@ -152,7 +153,7 @@ export class Reactotron {
 
       Tron.onCustomCommand({
         title: 'Reset Navigation State',
-        description: 'Resets the navigation state',
+        Instructions: 'Resets the navigation state',
         command: 'resetNavigation',
         handler: () => {
           console.tron.log('resetting navigation state')
@@ -162,7 +163,7 @@ export class Reactotron {
 
       Tron.onCustomCommand({
         title: 'Go Back',
-        description: 'Goes back',
+        Instructions: 'Goes back',
         command: 'goBack',
         handler: () => {
           console.tron.log('Going back')

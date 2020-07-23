@@ -2,21 +2,34 @@ import React from 'react'
 import * as Font from 'expo-font';
 import {Image, Text, TextInput} from 'react-native'
 
+const defaultFontNames = {
+  'light': 'FiraSans-Light',
+  'regular': 'FiraSans-Regular',
+  'medium': 'FiraSans-Medium',
+  'semibold': 'FiraSans-SemiBold',
+  'bold': 'FiraSans-Bold',
+  'italic': 'FiraSans-Italic',
+}
+
+const defaultFontPaths = {
+  'FiraSans-Light': require('./fonts/FiraSans-Light.ttf'),
+  'FiraSans-Regular': require('./fonts/FiraSans-Regular.ttf'),
+  'FiraSans-Medium': require('./fonts/FiraSans-Medium.ttf'),
+  'FiraSans-SemiBold': require('./fonts/FiraSans-SemiBold.ttf'),
+  'FiraSans-Bold': require('./fonts/FiraSans-Bold.ttf'),
+  'FiraSans-Italic': require('./fonts/FiraSans-Italic.ttf'),
+}
+
 const defaultTextStyle = {
   fontFamily: 'FiraSans-Regular'
 }
 
+export const font = defaultFontNames
+
 export const initFonts = async () => {
 
   // Refer to ./assets/fonts/custom-fonts.md for instructions
-  await Font.loadAsync({
-    'FiraSans-Bold': require('./FiraSans-Bold.ttf'),
-    'FiraSans-Italic': require('./FiraSans-Italic.ttf'),
-    'FiraSans-Light': require('./FiraSans-Light.ttf'),
-    'FiraSans-Medium': require('./FiraSans-Medium.ttf'),
-    'FiraSans-Regular': require('./FiraSans-Regular.ttf'),
-    'FiraSans-SemiBold': require('./FiraSans-SemiBold.ttf'),
-  })
+  await Font.loadAsync(defaultFontPaths)
 
   // @ts-ignore
   Image.defaultProps = Image.defaultProps || {};

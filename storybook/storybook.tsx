@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useEffect } from 'react'
 import { configure, getStorybookUI } from '@storybook/react-native'
-import { initFonts } from '../app/theme/fonts'
+import { initFonts } from '../app/theme'
 
 declare let module
 
@@ -19,6 +19,7 @@ export const StorybookUIRoot: FunctionComponent = () => {
   useEffect(() => {
     ;(async () => {
       await initFonts()
+      // @ts-ignore
       if (typeof __TEST__ === 'undefined' || !__TEST__) {
         const Reactotron = require('../app/services/reactotron')
         const reactotron = new Reactotron.Reactotron()
