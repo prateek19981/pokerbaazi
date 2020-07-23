@@ -38,10 +38,13 @@ export const BoxHeader = ({
     </View>
   )
 }
-export const BoxBody = ({ children }: BoxProps) => {
+export const BoxBody = ({ header, children }: BoxProps) => {
   return (
-    <View style={styles.body}>
-      {children}
+    <View style={[
+      styles.body, 
+      header !== null && styles.hr
+    ]}>
+      { children }
     </View>
   )
 }
@@ -49,7 +52,7 @@ export const BoxBody = ({ children }: BoxProps) => {
 export const Box = (props: BoxProps) => {
   return (
     <View style={styles.container}>
-      { props.header || (<BoxHeader {...props} />) }
+      { props.header && isElement(props.header) || props.header !== null && (<BoxHeader {...props} />) }
       { props.children && (<BoxBody {...props}/>) }
     </View>
   )

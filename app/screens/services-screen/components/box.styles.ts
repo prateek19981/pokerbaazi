@@ -3,8 +3,6 @@ import { color } from '../services-screen.styles'
 
 export default StyleSheet.create({
   body: {
-    borderBottomColor: color.BLACK,
-    borderTopWidth: 0.5,
     marginTop: 10,
     paddingTop: 10,
   },
@@ -21,6 +19,10 @@ export default StyleSheet.create({
     alignItems: "center",
     flexDirection: 'row',
     justifyContent: "center",
+  },
+  hr: {
+    borderTopColor: color.BLACK,
+    borderTopWidth: 0.5,
   },
   headerLeft: {
     flex: 1,

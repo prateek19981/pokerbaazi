@@ -2,8 +2,7 @@ import * as React from 'react'
 import { ParamListBase } from '@react-navigation/native'
 import { NativeStackNavigationProp } from 'react-native-screens/native-stack'
 import { ScrollView, StatusBar, SafeAreaView} from 'react-native'
-import { CodePushScreen } from './services/code-push'
-import { BranchScreen } from './services/branch'
+import { BranchService } from './services/branch'
 import { NotificationsService } from './services/notifications'
 import { FCMService } from './services/fcm-service'
 import { UpdaterService } from './services/updater'
@@ -19,8 +18,7 @@ export const ServicesScreen: React.FunctionComponent<ServiceScreenProps> = (() =
     <SafeAreaView style={styles.conteiner}>
       <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'} />
       <ScrollView >
-        <CodePushScreen/>
-        <BranchScreen/>
+        <BranchService/>
         <FCMService/>
         <NotificationsService/>
         <UpdaterService/>

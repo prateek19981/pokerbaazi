@@ -13,7 +13,9 @@ YellowBox.ignoreWarnings(["ReactNative.NativeModules.LottieAnimationView.pause",
 export const LottieService: React.FunctionComponent<LottieServiceProps> = memo(() => {
    
   return (
-    <Box title={'Lottie'}>
+    <Box
+      header={null}
+      >
         <View style={styles.LottieWrapper}>
             <LottieView
                 source={source}

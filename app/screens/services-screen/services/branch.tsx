@@ -3,10 +3,10 @@ import { TouchableOpacity, Text } from "react-native"
 import branch, { BranchEvent } from 'react-native-branch'
 import { Box } from '../components/box'
 
-export interface BranchScreenProps {
+export interface BranchServiceProps {
 }
 
-export const BranchScreen: React.FunctionComponent<BranchScreenProps> = () => {
+export const BranchService: React.FunctionComponent<BranchServiceProps> = () => {
   useEffect(() => {
     branch.setIdentity("testID")
   }, [])
