@@ -1,7 +1,6 @@
 import * as React from 'react'
 import { useEffect } from 'react'
 import { Image, Text, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 
 import CertifiedRNGIcon from './assets/certified_rng.svg'
 import FastWithdrawalIcon from './assets/fast_withdrawals.svg'
@@ -17,11 +16,8 @@ export interface SplashScreenProps {
 }
 
 export const LoginSplash: React.FunctionComponent<SplashScreenProps> = (props) => {
-  const navigation = useNavigation()
-  const nextScreen = () => navigation.navigate('welcome')
   useEffect(() => {
     const interval = setInterval(() => {
-      nextScreen()
       clearInterval(interval)
     }, 2000)
   }, [])
