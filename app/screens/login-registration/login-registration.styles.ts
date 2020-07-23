@@ -60,14 +60,33 @@ export default StyleSheet.create({
     borderRadius: 6,
     marginHorizontal: 20,
     marginTop: 24,
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+
+    elevation: 5,
   } as ViewStyle,
 
   GoogleButtonContainer: {
     flexDirection: 'row',
-    justifyContent: 'center',
     alignItems: 'center',
     width: '100%',
     height: '100%',
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.23,
+    shadowRadius: 2.62,
+
+    elevation: 7,
   } as ViewStyle,
 
   GoogleCardViewContainer: {
@@ -174,5 +193,18 @@ export default StyleSheet.create({
 
   ScrollViewContentContainer: {
     flexGrow: 1,
+  },
+
+  ErrorTextForTextInput: {
+    marginHorizontal: 10,
+    marginTop: 5,
+    fontSize: 10,
+    color: palette.red_FF,
+  } as TextStyle,
+
+  TextInput: {
+    height: 60,
+    backgroundColor: palette.transparent,
+    fontSize: 14,
   },
 })

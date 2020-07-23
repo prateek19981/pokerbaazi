@@ -1,4 +1,4 @@
-import React, {useRef, useState} from 'react'
+import React, { useState } from 'react'
 import {
   Keyboard,
   KeyboardAvoidingView,
@@ -9,27 +9,19 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
-// import {LoginInput} from '../../../components'
-import CardView from 'react-native-cardview'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import Facebook from '../login-credentials/assets/facebook-logo.svg'
 import Google from '../login-credentials/assets/google-logo.svg'
 import styles from './login-registration.styles'
 import { palette } from '../../theme/palette'
+import { TextInput, Card } from "react-native-paper"
 
 export interface LoginRegistrationScreenProps {
 }
 
 const buttonActiveOpacity = 0.6
 const maxLengthMobNumber = 10
-
-const cardSettings = {
-  cardMaxElevation: 10,
-  mainCardElevation: 10,
-  cardElevation: 2,
-  cornerRadius: 6,
-}
 
 export const LoginRegistration: React.FunctionComponent<LoginRegistrationScreenProps> = (props) => {
   const [mobile, setMobile] = useState('')
@@ -43,10 +35,6 @@ export const LoginRegistration: React.FunctionComponent<LoginRegistrationScreenP
     Keyboard.dismiss()
   }
 
-  const mobileRef = useRef(null)
-  const emailRef = useRef(null)
-  const passwordRef = useRef(null)
-
   const handleMobileTextChange = text => {
     if (/^\d*$/.test(text)) {
       setMobile(text)
@@ -54,21 +42,15 @@ export const LoginRegistration: React.FunctionComponent<LoginRegistrationScreenP
     setErrorMsgForMobile('')
   }
 
-  const handleMobileSubmitEditing = () => console.warn('handleMobileSubmitEditing')
-
   const handleEmailTextChanges = text => {
     setEmail(text)
     setErrorMsgForEmail('')
   }
 
-  const handleEmailSubmitEditing = () => console.warn('handleEmailSubmitEditing')
-
   const handlePasswordChanges = text => {
     setPassword(text)
     setErrorMsgForPassword('')
   }
-
-  const handlePasswordSubmitEditing = () => console.warn('handlePasswordSubmitEditing')
 
   const goToRegisterationWithInvite = () => console.warn('registrationWithInvite')
 
@@ -86,16 +68,12 @@ export const LoginRegistration: React.FunctionComponent<LoginRegistrationScreenP
           contentContainerStyle={styles.ScrollViewContentContainer}
           keyboardShouldPersistTaps={'handled'}
         >
-          <CardView
-            cardElevation={cardSettings.mainCardElevation}
-            cornerRadius={cardSettings.cornerRadius}
+          <View
             style={styles.Form}
           >
             <View style={styles.LoginButtonContainer}>
-              <CardView
-                cardMaxElevation={cardSettings.cardMaxElevation}
+              <Card
                 style={[styles.GoogleCardViewContainer, {marginRight: 10}]}
-                cardElevation={cardSettings.cardElevation}
               >
                 <TouchableOpacity
                   activeOpacity={buttonActiveOpacity}
@@ -105,11 +83,9 @@ export const LoginRegistration: React.FunctionComponent<LoginRegistrationScreenP
                   <Facebook/>
                   <Text style={styles.FacebookText}>Facebook</Text>
                 </TouchableOpacity>
-              </CardView>
-              <CardView
-                cardMaxElevation={cardSettings.cardMaxElevation}
+              </Card>
+              <Card
                 style={styles.GoogleCardViewContainer}
-                cardElevation={cardSettings.cardElevation}
               >
                 <TouchableOpacity
                   activeOpacity={buttonActiveOpacity}
@@ -119,47 +95,50 @@ export const LoginRegistration: React.FunctionComponent<LoginRegistrationScreenP
                   <Google/>
                   <Text style={styles.GoogleText}>Google</Text>
                 </TouchableOpacity>
-              </CardView>
+              </Card>
             </View>
             <Text style={styles.OptionDivider}>or</Text>
-            {/*<LoginInput*/}
-            {/*  placeholder={'Mobile No.'}*/}
-            {/*  keyboardType={'number-pad'}*/}
-            {/*  maxLength={maxLengthMobNumber}*/}
-            {/*  returnKeyType={'done'}*/}
-            {/*  descriptiveText="You’ll receive an OTP for verification"*/}
-            {/*  isError={errorMsgForMobile}*/}
-            {/*  errorText={"errorText"}*/}
-            {/*  value={mobile}*/}
-            {/*  onChangeText={handleMobileTextChange}*/}
-            {/*  reference={mobileRef}*/}
-            {/*  onSubmitEditing={handleMobileSubmitEditing}*/}
-            {/*/>*/}
-            {/*<LoginInput*/}
-            {/*  placeholder={'Email'}*/}
-            {/*  keyboardType={'email-address'}*/}
-            {/*  value={email}*/}
-            {/*  returnKeyType={'next'}*/}
-            {/*  descriptiveText="No spam, we promise!"*/}
-            {/*  isError={errorMsgForEmail}*/}
-            {/*  errorText={"errorText"}*/}
-            {/*  onChangeText={handleEmailTextChanges}*/}
-            {/*  reference={emailRef}*/}
-            {/*  onSubmitEditing={handleEmailSubmitEditing}*/}
-            {/*/>*/}
-            {/*<LoginInput*/}
-            {/*  placeholder={'Password'}*/}
-            {/*  iconVisible={true}*/}
-            {/*  value={password}*/}
-            {/*  returnKeyType={'done'}*/}
-            {/*  secureTextEntry={true}*/}
-            {/*  descriptiveText="Must be 8 to 16 characters with 1 number, 1 alphabet & 1 symbol"*/}
-            {/*  isError={errorMsgForPassword}*/}
-            {/*  errorText={"errorText"}*/}
-            {/*  onChangeText={handlePasswordChanges}*/}
-            {/*  reference={passwordRef}*/}
-            {/*  onSubmitEditing={handlePasswordSubmitEditing}*/}
-            {/*/>*/}
+            <TextInput
+              label="Mobile No."
+              error={false}
+              keyboardType={'number-pad'}
+              maxLength={maxLengthMobNumber}
+              //descriptiveText="You’ll receive an OTP for verification"
+              style={styles.TextInput}
+              value={mobile}
+              onChangeText={text => handleMobileTextChange(text)}
+              focusable={true}
+              showSoftInputOnFocus={false}
+              accessibilityValue={null}
+            />
+            { errorMsgForMobile.length > 0 && (<Text style={styles.ErrorTextForTextInput}>{errorMsgForMobile}</Text>) }
+            <TextInput
+              label="Email."
+              error={false}
+              keyboardType={'email-address'}
+              //descriptiveText="No spam, we promise!"
+              style={styles.TextInput}
+              value={email}
+              onChangeText={text => handleEmailTextChanges(text)}
+              focusable={true}
+              showSoftInputOnFocus={false}
+              accessibilityValue={null}
+            />
+            { errorMsgForEmail.length > 0 && (<Text style={styles.ErrorTextForTextInput}>{errorMsgForEmail}</Text>) }
+            <TextInput
+              label="Password"
+              error={false}
+              //descriptiveText="Must be 8 to 16 characters with 1 number, 1 alphabet & 1 symbol"
+              style={styles.TextInput}
+              value={password}
+              secureTextEntry
+              onChangeText={text => handlePasswordChanges(text)}
+              focusable={true}
+              showSoftInputOnFocus={false}
+              accessibilityValue={null}
+            />
+            { errorMsgForPassword.length > 0 && (<Text style={styles.ErrorTextForTextInput}>{errorMsgForPassword}</Text>) }
+
             <TouchableOpacity
               activeOpacity={1}
               style={styles.RegistrationButton}
@@ -177,7 +156,7 @@ export const LoginRegistration: React.FunctionComponent<LoginRegistrationScreenP
                 <Text style={styles.TermsTextTwo}>T&Cs</Text>
               </Text>
             </TouchableOpacity>
-          </CardView>
+          </View>
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
             style={styles.ContactTextContainer}
