@@ -1,11 +1,11 @@
 import Tron from 'reactotron-react-native'
-import { AsyncStorage } from 'react-native'
-import { RootStore } from '../../models'
-import { onSnapshot } from 'mobx-state-tree'
-import { DEFAULT_REACTOTRON_CONFIG, ReactotronConfig } from './reactotron-config'
-import { mst } from 'reactotron-mst'
-import { clear } from '../../utils/storage'
-import { RootNavigation } from '../../navigation'
+import {AsyncStorage} from 'react-native'
+import {RootStore} from '../../models'
+import {onSnapshot} from 'mobx-state-tree'
+import {DEFAULT_REACTOTRON_CONFIG, ReactotronConfig} from './reactotron-config'
+import {mst} from 'reactotron-mst'
+import {clear} from '../../utils/storage'
+import {RootNavigation} from '../../navigation'
 
 // Teach TypeScript about the bad things we want to do.
 declare global {
@@ -143,7 +143,7 @@ export class Reactotron {
       // Register Custom Commands
       Tron.onCustomCommand({
         title: 'Reset Root Store',
-        Instructions: 'Resets the MST store',
+        description: 'Resets the MST store',
         command: 'resetStore',
         handler: () => {
           console.tron.log('resetting store')
@@ -153,17 +153,17 @@ export class Reactotron {
 
       Tron.onCustomCommand({
         title: 'Reset Navigation State',
-        Instructions: 'Resets the navigation state',
+        description: 'Resets the navigation state',
         command: 'resetNavigation',
         handler: () => {
           console.tron.log('resetting navigation state')
-          RootNavigation.resetRoot({ routes: [] })
+          RootNavigation.resetRoot({routes: []})
         },
       })
 
       Tron.onCustomCommand({
         title: 'Go Back',
-        Instructions: 'Goes back',
+        description: 'Goes back',
         command: 'goBack',
         handler: () => {
           console.tron.log('Going back')

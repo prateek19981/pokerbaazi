@@ -1,0 +1,306 @@
+diff --git a/node_modules/ignite-bowser/build/commands/generate/component.js b/node_modules/ignite-bowser/build/commands/generate/component.js
+index 945dcad..5d7ef06 100644
+--- a/node_modules/ignite-bowser/build/commands/generate/component.js
++++ b/node_modules/ignite-bowser/build/commands/generate/component.js
+@@ -108,7 +108,7 @@ exports.run = function (toolbox) {
+                 case 3:
+                     _a.sent();
+                     barrelExportPath = process.cwd() + "/app/components/index.ts";
+-                    exportToAdd = "export * from \"./" + name + "/" + name + "\"\n";
++                    exportToAdd = "export * from './" + name + "/" + name + "'\n";
+                     if (!filesystem.exists(barrelExportPath)) {
+                         msg = "No '" + barrelExportPath + "' file found. Can't export component." +
+                             "Export your new component manually.";
+@@ -121,7 +121,7 @@ exports.run = function (toolbox) {
+                 case 4:
+                     _a.sent();
+                     // wire up example
+-                    return [4 /*yield*/, patching.prepend("./storybook/storybook-registry.ts", "require(\"../app/components/" + name + "/" + name + ".story\")\n")];
++                    return [4 /*yield*/, patching.prepend("./storybook/storybook-registry.ts", "require('../app/components/" + name + "/" + name + ".story')\n")];
+                 case 5:
+                     // wire up example
+                     _a.sent();
+diff --git a/node_modules/ignite-bowser/build/commands/generate/model.js b/node_modules/ignite-bowser/build/commands/generate/model.js
+index d13dca0..716d474 100644
+--- a/node_modules/ignite-bowser/build/commands/generate/model.js
++++ b/node_modules/ignite-bowser/build/commands/generate/model.js
+@@ -68,7 +68,7 @@ exports.run = function (toolbox) {
+                         },
+                     ];
+                     barrelExportPath = process.cwd() + "/app/models/index.ts";
+-                    exportToAdd = "export * from \"./" + name + "/" + name + "\"\n";
++                    exportToAdd = "export * from './" + name + "/" + name + "'\n";
+                     if (!filesystem.exists(barrelExportPath)) {
+                         msg = "No '" + barrelExportPath + "' file found. Can't export model." +
+                             "Export your new model manually.";
+diff --git a/node_modules/ignite-bowser/build/commands/generate/screen.js b/node_modules/ignite-bowser/build/commands/generate/screen.js
+index cde1620..a797d19 100644
+--- a/node_modules/ignite-bowser/build/commands/generate/screen.js
++++ b/node_modules/ignite-bowser/build/commands/generate/screen.js
+@@ -76,7 +76,7 @@ exports.run = function (toolbox) {
+                     // make the templates
+                     _a.sent();
+                     barrelExportPath = process.cwd() + "/app/screens/index.ts";
+-                    exportToAdd = "export * from \"./" + screenName + "\"\n";
++                    exportToAdd = "export * from './" + screenName + "'\n";
+                     if (!filesystem.exists(barrelExportPath)) {
+                         msg = "No '" + barrelExportPath + "' file found. Can't export screen." +
+                             "Export your new screen manually.";
+diff --git a/node_modules/ignite-bowser/templates/component.story.tsx.ejs b/node_modules/ignite-bowser/templates/component.story.tsx.ejs
+index 97736ff..66cc35f 100644
+--- a/node_modules/ignite-bowser/templates/component.story.tsx.ejs
++++ b/node_modules/ignite-bowser/templates/component.story.tsx.ejs
+@@ -1,16 +1,16 @@
+-import * as React from "react"
+-import { storiesOf } from "@storybook/react-native"
+-import { StoryScreen, Story, UseCase } from "../../../storybook/views"
+-import { <%= props.pascalName %> } from "./<%= props.name %>"
++import * as React from 'react'
++import { storiesOf } from '@storybook/react-native'
++import { StoryScreen, Story, UseCase } from '../../../storybook/views'
++import { <%= props.pascalName %> } from './<%= props.name %>'
+
+ declare const module
+
+-storiesOf("<%= props.pascalName %>", module)
++storiesOf('<%= props.pascalName %>', module)
+   .addDecorator(fn => <StoryScreen>{fn()}</StoryScreen>)
+-  .add("Style Presets", () => (
++  .add('Style Presets', () => (
+     <Story>
+-      <UseCase text="Primary" usage="The primary.">
+-        <<%= props.pascalName %> text="<%= props.pascalName %>" />
++      <UseCase text='Primary' usage='The primary.'>
++        <<%= props.pascalName %> text='<%= props.pascalName %>' />
+       </UseCase>
+     </Story>
+   ))
+diff --git a/node_modules/ignite-bowser/templates/component.tsx.ejs b/node_modules/ignite-bowser/templates/component.tsx.ejs
+index 1e8c5ca..d627cc3 100644
+--- a/node_modules/ignite-bowser/templates/component.tsx.ejs
++++ b/node_modules/ignite-bowser/templates/component.tsx.ejs
+@@ -1,38 +1,20 @@
+-import * as React from "react"
+-import { View, ViewStyle } from "react-native"
+-import { Text } from "../"
+-import { <%= props.camelCaseName %>Styles as styles } from "./<%= props.name %>.styles"
++import * as React from 'react'
++import {ViewStyle, View, Text} from 'react-native'
++import {<%= props.camelCaseName %>Styles as styles} from './<%= props.name %>.styles'
+
+ export interface <%= props.pascalName %>Props {
+-  /**
+-   * Text which is looked up via i18n.
+-   */
+-  tx?: string
+-
+-  /**
+-   * The text to display if not using `tx` or nested components.
+-   */
+   text?: string
+-
+-  /**
+-   * An optional style override useful for padding & margin.
+-   */
+   style?: ViewStyle
+ }
+
+-/**
+- * Stateless functional component for your needs
+- *
+- * Component description here for TypeScript tips.
+- */
+ export function <%= props.pascalName %>(props: <%= props.pascalName %>Props) {
+-  // grab the props
+-  const { tx, text, style, ...rest } = props
+-  const textStyle = { }
++
++  const { text, style, ...rest } = props
+
+   return (
+     <View style={style} {...rest}>
+-      <Text tx={tx} text={text} style={textStyle} />
++      <Text>{text}</Text>
+     </View>
+   )
++
+ }
+diff --git a/node_modules/ignite-bowser/templates/function-component.tsx.ejs b/node_modules/ignite-bowser/templates/function-component.tsx.ejs
+index 827b357..0ffa26d 100644
+--- a/node_modules/ignite-bowser/templates/function-component.tsx.ejs
++++ b/node_modules/ignite-bowser/templates/function-component.tsx.ejs
+@@ -1,30 +1,17 @@
+-import React, { FunctionComponent as Component } from "react"
+-import { View } from "react-native"
+-import { Text } from "../"
+-// import { observer } from "mobx-react-lite"
+-// import { useStores } from "../../models"
+-import { <%= props.camelCaseName %>Styles as styles } from "./<%= props.name %>.styles"
++import React from 'react'
++import { View, Text } from 'react-native'
++import { <%= props.camelCaseName %>Styles as styles } from './<%= props.name %>.styles'
+
+ export interface <%= props.pascalName %>Props {}
+
+-/**
+- * This is a React functional component, ready to
+- *
+- * Component description here for TypeScript tips.
+- */
+-export const <%= props.pascalName %>: Component<<%= props.pascalName %>Props> = props => {
+-  // Note: if you want your componeobservernt to refresh when data is updated in the store,
+-  // wrap this component in `` like so:
+-  // `export const <%= props.pascalName %> = observer(function <%= props.pascalName %> { ... })`
++export const <%= props.pascalName %>: React.FunctionComponent<<%= props.pascalName %>Props> = props => {
+
+-  // Enable this line to retrieve data from the rootStore (or other store)
+-  // const rootStore = useStores()
+-  // or
+-  // const { otherStore, userStore } = useStores()
++  // Create miracle here...
+
+-  return useObserver(() => (
+-    <View style={styles.WRAPPER}>
+-      <Text>Hi Func</Text>
++  return (
++    <View style={styles.Wrapper}>
++      <Text>Dummy Text</Text>
+     </View>
+-  ))
++  )
++
+ }
+diff --git a/node_modules/ignite-bowser/templates/model.ejs b/node_modules/ignite-bowser/templates/model.ejs
+index c8e4d04..3d14868 100644
+--- a/node_modules/ignite-bowser/templates/model.ejs
++++ b/node_modules/ignite-bowser/templates/model.ejs
+@@ -1,21 +1,17 @@
+-import { Instance, SnapshotOut, types } from "mobx-state-tree"
++import { Instance, SnapshotOut, types } from 'mobx-state-tree'
+
+-/**
+- * Model description here for TypeScript hints.
+- */
+ export const <%= props.pascalName %>Model = types
+-  .model("<%= props.pascalName %>")
++  .model('<%= props.pascalName %>')
+   .props({})
+   .views(self => ({})) // eslint-disable-line @typescript-eslint/no-unused-vars
+   .actions(self => ({})) // eslint-disable-line @typescript-eslint/no-unused-vars
+
+   /**
+-  * Un-comment the following to omit model attributes from your snapshots (and from async storage).
+-  * Useful for sensitive data like passwords, or transitive state like whether a modal is open.
+-
+-  * Note that you'll need to import `omit` from ramda, which is already included in the project!
+-  *  .postProcessSnapshot(omit(["password", "socialSecurityNumber", "creditCardNumber"]))
+-  */
++   * Un-comment the following to omit model attributes from your snapshots (and from async storage).
++   * Useful for sensitive data like passwords, or transitive state like whether a modal is open.
++   * Note that you'll need to import `omit` from ramda, which is already included in the project!
++   *  .postProcessSnapshot(omit(['password', 'socialSecurityNumber', 'creditCardNumber']))
++   */
+
+ type <%= props.pascalName %>Type = Instance<typeof <%= props.pascalName %>Model>
+ export interface <%= props.pascalName %> extends <%= props.pascalName %>Type {}
+diff --git a/node_modules/ignite-bowser/templates/model.test.ejs b/node_modules/ignite-bowser/templates/model.test.ejs
+index 830bcf6..3f14e1f 100644
+--- a/node_modules/ignite-bowser/templates/model.test.ejs
++++ b/node_modules/ignite-bowser/templates/model.test.ejs
+@@ -1,7 +1,6 @@
+-import { <%= props.pascalName %>Model, <%= props.pascalName %> } from "./<%= props.name %>"
++import { <%= props.pascalName %>Model, <%= props.pascalName %> } from './<%= props.name %>'
+
+-test("can be created", () => {
++test('can be created', () => {
+   const instance: <%= props.pascalName %> = <%= props.pascalName %>Model.create({})
+-
+   expect(instance).toBeTruthy()
+ })
+diff --git a/node_modules/ignite-bowser/templates/navigator.ejs b/node_modules/ignite-bowser/templates/navigator.ejs
+index aac3f52..e9421d6 100644
+--- a/node_modules/ignite-bowser/templates/navigator.ejs
++++ b/node_modules/ignite-bowser/templates/navigator.ejs
+@@ -1,6 +1,6 @@
+-import { <%= props.navigatorType %> } from "react-navigation"
++import { <%= props.navigatorType %> } from 'react-navigation'
+ import {
+-} from "../screens"
++} from '../screens'
+
+ export const <%= props.pascalName %> = <%= props.navigatorType %>({
+ })
+diff --git a/node_modules/ignite-bowser/templates/rollup-index.ts.ejs b/node_modules/ignite-bowser/templates/rollup-index.ts.ejs
+index 01abb83..f61e06c 100644
+--- a/node_modules/ignite-bowser/templates/rollup-index.ts.ejs
++++ b/node_modules/ignite-bowser/templates/rollup-index.ts.ejs
+@@ -1 +1 @@
+-export * from "./<%= props.name %>"
++export * from './<%= props.name %>'
+diff --git a/node_modules/ignite-bowser/templates/screen.ejs b/node_modules/ignite-bowser/templates/screen.ejs
+index 5dcb67e..d830caf 100644
+--- a/node_modules/ignite-bowser/templates/screen.ejs
++++ b/node_modules/ignite-bowser/templates/screen.ejs
+@@ -1,26 +1,15 @@
+-import React, { FunctionComponent as Component } from "react"
+-import { observer } from "mobx-react-lite"
+-import { ViewStyle } from "react-native"
+-import { Screen, Text } from "../components"
+-// import { useNavigation } from "@react-navigation/native"
+-// import { useStores } from "../models"
+-import { color } from "../theme"
++import React from 'react'
++import { View, Text } from 'react-native'
++import { color, font } from '../../theme'
+
+-const ROOT: ViewStyle = {
+-  backgroundColor: color.palette.black,
+-}
++export const <%= props.pascalName %>: React.FunctionComponent = function <%= props.pascalName %>() {
+
+-export const <%= props.pascalName %>: Component = observer(function <%= props.pascalName %>() {
+-  // Pull in one of our MST stores
+-  // const { someStore, anotherStore } = useStores()
+-  // OR
+-  // const rootStore = useStores()
++  // Create miracle here...
+
+-  // Pull in navigation via hook
+-  // const navigation = useNavigation()
+   return (
+-    <Screen style={ROOT} preset="scroll">
+-      <Text preset="header" tx="<%= props.camelName %>.header" />
+-    </Screen>
++    <View>
++      <Text>{<%= props.camelName %>.header}</Text>
++    </View>
+   )
+-})
++
++}
+diff --git a/node_modules/ignite-bowser/templates/styles.ts.ejs b/node_modules/ignite-bowser/templates/styles.ts.ejs
+index c5a0355..6fefe18 100644
+--- a/node_modules/ignite-bowser/templates/styles.ts.ejs
++++ b/node_modules/ignite-bowser/templates/styles.ts.ejs
+@@ -1,13 +1,16 @@
+-import { ViewStyle, TextStyle } from "react-native"
+-import { color, typography } from "../theme"
++import { ViewStyle, TextStyle } from 'react-native'
++import { color, typography } from '../../theme'
+
+ export const <%= props.camelCaseName %>Styles = {
+-  WRAPPER: {
++
++  Wrapper: {
+     justifyContent: 'center',
+   } as ViewStyle,
+-  TEXT: {
++
++  Text: {
+     fontFamily: typography.primary,
+     fontSize: 14,
+     color: color.primary
+-  } as TextStyle
++  } as TextStyle,
++
+ }

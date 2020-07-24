@@ -5,26 +5,32 @@ import {Image, ScrollView, StatusBar, Text, TouchableOpacity, View} from 'react-
 import styles from './start-screen.styles'
 import ArrowIcon from './assets/arrow.svg'
 import getVersion from '../../utils/version'
+import isStandalone from '../../utils/standalone'
 
 const startLinks = [{
+  enabled: true,
   path: 'welcome',
   title: 'Main Application',
-  Instructions: 'Open login screen or lobby',
+  description: 'Open login screen or lobby',
 }, {
+  enabled: true,
   path: 'storybook',
   title: 'Storybook Prototypes',
-  Instructions: 'Develop and prototype new components',
+  description: 'Develop and prototype new components',
 }, {
+  // Services are only available when building with bare project.
+  // Therefore, for managed workflow we hide this menu item.
+  enabled: isStandalone(),
   path: 'services',
   title: 'Services Test Screen',
-  Instructions: 'Test service integration and binding',
+  description: 'Test service integration and binding',
 }]
 
 export interface StartScreenProps {
   navigation: NativeStackNavigationProp<ParamListBase>
 }
 
-export const StartScreen: React.FunctionComponent<StartScreenProps> = () => {
+export const StartScreen: React.FunctionComponent<StartScreenProps> = function StartScreen() {
 
   const version = getVersion()
   const navigation = useNavigation()
@@ -45,13 +51,13 @@ export const StartScreen: React.FunctionComponent<StartScreenProps> = () => {
           </View>
         </View>
         {
-          startLinks.map((item, index) => (
+          startLinks.map((item, index) => item.enabled && (
             <TouchableOpacity key={index} style={styles.Card} onPress={() => navigation.navigate(item.path)}
-              activeOpacity={0.60}>
+                              activeOpacity={0.60}>
               <Image style={styles.CardImage} source={require('./assets/door.png')}/>
               <View style={styles.CardContent}>
                 <Text style={styles.CardContentTitle}>{item.title}</Text>
-                <Text style={styles.CardContentDescription}>{item.Instructions}</Text>
+                <Text style={styles.CardContentDescription}>{item.description}</Text>
               </View>
               <ArrowIcon style={styles.CardContentArrow}/>
             </TouchableOpacity>

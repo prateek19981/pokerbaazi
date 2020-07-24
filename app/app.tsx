@@ -11,16 +11,15 @@
  */
 import './i18n'
 import './utils/warnings'
-import React, {FunctionComponent as Component, useEffect, useRef, useState} from 'react'
+import React, {useEffect, useRef, useState} from 'react'
 import {NavigationContainerRef} from '@react-navigation/native'
 import {initialWindowSafeAreaInsets, SafeAreaProvider} from 'react-native-safe-area-context'
 import {initFonts} from './theme'
 import * as storage from './utils/storage'
 import {canExit, RootNavigator, setRootNavigation, useBackButtonHandler, useNavigationPersistence,} from './navigation'
 import {RootStore, RootStoreProvider, setupRootStore} from './models'
-import * as SplashScreen from 'expo-splash-screen';
-import {IntroScreen} from "./screens";
-
+import * as SplashScreen from 'expo-splash-screen'
+import {IntroScreen} from './screens'
 // This puts screens in a native ViewController or Activity. If you want fully native
 // stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
 // https://github.com/kmagiera/react-native-screens#using-native-stack-navigator
@@ -33,7 +32,7 @@ export const NAVIGATION_PERSISTENCE_KEY = 'NAVIGATION_STATE'
 /**
  * This is the root component of our app.
  */
-const App: Component<{}> = () => {
+const App: React.FunctionComponent<{}> = () => {
   const navigationRef = useRef<NavigationContainerRef>()
   const [rootStore, setRootStore] = useState<RootStore | undefined>(undefined)
   const [hideIntro, setHideIntro] = useState(false)

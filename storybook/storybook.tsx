@@ -1,24 +1,78 @@
-import React, { FunctionComponent, useEffect } from 'react'
-import { configure, getStorybookUI } from '@storybook/react-native'
-import { initFonts } from '../app/theme'
+import React, {FunctionComponent, useEffect} from 'react'
+// import {Text } from 'react-native'
+import {addons} from '@storybook/addons'
+import {configure, getStorybookUI} from '@storybook/react-native'
 
 declare let module
 
-configure(() => {
-  require('./storybook-registry')
-}, module)
+addons.setConfig({
+  /**
+   * show story component as full screen
+   * @type {Boolean}
+   */
+  isFullscreen: true,
+
+  /**
+   * display panel that shows a list of stories
+   * @type {Boolean}
+   */
+  showNav: true,
+
+  /**
+   * display panel that shows addon configurations
+   * @type {Boolean}
+   */
+  showPanel: true,
+
+  /**
+   * where to show the addon panel
+   * @type {('bottom'|'right')}
+   */
+  panelPosition: 'bottom',
+
+  /**
+   * sidebar tree animations
+   * @type {Boolean}
+   */
+  sidebarAnimations: true,
+
+  /**
+   * enable/disable shortcuts
+   * @type {Boolean}
+   */
+  enableShortcuts: true,
+
+  /**
+   * show/hide tool bar
+   * @type {Boolean}
+   */
+  isToolshown: true,
+
+  /**
+   * theme storybook, see link below
+   */
+  theme: undefined,
+
+  /**
+   * id to select an addon panel
+   * @type {String}
+   */
+  selectedPanel: undefined,
+});
+
+configure(() => require('./storybook-registry'), module)
 
 const StorybookUI = getStorybookUI({
   port: 9001,
   host: 'localhost',
-  onDeviceUI: true,
+  onDeviceUI: false,
   asyncStorage: require('react-native').AsyncStorage,
 })
 
-export const StorybookUIRoot: FunctionComponent = () => {
+export const StorybookRoot: FunctionComponent = () => {
   useEffect(() => {
     ;(async () => {
-      await initFonts()
+      // await initFonts()
       // @ts-ignore
       if (typeof __TEST__ === 'undefined' || !__TEST__) {
         const Reactotron = require('../app/services/reactotron')
@@ -28,5 +82,7 @@ export const StorybookUIRoot: FunctionComponent = () => {
     })()
   }, [])
 
-  return <StorybookUI/>
+  return <>
+    <StorybookUI/>
+  </>
 }

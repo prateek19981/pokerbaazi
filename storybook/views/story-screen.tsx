@@ -1,7 +1,7 @@
 import * as React from 'react'
-import { KeyboardAvoidingView, Platform, ViewStyle } from 'react-native'
+import {KeyboardAvoidingView, Platform, ViewStyle} from 'react-native'
 
-const ROOT: ViewStyle = { backgroundColor: '#f0f0f0', flex: 1 }
+const Root: ViewStyle = {backgroundColor: '#f0f0f0', flex: 1}
 
 export interface StoryScreenProps {
   children?: React.ReactNode
@@ -9,7 +9,7 @@ export interface StoryScreenProps {
 
 const behavior = Platform.OS === 'ios' ? 'padding' : null
 export const StoryScreen = props => (
-  <KeyboardAvoidingView style={ROOT} behavior={behavior} keyboardVerticalOffset={50}>
+  <KeyboardAvoidingView style={Root} behavior={behavior} keyboardVerticalOffset={50}>
     {props.children}
   </KeyboardAvoidingView>
 )
