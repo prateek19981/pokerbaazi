@@ -8,7 +8,6 @@ import {
   TouchableOpacity,
   TouchableWithoutFeedback,
   View,
-  ViewStyle,
 } from 'react-native'
 import {
   InternetConnectionErrorState,
@@ -16,15 +15,18 @@ import {
   LobbyTournamentFilterButtonsPanel,
   LobbyLoader,
 } from '../../components'
-import { color } from '../../theme'
 
-import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { useState, useEffect, useRef } from 'react'
-import NetInfo from '@react-native-community/netinfo'
-import styles from '../lobby-welcome/lobby-welcome.styles'
-import { lobbyGamesHeaderStyles as modalStyles } from '../../components/lobby-games-header/lobby-games-header.styles'
 import Modal from 'react-native-modal'
 import CardView from 'react-native-cardview'
+import { BlurView } from '@react-native-community/blur'
+import NetInfo from '@react-native-community/netinfo'
+
+// import styles from '../lobby-welcome/lobby-welcome.styles'
+import styles from './lobby-ofc.styles'
+import { lobbyGamesHeaderStyles as modalStyles } from '../../components/lobby-games-header/lobby-games-header.styles'
+
 import BackIcon from '../../components/lobby-games-header/assets/back-icon.svg'
 import QuestionIcon from '../../components/lobby-games-header/assets/question-icon.svg'
 import WalletIcon from '../../components/lobby-games-header/assets/wallet-icon.svg'
@@ -32,13 +34,14 @@ import Ellipsis from '../../components/lobby-games-header/assets/ellipsis.svg'
 import MyTickets from '../../components/lobby-games-header/assets/my-tickets.svg'
 import RegisteredTourneys from '../../components/lobby-games-header/assets/registered-tourneys.svg'
 import LeaderBoards from '../../components/lobby-games-header/assets/leader-boards.svg'
-import { BlurView } from '@react-native-community/blur'
 import CrossIcon from '../../components/lobby-games-header/assets/cross-icon.svg'
-import { Color } from '../../utils/colors'
+
+import { palette } from '../../theme/palette'
 
 export interface LobbyOfcScreenProps {}
 
 const buttonActiveOpacity = 0.6
+const tournamentFilter = ['Regular', 'Progressive', 'Ultimate', 'Low']
 
 const customProps = {
   title: 'OFC',
@@ -155,6 +158,7 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
   const navigatingToScreens = () => setNavigationScreen(false)
 
   const _renderListItem = ({ item }) => {
+    const textStyle = customProps.title === item.title ? styles.NavigationTextSelected : modalStyles.NavigationTextNormal
     return (
       <TouchableWithoutFeedback
         style={modalStyles.FlatListItem}
@@ -163,16 +167,7 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
           setItemVar(item)
         }}
       >
-        <Text
-          style={
-            customProps.title === item.title
-              ? {
-                  ...modalStyles.NavigationTextNormal,
-                  ...{ fontSize: 20 },
-                }
-              : modalStyles.NavigationTextNormal
-          }
-        >
+        <Text style={textStyle}>
           {item.title}
         </Text>
       </TouchableWithoutFeedback>
@@ -216,8 +211,8 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
       animationOutTiming={300}
       backdropOpacity={0.5}
       coverScreen={false}
-      onModalHide={() => navigationMethod()}
-      backdropColor={Color.GREY_36}
+      onModalHide={() => console.warn('close modal')}
+      backdropColor={palette.grey_36}
     >
       <BlurView
         style={[
@@ -226,7 +221,7 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
         ]}
         blurType="dark"
         blurAmount={20}
-        reducedTransparencyFallbackColor="white"
+        reducedTransparencyFallbackColor={palette.white}
       />
       <View style={modalStyles.FlatListView}>
         <FlatList
@@ -248,13 +243,17 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
           })}
         />
       </View>
-      <CrossIcon
-        style={modalStyles.CrossIconStyle}
+      <TouchableOpacity
+        activeOpacity={buttonActiveOpacity}
+        style={modalStyles.IconStyle}
+        hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
         onPress={() => {
           dataArr = []
           setNavigationScreen(v => !v)
         }}
-      />
+      >
+        <CrossIcon style={modalStyles.CrossIconStyle} />
+      </TouchableOpacity>
     </Modal>
   )
   return (
@@ -314,10 +313,10 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
         </View>
       </Modal>
       {blurModal()}
-      <View style={{ flex: 1, justifyContent: 'space-between' }}>
-        <View style={{ marginVertical: 6, zIndex: 1 }}>
+      <View style={styles.FilterButtonsPanelWrapper}>
+        <View style={styles.FilterButtonsPanelContainer}>
           <LobbyTournamentFilterButtonsPanel
-            filters={['Regular', 'Progressive', 'Ultimate', 'Low']}
+            filters={tournamentFilter}
           />
         </View>
         {internetConnectionStatus ? (
