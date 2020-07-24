@@ -57,7 +57,7 @@ static void InitializeFlipper(UIApplication *application) {
   #ifdef DEBUG
     [self initializeReactNativeApp];
   #else
-    // EXUpdatesAppController *controller = [EXUpdatesAppController sharedInstance];
+    EXUpdatesAppController *controller = [EXUpdatesAppController sharedInstance];
     controller.delegate = self;
     [controller startAndShowLaunchScreen:self.window];
   #endif
