@@ -18,4 +18,9 @@ export default StyleSheet.create({
     width: 80,
   } as ViewStyle,
 
+  Lottie: {
+    width: 130,
+    height: 130,
+  } as ViewStyle,
+
 })

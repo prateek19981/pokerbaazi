@@ -5,8 +5,8 @@
  * You'll likely spend most of your time in this file.
  */
 import React from 'react'
-import {createStackNavigator} from '@react-navigation/stack'
-import {StartScreen} from '../screens'
+import {createNativeStackNavigator} from 'react-native-screens/native-stack'
+import {StartScreen, TestsScreen} from '../screens'
 
 const {StorybookRoot} = require('./../../storybook')
 
@@ -24,10 +24,11 @@ const {StorybookRoot} = require('./../../storybook')
  */
 export type PrimaryParamList = {
   start: undefined
+  tests: undefined
 }
 
 // Documentation: https://reactnavigation.org/docs/stack-navigator/
-const Stack = createStackNavigator<PrimaryParamList>()
+const Stack = createNativeStackNavigator<PrimaryParamList>()
 
 export function PrimaryNavigator() {
   return (
@@ -38,6 +39,7 @@ export function PrimaryNavigator() {
       }}
     >
       <Stack.Screen name="start" component={StartScreen}/>
+      <Stack.Screen name="tests" component={TestsScreen}/>
       <Stack.Screen name="storybook" component={StorybookRoot}/>
     </Stack.Navigator>
   )
@@ -52,5 +54,5 @@ export function PrimaryNavigator() {
  *
  * `canExit` is used in ./app/app.tsx in the `useBackButtonHandler` hook.
  */
-const exitRoutes = ['start', 'storybook']
+const exitRoutes = ['start', 'tests', 'storybook']
 export const canExit = (routeName: string) => exitRoutes.includes(routeName)

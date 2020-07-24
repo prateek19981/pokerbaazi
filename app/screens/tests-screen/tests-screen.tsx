@@ -1,12 +1,14 @@
 import React, {FunctionComponent as Component, useEffect} from 'react'
 import {StatusBar, Text, TouchableOpacity, View} from 'react-native'
 import {Audio} from 'expo-av'
+import {LottieView} from '../../components'
 import getVersion from '../../utils/version'
 import isStandalone from '../../utils/standalone'
 
 import styles from './tests-screen.styles'
 
 import Card from './assets/card.svg'
+import Lottie from './assets/lottie.json'
 
 const soundFlop = require('./assets/sound-flop.mp3')
 const soundTurn = require('./assets/sound-turn.mp3')
@@ -45,12 +47,11 @@ export const TestsScreen: Component = () => {
       <StatusBar hidden={true}/>
       <Card/>
       <Text style={styles.Version}>{getVersion()}</Text>
-      {/*<LottieView style={styles.Lottie} source={Lottie} autoPlay loop/>*/}
+      <LottieView style={styles.Lottie} source={Lottie} autoPlay loop/>
       <TouchableOpacity onPress={() => playAudio('flop')}><Text>Flop</Text></TouchableOpacity>
       <TouchableOpacity onPress={() => playAudio('turn')}><Text>Turn</Text></TouchableOpacity>
       <TouchableOpacity onPress={() => playAudio('river')}><Text>River</Text></TouchableOpacity>
       <TouchableOpacity onPress={() => playAudio('win')}><Text>Win</Text></TouchableOpacity>
-
       <Text>Is standalone: {isStandalone() ? 'yes' : 'no'}</Text>
     </View>
   )

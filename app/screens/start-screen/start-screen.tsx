@@ -18,6 +18,11 @@ const startLinks = [{
   title: 'Storybook Prototypes',
   description: 'Develop and prototype new components',
 }, {
+  enabled: true,
+  path: 'tests',
+  title: 'Application Components',
+  description: 'Basic application components tests',
+}, {
   // Services are only available when building with bare project.
   // Therefore, for managed workflow we hide this menu item.
   enabled: isStandalone(),

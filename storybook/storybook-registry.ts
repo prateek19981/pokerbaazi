@@ -1,1 +1,1 @@
-require('../app/stories/lottie-view.story')
+require('../app/stories/demo.story')

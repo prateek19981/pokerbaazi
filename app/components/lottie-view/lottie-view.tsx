@@ -151,6 +151,7 @@ export const LottieView: React.FunctionComponent<LottieProps> = props => {
       <Image style={{width: '100%', height: '100%'}} source={require('./stub.png')}/>
     </View>
   ) : (
+    // @ts-ignore
     <RealLottieView {...props} />
   )
 
