@@ -1,5 +1,6 @@
 export const palette = {
   black: '#1d1d1d',
+  black_24: '#242424',
   black_27: '#272933',
   black_0E: '#0E151D',
   black_3C: '#3C3A3B',
@@ -17,6 +18,7 @@ export const palette = {
   grey_90: '#909090',
   grey_8B: '#8B8B8B',
   grey_9B: '#9B9B9B',
+  grey_9D: '#9D9D9D',
   grey_9E: '#9E9E9E',
   grey_E2: '#E2E2E2',
   grey_EC: '#ECECEC',

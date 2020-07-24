@@ -1,20 +1,19 @@
 import { TextStyle, StyleSheet, ViewStyle } from 'react-native'
-import { color } from '../../theme'
-import { Color } from '../../utils/colors'
+import { palette } from '../../theme/palette'
 
 export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
   EnableFilterButton: {
     borderRadius: 8,
-    backgroundColor: Color.GREY_F2,
-    borderColor: Color.GREY_70,
+    backgroundColor: palette.grey_F2,
+    borderColor: palette.grey_70,
     borderWidth: 1,
     marginHorizontal: 8,
   } as ViewStyle,
 
   EnabledTitle: {
     fontSize: 12,
-    fontFamily: 'FiraSans-Medium',
-    color: Color.GREY_70,
+    fontWeight: '600',
+    color: palette.grey_70,
     marginHorizontal: 4,
     lineHeight: 14,
     marginVertical: -2.7,
@@ -29,21 +28,18 @@ export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
   } as ViewStyle,
 
   SortAndFilter: {
-    // flex: 1,
     height: 31,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginVertical: 10,
-    // marginTop: 16,
     marginHorizontal: 20,
-    // marginBottom: 5,
   } as ViewStyle,
 
   SortAndFilterTitle: {
     fontSize: 16,
-    color: Color.BLACK_24,
-    fontFamily: 'FiraSans-Medium',
+    color: palette.black_24,
+    fontWeight: '600',
   } as TextStyle,
 
   ModalStyle: {
@@ -53,15 +49,13 @@ export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
 
   ModalContainer: {
     height: '80%',
-    backgroundColor: Color.WHITE,
+    backgroundColor: palette.white,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
   } as ViewStyle,
 
   BackDropContainer: {
     flex: 5,
-    // backgroundColor: '#00000099',
-    // opacity: 1
   } as ViewStyle,
 
   CloseButtonContainer: {
@@ -72,7 +66,7 @@ export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
   } as ViewStyle,
 
   CloseHandleContainer: {
-    backgroundColor: Color.GREY_9D,
+    backgroundColor: palette.grey_9D,
     height: 4,
     width: 32,
     borderRadius: 5,
@@ -81,15 +75,11 @@ export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
 
   CheckboxFilterContainer: {
     flex: 1,
-    // flexDirection: 'column',
-    // justifyContent: 'center',
     marginTop: 14,
   } as ViewStyle,
 
   BuyInFilterContainer: {
     flex: 1,
-    // flexDirection: 'column',
-    // justifyContent: 'center',
     marginLeft: 16,
     marginTop: 28,
   } as ViewStyle,
@@ -97,28 +87,23 @@ export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
   FilterCategory: {
     flexDirection: 'row',
     borderTopWidth: 1,
-    borderColor: Color.GREY_9E,
+    borderColor: palette.grey_9E,
     flex: 1,
   } as ViewStyle,
 
   FilterCategoryValuesContainer: {
     position: 'absolute',
-    // zIndex: 1000,
-    // top: 0,
-    // bottom: 0,
-    // right: 0,
     left: 4,
     width: '42.5%',
     height: 48,
-    backgroundColor: 'red',
+    backgroundColor: palette.red_AE,
   } as ViewStyle,
 
   FilterCategoryIndicator: {
     position: 'absolute',
-    // zIndex: 10000,
-    borderLeftColor: Color.BLUE_04,
+    borderLeftColor: palette.blue_04,
     borderLeftWidth: 4,
-    backgroundColor: Color.WHITE,
+    backgroundColor: palette.white,
     height: 48,
     left: 0,
     top: 0,
@@ -130,36 +115,35 @@ export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
     height: 48,
     justifyContent: 'center',
   } as ViewStyle,
+
   FilterChecked: {
-    backgroundColor: color.background,
+    backgroundColor: palette.white,
   } as ViewStyle,
 
   FilterOptions: {
     flex: 3,
-    backgroundColor: Color.GREY_FA,
+    backgroundColor: palette.grey_FA,
   } as ViewStyle,
 
   FilterTitle: {
     fontSize: 12,
-    color: Color.GREY_70,
-    fontFamily: 'FiraSans-Regular',
+    color: palette.grey_70,
     marginHorizontal: 5,
   } as TextStyle,
   FilterTitleUnchecked: {
-    color: Color.GREY_70,
+    color: palette.grey_70,
   } as TextStyle,
 
   SelectedFilterValue: {
     fontSize: 10,
-    color: Color.BLUE_04,
-    fontFamily: 'FiraSans-Regular',
+    color: palette.blue_04,
     marginHorizontal: 5,
   } as TextStyle,
 
   ApplyFilter: {
     fontSize: 14,
-    color: Color.WHITE,
-    fontFamily: 'FiraSans-Medium',
+    color: palette.white,
+    fontWeight: '600',
     lineHeight: 42,
   } as TextStyle,
 
@@ -178,7 +162,7 @@ export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
   } as ViewStyle,
 
   ApplyChangesButtonContainer: {
-    backgroundColor: Color.BLUE_04,
+    backgroundColor: palette.blue_04,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 8,
@@ -187,22 +171,20 @@ export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
   FilterOptionsTab: {
     flex: 4,
     borderLeftWidth: 1,
-    borderColor: Color.GREY_9E,
+    borderColor: palette.grey_9E,
   } as ViewStyle,
 
   ModalButtonContainer: {
     flexDirection: 'row',
-    // flex: 2,
     height: 60,
     justifyContent: 'space-around',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderColor: Color.GREY_9E,
+    borderColor: palette.grey_9E,
   } as ViewStyle,
 
   SelectionTitle: {
     fontSize: 12,
-    fontFamily: 'FiraSans-Regular',
     fontWeight: '400',
     lineHeight: 16,
     paddingLeft: 16,
@@ -220,7 +202,7 @@ export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
     height: 16,
     width: 16,
     borderWidth: 1,
-    borderColor: Color.BLUE_04,
+    borderColor: palette.blue_04,
   } as ViewStyle,
 
   PlayersFilterContainer: ({
@@ -228,8 +210,7 @@ export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
   } as unknown) as ViewStyle,
 
   PlayersTitle: {
-    color: Color.BLACK_27,
-    fontFamily: 'FiraSans-Regular',
+    color: palette.black_27,
     fontSize: 14,
   } as TextStyle,
 
@@ -238,7 +219,7 @@ export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
   } as ViewStyle,
 
   RadioButtonTitleSelected: {
-    color: Color.GREY_70,
+    color: palette.grey_70,
   } as TextStyle,
 
   RadioButtonUncheckedIcon: {
@@ -246,12 +227,11 @@ export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
     height: 10,
     width: 10,
     borderWidth: 1,
-    borderColor: Color.BLACK_27,
+    borderColor: palette.black_27,
   } as ViewStyle,
 
   ButtonTitle: {
-    fontFamily: 'FiraSans-Regular',
-    color: Color.GREY_9E,
+    color: palette.grey_9E,
     lineHeight: 16,
     fontSize: 12,
     marginVertical: 5,
@@ -260,7 +240,7 @@ export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
   ButtonContainer: {
     borderWidth: 1,
     borderRadius: 6.35,
-    borderColor: Color.GREY_9E,
+    borderColor: palette.grey_9E,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 7,
@@ -272,13 +252,12 @@ export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
     height: 15,
     width: 15,
     borderWidth: 1,
-    borderColor: Color.BLUE_04,
+    borderColor: palette.blue_04,
   } as ViewStyle,
 
   ClearAllButton: {
-    color: Color.BLUE_04,
+    color: palette.blue_04,
     fontSize: 12,
-    fontFamily: 'FiraSans-Regular',
   } as TextStyle,
 
   BuyInValuesContainer: {
@@ -287,21 +266,19 @@ export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
 
   BuyInTitle: {
     fontSize: 13,
-    color: Color.GREY_70,
-    fontFamily: 'FiraSans-Regular',
+    color: palette.grey_70,
   } as TextStyle,
 
   BuyInRange: {
     fontSize: 20,
-    color: Color.BLACK_24,
-    fontFamily: 'FiraSans-Medium',
+    color: palette.black_24,
+    fontWeight: '600',
     marginTop: 10,
   } as TextStyle,
 
   BuyInLabel: {
     fontSize: 11,
-    color: Color.GREY_70,
-    fontFamily: 'FiraSans-Regular',
+    color: palette.grey_70,
   } as TextStyle,
 
   SliderContainer: {

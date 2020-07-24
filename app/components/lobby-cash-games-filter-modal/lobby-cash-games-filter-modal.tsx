@@ -62,11 +62,6 @@ export const LobbyCashGamesFilterModal: React.FunctionComponent<LobbyCashGamesFi
       buttons[3].selectedFilter[1]('' + lobbyCashGamesFilterStore.buyIn.counter)
     })
 
-    const selectSortBy = (obj, i) => {
-      buttons[0].selectedFilter[1](obj.label)
-      lobbyCashGamesFilterStore.setFilter('sortBy', obj.label, true)
-      setValueIdx(i)
-    }
     const getIdentifier = title => {
       if (title === 'Texas' || title === 'PLO') {
         return 'gameType'
@@ -106,7 +101,7 @@ export const LobbyCashGamesFilterModal: React.FunctionComponent<LobbyCashGamesFi
                     key={i}
                     style={styles.SelectionContainer}
                     activeOpacity={1}
-                    onPress={() => selectSortBy(obj, i)}
+                    onPress={() => console.warn('selectSortBy')}
                   >
                     <RadioButtonInput
                       pointerEvents={'none'}
@@ -119,15 +114,11 @@ export const LobbyCashGamesFilterModal: React.FunctionComponent<LobbyCashGamesFi
                       buttonOuterSize={16}
                       buttonInnerColor={Color.BLUE_04}
                       buttonOuterColor={Color.BLUE_04}
-                      onPress={() => {
-                        selectSortBy(obj, i)
-                      }}
+                      onPress={() => console.warn('selectSortBy')}
                     />
                     <Text
                       suppressHighlighting={true}
-                      onPress={() => {
-                        selectSortBy(obj, i)
-                      }}
+                      onPress={() => console.warn('selectSortBy')}
                       style={[
                         styles.SelectionTitle,
                         lobbyCashGamesFilterStore.sortBy !== obj.label &&
@@ -151,51 +142,18 @@ export const LobbyCashGamesFilterModal: React.FunctionComponent<LobbyCashGamesFi
                   key={index}
                   activeOpacity={1}
                   style={styles.SelectionContainer}
-                  onPress={() => {
-                    setTimeout(() => {
-                      translateFilterCounter(1)
-                      setBlindsFilter(!blindsFilter)
-                      lobbyCashGamesFilterStore.setFilter(
-                        'blinds',
-                        title,
-                        !lobbyCashGamesFilterStore.getCurrentBlindsState(title),
-                      )
-                      buttons[1].selectedFilter[1]('' + lobbyCashGamesFilterStore.blinds.counter)
-                    })
-                  }}
+                  onPress={() => console.warn('buttons[1].check[0]')}
                 >
                   <CheckBox
                     key={index}
                     isChecked={lobbyCashGamesFilterStore.getCurrentBlindsState(title)}
                     checkedImage={<CheckboxFilled width={15} height={15} />}
                     unCheckedImage={<View style={styles.UnCheckedIcon} />}
-                    onClick={() => {
-                      translateFilterCounter(1)
-                      setBlindsFilter(!blindsFilter)
-                      lobbyCashGamesFilterStore.setFilter(
-                        'blinds',
-                        title,
-                        !lobbyCashGamesFilterStore.getCurrentBlindsState(title),
-                      )
-                      buttons[1].selectedFilter[1](
-                        '' + lobbyCashGamesFilterStore.getCounter('blinds'),
-                      )
-                    }}
+                    onClick={() => console.warn('buttons[1].check[0]')}
                   />
                   <Text
                     suppressHighlighting={true}
-                    onPress={() => {
-                      translateFilterCounter(1)
-                      setBlindsFilter(!blindsFilter)
-                      lobbyCashGamesFilterStore.setFilter(
-                        'blinds',
-                        title,
-                        !lobbyCashGamesFilterStore.getCurrentBlindsState(title),
-                      )
-                      buttons[1].selectedFilter[1](
-                        '' + lobbyCashGamesFilterStore.getCounter('blinds'),
-                      )
-                    }}
+                    onPress={() => console.warn('buttons[1].check[0]')}
                     style={[
                       styles.SelectionTitle,
                       !lobbyCashGamesFilterStore.getCurrentBlindsState(title) &&
@@ -218,45 +176,18 @@ export const LobbyCashGamesFilterModal: React.FunctionComponent<LobbyCashGamesFi
                   key={index}
                   activeOpacity={1}
                   style={styles.SelectionContainer}
-                  onPress={() => {
-                    translateFilterCounter(2)
-                    setBlindsFilter(!blindsFilter)
-                    lobbyCashGamesFilterStore.setFilter(
-                      'gameType',
-                      title,
-                      !lobbyCashGamesFilterStore.getCurrentGameTypeState(title),
-                    )
-                    lobbyCashGamesFilterStore.getCounter('gameTpe')
-                  }}
+                  onPress={() => console.warn('buttons[2].check[0]')}
                 >
                   <CheckBox
                     key={index}
                     isChecked={lobbyCashGamesFilterStore.getCurrentGameTypeState(title)}
                     checkedImage={<CheckboxFilled width={15} height={15} />}
                     unCheckedImage={<View style={styles.UnCheckedIcon} />}
-                    onClick={() => {
-                      translateFilterCounter(2)
-                      setBlindsFilter(!blindsFilter)
-                      lobbyCashGamesFilterStore.setFilter(
-                        'gameType',
-                        title,
-                        !lobbyCashGamesFilterStore.getCurrentGameTypeState(title),
-                      )
-                      lobbyCashGamesFilterStore.getCounter('gameTpe')
-                    }}
+                    onClick={() => console.warn('buttons[2].check[0]')}
                   />
                   <Text
                     suppressHighlighting={true}
-                    onPress={() => {
-                      translateFilterCounter(2)
-                      setBlindsFilter(!blindsFilter)
-                      lobbyCashGamesFilterStore.setFilter(
-                        'gameType',
-                        title,
-                        !lobbyCashGamesFilterStore.getCurrentGameTypeState(title),
-                      )
-                      lobbyCashGamesFilterStore.getCounter('gameTpe')
-                    }}
+                    onPress={() => console.warn('buttons[2].check[0]')}
                     style={[
                       styles.SelectionTitle,
                       !lobbyCashGamesFilterStore.getCurrentGameTypeState(title) &&
@@ -325,14 +256,10 @@ export const LobbyCashGamesFilterModal: React.FunctionComponent<LobbyCashGamesFi
           toggleModal(false)
           applySnapshot(lobbyCashGamesFilterStore, filterSnapshot)
         }}
-        // swipeDirection={['down']}
         swipeThreshold={150}
         scrollOffset={1}
         coverScreen={false}
-        // propagateSwipe={true}
-        // hideModalContentWhileAnimating={true}
         onBackButtonPress={() => toggleModal(false)}
-        // backdropTransitionOutTiming={0}
         onModalHide={() => {
           buttons[0].check[1](true)
           for (let i = 1; i < filterOptions.length; i++) {
@@ -484,7 +411,6 @@ export const LobbyCashGamesFilterModal: React.FunctionComponent<LobbyCashGamesFi
             </Animated.View>
             <View style={styles.FilterOptionsTab}>{renderFilter()}</View>
           </View>
-          {/* {  height: insets.bottom !== 0 ? 83 :60 } */}
           <View style={styles.ModalButtonContainer}>
             <View style={styles.FilterResetButton}>
               <TouchableOpacity
@@ -499,7 +425,6 @@ export const LobbyCashGamesFilterModal: React.FunctionComponent<LobbyCashGamesFi
                   syncGameType()
                   setFilterSnapshot(getSnapshot(lobbyCashGamesFilterStore))
                 }}
-                // style={{ marginBottom: insets.bottom !== 0 ? 18 : 0 }}
               >
                 <Text style={styles.ClearAllButton}>Clear All</Text>
               </TouchableOpacity>
