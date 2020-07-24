@@ -1,7 +1,26 @@
-import { TextStyle, ViewStyle, StyleSheet, ImageStyle } from 'react-native'
+import { TextStyle, ViewStyle, StyleSheet, ImageStyle, Dimensions } from "react-native"
 import { palette } from '../../theme/palette'
 
+const { width: viewportWidth, height: viewportHeight } = Dimensions.get('window')
+
 export default StyleSheet.create({
+  MainContainer: {
+    backgroundColor: palette.grey_F2,
+    flex: 1,
+    height: '100%',
+    padding: 0,
+  } as ViewStyle,
+
+  ModalContainer: {
+    justifyContent: 'flex-start',
+    zIndex: 10,
+  } as ViewStyle,
+
+  ModalContentContainer: {
+    position: 'absolute',
+    right: -10,
+  } as ViewStyle,
+
   HeaderCenterCenterButton: {
     flexDirection: 'row',
     justifyContent: 'space-around',
@@ -24,6 +43,41 @@ export default StyleSheet.create({
     borderTopColor: palette.white,
   } as TextStyle,
 
+  Triangle: {
+    borderWidth: 6,
+    width: 10,
+    marginLeft: 190,
+    borderTopColor: 'transparent',
+    borderRightColor: 'transparent',
+    borderBottomColor: palette.white,
+    borderLeftColor: 'transparent',
+  } as ViewStyle,
+
+  DropDownParentView: {
+    width: 168,
+    alignSelf: 'flex-end',
+    backgroundColor: palette.white,
+    borderRadius: 4,
+    zIndex: 10000,
+  } as ViewStyle,
+
+  DropDownChildView: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    paddingHorizontal: 25,
+    paddingVertical: 12,
+    alignItems: 'center',
+  } as ViewStyle,
+
+  DropDownIcon: {
+    justifyContent: 'flex-start',
+  },
+
+  DropDownText: {
+    fontSize: 12,
+    marginLeft: 10,
+  } as TextStyle,
+
   ActionsContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -38,6 +92,34 @@ export default StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   } as ImageStyle,
+
+  CrossIconStyle: {
+    bottom: 40,
+    position: 'absolute',
+    alignSelf: 'center',
+  },
+
+  FlatListItem: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    flex: 1,
+  } as ViewStyle,
+
+  FlatListView: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 370,
+  } as ViewStyle,
+
+  BlurStyle: {
+    position: 'absolute',
+    top: -30,
+    left: -30,
+    bottom: 0,
+    right: 0,
+    height: viewportHeight + 300,
+    width: viewportWidth + 100,
+  } as ViewStyle,
 
   NavigationTextNormal: {
     fontSize: 16,

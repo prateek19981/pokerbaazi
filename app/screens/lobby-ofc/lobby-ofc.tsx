@@ -62,9 +62,7 @@ const customProps = {
   dropDownWidth: 213,
 }
 
-export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(props => {
-  const { width: viewportWidth, height: viewportHeight } = Dimensions.get('window')
-
+export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(() => {
   const [navigationScreen, setNavigationScreen] = useState(false)
   const [showTooltip, setTooltip] = useState(false)
   let contentOffsetY = 0
@@ -96,7 +94,7 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
         <View style={styles.ActionsContainer}>
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
-            style={modalStyles.IconStyle}
+            style={styles.IconStyle}
             hitSlop={styles.HitSlop}
           >
             <customProps.headerIcon2 />
@@ -104,7 +102,7 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
             onPress={infoActionMethod}
-            style={modalStyles.IconStyle}
+            style={styles.IconStyle}
             hitSlop={styles.HitSlop}
           >
             <customProps.headerIcon3 />
@@ -136,10 +134,10 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
   const navigatingToScreens = () => setNavigationScreen(false)
 
   const _renderListItem = ({ item }) => {
-    const textStyle = customProps.title === item.title ? styles.NavigationTextSelected : modalStyles.NavigationTextNormal
+    const textStyle = customProps.title === item.title ? styles.NavigationTextSelected : styles.NavigationTextNormal
     return (
       <TouchableWithoutFeedback
-        style={modalStyles.FlatListItem}
+        style={styles.FlatListItem}
         onPress={() => {
           navigatingToScreens()
           setItemVar(item)
@@ -193,15 +191,12 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
       backdropColor={palette.grey_36}
     >
       <BlurView
-        style={[
-          modalStyles.BlurStyle,
-          { height: viewportHeight + 300, width: viewportWidth + 100 },
-        ]}
+        style={styles.BlurStyle}
         blurType="dark"
         blurAmount={20}
         reducedTransparencyFallbackColor={palette.white}
       />
-      <View style={modalStyles.FlatListView}>
+      <View style={styles.FlatListView}>
         <FlatList
           data={dataArr}
           onScrollBeginDrag={onScrollMomentum}
@@ -223,22 +218,22 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
       </View>
       <TouchableOpacity
         activeOpacity={buttonActiveOpacity}
-        style={modalStyles.IconStyle}
-        hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+        hitSlop={styles.HitSlop}
         onPress={() => {
           dataArr = []
           setNavigationScreen(v => !v)
         }}
       >
-        <CrossIcon style={modalStyles.CrossIconStyle} />
+        <CrossIcon style={styles.CrossIconStyle} />
       </TouchableOpacity>
     </Modal>
   )
+
   return (
-    <View style={[styles.Root, { padding: 0 }]}>
+    <View style={styles.MainContainer}>
       <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue_04} />
       <Modal
-        style={{ justifyContent: 'flex-start', zIndex: 10 }}
+        style={styles.ModalContainer}
         animationIn="fadeIn"
         isVisible={showTooltip}
         coverScreen={false}
@@ -247,15 +242,15 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
         animationInTiming={0.1}
         animationOutTiming={0.1}
         hideModalContentWhileAnimating={true}
-        backdropColor={'transparent'}
+        backdropColor={palette.transparent}
         animationOut="fadeOut"
         onBackdropPress={() => setTooltip(false)}
       >
-        <View style={{ position: 'absolute', right: -10 }}>
-          <View style={modalStyles.Triangle} />
+        <View style={styles.ModalContentContainer}>
+          <View style={styles.Triangle} />
           <CardView
             style={[
-              modalStyles.DropDownParentView,
+              styles.DropDownParentView,
               {
                 height: customProps.dropDownHeight,
                 width: customProps.dropDownWidth,
@@ -266,26 +261,26 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
             cardElevation={20}
             cardMaxElevation={20}
           >
-            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={modalStyles.DropDownChildView}>
-              <customProps.dropDownIcon1 style={modalStyles.DropDownIcon} />
-              <Text style={modalStyles.DropDownText}>{customProps.dropDownText1}</Text>
+            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.DropDownChildView}>
+              <customProps.dropDownIcon1 style={styles.DropDownIcon} />
+              <Text style={styles.DropDownText}>{customProps.dropDownText1}</Text>
             </TouchableOpacity>
-            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={modalStyles.DropDownChildView}>
-              <customProps.dropDownIcon2 style={modalStyles.DropDownIcon} />
-              <Text style={modalStyles.DropDownText}>{customProps.dropDownText2}</Text>
+            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.DropDownChildView}>
+              <customProps.dropDownIcon2 style={styles.DropDownIcon} />
+              <Text style={styles.DropDownText}>{customProps.dropDownText2}</Text>
             </TouchableOpacity>
-            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={modalStyles.DropDownChildView}>
-              <customProps.dropDownIcon3 style={modalStyles.DropDownIcon} />
-              <Text style={modalStyles.DropDownText}>{customProps.dropDownText3}</Text>
+            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.DropDownChildView}>
+              <customProps.dropDownIcon3 style={styles.DropDownIcon} />
+              <Text style={styles.DropDownText}>{customProps.dropDownText3}</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={modalStyles.DropDownChildView}>
-              <customProps.dropDownIcon4 style={modalStyles.DropDownIcon} />
-              <Text style={modalStyles.DropDownText}>{customProps.dropDownText4}</Text>
+            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.DropDownChildView}>
+              <customProps.dropDownIcon4 style={styles.DropDownIcon} />
+              <Text style={styles.DropDownText}>{customProps.dropDownText4}</Text>
             </TouchableOpacity>
-            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={modalStyles.DropDownChildView}>
-              <customProps.dropDownIcon5 style={modalStyles.DropDownIcon} />
-              <Text style={modalStyles.DropDownText}>{customProps.dropDownText5}</Text>
+            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.DropDownChildView}>
+              <customProps.dropDownIcon5 style={styles.DropDownIcon} />
+              <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text>
             </TouchableOpacity>
           </CardView>
         </View>
