@@ -1,7 +1,5 @@
 import * as React from 'react'
-import { observer } from 'mobx-react-lite'
 import {
-  Dimensions,
   FlatList,
   StatusBar,
   Text,
@@ -9,6 +7,7 @@ import {
   TouchableWithoutFeedback,
   View,
 } from 'react-native'
+
 import {
   InternetConnectionErrorState,
   LobbyOfcList,
@@ -16,15 +15,13 @@ import {
   LobbyLoader,
 } from '../../components'
 
-import { useIsFocused, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 import { useState, useEffect, useRef } from 'react'
 import Modal from 'react-native-modal'
 import CardView from 'react-native-cardview'
 import { BlurView } from '@react-native-community/blur'
 
-// import styles from '../lobby-welcome/lobby-welcome.styles'
 import styles from './lobby-ofc.styles'
-import { lobbyGamesHeaderStyles as modalStyles } from '../../components/lobby-games-header/lobby-games-header.styles'
 
 import BackIcon from '../../components/lobby-games-header/assets/back-icon.svg'
 import QuestionIcon from '../../components/lobby-games-header/assets/question-icon.svg'
@@ -62,15 +59,28 @@ const customProps = {
   dropDownWidth: 213,
 }
 
-export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(() => {
+export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = () => {
   const [navigationScreen, setNavigationScreen] = useState(false)
   const [showTooltip, setTooltip] = useState(false)
   let contentOffsetY = 0
   const pageOffsetY = 0
   const flatListRef = useRef(null)
-  const [itemVar, setItemVar] = useState(null)
   const navigation = useNavigation()
-  const [loader, setLoader] = useState(true)
+
+  let dataArr: any = [
+    { title: 'Home', key: 'home' },
+    {
+      title: 'Cash Games',
+      key: 'cashGames',
+    },
+    { title: 'Tournaments', key: 'tournaments' },
+    { title: 'OFC', key: 'ofc' },
+    {
+      title: 'Freerolls & Practice',
+      key: 'freeRollsAndPractice',
+    },
+    { title: 'Sit & Go', key: 'sitAndGo' },
+  ]
 
   const blurModalToggle = () => {
     setNavigationScreen(true)
@@ -112,42 +122,32 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer((
     })
   })
 
-  let dataArr: any = [
-    { title: 'Home', key: 'home' },
-    {
-      title: 'Cash Games',
-      key: 'cashGames',
-    },
-    { title: 'Tournaments', key: 'tournaments' },
-    { title: 'OFC', key: 'ofc' },
-    {
-      title: 'Freerolls & Practice',
-      key: 'freeRollsAndPractice',
-    },
-    { title: 'Sit & Go', key: 'sitAndGo' },
-  ]
-
   const scrollToOffset = offset => {
     flatListRef.current !== null && flatListRef.current.scrollToOffset({ animated: false, offset })
   }
-
-  const navigatingToScreens = () => setNavigationScreen(false)
 
   const _renderListItem = ({ item }) => {
     const textStyle = customProps.title === item.title ? styles.NavigationTextSelected : styles.NavigationTextNormal
     return (
       <TouchableWithoutFeedback
         style={styles.FlatListItem}
-        onPress={() => {
-          navigatingToScreens()
-          setItemVar(item)
-        }}
+        onPress={() => console.warn('navigatingToScreens')}
       >
         <Text style={textStyle}>
           {item.title}
         </Text>
       </TouchableWithoutFeedback>
     )
+  }
+
+  const renderContent = (isInternetConnection, isLoading) => {
+    if (!isInternetConnection) {
+      return (<InternetConnectionErrorState connectionStatus={isInternetConnection}/>)
+    }
+    if (isLoading) {
+      return (<LobbyLoader visible={isLoading} />)
+    }
+    return (<LobbyOfcList />)
   }
 
   const addingValuesInListOnEndReached = () => {
@@ -292,14 +292,8 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer((
             filters={tournamentFilter}
           />
         </View>
-        {internetConnectionStatus ? (
-          <InternetConnectionErrorState connectionStatus={true} />
-        ) : loader ? (
-          <LobbyLoader visible={loader} />
-        ) : (
-          <LobbyOfcList />
-        )}
+        {renderContent(true, false)}
       </View>
     </View>
   )
-})
+}
