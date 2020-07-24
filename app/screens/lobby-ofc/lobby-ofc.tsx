@@ -21,7 +21,6 @@ import { useState, useEffect, useRef } from 'react'
 import Modal from 'react-native-modal'
 import CardView from 'react-native-cardview'
 import { BlurView } from '@react-native-community/blur'
-import NetInfo from '@react-native-community/netinfo'
 
 // import styles from '../lobby-welcome/lobby-welcome.styles'
 import styles from './lobby-ofc.styles'
@@ -66,9 +65,6 @@ const customProps = {
 export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(props => {
   const { width: viewportWidth, height: viewportHeight } = Dimensions.get('window')
 
-  const isFocused = useIsFocused()
-  const [connected, setConnected] = useState(false)
-  const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
   const [navigationScreen, setNavigationScreen] = useState(false)
   const [showTooltip, setTooltip] = useState(false)
   let contentOffsetY = 0
@@ -77,18 +73,6 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
   const [itemVar, setItemVar] = useState(null)
   const navigation = useNavigation()
   const [loader, setLoader] = useState(true)
-
-  useEffect(() => {
-    if (isFocused) {
-      NetInfo.fetch().then(state => {
-        setInternetConnectionStatus(!state.isConnected)
-        setConnected(state.isConnected)
-      })
-    }
-    setTimeout(() => {
-      setLoader(false)
-    }, 1000)
-  }, [isFocused])
 
   const blurModalToggle = () => {
     setNavigationScreen(true)
@@ -101,19 +85,19 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
     navigation.setOptions({
       headerCenter: () => (
         <TouchableOpacity
-          style={{ flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center' }}
+          style={styles.HeaderCenterCenterButton}
           onPress={blurModalToggle}
         >
-          <Text style={modalStyles.TitleText}>{customProps.title}</Text>
-          <View style={modalStyles.HeaderTextTriangle}></View>
+          <Text style={styles.HeaderTitleText}>{customProps.title}</Text>
+          <View style={styles.HeaderTextTriangle} />
         </TouchableOpacity>
       ),
       headerRight: () => (
-        <View style={modalStyles.ActionsContainer}>
+        <View style={styles.ActionsContainer}>
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
             style={modalStyles.IconStyle}
-            hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+            hitSlop={styles.HitSlop}
           >
             <customProps.headerIcon2 />
           </TouchableOpacity>
@@ -121,7 +105,7 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
             activeOpacity={buttonActiveOpacity}
             onPress={infoActionMethod}
             style={modalStyles.IconStyle}
-            hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+            hitSlop={styles.HitSlop}
           >
             <customProps.headerIcon3 />
           </TouchableOpacity>
@@ -129,12 +113,6 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
       ),
     })
   })
-
-  const getConnectionStatus = () => {
-    NetInfo.fetch().then(state => {
-      setInternetConnectionStatus(!state.isConnected)
-    })
-  }
 
   let dataArr: any = [
     { title: 'Home', key: 'home' },
@@ -258,7 +236,7 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
   )
   return (
     <View style={[styles.Root, { padding: 0 }]}>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={Color.BLUE_04} />
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue_04} />
       <Modal
         style={{ justifyContent: 'flex-start', zIndex: 10 }}
         animationIn="fadeIn"
@@ -320,7 +298,7 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = observer(p
           />
         </View>
         {internetConnectionStatus ? (
-          <InternetConnectionErrorState connectionStatus={getConnectionStatus} />
+          <InternetConnectionErrorState connectionStatus={true} />
         ) : loader ? (
           <LobbyLoader visible={loader} />
         ) : (
