@@ -1,5 +1,5 @@
-import { StyleSheet } from 'react-native'
-import { color, font } from '../../theme'
+import {StyleSheet} from 'react-native'
+import {colors, fonts} from '../../theme'
 
 export default StyleSheet.create({
 
@@ -21,14 +21,14 @@ export default StyleSheet.create({
     justifyContent: 'center',
   },
   LogoText: {
-    color: color.palette.black,
-    fontFamily: font.medium,
+    color: colors.palette.black,
+    fontFamily: fonts.medium,
     fontSize: 24,
     lineHeight: 32,
   },
   LogoTextSuper: {
-    color: color.palette.black,
-    fontFamily: font.medium,
+    color: colors.palette.black,
+    fontFamily: fonts.medium,
     fontSize: 8,
   },
 
@@ -42,20 +42,20 @@ export default StyleSheet.create({
     marginBottom: 16,
   },
   VersionLabel: {
-    color: color.palette.lightGrey,
-    fontFamily: font.regular,
+    color: colors.palette.lightGrey,
+    fontFamily: fonts.regular,
     lineHeight: 24,
   },
   VersionValue: {
-    color: color.palette.orangeDarker,
-    fontFamily: font.medium,
+    color: colors.palette.orangeDarker,
+    fontFamily: fonts.medium,
     lineHeight: 32,
     fontSize: 18,
   },
 
   Card: {
     flexDirection: 'row',
-    backgroundColor: color.palette.white,
+    backgroundColor: colors.palette.white,
     borderRadius: 8,
     width: '100%',
     height: 70,
@@ -83,15 +83,15 @@ export default StyleSheet.create({
   },
 
   CardContentTitle: {
-    color: color.palette.black,
-    fontFamily: font.medium,
+    color: colors.palette.black,
+    fontFamily: fonts.medium,
     fontSize: 12,
     lineHeight: 18,
   },
 
   CardContentDescription: {
-    color: color.palette.lightGrey,
-    fontFamily: font.regular,
+    color: colors.palette.lightGrey,
+    fontFamily: fonts.regular,
     fontSize: 10,
     lineHeight: 16,
   },

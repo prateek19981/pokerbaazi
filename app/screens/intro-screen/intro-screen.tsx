@@ -9,7 +9,7 @@ import IntroScreenProps from './intro-screen.props'
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's utilized.
 
-export const IntroScreen: FunctionComponent<IntroScreenProps> = function (props) {
+export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
 
   const fadeOutValue = useRef(new Animated.Value(1)).current
 

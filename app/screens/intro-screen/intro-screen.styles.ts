@@ -1,11 +1,11 @@
 import {ImageStyle, StyleSheet, ViewStyle} from 'react-native'
-import {color} from '../../theme'
+import {colors} from '../../theme'
 
 export default StyleSheet.create({
 
   Container: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: color.palette.white,
+    backgroundColor: colors.palette.white,
   } as ViewStyle,
 
   Logo: {

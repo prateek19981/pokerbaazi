@@ -14,9 +14,11 @@ import './utils/warnings'
 import React, {useEffect, useRef, useState} from 'react'
 import {NavigationContainerRef} from '@react-navigation/native'
 import {initialWindowSafeAreaInsets, SafeAreaProvider} from 'react-native-safe-area-context'
-import {initFonts} from './theme'
+import {ThemeProvider} from 'react-native-elements'
+import {initFonts, initIcons, initTheme} from './theme'
 import * as storage from './utils/storage'
-import {canExit, RootNavigator, setRootNavigation, useBackButtonHandler, useNavigationPersistence} from './navigation'
+import {canExit, RootNavigator} from './navigation'
+import {setRootNavigation, useBackButtonHandler, useNavigationPersistence} from './utils/navigation'
 import {RootStore, RootStoreProvider, setupRootStore} from './models'
 import * as SplashScreen from 'expo-splash-screen'
 import {IntroScreen} from './screens'
@@ -35,6 +37,7 @@ export const NAVIGATION_PERSISTENCE_KEY = 'NAVIGATION_STATE'
 const App: React.FunctionComponent<{}> = () => {
   const navigationRef = useRef<NavigationContainerRef>()
   const [rootStore, setRootStore] = useState<RootStore | undefined>(undefined)
+  const [rootTheme, setRootTheme] = useState(null)
   const [hideIntro, setHideIntro] = useState(false)
 
   setRootNavigation(navigationRef)
@@ -50,6 +53,8 @@ const App: React.FunctionComponent<{}> = () => {
     ;(async () => {
       await SplashScreen.preventAutoHideAsync()
       await initFonts()
+      await initIcons()
+      await initTheme(setRootTheme)
       await setupRootStore(setRootStore)
     })()
   }, [])
@@ -58,17 +63,19 @@ const App: React.FunctionComponent<{}> = () => {
   // In the meantime, don't render anything. This will be the background
   // color set in native by rootView's background color. You can replace
   // with your own loading component if you wish.
-  if (!rootStore) return null
+  if (!rootStore || !rootTheme) return null
 
   // otherwise, we're ready to render the app
   return (
-    <RootStoreProvider value={rootStore}>
-      <SafeAreaProvider initialSafeAreaInsets={initialWindowSafeAreaInsets}>
-        <RootNavigator ref={navigationRef} initialState={initialNavigationState}
-                       onStateChange={onNavigationStateChange}/>
-        {hideIntro || (<IntroScreen onFinished={() => setHideIntro(true)}/>)}
-      </SafeAreaProvider>
-    </RootStoreProvider>
+    <ThemeProvider theme={rootTheme}>
+      <RootStoreProvider value={rootStore}>
+        <SafeAreaProvider initialSafeAreaInsets={initialWindowSafeAreaInsets}>
+          <RootNavigator ref={navigationRef} initialState={initialNavigationState}
+                         onStateChange={onNavigationStateChange}/>
+          {hideIntro || (<IntroScreen onFinished={() => setHideIntro(true)}/>)}
+        </SafeAreaProvider>
+      </RootStoreProvider>
+    </ThemeProvider>
   )
 }
 

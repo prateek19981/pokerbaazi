@@ -1,5 +1,5 @@
 import {StyleSheet, TextStyle, ViewStyle} from 'react-native'
-import {color} from '../../theme'
+import {colors} from '../../theme'
 
 export default StyleSheet.create({
 
@@ -7,7 +7,7 @@ export default StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: color.palette.white,
+    backgroundColor: colors.palette.white,
   } as ViewStyle,
 
   Version: {

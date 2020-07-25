@@ -1,6 +1,5 @@
 import * as React from 'react'
-import {ParamListBase, useNavigation} from '@react-navigation/native'
-import {NativeStackNavigationProp} from 'react-native-screens/native-stack'
+import {useNavigation} from '@react-navigation/native'
 import {Image, ScrollView, StatusBar, Text, TouchableOpacity, View} from 'react-native'
 import styles from './start-screen.styles'
 import ArrowIcon from './assets/arrow.svg'
@@ -9,33 +8,29 @@ import isStandalone from '../../utils/standalone'
 
 const startLinks = [{
   enabled: true,
-  path: 'welcome',
+  path: 'PrimaryStack',
   title: 'Main Application',
   description: 'Open login screen or lobby',
 }, {
   enabled: true,
-  path: 'storybook',
+  path: 'Storybook',
   title: 'Storybook Prototypes',
   description: 'Develop and prototype new components',
 }, {
   enabled: true,
-  path: 'tests',
+  path: 'Tests',
   title: 'Application Components',
   description: 'Basic application components tests',
 }, {
   // Services are only available when building with bare project.
   // Therefore, for managed workflow we hide this menu item.
   enabled: isStandalone(),
-  path: 'services',
+  path: 'Services',
   title: 'Services Test Screen',
   description: 'Test service integration and binding',
 }]
 
-export interface StartScreenProps {
-  navigation: NativeStackNavigationProp<ParamListBase>
-}
-
-export const StartScreen: React.FunctionComponent<StartScreenProps> = function StartScreen() {
+export const StartScreen: React.FunctionComponent = (props) => {
 
   const version = getVersion()
   const navigation = useNavigation()

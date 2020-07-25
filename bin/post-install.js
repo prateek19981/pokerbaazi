@@ -13,25 +13,28 @@ const os = require('os')
   // Make sure we're set up correctly
   {command: 'solidarity'},
 
+  // Apply patches
+  {command: 'patch-package'},
+
   // Kill the metro bundler if it's running.
-  {
-    command: 'pkill -f "cli.js start" || set exit 0',
-    onlyPlatforms: ['darwin', 'linux'],
-  },
+  // {
+  //   command: 'pkill -f "cli.js start" || set exit 0',
+  //   onlyPlatforms: ['darwin', 'linux'],
+  // },
 
   // Make sure our native modules are androidX-happy
-  {command: 'jetify'},
+  // {command: 'jetify'},
 
   // Install pods
-  {command: 'pod repo update'},
-  {command: 'pod-install'},
+  // {command: 'pod repo update'},
+  // {command: 'pod-install'},
 
   // on iOS, make sure our native modules are installed
-  {
-    command: 'RUBYOPT="-W0" pod install',
-    cwd: 'ios',
-    onlyPlatforms: ['darwin'],
-  },
+  // {
+  //   command: 'RUBYOPT="-W0" pod install',
+  //   cwd: 'ios',
+  //   onlyPlatforms: ['darwin'],
+  // },
 ]
   .filter(({onlyPlatforms}) => !onlyPlatforms || onlyPlatforms.includes(os.platform()))
   .forEach(commandAndOptions => {

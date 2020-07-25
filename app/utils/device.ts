@@ -64,7 +64,7 @@ function setAccessibility() {
 
 setAccessibility()
 
-const constants = {
+const device = {
   /* Platform */
   orientations,
   isAndroid,
@@ -144,4 +144,4 @@ setStatusBarHeight()
 
 Dimensions.addEventListener('change', updateConstants)
 
-export default constants
+export default device
