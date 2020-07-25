@@ -23,7 +23,7 @@
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>CodePushDeploymentKey</key>
-	<string>hvirxvdAxG3QHMQ6LYoAgUM7iv9tmj8HkeqTU</string>
+	<string>CodePushDeploymentKey</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
@@ -59,9 +59,9 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
 	<key>branch_app_domain</key>
-	<string>pokerneo.app.link</string>
+	<string>branch_app_domain</string>
 	<key>branch_key</key>
-	<string>key_live_mfMXhwEBSEBjyD3hRnbeOolaFtm1AfnS</string>
+	<string>branch_key</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>itms-apps</string>
