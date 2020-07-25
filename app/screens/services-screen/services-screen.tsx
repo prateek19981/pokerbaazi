@@ -8,6 +8,7 @@ import { FCMService } from './services/fcm-service'
 import { UpdaterService } from './services/updater'
 import { LottieService } from './services/lottie'
 import { styles } from './services-screen.styles'
+import testID from '../../utils/test-id'
 
 export interface ServiceScreenProps {
   navigation: NativeStackNavigationProp<ParamListBase>
@@ -15,7 +16,7 @@ export interface ServiceScreenProps {
 
 export const ServicesScreen: React.FunctionComponent<ServiceScreenProps> = (() => {
   return (
-    <SafeAreaView style={styles.conteiner}>
+    <SafeAreaView style={styles.conteiner} {...testID('ServicesScreen')} >
       <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'} />
       <ScrollView >
         <BranchService/>
