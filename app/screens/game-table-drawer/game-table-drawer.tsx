@@ -57,8 +57,6 @@ function CustomDrawerContent(props) {
     return source
   }
 
-  // @ts-ignore
-  // @ts-ignore
   return (
     <SafeAreaView
       edges={Platform.OS === 'ios' ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
