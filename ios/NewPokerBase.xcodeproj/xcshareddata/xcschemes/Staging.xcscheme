@@ -32,11 +32,21 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "NewPokerBaseTests.xctest"
-               BlueprintName = "NewPokerBaseTests">
+               BlueprintIdentifier = "A594B79D240F9FF60070E7C0"
+               BuildableName = "screenshots.xctest"
+               BlueprintName = "screenshots"
+               ReferencedContainer = "container:NewPokerBase.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "A594B7BC240FADFD0070E7C0"
+               BuildableName = "screens.xctest"
+               BlueprintName = "screens"
+               ReferencedContainer = "container:NewPokerBase.xcodeproj">
+            </BuildableReference>
          </TestableReference>
       </Testables>
    </TestAction>
