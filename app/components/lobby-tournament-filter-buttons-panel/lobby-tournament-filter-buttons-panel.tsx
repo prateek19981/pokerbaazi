@@ -5,7 +5,7 @@ import { useRef, useState } from 'react'
 
 import { LobbyTournamentFilterPanelProps } from './lobby-tournament-filter-panel-props'
 import { lobbyTournamentFilterButtonsPanelStyles as styles } from './lobby-tournament-filter-buttons-panel.styles'
-// import { LobbyCashGamesFilterModal } from '..'
+import { LobbyCashGamesFilterModal } from '../../components'
 import CrossIcon from './assets/cross-icon.svg'
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
 
@@ -39,16 +39,16 @@ export const LobbyTournamentFilterButtonsPanel: React.FunctionComponent<LobbyTou
         overScrollMode={'always'}
         showsHorizontalScrollIndicator={false}
       >
-        {/*<LobbyCashGamesFilterModal*/}
-        {/*  blindsFilterValues={blindsFilterValues}*/}
-        {/*  buyInFilterValues={buyInFilterValues}*/}
-        {/*  gameTypeFilterValues={gameTypeFilterValues}*/}
-        {/*  sortByValues={sortByValues}*/}
-        {/*  filterOptions={filterOptions}*/}
-        {/*  _filterButtonRef={_filterButton}*/}
-        {/*  visible={modalVisible}*/}
-        {/*  toggleModal={() => setModalVisible(modalVisible)}*/}
-        {/*/>*/}
+        <LobbyCashGamesFilterModal
+          blindsFilterValues={blindsFilterValues}
+          buyInFilterValues={buyInFilterValues}
+          gameTypeFilterValues={gameTypeFilterValues}
+          sortByValues={sortByValues}
+          filterOptions={filterOptions}
+          _filterButtonRef={_filterButton}
+          visible={modalVisible}
+          toggleModal={() => setModalVisible(modalVisible)}
+        />
         <View>
           <TouchableOpacity
             style={styles.OverlayFilterButtonContainer}

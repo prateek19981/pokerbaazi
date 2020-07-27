@@ -290,7 +290,7 @@ export const lobbyCashGamesFilterModalStyles = StyleSheet.create({
   SliderContentContainer: {
     flex: 1,
     justifyContent: 'center',
-  } as ViewStyle,
+  },
 
   Slider: {
     width: '30%',
