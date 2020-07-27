@@ -101,7 +101,7 @@ const CustomDrawerContent = (props) => {
             </TouchableOpacity>
             <TouchableOpacity
               onPress={onPressLogout}
-              style={[styles.DrawerIconTextContainer, { paddingBottom: 31 }]}
+              style={styles.LastDrawerIconTextContainer}
             >
               <HandHistoryIcon />
               <Text style={styles.DrawerListText}>Logout</Text>

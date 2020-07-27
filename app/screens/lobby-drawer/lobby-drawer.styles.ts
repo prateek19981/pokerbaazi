@@ -59,6 +59,13 @@ export default StyleSheet.create({
     marginTop: 31,
   } as ViewStyle,
 
+  LastDrawerIconTextContainer: {
+    flexDirection: 'row',
+    marginLeft: 22,
+    marginTop: 31,
+    paddingBottom: 31,
+  } as ViewStyle,
+
   DrawerListText: {
     marginLeft: 17,
     fontSize: 14,
