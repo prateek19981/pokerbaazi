@@ -101,6 +101,7 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = () => {
           <View style={styles.HeaderTextTriangle} />
         </TouchableOpacity>
       ),
+
       headerRight: () => (
         <View style={styles.ActionsContainer}>
           <TouchableOpacity

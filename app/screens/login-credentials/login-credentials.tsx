@@ -19,6 +19,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { loginCredentialsStyles as styles } from './login-credentials.styles'
 import { palette } from '../../theme/palette'
+import { LoginInput } from '../../components'
 
 export interface LoginCredentialsProps {}
 
@@ -86,17 +87,27 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
               <Text style={styles.OptionDivider}>or</Text>
             </View>
             <View style={styles.MarginH10}>
-              <TextInput
-                label="Email/Mobile/Username"
-                error={false}
-                style={styles.TextInput}
+              <LoginInput
+                placeholder={'Email/Mobile/Username'}
                 value={emailMobileUsername}
+                returnKeyType={'next'}
+                isError={errorMsgForEmailMobileUsername}
+                errorText={'errorText'}
                 onChangeText={text => handleOnTextChange(text)}
-                focusable={true}
-                showSoftInputOnFocus={false}
-                accessibilityValue={null}
+                reference={null}
+                onSubmitEditing={() => {}}
               />
-              { errorMsgForEmailMobileUsername.length > 0 && (<Text style={styles.ErrorText}>{errorMsgForEmailMobileUsername}</Text>) }
+              {/*<TextInput*/}
+              {/*  label="Email/Mobile/Username"*/}
+              {/*  error={false}*/}
+              {/*  style={styles.TextInput}*/}
+              {/*  value={emailMobileUsername}*/}
+              {/*  onChangeText={text => handleOnTextChange(text)}*/}
+              {/*  focusable={true}*/}
+              {/*  showSoftInputOnFocus={false}*/}
+              {/*  accessibilityValue={null}*/}
+              {/*/>*/}
+              {/*{ errorMsgForEmailMobileUsername.length > 0 && (<Text style={styles.ErrorText}>{errorMsgForEmailMobileUsername}</Text>) }*/}
             </View>
             <View style={styles.LoginButtonWrapperContainer}>
               <TouchableOpacity

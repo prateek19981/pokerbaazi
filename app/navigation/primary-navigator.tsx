@@ -53,7 +53,7 @@ export function PrimaryNavigator() {
         gestureEnabled: true,
       }}
     >
-      <Stack.Screen name="intro" component={LobbyOffers} />
+      <Stack.Screen name="intro" component={LoginCredentials} />
     </Stack.Navigator>
   )
 }
