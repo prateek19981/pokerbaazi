@@ -1,5 +1,5 @@
 {
-  "version": "0.0.12+staging.hard.force",
+  "version": "0.0.13+staging.hard.force",
   "scripts": {
     "start": "react-native start",
     "android": "react-native run-android",
