@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Animated, FlatList, Text, View } from 'react-native'
-import { LobbyOfcListItem } from "../../components"
+import { LobbyOfcListItem } from ".."
 import { lobbyOfcListStyles as styles } from "./lobby-ofc-list.styles"
 import { useState } from 'react'
 import data from './data/data.json'
@@ -18,7 +18,7 @@ export const LobbyOfcList: React.FunctionComponent<LobbyOfcListProps> = () => {
   }
   const _renderEmptyListComponent = () => {
     return (
-      <View style={{ justifyContent: 'center', alignItems: 'center', flex: 1 }}>
+      <View style={styles.EmptyListContainer}>
         <Text>No tables match your filter criteria.</Text>
       </View>
     )
@@ -26,7 +26,7 @@ export const LobbyOfcList: React.FunctionComponent<LobbyOfcListProps> = () => {
   return (
     <View style={styles.Wrapper}>
       <FlatList
-        contentContainerStyle={{ paddingVertical: 6 }}
+        contentContainerStyle={styles.ContentFlatList}
         data={data}
         bounces={true}
         overScrollMode={'always'}

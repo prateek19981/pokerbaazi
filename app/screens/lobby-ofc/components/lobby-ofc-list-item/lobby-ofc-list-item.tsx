@@ -19,7 +19,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
   return (
     <View style={styles.Wrapper}>
       <CardView
-        style={{ marginHorizontal: 16, marginVertical: 12 }}
+        style={styles.CardView}
         cornerOverlap={true}
         cornerRadius={8}
         cardElevation={20}
@@ -27,10 +27,10 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
       >
         <CardContainer
           onCardPress={() => console.warn("on Ofc Tap")}
-          style={{ borderRadius: 8}}
+          style={styles.CardContainer}
         >
           <View style={styles.ContentContainer}>
-            <View style={[styles.Content, { width: 100 }]}>
+            <View style={styles.Content}>
               <Image
                 style={styles.ContentIcon}
                 source={blindsIcon}
@@ -40,7 +40,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
               </Text>
               <Text style={styles.ContentText}>Points</Text>
             </View>
-            <View style={[styles.Content, { width: 100 }]}>
+            <View style={styles.Content}>
               <Image
                 style={styles.ContentIcon}
                 source={playersIcon}
@@ -50,7 +50,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
               </Text>
               <Text style={styles.ContentText}>Playing</Text>
             </View>
-            <View style={[styles.Content, { width: 60 }]}>
+            <View style={styles.BottomContent}>
               <Image
                 style={styles.ContentIcon}
                 source={buyInIcon}

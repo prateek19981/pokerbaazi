@@ -1,5 +1,5 @@
 import { ImageStyle, TextStyle, ViewStyle, StyleSheet } from 'react-native'
-import { Color } from '../../utils/colors'
+import { palette } from '../../../../theme/palette'
 
 export const lobbyOfcListStyles = StyleSheet.create({
   Wrapper: {
@@ -9,7 +9,6 @@ export const lobbyOfcListStyles = StyleSheet.create({
 
   Gradient: {
     height: 18,
-    // width: '100%',
     zIndex: 100,
     position: 'absolute',
     top: 0,
@@ -19,9 +18,12 @@ export const lobbyOfcListStyles = StyleSheet.create({
   } as ViewStyle,
 
   Content: {
-    // backgroundColor:'red'
     flexDirection: 'row',
   } as ViewStyle,
+
+  ContentFlatList: {
+    paddingVertical: 6,
+  },
 
   ContentIcon: {
     position: 'absolute',
@@ -30,11 +32,16 @@ export const lobbyOfcListStyles = StyleSheet.create({
     opacity: 0.9,
   } as ImageStyle,
 
+  EmptyListContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
   ContentValue: {
     paddingVertical: 5,
     paddingLeft: 45,
     fontSize: 12,
-    fontFamily: 'FiraSans-Regular',
-    color: Color.GREY_52,
+    color: palette.grey_57,
   } as TextStyle,
 })

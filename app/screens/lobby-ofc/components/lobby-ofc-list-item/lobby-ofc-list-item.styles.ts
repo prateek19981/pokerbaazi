@@ -1,5 +1,5 @@
 import { ImageStyle, TextStyle, ViewStyle, StyleSheet } from 'react-native'
-import { Color } from '../../utils/colors'
+import { palette } from '../../../../theme/palette'
 
 export const lobbyOfcListItemStyles = StyleSheet.create({
   Wrapper: {
@@ -38,12 +38,20 @@ export const lobbyOfcListItemStyles = StyleSheet.create({
     elevation: 1000,
   } as ViewStyle,
 
+  CardView: {
+    marginHorizontal: 16,
+    marginVertical: 12,
+  } as ViewStyle,
+
+  CardContainer: {
+    borderRadius: 8,
+  } as ViewStyle,
+
   ContentContainer: {
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    // backgroundColor: '#FFFFFF',
 
     paddingTop: 23,
     paddingBottom: 17,
@@ -53,15 +61,21 @@ export const lobbyOfcListItemStyles = StyleSheet.create({
     overflow: 'visible',
     borderRadius: 8
   } as ViewStyle,
+
   Content: {
+    width: 100
+  } as ViewStyle,
+
+  BottomContent: {
+    width: 60
   } as ViewStyle,
 
   GameTypeBadgeText: {
     lineHeight: 19,
     textAlign: 'center',
-    color: Color.WHITE,
+    color: palette.white,
     fontSize: 10,
-    fontFamily: 'FiraSans-Medium',
+    fontWeight: '600',
   } as TextStyle,
 
   PlaceholderContent: {
@@ -82,15 +96,14 @@ export const lobbyOfcListItemStyles = StyleSheet.create({
     paddingLeft: 20,
     fontSize: 16,
     lineHeight: 32,
-    fontFamily: 'FiraSans-Medium',
+    fontWeight: '600',
     opacity: 0.9,
-    color: Color.BLACK_27,
+    color: palette.black_27,
   } as TextStyle,
 
   ContentText: {
     fontSize: 10,
-    fontFamily: 'FiraSans-Regular',
-    color: Color.GREY_9A,
+    color: palette.grey_9B,
     marginLeft: 1
   } as TextStyle,
 })
