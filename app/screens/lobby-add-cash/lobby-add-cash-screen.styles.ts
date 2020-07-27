@@ -42,12 +42,34 @@ export default StyleSheet.create({
     height: 273,
     marginTop: 7,
     paddingHorizontal: 14,
+    borderRadius: 10,
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+
+    elevation: 4,
   } as ViewStyle,
 
   InternalCardView: {
     backgroundColor: palette.white,
     height: 113,
     marginTop: 16,
+    borderRadius: 10,
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+
+    elevation: 4,
   } as ViewStyle,
 
   ArrowContainer: {
@@ -69,7 +91,18 @@ export default StyleSheet.create({
   SmallCardView: {
     height: 66,
     marginTop: 16,
-    backgroundColor: palette.white
+    backgroundColor: palette.white,
+    borderRadius: 10,
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+
+    elevation: 4,
   } as ViewStyle,
 
   OtherGreyStaticText: {

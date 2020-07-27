@@ -14,7 +14,6 @@ import {
   KeyboardAvoidingView,
 } from 'react-native'
 import styles from './lobby-add-cash-screen.styles'
-import CardView from 'react-native-cardview'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
 import { useFocusEffect } from '@react-navigation/native'
@@ -83,13 +82,8 @@ export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps
 
     const addCashCardView = () => {
       return (
-        <CardView
+        <View
           style={styles.MainCardView}
-          cornerOverlap={true}
-          cornerRadius={8}
-          setClipChildren={true}
-          cardElevation={2}
-          cardMaxElevation={2}
         >
           <View style={styles.CouponContainer}>
             <View style={styles.AnimatedView}>
@@ -241,19 +235,14 @@ export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps
               Assam, Nagaland, Odisha, Sikkim or Telangana
             </Text>
           </Text>
-        </CardView>
+        </View>
       )
     }
 
     const offerCardView = () => {
       return (
-        <CardView
+        <View
           style={styles.SmallCardView}
-          cornerOverlap={true}
-          cornerRadius={8}
-          setClipChildren={true}
-          cardElevation={2}
-          cardMaxElevation={2}
         >
           <CardContainer
             style={styles.CardContainer}
@@ -268,19 +257,14 @@ export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps
               <View style={styles.Arrow} />
             </View>
           </CardContainer>
-        </CardView>
+        </View>
       )
     }
 
     const depositCardView = () => {
       return (
-        <CardView
+        <View
           style={styles.SmallCardView}
-          cornerOverlap={true}
-          cornerRadius={8}
-          setClipChildren={true}
-          cardElevation={2}
-          cardMaxElevation={2}
         >
           <CardContainer
             style={styles.CardContainer}
@@ -295,7 +279,7 @@ export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps
               <View style={styles.Arrow} />
             </View>
           </CardContainer>
-        </CardView>
+        </View>
       )
     }
 
@@ -327,13 +311,8 @@ export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps
 
             {addCashCardView()}
 
-            <CardView
+            <View
               style={styles.InternalCardView}
-              cornerOverlap={true}
-              cornerRadius={8}
-              setClipChildren={true}
-              cardElevation={2}
-              cardMaxElevation={2}
             >
               <View style={styles.FirstDetailView}>
                 <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
@@ -349,7 +328,7 @@ export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps
                 <Text style={styles.OtherGreyStaticText}>KYC Status</Text>
                 <Text style={styles.GreenText}>Approved</Text>
               </View>
-            </CardView>
+            </View>
             {offerCardView()}
             {depositCardView()}
           </ScrollView>
