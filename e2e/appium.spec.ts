@@ -8,6 +8,8 @@ let appium: Appium
 const isBrowserstack: boolean = String(process.env.BROWSERSTACK) === 'true'
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
 
+
+
 jest
   .setTimeout(
     (isBrowserstack && 90000) ||
@@ -32,6 +34,10 @@ afterAll(async () => {
 
 describe('Create session (wdio)', () => {
   it("ServicesScreen", async (): Promise<void> => {
+    if (process.env.IOS) {
+        console.log(await browser.getAlertText())
+        await browser.acceptAlert()
+    }
     const logo = await browser.$('~ServicesScreen')
     const logoExist = await logo.waitForExist(60000)
     expect(logoExist).toBeTruthy()
