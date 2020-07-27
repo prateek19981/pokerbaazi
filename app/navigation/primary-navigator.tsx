@@ -22,6 +22,7 @@ import {
   LobbyAddCashScreen,
   LobbyOfc,
   LobbyOffers,
+  LobbyDrawer,
 } from '../screens'
 
 
@@ -53,7 +54,7 @@ export function PrimaryNavigator() {
         gestureEnabled: true,
       }}
     >
-      <Stack.Screen name="intro" component={LoginCredentials} />
+      <Stack.Screen name="intro" component={LobbyDrawer} />
     </Stack.Navigator>
   )
 }
