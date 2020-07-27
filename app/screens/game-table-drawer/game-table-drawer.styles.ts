@@ -1,3 +1,4 @@
+import React from "react"
 import { ImageStyle, TextStyle, ViewStyle, StyleSheet } from 'react-native'
 import { palette } from "../../theme/palette"
 
@@ -111,11 +112,11 @@ export default StyleSheet.create({
 
   DropDownCloseIcon: {
     transform: [{ rotate: '0deg' }],
-  },
+  } as {},
 
   DropDownOpenIcon: {
     transform: [{ rotate: '90deg' }],
-  },
+  } as {},
 
   DropDownContainer: {
     marginLeft: 22,
