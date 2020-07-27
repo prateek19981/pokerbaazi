@@ -19,7 +19,6 @@ import { LobbyOfcList } from './components'
 import { useNavigation } from '@react-navigation/native'
 import { useState, useEffect, useRef } from 'react'
 import Modal from 'react-native-modal'
-import CardView from 'react-native-cardview'
 import { BlurView } from '@react-native-community/blur'
 
 import styles from './lobby-ofc.styles'
@@ -250,7 +249,7 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = () => {
       >
         <View style={styles.ModalContentContainer}>
           <View style={styles.Triangle} />
-          <CardView
+          <View
             style={[
               styles.DropDownParentView,
               {
@@ -258,10 +257,6 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = () => {
                 width: customProps.dropDownWidth,
               },
             ]}
-            cornerOverlap={true}
-            cornerRadius={5}
-            cardElevation={20}
-            cardMaxElevation={20}
           >
             <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.DropDownChildView}>
               <customProps.dropDownIcon1 style={styles.DropDownIcon} />
@@ -284,7 +279,7 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = () => {
               <customProps.dropDownIcon5 style={styles.DropDownIcon} />
               <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text>
             </TouchableOpacity>
-          </CardView>
+          </View>
         </View>
       </Modal>
       {blurModal()}

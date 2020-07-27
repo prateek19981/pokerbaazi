@@ -1,8 +1,8 @@
 import * as React from "react"
 import { Image, Text, View } from 'react-native'
+import { Card } from 'react-native-paper'
 import { lobbyOfcListItemStyles as styles } from "./lobby-ofc-list-item.styles"
 import Presets from './lobby-ofc-list-item.presets'
-import CardView from 'react-native-cardview'
 import { CardContainer } from '../../../../components'
 
 const blindsIcon = require('./assets/cash-games-blinds-icon.png')
@@ -18,12 +18,10 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
 
   return (
     <View style={styles.Wrapper}>
-      <CardView
+      <Card
         style={styles.CardView}
-        cornerOverlap={true}
-        cornerRadius={8}
-        cardElevation={20}
-        cardMaxElevation={20}
+        focusable={false}
+        accessibilityValue={null}
       >
         <CardContainer
           onCardPress={() => console.warn("on Ofc Tap")}
@@ -60,7 +58,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
             </View>
           </View>
         </CardContainer>
-      </CardView>
+      </Card>
       <View style={[styles.GameTypeBadge, Presets[item.gameId]]}>
         <Text style={styles.GameTypeBadgeText}>{item && item.gameId.toUpperCase()}</Text>
       </View>
