@@ -90,7 +90,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
                                 activeOpacity={0.3}
                                 accessibilityRole="button"
                             >
-                                <Text style={{ textAlign: 'right' }}> Dwnload </Text>
+                                <Text style={{ textAlign: 'right' }}> Download </Text>
                             </TouchableOpacity>
                             )
                         
