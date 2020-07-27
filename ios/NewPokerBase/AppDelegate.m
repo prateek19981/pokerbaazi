@@ -109,11 +109,11 @@ static void InitializeFlipper(UIApplication *application) {
  #endif
 }
 
-// - (void)appController:(EXUpdatesAppController *)appController didStartWithSuccess:(BOOL)success {
-//   appController.bridge = [self initializeReactNativeApp];
-//   EXSplashScreenService *splashScreenService = (EXSplashScreenService *)[UMModuleRegistryProvider getSingletonModuleForClass:[EXSplashScreenService class]];
-//   [splashScreenService showSplashScreenFor:self.window.rootViewController];
-// }
+- (void)appController:(EXUpdatesAppController *)appController didStartWithSuccess:(BOOL)success {
+  appController.bridge = [self initializeReactNativeApp];
+  EXSplashScreenService *splashScreenService = (EXSplashScreenService *)[UMModuleRegistryProvider getSingletonModuleForClass:[EXSplashScreenService class]];
+  [splashScreenService showSplashScreenFor:self.window.rootViewController];
+}
 
 -(BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity restorationHandler:(void (^)(NSArray *restorableObjects))restorationHandler {
   return [RNBranch continueUserActivity:userActivity];
