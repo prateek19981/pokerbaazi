@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Animated, FlatList, Text, View } from 'react-native'
+import { FlatList, Text, View } from 'react-native'
 import { LobbyOfcListItem } from ".."
 import { lobbyOfcListStyles as styles } from "./lobby-ofc-list.styles"
 import { useState } from 'react'
@@ -11,9 +11,9 @@ export const LobbyOfcList: React.FunctionComponent<LobbyOfcListProps> = () => {
   const [refresh, setRefresh] = useState(false)
   const _renderListItem = ({ item }) => {
     return (
-      <Animated.View>
+      <View>
         <LobbyOfcListItem item={item} />
-      </Animated.View>
+      </View>
     )
   }
   const _renderEmptyListComponent = () => {
