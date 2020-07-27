@@ -1,0 +1,11 @@
+[
+  {
+    "id": "card-1",
+    "gameId": 1,
+    "bigBlind": 40.00,
+    "coinType": 1,
+    "playersCount": 4,
+    "minBuyIn": 200,
+    "smallBlind": 20.00
+  }
+]

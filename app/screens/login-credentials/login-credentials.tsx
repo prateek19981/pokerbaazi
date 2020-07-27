@@ -1,0 +1,144 @@
+import * as React from 'react'
+import { useState } from 'react'
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StatusBar,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native'
+
+import Facebook from './assets/facebook-logo.svg'
+import Google from './assets/google-logo.svg'
+
+import { TextInput, Card } from 'react-native-paper'
+import { SafeAreaView } from 'react-native-safe-area-context'
+
+import { loginCredentialsStyles as styles } from './login-credentials.styles'
+import { palette } from '../../theme/palette'
+import { LoginInput } from '../../components'
+
+export interface LoginCredentialsProps {}
+
+const buttonActiveOpacity = 0.6
+
+export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = () => {
+  const [emailMobileUsername, setEmailMobileUsername] = useState('')
+  const [errorMsgForEmailMobileUsername, setErrorMsgForEmailMobileUsername] = useState('')
+
+  const onSubmit = async () => {
+    Keyboard.dismiss()
+  }
+
+  const handleOnTextChange = text => {
+    setEmailMobileUsername(text)
+    setErrorMsgForEmailMobileUsername('')
+  }
+
+  return (
+    <SafeAreaView style={styles.ParentContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={ palette.blue_04 }/>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : null}
+        keyboardVerticalOffset={64}
+        style={styles.Fill}
+      >
+        <ScrollView
+          contentContainerStyle={styles.ScrollContainer}
+          keyboardShouldPersistTaps={'handled'}
+        >
+          <View
+            style={styles.CardWrapper}
+          >
+            <View style={styles.LoginButtonContainer}>
+              <Card
+                style={styles.GoogleCardViewContainer}
+                focusable={false}
+                accessibilityValue={null}
+              >
+                <TouchableOpacity
+                  activeOpacity={buttonActiveOpacity}
+                  style={styles.GoogleButtonContainer}
+                  onPress={() => console.warn('navigateToDrawer')}
+                >
+                  <Facebook/>
+                  <Text style={styles.FacebookText}>Facebook</Text>
+                </TouchableOpacity>
+              </Card>
+              <Card
+                style={styles.GoogleCardViewContainer}
+                focusable={false}
+                accessibilityValue={null}
+              >
+                <TouchableOpacity
+                  activeOpacity={buttonActiveOpacity}
+                  style={styles.GoogleButtonContainer}
+                  onPress={() => console.warn('navigateToDrawer')}
+                >
+                  <Google/>
+                  <Text style={styles.GoogleText}>Google</Text>
+                </TouchableOpacity>
+              </Card>
+            </View>
+            <View>
+              <Text style={styles.OptionDivider}>or</Text>
+            </View>
+            <View style={styles.MarginH10}>
+              <LoginInput
+                placeholder={'Email/Mobile/Username'}
+                value={emailMobileUsername}
+                returnKeyType={'next'}
+                isError={errorMsgForEmailMobileUsername}
+                errorText={'errorText'}
+                onChangeText={text => handleOnTextChange(text)}
+                reference={null}
+                onSubmitEditing={() => {}}
+              />
+              {/*<TextInput*/}
+              {/*  label="Email/Mobile/Username"*/}
+              {/*  error={false}*/}
+              {/*  style={styles.TextInput}*/}
+              {/*  value={emailMobileUsername}*/}
+              {/*  onChangeText={text => handleOnTextChange(text)}*/}
+              {/*  focusable={true}*/}
+              {/*  showSoftInputOnFocus={false}*/}
+              {/*  accessibilityValue={null}*/}
+              {/*/>*/}
+              {/*{ errorMsgForEmailMobileUsername.length > 0 && (<Text style={styles.ErrorText}>{errorMsgForEmailMobileUsername}</Text>) }*/}
+            </View>
+            <View style={styles.LoginButtonWrapperContainer}>
+              <TouchableOpacity
+                activeOpacity={buttonActiveOpacity}
+                style={styles.NextButtonContainer}
+                onPress={onSubmit}
+              >
+                <Text style={styles.NextText}>Login</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+          <TouchableOpacity
+            activeOpacity={buttonActiveOpacity}
+            style={styles.ContactTextContainer}
+            onPress={() => console.warn('gotoWebView')}
+          >
+            <Text style={styles.ContactTextOne}>Need Help?</Text>
+            <Text style={styles.ContactTextTwo}>Contact Us</Text>
+          </TouchableOpacity>
+          <View style={styles.RegisterContainer}>
+            <TouchableOpacity
+              hitSlop={styles.RegisterBtnHitSlop}
+              activeOpacity={buttonActiveOpacity}
+              onPress={() => console.warn('navigateToRegister')}
+            >
+              <Text style={styles.NotMemberText}>Not a member?</Text>
+              <Text style={styles.RegisterText}>Register</Text>
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  )
+}
