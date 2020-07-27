@@ -10,10 +10,11 @@ import {
 
 import {
   InternetConnectionErrorState,
-  LobbyOfcList,
   LobbyTournamentFilterButtonsPanel,
   LobbyLoader,
 } from '../../components'
+
+import { LobbyOfcList } from './components'
 
 import { useNavigation } from '@react-navigation/native'
 import { useState, useEffect, useRef } from 'react'
