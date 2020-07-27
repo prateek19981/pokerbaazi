@@ -1,7 +1,9 @@
-import { ViewStyle, StyleSheet } from "react-native"
+import {StyleSheet, ViewStyle} from 'react-native'
 
-export const webviewScreenStyles = StyleSheet.create({
+export const styles = StyleSheet.create({
   Wrapper: {
-    justifyContent: 'center'
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: '#FAFBFC',
   } as ViewStyle
 })
