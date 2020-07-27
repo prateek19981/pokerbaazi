@@ -5,13 +5,37 @@
  * will use once logged in.
  */
 import React from 'react'
-import {StatusBar} from 'react-native'
-import {NavigationContainer, NavigationContainerRef} from '@react-navigation/native'
-import {createNativeStackNavigator} from 'react-native-screens/native-stack'
-import {PrimaryNavigator} from './primary-navigator'
-import {GuestNavigator} from './guest-navigator'
-import {StartScreen, TestsScreen} from "../screens";
-import {StorybookRoot} from '../../storybook'
+import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
+import { createNativeStackNavigator } from 'react-native-screens/native-stack'
+
+import {
+
+  StartScreen,
+  TestsScreen,
+
+  GuestWelcomeScreen,
+  GuestLoginScreen,
+  GuestRegisterScreen,
+  GuestRegisterCodeScreen,
+
+  CashierAddCashScreen,
+  CashierWithdrawScreen,
+  CashierVerificationScreen,
+  CashierTransactionsScreen,
+
+  TourneysListScreen,
+  TourneysListItemModal,
+  TourneysListSatelliteModal,
+
+} from '../screens'
+
+import {
+  StorybookRoot,
+} from '../../storybook'
+
+import {
+  LobbyNavigator
+} from './lobby-navigator'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -27,64 +51,73 @@ export type RootParamList = {
   Start: undefined
   Tests: undefined
   Storybook: undefined
-  PrimaryStack: undefined
-  GuestStack: undefined
+
+  GuestWelcome: undefined
+  GuestLogin: undefined
+  GuestRegister: undefined
+  GuestRegisterCode: undefined
+
+  LobbyStack: undefined
+
+  CashierAddCash: undefined
+  CashierWithdraw: undefined
+  CashierVerification: undefined
+  CashierTransactions: undefined
+
+  TourneysList: undefined
+  TourneysListItem: undefined
+  TourneysListSatellite: undefined
 }
 
 const Stack = createNativeStackNavigator<RootParamList>()
 
-const isLoggedIn = true
-
 const RootStack = () => {
   return (
-    <>
-      <StatusBar
-        barStyle="light-content"
-        hidden={false}
-        backgroundColor="#061853"
-        translucent={true}
-        networkActivityIndicatorVisible={true}
-      />
+    <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: true }}>
 
+      <Stack.Screen name="Start" component={StartScreen}/>
+      <Stack.Screen name="Tests" component={TestsScreen}/>
+      <Stack.Screen name="Storybook" component={StorybookRoot}/>
 
-      <Stack.Navigator screenOptions={{headerShown: false, gestureEnabled: true}}>
+      <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen}/>
+      <Stack.Screen name="GuestLogin" component={GuestLoginScreen}/>
+      <Stack.Screen name="GuestRegister" component={GuestRegisterScreen}/>
+      <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen}/>
 
-        <Stack.Screen name="Start" component={StartScreen}/>
-        <Stack.Screen name="Tests" component={TestsScreen}/>
-        <Stack.Screen name="Storybook" component={StorybookRoot}/>
+      <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
 
-        {/*{isLoggedIn ? (*/}
-        <Stack.Screen name="PrimaryStack" component={PrimaryNavigator}/>
-        {/*) : (*/}
-        <Stack.Screen name="GuestStack" component={GuestNavigator}/>
-        {/*)}*/}
-      </Stack.Navigator>
+      <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
+      <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen}/>
+      <Stack.Screen name="CashierVerification" component={CashierVerificationScreen}/>
+      <Stack.Screen name="CashierTransactions" component={CashierTransactionsScreen}/>
 
-      {/*<Stack.Navigator*/}
-      {/*  screenOptions={{*/}
-      {/*    headerShown: false,*/}
-      {/*    gestureEnabled: true,*/}
-      {/*  }}*/}
-      {/*>*/}
-      {/*  <Stack.Screen*/}
-      {/*    name="primaryStack"*/}
-      {/*    component={PrimaryNavigator}*/}
-      {/*    options={{*/}
-      {/*      headerShown: false,*/}
-      {/*    }}*/}
-      {/*  />*/}
-      {/*</Stack.Navigator>*/}
-    </>
+      <Stack.Screen name="TourneysList" component={TourneysListScreen}/>
+      <Stack.Screen name="TourneysListItem" component={TourneysListItemModal}/>
+      <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal}/>
+
+    </Stack.Navigator>
   )
 }
 
 export const RootNavigator = React.forwardRef<NavigationContainerRef,
   Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
-  return (
-    <NavigationContainer {...props} ref={ref}>
-      <RootStack/>
-    </NavigationContainer>
-  )
-})
+    return (
+      <NavigationContainer {...props} ref={ref}>
+        <RootStack/>
+      </NavigationContainer>
+    )
+  })
 
 RootNavigator.displayName = 'RootNavigator'
+
+/**
+ * A list of routes from which we're allowed to leave the app when
+ * the user presses the back button on Android.
+ *
+ * Anything not on this list will be a standard `back` action in
+ * react-navigation.
+ *
+ * `canExit` is used in ./app/app.tsx in the `useBackButtonHandler` hook.
+ */
+const exitRoutes = ['start', 'tests', 'storybook']
+export const canExit = (routeName: string) => exitRoutes.includes(routeName)

@@ -1,5 +1,5 @@
-import {StyleSheet} from 'react-native'
-import {colors, fonts} from '../../theme'
+import { StyleSheet } from 'react-native'
+import { colors, fonts } from '../../theme'
 
 export default StyleSheet.create({
 
@@ -31,7 +31,6 @@ export default StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 8,
   },
-
 
   Version: {
     flexDirection: 'column',
@@ -100,6 +99,5 @@ export default StyleSheet.create({
     marginTop: 4,
     marginLeft: 24,
   },
-
 
 })

@@ -1,7 +1,7 @@
 import * as React from 'react'
-import {KeyboardAvoidingView, Platform, ViewStyle} from 'react-native'
+import { KeyboardAvoidingView, Platform, ViewStyle } from 'react-native'
 
-const Root: ViewStyle = {backgroundColor: '#f0f0f0', flex: 1}
+const Root: ViewStyle = { backgroundColor: '#f0f0f0', flex: 1 }
 
 export interface StoryScreenProps {
   children?: React.ReactNode

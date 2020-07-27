@@ -1,10 +1,9 @@
-import React, {useEffect} from 'react'
-import {StatusBar, Text, TouchableOpacity, View} from 'react-native'
-import {Header} from 'react-native-elements'
-import {Audio} from 'expo-av'
-import {LottieView} from '../../components'
-import getVersion from '../../utils/version'
-import isStandalone from '../../utils/standalone'
+import React, {useEffect, useRef} from 'react'
+import { Animated, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { Header, Divider } from 'react-native-elements'
+import { Audio } from 'expo-av'
+import { LottieView } from '../../components'
+import { Slider } from '../../components'
 
 import styles from './tests-screen.styles'
 
@@ -18,11 +17,24 @@ const soundWin = require('./assets/sound-win.mp3')
 
 export const TestsScreen: React.FunctionComponent = (props) => {
 
-  const allSounds = {};
+  const testValue = new Animated.Value(250)
+  const step = 100;
+
+  const snapValue =
+    Animated.subtract(
+      Animated.add(testValue, step / 2),
+      Animated.modulo(Animated.add(testValue, step / 2), step)
+    )
+
+  setTimeout(() => console.log(snapValue.__getValue()), 0)
+
+  const [sliderValue, setSliderValue] = React.useState(1)
+  const [sliderRangeValue, setSliderRangeValue] = React.useState({ maximum: 5, minimum: 0 })
+
+  const allSounds = {}
 
   const loadAudio = async (id, src) => {
-    if (!allSounds[id])
-      allSounds[id] = await Audio.Sound.createAsync(src);
+    if (!allSounds[id]) { allSounds[id] = await Audio.Sound.createAsync(src) }
     return allSounds[id]
   }
 
@@ -40,26 +52,44 @@ export const TestsScreen: React.FunctionComponent = (props) => {
       await loadAudio('turn', soundTurn)
       await loadAudio('river', soundRiver)
       await loadAudio('win', soundWin)
-    })();
+    })()
   })
 
   return (
     <>
+      <StatusBar hidden={true}/>
       <Header
-        leftComponent={{icon: 'menu', color: '#fff'}}
-        centerComponent={{text: 'MY TITLE', style: {color: '#fff'}}}
-        rightComponent={{icon: 'home', color: '#fff'}}
+        leftComponent={{ icon: 'menu', color: '#fff' }}
+        centerComponent={{ text: 'MY TITLE', style: { color: '#fff' } }}
+        rightComponent={{ icon: 'home', color: '#fff' }}
       />
       <View style={styles.Container}>
-        <StatusBar hidden={true}/>
         <Card/>
-        <Text style={styles.Version}>{getVersion()}</Text>
+        <Divider style={{ backgroundColor: 'blue' }} />
         <LottieView style={styles.Lottie} source={Lottie} autoPlay loop/>
+        <Divider style={{ backgroundColor: 'blue' }} />
         <TouchableOpacity onPress={() => playAudio('flop')}><Text>Flop</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => playAudio('turn')}><Text>Turn</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => playAudio('river')}><Text>River</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => playAudio('win')}><Text>Win</Text></TouchableOpacity>
-        <Text>Is standalone: {isStandalone() ? 'yes' : 'no'}</Text>
+        <Divider style={{ backgroundColor: 'blue' }} />
+        <Slider
+          horizontal={false}
+          transferControl={false}
+          type={'range'}
+          sliderMin={0}
+          sliderMax={5}
+          value={sliderValue}
+          rangeMinValue={sliderRangeValue.minimum}
+          rangeMaxValue={sliderRangeValue.maximum}
+          handleSize={20}
+          barWidth={10}
+          snapping={true}
+          onValueChange={(value) => setSliderValue(value)}
+          onSelectedRangeChange={(range) => setSliderRangeValue(range)}
+        />
+        <Text>{sliderValue}</Text>
+        <Text>{sliderRangeValue.minimum} - {sliderRangeValue.maximum}</Text>
       </View>
     </>
   )

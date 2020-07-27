@@ -1,5 +1,5 @@
-import {ImageStyle, StyleSheet, ViewStyle} from 'react-native'
-import {colors} from '../../theme'
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
+import { colors } from '../../theme'
 
 export default StyleSheet.create({
 

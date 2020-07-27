@@ -1,7 +1,7 @@
-import React, {FunctionComponent, useEffect} from 'react'
+import React, { FunctionComponent, useEffect } from 'react'
 // import {Text } from 'react-native'
-import {addons} from '@storybook/addons'
-import {configure, getStorybookUI} from '@storybook/react-native'
+import { addons } from '@storybook/addons'
+import { configure, getStorybookUI } from '@storybook/react-native'
 
 declare let module
 
@@ -58,7 +58,7 @@ addons.setConfig({
    * @type {String}
    */
   selectedPanel: undefined,
-});
+})
 
 configure(() => require('./storybook-registry'), module)
 

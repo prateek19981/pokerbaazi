@@ -1,2 +1,6 @@
-export * from './header-styles/header-styles'
 export * from './lottie-view/lottie-view'
+export * from './avatar-icon/avatar-icon'
+export * from './footer-icon/footer-icon'
+export * from './header-icon/header-icon'
+export * from './slider/slider'
+export * from './stub-page/stub-page'

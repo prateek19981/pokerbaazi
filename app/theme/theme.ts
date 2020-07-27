@@ -1,8 +1,10 @@
 import React from 'react'
-import {Image, Text, TextInput} from 'react-native'
+import { Image, Text, TextInput } from 'react-native'
 
 const defaultTextStyle = {
-  fontFamily: 'FiraSans-Regular'
+  fontFamily: 'FiraSans-Regular',
+  fontSize: 14,
+  fontWeight: 'normal',
 }
 
 // INFO: https://react-native-elements.github.io/react-native-elements/docs/customization.html#using-themeprovider
@@ -16,24 +18,23 @@ const theme = {
 }
 
 export const initTheme = async (callback = null) => {
+  // @ts-ignore
+  Image.defaultProps = Image.defaultProps || {}
 
   // @ts-ignore
-  Image.defaultProps = Image.defaultProps || {};
+  Image.defaultProps.fadeDuration = 0
 
   // @ts-ignore
-  Image.defaultProps.fadeDuration = 0;
+  Text.defaultProps = Text.defaultProps || {}
 
   // @ts-ignore
-  Text.defaultProps = Text.defaultProps || {};
+  Text.defaultProps.allowFontScaling = false
 
   // @ts-ignore
-  Text.defaultProps.allowFontScaling = false;
+  TextInput.defaultProps = Text.defaultProps || {}
 
   // @ts-ignore
-  TextInput.defaultProps = Text.defaultProps || {};
-
-  // @ts-ignore
-  TextInput.defaultProps.allowFontScaling = false;
+  TextInput.defaultProps.allowFontScaling = false
 
   // @ts-ignore
   const originalTextRender = Text.render
@@ -41,12 +42,10 @@ export const initTheme = async (callback = null) => {
   // @ts-ignore
   Text.render = function (...args) {
     const origin = originalTextRender.call(this, ...args)
-    return React.cloneElement(origin, {style: [defaultTextStyle, origin.props.style]})
+    return React.cloneElement(origin, { style: [defaultTextStyle, origin.props.style] })
   }
 
-  if (callback)
-    callback(theme)
+  if (callback) { callback(theme) }
 
   return theme
-
 }

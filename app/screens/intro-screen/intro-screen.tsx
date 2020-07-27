@@ -1,8 +1,8 @@
-import React, {FunctionComponent, useCallback, useRef} from 'react'
-import {Animated, Image, StatusBar} from 'react-native'
+import React, { FunctionComponent, useCallback, useRef } from 'react'
+import { Animated, Image, StatusBar } from 'react-native'
 import * as SplashScreen from 'expo-splash-screen'
-import {timing} from '../../theme'
-import {isFunction} from 'lodash'
+import { timing } from '../../theme'
+import { isFunction } from 'lodash'
 import styles from './intro-screen.styles'
 import IntroScreenProps from './intro-screen.props'
 
@@ -10,11 +10,9 @@ import IntroScreenProps from './intro-screen.props'
 // See app.tsx to understand how it's utilized.
 
 export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
-
   const fadeOutValue = useRef(new Animated.Value(1)).current
 
   const startFadeOut = useCallback(async () => {
-
     await SplashScreen.hideAsync()
 
     Animated.timing(fadeOutValue, {
@@ -22,11 +20,10 @@ export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
       duration: timing.quick,
       useNativeDriver: true,
     }).start(() => isFunction(props.onFinished) && props.onFinished())
-
   }, [])
 
   return (
-    <Animated.View style={[styles.Container, {opacity: fadeOutValue}]}>
+    <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
       <StatusBar hidden={true}/>
       <Image
         style={styles.Logo}

@@ -1,6 +1,6 @@
 import * as React from 'react'
-import {useNavigation} from '@react-navigation/native'
-import {Image, ScrollView, StatusBar, Text, TouchableOpacity, View} from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { Image, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import styles from './start-screen.styles'
 import ArrowIcon from './assets/arrow.svg'
 import getVersion from '../../utils/version'
@@ -8,7 +8,7 @@ import isStandalone from '../../utils/standalone'
 
 const startLinks = [{
   enabled: true,
-  path: 'PrimaryStack',
+  path: 'GuestWelcome',
   title: 'Main Application',
   description: 'Open login screen or lobby',
 }, {
@@ -31,7 +31,6 @@ const startLinks = [{
 }]
 
 export const StartScreen: React.FunctionComponent = (props) => {
-
   const version = getVersion()
   const navigation = useNavigation()
 
@@ -53,7 +52,7 @@ export const StartScreen: React.FunctionComponent = (props) => {
         {
           startLinks.map((item, index) => item.enabled && (
             <TouchableOpacity key={index} style={styles.Card} onPress={() => navigation.navigate(item.path)}
-                              activeOpacity={0.60}>
+              activeOpacity={0.60}>
               <Image style={styles.CardImage} source={require('./assets/door.png')}/>
               <View style={styles.CardContent}>
                 <Text style={styles.CardContentTitle}>{item.title}</Text>

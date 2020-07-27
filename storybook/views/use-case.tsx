@@ -1,8 +1,8 @@
 import * as React from 'react'
-import {Text, TextStyle, View, ViewStyle} from 'react-native'
+import { Text, TextStyle, View, ViewStyle } from 'react-native'
 
-const Root: ViewStyle = {backgroundColor: '#eee'}
-const Title: TextStyle = {fontWeight: '600', color: '#3d3d3d'}
+const Root: ViewStyle = { backgroundColor: '#eee' }
+const Title: TextStyle = { fontWeight: '600', color: '#3d3d3d' }
 const TitleWrapper: ViewStyle = {}
 const UseCaseWrapper: ViewStyle = {
   position: 'absolute',
@@ -19,7 +19,7 @@ const UseCaseText: TextStyle = {
   paddingHorizontal: 4,
   paddingBottom: 2,
 }
-const Usage: TextStyle = {color: '#666', fontSize: 10, paddingTop: 0}
+const Usage: TextStyle = { color: '#666', fontSize: 10, paddingTop: 0 }
 const Header: ViewStyle = {
   paddingTop: 20,
   paddingBottom: 10,
@@ -27,7 +27,7 @@ const Header: ViewStyle = {
   borderBottomColor: '#e6e6e6',
   borderBottomWidth: 1,
 }
-const Component: ViewStyle = {backgroundColor: '#fff'}
+const Component: ViewStyle = { backgroundColor: '#fff' }
 
 export interface UseCaseProps {
   /** The title. */
@@ -47,8 +47,8 @@ export interface UseCaseProps {
 export function UseCase(props: UseCaseProps) {
   const style = {
     ...Component,
-    ...{padding: props.noPad ? 0 : 10},
-    ...{backgroundColor: props.noBackground ? 'rgba(0,0,0,0)' : Component.backgroundColor},
+    ...{ padding: props.noPad ? 0 : 10 },
+    ...{ backgroundColor: props.noBackground ? 'rgba(0,0,0,0)' : Component.backgroundColor },
     ...props.style,
   }
   return (

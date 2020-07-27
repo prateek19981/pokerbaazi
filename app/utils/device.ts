@@ -1,4 +1,4 @@
-import {AccessibilityEvent, AccessibilityInfo, Dimensions, I18nManager, NativeModules, Platform} from 'react-native'
+import { AccessibilityEvent, AccessibilityInfo, Dimensions, I18nManager, NativeModules, Platform } from 'react-native'
 
 const orientations = {
   PORTRAIT: 'portrait',
@@ -18,7 +18,7 @@ let windowWidth = Dimensions.get('window').width
 isTablet = Platform.isPad || (getAspectRatio() < 1.6 && Math.max(screenWidth, screenHeight) >= 900)
 
 function setStatusBarHeight() {
-  const {StatusBarManager} = NativeModules
+  const { StatusBarManager } = NativeModules
   statusBarHeight = 0 // so there will be a value for any case
   statusBarHeight = isIOS ? 20 : StatusBarManager.HEIGHT
   if (isIOS) {
@@ -114,8 +114,8 @@ const device = {
   getSafeAreaInsets: () => {
     const orientation = getOrientation(screenHeight, screenWidth)
     return orientation === orientations.LANDSCAPE
-      ? {left: 44, right: 44, bottom: 24, top: 0}
-      : {left: 0, right: 0, bottom: 34, top: 44}
+      ? { left: 44, right: 44, bottom: 24, top: 0 }
+      : { left: 0, right: 0, bottom: 34, top: 44 }
   },
   /* Devices */
   get isIphoneX() {

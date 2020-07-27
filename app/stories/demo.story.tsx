@@ -1,7 +1,7 @@
 import * as React from 'react'
-import {storiesOf} from '@storybook/react-native'
-import {Story, UseCase} from '../../storybook/views'
-import {Text} from 'react-native'
+import { storiesOf } from '@storybook/react-native'
+import { Story, UseCase } from '../../storybook/views'
+import { Text } from 'react-native'
 
 declare const module
 
