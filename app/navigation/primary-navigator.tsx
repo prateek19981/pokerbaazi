@@ -23,6 +23,8 @@ import {
   LobbyOfc,
   LobbyOffers,
   LobbyDrawer,
+  // ---------- game-screens -------- //
+  GameTableDrawer,
 } from '../screens'
 
 
@@ -54,7 +56,7 @@ export function PrimaryNavigator() {
         gestureEnabled: true,
       }}
     >
-      <Stack.Screen name="intro" component={LobbyDrawer} />
+      <Stack.Screen name="intro" component={GameTableDrawer} />
     </Stack.Navigator>
   )
 }

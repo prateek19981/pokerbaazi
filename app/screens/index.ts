@@ -18,3 +18,5 @@ export * from './lobby-add-cash/lobby-add-cash-screen'
 export * from './lobby-ofc/lobby-ofc'
 export * from './lobby-offers/lobby-offers'
 export * from './lobby-drawer/lobby-drawer'
+// ----------------------- game screens ------------------------- //
+export * from './game-table-drawer/game-table-drawer'

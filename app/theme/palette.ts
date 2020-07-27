@@ -41,6 +41,7 @@ export const palette = {
   grey_6FC: '#6F6C6C',
   green_00: '#00C973',
   green_22: '#22C347',
+  green_29: '#132229',
   angry: '#dd3333',
   shadowColor: '#000',
   modalBackdropColor: '#0000007E',
