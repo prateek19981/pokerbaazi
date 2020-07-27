@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react'
 import { View, Text, TouchableOpacity, Image, ScrollView, Platform } from 'react-native'
 import { createDrawerNavigator, DrawerContentScrollView } from '@react-navigation/drawer'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useNavigation } from "@react-navigation/native"
 
 import { CarouselScreen } from '..'
 import { GameTableDrawerProps } from './game-table-drawer.props'
@@ -35,8 +34,6 @@ const items = [
 ]
 
 function CustomDrawerContent(props) {
-  const navigation = useNavigation()
-
   const [isShowDropDown, triggerDropDown] = useState(false)
   const [itemsList, setActiveItems] = useState(items)
 
@@ -87,7 +84,7 @@ function CustomDrawerContent(props) {
         <View style={styles.Separator} />
         <ScrollView>
           <View>
-            <TouchableOpacity style={styles.FirstDrawerIconTextContainer} onPress={() => {}}>
+            <TouchableOpacity style={styles.FirstDrawerIconTextContainer}>
               <LobbyIcon/>
               <Text style={styles.DrawerListText}>Lobby</Text>
             </TouchableOpacity>
@@ -166,7 +163,7 @@ function CustomDrawerContent(props) {
 
 const Drawer = createDrawerNavigator()
 
-export const GameTableDrawer: React.FunctionComponent<GameTableDrawerProps> = (props) => {
+export const GameTableDrawer: React.FunctionComponent<GameTableDrawerProps> = () => {
   const [isInitRender, setInitRender] = useState(true)
 
   useEffect(() => {
