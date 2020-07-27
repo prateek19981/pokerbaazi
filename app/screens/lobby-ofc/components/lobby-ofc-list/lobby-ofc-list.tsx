@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Animated, FlatList, Text, View } from 'react-native'
-import { LobbyOfcListItem } from "../"
+import { LobbyOfcListItem } from "../../components"
 import { lobbyOfcListStyles as styles } from "./lobby-ofc-list.styles"
 import { useState } from 'react'
 import data from './data/data.json'
