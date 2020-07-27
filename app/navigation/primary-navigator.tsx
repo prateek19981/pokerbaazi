@@ -8,6 +8,7 @@ import React from 'react'
 import {createStackNavigator} from '@react-navigation/stack'
 import {
   CarouselScreen,
+  // ---------- login-screens -------- //
   LoginCredentials,
   LoginInviteRegistration,
   LoginOneTimePassword,
@@ -17,6 +18,10 @@ import {
   LoginVerifyMobile,
   LoginWelcome,
   LoginWithPassword,
+  // ---------- lobby-screens -------- //
+  LobbyAddCashScreen,
+  LobbyOfc,
+  LobbyOffers,
 } from '../screens'
 
 
@@ -48,7 +53,7 @@ export function PrimaryNavigator() {
         gestureEnabled: true,
       }}
     >
-      <Stack.Screen name="intro" component={LoginCredentials} />
+      <Stack.Screen name="intro" component={LobbyOffers} />
     </Stack.Navigator>
   )
 }

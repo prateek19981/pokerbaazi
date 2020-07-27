@@ -1,6 +1,5 @@
 import * as React from 'react'
 import {
-  Dimensions,
   InteractionManager,
   Keyboard,
   ScrollView,
@@ -58,8 +57,6 @@ export const LobbyOffers: React.FunctionComponent<LobbyOffersProps> = (() => {
     )
   }
 
-  const { width } = Dimensions.get('window')
-
   return (
     <View style={{ flexGrow: 1 }}>
       <StatusBar barStyle="light-content" translucent={true} backgroundColor={ palette.blue_04} />
@@ -84,25 +81,14 @@ export const LobbyOffers: React.FunctionComponent<LobbyOffersProps> = (() => {
       <View style={styles.TabsContainer}>
         <NavigationContainer independent={true}>
           <Tab.Navigator
-            initialLayout={{ width: width, height: 43 }}
+            initialLayout={styles.InitialLayout}
             tabBarOptions={{
-              style: {},
-              indicatorStyle: {
-                height: 3,
-                width: 107,
-                backgroundColor: palette.blue_04,
-                marginHorizontal: (width / 2 - 107) / 2,
-              },
+              indicatorStyle: styles.IndicatorStyle,
               showIcon: true,
               activeTintColor: palette.blue_04,
               inactiveTintColor: 'grey',
-              labelStyle: {
-                fontSize: 12,
-                lineHeight: 17,
-                justifyContent: 'center',
-                alignItems: 'center',
-              },
-              pressColor: 'transparent',
+              labelStyle: styles.LabelStyle,
+              pressColor: palette.transparent,
             }}
           >
             <Tab.Screen

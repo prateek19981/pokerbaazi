@@ -1,13 +1,13 @@
-import { Color } from "../../utils/colors";
+import { palette } from "../../../../theme/palette";
 
 export default {
   'ultimate': {
-    backgroundColor: Color.RED_C5,
+    backgroundColor: palette.red_C2,
   },
   'regular': {
-    backgroundColor: Color.BLUE_04,
+    backgroundColor: palette.blue_04,
   },
   'progressive': {
-    backgroundColor: Color.PURPLE_7E,
+    backgroundColor: palette.purple_7E,
   },
 }

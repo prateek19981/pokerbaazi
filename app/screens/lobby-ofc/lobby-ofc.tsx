@@ -24,14 +24,14 @@ import { BlurView } from '@react-native-community/blur'
 
 import styles from './lobby-ofc.styles'
 
-import BackIcon from '../../components/lobby-games-header/assets/back-icon.svg'
-import QuestionIcon from '../../components/lobby-games-header/assets/question-icon.svg'
-import WalletIcon from '../../components/lobby-games-header/assets/wallet-icon.svg'
-import Ellipsis from '../../components/lobby-games-header/assets/ellipsis.svg'
-import MyTickets from '../../components/lobby-games-header/assets/my-tickets.svg'
-import RegisteredTourneys from '../../components/lobby-games-header/assets/registered-tourneys.svg'
-import LeaderBoards from '../../components/lobby-games-header/assets/leader-boards.svg'
-import CrossIcon from '../../components/lobby-games-header/assets/cross-icon.svg'
+import BackIcon from './assets/back-icon.svg'
+import QuestionIcon from './assets/question-icon.svg'
+import WalletIcon from './assets/wallet-icon.svg'
+import Ellipsis from './assets/ellipsis.svg'
+import MyTickets from './assets/my-tickets.svg'
+import RegisteredTourneys from './assets/registered-tourneys.svg'
+import LeaderBoards from './assets/leader-boards.svg'
+import CrossIcon from './assets/cross-icon.svg'
 
 import { palette } from '../../theme/palette'
 
