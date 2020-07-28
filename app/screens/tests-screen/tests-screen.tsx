@@ -80,8 +80,8 @@ export const TestsScreen: React.FunctionComponent = (props) => {
           sliderMax={5}
           step={1}
           value={sliderValue}
-          // rangeMinValue={sliderRangeValue.minimum}
-          // rangeMaxValue={sliderRangeValue.maximum}
+          rangeMinValue={sliderRangeValue.minimum}
+          rangeMaxValue={sliderRangeValue.maximum}
           handleSize={20}
           barWidth={10}
           snapping={false}

@@ -274,19 +274,8 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
         animatedRangeMinY.setOffset(currentOffsetMin.current)
         animatedRangeMaxY.setOffset(currentOffsetMax.current)
       }
-
-      // setMinRangeInterpolationConfig({
-      //   inputRange: [0, (maxAnimationValue.current - handleSize * 2) + (currentOffsetMax.current - handleSize * 2)],
-      //   outputRange: [0, (maxAnimationValue.current - handleSize * 2) + (currentOffsetMax.current - handleSize * 2)],
-      //   extrapolate: 'clamp'
-      // })
-      // setMaxRangeInterpolationConfig({
-      //   inputRange: [(currentOffsetMin.current + handleSize * 2) - (maxAnimationValue.current - handleSize * 2), 0],
-      //   outputRange: [(currentOffsetMin.current + handleSize * 2) - (maxAnimationValue.current - handleSize * 2), 0],
-      //   extrapolate: 'clamp'
-      // })
     }
-  }, [rangeMaxValue, rangeMinValue])
+  }, [])
 
   const onLayout = useRef(({ nativeEvent: { layout: { height, width } } }) => {
     onLayoutCalled.current = true
