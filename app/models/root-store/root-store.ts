@@ -1,12 +1,12 @@
 import { Instance, SnapshotOut, types } from 'mobx-state-tree'
-import { GameTableListModel } from '..'
+// import { GameTableListModel } from '..'
 
 /**
  * A RootStore model.
  */
 export const RootStoreModel = types
   .model('RootStore', {
-    GameTableListStore: types.optional(GameTableListModel, {}),
+    // GameTableListStore: types.optional(GameTableListModel, {}),
   })
   .props({})
 

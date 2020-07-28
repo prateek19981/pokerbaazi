@@ -6,7 +6,7 @@ import { GameTableModel } from '..'
  */
 export const GameTableListModel = types
   .model('GameTableListModel', {
-    gameTableModel: types.optional(types.array(GameTableModel), []),
+    // gameTableModel: types.optional(types.array(GameTableModel), []),
   })
   .views(self => ({
     getRooms() {
