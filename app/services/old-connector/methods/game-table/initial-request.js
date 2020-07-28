@@ -92,7 +92,7 @@ function getStaticBackCards(res) {
   return { seatIndices: backCards, numberOfCards: 2 }
 }
 
-const extractData = response => {
+const extractData = (response, event) => {
   const gameInitResponse = gameInitData(response)
   const seatInfo = util.getSeatInfo(response.spectators)
   const potInfo = getPotInfo(response.timerResponse)
@@ -118,23 +118,23 @@ const extractData = response => {
   }
 
   const userInitialCaption = getCaptions(response.spectators.details)
-  this.emit('initial', userInitialCaption)
+  event.emit('initial', userInitialCaption)
   if (response.timerResponse) {
-    this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details))
+    event.emit('showStaticBackCards', getStaticBackCards(response.spectators.details))
   }
   if (response.spectators.dealerCards) {
-    this.emit('staticCards', tableCards)
+    event.emit('staticCards', tableCards)
   }
-  this.emit('tableChips', tableChips)
-  this.emit('roomSpecs', roomSpecs)
-  this.emit('themeEngine', themeEngine)
-  this.emit('gameInit', gameInitResponse)
-  this.emit('seatInfo', seatInfo)
-  this.emit('potInfo', potInfo)
-  this.emit('userTurn', util.timeRemainResponseHandler(response.timerResponse))
+  event.emit('tableChips', tableChips)
+  event.emit('roomSpecs', roomSpecs)
+  event.emit('themeEngine', themeEngine)
+  event.emit('gameInit', gameInitResponse)
+  event.emit('seatInfo', seatInfo)
+  event.emit('potInfo', potInfo)
+  event.emit('userTurn', util.timeRemainResponseHandler(response.timerResponse))
 }
 async function initRequest(session, roomId, tournamentId, serverId, gameType) {
-  const socket = await this.getGameSocket(session, roomId, tournamentId, serverId)
+  const params = await this.getGameSocket(session, roomId, tournamentId, serverId)
 
   const request = {
     type: 'InitRequest',
@@ -148,14 +148,14 @@ async function initRequest(session, roomId, tournamentId, serverId, gameType) {
   const timeout = setTimeout(() => {
     return new Error('Init request timed out')
   }, timeOut)
-  await socket.emit('request', request, (err, data) => {
+  await params.socket.emit('request', request, (err, data) => {
     clearTimeout(timeout)
     if (err) {
       console.error('Error: ', err)
     }
     try {
       const parsedData = JSON.parse(data)
-      extractData(parsedData.classObj)
+      extractData(parsedData.classObj, params.event)
     } catch (err) {
       console.info('Error at initRequest: ', err)
     }

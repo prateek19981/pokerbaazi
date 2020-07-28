@@ -211,7 +211,7 @@ export class Connector extends EventEmitter.EventEmitter {
       }
     })
 
-    return socket
+    return { socket, event }
   }
 
   getEventInstances() {
