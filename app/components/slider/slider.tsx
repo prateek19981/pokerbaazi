@@ -134,9 +134,9 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
 
   const onTapGestureEvent = ({ nativeEvent: { x, y, oldState } }) => {
     if (oldState === State.ACTIVE) {
-      let newValue = currentValue.current;
-      let newMinValue = currentMinValue.current;
-      let newMaxValue = currentMaxValue.current;
+      let newValue = currentValue.current
+      let newMinValue = currentMinValue.current
+      let newMaxValue = currentMaxValue.current
 
       if (horizontal) {
         if (type === 'value' || Math.abs(currentOffsetMin.current - x) <= Math.abs(maxAnimationValue.current + currentOffsetMax.current - x)) {
@@ -145,7 +145,7 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
 
           const animationRangeMinValue = (currentOffsetMin.current + handleSize * 4) - (maxAnimationValue.current)
           newMinValue = sliderMin + sliderMax - Math.round((currentOffsetMin.current) * ((sliderMax - sliderMin) / maxAnimationValue.current))
-          newValue = newMinValue;
+          newValue = newMinValue
           setMaxRangeInterpolationConfig({
             inputRange: [animationRangeMinValue, 0],
             outputRange: [animationRangeMinValue, 0],
@@ -156,7 +156,7 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
           animatedRangeMaxX.setOffset(currentOffsetMax.current)
 
           const animationRangeMaxValue = (maxAnimationValue.current - handleSize * 4) + (currentOffsetMax.current)
-          newMaxValue = sliderMin + sliderMax -Math.abs( Math.round((currentOffsetMax.current) * ((sliderMax - sliderMin) / maxAnimationValue.current)))
+          newMaxValue = sliderMin + sliderMax - Math.abs(Math.round((currentOffsetMax.current) * ((sliderMax - sliderMin) / maxAnimationValue.current)))
           setMinRangeInterpolationConfig({
             inputRange: [0, animationRangeMaxValue],
             outputRange: [0, animationRangeMaxValue],
@@ -169,7 +169,7 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
           animatedRangeMinY.setOffset(currentOffsetMin.current)
           const animationRangeMinValue = (currentOffsetMin.current + handleSize * 4) - (maxAnimationValue.current)
           newMinValue = sliderMin + sliderMax - Math.round((currentOffsetMin.current) * ((sliderMax - sliderMin) / maxAnimationValue.current))
-          newValue = newMinValue;
+          newValue = newMinValue
           setMaxRangeInterpolationConfig({
             inputRange: [animationRangeMinValue, 0],
             outputRange: [animationRangeMinValue, 0],
@@ -180,7 +180,6 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
           animatedRangeMaxY.setOffset(currentOffsetMax.current)
           const animationRangeMaxValue = (maxAnimationValue.current - handleSize * 4) + (currentOffsetMax.current)
           newMaxValue = sliderMin + sliderMax - Math.abs(Math.round((currentOffsetMax.current) * ((sliderMax - sliderMin) / maxAnimationValue.current)))
-          console.log(currentOffsetMax.current, newMaxValue);
           setMinRangeInterpolationConfig({
             inputRange: [0, animationRangeMaxValue],
             outputRange: [0, animationRangeMaxValue],
@@ -196,7 +195,7 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
         }
       } else {
         if (newValue !== currentValue.current) {
-          currentValue.current = newValue;
+          currentValue.current = newValue
           onValueChange && onValueChange(currentValue.current)
         }
       }
