@@ -20,8 +20,6 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
     <View style={styles.Wrapper}>
       <View
         style={styles.CardView}
-        // focusable={false}
-        // accessibilityValue={null}
       >
         <CardContainer
           onCardPress={() => console.warn("on Ofc Tap")}
