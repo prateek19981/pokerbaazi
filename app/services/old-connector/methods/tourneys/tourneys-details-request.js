@@ -11,7 +11,7 @@ async function tourneyDetailsRequest(session, tournamentId, serverId, gameType) 
   }
   await socket.emit('request', request, (err, data) => {
     if (err) {
-      // console.error('Error: ', err)
+      console.error('Error: ', err)
       return err
     }
 
@@ -25,11 +25,4 @@ async function tourneyDetailsRequest(session, tournamentId, serverId, gameType) 
 // namespace ws/serverId:TournamentIdTD
 export default {
   requestMethod: tourneyDetailsRequest,
-  // triggerAction: 'fetchGameResponse',
-  // responseHandlers: [
-  //   {
-  //     processMethod: waitingListResponseHandler,
-  //     mobxEventName: 'waitListStatus',
-  //   },
-  // ],
 }

@@ -40,7 +40,7 @@ async function joinGameRequest(session, roomId, seatId, buyInAmount, autoBuyIn) 
       gameType: 1,
     },
   }
-  socket.emit('request', request, (err, data) => {
+  this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
       console.error('Error from method', err)
       return err

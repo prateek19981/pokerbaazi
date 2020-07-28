@@ -21,11 +21,4 @@ async function getBalanceRequest(session) {
 }
 export default {
   requestMethod: getBalanceRequest,
-  // triggerAction: 'fetchGameResponse',
-  // responseHandlers: [
-  //   {
-  //     processMethod: waitingListResponseHandler,
-  //     mobxEventName: 'waitListStatus',
-  //   },
-  // ],
 }

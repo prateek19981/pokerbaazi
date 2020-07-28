@@ -9,7 +9,7 @@ async function autoRebuyTargetRequest(session, roomId) {
       gameType: 1,
     },
   }
-  socket.emit('request', request, (err, data) => {
+  this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
       return err
     }
@@ -18,10 +18,4 @@ async function autoRebuyTargetRequest(session, roomId) {
 export default {
   requestMethod: autoRebuyTargetRequest,
   triggerAction: 'autoRebuyTargetResponse',
-  responseHandlers: [
-    // {
-    //   processMethod: waitingListResponseHandler,
-    //   mobxEventName: 'waitListStatus',
-    // },
-  ],
 }

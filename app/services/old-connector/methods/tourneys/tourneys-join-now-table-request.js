@@ -12,7 +12,7 @@ async function tourneyJoinNowTableRequest(session, tournamentId, serverId, gameT
   }
   await socket.emit('request', request, (err, data) => {
     if (err) {
-      // console.error('Error: ', err)
+      console.error('Error: ', err)
       return err
     }
   })
@@ -20,11 +20,4 @@ async function tourneyJoinNowTableRequest(session, tournamentId, serverId, gameT
 // namespace ws/serverId:TournamentIdTD
 export default {
   requestMethod: tourneyJoinNowTableRequest,
-  // triggerAction: 'TournamentTableStartResponse',
-  // responseHandlers: [
-  //   {
-  //     processMethod: waitingListResponseHandler,
-  //     mobxEventName: 'waitListStatus',
-  //   },
-  // ],
 }

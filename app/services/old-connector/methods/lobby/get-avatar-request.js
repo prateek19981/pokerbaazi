@@ -10,7 +10,7 @@ async function getAvatar(session, avatarNumber) {
     },
   }
   const timeout = setTimeout(() => {
-    new Error('getAvatar request timed out')
+    return new Error('getAvatar request timed out')
   }, timeOut)
 
   await this.lobbySocket.emit('request', request, (err, data) => {
@@ -29,11 +29,4 @@ async function getAvatar(session, avatarNumber) {
 }
 export default {
   requestMethod: getAvatar,
-  // triggerAction: 'fetchGameResponse',
-  // responseHandlers: [
-  //   {
-  //     processMethod: waitingListResponseHandler,
-  //     mobxEventName: 'waitListStatus',
-  //   },
-  // ],
 }

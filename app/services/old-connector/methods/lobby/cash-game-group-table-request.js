@@ -27,11 +27,4 @@ async function cashGameGroupTableRequest(session, bigBlind, gameId, coinType, ga
 }
 export default {
   requestMethod: cashGameGroupTableRequest,
-  // triggerAction: 'fetchGameResponse',
-  // responseHandlers: [
-  //   {
-  //     processMethod: waitingListResponseHandler,
-  //     mobxEventName: 'waitListStatus',
-  //   },
-  // ],
 }

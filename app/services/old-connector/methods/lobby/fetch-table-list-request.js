@@ -62,7 +62,6 @@ async function getLobbyCashGamesTableList(gameId, gameType, coinType, bigBlind) 
   }
 
   const timeout = setTimeout(() => {
-    // console.error("No response")
     return new Error('Lobby cash games table request timed out')
   }, timeOut)
 
@@ -82,11 +81,4 @@ async function getLobbyCashGamesTableList(gameId, gameType, coinType, bigBlind) 
 }
 export default {
   requestMethod: getLobbyCashGamesTableList,
-  // triggerAction: 'fetchGameResponse',
-  // responseHandlers: [
-  //   {
-  //     processMethod: waitingListResponseHandler,
-  //     mobxEventName: 'waitListStatus',
-  //   },
-  // ],
 }
