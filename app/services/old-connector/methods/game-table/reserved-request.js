@@ -9,7 +9,7 @@ async function reserveSeatRequest(session, roomId, seatId) {
       gameType: 1,
     },
   }
-  socket.emit('request', request, (err, data) => {
+  this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
       return err
     }

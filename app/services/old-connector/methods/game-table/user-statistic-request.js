@@ -38,7 +38,7 @@ async function userStatisticsRequest(session, roomId) {
       gameType: 1,
     },
   }
-  await socket.emit('request', request, (err, data) => {
+  await this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
       console.error('Error from method', err)
       return err
@@ -56,10 +56,4 @@ async function userStatisticsRequest(session, roomId) {
 export default {
   requestMethod: userStatisticsRequest,
   triggerAction: 'userStatisticsResponse',
-  responseHandlers: [
-    // {
-    //   processMethod: waitingListResponseHandler,
-    //   mobxEventName: 'waitListStatus',
-    // },
-  ],
 }

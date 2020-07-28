@@ -13,7 +13,7 @@ async function runItTwiceRequest(session, roomId, runItTwice) {
       gameType: 1,
     },
   }
-  socket.emit('request', request, (err, data) => {
+  this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
       console.error('Error from runItTwiceRequest', err)
       return err
@@ -29,10 +29,4 @@ async function runItTwiceRequest(session, roomId, runItTwice) {
 export default {
   requestMethod: runItTwiceRequest,
   triggerAction: 'runItTwiceResponse',
-  responseHandlers: [
-    // {
-    //   processMethod: waitingListResponseHandler,
-    //   mobxEventName: 'waitListStatus',
-    // },
-  ],
 }

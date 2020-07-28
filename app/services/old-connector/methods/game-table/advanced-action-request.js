@@ -9,7 +9,7 @@ async function advancePlayerActionRequest(session, roomId, checkKey, betAmount) 
       gameType: 1,
     },
   }
-  socket.emit('request', request, (err, data) => {
+  this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
       console.error('Error from method', err)
       return err
@@ -19,10 +19,4 @@ async function advancePlayerActionRequest(session, roomId, checkKey, betAmount) 
 export default {
   requestMethod: advancePlayerActionRequest,
   triggerAction: 'advancePlayerActionResponse',
-  responseHandlers: [
-    // {
-    //   processMethod: waitingListResponseHandler,
-    //   mobxEventName: 'waitListStatus',
-    // },
-  ],
 }

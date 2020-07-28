@@ -171,8 +171,6 @@ export const getSeatInfo = res => {
           : res[value].userAction,
       avatarId: res[value].avatarNumber,
       playerId: res[value].userId,
-      // Need to confirm with Java team
-      // userChips:0
     })
   }
   return { seatInfoDataList: seatInfo.sort(compare) }

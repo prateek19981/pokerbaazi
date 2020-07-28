@@ -8,7 +8,7 @@ async function straddleRequest(session, roomId, straddle) {
       gameType: 1,
     },
   }
-  await socket.emit('request', request, (err, data) => {
+  await this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
       console.error('Error from straddleRequest', err)
       return err
@@ -24,10 +24,4 @@ async function straddleRequest(session, roomId, straddle) {
 export default {
   requestMethod: straddleRequest,
   triggerAction: 'straddleResponse',
-  responseHandlers: [
-    // {
-    //   processMethod: waitingListResponseHandler,
-    //   mobxEventName: 'waitListStatus',
-    // },
-  ],
 }

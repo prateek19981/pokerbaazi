@@ -69,14 +69,11 @@ export function spectatorResponseHandler(response) {
   }
   const res = {}
   res.tableId = response.roomId
-  // res.isActive=response.
   res.dealerSeatId = util.getDealer(response.details)
   res.gameId = response.tournamentId
-  // res.whoseTurnSeatId =
   res.dealerCards = util.getUserCards(response.dealerCards)
   res.dealerCardsRit = util.getUserCards(response.dealerCardsRit)
 
-  // bb= bigBlind & sb= smallBlind
   if (response.details) {
     for (const values in Object.values(response.details)) {
       if (response.details[values].sb === true) {

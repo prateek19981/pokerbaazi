@@ -40,7 +40,6 @@ function handStrengthResponseHandler(response) {
 
   const getHandRankAndInfo = identifier => {
     if (response.winType && response.winType.indexOf('|') === -1) {
-      // console.log('response.winType', response.winType)
       return response.winType
     } else {
       const split = response.winType.split('|')

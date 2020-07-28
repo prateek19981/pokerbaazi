@@ -8,7 +8,7 @@ async function smileyRequest(session, roomId, smileyId) {
       gameType: 1,
     },
   }
-  socket.emit('request', request, (err, data) => {
+  this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
       console.log('Error at smileyRequest', err)
       return err

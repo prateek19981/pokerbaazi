@@ -41,7 +41,6 @@ const gameInitData = response => {
   res.tableId = response.roomId
   res.dealerSeatId = util.getDealer(response.spectators.details)
   res.gameId = response.tournamentId
-  // res.whoseTurnSeatId =
   res.dealerCards = util.getUserCards(response.spectators.dealerCards)
   res.dealerCardsRit = util.getUserCards(response.spectators.dealerCardsRit)
 
@@ -71,10 +70,6 @@ const getRoomSpecs = response => {
   res.ritCheckBox = response.ritCheckBox
   res.playerHandTime = response.playerHandTime
   res.antiBankingTime = response.antiBankingTime
-  // res.extraTime = response.timerResponse.availableExtraTime
-  // res.disconnectTime=response.
-  // res.additionalExtraTime=response.
-  // res.playerMaxExtraTime=response.
   return { roomSpecs: res }
 }
 
@@ -168,11 +163,4 @@ async function initRequest(session, roomId, tournamentId, serverId, gameType) {
 }
 export default {
   requestMethod: initRequest,
-  // triggerAction: 'WaitingListResponse',
-  // responseHandlers: [
-  // {
-  //   processMethod: waitingListResponseHandler,
-  //   mobxEventName: 'waitListStatus',
-  // },
-  // ],
 }
