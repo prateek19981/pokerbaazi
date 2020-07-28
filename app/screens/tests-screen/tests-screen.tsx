@@ -74,7 +74,7 @@ export const TestsScreen: React.FunctionComponent = (props) => {
         <TouchableOpacity onPress={() => playAudio('win')}><Text>Win</Text></TouchableOpacity>
         <Divider style={{ backgroundColor: 'blue' }} /> */}
         <Slider
-          // horizontal={true}
+          horizontal={true}
           type={'range'}
           sliderMin={0}
           sliderMax={5}
