@@ -17,9 +17,9 @@ export interface SliderProps {
   snapping?: boolean
 
   /**
-   * Precise mode.
+   * Step size for the snapping mode.
    */
-  precise?: number
+  step?: number
 
   /**
    * Slider range maximum value.
@@ -110,11 +110,6 @@ export interface SliderProps {
    * Slider handle image source for maximum range.
    */
   handleImageRangeMax?: ImageSourcePropType,
-
-  /**
-   * Tranfer slider control on overlap deafult:fasle.
-   */
-  transferControl?: boolean,
 
   /**
    * Called on slider value changes.

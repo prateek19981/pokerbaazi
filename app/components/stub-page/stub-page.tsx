@@ -1,9 +1,11 @@
 import React from 'react'
-import { View, Text, TouchableOpacity, StatusBar, StatusBarStyle } from 'react-native'
-import { styles } from './stub-page.styles'
-import { Button } from 'react-native-elements'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { AvatarIcon, HeaderIcon } from '..'
+import {StatusBar, StatusBarStyle, Text, TouchableOpacity, View} from 'react-native'
+import {styles} from './stub-page.styles'
+import {Button} from 'react-native-elements'
+import {useFocusEffect, useNavigation} from '@react-navigation/native'
+import {AvatarIcon, HeaderIcon} from '..'
+import {SafeAreaView} from 'react-native-safe-area-context'
+import device from '../../utils/device'
 
 interface StubPageProps {
   barStyle?: StatusBarStyle
@@ -16,14 +18,16 @@ interface StubPageProps {
 }
 
 export const StubPage: React.FunctionComponent<StubPageProps> = (props) => {
+
   const {
     barStyle = null,
     modal = false,
     headerShown = true,
     headerTitle = '',
-    headerLinks = {},
+    headerLinks = null,
     screenTitle = 'Stub Page',
-    screenLinks = {}
+    screenLinks = null,
+    children = [],
   } = props
 
   const navigation = useNavigation()
@@ -34,7 +38,7 @@ export const StubPage: React.FunctionComponent<StubPageProps> = (props) => {
 
   const sideRight = () => (
     <View style={styles.HeaderIcons}>
-      {Object.keys(headerLinks).map(key =>
+      {headerLinks && Object.keys(headerLinks).map(key =>
         <HeaderIcon
           key={key}
           icon={headerLinks[key]}
@@ -60,7 +64,10 @@ export const StubPage: React.FunctionComponent<StubPageProps> = (props) => {
   })
 
   return (
-    <View style={styles.Container}>
+    <SafeAreaView
+      style={styles.Container}
+      edges={device.isIOS ? ['bottom'] : []}
+    >
 
       <StatusBar
         animated={true}
@@ -72,8 +79,8 @@ export const StubPage: React.FunctionComponent<StubPageProps> = (props) => {
         networkActivityIndicatorVisible={true}
       />
 
-      <Text style={styles.Caption}>{screenTitle}</Text>
-      {Object.keys(screenLinks).map(key =>
+      {screenTitle && <Text style={styles.Caption}>{screenTitle}</Text>}
+      {screenLinks && Object.keys(screenLinks).map(key =>
         <Button
           key={key}
           type="clear"
@@ -83,6 +90,6 @@ export const StubPage: React.FunctionComponent<StubPageProps> = (props) => {
         />
       )}
 
-    </View>
+    </SafeAreaView>
   )
 }

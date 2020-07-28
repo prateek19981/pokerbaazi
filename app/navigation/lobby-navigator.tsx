@@ -1,15 +1,9 @@
 import React from 'react'
-import { FooterIcon } from '../components'
+import {FooterIcon} from '../components'
 import device from '../utils/device'
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs'
 
-import {
-  LobbyHomeScreen,
-  LobbyRewardsScreen,
-  LobbyExploreScreen,
-  LobbyCashierScreen,
-  LobbyMoreScreen,
-} from '../screens'
+import {LobbyCashierScreen, LobbyExploreScreen, LobbyHomeScreen, LobbyMoreScreen, LobbyRewardsScreen,} from '../screens'
 
 const tabBarOptions = {
   activeTintColor: '#041B67',
@@ -18,6 +12,8 @@ const tabBarOptions = {
   adaptive: false,
   // We hide action bar on Android, but our bottom tabs is thinking that
   // action bar is still there, so we need to suppress notches on Android.
+  // We can also use <SafeAreaView> wrapper around <LobbyTabs.Navigator>,
+  // as recommended here:
   safeAreaInsets: {
     bottom: device.isIOS ? null : 0
   },

@@ -1,7 +1,7 @@
 export * from './intro-screen/intro-screen'
 export * from './start-screen/start-screen'
 export * from './tests-screen/tests-screen'
-// export * from './webview-screen/webview-screen'
+export * from './webview-screen/webview-screen'
 
 export * from './guest-welcome-screen'
 export * from './guest-login-screen'
