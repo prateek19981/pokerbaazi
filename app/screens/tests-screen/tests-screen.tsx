@@ -1,4 +1,4 @@
-import React, {useEffect, useRef} from 'react'
+import React, { useEffect, useRef } from 'react'
 import { Animated, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { Header, Divider } from 'react-native-elements'
 import { Audio } from 'expo-av'
@@ -57,36 +57,36 @@ export const TestsScreen: React.FunctionComponent = (props) => {
 
   return (
     <>
-      <StatusBar hidden={true}/>
+      <StatusBar hidden={true} />
       <Header
         leftComponent={{ icon: 'menu', color: '#fff' }}
         centerComponent={{ text: 'MY TITLE', style: { color: '#fff' } }}
         rightComponent={{ icon: 'home', color: '#fff' }}
       />
       <View style={styles.Container}>
-        <Card/>
-        <Divider style={{ backgroundColor: 'blue' }} />
+        {/* <Card/> */}
+        {/* <Divider style={{ backgroundColor: 'blue' }} />
         <LottieView style={styles.Lottie} source={Lottie} autoPlay loop/>
         <Divider style={{ backgroundColor: 'blue' }} />
         <TouchableOpacity onPress={() => playAudio('flop')}><Text>Flop</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => playAudio('turn')}><Text>Turn</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => playAudio('river')}><Text>River</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => playAudio('win')}><Text>Win</Text></TouchableOpacity>
-        <Divider style={{ backgroundColor: 'blue' }} />
+        <Divider style={{ backgroundColor: 'blue' }} /> */}
         <Slider
-          horizontal={false}
-          transferControl={false}
+          // horizontal={true}
           type={'range'}
           sliderMin={0}
           sliderMax={5}
+          step={1}
           value={sliderValue}
-          rangeMinValue={sliderRangeValue.minimum}
-          rangeMaxValue={sliderRangeValue.maximum}
+          // rangeMinValue={sliderRangeValue.minimum}
+          // rangeMaxValue={sliderRangeValue.maximum}
           handleSize={20}
           barWidth={10}
-          snapping={true}
-          onValueChange={(value) => setSliderValue(value)}
-          onSelectedRangeChange={(range) => setSliderRangeValue(range)}
+          snapping={false}
+          onValueChange={setSliderValue}
+          onSelectedRangeChange={setSliderRangeValue}
         />
         <Text>{sliderValue}</Text>
         <Text>{sliderRangeValue.minimum} - {sliderRangeValue.maximum}</Text>
