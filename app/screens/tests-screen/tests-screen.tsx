@@ -1,14 +1,12 @@
-import React, { useEffect, useRef } from 'react'
-import { Animated, StatusBar, Text, TouchableOpacity, View } from 'react-native'
-import { Header, Divider } from 'react-native-elements'
-import { Audio } from 'expo-av'
-import { LottieView } from '../../components'
-import { Slider } from '../../components'
+import React, {useEffect} from 'react'
+import {StatusBar, Text, View} from 'react-native'
+import {Header} from 'react-native-elements'
+import {Audio} from 'expo-av'
+import {Slider} from '../../components'
 
 import styles from './tests-screen.styles'
 
 import Card from './assets/card.svg'
-import Lottie from './assets/lottie.json'
 
 const soundFlop = require('./assets/sound-flop.mp3')
 const soundTurn = require('./assets/sound-turn.mp3')
@@ -57,22 +55,42 @@ export const TestsScreen: React.FunctionComponent = (props) => {
 
   return (
     <>
-      <StatusBar hidden={true} />
+      <StatusBar hidden={true}/>
       <Header
-        leftComponent={{ icon: 'menu', color: '#fff' }}
-        centerComponent={{ text: 'MY TITLE', style: { color: '#fff' } }}
-        rightComponent={{ icon: 'home', color: '#fff' }}
+        leftComponent={{icon: 'menu', color: '#fff'}}
+        centerComponent={{text: 'MY TITLE', style: {color: '#fff'}}}
+        rightComponent={{icon: 'home', color: '#fff'}}
       />
       <View style={styles.Container}>
-        {/* <Card/> */}
-        {/* <Divider style={{ backgroundColor: 'blue' }} />
-        <LottieView style={styles.Lottie} source={Lottie} autoPlay loop/>
-        <Divider style={{ backgroundColor: 'blue' }} />
-        <TouchableOpacity onPress={() => playAudio('flop')}><Text>Flop</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => playAudio('turn')}><Text>Turn</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => playAudio('river')}><Text>River</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => playAudio('win')}><Text>Win</Text></TouchableOpacity>
-        <Divider style={{ backgroundColor: 'blue' }} /> */}
+
+        <Card/>
+        {/*<Divider style={{ backgroundColor: 'blue' }} />*/}
+        {/*<LottieView style={styles.Lottie} source={Lottie} autoPlay loop/>*/}
+        {/*<Divider style={{ backgroundColor: 'blue' }} />*/}
+        {/*<TouchableOpacity onPress={() => playAudio('flop')}><Text>Flop</Text></TouchableOpacity>*/}
+        {/*<TouchableOpacity onPress={() => playAudio('turn')}><Text>Turn</Text></TouchableOpacity>*/}
+        {/*<TouchableOpacity onPress={() => playAudio('river')}><Text>River</Text></TouchableOpacity>*/}
+        {/*<TouchableOpacity onPress={() => playAudio('win')}><Text>Win</Text></TouchableOpacity>*/}
+        {/*<Divider style={{ backgroundColor: 'blue' }} />*/}
+
+        {/* horizontal + single */}
+        <Slider
+          horizontal={true}
+          type={'value'}
+          sliderMin={0}
+          sliderMax={5}
+          step={1}
+          value={sliderValue}
+          rangeMinValue={sliderRangeValue.minimum}
+          rangeMaxValue={sliderRangeValue.maximum}
+          handleSize={20}
+          barWidth={10}
+          snapping={true}
+          onValueChange={setSliderValue}
+          onSelectedRangeChange={setSliderRangeValue}
+        />
+
+        {/* horizontal + range */}
         <Slider
           horizontal={true}
           type={'range'}
@@ -84,10 +102,52 @@ export const TestsScreen: React.FunctionComponent = (props) => {
           rangeMaxValue={sliderRangeValue.maximum}
           handleSize={20}
           barWidth={10}
-          snapping={false}
+          snapping={true}
           onValueChange={setSliderValue}
           onSelectedRangeChange={setSliderRangeValue}
         />
+
+        <View style={{flex: 1, flexDirection: 'row'}}>
+
+          {/* vertical + single */}
+          <Slider
+            containerStyle={{flex: 2}}
+            horizontal={false}
+            type={'value'}
+            sliderMin={0}
+            sliderMax={5}
+            step={1}
+            value={sliderValue}
+            rangeMinValue={sliderRangeValue.minimum}
+            rangeMaxValue={sliderRangeValue.maximum}
+            handleSize={20}
+            barWidth={10}
+            snapping={true}
+            onValueChange={setSliderValue}
+            onSelectedRangeChange={setSliderRangeValue}
+          />
+
+          {/* vertical + range */}
+          <Slider
+            containerStyle={{flex: 2}}
+            horizontal={false}
+            type={'range'}
+            sliderMin={0}
+            sliderMax={5}
+            step={1}
+            value={sliderValue}
+            rangeMinValue={sliderRangeValue.minimum}
+            rangeMaxValue={sliderRangeValue.maximum}
+            handleSize={20}
+            barWidth={10}
+            snapping={true}
+            onValueChange={setSliderValue}
+            onSelectedRangeChange={setSliderRangeValue}
+          />
+
+        </View>
+
+
         <Text>{sliderValue}</Text>
         <Text>{sliderRangeValue.minimum} - {sliderRangeValue.maximum}</Text>
       </View>
