@@ -11,9 +11,7 @@ export const LobbyOfcList: React.FunctionComponent<LobbyOfcListProps> = () => {
   const [refresh, setRefresh] = useState(false)
   const _renderListItem = ({ item }) => {
     return (
-      <View>
-        <LobbyOfcListItem item={item} />
-      </View>
+      <LobbyOfcListItem item={item} />
     )
   }
   const _renderEmptyListComponent = () => {

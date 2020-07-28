@@ -41,8 +41,10 @@ export const lobbyOfcListItemStyles = StyleSheet.create({
   CardView: {
     marginHorizontal: 16,
     marginVertical: 12,
+    backgroundColor: palette.white,
+    borderRadius: 7,
 
-    shadowColor: "#000",
+    shadowColor: palette.shadowColor,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -50,7 +52,7 @@ export const lobbyOfcListItemStyles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
 
-    elevation: 4,
+    elevation: 4.5,
   } as ViewStyle,
 
   CardContainer: {

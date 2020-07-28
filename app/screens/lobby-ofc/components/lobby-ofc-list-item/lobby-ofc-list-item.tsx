@@ -18,10 +18,10 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
 
   return (
     <View style={styles.Wrapper}>
-      <Card
+      <View
         style={styles.CardView}
-        focusable={false}
-        accessibilityValue={null}
+        // focusable={false}
+        // accessibilityValue={null}
       >
         <CardContainer
           onCardPress={() => console.warn("on Ofc Tap")}
@@ -58,7 +58,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
             </View>
           </View>
         </CardContainer>
-      </Card>
+      </View>
       <View style={[styles.GameTypeBadge, Presets[item.gameId]]}>
         <Text style={styles.GameTypeBadgeText}>{item && item.gameId.toUpperCase()}</Text>
       </View>
