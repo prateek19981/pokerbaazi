@@ -1,6 +1,5 @@
 import * as React from "react"
 import { Image, Text, View } from 'react-native'
-import { Card } from 'react-native-paper'
 import { lobbyOfcListItemStyles as styles } from "./lobby-ofc-list-item.styles"
 import Presets from './lobby-ofc-list-item.presets'
 import { CardContainer } from '../../../../components'
