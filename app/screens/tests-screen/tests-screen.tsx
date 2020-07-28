@@ -17,16 +17,16 @@ const soundWin = require('./assets/sound-win.mp3')
 
 export const TestsScreen: React.FunctionComponent = (props) => {
 
-  const testValue = new Animated.Value(250)
-  const step = 100;
+  // const testValue = new Animated.Value(250)
+  // const step = 100;
 
-  const snapValue =
-    Animated.subtract(
-      Animated.add(testValue, step / 2),
-      Animated.modulo(Animated.add(testValue, step / 2), step)
-    )
+  // const snapValue =
+  //   Animated.subtract(
+  //     Animated.add(testValue, step / 2),
+  //     Animated.modulo(Animated.add(testValue, step / 2), step)
+  //   )
 
-  setTimeout(() => console.log(snapValue.__getValue()), 0)
+  // setTimeout(() => console.log(snapValue.__getValue()), 0)
 
   const [sliderValue, setSliderValue] = React.useState(1)
   const [sliderRangeValue, setSliderRangeValue] = React.useState({ maximum: 5, minimum: 0 })

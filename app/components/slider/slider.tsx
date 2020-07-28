@@ -143,25 +143,26 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
     if (oldState === State.ACTIVE) {
       if (horizontal) {
         currentOffsetMax.current += translationX
+
         if (currentOffsetMax.current < maxRangeInterpolationConfig.inputRange[0]) {
           currentOffsetMax.current = maxRangeInterpolationConfig.inputRange[0];
+        } else if (currentOffsetMax.current > 0) {
+          currentOffsetMax.current = 0
         }
         animatedRangeMaxX.setOffset(currentOffsetMax.current);
         animatedRangeMaxX.setValue(0);
       } else {
         currentOffsetMax.current += translationY
+        console.log("====>", currentOffsetMax.current, maxAnimationValue.current - handleSize * 4)
         if (currentOffsetMax.current < maxRangeInterpolationConfig.inputRange[0]) {
           currentOffsetMax.current = maxRangeInterpolationConfig.inputRange[0];
+        } else if (currentOffsetMax.current > 0) {
+          currentOffsetMax.current = 0
         }
         animatedRangeMaxY.setOffset(currentOffsetMax.current);
         animatedRangeMaxY.setValue(0);
       }
-
-      console.log(maxAnimationValue.current, currentOffsetMax.current,(maxAnimationValue.current - handleSize * 2) + (currentOffsetMax.current - handleSize * 2))
-      let animationRangeMaxValue = (maxAnimationValue.current - handleSize * 2) + (currentOffsetMax.current - handleSize * 2)
-      // if(animationRangeMaxValue < 0){
-      //   animationRangeMaxValue = 0;
-      // }
+      const animationRangeMaxValue = (maxAnimationValue.current - handleSize * 4) + (currentOffsetMax.current)
       setMinRangeInterpolationConfig({
         inputRange: [0, animationRangeMaxValue],
         outputRange: [0, animationRangeMaxValue],
@@ -176,21 +177,27 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
         currentOffsetMin.current += translationX
         if (currentOffsetMin.current > minRangeInterpolationConfig.inputRange[1]) {
           currentOffsetMin.current = minRangeInterpolationConfig.inputRange[1];
+        } else if (currentOffsetMin.current < 0) {
+          currentOffsetMin.current = 0;
         }
         animatedRangeMinX.setOffset(currentOffsetMin.current);
         animatedRangeMinX.setValue(0);
       } else {
         currentOffsetMin.current += translationY
+        console.log("1 ->", currentOffsetMin.current, minRangeInterpolationConfig.inputRange[1]);
         if (currentOffsetMin.current > minRangeInterpolationConfig.inputRange[1]) {
           currentOffsetMin.current = minRangeInterpolationConfig.inputRange[1];
+        } else if (currentOffsetMin.current < 0) {
+          currentOffsetMin.current = 0;
         }
+        console.log("2 ->", currentOffsetMin.current);
         animatedRangeMinY.setOffset(currentOffsetMin.current);
         animatedRangeMinY.setValue(0);
       }
-
+      const animationRangeMinValue = (currentOffsetMin.current + handleSize * 4) - (maxAnimationValue.current)
       setMaxRangeInterpolationConfig({
-        inputRange: [(currentOffsetMin.current + handleSize * 2) - (maxAnimationValue.current - handleSize * 2), 0],
-        outputRange: [(currentOffsetMin.current + handleSize * 2) - (maxAnimationValue.current - handleSize * 2), 0],
+        inputRange: [animationRangeMinValue, 0],
+        outputRange: [animationRangeMinValue, 0],
         extrapolate: 'clamp'
       })
     }
