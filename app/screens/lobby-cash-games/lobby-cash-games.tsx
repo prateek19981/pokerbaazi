@@ -1,28 +1,23 @@
 import * as React from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { FunctionComponent, useEffect, useState, useRef } from 'react'
-import { observer } from 'mobx-react-lite'
 import {
   View,
   Text,
   TouchableOpacity,
-  Dimensions,
   FlatList,
   TouchableWithoutFeedback,
   ScrollView,
   Animated,
 } from 'react-native'
-import {
-  LobbyCashGamesList,
-} from '../../components'
-import styles from './lobby-cash-games.styles'
-import { filters } from '../../models/lobby-cash-games-filter'
-import { useStores } from '../../models/root-store'
-import NetInfo from '@react-native-community/netinfo'
-import { LobbyReconnectingLoader } from '../../components/internet-connection-error-state/lobby-reconnecting-modal/lobby-reconnecting-loader'
 import Modal from 'react-native-modal'
-import CardView from 'react-native-cardview'
-import { lobbyGamesHeaderStyles as modalStyles } from '../../components/lobby-games-header/lobby-games-header.styles'
+import { BlurView } from '@react-native-community/blur'
+
+import { LobbyCashGamesList } from '../../components'
+import { LobbyReconnectingLoader } from '../../components'
+import styles from './lobby-cash-games.styles'
+import { palette } from "../../theme/palette"
+
 import MyTickets from '../../components/lobby-games-header/assets/my-tickets.svg'
 import RegisteredTourneys from '../../components/lobby-games-header/assets/registered-tourneys.svg'
 import LeaderBoards from '../../components/lobby-games-header/assets/leader-boards.svg'
@@ -31,24 +26,11 @@ import WalletIcon from '../../components/lobby-games-header/assets/wallet-icon.s
 import Ellipsis from '../../components/lobby-games-header/assets/ellipsis.svg'
 import BackIcon from '../../components/lobby-games-header/assets/back-icon.svg'
 import CrossIcon from '../../components/lobby-games-header/assets/cross-icon.svg'
-import { BlurView } from '@react-native-community/blur'
 import LobbyFilterIcon from '../../components/lobby-cash-games-filter/assets/lobby-filter-icon.svg'
 import CrossIconBlue from '../../components/lobby-cash-games-filter/assets/cross-icon.svg'
-import { Color } from '../../utils/colors'
-import { palette } from "../../theme/palette"
 
-const blindsFilterValues = ['Low', 'Mid', 'High']
-const gameTypeFilterValues = ['Texas', 'PLO']
-const sortByValues = [
-  { label: 'Players: High to Low', value: 0 },
-  { label: 'Players: Low to High', value: 1 },
-  { label: 'Stakes: High to Low', value: 2 },
-  { label: 'Stakes: Low to High', value: 3 },
-]
-const filterOptions = ['Sort By', 'Blinds', 'Game Type', 'Buy In']
-
-const ANIMATION_DURATION = 250
 const buttonActiveOpacity = 0.6
+const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
 
 export interface LobbyCashGamesProps { }
 
@@ -72,11 +54,7 @@ const customProps = {
   dropDownWidth: 213,
 }
 
-export const LobbyCashGames: FunctionComponent<LobbyCashGamesProps> = observer(props => {
-  const { lobbyCashGamesFilterStore } = useStores()
-
-  const [showModal, setShowModal] = useState(false)
-  const [connected, setConnected] = useState(false)
+export const LobbyCashGames: FunctionComponent<LobbyCashGamesProps> = () => {
   const [showTooltip, setTooltip] = useState(false)
   const [navigationScreen, setNavigationScreen] = useState(false)
   const flatListRef = useRef(null)
@@ -86,9 +64,8 @@ export const LobbyCashGames: FunctionComponent<LobbyCashGamesProps> = observer(p
   const pageOffsetY = 0
   const [opacityValue] = useState(new Animated.Value(1))
   const [opacityValueText] = useState(new Animated.Value(0))
-  const [numberOfFilters, setNumberOfFilters] = useState(lobbyCashGamesFilterStore.getNumberOfFilters());
+  const numberOfFilters = 10
 
-  const [itemVar, setItemVar] = useState(null)
   const buttons = filters.map(() => ({
     check: useState(false),
     value: useState(new Animated.Value(0)),
@@ -136,96 +113,6 @@ export const LobbyCashGames: FunctionComponent<LobbyCashGamesProps> = observer(p
     })
   })
 
-  useEffect(() => {
-
-    const unsubscribe = NetInfo.addEventListener(state => {
-      if (state.isConnected === true) {
-        setConnected(true)
-      } else {
-        setConnected(false)
-      }
-    })
-    return () => unsubscribe()
-  }, [])
-
-  const getIdentifier = title => {
-    if (title === 'Texas' || title === 'PLO') {
-      return 'gameType'
-    } else {
-      return 'blinds'
-    }
-  }
-
-  const animateFilterButtonPress = (identifier, index, title) => {
-    Animated.timing(buttons[index].value[0], {
-      duration: ANIMATION_DURATION,
-      useNativeDriver: false,
-      toValue: (identifier === 'gameType'
-        ? lobbyCashGamesFilterStore.getCurrentGameTypeState(title)
-        : lobbyCashGamesFilterStore.getCurrentBlindsState(title))
-        ? 0
-        : 1,
-    }).start()
-  }
-  const applyCrossFadeAnim = (textAnimValue, imageAnimValue) => {
-    Animated.timing(opacityValueText, {
-      toValue: textAnimValue,
-      duration: 250,
-      useNativeDriver: true,
-    }).start()
-    Animated.timing(opacityValue, {
-      toValue: imageAnimValue,
-      duration: 250,
-      useNativeDriver: true,
-    }).start()
-  }
-  const handleFilterButtonPress = (identifier, index, title) => {
-    animateFilterButtonPress(identifier, index, title)
-    getIdentifier(title) === 'gameType'
-      ? lobbyCashGamesFilterStore.setFilter(
-        'gameType',
-        title,
-        !lobbyCashGamesFilterStore.getCurrentGameTypeState(title),
-      )
-      : lobbyCashGamesFilterStore.setFilter(
-        'blinds',
-        title,
-        !lobbyCashGamesFilterStore.getCurrentBlindsState(title),
-      )
-    const numberOfFilters = lobbyCashGamesFilterStore.getNumberOfFilters();
-    if (numberOfFilters > 0) {
-      applyCrossFadeAnim(1, 0)
-    } else {
-      applyCrossFadeAnim(0, 1)
-    }
-    setNumberOfFilters(numberOfFilters);
-  }
-
-  useEffect(() => {
-    gameTypeFilterValues.map((title, index) => {
-      if (lobbyCashGamesFilterStore.getCurrentGameTypeState(title)) {
-        lobbyCashGamesFilterStore.setFilter(
-          'gameType',
-          title,
-          !lobbyCashGamesFilterStore.getCurrentGameTypeState(title),
-        )
-        handleFilterButtonPress(getIdentifier(title), index, title)
-      }
-    })
-    blindsFilterValues.map((title, index) => {
-      if (lobbyCashGamesFilterStore.getCurrentBlindsState(title)) {
-        lobbyCashGamesFilterStore.setFilter(
-          'blinds',
-          title,
-          !lobbyCashGamesFilterStore.getCurrentBlindsState(title),
-        )
-        handleFilterButtonPress(getIdentifier(title), index + 2, title)
-      }
-    })
-  }, [])
-
-  const { width: viewportWidth, height: viewportHeight } = Dimensions.get('window')
-
   let dataArr: any = [
     { title: 'Home', key: 'home' },
     {
@@ -240,6 +127,7 @@ export const LobbyCashGames: FunctionComponent<LobbyCashGamesProps> = observer(p
     },
     { title: 'Sit & Go', key: 'sitAndGo' },
   ]
+
   const addingValuesInListOnEndReached = () => {
     const i = dataArr.length
     dataArr.push({ title: 'Home', key: 'home' + i })
@@ -249,12 +137,13 @@ export const LobbyCashGames: FunctionComponent<LobbyCashGamesProps> = observer(p
     dataArr.push({ title: 'Freerolls & Practice', key: 'freeRollsAndPractice' + i })
     dataArr.push({ title: 'Sit & Go', key: 'sitAndGo' + i })
   }
+
   const scrollToOffset = offset => {
-    // eslint-disable-next-line no-unused-expressions
     flatListRef.current !== null
       ? flatListRef.current.scrollToOffset({ animated: false, offset })
       : null
   }
+
   const loadMoreOnTop = () => {
     const i = dataArr.length
     dataArr.unshift({ title: 'Sit & Go', key: 'sitAndGo' + i })
@@ -267,22 +156,18 @@ export const LobbyCashGames: FunctionComponent<LobbyCashGamesProps> = observer(p
     contentOffsetY = newOffset
     scrollToOffset(newOffset)
   }
+
   const onScrollMomentum = e => {
     const contentOffset = e.nativeEvent.contentOffset.y
     contentOffsetY < contentOffset ? addingValuesInListOnEndReached() : loadMoreOnTop()
     contentOffsetY = contentOffset
   }
-  const navigatingToScreens = () => {
-    setNavigationScreen(false)
-  }
+
   const _renderListItem = ({ item }) => {
     return (
       <TouchableWithoutFeedback
         style={styles.FlatListItem}
-        onPress={() => {
-          navigatingToScreens()
-          setItemVar(item)
-        }}
+        onPress={() => console.warn('navigatingToScreens')}
       >
         <Text
           style={ customProps.title === item.title
@@ -296,18 +181,6 @@ export const LobbyCashGames: FunctionComponent<LobbyCashGamesProps> = observer(p
     )
   }
 
-  const navigationMethod = () => {
-    if (itemVar && itemVar.title === 'Home') {
-      console.warn('switchToWelcome')
-    } else if (itemVar && itemVar.title === 'Cash Games') {
-      console.warn('switchToCashGames')
-    } else if (itemVar && itemVar.title === 'Tournaments') {
-      console.warn('switchToTournament')
-    } else if (itemVar && itemVar.title === 'OFC') {
-      console.warn('switchToOfc')
-    }
-  }
-
   const blurModal = () => (
     <Modal
       isVisible={navigationScreen}
@@ -316,19 +189,16 @@ export const LobbyCashGames: FunctionComponent<LobbyCashGamesProps> = observer(p
       animationOutTiming={300}
       backdropOpacity={0.5}
       coverScreen={false}
-      onModalHide={() => navigationMethod()}
-      backdropColor={Color.GREY_36}
+      onModalHide={() => console.warn('navigationMethod')}
+      backdropColor={palette.grey_36}
     >
       <BlurView
-        style={[
-          modalStyles.BlurStyle,
-          { height: viewportHeight + 300, width: viewportWidth + 100 },
-        ]}
+        style={styles.BlurStyle}
         blurType="dark"
         blurAmount={20}
-        reducedTransparencyFallbackColor={Color.WHITE}
+        reducedTransparencyFallbackColor={palette.white}
       />
-      <View style={modalStyles.FlatListView}>
+      <View style={styles.FlatListView}>
         <FlatList
           data={dataArr}
           onScrollBeginDrag={onScrollMomentum}
@@ -348,7 +218,7 @@ export const LobbyCashGames: FunctionComponent<LobbyCashGamesProps> = observer(p
           })}
         />
       </View>
-      <CrossIcon style={modalStyles.CrossIconStyle} />
+      <CrossIcon style={styles.CrossIconStyle} />
     </Modal>
   )
 
@@ -369,7 +239,7 @@ export const LobbyCashGames: FunctionComponent<LobbyCashGamesProps> = observer(p
                 <View>
                   <TouchableOpacity
                     style={styles.OverlayFilterButtonContainer}
-                    activeOpacity={0.75}
+                    activeOpacity={buttonActiveOpacity}
                     onPress={() => console.warn('navigate to LobbyCashGamesFilterModal')}
                   >
                     <Animated.View
@@ -443,11 +313,9 @@ export const LobbyCashGames: FunctionComponent<LobbyCashGamesProps> = observer(p
                       <TouchableOpacity
                         key={'button-' + index}
                         style={styles.ButtonContainer}
-                        activeOpacity={0.75}
+                        activeOpacity={buttonActiveOpacity}
                         ref={_filterButton[index]}
-                        onPress={() => {
-                          handleFilterButtonPress(getIdentifier(title), index, title)
-                        }}
+                        onPress={() => console.warn('handleFilterButtonPress')}
                       >
                         <Animated.View style={styles.ButtonBackground}>
                           <Animated.View
@@ -461,11 +329,7 @@ export const LobbyCashGames: FunctionComponent<LobbyCashGamesProps> = observer(p
                             <Animated.View
                               style={[styles.IconContainer, iconContainerStyle]}
                             >
-                              <CrossIconBlue
-                                height={12}
-                                width={12}
-                                style={styles.Icon}
-                              />
+                              <CrossIconBlue height={12} width={12} style={styles.Icon} />
                             </Animated.View>
                           </Animated.View>
                         </Animated.View>
@@ -478,7 +342,7 @@ export const LobbyCashGames: FunctionComponent<LobbyCashGamesProps> = observer(p
           </View>
           {blurModal()}
           <Modal
-            style={{ justifyContent: 'flex-start' }}
+            style={styles.ModalContainer}
             animationIn="fadeIn"
             isVisible={showTooltip}
             coverScreen={false}
@@ -486,55 +350,51 @@ export const LobbyCashGames: FunctionComponent<LobbyCashGamesProps> = observer(p
             useNativeDriver={true}
             animationInTiming={50}
             animationOutTiming={50}
-            backdropColor={'transparent'}
+            backdropColor={palette.transparent}
             animationOut="fadeOut"
             onBackdropPress={() => setTooltip(false)}
           >
-            <View style={{ position: 'absolute', right: -10 }}>
-              <View style={modalStyles.Triangle} />
-              <CardView
+            <View style={styles.ModalContent}>
+              <View style={styles.Triangle} />
+              <View
                 style={[
-                  modalStyles.DropDownParentView,
+                  styles.DropDownParentView,
                   {
                     height: customProps.dropDownHeight,
                     width: customProps.dropDownWidth,
                   },
                 ]}
-                cornerOverlap={true}
-                cornerRadius={5}
-                cardElevation={20}
-                cardMaxElevation={20}
               >
-                <TouchableOpacity activeOpacity={0.6} style={modalStyles.DropDownChildView}>
-                  <customProps.dropDownIcon1 style={modalStyles.DropDownIcon} />
-                  <Text style={modalStyles.DropDownText}>{customProps.dropDownText1}</Text>
+                <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.DropDownChildView}>
+                  <customProps.dropDownIcon1 style={styles.DropDownIcon} />
+                  <Text style={styles.DropDownText}>{customProps.dropDownText1}</Text>
                 </TouchableOpacity>
-                <TouchableOpacity activeOpacity={0.6} style={modalStyles.DropDownChildView}>
-                  <customProps.dropDownIcon2 style={modalStyles.DropDownIcon} />
-                  <Text style={modalStyles.DropDownText}>{customProps.dropDownText2}</Text>
+                <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.DropDownChildView}>
+                  <customProps.dropDownIcon2 style={styles.DropDownIcon} />
+                  <Text style={styles.DropDownText}>{customProps.dropDownText2}</Text>
                 </TouchableOpacity>
-                <TouchableOpacity activeOpacity={0.6} style={modalStyles.DropDownChildView}>
-                  <customProps.dropDownIcon3 style={modalStyles.DropDownIcon} />
-                  <Text style={modalStyles.DropDownText}>{customProps.dropDownText3}</Text>
+                <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.DropDownChildView}>
+                  <customProps.dropDownIcon3 style={styles.DropDownIcon} />
+                  <Text style={styles.DropDownText}>{customProps.dropDownText3}</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity activeOpacity={0.6} style={modalStyles.DropDownChildView}>
-                  <customProps.dropDownIcon4 style={modalStyles.DropDownIcon} />
-                  <Text style={modalStyles.DropDownText}>{customProps.dropDownText4}</Text>
+                <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.DropDownChildView}>
+                  <customProps.dropDownIcon4 style={styles.DropDownIcon} />
+                  <Text style={styles.DropDownText}>{customProps.dropDownText4}</Text>
                 </TouchableOpacity>
-                <TouchableOpacity activeOpacity={0.6} style={modalStyles.DropDownChildView}>
-                  <customProps.dropDownIcon5 style={modalStyles.DropDownIcon} />
-                  <Text style={modalStyles.DropDownText}>{customProps.dropDownText5}</Text>
+                <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.DropDownChildView}>
+                  <customProps.dropDownIcon5 style={styles.DropDownIcon} />
+                  <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text>
                 </TouchableOpacity>
-              </CardView>
+              </View>
             </View>
           </Modal>
           <View style={styles.ListContainer}>
-            <LobbyCashGamesList showModal={showModal} connected={connected} />
+            <LobbyCashGamesList showModal={false} connected={true} />
           </View>
         </>
       }
-      {!connected && <LobbyReconnectingLoader visible={!connected} />}
+      {0 && <LobbyReconnectingLoader visible={false} />}
     </View>
   )
-})
+}

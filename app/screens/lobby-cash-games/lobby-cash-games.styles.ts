@@ -86,7 +86,7 @@ export default StyleSheet.create({
 
   Icon: {
     marginLeft: 8,
-  } as ViewStyle,
+  },
 
   ButtonBorder: {
     borderWidth: 1,
@@ -167,4 +167,81 @@ export default StyleSheet.create({
     marginVertical: 20,
     textAlign: 'center',
   } as TextStyle,
+
+  BlurStyle: {
+    height: viewportHeight + 300,
+    width: viewportWidth + 100,
+    position: 'absolute',
+    top: -30,
+    left: -30,
+    bottom: 0,
+    right: 0,
+  } as ViewStyle,
+
+  FlatListView: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 370,
+  } as ViewStyle,
+
+  CrossIconStyle: {
+    bottom: 40,
+    position: 'absolute',
+    alignSelf: 'center',
+  },
+
+  Triangle: {
+    borderWidth: 6,
+    width: 10,
+    marginLeft: 190,
+    borderTopColor: palette.transparent,
+    borderRightColor: palette.transparent,
+    borderBottomColor: palette.white,
+    borderLeftColor: palette.transparent,
+  } as ViewStyle,
+
+  DropDownParentView: {
+    width: 168,
+    alignSelf: 'flex-end',
+    backgroundColor: palette.white,
+    borderRadius: 4,
+    zIndex: 10000,
+
+    shadowColor: palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+
+    elevation: 4.5,
+  } as ViewStyle,
+
+  DropDownChildView: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    paddingHorizontal: 25,
+    paddingVertical: 12,
+    alignItems: 'center',
+  } as ViewStyle,
+
+  DropDownText: {
+    fontSize: 12,
+    marginLeft: 10,
+  } as TextStyle,
+
+  DropDownIcon: {
+    justifyContent: 'flex-start',
+  },
+
+  ModalContainer: {
+    justifyContent: 'flex-start',
+  } as ViewStyle,
+
+  ModalContent: {
+    position: 'absolute',
+    right: -10,
+  } as ViewStyle,
+
 })
