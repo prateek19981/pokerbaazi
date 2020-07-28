@@ -189,7 +189,7 @@ export class Connector extends EventEmitter.EventEmitter {
       namespace()
 
     const socket = promisifySocket(SocketClient.connect(connectionUrl, params))
-    const event = new EventEmitter()
+    const event = new EventEmitter.EventEmitter()
     this.events.push(event)
     this.gameSockets.push(socket)
 
