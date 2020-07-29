@@ -1279,6 +1279,5 @@ export const GameTableModel = types
       joinRoomRequest,
       setRoomDetails,
       similarTableRequest,
-      getTableEvents,
     }
   })
