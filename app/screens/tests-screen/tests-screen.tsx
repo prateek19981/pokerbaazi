@@ -14,15 +14,6 @@ const soundTurn = require('./assets/sound-turn.mp3')
 const soundRiver = require('./assets/sound-river.mp3')
 const soundWin = require('./assets/sound-win.mp3')
 
-const tinyCarouselData = ['lottie-1', 'lottie-2', 'lottie-3']
-const mainCarouselData = [
-  'cash-games',
-  'tournaments',
-  'open-face',
-  'freerolls',
-  'sit-and-go',
-]
-
 export const TestsScreen: React.FunctionComponent = (props) => {
   // const testValue = new Animated.Value(250)
   // const step = 100;
@@ -37,6 +28,15 @@ export const TestsScreen: React.FunctionComponent = (props) => {
 
   const [sliderValue, setSliderValue] = React.useState(1)
   const [sliderRangeValue, setSliderRangeValue] = React.useState({ maximum: 5, minimum: 0 })
+
+  const [tinyCarouselData, setTinyCarouselData] = React.useState(['lottie-1', 'lottie-2', 'lottie-3'])
+  const [mainCarouselData, setMainCarouselData] = React.useState([
+    'cash-games',
+    'tournaments',
+    'open-face',
+    'freerolls',
+    'sit-and-go',
+  ])
 
   const allSounds = {}
 
@@ -81,13 +81,15 @@ export const TestsScreen: React.FunctionComponent = (props) => {
         outputRange: [0.75, 1, 0.75],
         extrapolate: 'clamp'
       })
-    }, {
-      // translateX: animatedValue.interpolate({
-      //   inputRange: [index - 1, index, index + 1],
-      //   outputRange: [-50, 0, 50],
-      //   extrapolate: 'clamp'
-      // })
-    }]
+    },
+    // {
+    //   translateX: animatedValue.interpolate({
+    //     inputRange: [index - 1, index, index + 1],
+    //     outputRange: [-50, 0, 50],
+    //     extrapolate: 'clamp'
+    //   })
+    // }
+    ]
 
     return (
       <Animated.View
@@ -100,14 +102,14 @@ export const TestsScreen: React.FunctionComponent = (props) => {
     )
   }, [])
 
-  const _renderTinyItem = useCallback(({ item, index }) => (
+  const _renderTinyItem = useCallback(({ index }) => (
     <View style={styles.TinyItem}>
       <Text style={styles.Text}>{index}</Text>
     </View>
   ), [])
 
-  const _renderTinyPagination = useCallback(({ data, animateValue }) => (
-    <Pagination animateValue={animateValue} total={data.length}/>
+  const _renderTinyPagination = useCallback(({ data, animatedValue }) => (
+    <Pagination animatedValue={animatedValue} total={data.length}/>
   ), [])
 
   const mainCarouselStyles = useMemo(() => ({

@@ -23,14 +23,14 @@ const styles = StyleSheet.create({
 export const Pagination = memo((props: PaginationProps) => {
   const {
     total,
-    animateValue,
+    animatedValue,
     theme = 'dark'
   } = props
 
   const dots = useMemo(() => {
     const Dots = []
     for (let i = 0; i < total; i += 1) {
-      const opacity = animateValue.interpolate({
+      const opacity = animatedValue.interpolate({
         inputRange: [i - 1, i, i + 1],
         outputRange: [0.2, 0.4, 0.2],
         extrapolate: 'clamp'
