@@ -1,20 +1,21 @@
 import { getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { GameTableModel } from '..'
+import { Connector } from '../../services/old-connector'
 
 /**
  * List of all game table model.
  */
 export const GameTableListModel = types
   .model('GameTableListModel', {
-    // gameTableModel: types.optional(types.array(GameTableModel), []),
+    tables: types.array(GameTableModel),
   })
   .views(self => ({
-    getRooms() {
-      return self.gameTableModel
+    getTables() {
+      return self.tables
     },
-  })) // eslint-disable-line @typescript-eslint/no-unused-vars
+  }))
   .actions(self => {
-    const connector = getEnv(self).Connector
+    const connector = getEnv(self).Connector as Connector
     const enterRoom = session => {
       try {
         connector.initRequest(session)
@@ -30,7 +31,7 @@ export const GameTableListModel = types
       }
     }
     return { enterRoom, leaveRoom }
-  }) // eslint-disable-line @typescript-eslint/no-unused-vars
+  })
 
 type GameTableListModelType = Instance<typeof GameTableListModel>
 

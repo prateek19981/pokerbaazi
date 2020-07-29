@@ -120,7 +120,7 @@ export class Connector extends EventEmitter.EventEmitter {
 
   gameSockets: Array<SocketClient>
 
-  events: Array<EventEmitter.EventEmitter>
+  eventEmitters: Array<EventEmitter.EventEmitter>
 
   constructor() {
     super()
@@ -190,7 +190,7 @@ export class Connector extends EventEmitter.EventEmitter {
 
     const socket = promisifySocket(SocketClient.connect(connectionUrl, params))
     const event = new EventEmitter.EventEmitter()
-    this.events.push(event)
+    this.eventEmitters.push(event)
     this.gameSockets.push(socket)
 
     socket.on('response', data => {
@@ -215,7 +215,7 @@ export class Connector extends EventEmitter.EventEmitter {
   }
 
   getEventInstances() {
-    return this.events
+    return this.eventEmitters
   }
 
   disconnectSocket(index) {
