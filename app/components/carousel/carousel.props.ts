@@ -1,16 +1,16 @@
 import React from 'react'
-import {Animated, ViewStyle} from 'react-native'
+import { Animated, ViewStyle } from 'react-native'
 
 export interface RenderItemParams {
   item: object
-  animateValue: Animated.AnimatedInterpolation
+  animatedValue: Animated.AnimatedInterpolation
   index: number
   itemWidth: number
   height: number
 }
 
 export interface RenderPaginationParams {
-  animateValue: Animated.AnimatedInterpolation
+  animatedValue: Animated.AnimatedInterpolation
   itemWidth: number
   height: number
   data: any[]

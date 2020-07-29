@@ -1,8 +1,8 @@
-import React, {PureComponent} from 'react'
-import {Animated, Easing, View,} from 'react-native'
+import React, { PureComponent } from 'react'
+import { Animated, Easing, View, } from 'react-native'
 import get from 'lodash/get'
-import {PanGestureHandler, State} from 'react-native-gesture-handler'
-import {CarouselProps} from './carousel.props'
+import { PanGestureHandler, State } from 'react-native-gesture-handler'
+import { CarouselProps } from './carousel.props'
 
 const isMoveEnd = (state) => (
   state !== State.ACTIVE && state !== State.BEGAN
@@ -31,6 +31,7 @@ export class Carousel extends PureComponent<CarouselProps> {
     interval: 4000,
     loop: false
   }
+
   // actions
   isAnimationFinished: boolean
   isMoving: boolean
@@ -40,6 +41,7 @@ export class Carousel extends PureComponent<CarouselProps> {
     offset: Animated.Value
     index: Animated.Value
   }
+
   translateX: Animated.AnimatedMultiplication
   animatedValue: Animated.AnimatedInterpolation
   data: any[]
@@ -50,7 +52,7 @@ export class Carousel extends PureComponent<CarouselProps> {
 
   constructor(props) {
     super(props)
-    const {itemWidth, initialIndex, loop, data} = props
+    const { itemWidth, initialIndex, loop, data } = props
 
     this.isAnimationFinished = true
     this.isMoving = false
@@ -67,8 +69,8 @@ export class Carousel extends PureComponent<CarouselProps> {
     }
 
     this.onGestureEvent = event(
-      [{nativeEvent: {translationX: this.x.offset}}],
-      {useNativeDriver: true},
+      [{ nativeEvent: { translationX: this.x.offset } }],
+      { useNativeDriver: true },
     )
 
     this.translateX = this.getTranslateX(this.data.length, itemWidth)
@@ -105,14 +107,14 @@ export class Carousel extends PureComponent<CarouselProps> {
   }
 
   runAutoPlay() {
-    const {interval, autoplay} = this.props
+    const { interval, autoplay } = this.props
 
     if (!this.autoPlayTimer && autoplay) {
       this.autoPlayTimer = setInterval(() => {
         const nextIndex = this.index + 1
 
         if (this.isAnimationFinished && !this.isMoving) {
-          this.setIndex({index: nextIndex, duration: 200})
+          this.setIndex({ index: nextIndex, duration: 200 })
         }
       }, interval)
     }
@@ -124,7 +126,7 @@ export class Carousel extends PureComponent<CarouselProps> {
   }
 
   getData(data) {
-    const {loop} = this.props
+    const { loop } = this.props
     let newData = data
 
     if (loop) {
@@ -157,7 +159,7 @@ export class Carousel extends PureComponent<CarouselProps> {
   }
 
   runLoop = () => {
-    const {loop} = this.props
+    const { loop } = this.props
 
     if (loop) {
       const lastIndex = this.data.length - 1
@@ -173,13 +175,13 @@ export class Carousel extends PureComponent<CarouselProps> {
         }
 
         if ((this.index <= 1 || diff <= 1) && nextIndex !== -1) {
-          this.setIndex({index: nextIndex, animated: false})
+          this.setIndex({ index: nextIndex, animated: false })
         }
       }
     }
   }
 
-  runAnimation({index, duration = 150}) {
+  runAnimation({ index, duration = 150 }) {
     this.isAnimationFinished = false
 
     Animated.parallel([
@@ -201,12 +203,12 @@ export class Carousel extends PureComponent<CarouselProps> {
     })
   }
 
-  setIndex({index, animated = true, ...rest}) {
+  setIndex({ index, animated = true, ...rest }) {
     this.index = index
     this.resetAutoPlay()
 
     if (animated) {
-      this.runAnimation({index, ...rest})
+      this.runAnimation({ index, ...rest })
     } else {
       this.x.index.setValue(index)
     }
@@ -221,7 +223,7 @@ export class Carousel extends PureComponent<CarouselProps> {
     if (isMoveEnd(state)) {
       this.isMoving = false
 
-      const {itemWidth} = this.props
+      const { itemWidth } = this.props
       this.isMoving = false
 
       const nextIndex = translationX > 0 ? this.index - 1 : this.index + 1
@@ -231,9 +233,9 @@ export class Carousel extends PureComponent<CarouselProps> {
       const isFastGesture = Math.abs(velocityX) > 300
 
       if (canChangeIndex && (isXValueEnough || isFastGesture)) {
-        this.setIndex({index: nextIndex})
+        this.setIndex({ index: nextIndex })
       } else {
-        this.runAnimation({index: this.index})
+        this.runAnimation({ index: this.index })
       }
     }
   }
@@ -241,7 +243,7 @@ export class Carousel extends PureComponent<CarouselProps> {
   getStyle = () => {
     return {
       transform: [
-        {translateX: this.translateX},
+        { translateX: this.translateX },
       ],
     }
   }
@@ -259,7 +261,7 @@ export class Carousel extends PureComponent<CarouselProps> {
     } = this.props
 
     return (
-      <View style={{width, height, overflow: 'hidden'}}>
+      <View style={{ width, height, overflow: 'hidden' }}>
         <PanGestureHandler
           activeOffsetX={[-10, 10]}
           activeOffsetY={[-1000000, 1000000]} // Number.POSITIVE_INFINITY
@@ -274,7 +276,7 @@ export class Carousel extends PureComponent<CarouselProps> {
             {this.data.map((item, index) => (
               <View
                 key={index}
-                style={{width: itemWidth}}>
+                style={{ width: itemWidth }}>
                 {renderItem({
                   item,
                   animatedValue: this.animatedValue,

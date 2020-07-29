@@ -1,10 +1,11 @@
-import React, {useEffect} from 'react'
-import {StatusBar, Text, View} from 'react-native'
-import {Header} from 'react-native-elements'
-import {Audio} from 'expo-av'
-import {Slider} from '../../components'
+import React, { useEffect, useCallback, useMemo } from 'react'
+import { StatusBar, Animated, Text, View } from 'react-native'
+import { Header } from 'react-native-elements'
+import { Audio } from 'expo-av'
+import { Slider, Carousel, Pagination } from '../../components'
+import device from '../../utils/device'
 
-import styles from './tests-screen.styles'
+import styles, { tinyCarousel, mainCarousel } from './tests-screen.styles'
 
 import Card from './assets/card.svg'
 
@@ -13,8 +14,16 @@ const soundTurn = require('./assets/sound-turn.mp3')
 const soundRiver = require('./assets/sound-river.mp3')
 const soundWin = require('./assets/sound-win.mp3')
 
-export const TestsScreen: React.FunctionComponent = (props) => {
+const tinyCarouselData = ['lottie-1', 'lottie-2', 'lottie-3']
+const mainCarouselData = [
+  'cash-games',
+  'tournaments',
+  'open-face',
+  'freerolls',
+  'sit-and-go',
+]
 
+export const TestsScreen: React.FunctionComponent = (props) => {
   // const testValue = new Animated.Value(250)
   // const step = 100;
 
@@ -53,28 +62,82 @@ export const TestsScreen: React.FunctionComponent = (props) => {
     })()
   })
 
+  let showStats = false
+  let showImage = false
+
+  if (device.screenHeight >= 648 + 60) {
+    showStats = true
+    showImage = true
+  } else if (device.screenHeight >= 586 + 40) {
+    showImage = true
+  } else if (device.screenHeight >= 446 + 50) {
+    showStats = true
+  }
+
+  const _renderMainItem = useCallback(({ item, animatedValue, index, itemHeight }) => {
+    const transform = [{
+      scale: animatedValue.interpolate({
+        inputRange: [index - 1, index, index + 1],
+        outputRange: [0.75, 1, 0.75],
+        extrapolate: 'clamp'
+      })
+    }, {
+      // translateX: animatedValue.interpolate({
+      //   inputRange: [index - 1, index, index + 1],
+      //   outputRange: [-50, 0, 50],
+      //   extrapolate: 'clamp'
+      // })
+    }]
+
+    return (
+      <Animated.View
+        style={{ transform }}
+      >
+        <View style={styles.MainItem}>
+          <Text style={styles.Text}>{index}</Text>
+        </View>
+      </Animated.View>
+    )
+  }, [])
+
+  const _renderTinyItem = useCallback(({ item, index }) => (
+    <View style={styles.TinyItem}>
+      <Text style={styles.Text}>{index}</Text>
+    </View>
+  ), [])
+
+  const _renderTinyPagination = useCallback(({ data, animateValue }) => (
+    <Pagination animateValue={animateValue} total={data.length}/>
+  ), [])
+
+  const mainCarouselStyles = useMemo(() => ({
+    paddingTop: 5,
+    paddingLeft: (device.screenWidth - mainCarousel.itemWidth) / 2,
+    paddingRight: (device.screenWidth - mainCarousel.itemWidth) / 2,
+  }), [])
+
   return (
     <>
       <StatusBar hidden={true}/>
       <Header
-        leftComponent={{icon: 'menu', color: '#fff'}}
-        centerComponent={{text: 'MY TITLE', style: {color: '#fff'}}}
-        rightComponent={{icon: 'home', color: '#fff'}}
+        leftComponent={{ icon: 'menu', color: '#fff' }}
+        centerComponent={{ text: 'MY TITLE', style: { color: '#fff' } }}
+        rightComponent={{ icon: 'home', color: '#fff' }}
       />
       <View style={styles.Container}>
 
-        <Card/>
-        {/*<Divider style={{ backgroundColor: 'blue' }} />*/}
-        {/*<LottieView style={styles.Lottie} source={Lottie} autoPlay loop/>*/}
-        {/*<Divider style={{ backgroundColor: 'blue' }} />*/}
-        {/*<TouchableOpacity onPress={() => playAudio('flop')}><Text>Flop</Text></TouchableOpacity>*/}
-        {/*<TouchableOpacity onPress={() => playAudio('turn')}><Text>Turn</Text></TouchableOpacity>*/}
-        {/*<TouchableOpacity onPress={() => playAudio('river')}><Text>River</Text></TouchableOpacity>*/}
-        {/*<TouchableOpacity onPress={() => playAudio('win')}><Text>Win</Text></TouchableOpacity>*/}
-        {/*<Divider style={{ backgroundColor: 'blue' }} />*/}
+        {/* <Card/> */}
+        {/* <Divider style={{ backgroundColor: 'blue' }} /> */}
+        {/* <LottieView style={styles.Lottie} source={Lottie} autoPlay loop/> */}
+        {/* <Divider style={{ backgroundColor: 'blue' }} /> */}
+        {/* <TouchableOpacity onPress={() => playAudio('flop')}><Text>Flop</Text></TouchableOpacity> */}
+        {/* <TouchableOpacity onPress={() => playAudio('turn')}><Text>Turn</Text></TouchableOpacity> */}
+        {/* <TouchableOpacity onPress={() => playAudio('river')}><Text>River</Text></TouchableOpacity> */}
+        {/* <TouchableOpacity onPress={() => playAudio('win')}><Text>Win</Text></TouchableOpacity> */}
+        {/* <Divider style={{ backgroundColor: 'blue' }} /> */}
 
         {/* horizontal + single */}
-        <Slider
+        {/* <Slider
           horizontal={true}
           type={'value'}
           sliderMin={0}
@@ -88,10 +151,10 @@ export const TestsScreen: React.FunctionComponent = (props) => {
           snapping={true}
           onValueChange={setSliderValue}
           onSelectedRangeChange={setSliderRangeValue}
-        />
+        /> */}
 
         {/* horizontal + range */}
-        <Slider
+        {/* <Slider
           horizontal={true}
           type={'range'}
           sliderMin={0}
@@ -105,12 +168,12 @@ export const TestsScreen: React.FunctionComponent = (props) => {
           snapping={true}
           onValueChange={setSliderValue}
           onSelectedRangeChange={setSliderRangeValue}
-        />
+        /> */}
 
-        <View style={{flex: 1, flexDirection: 'row'}}>
+        {/* <View style={{flex: 1, flexDirection: 'row'}}> */}
 
-          {/* vertical + single */}
-          <Slider
+        {/* vertical + single */}
+        {/* <Slider
             containerStyle={{flex: 2}}
             horizontal={false}
             type={'value'}
@@ -125,10 +188,10 @@ export const TestsScreen: React.FunctionComponent = (props) => {
             snapping={true}
             onValueChange={setSliderValue}
             onSelectedRangeChange={setSliderRangeValue}
-          />
+          /> */}
 
-          {/* vertical + range */}
-          <Slider
+        {/* vertical + range */}
+        {/* <Slider
             containerStyle={{flex: 2}}
             horizontal={false}
             type={'range'}
@@ -143,13 +206,33 @@ export const TestsScreen: React.FunctionComponent = (props) => {
             snapping={true}
             onValueChange={setSliderValue}
             onSelectedRangeChange={setSliderRangeValue}
-          />
-
+          /> */}
+        {/*
         </View>
 
-
         <Text>{sliderValue}</Text>
-        <Text>{sliderRangeValue.minimum} - {sliderRangeValue.maximum}</Text>
+        <Text>{sliderRangeValue.minimum} - {sliderRangeValue.maximum}</Text> */}
+        <Carousel
+          height={tinyCarousel.height}
+          width={tinyCarousel.width}
+          itemWidth={tinyCarousel.width}
+          data={tinyCarouselData}
+          renderItem={_renderTinyItem}
+          renderPagination={_renderTinyPagination}
+        />
+
+        <Carousel
+          height={mainCarousel.height}
+          width={mainCarousel.width}
+          itemWidth={mainCarousel.itemWidth}
+          initialIndex={1}
+          data={mainCarouselData}
+          containerStyle={mainCarouselStyles}
+          autoplay
+          loop
+          interval={4000}
+          renderItem={_renderMainItem}
+        />
       </View>
     </>
   )
