@@ -2,6 +2,8 @@ import { ViewStyle, StyleSheet } from 'react-native'
 
 import { colors } from '../../theme'
 
+// TODO: change color like in logo
+
 export const styles = StyleSheet.create({
   Wrapper: {
     height: 10,
@@ -12,7 +14,7 @@ export const styles = StyleSheet.create({
 
   Progress: {
     height: 10,
-    backgroundColor: colors.primary
+    backgroundColor: colors.palette.blue
 
   } as ViewStyle,
 })

@@ -18,53 +18,54 @@ const images = {
 
 export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
   const fadeOutValue = useRef(new Animated.Value(1)).current
-
   const animatedValue = useRef(new Animated.Value(0)).current
 
   const [progress, setProgress] = useState(0)
 
-  useEffect(() => {
-    if (progress >= 100) {
-      const task = InteractionManager.runAfterInteractions(() => {
-        isFunction(props.onFinished) && props.onFinished()
-      })
+  // useEffect(() => {
+  //   if (progress >= 100) {
+  //     const task = InteractionManager.runAfterInteractions(() => {
+  //       isFunction(props.onFinished) && props.onFinished()
+  //     })
 
-      return task.cancel()
-    }
-  }, [progress])
+  //     return task.cancel()
+  //   }
+  // }, [progress])
 
   const startFadeOut = useCallback(async () => {
     await SplashScreen.hideAsync()
 
-    Animated.sequence([
-      Animated.timing(animatedValue, {
-        toValue: 1,
-        duration: 750,
-        easing: Easing.inOut(Easing.ease),
-        useNativeDriver: true,
-      }),
-      Animated.timing(animatedValue, {
-        toValue: 2,
-        duration: 1750,
-        easing: Easing.inOut(Easing.ease),
-        useNativeDriver: true,
-      })
-    ]).start(() => {
-      Animated.timing(animatedValue, {
-        toValue: 3,
-        duration: 1000,
-        easing: Easing.inOut(Easing.ease),
-        useNativeDriver: true,
-      }).start(() => {
-        setProgress(progress + 50)
-      })
-    })
+    // Animated.sequence([
+    //   Animated.timing(animatedValue, {
+    //     toValue: 1,
+    //     duration: 750,
+    //     easing: Easing.inOut(Easing.ease),
+    //     useNativeDriver: true,
+    //   }),
+    //   Animated.timing(animatedValue, {
+    //     toValue: 2,
+    //     duration: 1750,
+    //     easing: Easing.inOut(Easing.ease),
+    //     useNativeDriver: true,
+    //   })
+    // ]).start(() => {
+    //   Animated.timing(animatedValue, {
+    //     toValue: 3,
+    //     duration: 1000,
+    //     easing: Easing.inOut(Easing.ease),
+    //     useNativeDriver: true,
+    //   }).start(() => {
+    //     setProgress(progress + 50)
+    //   })
+    // })
 
-    // Animated.timing(fadeOutValue, {
-    //   toValue: 0,
-    //   duration: timing.quick,
-    //   useNativeDriver: true,
-    // }).start(finish)
+    Animated.timing(fadeOutValue, {
+      toValue: 0,
+      duration: timing.quick,
+      useNativeDriver: true,
+    }).start(() => {
+      isFunction(props.onFinished) && props.onFinished()
+    })
   }, [])
 
   const logoTranslateY = animatedValue.interpolate({
@@ -73,8 +74,20 @@ export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
     extrapolate: 'clamp'
   })
 
-  const restOpacity = animatedValue.interpolate({
-    inputRange: [1, 2],
+  const logoTextOpacity = animatedValue.interpolate({
+    inputRange: [1, 1.5],
+    outputRange: [0, 1],
+    extrapolate: 'clamp'
+  })
+
+  const textOpacity = animatedValue.interpolate({
+    inputRange: [1.5, 2],
+    outputRange: [0, 1],
+    extrapolate: 'clamp'
+  })
+
+  const footerOpacity = animatedValue.interpolate({
+    inputRange: [0, 1],
     outputRange: [0, 1],
     extrapolate: 'clamp'
   })
@@ -89,15 +102,15 @@ export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
     <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
       <StatusBar hidden={true}/>
 
-      <Animated.View style={[styles.LogoTextContainer, { opacity: restOpacity }]}>
+      <Animated.View style={[styles.LogoTextContainer, { opacity: logoTextOpacity }]}>
         <Text style={styles.LogoText}>PokerBaazi.com</Text>
         <Text style={styles.LogoTextSuper}>TM</Text>
       </Animated.View>
-      <Animated.Text style={[styles.FooterText, { opacity: restOpacity }]}>
+      <Animated.Text style={[styles.FooterText, { opacity: textOpacity }]}>
         "Ab India Khelega Poker"
       </Animated.Text>
 
-      <Animated.View style={[styles.FooterContainer, { opacity: restOpacity }]}>
+      <Animated.View style={[styles.FooterContainer, { opacity: footerOpacity }]}>
         <Image
           style={styles.FooterImage}
           source={images.tourneyDetails}
