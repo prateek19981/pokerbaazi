@@ -24,8 +24,9 @@ const startLinks = [{
 }, {
   // Services are only available when building with bare project.
   // Therefore, for managed workflow we hide this menu item.
-  enabled: isStandalone(),
-  path: 'Services',
+  // enabled: isStandalone(),
+  enabled: true,
+  path: 'ServicesScreen',
   title: 'Services Test Screen',
   description: 'Test service integration and binding',
 }]

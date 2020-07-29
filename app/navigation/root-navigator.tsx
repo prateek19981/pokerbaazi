@@ -27,6 +27,7 @@ import {
   TourneysListItemModal,
   TourneysListSatelliteModal,
 
+  ServicesScreen,
 } from '../screens'
 
 import {
@@ -74,7 +75,7 @@ const Stack = createNativeStackNavigator<RootParamList>()
 const RootStack = () => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: true }}>
-
+  
       <Stack.Screen name="Start" component={StartScreen}/>
       <Stack.Screen name="Tests" component={TestsScreen}/>
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
@@ -94,6 +95,8 @@ const RootStack = () => {
       <Stack.Screen name="TourneysList" component={TourneysListScreen}/>
       <Stack.Screen name="TourneysListItem" component={TourneysListItemModal}/>
       <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal}/>
+
+      <Stack.Screen name="ServicesScreen" component={ServicesScreen}/>
 
     </Stack.Navigator>
   )
