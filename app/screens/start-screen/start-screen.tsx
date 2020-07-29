@@ -4,7 +4,8 @@ import { Image, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'reac
 import styles from './start-screen.styles'
 import ArrowIcon from './assets/arrow.svg'
 import getVersion from '../../utils/version'
-import isStandalone from '../../utils/standalone'
+// import isStandalone from '../../utils/standalone'
+import testID from '../../utils/test-id'
 
 const startLinks = [{
   enabled: true,
@@ -38,7 +39,7 @@ export const StartScreen: React.FunctionComponent = (props) => {
   return (
     <>
       <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'}/>
-      <ScrollView contentContainerStyle={styles.Wrapper} bounces={false}>
+      <ScrollView contentContainerStyle={styles.Wrapper} bounces={false} {...testID('StartScreen')} >
         <View style={styles.Header}>
           <View style={styles.Logo}>
             <Text style={styles.LogoText}>PokerBaazi.com</Text>
