@@ -14,7 +14,8 @@ export default StyleSheet.create({
   Container: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: colors.palette.white,
-    justifyContent: 'flex-end'
+    justifyContent: 'flex-end',
+    alignItems: 'center'
   } as ViewStyle,
 
   Logo: {
@@ -64,4 +65,11 @@ export default StyleSheet.create({
     textAlign: 'center'
   }as TextStyle,
 
+  ProgressBarContainer: {
+    position: 'absolute',
+    top: 50,
+    left: 0,
+    right: 0,
+    alignItems: 'center'
+  }as TextStyle,
 })

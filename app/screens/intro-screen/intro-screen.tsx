@@ -1,11 +1,12 @@
-import React, { FunctionComponent, useCallback, useRef } from 'react'
-import { Animated, Image, StatusBar, Easing, Text } from 'react-native'
+import React, { FunctionComponent, useCallback, useRef, useState, useEffect } from 'react'
+import { Animated, Image, StatusBar, Easing, Text, InteractionManager } from 'react-native'
 import * as SplashScreen from 'expo-splash-screen'
 import { timing } from '../../theme'
 import { isFunction } from 'lodash'
 import styles, { LOGO_TRANSLATE_Y } from './intro-screen.styles'
 import IntroScreenProps from './intro-screen.props'
-import { transform } from '@babel/core'
+import { ProgressBar } from '../../components'
+import device from '../../utils/device'
 
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's utilized.
@@ -20,6 +21,19 @@ export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
 
   const firstStep = useRef(new Animated.Value(0)).current
   const secondStep = useRef(new Animated.Value(0)).current
+  const thirdStep = useRef(new Animated.Value(0)).current
+
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    if (progress >= 100) {
+      const task = InteractionManager.runAfterInteractions(() => {
+        isFunction(props.onFinished) && props.onFinished()
+      })
+
+      return task.cancel()
+    }
+  }, [progress])
 
   const startFadeOut = useCallback(async () => {
     await SplashScreen.hideAsync()
@@ -28,24 +42,31 @@ export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
       Animated.timing(firstStep, {
         toValue: 1,
         duration: 750,
-        easing: Easing.out(Easing.ease),
+        easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }),
       Animated.timing(secondStep, {
         toValue: 1,
         duration: 300,
-        easing: Easing.out(Easing.ease),
+        easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }),
     ]).start(() => {
-      // isFunction(props.onFinished) && props.onFinished()
+      Animated.timing(thirdStep, {
+        toValue: 1,
+        duration: 300,
+        easing: Easing.inOut(Easing.ease),
+        useNativeDriver: true,
+      }).start(() => {
+        setProgress(progress + 100)
+      })
     })
 
     // Animated.timing(fadeOutValue, {
     //   toValue: 0,
     //   duration: timing.quick,
     //   useNativeDriver: true,
-    // }).start(() => isFunction(props.onFinished) && props.onFinished())
+    // }).start(finish)
   }, [])
 
   const logoTranslateY = firstStep.interpolate({
@@ -70,11 +91,18 @@ export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
       <Animated.Text style={[styles.FooterText, { opacity: secondStep }]}>
         "Ab India Khelega Poker"
       </Animated.Text>
+
       <Animated.View style={[styles.FooterContainer, { opacity: firstStep }]}>
         <Image
           style={styles.FooterImage}
           source={images.tourneyDetails}
         />
+        <Animated.View style={[styles.ProgressBarContainer, { opacity: thirdStep }]}>
+          <ProgressBar
+            progress={progress}
+            width={device.windowWidth * 0.6}
+          />
+        </Animated.View>
       </Animated.View>
     </Animated.View>
   )
