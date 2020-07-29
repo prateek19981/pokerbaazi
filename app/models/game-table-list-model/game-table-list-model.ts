@@ -1,5 +1,4 @@
 import { getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
-import { GameTableModel } from '..'
 import { Connector } from '../../services/old-connector'
 
 /**
@@ -7,7 +6,7 @@ import { Connector } from '../../services/old-connector'
  */
 export const GameTableListModel = types
   .model('GameTableListModel', {
-    tables: types.array(GameTableModel),
+    // tables: types.array(GameTableModel),
   })
   .views(self => ({
     getTables() {
