@@ -10,21 +10,23 @@
 import App from "./app/app.tsx"
 import codePush from 'react-native-code-push'
 
-// Should we show storybook instead of our app?
+// // Should we show storybook instead of our app?
+// //
+// // ⚠️ Leave this as `false` when checking into git.
+// const SHOW_STORYBOOK = false
 //
-// ⚠️ Leave this as `false` when checking into git.
-const SHOW_STORYBOOK = false
-
-let RootComponent = App
-if (__DEV__ && SHOW_STORYBOOK) {
-  // Only include Storybook if we're in dev mode
-  const { StorybookUIRoot } = require("./storybook")
-  RootComponent = StorybookUIRoot
-}
+// let RootComponent = App
+// if (__DEV__ && SHOW_STORYBOOK) {
+//   // Only include Storybook if we're in dev mode
+//   const { StorybookUIRoot } = require('./storybook')
+//   RootComponent = StorybookUIRoot
+// }
+//
+// export default RootComponent
 
 const codePushOptions = {
   checkFrequency: codePush.CheckFrequency.MANUAL,
   installMode: codePush.InstallMode.ON_NEXT_RESTART,
 }
-const CodePushedApp = codePush(codePushOptions)(RootComponent)
+const CodePushedApp = codePush(codePushOptions)(App)
 export default CodePushedApp

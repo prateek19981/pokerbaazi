@@ -1,0 +1,156 @@
+import React, {useEffect} from 'react'
+import {StatusBar, Text, View} from 'react-native'
+import {Header} from 'react-native-elements'
+import {Audio} from 'expo-av'
+import {Slider} from '../../components'
+
+import styles from './tests-screen.styles'
+
+import Card from './assets/card.svg'
+
+const soundFlop = require('./assets/sound-flop.mp3')
+const soundTurn = require('./assets/sound-turn.mp3')
+const soundRiver = require('./assets/sound-river.mp3')
+const soundWin = require('./assets/sound-win.mp3')
+
+export const TestsScreen: React.FunctionComponent = (props) => {
+
+  // const testValue = new Animated.Value(250)
+  // const step = 100;
+
+  // const snapValue =
+  //   Animated.subtract(
+  //     Animated.add(testValue, step / 2),
+  //     Animated.modulo(Animated.add(testValue, step / 2), step)
+  //   )
+
+  // setTimeout(() => console.log(snapValue.__getValue()), 0)
+
+  const [sliderValue, setSliderValue] = React.useState(1)
+  const [sliderRangeValue, setSliderRangeValue] = React.useState({ maximum: 5, minimum: 0 })
+
+  const allSounds = {}
+
+  const loadAudio = async (id, src) => {
+    if (!allSounds[id]) { allSounds[id] = await Audio.Sound.createAsync(src) }
+    return allSounds[id]
+  }
+
+  const playAudio = async (id) => {
+    try {
+      await allSounds[id].sound.replayAsync()
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  useEffect(() => {
+    (async () => {
+      await loadAudio('flop', soundFlop)
+      await loadAudio('turn', soundTurn)
+      await loadAudio('river', soundRiver)
+      await loadAudio('win', soundWin)
+    })()
+  })
+
+  return (
+    <>
+      <StatusBar hidden={true}/>
+      <Header
+        leftComponent={{icon: 'menu', color: '#fff'}}
+        centerComponent={{text: 'MY TITLE', style: {color: '#fff'}}}
+        rightComponent={{icon: 'home', color: '#fff'}}
+      />
+      <View style={styles.Container}>
+
+        <Card/>
+        {/*<Divider style={{ backgroundColor: 'blue' }} />*/}
+        {/*<LottieView style={styles.Lottie} source={Lottie} autoPlay loop/>*/}
+        {/*<Divider style={{ backgroundColor: 'blue' }} />*/}
+        {/*<TouchableOpacity onPress={() => playAudio('flop')}><Text>Flop</Text></TouchableOpacity>*/}
+        {/*<TouchableOpacity onPress={() => playAudio('turn')}><Text>Turn</Text></TouchableOpacity>*/}
+        {/*<TouchableOpacity onPress={() => playAudio('river')}><Text>River</Text></TouchableOpacity>*/}
+        {/*<TouchableOpacity onPress={() => playAudio('win')}><Text>Win</Text></TouchableOpacity>*/}
+        {/*<Divider style={{ backgroundColor: 'blue' }} />*/}
+
+        {/* horizontal + single */}
+        <Slider
+          horizontal={true}
+          type={'value'}
+          sliderMin={0}
+          sliderMax={5}
+          step={1}
+          value={sliderValue}
+          rangeMinValue={sliderRangeValue.minimum}
+          rangeMaxValue={sliderRangeValue.maximum}
+          handleSize={20}
+          barWidth={10}
+          snapping={true}
+          onValueChange={setSliderValue}
+          onSelectedRangeChange={setSliderRangeValue}
+        />
+
+        {/* horizontal + range */}
+        <Slider
+          horizontal={true}
+          type={'range'}
+          sliderMin={0}
+          sliderMax={5}
+          step={1}
+          value={sliderValue}
+          rangeMinValue={sliderRangeValue.minimum}
+          rangeMaxValue={sliderRangeValue.maximum}
+          handleSize={20}
+          barWidth={10}
+          snapping={true}
+          onValueChange={setSliderValue}
+          onSelectedRangeChange={setSliderRangeValue}
+        />
+
+        <View style={{flex: 1, flexDirection: 'row'}}>
+
+          {/* vertical + single */}
+          <Slider
+            containerStyle={{flex: 2}}
+            horizontal={false}
+            type={'value'}
+            sliderMin={0}
+            sliderMax={5}
+            step={1}
+            value={sliderValue}
+            rangeMinValue={sliderRangeValue.minimum}
+            rangeMaxValue={sliderRangeValue.maximum}
+            handleSize={20}
+            barWidth={10}
+            snapping={true}
+            onValueChange={setSliderValue}
+            onSelectedRangeChange={setSliderRangeValue}
+          />
+
+          {/* vertical + range */}
+          <Slider
+            containerStyle={{flex: 2}}
+            horizontal={false}
+            type={'range'}
+            sliderMin={0}
+            sliderMax={5}
+            step={1}
+            value={sliderValue}
+            rangeMinValue={sliderRangeValue.minimum}
+            rangeMaxValue={sliderRangeValue.maximum}
+            handleSize={20}
+            barWidth={10}
+            snapping={true}
+            onValueChange={setSliderValue}
+            onSelectedRangeChange={setSliderRangeValue}
+          />
+
+        </View>
+
+
+        <Text>{sliderValue}</Text>
+        <Text>{sliderRangeValue.minimum} - {sliderRangeValue.maximum}</Text>
+      </View>
+    </>
+  )
+}

@@ -1,12 +1,12 @@
-import { onSnapshot } from "mobx-state-tree"
-import { RootStoreModel, RootStore } from "./root-store"
-import { Environment } from "../environment"
-import * as storage from "../../utils/storage"
+import { onSnapshot } from 'mobx-state-tree'
+import { RootStore, RootStoreModel } from './root-store'
+import { Environment } from '../environment'
+import * as storage from '../../utils/storage'
 
 /**
  * The key we'll be saving our state as within async storage.
  */
-const ROOT_STATE_STORAGE_KEY = "root"
+const ROOT_STATE_STORAGE_KEY = 'root'
 
 /**
  * Setup the environment that all the models will be sharing.
@@ -24,7 +24,7 @@ export async function createEnvironment() {
 /**
  * Setup the root state.
  */
-export async function setupRootStore() {
+export async function setupRootStore(callback = null) {
   let rootStore: RootStore
   let data: any
 
@@ -50,6 +50,8 @@ export async function setupRootStore() {
 
   // track changes & save to storage
   onSnapshot(rootStore, snapshot => storage.save(ROOT_STATE_STORAGE_KEY, snapshot))
+
+  if (callback) { callback(rootStore) }
 
   return rootStore
 }
