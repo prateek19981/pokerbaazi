@@ -17,12 +17,12 @@ const {
 
 export const Carousel = memo((props: CarouselProps) => {
   const {
-    itemWidth,
+    itemWidth = 0,
     initialIndex = 0,
     loop = false,
-    data,
-    width,
-    height,
+    data = [],
+    width = 0,
+    height = 0,
     containerStyle,
     renderItem,
     renderPagination,
@@ -115,8 +115,15 @@ export const Carousel = memo((props: CarouselProps) => {
     }
   }, [loop, _data.length])
 
-  const runAnimation = useCallback(({ index, duration = 150, looped = true }) => {
+  const runAnimation = useCallback(({
+    index, duration = 150, looped = true, shouldResetAutoplay = true
+  }) => {
     self.isAnimationFinished = false
+
+    if (shouldResetAutoplay) {
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+      resetAutoPlay()
+    }
 
     Animated.parallel([
       Animated.timing(self.x.offset, {
@@ -160,7 +167,7 @@ export const Carousel = memo((props: CarouselProps) => {
         const nextIndex = self.index + 1
 
         if (self.isAnimationFinished && !self.isMoving) {
-          setIndex({ index: nextIndex, duration: 200 })
+          setIndex({ index: nextIndex, duration: 200, shouldResetAutoplay: false })
         }
       }, interval)
     }
