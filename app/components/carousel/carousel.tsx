@@ -46,7 +46,6 @@ export const Carousel = memo((props: CarouselProps) => {
 
     return newData
   }, [data, loop])
-  console.tron.log('Carousel', _data, data)
 
   const self = useRef((() => {
     const index = loop ? initialIndex + 2 : initialIndex
