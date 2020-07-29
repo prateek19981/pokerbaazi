@@ -5,6 +5,7 @@ export const palette = {
   orange: '#FBA928',
   orangeDarker: '#EB9918',
   lightGrey: '#939AA4',
+  grey: '#707070',
   darkGrey: '#363636',
   lighterGrey: '#CDD4DA',
   angry: '#dd3333',

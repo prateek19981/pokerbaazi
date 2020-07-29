@@ -1,35 +1,81 @@
 import React, { FunctionComponent, useCallback, useRef } from 'react'
-import { Animated, Image, StatusBar } from 'react-native'
+import { Animated, Image, StatusBar, Easing, Text } from 'react-native'
 import * as SplashScreen from 'expo-splash-screen'
 import { timing } from '../../theme'
 import { isFunction } from 'lodash'
-import styles from './intro-screen.styles'
+import styles, { LOGO_TRANSLATE_Y } from './intro-screen.styles'
 import IntroScreenProps from './intro-screen.props'
+import { transform } from '@babel/core'
 
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's utilized.
 
+const images = {
+  logo: require('./../../../assets/splash.png'),
+  tourneyDetails: require('./assets/tourneyDetails.png'),
+}
+
 export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
   const fadeOutValue = useRef(new Animated.Value(1)).current
+
+  const firstStep = useRef(new Animated.Value(0)).current
+  const secondStep = useRef(new Animated.Value(0)).current
 
   const startFadeOut = useCallback(async () => {
     await SplashScreen.hideAsync()
 
-    Animated.timing(fadeOutValue, {
-      toValue: 0,
-      duration: timing.quick,
-      useNativeDriver: true,
-    }).start(() => isFunction(props.onFinished) && props.onFinished())
+    Animated.sequence([
+      Animated.timing(firstStep, {
+        toValue: 1,
+        duration: 750,
+        easing: Easing.out(Easing.ease),
+        useNativeDriver: true,
+      }),
+      Animated.timing(secondStep, {
+        toValue: 1,
+        duration: 300,
+        easing: Easing.out(Easing.ease),
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
+      // isFunction(props.onFinished) && props.onFinished()
+    })
+
+    // Animated.timing(fadeOutValue, {
+    //   toValue: 0,
+    //   duration: timing.quick,
+    //   useNativeDriver: true,
+    // }).start(() => isFunction(props.onFinished) && props.onFinished())
   }, [])
+
+  const logoTranslateY = firstStep.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, -LOGO_TRANSLATE_Y],
+    extrapolate: 'clamp'
+  })
 
   return (
     <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
       <StatusBar hidden={true}/>
-      <Image
-        style={styles.Logo}
-        source={require('./../../../assets/splash.png')}
+
+      <Animated.Image
+        style={[styles.Logo, { transform: [{ translateY: logoTranslateY }] }]}
+        source={images.logo}
         onLoad={startFadeOut}
       />
+      <Animated.View style={[styles.LogoTextContainer, { opacity: secondStep }]}>
+        <Text style={styles.LogoText}>PokerBaazi.com</Text>
+        <Text style={styles.LogoTextSuper}>TM</Text>
+      </Animated.View>
+      <Animated.Text style={[styles.FooterText, { opacity: secondStep }]}>
+        "Ab India Khelega Poker"
+      </Animated.Text>
+      <Animated.View style={[styles.FooterContainer, { opacity: firstStep }]}>
+        <Image
+          style={styles.FooterImage}
+          source={images.tourneyDetails}
+        />
+      </Animated.View>
     </Animated.View>
   )
 }
