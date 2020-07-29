@@ -229,7 +229,7 @@ export const TestsScreen: React.FunctionComponent = (props) => {
           itemWidth={mainCarousel.itemWidth}
           initialIndex={1}
           data={mainCarouselData}
-          containerStyle={mainCarouselStyles}
+          contentContainerStyle={mainCarouselStyles}
           autoplay
           loop
           interval={4000}

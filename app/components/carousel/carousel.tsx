@@ -23,7 +23,8 @@ export const Carousel = memo((props: CarouselProps) => {
     data = [],
     width = 0,
     height = 0,
-    containerStyle,
+    style,
+    contentContainerStyle,
     renderItem,
     renderPagination,
     interval = 4000,
@@ -214,7 +215,7 @@ export const Carousel = memo((props: CarouselProps) => {
   }, [itemWidth, _data, setIndex, runAnimation])
 
   return (
-    <View style={{ width, height, overflow: 'hidden' }}>
+    <View style={[{ width, height, overflow: 'hidden' }, style]}>
       <PanGestureHandler
         activeOffsetX={[-10, 10]}
         activeOffsetY={[-1000000, 1000000]} // Number.POSITIVE_INFINITY
@@ -227,7 +228,7 @@ export const Carousel = memo((props: CarouselProps) => {
             width: _data.length * itemWidth,
             flexDirection: 'row',
           },
-          containerStyle,
+          contentContainerStyle,
           {
             transform: [
               { translateX },

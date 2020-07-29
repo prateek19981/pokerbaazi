@@ -1,4 +1,4 @@
-import { ViewStyle, ImageSourcePropType } from 'react-native'
+import {ImageSourcePropType, ViewStyle} from 'react-native'
 
 export interface SliderProps {
   /**
@@ -15,6 +15,12 @@ export interface SliderProps {
    * Snap mode.
    */
   snapping?: boolean
+
+
+  /**
+   * Whether to transfer control to another handle whenever previous handle crosses next handle position.
+   */
+  transferControl?: boolean,
 
   /**
    * Step size for the snapping mode.
@@ -110,6 +116,11 @@ export interface SliderProps {
    * Slider handle image source for maximum range.
    */
   handleImageRangeMax?: ImageSourcePropType,
+
+  /**
+   * Precise calculations.
+   */
+  precise?: boolean,
 
   /**
    * Called on slider value changes.
