@@ -1,8 +1,8 @@
-import React, {useEffect} from 'react'
-import {StatusBar, Text, View} from 'react-native'
-import {Header} from 'react-native-elements'
-import {Audio} from 'expo-av'
-import {Slider} from '../../components'
+import React, { useEffect } from 'react'
+import { StatusBar, Text, View } from 'react-native'
+import { Header } from 'react-native-elements'
+import { Audio } from 'expo-av'
+import { Slider } from '../../components'
 
 import styles from './tests-screen.styles'
 
@@ -27,7 +27,7 @@ export const TestsScreen: React.FunctionComponent = (props) => {
   // setTimeout(() => console.log(snapValue.__getValue()), 0)
 
   const [sliderValue, setSliderValue] = React.useState(1)
-  const [sliderRangeValue, setSliderRangeValue] = React.useState({ maximum: 5, minimum: 0 })
+  const [sliderRangeValue, setSliderRangeValue] = React.useState({ maximum: 4, minimum: 2 })
 
   const allSounds = {}
 
@@ -55,15 +55,15 @@ export const TestsScreen: React.FunctionComponent = (props) => {
 
   return (
     <>
-      <StatusBar hidden={true}/>
+      <StatusBar hidden={true} />
       <Header
-        leftComponent={{icon: 'menu', color: '#fff'}}
-        centerComponent={{text: 'MY TITLE', style: {color: '#fff'}}}
-        rightComponent={{icon: 'home', color: '#fff'}}
+        leftComponent={{ icon: 'menu', color: '#fff' }}
+        centerComponent={{ text: 'MY TITLE', style: { color: '#fff' } }}
+        rightComponent={{ icon: 'home', color: '#fff' }}
       />
       <View style={styles.Container}>
 
-        <Card/>
+        <Card />
         {/*<Divider style={{ backgroundColor: 'blue' }} />*/}
         {/*<LottieView style={styles.Lottie} source={Lottie} autoPlay loop/>*/}
         {/*<Divider style={{ backgroundColor: 'blue' }} />*/}
@@ -81,8 +81,8 @@ export const TestsScreen: React.FunctionComponent = (props) => {
           sliderMax={5}
           step={1}
           value={sliderValue}
-          rangeMinValue={sliderRangeValue.minimum}
-          rangeMaxValue={sliderRangeValue.maximum}
+          valueMin={sliderRangeValue.minimum}
+          valueMax={sliderRangeValue.maximum}
           handleSize={20}
           barWidth={10}
           snapping={true}
@@ -98,8 +98,8 @@ export const TestsScreen: React.FunctionComponent = (props) => {
           sliderMax={5}
           step={1}
           value={sliderValue}
-          rangeMinValue={sliderRangeValue.minimum}
-          rangeMaxValue={sliderRangeValue.maximum}
+          valueMin={sliderRangeValue.minimum}
+          valueMax={sliderRangeValue.maximum}
           handleSize={20}
           barWidth={10}
           snapping={true}
@@ -107,19 +107,19 @@ export const TestsScreen: React.FunctionComponent = (props) => {
           onSelectedRangeChange={setSliderRangeValue}
         />
 
-        <View style={{flex: 1, flexDirection: 'row'}}>
+        <View style={{ flex: 1, flexDirection: 'row' }}>
 
           {/* vertical + single */}
           <Slider
-            containerStyle={{flex: 2}}
+            containerStyle={{ flex: 2 }}
             horizontal={false}
             type={'value'}
             sliderMin={0}
             sliderMax={5}
             step={1}
             value={sliderValue}
-            rangeMinValue={sliderRangeValue.minimum}
-            rangeMaxValue={sliderRangeValue.maximum}
+            valueMin={sliderRangeValue.minimum}
+            valueMax={sliderRangeValue.maximum}
             handleSize={20}
             barWidth={10}
             snapping={true}
@@ -129,15 +129,15 @@ export const TestsScreen: React.FunctionComponent = (props) => {
 
           {/* vertical + range */}
           <Slider
-            containerStyle={{flex: 2}}
+            containerStyle={{ flex: 2 }}
             horizontal={false}
             type={'range'}
             sliderMin={0}
             sliderMax={5}
             step={1}
             value={sliderValue}
-            rangeMinValue={sliderRangeValue.minimum}
-            rangeMaxValue={sliderRangeValue.maximum}
+            valueMin={sliderRangeValue.minimum}
+            valueMax={sliderRangeValue.maximum}
             handleSize={20}
             barWidth={10}
             snapping={true}

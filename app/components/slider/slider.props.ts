@@ -24,12 +24,12 @@ export interface SliderProps {
   /**
    * Slider range maximum value.
    */
-  rangeMaxValue?: number
+  valueMax?: number
 
   /**
    * Slider range minimum value.
    */
-  rangeMinValue?: number
+  valueMin?: number
 
   /**
    * Slider minimum value.
