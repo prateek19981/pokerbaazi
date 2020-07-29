@@ -1,5 +1,5 @@
 #import <Foundation/Foundation.h>
-#import <EXUpdates/EXUpdatesAppController.h>
+
 #import <React/RCTBridgeDelegate.h>
 #import <UIKit/UIKit.h>
 
@@ -7,5 +7,5 @@
 
 #import <UserNotifications/UNUserNotificationCenter.h>
 
-@interface AppDelegate : UMAppDelegateWrapper <UIApplicationDelegate, RCTBridgeDelegate, EXUpdatesAppControllerDelegate, UNUserNotificationCenterDelegate>
+@interface AppDelegate : UMAppDelegateWrapper <UIApplicationDelegate, RCTBridgeDelegate, UNUserNotificationCenterDelegate>
 @end
