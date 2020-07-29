@@ -58,7 +58,7 @@ export interface CarouselProps {
   /**
    * Index of item which show initially.
   */
-  initialIndex: number
+  initialIndex?: number
 
   /**
    * List of items which  should  be rendered in carousel
