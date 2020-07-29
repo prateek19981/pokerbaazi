@@ -19,9 +19,7 @@ const images = {
 export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
   const fadeOutValue = useRef(new Animated.Value(1)).current
 
-  const firstStep = useRef(new Animated.Value(0)).current
-  const secondStep = useRef(new Animated.Value(0)).current
-  const thirdStep = useRef(new Animated.Value(0)).current
+  const animatedValue = useRef(new Animated.Value(0)).current
 
   const [progress, setProgress] = useState(0)
 
@@ -39,26 +37,26 @@ export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
     await SplashScreen.hideAsync()
 
     Animated.sequence([
-      Animated.timing(firstStep, {
+      Animated.timing(animatedValue, {
         toValue: 1,
         duration: 750,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }),
-      Animated.timing(secondStep, {
-        toValue: 1,
-        duration: 300,
+      Animated.timing(animatedValue, {
+        toValue: 2,
+        duration: 1750,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
-      }),
+      })
     ]).start(() => {
-      Animated.timing(thirdStep, {
-        toValue: 1,
-        duration: 300,
+      Animated.timing(animatedValue, {
+        toValue: 3,
+        duration: 1000,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }).start(() => {
-        setProgress(progress + 100)
+        setProgress(progress + 50)
       })
     })
 
@@ -69,9 +67,21 @@ export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
     // }).start(finish)
   }, [])
 
-  const logoTranslateY = firstStep.interpolate({
+  const logoTranslateY = animatedValue.interpolate({
     inputRange: [0, 1],
     outputRange: [0, -LOGO_TRANSLATE_Y],
+    extrapolate: 'clamp'
+  })
+
+  const restOpacity = animatedValue.interpolate({
+    inputRange: [1, 2],
+    outputRange: [0, 1],
+    extrapolate: 'clamp'
+  })
+
+  const progressOpacity = animatedValue.interpolate({
+    inputRange: [2, 3],
+    outputRange: [0, 1],
     extrapolate: 'clamp'
   })
 
@@ -79,31 +89,31 @@ export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
     <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
       <StatusBar hidden={true}/>
 
-      <Animated.Image
-        style={[styles.Logo, { transform: [{ translateY: logoTranslateY }] }]}
-        source={images.logo}
-        onLoad={startFadeOut}
-      />
-      <Animated.View style={[styles.LogoTextContainer, { opacity: secondStep }]}>
+      <Animated.View style={[styles.LogoTextContainer, { opacity: restOpacity }]}>
         <Text style={styles.LogoText}>PokerBaazi.com</Text>
         <Text style={styles.LogoTextSuper}>TM</Text>
       </Animated.View>
-      <Animated.Text style={[styles.FooterText, { opacity: secondStep }]}>
+      <Animated.Text style={[styles.FooterText, { opacity: restOpacity }]}>
         "Ab India Khelega Poker"
       </Animated.Text>
 
-      <Animated.View style={[styles.FooterContainer, { opacity: firstStep }]}>
+      <Animated.View style={[styles.FooterContainer, { opacity: restOpacity }]}>
         <Image
           style={styles.FooterImage}
           source={images.tourneyDetails}
         />
-        <Animated.View style={[styles.ProgressBarContainer, { opacity: thirdStep }]}>
+        <Animated.View style={[styles.ProgressBarContainer, { opacity: progressOpacity }]}>
           <ProgressBar
             progress={progress}
             width={device.windowWidth * 0.6}
           />
         </Animated.View>
       </Animated.View>
+      <Animated.Image
+        style={[styles.Logo, { transform: [{ translateY: logoTranslateY }] }]}
+        source={images.logo}
+        onLoad={startFadeOut}
+      />
     </Animated.View>
   )
 }

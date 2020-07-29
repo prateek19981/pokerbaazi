@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useRef, useEffect, useMemo } from 'react'
+import React, { FunctionComponent, useRef, useEffect, memo } from 'react'
 import { StyleProp, ViewStyle, Animated, View, Easing } from 'react-native'
 
 import { styles } from './progress-bar.styles'
@@ -10,7 +10,7 @@ interface ProgressBarProps {
   style?: StyleProp<ViewStyle>
 }
 
-export const ProgressBar: FunctionComponent<ProgressBarProps> = (props) => {
+export const ProgressBar: FunctionComponent<ProgressBarProps> = memo((props) => {
   const {
     width,
     style,
@@ -43,7 +43,7 @@ export const ProgressBar: FunctionComponent<ProgressBarProps> = (props) => {
     return () => animation.stop()
   }, [progress])
 
-  return useMemo(() => (
+  return (
     <View {...rest} style={[styles.Wrapper, style, { width }]}>
       <Animated.View
         style={[
@@ -52,5 +52,5 @@ export const ProgressBar: FunctionComponent<ProgressBarProps> = (props) => {
           { width, transform: [{ translateX }] }
         ]} />
     </View>
-  ), [width, progressStyle, style])
-}
+  )
+})
