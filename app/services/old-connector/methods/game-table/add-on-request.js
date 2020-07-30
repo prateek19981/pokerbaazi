@@ -1,4 +1,4 @@
-async function addOnRequest(session, roomId) {
+async function addOnRequest(session, roomId, index) {
   const request = {
     type: 'AddonRequest',
     classObj: {
@@ -7,7 +7,7 @@ async function addOnRequest(session, roomId) {
       gameType: 1,
     },
   }
-  socket.emit('request', request, (err, data) => {
+  this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
       console.error('Error from method', err)
       return err
@@ -17,10 +17,4 @@ async function addOnRequest(session, roomId) {
 export default {
   requestMethod: addOnRequest,
   triggerAction: 'addOnResponse',
-  responseHandlers: [
-    // {
-    //   processMethod: waitingListResponseHandler,
-    //   mobxEventName: 'waitListStatus',
-    // },
-  ],
 }

@@ -28,7 +28,7 @@ async function showCardRequest(session, roomId, showCardNo1, showCardNo2) {
       gameType: 1,
     },
   }
-  socket.emit('request', request, (err, data) => {
+  this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
       console.error('Error from showCardRequest', err)
       return err
@@ -45,10 +45,4 @@ async function showCardRequest(session, roomId, showCardNo1, showCardNo2) {
 export default {
   requestMethod: showCardRequest,
   triggerAction: 'showCardResponse',
-  responseHandlers: [
-    // {
-    //   processMethod: waitingListResponseHandler,
-    //   mobxEventName: 'waitListStatus',
-    // },
-  ],
 }

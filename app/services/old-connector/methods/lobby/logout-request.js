@@ -27,11 +27,4 @@ async function logout() {
 }
 export default {
   requestMethod: logout,
-  // triggerAction: 'fetchGameResponse',
-  // responseHandlers: [
-  //   {
-  //     processMethod: waitingListResponseHandler,
-  //     mobxEventName: 'waitListStatus',
-  //   },
-  // ],
 }

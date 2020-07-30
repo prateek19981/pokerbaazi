@@ -108,6 +108,9 @@ const device = {
   get isTablet() {
     return isTablet
   },
+  get tabBarHeight() {
+    return 55
+  },
   set isTablet(value: boolean) {
     isTablet = value
   },

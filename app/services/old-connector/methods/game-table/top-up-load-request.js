@@ -28,7 +28,7 @@ async function topUpLoadRequest(session, roomId, index) {
       gameType: 1,
     },
   }
-  socket.emit('request', request, (err, data) => {
+  this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
       console.error('Error from topUpLoadRequest', err)
       return err
@@ -46,10 +46,4 @@ async function topUpLoadRequest(session, roomId, index) {
 export default {
   requestMethod: topUpLoadRequest,
   triggerAction: 'topUpLoadResponse',
-  responseHandlers: [
-    // {
-    //   processMethod: waitingListResponseHandler,
-    //   mobxEventName: 'waitListStatus',
-    // },
-  ],
 }

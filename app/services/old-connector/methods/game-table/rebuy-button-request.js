@@ -10,7 +10,7 @@ async function rebuyButtonRequest(session, roomId) {
       gameType: 1,
     },
   }
-  socket.emit('request', request, (err, data) => {
+  this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
       console.error('Error from rebuyButtonRequest', err)
       return err
@@ -20,10 +20,4 @@ async function rebuyButtonRequest(session, roomId) {
 export default {
   requestMethod: rebuyButtonRequest,
   triggerAction: 'rebuyButtonResponse',
-  responseHandlers: [
-    // {
-    //   processMethod: waitingListResponseHandler,
-    //   mobxEventName: 'waitListStatus',
-    // },
-  ],
 }

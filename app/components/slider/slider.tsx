@@ -4,18 +4,15 @@ import { SliderProps } from './slider.props'
 import { PanGestureHandler, State, TapGestureHandler } from 'react-native-gesture-handler'
 import { sliderStyles } from './slider.styles'
 import { colors } from '../../theme'
-import { difference } from 'ramda'
 
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 
-export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) => {
+export const Slider: React.FunctionComponent<SliderProps> = React.memo(props => {
   const {
     type = 'value',
     horizontal = false,
     activeColor = colors.palette.blue,
-    activeBarStyle,
     inActiveColor = colors.palette.darkGrey,
-    inActiveBarStyle,
     value = 0,
     handleType = 'image',
     handleSize = 10,
@@ -34,13 +31,33 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
     onSelectedRangeChange,
   } = props
 
-  if (sliderMin >= sliderMax) throw Error(`Maximum slider value (${sliderMax}) should be greater than minimum slider value (${sliderMin})`)
-  if (type === 'range' && valueMin >= valueMax) throw Error(`Maximum range value (${valueMax}) should be greater than minimum range value (${valueMin})`)
-  if ((sliderMax - sliderMin) % step !== 0) console.warn("Slider length should be divisible by step value (i.e. sliderMax - sliderMin) should be divisible by step)")
+  if (sliderMin >= sliderMax) {
+    throw Error(
+      `Maximum slider value (${sliderMax}) should be greater than minimum slider value (${sliderMin})`,
+    )
+  }
+  if (type === 'range' && valueMin >= valueMax) {
+    throw Error(
+      `Maximum range value (${valueMax}) should be greater than minimum range value (${valueMin})`,
+    )
+  }
+  if ((sliderMax - sliderMin) % step !== 0) {
+    console.warn(
+      'Slider length should be divisible by step value (i.e. sliderMax - sliderMin) should be divisible by step)',
+    )
+  }
 
   const [snapStep, setSnapStep] = useState(1)
-  const [maxRangeInterpolationConfig, setMaxRangeInterpolationConfig] = useState({ inputRange: [0, 1], outputRange: [0, 1], extrapolate: 'clamp' })
-  const [minRangeInterpolationConfig, setMinRangeInterpolationConfig] = useState({ inputRange: [0, 1], outputRange: [0, 1], extrapolate: 'clamp' })
+  const [maxRangeInterpolationConfig, setMaxRangeInterpolationConfig] = useState({
+    inputRange: [0, 1],
+    outputRange: [0, 1],
+    extrapolate: 'clamp',
+  })
+  const [minRangeInterpolationConfig, setMinRangeInterpolationConfig] = useState({
+    inputRange: [0, 1],
+    outputRange: [0, 1],
+    extrapolate: 'clamp',
+  })
 
   const animatedRangeMinX = useRef(new Animated.Value(0)).current
   const animatedRangeMinY = useRef(new Animated.Value(0)).current
@@ -58,18 +75,30 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
   const measureAllowed = useRef(true)
   const onLayoutCalled = useRef(false)
 
-  const normalizeValue = useRef((value: number) => { return value < sliderMin ? sliderMin : value > sliderMax ? sliderMax : value }).current
-  const normalizeCoordinate = useRef((value: number) => { return value < 0 ? 0 : value > maxAnimationValue.current ? maxAnimationValue.current : value }).current
-  const getValueFromCoordinate = useRef((coordinate: number) => { return sliderMin + Math.round(normalizeCoordinate(coordinate) / pointToValueRatio.current) }).current
+  const normalizeValue = useRef((value: number) => {
+    return value < sliderMin ? sliderMin : value > sliderMax ? sliderMax : value
+  }).current
+  const normalizeCoordinate = useRef((value: number) => {
+    return value < 0 ? 0 : value > maxAnimationValue.current ? maxAnimationValue.current : value
+  }).current
+  const getValueFromCoordinate = useRef((coordinate: number) => {
+    return sliderMin + Math.round(normalizeCoordinate(coordinate) / pointToValueRatio.current)
+  }).current
 
   const maxRangeGestureEventListener = useRef(({ nativeEvent: { translationX, translationY } }) => {
     if (type === 'range') {
-      const newMaxValue = sliderMax - (horizontal
-        ? normalizeValue(getValueFromCoordinate(-(currentOffsetMax.current + translationX)))
-        : normalizeValue(getValueFromCoordinate(-(currentOffsetMax.current + translationY))))
+      const newMaxValue =
+        sliderMax -
+        (horizontal
+          ? normalizeValue(getValueFromCoordinate(-(currentOffsetMax.current + translationX)))
+          : normalizeValue(getValueFromCoordinate(-(currentOffsetMax.current + translationY))))
       if (newMaxValue !== currentMaxValue.current && newMaxValue > currentMinValue.current) {
         currentMaxValue.current = newMaxValue
-        onSelectedRangeChange && onSelectedRangeChange({ minimum: currentMinValue.current, maximum: currentMaxValue.current })
+        onSelectedRangeChange &&
+          onSelectedRangeChange({
+            minimum: currentMinValue.current,
+            maximum: currentMaxValue.current,
+          })
       }
     }
   }).current
@@ -81,12 +110,18 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
         : normalizeValue(getValueFromCoordinate(currentOffsetMin.current + translationY))
       if (newMinValue !== currentMinValue.current && newMinValue < currentMaxValue.current) {
         currentMinValue.current = newMinValue
-        onSelectedRangeChange && onSelectedRangeChange({ minimum: currentMinValue.current, maximum: currentMaxValue.current })
+        onSelectedRangeChange &&
+          onSelectedRangeChange({
+            minimum: currentMinValue.current,
+            maximum: currentMaxValue.current,
+          })
       }
     } else {
-      const newValue = sliderMax - (horizontal
-        ? normalizeValue(getValueFromCoordinate(currentOffsetMin.current + translationX))
-        : normalizeValue(getValueFromCoordinate(currentOffsetMin.current + translationY)))
+      const newValue =
+        sliderMax -
+        (horizontal
+          ? normalizeValue(getValueFromCoordinate(currentOffsetMin.current + translationX))
+          : normalizeValue(getValueFromCoordinate(currentOffsetMin.current + translationY)))
       if (newValue !== currentValue.current) {
         currentValue.current = newValue
         onValueChange(currentValue.current)
@@ -94,8 +129,18 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
     }
   }).current
 
-  const onMaxRangeGestureEvent = useRef(Animated.event([{ nativeEvent: { translationX: animatedRangeMaxX, translationY: animatedRangeMaxY, } }], { useNativeDriver: true, listener: maxRangeGestureEventListener })).current
-  const onMinRangeGestureEvent = useRef(Animated.event([{ nativeEvent: { translationX: animatedRangeMinX, translationY: animatedRangeMinY } }], { useNativeDriver: true, listener: minRangeGestureEventListener })).current
+  const onMaxRangeGestureEvent = useRef(
+    Animated.event(
+      [{ nativeEvent: { translationX: animatedRangeMaxX, translationY: animatedRangeMaxY } }],
+      { useNativeDriver: true, listener: maxRangeGestureEventListener },
+    ),
+  ).current
+  const onMinRangeGestureEvent = useRef(
+    Animated.event(
+      [{ nativeEvent: { translationX: animatedRangeMinX, translationY: animatedRangeMinY } }],
+      { useNativeDriver: true, listener: minRangeGestureEventListener },
+    ),
+  ).current
 
   const onTapGestureEvent = ({ nativeEvent: { x, y, oldState } }) => {
     if (oldState === State.ACTIVE) {
@@ -104,59 +149,80 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
       let newMaxValue = currentMaxValue.current
 
       if (horizontal) {
-        if (type === 'value' || Math.abs(currentOffsetMin.current - x) <= Math.abs(maxAnimationValue.current + currentOffsetMax.current - x)) {
+        if (
+          type === 'value' ||
+          Math.abs(currentOffsetMin.current - x) <=
+            Math.abs(maxAnimationValue.current + currentOffsetMax.current - x)
+        ) {
           currentOffsetMin.current = x
           animatedRangeMinX.setOffset(currentOffsetMin.current)
 
-          const animationRangeMinValue = (currentOffsetMin.current + minimumDifference.current) - (maxAnimationValue.current)
+          const animationRangeMinValue =
+            currentOffsetMin.current + minimumDifference.current - maxAnimationValue.current
           newMinValue = sliderMax - getValueFromCoordinate(currentOffsetMin.current)
           newValue = newMinValue
           setMaxRangeInterpolationConfig({
             inputRange: [animationRangeMinValue, 0],
             outputRange: [animationRangeMinValue, 0],
-            extrapolate: 'clamp'
+            extrapolate: 'clamp',
           })
         } else {
           currentOffsetMax.current = x - maxAnimationValue.current + handleSize * 2
           animatedRangeMaxX.setOffset(currentOffsetMax.current)
-          const animationRangeMaxValue = (maxAnimationValue.current - minimumDifference.current) + (currentOffsetMax.current)
+          const animationRangeMaxValue =
+            maxAnimationValue.current - minimumDifference.current + currentOffsetMax.current
           newMaxValue = sliderMax - Math.abs(getValueFromCoordinate(currentOffsetMax.current))
           setMinRangeInterpolationConfig({
             inputRange: [0, animationRangeMaxValue],
             outputRange: [0, animationRangeMaxValue],
-            extrapolate: 'clamp'
+            extrapolate: 'clamp',
           })
         }
       } else {
-        if (type === 'value' || Math.abs(currentOffsetMin.current - y) <= Math.abs(maxAnimationValue.current + currentOffsetMax.current - y)) {
+        if (
+          type === 'value' ||
+          Math.abs(currentOffsetMin.current - y) <=
+            Math.abs(maxAnimationValue.current + currentOffsetMax.current - y)
+        ) {
           currentOffsetMin.current = y
           animatedRangeMinY.setOffset(currentOffsetMin.current)
-          const animationRangeMinValue = (currentOffsetMin.current + minimumDifference.current) - (maxAnimationValue.current)
+          const animationRangeMinValue =
+            currentOffsetMin.current + minimumDifference.current - maxAnimationValue.current
           newMinValue = sliderMax - getValueFromCoordinate(currentOffsetMin.current)
           newValue = newMinValue
           setMaxRangeInterpolationConfig({
             inputRange: [animationRangeMinValue, 0],
             outputRange: [animationRangeMinValue, 0],
-            extrapolate: 'clamp'
+            extrapolate: 'clamp',
           })
         } else {
           currentOffsetMax.current = y - maxAnimationValue.current + handleSize * 2
           animatedRangeMaxY.setOffset(currentOffsetMax.current)
           // const animationRangeMaxValue = (maxAnimationValue.current - minimumDifference.current) + (currentOffsetMax.current)
-          const animationRangeMaxValue = (snapStep * Math.round(((maxAnimationValue.current) + (currentOffsetMax.current)) / snapStep)) - minimumDifference.current
+          const animationRangeMaxValue =
+            snapStep *
+              Math.round((maxAnimationValue.current + currentOffsetMax.current) / snapStep) -
+            minimumDifference.current
           newMaxValue = sliderMax - getValueFromCoordinate(currentOffsetMax.current)
           setMinRangeInterpolationConfig({
             inputRange: [0, animationRangeMaxValue],
             outputRange: [0, animationRangeMaxValue],
-            extrapolate: 'clamp'
+            extrapolate: 'clamp',
           })
         }
       }
       if (type === 'range') {
-        if ((newMinValue !== currentMinValue.current && newMinValue < currentMaxValue.current) || (newMaxValue !== currentMaxValue.current && newMaxValue > currentMinValue.current)) {
+        if (
+          (newMinValue !== currentMinValue.current && newMinValue < currentMaxValue.current) ||
+          (newMaxValue !== currentMaxValue.current && newMaxValue > currentMinValue.current)
+        ) {
           currentMinValue.current = newMinValue
           currentMaxValue.current = newMaxValue
-          onSelectedRangeChange && onSelectedRangeChange({ minimum: currentMinValue.current, maximum: currentMaxValue.current })
+          onSelectedRangeChange &&
+            onSelectedRangeChange({
+              minimum: currentMinValue.current,
+              maximum: currentMaxValue.current,
+            })
         }
       } else {
         if (newValue !== currentValue.current) {
@@ -166,7 +232,9 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
       }
     }
   }
-  const onMaxRangeGestureStateChange = ({ nativeEvent: { oldState, translationX, translationY } }) => {
+  const onMaxRangeGestureStateChange = ({
+    nativeEvent: { oldState, translationX, translationY },
+  }) => {
     if (oldState === State.ACTIVE) {
       if (horizontal) {
         currentOffsetMax.current += translationX
@@ -189,11 +257,13 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
         animatedRangeMaxY.setValue(0)
       }
 
-      const animationRangeMaxValue = (snapStep * Math.round(((maxAnimationValue.current) + (currentOffsetMax.current)) / snapStep)) - minimumDifference.current
+      const animationRangeMaxValue =
+        snapStep * Math.round((maxAnimationValue.current + currentOffsetMax.current) / snapStep) -
+        minimumDifference.current
       setMinRangeInterpolationConfig({
         inputRange: [0, animationRangeMaxValue <= 0 ? 1 : animationRangeMaxValue],
         outputRange: [0, animationRangeMaxValue <= 0 ? 1 : animationRangeMaxValue],
-        extrapolate: 'clamp'
+        extrapolate: 'clamp',
       })
     }
   }
@@ -219,178 +289,282 @@ export const Slider: React.FunctionComponent<SliderProps> = React.memo((props) =
         animatedRangeMinY.setOffset(currentOffsetMin.current)
         animatedRangeMinY.setValue(0)
       }
-      const animationRangeMinValue = (snapStep * Math.round(((currentOffsetMin.current) - (maxAnimationValue.current)) / snapStep)) + minimumDifference.current
-      console.log(animationRangeMinValue, maxAnimationValue.current)
+      const animationRangeMinValue =
+        snapStep * Math.round((currentOffsetMin.current - maxAnimationValue.current) / snapStep) +
+        minimumDifference.current
       setMaxRangeInterpolationConfig({
         inputRange: [animationRangeMinValue >= 0 ? -1 : animationRangeMinValue, 0],
         outputRange: [animationRangeMinValue >= 0 ? -1 : animationRangeMinValue, 0],
-        extrapolate: 'clamp'
+        extrapolate: 'clamp',
       })
     }
   }
 
   useEffect(() => {
-    currentOffsetMax.current = Math.round((valueMax - sliderMin) * pointToValueRatio.current) - maxAnimationValue.current
-    horizontal ? animatedRangeMaxX.setOffset(currentOffsetMax.current) : animatedRangeMaxY.setOffset(currentOffsetMax.current)
+    currentOffsetMax.current =
+      Math.round((valueMax - sliderMin) * pointToValueRatio.current) - maxAnimationValue.current
+    horizontal
+      ? animatedRangeMaxX.setOffset(currentOffsetMax.current)
+      : animatedRangeMaxY.setOffset(currentOffsetMax.current)
   }, [maxRangeInterpolationConfig])
 
   useEffect(() => {
     currentOffsetMin.current = Math.round((valueMin - sliderMin) * pointToValueRatio.current)
-    horizontal ? animatedRangeMinX.setOffset(currentOffsetMin.current) : animatedRangeMinY.setOffset(currentOffsetMin.current)
+    horizontal
+      ? animatedRangeMinX.setOffset(currentOffsetMin.current)
+      : animatedRangeMinY.setOffset(currentOffsetMin.current)
   }, [minRangeInterpolationConfig])
 
-  useEffect(() => {
-    if (snapStep > minimumDifference.current)
-      minimumDifference.current = snapStep
-  }, [snapStep])
-  const onLayout = useRef(({ nativeEvent: { layout: { height, width } } }) => {
-    onLayoutCalled.current = true
-    measureAllowed.current = false
-    containerSize.current = horizontal ? width : height
-    maxAnimationValue.current = containerSize.current - handleSize * 2
-    pointToValueRatio.current = maxAnimationValue.current / (sliderMax - sliderMin)
-    if (snapping) setSnapStep(step * pointToValueRatio.current)
-    if (type == 'range') {
-      currentOffsetMin.current = Math.round((valueMin - sliderMin) * pointToValueRatio.current)
-      currentOffsetMax.current = Math.round((valueMax - sliderMin) * pointToValueRatio.current)
+  useEffect(() => { if (snapStep > minimumDifference.current) minimumDifference.current = snapStep }, [snapStep])
 
-      setMinRangeInterpolationConfig({
-        inputRange: [0, currentOffsetMax.current - handleSize * 2],
-        outputRange: [0, currentOffsetMax.current - handleSize * 2],
-        extrapolate: 'clamp'
-      })
-      setMaxRangeInterpolationConfig({
-        inputRange: [currentOffsetMin.current - maxAnimationValue.current + snapStep, 0],
-        outputRange: [currentOffsetMin.current - maxAnimationValue.current + snapStep, 0],
-        extrapolate: 'clamp'
-      })
-    } else {
-      setMinRangeInterpolationConfig({
-        inputRange: [0, maxAnimationValue.current],
-        outputRange: [0, maxAnimationValue.current],
-        extrapolate: 'clamp'
-      })
-    }
-  }).current
+  const onLayout = useRef(
+    ({
+      nativeEvent: {
+        layout: { height, width },
+      },
+    }) => {
+      if (height === 0 || width === 0) return
+
+      onLayoutCalled.current = true
+      measureAllowed.current = false
+      containerSize.current = horizontal ? width : height
+      maxAnimationValue.current = containerSize.current - handleSize * 2
+      pointToValueRatio.current = maxAnimationValue.current / (sliderMax - sliderMin)
+      if (snapping) setSnapStep(step * pointToValueRatio.current)
+      if (type === 'range') {
+        currentOffsetMin.current = Math.round((valueMin - sliderMin) * pointToValueRatio.current)
+        currentOffsetMax.current = Math.round((valueMax - sliderMin) * pointToValueRatio.current)
+
+        const animationRangeMaxValue = currentOffsetMax.current - handleSize * 2
+        setMinRangeInterpolationConfig({
+          inputRange: [0, animationRangeMaxValue < 1 ? 1 : animationRangeMaxValue],
+          outputRange: [0, animationRangeMaxValue < 1 ? 1 : animationRangeMaxValue],
+          extrapolate: 'clamp',
+        })
+        const animationRangeMinValue = currentOffsetMin.current - maxAnimationValue.current + snapStep
+        setMaxRangeInterpolationConfig({
+          inputRange: [animationRangeMinValue > -1 ? -1 : animationRangeMinValue, 0],
+          outputRange: [animationRangeMinValue > -1 ? -1 : animationRangeMinValue, 0],
+          extrapolate: 'clamp',
+        })
+      } else {
+        setMinRangeInterpolationConfig({
+          inputRange: [0, maxAnimationValue.current],
+          outputRange: [0, maxAnimationValue.current],
+          extrapolate: 'clamp',
+        })
+      }
+    },
+  ).current
   return (
-    <View style={[sliderStyles.Wrapper, containerStyle, { flexDirection: horizontal ? 'row' : 'column' }]} onLayout={onLayout}>
-      <View style={{ position: 'absolute', alignSelf: 'center', width: horizontal ? containerSize.current : barWidth, height: horizontal ? barWidth : containerSize.current }}>
-        <View style={{
-          flex: 1,
-          overflow: 'hidden',
-          backgroundColor: activeColor,
-          borderRadius: barWidth / 2,
-          marginHorizontal: horizontal ? handleSize : 0,
-          marginVertical: horizontal ? 0 : handleSize,
-        }}>
-          <TapGestureHandler>
+    <View
+      style={[
+        sliderStyles.Wrapper,
+        containerStyle,
+        { flexDirection: horizontal ? 'row' : 'column' },
+      ]}
+      onLayout={onLayout}
+    >
+      <View
+        style={{
+          position: 'absolute',
+          alignSelf: 'center',
+          width: horizontal ? containerSize.current : barWidth,
+          height: horizontal ? barWidth : containerSize.current,
+        }}
+      >
+        <View
+          style={{
+            flex: 1,
+            overflow: 'hidden',
+            backgroundColor: activeColor,
+            borderRadius: barWidth / 2,
+            marginHorizontal: horizontal ? handleSize : 0,
+            marginVertical: horizontal ? 0 : handleSize,
+          }}
+        >
+          <TapGestureHandler onHandlerStateChange={onTapGestureEvent}>
             <Animated.View style={{ flex: 1 }}>
-              <Animated.View style={[
-                {
+              <Animated.View
+                style={{
                   position: 'absolute',
                   height: horizontal ? barWidth : containerSize.current,
                   width: horizontal ? containerSize.current : barWidth,
                   backgroundColor: inActiveColor,
                   transform: [
                     {
-                      translateX: horizontal ? Animated.subtract(Animated.subtract(
-                        Animated.add(animatedRangeMinX, snapStep / 2),
-                        Animated.modulo(Animated.add(animatedRangeMinX, snapStep / 2), snapStep)
-                      ).interpolate(minRangeInterpolationConfig as Animated.InterpolationConfigType), (maxAnimationValue.current + handleSize * 2)) : 0
+                      translateX: horizontal
+                        ? Animated.subtract(
+                          Animated.subtract(
+                            Animated.add(animatedRangeMinX, snapStep / 2),
+                            Animated.modulo(
+                              Animated.add(animatedRangeMinX, snapStep / 2),
+                              snapStep,
+                            ),
+                          ).interpolate(
+                            minRangeInterpolationConfig as Animated.InterpolationConfigType,
+                          ),
+                          maxAnimationValue.current + handleSize * 2,
+                        )
+                        : 0,
                     },
                     {
-                      translateY: horizontal ? 0 : Animated.subtract(Animated.subtract(
-                        Animated.add(animatedRangeMinY, snapStep / 2),
-                        Animated.modulo(Animated.add(animatedRangeMinY, snapStep / 2), snapStep)
-                      ).interpolate(minRangeInterpolationConfig as Animated.InterpolationConfigType), (maxAnimationValue.current + handleSize * 2))
+                      translateY: horizontal
+                        ? 0
+                        : Animated.subtract(
+                          Animated.subtract(
+                            Animated.add(animatedRangeMinY, snapStep / 2),
+                            Animated.modulo(
+                              Animated.add(animatedRangeMinY, snapStep / 2),
+                              snapStep,
+                            ),
+                          ).interpolate(
+                            minRangeInterpolationConfig as Animated.InterpolationConfigType,
+                          ),
+                          maxAnimationValue.current + handleSize * 2,
+                        ),
                     },
-                  ]
-                }]} />
-              {
-                type === 'range' ?
-                  <Animated.View style={[
-                    {
-                      position: 'absolute',
-                      height: horizontal ? barWidth : containerSize.current,
-                      width: horizontal ? containerSize.current : barWidth,
-                      backgroundColor: inActiveColor,
-                      transform: [
-                        {
-                          translateX: horizontal ? Animated.add(Animated.subtract(
-                            Animated.add(animatedRangeMaxX, snapStep / 2),
-                            Animated.modulo(Animated.add(animatedRangeMaxX, snapStep / 2), snapStep)
-                          ).interpolate(maxRangeInterpolationConfig as Animated.InterpolationConfigType), maxAnimationValue.current) : 0
-                        },
-                        {
-                          translateY: horizontal ? 0 : Animated.add(Animated.subtract(
-                            Animated.add(animatedRangeMaxY, snapStep / 2),
-                            Animated.modulo(Animated.add(animatedRangeMaxY, snapStep / 2), snapStep)
-                          ).interpolate(maxRangeInterpolationConfig as Animated.InterpolationConfigType), maxAnimationValue.current)
-                        },
-                      ]
-                    }]} /> : null
-              }
+                  ],
+                }}
+              />
+              {type === 'range' ? (
+                <Animated.View
+                  style={{
+                    position: 'absolute',
+                    height: horizontal ? barWidth : containerSize.current,
+                    width: horizontal ? containerSize.current : barWidth,
+                    backgroundColor: inActiveColor,
+                    transform: [
+                      {
+                        translateX: horizontal
+                          ? Animated.add(
+                            Animated.subtract(
+                              Animated.add(animatedRangeMaxX, snapStep / 2),
+                              Animated.modulo(
+                                Animated.add(animatedRangeMaxX, snapStep / 2),
+                                snapStep,
+                              ),
+                            ).interpolate(
+                              maxRangeInterpolationConfig as Animated.InterpolationConfigType,
+                            ),
+                            maxAnimationValue.current,
+                          )
+                          : 0,
+                      },
+                      {
+                        translateY: horizontal
+                          ? 0
+                          : Animated.add(
+                            Animated.subtract(
+                              Animated.add(animatedRangeMaxY, snapStep / 2),
+                              Animated.modulo(
+                                Animated.add(animatedRangeMaxY, snapStep / 2),
+                                snapStep,
+                              ),
+                            ).interpolate(
+                              maxRangeInterpolationConfig as Animated.InterpolationConfigType,
+                            ),
+                            maxAnimationValue.current,
+                          ),
+                      },
+                    ],
+                  }}
+                />
+              ) : null}
             </Animated.View>
           </TapGestureHandler>
         </View>
       </View>
-      <PanGestureHandler onGestureEvent={onMinRangeGestureEvent} onHandlerStateChange={onMinRangeGestureStateChange}>
-        <Animated.View style={[
-          {
+      <PanGestureHandler
+        onGestureEvent={onMinRangeGestureEvent}
+        onHandlerStateChange={onMinRangeGestureStateChange}
+      >
+        <Animated.View
+          style={{
             transform: [
               {
-                translateX: horizontal ? Animated.subtract(
-                  Animated.add(animatedRangeMinX, snapStep / 2),
-                  Animated.modulo(Animated.add(animatedRangeMinX, snapStep / 2), snapStep)
-                ).interpolate(minRangeInterpolationConfig as Animated.InterpolationConfigType)
-                  : 0
+                translateX: horizontal
+                  ? Animated.subtract(
+                    Animated.add(animatedRangeMinX, snapStep / 2),
+                    Animated.modulo(Animated.add(animatedRangeMinX, snapStep / 2), snapStep),
+                  ).interpolate(minRangeInterpolationConfig as Animated.InterpolationConfigType)
+                  : 0,
               },
               {
-                translateY: horizontal ? 0 : Animated.subtract(
-                  Animated.add(animatedRangeMinY, snapStep / 2),
-                  Animated.modulo(Animated.add(animatedRangeMinY, snapStep / 2), snapStep)
-                ).interpolate(minRangeInterpolationConfig as Animated.InterpolationConfigType)
+                translateY: horizontal
+                  ? 0
+                  : Animated.subtract(
+                    Animated.add(animatedRangeMinY, snapStep / 2),
+                    Animated.modulo(Animated.add(animatedRangeMinY, snapStep / 2), snapStep),
+                  ).interpolate(minRangeInterpolationConfig as Animated.InterpolationConfigType),
               },
-            ]
-          }]}>
-          {
-            handleType === 'image'
-              ? <Image source={(horizontal ? handleImageRangeMax : handleImageRangeMin) || handleImage} style={{ height: handleSize * 2, width: handleSize * 2 }} />
-              : <View style={{ backgroundColor: activeColor, borderRadius: handleSize, height: handleSize * 2, width: handleSize * 2 }} />
-          }
+            ],
+          }}
+        >
+          {handleType === 'image' ? (
+            <Image
+              source={(horizontal ? handleImageRangeMax : handleImageRangeMin) || handleImage}
+              style={{ height: handleSize * 2, width: handleSize * 2 }}
+            />
+          ) : (
+            <View
+              style={{
+                backgroundColor: activeColor,
+                borderRadius: handleSize,
+                height: handleSize * 2,
+                width: handleSize * 2,
+              }}
+            />
+          )}
         </Animated.View>
       </PanGestureHandler>
-      {
-        type === 'range' ?
-          <PanGestureHandler onGestureEvent={onMaxRangeGestureEvent} onHandlerStateChange={onMaxRangeGestureStateChange}>
-            <Animated.View style={[
-              {
-                transform: [
-                  {
-                    translateX: horizontal ?
-                      Animated.subtract(
-                        Animated.add(animatedRangeMaxX, snapStep / 2),
-                        Animated.modulo(Animated.add(animatedRangeMaxX, snapStep / 2), snapStep)
-                      ).interpolate(maxRangeInterpolationConfig as Animated.InterpolationConfigType)
-                      : 0
-                  },
-                  {
-                    translateY: horizontal ? 0 : Animated.subtract(
-                      Animated.add(animatedRangeMaxY, snapStep / 2),
-                      Animated.modulo(Animated.add(animatedRangeMaxY, snapStep / 2), snapStep)
+      {type === 'range' ? (
+        <PanGestureHandler
+          onGestureEvent={onMaxRangeGestureEvent}
+          onHandlerStateChange={onMaxRangeGestureStateChange}
+        >
+          <Animated.View
+            style={{
+              transform: [
+                {
+                  translateX: horizontal
+                    ? Animated.subtract(
+                      Animated.add(animatedRangeMaxX, snapStep / 2),
+                      Animated.modulo(Animated.add(animatedRangeMaxX, snapStep / 2), snapStep),
                     ).interpolate(maxRangeInterpolationConfig as Animated.InterpolationConfigType)
-                  },
-                ]
-              }]}>
-              {
-                handleType === 'image'
-                  ? <Image source={(horizontal ? handleImageRangeMax : handleImageRangeMin) || handleImage} style={{ height: handleSize * 2, width: handleSize * 2 }} />
-                  : <View style={{ backgroundColor: activeColor, borderRadius: handleSize, height: handleSize * 2, width: handleSize * 2 }} />
-              }
-            </Animated.View>
-          </PanGestureHandler>
-          : null
-      }
+                    : 0,
+                },
+                {
+                  translateY: horizontal
+                    ? 0
+                    : Animated.subtract(
+                      Animated.add(animatedRangeMaxY, snapStep / 2),
+                      Animated.modulo(Animated.add(animatedRangeMaxY, snapStep / 2), snapStep),
+                    ).interpolate(
+                      maxRangeInterpolationConfig as Animated.InterpolationConfigType,
+                    ),
+                },
+              ],
+            }}
+          >
+            {handleType === 'image' ? (
+              <Image
+                source={(horizontal ? handleImageRangeMax : handleImageRangeMin) || handleImage}
+                style={{ height: handleSize * 2, width: handleSize * 2 }}
+              />
+            ) : (
+              <View
+                style={{
+                  backgroundColor: activeColor,
+                  borderRadius: handleSize,
+                  height: handleSize * 2,
+                  width: handleSize * 2,
+                }}
+              />
+            )}
+          </Animated.View>
+        </PanGestureHandler>
+      ) : null}
     </View>
   )
 })

@@ -24,11 +24,4 @@ async function tourneyJoinTable(session, tournamentId, gameType) {
 }
 export default {
   requestMethod: tourneyJoinTable,
-  // triggerAction: 'fetchGameResponse',
-  // responseHandlers: [
-  //   {
-  //     processMethod: waitingListResponseHandler,
-  //     mobxEventName: 'waitListStatus',
-  //   },
-  // ],
 }

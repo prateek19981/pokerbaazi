@@ -1,5 +1,6 @@
 import SocketClient from 'socket.io-client'
 import * as config from '../../config/old-server-config'
+import EventEmitter from 'events'
 import loginRequest from './methods/lobby/login-request'
 import logoutRequest from './methods/lobby/logout-request'
 import getLobbyCashGamesList from './methods/lobby/fetch-table-grouping-request'
@@ -63,7 +64,6 @@ import scheduleTourneyRequest from './methods/tourneys/schedule-tourneys-reg-req
 import tourneyDetailsRequest from './methods/tourneys/tourneys-details-request'
 import tourneyJoinNowTableRequest from './methods/tourneys/tourneys-join-now-table-request'
 import tourneyObserveTableRequest from './methods/tourneys/tourneys-observable-table-request'
-import EventEmitter from 'events'
 
 const modules = [
   waitingListRequest,
@@ -100,7 +100,7 @@ const promisifySocket = function(socket) {
       socket.emit(eventName, request, (err, data) => {
         if (err) reject(err)
         const args = Array.from(arguments)
-        return args[0] ? reject(new Error(args[0])) : resolve.apply(null, args)
+        return args[0] ? reject(new Error(args[0])) : resolve(...args)
       })
     })
   }
@@ -119,6 +119,8 @@ export class Connector extends EventEmitter.EventEmitter {
   tourneySocket: Array<SocketClient>
 
   gameSockets: Array<SocketClient>
+
+  eventEmitters: Array<EventEmitter.EventEmitter>
 
   constructor() {
     super()
@@ -139,10 +141,6 @@ export class Connector extends EventEmitter.EventEmitter {
       const params = { ...config.socketParams, query: { cookie: 'authToken=' + session.sessionId } }
       const url = `${config.lobbyServerConfig.ws}://${config.lobbyServerConfig.server}:${config.lobbyServerConfig.port}/ws/mainLobby`
       this.lobbySocket = promisifySocket(SocketClient.connect(url, params))
-      // this.lobbySocket.on('connect', () => {
-      //   console.info('Lobby Socket Connected')
-      // })
-      // this.attachAutoResponseHandlers()
     }
     return this.lobbySocket
   }
@@ -166,13 +164,15 @@ export class Connector extends EventEmitter.EventEmitter {
     return this.tourneySocket
   }
 
-  getGameSocket = (session, roomId, tournamentId, serverId) => {
+  async getGameSocket(session, roomId, tournamentId, serverId) {
     if (!this.gameSockets) {
       this.gameSockets = []
+      this.eventEmitters = []
     }
+    const sessionId = this.session.sessionId
     const params = {
       ...config.socketParams,
-      query: {cookie: 'authToken=' + self.session.sessionId},
+      query: { cookie: 'authToken=' + sessionId },
     }
     const lobbyId = '1'
     const namespace = () => {
@@ -190,19 +190,21 @@ export class Connector extends EventEmitter.EventEmitter {
       config.cashGamesServerConfig.port +
       namespace()
 
-    // const events = new EventEmitter.EventEmitter()
+    const socket = await promisifySocket(SocketClient.connect(connectionUrl, params))
+    const event = new EventEmitter.EventEmitter()
 
-    const socket = promisifySocket(SocketClient.connect(connectionUrl, params))
+    this.eventEmitters.push(event)
+    this.gameSockets.push(socket)
 
     socket.on('response', data => {
       const inputJson = JSON.parse(data)
-
       let action = inputJson.classObj.action
       if (inputJson.classObj.actionPerformed) action += ':' + inputJson.classObj.actionPerformed
       for (const method of modules) {
         if (action === method.triggerAction) {
+          // console.log(action, 'from connector')
           for (const handler of method.responseHandlers) {
-            this.emit(
+            event.emit(
               handler.mobxEventName,
               handler.processMethod && handler.processMethod(inputJson.classObj),
             )
@@ -212,17 +214,20 @@ export class Connector extends EventEmitter.EventEmitter {
       }
     })
 
-    this.gameSockets.push(socket)
-
-    return socket
+    return { socket, event }
   }
 
-  disconnectSocket(index) {
+  getEventInstances() {
+    return self.eventEmitters
+  }
+
+  disconnectGameSocket(index) {
     if (this.gameSockets) {
       this.gameSockets[index].disconnect()
       this.gameSockets[index].close()
       this.gameSockets.splice(index, 1)
-      console.info('game socket ', index, ' disconnected')
+      this.eventEmitters.splice(index, 1)
+      console.info('Game socket at ', index, ' disconnected')
     }
   }
 

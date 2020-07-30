@@ -19,7 +19,7 @@ async function loginRequest(username, password) {
     },
   }
   const timeout = setTimeout(() => {
-    // console.error("No response")
+    console.error('No response')
     return new Error('Login request timed out')
   }, timeOut)
 
@@ -41,11 +41,4 @@ async function loginRequest(username, password) {
 }
 export default {
   requestMethod: loginRequest,
-  // triggerAction: 'fetchGameResponse',
-  // responseHandlers: [
-  //   {
-  //     processMethod: waitingListResponseHandler,
-  //     mobxEventName: 'waitListStatus',
-  //   },
-  // ],
 }

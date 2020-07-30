@@ -28,11 +28,4 @@ async function similarTablesRequest(tableId, userId, gameType, lobbyId) {
 }
 export default {
   requestMethod: similarTablesRequest,
-  // triggerAction: 'fetchGameResponse',
-  // responseHandlers: [
-  //   {
-  //     processMethod: waitingListResponseHandler,
-  //     mobxEventName: 'waitListStatus',
-  //   },
-  // ],
 }
