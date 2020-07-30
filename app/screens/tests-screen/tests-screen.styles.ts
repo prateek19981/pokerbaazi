@@ -2,7 +2,6 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '../../theme'
 
 export default StyleSheet.create({
-
   Container: {
     flex: 1,
     alignItems: 'center',
@@ -22,5 +21,4 @@ export default StyleSheet.create({
     width: 130,
     height: 130,
   } as ViewStyle,
-
 })

@@ -8,7 +8,7 @@ async function quitTableRequest(roomId) {
     },
   }
 
-  this.gameSockets[index].emit('request', request, (err, data) => {
+  this.gameSockets[0].emit('request', request, (err, data) => {
     if (err) {
       console.error('Error: ', err)
       return err

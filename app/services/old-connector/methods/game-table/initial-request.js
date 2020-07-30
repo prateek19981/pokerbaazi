@@ -141,7 +141,7 @@ async function initRequest(session, roomId, tournamentId, serverId, gameType) {
     classObj: {
       messageId: -1,
       roomId: roomId,
-      sessionId: self.session.sessionId,
+      sessionId: this.session.sessionId,
       gameType: gameType,
     },
   }

@@ -1,4 +1,5 @@
 import { Api } from '../services/api'
+import { Connector } from '../services/old-connector'
 
 let ReactotronDev
 if (__DEV__) {
@@ -20,12 +21,14 @@ export class Environment {
    */
   api: Api
 
+  connector: Connector
   constructor() {
     // create each service
     if (__DEV__) {
       // dev-only services
       this.reactotron = new ReactotronDev()
     }
+    this.connector = new Connector()
     this.api = new Api()
   }
 
