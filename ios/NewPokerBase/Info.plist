@@ -71,5 +71,7 @@
 	<string>branch_app_domain</string>
 	<key>branch_key</key>
 	<string>branch_key</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>This app requires microphone access to run the function properly</string>
 </dict>
 </plist>
