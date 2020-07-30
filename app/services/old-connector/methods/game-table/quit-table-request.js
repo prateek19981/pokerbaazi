@@ -1,4 +1,4 @@
-async function quitTableRequest(roomId) {
+async function quitTableRequest(roomId, index) {
   const request = {
     type: 'QuitTableRequest',
     classObj: {
@@ -8,7 +8,7 @@ async function quitTableRequest(roomId) {
     },
   }
 
-  this.gameSockets[0].emit('request', request, (err, data) => {
+  this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
       console.error('Error: ', err)
       return err

@@ -1,5 +1,4 @@
-import { flow, Instance, SnapshotOut, types } from 'mobx-state-tree'
-import { Connector } from '../../services/old-connector'
+import { flow, getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { GameTableModel } from '..'
 import { instance } from '../game-table-model/game-table-model-instance'
 
@@ -8,7 +7,7 @@ import { instance } from '../game-table-model/game-table-model-instance'
  */
 export const GameTableListModel = types
   .model('GameTableListModel', {
-    tables: types.optional(types.array(types.late(() => GameTableModel)), []),
+    tables: types.array(types.late(() => GameTableModel)),
   })
   .views(self => ({
     getTables() {
@@ -16,7 +15,7 @@ export const GameTableListModel = types
     },
   }))
   .actions(self => {
-    const connector = new Connector()
+    const connector = getEnv(self).connector
     const login = flow(function* () {
       connector.on('loginResponse', data => {
         console.log('logged in')
@@ -33,7 +32,7 @@ export const GameTableListModel = types
     })
     const leaveRoom = (roomId, index) => {
       try {
-        connector.quitTableRequest(roomId)
+        connector.quitTableRequest(roomId, index)
         connector.disconnectGameSocket(index)
       } catch (err) {
         console.error('Could not leaveRoom ', err)
