@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo } from 'react'
 import { Animated, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { Header } from 'react-native-elements'
 import { Audio } from 'expo-av'
-import { Carousel, Pagination } from '../../components'
+import { Carousel, Pagination, Slider } from '../../components'
 import device from '../../utils/device'
 import { useStores } from '../../models'
 import styles, { mainCarousel, tinyCarousel } from './tests-screen.styles'
@@ -29,7 +29,7 @@ export const TestsScreen: React.FunctionComponent = props => {
   // setTimeout(() => console.log(snapValue.__getValue()), 0)
   const { GameTableListStore } = useStores()
   const [sliderValue, setSliderValue] = React.useState(1)
-  const [sliderRangeValue, setSliderRangeValue] = React.useState({ maximum: 5, minimum: 0 })
+  const [sliderRangeValue, setSliderRangeValue] = React.useState({ maximum: 4, minimum: 2 })
 
   const [tinyCarouselData, setTinyCarouselData] = React.useState([
     'lottie-1',
@@ -119,7 +119,7 @@ export const TestsScreen: React.FunctionComponent = props => {
   )
 
   const _renderTinyPagination = useCallback(
-    ({ data, animatedValue }) => <Pagination animatedValue={animatedValue} total={data.length}/>,
+    ({ data, animatedValue }) => <Pagination animatedValue={animatedValue} total={data.length} />,
     [],
   )
 
@@ -168,14 +168,14 @@ export const TestsScreen: React.FunctionComponent = props => {
 
   return (
     <>
-      <StatusBar hidden={true}/>
+      <StatusBar hidden={true} />
       <Header
         leftComponent={{ icon: 'menu', color: '#fff' }}
         centerComponent={{ text: 'MY TITLE', style: { color: '#fff' } }}
         rightComponent={{ icon: 'home', color: '#fff' }}
       />
       <View style={styles.Container}>
-        {/* <Card/> */}
+        {/* <Card /> */}
         {/* <Divider style={{ backgroundColor: 'blue' }} /> */}
         {/* <LottieView style={styles.Lottie} source={Lottie} autoPlay loop/> */}
         {/* <Divider style={{ backgroundColor: 'blue' }} /> */}
@@ -186,76 +186,76 @@ export const TestsScreen: React.FunctionComponent = props => {
         {/* <Divider style={{ backgroundColor: 'blue' }} /> */}
 
         {/* horizontal + single */}
-        {/* <Slider
+        <Slider
           horizontal={true}
           type={'value'}
           sliderMin={0}
           sliderMax={5}
           step={1}
           value={sliderValue}
-          rangeMinValue={sliderRangeValue.minimum}
-          rangeMaxValue={sliderRangeValue.maximum}
+          valueMin={sliderRangeValue.minimum}
+          valueMax={sliderRangeValue.maximum}
           handleSize={20}
           barWidth={10}
           snapping={true}
           onValueChange={setSliderValue}
           onSelectedRangeChange={setSliderRangeValue}
-        /> */}
+        />
 
         {/* horizontal + range */}
-        {/* <Slider
+         <Slider
           horizontal={true}
           type={'range'}
           sliderMin={0}
           sliderMax={5}
           step={1}
           value={sliderValue}
-          rangeMinValue={sliderRangeValue.minimum}
-          rangeMaxValue={sliderRangeValue.maximum}
+          valueMin={sliderRangeValue.minimum}
+          valueMax={sliderRangeValue.maximum}
           handleSize={20}
           barWidth={10}
           snapping={true}
           onValueChange={setSliderValue}
           onSelectedRangeChange={setSliderRangeValue}
-        /> */}
+        />
 
-        {/* <View style={{flex: 1, flexDirection: 'row'}}> */}
+        {/* <View style={{ flex: 1, flexDirection: 'row' }}> */}
 
         {/* vertical + single */}
-        {/* <Slider
-            containerStyle={{flex: 2}}
-            horizontal={false}
-            type={'value'}
-            sliderMin={0}
-            sliderMax={5}
-            step={1}
-            value={sliderValue}
-            rangeMinValue={sliderRangeValue.minimum}
-            rangeMaxValue={sliderRangeValue.maximum}
-            handleSize={20}
-            barWidth={10}
-            snapping={true}
-            onValueChange={setSliderValue}
-            onSelectedRangeChange={setSliderRangeValue}
-          /> */}
+        <Slider
+          containerStyle={{ flex: 2 }}
+          horizontal={false}
+          type={'value'}
+          sliderMin={0}
+          sliderMax={5}
+          step={1}
+          value={sliderValue}
+          valueMin={sliderRangeValue.minimum}
+          valueMax={sliderRangeValue.maximum}
+          handleSize={20}
+          barWidth={10}
+          snapping={true}
+          onValueChange={setSliderValue}
+          onSelectedRangeChange={setSliderRangeValue}
+        />
 
         {/* vertical + range */}
-        {/* <Slider
-            containerStyle={{flex: 2}}
-            horizontal={false}
-            type={'range'}
-            sliderMin={0}
-            sliderMax={5}
-            step={1}
-            value={sliderValue}
-            rangeMinValue={sliderRangeValue.minimum}
-            rangeMaxValue={sliderRangeValue.maximum}
-            handleSize={20}
-            barWidth={10}
-            snapping={true}
-            onValueChange={setSliderValue}
-            onSelectedRangeChange={setSliderRangeValue}
-          /> */}
+        <Slider
+          containerStyle={{ flex: 2 }}
+          horizontal={false}
+          type={'range'}
+          sliderMin={0}
+          sliderMax={5}
+          step={1}
+          value={sliderValue}
+          valueMin={sliderRangeValue.minimum}
+          valueMax={sliderRangeValue.maximum}
+          handleSize={20}
+          barWidth={10}
+          snapping={true}
+          onValueChange={setSliderValue}
+          onSelectedRangeChange={setSliderRangeValue}
+        />
         {/*
         </View>
 
