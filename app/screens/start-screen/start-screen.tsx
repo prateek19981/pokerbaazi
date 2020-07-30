@@ -28,6 +28,11 @@ const startLinks = [{
   path: 'Services',
   title: 'Services Test Screen',
   description: 'Test service integration and binding',
+}, {
+  enabled: true,
+  path: 'ScreenLoginCredentials',
+  title: 'Test Login Flow',
+  description: 'Test service integration and binding',
 }]
 
 export const StartScreen: React.FunctionComponent = (props) => {
@@ -36,7 +41,7 @@ export const StartScreen: React.FunctionComponent = (props) => {
 
   return (
     <>
-      <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'}/>
+      <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'} />
       <ScrollView contentContainerStyle={styles.Wrapper} bounces={false}>
         <View style={styles.Header}>
           <View style={styles.Logo}>
@@ -44,7 +49,7 @@ export const StartScreen: React.FunctionComponent = (props) => {
             <Text style={styles.LogoTextSuper}>TM</Text>
           </View>
           <View style={styles.Version}>
-            <Image style={styles.VersionBug} source={require('./assets/bug.png')}/>
+            <Image style={styles.VersionBug} source={require('./assets/bug.png')} />
             <Text style={styles.VersionLabel}>Debug Version</Text>
             <Text style={styles.VersionValue}>{version}</Text>
           </View>
@@ -53,12 +58,12 @@ export const StartScreen: React.FunctionComponent = (props) => {
           startLinks.map((item, index) => item.enabled && (
             <TouchableOpacity key={index} style={styles.Card} onPress={() => navigation.navigate(item.path)}
               activeOpacity={0.60}>
-              <Image style={styles.CardImage} source={require('./assets/door.png')}/>
+              <Image style={styles.CardImage} source={require('./assets/door.png')} />
               <View style={styles.CardContent}>
                 <Text style={styles.CardContentTitle}>{item.title}</Text>
                 <Text style={styles.CardContentDescription}>{item.description}</Text>
               </View>
-              <ArrowIcon style={styles.CardContentArrow}/>
+              <ArrowIcon style={styles.CardContentArrow} />
             </TouchableOpacity>
           ))
         }

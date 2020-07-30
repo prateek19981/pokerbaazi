@@ -14,23 +14,45 @@ import {
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
 
-import { TextInput, Card } from 'react-native-paper'
+import { Card } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { loginCredentialsStyles as styles } from './login-credentials.styles'
 import { palette } from '../../theme/palette'
 import { LoginInput } from '../../components'
+import { validate } from '../../utils/validate'
 
-export interface LoginCredentialsProps {}
 
 const buttonActiveOpacity = 0.6
 
-export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = () => {
+const userNameConstraints = {
+  emailMobileUsername: {
+    presence: true,
+    length: {
+      minimum: 3,
+      maximum: 50,
+      message: '^Invalid email/Mobile/Username length',
+    },
+  }
+}
+
+export interface LoginCredentialsProps {
+  navigation: any
+}
+
+export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = ({ navigation }) => {
+
   const [emailMobileUsername, setEmailMobileUsername] = useState('')
   const [errorMsgForEmailMobileUsername, setErrorMsgForEmailMobileUsername] = useState('')
 
-  const onSubmit = async () => {
+  const onSubmit = () => {
     Keyboard.dismiss()
+    const error = validate(userNameConstraints, { emailMobileUsername })
+    if (error && error.emailMobileUsername) {
+      setErrorMsgForEmailMobileUsername(error.emailMobileUsername[0])
+    } else {
+      navigation.navigate('ScreenLoginPassword', { username: emailMobileUsername })
+    }
   }
 
   const handleOnTextChange = text => {
@@ -40,7 +62,7 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
 
   return (
     <SafeAreaView style={styles.ParentContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={ palette.blue_04 }/>
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue_04} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         keyboardVerticalOffset={64}
@@ -64,7 +86,7 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
                   style={styles.GoogleButtonContainer}
                   onPress={() => console.warn('navigateToDrawer')}
                 >
-                  <Facebook/>
+                  <Facebook />
                   <Text style={styles.FacebookText}>Facebook</Text>
                 </TouchableOpacity>
               </Card>
@@ -78,7 +100,7 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
                   style={styles.GoogleButtonContainer}
                   onPress={() => console.warn('navigateToDrawer')}
                 >
-                  <Google/>
+                  <Google />
                   <Text style={styles.GoogleText}>Google</Text>
                 </TouchableOpacity>
               </Card>
@@ -92,10 +114,10 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
                 value={emailMobileUsername}
                 returnKeyType={'next'}
                 isError={errorMsgForEmailMobileUsername}
-                errorText={'errorText'}
+                errorText={errorMsgForEmailMobileUsername}
                 onChangeText={text => handleOnTextChange(text)}
                 reference={null}
-                onSubmitEditing={() => {}}
+                onSubmitEditing={onSubmit}
               />
               {/*<TextInput*/}
               {/*  label="Email/Mobile/Username"*/}

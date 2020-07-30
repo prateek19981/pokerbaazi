@@ -1,0 +1,1 @@
+export const USER_SESSION_ID = 'USER_SESSION_ID'

@@ -6,33 +6,52 @@ import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'r
 import styles from '../login-with-password/login-with-password.styles'
 import { palette } from '../../theme/palette'
 import { TextInput } from "react-native-paper"
+import { validate } from '../../utils/validate'
 
+const passwordConstraints = {
+  password: {
+    presence: true,
+    length: {
+      minimum: 6,
+      maximum: 16,
+      message: '^Your password must between 6 to 16 characters',
+    },
+  },
+}
 export interface LoginWithPasswordScreenProps {
   route: any
+  navigation: any
 }
 
 const buttonActiveOpacity = 0.6
 
 export const LoginWithPassword: React.FunctionComponent<LoginWithPasswordScreenProps> = observer(
-  () => {
-    const username = 'username'
+  ({ route, navigation }) => {
+    const { username } = route.params
     const [password, setPassword] = useState('')
     const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
-    const [buttonEnabled, setButtonEnabled] = useState(false)
+    const [buttonEnabled, setButtonEnabled] = useState(true)
 
     const onSubmit = async () => {
-      setButtonEnabled(true)
       Keyboard.dismiss()
+      const error = validate(passwordConstraints, { password })
+      if (error && error.password) {
+        setButtonEnabled(false)
+        setErrorMsgForPassword(error.password[0])
+      } else {
+        navigation.navigate('LobbyStack', { password: password })
+      }
     }
 
     const handleTextChange = text => {
+      setButtonEnabled(true)
       setPassword(text)
       setErrorMsgForPassword('')
     }
 
     return (
       <View style={styles.Wrapper}>
-        <StatusBar barStyle="light-content" translucent={false} backgroundColor={ palette.blue_04 }/>
+        <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue_04} />
         <ScrollView
           contentContainerStyle={styles.ScrollViewStyle}
           keyboardShouldPersistTaps={'handled'}
@@ -55,14 +74,14 @@ export const LoginWithPassword: React.FunctionComponent<LoginWithPasswordScreenP
                     showSoftInputOnFocus={false}
                     accessibilityValue={null}
                   />
-                  { errorMsgForPassword.length > 0 && (<Text style={styles.ErrorText}>{errorMsgForPassword}</Text>) }
+                  {errorMsgForPassword.length > 0 && (<Text style={styles.ErrorText}>{errorMsgForPassword}</Text>)}
                 </View>
                 <View style={styles.LoginView}>
                   <TouchableOpacity
                     activeOpacity={buttonActiveOpacity}
                     style={styles.NextButtonContainer}
                     onPress={onSubmit}
-                    disabled={buttonEnabled}
+                    disabled={!buttonEnabled}
                   >
                     <Text style={styles.NextText}>Login</Text>
                   </TouchableOpacity>

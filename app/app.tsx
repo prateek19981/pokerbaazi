@@ -26,7 +26,7 @@ import { IntroScreen } from './screens'
 // stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
 // https://github.com/kmagiera/react-native-screens#using-native-stack-navigator
 import { enableScreens } from 'react-native-screens'
-
+import { getItemAsync, USER_SESSION_ID } from './utils/secure-storage'
 enableScreens()
 
 export const NAVIGATION_PERSISTENCE_KEY = 'NAVIGATION_STATE'
@@ -48,14 +48,31 @@ const App: React.FunctionComponent<{}> = () => {
     NAVIGATION_PERSISTENCE_KEY,
   )
 
+  const validateSessionId = async () => {
+    try {
+      const userInfo = await getItemAsync(USER_SESSION_ID)
+      if (userInfo === null) {
+        // loginStore.setLoginStatus(false)
+      } else {
+        // await loginStore.checkSession({ userId: userInfo.userId, sessionId: userInfo.sessionId }, userInfo)
+        /* if (loginStore.alreadyLogin) {
+          loginStore.setLoginStatus(true)
+        } */
+      }
+    } catch (err) {
+      // loginStore.setLoginStatus(false)
+    }
+  }
+
   // Kick off initial async loading actions, like loading fonts and RootStore
   useEffect(() => {
-    ;(async () => {
+    ; (async () => {
       await SplashScreen.preventAutoHideAsync()
       await initFonts()
       await initIcons()
       await initTheme(setRootTheme)
       await setupRootStore(setRootStore)
+      await validateSessionId()
     })()
   }, [])
 
@@ -70,9 +87,12 @@ const App: React.FunctionComponent<{}> = () => {
     <ThemeProvider theme={rootTheme}>
       <RootStoreProvider value={rootStore}>
         <SafeAreaProvider initialSafeAreaInsets={initialWindowSafeAreaInsets}>
-          <RootNavigator ref={navigationRef} initialState={initialNavigationState}
-            onStateChange={onNavigationStateChange}/>
-          {hideIntro || (<IntroScreen onFinished={() => setHideIntro(true)}/>)}
+          {/* {loginStore.loginStatus */}
+          {/* ?  */}
+          <RootNavigator ref={navigationRef} initialState={initialNavigationState} onStateChange={onNavigationStateChange} />
+          {/* : <AuthNavigator /> */}
+          {/* } */}
+          {hideIntro || (<IntroScreen onFinished={() => setHideIntro(true)} />)}
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

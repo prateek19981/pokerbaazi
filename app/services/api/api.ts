@@ -99,4 +99,47 @@ export class Api {
       return { kind: 'bad-data' }
     }
   }
+
+  async authenticateUser({ userName, password }): Promise<Types.UserAuthResult> {
+    const requestData = {
+      userName,
+      passwordHash: password
+    }
+    const response: ApiResponse<any> = await this.apisauce.post(`/login`, requestData)
+
+    if (!response.ok) {
+      const problem = getGeneralApiProblem(response)
+      if (problem) return problem
+    }
+    if (response.data.status === 'error') {
+      return response.data.message
+    }
+
+    try {
+      const resultUser: Types.AuthResponse = {
+        userId: response.data.userId,
+        authToken: response.data.authToken,
+      }
+      return { kind: 'ok', data: resultUser }
+    } catch {
+      return { kind: 'bad-data' }
+    }
+  }
+
+  async logout(): Promise<Types.LogoutResult> {
+    const authToken = ''
+    const response: ApiResponse<any> = await this.apisauce.post(`/logout`, { authToken })
+
+    if (!response.ok) {
+      const problem = getGeneralApiProblem(response)
+      if (problem) return problem
+    }
+
+    try {
+      return { kind: 'ok' }
+    } catch {
+      return { kind: 'bad-data' }
+    }
+  }
 }
+
