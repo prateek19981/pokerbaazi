@@ -10,6 +10,8 @@ export const RootStoreModel = types.model('RootStore', {}).props({
     types.late(() => GameTableListModel),
     {
       tables: [],
+      isLogin: false,
+      alreadyOpenTables: [],
     },
   ),
 })

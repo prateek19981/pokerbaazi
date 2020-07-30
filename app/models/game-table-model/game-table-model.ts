@@ -971,16 +971,16 @@ export const GameTableModel = types
       tableEvents.events.map((events: string) => {
         event.on(events, data => {
           try {
-            console.log(
-              'Event from connector',
-              events,
-              '\n',
-              ' Data: ',
-              data,
-              '\n',
-              ' time: ',
-              new Date().getTime(),
-            )
+            // console.log(
+            //   'Event from connector',
+            //   events,
+            //   '\n',
+            //   ' Data: ',
+            //   data,
+            //   '\n',
+            //   ' time: ',
+            //   new Date().getTime(),
+            // )
             self.populateFieldsFromResponse(data, events)
           } catch (e) {
             console.info('Error: ', e, ' at responseHandler in game table model for event', events)

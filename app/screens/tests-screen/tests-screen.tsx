@@ -11,7 +11,11 @@ const soundFlop = require('./assets/sound-flop.mp3')
 const soundTurn = require('./assets/sound-turn.mp3')
 const soundRiver = require('./assets/sound-river.mp3')
 const soundWin = require('./assets/sound-win.mp3')
-
+const roomId = 101875
+const tournamentId = 100
+const serverId = 1
+const gameType = 1
+const timeout = 4000
 export const TestsScreen: React.FunctionComponent = props => {
   // const testValue = new Animated.Value(250)
   // const step = 100;
@@ -127,6 +131,40 @@ export const TestsScreen: React.FunctionComponent = props => {
     }),
     [],
   )
+
+  function joinRoom() {
+    const animationEvent = [
+      'dealCards',
+      'showSpinner',
+      'stopShowSpinner',
+      'revealCards',
+      'showWinning',
+      'stopShowSpinner',
+      'collectChips',
+      'betChips',
+      'showStaticChips',
+      'shiftSeats',
+      'resetGameTableConfig',
+      'roomConfig',
+      'initialCaption',
+      'showCardsOnAvatar',
+      'showStaticTableCards',
+      'showBackCards',
+      'resetUserActionBadge',
+      'removeBackCards',
+    ]
+    let event
+    console.log('Room joined')
+    setTimeout(async () => {
+      await GameTableListStore.enterRoom({}, roomId, tournamentId, serverId, gameType)
+      GameTableListStore.addTable(roomId)
+      event = await GameTableListStore.tables[0].getEventInstance()
+      await GameTableListStore.tables[0].responseHandler()
+      animationEvent.map(ele => {
+        event.on(ele, data => console.log(new Date().toISOString(), ele, ':', data && data))
+      })
+    }, timeout)
+  }
 
   return (
     <>
@@ -249,19 +287,30 @@ export const TestsScreen: React.FunctionComponent = props => {
         <TouchableOpacity
           style={styles.tableButtons}
           onPress={async () => {
-            await GameTableListStore.login()
-            setTimeout(async () => {
-              await GameTableListStore.enterRoom({})
-              await GameTableListStore.tables[0].getEventInstance()
-              await GameTableListStore.tables[0].responseHandler()
-            }, 2000)
+            if (!GameTableListStore.isLogin) {
+              await GameTableListStore.login()
+            } else console.info('You are already logged in')
+          }}
+        >
+          <Text>Login</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.tableButtons}
+          onPress={async () => {
+            if (GameTableListStore.isLogin) {
+              const isTableActive = GameTableListStore.alreadyOpenTables.includes(roomId)
+              if (!isTableActive) joinRoom()
+              else console.log('Table already open')
+            } else console.info('You are not logged in')
           }}
         >
           <Text>Enter table</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => {
-            GameTableListStore.leaveRoom(101875, 0)
+            if (GameTableListStore.isLogin && GameTableListStore.alreadyOpenTables.length !== 0) {
+              GameTableListStore.leaveRoom(roomId, 0)
+            } else console.log('No room joined')
           }}
           style={styles.tableButtons}
         >
