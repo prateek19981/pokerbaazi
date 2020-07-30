@@ -20,6 +20,14 @@ export class FCM {
         }
     }
 
+    async register () {
+        // if (isIOS){
+        //     await messaging().registerDeviceForRemoteMessages()
+        //     await messaging().setAutoInitEnabled(true)
+        // }
+    }
+
+
     async updateToken() {
         try {
           const fcmToken = await messaging().getToken()

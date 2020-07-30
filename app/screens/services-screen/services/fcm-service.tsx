@@ -9,7 +9,7 @@ export interface FCMServiceProps {
 }
 
 const fcm = new FCM()
-const notify = new Notification({ onNotification: notification => console.log(notification) })
+const notify = new Notification()
 
 export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
   const [active, setActive] = useState<boolean>(false)
@@ -30,6 +30,7 @@ export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
   )
 
   const toggle = async () => {
+    fcm.register()
     const permission = await fcm.hasPermission()
     await notify.checkPermissions()
     if (!permission) {
