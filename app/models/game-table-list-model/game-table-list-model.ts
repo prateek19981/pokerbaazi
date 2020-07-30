@@ -1,36 +1,45 @@
-import { getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
+import { flow, getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { GameTableModel } from '..'
+import { instance } from '../game-table-model/game-table-model-instance'
 
 /**
  * List of all game table model.
  */
 export const GameTableListModel = types
   .model('GameTableListModel', {
-    // gameTableModel: types.optional(types.array(GameTableModel), []),
+    tables: types.array(types.late(() => GameTableModel)),
   })
   .views(self => ({
-    getRooms() {
-      return self.gameTableModel
+    getTables() {
+      return self.tables
     },
-  })) // eslint-disable-line @typescript-eslint/no-unused-vars
+  }))
   .actions(self => {
-    const connector = getEnv(self).Connector
-    const enterRoom = session => {
+    const connector = getEnv(self).connector
+    const login = flow(function* () {
+      connector.on('loginResponse', data => {
+        console.log('logged in')
+      })
+      yield connector.loginRequest('sourav24', 'Test@123456')
+    })
+    const enterRoom = flow(function* (session) {
+      self.tables.push(instance)
       try {
-        connector.initRequest(session)
+        yield connector.initRequest({}, 101875, 100, 1, 1)
       } catch (err) {
         console.error('Could not enterRoom: ', err)
       }
-    }
-    const leaveRoom = roomId => {
+    })
+    const leaveRoom = (roomId, index) => {
       try {
-        connector.quitTableRequest(roomId)
+        connector.quitTableRequest(roomId, index)
+        connector.disconnectGameSocket(index)
       } catch (err) {
         console.error('Could not leaveRoom ', err)
       }
     }
-    return { enterRoom, leaveRoom }
-  }) // eslint-disable-line @typescript-eslint/no-unused-vars
+    return { enterRoom, leaveRoom, login }
+  })
 
 type GameTableListModelType = Instance<typeof GameTableListModel>
 
