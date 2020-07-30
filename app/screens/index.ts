@@ -26,3 +26,5 @@ export * from './cashier-add-cash-screen'
 export * from './cashier-withdraw-screen'
 export * from './cashier-verification-screen'
 export * from './cashier-transactions-screen'
+
+export * from "./services-screen/services-screen"
