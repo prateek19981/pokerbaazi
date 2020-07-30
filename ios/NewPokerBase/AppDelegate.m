@@ -47,9 +47,14 @@ static void InitializeFlipper(UIApplication *application) {
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-#if DEBUG
-  InitializeFlipper(application);
-#endif
+  // Firebase
+  if ([FIRApp defaultApp] == nil) {
+    [FIRApp configure];
+  }
+
+  #if DEBUG
+    InitializeFlipper(application);
+  #endif
   
   self.moduleRegistryAdapter = [[UMModuleRegistryAdapter alloc] initWithModuleRegistryProvider:[[UMModuleRegistryProvider alloc] init]];
   self.launchOptions = launchOptions;
@@ -62,19 +67,17 @@ static void InitializeFlipper(UIApplication *application) {
     [controller startAndShowLaunchScreen:self.window];
   #endif
 
-  // Firebase
-  if ([FIRApp defaultApp] == nil) {
-    [FIRApp configure];
-  }
-  // Define UNUserNotificationCenter
+ 
+ // Define UNUserNotificationCenter
   UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
   center.delegate = self;
   // BranchIO
   [RNBranch useTestInstance];
-  [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
+  
+  [RNBranch initSessionWithLaunchOptions:self.launchOptions isReferrable:YES];
 
   [super application:application didFinishLaunchingWithOptions:launchOptions];
-
+ 
   return YES;
 }
 
@@ -111,6 +114,7 @@ static void InitializeFlipper(UIApplication *application) {
 
 - (void)appController:(EXUpdatesAppController *)appController didStartWithSuccess:(BOOL)success {
   appController.bridge = [self initializeReactNativeApp];
+
   EXSplashScreenService *splashScreenService = (EXSplashScreenService *)[UMModuleRegistryProvider getSingletonModuleForClass:[EXSplashScreenService class]];
   [splashScreenService showSplashScreenFor:self.window.rootViewController];
 }

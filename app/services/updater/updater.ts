@@ -108,6 +108,7 @@ export class Updater {
 
     const response = await fetch(url)
     const remote: AppStoreVersion = await response.json()
+ 
     if (
       !remote ||
       RNUpdateAPK.versionName === remote.version ||
