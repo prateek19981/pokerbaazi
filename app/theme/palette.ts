@@ -10,7 +10,7 @@ export const palette = {
   lighterGrey: '#CDD4DA',
   angry: '#dd3333',
   blue: '#0175E3',
-
+  darkBlue: '#0f2772'
   // TODO: Imported from previous project - need to get rid of them
   //
   // WHITE: '#ffffff',

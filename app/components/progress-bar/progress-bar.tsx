@@ -1,21 +1,15 @@
 import React, { FunctionComponent, useRef, useEffect, memo } from 'react'
-import { StyleProp, ViewStyle, Animated, View, Easing } from 'react-native'
+import { Animated, View, Easing } from 'react-native'
 
 import { styles } from './progress-bar.styles'
-
-interface ProgressBarProps {
-  width: number
-  progress: number
-  progressStyle?: StyleProp<ViewStyle>
-  style?: StyleProp<ViewStyle>
-}
+import { ProgressBarProps } from './progress-bar.props'
 
 export const ProgressBar: FunctionComponent<ProgressBarProps> = memo((props) => {
   const {
     width,
+    progress,
     style,
     progressStyle,
-    progress,
     ...rest
   } = props
 
