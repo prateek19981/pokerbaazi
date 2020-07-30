@@ -974,8 +974,10 @@ export const GameTableModel = types
             console.log(
               'Event from connector',
               events,
+              '\n',
               ' Data: ',
               data,
+              '\n',
               ' time: ',
               new Date().getTime(),
             )

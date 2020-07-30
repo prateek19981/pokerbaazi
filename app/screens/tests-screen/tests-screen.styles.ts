@@ -5,19 +5,18 @@ import device from '../../utils/device'
 export const tinyCarousel = {
   width: device.screenWidth - 40,
   height: 140,
-  marginTop: 10
+  marginTop: 10,
 }
 
 export const mainCarousel = {
   width: device.screenWidth,
   itemWidth: device.screenWidth * 0.73,
-  height: (
+  height:
     device.screenHeight -
     tinyCarousel.height -
     device.tabBarHeight -
     tinyCarousel.marginTop -
-    device.statusBarHeight
-  )
+    device.statusBarHeight,
 }
 
 const blue = 'rgba(14, 34, 84, 0.7)'
@@ -44,6 +43,7 @@ export default StyleSheet.create({
     width: 130,
     height: 130,
   } as ViewStyle,
+
   TinyItem: {
     backgroundColor: blue,
     width: tinyCarousel.width - 5,
@@ -52,15 +52,31 @@ export default StyleSheet.create({
     alignItems: 'center',
     margin: 5,
   } as ViewStyle,
+
   MainItem: {
     backgroundColor: green,
     width: mainCarousel.itemWidth,
     height: mainCarousel.height,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   },
+
   Text: {
     fontSize: 70,
-    color: white
-  } as TextStyle
+    color: white,
+  } as TextStyle,
+
+  tableContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    alignItems: 'center',
+    width: '100%',
+  } as ViewStyle,
+
+  tableButtons: {
+    backgroundColor: 'yellow',
+    height: 30,
+    justifyContent: 'center',
+    borderWidth: 2,
+  } as ViewStyle,
 })
