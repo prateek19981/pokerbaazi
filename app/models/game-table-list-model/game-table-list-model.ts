@@ -8,24 +8,35 @@ import { instance } from '../game-table-model/game-table-model-instance'
 export const GameTableListModel = types
   .model('GameTableListModel', {
     tables: types.array(types.late(() => GameTableModel)),
+    isLogin: types.boolean,
+    alreadyOpenTables: types.array(types.number),
   })
   .views(self => ({
     getTables() {
       return self.tables
     },
   }))
+  .actions(self => ({
+    setLoginStatus(status) {
+      self.isLogin = status
+    },
+    addTable(tableId) {
+      self.alreadyOpenTables.push(tableId)
+    },
+  }))
   .actions(self => {
     const connector = getEnv(self).connector
     const login = flow(function* () {
       connector.on('loginResponse', data => {
-        console.log('logged in')
+        self.setLoginStatus(true)
+        console.log('Logged in')
       })
       yield connector.loginRequest('sourav24', 'Test@123456')
     })
-    const enterRoom = flow(function* (session) {
+    const enterRoom = flow(function* (session, roomId, tournamentId, serverId, gameType) {
       self.tables.push(instance)
       try {
-        yield connector.initRequest({}, 101875, 100, 1, 1)
+        yield connector.initRequest(session, roomId, tournamentId, serverId, gameType)
       } catch (err) {
         console.error('Could not enterRoom: ', err)
       }
@@ -33,7 +44,10 @@ export const GameTableListModel = types
     const leaveRoom = (roomId, index) => {
       try {
         connector.quitTableRequest(roomId, index)
+        self.setLoginStatus(false)
+        self.alreadyOpenTables.length !== 0 && self.alreadyOpenTables.splice(index, 1)
         connector.disconnectGameSocket(index)
+        console.log('Room left')
       } catch (err) {
         console.error('Could not leaveRoom ', err)
       }

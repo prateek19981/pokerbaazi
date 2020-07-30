@@ -227,7 +227,7 @@ export class Connector extends EventEmitter.EventEmitter {
       this.gameSockets[index].close()
       this.gameSockets.splice(index, 1)
       this.eventEmitters.splice(index, 1)
-      console.info('Game socket at ', index, ' disconnected')
+      // console.info('Game socket at ', index, ' disconnected')
     }
   }
 
