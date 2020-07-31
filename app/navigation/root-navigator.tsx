@@ -96,7 +96,7 @@ const RootStack = () => {
       <Stack.Screen name="TourneysListItem" component={TourneysListItemModal}/>
       <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal}/>
 
-      {/* <Stack.Screen name="ServicesScreen" component={ServicesScreen}/> */}
+      <Stack.Screen name="ServicesScreen" component={ServicesScreen}/>
 
     </Stack.Navigator>
   )
