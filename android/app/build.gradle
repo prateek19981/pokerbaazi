@@ -122,6 +122,7 @@ def jscFlavor = 'org.webkit:android-jsc:+'
  * and the benefits of using Hermes will therefore be sharply reduced.
  */
 def enableHermes = project.ext.react.get("enableHermes", false);
+def baseVersionName = project.hasProperty('versionName') ? versionName.toString() :  (System.getenv("VERSION_APP") as String ?: "1.0.0")
 
 android {
     compileSdkVersion rootProject.ext.compileSdkVersion
@@ -139,7 +140,7 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
-        versionName "1.0.0"
+        versionName baseVersionName
     }
     splits {
         abi {
