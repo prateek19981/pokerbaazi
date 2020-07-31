@@ -26,7 +26,7 @@ import { IntroScreen } from './screens'
 // stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
 // https://github.com/kmagiera/react-native-screens#using-native-stack-navigator
 import { enableScreens } from 'react-native-screens'
-
+import { getItemAsync, USER_ID, USER_SESSION_ID } from './utils/secure-storage'
 enableScreens()
 
 export const NAVIGATION_PERSISTENCE_KEY = 'NAVIGATION_STATE'
@@ -48,9 +48,28 @@ const App: React.FunctionComponent<{}> = () => {
     NAVIGATION_PERSISTENCE_KEY,
   )
 
+  const validateSessionId = async () => {
+    try {
+      const sessionId = await getItemAsync(USER_SESSION_ID)
+      const userId = await getItemAsync(USER_ID)
+      console.warn(sessionId, userId)
+      if (sessionId && userId) {
+        rootStore.setData({ sessionId, userId, isLoggedIn: true, loginError: '' })
+        // await rootStore.checkSession({ userId, sessionId })
+        // if (rootStore.alreadyLogin) {
+        //   rootStore.setLoginStatus(true)
+        // }
+      } else {
+        rootStore.setIsLoggedIn(false)
+      }
+    } catch (err) {
+      rootStore.setIsLoggedIn(false)
+    }
+  }
+
   // Kick off initial async loading actions, like loading fonts and RootStore
   useEffect(() => {
-    ;(async () => {
+    ; (async () => {
       await SplashScreen.preventAutoHideAsync()
       await initFonts()
       await initIcons()
@@ -58,6 +77,12 @@ const App: React.FunctionComponent<{}> = () => {
       await setupRootStore(setRootStore)
     })()
   }, [])
+
+  useEffect(() => {
+    if (rootStore) {
+      validateSessionId().catch(error => console.log(error))
+    }
+  }, [rootStore])
 
   // Before we show the app, we have to wait for our state to be ready.
   // In the meantime, don't render anything. This will be the background
@@ -70,12 +95,12 @@ const App: React.FunctionComponent<{}> = () => {
     <ThemeProvider theme={rootTheme}>
       <RootStoreProvider value={rootStore}>
         <SafeAreaProvider initialSafeAreaInsets={initialWindowSafeAreaInsets}>
-          <RootNavigator
-            ref={navigationRef}
-            initialState={initialNavigationState}
-            onStateChange={onNavigationStateChange}
-          />
-          {hideIntro || <IntroScreen onFinished={() => setHideIntro(true)}/>}
+          {/* {rootStore.isLoggedIn */}
+          {/* ?  */}
+          <RootNavigator ref={navigationRef} initialState={initialNavigationState} onStateChange={onNavigationStateChange} />
+          {/*: <AuthNavigator /> */}
+          {/* } */}
+          {hideIntro || <IntroScreen onFinished={() => setHideIntro(true)} />}
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>
