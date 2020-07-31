@@ -27,7 +27,7 @@ export * from './cashier-add-cash-screen'
 export * from './cashier-withdraw-screen'
 export * from './cashier-verification-screen'
 export * from './cashier-transactions-screen'
-export * from './carousel-screen/carousel-screen'
+// export * from './carousel-screen/carousel-screen'
 
 export * from './login-credentials/login-credentials'
 export * from './login-with-password/login-with-password'
