@@ -22,6 +22,7 @@ import {loginUsernameStyles as styles} from './login-username.styles'
 import {palette} from '../../theme/palette'
 // import { LoginInput } from '../../components'
 import {validate} from '../../utils/validate'
+import testID from '../../utils/test-id'
 
 const buttonActiveOpacity = 0.6
 
@@ -60,7 +61,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({n
   }
 
   return (
-    <SafeAreaView style={styles.ParentContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
+    <SafeAreaView style={styles.ParentContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []} {...testID('StartScreen')}>
       <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue_04} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
