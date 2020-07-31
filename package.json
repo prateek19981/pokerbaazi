@@ -6,7 +6,7 @@
   "scripts": {
     "start": "react-native start",
     "android": "react-native run-android",
-    "ios": "react-native run-ios",
+    "ios": "react-native run-ios --simulator 'iPhone 8 Plus'",
     "web": "expo start --web",
     "compile": "tsc --noEmit -p . --pretty",
     "format": "npm-run-all format:*",

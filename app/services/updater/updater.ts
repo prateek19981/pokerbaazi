@@ -1,13 +1,14 @@
-import * as UpdateAPK from './update-apk'
-import codePush from 'react-native-code-push'
+import { Platform } from 'react-native'
+import get from 'lodash/get'
+
 import * as storage from '../../utils/storage'
-import { NativeModules, Linking, Platform } from 'react-native'
-import satisfies from 'semver/functions/satisfies'
+
+import { UpdaterApk } from './update-apk'
+import { UpdaterIpa } from './update-ipa'
+import { UpdaterCodePush } from './update-code-push'
+import { isTrueString, isSkippedVersion } from './utils'
 
 const ROOT_STORAGE_KEY = 'UPDATE_VERSION_SKIP'
-const RNUpdateAPK = NativeModules.RNUpdateAPK
-const isTrueString = (name: boolean | string) =>
-  ['true', 'yes'].indexOf(String(name).toLowerCase()) > -1
 
 interface OptionsApk {
   enabled: boolean | string
@@ -29,266 +30,111 @@ interface Options {
   app: OptionsApp
 }
 
-interface AppStoreVersion {
-  version: string
-  force: boolean
-  promo: string[]
-  open: string
-}
-
-interface Download {
-  (progress: number): void
-}
-
-interface CheckForUpdateResult {
-  force: boolean
-  failed?: boolean
-  type: string
-  version: string
-  promo?: string[]
-  download?: (download?: Download) => any
-  install?: (update?: any) => any
-}
-
 export class Updater {
   private readonly options: Options
-  private versions: { [key: string]: string[] }
-  private package: any
-  private updateResult: CheckForUpdateResult
-
-  public listeners: { [key: string]: Function[] } = {
-    download: [],
+  private updater: UpdaterApk | UpdaterIpa | UpdaterCodePush
+  private skippedVersions: { [key: string]: string[] }
+  private updaters: {
+    apk: UpdaterApk,
+    ipa: UpdaterIpa,
+    app: UpdaterCodePush,
   }
 
   constructor(options: Options) {
     this.options = options
+    this.updaters = {
+      apk: new UpdaterApk(),
+      ipa: new UpdaterIpa(),
+      app: new UpdaterCodePush(),
+    }
+    this.updater = null
+    this.skippedVersions = {}
   }
 
-  async checkForUpdateAPK(url) {
-    if (Platform.OS !== 'android') {
-      return null
-    }
-    if (!url) {
-      console.log("Updater::checkForUpdateAPK - url doesn't exist.")
-      return null
-    }
+  private getKeysUpdaters = () => {
+    const updaters: [any] = ['app']
 
-    const remote: UpdateAPK.UpdateAPKVersion = await UpdateAPK.checkUpdate(url)
-
-    UpdateAPK.patchSSLProvider().catch(() => console.log('Possible SSL Problem'))
-
-    if (!remote) {
-      return null
+    if (Platform.OS === 'ios') {
+      updaters.push('ipa')
     }
 
-    this.updateResult = {
-      type: 'server-apk',
-      force: remote.force,
-      promo: remote.promo,
-      version: remote.version,
-      download: (download: Download) => {
-        return UpdateAPK.download(remote, (progress) => download && download(progress))
-      },
-      install: (pkg) => {
-        if (pkg) {
-          UpdateAPK.install(pkg, remote.provider)
-        }
-      },
-    }
-  }
-
-  async checkForUpdateAppStore(url: string) {
-    if (Platform.OS !== 'ios') {
-      return null
-    }
-    if (!url) {
-      console.log("AppStore::checkForUpdateAppStore - url doesn't exist.")
-      return null
+    if (Platform.OS === 'android') {
+      updaters.push('apk')
     }
 
-    const response = await fetch(url)
-    const remote: AppStoreVersion = await response.json()
- 
-    if (
-      !remote ||
-      RNUpdateAPK.versionName === remote.version ||
-      !satisfies(RNUpdateAPK.versionName, remote.version)
-    ) {
-      return null
-    }
-
-    const force = remote.force
-    this.updateResult = {
-      force,
-      version: remote.version,
-      type: 'appstore',
-      promo: remote.promo,
-      install: async () => {
-        await Linking.openURL(remote.open)
-      },
-    }
+    return updaters
   }
 
-  async checkForUpdateCodePush() {
-    const isCodePush = await codePush.checkForUpdate()
+  public async checkForUpdate() {
+    const updatersKeys = this.getKeysUpdaters()
 
-    if (!isCodePush || !isCodePush.downloadUrl) {
-      return null
-    }
+    this.skippedVersions = (await storage.load(ROOT_STORAGE_KEY)) || {}
 
-    this.updateResult = {
-      force: isCodePush.isMandatory,
-      type: 'codepush',
-      promo: isCodePush.description.split(';'),
-      version: isCodePush.label,
-      download: async (download: Download) => {
-        return isCodePush.download((p) => download && download(p.receivedBytes / p.totalBytes))
-      },
-      install: async (pkg: any) => {
-        if (pkg) {
-          await pkg.install(codePush.InstallMode.IMMEDIATE)
-        }
-      },
-    }
-  }
+    const res = await Promise.all(
+      updatersKeys.map(key => {
+        const updater = this.updaters[key]
+        const updaterOptions = this.options[key]
 
-  async checkForUpdate() {
-    const { apk, app, ipa } = this.options
+        const url = key === 'app' ? undefined : updaterOptions.url
 
-    this.versions = (await storage.load(ROOT_STORAGE_KEY)) || {}
-
-    await Promise.all([
-      isTrueString(app.enabled) &&
-      this.checkForUpdateCodePush().catch((err) => console.log('[CodePush]', err)),
-      isTrueString(apk.enabled) &&
-        this.checkForUpdateAPK(apk.url).catch((err) =>
-          console.log('[UpdateAPK]', err),
-        ),
-      isTrueString(ipa.enabled) &&
-        this.checkForUpdateAppStore(ipa.url).catch((err) => console.log('[AppsStore]', err)),
-    ])
-    if (!this.isUpdate) {
-      this.emit('not-update')
-    }
-  }
-
-  public get version() {
-    return this.isUpdate && this.updateResult.version
-  }
-
-  public get promo() {
-    return (this.isUpdate && this.updateResult.promo) || []
-  }
-
-  public get type() {
-    return this.isUpdate && this.updateResult.type
-  }
-
-  public isFailed() {
-    return this.updateResult && this.updateResult.failed
-  }
-
-  public get isForce() {
-    return this.isUpdate && this.updateResult.force
-  }
-
-  public get isUpdate() {
-    return !!this.updateResult && !this.isSkip()
-  }
-
-  public get isDownload() {
-    return this.isUpdate && !!this.updateResult.download
-  }
-
-  public get isInstall() {
-    return this.isUpdate && !!this.updateResult.install
-  }
-
-  public isSkip() {
-    const versions = this.storage(this.updateResult.type)
-    return versions.indexOf(String(this.updateResult.version).toLowerCase()) > -1
-  }
-
-  storage(type) {
-    try {
-      if (!this.versions[type]) {
-        return []
-      }
-      return this.versions[type]
-    } catch (err) {
-      this.emit('error', err)
-      return []
-    }
-  }
-
-  async storageSave(type, version) {
-    try {
-      if (!this.versions[type]) {
-        this.versions[type] = []
-      }
-      this.versions[type].push(version)
-      await storage.save(ROOT_STORAGE_KEY, this.versions)
-    } catch (err) {
-      this.emit('error', err)
-    }
-  }
-
-  public async skip() {
-    if (!this.isForce) {
-      await this.storageSave(this.updateResult.type, this.updateResult.version)
-      this.emit('skip')
-    }
-  }
-
-  public async download(download?: Download) {
-    if (!this.updateResult || !this.isDownload) {
-      return null
-    }
-    this.emit('download-start')
-    try {
-      this.package = await this.updateResult.download((progress) => {
-        this.emit('download-progress', progress)
-        download && download(progress)
+        return isTrueString(updaterOptions.enabled)
+          ? updater.checkForUpdate(url)
+            .catch((e) => {
+              console.log('ERROR:', e)
+              return null
+            })
+          : null
       })
-      this.emit('download-end')
-      return true
-    } catch (err) {
-      if (this.updateResult) {
-        this.updateResult.failed = true
+    )
+
+    updatersKeys.forEach((key, index) => {
+      const info = res[index]
+
+      if (info && !isSkippedVersion(this.skippedVersions, info)) {
+        this.updater = this.updaters[key]
       }
-      this.emit('error', err)
-      return null
+    })
+
+    return this.updater
+      ? Object.assign({}, this.updater.info)
+      : null
+  }
+
+  public download(...params) {
+    if (this.updater && this.type !== 'app-store') {
+      return this.updater.download(...params)
     }
   }
 
   public async install() {
-    if (!this.updateResult) {
-      return null
+    if (this.updater) {
+      await this.updater.install()
     }
-    try {
-      this.emit('install-start')
-      this.isInstall && (await this.updateResult.install(this.package))
-      this.emit('install-end')
-      return true
-    } catch (err) {
-      if (this.updateResult) {
-        this.updateResult.failed = true
+  }
+
+  public get version() {
+    return get(this.updater, ['info', 'version'])
+  }
+
+  public get type() {
+    return get(this.updater, ['info', 'type'])
+  }
+
+  public get force() {
+    return get(this.updater, ['info', 'force'])
+  }
+
+  public async skip() {
+    if (!this.force) {
+      try {
+        if (!this.skippedVersions[this.type]) {
+          this.skippedVersions[this.type] = []
+        }
+        this.skippedVersions[this.type].push(this.version)
+        await storage.save(ROOT_STORAGE_KEY, this.skippedVersions)
+      } catch (err) {
+        console.log("Updater skip:", err)
       }
-      this.emit('error', err)
-      return null
-    }
-  }
-
-  public on(event: string, callback: Function) {
-    if (!this.listeners[event]) {
-      this.listeners[event] = []
-    }
-    this.listeners[event].push(callback)
-  }
-
-  private emit(event: string, value?: any) {
-    if (this.listeners[event]) {
-      this.listeners[event].forEach((callback) => callback(value))
     }
   }
 }

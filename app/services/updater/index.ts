@@ -1,2 +1,1 @@
-export * from './update-apk'
-export * from  './updater'
+export * from './updater'
