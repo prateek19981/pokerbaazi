@@ -18,7 +18,7 @@ const gameType = 1
 const timeout = 4000
 export const TestsScreen: React.FunctionComponent = props => {
   // const testValue = new Animated.Value(250)
-  // const step = 100;
+  const step = 100
 
   // const snapValue =
   //   Animated.subtract(
