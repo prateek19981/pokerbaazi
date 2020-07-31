@@ -34,10 +34,10 @@ afterAll(async () => {
 
 describe('Create session (wdio)', () => {
   it("StartScreen", async (): Promise<void> => {
-    if (process.env.IOS) {
-        console.log(await browser.getAlertText())
-        await browser.acceptAlert()
-    }
+    // if (process.env.IOS) {
+    //     console.log(await browser.getAlertText())
+    //     await browser.acceptAlert()
+    // }
     const logo = await browser.$('~StartScreen')
     const logoExist = await logo.waitForExist(60000)
     expect(logoExist).toBeTruthy()
