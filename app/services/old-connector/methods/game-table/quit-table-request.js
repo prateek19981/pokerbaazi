@@ -1,4 +1,4 @@
-async function quitTableRequest(roomId) {
+async function quitTableRequest(roomId, index) {
   const request = {
     type: 'QuitTableRequest',
     classObj: {

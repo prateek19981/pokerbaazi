@@ -1,19 +1,36 @@
-import React, {memo, useMemo} from 'react'
-import {Animated, StyleSheet, View,} from 'react-native'
-import PropTypes from 'prop-types'
+import React, { memo, useMemo } from 'react'
+import { Animated, StyleSheet, View, } from 'react-native'
 
-export const Pagination = memo((props) => {
+import { PaginationProps } from './pagination.props'
 
+const styles = StyleSheet.create({
+  container: {
+    alignItems: 'center',
+    bottom: '10%',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    left: 0,
+    position: 'absolute',
+    right: 0,
+  },
+  dot: {
+    borderRadius: 3,
+    height: 6,
+    width: 6,
+  },
+})
+
+export const Pagination = memo((props: PaginationProps) => {
   const {
     total,
-    animateValue,
-    theme
+    animatedValue,
+    theme = 'dark'
   } = props
 
   const dots = useMemo(() => {
     const Dots = []
     for (let i = 0; i < total; i += 1) {
-      const opacity = animateValue.interpolate({
+      const opacity = animatedValue.interpolate({
         inputRange: [i - 1, i, i + 1],
         outputRange: [0.2, 0.4, 0.2],
         extrapolate: 'clamp'
@@ -46,30 +63,3 @@ export const Pagination = memo((props) => {
     </View>
   )
 })
-
-const styles = StyleSheet.create({
-  container: {
-    alignItems: 'center',
-    bottom: '10%',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    left: 0,
-    position: 'absolute',
-    right: 0,
-  },
-  dot: {
-    borderRadius: 3,
-    height: 6,
-    width: 6,
-  },
-})
-
-Pagination.propTypes = {
-  total: PropTypes.number.isRequired,
-  theme: PropTypes.oneOf(['dark', 'light']),
-  animateValue: PropTypes.any
-}
-
-Pagination.defaultProps = {
-  theme: 'dark',
-}

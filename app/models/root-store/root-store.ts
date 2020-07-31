@@ -1,14 +1,20 @@
 import { Instance, SnapshotOut, types } from 'mobx-state-tree'
-// import { GameTableListModel } from '..'
+import { GameTableListModel, GameTableModel } from '..'
 
+console.log('GameTableListModel', GameTableListModel, GameTableModel)
 /**
  * A RootStore model.
  */
-export const RootStoreModel = types
-  .model('RootStore', {
-    // GameTableListStore: types.optional(GameTableListModel, {}),
-  })
-  .props({})
+export const RootStoreModel = types.model('RootStore', {}).props({
+  GameTableListStore: types.optional(
+    types.late(() => GameTableListModel),
+    {
+      tables: [],
+      isLogin: false,
+      alreadyOpenTables: [],
+    },
+  ),
+})
 
 /**
  * The RootStore instance.
