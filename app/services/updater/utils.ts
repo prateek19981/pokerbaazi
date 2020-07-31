@@ -11,9 +11,7 @@ export const isSkippedVersion = (
 ): boolean => {
   const arrSkippedVersions = get(skippedVersions, info.type, [])
 
-  const lastSkippedVersion = last(arrSkippedVersions)
-
-  const isSkippedVersion = lastSkippedVersion
+  const isSkippedVersion = arrSkippedVersions.length
     ? arrSkippedVersions.includes(info.version)
     : false
 
