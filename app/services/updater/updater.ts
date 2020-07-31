@@ -1,16 +1,15 @@
-import * as UpdateAPK from './update-apk'
-import codePush from 'react-native-code-push'
+import { Platform } from 'react-native'
+import get from 'lodash/get'
+import last from 'lodash/last'
+
 import * as storage from '../../utils/storage'
-import { NativeModules, Linking, Platform } from 'react-native'
-import satisfies from 'semver/functions/satisfies'
+
 import { UpdaterApk } from './update-apk'
 import { UpdaterIpa } from './update-ipa'
 import { UpdaterCodePush } from './update-code-push'
+import { isTrueString, isSkippedVersion } from './utils'
 
 const ROOT_STORAGE_KEY = 'UPDATE_VERSION_SKIP'
-
-const isTrueString = (name: boolean | string) =>
-  ['true', 'yes'].indexOf(String(name).toLowerCase()) > -1
 
 interface OptionsApk {
   enabled: boolean | string
@@ -34,14 +33,13 @@ interface Options {
 
 export class Updater {
   private readonly options: Options
-  private versions: { [key: string]: string[] }
+  private updater: UpdaterApk | UpdaterIpa | UpdaterCodePush
+  private skippedVersions: { [key: string]: string[] }
   private updaters: {
     apk: UpdaterApk,
     ipa: UpdaterIpa,
     app: UpdaterCodePush,
   }
-
-  updater: UpdaterApk | UpdaterIpa | UpdaterCodePush
 
   constructor(options: Options) {
     this.options = options
@@ -51,9 +49,10 @@ export class Updater {
       app: new UpdaterCodePush(),
     }
     this.updater = null
+    this.skippedVersions = {}
   }
 
-  getKeysUpdaters = () => {
+  private getKeysUpdaters = () => {
     const updaters: [any] = ['app']
 
     if (Platform.OS === 'ios') {
@@ -67,13 +66,13 @@ export class Updater {
     return updaters
   }
 
-  // this function return updater or null
-  async checkForUpdate() {
+  public async checkForUpdate() {
     const updatersKeys = this.getKeysUpdaters()
-    let updater = null
+
+    this.skippedVersions = (await storage.load(ROOT_STORAGE_KEY)) || {}
 
     const res = await Promise.all(
-      updatersKeys.map(async key => {
+      updatersKeys.map(key => {
         const updater = this.updaters[key]
         const updaterOptions = this.options[key]
 
@@ -81,37 +80,59 @@ export class Updater {
 
         return isTrueString(updaterOptions.enabled)
           ? updater.checkForUpdate(url)
-            .catch(() => null)
+            .catch((e) => console.log(e))
           : null
       })
-    ).catch(e => console.tron.log('e', e))
-
-    console.tron.log('UPDATES: ', res)
+    )
 
     updatersKeys.forEach((key, index) => {
       const info = res[index]
 
-      if (info) {
-        updater = this.updaters[key]
+      if (info && !isSkippedVersion(this.skippedVersions, info)) {
+        this.updater = this.updaters[key]
       }
     })
 
-    this.updater = updater
-
-    return updater
-      ? Object.assign({}, updater.info)
+    return this.updater
+      ? Object.assign({}, this.updater.info)
       : null
   }
 
-  download(...params) {
-    if (this.updater && this.updater.info.type !== 'app-store') {
+  public download(...params) {
+    if (this.updater && this.type !== 'app-store') {
       return this.updater.download(...params)
     }
   }
 
-  async install() {
+  public async install() {
     if (this.updater) {
       await this.updater.install()
+    }
+  }
+
+  public get version() {
+    return get(this.updater, ['info', 'version'])
+  }
+
+  public get type() {
+    return get(this.updater, ['info', 'type'])
+  }
+
+  public get force() {
+    return get(this.updater, ['info', 'force'])
+  }
+
+  public async skip() {
+    if (!this.force) {
+      try {
+        if (!this.skippedVersions[this.type]) {
+          this.skippedVersions[this.type] = []
+        }
+        this.skippedVersions[this.type].push(this.version)
+        await storage.save(ROOT_STORAGE_KEY, this.skippedVersions)
+      } catch (err) {
+        console.log("Updater skip:", err)
+      }
     }
   }
 }

@@ -19,7 +19,6 @@ export class UpdaterCodePush {
   }
 
   checkForUpdate = async () => {
-    console.tron.log('checkForUpdate', 1)
     const remotePackage = await codePush.checkForUpdate()
 
     if (!remotePackage || !remotePackage.downloadUrl) {
@@ -33,7 +32,6 @@ export class UpdaterCodePush {
     })
 
     this.remotePackage = remotePackage
-    console.tron.log('checkForUpdate', remotePackage)
 
     return this.info
   }

@@ -2,6 +2,7 @@ import { NativeModules, Linking } from 'react-native'
 import satisfies from 'semver/functions/satisfies'
 
 import { UpdateInfo } from './types'
+import { isTrueString } from './utils'
 
 const RNUpdateAPK = NativeModules.RNUpdateAPK
 
@@ -38,31 +39,21 @@ export class UpdaterIpa {
     }
 
     const response = await fetch(url)
-
-    const remote: AppStoreVersion = await response.json()
-    try{
-      console.tron.log('remote 1 ', NativeModules)
-
-    const nativeVersion = RNUpdateAPK.versionName
-
-    } catch(e){
-      console.tron.log('error', e.message)
-    }
+    const remotePackage: AppStoreVersion = await response.json()
 
     if (
-      !remote || !satisfies(RNUpdateAPK.versionName, remote.version)
+      !remotePackage || !satisfies(RNUpdateAPK.versionName, remotePackage.version)
     ) {
       return null
     }
-    console.tron.log('remote 2 ', remote)
 
     this.info = Object.assign(this.info, {
-      force: remote.force,
-      version: remote.version,
-      promo: remote.promo,
+      force: isTrueString(remotePackage.force),
+      version: remotePackage.version,
+      promo: remotePackage.promo,
     })
 
-    this.remotePackage.url = remote.open
+    this.remotePackage.url = remotePackage.open
 
     return this.info
   }

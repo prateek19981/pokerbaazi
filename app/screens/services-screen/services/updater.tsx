@@ -1,5 +1,5 @@
 import React, { memo, useState } from "react"
-import { Text, TouchableOpacity, ActivityIndicator } from 'react-native'
+import { Text, TouchableOpacity, ActivityIndicator, View } from 'react-native'
 import { Box } from '../components/box'
 import { styles } from '../services-screen.styles'
 import { Updater } from '../../../services/updater'
@@ -23,16 +23,26 @@ const update = new Updater({
 })
 
 export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo(() => {
-  const [hasLoading, setLoading] = useState<boolean>(false)
+  const [isLoading, setLoading] = useState<boolean>(false)
   const [info, setInfo] = useState<any>(null)
   const [progress, setProgress] = useState<number>(0)
 
+  const isUpdates = !!info
+  const isDownload = isUpdates && (progress >= 1 || info.type === 'app-store')
+
   const onDownload = async () => {
-    await update.download()
+    await update.download((progress) => {
+      setProgress(progress)
+    })
   }
+
   const onInstall = async () => {
     setProgress(0)
     await update.install()
+  }
+
+  const onSkip = async () => {
+    await update.skip()
   }
 
   const onCheck = async () => {
@@ -44,20 +54,18 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
         setInfo(info)
       }
     } catch (err) {
+      // skip this screen if err ?
       console.log('err', err)
     }
 
     setLoading(false)
   }
 
-  const isUpdates = !!info
-  const isDownload = isUpdates && progress >= 1
-
   return (
     <Box
       title={'Updater'}
       subTitle={
-        !hasLoading
+        !isLoading
           ? (<Text style={styles.subTitle} >{ info && `(${info.version})`}</Text>)
           : (<ActivityIndicator animating size="small" style={{ marginLeft: 10, marginRight: 10 }}/>)
       }
@@ -72,32 +80,43 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
             <Text style={{ textAlign: 'right' }}> Update </Text>
           </TouchableOpacity>
         ) : (
-          isDownload ? (
-            <TouchableOpacity
-              onPress={onInstall}
-              delayPressIn={0}
-              activeOpacity={0.3}
-              accessibilityRole="button"
-            >
-              <Text style={{ textAlign: 'right' }}> Install </Text>
-            </TouchableOpacity>
-          ) : (
-            progress > 0 ? (
-              <Text style={{ textAlign: 'right' }}> {progress}% </Text>
-            ) : (
+          <View style={{ flexDirection: 'row' }}>
+            {!info.force && (
               <TouchableOpacity
-                onPress={onDownload}
+                onPress={onSkip}
+                delayPressIn={0}
+                activeOpacity={0.3}
+                accessibilityRole="button"
+                style={{ marginRight: 20 }}
+              >
+                <Text style={{ textAlign: 'right' }}> Skip </Text>
+              </TouchableOpacity>
+            )}
+            {isDownload ? (
+              <TouchableOpacity
+                onPress={onInstall}
                 delayPressIn={0}
                 activeOpacity={0.3}
                 accessibilityRole="button"
               >
-                <Text style={{ textAlign: 'right' }}> Download </Text>
+                <Text style={{ textAlign: 'right' }}> Install </Text>
               </TouchableOpacity>
-            )
-
-          )
-        )
-      )}
+            ) : (
+              progress > 0 ? (
+                <Text style={{ textAlign: 'right' }}> {progress}% </Text>
+              ) : (
+                <TouchableOpacity
+                  onPress={onDownload}
+                  delayPressIn={0}
+                  activeOpacity={0.3}
+                  accessibilityRole="button"
+                >
+                  <Text style={{ textAlign: 'right' }}> Download </Text>
+                </TouchableOpacity>
+              )
+            )}
+          </View>
+        ))}
     />
   )
 })

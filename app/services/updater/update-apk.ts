@@ -1,6 +1,7 @@
 import { NativeModules } from 'react-native'
 import * as RNFS from "react-native-fs"
 import satisfies from 'semver/functions/satisfies'
+import { isTrueString } from './utils'
 
 import { UpdateInfo } from './types'
 
@@ -57,7 +58,7 @@ export class UpdaterApk {
     }
 
     this.info = Object.assign(this.info, {
-      force: remotePackage.force,
+      force: isTrueString(remotePackage.force),
       promo: remotePackage.promo,
       version: remotePackage.version,
     })
