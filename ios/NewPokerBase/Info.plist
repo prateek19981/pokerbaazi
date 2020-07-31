@@ -46,8 +46,11 @@
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>This app requires microphone access to run the function properly</string>
 	<key>UIBackgroundModes</key>
 	<array>
+		<string>fetch</string>
 		<string>remote-notification</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
@@ -71,7 +74,5 @@
 	<string>branch_app_domain</string>
 	<key>branch_key</key>
 	<string>branch_key</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>This app requires microphone access to run the function properly</string>
 </dict>
 </plist>

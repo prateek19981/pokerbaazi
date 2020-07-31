@@ -1,6 +1,6 @@
 import messaging from '@react-native-firebase/messaging'
 import AsyncStorage from '@react-native-community/async-storage'
-import { Platform } from 'react-native'
+import {Platform} from 'react-native'
 
 const isIOS = Platform.OS === 'ios'
 
@@ -20,6 +20,14 @@ export class FCM {
         }
     }
 
+    async register () {
+        // if (isIOS){
+        //     await messaging().registerDeviceForRemoteMessages()
+        //     await messaging().setAutoInitEnabled(true)
+        // }
+    }
+
+
     async updateToken() {
         try {
           const fcmToken = await messaging().getToken()
@@ -32,7 +40,7 @@ export class FCM {
           return false
         }
       }
-    
+
     async removeToken() {
         try {
           await AsyncStorage.removeItem('fcmToken')
@@ -95,7 +103,7 @@ export class FCM {
 
     onMessage(listener) {
         return messaging().onMessage((remoteMessage) => {
-            const notification = isIOS ? remoteMessage.data.notification : remoteMessage.notification
+          const notification = remoteMessage.notification
             return listener && listener(notification)
         })
     }
@@ -109,7 +117,7 @@ export class FCM {
             const notification = remoteMessage.notification
             return notification
         }
-        return null 
+      return null
     }
 
 }

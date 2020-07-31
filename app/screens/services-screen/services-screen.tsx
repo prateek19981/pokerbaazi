@@ -6,7 +6,6 @@ import { BranchService } from './services/branch'
 import { NotificationsService } from './services/notifications'
 import { FCMService } from './services/fcm-service'
 import { UpdaterService } from './services/updater'
-import { LottieService } from './services/lottie'
 import { styles } from './services-screen.styles'
 
 export interface ServiceScreenProps {
@@ -22,7 +21,6 @@ export const ServicesScreen: React.FunctionComponent<ServiceScreenProps> = () =>
         <FCMService/>
         <NotificationsService/>
         <UpdaterService/>
-        <LottieService/>
       </ScrollView>
     </SafeAreaView>
 

@@ -1,35 +1,41 @@
-import React, { useEffect, useState } from "react"
-import { TouchableOpacity, Switch, Text, Alert, Clipboard } from "react-native"
-import { Box } from '../components/box'
-import { FCM } from '../../../services/fcm'
-import { Notification } from '../../../services/notification'
-import { color } from '../services-screen.styles'
+import React, {useEffect, useState} from "react"
+import {Alert, Clipboard, Switch, Text, TouchableOpacity} from "react-native"
+import {Box} from '../components/box'
+import {FCM} from '../../../services/fcm'
+import {Notification} from '../../../services/notification'
+import {color} from '../services-screen.styles'
 
 export interface FCMServiceProps {
 }
 
 const fcm = new FCM()
-const notify = new Notification({ onNotification: notification => console.log(notification) })
+const notify = new Notification()
 
 export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
   const [active, setActive] = useState<boolean>(false)
   const [subscription, setSubscription] = useState<string>(null)
 
   const display = (notification) => {
-    console.log('display', notification)
-
-    notify.display({
-      title: notification.title,
-      message: notification.body,
-    })
+    if (notification) {
+      notify.display({
+        title: notification.title,
+        message: notification.body,
+      })
+    } else {
+      console.error('Received an empty push notification')
+    }
   }
 
-  const showAlert = ({ title, body }) => Alert.alert(title, body,
-    [{ text: 'OK', onPress: () => {} }],
-    { cancelable: false },
+  const showAlert = ({title, body}) => Alert.alert(title, body,
+    [{
+      text: 'OK', onPress: () => {
+      }
+    }],
+    {cancelable: false},
   )
 
   const toggle = async () => {
+    fcm.register()
     const permission = await fcm.hasPermission()
     await notify.checkPermissions()
     if (!permission) {
@@ -80,9 +86,9 @@ export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
         <Switch value={active} onValueChange={toggle}/>
       )}
     >
-      { active && (
+      {active && (
         <>
-          <Text style={{ marginBottom: 10 }}>{subscription && subscription || 'no subscription'} </Text>
+          <Text style={{marginBottom: 10}}>{subscription && subscription || 'no subscription'} </Text>
           <TouchableOpacity
             onPress={writeToClipboard}
             delayPressIn={0}

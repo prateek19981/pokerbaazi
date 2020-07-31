@@ -3,11 +3,11 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>628130059799-91q9okm0huj32qimeln9k2rq66lhoa65.apps.googleusercontent.com</string>
+	<string>628130059799-ijq44v8vea4s8q8gq39pmvncsnu4vfgp.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.628130059799-91q9okm0huj32qimeln9k2rq66lhoa65</string>
+	<string>com.googleusercontent.apps.628130059799-ijq44v8vea4s8q8gq39pmvncsnu4vfgp</string>
 	<key>ANDROID_CLIENT_ID</key>
-	<string>628130059799-msdrpdps0jth9j5ue5s9e2g13evoe025.apps.googleusercontent.com</string>
+	<string>628130059799-fc9j7m9v971348ns29c10khejd669s3p.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
 	<string>AIzaSyAmbVb-s-JuMbIIdUAqeeu95UQNoxTFXcg</string>
 	<key>GCM_SENDER_ID</key>
@@ -15,7 +15,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.moonshinetechnology.NewPokerBase</string>
+	<string>com.baazigames.newpoker.staging</string>
 	<key>PROJECT_ID</key>
 	<string>new-poker-staging</string>
 	<key>STORAGE_BUCKET</key>
@@ -31,7 +31,7 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:628130059799:ios:d05165d9e7074d56faae52</string>
+	<string>1:628130059799:ios:40d17cd32d51f7eefaae52</string>
 	<key>DATABASE_URL</key>
 	<string>https://new-poker-staging.firebaseio.com</string>
 </dict>

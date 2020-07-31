@@ -77,7 +77,7 @@ export class Updater {
         const updater = this.updaters[key]
         const updaterOptions = this.options[key]
 
-        const url = key === 'app' ? undefined : updaterOptions.url;
+        const url = key === 'app' ? undefined : updaterOptions.url
 
         return isTrueString(updaterOptions.enabled)
           ? updater.checkForUpdate(url)
