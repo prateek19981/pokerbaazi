@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { ParamListBase } from '@react-navigation/native'
 import { NativeStackNavigationProp } from 'react-native-screens/native-stack'
-import { ScrollView, StatusBar, SafeAreaView} from 'react-native'
+import { ScrollView, StatusBar, SafeAreaView } from 'react-native'
 import { BranchService } from './services/branch'
 import { NotificationsService } from './services/notifications'
 import { FCMService } from './services/fcm-service'
@@ -13,7 +13,7 @@ export interface ServiceScreenProps {
   navigation: NativeStackNavigationProp<ParamListBase>
 }
 
-export const ServicesScreen: React.FunctionComponent<ServiceScreenProps> = (() => {
+export const ServicesScreen: React.FunctionComponent<ServiceScreenProps> = () => {
   return (
     <SafeAreaView style={styles.conteiner}>
       <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'} />
@@ -25,6 +25,6 @@ export const ServicesScreen: React.FunctionComponent<ServiceScreenProps> = (() =
         <LottieService/>
       </ScrollView>
     </SafeAreaView>
-    
+
   )
-})
+}

@@ -1,0 +1,52 @@
+import codePush, { RemotePackage, LocalPackage } from 'react-native-code-push'
+
+import { UpdateInfo } from './types'
+
+export class UpdaterCodePush {
+  public info: UpdateInfo
+  private remotePackage: RemotePackage
+  private localPackage: LocalPackage
+
+  constructor() {
+    this.info = {
+      force: true,
+      type: 'code-push',
+      version: undefined,
+      promo: []
+    }
+    this.remotePackage = null
+    this.localPackage = null
+  }
+
+  checkForUpdate = async () => {
+    console.tron.log('checkForUpdate', 1)
+    const remotePackage = await codePush.checkForUpdate()
+
+    if (!remotePackage || !remotePackage.downloadUrl) {
+      return null
+    }
+
+    this.info = Object.assign(this.info, {
+      force: remotePackage.isMandatory,
+      promo: remotePackage.description.split(';'),
+      version: remotePackage.label,
+    })
+
+    this.remotePackage = remotePackage
+    console.tron.log('checkForUpdate', remotePackage)
+
+    return this.info
+  }
+
+  download = async (onProgress: (progress: number) => void) => {
+    const cb = (p) => onProgress && onProgress(p.receivedBytes / p.totalBytes)
+
+    this.localPackage = await this.remotePackage.download(cb)
+
+    return this.localPackage
+  }
+
+  install = async () => {
+    return this.localPackage.install(codePush.InstallMode.IMMEDIATE)
+  }
+}
