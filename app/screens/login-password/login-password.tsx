@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 
-import styles from '../login-with-password/login-with-password.styles'
+import styles from './login-password.styles'
 import { palette } from '../../theme/palette'
 import { TextInput } from 'react-native-paper'
 import { validate } from '../../utils/validate'
@@ -21,13 +21,12 @@ const passwordConstraints = {
 }
 export interface LoginWithPasswordScreenProps {
   route: any
-  navigation: any
 }
 
 const buttonActiveOpacity = 0.6
 
-export const LoginWithPassword: React.FunctionComponent<LoginWithPasswordScreenProps> = observer(
-  ({ route, navigation }) => {
+export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps> = observer(
+  ({ route }) => {
     const rootStore = useStores()
     const { userName } = route.params
     const [password, setPassword] = useState('')

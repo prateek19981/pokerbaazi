@@ -17,7 +17,7 @@ import Google from './assets/google-logo.svg'
 import { Card } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
-import { loginCredentialsStyles as styles } from './login-credentials.styles'
+import { loginUsernameStyles as styles } from './login-username.styles'
 import { palette } from '../../theme/palette'
 import { LoginInput } from '../../components'
 import { validate } from '../../utils/validate'
@@ -39,8 +39,7 @@ export interface LoginCredentialsProps {
   navigation: any
 }
 
-export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = ({ navigation }) => {
-
+export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ navigation }) => {
   const [emailMobileUsername, setEmailMobileUsername] = useState('')
   const [errorMsgForEmailMobileUsername, setErrorMsgForEmailMobileUsername] = useState('')
 
@@ -50,7 +49,7 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
     if (error && error.emailMobileUsername) {
       setErrorMsgForEmailMobileUsername(error.emailMobileUsername[0])
     } else {
-      navigation.navigate('ScreenLoginPassword', { userName: emailMobileUsername })
+      navigation.navigate('LoginPassword', { userName: emailMobileUsername })
     }
   }
 
@@ -118,17 +117,17 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
                 reference={null}
                 onSubmitEditing={onSubmit}
               />
-              {/*<TextInput*/}
-              {/*  label="Email/Mobile/Username"*/}
-              {/*  error={false}*/}
-              {/*  style={styles.TextInput}*/}
-              {/*  value={emailMobileUsername}*/}
-              {/*  onChangeText={text => handleOnTextChange(text)}*/}
-              {/*  focusable={true}*/}
-              {/*  showSoftInputOnFocus={false}*/}
-              {/*  accessibilityValue={null}*/}
-              {/*/>*/}
-              {/*{ errorMsgForEmailMobileUsername.length > 0 && (<Text style={styles.ErrorText}>{errorMsgForEmailMobileUsername}</Text>) }*/}
+              {/* <TextInput */}
+              {/*  label="Email/Mobile/Username" */}
+              {/*  error={false} */}
+              {/*  style={styles.TextInput} */}
+              {/*  value={emailMobileUsername} */}
+              {/*  onChangeText={text => handleOnTextChange(text)} */}
+              {/*  focusable={true} */}
+              {/*  showSoftInputOnFocus={false} */}
+              {/*  accessibilityValue={null} */}
+              {/* /> */}
+              {/* { errorMsgForEmailMobileUsername.length > 0 && (<Text style={styles.ErrorText}>{errorMsgForEmailMobileUsername}</Text>) } */}
             </View>
             <View style={styles.LoginButtonWrapperContainer}>
               <TouchableOpacity

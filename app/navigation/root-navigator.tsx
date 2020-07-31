@@ -9,32 +9,28 @@ import { NavigationContainer, NavigationContainerRef } from '@react-navigation/n
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
 
 import {
-
   StartScreen,
   TestsScreen,
-
   GuestWelcomeScreen,
   GuestLoginScreen,
   GuestRegisterScreen,
   GuestRegisterCodeScreen,
-
   CashierAddCashScreen,
   CashierWithdrawScreen,
   CashierVerificationScreen,
   CashierTransactionsScreen,
-
   TourneysListScreen,
   TourneysListItemModal,
   TourneysListSatelliteModal,
-
-  LoginCredentials,
-  LoginWithPassword,
-
+  LoginUsername,
+  LoginPassword
 } from '../screens'
 
 import { StorybookRoot } from '../../storybook'
 
 import { LobbyNavigator } from './lobby-navigator'
+import { useStores } from '../models'
+import { observer } from 'mobx-react-lite'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -69,49 +65,57 @@ export type RootParamList = {
 
   ScreenLoginCredentials: undefined
   ScreenLoginPassword: undefined
+  LoginUsername: undefined
+  LoginPassword: undefined
 }
 
 const Stack = createNativeStackNavigator<RootParamList>()
 
-const RootStack = () => {
+const RootStack = observer(() => {
+  const rootStore = useStores()
   return (
     <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: true }}>
+      {rootStore.isLoggedIn ? (
+        <>
+          <Stack.Screen name="Start" component={StartScreen} />
+          <Stack.Screen name="Tests" component={TestsScreen} />
+          <Stack.Screen name="Storybook" component={StorybookRoot} />
+          <Stack.Screen name="LobbyStack" component={LobbyNavigator} />
 
-      <Stack.Screen name="Start" component={StartScreen} />
-      <Stack.Screen name="Tests" component={TestsScreen} />
-      <Stack.Screen name="Storybook" component={StorybookRoot} />
+          <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen} />
+          <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen} />
+          <Stack.Screen name="CashierVerification" component={CashierVerificationScreen} />
+          <Stack.Screen name="CashierTransactions" component={CashierTransactionsScreen} />
 
-      <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen} />
-      <Stack.Screen name="GuestLogin" component={GuestLoginScreen} />
-      <Stack.Screen name="GuestRegister" component={GuestRegisterScreen} />
-      <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen} />
+          <Stack.Screen name="TourneysList" component={TourneysListScreen} />
+          <Stack.Screen name="TourneysListItem" component={TourneysListItemModal} />
+          <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal} />
 
-      <Stack.Screen name="LobbyStack" component={LobbyNavigator} />
-
-      <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen} />
-      <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen} />
-      <Stack.Screen name="CashierVerification" component={CashierVerificationScreen} />
-      <Stack.Screen name="CashierTransactions" component={CashierTransactionsScreen} />
-
-      <Stack.Screen name="TourneysList" component={TourneysListScreen} />
-      <Stack.Screen name="TourneysListItem" component={TourneysListItemModal} />
-      <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal} />
-
-      <Stack.Screen name="ScreenLoginCredentials" component={LoginCredentials} />
-      <Stack.Screen name="ScreenLoginPassword" component={LoginWithPassword} />
-
+          <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen} />
+          <Stack.Screen name="GuestLogin" component={GuestLoginScreen} />
+          <Stack.Screen name="GuestRegister" component={GuestRegisterScreen} />
+          <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen} />
+        </>
+      ) : (
+        <>
+          <Stack.Screen name="LoginUsername" component={LoginUsername} />
+          <Stack.Screen name="LoginPassword" component={LoginPassword} />
+        </>
+      )}
     </Stack.Navigator>
   )
-}
+})
 
-export const RootNavigator = React.forwardRef<NavigationContainerRef,
-  Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
-    return (
-      <NavigationContainer {...props} ref={ref}>
-        <RootStack />
-      </NavigationContainer>
-    )
-  })
+export const RootNavigator = React.forwardRef<
+  NavigationContainerRef,
+  Partial<React.ComponentProps<typeof NavigationContainer>>
+>((props, ref) => {
+  return (
+    <NavigationContainer {...props} ref={ref}>
+      <RootStack />
+    </NavigationContainer>
+  )
+})
 
 RootNavigator.displayName = 'RootNavigator'
 
