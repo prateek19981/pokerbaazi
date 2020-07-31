@@ -1,6 +1,6 @@
 import React from 'react'
-import { Animated, Image, LayoutChangeEvent, StyleProp, View, ViewStyle } from 'react-native'
-import { default as RealLottieView } from 'lottie-react-native'
+import {Animated, Image, LayoutChangeEvent, StyleProp, View, ViewStyle} from 'react-native'
+import {default as RealLottieView} from 'lottie-react-native'
 import isStandalone from '../../utils/standalone'
 
 /**
@@ -145,9 +145,9 @@ export interface LottieProps {
 }
 
 export const LottieView: React.FunctionComponent<LottieProps> = props => {
-  return isStandalone ? (
+  return !isStandalone ? (
     <View style={props.style}>
-      <Image style={{ width: '100%', height: '100%' }} source={require('./stub.png')}/>
+      <Image style={{width: '100%', height: '100%'}} source={require('./stub.png')}/>
     </View>
   ) : (
     // @ts-ignore
