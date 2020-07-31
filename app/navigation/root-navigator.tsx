@@ -5,38 +5,31 @@
  * will use once logged in.
  */
 import React from 'react'
-import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
-import { createNativeStackNavigator } from 'react-native-screens/native-stack'
+import {NavigationContainer, NavigationContainerRef} from '@react-navigation/native'
+import {createNativeStackNavigator} from 'react-native-screens/native-stack'
 
 import {
-
-  StartScreen,
-  TestsScreen,
-
-  GuestWelcomeScreen,
-  GuestLoginScreen,
-  GuestRegisterScreen,
-  GuestRegisterCodeScreen,
-
   CashierAddCashScreen,
-  CashierWithdrawScreen,
-  CashierVerificationScreen,
   CashierTransactionsScreen,
-
-  TourneysListScreen,
-  TourneysListItemModal,
-  TourneysListSatelliteModal,
-
+  CashierVerificationScreen,
+  CashierWithdrawScreen,
+  GuestLoginScreen,
+  GuestRegisterCodeScreen,
+  GuestRegisterScreen,
+  GuestWelcomeScreen,
   LoginCredentials,
   LoginWithPassword,
-
   ServicesScreen,
-
+  StartScreen,
+  TestsScreen,
+  TourneysListItemModal,
+  TourneysListSatelliteModal,
+  TourneysListScreen,
 } from '../screens'
 
-import { StorybookRoot } from '../../storybook'
+import {StorybookRoot} from '../../storybook'
 
-import { LobbyNavigator } from './lobby-navigator'
+import {LobbyNavigator} from './lobby-navigator'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -52,6 +45,7 @@ export type RootParamList = {
   Start: undefined
   Tests: undefined
   Storybook: undefined
+  Services: undefined
 
   GuestWelcome: undefined
   GuestLogin: undefined
@@ -81,7 +75,8 @@ const RootStack = () => {
 
       <Stack.Screen name="Start" component={StartScreen} />
       <Stack.Screen name="Tests" component={TestsScreen} />
-      <Stack.Screen name="Storybook" component={StorybookRoot} />
+      <Stack.Screen name="Storybook" component={StorybookRoot}/>
+      <Stack.Screen name="Services" component={ServicesScreen}/>
 
       <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen} />
       <Stack.Screen name="GuestLogin" component={GuestLoginScreen} />
@@ -101,8 +96,6 @@ const RootStack = () => {
 
       <Stack.Screen name="ScreenLoginCredentials" component={LoginCredentials} />
       <Stack.Screen name="ScreenLoginPassword" component={LoginWithPassword} />
-
-      <Stack.Screen name="ServicesScreen" component={ServicesScreen}/>
 
     </Stack.Navigator>
   )
