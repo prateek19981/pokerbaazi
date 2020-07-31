@@ -51,7 +51,6 @@ static void InitializeFlipper(UIApplication *application) {
   if ([FIRApp defaultApp] == nil) {
     [FIRApp configure];
   }
-
   #if DEBUG
     InitializeFlipper(application);
   #endif
@@ -68,16 +67,15 @@ static void InitializeFlipper(UIApplication *application) {
   #endif
 
  
- // Define UNUserNotificationCenter
+  // Define UNUserNotificationCenter
   UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
   center.delegate = self;
   // BranchIO
   [RNBranch useTestInstance];
-  
   [RNBranch initSessionWithLaunchOptions:self.launchOptions isReferrable:YES];
 
   [super application:application didFinishLaunchingWithOptions:launchOptions];
- 
+
   return YES;
 }
 
