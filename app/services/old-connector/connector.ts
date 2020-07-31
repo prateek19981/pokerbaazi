@@ -120,7 +120,7 @@ export class Connector extends EventEmitter.EventEmitter {
 
   gameSockets: Array<SocketClient>
 
-  events: Array<EventEmitter.EventEmitter>
+  eventEmitters: Array<EventEmitter.EventEmitter>
 
   constructor() {
     super()
@@ -164,13 +164,15 @@ export class Connector extends EventEmitter.EventEmitter {
     return this.tourneySocket
   }
 
-  getGameSocket = (session, roomId, tournamentId, serverId) => {
+  async getGameSocket(session, roomId, tournamentId, serverId) {
     if (!this.gameSockets) {
       this.gameSockets = []
+      this.eventEmitters = []
     }
+    const sessionId = this.session.sessionId
     const params = {
       ...config.socketParams,
-      query: { cookie: 'authToken=' + self.session.sessionId },
+      query: { cookie: 'authToken=' + sessionId },
     }
     const lobbyId = '1'
     const namespace = () => {
@@ -188,18 +190,19 @@ export class Connector extends EventEmitter.EventEmitter {
       config.cashGamesServerConfig.port +
       namespace()
 
-    const socket = promisifySocket(SocketClient.connect(connectionUrl, params))
+    const socket = await promisifySocket(SocketClient.connect(connectionUrl, params))
     const event = new EventEmitter.EventEmitter()
-    this.events.push(event)
+
+    this.eventEmitters.push(event)
     this.gameSockets.push(socket)
 
     socket.on('response', data => {
       const inputJson = JSON.parse(data)
-
       let action = inputJson.classObj.action
       if (inputJson.classObj.actionPerformed) action += ':' + inputJson.classObj.actionPerformed
       for (const method of modules) {
         if (action === method.triggerAction) {
+          // console.log(action, 'from connector')
           for (const handler of method.responseHandlers) {
             event.emit(
               handler.mobxEventName,
@@ -215,15 +218,16 @@ export class Connector extends EventEmitter.EventEmitter {
   }
 
   getEventInstances() {
-    return this.events
+    return self.eventEmitters
   }
 
-  disconnectSocket(index) {
+  disconnectGameSocket(index) {
     if (this.gameSockets) {
       this.gameSockets[index].disconnect()
       this.gameSockets[index].close()
       this.gameSockets.splice(index, 1)
-      console.info('Game socket at ', index, ' disconnected')
+      this.eventEmitters.splice(index, 1)
+      // console.info('Game socket at ', index, ' disconnected')
     }
   }
 

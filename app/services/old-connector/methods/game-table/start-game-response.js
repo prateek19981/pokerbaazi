@@ -32,11 +32,25 @@ function startGameResponseHandler(response) {
   return res
 }
 
+const getSeatIndices = res => {
+  const indices = []
+  for (const values in Object.values(res.details)) {
+    if (res.details[values].status === 0) {
+      indices.push(Number(res.details[values].tableIndex))
+    }
+  }
+  return indices
+}
+
 export default {
   triggerAction: 'StartGameResponse',
   responseHandlers: [
     {
       processMethod: startGameResponseHandler,
+      mobxEventName: 'gameInit',
+    },
+    {
+      processMethod: getSeatIndices,
       mobxEventName: 'gameReady',
     },
   ],

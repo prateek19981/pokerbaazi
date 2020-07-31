@@ -2,12 +2,26 @@ import { flow, types } from 'mobx-state-tree'
 import { WinnerDataListDetails } from './auto-responses-model/winner-info-model'
 import { SeatResponseDataList } from './auto-responses-model/seat-info-model'
 import { cardType, suit, suitValues } from './auto-responses-model/dealer-cards-model'
-import * as tableEvents from './animation-events'
+import * as tableEvents from './events'
 import { Connector } from '../../services/old-connector'
 
 const connector = new Connector()
 
 let event
+
+/**
+ * UI events sent to game table UI.
+ */
+const uiEvents = [
+  'initial',
+  'autoMuckCards',
+  'stopSpinner',
+  'staticCards',
+  'tableChips',
+  'collectTableChips',
+  'showStaticBackCards',
+  'gameReady',
+]
 
 /**
  * Sit out details model containing each round sit out details.
@@ -208,7 +222,7 @@ const currentUserActionDetails = types.model('currentUserActionInfo', {
  * All the states required for the game table.
  */
 export const GameTableModel = types
-  .model('GameTableModel', {
+  .model('GameTable', {
     /**
      * Unique identifier for game table model.
      */
@@ -346,7 +360,7 @@ export const GameTableModel = types
     wonHands: types.maybeNull(types.number),
 
     /**
-     * hether to show down or not.
+     * Whether to show down or not.
      */
     showDown: types.maybeNull(types.number),
 
@@ -708,8 +722,8 @@ export const GameTableModel = types
   .views(self => ({
     getEventInstance() {
       const emitterInstance = connector.getEventInstances()
-      event = emitterInstance[self.identifier]
-      return emitterInstance[self.identifier]
+      event = emitterInstance[0]
+      return emitterInstance[0]
     },
   }))
   .actions(self => ({
@@ -823,16 +837,11 @@ export const GameTableModel = types
           }
           break
         }
-        case 'SmilyResponse':
-          break
         case 'resetGameTable':
           self.prvTimerName = ''
           self.timeCounter = -1
           self.prvWhoseTurn = ''
           event.emit(tableEvents.RESET_GAME_TABLE_CONFIG)
-          break
-        case 'RoundStopResponse':
-          event.emit('resetGameTable')
           break
         case tableEvents.ROOM_SPECS: {
           event.emit(tableEvents.ROOM_CONFIG)
@@ -844,6 +853,11 @@ export const GameTableModel = types
             cards: getDealerCards(data),
           })
           break
+        case 'SmilyResponse':
+          break
+        case 'RoundStopResponse':
+          event.emit('resetGameTable')
+          break
         case 'tableChips':
           event.emit(tableEvents.SHOW_STATIC_CHIPS, data)
           break
@@ -854,7 +868,7 @@ export const GameTableModel = types
           event.emit(tableEvents.RESET_USER_ACTION_BADGE)
           break
         case 'removeBackCard':
-          event.emit(tableEvents.REMOVE_BACK_CARDS, { seatId: data.seatId })
+          event.emit(tableEvents.REMOVE_BACK_CARDS, data)
           break
         case 'stopSpinner':
           event.emit(tableEvents.STOP_SHOW_SPINNER)
@@ -866,7 +880,7 @@ export const GameTableModel = types
           event.emit(tableEvents.INITIAL_CAPTION, data)
           break
         case 'autoMuckCards':
-          event.emit('showCardsOnAvatar', data)
+          data && event.emit('showCardsOnAvatar', data)
           break
       }
     },
@@ -899,7 +913,7 @@ export const GameTableModel = types
         console.error('Error while populating fields in seatInfoDataList', err)
       }
     },
-    setUserStatedBadge(data: any, identifier: any) {
+    setUserStateBadge(data: any, identifier: any) {
       self.seatInfoDataList.map(ele => {
         if (ele.seatId === data.seatId) {
           if (identifier === 'connectionState') {
@@ -944,55 +958,55 @@ export const GameTableModel = types
     },
   }))
   .actions(self => {
-    const getTableEvents = () => {
-      const emitterInstance = connector.getEventInstances()
-      event = emitterInstance[self.identifier]
-      return emitterInstance[self.identifier]
-    }
     const responseHandler = flow(function* () {
-      connector.on('userStateChangeResponse', data => {
-        self.setUserStatedBadge(data, 'connectionState')
-      })
-      connector.on('initial', data => self.emitDataToAnimationApi(data, 'initial'))
-      connector.on(
-        'autoMuckCards',
-        data => data && self.emitDataToAnimationApi(data, 'autoMuckCards'),
-      )
-      connector.on(tableEvents.SITOUT, data => self.setUserStatedBadge(data, tableEvents.SIT_OUT))
-      connector.on('backaction', data => self.setUserStatedBadge(data, ''))
-      connector.on(tableEvents.LEAVE_SEAT, data => {
-        self.userLeaveSeat(data)
-        self.emitDataToAnimationApi(data, 'removeBackCard')
-      })
-      tableEvents.events.map((event: string) => {
-        connector.on(event, data => {
+      uiEvents.map((ele: string) =>
+        event.on(ele, data => {
           try {
-            self.populateFieldsFromResponse(data, event)
+            self.emitDataToAnimationApi(data, ele)
           } catch (e) {
-            console.info('Error: ', e, ' at responseHandler in game table model for event', event)
+            console.info('Error: ', e, ' at responseHandler in game table model for uiEvent', event)
+          }
+        }),
+      )
+      tableEvents.events.map((events: string) => {
+        event.on(events, data => {
+          try {
+            // console.log(
+            //   'Event from connector',
+            //   events,
+            //   '\n',
+            //   ' Data: ',
+            //   data,
+            //   '\n',
+            //   ' time: ',
+            //   new Date().getTime(),
+            // )
+            self.populateFieldsFromResponse(data, events)
+          } catch (e) {
+            console.info('Error: ', e, ' at responseHandler in game table model for event', events)
           }
         })
       })
-      connector.on('stopSpinner', () => self.emitDataToAnimationApi({}, 'stopSpinner'))
-      connector.on('staticCards', data => self.emitDataToAnimationApi(data, 'staticCards'))
-      connector.on(tableEvents.GAME_READY, data =>
-        self.emitDataToAnimationApi(data, tableEvents.GAME_READY),
-      )
-      connector.on('resetGameTable', () => {
+      event.on('userStateChangeResponse', data => {
+        self.setUserStateBadge(data, 'connectionState')
+      })
+      event.on(tableEvents.SITOUT, data => self.setUserStateBadge(data, tableEvents.SIT_OUT))
+      event.on('backaction', data => self.setUserStateBadge(data, ''))
+      event.on(tableEvents.LEAVE_SEAT, data => {
+        self.userLeaveSeat(data)
+        self.emitDataToAnimationApi({ seatId: data.seatId }, 'removeBackCard')
+      })
+
+      event.on('resetGameTable', () => {
         self.emitDataToAnimationApi({}, 'resetGameTable')
         self.resetPotAmounts()
       })
-      connector.on('tableChips', data => self.emitDataToAnimationApi(data, 'tableChips'))
-      connector.on('collectTableChips', () => self.emitDataToAnimationApi({}, 'collectTableChips'))
-      connector.on('resetUserBadge', () => self.resetBadge())
-      connector.on('winnerBalance', data => self.updateUserBalance(data))
-      connector.on('showStaticBackCards', data =>
-        self.emitDataToAnimationApi(data, 'showStaticBackCards'),
-      )
-      connector.on('UserJoinActionResponse', data => {
+      event.on('resetUserBadge', () => self.resetBadge())
+      event.on('winnerBalance', data => self.updateUserBalance(data))
+      event.on('UserJoinActionResponse', data => {
         self.populateSeatInfo(data)
       })
-      connector.on(tableEvents.SEAT, data => {
+      event.on(tableEvents.SEAT, data => {
         const caption = data.currentUserActionInfo.lastUserTurnAction
         if (caption === 'Call' || caption === 'Raise' || caption === 'Allin') {
           self.updateUserChips(data)
@@ -1022,18 +1036,9 @@ export const GameTableModel = types
       }
     }
 
-    function initRequest(session) {
-      try {
-        connector.initRequest(session, self.roomId, self.tournamentId, self.serverId, self.gameType)
-      } catch (err) {
-        console.error('Could not init(): ', err)
-      }
-    }
-
     const similarTableRequest = flow(function* (tableId, userId, gameType, lobbyId) {
       try {
         const res = yield connector.similarTablesRequest(tableId, userId, gameType, lobbyId)
-        console.log(res)
         return res
       } catch (err) {
         console.error('Error at similarTableRequest() in game-table-model ', err)
@@ -1246,7 +1251,7 @@ export const GameTableModel = types
       }
     }
 
-    function joinGameRequestAfterSitout(
+    function joinGameRequestAfterSitOut(
       doSitOut: boolean,
       sitOutType: number,
       room: object,
@@ -1256,23 +1261,6 @@ export const GameTableModel = types
         connector.sitOutRequest(doSitOut, sitOutType, room, roomId)
       } catch (err) {
         console.error('Error at joinGame() in game-table-model ', err)
-      }
-    }
-
-    function quitTableRequest(room: object) {
-      try {
-        connector.quitTableRequest(room)
-      } catch (err) {
-        console.error('Error at quitTable() in game-table-model ', err)
-      }
-    }
-
-    function disconnectGameSocket(index) {
-      try {
-        connector.disconnectSocket(index)
-        self.alreadyOpen = false
-      } catch (err) {
-        console.error('Error at disconnectGameSocket() in game-table-model ', err)
       }
     }
 
@@ -1296,13 +1284,9 @@ export const GameTableModel = types
       playerNotesRequest,
       straddleRequest,
       advancePlayerAction,
-      joinGameRequestAfterSitout,
-      quitTableRequest,
-      initRequest,
+      joinGameRequestAfterSitOut,
       joinRoomRequest,
       setRoomDetails,
-      disconnectGameSocket,
       similarTableRequest,
-      getTableEvents,
     }
   })

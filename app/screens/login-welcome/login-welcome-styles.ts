@@ -1,0 +1,150 @@
+import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from 'react-native'
+import { palette } from '../../theme/palette'
+
+export default StyleSheet.create({
+  Root: {
+    flex: 1,
+    backgroundColor: palette.grey_FE,
+  } as ViewStyle,
+
+  ParentContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  } as ViewStyle,
+
+  TopContainer: {
+    height: 210,
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  LogoContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 50,
+  } as ViewStyle,
+
+  PokerBaaziImage: {
+    height: 63,
+    width: 72,
+  } as ImageStyle,
+
+  PokerBaaziText: {
+    color: palette.grey_47,
+    fontSize: 21,
+    fontWeight: '600',
+  } as TextStyle,
+
+  IndiaKhelgaText: {
+    color: palette.grey_70,
+    fontSize: 16,
+    marginTop: 26,
+  } as TextStyle,
+
+  MiddleContainer: {
+    flexGrow: 1,
+    height: null,
+    width: '100%',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  Gradient: {
+    height: 48,
+    zIndex: 100,
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+  } as ViewStyle,
+
+  PlayerIcon: {
+    resizeMode: 'contain',
+    height: '66%',
+    width: '100%',
+    marginLeft: 10,
+  } as ImageStyle,
+
+  BottomContainer: {
+    height: 120,
+    position: 'absolute',
+    bottom: 14,
+    right: 0,
+    left: 0,
+  } as ViewStyle,
+
+  ButtonStyle: {
+    alignItems: 'center',
+    backgroundColor: palette.blue_04,
+    padding: 15,
+    marginHorizontal: 20,
+    marginBottom: 20,
+    borderRadius: 5,
+  } as TextStyle,
+
+  RegisterText: {
+    color: palette.white,
+    fontSize: 16,
+  } as TextStyle,
+
+  ParentTextView: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+  } as ViewStyle,
+
+  FriendText: {
+    fontSize: 13,
+    color: palette.black_27,
+    marginLeft: 20,
+  } as TextStyle,
+
+  UserText: {
+    fontSize: 13,
+    color: palette.black_27,
+    marginRight: 20,
+  } as TextStyle,
+
+  CodeText: {
+    fontSize: 14,
+    color: palette.black_27,
+    marginLeft: 20,
+    fontWeight: '600',
+  } as TextStyle,
+
+  LoginText: {
+    fontSize: 14,
+    color: palette.black_27,
+    marginRight: 20,
+    fontWeight: '600',
+  } as TextStyle,
+
+  LoginContainer: {
+    flex: 1,
+    marginHorizontal: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-end',
+  } as ViewStyle,
+
+  LoginTextOne: {
+    fontSize: 13,
+    color: '#575757',
+  } as TextStyle,
+
+  LoginTextTwo: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: palette.black_27,
+  } as TextStyle,
+
+  HitSlop: {
+    top: 5,
+    bottom: 5,
+    right: 5,
+    left: 5
+  }
+})
