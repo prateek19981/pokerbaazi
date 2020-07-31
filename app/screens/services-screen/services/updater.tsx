@@ -103,7 +103,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
               </TouchableOpacity>
             ) : (
               progress > 0 ? (
-                <Text style={{ textAlign: 'right' }}> {progress}% </Text>
+                <Text style={{ textAlign: 'right' }}> {Math.round(progress * 100)} % </Text>
               ) : (
                 <TouchableOpacity
                   onPress={onDownload}

@@ -74,28 +74,27 @@ export class UpdaterApk {
 
     const downloadDestPath = `${RNFS.CachesDirectoryPath}/NewApp.apk`
 
-    try {
-      await RNFS.downloadFile({
-        fromUrl: this.remotePackage.bundle,
-        toFile: downloadDestPath,
-        progress,
-        background: true,
-        progressDivider: 1,
-      }).promise
+    await RNFS.downloadFile({
+      fromUrl: this.remotePackage.bundle,
+      toFile: downloadDestPath,
+      progress,
+      background: true,
+      progressDivider: 1,
+    }).promise
 
-      const hash = await RNFS.hash(downloadDestPath, 'md5')
+    onProgress && onProgress(1)
 
-      if (this.remotePackage.hash && this.remotePackage.hash !== hash) {
-        console.log(
-          "The signature hash seem unequal. Download will fail"
-        )
-      }
-      this.localPackage.path = downloadDestPath
-      return downloadDestPath
-    } catch (err) {
-      console.log('[update-apk]', err)
+    const hash = await RNFS.hash(downloadDestPath, 'md5')
+
+    if (this.remotePackage.hash && this.remotePackage.hash !== hash) {
+      console.log(
+        "The signature hash seem unequal. Download will fail"
+      )
     }
-    return null
+
+    this.localPackage.path = downloadDestPath
+
+    return downloadDestPath
   }
 
   install = async () => {

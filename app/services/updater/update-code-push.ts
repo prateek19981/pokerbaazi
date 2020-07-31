@@ -40,6 +40,7 @@ export class UpdaterCodePush {
     const cb = (p) => onProgress && onProgress(p.receivedBytes / p.totalBytes)
 
     this.localPackage = await this.remotePackage.download(cb)
+    onProgress && onProgress(1)
 
     return this.localPackage
   }
