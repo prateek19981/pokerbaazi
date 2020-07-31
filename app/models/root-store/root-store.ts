@@ -1,7 +1,7 @@
-import { flow, getEnv, getRoot, Instance, SnapshotOut, types } from 'mobx-state-tree'
+import { flow, getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
 import { deleteItemAsync, setItemAsync, USER_ID, USER_SESSION_ID } from '../../utils/secure-storage'
-import { UserInformationModel, userInformationModelDefaultValue, UserInformationStoreType } from '../user-info'
+import { UserInformationModel, userInformationModelDefaultValue } from '../user-info'
 /**
  * A RootStore model.
  */
@@ -15,7 +15,6 @@ export const RootStoreModel = types
     loginError: types.string,
     userInfo: types.optional(UserInformationModel, userInformationModelDefaultValue)
   })
-  .views(self => ({}))
   .actions(self => ({
     setSessionId(value: string) {
       self.sessionId = value
@@ -42,7 +41,6 @@ export const RootStoreModel = types
     },
     get connector() {
       return getEnv(self).connector
-
     }
   }))
   .actions(self => ({
