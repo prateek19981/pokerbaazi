@@ -1,0 +1,244 @@
+import {StyleSheet, TextStyle, ViewStyle} from 'react-native'
+import { palette } from '../../theme/palette'
+
+export const loginCredentialsStyles = StyleSheet.create({
+
+  CardWrapper: {
+    backgroundColor: palette.white,
+    borderRadius: 6,
+    marginTop: 13,
+    marginHorizontal: 20,
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+
+    elevation: 5,
+  } as ViewStyle,
+
+  ContactTextContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginTop: 50,
+    width: 124,
+    alignSelf: 'center',
+  } as ViewStyle,
+
+  ContactTextOne: {
+    fontSize: 12,
+    color: palette.grey_90,
+  } as TextStyle,
+
+  ContactTextTwo: {
+    paddingLeft: 2,
+    fontSize: 12,
+    color: palette.blue_01,
+  } as TextStyle,
+
+  FacebookButtonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  FacebookCardViewContainer: {
+    flex: 1,
+    marginLeft: 10,
+    marginRight: 15,
+    height: 35,
+    borderColor: palette.grey_E2,
+    borderWidth: 0.5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 4,
+  } as ViewStyle,
+
+  FacebookLoginButton: {
+    flex: 1,
+    marginLeft: 10,
+    marginRight: 15,
+    flexDirection: 'row',
+    height: 35,
+    borderColor: palette.grey_E2,
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 4,
+    backgroundColor: palette.white,
+  } as ViewStyle,
+
+  FacebookText: {
+    fontSize: 12,
+    color: palette.black,
+    marginHorizontal: 7,
+  } as TextStyle,
+
+  GoogleButtonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    flex: 1,
+    width: '100%',
+    height: '100%',
+  } as ViewStyle,
+
+  GoogleCardViewContainer: {
+    flex: 1,
+    height: 35,
+    borderColor: palette.grey_E2,
+    borderWidth: 0.5,
+    justifyContent: 'center',
+    marginRight: 10,
+    borderRadius: 4,
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.23,
+    shadowRadius: 2.62,
+
+    elevation: 7,
+  },
+
+  GoogleSignInButton: {
+    flex: 1,
+    flexDirection: 'row',
+    height: 35,
+    borderColor: palette.grey_E2,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 10,
+    borderRadius: 4,
+    backgroundColor: palette.transparent,
+  } as ViewStyle,
+
+  GoogleText: {
+    fontSize: 12,
+    color: palette.black,
+    marginHorizontal: 7,
+  } as TextStyle,
+
+  KeyboardAvoidingViewStyle: {
+    flex: 1,
+  } as ViewStyle,
+
+  LoginButtonAndFieldWrapper: {
+    marginHorizontal: 10,
+  } as ViewStyle,
+
+  LoginButtonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    marginVertical: 13,
+    marginLeft: 10,
+  } as ViewStyle,
+
+  LoginButtonWrapper: {
+    marginTop: 12,
+    marginBottom: 22
+  } as ViewStyle,
+
+  LoginHeaderStyle: {
+    zIndex: 1000,
+  } as ViewStyle,
+
+  NextButtonContainer: {
+    marginHorizontal: 10,
+    borderRadius: 5,
+    height: 50,
+    backgroundColor: palette.blue_04,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  NextText: {
+    color: palette.white,
+    fontSize: 16,
+  } as TextStyle,
+
+  NotMemberText: {
+    fontSize: 13,
+    color: palette.grey_57,
+    marginRight: 18,
+  } as TextStyle,
+
+  OptionDivider: {
+    color: palette.grey_71,
+    fontSize: 12,
+    textAlign: 'center',
+  } as TextStyle,
+
+  RegisterContainer: {
+    flex: 1,
+    alignItems: 'flex-end',
+    flexDirection: 'column-reverse',
+    paddingBottom: 14,
+  } as ViewStyle,
+
+  RegisterText: {
+    fontWeight: '600',
+    fontSize: 14,
+    color: palette.black_27,
+    marginRight: 18,
+    lineHeight: 20,
+    textAlign: 'right'
+  } as TextStyle,
+
+  ScrollViewContentStyle: {
+    flexGrow: 1,
+  } as ViewStyle,
+
+  UsernameTextInput: {
+    borderBottomWidth: 1,
+    borderBottomColor: palette.grey_DB,
+    height: 35,
+  } as TextStyle,
+
+  Fill: {
+    flex: 1
+  },
+
+  LoginButtonWrapperContainer: {
+    marginBottom: 22,
+    marginTop: 12
+  } as ViewStyle,
+
+  MarginH10: {
+    marginHorizontal: 10,
+  } as ViewStyle,
+
+  ParentContainer: {
+    backgroundColor: palette.grey_FA,
+    flex: 1
+  } as ViewStyle,
+
+  RegisterBtnHitSlop: {
+    bottom: 5,
+    left: 5,
+    right: 5,
+    top: 5
+  },
+
+  ScrollContainer: {
+    flexGrow: 1
+  },
+
+  ErrorText: {
+    marginHorizontal: 10,
+    marginTop: 5,
+    fontSize: 10,
+    color: palette.red_FF,
+  } as TextStyle,
+
+  TextInput: {
+    height: 60,
+    backgroundColor: palette.transparent,
+    fontSize: 14,
+  },
+})

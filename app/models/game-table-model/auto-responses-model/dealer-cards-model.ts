@@ -18,43 +18,36 @@ export const suitValues = [
 ]
 
 /**
- * Details of cards on table
+ * Details of cards on table.
  */
-
 const CardDetails = types.model('DealerCardDetailsModel', {
   /**
-   *  Suit of a card
+   * Suit of a card.
    */
-
   suit: types.enumeration(suit),
 
   /**
-   *  Value of a card
+   * Value of a card.
    */
-
   value: types.enumeration(suitValues),
 })
 
 /**
- * Cards details of every round on table
+ * Cards details of every round on table.
  */
-
 export const cardType = types.model('cardTypeModel', {
   /**
-   *  Flop round table card details
+   * Flop round table card details.
    */
-
   FLOP: types.optional(types.array(CardDetails), []),
 
   /**
-   *  Turn round table card details
+   * Turn round table card details.
    */
-
   TURN: types.optional(types.array(CardDetails), []),
 
   /**
-   *  River round table card details
+   * River round table card details.
    */
-
   RIVER: types.optional(types.array(CardDetails), []),
 })

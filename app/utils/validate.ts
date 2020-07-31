@@ -26,20 +26,7 @@ Validate.validators.tripped = function custom(value, options, key, attributes) {
 /**
  * Defines the rules for validating.
  *
- * Example:
- * ```ts
- * const RULES = {
- *   favoriteBand: {
- *     inclusion: { ['Weezer', 'Other'], message: 'Pick wisely.' }
- *   },
- *   name: {
- *     presence: { message: 'A developer has no name?' }
- *   }
- * }
- * validate(RULES, {})
- * ```
- *
- * See https://validatejs.org/#validators for more examples.
+ * See https://validatejs.org/#validators for examples.
  *
  */
 export interface ValidationRules {
@@ -48,17 +35,6 @@ export interface ValidationRules {
 
 /**
  * An object containing any errors found.
- *
- * Example:
- * ```js
- * {
- *   email: ['Invalid email address.'],
- *   password: [
- *     'Password must be 6 characters.',
- *     'Password must have at least 1 digit.'
- *   ]
- * }
- * ```
  */
 export interface ValidationErrors {
   [key: string]: {}
