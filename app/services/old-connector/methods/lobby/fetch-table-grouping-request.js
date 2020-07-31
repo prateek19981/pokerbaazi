@@ -57,11 +57,4 @@ async function getLobbyCashGamesList(session) {
 }
 export default {
   requestMethod: getLobbyCashGamesList,
-  // triggerAction: 'fetchGameResponse',
-  // responseHandlers: [
-  //   {
-  //     processMethod: waitingListResponseHandler,
-  //     mobxEventName: 'waitListStatus',
-  //   },
-  // ],
 }

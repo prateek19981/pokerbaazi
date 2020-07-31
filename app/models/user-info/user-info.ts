@@ -12,7 +12,7 @@ export const userInformationModelDefaultValue = {
     'sit-and-go': 0,
   }}
 
-export const UserInformationModel= types
+export const UserInformationModel = types
   .model('UserInformationModel', {
     userNickname: '',
     userBalance: 0,

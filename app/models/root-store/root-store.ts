@@ -1,11 +1,13 @@
 import { flow, getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
 import { deleteItemAsync, setItemAsync, USER_ID, USER_SESSION_ID } from '../../utils/secure-storage'
-import { UserInformationModel, userInformationModelDefaultValue } from '../user-info'
+import { GameTableListModel, GameTableModel, UserInformationModel, userInformationModelDefaultValue } from '..'
+
 /**
  * A RootStore model.
  */
-// prettier-ignore
+console.log('GameTableListModel', GameTableListModel, GameTableModel)
+
 export const RootStoreModel = types
   .model('RootStore')
   .props({
@@ -13,7 +15,15 @@ export const RootStoreModel = types
     isLoggedIn: types.boolean,
     userId: types.number,
     loginError: types.string,
-    userInfo: types.optional(UserInformationModel, userInformationModelDefaultValue)
+    UserInfoStore: types.optional(types.late(() => UserInformationModel), userInformationModelDefaultValue),
+    GameTableListStore: types.optional(
+      types.late(() => GameTableListModel),
+      {
+        tables: [],
+        isLogin: false,
+        alreadyOpenTables: [],
+      },
+    ),
   })
   .actions(self => ({
     setSessionId(value: string) {

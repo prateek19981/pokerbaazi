@@ -17,11 +17,4 @@ async function refreshTableInfoRequest(session, tableId, gameType) {
 }
 export default {
   requestMethod: refreshTableInfoRequest,
-  // triggerAction: 'fetchGameResponse',
-  // responseHandlers: [
-  //   {
-  //     processMethod: waitingListResponseHandler,
-  //     mobxEventName: 'waitListStatus',
-  //   },
-  // ],
 }

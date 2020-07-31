@@ -1,4 +1,4 @@
-import { ViewStyle, ImageSourcePropType } from 'react-native'
+import { ImageSourcePropType, ViewStyle } from 'react-native'
 
 export interface SliderProps {
   /**
@@ -17,19 +17,24 @@ export interface SliderProps {
   snapping?: boolean
 
   /**
-   * Precise mode.
+   * Whether to transfer control to another handle whenever previous handle crosses next handle position.
    */
-  precise?: number
+  transferControl?: boolean,
+
+  /**
+   * Step size for the snapping mode.
+   */
+  step?: number
 
   /**
    * Slider range maximum value.
    */
-  rangeMaxValue?: number
+  valueMax?: number
 
   /**
    * Slider range minimum value.
    */
-  rangeMinValue?: number
+  valueMin?: number
 
   /**
    * Slider minimum value.
@@ -112,9 +117,9 @@ export interface SliderProps {
   handleImageRangeMax?: ImageSourcePropType,
 
   /**
-   * Tranfer slider control on overlap deafult:fasle.
+   * Precise calculations.
    */
-  transferControl?: boolean,
+  precise?: boolean,
 
   /**
    * Called on slider value changes.

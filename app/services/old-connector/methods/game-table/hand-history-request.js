@@ -7,9 +7,9 @@ async function handHistoryRequest(session, roomId) {
       gameType: 1,
     },
   }
-  socket.emit('request', request, (err, data) => {
+  this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
-      // console.error("Error from method", err)
+      console.error('Error from method', err)
       return err
     }
   })
@@ -17,10 +17,4 @@ async function handHistoryRequest(session, roomId) {
 export default {
   requestMethod: handHistoryRequest,
   triggerAction: 'handHistoryResponse',
-  responseHandlers: [
-    // {
-    //   processMethod: waitingListResponseHandler,
-    //   mobxEventName: 'waitListStatus',
-    // },
-  ],
 }

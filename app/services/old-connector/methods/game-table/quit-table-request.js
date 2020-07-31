@@ -1,16 +1,16 @@
-async function quitTableRequest(session, roomId) {
+async function quitTableRequest(roomId, index) {
   const request = {
     type: 'QuitTableRequest',
     classObj: {
       roomId: roomId,
-      sessionId: session.sessionId,
+      sessionId: this.session.sessionId,
       gameType: 1,
     },
   }
 
-  socket.emit('request', request, (err, data) => {
+  this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
-      // console.error('Error: ', err)
+      console.error('Error: ', err)
       return err
     }
 
@@ -24,10 +24,4 @@ async function quitTableRequest(session, roomId) {
 export default {
   requestMethod: quitTableRequest,
   triggerAction: 'quitTableResponse',
-  responseHandlers: [
-    // {
-    //   processMethod: waitingListResponseHandler,
-    //   mobxEventName: 'waitListStatus',
-    // },
-  ],
 }

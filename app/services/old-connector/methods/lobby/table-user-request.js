@@ -18,11 +18,4 @@ async function tableUserRequest(session, lobbyId, gameType, gameId) {
 }
 export default {
   requestMethod: tableUserRequest,
-  // triggerAction: 'fetchGameResponse',
-  // responseHandlers: [
-  //   {
-  //     processMethod: waitingListResponseHandler,
-  //     mobxEventName: 'waitListStatus',
-  //   },
-  // ],
 }

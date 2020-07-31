@@ -43,7 +43,6 @@ function winnerResponseHandler(response) {
     if (response.winType.indexOf('|') === -1) return response.winType
     else {
       const split = response.winType.split('|')
-      // console.log('split', split)
       return identifier === 'handRank' ? split[0] : split[1]
     }
   }

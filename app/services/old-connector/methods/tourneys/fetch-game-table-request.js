@@ -12,7 +12,7 @@ async function fetchGameTableRequest(session, lobbyId, gameId, gameType) {
 
   await this.tourneySocket.emit('request', request, (err, data) => {
     if (err) {
-      // console.error('Error: ', err)
+      console.error('Error: ', err)
       return err
     }
 
@@ -25,11 +25,4 @@ async function fetchGameTableRequest(session, lobbyId, gameId, gameType) {
 }
 export default {
   requestMethod: fetchGameTableRequest,
-  // triggerAction: 'fetchGameResponse',
-  // responseHandlers: [
-  //   {
-  //     processMethod: waitingListResponseHandler,
-  //     mobxEventName: 'waitListStatus',
-  //   },
-  // ],
 }

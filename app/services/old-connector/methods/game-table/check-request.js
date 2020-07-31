@@ -1,4 +1,5 @@
 import * as util from '../../utils/util-functions'
+
 async function checkRequest(session, roomId) {
   const request = {
     type: 'CheckRequest',
@@ -8,7 +9,7 @@ async function checkRequest(session, roomId) {
       gameType: 1,
     },
   }
-  socket.emit('request', request, (err, data) => {
+  this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
       console.error('Error from method', err)
       return err

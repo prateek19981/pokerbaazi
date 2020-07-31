@@ -7,26 +7,20 @@ async function burstPopUpRequest(session, roomId) {
       gameType: 1,
     },
   }
-  socket.emit('request', request, (err, data) => {
+  this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
-      // console.error("Error from method", err)
       return err
     }
 
     try {
       this.emit('burstPopUpResponse', JSON.parse(data))
     } catch (err) {
-      // console.error('Error: ', err)
+      console.error('Error at burstPopUp: ', err)
+      return err
     }
   })
 }
 export default {
   requestMethod: burstPopUpRequest,
   triggerAction: 'burstPopUpResponse',
-  responseHandlers: [
-    // {
-    //   processMethod: waitingListResponseHandler,
-    //   mobxEventName: 'waitListStatus',
-    // },
-  ],
 }

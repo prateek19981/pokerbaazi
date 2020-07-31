@@ -100,7 +100,7 @@ const App: React.FunctionComponent<{}> = () => {
           <RootNavigator ref={navigationRef} initialState={initialNavigationState} onStateChange={onNavigationStateChange} />
           {/*: <AuthNavigator /> */}
           {/* } */}
-          {hideIntro || (<IntroScreen onFinished={() => setHideIntro(true)} />)}
+          {hideIntro || <IntroScreen onFinished={() => setHideIntro(true)} />}
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

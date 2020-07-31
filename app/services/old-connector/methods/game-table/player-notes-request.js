@@ -13,7 +13,7 @@ async function playerNotesRequest(session, userName, roomId, message, color, typ
       gameType: 1,
     },
   }
-  socket.emit('request', request, (err, data) => {
+  this.gameSockets[index].emit('request', request, (err, data) => {
     if (err) {
       console.error('Error at playerNotesRequest:', err)
       return err
