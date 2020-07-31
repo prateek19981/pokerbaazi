@@ -1,7 +1,5 @@
 import get from 'lodash/get'
 import last from 'lodash/last'
-import clean from 'semver/functions/clean'
-import gt from 'semver/functions/gt'
 
 import { UpdateInfo } from './types'
 export const isTrueString = (name: boolean | string): boolean =>
@@ -16,7 +14,7 @@ export const isSkippedVersion = (
   const lastSkippedVersion = last(arrSkippedVersions)
 
   const isSkippedVersion = lastSkippedVersion
-    ? !gt(clean(info.version), clean(lastSkippedVersion))
+    ? arrSkippedVersions.includes(info.version)
     : false
 
   return isSkippedVersion

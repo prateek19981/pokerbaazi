@@ -60,5 +60,13 @@ export class UpdaterIpa {
 
   install = async () => {
     await Linking.openURL(this.remotePackage.url)
+
+    // const canOpenURL = await Linking.canOpenURL(this.remotePackage.url)
+
+    // if (canOpenURL) {
+    //   Linking.openURL(this.remotePackage.url)
+    // } else {
+    //   throw new Error(canOpenURL)
+    // }
   }
 }
