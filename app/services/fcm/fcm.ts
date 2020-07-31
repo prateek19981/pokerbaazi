@@ -21,8 +21,10 @@ export class FCM {
     }
 
     async register () {
+        // if (isIOS && !messaging().isDeviceRegisteredForRemoteMessages) {
+        //     await messaging().registerDeviceForRemoteMessages();
+        // }
         // if (isIOS){
-        //     await messaging().registerDeviceForRemoteMessages()
         //     await messaging().setAutoInitEnabled(true)
         // }
     }

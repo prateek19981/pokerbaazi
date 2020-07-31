@@ -6,6 +6,7 @@ import ArrowIcon from './assets/arrow.svg'
 import getVersion from '../../utils/version'
 import isStandalone from '../../utils/standalone'
 import {useStores} from '../../models'
+import testID from '../../utils/test-id'
 
 const startLinks = [{
   enabled: true,

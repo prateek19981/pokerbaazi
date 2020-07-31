@@ -3,7 +3,7 @@ import { Text } from "react-native"
 import {isExpo} from '../../utils/constants'
 
 export const ServicesScreen: React.FunctionComponent = memo(() => {
-  return isExpo ? (<Text>Services Screen</Text>) : require("./services-screen").default
+  return isExpo || __DEV__ ? (<Text>Services Screen</Text>) : require("./services-screen").default
 })
 
  
