@@ -1,0 +1,28 @@
+import * as SecureStore from 'expo-secure-store'
+
+/**
+ * Loads a string from storage.
+ *
+ * @param key The key to fetch.
+ */
+export async function setItemAsync(key: string, value: string, options?: SecureStore.SecureStoreOptions): Promise<void> {
+  try {
+    return await SecureStore.setItemAsync(key, value, options)
+  } catch {
+    return null
+  }
+}
+export async function getItemAsync(key: string, options?: SecureStore.SecureStoreOptions): Promise<string | null> {
+  try {
+    return await SecureStore.getItemAsync(key, options)
+  } catch {
+    return null
+  }
+}
+export async function deleteItemAsync(key: string, options?: SecureStore.SecureStoreOptions): Promise<void> {
+  try {
+    return await SecureStore.deleteItemAsync(key, options)
+  } catch {
+    return null
+  }
+}

@@ -7,9 +7,9 @@
 // side effect of breaking other tooling like mobile-center and react-native-rename.
 //
 // It's easier just to leave it here.
-
-import App from './app/app.tsx'
-
+import App from "./app/app.tsx"
+import codePush from 'react-native-code-push'
+import constants from './app/utils/constants'
 // // Should we show storybook instead of our app?
 // //
 // // ⚠️ Leave this as `false` when checking into git.
@@ -24,4 +24,14 @@ import App from './app/app.tsx'
 //
 // export default RootComponent
 
-export default App
+// const codePushOptions = {
+//   checkFrequency: codePush.CheckFrequency.MANUAL,
+//   installMode: codePush.InstallMode.ON_NEXT_RESTART,
+// }
+// const CodePushedApp = codePush(codePushOptions)(App)
+// export default CodePushedApp
+
+export default constants.isExpo ? App : codePush({
+  checkFrequency: codePush.CheckFrequency.MANUAL,
+  installMode: codePush.InstallMode.ON_NEXT_RESTART,
+})(App)

@@ -1,4 +1,4 @@
-import { AsyncStorage } from 'react-native'
+import AsyncStorage from '@react-native-community/async-storage'
 
 /**
  * Loads a string from storage.
@@ -39,6 +39,7 @@ export async function load(key: string): Promise<any | null> {
     const almostThere = await AsyncStorage.getItem(key)
     return JSON.parse(almostThere)
   } catch {
+    // console.error('error from load method of Async Storage in storage.ts')
     return null
   }
 }
