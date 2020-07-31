@@ -27,6 +27,7 @@ import { IntroScreen } from './screens'
 // https://github.com/kmagiera/react-native-screens#using-native-stack-navigator
 import { enableScreens } from 'react-native-screens'
 import { getItemAsync, USER_ID, USER_SESSION_ID } from './utils/secure-storage'
+import { View, Text } from 'react-native'
 enableScreens()
 
 export const NAVIGATION_PERSISTENCE_KEY = 'NAVIGATION_STATE'
@@ -70,7 +71,7 @@ const App: React.FunctionComponent<{}> = () => {
   // Kick off initial async loading actions, like loading fonts and RootStore
   useEffect(() => {
     ; (async () => {
-      await SplashScreen.preventAutoHideAsync()
+      // await SplashScreen.preventAutoHideAsync()
       await initFonts()
       await initIcons()
       await initTheme(setRootTheme)
@@ -88,10 +89,10 @@ const App: React.FunctionComponent<{}> = () => {
   // In the meantime, don't render anything. This will be the background
   // color set in native by rootView's background color. You can replace
   // with your own loading component if you wish.
- if (!rootStore || !rootTheme) return null
+  if (!rootStore || !rootTheme) return null
 
   // otherwise, we're ready to render the app
-
+ 
   return (
     <ThemeProvider theme={rootTheme}>
       <RootStoreProvider value={rootStore}>
