@@ -7,6 +7,7 @@ import getVersion from '../../utils/version'
 import isStandalone from '../../utils/standalone'
 import {useStores} from '../../models'
 import testID from '../../utils/test-id'
+import {isExpo} from '../../utils/constants'
 
 const startLinks = [{
   enabled: true,
@@ -26,7 +27,7 @@ const startLinks = [{
 }, {
   // Services are only available when building with bare project.
   // Therefore, for managed workflow we hide this menu item.
-  enabled: isStandalone(),
+  enabled: !isExpo || !__DEV__ ,
   // enabled: !constants.isExpo,
   path: 'ServicesScreen',
   title: 'Services Test Screen',
