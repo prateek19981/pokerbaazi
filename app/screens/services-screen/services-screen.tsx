@@ -16,13 +16,14 @@ export const ServicesScreen: React.FunctionComponent<ServiceScreenProps> = (() =
   return (
     <SafeAreaView style={styles.conteiner}>
       <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'} />
-      <ScrollView >
-        <BranchService/>
-        <FCMService/>
-        <NotificationsService/>
-        <UpdaterService/>
-      </ScrollView>
+        <ScrollView >
+          <BranchService/>
+          <FCMService/>
+          <NotificationsService/>
+          <UpdaterService/>
+        </ScrollView>
     </SafeAreaView>
-    
   )
 })
+
+ 

@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react"
+import React, {useEffect, useState, useRef} from "react"
 import {Alert, Clipboard, Switch, Text, TouchableOpacity} from "react-native"
 import {Box} from '../components/box'
 import {FCM} from '../../../services/fcm'
@@ -8,10 +8,9 @@ import {color} from '../services-screen.styles'
 export interface FCMServiceProps {
 }
 
-const fcm = new FCM()
-const notify = new Notification()
-
 export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
+  const fcm =  useRef(new FCM()).current
+  const notify = useRef(new Notification()).current
   const [active, setActive] = useState<boolean>(false)
   const [subscription, setSubscription] = useState<string>(null)
 

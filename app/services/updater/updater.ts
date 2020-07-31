@@ -5,7 +5,7 @@ import { NativeModules, Linking, Platform } from 'react-native'
 import satisfies from 'semver/functions/satisfies'
 
 const ROOT_STORAGE_KEY = 'UPDATE_VERSION_SKIP'
-const RNUpdateAPK = NativeModules.RNUpdateAPK
+
 const isTrueString = (name: boolean | string) =>
   ['true', 'yes'].indexOf(String(name).toLowerCase()) > -1
 
@@ -111,8 +111,8 @@ export class Updater {
  
     if (
       !remote ||
-      RNUpdateAPK.versionName === remote.version ||
-      !satisfies(RNUpdateAPK.versionName, remote.version)
+      NativeModules.RNUpdateAPK.versionName === remote.version ||
+      !satisfies(NativeModules.RNUpdateAPK.versionName, remote.version)
     ) {
       return null
     }

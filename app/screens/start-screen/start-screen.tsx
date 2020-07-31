@@ -5,6 +5,7 @@ import styles from './start-screen.styles'
 import ArrowIcon from './assets/arrow.svg'
 import getVersion from '../../utils/version'
 // import isStandalone from '../../utils/standalone'
+import constants from '../../utils/constants'
 import testID from '../../utils/test-id'
 
 const startLinks = [{
@@ -26,7 +27,7 @@ const startLinks = [{
   // Services are only available when building with bare project.
   // Therefore, for managed workflow we hide this menu item.
   // enabled: isStandalone(),
-  enabled: true,
+  enabled: !constants.isExpo,
   path: 'ServicesScreen',
   title: 'Services Test Screen',
   description: 'Test service integration and binding',
