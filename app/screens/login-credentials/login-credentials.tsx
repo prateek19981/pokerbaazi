@@ -22,7 +22,6 @@ import { palette } from '../../theme/palette'
 import { LoginInput } from '../../components'
 import { validate } from '../../utils/validate'
 
-
 const buttonActiveOpacity = 0.6
 
 const userNameConstraints = {
@@ -51,7 +50,7 @@ export const LoginCredentials: React.FunctionComponent<LoginCredentialsProps> = 
     if (error && error.emailMobileUsername) {
       setErrorMsgForEmailMobileUsername(error.emailMobileUsername[0])
     } else {
-      navigation.navigate('ScreenLoginPassword', { username: emailMobileUsername })
+      navigation.navigate('ScreenLoginPassword', { userName: emailMobileUsername })
     }
   }
 

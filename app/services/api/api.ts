@@ -2,7 +2,6 @@ import { ApiResponse, ApisauceInstance, create } from 'apisauce'
 import { getGeneralApiProblem } from './api-problem'
 import { ApiConfig, DEFAULT_API_CONFIG } from './api-config'
 import * as Types from './api.types'
-
 /**
  * Manages all requests to the API.
  */
@@ -101,10 +100,7 @@ export class Api {
   }
 
   async authenticateUser({ userName, password }): Promise<Types.UserAuthResult> {
-    const requestData = {
-      userName,
-      passwordHash: password
-    }
+    const requestData = { userName, password }
     const response: ApiResponse<any> = await this.apisauce.post(`/login`, requestData)
 
     if (!response.ok) {
@@ -126,20 +122,13 @@ export class Api {
     }
   }
 
-  async logout(): Promise<Types.LogoutResult> {
-    const authToken = ''
+  async logout(authToken): Promise<Types.LogoutResult> {
     const response: ApiResponse<any> = await this.apisauce.post(`/logout`, { authToken })
 
     if (!response.ok) {
       const problem = getGeneralApiProblem(response)
       if (problem) return problem
     }
-
-    try {
-      return { kind: 'ok' }
-    } catch {
-      return { kind: 'bad-data' }
-    }
+    return { kind: 'ok' }
   }
 }
-

@@ -5,8 +5,9 @@ import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'r
 
 import styles from '../login-with-password/login-with-password.styles'
 import { palette } from '../../theme/palette'
-import { TextInput } from "react-native-paper"
+import { TextInput } from 'react-native-paper'
 import { validate } from '../../utils/validate'
+import { useStores } from '../../models'
 
 const passwordConstraints = {
   password: {
@@ -27,7 +28,8 @@ const buttonActiveOpacity = 0.6
 
 export const LoginWithPassword: React.FunctionComponent<LoginWithPasswordScreenProps> = observer(
   ({ route, navigation }) => {
-    const { username } = route.params
+    const rootStore = useStores()
+    const { userName } = route.params
     const [password, setPassword] = useState('')
     const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
     const [buttonEnabled, setButtonEnabled] = useState(true)
@@ -39,14 +41,15 @@ export const LoginWithPassword: React.FunctionComponent<LoginWithPasswordScreenP
         setButtonEnabled(false)
         setErrorMsgForPassword(error.password[0])
       } else {
-        navigation.navigate('LobbyStack', { password: password })
+        rootStore.authenticateUser({ userName, password })
       }
     }
 
     const handleTextChange = text => {
       setButtonEnabled(true)
       setPassword(text)
-      setErrorMsgForPassword('')
+      errorMsgForPassword.length && setErrorMsgForPassword('')
+      rootStore.loginError.length && rootStore.setLoginError('')
     }
 
     return (
@@ -57,12 +60,10 @@ export const LoginWithPassword: React.FunctionComponent<LoginWithPasswordScreenP
           keyboardShouldPersistTaps={'handled'}
         >
           <View style={styles.CardViewParentView}>
-            <View
-              style={styles.TopContainer}
-            >
+            <View style={styles.TopContainer}>
               <View style={styles.FormContainer}>
                 <View style={styles.InputContainer}>
-                  <Text style={styles.EmailText}>{username}</Text>
+                  <Text style={styles.EmailText}>{userName}</Text>
                   <TextInput
                     label="Enter Password"
                     error={false}
@@ -74,7 +75,12 @@ export const LoginWithPassword: React.FunctionComponent<LoginWithPasswordScreenP
                     showSoftInputOnFocus={false}
                     accessibilityValue={null}
                   />
-                  {errorMsgForPassword.length > 0 && (<Text style={styles.ErrorText}>{errorMsgForPassword}</Text>)}
+                  {errorMsgForPassword.length > 0 && (
+                    <Text style={styles.ErrorText}>{errorMsgForPassword}</Text>
+                  )}
+                  {rootStore.loginError.length > 0 && (
+                    <Text style={styles.ErrorText}>{rootStore.loginError}</Text>
+                  )}
                 </View>
                 <View style={styles.LoginView}>
                   <TouchableOpacity

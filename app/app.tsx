@@ -26,7 +26,7 @@ import { IntroScreen } from './screens'
 // stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
 // https://github.com/kmagiera/react-native-screens#using-native-stack-navigator
 import { enableScreens } from 'react-native-screens'
-import { getItemAsync, USER_SESSION_ID } from './utils/secure-storage'
+import { getItemAsync, USER_ID, USER_SESSION_ID } from './utils/secure-storage'
 enableScreens()
 
 export const NAVIGATION_PERSISTENCE_KEY = 'NAVIGATION_STATE'
@@ -50,17 +50,19 @@ const App: React.FunctionComponent<{}> = () => {
 
   const validateSessionId = async () => {
     try {
-      const userInfo = await getItemAsync(USER_SESSION_ID)
-      if (userInfo === null) {
-        // loginStore.setLoginStatus(false)
+      const sessionId = await getItemAsync(USER_SESSION_ID)
+      const userId = await getItemAsync(USER_ID)
+      if (sessionId && userId) {
+        rootStore.setData({ sessionId, userId, isLoggedIn: true, loginError: '' })
+        // await rootStore.checkSession({ userId, sessionId })
+        // if (rootStore.alreadyLogin) {
+        //   rootStore.setLoginStatus(true)
+        // }
       } else {
-        // await loginStore.checkSession({ userId: userInfo.userId, sessionId: userInfo.sessionId }, userInfo)
-        /* if (loginStore.alreadyLogin) {
-          loginStore.setLoginStatus(true)
-        } */
+        rootStore.setIsLoggedIn(false)
       }
     } catch (err) {
-      // loginStore.setLoginStatus(false)
+      rootStore.setIsLoggedIn(false)
     }
   }
 
@@ -72,9 +74,14 @@ const App: React.FunctionComponent<{}> = () => {
       await initIcons()
       await initTheme(setRootTheme)
       await setupRootStore(setRootStore)
-      await validateSessionId()
     })()
   }, [])
+
+  useEffect(() => {
+    if (rootStore) {
+      validateSessionId().catch(error => console.log(error))
+    }
+  }, [rootStore])
 
   // Before we show the app, we have to wait for our state to be ready.
   // In the meantime, don't render anything. This will be the background
@@ -87,10 +94,10 @@ const App: React.FunctionComponent<{}> = () => {
     <ThemeProvider theme={rootTheme}>
       <RootStoreProvider value={rootStore}>
         <SafeAreaProvider initialSafeAreaInsets={initialWindowSafeAreaInsets}>
-          {/* {loginStore.loginStatus */}
+          {/* {rootStore.isLoggedIn */}
           {/* ?  */}
           <RootNavigator ref={navigationRef} initialState={initialNavigationState} onStateChange={onNavigationStateChange} />
-          {/* : <AuthNavigator /> */}
+          {/*: <AuthNavigator /> */}
           {/* } */}
           {hideIntro || (<IntroScreen onFinished={() => setHideIntro(true)} />)}
         </SafeAreaProvider>
