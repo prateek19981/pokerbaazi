@@ -4,9 +4,9 @@
   "version": "0.0.19+staging.hard.force",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
-    "start": "react-native start",
-    "android": "react-native run-android",
-    "ios": "react-native run-ios --simulator 'iPhone 8 Plus'",
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
     "web": "expo start --web",
     "compile": "tsc --noEmit -p . --pretty",
     "format": "npm-run-all format:*",

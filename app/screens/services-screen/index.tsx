@@ -1,9 +1,9 @@
 import React, {memo} from 'react'
 import { Text } from "react-native"
-import constants from '../../utils/constants'
+import {isExpo} from '../../utils/constants'
 
 export const ServicesScreen: React.FunctionComponent = memo(() => {
-  return constants.isExpo ? (<Text>Services Screen</Text>) : require("./services-screen").default
+  return isExpo ? (<Text>Services Screen</Text>) : require("./services-screen").default
 })
 
  

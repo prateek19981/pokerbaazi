@@ -30,4 +30,4 @@ export * from './login-username/login-username'
 export * from './login-password/login-password'
 
 
-export * from "./services-screen/services-screen"
+export * from "./services-screen"
