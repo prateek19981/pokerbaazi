@@ -46,6 +46,7 @@ export class UpdaterApk {
     }
 
     const response = await fetch(url)
+
     const remotePackage: UpdateAPKVersion = await response.json()
 
     RNUpdateAPK.patchSSLProvider(false, false).catch(() => console.log('Possible SSL Problem'))

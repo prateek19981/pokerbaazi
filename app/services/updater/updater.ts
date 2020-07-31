@@ -1,6 +1,5 @@
 import { Platform } from 'react-native'
 import get from 'lodash/get'
-import last from 'lodash/last'
 
 import * as storage from '../../utils/storage'
 
@@ -80,7 +79,10 @@ export class Updater {
 
         return isTrueString(updaterOptions.enabled)
           ? updater.checkForUpdate(url)
-            .catch((e) => console.log(e))
+            .catch((e) => {
+              console.log('ERROR:', e)
+              return null
+            })
           : null
       })
     )
