@@ -14,7 +14,7 @@ import similarTablesRequest from './methods/lobby/similar-table-request'
 import tableUserRequest from './methods/lobby/table-user-request'
 import tourneyJoinTable from './methods/lobby/tourney-join-table-request'
 import getAvatarRequest from './methods/lobby/get-avatar-request'
-import initRequest from './methods/game-table/initial-request'
+import initRequest from './methods/game-table/init-request'
 import waitingListRequest from './methods/game-table/waiting-list-request'
 import chatRequest from './methods/game-table/chat-message-request'
 import joinGameRequest from './methods/game-table/join-table-request'
@@ -94,8 +94,8 @@ const modules = [
   reservedTimerResponse,
 ]
 
-const promisifySocket = function(socket) {
-  socket.emitAsync = async function(eventName, request) {
+const promisifySocket = function (socket) {
+  socket.emitAsync = async function (eventName, request) {
     return new Promise((resolve, reject) => {
       socket.emit(eventName, request, (err, data) => {
         if (err) reject(err)
@@ -110,70 +110,118 @@ const promisifySocket = function(socket) {
 export let self
 
 export class Connector extends EventEmitter.EventEmitter {
+
   session: any = null
 
   loginSocket: SocketClient
 
   lobbySocket: SocketClient
 
-  tourneySocket: Array<SocketClient>
-
-  gameSockets: Array<SocketClient>
-
-  eventEmitters: Array<EventEmitter.EventEmitter>
+  tourneys
+  cashGames
 
   constructor() {
     super()
     self = this
   }
 
+  // Lobby and tourney requests
+  logoutRequest = logoutRequest.requestMethod
+  getAvatarRequest = getAvatarRequest.requestMethod
+  getBalanceRequest = getBalanceRequest.requestMethod
+  loginRequest = loginRequest.requestMethod
+  // Lobby?
+  refreshTableInfoRequest = refreshTableInfoRequest.requestMethod // TODO: Understand what this is
+  fetchGameTableRequest = fetchGameTableRequest.requestMethod
+
+  getLobbyCashGamesList = getLobbyCashGamesList.requestMethod
+  getLobbyCashGamesTableList = getLobbyCashGamesTableList.requestMethod
+  cashGameGroupTableRequest = cashGameGroupTableRequest.requestMethod
+  changeGameSettings = changeGameSettings.requestMethod
+  getCashGameTable = getCashGameTable.requestMethod
+  // Tourney request
+  scheduleTourneyRequest = scheduleTourneyRequest.requestMethod
+  tourneyDetailsRequest = tourneyDetailsRequest.requestMethod
+  tableUserRequest = tableUserRequest.requestMethod
+  tourneyJoinNowTableRequest = tourneyJoinNowTableRequest.requestMethod
+  tourneyObserveTableRequest = tourneyObserveTableRequest.requestMethod
+
   getLoginSocket() {
     if (!this.loginSocket) {
-      const params = { ...config.socketParams }
+      const params = {...config.socketParams, query: {cookie: 'authToken=' + this.session.sessionId}}
       const url = `${config.lobbyServerConfig.ws}://${config.lobbyServerConfig.server}:${config.lobbyServerConfig.port}/ws/mainLobby`
       this.loginSocket = promisifySocket(SocketClient.connect(url, params))
     }
     return this.loginSocket
   }
 
-  getLobbySocket(session) {
+  getLobbySocket() {
     if (!this.lobbySocket) {
-      const params = { ...config.socketParams, query: { cookie: 'authToken=' + session.sessionId } }
+      const params = {...config.socketParams, query: {cookie: 'authToken=' + this.session.sessionId}}
       const url = `${config.lobbyServerConfig.ws}://${config.lobbyServerConfig.server}:${config.lobbyServerConfig.port}/ws/mainLobby`
       this.lobbySocket = promisifySocket(SocketClient.connect(url, params))
     }
     return this.lobbySocket
   }
 
-  getTourneySocket(session, roomId, tournamentId, serverId, id) {
-    if (!this.tourneySocket) {
-      this.tourneySocket = []
-    }
-    const lobbyId = '2'
-    const namespace = () => {
-      if (lobbyId === '2') {
-        return '/ws/' + serverId + ':/' + tournamentId + 'TD'
-      } else {
-        return '/ws/' + serverId + ':' + tournamentId + 'T' + roomId
-      }
-    }
-    const params = { ...config.socketParams, query: { cookie: 'authToken=' + session.sessionId } }
-    const tourneyConfig = config.getTourneyServerConfig(id)
-    const url = `${tourneyConfig.ws}://${tourneyConfig.server}:${tourneyConfig.port}${namespace()}`
-    this.tourneySocket.push(promisifySocket(SocketClient.connect(url, params)))
-    return this.tourneySocket
+  tourneyJoinTable = tourneyJoinTable.requestMethod
+
+
+}
+
+export class TableConnector extends EventEmitter.EventEmitter {
+
+  connector: Connector
+
+  socket: SocketClient
+  // Game table requests
+  initRequest = initRequest.requestMethod
+  foldRequest = foldRequest.requestMethod
+  callRequest = callRequest.requestMethod
+  checkRequest = checkRequest.requestMethod
+  raiseRequest = raiseRequest.requestMethod
+  waitingListRequest = waitingListRequest.requestMethod
+  chatRequest = chatRequest.requestMethod
+  joinGameRequest = joinGameRequest.requestMethod
+  playerNotesRequest = playerNotesRequest.requestMethod
+  reserveSeatRequest = reserveSeatRequest.requestMethod
+  sitOutRequest = sitOutRequest.requestMethod
+  smileyRequest = smileyRequest.requestMethod
+  leaveSeatRequest = leaveSeatRequest.requestMethod
+  topUpRequest = topUpRequest.requestMethod
+  autoPostBBRStateRequest = autoPostBBRStateRequest.requestMethod
+  quitTableRequest = quitTableRequest.requestMethod
+  userProfitLossRequest = userProfitLossRequest.requestMethod
+  topUpLoadRequest = topUpLoadRequest.requestMethod
+  userActionRequest = userActionRequest.requestMethod
+  showCardRequest = showCardRequest.requestMethod
+  advancePlayerActionRequest = advancePlayerActionRequest.requestMethod
+  straddleRequest = straddleRequest.requestMethod
+  runItTwiceRequest = runItTwiceRequest.requestMethod
+  autoRebuyTargetRequest = autoRebuyTargetRequest.requestMethod
+  userStatisticsRequest = userStatisticsRequest.requestMethod
+  addOnRequest = addOnRequest.requestMethod
+  rebuyRequest = rebuyRequest.requestMethod
+  BBTargetRequest = BBTargetRequest.requestMethod
+  addOnLoadRequest = addOnLoadRequest.requestMethod
+  autoAddOnTargetRequest = autoAddOnTargetRequest.requestMethod
+  rebuyButtonRequest = rebuyButtonRequest.requestMethod
+  burstPopUpRequest = burstPopUpRequest.requestMethod
+  handHistoryRequest = handHistoryRequest.requestMethod
+  similarTablesRequest = similarTablesRequest.requestMethod
+
+  constructor(connector: Connector) {
+    super()
+    this.connector = connector
   }
 
-  async getGameSocket(session, roomId, tournamentId, serverId) {
-    if (!this.gameSockets) {
-      this.gameSockets = []
-      this.eventEmitters = []
-    }
-    const sessionId = this.session.sessionId
+  async getGameSocket(roomId, tournamentId, serverId) {
+
     const params = {
       ...config.socketParams,
-      query: { cookie: 'authToken=' + sessionId },
+      query: {cookie: 'authToken=' + this.connector.session.sessionId},
     }
+
     const lobbyId = '1'
     const namespace = () => {
       if (lobbyId === '1') {
@@ -182,19 +230,13 @@ export class Connector extends EventEmitter.EventEmitter {
         return '/ws/' + serverId + ':' + tournamentId + 'T' + roomId
       }
     }
-    const connectionUrl =
-      config.cashGamesServerConfig.ws +
-      '://' +
-      config.cashGamesServerConfig.server +
-      ':' +
+    const connectionUrl = config.cashGamesServerConfig.ws + '://' +
+      config.cashGamesServerConfig.server + ':' +
       config.cashGamesServerConfig.port +
       namespace()
 
     const socket = await promisifySocket(SocketClient.connect(connectionUrl, params))
     const event = new EventEmitter.EventEmitter()
-
-    this.eventEmitters.push(event)
-    this.gameSockets.push(socket)
 
     socket.on('response', data => {
       const inputJson = JSON.parse(data)
@@ -214,72 +256,47 @@ export class Connector extends EventEmitter.EventEmitter {
       }
     })
 
-    return { socket, event }
+    return {socket, event}
   }
 
-  getEventInstances() {
-    return self.eventEmitters
+}
+
+export class TourneyConnector extends EventEmitter.EventEmitter {
+
+  connector: Connector
+
+  socket: SocketClient
+
+  constructor(connector: Connector) {
+    super()
+    this.connector = connector
   }
 
-  disconnectGameSocket(index) {
-    if (this.gameSockets) {
-      this.gameSockets[index].disconnect()
-      this.gameSockets[index].close()
-      this.gameSockets.splice(index, 1)
-      this.eventEmitters.splice(index, 1)
-      // console.info('Game socket at ', index, ' disconnected')
+  getSocket(roomId, tournamentId, serverId, id) {
+
+    const lobbyId = '2'
+
+    const namespace = () => {
+      if (lobbyId === '2') {
+        return '/ws/' + serverId + ':/' + tournamentId + 'TD'
+      } else {
+        return '/ws/' + serverId + ':' + tournamentId + 'T' + roomId
+      }
+    }
+
+    const params = {...config.socketParams, query: {cookie: 'authToken=' + this.connector.session.sessionId}}
+    const tourneyConfig = config.getTourneyServerConfig(id)
+    const url = `${tourneyConfig.ws}://${tourneyConfig.server}:${tourneyConfig.port}${namespace()}`
+    const socket = promisifySocket(SocketClient.connect(url, params))
+
+    return this.socket = socket
+  }
+
+  leaveTable() {
+    if (this.socket) {
+      this.socket.disconnect()
+      this.socket.close()
     }
   }
 
-  initRequest = initRequest.requestMethod
-  waitingListRequest = waitingListRequest.requestMethod
-  chatRequest = chatRequest.requestMethod
-  joinGameRequest = joinGameRequest.requestMethod
-  playerNotesRequest = playerNotesRequest.requestMethod
-  reserveSeatRequest = reserveSeatRequest.requestMethod
-  sitOutRequest = sitOutRequest.requestMethod
-  smileyRequest = smileyRequest.requestMethod
-  leaveSeatRequest = leaveSeatRequest.requestMethod
-  topUpRequest = topUpRequest.requestMethod
-  autoPostBBRStateRequest = autoPostBBRStateRequest.requestMethod
-  getBalanceRequest = getBalanceRequest.requestMethod
-  quitTableRequest = quitTableRequest.requestMethod
-  userProfitLossRequest = userProfitLossRequest.requestMethod
-  topUpLoadRequest = topUpLoadRequest.requestMethod
-  foldRequest = foldRequest.requestMethod
-  callRequest = callRequest.requestMethod
-  checkRequest = checkRequest.requestMethod
-  raiseRequest = raiseRequest.requestMethod
-  userActionRequest = userActionRequest.requestMethod
-  showCardRequest = showCardRequest.requestMethod
-  advancePlayerActionRequest = advancePlayerActionRequest.requestMethod
-  runItTwiceRequest = runItTwiceRequest.requestMethod
-  straddleRequest = straddleRequest.requestMethod
-  autoRebuyTargetRequest = autoRebuyTargetRequest.requestMethod
-  userStatisticsRequest = userStatisticsRequest.requestMethod
-  addOnRequest = addOnRequest.requestMethod
-  rebuyRequest = rebuyRequest.requestMethod
-  BBTargetRequest = BBTargetRequest.requestMethod
-  addOnLoadRequest = addOnLoadRequest.requestMethod
-  autoAddOnTargetRequest = autoAddOnTargetRequest.requestMethod
-  rebuyButtonRequest = rebuyButtonRequest.requestMethod
-  burstPopUpRequest = burstPopUpRequest.requestMethod
-  handHistoryRequest = handHistoryRequest.requestMethod
-  logoutRequest = logoutRequest.requestMethod
-  loginRequest = loginRequest.requestMethod
-  getLobbyCashGamesList = getLobbyCashGamesList.requestMethod
-  getLobbyCashGamesTableList = getLobbyCashGamesTableList.requestMethod
-  getAvatarRequest = getAvatarRequest.requestMethod
-  fetchGameTableRequest = fetchGameTableRequest.requestMethod
-  scheduleTourneyRequest = scheduleTourneyRequest.requestMethod
-  tourneyDetailsRequest = tourneyDetailsRequest.requestMethod
-  tourneyJoinNowTableRequest = tourneyJoinNowTableRequest.requestMethod
-  tourneyObserveTableRequest = tourneyObserveTableRequest.requestMethod
-  cashGameGroupTableRequest = cashGameGroupTableRequest.requestMethod
-  changeGameSettings = changeGameSettings.requestMethod
-  getCashGameTable = getCashGameTable.requestMethod
-  refreshTableInfoRequest = refreshTableInfoRequest.requestMethod
-  similarTablesRequest = similarTablesRequest.requestMethod
-  tableUserRequest = tableUserRequest.requestMethod
-  tourneyJoinTable = tourneyJoinTable.requestMethod
 }

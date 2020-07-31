@@ -1,5 +1,5 @@
-async function getCashGameTable(session, gameId, bigBlind, gameType, coinType) {
-  const socket = await this.getLobbySocket(session)
+async function getCashGameTable(gameId, bigBlind, gameType, coinType) {
+  const socket = await this.getLobbySocket()
   const request = {
     type: 'CashGameGroupTablesRequest',
     classObj: {
@@ -7,8 +7,8 @@ async function getCashGameTable(session, gameId, bigBlind, gameType, coinType) {
       bigBlind: bigBlind,
       gameId: gameId,
       coinType: coinType,
-      userId: session.userId,
-      sessionId: session.sessionId,
+      userId: this.session.userId,
+      sessionId: this.session.sessionId,
     },
   }
   await socket.emit('request', request, (err, data) => {

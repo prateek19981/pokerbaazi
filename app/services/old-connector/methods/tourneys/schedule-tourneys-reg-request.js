@@ -1,5 +1,5 @@
-async function scheduleTourneyRequest(session, action, tournamentId, serverId, gameType) {
-  const socket = await this.getTourneySocket(session, tournamentId, serverId)
+async function scheduleTourneyRequest(action, tournamentId, serverId, gameType) {
+  const socket = await this.getTourneySocket(tournamentId, serverId)
 
   const request = {
     type: 'ScheduledTournmentRegRequest',
@@ -7,8 +7,8 @@ async function scheduleTourneyRequest(session, action, tournamentId, serverId, g
       action: action,
       tournamentId: tournamentId,
       gameType: gameType,
-      userId: session.userId,
-      sessionId: session.sessionId,
+      userId: this.session.userId,
+      sessionId: this.session.sessionId,
     },
   }
   await socket.emit('request', request, (err, data) => {

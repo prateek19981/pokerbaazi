@@ -1,12 +1,12 @@
-async function tourneyDetailsRequest(session, tournamentId, serverId, gameType) {
-  const socket = await this.getTourneySocket(session, tournamentId, serverId)
+async function tourneyDetailsRequest(tournamentId, serverId, gameType) {
+  const socket = await this.getTourneySocket(tournamentId, serverId)
   const request = {
     type: 'TournamentDetailsRequest',
     classObj: {
       tournamentId: tournamentId,
       gameType: gameType,
-      userId: session.userId,
-      sessionId: session.sessionId,
+      userId: this.session.userId,
+      sessionId: this.session.sessionId,
     },
   }
   await socket.emit('request', request, (err, data) => {

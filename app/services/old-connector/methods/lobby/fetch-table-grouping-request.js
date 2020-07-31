@@ -26,16 +26,16 @@ const parseCashGameGroupingDetails = data => {
   return result.sort((a, b) => b.playersCount - a.playersCount)
 }
 
-async function getLobbyCashGamesList(session) {
-  const socket = this.getLobbySocket(session)
+async function getLobbyCashGamesList() {
+  const socket = this.getLobbySocket()
   const request = {
     type: 'TableRequest',
     classObj: {
       lobbyId: 1,
       gameId: 0,
       gameType: 1,
-      sessionId: this.session ? this.session.sessionId : session.sessionId,
-      userId: this.session ? this.session.userId : session.userId,
+      sessionId: this.session.sessionId,
+      userId: this.session.userId,
     },
   }
   const timeout = setTimeout(() => {

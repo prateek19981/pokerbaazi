@@ -1,13 +1,13 @@
-async function tourneyJoinNowTableRequest(session, tournamentId, serverId, gameType) {
-  const socket = await this.getTourneySocket(session, tournamentId, serverId)
+async function tourneyJoinNowTableRequest(tournamentId, serverId, gameType) {
+  const socket = await this.getTourneySocket(tournamentId, serverId)
   const request = {
     type: 'TournamentJoinNowTableRequest',
     classObj: {
       tournamentId: tournamentId,
       gameType: gameType,
-      userId: session.userId,
-      userName: session.userName,
-      sessionId: session.sessionId,
+      userId: this.session.userId,
+      userName: this.session.userName,
+      sessionId: this.session.sessionId,
     },
   }
   await socket.emit('request', request, (err, data) => {
