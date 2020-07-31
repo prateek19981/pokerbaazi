@@ -1,20 +1,21 @@
-async function refreshTableInfoRequest(session, tableId, gameType) {
+async function refreshTableInfoRequest(tableId, gameType) {
   const request = {
     type: 'RefreshTableInfoRequest',
     classObj: {
       cashTable: true,
       gameType: gameType,
       tableId: tableId,
-      sessionId: session.sessionId,
-      userId: session.userId,
+      sessionId: this.session.sessionId,
+      userId: this.session.userId,
     },
   }
-  this.lobbySocket.emit('request', request, (err, data) => {
+  return await this.lobbySocket.emitAsync('request', request, (err, data) => {
     if (err) {
       return err
     }
   })
 }
+
 export default {
   requestMethod: refreshTableInfoRequest,
 }

@@ -1,6 +1,4 @@
 async function scheduleTourneyRequest(action, tournamentId, serverId, gameType) {
-  const socket = await this.getTourneySocket(tournamentId, serverId)
-
   const request = {
     type: 'ScheduledTournmentRegRequest',
     classObj: {
@@ -11,7 +9,8 @@ async function scheduleTourneyRequest(action, tournamentId, serverId, gameType) 
       sessionId: this.session.sessionId,
     },
   }
-  await socket.emit('request', request, (err, data) => {
+
+  return await this.socket.emitAsync('request', request, (err, data) => {
     if (err) {
       console.error('Error: ', err)
       return err
@@ -24,6 +23,7 @@ async function scheduleTourneyRequest(action, tournamentId, serverId, gameType) 
     }
   })
 }
+
 // namespace ws/serverId:TournamentIdTD
 export default {
   requestMethod: scheduleTourneyRequest,

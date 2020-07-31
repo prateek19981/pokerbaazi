@@ -1,7 +1,6 @@
 import { Instance, SnapshotOut, types } from 'mobx-state-tree'
-import { GameTableListModel, GameTableModel } from '..'
+import { GameTableListModel } from '..'
 
-console.log('GameTableListModel', GameTableListModel, GameTableModel)
 /**
  * A RootStore model.
  */

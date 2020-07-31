@@ -1,5 +1,4 @@
-async function tourneyObserveTableRequest(tournamentId, tableId, serverId, gameType) {
-  const socket = await this.getTourneySocket(tournamentId, serverId)
+async function tourneyObserveTableRequest(tableId, serverId, gameType) {
   const request = {
     type: 'TournamentObserveTableRequest',
     classObj: {
@@ -11,13 +10,16 @@ async function tourneyObserveTableRequest(tournamentId, tableId, serverId, gameT
       userId: this.session.userId,
     },
   }
-  await socket.emit('request', request, (err, data) => {
+
+  return await this.socket.emitAsync('request', request, (err, data) => {
     if (err) {
       console.error('Error: ', err)
       return err
     }
+    this.disconnectSocket()
   })
 }
+
 export default {
   requestMethod: tourneyObserveTableRequest,
 }

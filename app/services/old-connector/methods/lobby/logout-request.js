@@ -1,7 +1,6 @@
 const RESPONSE_TIMEOUT = 5000
 
 async function logout() {
-
   const request = {
     type: 'LogoutRequest',
     classObj: {
@@ -17,7 +16,9 @@ async function logout() {
 
   return await this.lobbySocket.emitAsync('request', request, (err, data) => {
     clearTimeout(responseTimeout)
+
     if (err) return err
+
     try {
       const parsed = JSON.parse(data)
       this.session = null
@@ -27,7 +28,6 @@ async function logout() {
       return err
     }
   })
-
 }
 
 export default {

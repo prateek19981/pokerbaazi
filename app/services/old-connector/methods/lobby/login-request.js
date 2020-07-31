@@ -1,6 +1,7 @@
-const timeOut = 5000
+const RESPONSE_TIMEOUT = 5000
 async function loginRequest(username, password) {
   const socket = this.getLoginSocket()
+
   const request = {
     type: 'loginRequest',
     classObj: {
@@ -18,20 +19,23 @@ async function loginRequest(username, password) {
       deviceModel: 'NA',
     },
   }
-  const timeout = setTimeout(() => {
+  const responseTimeout = setTimeout(() => {
     console.error('No response')
     return new Error('Login request timed out')
-  }, timeOut)
+  }, RESPONSE_TIMEOUT)
 
-  await socket.emit('request', request, (err, response) => {
-    clearTimeout(timeout)
+  await socket.emitAsync('request', request, (err, response) => {
+    clearTimeout(responseTimeout)
+
     if (err) {
       console.error('Error', err)
       return err
     }
+
     try {
       const sessionResponse = JSON.parse(response)
       this.session = sessionResponse.classObj
+      console.log(sessionResponse)
       this.emit('loginResponse', sessionResponse)
     } catch (err) {
       console.error('Error parsing LoginRequest response: ', err)
@@ -39,6 +43,7 @@ async function loginRequest(username, password) {
     }
   })
 }
+
 export default {
   requestMethod: loginRequest,
 }

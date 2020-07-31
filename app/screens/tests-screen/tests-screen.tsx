@@ -119,7 +119,7 @@ export const TestsScreen: React.FunctionComponent = props => {
   )
 
   const _renderTinyPagination = useCallback(
-    ({ data, animatedValue }) => <Pagination animatedValue={animatedValue} total={data.length} />,
+    ({ data, animatedValue }) => <Pagination animatedValue={animatedValue} total={data.length}/>,
     [],
   )
 
@@ -168,7 +168,7 @@ export const TestsScreen: React.FunctionComponent = props => {
 
   return (
     <>
-      <StatusBar hidden={true} />
+      <StatusBar hidden={true}/>
       <Header
         leftComponent={{ icon: 'menu', color: '#fff' }}
         centerComponent={{ text: 'MY TITLE', style: { color: '#fff' } }}
@@ -203,7 +203,7 @@ export const TestsScreen: React.FunctionComponent = props => {
         />
 
         {/* horizontal + range */}
-         <Slider
+        <Slider
           horizontal={true}
           type={'range'}
           sliderMin={0}

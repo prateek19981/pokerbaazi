@@ -1,15 +1,15 @@
-async function tourneyJoinTable(session, tournamentId, gameType) {
+async function tourneyJoinTable(tournamentId, gameType) {
   const request = {
     type: 'TournamentJoinNowTableRequest',
     classObj: {
       tournamentId: tournamentId,
       gameType: gameType,
-      userId: session.userId,
-      userName: session.userName,
-      sessionId: session.sessionId,
+      userId: this.session.userId,
+      userName: this.session.userName,
+      sessionId: this.session.sessionId,
     },
   }
-  await this.lobbySocket.emit('request', request, (err, data) => {
+  return await this.lobbySocket.emitAsync('request', request, (err, data) => {
     if (err) {
       return err
     }
@@ -22,6 +22,7 @@ async function tourneyJoinTable(session, tournamentId, gameType) {
     }
   })
 }
+
 export default {
   requestMethod: tourneyJoinTable,
 }

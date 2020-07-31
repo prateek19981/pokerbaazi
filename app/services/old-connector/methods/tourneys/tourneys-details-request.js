@@ -1,5 +1,6 @@
 async function tourneyDetailsRequest(tournamentId, serverId, gameType) {
-  const socket = await this.getTourneySocket(tournamentId, serverId)
+  const socket = await this.getSocket(tournamentId, serverId)
+
   const request = {
     type: 'TournamentDetailsRequest',
     classObj: {
@@ -9,7 +10,8 @@ async function tourneyDetailsRequest(tournamentId, serverId, gameType) {
       sessionId: this.session.sessionId,
     },
   }
-  await socket.emit('request', request, (err, data) => {
+
+  return await socket.emitAsync('request', request, (err, data) => {
     if (err) {
       console.error('Error: ', err)
       return err
@@ -22,6 +24,7 @@ async function tourneyDetailsRequest(tournamentId, serverId, gameType) {
     }
   })
 }
+
 // namespace ws/serverId:TournamentIdTD
 export default {
   requestMethod: tourneyDetailsRequest,
