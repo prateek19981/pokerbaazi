@@ -1,7 +1,7 @@
-import {StyleSheet, TextStyle, ViewStyle} from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { palette } from '../../theme/palette'
 
-export const loginCredentialsStyles = StyleSheet.create({
+export const loginUsernameStyles = StyleSheet.create({
 
   CardWrapper: {
     backgroundColor: palette.white,

@@ -5,6 +5,7 @@ import styles from './start-screen.styles'
 import ArrowIcon from './assets/arrow.svg'
 import getVersion from '../../utils/version'
 import isStandalone from '../../utils/standalone'
+import { useStores } from '../../models'
 
 const startLinks = [{
   enabled: true,
@@ -28,17 +29,12 @@ const startLinks = [{
   path: 'Services',
   title: 'Services Test Screen',
   description: 'Test service integration and binding',
-}, {
-  enabled: true,
-  path: 'ScreenLoginCredentials',
-  title: 'Test Login Flow',
-  description: 'Test service integration and binding',
 }]
 
 export const StartScreen: React.FunctionComponent = (props) => {
   const version = getVersion()
   const navigation = useNavigation()
-
+  const rootStore = useStores();
   return (
     <>
       <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'} />
@@ -67,6 +63,9 @@ export const StartScreen: React.FunctionComponent = (props) => {
             </TouchableOpacity>
           ))
         }
+        <TouchableOpacity onPress={rootStore.logoutUser}>
+          <Text>Logout</Text>
+        </TouchableOpacity>
       </ScrollView>
     </>
   )

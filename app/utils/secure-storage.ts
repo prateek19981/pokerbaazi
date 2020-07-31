@@ -26,3 +26,6 @@ export async function deleteItemAsync(key: string, options?: SecureStore.SecureS
     return null
   }
 }
+
+export const USER_SESSION_ID = 'USER_SESSION_ID'
+export const USER_ID = 'USER_ID'

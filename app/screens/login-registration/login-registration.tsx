@@ -11,8 +11,8 @@ import {
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
-import Facebook from '../login-credentials/assets/facebook-logo.svg'
-import Google from '../login-credentials/assets/google-logo.svg'
+import Facebook from '../login-username/assets/facebook-logo.svg'
+import Google from '../login-username/assets/google-logo.svg'
 import styles from './login-registration.styles'
 import { palette } from '../../theme/palette'
 import { TextInput, Card } from "react-native-paper"
