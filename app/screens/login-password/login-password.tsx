@@ -8,6 +8,7 @@ import {palette} from '../../theme/palette'
 // import { TextInput } from 'react-native-paper'
 import {validate} from '../../utils/validate'
 import {useStores} from '../../models'
+import { Input } from 'react-native-elements'
 
 const passwordConstraints = {
   password: {
@@ -63,23 +64,16 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
               <View style={styles.FormContainer}>
                 <View style={styles.InputContainer}>
                   <Text style={styles.EmailText}>{userName}</Text>
-                  <TextInput
-                    // label="Enter Password"
-                    // error={false}
-                    style={styles.TextInput}
+                  <Input
+                    placeholder='Enter Password'
+                    errorMessage={errorMsgForPassword || rootStore.loginError}
+                    onChangeText={handleTextChange}
                     value={password}
-                    secureTextEntry
-                    onChangeText={text => handleTextChange(text)}
-                    // focusable={true}
-                    // showSoftInputOnFocus={false}
-                    // accessibilityValue={null}
+                    onSubmitEditing={onSubmit}
+                    errorStyle={styles.ErrorText}
+                    inputStyle={styles.TextInput}
+                    secureTextEntry={true}
                   />
-                  {errorMsgForPassword.length > 0 && (
-                    <Text style={styles.ErrorText}>{errorMsgForPassword}</Text>
-                  )}
-                  {rootStore.loginError.length > 0 && (
-                    <Text style={styles.ErrorText}>{rootStore.loginError}</Text>
-                  )}
                 </View>
                 <View style={styles.LoginView}>
                   <TouchableOpacity

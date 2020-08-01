@@ -71,20 +71,22 @@ export const loginUsernameStyles = StyleSheet.create({
     backgroundColor: palette.white,
   } as ViewStyle,
 
-  FacebookText: {
+  SocialLoginButtonContainer: {
+    flex: 1,
+    marginHorizontal: 15,
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  SocialLoginButton: {
+    height: 40,
+    justifyContent: 'flex-end',
+    backgroundColor: palette.transparent
+  } as ViewStyle,
+
+  SocialLoginButtonText: {
     fontSize: 12,
     color: palette.black,
-    marginHorizontal: 7,
   } as TextStyle,
-
-  GoogleButtonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    flex: 1,
-    width: '100%',
-    height: '100%',
-  } as ViewStyle,
 
   GoogleCardViewContainer: {
     flex: 1,
@@ -136,7 +138,6 @@ export const loginUsernameStyles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     marginVertical: 13,
-    marginLeft: 10,
   } as ViewStyle,
 
   LoginButtonWrapper: {
@@ -149,7 +150,6 @@ export const loginUsernameStyles = StyleSheet.create({
   } as ViewStyle,
 
   NextButtonContainer: {
-    marginHorizontal: 10,
     borderRadius: 5,
     height: 50,
     backgroundColor: palette.blue_04,
@@ -206,7 +206,8 @@ export const loginUsernameStyles = StyleSheet.create({
 
   LoginButtonWrapperContainer: {
     marginBottom: 22,
-    marginTop: 12
+    marginTop: 12,
+    paddingHorizontal: 10
   } as ViewStyle,
 
   MarginH10: {

@@ -129,7 +129,6 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   ErrorText: {
-    marginHorizontal: 10,
     marginTop: 5,
     fontSize: 10,
     color: palette.red_FF,

@@ -21,7 +21,8 @@ import {SafeAreaView} from 'react-native-safe-area-context'
 import {loginUsernameStyles as styles} from './login-username.styles'
 import {palette} from '../../theme/palette'
 // import { LoginInput } from '../../components'
-import {validate} from '../../utils/validate'
+import { validate } from '../../utils/validate'
+import { Button,Input } from 'react-native-elements'
 
 const buttonActiveOpacity = 0.6
 
@@ -75,70 +76,52 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({n
             style={styles.CardWrapper}
           >
             <View style={styles.LoginButtonContainer}>
-              <View
-                style={styles.GoogleCardViewContainer}
-                // focusable={false}
-                // accessibilityValue={null}
-              >
-                <TouchableOpacity
-                  activeOpacity={buttonActiveOpacity}
-                  style={styles.GoogleButtonContainer}
-                  onPress={() => console.warn('navigateToDrawer')}
-                >
-                  <Facebook/>
-                  <Text style={styles.FacebookText}>Facebook</Text>
-                </TouchableOpacity>
-              </View>
-              <View
-                style={styles.GoogleCardViewContainer}
-                // focusable={false}
-                // accessibilityValue={null}
-              >
-                <TouchableOpacity
-                  activeOpacity={buttonActiveOpacity}
-                  style={styles.GoogleButtonContainer}
-                  onPress={() => console.warn('navigateToDrawer')}
-                >
-                  <Google/>
-                  <Text style={styles.GoogleText}>Google</Text>
-                </TouchableOpacity>
-              </View>
+              <Button
+                title='Facebook'
+                type='solid'
+                raised={true}
+                containerStyle={styles.SocialLoginButtonContainer}
+                buttonStyle={styles.SocialLoginButton}
+                titleStyle={styles.SocialLoginButtonText}
+                onPress={() => console.warn('navigateToDrawer')}
+                icon={<Facebook/>}
+              />
+              <Button
+                title='Google'
+                type='solid'
+                raised={true}
+                containerStyle={styles.SocialLoginButtonContainer}
+                buttonStyle={styles.SocialLoginButton}
+                titleStyle={styles.SocialLoginButtonText}
+                onPress={() => console.warn('navigateToDrawer')}
+                icon={<Google/>}
+              />
             </View>
             <View>
               <Text style={styles.OptionDivider}>or</Text>
             </View>
             <View style={styles.MarginH10}>
-              <TextInput
-                placeholder={'Email/Mobile/Username'}
+              <Input
+                placeholder='Email/Mobile/Username'
+                errorMessage={errorMsgForEmailMobileUsername}
+                onChangeText={handleOnTextChange}
                 value={emailMobileUsername}
-                returnKeyType={'next'}
-                // isError={errorMsgForEmailMobileUsername}
-                // errorText={errorMsgForEmailMobileUsername}
-                onChangeText={text => handleOnTextChange(text)}
-                // reference={null}
                 onSubmitEditing={onSubmit}
+                errorStyle={styles.ErrorText}
+                inputStyle={styles.TextInput}
               />
-              {/* <TextInput */}
-              {/*  label="Email/Mobile/Username" */}
-              {/*  error={false} */}
-              {/*  style={styles.TextInput} */}
-              {/*  value={emailMobileUsername} */}
-              {/*  onChangeText={text => handleOnTextChange(text)} */}
-              {/*  focusable={true} */}
-              {/*  showSoftInputOnFocus={false} */}
-              {/*  accessibilityValue={null} */}
-              {/* /> */}
-              {/* { errorMsgForEmailMobileUsername.length > 0 && (<Text style={styles.ErrorText}>{errorMsgForEmailMobileUsername}</Text>) } */}
             </View>
             <View style={styles.LoginButtonWrapperContainer}>
-              <TouchableOpacity
-                activeOpacity={buttonActiveOpacity}
-                style={styles.NextButtonContainer}
+              <Button
+                title='Next'
+                type='solid'
+                raised={true}
+                buttonStyle={styles.NextButtonContainer}
+                titleStyle={styles.NextText}
                 onPress={onSubmit}
-              >
-                <Text style={styles.NextText}>Login</Text>
-              </TouchableOpacity>
+              />
             </View>
+
           </View>
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}

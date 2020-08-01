@@ -6,36 +6,37 @@ import ArrowIcon from './assets/arrow.svg'
 import getVersion from '../../utils/version'
 import isStandalone from '../../utils/standalone'
 import {useStores} from '../../models'
+import { observer } from 'mobx-react-lite'
 
-const startLinks = [{
-  enabled: true,
-  path: 'GuestWelcome',
-  title: 'Main Application',
-  description: 'Open login screen or lobby',
-}, {
-  enabled: true,
-  path: 'Storybook',
-  title: 'Storybook Prototypes',
-  description: 'Develop and prototype new components',
-}, {
-  enabled: true,
-  path: 'Tests',
-  title: 'Application Components',
-  description: 'Basic application components tests',
-}, {
-  // Services are only available when building with bare project.
-  // Therefore, for managed workflow we hide this menu item.
-  enabled: isStandalone(),
-  // enabled: !constants.isExpo,
-  path: 'ServicesScreen',
-  title: 'Services Test Screen',
-  description: 'Test service integration and binding',
-}]
-
-export const StartScreen: React.FunctionComponent = (props) => {
+export const StartScreen: React.FunctionComponent = observer((props) => {
   const version = getVersion()
   const navigation = useNavigation()
-  const rootStore = useStores();
+  const rootStore = useStores()
+
+  const startLinks = [{
+    enabled: true,
+    path: rootStore.isLoggedIn ? 'LobbyStack' : 'LoginUsername',
+    title: 'Main Application',
+    description: 'Open login screen or lobby',
+  }, {
+    enabled: true,
+    path: 'Storybook',
+    title: 'Storybook Prototypes',
+    description: 'Develop and prototype new components',
+  }, {
+    enabled: true,
+    path: 'Tests',
+    title: 'Application Components',
+    description: 'Basic application components tests',
+  }, {
+    // Services are only available when building with bare project.
+    // Therefore, for managed workflow we hide this menu item.
+    enabled: isStandalone(),
+    // enabled: !constants.isExpo,
+    path: 'ServicesScreen',
+    title: 'Services Test Screen',
+    description: 'Test service integration and binding',
+  }]
   return (
     <>
       <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'}/>
@@ -53,8 +54,7 @@ export const StartScreen: React.FunctionComponent = (props) => {
         </View>
         {
           startLinks.map((item, index) => item.enabled && (
-            <TouchableOpacity key={index} style={styles.Card} onPress={() => navigation.navigate(item.path)}
-                              activeOpacity={0.60}>
+            <TouchableOpacity key={index} style={styles.Card} onPress={() => navigation.navigate(item.path)} activeOpacity={0.60}>
               <Image style={styles.CardImage} source={require('./assets/door.png')}/>
               <View style={styles.CardContent}>
                 <Text style={styles.CardContentTitle}>{item.title}</Text>
@@ -64,10 +64,10 @@ export const StartScreen: React.FunctionComponent = (props) => {
             </TouchableOpacity>
           ))
         }
-        <TouchableOpacity onPress={rootStore.logoutUser}>
+        {rootStore.isLoggedIn ? <TouchableOpacity onPress={rootStore.logoutUser}>
           <Text>Logout</Text>
-        </TouchableOpacity>
+        </TouchableOpacity> :null}
       </ScrollView>
     </>
   )
-}
+})
