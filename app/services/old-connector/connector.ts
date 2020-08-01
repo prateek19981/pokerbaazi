@@ -144,12 +144,12 @@ const promisifySocket = function(socket) {
     return new Promise((resolve, reject) => {
       socket.emit(eventName, request, (err, data) => {
         console.log(err, data)
-        // if (err) {
-        //   console.log(err)
-        //   reject(err)
-        // }
+        if (err) {
+          console.log(err)
+          reject(err)
+        }
         // const args = Array.from(arguments)
-        resolve(true)
+        resolve(data)
       })
     })
   }
