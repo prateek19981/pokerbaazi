@@ -18,7 +18,7 @@ async function tourneyDetailsRequest(tournamentId, serverId, gameType) {
     }
 
     try {
-      return JSON.parse(data)
+      this.emit('tourneyDetailsResponse', JSON.parse(data))
     } catch (err) {
       console.error('Error: ', err)
     }

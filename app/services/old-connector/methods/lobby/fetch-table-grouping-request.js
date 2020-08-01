@@ -28,7 +28,7 @@ const parseCashGameGroupingDetails = data => {
 }
 
 async function getLobbyCashGamesList() {
-  const socket = this.getLobbySocket()
+  const socket = await this.getLobbySocket()
 
   const request = {
     type: 'TableRequest',

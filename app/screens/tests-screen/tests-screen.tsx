@@ -28,6 +28,7 @@ export const TestsScreen: React.FunctionComponent = props => {
 
   // setTimeout(() => console.log(snapValue.__getValue()), 0)
   const { GameTableListStore } = useStores()
+  const rootStore = useStores()
   const [sliderValue, setSliderValue] = React.useState(1)
   const [sliderRangeValue, setSliderRangeValue] = React.useState({ maximum: 4, minimum: 2 })
 
@@ -288,6 +289,7 @@ export const TestsScreen: React.FunctionComponent = props => {
           style={styles.tableButtons}
           onPress={async () => {
             if (!GameTableListStore.isLogin) {
+              await rootStore.authenticateUser({ userName: 'User777', password: 'test123' })
               await GameTableListStore.login()
             } else console.info('You are already logged in')
           }}

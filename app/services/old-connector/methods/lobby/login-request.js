@@ -1,6 +1,6 @@
 const RESPONSE_TIMEOUT = 5000
-async function loginRequest(username, password) {
-  const socket = this.getLoginSocket()
+async function loginRequest(username, password, sessionId) {
+  const socket = await this.getLoginSocket(sessionId)
 
   const request = {
     type: 'loginRequest',
@@ -20,30 +20,35 @@ async function loginRequest(username, password) {
     },
   }
   const responseTimeout = setTimeout(() => {
-    console.error('No response')
     return new Error('Login request timed out')
   }, RESPONSE_TIMEOUT)
-
-  await socket.emitAsync('request', request, (err, response) => {
-    clearTimeout(responseTimeout)
-
-    if (err) {
-      console.error('Error', err)
-      return err
-    }
-
-    try {
-      const sessionResponse = JSON.parse(response)
-      this.session = sessionResponse.classObj
-      console.log(sessionResponse)
-      this.emit('loginResponse', sessionResponse)
-    } catch (err) {
-      console.error('Error parsing LoginRequest response: ', err)
-      return err
-    }
-  })
+  console.log('outside')
+  try {
+    const res = await socket.emitAsync('request', request)
+    console.log(res, 'res')
+  } catch (e) {
+    console.info('Error', e)
+  }
 }
 
+// , (err, response) => {
+//   clearTimeout(responseTimeout)
+//   console.log('inside')
+//   if (err) {
+//     console.error('Error', err)
+//     return err
+//   }
+//
+//   try {
+//     const sessionResponse = JSON.parse(response)
+//     this.session = sessionResponse.classObj
+//     console.log('sessionResponse', sessionResponse)
+//     this.emit('loginResponse', sessionResponse)
+//   } catch (err) {
+//     console.error('Error parsing LoginRequest response: ', err)
+//     return err
+//   }
+// }
 export default {
   requestMethod: loginRequest,
 }

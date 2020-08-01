@@ -16,7 +16,13 @@ async function tourneyObserveTableRequest(tableId, serverId, gameType) {
       console.error('Error: ', err)
       return err
     }
-    this.disconnectSocket()
+    try {
+      this.emit('tourneyObserveTableResponse', JSON.parse(data))
+      this.disconnectSocket()
+    } catch (err) {
+      console.error('Error: ', err)
+      return err
+    }
   })
 }
 

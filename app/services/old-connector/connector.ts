@@ -7,12 +7,12 @@ import getLobbyCashGamesList from './methods/lobby/fetch-table-grouping-request'
 import getBalanceRequest from './methods/lobby/get-user-balance-request'
 import cashGameTableListRequest from './methods/lobby/cash-game-table-list-request'
 import changeGameSettings from './methods/lobby/game-settings-request'
-import refreshTableInfoRequest from './methods/lobby/refresh-table-info-request'
 import tableSimilarTablesRequest from './methods/lobby/similar-table-request'
 import alreadyOpenTableRequest from './methods/lobby/already-open-table-request'
 import tourneyJoinTable from './methods/lobby/tourney-join-table-request'
 import getAvatarRequest from './methods/lobby/avatar-request'
 import refreshTableInfoResponse from './methods/lobby/refresh-tables-info-response'
+import registeredTourneyDetailsRequest from './methods/lobby/registered-tourney-details-request'
 import tableInitRequest from './methods/game-table/table-init-request'
 import tableWaitingListRequest from './methods/game-table/table-waiting-list-request'
 import tableChatRequest from './methods/game-table/table-chat-message-request'
@@ -58,11 +58,15 @@ import tableUserBackActionResponse from './methods/game-table/table-user-back-re
 import tableWinnerResponse from './methods/game-table/table-winner-response'
 import tableFlipCardResponse from './methods/game-table/table-flip-card-response'
 import tableReservedTimerResponse from './methods/game-table/table-reserved-timer-response'
-import fetchGameTableRequest from './methods/tourneys/tourney-fetch-game-table-request'
 import scheduleTourneyRequest from './methods/tourneys/schedule-tourneys-reg-request'
 import tourneyDetailsRequest from './methods/tourneys/tourneys-details-request'
 import tourneyJoinNowTableRequest from './methods/tourneys/tourneys-join-now-table-request'
 import tourneyObserveTableRequest from './methods/tourneys/tourneys-observable-table-request'
+import kenisisRakeAndLoyalty from './methods/tourneys/kenisis-rake-and-loyalty-response'
+import tourneyKenisisRakeAndLoyalty from './methods/tourneys/tourney-kenisis-rake-and-loyalty-response'
+import tourneyInfoResponse from './methods/tourneys/tourney-info-response'
+import tourneyMessageResponse from './methods/tourneys/tourney-message-response'
+import tourneyStatusResponse from './methods/tourneys/tourney-status-response'
 
 const tableModules = [
   tableWaitingListRequest,
@@ -95,13 +99,57 @@ const tableModules = [
 
 const lobbyModules = [refreshTableInfoResponse]
 
+const tourneyModules = [
+  kenisisRakeAndLoyalty,
+  tourneyKenisisRakeAndLoyalty,
+  tourneyInfoResponse,
+  tourneyMessageResponse,
+  tourneyStatusResponse,
+]
+
+// Socket.prototype.emit = function (ev) {
+//   if (events.hasOwnProperty(ev)) {
+//     emit.apply(this, arguments);
+//     return this;
+//   }
+//
+//   var args = toArray(arguments);
+//   var packet = {
+//     type: (this.flags.binary !== undefined ? this.flags.binary : hasBin(args)) ? parser.BINARY_EVENT : parser.EVENT,
+//     data: args
+//   };
+//
+//   packet.options = {};
+//   packet.options.compress = !this.flags || false !== this.flags.compress;
+//
+//   // event ack callback
+//   if ('function' === typeof args[args.length - 1]) {
+//     debug('emitting packet with ack id %d', this.ids);
+//     this.acks[this.ids] = args.pop();
+//     packet.id = this.ids++;
+//   }
+//
+//   if (this.connected) {
+//     this.packet(packet);
+//   } else {
+//     this.sendBuffer.push(packet);
+//   }
+//
+//   this.flags = {};
+//
+//   return this;
+// };
 const promisifySocket = function(socket) {
   socket.emitAsync = async function(eventName, request) {
     return new Promise((resolve, reject) => {
       socket.emit(eventName, request, (err, data) => {
-        if (err) reject(err)
-        const args = Array.from(arguments)
-        return args[0] ? reject(new Error(args[0])) : resolve(...args)
+        console.log(err, data)
+        // if (err) {
+        //   console.log(err)
+        //   reject(err)
+        // }
+        // const args = Array.from(arguments)
+        resolve(true)
       })
     })
   }
@@ -130,15 +178,16 @@ export class Connector extends EventEmitter.EventEmitter {
   loginRequest = loginRequest.requestMethod
 
   // Lobby?
-  refreshTableInfoRequest = refreshTableInfoRequest.requestMethod // TODO: Understand what this is
-  fetchGameTableRequest = fetchGameTableRequest.requestMethod
-
   getLobbyCashGamesList = getLobbyCashGamesList.requestMethod
   cashGameTableListRequest = cashGameTableListRequest.requestMethod
   changeGameSettings = changeGameSettings.requestMethod
+  registeredTourneyDetailsRequest = registeredTourneyDetailsRequest.requestMethod
 
-  getLoginSocket() {
-    const params = { ...config.socketParams }
+  async getLoginSocket(sessionId) {
+    const params = {
+      ...config.socketParams,
+      query: { cookie: 'authToken=' + sessionId },
+    }
     const url = `${config.lobbyServerConfig.ws}://${config.lobbyServerConfig.server}:${config.lobbyServerConfig.port}/ws/mainLobby`
     this.loginSocket = promisifySocket(SocketClient.connect(url, params))
     return this.loginSocket
@@ -172,8 +221,6 @@ export class Connector extends EventEmitter.EventEmitter {
       }
     }
   }
-
-  tourneyJoinTable = tourneyJoinTable.requestMethod
 }
 
 export class TableConnector extends EventEmitter.EventEmitter {
@@ -220,7 +267,7 @@ export class TableConnector extends EventEmitter.EventEmitter {
   tableRebuyButtonRequest = tableRebuyButtonRequest.requestMethod
   tableBurstPopUpRequest = tableBurstPopUpRequest.requestMethod
   tableHandHistoryRequest = tableHandHistoryRequest.requestMethod
-  tableSimilarTablesRequest = tableSimilarTablesRequest.requestMethod
+  tableSimilarTablesRequest = tableSimilarTablesRequest.requestMethods
 
   async getGameSocket(roomId, tournamentId, serverId, lobbyId) {
     const params = {
@@ -236,11 +283,11 @@ export class TableConnector extends EventEmitter.EventEmitter {
       }
     }
     const connectionUrl =
-      config.cashGamesServerConfig.ws +
+      config.qaCashGamesServerConfig.ws +
       '://' +
-      config.cashGamesServerConfig.server +
+      config.qaCashGamesServerConfig.server +
       ':' +
-      config.cashGamesServerConfig.port +
+      config.qaCashGamesServerConfig.port +
       namespace()
 
     const socket = await promisifySocket(SocketClient.connect(connectionUrl, params))
@@ -264,10 +311,20 @@ export class TourneyConnector extends EventEmitter.EventEmitter {
 
   // Tourney request
   scheduleTourneyRequest = scheduleTourneyRequest.requestMethod
+
+  // Didn't get better name
+  disconnectSocket() {
+    if (this.socket) {
+      this.socket.disconnect()
+      this.socket.close()
+    }
+  }
+
   tourneyDetailsRequest = tourneyDetailsRequest.requestMethod
   alreadyOpenTableRequest = alreadyOpenTableRequest.requestMethod
   tourneyJoinNowTableRequest = tourneyJoinNowTableRequest.requestMethod
   tourneyObserveTableRequest = tourneyObserveTableRequest.requestMethod
+  tourneyJoinTable = tourneyJoinTable.requestMethod
 
   getSocket(roomId, tournamentId, serverId, id) {
     const namespace = '/ws/' + serverId + ':' + tournamentId + 'TD'
@@ -279,15 +336,8 @@ export class TourneyConnector extends EventEmitter.EventEmitter {
     const tourneyConfig = config.getTourneyServerConfig(id)
     const url = `${tourneyConfig.ws}://${tourneyConfig.server}:${tourneyConfig.port}${namespace}`
     const socket = promisifySocket(SocketClient.connect(url, params))
+    socket.on('response', data => this.connector.autoResponseHandler(data, tourneyModules))
 
     return (this.socket = socket)
-  }
-
-  // Didn't get better name
-  disconnectSocket() {
-    if (this.socket) {
-      this.socket.disconnect()
-      this.socket.close()
-    }
   }
 }

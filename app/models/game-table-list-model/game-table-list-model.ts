@@ -1,6 +1,6 @@
-import {flow, getEnv, Instance, SnapshotOut, types} from 'mobx-state-tree'
-import {GameTableModel} from '..'
-import {instance} from '../game-table-model/game-table-model-instance'
+import { flow, getEnv, getParent, Instance, SnapshotOut, types } from 'mobx-state-tree'
+import { GameTableModel } from '..'
+import { instance } from '../game-table-model/game-table-model-instance'
 
 /**
  * List of all game table model.
@@ -25,16 +25,16 @@ export const GameTableListModel = types
     },
   }))
   .actions(self => {
-
     const connector = getEnv(self).connector
 
-    // const login = flow(function* () {
-    //   connector.on('loginResponse', data => {
-    //     self.setLoginStatus(true)
-    //     console.log('Logged in')
-    //   })
-    //   yield connector.loginRequest('sourav24', 'Test@123456')
-    // })
+    const login = flow(function* () {
+      connector.on('loginResponse', data => {
+        self.setLoginStatus(true)
+        console.log('Logged in')
+      })
+      const sessionId = getParent(self).sessionId
+      yield connector.loginRequest('User777', 'test123', sessionId)
+    })
 
     const enterRoom = flow(function* (session, roomId, tournamentId, serverId, gameType) {
       self.tables.push(instance)
@@ -55,7 +55,7 @@ export const GameTableListModel = types
         console.error('Could not leaveRoom ', err)
       }
     }
-    return {enterRoom, leaveRoom}
+    return { enterRoom, leaveRoom, login }
   })
 
 type GameTableListModelType = Instance<typeof GameTableListModel>

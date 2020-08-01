@@ -15,6 +15,12 @@ async function tourneyJoinNowTableRequest(tournamentId, serverId, gameType) {
       console.error('Error: ', err)
       return err
     }
+    try {
+      this.emit('tourneyJoinNowTableResponse', JSON.parse(data))
+    } catch (err) {
+      console.error('Error: ', err)
+      return err
+    }
   })
 }
 

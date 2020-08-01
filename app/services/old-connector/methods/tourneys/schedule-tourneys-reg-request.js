@@ -17,7 +17,14 @@ async function scheduleTourneyRequest(action, tournamentId, serverId, gameType) 
     }
 
     try {
-      return JSON.parse(data)
+      data = JSON.parse(data)
+      const action = data.classObj.action
+
+      if (action === 'TournamentRegResponse') {
+        this.emit('tourneyRegResponse', data)
+      } else {
+        this.emit('tourneyUnRegResponse', data)
+      }
     } catch (err) {
       console.error('Error: ', err)
     }
