@@ -5,7 +5,7 @@ import { cardType, suit, suitValues } from './auto-responses-model/dealer-cards-
 import * as tableEvents from './events'
 import { Connector } from '../../services/old-connector'
 
-const connector = new Connector()
+const connector = new Connector().table
 
 let event
 

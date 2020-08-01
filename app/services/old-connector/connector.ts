@@ -156,6 +156,121 @@ const promisifySocket = function(socket) {
   return socket
 }
 
+export class TableConnector extends EventEmitter.EventEmitter {
+  connector: Connector
+
+  socket: SocketClient
+  // Game table requests
+  tableInitRequest = tableInitRequest.requestMethod
+  tableFoldRequest = tableFoldRequest.requestMethod
+  tableCallRequest = tableCallRequest.requestMethod
+  tableCheckRequest = tableCheckRequest.requestMethod
+  tableRaiseRequest = tableRaiseRequest.requestMethod
+  tableWaitingListRequest = tableWaitingListRequest.requestMethod
+  tableChatRequest = tableChatRequest.requestMethod
+  tableJoinGameRequest = tableJoinGameRequest.requestMethod
+  tablePlayerNotesRequest = tablePlayerNotesRequest.requestMethod
+  tableReserveSeatRequest = tableReserveSeatRequest.requestMethod
+  tableSitOutRequest = tableSitOutRequest.requestMethod
+  tableSmileyRequest = tableSmileyRequest.requestMethod
+  tableLeaveSeatRequest = tableLeaveSeatRequest.requestMethod
+  tableTopUpRequest = tableTopUpRequest.requestMethod
+  tableAutoPostBBRStateRequest = tableAutoPostBBRStateRequest.requestMethod
+  tableQuitTableRequest = tableQuitTableRequest.requestMethod
+  tableUserProfitLossRequest = tableUserProfitLossRequest.requestMethod
+  tableTopUpLoadRequest = tableTopUpLoadRequest.requestMethod
+  tableUserActionRequest = tableUserActionRequest.requestMethod
+  tableShowCardRequest = tableShowCardRequest.requestMethod
+  tableAdvancePlayerActionRequest = tableAdvancePlayerActionRequest.requestMethod
+  tableStraddleRequest = tableStraddleRequest.requestMethod
+  tableRunItTwiceRequest = tableRunItTwiceRequest.requestMethod
+  tableAutoRebuyTargetRequest = tableAutoRebuyTargetRequest.requestMethod
+  tableUserStatisticsRequest = tableUserStatisticsRequest.requestMethod
+  tableAddOnRequest = tableAddOnRequest.requestMethod
+  tableRebuyRequest = tableRebuyRequest.requestMethod
+  tableBBTargetRequest = tableBBTargetRequest.requestMethod
+  tableAddOnLoadRequest = tableAddOnLoadRequest.requestMethod
+  tableAutoAddOnTargetRequest = tableAutoAddOnTargetRequest.requestMethod
+  tableRebuyButtonRequest = tableRebuyButtonRequest.requestMethod
+  tableBurstPopUpRequest = tableBurstPopUpRequest.requestMethod
+  tableHandHistoryRequest = tableHandHistoryRequest.requestMethod
+  tableSimilarTablesRequest = tableSimilarTablesRequest.requestMethods
+
+  constructor(connector: Connector) {
+    super()
+    this.connector = connector
+  }
+
+  async getGameSocket(roomId, tournamentId, serverId, lobbyId) {
+    const params = {
+      ...config.socketParams,
+      query: { cookie: 'authToken=' + this.connector.session.sessionId },
+    }
+
+    const namespace = () => {
+      if (lobbyId === '1') {
+        return '/ws/' + roomId
+      } else {
+        return '/ws/' + serverId + ':' + tournamentId + 'T' + roomId
+      }
+    }
+    const connectionUrl =
+      config.qaCashGamesServerConfig.ws +
+      '://' +
+      config.qaCashGamesServerConfig.server +
+      ':' +
+      config.qaCashGamesServerConfig.port +
+      namespace()
+
+    const socket = await promisifySocket(SocketClient.connect(connectionUrl, params))
+    const event = new EventEmitter.EventEmitter()
+
+    socket.on('response', data => this.connector.autoResponseHandler(data, lobbyModules))
+
+    return { socket, event }
+  }
+}
+
+export class TourneyConnector extends EventEmitter.EventEmitter {
+  connector: Connector
+
+  socket: SocketClient
+  scheduleTourneyRequest = scheduleTourneyRequest.requestMethod
+  tourneyDetailsRequest = tourneyDetailsRequest.requestMethod
+  alreadyOpenTableRequest = alreadyOpenTableRequest.requestMethod
+  tourneyJoinNowTableRequest = tourneyJoinNowTableRequest.requestMethod
+  tourneyObserveTableRequest = tourneyObserveTableRequest.requestMethod
+  tourneyJoinTable = tourneyJoinTable.requestMethod
+
+  constructor(connector: Connector) {
+    super()
+    this.connector = connector
+  }
+
+  // Didn't get better name
+  disconnectSocket() {
+    if (this.socket) {
+      this.socket.disconnect()
+      this.socket.close()
+    }
+  }
+
+  getSocket(roomId, tournamentId, serverId, id) {
+    const namespace = '/ws/' + serverId + ':' + tournamentId + 'TD'
+
+    const params = {
+      ...config.socketParams,
+      query: { cookie: 'authToken=' + this.connector.session.sessionId },
+    }
+    const tourneyConfig = config.getTourneyServerConfig(id)
+    const url = `${tourneyConfig.ws}://${tourneyConfig.server}:${tourneyConfig.port}${namespace}`
+    const socket = promisifySocket(SocketClient.connect(url, params))
+    socket.on('response', data => this.connector.autoResponseHandler(data, tourneyModules))
+
+    return (this.socket = socket)
+  }
+}
+
 export class Connector extends EventEmitter.EventEmitter {
   session: any = null
 
@@ -163,21 +278,34 @@ export class Connector extends EventEmitter.EventEmitter {
 
   lobbySocket: SocketClient
 
-  tourneys
+  table: TableConnector
+
+  tourneys: TourneyConnector
 
   cashGames
-
-  // constructor() {
-  //   super()
-  // }
-
-  // Lobby and tourney requests
-  logoutRequest = logoutRequest.requestMethod
   getAvatarRequest = getAvatarRequest.requestMethod
   getBalanceRequest = getBalanceRequest.requestMethod
+
+  constructor() {
+    super()
+    // Discuss, should they be created here or in a separate method
+    this.table = new TableConnector(this)
+    this.tourneys = new TourneyConnector(this)
+  }
+
+  logoutRequest = logoutRequest.requestMethod
   loginRequest = loginRequest.requestMethod
 
-  // Lobby?
+  createTableInstance() {
+    this.table = new TableConnector(this)
+    return this.table
+  }
+
+  createTourneyInstance() {
+    this.tourneys = new TourneyConnector(this)
+    return this.tourneys
+  }
+
   getLobbyCashGamesList = getLobbyCashGamesList.requestMethod
   cashGameTableListRequest = cashGameTableListRequest.requestMethod
   changeGameSettings = changeGameSettings.requestMethod
@@ -220,124 +348,5 @@ export class Connector extends EventEmitter.EventEmitter {
         return
       }
     }
-  }
-}
-
-export class TableConnector extends EventEmitter.EventEmitter {
-  connector: Connector
-
-  socket: SocketClient
-
-  constructor(connector: Connector) {
-    super()
-    this.connector = connector
-  }
-
-  // Game table requests
-  tableInitRequest = tableInitRequest.requestMethod
-  tableFoldRequest = tableFoldRequest.requestMethod
-  tableCallRequest = tableCallRequest.requestMethod
-  tableCheckRequest = tableCheckRequest.requestMethod
-  tableRaiseRequest = tableRaiseRequest.requestMethod
-  tableWaitingListRequest = tableWaitingListRequest.requestMethod
-  tableChatRequest = tableChatRequest.requestMethod
-  tableJoinGameRequest = tableJoinGameRequest.requestMethod
-  tablePlayerNotesRequest = tablePlayerNotesRequest.requestMethod
-  tableReserveSeatRequest = tableReserveSeatRequest.requestMethod
-  tableSitOutRequest = tableSitOutRequest.requestMethod
-  tableSmileyRequest = tableSmileyRequest.requestMethod
-  tableLeaveSeatRequest = tableLeaveSeatRequest.requestMethod
-  tableTopUpRequest = tableTopUpRequest.requestMethod
-  tableAutoPostBBRStateRequest = tableAutoPostBBRStateRequest.requestMethod
-  tableQuitTableRequest = tableQuitTableRequest.requestMethod
-  tableUserProfitLossRequest = tableUserProfitLossRequest.requestMethod
-  tableTopUpLoadRequest = tableTopUpLoadRequest.requestMethod
-  tableUserActionRequest = tableUserActionRequest.requestMethod
-  tableShowCardRequest = tableShowCardRequest.requestMethod
-  tableAdvancePlayerActionRequest = tableAdvancePlayerActionRequest.requestMethod
-  tableStraddleRequest = tableStraddleRequest.requestMethod
-  tableRunItTwiceRequest = tableRunItTwiceRequest.requestMethod
-  tableAutoRebuyTargetRequest = tableAutoRebuyTargetRequest.requestMethod
-  tableUserStatisticsRequest = tableUserStatisticsRequest.requestMethod
-  tableAddOnRequest = tableAddOnRequest.requestMethod
-  tableRebuyRequest = tableRebuyRequest.requestMethod
-  tableBBTargetRequest = tableBBTargetRequest.requestMethod
-  tableAddOnLoadRequest = tableAddOnLoadRequest.requestMethod
-  tableAutoAddOnTargetRequest = tableAutoAddOnTargetRequest.requestMethod
-  tableRebuyButtonRequest = tableRebuyButtonRequest.requestMethod
-  tableBurstPopUpRequest = tableBurstPopUpRequest.requestMethod
-  tableHandHistoryRequest = tableHandHistoryRequest.requestMethod
-  tableSimilarTablesRequest = tableSimilarTablesRequest.requestMethods
-
-  async getGameSocket(roomId, tournamentId, serverId, lobbyId) {
-    const params = {
-      ...config.socketParams,
-      query: { cookie: 'authToken=' + this.connector.session.sessionId },
-    }
-
-    const namespace = () => {
-      if (lobbyId === '1') {
-        return '/ws/' + roomId
-      } else {
-        return '/ws/' + serverId + ':' + tournamentId + 'T' + roomId
-      }
-    }
-    const connectionUrl =
-      config.qaCashGamesServerConfig.ws +
-      '://' +
-      config.qaCashGamesServerConfig.server +
-      ':' +
-      config.qaCashGamesServerConfig.port +
-      namespace()
-
-    const socket = await promisifySocket(SocketClient.connect(connectionUrl, params))
-    const event = new EventEmitter.EventEmitter()
-
-    socket.on('response', data => this.connector.autoResponseHandler(data, lobbyModules))
-
-    return { socket, event }
-  }
-}
-
-export class TourneyConnector extends EventEmitter.EventEmitter {
-  connector: Connector
-
-  socket: SocketClient
-
-  constructor(connector: Connector) {
-    super()
-    this.connector = connector
-  }
-
-  // Tourney request
-  scheduleTourneyRequest = scheduleTourneyRequest.requestMethod
-
-  // Didn't get better name
-  disconnectSocket() {
-    if (this.socket) {
-      this.socket.disconnect()
-      this.socket.close()
-    }
-  }
-
-  tourneyDetailsRequest = tourneyDetailsRequest.requestMethod
-  alreadyOpenTableRequest = alreadyOpenTableRequest.requestMethod
-  tourneyJoinNowTableRequest = tourneyJoinNowTableRequest.requestMethod
-  tourneyObserveTableRequest = tourneyObserveTableRequest.requestMethod
-  tourneyJoinTable = tourneyJoinTable.requestMethod
-
-  getSocket(roomId, tournamentId, serverId, id) {
-    const namespace = '/ws/' + serverId + ':' + tournamentId + 'TD'
-
-    const params = {
-      ...config.socketParams,
-      query: { cookie: 'authToken=' + this.connector.session.sessionId },
-    }
-    const tourneyConfig = config.getTourneyServerConfig(id)
-    const url = `${tourneyConfig.ws}://${tourneyConfig.server}:${tourneyConfig.port}${namespace}`
-    const socket = promisifySocket(SocketClient.connect(url, params))
-    socket.on('response', data => this.connector.autoResponseHandler(data, tourneyModules))
-
-    return (this.socket = socket)
   }
 }
