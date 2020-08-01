@@ -1,108 +1,76 @@
-import { ApiResponse, ApisauceInstance, create } from 'apisauce'
-import { getGeneralApiProblem } from './api-problem'
-import { ApiConfig, DEFAULT_API_CONFIG } from './api-config'
+import {ApiResponse, ApisauceInstance, create} from 'apisauce'
+import {getGeneralApiProblem} from './api-problem'
 import * as Types from './api.types'
-/**
- * Manages all requests to the API.
- */
-export class Api {
-  /**
-   * The underlying apisauce instance which performs the requests.
-   */
-  apisauce: ApisauceInstance
 
-  /**
-   * Configurable options.
-   */
+export interface ApiConfig {
+  API_URL: string
+  API_TIMEOUT: number
+}
+
+export class Api {
+
+  client: ApisauceInstance
+
   config: ApiConfig
 
-  /**
-   * Creates the api.
-   *
-   * @param config The configuration to use.
-   */
-  constructor(config: ApiConfig = DEFAULT_API_CONFIG) {
+  constructor(config: ApiConfig) {
     this.config = config
   }
 
-  /**
-   * Sets up the API.  This will be called during the bootup
-   * sequence and will happen before the first React component
-   * is mounted.
-   *
-   * Be as quick as possible in here.
-   */
   setup() {
-    // construct the apisauce instance
-    this.apisauce = create({
-      baseURL: this.config.url,
-      timeout: this.config.timeout,
+
+    console.log('Calling API::setup: ', this.config)
+
+    this.client = create({
+      baseURL: this.config.API_URL,
+      timeout: this.config.API_TIMEOUT,
       headers: {
         Accept: 'application/json',
       },
     })
   }
 
-  /**
-   * Gets a list of users.
-   */
   async getUsers(): Promise<Types.GetUsersResult> {
-    // make the api call
-    const response: ApiResponse<any> = await this.apisauce.get(`/users`)
-
-    // the typical ways to die when calling an api
+    const response: ApiResponse<any> = await this.client.get(`/users`)
     if (!response.ok) {
       const problem = getGeneralApiProblem(response)
       if (problem) return problem
     }
-
     const convertUser = raw => {
       return {
         id: raw.id,
         name: raw.name,
       }
     }
-
-    // transform the data into the format we are expecting
     try {
       const rawUsers = response.data
       const resultUsers: Types.User[] = rawUsers.map(convertUser)
-      return { kind: 'ok', users: resultUsers }
+      return {kind: 'ok', users: resultUsers}
     } catch {
-      return { kind: 'bad-data' }
+      return {kind: 'bad-data'}
     }
   }
 
-  /**
-   * Gets a single user by ID
-   */
-
   async getUser(id: string): Promise<Types.GetUserResult> {
-    // make the api call
-    const response: ApiResponse<any> = await this.apisauce.get(`/users/${id}`)
-
-    // the typical ways to die when calling an api
+    const response: ApiResponse<any> = await this.client.get(`/users/${id}`)
     if (!response.ok) {
       const problem = getGeneralApiProblem(response)
       if (problem) return problem
     }
-
-    // transform the data into the format we are expecting
     try {
       const resultUser: Types.User = {
         id: response.data.id,
         name: response.data.name,
       }
-      return { kind: 'ok', user: resultUser }
+      return {kind: 'ok', user: resultUser}
     } catch {
-      return { kind: 'bad-data' }
+      return {kind: 'bad-data'}
     }
   }
 
-  async authenticateUser({ userName, password }): Promise<Types.UserAuthResult> {
-    const requestData = { userName, password }
-    const response: ApiResponse<any> = await this.apisauce.post(`/login`, requestData)
-
+  async login(username, password): Promise<Types.UserAuthResult> {
+    const requestData = {userName: username, password}
+    const response: ApiResponse<any> = await this.client.post('/login', requestData)
     if (!response.ok) {
       const problem = getGeneralApiProblem(response)
       if (problem) return problem
@@ -110,25 +78,24 @@ export class Api {
     if (response.data.status === 'error') {
       return response.data.message
     }
-
     try {
       const resultUser: Types.AuthResponse = {
         userId: response.data.userId,
         authToken: response.data.authToken,
       }
-      return { kind: 'ok', data: resultUser }
+      return {kind: 'ok', data: resultUser}
     } catch {
-      return { kind: 'bad-data' }
+      return {kind: 'bad-data'}
     }
   }
 
   async logout(authToken): Promise<Types.LogoutResult> {
-    const response: ApiResponse<any> = await this.apisauce.post(`/logout`, { authToken })
-
+    const response: ApiResponse<any> = await this.client.post('/logout', {authToken})
     if (!response.ok) {
       const problem = getGeneralApiProblem(response)
       if (problem) return problem
     }
-    return { kind: 'ok' }
+    return {kind: 'ok'}
   }
+
 }

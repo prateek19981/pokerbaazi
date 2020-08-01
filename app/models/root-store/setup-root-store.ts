@@ -2,7 +2,6 @@ import { onSnapshot } from 'mobx-state-tree'
 import { RootStore, RootStoreModel } from './root-store'
 import { Environment } from '../environment'
 import * as storage from '../../utils/storage'
-import { Api } from '../../services/api'
 
 /**
  * The key we'll be saving our state as within async storage.
@@ -19,8 +18,6 @@ const ROOT_STATE_STORAGE_KEY = 'root'
 export async function createEnvironment() {
   const env = new Environment()
   await env.setup()
-  env.api = new Api()
-  await env.api.setup()
   return env
 }
 

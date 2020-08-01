@@ -54,7 +54,7 @@ const App: React.FunctionComponent<{}> = () => {
       const sessionId = await getItemAsync(USER_SESSION_ID)
       const userId = await getItemAsync(USER_ID)
       if (sessionId && userId) {
-        await rootStore.checkSession({userId, sessionId})
+        await rootStore.check({userId, sessionId})
       } else {
         rootStore.setIsLoggedIn(false)
       }

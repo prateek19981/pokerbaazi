@@ -1,11 +1,9 @@
 import {flow, getEnv, Instance, SnapshotOut, types} from 'mobx-state-tree'
 import {Environment} from '../environment'
 import {deleteItemAsync, setItemAsync, USER_ID, USER_SESSION_ID} from '../../utils/secure-storage'
-import {GameTableListModel, GameTableModel, UserInformationModel, userInformationModelDefaultValue} from '..'
+import {UserInformationModel, userInformationModelDefaultValue} from '..'
+// import {GameTableListModel, GameTableModel, UserInformationModel, userInformationModelDefaultValue} from '..'
 
-/**
- * A RootStore model.
- */
 export const RootStoreModel = types
   .model('RootStore')
   .props({
@@ -14,14 +12,14 @@ export const RootStoreModel = types
     userId: types.number,
     loginError: types.string,
     UserInfoStore: types.optional(types.late(() => UserInformationModel), userInformationModelDefaultValue),
-    GameTableListStore: types.optional(
-      types.late(() => GameTableListModel),
-      {
-        tables: [],
-        isLogin: false,
-        alreadyOpenTables: [],
-      },
-    ),
+    // GameTableListStore: types.optional(
+    //   types.late(() => GameTableListModel),
+    //   {
+    //     tables: [],
+    //     isLogin: false,
+    //     alreadyOpenTables: [],
+    //   },
+    // ),
   })
   .actions(self => ({
     setSessionId(value: string) {
@@ -52,9 +50,9 @@ export const RootStoreModel = types
     }
   }))
   .actions(self => ({
-    authenticateUser: flow(function*(credentials) {
+    login: flow(function*(username, password) {
       try {
-        const result = yield self.environment.api.authenticateUser(credentials)
+        const result = yield self.environment.api.login(username, password)
         if (result.kind === 'ok' && result.data) {
           const {authToken: sessionId, userId} = result.data
           setItemAsync(USER_SESSION_ID, sessionId).catch(error => console.log(error))
@@ -67,14 +65,14 @@ export const RootStoreModel = types
         console.log('Login error : ' + error)
       }
     }),
-    checkSession: flow(function* (sessionData) {
+    check: flow(function* (sessionData) {
       self.connector.getLobbySocket(sessionData)
       const response = yield self.connector.getAvatarRequest(sessionData, 1)
       if (response && response.result === "Success") {
         self.setData({sessionId: sessionData.sessionId, userId: sessionData.userId, isLoggedIn: true, loginError: ''})
       }
     }),
-    logoutUser: flow(function* () {
+    logout: flow(function* () {
       try {
         const result = yield self.environment.api.logout(self.sessionId)
         if (result.kind === 'ok') {

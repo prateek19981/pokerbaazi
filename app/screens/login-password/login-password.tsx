@@ -41,7 +41,7 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
         setButtonEnabled(false)
         setErrorMsgForPassword(error.password[0])
       } else {
-        rootStore.authenticateUser({ userName, password })
+        rootStore.login(userName, password)
       }
     }
 

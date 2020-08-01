@@ -28,15 +28,8 @@ export const StartScreen: React.FunctionComponent = observer((props) => {
     path: 'Tests',
     title: 'Application Components',
     description: 'Basic application components tests',
-  }, {
-    // Services are only available when building with bare project.
-    // Therefore, for managed workflow we hide this menu item.
-    enabled: isStandalone(),
-    // enabled: !constants.isExpo,
-    path: 'ServicesScreen',
-    title: 'Services Test Screen',
-    description: 'Test service integration and binding',
   }]
+
   return (
     <>
       <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'}/>
@@ -64,7 +57,7 @@ export const StartScreen: React.FunctionComponent = observer((props) => {
             </TouchableOpacity>
           ))
         }
-        {rootStore.isLoggedIn ? <TouchableOpacity onPress={rootStore.logoutUser}>
+        {rootStore.isLoggedIn ? <TouchableOpacity onPress={rootStore.logout}>
           <Text>Logout</Text>
         </TouchableOpacity> :null}
       </ScrollView>
