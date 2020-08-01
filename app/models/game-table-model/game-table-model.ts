@@ -5,7 +5,7 @@ import { cardType, suit, suitValues } from './auto-responses-model/dealer-cards-
 import * as tableEvents from './events'
 import { Connector } from '../../services/old-connector'
 
-const connector = new Connector()
+const connector = new Connector().table
 
 let event
 
@@ -1030,7 +1030,7 @@ export const GameTableModel = types
       autoBuyIn: boolean,
     ) {
       try {
-        connector.joinGameRequest(roomName, self.roomId, seatId, buyInAmount, autoBuyIn)
+        connector.tableJoinGameRequest(roomName, self.roomId, seatId, buyInAmount, autoBuyIn)
       } catch (err) {
         console.error('error in joinRoomRequest ', err)
       }
@@ -1038,7 +1038,7 @@ export const GameTableModel = types
 
     const similarTableRequest = flow(function* (tableId, userId, gameType, lobbyId) {
       try {
-        const res = yield connector.similarTablesRequest(tableId, userId, gameType, lobbyId)
+        const res = yield connector.tableSimilarTablesRequest(tableId, userId, gameType, lobbyId)
         return res
       } catch (err) {
         console.error('Error at similarTableRequest() in game-table-model ', err)
@@ -1053,7 +1053,14 @@ export const GameTableModel = types
       sessionId: string,
     ) {
       try {
-        connector.reserveSeatRequest(seatId, reserveAnySeat, reserve, room, sessionId, self.roomId)
+        connector.tableReserveSeatRequest(
+          seatId,
+          reserveAnySeat,
+          reserve,
+          room,
+          sessionId,
+          self.roomId,
+        )
       } catch (err) {
         console.error('Could not reserveSeat(): ', err)
       }
@@ -1067,7 +1074,7 @@ export const GameTableModel = types
       autoBuyIn: boolean,
     ) {
       try {
-        connector.joinGameRequest(seatId, buyInAmount, room, sessionId, self.roomId, autoBuyIn)
+        connector.tableJoinGameRequest(seatId, buyInAmount, room, sessionId, self.roomId, autoBuyIn)
       } catch (err) {
         console.error('Could not takeSeat(): ', err)
       }
@@ -1075,7 +1082,7 @@ export const GameTableModel = types
 
     function leaveSeatRequest(room: object, sessionId: string, seatId: number) {
       try {
-        connector.leaveSeatRequest(room, sessionId, self.roomId, seatId)
+        connector.tableLeaveSeatRequest(room, sessionId, self.roomId, seatId)
       } catch (err) {
         console.error('Error at leaveSeat() in game-table-model ', err)
       }
@@ -1083,7 +1090,7 @@ export const GameTableModel = types
 
     function topUpLoadRequest(isOverride: boolean, room: object, session: string, seatId: number) {
       try {
-        connector.topUpLoadRequest(isOverride, room, session, self.roomId, seatId)
+        connector.tableTopUpLoadRequest(isOverride, room, session, self.roomId, seatId)
       } catch (err) {
         console.error('Error at topUpLoad() in game-table-model ', err)
       }
@@ -1091,7 +1098,7 @@ export const GameTableModel = types
 
     function topUp(topUpAmount: number, room: object, session: string) {
       try {
-        connector.topUpRequest(topUpAmount, room, session, self.roomId)
+        connector.tableTopUpRequest(topUpAmount, room, session, self.roomId)
       } catch (err) {
         console.error('Error at topUp() in game-table-model ', err)
       }
@@ -1099,7 +1106,7 @@ export const GameTableModel = types
 
     function chatRequest(message: string, room: object, session: string) {
       try {
-        connector.chatRequest(message, room, session, self.roomId)
+        connector.tableChatRequest(message, room, session, self.roomId)
       } catch (err) {
         console.error('Error at chatting() in game-table-model ', err)
       }
@@ -1107,7 +1114,7 @@ export const GameTableModel = types
 
     function smileyRequest(smileyId: number, room: object, session: string) {
       try {
-        connector.smileyRequest(smileyId, room, session, self.roomId)
+        connector.tableSmileyRequest(smileyId, room, session, self.roomId)
       } catch (err) {
         console.error('Error at smiley() in game-table-model ', err)
       }
@@ -1115,7 +1122,7 @@ export const GameTableModel = types
 
     function usersProfitLoss(room: object, session: string) {
       try {
-        connector.userProfitLossRequest(room, session, self.roomId)
+        connector.tableUserProfitLossRequest(room, session, self.roomId)
       } catch (err) {
         console.error('Error at usersProfitLoss() in game-table-model ', err)
       }
@@ -1123,7 +1130,7 @@ export const GameTableModel = types
 
     function userStatistics(room: object, session: string) {
       try {
-        connector.userStatisticsRequest(room, session, self.roomId)
+        connector.tableUserStatisticsRequest(room, session, self.roomId)
       } catch (err) {
         console.error('Error at userStatistics() in game-table-model ', err)
       }
@@ -1131,7 +1138,7 @@ export const GameTableModel = types
 
     function sitOut(doSitOut: boolean, sitOutType: number, room: object, session: string) {
       try {
-        connector.sitOutRequest(doSitOut, sitOutType, room, session, self.roomId)
+        connector.tableSitOutRequest(doSitOut, sitOutType, room, session, self.roomId)
       } catch (err) {
         console.error('Error at sitOut() in game-table-model ', err)
       }
@@ -1144,7 +1151,7 @@ export const GameTableModel = types
       add: boolean,
     ) {
       try {
-        connector.waitingListRequest(joinWaitingList, room, session, self.roomId, add)
+        connector.tableWaitingListRequest(joinWaitingList, room, session, self.roomId, add)
       } catch (err) {
         console.error('Error at waitingList() in game-table-model ', err)
       }
@@ -1158,7 +1165,7 @@ export const GameTableModel = types
       showCardNo2: number,
     ) {
       try {
-        connector.showCardRequest(
+        connector.tableShowCardRequest(
           showCardsList,
           room,
           session,
@@ -1179,7 +1186,7 @@ export const GameTableModel = types
       tableIndex: number,
     ) {
       try {
-        connector.autoPostBBRStateRequest(
+        connector.tableAutoPostBBRStateRequest(
           isAutoPost,
           room,
           session,
@@ -1194,7 +1201,7 @@ export const GameTableModel = types
 
     function userAction(userAction: number, betAmount: number, room: object, session: string) {
       try {
-        connector.userActionRequest(userAction, betAmount, room, session, self.roomId)
+        connector.tableUserActionRequest(userAction, betAmount, room, session, self.roomId)
       } catch (err) {
         console.error('Error at rit() in game-table-model ', err)
       }
@@ -1202,7 +1209,7 @@ export const GameTableModel = types
 
     function runItTwiceRequest(runItTwice: boolean, room: object, session: string) {
       try {
-        connector.runItTwiceRequest(runItTwice, room, session, self.roomId)
+        connector.tableRunItTwiceRequest(runItTwice, room, session, self.roomId)
       } catch (err) {
         console.error('Error at rit() in game-table-model ', err)
       }
@@ -1216,7 +1223,7 @@ export const GameTableModel = types
       color: string,
     ) {
       try {
-        connector.playerNotesRequest(message, type, room, session, self.roomId, color)
+        connector.tablePlayerNotesRequest(message, type, room, session, self.roomId, color)
       } catch (err) {
         console.error('Error at playerNotes() in game-table-model ', err)
       }
@@ -1224,7 +1231,7 @@ export const GameTableModel = types
 
     function straddleRequest(straddle: boolean, room: object, session: string) {
       try {
-        connector.straddleRequest(straddle, room, session, self.roomId)
+        connector.tableStraddleRequest(straddle, room, session, self.roomId)
       } catch (err) {
         console.error('Error at straddle() in game-table-model ', err)
       }
@@ -1238,7 +1245,7 @@ export const GameTableModel = types
       betAmount: number,
     ) {
       try {
-        connector.advancePlayerActionRequest(
+        connector.tableAdvancePlayerActionRequest(
           actionType,
           room,
           session,
@@ -1258,7 +1265,7 @@ export const GameTableModel = types
       roomId: number,
     ) {
       try {
-        connector.sitOutRequest(doSitOut, sitOutType, room, roomId)
+        connector.tableSitOutRequest(doSitOut, sitOutType, room, roomId)
       } catch (err) {
         console.error('Error at joinGame() in game-table-model ', err)
       }

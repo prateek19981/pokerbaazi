@@ -20,7 +20,8 @@ async function changeGameSettings(session, config, gameType) {
       gameType: gameType,
     },
   }
-  await this.lobbySocket.emit('request', request, (err, data) => {
+
+  return await this.lobbySocket.emitAsync('request', request, (err, data) => {
     if (err) {
       console.error('Error: ', err)
       return err
@@ -28,6 +29,7 @@ async function changeGameSettings(session, config, gameType) {
     this.emit('gameSettings', data)
   })
 }
+
 export default {
   requestMethod: changeGameSettings,
 }

@@ -6,8 +6,6 @@ import {GameTableListModel, GameTableModel, UserInformationModel, userInformatio
 /**
  * A RootStore model.
  */
-console.log('GameTableListModel', GameTableListModel, GameTableModel)
-
 export const RootStoreModel = types
   .model('RootStore')
   .props({

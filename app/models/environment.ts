@@ -13,6 +13,7 @@ export class Environment {
   api: Api
 
   connector: Connector
+
   constructor() {
     // create each service
     if (__DEV__) {
@@ -21,6 +22,10 @@ export class Environment {
     }
     this.connector = new Connector()
     this.api = new Api()
+
+    this.connector.on('loginResponse', data => {
+      console.log('Logged in')
+    })
   }
 
   async setup() {
@@ -29,5 +34,8 @@ export class Environment {
       await this.reactotron.setup()
     }
     await this.api.setup()
+
+    // Temp login for testing/debug purposes
+    // await this.connector.loginRequest('user303', 'test123')
   }
 }
