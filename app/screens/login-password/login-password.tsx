@@ -1,14 +1,15 @@
 import * as React from 'react'
-import {useState} from 'react'
-import {observer} from 'mobx-react-lite'
-import {Keyboard, ScrollView, StatusBar, Text, TextInput, TouchableOpacity, View} from 'react-native'
+import { useState } from 'react'
+import { observer } from 'mobx-react-lite'
+import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 
 import styles from './login-password.styles'
-import {palette} from '../../theme/palette'
+import { palette } from '../../theme/palette'
 // import { TextInput } from 'react-native-paper'
-import {validate} from '../../utils/validate'
-import {useStores} from '../../models'
-import { Input } from 'react-native-elements'
+import { validate } from '../../utils/validate'
+import { useStores } from '../../models'
+import { Button, Input } from 'react-native-elements'
+import ViewIcon from './assets/visibility-icon.svg'
 
 const passwordConstraints = {
   password: {
@@ -27,18 +28,17 @@ export interface LoginWithPasswordScreenProps {
 const buttonActiveOpacity = 0.6
 
 export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps> = observer(
-  ({route}) => {
+  ({ route }) => {
     const rootStore = useStores()
-    const {userName} = route.params
+    const { userName } = route.params
     const [password, setPassword] = useState('')
     const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
-    const [buttonEnabled, setButtonEnabled] = useState(true)
+    const [isPasswordVisible, setPasswordVisible] = useState(false)
 
     const onSubmit = async () => {
       Keyboard.dismiss()
-      const error = validate(passwordConstraints, {password})
+      const error = validate(passwordConstraints, { password })
       if (error && error.password) {
-        setButtonEnabled(false)
         setErrorMsgForPassword(error.password[0])
       } else {
         rootStore.authenticateUser({ userName, password })
@@ -46,10 +46,13 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
     }
 
     const handleTextChange = text => {
-      setButtonEnabled(true)
       setPassword(text)
       errorMsgForPassword.length && setErrorMsgForPassword('')
       rootStore.loginError.length && rootStore.setLoginError('')
+    }
+
+    const togglePasswordVisibility = () => {
+      setPasswordVisible(!isPasswordVisible)
     }
 
     return (
@@ -72,18 +75,21 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
                     onSubmitEditing={onSubmit}
                     errorStyle={styles.ErrorText}
                     inputStyle={styles.TextInput}
-                    secureTextEntry={true}
+                    secureTextEntry={!isPasswordVisible}
+                    rightIcon={<TouchableOpacity onPress ={togglePasswordVisibility} style={{ width: 20 }}><ViewIcon/></TouchableOpacity>}
+                    rightIconContainerStyle={{ width: 20, marginBottom: -10 }}
                   />
                 </View>
                 <View style={styles.LoginView}>
-                  <TouchableOpacity
-                    activeOpacity={buttonActiveOpacity}
-                    style={styles.NextButtonContainer}
+                  <Button
+                    title='LOGIN'
+                    type='solid'
+                    raised={true}
+                    disabled={!password || !!rootStore.loginError || !!errorMsgForPassword}
+                    buttonStyle={styles.NextButtonContainer}
+                    titleStyle={styles.NextText}
                     onPress={onSubmit}
-                    disabled={!buttonEnabled}
-                  >
-                    <Text style={styles.NextText}>Login</Text>
-                  </TouchableOpacity>
+                  />
                 </View>
               </View>
             </View>
