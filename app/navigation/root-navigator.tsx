@@ -76,12 +76,13 @@ const RootStack = observer(() => {
   const rootStore = useStores()
   return (
     <Stack.Navigator screenOptions={{headerShown: false, gestureEnabled: true}}>
+      <Stack.Screen name="Start" component={StartScreen}/>
+
       {rootStore.isLoggedIn ? (
         <>
-          <Stack.Screen name="Start" component={StartScreen}/>
+          <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
           <Stack.Screen name="Tests" component={TestsScreen}/>
           <Stack.Screen name="Storybook" component={StorybookRoot}/>
-          <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
 
           <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
           <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen}/>
