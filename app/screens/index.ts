@@ -1,8 +1,6 @@
 export * from './intro-screen/intro-screen'
 export * from './start-screen/start-screen'
 export * from './tests-screen/tests-screen'
-export * from './webview-screen/webview-screen'
-export * from './services-screen'
 
 export * from './guest-welcome-screen'
 export * from './guest-login-screen'
@@ -27,7 +25,6 @@ export * from './cashier-add-cash-screen'
 export * from './cashier-withdraw-screen'
 export * from './cashier-verification-screen'
 export * from './cashier-transactions-screen'
-// export * from './carousel-screen/carousel-screen'
 
-export * from './login-credentials/login-credentials'
-export * from './login-with-password/login-with-password'
+export * from './login-username/login-username'
+export * from './login-password/login-password'

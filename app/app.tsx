@@ -11,23 +11,23 @@
  */
 import './i18n'
 import './utils/warnings'
-import React, { useEffect, useRef, useState } from 'react'
-import { NavigationContainerRef } from '@react-navigation/native'
-import { initialWindowSafeAreaInsets, SafeAreaProvider } from 'react-native-safe-area-context'
-import { ThemeProvider } from 'react-native-elements'
-import { initFonts, initIcons, initTheme } from './theme'
+import React, {useEffect, useRef, useState} from 'react'
+import {NavigationContainerRef} from '@react-navigation/native'
+import {initialWindowSafeAreaInsets, SafeAreaProvider} from 'react-native-safe-area-context'
+import {ThemeProvider} from 'react-native-elements'
+import {initFonts, initIcons, initTheme} from './theme'
 import * as storage from './utils/storage'
-import { canExit, RootNavigator } from './navigation'
-import { setRootNavigation, useBackButtonHandler, useNavigationPersistence } from './utils/navigation'
-import { RootStore, RootStoreProvider, setupRootStore } from './models'
+import {canExit, RootNavigator} from './navigation'
+import {setRootNavigation, useBackButtonHandler, useNavigationPersistence} from './utils/navigation'
+import {RootStore, RootStoreProvider, setupRootStore} from './models'
 import * as SplashScreen from 'expo-splash-screen'
-import { IntroScreen } from './screens'
+import {IntroScreen} from './screens'
 // This puts screens in a native ViewController or Activity. If you want fully native
 // stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
 // https://github.com/kmagiera/react-native-screens#using-native-stack-navigator
-import { enableScreens } from 'react-native-screens'
-import { getItemAsync, USER_ID, USER_SESSION_ID } from './utils/secure-storage'
-import { View, Text } from 'react-native'
+import {enableScreens} from 'react-native-screens'
+import {getItemAsync, USER_ID, USER_SESSION_ID} from './utils/secure-storage'
+
 enableScreens()
 
 export const NAVIGATION_PERSISTENCE_KEY = 'NAVIGATION_STATE'
@@ -44,7 +44,7 @@ const App: React.FunctionComponent<{}> = () => {
   setRootNavigation(navigationRef)
   useBackButtonHandler(navigationRef, canExit)
 
-  const { initialNavigationState, onNavigationStateChange } = useNavigationPersistence(
+  const {initialNavigationState, onNavigationStateChange} = useNavigationPersistence(
     storage,
     NAVIGATION_PERSISTENCE_KEY,
   )
@@ -53,13 +53,8 @@ const App: React.FunctionComponent<{}> = () => {
     try {
       const sessionId = await getItemAsync(USER_SESSION_ID)
       const userId = await getItemAsync(USER_ID)
-      console.warn(sessionId, userId)
       if (sessionId && userId) {
-        rootStore.setData({ sessionId, userId, isLoggedIn: true, loginError: '' })
-        // await rootStore.checkSession({ userId, sessionId })
-        // if (rootStore.alreadyLogin) {
-        //   rootStore.setLoginStatus(true)
-        // }
+        await rootStore.checkSession({userId, sessionId})
       } else {
         rootStore.setIsLoggedIn(false)
       }
@@ -70,12 +65,13 @@ const App: React.FunctionComponent<{}> = () => {
 
   // Kick off initial async loading actions, like loading fonts and RootStore
   useEffect(() => {
-    ; (async () => {
-      // await SplashScreen.preventAutoHideAsync()
+    ;(async () => {
+      await SplashScreen.preventAutoHideAsync()
       await initFonts()
       await initIcons()
       await initTheme(setRootTheme)
       await setupRootStore(setRootStore)
+      // await validateSessionId()
     })()
   }, [])
 
@@ -91,18 +87,14 @@ const App: React.FunctionComponent<{}> = () => {
   // with your own loading component if you wish.
   if (!rootStore || !rootTheme) return null
 
-  // otherwise, we're ready to render the app
- 
+  // Otherwise, we're ready to render the app
   return (
     <ThemeProvider theme={rootTheme}>
       <RootStoreProvider value={rootStore}>
         <SafeAreaProvider initialSafeAreaInsets={initialWindowSafeAreaInsets}>
-          {/* {rootStore.isLoggedIn */}
-          {/* ?  */}
-          <RootNavigator ref={navigationRef} initialState={initialNavigationState} onStateChange={onNavigationStateChange} />
-          {/*: <AuthNavigator /> */}
-          {/* } */}
-          {hideIntro || <IntroScreen onFinished={() => setHideIntro(true)} />}
+          <RootNavigator ref={navigationRef} initialState={initialNavigationState}
+                         onStateChange={onNavigationStateChange} children={[]}/>
+          {hideIntro || <IntroScreen onFinished={() => setHideIntro(true)}/>}
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

@@ -1,7 +1,7 @@
-import { flow, getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
-import { Environment } from '../environment'
-import { deleteItemAsync, setItemAsync, USER_ID, USER_SESSION_ID } from '../../utils/secure-storage'
-import { GameTableListModel, GameTableModel, UserInformationModel, userInformationModelDefaultValue } from '..'
+import {flow, getEnv, Instance, SnapshotOut, types} from 'mobx-state-tree'
+import {Environment} from '../environment'
+import {deleteItemAsync, setItemAsync, USER_ID, USER_SESSION_ID} from '../../utils/secure-storage'
+import {GameTableListModel, GameTableModel, UserInformationModel, userInformationModelDefaultValue} from '..'
 
 /**
  * A RootStore model.
@@ -56,10 +56,10 @@ export const RootStoreModel = types
       try {
         const result = yield self.environment.api.authenticateUser(credentials)
         if (result.kind === 'ok' && result.data) {
-          const { authToken: sessionId, userId } = result.data
+          const {authToken: sessionId, userId} = result.data
           setItemAsync(USER_SESSION_ID, sessionId).catch(error => console.log(error))
-          setItemAsync(USER_ID, userId.toString()).catch(error => console.warn(error))
-          self.setData({ sessionId, userId, isLoggedIn: true, loginError: '' })
+          setItemAsync(USER_ID, userId.toString()).catch(error => console.log(error))
+          self.setData({sessionId, userId, isLoggedIn: true, loginError: ''})
         } else {
           self.setLoginError(result.kind || result)
         }
@@ -67,34 +67,20 @@ export const RootStoreModel = types
         console.log('Login error : ' + error)
       }
     }),
-    checkSession: flow(function*() {
-      self.isLoggedIn = false
-      console.warn('checkSession')
-      const response = yield self.connector.getAvatarRequest({ sessionId: self.sessionId, userId: self.userId })
-      console.warn('checkSession 2', response)
-      if (response.result === "Success") {
-        // self.alreadyLogin = true
-        // self.userId = userInfo.userId
-        // self.userName = userInfo.userName
-        // self.emailId = userInfo.emailId
-        // self.gameId = userInfo.gameId
-        // self.sessionId = userInfo.sessionId
-        // self.themeEngineObject = userInfo.themeEngineObject
-      } else {
-        throw Object.assign({
-          Error: {
-            'session-err': 'Session error',
-          },
-        })
+    checkSession: flow(function* (sessionData) {
+      self.connector.getLobbySocket(sessionData)
+      const response = yield self.connector.getAvatarRequest(sessionData, 1)
+      if (response && response.result === "Success") {
+        self.setData({sessionId: sessionData.sessionId, userId: sessionData.userId, isLoggedIn: true, loginError: ''})
       }
     }),
-    logoutUser: flow(function*() {
+    logoutUser: flow(function* () {
       try {
         const result = yield self.environment.api.logout(self.sessionId)
         if (result.kind === 'ok') {
           deleteItemAsync(USER_SESSION_ID).catch(error => console.log(error))
           deleteItemAsync(USER_ID).catch(error => console.log(error))
-          self.setData({ sessionId: '', userId: -1, isLoggedIn: false, loginError: '' })
+          self.setData({sessionId: '', userId: -1, isLoggedIn: false, loginError: ''})
         } else {
           self.setLoginError('error')
         }
