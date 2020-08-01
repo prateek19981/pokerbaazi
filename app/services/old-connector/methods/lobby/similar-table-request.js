@@ -1,5 +1,3 @@
-import { self } from '../../connector'
-
 async function similarTablesRequest(tableId, userId, gameType, lobbyId) {
   const request = {
     type: 'SimilarTablesRequest',
@@ -7,17 +5,18 @@ async function similarTablesRequest(tableId, userId, gameType, lobbyId) {
       gameType: gameType,
       lobbyId: lobbyId,
       ofcTable: false,
-      sessionId: self.session.sessionId,
+      sessionId: this.session.sessionId,
       tableId: tableId,
       userId: userId,
     },
   }
 
-  await self.lobbySocket.emit('request', request, (err, data) => {
+  return await this.lobbySocket.emitAsync('request', request, (err, data) => {
     if (err) {
       console.info('Error', err)
       return err
     }
+
     try {
       this.emit('similarTableResponse', JSON.parse(data))
     } catch (err) {
@@ -26,6 +25,7 @@ async function similarTablesRequest(tableId, userId, gameType, lobbyId) {
     }
   })
 }
+
 export default {
   requestMethod: similarTablesRequest,
 }

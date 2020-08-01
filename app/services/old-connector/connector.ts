@@ -4,177 +4,209 @@ import EventEmitter from 'events'
 import loginRequest from './methods/lobby/login-request'
 import logoutRequest from './methods/lobby/logout-request'
 import getLobbyCashGamesList from './methods/lobby/fetch-table-grouping-request'
-import getLobbyCashGamesTableList from './methods/lobby/fetch-table-list-request'
-import getBalanceRequest from './methods/lobby/get-balance-request'
-import cashGameGroupTableRequest from './methods/lobby/cash-game-group-table-request'
+import getBalanceRequest from './methods/lobby/get-user-balance-request'
+import cashGameTableListRequest from './methods/lobby/cash-game-table-list-request'
 import changeGameSettings from './methods/lobby/game-settings-request'
-import getCashGameTable from './methods/lobby/get-cash-game-table-request'
-import refreshTableInfoRequest from './methods/lobby/refresh-table-info-request'
-import similarTablesRequest from './methods/lobby/similar-table-request'
-import tableUserRequest from './methods/lobby/table-user-request'
+import tableSimilarTablesRequest from './methods/lobby/similar-table-request'
+import alreadyOpenTableRequest from './methods/lobby/already-open-table-request'
 import tourneyJoinTable from './methods/lobby/tourney-join-table-request'
-import getAvatarRequest from './methods/lobby/get-avatar-request'
-import initRequest from './methods/game-table/initial-request'
-import waitingListRequest from './methods/game-table/waiting-list-request'
-import chatRequest from './methods/game-table/chat-message-request'
-import joinGameRequest from './methods/game-table/join-table-request'
-import playerNotesRequest from './methods/game-table/player-notes-request'
-import reserveSeatRequest from './methods/game-table/reserved-request'
-import sitOutRequest from './methods/game-table/sit-out-request'
-import smileyRequest from './methods/game-table/smiley-request'
-import leaveSeatRequest from './methods/game-table/stand-request'
-import topUpRequest from './methods/game-table/top-up-request'
-import autoPostBBRStateRequest from './methods/game-table/wait-bb-state-request'
-import callRequest from './methods/game-table/call-request'
-import raiseRequest from './methods/game-table/raise-request'
-import checkRequest from './methods/game-table/check-request'
-import foldRequest from './methods/game-table/fold-request'
-import resetResponse from './methods/game-table/reset-response'
-import roundResponse from './methods/game-table/round-response'
-import roundStopResponse from './methods/game-table/round-stop-response'
-import spectatorResponse from './methods/game-table/spectator-response'
-import startGameResponse from './methods/game-table/start-game-response'
-import stateChangeResponse from './methods/game-table/state-change-response'
-import timeRemainResponse from './methods/game-table/time-remain-response'
-import userActionRequest from './methods/game-table/user-action-request'
-import showCardRequest from './methods/game-table/show-card-request'
-import advancePlayerActionRequest from './methods/game-table/advanced-action-request'
-import runItTwiceRequest from './methods/game-table/run-it-twice-request'
-import straddleRequest from './methods/game-table/straddle-request'
-import autoRebuyTargetRequest from './methods/game-table/auto-re-buy-target-request'
-import userStatisticsRequest from './methods/game-table/user-statistic-request'
-import addOnRequest from './methods/game-table/add-on-request'
-import rebuyRequest from './methods/game-table/rebuy-request'
-import BBTargetRequest from './methods/game-table/bb-target-request'
-import addOnLoadRequest from './methods/game-table/add-on-load-request'
-import autoAddOnTargetRequest from './methods/game-table/auto-add-on-target-request'
-import rebuyButtonRequest from './methods/game-table/rebuy-button-request'
-import burstPopUpRequest from './methods/game-table/burst-pop-up-request'
-import handHistoryRequest from './methods/game-table/hand-history-request'
-import quitTableRequest from './methods/game-table/quit-table-request'
-import topUpLoadRequest from './methods/game-table/top-up-load-request'
-import userProfitLossRequest from './methods/game-table/view-profit-loss-request'
-import sitOutResponse from './methods/game-table/sit-out-response'
-import userBackActionResponse from './methods/game-table/user-back-response'
-import winnerResponse from './methods/game-table/winner-response'
-import flipCardResponse from './methods/game-table/flip-card-response'
-import reservedTimerResponse from './methods/game-table/reserved-timer-response'
-import fetchGameTableRequest from './methods/tourneys/fetch-game-table-request'
+import getAvatarRequest from './methods/lobby/avatar-request'
+import refreshTableInfoResponse from './methods/lobby/refresh-tables-info-response'
+import registeredTourneyDetailsRequest from './methods/lobby/registered-tourney-details-request'
+import tableInitRequest from './methods/game-table/table-init-request'
+import tableWaitingListRequest from './methods/game-table/table-waiting-list-request'
+import tableChatRequest from './methods/game-table/table-chat-message-request'
+import tableJoinGameRequest from './methods/game-table/table-join-table-request'
+import tablePlayerNotesRequest from './methods/game-table/table-player-notes-request'
+import tableReserveSeatRequest from './methods/game-table/table-reserved-request'
+import tableSitOutRequest from './methods/game-table/table-sit-out-request'
+import tableSmileyRequest from './methods/game-table/table-smiley-request'
+import tableLeaveSeatRequest from './methods/game-table/table-leave-seat-request'
+import tableTopUpRequest from './methods/game-table/table-top-up-request'
+import tableAutoPostBBRStateRequest from './methods/game-table/table-wait-bb-state-request'
+import tableCallRequest from './methods/game-table/table-call-request'
+import tableRaiseRequest from './methods/game-table/table-raise-request'
+import tableCheckRequest from './methods/game-table/table-check-request'
+import tableFoldRequest from './methods/game-table/table-fold-request'
+import tableResetResponse from './methods/game-table/table-reset-response'
+import tableRoundResponse from './methods/game-table/table-round-response'
+import tableRoundStopResponse from './methods/game-table/table-round-stop-response'
+import tableSpectatorResponse from './methods/game-table/table-spectator-response'
+import tableStartGameResponse from './methods/game-table/table-start-game-response'
+import tableStateChangeResponse from './methods/game-table/table-state-change-response'
+import tableTimeRemainResponse from './methods/game-table/table-time-remain-response'
+import tableUserActionRequest from './methods/game-table/table-user-action-request'
+import tableShowCardRequest from './methods/game-table/table-show-card-request'
+import tableAdvancePlayerActionRequest from './methods/game-table/table-advanced-action-request'
+import tableRunItTwiceRequest from './methods/game-table/table-run-it-twice-request'
+import tableStraddleRequest from './methods/game-table/table-straddle-request'
+import tableAutoRebuyTargetRequest from './methods/game-table/table-auto-re-buy-target-request'
+import tableUserStatisticsRequest from './methods/game-table/table-user-statistic-request'
+import tableAddOnRequest from './methods/game-table/table-add-on-request'
+import tableRebuyRequest from './methods/game-table/table-rebuy-request'
+import tableBBTargetRequest from './methods/game-table/table-bb-target-request'
+import tableAddOnLoadRequest from './methods/game-table/table-add-on-load-request'
+import tableAutoAddOnTargetRequest from './methods/game-table/table-auto-add-on-target-request'
+import tableRebuyButtonRequest from './methods/game-table/table-rebuy-button-request'
+import tableBurstPopUpRequest from './methods/game-table/table-burst-pop-up-request'
+import tableHandHistoryRequest from './methods/game-table/table-hand-history-request'
+import tableQuitTableRequest from './methods/game-table/quit-table-request'
+import tableTopUpLoadRequest from './methods/game-table/table-top-up-load-request'
+import tableUserProfitLossRequest from './methods/game-table/table-view-profit-loss-request'
+import tableSitOutResponse from './methods/game-table/table-sit-out-response'
+import tableUserBackActionResponse from './methods/game-table/table-user-back-response'
+import tableWinnerResponse from './methods/game-table/table-winner-response'
+import tableFlipCardResponse from './methods/game-table/table-flip-card-response'
+import tableReservedTimerResponse from './methods/game-table/table-reserved-timer-response'
 import scheduleTourneyRequest from './methods/tourneys/schedule-tourneys-reg-request'
 import tourneyDetailsRequest from './methods/tourneys/tourneys-details-request'
 import tourneyJoinNowTableRequest from './methods/tourneys/tourneys-join-now-table-request'
 import tourneyObserveTableRequest from './methods/tourneys/tourneys-observable-table-request'
+import kenisisRakeAndLoyalty from './methods/tourneys/kenisis-rake-and-loyalty-response'
+import tourneyKenisisRakeAndLoyalty from './methods/tourneys/tourney-kenisis-rake-and-loyalty-response'
+import tourneyInfoResponse from './methods/tourneys/tourney-info-response'
+import tourneyMessageResponse from './methods/tourneys/tourney-message-response'
+import tourneyStatusResponse from './methods/tourneys/tourney-status-response'
 
-const modules = [
-  waitingListRequest,
-  chatRequest,
-  joinGameRequest,
-  playerNotesRequest,
-  reserveSeatRequest,
-  sitOutRequest,
-  smileyRequest,
-  leaveSeatRequest,
-  topUpRequest,
-  autoPostBBRStateRequest,
-  callRequest,
-  raiseRequest,
-  checkRequest,
-  foldRequest,
-  resetResponse,
-  roundResponse,
-  roundStopResponse,
-  spectatorResponse,
-  startGameResponse,
-  stateChangeResponse,
-  timeRemainResponse,
-  winnerResponse,
-  sitOutResponse,
-  userBackActionResponse,
-  flipCardResponse,
-  reservedTimerResponse,
+const tableModules = [
+  tableWaitingListRequest,
+  tableChatRequest,
+  tableJoinGameRequest,
+  tablePlayerNotesRequest,
+  tableReserveSeatRequest,
+  tableSitOutRequest,
+  tableSmileyRequest,
+  tableLeaveSeatRequest,
+  tableTopUpRequest,
+  tableAutoPostBBRStateRequest,
+  tableCallRequest,
+  tableRaiseRequest,
+  tableCheckRequest,
+  tableFoldRequest,
+  tableResetResponse,
+  tableRoundResponse,
+  tableRoundStopResponse,
+  tableSpectatorResponse,
+  tableStartGameResponse,
+  tableStateChangeResponse,
+  tableTimeRemainResponse,
+  tableWinnerResponse,
+  tableSitOutResponse,
+  tableUserBackActionResponse,
+  tableFlipCardResponse,
+  tableReservedTimerResponse,
 ]
 
+const lobbyModules = [refreshTableInfoResponse]
+
+const tourneyModules = [
+  kenisisRakeAndLoyalty,
+  tourneyKenisisRakeAndLoyalty,
+  tourneyInfoResponse,
+  tourneyMessageResponse,
+  tourneyStatusResponse,
+]
+
+// Socket.prototype.emit = function (ev) {
+//   if (events.hasOwnProperty(ev)) {
+//     emit.apply(this, arguments);
+//     return this;
+//   }
+//
+//   var args = toArray(arguments);
+//   var packet = {
+//     type: (this.flags.binary !== undefined ? this.flags.binary : hasBin(args)) ? parser.BINARY_EVENT : parser.EVENT,
+//     data: args
+//   };
+//
+//   packet.options = {};
+//   packet.options.compress = !this.flags || false !== this.flags.compress;
+//
+//   // event ack callback
+//   if ('function' === typeof args[args.length - 1]) {
+//     debug('emitting packet with ack id %d', this.ids);
+//     this.acks[this.ids] = args.pop();
+//     packet.id = this.ids++;
+//   }
+//
+//   if (this.connected) {
+//     this.packet(packet);
+//   } else {
+//     this.sendBuffer.push(packet);
+//   }
+//
+//   this.flags = {};
+//
+//   return this;
+// };
 const promisifySocket = function(socket) {
   socket.emitAsync = async function(eventName, request) {
     return new Promise((resolve, reject) => {
       socket.emit(eventName, request, (err, data) => {
-        if (err) reject(err)
-        const args = Array.from(arguments)
-        return args[0] ? reject(new Error(args[0])) : resolve(...args)
+        console.log(err, data)
+        if (err) {
+          console.log(err)
+          reject(err)
+        }
+        // const args = Array.from(arguments)
+        resolve(data)
       })
     })
   }
   return socket
 }
 
-export let self
+export class TableConnector extends EventEmitter.EventEmitter {
+  connector: Connector
 
-export class Connector extends EventEmitter.EventEmitter {
-  session: any = null
+  socket: SocketClient
+  // Game table requests
+  tableInitRequest = tableInitRequest.requestMethod
+  tableFoldRequest = tableFoldRequest.requestMethod
+  tableCallRequest = tableCallRequest.requestMethod
+  tableCheckRequest = tableCheckRequest.requestMethod
+  tableRaiseRequest = tableRaiseRequest.requestMethod
+  tableWaitingListRequest = tableWaitingListRequest.requestMethod
+  tableChatRequest = tableChatRequest.requestMethod
+  tableJoinGameRequest = tableJoinGameRequest.requestMethod
+  tablePlayerNotesRequest = tablePlayerNotesRequest.requestMethod
+  tableReserveSeatRequest = tableReserveSeatRequest.requestMethod
+  tableSitOutRequest = tableSitOutRequest.requestMethod
+  tableSmileyRequest = tableSmileyRequest.requestMethod
+  tableLeaveSeatRequest = tableLeaveSeatRequest.requestMethod
+  tableTopUpRequest = tableTopUpRequest.requestMethod
+  tableAutoPostBBRStateRequest = tableAutoPostBBRStateRequest.requestMethod
+  tableQuitTableRequest = tableQuitTableRequest.requestMethod
+  tableUserProfitLossRequest = tableUserProfitLossRequest.requestMethod
+  tableTopUpLoadRequest = tableTopUpLoadRequest.requestMethod
+  tableUserActionRequest = tableUserActionRequest.requestMethod
+  tableShowCardRequest = tableShowCardRequest.requestMethod
+  tableAdvancePlayerActionRequest = tableAdvancePlayerActionRequest.requestMethod
+  tableStraddleRequest = tableStraddleRequest.requestMethod
+  tableRunItTwiceRequest = tableRunItTwiceRequest.requestMethod
+  tableAutoRebuyTargetRequest = tableAutoRebuyTargetRequest.requestMethod
+  tableUserStatisticsRequest = tableUserStatisticsRequest.requestMethod
+  tableAddOnRequest = tableAddOnRequest.requestMethod
+  tableRebuyRequest = tableRebuyRequest.requestMethod
+  tableBBTargetRequest = tableBBTargetRequest.requestMethod
+  tableAddOnLoadRequest = tableAddOnLoadRequest.requestMethod
+  tableAutoAddOnTargetRequest = tableAutoAddOnTargetRequest.requestMethod
+  tableRebuyButtonRequest = tableRebuyButtonRequest.requestMethod
+  tableBurstPopUpRequest = tableBurstPopUpRequest.requestMethod
+  tableHandHistoryRequest = tableHandHistoryRequest.requestMethod
+  tableSimilarTablesRequest = tableSimilarTablesRequest.requestMethods
 
-  loginSocket: SocketClient
-
-  lobbySocket: SocketClient
-
-  tourneySocket: Array<SocketClient>
-
-  gameSockets: Array<SocketClient>
-
-  eventEmitters: Array<EventEmitter.EventEmitter>
-
-  constructor() {
+  constructor(connector: Connector) {
     super()
-    self = this
+    this.connector = connector
   }
 
-  getLoginSocket() {
-    if (!this.loginSocket) {
-      const params = { ...config.socketParams }
-      const url = `${config.lobbyServerConfig.ws}://${config.lobbyServerConfig.server}:${config.lobbyServerConfig.port}/ws/mainLobby`
-      this.loginSocket = promisifySocket(SocketClient.connect(url, params))
-    }
-    return this.loginSocket
-  }
-
-  getLobbySocket(session) {
-    if (!this.lobbySocket) {
-      const params = { ...config.socketParams, query: { cookie: 'authToken=' + session.sessionId } }
-      const url = `${config.lobbyServerConfig.ws}://${config.lobbyServerConfig.server}:${config.lobbyServerConfig.port}/ws/mainLobby`
-      this.lobbySocket = promisifySocket(SocketClient.connect(url, params))
-    }
-    return this.lobbySocket
-  }
-
-  getTourneySocket(session, roomId, tournamentId, serverId, id) {
-    if (!this.tourneySocket) {
-      this.tourneySocket = []
-    }
-    const lobbyId = '2'
-    const namespace = () => {
-      if (lobbyId === '2') {
-        return '/ws/' + serverId + ':/' + tournamentId + 'TD'
-      } else {
-        return '/ws/' + serverId + ':' + tournamentId + 'T' + roomId
-      }
-    }
-    const params = { ...config.socketParams, query: { cookie: 'authToken=' + session.sessionId } }
-    const tourneyConfig = config.getTourneyServerConfig(id)
-    const url = `${tourneyConfig.ws}://${tourneyConfig.server}:${tourneyConfig.port}${namespace()}`
-    this.tourneySocket.push(promisifySocket(SocketClient.connect(url, params)))
-    return this.tourneySocket
-  }
-
-  async getGameSocket(session, roomId, tournamentId, serverId) {
-    if (!this.gameSockets) {
-      this.gameSockets = []
-      this.eventEmitters = []
-    }
-    const sessionId = this.session.sessionId
+  async getGameSocket(roomId, tournamentId, serverId, lobbyId) {
     const params = {
       ...config.socketParams,
-      query: { cookie: 'authToken=' + sessionId },
+      query: { cookie: 'authToken=' + this.connector.session.sessionId },
     }
-    const lobbyId = '1'
+
     const namespace = () => {
       if (lobbyId === '1') {
         return '/ws/' + roomId
@@ -183,103 +215,138 @@ export class Connector extends EventEmitter.EventEmitter {
       }
     }
     const connectionUrl =
-      config.cashGamesServerConfig.ws +
+      config.qaCashGamesServerConfig.ws +
       '://' +
-      config.cashGamesServerConfig.server +
+      config.qaCashGamesServerConfig.server +
       ':' +
-      config.cashGamesServerConfig.port +
+      config.qaCashGamesServerConfig.port +
       namespace()
 
     const socket = await promisifySocket(SocketClient.connect(connectionUrl, params))
     const event = new EventEmitter.EventEmitter()
 
-    this.eventEmitters.push(event)
-    this.gameSockets.push(socket)
-
-    socket.on('response', data => {
-      const inputJson = JSON.parse(data)
-      let action = inputJson.classObj.action
-      if (inputJson.classObj.actionPerformed) action += ':' + inputJson.classObj.actionPerformed
-      for (const method of modules) {
-        if (action === method.triggerAction) {
-          // console.log(action, 'from connector')
-          for (const handler of method.responseHandlers) {
-            event.emit(
-              handler.mobxEventName,
-              handler.processMethod && handler.processMethod(inputJson.classObj),
-            )
-          }
-          return
-        }
-      }
-    })
+    socket.on('response', data => this.connector.autoResponseHandler(data, lobbyModules))
 
     return { socket, event }
   }
+}
 
-  getEventInstances() {
-    return self.eventEmitters
+export class TourneyConnector extends EventEmitter.EventEmitter {
+  connector: Connector
+
+  socket: SocketClient
+  scheduleTourneyRequest = scheduleTourneyRequest.requestMethod
+  tourneyDetailsRequest = tourneyDetailsRequest.requestMethod
+  alreadyOpenTableRequest = alreadyOpenTableRequest.requestMethod
+  tourneyJoinNowTableRequest = tourneyJoinNowTableRequest.requestMethod
+  tourneyObserveTableRequest = tourneyObserveTableRequest.requestMethod
+  tourneyJoinTable = tourneyJoinTable.requestMethod
+
+  constructor(connector: Connector) {
+    super()
+    this.connector = connector
   }
 
-  disconnectGameSocket(index) {
-    if (this.gameSockets) {
-      this.gameSockets[index].disconnect()
-      this.gameSockets[index].close()
-      this.gameSockets.splice(index, 1)
-      this.eventEmitters.splice(index, 1)
-      // console.info('Game socket at ', index, ' disconnected')
+  // Didn't get better name
+  disconnectSocket() {
+    if (this.socket) {
+      this.socket.disconnect()
+      this.socket.close()
     }
   }
 
-  initRequest = initRequest.requestMethod
-  waitingListRequest = waitingListRequest.requestMethod
-  chatRequest = chatRequest.requestMethod
-  joinGameRequest = joinGameRequest.requestMethod
-  playerNotesRequest = playerNotesRequest.requestMethod
-  reserveSeatRequest = reserveSeatRequest.requestMethod
-  sitOutRequest = sitOutRequest.requestMethod
-  smileyRequest = smileyRequest.requestMethod
-  leaveSeatRequest = leaveSeatRequest.requestMethod
-  topUpRequest = topUpRequest.requestMethod
-  autoPostBBRStateRequest = autoPostBBRStateRequest.requestMethod
+  getSocket(roomId, tournamentId, serverId, id) {
+    const namespace = '/ws/' + serverId + ':' + tournamentId + 'TD'
+
+    const params = {
+      ...config.socketParams,
+      query: { cookie: 'authToken=' + this.connector.session.sessionId },
+    }
+    const tourneyConfig = config.getTourneyServerConfig(id)
+    const url = `${tourneyConfig.ws}://${tourneyConfig.server}:${tourneyConfig.port}${namespace}`
+    const socket = promisifySocket(SocketClient.connect(url, params))
+    socket.on('response', data => this.connector.autoResponseHandler(data, tourneyModules))
+
+    return (this.socket = socket)
+  }
+}
+
+export class Connector extends EventEmitter.EventEmitter {
+  session: any = null
+
+  loginSocket: SocketClient
+
+  lobbySocket: SocketClient
+
+  table: TableConnector
+
+  tourneys: TourneyConnector
+
+  cashGames
+  getAvatarRequest = getAvatarRequest.requestMethod
   getBalanceRequest = getBalanceRequest.requestMethod
-  quitTableRequest = quitTableRequest.requestMethod
-  userProfitLossRequest = userProfitLossRequest.requestMethod
-  topUpLoadRequest = topUpLoadRequest.requestMethod
-  foldRequest = foldRequest.requestMethod
-  callRequest = callRequest.requestMethod
-  checkRequest = checkRequest.requestMethod
-  raiseRequest = raiseRequest.requestMethod
-  userActionRequest = userActionRequest.requestMethod
-  showCardRequest = showCardRequest.requestMethod
-  advancePlayerActionRequest = advancePlayerActionRequest.requestMethod
-  runItTwiceRequest = runItTwiceRequest.requestMethod
-  straddleRequest = straddleRequest.requestMethod
-  autoRebuyTargetRequest = autoRebuyTargetRequest.requestMethod
-  userStatisticsRequest = userStatisticsRequest.requestMethod
-  addOnRequest = addOnRequest.requestMethod
-  rebuyRequest = rebuyRequest.requestMethod
-  BBTargetRequest = BBTargetRequest.requestMethod
-  addOnLoadRequest = addOnLoadRequest.requestMethod
-  autoAddOnTargetRequest = autoAddOnTargetRequest.requestMethod
-  rebuyButtonRequest = rebuyButtonRequest.requestMethod
-  burstPopUpRequest = burstPopUpRequest.requestMethod
-  handHistoryRequest = handHistoryRequest.requestMethod
+
+  constructor() {
+    super()
+    // Discuss, should they be created here or in a separate method
+    this.table = new TableConnector(this)
+    this.tourneys = new TourneyConnector(this)
+  }
+
   logoutRequest = logoutRequest.requestMethod
   loginRequest = loginRequest.requestMethod
+
+  createTableInstance() {
+    this.table = new TableConnector(this)
+    return this.table
+  }
+
+  createTourneyInstance() {
+    this.tourneys = new TourneyConnector(this)
+    return this.tourneys
+  }
+
   getLobbyCashGamesList = getLobbyCashGamesList.requestMethod
-  getLobbyCashGamesTableList = getLobbyCashGamesTableList.requestMethod
-  getAvatarRequest = getAvatarRequest.requestMethod
-  fetchGameTableRequest = fetchGameTableRequest.requestMethod
-  scheduleTourneyRequest = scheduleTourneyRequest.requestMethod
-  tourneyDetailsRequest = tourneyDetailsRequest.requestMethod
-  tourneyJoinNowTableRequest = tourneyJoinNowTableRequest.requestMethod
-  tourneyObserveTableRequest = tourneyObserveTableRequest.requestMethod
-  cashGameGroupTableRequest = cashGameGroupTableRequest.requestMethod
+  cashGameTableListRequest = cashGameTableListRequest.requestMethod
   changeGameSettings = changeGameSettings.requestMethod
-  getCashGameTable = getCashGameTable.requestMethod
-  refreshTableInfoRequest = refreshTableInfoRequest.requestMethod
-  similarTablesRequest = similarTablesRequest.requestMethod
-  tableUserRequest = tableUserRequest.requestMethod
-  tourneyJoinTable = tourneyJoinTable.requestMethod
+  registeredTourneyDetailsRequest = registeredTourneyDetailsRequest.requestMethod
+
+  async getLoginSocket(sessionId) {
+    const params = {
+      ...config.socketParams,
+      query: { cookie: 'authToken=' + sessionId },
+    }
+    const url = `${config.lobbyServerConfig.ws}://${config.lobbyServerConfig.server}:${config.lobbyServerConfig.port}/ws/mainLobby`
+    this.loginSocket = promisifySocket(SocketClient.connect(url, params))
+    return this.loginSocket
+  }
+
+  getLobbySocket() {
+    const params = {
+      ...config.socketParams,
+      query: { cookie: 'authToken=' + this.session.sessionId },
+    }
+    const url = `${config.lobbyServerConfig.ws}://${config.lobbyServerConfig.server}:${config.lobbyServerConfig.port}/ws/mainLobby`
+    this.lobbySocket = promisifySocket(SocketClient.connect(url, params))
+
+    this.lobbySocket.on('response', data => this.autoResponseHandler(data, tableModules))
+    return this.lobbySocket
+  }
+
+  autoResponseHandler(data, modules) {
+    const inputJson = JSON.parse(data)
+    let action = inputJson.classObj.action
+    if (inputJson.classObj.actionPerformed) action += ':' + inputJson.classObj.actionPerformed
+    for (const method of modules) {
+      if (action === method.triggerAction) {
+        for (const handler of method.responseHandlers) {
+          this.emit(
+            handler.mobxEventName,
+            handler.processMethod && handler.processMethod(inputJson.classObj),
+          )
+        }
+        return
+      }
+    }
+  }
 }

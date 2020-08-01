@@ -1,4 +1,5 @@
-const timeOut = 15000
+const RESPONSE_TIMEOUT = 15000
+
 const cyrb53 = function(str, seed = 0) {
   let h1 = 0xdeadbeef ^ seed
   let h2 = 0x41c6ce57 ^ seed
@@ -26,25 +27,29 @@ const parseCashGameGroupingDetails = data => {
   return result.sort((a, b) => b.playersCount - a.playersCount)
 }
 
-async function getLobbyCashGamesList(session) {
-  const socket = this.getLobbySocket(session)
+async function getLobbyCashGamesList() {
+  const socket = await this.getLobbySocket()
+
   const request = {
     type: 'TableRequest',
     classObj: {
       lobbyId: 1,
       gameId: 0,
       gameType: 1,
-      sessionId: this.session ? this.session.sessionId : session.sessionId,
-      userId: this.session ? this.session.userId : session.userId,
+      sessionId: this.session.sessionId,
+      userId: this.session.userId,
     },
   }
-  const timeout = setTimeout(() => {
-    return new Error('Lobby cash games list request timed out')
-  }, timeOut)
 
-  await socket.emit('request', request, (err, data) => {
-    clearTimeout(timeout)
+  const responseTimeout = setTimeout(() => {
+    return new Error('Lobby cash games list request timed out')
+  }, RESPONSE_TIMEOUT)
+
+  return await socket.emitAsync('request', request, (err, data) => {
+    clearTimeout(responseTimeout)
+
     if (err) return err
+
     try {
       const parsed = JSON.parse(data)
       const output = parseCashGameGroupingDetails(parsed)
@@ -55,6 +60,7 @@ async function getLobbyCashGamesList(session) {
     }
   })
 }
+
 export default {
   requestMethod: getLobbyCashGamesList,
 }
