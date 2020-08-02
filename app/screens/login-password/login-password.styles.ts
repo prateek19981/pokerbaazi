@@ -1,5 +1,5 @@
-import {StyleSheet, TextStyle, ViewStyle} from 'react-native'
-import {palette} from '../../theme/palette'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { palette } from '../../theme/palette'
 
 export default StyleSheet.create({
   CardViewParentView: {
@@ -74,7 +74,9 @@ export default StyleSheet.create({
   } as TextStyle,
 
   LoginView: {
-    marginVertical: 16
+    marginBottom: 22,
+    marginTop: 12,
+    paddingHorizontal: 10
   } as ViewStyle,
 
   LoginWithPhoneView: {
@@ -88,18 +90,15 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   NextButtonContainer: {
-    marginHorizontal: 10,
     borderRadius: 5,
     height: 50,
     backgroundColor: palette.blue_04,
     justifyContent: 'center',
-    alignItems: 'center',
   } as ViewStyle,
 
   NextText: {
     color: palette.white,
     fontSize: 16,
-    lineHeight: 19,
   } as TextStyle,
 
   ScrollViewStyle: {
@@ -111,7 +110,7 @@ export default StyleSheet.create({
     borderRadius: 6,
     marginHorizontal: 20,
 
-    shadowColor: "#000",
+    shadowColor: palette.black,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -135,8 +134,10 @@ export default StyleSheet.create({
   } as TextStyle,
 
   TextInput: {
-    height: 60,
+    marginTop: 20,
     backgroundColor: palette.transparent,
     fontSize: 14,
+    color: palette.darkGrey,
+    marginBottom: -10,
   },
 })
