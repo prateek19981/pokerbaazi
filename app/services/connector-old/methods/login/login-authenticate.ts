@@ -25,9 +25,9 @@ async function authenticate(this: LoginConnector, username, password, authToken)
 
   socket.on('connect_error', (err) => console.log('connect_error: ', JSON.stringify(err)))
 
+  // console.log(socket.protocol)
   // process.env.DEBUG='*'
   // console.log('process.env: ', process.env)
-
   // await delay(10000)
 
   try {

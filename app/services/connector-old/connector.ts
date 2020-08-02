@@ -7,10 +7,9 @@ const DEFAULT_RESPONSE_TIMEOUT = 5000
 
 const SOCKET_PARAMS = {
   transports: ['websocket'],
-  // query: 'mobileRequest=1',
   multiplex: false,
-  reconnection: true,
-  reconnectionAttempts: 2, // 5 sec
+  reconnection: false,
+  reconnectionAttempts: 5,
 }
 
 export interface ConnectorConfig {
@@ -38,7 +37,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   openSocket(url, params): SocketClient {
     if (!this._socket) {
-      const socket = SocketClient.connect(url, params)
+      const socket = SocketClient.connect(url, {...SOCKET_PARAMS, ...params})
       socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
         return new Promise((resolve, reject) => {
           const timer = setTimeout(() => reject(new Error(`Response timed out: ${timeout}`)), timeout)
@@ -87,8 +86,14 @@ export class LoginConnector extends BaseConnector {
 
   getSocket(authToken): SocketClient {
     const config = this.getConfig()
-    const params = {...SOCKET_PARAMS, query: {cookie: 'authToken=' + authToken, authToken: authToken}}
-    return this.openSocket(`${config.OLD_LOBBY}/ws/mainLobby`, params)
+    const params = {query: {cookie: 'authToken=' + authToken}}
+    const url = `${config.OLD_LOBBY}/ws/mainLobby`
+    // return this.openSocket(`ws://localhost:3000/ws/mainLobby`, params)
+
+    console.log('url: ', url)
+    console.log('params: ', params)
+
+    return this.openSocket(url, params)
   }
 
 }

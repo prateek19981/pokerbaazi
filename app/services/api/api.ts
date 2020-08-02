@@ -18,15 +18,10 @@ export class Api {
   }
 
   setup() {
-
-    console.log('Calling API::setup: ', this.config)
-
     this.client = create({
       baseURL: this.config.API_URL,
       timeout: this.config.API_TIMEOUT,
-      headers: {
-        Accept: 'application/json',
-      },
+      headers: {Accept: 'application/json'},
     })
   }
 

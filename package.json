@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "0.0.18+staging.hard.force",
+  "version": "0.0.1",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "expo start",
@@ -20,14 +20,13 @@
     "hack:types-react-test-renderer": "rimraf node_modules/@types/react-test-renderer/node_modules/@types",
     "lint": "eslint app storybook test --fix --ext .js,.ts,.tsx",
     "patch": "patch-package",
-    "postinstall": "node bin/post-install",
+    "postinstall": "solidarity",
     "prepare": "npm-run-all patch hack:*",
     "storybook": "start-storybook -p 9001 -c ./storybook",
-    "test": "jest --config=./test/jest.config.js",
+    "test": "jest",
     "adb": "adb reverse tcp:9090 tcp:9090 && adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9001 tcp:9001 && adb reverse tcp:8081 tcp:8081"
   },
   "dependencies": {
-    "ignite-cli": "^3.5.2",
     "@react-native-community/blur": "^3.6.0",
     "@react-native-community/netinfo": "5.9.2",
     "@react-native-community/async-storage": "^1.11.0",
