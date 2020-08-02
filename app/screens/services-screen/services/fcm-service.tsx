@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useRef} from "react"
+import React, {useEffect, useRef, useState} from "react"
 import {Alert, Clipboard, Switch, Text, TouchableOpacity} from "react-native"
 import {Box} from '../components/box'
 import {FCM} from '../../../services/fcm'
@@ -9,7 +9,7 @@ export interface FCMServiceProps {
 }
 
 export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
-  const fcm =  useRef(new FCM()).current
+  const fcm = useRef(new FCM()).current
   const notify = useRef(new Notification()).current
   const [active, setActive] = useState<boolean>(false)
   const [subscription, setSubscription] = useState<string>(null)
@@ -27,7 +27,8 @@ export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
 
   const showAlert = ({title, body}) => Alert.alert(title, body,
     [{
-      text: 'OK', onPress: () => {
+      text: 'OK',
+      onPress: () => {
       }
     }],
     {cancelable: false},

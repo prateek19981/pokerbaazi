@@ -1,5 +1,5 @@
-import React, { ReactNode } from 'react'
-import { View, Text, ViewStyle } from 'react-native'
+import React, {ReactNode} from 'react'
+import {Text, View, ViewStyle} from 'react-native'
 import styles from './box.styles'
 
 export interface BoxProps {
@@ -41,7 +41,7 @@ export const BoxHeader = ({
 export const BoxBody = ({ header, children }: BoxProps) => {
   return (
     <View style={[
-      styles.body, 
+      styles.body,
       header !== null && styles.hr
     ]}>
       { children }

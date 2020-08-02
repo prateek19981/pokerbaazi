@@ -1,7 +1,8 @@
 import Constants from 'expo-constants'
-const isExpo = Constants.appOwnership === 'expo';
+
+const isExpo = Constants.appOwnership === 'expo'
 
 const constants = {
-    isExpo
+  isExpo
 }
-export default constants;
+export default constants

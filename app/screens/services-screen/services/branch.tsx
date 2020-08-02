@@ -1,14 +1,12 @@
-import React, { useEffect } from "react"
-import { TouchableOpacity, Text } from "react-native"
-import branch, { BranchEvent } from 'react-native-branch'
-import { Box } from '../components/box'
+import React, {useEffect} from "react"
+import {Text, TouchableOpacity} from "react-native"
+import branch, {BranchEvent} from 'react-native-branch'
+import {Box} from '../components/box'
 
 export interface BranchServiceProps {
 }
 
-
-export const BranchService: React.FunctionComponent<BranchServiceProps> =  () => {
- 
+export const BranchService: React.FunctionComponent<BranchServiceProps> = () => {
   useEffect(() => {
     branch.setIdentity("testID")
   }, [])

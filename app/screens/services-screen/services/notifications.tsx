@@ -1,27 +1,27 @@
-import React, { useEffect } from "react"
-import { TouchableOpacity, Text } from "react-native"
-import { Notification } from '../../../services/notification'
-import { Box } from '../components/box'
-const debag = (...args) =>  __DEV__ && console.log(...args)
+import React, {useEffect} from "react"
+import {Text, TouchableOpacity} from "react-native"
+import {Notification} from '../../../services/notification'
+import {Box} from '../components/box'
+
+const debag = (...args) => __DEV__ && console.log(...args)
 
 export interface NotificationsServiceProps {
 }
 
-const notify = new Notification(notification => debag(notification));
+const notify = new Notification(notification => debag(notification))
 
 export const NotificationsService: React.FunctionComponent<NotificationsServiceProps> = () => {
+  useEffect(() => {
+    async function checkPushNotificationsPermissions() {
+      notify.checkPermissions()
+    }
 
-    useEffect(() => {
-        async function checkPushNotificationsPermissions() {
-            notify.checkPermissions()
-        }
-        checkPushNotificationsPermissions()
-    })
+    checkPushNotificationsPermissions()
+  })
 
   const display = () => {
-    notify.display({ title: 'Hot Title', message: 'Hot Message' })
+    notify.display({title: 'Hot Title', message: 'Hot Message'})
   }
-
 
   return (
     <Box

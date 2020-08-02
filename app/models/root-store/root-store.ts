@@ -1,7 +1,7 @@
 import {flow, getEnv, Instance, SnapshotOut, types} from 'mobx-state-tree'
 import {Environment} from '../environment'
 import {deleteItemAsync, setItemAsync, USER_ID, USER_SESSION_ID} from '../../utils/secure-storage'
-import {GameTableListModel, GameTableModel, UserInformationModel, userInformationModelDefaultValue} from '..'
+import {GameTableListModel, UserInformationModel, userInformationModelDefaultValue} from '..'
 
 /**
  * A RootStore model.

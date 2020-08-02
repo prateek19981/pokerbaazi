@@ -39,10 +39,10 @@ export function LobbyNavigator() {
   return (
     <LobbyTabs.Navigator tabBarOptions={tabBarOptions}>
       <LobbyTabs.Screen name="Home" component={LoginUsername} options={getTabOptions('home')}/>
-      {/*<LobbyTabs.Screen name="Rewards" component={LobbyRewardsScreen} options={getTabOptions('rewards')}/>*/}
-      {/*<LobbyTabs.Screen name="Explore" component={LobbyExploreScreen} options={getTabOptions('explore')}/>*/}
-      {/*<LobbyTabs.Screen name="Cashier" component={LobbyCashierScreen} options={getTabOptions('cashier')}/>*/}
-      {/*<LobbyTabs.Screen name="More" component={LobbyMoreScreen} options={getTabOptions('more')}/>*/}
+      {/* <LobbyTabs.Screen name="Rewards" component={LobbyRewardsScreen} options={getTabOptions('rewards')}/> */}
+      {/* <LobbyTabs.Screen name="Explore" component={LobbyExploreScreen} options={getTabOptions('explore')}/> */}
+      {/* <LobbyTabs.Screen name="Cashier" component={LobbyCashierScreen} options={getTabOptions('cashier')}/> */}
+      {/* <LobbyTabs.Screen name="More" component={LobbyMoreScreen} options={getTabOptions('more')}/> */}
     </LobbyTabs.Navigator>
   )
 }

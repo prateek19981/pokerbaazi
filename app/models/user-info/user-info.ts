@@ -1,4 +1,4 @@
-import { Instance, SnapshotOut, types } from 'mobx-state-tree'
+import {Instance, SnapshotOut, types} from 'mobx-state-tree'
 
 export const userInformationModelDefaultValue = {
   userNickname: 'User Nick Name',
@@ -10,7 +10,8 @@ export const userInformationModelDefaultValue = {
     'open-face': 0,
     'freerolls': 0,
     'sit-and-go': 0,
-  }}
+  }
+}
 
 export const UserInformationModel = types
   .model('UserInformationModel', {

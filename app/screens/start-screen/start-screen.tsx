@@ -6,7 +6,7 @@ import ArrowIcon from './assets/arrow.svg'
 import getVersion from '../../utils/version'
 import isStandalone from '../../utils/standalone'
 import {useStores} from '../../models'
-import { observer } from 'mobx-react-lite'
+import {observer} from 'mobx-react-lite'
 
 export const StartScreen: React.FunctionComponent = observer((props) => {
   const version = getVersion()
@@ -66,7 +66,7 @@ export const StartScreen: React.FunctionComponent = observer((props) => {
         }
         {rootStore.isLoggedIn ? <TouchableOpacity onPress={rootStore.logoutUser}>
           <Text>Logout</Text>
-        </TouchableOpacity> :null}
+        </TouchableOpacity> : null}
       </ScrollView>
     </>
   )

@@ -18,7 +18,6 @@ interface StubPageProps {
 }
 
 export const StubPage: React.FunctionComponent<StubPageProps> = (props) => {
-
   const {
     barStyle = null,
     modal = false,
