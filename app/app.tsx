@@ -93,7 +93,7 @@ const App: React.FunctionComponent<{}> = () => {
       <RootStoreProvider value={rootStore}>
         <SafeAreaProvider initialSafeAreaInsets={initialWindowSafeAreaInsets}>
           <RootNavigator ref={navigationRef} initialState={initialNavigationState}
-                         onStateChange={onNavigationStateChange} children={[]}/>
+            onStateChange={onNavigationStateChange} children={[]}/>
           {hideIntro || <IntroScreen onFinished={() => setHideIntro(true)}/>}
         </SafeAreaProvider>
       </RootStoreProvider>

@@ -55,7 +55,7 @@ export const StartScreen: React.FunctionComponent = observer((props) => {
         {
           startLinks.map((item, index) => item.enabled && (
             <TouchableOpacity key={index} style={styles.Card} onPress={() => navigation.navigate(item.path)}
-                              activeOpacity={0.60}>
+              activeOpacity={0.60}>
               <Image style={styles.CardImage} source={require('./assets/door.png')}/>
               <View style={styles.CardContent}>
                 <Text style={styles.CardContentTitle}>{item.title}</Text>

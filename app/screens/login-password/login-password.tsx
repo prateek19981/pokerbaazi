@@ -78,7 +78,7 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
                     inputStyle={styles.TextInput}
                     secureTextEntry={!isPasswordVisible}
                     rightIcon={<TouchableOpacity onPress={togglePasswordVisibility}
-                                                 style={{ width: 20 }}><ViewIcon/></TouchableOpacity>}
+                      style={{ width: 20 }}><ViewIcon/></TouchableOpacity>}
                     rightIconContainerStyle={{ width: 20, marginBottom: -10 }}
                   />
                 </View>
