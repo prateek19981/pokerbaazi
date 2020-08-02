@@ -1,5 +1,5 @@
-import {StyleSheet, TextStyle, ViewStyle} from 'react-native'
-import {palette} from '../../theme/palette'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { palette } from '../../theme/palette'
 
 export const loginUsernameStyles = StyleSheet.create({
 
@@ -9,7 +9,7 @@ export const loginUsernameStyles = StyleSheet.create({
     marginTop: 13,
     marginHorizontal: 20,
 
-    shadowColor: "#000",
+    shadowColor: palette.black,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -79,13 +79,18 @@ export const loginUsernameStyles = StyleSheet.create({
 
   SocialLoginButton: {
     height: 40,
-    justifyContent: 'flex-end',
-    backgroundColor: palette.transparent
+    backgroundColor: palette.transparent,
   } as ViewStyle,
 
   SocialLoginButtonText: {
     fontSize: 12,
     color: palette.black,
+  } as TextStyle,
+
+  SocialLoginButtonIcon: {
+    width: 18,
+    height: 18,
+    marginEnd: 7,
   } as TextStyle,
 
   GoogleCardViewContainer: {
@@ -97,7 +102,7 @@ export const loginUsernameStyles = StyleSheet.create({
     marginRight: 10,
     borderRadius: 4,
 
-    shadowColor: "#000",
+    shadowColor: palette.black,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -238,8 +243,9 @@ export const loginUsernameStyles = StyleSheet.create({
   } as TextStyle,
 
   TextInput: {
-    height: 60,
     backgroundColor: palette.transparent,
     fontSize: 14,
+    color: palette.darkGrey,
+    marginBottom: -10
   },
 })

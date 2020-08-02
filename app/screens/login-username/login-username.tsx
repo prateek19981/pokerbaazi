@@ -1,5 +1,5 @@
 import * as React from 'react'
-import {useState} from 'react'
+import { useState } from 'react'
 import {
   Keyboard,
   KeyboardAvoidingView,
@@ -7,7 +7,6 @@ import {
   ScrollView,
   StatusBar,
   Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native'
@@ -16,13 +15,13 @@ import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
 
 // import { Card } from 'react-native-paper'
-import {SafeAreaView} from 'react-native-safe-area-context'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
-import {loginUsernameStyles as styles} from './login-username.styles'
-import {palette} from '../../theme/palette'
+import { loginUsernameStyles as styles } from './login-username.styles'
+import { palette } from '../../theme/palette'
 // import { LoginInput } from '../../components'
 import { validate } from '../../utils/validate'
-import { Button,Input } from 'react-native-elements'
+import { Button, Input } from 'react-native-elements'
 
 const buttonActiveOpacity = 0.6
 
@@ -41,17 +40,17 @@ export interface LoginCredentialsProps {
   navigation: any
 }
 
-export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({navigation}) => {
+export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ navigation }) => {
   const [emailMobileUsername, setEmailMobileUsername] = useState('')
   const [errorMsgForEmailMobileUsername, setErrorMsgForEmailMobileUsername] = useState('')
 
   const onSubmit = () => {
     Keyboard.dismiss()
-    const error = validate(userNameConstraints, {emailMobileUsername})
+    const error = validate(userNameConstraints, { emailMobileUsername })
     if (error && error.emailMobileUsername) {
       setErrorMsgForEmailMobileUsername(error.emailMobileUsername[0])
     } else {
-      navigation.navigate('LoginPassword', {userName: emailMobileUsername})
+      navigation.navigate('LoginPassword', { userName: emailMobileUsername })
     }
   }
 
@@ -84,7 +83,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({n
                 buttonStyle={styles.SocialLoginButton}
                 titleStyle={styles.SocialLoginButtonText}
                 onPress={() => console.warn('navigateToDrawer')}
-                icon={<Facebook/>}
+                icon={<View style={styles.SocialLoginButtonIcon}><Facebook /></View>}
               />
               <Button
                 title='Google'
@@ -94,7 +93,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({n
                 buttonStyle={styles.SocialLoginButton}
                 titleStyle={styles.SocialLoginButtonText}
                 onPress={() => console.warn('navigateToDrawer')}
-                icon={<Google/>}
+                icon={<View style={styles.SocialLoginButtonIcon}><Google /></View>}
               />
             </View>
             <View>
@@ -103,19 +102,21 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({n
             <View style={styles.MarginH10}>
               <Input
                 placeholder='Email/Mobile/Username'
+                placeholderTextColor={palette.darkGrey}
                 errorMessage={errorMsgForEmailMobileUsername}
                 onChangeText={handleOnTextChange}
                 value={emailMobileUsername}
                 onSubmitEditing={onSubmit}
-                errorStyle={styles.ErrorText}
                 inputStyle={styles.TextInput}
+                errorStyle={styles.ErrorText}
               />
             </View>
             <View style={styles.LoginButtonWrapperContainer}>
               <Button
-                title='Next'
+                title='NEXT'
                 type='solid'
                 raised={true}
+                disabled={!emailMobileUsername}
                 buttonStyle={styles.NextButtonContainer}
                 titleStyle={styles.NextText}
                 onPress={onSubmit}
