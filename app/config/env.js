@@ -5,7 +5,7 @@ const defaultConfig = {
 
 const mergedConfig = {
   ...defaultConfig,
-  ...require('./env.json')
+  ...require('./env.json'),
 }
 
 const MODE = {

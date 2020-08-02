@@ -1,11 +1,11 @@
 import * as SFS2X from 'sfs2x-api'
-import { WAITING_LIST_REQUEST } from "../sfs-connector-methods"
+import { WAITING_LIST_REQUEST } from '../sfs-connector-methods'
 
 export default async function waitingListRequest(joinWaitingList, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
-      joinWaitingList: joinWaitingList
+      joinWaitingList: joinWaitingList,
     })
     data.putUtfString('data', params)
     this.sfs.send(new SFS2X.ExtensionRequest(WAITING_LIST_REQUEST, data, room))

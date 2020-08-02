@@ -147,7 +147,7 @@ export interface LottieProps {
 export const LottieView: React.FunctionComponent<LottieProps> = props => {
   return !isStandalone ? (
     <View style={props.style}>
-      <Image style={{width: '100%', height: '100%'}} source={require('./stub.png')}/>
+      <Image style={{ width: '100%', height: '100%' }} source={require('./stub.png')}/>
     </View>
   ) : (
     // @ts-ignore

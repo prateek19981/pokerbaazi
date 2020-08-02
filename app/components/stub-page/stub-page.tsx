@@ -42,7 +42,7 @@ export const StubPage: React.FunctionComponent<StubPageProps> = (props) => {
           key={key}
           icon={headerLinks[key]}
           onPress={() => navigation.navigate(key)}
-        />)
+        />),
       )}
     </View>
   )

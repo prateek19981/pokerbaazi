@@ -6,7 +6,7 @@ export default async function sitOutRequest(doSitOut, sitOutType, room) {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
       doSitOut: doSitOut,
-      sitOutType: sitOutType
+      sitOutType: sitOutType,
     })
     data.putUtfString('data', params)
     this.sfs.send(new SFS2X.ExtensionRequest(SITOUT_REQUEST, data, room))
