@@ -1,8 +1,8 @@
 import React, { FunctionComponent, useEffect } from 'react'
-// import {Text } from 'react-native'
 import { addons } from '@storybook/addons'
-import { configure, getStorybookUI } from '@storybook/react-native'
-
+import { configure, getStorybookUI, getStorybook } from '@storybook/react-native'
+import { createDrawerNavigator } from '@react-navigation/drawer'
+require('../app/stories')
 declare let module
 
 addons.setConfig({
@@ -60,14 +60,17 @@ addons.setConfig({
   selectedPanel: undefined,
 })
 
-configure(() => require('./storybook-registry'), module)
+configure(() => {}, module)
 
-const StorybookUI = getStorybookUI({
+getStorybookUI({
   port: 9001,
   host: 'localhost',
   onDeviceUI: false,
   asyncStorage: require('react-native').AsyncStorage,
 })
+
+const Drawer = createDrawerNavigator()
+const storyBook = getStorybook()
 
 export const StorybookRoot: FunctionComponent = () => {
   useEffect(() => {
@@ -77,12 +80,19 @@ export const StorybookRoot: FunctionComponent = () => {
       if (typeof __TEST__ === 'undefined' || !__TEST__) {
         const Reactotron = require('../app/services/reactotron')
         const reactotron = new Reactotron.Reactotron()
-        reactotron.setup()
+        await reactotron.setup()
       }
     })()
   }, [])
 
-  return <>
-    <StorybookUI/>
-  </>
+  return (
+    <Drawer.Navigator>
+      {storyBook &&
+        storyBook.map(storyItem =>
+          storyItem.stories.map(story => (
+            <Drawer.Screen key={story.name} name={story.name} component={story.render}/>
+          )),
+        )}
+    </Drawer.Navigator>
+  )
 }
