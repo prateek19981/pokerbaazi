@@ -19,8 +19,10 @@
     "hack:types-react-native": "rimraf node_modules/@types/react-native/node_modules/@types",
     "hack:types-react-test-renderer": "rimraf node_modules/@types/react-test-renderer/node_modules/@types",
     "lint": "eslint app storybook test --fix --ext .js,.ts,.tsx",
-    "postinstall": "npm-run-all -s solidarity patch-package",
+    "patch": "patch-package",
+    "postinstall": "npm-run-all -s solidarity patch",
     "prepare": "npm-run-all patch hack:*",
+    "solidarity": "solidarity",
     "storybook": "start-storybook -p 9001 -c ./storybook",
     "test": "jest --config=./test/jest.config.js",
     "adb": "adb reverse tcp:9090 tcp:9090 && adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9001 tcp:9001 && adb reverse tcp:8081 tcp:8081"

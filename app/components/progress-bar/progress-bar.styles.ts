@@ -1,4 +1,4 @@
-import { ViewStyle, StyleSheet } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 
 import { colors } from '../../theme'
 
@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     height: 10,
     borderRadius: 7,
     backgroundColor: colors.palette.lighterGrey,
-    overflow: 'hidden'
+    overflow: 'hidden',
   } as ViewStyle,
 
   Progress: {

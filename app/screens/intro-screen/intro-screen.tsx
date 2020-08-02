@@ -1,5 +1,5 @@
-import React, { FunctionComponent, useCallback, useRef, useState, useEffect } from 'react'
-import { Animated, Image, StatusBar, Easing, Text, InteractionManager } from 'react-native'
+import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
+import { Animated, Image, StatusBar, Text } from 'react-native'
 import * as SplashScreen from 'expo-splash-screen'
 import { timing } from '../../theme'
 import { isFunction } from 'lodash'
@@ -71,31 +71,31 @@ export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
   const logoTranslateY = animatedValue.interpolate({
     inputRange: [0, 1],
     outputRange: [0, -LOGO_TRANSLATE_Y],
-    extrapolate: 'clamp'
+    extrapolate: 'clamp',
   })
 
   const logoTextOpacity = animatedValue.interpolate({
     inputRange: [1, 1.5],
     outputRange: [0, 1],
-    extrapolate: 'clamp'
+    extrapolate: 'clamp',
   })
 
   const textOpacity = animatedValue.interpolate({
     inputRange: [1.5, 2],
     outputRange: [0, 1],
-    extrapolate: 'clamp'
+    extrapolate: 'clamp',
   })
 
   const footerOpacity = animatedValue.interpolate({
     inputRange: [0, 1],
     outputRange: [0, 1],
-    extrapolate: 'clamp'
+    extrapolate: 'clamp',
   })
 
   const progressOpacity = animatedValue.interpolate({
     inputRange: [2, 3],
     outputRange: [0, 1],
-    extrapolate: 'clamp'
+    extrapolate: 'clamp',
   })
 
   return (

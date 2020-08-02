@@ -2,7 +2,7 @@ import { AccessibilityEvent, AccessibilityInfo, Dimensions, I18nManager, NativeM
 
 const orientations = {
   PORTRAIT: 'portrait',
-  LANDSCAPE: 'landscape'
+  LANDSCAPE: 'landscape',
 }
 
 const isAndroid = Platform.OS === 'android'
@@ -47,7 +47,7 @@ export function updateConstants(dimensions: any) {
 }
 
 const accessibility = {
-  isScreenReaderEnabled: false
+  isScreenReaderEnabled: false,
 }
 
 function handleScreenReaderChanged(isScreenReaderEnabled: AccessibilityEvent) {
@@ -140,7 +140,7 @@ const device = {
   // Accessibility
   get accessibility() {
     return accessibility
-  }
+  },
 }
 
 setStatusBarHeight()

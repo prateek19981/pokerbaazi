@@ -1,6 +1,6 @@
 import React from 'react'
-import {Animated, Image, LayoutChangeEvent, StyleProp, View, ViewStyle} from 'react-native'
-import {default as RealLottieView} from 'lottie-react-native'
+import { Animated, Image, LayoutChangeEvent, StyleProp, View, ViewStyle } from 'react-native'
+import { default as RealLottieView } from 'lottie-react-native'
 import isStandalone from '../../utils/standalone'
 
 /**
@@ -87,13 +87,13 @@ export interface LottieProps {
    * dimensions.
    * Refer to https://facebook.github.io/react-native/docs/image.html#resizemode
    */
-  resizeMode?: "cover" | "contain" | "center"
+  resizeMode?: 'cover' | 'contain' | 'center'
 
   /**
    * Determines how Lottie should render
    * Refer to LottieAnimationView#setRenderMode(RenderMode) for more information.
    */
-  renderMode?: "AUTOMATIC" | "HARDWARE" | "SOFTWARE"
+  renderMode?: 'AUTOMATIC' | 'HARDWARE' | 'SOFTWARE'
 
   /**
    * [Android]. Allows to specify kind of cache used for animation. Default value weak.

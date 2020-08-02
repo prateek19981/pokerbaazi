@@ -1,5 +1,5 @@
 import React, { memo, useMemo } from 'react'
-import { Animated, StyleSheet, View, } from 'react-native'
+import { Animated, StyleSheet, View } from 'react-native'
 
 import { PaginationProps } from './pagination.props'
 
@@ -24,7 +24,7 @@ export const Pagination = memo((props: PaginationProps) => {
   const {
     total,
     animatedValue,
-    theme = 'dark'
+    theme = 'dark',
   } = props
 
   const dots = useMemo(() => {
@@ -33,7 +33,7 @@ export const Pagination = memo((props: PaginationProps) => {
       const opacity = animatedValue.interpolate({
         inputRange: [i - 1, i, i + 1],
         outputRange: [0.2, 0.4, 0.2],
-        extrapolate: 'clamp'
+        extrapolate: 'clamp',
       })
 
       const additionalStyle = {

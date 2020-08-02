@@ -10,8 +10,7 @@ const headerLinks = {
   'ContactUs': 'question',
 }
 
-const screenLinks = {
-}
+const screenLinks = {}
 
 export const TourneysListSatelliteModal: React.FunctionComponent = (props) => {
   return (

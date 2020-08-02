@@ -33,7 +33,7 @@ const userNameConstraints = {
       maximum: 50,
       message: '^Invalid email/Mobile/Username length',
     },
-  }
+  },
 }
 
 export interface LoginCredentialsProps {
@@ -61,7 +61,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
 
   return (
     <SafeAreaView style={styles.ParentContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue_04} />
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue_04}/>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         keyboardVerticalOffset={64}
@@ -83,7 +83,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
                 buttonStyle={styles.SocialLoginButton}
                 titleStyle={styles.SocialLoginButtonText}
                 onPress={() => console.warn('navigateToDrawer')}
-                icon={<View style={styles.SocialLoginButtonIcon}><Facebook /></View>}
+                icon={<View style={styles.SocialLoginButtonIcon}><Facebook/></View>}
               />
               <Button
                 title='Google'
@@ -93,7 +93,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
                 buttonStyle={styles.SocialLoginButton}
                 titleStyle={styles.SocialLoginButtonText}
                 onPress={() => console.warn('navigateToDrawer')}
-                icon={<View style={styles.SocialLoginButtonIcon}><Google /></View>}
+                icon={<View style={styles.SocialLoginButtonIcon}><Google/></View>}
               />
             </View>
             <View>

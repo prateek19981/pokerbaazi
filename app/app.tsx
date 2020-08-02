@@ -11,22 +11,22 @@
  */
 import './i18n'
 import './utils/warnings'
-import React, {useEffect, useRef, useState} from 'react'
-import {NavigationContainerRef} from '@react-navigation/native'
-import {initialWindowSafeAreaInsets, SafeAreaProvider} from 'react-native-safe-area-context'
-import {ThemeProvider} from 'react-native-elements'
-import {initFonts, initIcons, initTheme} from './theme'
+import React, { useEffect, useRef, useState } from 'react'
+import { NavigationContainerRef } from '@react-navigation/native'
+import { initialWindowSafeAreaInsets, SafeAreaProvider } from 'react-native-safe-area-context'
+import { ThemeProvider } from 'react-native-elements'
+import { initFonts, initIcons, initTheme } from './theme'
 import * as storage from './utils/storage'
-import {canExit, RootNavigator} from './navigation'
-import {setRootNavigation, useBackButtonHandler, useNavigationPersistence} from './utils/navigation'
-import {RootStore, RootStoreProvider, setupRootStore} from './models'
+import { canExit, RootNavigator } from './navigation'
+import { setRootNavigation, useBackButtonHandler, useNavigationPersistence } from './utils/navigation'
+import { RootStore, RootStoreProvider, setupRootStore } from './models'
 import * as SplashScreen from 'expo-splash-screen'
-import {IntroScreen} from './screens'
+import { IntroScreen } from './screens'
 // This puts screens in a native ViewController or Activity. If you want fully native
 // stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
 // https://github.com/kmagiera/react-native-screens#using-native-stack-navigator
-import {enableScreens} from 'react-native-screens'
-import {getItemAsync, USER_ID, USER_SESSION_ID} from './utils/secure-storage'
+import { enableScreens } from 'react-native-screens'
+import { getItemAsync, USER_ID, USER_SESSION_ID } from './utils/secure-storage'
 
 enableScreens()
 
@@ -44,7 +44,7 @@ const App: React.FunctionComponent<{}> = () => {
   setRootNavigation(navigationRef)
   useBackButtonHandler(navigationRef, canExit)
 
-  const {initialNavigationState, onNavigationStateChange} = useNavigationPersistence(
+  const { initialNavigationState, onNavigationStateChange } = useNavigationPersistence(
     storage,
     NAVIGATION_PERSISTENCE_KEY,
   )
@@ -54,7 +54,7 @@ const App: React.FunctionComponent<{}> = () => {
       const sessionId = await getItemAsync(USER_SESSION_ID)
       const userId = await getItemAsync(USER_ID)
       if (sessionId && userId) {
-        await rootStore.checkSession({userId, sessionId})
+        await rootStore.checkSession({ userId, sessionId })
       } else {
         rootStore.setIsLoggedIn(false)
       }

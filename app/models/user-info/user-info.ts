@@ -1,4 +1,4 @@
-import {Instance, SnapshotOut, types} from 'mobx-state-tree'
+import { Instance, SnapshotOut, types } from 'mobx-state-tree'
 
 export const userInformationModelDefaultValue = {
   userNickname: 'User Nick Name',
@@ -10,7 +10,7 @@ export const userInformationModelDefaultValue = {
     'open-face': 0,
     'freerolls': 0,
     'sit-and-go': 0,
-  }
+  },
 }
 
 export const UserInformationModel = types
@@ -62,8 +62,10 @@ export const UserInformationStore = types
 
 type UserInformationModelType = Instance<typeof UserInformationStore>
 
-export interface UserInformationStoreType extends UserInformationModelType {}
+export interface UserInformationStoreType extends UserInformationModelType {
+}
 
 type UserInformationModelSnapshotType = SnapshotOut<typeof UserInformationStore>
 
-export interface UserInformationModelSnapshot extends UserInformationModelSnapshotType {}
+export interface UserInformationModelSnapshot extends UserInformationModelSnapshotType {
+}

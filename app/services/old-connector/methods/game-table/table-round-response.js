@@ -66,21 +66,21 @@ function tableHandStrengthResponseHandler(response) {
   try {
     const handListUserId = response.userId && response.userId.split('|')
     handListUserId &&
-      handListUserId.map((id, index) => {
-        handList.push({
-          userBestHand: {
-            userCards: getUserCards(id),
-            tableCards: response.dealerWinCards
-              ? util.getBestHandOrTableCards('tableCards', response)
-              : null,
-            bestHandCards: response.dealerCards
-              ? util.getBestHandOrTableCards('bestHandCards', response)
-              : null,
-            handRank: getHandRankAndInfo('handRank'),
-            handInfo: getHandRankAndInfo('handInfo'),
-          },
-        })
+    handListUserId.map((id, index) => {
+      handList.push({
+        userBestHand: {
+          userCards: getUserCards(id),
+          tableCards: response.dealerWinCards
+            ? util.getBestHandOrTableCards('tableCards', response)
+            : null,
+          bestHandCards: response.dealerCards
+            ? util.getBestHandOrTableCards('bestHandCards', response)
+            : null,
+          handRank: getHandRankAndInfo('handRank'),
+          handInfo: getHandRankAndInfo('handInfo'),
+        },
       })
+    })
   } catch (e) {
     console.error('Error at handStrengthResponseHandler ', e)
   }

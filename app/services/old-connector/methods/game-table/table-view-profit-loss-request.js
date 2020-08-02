@@ -39,6 +39,7 @@ async function tableUserProfitLossRequest(session, roomId) {
     }
   })
 }
+
 export default {
   requestMethod: tableUserProfitLossRequest,
   triggerAction: 'userProfitLossResponse',

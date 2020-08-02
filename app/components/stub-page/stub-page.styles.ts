@@ -1,5 +1,4 @@
-import { ViewStyle, TextStyle } from 'react-native'
-import { colors, typography } from '../../theme'
+import { TextStyle, ViewStyle } from 'react-native'
 
 export const styles = {
 
@@ -16,7 +15,7 @@ export const styles = {
   } as TextStyle,
 
   HeaderIcons: {
-    flexDirection: 'row'
+    flexDirection: 'row',
   } as ViewStyle,
 
 }

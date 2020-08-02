@@ -1,12 +1,12 @@
 import * as React from 'react'
-import {useNavigation} from '@react-navigation/native'
-import {Image, ScrollView, StatusBar, Text, TouchableOpacity, View} from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { Image, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import styles from './start-screen.styles'
 import ArrowIcon from './assets/arrow.svg'
 import getVersion from '../../utils/version'
 import isStandalone from '../../utils/standalone'
-import {useStores} from '../../models'
-import {observer} from 'mobx-react-lite'
+import { useStores } from '../../models'
+import { observer } from 'mobx-react-lite'
 
 export const StartScreen: React.FunctionComponent = observer((props) => {
   const version = getVersion()
@@ -54,7 +54,8 @@ export const StartScreen: React.FunctionComponent = observer((props) => {
         </View>
         {
           startLinks.map((item, index) => item.enabled && (
-            <TouchableOpacity key={index} style={styles.Card} onPress={() => navigation.navigate(item.path)} activeOpacity={0.60}>
+            <TouchableOpacity key={index} style={styles.Card} onPress={() => navigation.navigate(item.path)}
+                              activeOpacity={0.60}>
               <Image style={styles.CardImage} source={require('./assets/door.png')}/>
               <View style={styles.CardContent}>
                 <Text style={styles.CardContentTitle}>{item.title}</Text>

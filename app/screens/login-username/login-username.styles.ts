@@ -147,7 +147,7 @@ export const loginUsernameStyles = StyleSheet.create({
 
   LoginButtonWrapper: {
     marginTop: 12,
-    marginBottom: 22
+    marginBottom: 22,
   } as ViewStyle,
 
   LoginHeaderStyle: {
@@ -192,7 +192,7 @@ export const loginUsernameStyles = StyleSheet.create({
     color: palette.black_27,
     marginRight: 18,
     lineHeight: 20,
-    textAlign: 'right'
+    textAlign: 'right',
   } as TextStyle,
 
   ScrollViewContentStyle: {
@@ -206,13 +206,13 @@ export const loginUsernameStyles = StyleSheet.create({
   } as TextStyle,
 
   Fill: {
-    flex: 1
+    flex: 1,
   },
 
   LoginButtonWrapperContainer: {
     marginBottom: 22,
     marginTop: 12,
-    paddingHorizontal: 10
+    paddingHorizontal: 10,
   } as ViewStyle,
 
   MarginH10: {
@@ -221,18 +221,18 @@ export const loginUsernameStyles = StyleSheet.create({
 
   ParentContainer: {
     backgroundColor: palette.grey_FA,
-    flex: 1
+    flex: 1,
   } as ViewStyle,
 
   RegisterBtnHitSlop: {
     bottom: 5,
     left: 5,
     right: 5,
-    top: 5
+    top: 5,
   },
 
   ScrollContainer: {
-    flexGrow: 1
+    flexGrow: 1,
   },
 
   ErrorText: {
@@ -246,6 +246,6 @@ export const loginUsernameStyles = StyleSheet.create({
     backgroundColor: palette.transparent,
     fontSize: 14,
     color: palette.darkGrey,
-    marginBottom: -10
+    marginBottom: -10,
   },
 })

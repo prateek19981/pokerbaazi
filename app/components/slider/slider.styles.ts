@@ -1,8 +1,8 @@
-import { ViewStyle, StyleSheet } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 
 export const sliderStyles = StyleSheet.create({
   Wrapper: {
-    justifyContent: "space-between",
+    justifyContent: 'space-between',
     alignItems: 'center',
     width: '100%',
   } as ViewStyle,

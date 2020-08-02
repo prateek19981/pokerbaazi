@@ -28,7 +28,7 @@ export default StyleSheet.create({
   ForgotPasswordView: {
     alignSelf: 'center',
     paddingHorizontal: 18,
-    marginTop: 18
+    marginTop: 18,
   } as ViewStyle,
 
   FormContainer: {
@@ -76,7 +76,7 @@ export default StyleSheet.create({
   LoginView: {
     marginBottom: 22,
     marginTop: 12,
-    paddingHorizontal: 10
+    paddingHorizontal: 10,
   } as ViewStyle,
 
   LoginWithPhoneView: {
@@ -102,7 +102,7 @@ export default StyleSheet.create({
   } as TextStyle,
 
   ScrollViewStyle: {
-    flexGrow: 1
+    flexGrow: 1,
   } as ViewStyle,
 
   TopContainer: {

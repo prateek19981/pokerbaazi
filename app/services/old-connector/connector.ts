@@ -139,8 +139,8 @@ const tourneyModules = [
 //
 //   return this;
 // };
-const promisifySocket = function(socket) {
-  socket.emitAsync = async function(eventName, request) {
+const promisifySocket = function (socket) {
+  socket.emitAsync = async function (eventName, request) {
     return new Promise((resolve, reject) => {
       socket.emit(eventName, request, (err, data) => {
         console.log(err, data)
@@ -285,6 +285,12 @@ export class Connector extends EventEmitter.EventEmitter {
   cashGames
   getAvatarRequest = getAvatarRequest.requestMethod
   getBalanceRequest = getBalanceRequest.requestMethod
+  logoutRequest = logoutRequest.requestMethod
+  loginRequest = loginRequest.requestMethod
+  getLobbyCashGamesList = getLobbyCashGamesList.requestMethod
+  cashGameTableListRequest = cashGameTableListRequest.requestMethod
+  changeGameSettings = changeGameSettings.requestMethod
+  registeredTourneyDetailsRequest = registeredTourneyDetailsRequest.requestMethod
 
   constructor() {
     super()
@@ -292,9 +298,6 @@ export class Connector extends EventEmitter.EventEmitter {
     this.table = new TableConnector(this)
     this.tourneys = new TourneyConnector(this)
   }
-
-  logoutRequest = logoutRequest.requestMethod
-  loginRequest = loginRequest.requestMethod
 
   createTableInstance() {
     this.table = new TableConnector(this)
@@ -305,11 +308,6 @@ export class Connector extends EventEmitter.EventEmitter {
     this.tourneys = new TourneyConnector(this)
     return this.tourneys
   }
-
-  getLobbyCashGamesList = getLobbyCashGamesList.requestMethod
-  cashGameTableListRequest = cashGameTableListRequest.requestMethod
-  changeGameSettings = changeGameSettings.requestMethod
-  registeredTourneyDetailsRequest = registeredTourneyDetailsRequest.requestMethod
 
   async getLoginSocket(sessionId) {
     const params = {
