@@ -1,6 +1,6 @@
 import React from 'react'
 import { Animated, Image, LayoutChangeEvent, StyleProp, View, ViewStyle } from 'react-native'
-import { default as RealLottieView } from 'lottie-react-native'
+import RealLottieView from 'lottie-react-native'
 import isStandalone from '../../utils/standalone'
 
 /**

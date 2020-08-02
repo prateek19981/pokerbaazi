@@ -117,6 +117,7 @@ export const RootNavigator = React.forwardRef<NavigationContainerRef,
   )
 })
 
+
 RootNavigator.displayName = 'RootNavigator'
 
 /**

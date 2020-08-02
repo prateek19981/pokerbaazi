@@ -14,9 +14,6 @@ let screenWidth = Dimensions.get('screen').width
 let windowHeight = Dimensions.get('window').height
 let windowWidth = Dimensions.get('window').width
 
-// @ts-ignore
-isTablet = Platform.isPad || (getAspectRatio() < 1.6 && Math.max(screenWidth, screenHeight) >= 900)
-
 function setStatusBarHeight() {
   const { StatusBarManager } = NativeModules
   statusBarHeight = 0 // so there will be a value for any case
@@ -36,6 +33,9 @@ function getAspectRatio() {
 function getOrientation(height: number, width: number) {
   return width < height ? orientations.PORTRAIT : orientations.LANDSCAPE
 }
+
+// @ts-ignore
+isTablet = Platform.isPad || (getAspectRatio() < 1.6 && Math.max(screenWidth, screenHeight) >= 900)
 
 export function updateConstants(dimensions: any) {
   screenHeight = dimensions.screen.height

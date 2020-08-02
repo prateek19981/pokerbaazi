@@ -58,7 +58,7 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
 
     return (
       <View style={styles.Wrapper}>
-        <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue_04}/>
+        <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue04}/>
         <ScrollView
           contentContainerStyle={styles.ScrollViewStyle}
           keyboardShouldPersistTaps={'handled'}
