@@ -1,3 +1,6 @@
+// TODO: Remove following when done:
+// @ts-nocheck
+
 import * as storage from '../../../../utils/storage'
 
 const RESPONSE_TIMEOUT = 15000
@@ -11,16 +14,16 @@ const parseCashGameTableDetails = data => {
       id: ele.id,
       averageStack: ele.averageStack,
       runItTwice: ele.runItTwiceTable !== 0,
-        currentPlayersCount: ele.currentPlayerCount,
-        maxPlayersCount: ele.maxPlayers,
-        roomId: ele.id,
-        tournamentId: ele.tournamentId,
-        serverId: ele.serverId,
-        gameType: data.classObj.gameId,
-        isAnonymous: ele.anonymousTable !== 0,
-        straddle: ele.straddle !== 0,
-        tournamentName: ele.tournamentName,
-      })
+      currentPlayersCount: ele.currentPlayerCount,
+      maxPlayersCount: ele.maxPlayers,
+      roomId: ele.id,
+      tournamentId: ele.tournamentId,
+      serverId: ele.serverId,
+      gameType: data.classObj.gameId,
+      isAnonymous: ele.anonymousTable !== 0,
+      straddle: ele.straddle !== 0,
+      tournamentName: ele.tournamentName,
+    })
   })
   return result
 }
@@ -62,13 +65,7 @@ async function cashGameTableListRequest(gameId, gameType, coinType, bigBlind) {
     }
   }
 
-  const responseTimeout = setTimeout(() => {
-    return new Error('Lobby cash games table request timed out')
-  }, RESPONSE_TIMEOUT)
-
   return await this.lobbySocket.emitAsync('request', request, (err, data) => {
-    clearTimeout(responseTimeout)
-
     if (err) {
       console.error('err', err)
       return err

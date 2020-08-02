@@ -1,3 +1,6 @@
+// TODO: Remove following when done:
+// @ts-nocheck
+
 async function joinTourneyTable(tournamentId, gameType) {
   const request = {
     type: 'TournamentJoinNowTableRequest',

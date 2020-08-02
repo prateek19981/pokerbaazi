@@ -11,12 +11,7 @@ async function avatarRequest(session, avatarNumber) {
     },
   }
 
-  const responseTimeout = setTimeout(() => {
-    return new Error('getAvatar request timed out')
-  }, RESPONSE_TIMEOUT)
-
   return await this.lobbySocket.emitAsync('request', request, (err, data) => {
-    clearTimeout(responseTimeout)
     if (err) {
       return err
     }

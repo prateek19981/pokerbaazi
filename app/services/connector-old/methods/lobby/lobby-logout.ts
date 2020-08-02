@@ -1,3 +1,6 @@
+// TODO: Remove following when done:
+// @ts-nocheck
+
 const RESPONSE_TIMEOUT = 5000
 
 async function logout() {
@@ -10,13 +13,7 @@ async function logout() {
     },
   }
 
-  const responseTimeout = setTimeout(() => {
-    console.error('Logout request timed out: ', RESPONSE_TIMEOUT)
-  }, RESPONSE_TIMEOUT)
-
   return await this.lobbySocket.emitAsync('request', request, (err, data) => {
-    clearTimeout(responseTimeout)
-
     if (err) return err
 
     try {

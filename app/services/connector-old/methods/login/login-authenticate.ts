@@ -1,5 +1,4 @@
 import {LoginConnector} from '../../connector'
-import {delay} from "../../../../utils/delay";
 
 async function authenticate(this: LoginConnector, username, password, authToken) {
 
@@ -22,13 +21,6 @@ async function authenticate(this: LoginConnector, username, password, authToken)
   }
 
   const socket = this.getSocket(authToken)
-
-  socket.on('connect_error', (err) => console.log('connect_error: ', JSON.stringify(err)))
-
-  // console.log(socket.protocol)
-  // process.env.DEBUG='*'
-  // console.log('process.env: ', process.env)
-  // await delay(10000)
 
   try {
     const response = await socket.emitAsync('request', request)

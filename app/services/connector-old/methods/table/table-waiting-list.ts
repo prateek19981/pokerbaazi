@@ -1,3 +1,6 @@
+// TODO: Remove following when done:
+// @ts-nocheck
+
 async function tableWaitingListRequest(session, roomId, add) {
   const request = {
     type: 'WaitingListRequest',

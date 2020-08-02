@@ -1,3 +1,6 @@
+// TODO: Remove following when done:
+// @ts-nocheck
+
 async function tableAddOnRequest(roomId) {
   const request = {
     type: 'AddonRequest',

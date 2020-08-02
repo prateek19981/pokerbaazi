@@ -1,3 +1,6 @@
+// TODO: Remove following when done:
+// @ts-nocheck
+
 import * as util from '../../utils/util-functions'
 
 async function tableCheckRequest(session, roomId) {
@@ -10,12 +13,7 @@ async function tableCheckRequest(session, roomId) {
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error from method', err)
-      return err
-    }
-  })
+  await this.socket.emitAsync('request', request)
 }
 
 export default {

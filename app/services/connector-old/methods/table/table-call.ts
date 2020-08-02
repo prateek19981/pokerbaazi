@@ -1,3 +1,6 @@
+// TODO: Remove following when done:
+// @ts-nocheck
+
 import * as util from '../../utils/util-functions'
 
 async function tableCallRequest(roomId) {

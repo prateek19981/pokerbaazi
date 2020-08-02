@@ -1,3 +1,6 @@
+// TODO: Remove following when done:
+// @ts-nocheck
+
 import * as util from '../../utils/util-functions'
 
 const params = [
@@ -147,13 +150,7 @@ async function tableInitRequest(session, roomId, tournamentId, serverId, gameTyp
     },
   }
 
-  const responseTimeout = setTimeout(() => {
-    return new Error('Init request timed out')
-  }, RESPONSE_TIMEOUT)
-
   await params.socket.emitAsync('request', request, (err, data) => {
-    clearTimeout(responseTimeout)
-
     if (err) {
       console.error('Error: ', err)
     }

@@ -1,3 +1,6 @@
+// TODO: Remove following when done:
+// @ts-nocheck
+
 async function tablePlayerNotesRequest(session, userName, roomId, message, color, type) {
   const request = {
     type: 'PlayerNotesRequest',

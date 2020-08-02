@@ -1,3 +1,6 @@
+// TODO: Remove following when done:
+// @ts-nocheck
+
 async function tableAdvancePlayerActionRequest(roomId, checkKey, betAmount) {
   const request = {
     type: 'AdvancedCheckUpdateAction',

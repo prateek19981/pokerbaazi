@@ -1,6 +1,9 @@
+// TODO: Remove following when done:
+// @ts-nocheck
+
 const RESPONSE_TIMEOUT = 15000
 
-const cyrb53 = function(str, seed = 0) {
+const cyrb53 = function (str, seed = 0) {
   let h1 = 0xdeadbeef ^ seed
   let h2 = 0x41c6ce57 ^ seed
   for (let i = 0, ch; i < str.length; i++) {
@@ -41,13 +44,7 @@ async function getTableGroupingList() {
     },
   }
 
-  const responseTimeout = setTimeout(() => {
-    return new Error('Lobby cash games list request timed out')
-  }, RESPONSE_TIMEOUT)
-
   return await socket.emitAsync('request', request, (err, data) => {
-    clearTimeout(responseTimeout)
-
     if (err) return err
 
     try {

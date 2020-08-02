@@ -1,4 +1,9 @@
-async function alreadyOpenTableRequest(lobbyId, gameType, gameId) {
+// TODO: Remove following when done:
+// @ts-nocheck
+
+import {LoginConnector} from "../../connector";
+
+async function alreadyOpenTableRequest(this: LoginConnector, lobbyId, gameType, gameId) {
   const request = {
     type: 'userPlayedTableRequest',
     classObj: {
@@ -10,11 +15,7 @@ async function alreadyOpenTableRequest(lobbyId, gameType, gameId) {
     },
   }
 
-  return await this.lobbySocket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      return err
-    }
-  })
+  return await this.lobbySocket.emitAsync('request', request)
 }
 
 export default {
