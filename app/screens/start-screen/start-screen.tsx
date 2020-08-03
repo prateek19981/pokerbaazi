@@ -35,7 +35,7 @@ export const StartScreen: React.FunctionComponent = observer((props) => {
     // Therefore, for managed workflow we hide this menu item.
     // enabled: isStandalone(),
     // enabled: !constants.isExpo,
-    enabled: !isExpo || !__DEV__ ,
+    enabled: !isExpo && !__DEV__,
     path: 'ServicesScreen',
     title: 'Services Test Screen',
     description: 'Test service integration and binding',
