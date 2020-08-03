@@ -1,5 +1,5 @@
 import * as SFS2X from 'sfs2x-api'
-import { QUIT_TABLE_REQUEST } from "../sfs-connector-methods"
+import { QUIT_TABLE_REQUEST } from '../sfs-connector-methods'
 
 export default async function quitTableRequest(room) {
   try {

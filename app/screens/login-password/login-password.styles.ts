@@ -1,5 +1,5 @@
-import {StyleSheet, TextStyle, ViewStyle} from 'react-native'
-import {palette} from '../../theme/palette'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { palette } from '../../theme/palette'
 
 export default StyleSheet.create({
   CardViewParentView: {
@@ -7,19 +7,19 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   ContactText: {
-    color: palette.blue_01,
+    color: palette.blue01,
     fontSize: 12,
   } as TextStyle,
 
   EmailText: {
-    color: palette.grey_71,
+    color: palette.grey71,
     fontSize: 12,
     lineHeight: 14,
     marginLeft: 10,
   } as TextStyle,
 
   ForgetPasswordText: {
-    color: palette.black_30,
+    color: palette.black30,
     fontSize: 12,
     lineHeight: 14,
     fontWeight: '600',
@@ -28,7 +28,7 @@ export default StyleSheet.create({
   ForgotPasswordView: {
     alignSelf: 'center',
     paddingHorizontal: 18,
-    marginTop: 18
+    marginTop: 18,
   } as ViewStyle,
 
   FormContainer: {
@@ -44,7 +44,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   HelpText: {
-    color: palette.grey_9B,
+    color: palette.grey9B,
     fontSize: 12,
   } as TextStyle,
 
@@ -55,9 +55,9 @@ export default StyleSheet.create({
 
   InputText: {
     height: 30,
-    borderColor: palette.grey_36,
+    borderColor: palette.grey36,
     borderBottomWidth: 1,
-    color: palette.grey_36,
+    color: palette.grey36,
     fontSize: 14,
     lineHeight: 17,
   } as TextStyle,
@@ -68,13 +68,15 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   LoginText: {
-    color: palette.blue_01,
+    color: palette.blue01,
     fontSize: 14,
     lineHeight: 14,
   } as TextStyle,
 
   LoginView: {
-    marginVertical: 16
+    marginBottom: 22,
+    marginTop: 12,
+    paddingHorizontal: 10,
   } as ViewStyle,
 
   LoginWithPhoneView: {
@@ -88,22 +90,19 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   NextButtonContainer: {
-    marginHorizontal: 10,
     borderRadius: 5,
     height: 50,
-    backgroundColor: palette.blue_04,
+    backgroundColor: palette.blue04,
     justifyContent: 'center',
-    alignItems: 'center',
   } as ViewStyle,
 
   NextText: {
     color: palette.white,
     fontSize: 16,
-    lineHeight: 19,
   } as TextStyle,
 
   ScrollViewStyle: {
-    flexGrow: 1
+    flexGrow: 1,
   } as ViewStyle,
 
   TopContainer: {
@@ -111,7 +110,7 @@ export default StyleSheet.create({
     borderRadius: 6,
     marginHorizontal: 20,
 
-    shadowColor: "#000",
+    shadowColor: palette.black,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -123,21 +122,22 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   Wrapper: {
-    backgroundColor: palette.grey_FA,
+    backgroundColor: palette.greyFA,
     flex: 1,
     justifyContent: 'center',
   } as ViewStyle,
 
   ErrorText: {
-    marginHorizontal: 10,
     marginTop: 5,
     fontSize: 10,
-    color: palette.red_FF,
+    color: palette.redFF,
   } as TextStyle,
 
   TextInput: {
-    height: 60,
+    marginTop: 20,
     backgroundColor: palette.transparent,
     fontSize: 14,
+    color: palette.darkGrey,
+    marginBottom: -10,
   },
 })

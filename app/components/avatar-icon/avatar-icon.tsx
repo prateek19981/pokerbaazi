@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { StyleProp, ViewStyle, TouchableOpacity, StyleSheet } from 'react-native'
+import { StyleProp, StyleSheet, TouchableOpacity, ViewStyle } from 'react-native'
 
 const icons = {
   'avatar-1': require('./assets/avatar-1').default,
@@ -27,7 +27,7 @@ export const AvatarIcon: React.FunctionComponent<AvatarIconProps> = (props) => {
 
   return (
     <TouchableOpacity {...props} style={[styles.Container, style]} activeOpacity={0.6}>
-      {Icon ? <Icon /> : null}
+      {Icon ? <Icon/> : null}
     </TouchableOpacity>
   )
 }

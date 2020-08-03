@@ -18,7 +18,7 @@ const gameType = 1
 const timeout = 4000
 export const TestsScreen: React.FunctionComponent = props => {
   // const testValue = new Animated.Value(250)
-  // const step = 100;
+  const step = 100
 
   // const snapValue =
   //   Animated.subtract(
@@ -28,6 +28,7 @@ export const TestsScreen: React.FunctionComponent = props => {
 
   // setTimeout(() => console.log(snapValue.__getValue()), 0)
   const { GameTableListStore } = useStores()
+  const rootStore = useStores()
   const [sliderValue, setSliderValue] = React.useState(1)
   const [sliderRangeValue, setSliderRangeValue] = React.useState({ maximum: 4, minimum: 2 })
 
@@ -119,7 +120,7 @@ export const TestsScreen: React.FunctionComponent = props => {
   )
 
   const _renderTinyPagination = useCallback(
-    ({ data, animatedValue }) => <Pagination animatedValue={animatedValue} total={data.length} />,
+    ({ data, animatedValue }) => <Pagination animatedValue={animatedValue} total={data.length}/>,
     [],
   )
 
@@ -168,7 +169,7 @@ export const TestsScreen: React.FunctionComponent = props => {
 
   return (
     <>
-      <StatusBar hidden={true} />
+      <StatusBar hidden={true}/>
       <Header
         leftComponent={{ icon: 'menu', color: '#fff' }}
         centerComponent={{ text: 'MY TITLE', style: { color: '#fff' } }}
@@ -203,7 +204,7 @@ export const TestsScreen: React.FunctionComponent = props => {
         />
 
         {/* horizontal + range */}
-         <Slider
+        <Slider
           horizontal={true}
           type={'range'}
           sliderMin={0}
@@ -288,6 +289,7 @@ export const TestsScreen: React.FunctionComponent = props => {
           style={styles.tableButtons}
           onPress={async () => {
             if (!GameTableListStore.isLogin) {
+              await rootStore.authenticateUser({ userName: 'User777', password: 'test123' })
               await GameTableListStore.login()
             } else console.info('You are already logged in')
           }}

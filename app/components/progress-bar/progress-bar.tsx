@@ -1,5 +1,5 @@
-import React, { FunctionComponent, useRef, useEffect, memo } from 'react'
-import { Animated, View, Easing } from 'react-native'
+import React, { FunctionComponent, memo, useEffect, useRef } from 'react'
+import { Animated, Easing, View } from 'react-native'
 
 import { styles } from './progress-bar.styles'
 import { ProgressBarProps } from './progress-bar.props'
@@ -19,7 +19,7 @@ export const ProgressBar: FunctionComponent<ProgressBarProps> = memo((props) => 
   const translateX = animatedValue.interpolate({
     inputRange: [0, 100],
     outputRange: [-width, 0],
-    extrapolate: 'clamp'
+    extrapolate: 'clamp',
   })
 
   useEffect(() => {
@@ -27,7 +27,7 @@ export const ProgressBar: FunctionComponent<ProgressBarProps> = memo((props) => 
       toValue: progress,
       easing: Easing.inOut(Easing.ease),
       duration: 300,
-      useNativeDriver: true
+      useNativeDriver: true,
     })
 
     animation.start()
@@ -43,8 +43,8 @@ export const ProgressBar: FunctionComponent<ProgressBarProps> = memo((props) => 
         style={[
           styles.Progress,
           progressStyle,
-          { width, transform: [{ translateX }] }
-        ]} />
+          { width, transform: [{ translateX }] },
+        ]}/>
     </View>
   )
 })

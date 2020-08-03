@@ -74,7 +74,6 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   tableButtons: {
-    backgroundColor: 'yellow',
     height: 30,
     justifyContent: 'center',
     borderWidth: 2,

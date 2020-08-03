@@ -1,4 +1,5 @@
 import { SfsConnector } from '../connector'
+
 global.WebSocket = require('websocket').client
 // const userName = 'user450'
 // const password = 'test123'

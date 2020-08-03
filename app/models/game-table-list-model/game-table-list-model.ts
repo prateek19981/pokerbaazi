@@ -1,4 +1,4 @@
-import { flow, getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
+import { flow, getEnv, getParent, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { GameTableModel } from '..'
 import { instance } from '../game-table-model/game-table-model-instance'
 
@@ -26,13 +26,16 @@ export const GameTableListModel = types
   }))
   .actions(self => {
     const connector = getEnv(self).connector
+
     const login = flow(function* () {
       connector.on('loginResponse', data => {
         self.setLoginStatus(true)
         console.log('Logged in')
       })
-      yield connector.loginRequest('sourav24', 'Test@123456')
+      const sessionId = getParent(self).sessionId
+      yield connector.loginRequest('User777', 'test123', sessionId)
     })
+
     const enterRoom = flow(function* (session, roomId, tournamentId, serverId, gameType) {
       self.tables.push(instance)
       try {

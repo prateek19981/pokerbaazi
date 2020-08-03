@@ -5,8 +5,8 @@
  * will use once logged in.
  */
 import React from 'react'
-import {NavigationContainer, NavigationContainerRef} from '@react-navigation/native'
-import {createNativeStackNavigator} from 'react-native-screens/native-stack'
+import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
+import { createNativeStackNavigator } from 'react-native-screens/native-stack'
 
 import {
   CashierAddCashScreen,
@@ -23,17 +23,15 @@ import {
   TestsScreen,
   TourneysListItemModal,
   TourneysListSatelliteModal,
-  ServicesScreen,
-  LoginCredentials,
-  LoginWithPassword,
-
+  TourneysListScreen,
+  ServicesScreen
 } from '../screens'
 
-import {StorybookRoot} from '../../storybook'
+import { StorybookRoot } from '../../storybook'
 
-import {LobbyNavigator} from './lobby-navigator'
-import {useStores} from '../models'
-import {observer} from 'mobx-react-lite'
+import { LobbyNavigator } from './lobby-navigator'
+import { useStores } from '../models'
+import { observer } from 'mobx-react-lite'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -78,12 +76,13 @@ const Stack = createNativeStackNavigator<RootParamList>()
 const RootStack = observer(() => {
   const rootStore = useStores()
   return (
-    <Stack.Navigator screenOptions={{headerShown: false, gestureEnabled: true}}>
+    <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: true }}>
+      <Stack.Screen name="Start" component={StartScreen}/>
+      <Stack.Screen name="Tests" component={TestsScreen}/>
+      <Stack.Screen name="Storybook" component={StorybookRoot}/>
+
       {rootStore.isLoggedIn ? (
         <>
-          <Stack.Screen name="Start" component={StartScreen}/>
-          <Stack.Screen name="Tests" component={TestsScreen}/>
-          <Stack.Screen name="Storybook" component={StorybookRoot}/>
           <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
 
           <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
@@ -119,6 +118,7 @@ export const RootNavigator = React.forwardRef<NavigationContainerRef,
     </NavigationContainer>
   )
 })
+
 
 RootNavigator.displayName = 'RootNavigator'
 

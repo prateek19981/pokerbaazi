@@ -2,7 +2,7 @@ import { AccessibilityEvent, AccessibilityInfo, Dimensions, I18nManager, NativeM
 
 const orientations = {
   PORTRAIT: 'portrait',
-  LANDSCAPE: 'landscape'
+  LANDSCAPE: 'landscape',
 }
 
 const isAndroid = Platform.OS === 'android'
@@ -13,9 +13,6 @@ let screenHeight = Dimensions.get('screen').height
 let screenWidth = Dimensions.get('screen').width
 let windowHeight = Dimensions.get('window').height
 let windowWidth = Dimensions.get('window').width
-
-// @ts-ignore
-isTablet = Platform.isPad || (getAspectRatio() < 1.6 && Math.max(screenWidth, screenHeight) >= 900)
 
 function setStatusBarHeight() {
   const { StatusBarManager } = NativeModules
@@ -37,6 +34,9 @@ function getOrientation(height: number, width: number) {
   return width < height ? orientations.PORTRAIT : orientations.LANDSCAPE
 }
 
+// @ts-ignore
+isTablet = Platform.isPad || (getAspectRatio() < 1.6 && Math.max(screenWidth, screenHeight) >= 900)
+
 export function updateConstants(dimensions: any) {
   screenHeight = dimensions.screen.height
   screenWidth = dimensions.screen.width
@@ -47,7 +47,7 @@ export function updateConstants(dimensions: any) {
 }
 
 const accessibility = {
-  isScreenReaderEnabled: false
+  isScreenReaderEnabled: false,
 }
 
 function handleScreenReaderChanged(isScreenReaderEnabled: AccessibilityEvent) {
@@ -140,7 +140,7 @@ const device = {
   // Accessibility
   get accessibility() {
     return accessibility
-  }
+  },
 }
 
 setStatusBarHeight()

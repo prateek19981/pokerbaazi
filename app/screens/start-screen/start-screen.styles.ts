@@ -61,7 +61,7 @@ export default StyleSheet.create({
     margin: 10,
     padding: 20,
 
-    shadowColor: "#000",
+    shadowColor: colors.palette.black,
     shadowOffset: {
       width: 0,
       height: 1,
