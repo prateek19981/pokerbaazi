@@ -1,2 +1,5 @@
 require('../app/stories/slider.story')
 require('../app/stories/carousal.story')
+require('../app/stories/audio.story')
+require('../app/stories/lottie.story')
+require('../app/stories/svg.story')

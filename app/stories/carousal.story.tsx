@@ -46,11 +46,11 @@ const mainCarouselStyles = {
   paddingLeft: (device.screenWidth - mainCarousel.itemWidth) / 2,
   paddingRight: (device.screenWidth - mainCarousel.itemWidth) / 2,
 }
-storiesOf('Carousal Story', module)
+storiesOf('Poker Story', module)
   // .addDecorator(fn => <StoryScreen>{fn()}</StoryScreen>)
   .add('Carousal Story', () => (
     <Story>
-      <UseCase text="Should display a <Text> component">
+      <UseCase text="Carousal">
         <Carousel
           height={tinyCarousel.height}
           width={tinyCarousel.width}

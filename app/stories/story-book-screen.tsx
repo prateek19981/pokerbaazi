@@ -3,7 +3,7 @@ import { ScrollView } from 'react-native'
 import { getStorybook } from '@storybook/react-native'
 import { Button } from 'react-native-elements'
 
-export const StoryBookScreen: React.FunctionComponent = (props) => {
+export const StoryBookScreen: React.FunctionComponent = props => {
   const { navigation } = props
   const storyBook = getStorybook()
 
@@ -15,7 +15,7 @@ export const StoryBookScreen: React.FunctionComponent = (props) => {
             <Button
               key={story.name}
               title={story.name}
-              style={{ margin: 10 }}
+              containerStyle={{ margin: 10 }}
               onPress={() => navigation.navigate(story.name)}
             />
           )),

@@ -6,7 +6,7 @@ import { Slider } from '../components'
 
 declare const module
 
-storiesOf('Slider Story', module)
+storiesOf('Poker Story', module)
   // .addDecorator(fn => <StoryScreen>{fn()}</StoryScreen>)
   .add('Slider Story', () => (
     <Story>

@@ -92,9 +92,8 @@ export const StorybookRoot: FunctionComponent = ({ navigation }) => {
         name={'Story Book'}
         component={StoryBookScreen}
         options={{
-          headerLeft: () => (
-            <HeaderBackButton onPress={() => navigation.goBack()}/>
-          ),
+          headerTitleAlign: 'center',
+          headerLeft: () => <HeaderBackButton onPress={() => navigation.goBack()} />,
         }}
       />
       {storyBook &&
