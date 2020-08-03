@@ -115,7 +115,6 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
       <Svg height="160" width="100%" style={styles.BackgroundImage}>
         <Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.palette.blue04} />
       </Svg>
-      <StatusBar barStyle="light-content" translucent backgroundColor={colors.palette.blue04} />
       <Header
         containerStyle={styles.Header}
         leftComponent={
@@ -128,6 +127,7 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
           </View>
         }
       />
+      <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.blue04} />
       <View
         style={[styles.Card, {
           height: tinyCarousel.height,
