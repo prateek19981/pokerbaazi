@@ -9,7 +9,7 @@ import lobbyGetRegisteredTourneyList from './methods/lobby/lobby-get-registered-
 import lobbyGetTableGroupList from './methods/lobby/lobby-get-table-group-list'
 import lobbyGetUserCashierDetails from './methods/lobby/lobby-get-user-cashier-details'
 import lobbyGetUserOpenTableList from './methods/lobby/lobby-get-user-open-table-list'
-import lobbyReJoinTourneyTable from './methods/lobby/lobby-re-join-tourney-table'
+import lobbyRejoinTourneyTable from './methods/lobby/lobby-rejoin-tourney-table'
 import lobbyGetSimilarTable from './methods/lobby/lobby-get-similar-table'
 import lobbyRefreshCashGameList from './methods/lobby/lobby-refresh-cash-game-list'
 import lobbyUpdateGameSettings from './methods/lobby/lobby-update-game-settings'
@@ -23,7 +23,7 @@ import tableFlipCardAction from './methods/table/table-flip-card-action'
 import tableGameCallAction from './methods/table/table-game-call-action'
 import tableGameCheckAction from './methods/table/table-game-check-action'
 import tableGameFoldAction from './methods/table/table-game-fold-action'
-import tableGamePlayerReJoinAction from './methods/table/table-game-player-re-join-action'
+import tableGamePlayerRejoinAction from './methods/table/table-game-player-rejoin-action'
 import tableGameRaiseAction from './methods/table/table-game-raise-action'
 import tableGameRoundDetails from './methods/table/table-game-round-details'
 import tableGetGameHandHistory from './methods/table/table-get-game-hand-history'
@@ -38,8 +38,8 @@ import tableLeaveSeat from './methods/table/table-leave-seat'
 import tableNextRoundAction from './methods/table/table-next-round-action'
 import tablePlayerStateChange from './methods/table/table-player-state-change'
 import tableQuit from './methods/table/table-quit'
-import tableReBuyAvailability from './methods/table/table-re-buy-availability'
-import tableReBuyChips from './methods/table/table-re-buy-chips'
+import tableReBuyAvailability from './methods/table/table-rebuy-availability'
+import tableReBuyChips from './methods/table/table-rebuy-chips'
 import tableReserveSeat from './methods/table/table-reserve-seat'
 import tableReserveSeatCancellation from './methods/table/table-reserve-seat-cancellation'
 import tableReserveSeatTimerAction from './methods/table/table-reserve-seat-timer-action'
@@ -65,7 +65,7 @@ import tourneyGetDetails from './methods/tourney/tourney-get-details'
 import tourneyMessages from './methods/tourney/tourney-messages'
 import tourneyRakeAndLoyalty from './methods/tourney/tourney-rake-and-loyalty'
 import tourneyRakeAndLoyaltyTour from './methods/tourney/tourney-rake-and-loyalty-tour'
-import tourneyReJoinTable from './methods/tourney/tourney-re-join-table'
+import tourneyRejoinTable from './methods/tourney/tourney-rejoin-table'
 import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user-registration-status'
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
@@ -177,7 +177,7 @@ export class LobbyConnector extends BaseConnector {
   getTableGroupList = lobbyGetTableGroupList.requestMethod
   getUserCashierDetails = lobbyGetUserCashierDetails.requestMethod
   getUserOpenTableList = lobbyGetUserOpenTableList.requestMethod
-  reJoinTourneyTable = lobbyReJoinTourneyTable.requestMethod
+  reJoinTourneyTable = lobbyRejoinTourneyTable.requestMethod
   getSimilarTable = lobbyGetSimilarTable.requestMethod
   updateGameSettings = lobbyUpdateGameSettings.requestMethod
   updateUserAvatar = lobbyUpdateUserAvatar.requestMethod
@@ -252,7 +252,7 @@ export class TableConnector extends BaseConnector {
     return [
       tableDetailsForSpectators,
       tableFlipCardAction,
-      tableGamePlayerReJoinAction,
+      tableGamePlayerRejoinAction,
       tableGameRoundDetails,
       tableNextRoundAction,
       tablePlayerStateChange,
@@ -286,10 +286,7 @@ export class TableConnector extends BaseConnector {
       query: { cookie: 'authToken=' + this.lobbyConnector.getSession().SESSION_ID },
     } // TODO: Fix and make it work
 
-    const url =
-      config.OLD_TABLE +
-      '/ws/' +
-      (lobbyId === '1' ? roomId : `${serverId}:${tournamentId}T${roomId}`)
+    const url = config.OLD_TABLE + '/ws/' + (lobbyId === '1' ? roomId : `${serverId}:${tournamentId}T${roomId}`)
 
     this.setModules(this.getTableModules())
 
@@ -299,7 +296,7 @@ export class TableConnector extends BaseConnector {
 
 export class TourneyConnector extends BaseConnector {
   getDetails = tourneyGetDetails.requestMethod
-  reJoinTable = tourneyReJoinTable.requestMethod
+  reJoinTable = tourneyRejoinTable.requestMethod
   setUserRegistrationStatus = tourneySetUserRegistrationStatus.requestMethod
   spectateTable = tourneySpectateTable.requestMethod
 
@@ -327,11 +324,7 @@ export class TourneyConnector extends BaseConnector {
       query: { cookie: 'authToken=' + this.lobbyConnector.getSession().SESSION_ID },
     }
 
-    const url =
-      config.OLD_TOURNEY_TABLE +
-      '/ws/' +
-      `${serverId}:${tournamentId}T` +
-      (lobbyId === '2' ? `D` : `${roomId}`)
+    const url = config.OLD_TOURNEY_TABLE + '/ws/' + `${serverId}:${tournamentId}T` + (lobbyId === '2' ? `D` : `${roomId}`)
 
     this.setModules(this.getTourneyModules())
 

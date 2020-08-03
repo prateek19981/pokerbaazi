@@ -1,6 +1,6 @@
 import { LobbyConnector } from '../../connector'
 
-async function reJoinTourneyTable(this: LobbyConnector, tournamentId, gameType) {
+async function rejoinTourneyTable(this: LobbyConnector, tournamentId, gameType) {
   const request = {
     type: 'TournamentJoinNowTableRequest',
     classObj: {
@@ -22,5 +22,5 @@ async function reJoinTourneyTable(this: LobbyConnector, tournamentId, gameType) 
 }
 
 export default {
-  requestMethod: reJoinTourneyTable,
+  requestMethod: rejoinTourneyTable,
 }
