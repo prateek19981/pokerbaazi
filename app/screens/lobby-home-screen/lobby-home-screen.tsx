@@ -4,7 +4,7 @@ import Svg, { Ellipse } from 'react-native-svg'
 import { useNavigation } from '@react-navigation/native'
 import { Header } from 'react-native-elements'
 
-import { Carousel, Pagination } from '../../components'
+import { Carousel, Pagination, HeaderIcon, AvatarIcon } from '../../components'
 import { colors } from '../../theme'
 import device from '../../utils/device'
 
@@ -15,10 +15,6 @@ export interface LobbyHomeProps {
   toggleToolTip?: () => void
   toolTip?: boolean
 }
-
-// TODO:
-// 2 - what is better to use for header custom component or rn-elements or navigation
-// 3 - global styles, for shadow ??
 
 const tinyCarouselData = ['lottie-1', 'lottie-2', 'lottie-3']
 const mainCarouselData = [
@@ -116,12 +112,22 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
 
   return (
     <View style={styles.Root}>
-      <Header />
       <Svg height="160" width="100%" style={styles.BackgroundImage}>
         <Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.palette.blue04} />
       </Svg>
       <StatusBar barStyle="light-content" translucent backgroundColor={colors.palette.blue04} />
-
+      <Header
+        containerStyle={styles.Header}
+        leftComponent={
+          <AvatarIcon icon="avatar-1" style={styles.AvatarIcon}/>
+        }
+        rightComponent={
+          <View style={styles.HeaderRight}>
+            <HeaderIcon icon="wallet" style={styles.Icon}/>
+            <HeaderIcon icon="notification" style={styles.Icon}/>
+          </View>
+        }
+      />
       <View
         style={[styles.Card, {
           height: tinyCarousel.height,
@@ -145,7 +151,7 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
         data={mainCarouselData}
         contentContainerStyle={styles.MainCarouselContent}
         style={styles.MainCarousel}
-        // autoplay
+        autoplay
         loop
         interval={4000}
         renderItem={renderMainItem}

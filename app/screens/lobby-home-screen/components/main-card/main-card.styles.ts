@@ -193,14 +193,9 @@ export const lobbyMainCarouselCardStyles = StyleSheet.create({
 
   Wrapper: {
     justifyContent: 'flex-start',
-    borderRadius: 20,
     marginHorizontal: 25,
-    // TO DO: need to add a shadow
-  } as ViewStyle,
-
-  Card: {
     borderRadius: 16,
-    elevation: 4,
+    elevation: 21,
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
