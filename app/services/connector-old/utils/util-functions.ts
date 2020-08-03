@@ -76,7 +76,7 @@ export function splitCardsUtil(splitCards) {
   return res
 }
 
-export const tableGetUserCards = data => {
+export const getUserCards = data => {
   if (!data) return null
   const res: any = {}
   let resp = []
@@ -114,7 +114,7 @@ export const tableGetUserCards = data => {
   return { dealerCards: res }
 }
 
-export const tableGetDealer = res => {
+export const getDealer = res => {
   if (!res) return []
   for (const values in Object.values(res)) {
     if (res[values].d === true) {
@@ -148,7 +148,7 @@ function compare(a, b) {
   return 0
 }
 
-export const tableGetSeatInfo = res => {
+export const getSeatInfo = res => {
   res = res.details
   if (!res) return []
   const seatInfo = []
@@ -176,7 +176,7 @@ export const tableGetSeatInfo = res => {
   return { seatInfoDataList: seatInfo.sort(compare) }
 }
 
-export function tableActionTotalPotResponseHandler(response) {
+export function actionTotalPotResponseHandler(response) {
   if (!response) {
     return {
       totalPotAmount: -1,
@@ -191,7 +191,7 @@ export function tableActionTotalPotResponseHandler(response) {
   return res
 }
 
-export function tableActionSeatResponseHandler(response) {
+export function actionSeatResponseHandler(response) {
   if (!response) {
     return {
       currentUserActionInfo: {
@@ -217,7 +217,7 @@ export function tableActionSeatResponseHandler(response) {
   return { currentUserActionInfo: res }
 }
 
-export function tableActionAdvanceResponseHandler(response) {
+export function actionAdvanceResponseHandler(response) {
   if (!response) {
     return {
       advanceActionId: null,
@@ -235,7 +235,7 @@ export function tableActionAdvanceResponseHandler(response) {
   return res
 }
 
-export function tableTimeRemainResponseHandler(response) {
+export function timeRemainResponseHandler(response) {
   if (!response) return null
   // If the user gets extra time that will also comes through TimerRemainResponse and in that response, param extraTime will be true
   const res: any = {}

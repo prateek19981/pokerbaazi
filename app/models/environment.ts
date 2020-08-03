@@ -1,19 +1,16 @@
-import {Api} from '../services/api'
-import {LoginConnector} from '../services/connector-old'
+import { Api } from '../services/api'
+import { LoginConnector } from '../services/connector-old'
 
-const ReactotronDev = __DEV__ &&
-  require('../services/reactotron').Reactotron
+const ReactotronDev = __DEV__ && require('../services/reactotron').Reactotron
 
-const username = 'user303', password = 'test123'
-const config = __DEV__ ?
-  require('./../config/env.dev') :
-  require('./../config/env.prod')
+const username = 'user303'
+const password = 'test123'
+const config = __DEV__ ? require('./../config/env.dev') : require('./../config/env.prod')
 
 // const username = 'SergeyPoker1', password = 'Test@1234'
 // const config = require('./../config/env.prod')
 
 export class Environment {
-
   reactotron: typeof ReactotronDev
   api: Api
   loginConnector: LoginConnector
@@ -31,7 +28,6 @@ export class Environment {
   }
 
   async testLogin() {
-
     console.log('testLogin: ', config)
 
     const auth = await this.api.login(username, password)
@@ -44,7 +40,5 @@ export class Environment {
     } else {
       console.error('Could not get authToken from REST: ', auth)
     }
-
   }
-
 }

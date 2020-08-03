@@ -14,7 +14,7 @@ async function logout(this: LobbyConnector, gameType) {
     this._session = null
     await this._socket.emitAsync('request', request)
   } catch (err) {
-    console.error('Error at Logout: ', err)
+    console.error('Error at logout: ', err)
     return err
   }
 }
@@ -29,7 +29,7 @@ export default {
   responseHandlers: [
     {
       processMethod: logoutResponseHandler,
-      mobxEventName: 'logoutResponse',
+      mobxEventName: 'logout',
     },
   ],
 }

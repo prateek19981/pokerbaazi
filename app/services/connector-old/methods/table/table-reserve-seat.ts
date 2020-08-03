@@ -1,13 +1,13 @@
 import { TableConnector } from '../../connector'
 
-async function tableReserveSeat(this: TableConnector, roomId, seatId, gameType, reserve) {
+async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reserve) {
   const request = {
     type: 'ReservedRequest',
     classObj: {
       tableIndex: seatId,
       reserve: reserve,
       roomId: roomId,
-      sessionId: this._session.SESSION_ID,
+      sessionId: this.lobbyConnector._session.SESSION_ID,
       gameType: gameType,
     },
   }
@@ -15,12 +15,12 @@ async function tableReserveSeat(this: TableConnector, roomId, seatId, gameType, 
   try {
     await this._socket.emitAsync('request', request)
   } catch (err) {
-    console.error('Error at tableReserveSeat: ', err)
+    console.error('Error at reserveSeat: ', err)
     return err
   }
 }
 
-function tableReserveSeatResponseHandler(response) {
+function reserveSeatResponseHandler(response) {
   if (!response) {
     return {
       seatId: -1,
@@ -44,7 +44,7 @@ function tableReserveSeatResponseHandler(response) {
   return res
 }
 
-function tableAutoPostBBResponseHandler(response) {
+function autoPostBBResponseHandler(response) {
   if (!response) {
     return {
       autoPostBB: null,
@@ -65,16 +65,16 @@ function tableAutoPostBBResponseHandler(response) {
 }
 
 export default {
-  requestMethod: tableReserveSeat,
+  requestMethod: reserveSeat,
   triggerAction: 'UserSeatActionResponse:reservedaction',
   responseHandlers: [
     {
-      processMethod: tableReserveSeatResponseHandler,
+      processMethod: reserveSeatResponseHandler,
       mobxEventName: 'reserveSeat',
     },
     {
-      processMethod: tableAutoPostBBResponseHandler,
-      mobxEventName: 'autoPostBB',
+      processMethod: autoPostBBResponseHandler,
+      mobxEventName: 'autoPostBigBlind',
     },
   ],
 }

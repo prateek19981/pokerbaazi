@@ -1,13 +1,13 @@
 import { TableConnector } from '../../connector'
 
-async function tableLeaveSeat(this: TableConnector, roomId, seatId, isButtonTriggered, gameType) {
+async function leaveSeat(this: TableConnector, roomId, seatId, isButtonTriggered, gameType) {
   const request = {
     type: 'StandRequest',
     classObj: {
       tableIndex: seatId,
       isButtonTrigger: isButtonTriggered,
       roomId: roomId,
-      sessionId: this._session.SESSION_ID,
+      sessionId: this.lobbyConnector._session.SESSION_ID,
       gameType: gameType,
     },
   }
@@ -15,12 +15,12 @@ async function tableLeaveSeat(this: TableConnector, roomId, seatId, isButtonTrig
   try {
     await this._socket.emitAsync('request', request)
   } catch (err) {
-    console.error('Error at tableLeaveSeat: ', err)
+    console.error('Error at leaveSeat: ', err)
     return err
   }
 }
 
-export function tableUserStandActionResponseHandler(response) {
+export function userStandActionResponseHandler(response) {
   if (!response) {
     return [
       {
@@ -37,18 +37,18 @@ export function tableUserStandActionResponseHandler(response) {
     res.isSeatLeft = true
     res.caption = 'Seat Left'
   } catch (err) {
-    console.error('Error at tableUserStandActionResponseHandler', err)
+    console.error('Error at userStandActionResponseHandler', err)
     return err
   }
   return res
 }
 
 export default {
-  requestMethod: tableLeaveSeat,
+  requestMethod: leaveSeat,
   triggerAction: 'UserStandActionResponse',
   responseHandlers: [
     {
-      processMethod: tableUserStandActionResponseHandler,
+      processMethod: userStandActionResponseHandler,
       mobxEventName: 'leaveSeat',
     },
   ],

@@ -39,10 +39,10 @@ const gameInitData = response => {
   }
   const res: any = {}
   res.tableId = response.roomId
-  res.dealerSeatId = util.tableGetDealer(response.spectators.details)
+  res.dealerSeatId = util.getDealer(response.spectators.details)
   res.gameId = response.tournamentId
-  res.dealerCards = util.tableGetUserCards(response.spectators.dealerCards)
-  res.dealerCardsRit = util.tableGetUserCards(response.spectators.dealerCardsRit)
+  res.dealerCards = util.getUserCards(response.spectators.dealerCards)
+  res.dealerCardsRit = util.getUserCards(response.spectators.dealerCardsRit)
 
   if (response.spectators.details) {
     for (const values in Object.values(response.spectators.details)) {
@@ -94,11 +94,11 @@ function getStaticBackCards(res) {
 
 const extractData = (response, event) => {
   const gameInitResponse = gameInitData(response)
-  const seatInfo = util.tableGetSeatInfo(response.spectators)
+  const seatInfo = util.getSeatInfo(response.spectators)
   const potInfo = getPotInfo(response.timerResponse)
   const roomSpecs = getRoomSpecs(response)
   const themeEngine = getThemeEngineObject(response.themeEngineObject)
-  const tableCards = util.tableGetUserCards(response.spectators.dealerCards)
+  const tableCards = util.getUserCards(response.spectators.dealerCards)
   const tableChips = util.getTableChips(response.spectators.details)
 
   function getCaptions(details) {
@@ -131,10 +131,10 @@ const extractData = (response, event) => {
   event.emit('gameInit', gameInitResponse)
   event.emit('seatInfo', seatInfo)
   event.emit('potInfo', potInfo)
-  event.emit('userTurn', util.tableTimeRemainResponseHandler(response.timerResponse))
+  event.emit('userTurn', util.timeRemainResponseHandler(response.timerResponse))
 }
 
-async function tableInit(this: TableConnector, roomId, tournamentId, serverId, gameType, lobbyId) {
+async function init(this: TableConnector, roomId, tournamentId, serverId, gameType, lobbyId) {
   const params = await this.getSocket(roomId, tournamentId, serverId, lobbyId)
 
   const request = {
@@ -142,7 +142,7 @@ async function tableInit(this: TableConnector, roomId, tournamentId, serverId, g
     classObj: {
       messageId: -1,
       roomId: roomId,
-      sessionId: this._session.SESSION_ID,
+      sessionId: this.lobbyConnector._session.SESSION_ID,
       gameType: gameType,
     },
   }
@@ -151,11 +151,11 @@ async function tableInit(this: TableConnector, roomId, tournamentId, serverId, g
     const response = await params._socket.emitAsync('request', request)
     extractData(response.classObj, params.event)
   } catch (err) {
-    console.error('Error at tableInit: ', err)
+    console.error('Error at init: ', err)
     return err
   }
 }
 
 export default {
-  requestMethod: tableInit,
+  requestMethod: init,
 }

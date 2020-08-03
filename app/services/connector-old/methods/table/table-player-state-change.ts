@@ -1,4 +1,4 @@
-function tableStateChangeHandler(data) {
+function stateChangeHandler(data) {
   return {
     seatId: data.tableIndex,
     status: data.status,
@@ -9,8 +9,8 @@ export default {
   triggerAction: 'userStateChangeResponse',
   responseHandlers: [
     {
-      processMethod: tableStateChangeHandler,
-      mobxEventName: 'userStateChangeResponse',
+      processMethod: stateChangeHandler,
+      mobxEventName: 'playerStateChange',
     },
   ],
 }
