@@ -3,7 +3,13 @@ import { FooterIcon } from '../components'
 import device from '../utils/device'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 
-import { LoginUsername } from '../screens'
+import {
+  LobbyCashierScreen,
+  LobbyExploreScreen,
+  LobbyHomeScreen,
+  LobbyMoreScreen,
+  LobbyRewardsScreen,
+} from '../screens'
 
 const tabBarOptions = {
   activeTintColor: '#041B67',
@@ -37,12 +43,12 @@ const LobbyTabs = createBottomTabNavigator()
 
 export function LobbyNavigator() {
   return (
-    <LobbyTabs.Navigator tabBarOptions={tabBarOptions}>
-      <LobbyTabs.Screen name="Home" component={LoginUsername} options={getTabOptions('home')}/>
-      {/* <LobbyTabs.Screen name="Rewards" component={LobbyRewardsScreen} options={getTabOptions('rewards')}/> */}
-      {/* <LobbyTabs.Screen name="Explore" component={LobbyExploreScreen} options={getTabOptions('explore')}/> */}
-      {/* <LobbyTabs.Screen name="Cashier" component={LobbyCashierScreen} options={getTabOptions('cashier')}/> */}
-      {/* <LobbyTabs.Screen name="More" component={LobbyMoreScreen} options={getTabOptions('more')}/> */}
-    </LobbyTabs.Navigator>
+      <LobbyTabs.Navigator tabBarOptions={tabBarOptions}>
+        <LobbyTabs.Screen name="Home" component={LobbyHomeScreen} options={getTabOptions('home')}/>
+        <LobbyTabs.Screen name="Rewards" component={LobbyRewardsScreen} options={getTabOptions('rewards')}/>
+        <LobbyTabs.Screen name="Explore" component={LobbyExploreScreen} options={getTabOptions('explore')}/>
+        <LobbyTabs.Screen name="Cashier" component={LobbyCashierScreen} options={getTabOptions('cashier')}/>
+        <LobbyTabs.Screen name="More" component={LobbyMoreScreen} options={getTabOptions('more')}/>
+      </LobbyTabs.Navigator>
   )
 }
