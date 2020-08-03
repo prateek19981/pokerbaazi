@@ -14,6 +14,7 @@ async function tableAddOn(this: TableConnector, roomId, gameType) {
     await this._socket.emitAsync('request', request)
   } catch (err) {
     console.error('Error at tableAddOn: ', err)
+    return err
   }
 }
 

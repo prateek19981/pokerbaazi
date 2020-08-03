@@ -16,6 +16,7 @@ async function tableAutoReBuyTarget(this: TableConnector, roomId, rebuyTarget, g
     await this._socket.emitAsync('request', request)
   } catch (err) {
     console.error('Error at tableAutoReBuyTarget: ', err)
+    return err
   }
 }
 

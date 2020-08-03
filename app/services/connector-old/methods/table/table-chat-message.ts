@@ -16,6 +16,7 @@ async function tableChat(this: TableConnector, roomId, message, gameType) {
     await this._socket.emitAsync('request', request)
   } catch (err) {
     console.error('Error at tableChat: ', err)
+    return err
   }
 }
 

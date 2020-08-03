@@ -15,6 +15,7 @@ async function tableCall(this: TableConnector, roomId, gameType) {
     await this._socket.emitAsync('request', request)
   } catch (err) {
     console.error('Error at tableCall: ', err)
+    return err
   }
 }
 

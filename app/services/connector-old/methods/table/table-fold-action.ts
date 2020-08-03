@@ -15,6 +15,7 @@ async function tableFold(this: TableConnector, roomId, gameType) {
     await this._socket.emitAsync('request', request)
   } catch (err) {
     console.error('Error at tableFold: ', err)
+    return err
   }
 }
 

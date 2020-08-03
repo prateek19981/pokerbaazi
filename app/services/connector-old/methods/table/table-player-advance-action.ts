@@ -22,6 +22,7 @@ async function tablePlayerAdvanceAction(
     await this._socket.emitAsync('request', request)
   } catch (err) {
     console.error('Error at tablePlayerAdvanceAction: ', err)
+    return err
   }
 }
 

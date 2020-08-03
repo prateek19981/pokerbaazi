@@ -16,6 +16,7 @@ async function alreadyOpenTable(this: LobbyConnector, lobbyId, gameType, gameId)
     await this._socket.emitAsync('request', request)
   } catch (err) {
     console.error('Error at alreadyOpenTable: ', err)
+    return err
   }
 }
 

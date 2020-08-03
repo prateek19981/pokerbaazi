@@ -15,7 +15,7 @@ async function getAvatarId(this: LobbyConnector, avatarNumber, gameType) {
     const response = await this._socket.emitAsync('request', request)
     this.emit('avatarResponse', response)
   } catch (err) {
-    console.warn('Error at getAvatarId: ', err)
+    console.error('Error at getAvatarId: ', err)
     return err
   }
 }

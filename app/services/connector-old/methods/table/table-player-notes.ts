@@ -29,6 +29,7 @@ async function tablePlayerNotes(
     await this._socket.emitAsync('request', request)
   } catch (err) {
     console.error('Error at userPlayedTable: ', err)
+    return err
   }
 }
 

@@ -15,6 +15,7 @@ async function tableQuit(this: TableConnector, roomId, gameType) {
     this.emit('quitTable', { isSuccess: true })
   } catch (err) {
     console.error('Error at tableQuit: ', err)
+    return err
   }
 }
 

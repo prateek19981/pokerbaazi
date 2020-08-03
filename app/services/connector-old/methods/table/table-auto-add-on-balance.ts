@@ -15,6 +15,7 @@ async function tableAutoAddOnTarget(this: TableConnector, roomId, addonTarget, g
     await this._socket.emitAsync('request', request)
   } catch (err) {
     console.error('Error at tableAutoAddOnTarget: ', err)
+    return err
   }
 }
 

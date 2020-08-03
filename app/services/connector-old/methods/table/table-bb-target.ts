@@ -15,6 +15,7 @@ async function tableBbTarget(this: TableConnector, roomId, bbTarget, gameType) {
     await this._socket.emitAsync('request', request)
   } catch (err) {
     console.error('Error at tableBbTarget: ', err)
+    return err
   }
 }
 
