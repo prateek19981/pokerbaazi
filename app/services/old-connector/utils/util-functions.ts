@@ -175,6 +175,7 @@ export const getSeatInfo = res => {
   }
   return { seatInfoDataList: seatInfo.sort(compare) }
 }
+
 export function actionTotalPotResponseHandler(response) {
   if (!response) {
     return {
@@ -233,10 +234,12 @@ export function actionAdvanceResponseHandler(response) {
   }
   return res
 }
+
 export function timeRemainResponseHandler(response) {
   if (!response) return null
   // If the user gets extra time that will also comes through TimerRemainResponse and in that response, param extraTime will be true
   const res: any = {}
+
   function getUserTurnOptions() {
     const actionList = response.showList
     const showList = {}
@@ -255,6 +258,7 @@ export function timeRemainResponseHandler(response) {
     else if (response.disconnectExtraTime) return 'DisconnectedTime'
     else return 'TurnTime'
   }
+
   try {
     res.whoseTurn = response.tableIndex + ''
     res.turnTime = response.totalTimerValue
@@ -266,6 +270,7 @@ export function timeRemainResponseHandler(response) {
   }
   return res
 }
+
 export const getBestHandOrTableCards = (identifier, response) => {
   let res = []
   try {

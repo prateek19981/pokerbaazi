@@ -1,10 +1,10 @@
 import React from 'react'
-import {StatusBar, StatusBarStyle, Text, TouchableOpacity, View} from 'react-native'
-import {styles} from './stub-page.styles'
-import {Button} from 'react-native-elements'
-import {useFocusEffect, useNavigation} from '@react-navigation/native'
-import {AvatarIcon, HeaderIcon} from '..'
-import {SafeAreaView} from 'react-native-safe-area-context'
+import { StatusBar, StatusBarStyle, Text, TouchableOpacity, View } from 'react-native'
+import { styles } from './stub-page.styles'
+import { Button } from 'react-native-elements'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { AvatarIcon, HeaderIcon } from '..'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import device from '../../utils/device'
 
 interface StubPageProps {
@@ -18,7 +18,6 @@ interface StubPageProps {
 }
 
 export const StubPage: React.FunctionComponent<StubPageProps> = (props) => {
-
   const {
     barStyle = null,
     modal = false,
@@ -39,11 +38,11 @@ export const StubPage: React.FunctionComponent<StubPageProps> = (props) => {
   const sideRight = () => (
     <View style={styles.HeaderIcons}>
       {headerLinks && Object.keys(headerLinks).map(key =>
-        <HeaderIcon
+        (<HeaderIcon
           key={key}
           icon={headerLinks[key]}
           onPress={() => navigation.navigate(key)}
-        />
+        />),
       )}
     </View>
   )
@@ -87,7 +86,7 @@ export const StubPage: React.FunctionComponent<StubPageProps> = (props) => {
           title={screenLinks[key]}
           onPress={() => navigation.navigate(key)}
           TouchableComponent={TouchableOpacity}
-        />
+        />,
       )}
 
     </SafeAreaView>

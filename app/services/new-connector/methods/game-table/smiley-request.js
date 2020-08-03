@@ -1,11 +1,11 @@
 import * as SFS2X from 'sfs2x-api'
-import { SMILY_REQUEST } from "../sfs-connector-methods"
+import { SMILY_REQUEST } from '../sfs-connector-methods'
 
 export default async function smileyRequest(smilyId, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
-      smilyId: smilyId
+      smilyId: smilyId,
     })
     data.putUtfString('data', params)
     this.sfs.send(new SFS2X.ExtensionRequest(SMILY_REQUEST, data, room))

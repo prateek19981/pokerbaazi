@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { StyleProp, ViewStyle, View } from 'react-native'
+import { StyleProp, View, ViewStyle } from 'react-native'
 
 const icons = {
   'home-active': require('./assets/home-active.svg').default,

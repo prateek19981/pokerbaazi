@@ -30,13 +30,13 @@ export const loginUsernameStyles = StyleSheet.create({
 
   ContactTextOne: {
     fontSize: 12,
-    color: palette.grey_90,
+    color: palette.grey90,
   } as TextStyle,
 
   ContactTextTwo: {
     paddingLeft: 2,
     fontSize: 12,
-    color: palette.blue_01,
+    color: palette.blue01,
   } as TextStyle,
 
   FacebookButtonContainer: {
@@ -50,7 +50,7 @@ export const loginUsernameStyles = StyleSheet.create({
     marginLeft: 10,
     marginRight: 15,
     height: 35,
-    borderColor: palette.grey_E2,
+    borderColor: palette.greyE2,
     borderWidth: 0.5,
     justifyContent: 'center',
     alignItems: 'center',
@@ -63,7 +63,7 @@ export const loginUsernameStyles = StyleSheet.create({
     marginRight: 15,
     flexDirection: 'row',
     height: 35,
-    borderColor: palette.grey_E2,
+    borderColor: palette.greyE2,
     borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
@@ -96,7 +96,7 @@ export const loginUsernameStyles = StyleSheet.create({
   GoogleCardViewContainer: {
     flex: 1,
     height: 35,
-    borderColor: palette.grey_E2,
+    borderColor: palette.greyE2,
     borderWidth: 0.5,
     justifyContent: 'center',
     marginRight: 10,
@@ -117,7 +117,7 @@ export const loginUsernameStyles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     height: 35,
-    borderColor: palette.grey_E2,
+    borderColor: palette.greyE2,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
@@ -147,7 +147,7 @@ export const loginUsernameStyles = StyleSheet.create({
 
   LoginButtonWrapper: {
     marginTop: 12,
-    marginBottom: 22
+    marginBottom: 22,
   } as ViewStyle,
 
   LoginHeaderStyle: {
@@ -157,7 +157,7 @@ export const loginUsernameStyles = StyleSheet.create({
   NextButtonContainer: {
     borderRadius: 5,
     height: 50,
-    backgroundColor: palette.blue_04,
+    backgroundColor: palette.blue04,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
@@ -169,12 +169,12 @@ export const loginUsernameStyles = StyleSheet.create({
 
   NotMemberText: {
     fontSize: 13,
-    color: palette.grey_57,
+    color: palette.grey57,
     marginRight: 18,
   } as TextStyle,
 
   OptionDivider: {
-    color: palette.grey_71,
+    color: palette.grey71,
     fontSize: 12,
     textAlign: 'center',
   } as TextStyle,
@@ -189,10 +189,10 @@ export const loginUsernameStyles = StyleSheet.create({
   RegisterText: {
     fontWeight: '600',
     fontSize: 14,
-    color: palette.black_27,
+    color: palette.black27,
     marginRight: 18,
     lineHeight: 20,
-    textAlign: 'right'
+    textAlign: 'right',
   } as TextStyle,
 
   ScrollViewContentStyle: {
@@ -201,18 +201,18 @@ export const loginUsernameStyles = StyleSheet.create({
 
   UsernameTextInput: {
     borderBottomWidth: 1,
-    borderBottomColor: palette.grey_DB,
+    borderBottomColor: palette.greyDB,
     height: 35,
   } as TextStyle,
 
   Fill: {
-    flex: 1
+    flex: 1,
   },
 
   LoginButtonWrapperContainer: {
     marginBottom: 22,
     marginTop: 12,
-    paddingHorizontal: 10
+    paddingHorizontal: 10,
   } as ViewStyle,
 
   MarginH10: {
@@ -220,32 +220,32 @@ export const loginUsernameStyles = StyleSheet.create({
   } as ViewStyle,
 
   ParentContainer: {
-    backgroundColor: palette.grey_FA,
-    flex: 1
+    backgroundColor: palette.greyFA,
+    flex: 1,
   } as ViewStyle,
 
   RegisterBtnHitSlop: {
     bottom: 5,
     left: 5,
     right: 5,
-    top: 5
+    top: 5,
   },
 
   ScrollContainer: {
-    flexGrow: 1
+    flexGrow: 1,
   },
 
   ErrorText: {
     marginHorizontal: 10,
     marginTop: 5,
     fontSize: 10,
-    color: palette.red_FF,
+    color: palette.redFF,
   } as TextStyle,
 
   TextInput: {
     backgroundColor: palette.transparent,
     fontSize: 14,
     color: palette.darkGrey,
-    marginBottom: -10
+    marginBottom: -10,
   },
 })

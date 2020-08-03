@@ -1,4 +1,5 @@
 const RESPONSE_TIMEOUT = 5000
+
 async function loginRequest(username, password, sessionId) {
   const socket = await this.getLoginSocket(sessionId)
 

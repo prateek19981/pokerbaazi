@@ -11,16 +11,16 @@ const parseCashGameTableDetails = data => {
       id: ele.id,
       averageStack: ele.averageStack,
       runItTwice: ele.runItTwiceTable !== 0,
-        currentPlayersCount: ele.currentPlayerCount,
-        maxPlayersCount: ele.maxPlayers,
-        roomId: ele.id,
-        tournamentId: ele.tournamentId,
-        serverId: ele.serverId,
-        gameType: data.classObj.gameId,
-        isAnonymous: ele.anonymousTable !== 0,
-        straddle: ele.straddle !== 0,
-        tournamentName: ele.tournamentName,
-      })
+      currentPlayersCount: ele.currentPlayerCount,
+      maxPlayersCount: ele.maxPlayers,
+      roomId: ele.id,
+      tournamentId: ele.tournamentId,
+      serverId: ele.serverId,
+      gameType: data.classObj.gameId,
+      isAnonymous: ele.anonymousTable !== 0,
+      straddle: ele.straddle !== 0,
+      tournamentName: ele.tournamentName,
+    })
   })
   return result
 }

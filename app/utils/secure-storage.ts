@@ -14,6 +14,7 @@ export async function setItemAsync(key: string, value: string, options?: SecureS
     return null
   }
 }
+
 export async function getItemAsync(key: string, options?: SecureStore.SecureStoreOptions): Promise<string | null> {
   try {
     return await SecureStore.getItemAsync(key, options)

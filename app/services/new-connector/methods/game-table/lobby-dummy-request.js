@@ -1,5 +1,5 @@
 import * as SFS2X from 'sfs2x-api'
-import { LOBBY_DUMMY_REQUEST } from "../sfs-connector-methods"
+import { LOBBY_DUMMY_REQUEST } from '../sfs-connector-methods'
 
 export default async function lobbyDummyRequest() {
   try {
