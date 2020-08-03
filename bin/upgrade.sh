@@ -9,7 +9,7 @@ nodeModules=(
 )
 
 for i in ${!nodeModules[@]}; do
-    IFS='@'
+    IFS=':'
     read -ra module <<< "${nodeModules[$i]}"
     echo "${module[0]} ${module[1]}"
     npm uninstall ${module[0]}
