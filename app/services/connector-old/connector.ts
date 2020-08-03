@@ -78,6 +78,13 @@ const SOCKET_PARAMS = {
   multiplex: false,
   reconnection: false,
   reconnectionAttempts: 5,
+
+  extraHeaders: {
+    // TODO: Create a function for generating user-agent string.
+    // 1. https://en.wikipedia.org/wiki/User_agent#Format_for_human-operated_web_browsers
+    // 2. https://docs.expo.io/versions/latest/sdk/constants/#properties
+    'User-Agent': 'Device User Agent',
+  },
 }
 
 export interface ConnectorConfig {
@@ -115,6 +122,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   openSocket(url, params): SocketClient {
     if (!this._socket) {
       const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
+      socket.on('connect_error', err => console.log(JSON.stringify(err)))
       socket.on('response', data => this.handleAutoResponse(data))
       socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
         return new Promise((resolve, reject) => {

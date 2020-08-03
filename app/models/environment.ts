@@ -7,7 +7,8 @@ const username = 'user303'
 const password = 'test123'
 const config = __DEV__ ? require('./../config/env.dev') : require('./../config/env.prod')
 
-// const username = 'SergeyPoker1', password = 'Test@1234'
+// const username = 'SergeyPoker1'
+// const password = 'Test@1234'
 // const config = require('./../config/env.prod')
 
 export class Environment {
@@ -28,15 +29,16 @@ export class Environment {
   }
 
   async testLogin() {
-    console.log('testLogin: ', config)
-
     const auth = await this.api.login(username, password)
+
+    console.log('testLogin: ', config)
+    console.log('authResult: ', auth)
+
     if (auth.kind === 'ok') {
-      console.log('authResult: ', auth)
       console.log('authToken: ', auth.data.authToken)
       this.loginConnector.on('loginResponse', data => console.log('Logged in'))
       const data = await this.loginConnector.authenticate(username, password, auth.data.authToken)
-      console.log('Authenticated: ', data)
+      console.log('authenticated: ', data)
     } else {
       console.error('Could not get authToken from REST: ', auth)
     }
