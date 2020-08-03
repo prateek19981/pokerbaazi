@@ -1,9 +1,11 @@
-import {flow, getEnv, Instance, SnapshotOut, types} from 'mobx-state-tree'
-import {Environment} from '../environment'
-import {deleteItemAsync, setItemAsync, USER_ID, USER_SESSION_ID} from '../../utils/secure-storage'
-import {UserInformationModel, userInformationModelDefaultValue} from '..'
-// import {GameTableListModel, GameTableModel, UserInformationModel, userInformationModelDefaultValue} from '..'
+import { flow, getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
+import { Environment } from '../environment'
+import { deleteItemAsync, setItemAsync, USER_ID, USER_SESSION_ID } from '../../utils/secure-storage'
+import { GameTableListModel, UserInformationModel, userInformationModelDefaultValue } from '..'
 
+/**
+ * A RootStore model.
+ */
 export const RootStoreModel = types
   .model('RootStore')
   .props({
@@ -12,14 +14,14 @@ export const RootStoreModel = types
     userId: types.number,
     loginError: types.string,
     UserInfoStore: types.optional(types.late(() => UserInformationModel), userInformationModelDefaultValue),
-    // GameTableListStore: types.optional(
-    //   types.late(() => GameTableListModel),
-    //   {
-    //     tables: [],
-    //     isLogin: false,
-    //     alreadyOpenTables: [],
-    //   },
-    // ),
+    GameTableListStore: types.optional(
+      types.late(() => GameTableListModel),
+      {
+        tables: [],
+        isLogin: false,
+        alreadyOpenTables: [],
+      },
+    ),
   })
   .actions(self => ({
     setSessionId(value: string) {
@@ -39,7 +41,7 @@ export const RootStoreModel = types
       self.userId = data.userId
       self.isLoggedIn = data.isLoggedIn
       self.loginError = data.loginError
-    }
+    },
   }))
   .views(self => ({
     get environment() {
@@ -47,17 +49,17 @@ export const RootStoreModel = types
     },
     get connector() {
       return getEnv(self).connector
-    }
+    },
   }))
   .actions(self => ({
-    login: flow(function*(username, password) {
+    authenticateUser: flow(function* (credentials) {
       try {
-        const result = yield self.environment.api.login(username, password)
+        const result = yield self.environment.api.authenticateUser(credentials)
         if (result.kind === 'ok' && result.data) {
-          const {authToken: sessionId, userId} = result.data
+          const { authToken: sessionId, userId } = result.data
           setItemAsync(USER_SESSION_ID, sessionId).catch(error => console.log(error))
           setItemAsync(USER_ID, userId.toString()).catch(error => console.log(error))
-          self.setData({sessionId, userId, isLoggedIn: true, loginError: ''})
+          self.setData({ sessionId, userId, isLoggedIn: true, loginError: '' })
         } else {
           self.setLoginError(result.kind || result)
         }
@@ -65,29 +67,31 @@ export const RootStoreModel = types
         console.log('Login error : ' + error)
       }
     }),
-    check: flow(function* (sessionData) {
+    checkSession: flow(function* (sessionData) {
       self.connector.getLobbySocket(sessionData)
       const response = yield self.connector.getAvatarRequest(sessionData, 1)
-      if (response && response.result === "Success") {
-        self.setData({sessionId: sessionData.sessionId, userId: sessionData.userId, isLoggedIn: true, loginError: ''})
+      if (response && response.result === 'Success') {
+        self.setData({ sessionId: sessionData.sessionId, userId: sessionData.userId, isLoggedIn: true, loginError: '' })
       }
     }),
-    logout: flow(function* () {
+    logoutUser: flow(function* () {
       try {
         const result = yield self.environment.api.logout(self.sessionId)
         if (result.kind === 'ok') {
           deleteItemAsync(USER_SESSION_ID).catch(error => console.log(error))
           deleteItemAsync(USER_ID).catch(error => console.log(error))
-          self.setData({sessionId: '', userId: -1, isLoggedIn: false, loginError: ''})
+          self.setData({ sessionId: '', userId: -1, isLoggedIn: false, loginError: '' })
         } else {
           self.setLoginError('error')
         }
       } catch {
         self.setLoginError('error')
       }
-    })
+    }),
   }))
 
-export interface RootStore extends Instance<typeof RootStoreModel> {}
+export interface RootStore extends Instance<typeof RootStoreModel> {
+}
 
-export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {}
+export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {
+}

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { StyleProp, ViewStyle, TouchableOpacity, StyleSheet } from 'react-native'
+import { StyleProp, StyleSheet, TouchableOpacity, ViewStyle } from 'react-native'
 
 const icons = {
   'back': require('./assets/back.svg').default,
@@ -12,6 +12,7 @@ const icons = {
 interface HeaderIconProps {
   icon: string
   style?: StyleProp<ViewStyle>
+
   onPress?(): void
 }
 
@@ -32,7 +33,7 @@ export const HeaderIcon: React.FunctionComponent<HeaderIconProps> = (props) => {
 
   return (
     <TouchableOpacity {...props} style={[styles.Container, style]} activeOpacity={0.6}>
-      {Icon ? <Icon /> : null}
+      {Icon ? <Icon/> : null}
     </TouchableOpacity>
   )
 }

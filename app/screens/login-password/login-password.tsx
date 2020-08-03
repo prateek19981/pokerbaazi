@@ -21,6 +21,7 @@ const passwordConstraints = {
     },
   },
 }
+
 export interface LoginWithPasswordScreenProps {
   route: any
 }
@@ -57,7 +58,7 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
 
     return (
       <View style={styles.Wrapper}>
-        <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue_04} />
+        <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue04}/>
         <ScrollView
           contentContainerStyle={styles.ScrollViewStyle}
           keyboardShouldPersistTaps={'handled'}
@@ -76,7 +77,8 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
                     errorStyle={styles.ErrorText}
                     inputStyle={styles.TextInput}
                     secureTextEntry={!isPasswordVisible}
-                    rightIcon={<TouchableOpacity onPress ={togglePasswordVisibility} style={{ width: 20 }}><ViewIcon/></TouchableOpacity>}
+                    rightIcon={<TouchableOpacity onPress={togglePasswordVisibility}
+                      style={{ width: 20 }}><ViewIcon/></TouchableOpacity>}
                     rightIconContainerStyle={{ width: 20, marginBottom: -10 }}
                   />
                 </View>

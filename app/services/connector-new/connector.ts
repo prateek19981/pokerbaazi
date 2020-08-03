@@ -1,43 +1,71 @@
 import * as SFS2X from 'sfs2x-api'
 import {
-  makeConnectionRequest,
-  loginRequest,
-  joinRoomRequest,
-  reserveSeatRequest,
+  advancePlayerActionRequest,
+  autoPostBBRStateRequest,
+  chatRequest,
+  eventObj,
   joinGameRequest,
+  joinGameRequestAfterSitout,
+  joinRoomRequest,
   leaveSeatRequest,
+  lobbyDummyRequest,
+  loginRequest,
+  makeConnectionRequest,
+  playerNotesRequest,
+  quitTableRequest,
+  reserveSeatRequest,
+  runItTwiceRequest,
+  serverConfig,
+  showCardsRequest,
+  sitOutRequest,
+  smileyRequest,
+  straddleRequest,
   topUpLoadRequest,
   topUpRequest,
-  chatRequest,
-  smileyRequest,
+  userActionRequest,
   userProfitLossRequest,
   userStatisticsRequest,
-  sitOutRequest,
   waitingListRequest,
-  showCardsRequest,
-  autoPostBBRStateRequest,
-  userActionRequest,
-  runItTwiceRequest,
-  playerNotesRequest,
-  straddleRequest,
-  advancePlayerActionRequest,
-  joinGameRequestAfterSitout,
-  quitTableRequest,
-  lobbyDummyRequest,
-  // eventObj,
-  // serverConfig,
 } from './index'
 import * as CONSTANTS from './methods/sfs-connector-methods'
 
 export class SfsConnector {
   sfs: any = null
+  makeConnectionRequest = makeConnectionRequest
+  loginRequest = loginRequest
+  joinRoomRequest = joinRoomRequest
+  reserveSeatRequest = reserveSeatRequest
+  joinGameRequest = joinGameRequest
+  leaveSeatRequest = leaveSeatRequest
+  topUpLoadRequest = topUpLoadRequest
+  topUpRequest = topUpRequest
+  chatRequest = chatRequest
+
+  // onJoinSecondRoomError(error) {
+  //   // console.log("onJoinSecondRoomError ", error)
+  // }
+  smileyRequest = smileyRequest
+  userProfitLossRequest = userProfitLossRequest
+  userStatisticsRequest = userStatisticsRequest
+  sitOutRequest = sitOutRequest
+  waitingListRequest = waitingListRequest
+  showCardsRequest = showCardsRequest
+  autoPostBBRStateRequest = autoPostBBRStateRequest
+  userActionRequest = userActionRequest
+  runItTwiceRequest = runItTwiceRequest
+  playerNotesRequest = playerNotesRequest
+  straddleRequest = straddleRequest
+  advancePlayerActionRequest = advancePlayerActionRequest
+  joinGameRequestAfterSitout = joinGameRequestAfterSitout
+  quitTableRequest = quitTableRequest
+  lobbyDummyRequest = lobbyDummyRequest
 
   constructor() {
     this.initSFS()
   }
 
   async initSFS() {
-    this.sfs = await new SFS2X.SmartFox({})
+    this.sfs = await new SFS2X.SmartFox(serverConfig)
     this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
   }
 
@@ -84,12 +112,8 @@ export class SfsConnector {
   onJoinSecondRoom(evtParams) {
     // console.log("onJoinSecondRoom method called ", evtParams.room._name)
     const room = evtParams.room
-    // eventObj.emit('roomData', room)
+    eventObj.emit('roomData', room)
   }
-
-  // onJoinSecondRoomError(error) {
-  //   // console.log("onJoinSecondRoomError ", error)
-  // }
 
   onRoomJoined(evtParams: any) {
     // console.log('onRoomJoined called ', evtParams.room._name)
@@ -108,7 +132,7 @@ export class SfsConnector {
     try {
       const parsedResult = JSON.parse(params.getUtfString('data'))
       // console.log(eventName, parsedResult)
-      // eventObj.emit(eventName, [{ ...parsedResult }])
+      eventObj.emit(eventName, [{ ...parsedResult }])
     } catch (error) {
       console.log('error in parseResponse method ', error)
     }
@@ -269,52 +293,4 @@ export class SfsConnector {
       // console.log('event params default', evtParams.params)
     }
   }
-
-  makeConnectionRequest = makeConnectionRequest
-
-  loginRequest = loginRequest
-
-  joinRoomRequest = joinRoomRequest
-
-  reserveSeatRequest = reserveSeatRequest
-
-  joinGameRequest = joinGameRequest
-
-  leaveSeatRequest = leaveSeatRequest
-
-  topUpLoadRequest = topUpLoadRequest
-
-  topUpRequest = topUpRequest
-
-  chatRequest = chatRequest
-
-  smileyRequest = smileyRequest
-
-  userProfitLossRequest = userProfitLossRequest
-
-  userStatisticsRequest = userStatisticsRequest
-
-  sitOutRequest = sitOutRequest
-
-  waitingListRequest = waitingListRequest
-
-  showCardsRequest = showCardsRequest
-
-  autoPostBBRStateRequest = autoPostBBRStateRequest
-
-  userActionRequest = userActionRequest
-
-  runItTwiceRequest = runItTwiceRequest
-
-  playerNotesRequest = playerNotesRequest
-
-  straddleRequest = straddleRequest
-
-  advancePlayerActionRequest = advancePlayerActionRequest
-
-  joinGameRequestAfterSitout = joinGameRequestAfterSitout
-
-  quitTableRequest = quitTableRequest
-
-  lobbyDummyRequest = lobbyDummyRequest
 }

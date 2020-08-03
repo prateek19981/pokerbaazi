@@ -1,5 +1,5 @@
 import * as SFS2X from 'sfs2x-api'
-import { USERS_PROFIT_LOSS_REQUEST } from "../sfs-connector-methods"
+import { USERS_PROFIT_LOSS_REQUEST } from '../sfs-connector-methods'
 
 export default async function userProfitLossRequest(room) {
   try {

@@ -10,8 +10,7 @@ const headerLinks = {
   'ContactUs': 'question',
 }
 
-const screenLinks = {
-}
+const screenLinks = {}
 
 export const LobbyExploreScreen: React.FunctionComponent = (props) => {
   return (

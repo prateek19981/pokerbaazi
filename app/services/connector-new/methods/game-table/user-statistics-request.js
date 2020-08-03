@@ -1,5 +1,5 @@
 import * as SFS2X from 'sfs2x-api'
-import { USER_STATISTICS_REQUEST } from "../sfs-connector-methods"
+import { USER_STATISTICS_REQUEST } from '../sfs-connector-methods'
 
 export default async function userStatisticsRequest(room) {
   try {

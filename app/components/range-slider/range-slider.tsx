@@ -95,10 +95,10 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
       if (newMaxValue !== currentMaxValue.current && newMaxValue > currentMinValue.current) {
         currentMaxValue.current = newMaxValue
         onSelectedRangeChange &&
-          onSelectedRangeChange({
-            minimum: currentMinValue.current,
-            maximum: currentMaxValue.current,
-          })
+        onSelectedRangeChange({
+          minimum: currentMinValue.current,
+          maximum: currentMaxValue.current,
+        })
       }
     }
   }).current
@@ -111,10 +111,10 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
       if (newMinValue !== currentMinValue.current && newMinValue < currentMaxValue.current) {
         currentMinValue.current = newMinValue
         onSelectedRangeChange &&
-          onSelectedRangeChange({
-            minimum: currentMinValue.current,
-            maximum: currentMaxValue.current,
-          })
+        onSelectedRangeChange({
+          minimum: currentMinValue.current,
+          maximum: currentMaxValue.current,
+        })
       }
     } else {
       const newValue =
@@ -152,7 +152,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
         if (
           type === 'value' ||
           Math.abs(currentOffsetMin.current - x) <=
-            Math.abs(maxAnimationValue.current + currentOffsetMax.current - x)
+          Math.abs(maxAnimationValue.current + currentOffsetMax.current - x)
         ) {
           currentOffsetMin.current = x
           animatedRangeMinX.setOffset(currentOffsetMin.current)
@@ -182,7 +182,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
         if (
           type === 'value' ||
           Math.abs(currentOffsetMin.current - y) <=
-            Math.abs(maxAnimationValue.current + currentOffsetMax.current - y)
+          Math.abs(maxAnimationValue.current + currentOffsetMax.current - y)
         ) {
           currentOffsetMin.current = y
           animatedRangeMinY.setOffset(currentOffsetMin.current)
@@ -201,7 +201,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
           // const animationRangeMaxValue = (maxAnimationValue.current - minimumDifference.current) + (currentOffsetMax.current)
           const animationRangeMaxValue =
             snapStep *
-              Math.round((maxAnimationValue.current + currentOffsetMax.current) / snapStep) -
+            Math.round((maxAnimationValue.current + currentOffsetMax.current) / snapStep) -
             minimumDifference.current
           newMaxValue = sliderMax - getValueFromCoordinate(currentOffsetMax.current)
           setMinRangeInterpolationConfig({
@@ -219,10 +219,10 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
           currentMinValue.current = newMinValue
           currentMaxValue.current = newMaxValue
           onSelectedRangeChange &&
-            onSelectedRangeChange({
-              minimum: currentMinValue.current,
-              maximum: currentMaxValue.current,
-            })
+          onSelectedRangeChange({
+            minimum: currentMinValue.current,
+            maximum: currentMaxValue.current,
+          })
         }
       } else {
         if (newValue !== currentValue.current) {
@@ -233,8 +233,8 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
     }
   }
   const onMaxRangeGestureStateChange = ({
-    nativeEvent: { oldState, translationX, translationY },
-  }) => {
+                                          nativeEvent: { oldState, translationX, translationY },
+                                        }) => {
     if (oldState === State.ACTIVE) {
       if (horizontal) {
         currentOffsetMax.current += translationX
@@ -315,14 +315,16 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
       : animatedRangeMinY.setOffset(currentOffsetMin.current)
   }, [minRangeInterpolationConfig])
 
-  useEffect(() => { if (snapStep > minimumDifference.current) minimumDifference.current = snapStep }, [snapStep])
+  useEffect(() => {
+    if (snapStep > minimumDifference.current) minimumDifference.current = snapStep
+  }, [snapStep])
 
   const onLayout = useRef(
     ({
-      nativeEvent: {
-        layout: { height, width },
-      },
-    }) => {
+       nativeEvent: {
+         layout: { height, width },
+       },
+     }) => {
       if (height === 0 || width === 0) return
 
       onLayoutCalled.current = true

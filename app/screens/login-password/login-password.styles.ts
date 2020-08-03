@@ -7,19 +7,19 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   ContactText: {
-    color: palette.blue_01,
+    color: palette.blue01,
     fontSize: 12,
   } as TextStyle,
 
   EmailText: {
-    color: palette.grey_71,
+    color: palette.grey71,
     fontSize: 12,
     lineHeight: 14,
     marginLeft: 10,
   } as TextStyle,
 
   ForgetPasswordText: {
-    color: palette.black_30,
+    color: palette.black30,
     fontSize: 12,
     lineHeight: 14,
     fontWeight: '600',
@@ -28,7 +28,7 @@ export default StyleSheet.create({
   ForgotPasswordView: {
     alignSelf: 'center',
     paddingHorizontal: 18,
-    marginTop: 18
+    marginTop: 18,
   } as ViewStyle,
 
   FormContainer: {
@@ -44,7 +44,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   HelpText: {
-    color: palette.grey_9B,
+    color: palette.grey9B,
     fontSize: 12,
   } as TextStyle,
 
@@ -55,9 +55,9 @@ export default StyleSheet.create({
 
   InputText: {
     height: 30,
-    borderColor: palette.grey_36,
+    borderColor: palette.grey36,
     borderBottomWidth: 1,
-    color: palette.grey_36,
+    color: palette.grey36,
     fontSize: 14,
     lineHeight: 17,
   } as TextStyle,
@@ -68,7 +68,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   LoginText: {
-    color: palette.blue_01,
+    color: palette.blue01,
     fontSize: 14,
     lineHeight: 14,
   } as TextStyle,
@@ -76,7 +76,7 @@ export default StyleSheet.create({
   LoginView: {
     marginBottom: 22,
     marginTop: 12,
-    paddingHorizontal: 10
+    paddingHorizontal: 10,
   } as ViewStyle,
 
   LoginWithPhoneView: {
@@ -92,7 +92,7 @@ export default StyleSheet.create({
   NextButtonContainer: {
     borderRadius: 5,
     height: 50,
-    backgroundColor: palette.blue_04,
+    backgroundColor: palette.blue04,
     justifyContent: 'center',
   } as ViewStyle,
 
@@ -102,7 +102,7 @@ export default StyleSheet.create({
   } as TextStyle,
 
   ScrollViewStyle: {
-    flexGrow: 1
+    flexGrow: 1,
   } as ViewStyle,
 
   TopContainer: {
@@ -122,7 +122,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   Wrapper: {
-    backgroundColor: palette.grey_FA,
+    backgroundColor: palette.greyFA,
     flex: 1,
     justifyContent: 'center',
   } as ViewStyle,
@@ -130,7 +130,7 @@ export default StyleSheet.create({
   ErrorText: {
     marginTop: 5,
     fontSize: 10,
-    color: palette.red_FF,
+    color: palette.redFF,
   } as TextStyle,
 
   TextInput: {

@@ -1,4 +1,4 @@
-import { ImageStyle, ViewStyle, TextStyle, StyleSheet } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../theme'
 import device from '../../utils/device'
 
@@ -15,14 +15,14 @@ export default StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
     backgroundColor: colors.palette.white,
     justifyContent: 'flex-end',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   Logo: {
     ...StyleSheet.absoluteFillObject,
     width: '100%',
     height: '100%',
-    resizeMode: "contain",
+    resizeMode: 'contain',
   } as ImageStyle,
 
   LogoTextContainer: {
@@ -44,16 +44,16 @@ export default StyleSheet.create({
     color: colors.palette.black,
     fontFamily: fonts.medium,
     fontSize: 8,
-  }as TextStyle,
+  } as TextStyle,
 
   FooterContainer: {
     alignItems: 'center',
     justifyContent: 'flex-end',
     height: FOOTER_CONTAINER_HEIGHT,
-    overflow: 'hidden'
+    overflow: 'hidden',
   } as ViewStyle,
   FooterImage: {
-    resizeMode: "contain",
+    resizeMode: 'contain',
     width: device.windowWidth,
     height: 428 * (device.windowWidth / 375),
   } as ImageStyle,
@@ -62,14 +62,14 @@ export default StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 16,
     lineHeight: 19,
-    textAlign: 'center'
-  }as TextStyle,
+    textAlign: 'center',
+  } as TextStyle,
 
   ProgressBarContainer: {
     position: 'absolute',
     top: 50,
     left: 0,
     right: 0,
-    alignItems: 'center'
-  }as TextStyle,
+    alignItems: 'center',
+  } as TextStyle,
 })
