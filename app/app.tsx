@@ -67,6 +67,7 @@ const App: React.FunctionComponent<{}> = () => {
   useEffect(() => {
     ;(async () => {
       // await SplashScreen.preventAutoHideAsync()
+      SplashScreen.preventAutoHideAsync().then(() => {})
       await initFonts()
       await initIcons()
       await initTheme(setRootTheme)
