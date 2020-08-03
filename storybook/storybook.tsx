@@ -1,7 +1,8 @@
 import React, { FunctionComponent, useEffect } from 'react'
 import { addons } from '@storybook/addons'
 import { configure, getStorybookUI, getStorybook } from '@storybook/react-native'
-import { createDrawerNavigator } from '@react-navigation/drawer'
+import { createStackNavigator, HeaderBackButton } from '@react-navigation/stack'
+import { StoryBookScreen } from '../app/stories/story-book-screen'
 require('../app/stories')
 declare let module
 
@@ -60,7 +61,7 @@ addons.setConfig({
   selectedPanel: undefined,
 })
 
-configure(() => {}, module)
+configure(() => require('./storybook-registry'), module)
 
 getStorybookUI({
   port: 9001,
@@ -69,10 +70,10 @@ getStorybookUI({
   asyncStorage: require('react-native').AsyncStorage,
 })
 
-const Drawer = createDrawerNavigator()
+const Stack = createStackNavigator()
 const storyBook = getStorybook()
 
-export const StorybookRoot: FunctionComponent = () => {
+export const StorybookRoot: FunctionComponent = ({ navigation }) => {
   useEffect(() => {
     ;(async () => {
       // await initFonts()
@@ -86,13 +87,21 @@ export const StorybookRoot: FunctionComponent = () => {
   }, [])
 
   return (
-    <Drawer.Navigator>
+    <Stack.Navigator>
+      <Stack.Screen
+        name={'Story Book'}
+        component={StoryBookScreen}
+        options={{
+          headerTitleAlign: 'center',
+          headerLeft: () => <HeaderBackButton onPress={() => navigation.goBack()} />,
+        }}
+      />
       {storyBook &&
         storyBook.map(storyItem =>
           storyItem.stories.map(story => (
-            <Drawer.Screen key={story.name} name={story.name} component={story.render}/>
+            <Stack.Screen key={story.name} name={story.name} component={story.render} />
           )),
         )}
-    </Drawer.Navigator>
+    </Stack.Navigator>
   )
 }
