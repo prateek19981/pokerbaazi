@@ -3,6 +3,7 @@ import { addons } from '@storybook/addons'
 import { configure, getStorybookUI, getStorybook } from '@storybook/react-native'
 import { createStackNavigator, HeaderBackButton } from '@react-navigation/stack'
 import { StoryBookScreen } from '../app/stories/story-book-screen'
+import { useNavigation } from '@react-navigation/native'
 require('../app/stories')
 declare let module
 
@@ -73,7 +74,9 @@ getStorybookUI({
 const Stack = createStackNavigator()
 const storyBook = getStorybook()
 
-export const StorybookRoot: FunctionComponent = ({ navigation }) => {
+export const StorybookRoot: FunctionComponent = (props) => {
+  const navigation = useNavigation()
+
   useEffect(() => {
     ;(async () => {
       // await initFonts()
