@@ -13,4 +13,5 @@ export interface LobbyMainCarouselCardProps {
   showStats?: boolean
   actionMethod?: (e: GestureResponderEvent) => void
   toolTip?: boolean
+  itemHeight: number
 }

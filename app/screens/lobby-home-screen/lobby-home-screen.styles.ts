@@ -11,13 +11,6 @@ export const tinyCarousel = {
 export const mainCarousel = {
   width: device.screenWidth,
   itemWidth: device.screenWidth * 0.73,
-  height: (
-    device.screenHeight -
-    tinyCarousel.height -
-    device.tabBarHeight -
-    tinyCarousel.marginTop -
-    device.statusBarHeight
-  )
 }
 
 export const styles = StyleSheet.create({
@@ -26,9 +19,11 @@ export const styles = StyleSheet.create({
   },
 
   MainCarousel: {
-    paddingTop: 5,
-    paddingLeft: (device.screenWidth - mainCarousel.itemWidth) / 2,
-    paddingRight: (device.screenWidth - mainCarousel.itemWidth) / 2,
+    flex: 1,
+    justifyContent: 'center'
+  },
+  MainCarouselContent: {
+    paddingHorizontal: (device.screenWidth - mainCarousel.itemWidth) / 2,
   } as ViewStyle,
   Card: {
     alignSelf: 'center',

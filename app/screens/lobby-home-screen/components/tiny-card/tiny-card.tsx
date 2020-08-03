@@ -1,31 +1,36 @@
-import React, { memo } from 'react'
+import React, { memo, useEffect, useRef } from 'react'
 import { Text, View } from 'react-native'
-import LottieView from 'lottie-react-native'
+
+import { LottieView } from '../../../../components'
+
 import { styles } from './tiny-card.styles'
 import presets from './tiny-card.presets'
 
 interface Props {
-  presetName: string
+  preset: string
 }
 
 export const TinyCard: React.FunctionComponent<Props> = memo(
-  (props: Props, ref) => {
-    const { presetName } = props
+  (props: Props) => {
+    const { preset } = props
 
-    const lotties = presets[presetName]
+    const lotties = presets[preset]
+    const timer = useRef<any>()
+
     const lottiesRef = lotties.map(() => ({
-      ref: React.useRef(null),
+      ref: useRef(null),
     }))
 
-    let setTimeOutId
-
     const playLottie = ref => {
-      setTimeOutId = setTimeout(() => ref.play(), 5000)
+      timer.current = setTimeout(() => ref.play(), 5000)
     }
 
-    React.useEffect(() => {
-      lottiesRef[0].ref.current.play()
-      return () => clearTimeout(setTimeOutId)
+    useEffect(() => {
+      if (lottiesRef[0]) {
+        lottiesRef[0].ref.current.play()
+      }
+
+      return () => clearTimeout(timer.current)
     }, [])
 
     return (
@@ -35,11 +40,11 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
             <View key={index} style={styles.LottieView}>
               <LottieView
                 ref={lottiesRef[index].ref}
-                onAnimationFinish={() =>
-                  index < 2
-                    ? playLottie(lottiesRef[index + 1].ref.current)
-                    : playLottie(lottiesRef[0].ref.current)
-                }
+                // onAnimationFinish={() =>
+                //   index < 2
+                //     ? playLottie(lottiesRef[index + 1].ref.current)
+                //     : playLottie(lottiesRef[0].ref.current)
+                // }
                 style={styles.LottieIcon}
                 source={lottie.source}
                 loop={false}

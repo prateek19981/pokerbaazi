@@ -3,7 +3,6 @@ import { forwardRef, Ref, useImperativeHandle, useState } from 'react'
 
 import { Image, View, Text, TouchableOpacity, TouchableWithoutFeedback, Animated, Easing, InteractionManager } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
-import CardView from 'react-native-cardview'
 import { useIsFocused } from '@react-navigation/native'
 
 import { formatDecimal } from '../../../../utils/format'
@@ -36,7 +35,7 @@ export const MainCard: React.FunctionComponent<LobbyMainCarouselCardProps> = for
       showImage,
       showStats,
       actionMethod,
-      toolTip
+      toolTip,
     } = props
     const customProps = Presets[preset]
     const [enabled, setEnabled] = useState(false)
@@ -117,15 +116,11 @@ export const MainCard: React.FunctionComponent<LobbyMainCarouselCardProps> = for
           transform: [{ scale: scale }],
         }}
       >
-        <CardView
+        <View
           style={[
             styles.Wrapper,
             { backgroundColor: customProps.backgroundColor, maxHeight: cardViewParams.maxHeight },
           ]}
-          cornerOverlap={true}
-          cornerRadius={cardViewParams.cornerRadius}
-          cardElevation={cardViewParams.cardElevation}
-          cardMaxElevation={cardViewParams.cardMaxElevation}
         >
           <TouchableWithoutFeedback
             onPress={() => {
@@ -228,7 +223,7 @@ export const MainCard: React.FunctionComponent<LobbyMainCarouselCardProps> = for
               </View>
             </View>
           </TouchableWithoutFeedback>
-        </CardView>
+        </View>
       </Animated.View>
     ))
   },

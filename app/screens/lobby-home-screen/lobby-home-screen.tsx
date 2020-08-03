@@ -17,7 +17,6 @@ export interface LobbyHomeProps {
 }
 
 // TODO:
-// 1 - fix naming of styles
 // 2 - what is better to use for header custom component or rn-elements or navigation
 // 3 - global styles, for shadow ??
 
@@ -57,7 +56,7 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
     showImage
   } = getMainCardInfo()
 
-  const renderMainItem = useCallback(({ item, animatedValue, index, itemHeight }) => {
+  const renderMainItem = useCallback(({ item, animatedValue, index }) => {
     const transform = [{
       scale: animatedValue.interpolate({
         inputRange: [index - 1, index, index + 1],
@@ -94,7 +93,6 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
       >
         <MainCard
           preset={item}
-          itemHeight={itemHeight}
           totalPlayersCount={3}
           onViewTapped={switchTo}
           onSeatTapped={() => console.log('bye')}
@@ -109,7 +107,7 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
   }, [props.toolTip, props.toggleToolTip])
 
   const renderTinyItem = useCallback(({ item }) => (
-    <TinyCard presetName={item} />
+    <TinyCard preset={item} />
   ), [])
 
   const renderTinyPagination = useCallback(({ data, animatedValue }) => (
@@ -122,7 +120,7 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
       <Svg height="160" width="100%" style={styles.BackgroundImage}>
         <Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.palette.blue04} />
       </Svg>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={colors.palette.blue04} />
+      <StatusBar barStyle="light-content" translucent backgroundColor={colors.palette.blue04} />
 
       <View
         style={[styles.Card, {
@@ -133,7 +131,6 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
           shadowColor: colors.palette.shadowColor,
         }]}>
         <Carousel
-          height={tinyCarousel.height}
           width={tinyCarousel.width}
           itemWidth={tinyCarousel.width}
           data={tinyCarouselData}
@@ -142,13 +139,13 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
         />
       </View>
       <Carousel
-        height={mainCarousel.height}
         width={mainCarousel.width}
         itemWidth={mainCarousel.itemWidth}
         initialIndex={1}
         data={mainCarouselData}
-        contentContainerStyle={styles.MainCarousel}
-        autoplay
+        contentContainerStyle={styles.MainCarouselContent}
+        style={styles.MainCarousel}
+        // autoplay
         loop
         interval={4000}
         renderItem={renderMainItem}

@@ -1,6 +1,7 @@
-import React from 'react'
+import React, { forwardRef, useImperativeHandle, useRef, useCallback } from 'react'
 import { Animated, Image, LayoutChangeEvent, StyleProp, View, ViewStyle } from 'react-native'
 import RealLottieView from 'lottie-react-native'
+
 import isStandalone from '../../utils/standalone'
 
 /**
@@ -144,13 +145,29 @@ export interface LottieProps {
 
 }
 
-export const LottieView: React.FunctionComponent<LottieProps> = props => {
-  return !isStandalone ? (
-    <View style={props.style}>
-      <Image style={{ width: '100%', height: '100%' }} source={require('./stub.png')}/>
-    </View>
-  ) : (
+export const LottieView: React.FunctionComponent<LottieProps> = forwardRef(
+  (props, ref) => {
+    const lottieRef = useRef(null)
+
+    const getAction = useCallback((actionName) => () => {
+      if (lottieRef.current && lottieRef.current[actionName]) {
+        lottieRef.current[actionName]()
+      }
+    }, [])
+
+    useImperativeHandle(ref, () => ({
+      play: getAction('play'),
+      reset: getAction('reset'),
+      pause: getAction('pause'),
+      resume: getAction('resume'),
+    }), [getAction])
+
+    return !isStandalone() ? (
+      <View style={props.style}>
+        <Image style={{ width: '100%', height: '100%' }} source={require('./stub.png')}/>
+      </View>
+    ) : (
     // @ts-ignore
-    <RealLottieView {...props} />
-  )
-}
+      <RealLottieView {...props} ref={lottieRef} />
+    )
+  })
