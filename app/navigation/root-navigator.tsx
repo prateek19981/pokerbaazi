@@ -76,17 +76,18 @@ const RootStack = observer(() => {
   const rootStore = useStores()
   return (
     <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: true }}>
+
+      <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
+
       <Stack.Screen name="Start" component={StartScreen}/>
       <Stack.Screen name="Tests" component={TestsScreen}/>
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
 
       {rootStore.isLoggedIn ? (
-        <>
-          <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
-
-          <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
-          <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen}/>
-          <Stack.Screen name="CashierVerification" component={CashierVerificationScreen}/>
+          <>
+            <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
+            <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen}/>
+            <Stack.Screen name="CashierVerification" component={CashierVerificationScreen}/>
           <Stack.Screen name="CashierTransactions" component={CashierTransactionsScreen}/>
 
           <Stack.Screen name="TourneysList" component={TourneysListScreen}/>
@@ -104,6 +105,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="LoginPassword" component={LoginPassword}/>
         </>
       )}
+
     </Stack.Navigator>
   )
 })
@@ -111,12 +113,11 @@ const RootStack = observer(() => {
 export const RootNavigator = React.forwardRef<NavigationContainerRef,
   Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
   return (
-    <NavigationContainer {...props} ref={ref}>
-      <RootStack/>
-    </NavigationContainer>
+      <NavigationContainer {...props} ref={ref}>
+        <RootStack/>
+      </NavigationContainer>
   )
 })
-
 
 RootNavigator.displayName = 'RootNavigator'
 
