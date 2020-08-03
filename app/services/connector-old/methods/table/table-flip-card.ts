@@ -24,7 +24,7 @@ export default {
   responseHandlers: [
     {
       processMethod: tableFlipCardResponseHandler,
-      mobxEventName: 'FlipCardResponse',
+      mobxEventName: 'flipCardResponse',
     },
   ],
 }

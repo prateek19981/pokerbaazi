@@ -9,11 +9,11 @@ export const sitOutParams = [
 ]
 
 export const chatParams = ['userName', 'message', 'chatBubble', 'avatarNumber']
+
 /**
  * Function to convert number to suite value of card
  * @param num
  */
-
 export const inSuites = num => {
   if (num === '11') return 'JACK'
   else if (num === '12') return 'QUEEN'
@@ -76,7 +76,7 @@ export function splitCardsUtil(splitCards) {
   return res
 }
 
-export const getUserCards = data => {
+export const tableGetUserCards = data => {
   if (!data) return null
   const res: any = {}
   let resp = []
@@ -114,7 +114,7 @@ export const getUserCards = data => {
   return { dealerCards: res }
 }
 
-export const getDealer = res => {
+export const tableGetDealer = res => {
   if (!res) return []
   for (const values in Object.values(res)) {
     if (res[values].d === true) {
@@ -148,7 +148,7 @@ function compare(a, b) {
   return 0
 }
 
-export const getSeatInfo = res => {
+export const tableGetSeatInfo = res => {
   res = res.details
   if (!res) return []
   const seatInfo = []
@@ -175,7 +175,8 @@ export const getSeatInfo = res => {
   }
   return { seatInfoDataList: seatInfo.sort(compare) }
 }
-export function actionTotalPotResponseHandler(response) {
+
+export function tableActionTotalPotResponseHandler(response) {
   if (!response) {
     return {
       totalPotAmount: -1,
@@ -190,7 +191,7 @@ export function actionTotalPotResponseHandler(response) {
   return res
 }
 
-export function actionSeatResponseHandler(response) {
+export function tableActionSeatResponseHandler(response) {
   if (!response) {
     return {
       currentUserActionInfo: {
@@ -216,7 +217,7 @@ export function actionSeatResponseHandler(response) {
   return { currentUserActionInfo: res }
 }
 
-export function actionAdvanceResponseHandler(response) {
+export function tableActionAdvanceResponseHandler(response) {
   if (!response) {
     return {
       advanceActionId: null,
@@ -233,10 +234,12 @@ export function actionAdvanceResponseHandler(response) {
   }
   return res
 }
-export function timeRemainResponseHandler(response) {
+
+export function tableTimeRemainResponseHandler(response) {
   if (!response) return null
   // If the user gets extra time that will also comes through TimerRemainResponse and in that response, param extraTime will be true
   const res: any = {}
+
   function getUserTurnOptions() {
     const actionList = response.showList
     const showList = {}
@@ -255,6 +258,7 @@ export function timeRemainResponseHandler(response) {
     else if (response.disconnectExtraTime) return 'DisconnectedTime'
     else return 'TurnTime'
   }
+
   try {
     res.whoseTurn = response.tableIndex + ''
     res.turnTime = response.totalTimerValue
@@ -266,6 +270,7 @@ export function timeRemainResponseHandler(response) {
   }
   return res
 }
+
 export const getBestHandOrTableCards = (identifier, response) => {
   let res = []
   try {

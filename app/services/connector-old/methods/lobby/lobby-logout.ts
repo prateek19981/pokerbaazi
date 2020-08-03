@@ -1,32 +1,35 @@
-// TODO: Remove following when done:
-// @ts-nocheck
+import { LobbyConnector } from '../../connector'
 
-const RESPONSE_TIMEOUT = 5000
-
-async function logout() {
+async function logout(this: LobbyConnector, gameType) {
   const request = {
     type: 'LogoutRequest',
     classObj: {
-      userId: this.session.userId,
-      sessionId: this.session.sessionId,
-      gameType: 1,
+      userId: this._session.USER_ID,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  return await this.lobbySocket.emitAsync('request', request, (err, data) => {
-    if (err) return err
+  try {
+    this._session = null
+    await this._socket.emitAsync('request', request)
+  } catch (err) {
+    console.error('Error at Logout: ', err)
+    return err
+  }
+}
 
-    try {
-      const parsed = JSON.parse(data)
-      this.session = null
-      this.emit('logOutResponse', parsed)
-    } catch (err) {
-      console.error('Error parsing LogoutRequest response: ', err)
-      return err
-    }
-  })
+function logoutResponseHandler(data) {
+  return data
 }
 
 export default {
   requestMethod: logout,
+  triggerAction: 'logoutResponse',
+  responseHandlers: [
+    {
+      processMethod: logoutResponseHandler,
+      mobxEventName: 'logoutResponse',
+    },
+  ],
 }

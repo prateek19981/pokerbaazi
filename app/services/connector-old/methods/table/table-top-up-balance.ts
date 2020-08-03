@@ -1,20 +1,22 @@
-async function tableTopUpRequest(roomId, topUpAmount) {
+import { TableConnector } from '../../connector'
+
+async function tableTopUp(this: TableConnector, roomId, topUpAmount, gameType) {
   const request = {
     type: 'TopupRequest',
     classObj: {
       topupAmount: topUpAmount,
       roomId: roomId,
-      sessionId: this.session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error from method', err)
-      return err
-    }
-  })
+  try {
+    await this._socket.emitAsync('request', request)
+  } catch (err) {
+    console.error('Error at tableTopUp: ', err)
+    return err
+  }
 }
 
 function tableTopUpResponseHandler(response) {
@@ -26,7 +28,7 @@ function tableTopUpResponseHandler(response) {
     }
   }
 
-  const res = {}
+  const res: any = {}
   res.addedChip = response.addedChip
   res.currentTableAmount = response.currentTableAmount
   res.message = response.message
@@ -34,7 +36,7 @@ function tableTopUpResponseHandler(response) {
 }
 
 export default {
-  requestMethod: tableTopUpRequest,
+  requestMethod: tableTopUp,
   triggerAction: 'TopupResponse',
   responseHandlers: [
     {

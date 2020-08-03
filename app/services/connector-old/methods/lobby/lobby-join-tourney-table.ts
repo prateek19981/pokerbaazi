@@ -1,29 +1,24 @@
-// TODO: Remove following when done:
-// @ts-nocheck
+import { LobbyConnector } from '../../connector'
 
-async function joinTourneyTable(tournamentId, gameType) {
+async function joinTourneyTable(this: LobbyConnector, tournamentId, gameType) {
   const request = {
     type: 'TournamentJoinNowTableRequest',
     classObj: {
       tournamentId: tournamentId,
       gameType: gameType,
-      userId: this.session.userId,
-      userName: this.session.userName,
-      sessionId: this.session.sessionId,
+      userId: this._session.USER_ID,
+      userName: this._session.USERNAME,
+      sessionId: this._session.SESSION_ID,
     },
   }
-  return await this.lobbySocket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      return err
-    }
 
-    try {
-      this.emit('TournamentJoinNowTableResponse', JSON.parse(data))
-    } catch (err) {
-      console.error('Error: ', err)
-      return err
-    }
-  })
+  try {
+    const response = await this._socket.emitAsync('request', request)
+    this.emit('joinTourneyTableResponse', response)
+  } catch (err) {
+    console.error('Error at joinTourneyTable: ', err)
+    return err
+  }
 }
 
 export default {

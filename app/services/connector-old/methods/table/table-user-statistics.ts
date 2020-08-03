@@ -1,3 +1,5 @@
+import { TableConnector } from '../../connector'
+
 const extractInfo = response => {
   if (!response) {
     return {
@@ -16,7 +18,7 @@ const extractInfo = response => {
     }
   }
 
-  const res = {}
+  const res: any = {}
   res.playedHands = response.playedHands
   res.wonHands = response.wonHands
   res.profit = response.profit
@@ -26,38 +28,31 @@ const extractInfo = response => {
   res.flopSeenOnSB = response.flopSeenOnSB
   res.flopSeenOnBB = response.flopSeenOnBB
   res.flopSeenOther = response.flopSeenOther
-  res.totalBuyin = response.totalBuyIn
+  res.totalBuyin = response.totalBuyin
 
   return { userStats: res }
 }
 
-async function tableUserStatisticsRequest(session, roomId) {
+async function tableUserStatistics(this: TableConnector, roomId, gameType) {
   const request = {
     type: 'UserStatisticsRequest',
     classObj: {
       roomId: roomId,
-      sessionId: session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error from method', err)
-      return err
-    }
-
-    try {
-      data = JSON.parse(data)
-      this.emit('userStatistics', extractInfo(data.classObj))
-    } catch (err) {
-      console.error('Error: ', err)
-      return err
-    }
-  })
+  try {
+    const response = await this._socket.emitAsync('request', request)
+    this.emit('userStatistics', extractInfo(response.classObj))
+  } catch (err) {
+    console.error('Error at tableUserStatistics: ', err)
+    return err
+  }
 }
 
 export default {
-  requestMethod: tableUserStatisticsRequest,
+  requestMethod: tableUserStatistics,
   triggerAction: 'userStatisticsResponse',
 }

@@ -1,7 +1,6 @@
-import {LoginConnector} from '../../connector'
+import { LoginConnector } from '../../connector'
 
-async function authenticate(this: LoginConnector, username, password, authToken) {
-
+async function authenticate(this: LoginConnector, username, password, authToken, gameType) {
   const request = {
     type: 'loginRequest',
     classObj: {
@@ -12,7 +11,7 @@ async function authenticate(this: LoginConnector, username, password, authToken)
       userId: '',
       sessionId: '',
       preSessionId: '',
-      gameType: 1,
+      gameType: gameType,
       mobileRequest: 0,
       deviceType: 1,
       appType: 1,
@@ -26,11 +25,12 @@ async function authenticate(this: LoginConnector, username, password, authToken)
     const response = await socket.emitAsync('request', request)
     const sessionResponse = JSON.parse(response)
     this.emit('loginResponse', sessionResponse)
+    this.closeSocket()
     return sessionResponse.classObj
-  } catch (e) {
-    console.error('Error', e)
+  } catch (err) {
+    console.error('Error at authenticate', err)
+    return err
   }
-
 }
 
 export default {

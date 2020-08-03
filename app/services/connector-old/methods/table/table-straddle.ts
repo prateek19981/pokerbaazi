@@ -1,29 +1,26 @@
-async function tableStraddleRequest(roomId, straddle) {
+import { TableConnector } from '../../connector'
+
+async function tableStraddle(this: TableConnector, roomId, straddle, gameType) {
   const request = {
     type: 'StraddleRequest',
     classObj: {
       straddle: straddle,
       roomId: roomId,
-      sessionId: this.session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error from straddleRequest', err)
-      return err
-    }
-
-    try {
-      this.emit('straddle', [{ straddle: true }])
-    } catch (err) {
-      console.error('Error: ', err)
-    }
-  })
+  try {
+    await this._socket.emitAsync('request', request)
+    this.emit('straddle', { straddle: true })
+  } catch (err) {
+    console.error('Error at tableStraddle: ', err)
+    return err
+  }
 }
 
 export default {
-  requestMethod: tableStraddleRequest,
+  requestMethod: tableStraddle,
   triggerAction: 'straddleResponse',
 }

@@ -1,21 +1,22 @@
-async function tableLeaveSeatRequest(roomId, seatId) {
+import { TableConnector } from '../../connector'
+
+async function tableLeaveSeat(this: TableConnector, roomId, seatId, isButtonTriggered, gameType) {
   const request = {
     type: 'StandRequest',
     classObj: {
       tableIndex: seatId,
-      isButtonTrigger: 1,
+      isButtonTrigger: isButtonTriggered,
       roomId: roomId,
-      sessionId: this.session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error from method', err)
-      return err
-    }
-  })
+  try {
+    await this._socket.emitAsync('request', request)
+  } catch (err) {
+    console.error('Error at tableLeaveSeat: ', err)
+  }
 }
 
 export function tableUserStandActionResponseHandler(response) {
@@ -29,19 +30,20 @@ export function tableUserStandActionResponseHandler(response) {
     ]
   }
 
-  const res = {}
+  const res: any = {}
   try {
     res.seatId = response.tableIndex
     res.isSeatLeft = true
     res.caption = 'Seat Left'
-  } catch (e) {
-    console.error('Error at userStandActionResponseHandler', e)
+  } catch (err) {
+    console.error('Error at tableUserStandActionResponseHandler', err)
+    return err
   }
   return res
 }
 
 export default {
-  requestMethod: tableLeaveSeatRequest,
+  requestMethod: tableLeaveSeat,
   triggerAction: 'UserStandActionResponse',
   responseHandlers: [
     {

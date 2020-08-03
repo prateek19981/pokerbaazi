@@ -1,3 +1,5 @@
+import { TableConnector } from '../../connector'
+
 const extractInfo = response => {
   if (!response.usersProfitLossList) {
     return {
@@ -15,31 +17,26 @@ const extractInfo = response => {
   return { userProfitList: res }
 }
 
-async function tableUserProfitLossRequest(session, roomId) {
+async function tableUserProfitLoss(this: TableConnector, roomId, gameType) {
   const request = {
     type: 'UsersProfitLossRequest',
     classObj: {
       roomId: roomId,
-      sessionId: session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error from userProfitLossRequest', err)
-      return err
-    }
 
-    try {
-      data = JSON.parse(data)
-      this.emit('tableUsersProfitLoss', extractInfo(data.classObj))
-    } catch (err) {
-      console.error('Error from userProfitLossRequest: ', err)
-      return err
-    }
-  })
+  try {
+    const response = await this._socket.emitAsync('request', request)
+    this.emit('tableUsersProfitLoss', extractInfo(response.classObj))
+  } catch (err) {
+    console.error('Error at tableUserProfitLoss: ', err)
+    return err
+  }
 }
+
 export default {
-  requestMethod: tableUserProfitLossRequest,
+  requestMethod: tableUserProfitLoss,
   triggerAction: 'userProfitLossResponse',
 }

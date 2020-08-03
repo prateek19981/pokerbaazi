@@ -1,22 +1,22 @@
 import * as util from '../../utils/util-functions'
+import { TableConnector } from '../../connector'
 
-async function tableChatRequest(session, roomId, message) {
+async function tableChat(this: TableConnector, roomId, message, gameType) {
   const request = {
     type: 'ChatMessageRequest',
     classObj: {
       message: message,
       roomId: roomId,
-      sessionId: session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error from method', err)
-      return err
-    }
-  })
+  try {
+    await this._socket.emitAsync('request', request)
+  } catch (err) {
+    console.error('Error at tableChat: ', err)
+  }
 }
 
 function tableChatMessageResponseHandler(response) {
@@ -34,14 +34,15 @@ function tableChatMessageResponseHandler(response) {
     util.chatParams.map(ele => {
       res[ele] = response[ele]
     })
-  } catch (e) {
-    console.error('Error at chatMessageResponseHandler', e)
+  } catch (err) {
+    console.error('Error at chatMessageResponseHandler', err)
+    return err
   }
   return res
 }
 
 export default {
-  requestMethod: tableChatRequest,
+  requestMethod: tableChat,
   triggerAction: 'ChatMessageResponse',
   responseHandlers: [
     {

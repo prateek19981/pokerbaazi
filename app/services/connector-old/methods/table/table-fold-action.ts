@@ -1,25 +1,25 @@
 import * as util from '../../utils/util-functions'
+import { TableConnector } from '../../connector'
 
-async function tableFoldRequest(session, roomId) {
+async function tableFold(this: TableConnector, roomId, gameType) {
   const request = {
     type: 'FoldRequest',
     classObj: {
       roomId: roomId,
-      sessionId: session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error from method', err)
-      return err
-    }
-  })
+  try {
+    await this._socket.emitAsync('request', request)
+  } catch (err) {
+    console.error('Error at tableFold: ', err)
+  }
 }
 
 export default {
-  requestMethod: tableFoldRequest,
+  requestMethod: tableFold,
   triggerAction: 'UserButtonActionResponse:Fold',
   responseHandlers: [
     {

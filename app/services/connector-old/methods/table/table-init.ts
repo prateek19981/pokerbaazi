@@ -1,7 +1,5 @@
-// TODO: Remove following when done:
-// @ts-nocheck
-
 import * as util from '../../utils/util-functions'
+import { TableConnector } from '../../connector'
 
 const params = [
   'soundType',
@@ -16,11 +14,10 @@ const params = [
   'autoMuck',
   'updatePlayerNotes',
 ]
-const RESPONSE_TIMEOUT = 8000
 
 const getPotInfo = res => {
   if (!res) return [{ totalPotAmount: null, potAmountList: [], potAmountListRit: null }]
-  const potInfo = {}
+  const potInfo: any = {}
   potInfo.totalPotAmount = res.totalPotAmount
   potInfo.potAmountList = []
   potInfo.potAmountListRit = null
@@ -40,12 +37,12 @@ const gameInitData = response => {
       },
     ]
   }
-  const res = {}
+  const res: any = {}
   res.tableId = response.roomId
-  res.dealerSeatId = util.getDealer(response.spectators.details)
+  res.dealerSeatId = util.tableGetDealer(response.spectators.details)
   res.gameId = response.tournamentId
-  res.dealerCards = util.getUserCards(response.spectators.dealerCards)
-  res.dealerCardsRit = util.getUserCards(response.spectators.dealerCardsRit)
+  res.dealerCards = util.tableGetUserCards(response.spectators.dealerCards)
+  res.dealerCardsRit = util.tableGetUserCards(response.spectators.dealerCardsRit)
 
   if (response.spectators.details) {
     for (const values in Object.values(response.spectators.details)) {
@@ -65,7 +62,7 @@ const gameInitData = response => {
 
 const getRoomSpecs = response => {
   if (!response) return null
-  const res = {}
+  const res: any = {}
   res.ante = response.ante
   res.rake = response.rake
   res.maxSize = response.maxPlayers
@@ -97,11 +94,11 @@ function getStaticBackCards(res) {
 
 const extractData = (response, event) => {
   const gameInitResponse = gameInitData(response)
-  const seatInfo = util.getSeatInfo(response.spectators)
+  const seatInfo = util.tableGetSeatInfo(response.spectators)
   const potInfo = getPotInfo(response.timerResponse)
   const roomSpecs = getRoomSpecs(response)
   const themeEngine = getThemeEngineObject(response.themeEngineObject)
-  const tableCards = util.getUserCards(response.spectators.dealerCards)
+  const tableCards = util.tableGetUserCards(response.spectators.dealerCards)
   const tableChips = util.getTableChips(response.spectators.details)
 
   function getCaptions(details) {
@@ -134,36 +131,31 @@ const extractData = (response, event) => {
   event.emit('gameInit', gameInitResponse)
   event.emit('seatInfo', seatInfo)
   event.emit('potInfo', potInfo)
-  event.emit('userTurn', util.timeRemainResponseHandler(response.timerResponse))
+  event.emit('userTurn', util.tableTimeRemainResponseHandler(response.timerResponse))
 }
 
-async function tableInitRequest(session, roomId, tournamentId, serverId, gameType, lobbyId) {
-  const params = await this.getGameSocket(session, roomId, tournamentId, serverId, lobbyId)
+async function tableInit(this: TableConnector, roomId, tournamentId, serverId, gameType, lobbyId) {
+  const params = await this.getSocket(roomId, tournamentId, serverId, lobbyId)
 
   const request = {
     type: 'InitRequest',
     classObj: {
       messageId: -1,
       roomId: roomId,
-      sessionId: this.session.sessionId,
+      sessionId: this._session.SESSION_ID,
       gameType: gameType,
     },
   }
 
-  await params.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error: ', err)
-    }
-
-    try {
-      const parsedData = JSON.parse(data)
-      extractData(parsedData.classObj, params.event)
-    } catch (err) {
-      console.info('Error at initRequest: ', err)
-    }
-  })
+  try {
+    const response = await params._socket.emitAsync('request', request)
+    extractData(response.classObj, params.event)
+  } catch (err) {
+    console.error('Error at tableInit: ', err)
+    return err
+  }
 }
 
 export default {
-  requestMethod: tableInitRequest,
+  requestMethod: tableInit,
 }

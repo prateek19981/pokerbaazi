@@ -1,25 +1,25 @@
+import { TableConnector } from '../../connector'
+
 const extractInfo = response => {
   if (!response) {
-    return [
-      {
-        seatId: -1,
-        buyinAmount: -1,
-        isSeated: null,
-        ritCheckBox: null,
-      },
-    ]
+    return {
+      seatId: -1,
+      buyInAmount: -1,
+      isSeated: null,
+      ritCheckBox: null,
+    }
   }
 
-  const res = {}
+  const res: any = {}
   res.seatId = response.tableIndex
-  res.buyinAmount = response.tempBetBalance
+  res.buyInAmount = response.tempBetBalance
   res.isSeated = false
   res.ritCheckBox = response.ritCheckBox
-  return [{ ...res }]
+  return res
 }
 
 const getSeatInfo = response => {
-  const res = {}
+  const res: any = {}
   res.seatId = response.tableIndex
   res.caption = 'BB'
   res.userChips = response.balance
@@ -28,35 +28,34 @@ const getSeatInfo = response => {
   return res
 }
 
-async function tableJoinGameRequest(session, roomId, seatId, buyInAmount, autoBuyIn) {
+async function tableJoinGame(
+  this: TableConnector,
+  roomId,
+  seatId,
+  buyInAmount,
+  autoBuyIn,
+  gameType,
+) {
   const request = {
     type: 'JoinTableRequest',
     classObj: {
       tempBalance: buyInAmount,
       tableIndex: seatId,
-      autoBuyIn: autoBuyIn,
+      autoBuyin: autoBuyIn,
       roomId: roomId,
-      sessionId: session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error from method', err)
-      return err
-    }
-
-    try {
-      if (data) {
-        data = JSON.parse(data)
-        this.emit('takeSeat', extractInfo(data.classObj))
-        this.emit('UserJoinActionResponse', getSeatInfo(data.classObj))
-      }
-    } catch (err) {
-      console.error('Error: ', err)
-    }
-  })
+  try {
+    const response = await this._socket.emitAsync('request', request)
+    this.emit('takeSeat', extractInfo(response.classObj))
+    this.emit('UserJoinActionResponse', getSeatInfo(response.classObj))
+  } catch (err) {
+    console.error('Error at tableJoinGame: ', err)
+    return err
+  }
 }
 
 function tableUserJoinActionResponseHandler(data) {
@@ -73,7 +72,7 @@ function tableUserJoinActionResponseHandler(data) {
     ]
   }
 
-  const res = {}
+  const res: any = {}
   try {
     res.seatId = data.tableIndex
     res.caption = 'BB'
@@ -81,20 +80,21 @@ function tableUserJoinActionResponseHandler(data) {
     res.betAmount = data.tempBetBalance
     res.userName = data.userName
     res.playerId = data.userId
-  } catch (e) {
-    console.error('Error at userJoinActionResponseHandler', e)
+  } catch (err) {
+    console.error('Error at userJoinActionResponseHandler', err)
+    return err
   }
 
   return res
 }
 
 export default {
-  requestMethod: tableJoinGameRequest,
+  requestMethod: tableJoinGame,
   triggerAction: 'UserJoinActionResponse',
   responseHandlers: [
     {
       processMethod: tableUserJoinActionResponseHandler,
-      mobxEventName: 'UserJoinActionResponse',
+      mobxEventName: 'userJoinActionResponse',
     },
   ],
 }

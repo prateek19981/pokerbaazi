@@ -1,9 +1,6 @@
-// TODO: Remove following when done:
-// @ts-nocheck
+import { LobbyConnector } from '../../connector'
 
-const RESPONSE_TIMEOUT = 15000
-
-const cyrb53 = function (str, seed = 0) {
+const cyrb53 = function(str, seed = 0) {
   let h1 = 0xdeadbeef ^ seed
   let h2 = 0x41c6ce57 ^ seed
   for (let i = 0, ch; i < str.length; i++) {
@@ -30,32 +27,28 @@ const parseCashGameGroupingDetails = data => {
   return result.sort((a, b) => b.playersCount - a.playersCount)
 }
 
-async function getTableGroupingList() {
-  const socket = await this.getLobbySocket()
+async function getTableGroupingList(this: LobbyConnector, lobbyId, gameType, authToken) {
+  const socket = await this.getSocket(authToken)
 
   const request = {
     type: 'TableRequest',
     classObj: {
-      lobbyId: 1,
+      lobbyId: lobbyId,
       gameId: 0,
-      gameType: 1,
-      sessionId: this.session.sessionId,
-      userId: this.session.userId,
+      gameType: gameType,
+      sessionId: this._session.SESSION_ID,
+      userId: this._session.USER_ID,
     },
   }
 
-  return await socket.emitAsync('request', request, (err, data) => {
-    if (err) return err
-
-    try {
-      const parsed = JSON.parse(data)
-      const output = parseCashGameGroupingDetails(parsed)
-      this.emit('tableResponse', output)
-    } catch (err) {
-      console.error('Error parsing TableRequest response: ', err)
-      return err
-    }
-  })
+  try {
+    const response = await socket.emitAsync('request', request)
+    const output = parseCashGameGroupingDetails(response)
+    this.emit('tableResponse', output)
+  } catch (err) {
+    console.error('Error at getTableGroupingList: ', err)
+    return err
+  }
 }
 
 export default {

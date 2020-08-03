@@ -1,3 +1,5 @@
+import { TableConnector } from '../../connector'
+
 const extractInfo = response => {
   if (!response) {
     return [
@@ -17,34 +19,28 @@ const extractInfo = response => {
   return res
 }
 
-async function tableShowCardRequest(session, roomId, showCardNo1, showCardNo2) {
+async function tableShowCard(this: TableConnector, roomId, showCardNo1, showCardNo2, gameType) {
   const request = {
     type: 'ShowCardRequest',
     classObj: {
       showCardNo1: showCardNo1,
       showCardNo2: showCardNo2,
       roomId: roomId,
-      sessionId: session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error from showCardRequest', err)
-      return err
-    }
-
-    try {
-      data = JSON.parse(data)
-      this.emit('showCards', extractInfo(data.classObj))
-    } catch (err) {
-      console.error('Error: ', err)
-    }
-  })
+  try {
+    const response = await this._socket.emitAsync('request', request)
+    this.emit('showCards', extractInfo(response.classObj))
+  } catch (err) {
+    console.error('Error at tableShowCard: ', err)
+    return err
+  }
 }
 
 export default {
-  requestMethod: tableShowCardRequest,
+  requestMethod: tableShowCard,
   triggerAction: 'showCardResponse',
 }

@@ -1,35 +1,30 @@
-const extractInfo = () => {
-  const res = {}
-  res.runItTwice = true
-  return res
+import { TableConnector } from '../../connector'
+
+const extractInfo = response => {
+  return { runItTwice: response.classObj.rit }
 }
 
-async function tableRunItTwiceRequest(session, roomId, runItTwice) {
+async function tableRunItTwice(this: TableConnector, roomId, runItTwice, gameType) {
   const request = {
     type: 'RunItTwiceRequest',
     classObj: {
       runItTwice: runItTwice,
       roomId: roomId,
-      sessionId: session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error from runItTwiceRequest', err)
-      return err
-    }
-
-    try {
-      this.emit('rit', extractInfo())
-    } catch (err) {
-      console.error('Error: ', err)
-    }
-  })
+  try {
+    const response = await this._socket.emitAsync('request', request)
+    this.emit('rit', extractInfo(response))
+  } catch (err) {
+    console.error('Error at tableRunItTwice: ', err)
+    return err
+  }
 }
 
 export default {
-  requestMethod: tableRunItTwiceRequest,
+  requestMethod: tableRunItTwice,
   triggerAction: 'runItTwiceResponse',
 }

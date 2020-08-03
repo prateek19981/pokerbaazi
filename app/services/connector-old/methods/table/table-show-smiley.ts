@@ -1,20 +1,22 @@
-async function tableSmileyRequest(session, roomId, smileyId) {
+import { TableConnector } from '../../connector'
+
+async function tableSmiley(this: TableConnector, roomId, smileyId, gameType) {
   const request = {
     type: 'SmilyRequest',
     classObj: {
       smilyId: smileyId,
       roomId: roomId,
-      sessionId: session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.log('Error at smileyRequest', err)
-      return err
-    }
-  })
+  try {
+    await this._socket.emitAsync('request', request)
+  } catch (err) {
+    console.error('Error at tableSmiley: ', err)
+    return err
+  }
 }
 
 function tableSmileyResponseHandler(response) {
@@ -25,18 +27,19 @@ function tableSmileyResponseHandler(response) {
     }
   }
 
-  const res = {}
+  const res: any = {}
   try {
     res.smileyId = Number(response.smilyId)
     res.smileySeatId = response.tableIndex
-  } catch (e) {
-    console.error('Error at smileyResponseHandler', e)
+  } catch (err) {
+    console.error('Error at smileyResponseHandler', err)
+    return err
   }
   return res
 }
 
 export default {
-  requestMethod: tableSmileyRequest,
+  requestMethod: tableSmiley,
   triggerAction: 'SmilyResponse',
   responseHandlers: [
     {

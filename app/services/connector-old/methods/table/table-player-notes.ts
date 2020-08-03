@@ -1,7 +1,15 @@
-// TODO: Remove following when done:
-// @ts-nocheck
+import { TableConnector } from '../../connector'
 
-async function tablePlayerNotesRequest(session, userName, roomId, message, color, type) {
+async function tablePlayerNotes(
+  this: TableConnector,
+  userName,
+  roomId,
+  message,
+  color,
+  type,
+  gameType,
+  clickAction,
+) {
   const request = {
     type: 'PlayerNotesRequest',
     classObj: {
@@ -10,18 +18,18 @@ async function tablePlayerNotesRequest(session, userName, roomId, message, color
       userName: userName,
       type: type,
       action: 'PlayerNotesRequest',
-      clickAction: 'ADD_PLAYER',
+      clickAction: clickAction,
       roomId: roomId,
-      sessionId: session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error at playerNotesRequest:', err)
-      return err
-    }
-  })
+
+  try {
+    await this._socket.emitAsync('request', request)
+  } catch (err) {
+    console.error('Error at userPlayedTable: ', err)
+  }
 }
 
 export function tablePlayerNotesResponseHandler(response) {
@@ -32,18 +40,19 @@ export function tablePlayerNotesResponseHandler(response) {
     }
   }
 
-  const res = {}
+  const res: any = {}
   try {
     res.notes = response.message
     res.isSuccess = response.success
-  } catch (e) {
-    console.error('Error at playerNotesResponseHandler', e)
+  } catch (err) {
+    console.error('Error at tablePlayerNotesRequest', err)
+    return err
   }
   return res
 }
 
 export default {
-  requestMethod: tablePlayerNotesRequest,
+  requestMethod: tablePlayerNotes,
   triggerAction: 'PlayerNotesResponse',
   responseHandlers: [
     {

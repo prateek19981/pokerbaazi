@@ -1,23 +1,25 @@
-// TODO: Remove following when done:
-// @ts-nocheck
-
 import * as util from '../../utils/util-functions'
+import { TableConnector } from '../../connector'
 
-async function tableCheckRequest(session, roomId) {
+async function tableCheck(this: TableConnector, roomId, gameType) {
   const request = {
     type: 'CheckRequest',
     classObj: {
       roomId: roomId,
-      sessionId: session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request)
+  try {
+    await this._socket.emitAsync('request', request)
+  } catch (err) {
+    console.error('Error at tableCheck: ', err)
+  }
 }
 
 export default {
-  requestMethod: tableCheckRequest,
+  requestMethod: tableCheck,
   triggerAction: 'UserButtonActionResponse:Check',
   responseHandlers: [
     {

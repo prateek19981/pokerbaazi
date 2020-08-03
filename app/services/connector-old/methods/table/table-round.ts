@@ -18,13 +18,14 @@ function tableAutoPotInfoResponseHandler(response) {
       potAmountListRit: [],
     }
   }
-  const res = {}
+  const res: any = {}
   try {
     res.totalPotAmount = response.potAmount
     res.potAmountList = getPotAmountList(response, 'notRit')
     res.potAmountListRit = getPotAmountList(response, 'Rit')
-  } catch (e) {
-    console.error('Error at autoPotInfoResponseHandler', e)
+  } catch (err) {
+    console.error('Error at tableAutoPotInfoResponseHandler', err)
+    return err
   }
   return res
 }
@@ -36,7 +37,7 @@ function tableHandStrengthResponseHandler(response) {
     }
   }
 
-  const res = {}
+  const res: any = {}
 
   const getHandRankAndInfo = identifier => {
     if (response.winType && response.winType.indexOf('|') === -1) {
@@ -48,7 +49,7 @@ function tableHandStrengthResponseHandler(response) {
   }
 
   const getUserCards = id => {
-    let res = []
+    let res: any = []
     try {
       for (const key in Object.keys(response.otherDetails)) {
         if (response.otherDetails[key].userId === id) {
@@ -56,8 +57,9 @@ function tableHandStrengthResponseHandler(response) {
           res = res.concat(util.splitCardsUtil(splitCards))
         }
       }
-    } catch (e) {
-      console.error('Error at getUserCards', e)
+    } catch (err) {
+      console.error('Error at getUserCards', err)
+      return err
     }
     return res
   }
@@ -81,8 +83,9 @@ function tableHandStrengthResponseHandler(response) {
           },
         })
       })
-  } catch (e) {
-    console.error('Error at handStrengthResponseHandler ', e)
+  } catch (err) {
+    console.error('Error at handStrengthResponseHandler ', err)
+    return err
   }
 
   res.userBestHand = handList
@@ -105,6 +108,7 @@ function tableDealerCardsInfoResponseHandler(response) {
     TURN: [],
     RIVER: [],
   }
+
   try {
     const splitCards = response.dealerCards.split(',')
     const array = util.splitCardsUtil(splitCards)
@@ -122,8 +126,9 @@ function tableDealerCardsInfoResponseHandler(response) {
         res.RIVER = resp
       }
     })
-  } catch (e) {
-    console.error('Error at dealerCardsInfoResponseHandler', e)
+  } catch (err) {
+    console.error('Error at tableDealerCardsInfoResponseHandler', err)
+    return err
   }
   return {
     dealerCards: res,

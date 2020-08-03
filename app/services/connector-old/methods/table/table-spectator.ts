@@ -4,9 +4,9 @@ function getTableChips(response) {
   if (!response) {
     return []
   }
-  const resp = []
-  const bbId = {}
-  const sbId = {}
+  const resp: any = []
+  const bbId: any = {}
+  const sbId: any = {}
   if (response.details) {
     for (const values in Object.values(response.details)) {
       if (response.details[values].sb === true) {
@@ -34,11 +34,12 @@ function tableActionTotalPotResponseHandler(response) {
     }
   }
 
-  const res = {}
+  const res: any = {}
   try {
     res.totalPotAmount = response.potAmount
-  } catch (e) {
-    console.error('Error at actionTotalPotResponseHandler', e)
+  } catch (err) {
+    console.error('Error at tableActionTotalPotResponseHandler', err)
+    return err
   }
   return res
 }
@@ -64,7 +65,7 @@ export function tableSpectatorResponseHandler(response) {
       bigBlindSeatId: -1,
     }
   }
-  const res = {}
+  const res: any = {}
   res.tableId = response.roomId
   res.dealerSeatId = util.tableGetDealer(response.details)
   res.gameId = response.tournamentId

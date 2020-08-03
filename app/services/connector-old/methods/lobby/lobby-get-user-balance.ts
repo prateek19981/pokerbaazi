@@ -1,26 +1,23 @@
-// TODO: Remove following when done:
-// @ts-nocheck
+import { LobbyConnector } from '../../connector'
 
-const RESPONSE_TIMEOUT = 15000
-
-async function getUserBalanceRequest(session) {
+async function getUserBalance(this: LobbyConnector, gameType) {
   const request = {
     type: 'BalanceRefreshRequest',
     classObj: {
-      userId: session.userId,
-      sessionId: session.sessionId,
-      gameType: 1,
+      userId: this._session.USER_ID,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  return await this.lobbySocket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error: ', err)
-      return err
-    }
-  })
+  try {
+    await this._socket.emitAsync('request', request)
+  } catch (err) {
+    console.error('Error at getUserBalance: ', err)
+    return err
+  }
 }
 
 export default {
-  requestMethod: getUserBalanceRequest,
+  requestMethod: getUserBalance,
 }

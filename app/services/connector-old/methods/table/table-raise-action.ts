@@ -1,29 +1,28 @@
-// TODO: Remove following when done:
-// @ts-nocheck
-
 import * as util from '../../utils/util-functions'
+import { TableConnector } from '../../connector'
 
-async function tableCallRequest(roomId) {
+async function tableRaise(this: TableConnector, roomId, betAmount, gameType) {
   const request = {
-    type: 'CallRequest',
+    type: 'RaiseRequest',
     classObj: {
+      betAmount: betAmount,
       roomId: roomId,
-      sessionId: this.session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error from method', err)
-      return err
-    }
-  })
+  try {
+    await this._socket.emitAsync('request', request)
+  } catch (err) {
+    console.error('Error at tableRaise: ', err)
+    return err
+  }
 }
 
 export default {
-  requestMethod: tableCallRequest,
-  triggerAction: 'UserButtonActionResponse:Call',
+  requestMethod: tableRaise,
+  triggerAction: 'UserButtonActionResponse:Raise',
   responseHandlers: [
     {
       processMethod: util.tableActionTotalPotResponseHandler,

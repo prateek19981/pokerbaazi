@@ -7,7 +7,7 @@ export default {
   responseHandlers: [
     {
       processMethod: tableSitOutResponseHandler,
-      mobxEventName: 'backaction',
+      mobxEventName: 'backAction',
     },
   ],
 }

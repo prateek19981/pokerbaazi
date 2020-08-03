@@ -1,22 +1,24 @@
-async function tableRebuyRequest(roomId) {
+import { TableConnector } from '../../connector'
+
+async function tableReBuy(this: TableConnector, roomId, gameType) {
   const request = {
     type: 'RebuyRequest',
     classObj: {
       roomId: roomId,
-      sessionId: this.session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error from method', err)
-      return err
-    }
-  })
+  try {
+    await this._socket.emitAsync('request', request)
+  } catch (err) {
+    console.error('Error at tableReBuy: ', err)
+    return err
+  }
 }
 
 export default {
-  requestMethod: tableRebuyRequest,
+  requestMethod: tableReBuy,
   triggerAction: 'rebuyResponse',
 }

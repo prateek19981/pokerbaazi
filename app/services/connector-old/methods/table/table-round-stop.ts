@@ -3,7 +3,7 @@ export default {
   responseHandlers: [
     {
       processMethod: null,
-      mobxEventName: 'RoundStopResponse',
+      mobxEventName: 'roundStopResponse',
     },
   ],
 }

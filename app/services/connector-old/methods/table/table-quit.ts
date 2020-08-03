@@ -1,28 +1,24 @@
-async function tableQuitRequest(roomId) {
+import { TableConnector } from '../../connector'
+
+async function tableQuit(this: TableConnector, roomId, gameType) {
   const request = {
     type: 'QuitTableRequest',
     classObj: {
       roomId: roomId,
-      sessionId: this.session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error: ', err)
-      return err
-    }
-
-    try {
-      this.emit('quitTable', [{ isSuccess: true }])
-    } catch (err) {
-      console.error('Error: ', err)
-    }
-  })
+  try {
+    await this._socket.emitAsync('request', request)
+    this.emit('quitTable', { isSuccess: true })
+  } catch (err) {
+    console.error('Error at tableQuit: ', err)
+  }
 }
 
 export default {
-  requestMethod: tableQuitRequest,
+  requestMethod: tableQuit,
   triggerAction: 'quitTableResponse',
 }

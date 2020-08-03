@@ -1,20 +1,23 @@
-async function tableReserveSeatRequest(session, roomId, seatId) {
+import { TableConnector } from '../../connector'
+
+async function tableReserveSeat(this: TableConnector, roomId, seatId, gameType, reserve) {
   const request = {
     type: 'ReservedRequest',
     classObj: {
       tableIndex: seatId,
-      reserve: true,
+      reserve: reserve,
       roomId: roomId,
-      sessionId: session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      return err
-    }
-  })
+  try {
+    await this._socket.emitAsync('request', request)
+  } catch (err) {
+    console.error('Error at tableReserveSeat: ', err)
+    return err
+  }
 }
 
 function tableReserveSeatResponseHandler(response) {
@@ -25,19 +28,19 @@ function tableReserveSeatResponseHandler(response) {
       message: null,
       balance: -1,
       reserveTimer: -1,
-      minBuyin: -1,
-      maxBuyin: -1,
+      minBuyIn: -1,
+      maxBuyIn: -1,
     }
   }
 
-  const res = {}
+  const res: any = {}
   res.seatId = response.tableIndex
   res.isReserved = true
   res.message = response.message
   res.balance = response.balance
   res.reserveTimer = response.reservedTimer
-  res.minBuyin = response.minBuyin
-  res.maxBuyin = response.maxBuyin
+  res.minBuyIn = response.minBuyin
+  res.maxBuyIn = response.maxBuyin
   return res
 }
 
@@ -49,18 +52,20 @@ function tableAutoPostBBResponseHandler(response) {
     }
   }
 
-  const res = {}
+  const res: any = {}
+
   try {
     res.autoPostBB = response.autoPostBB
     res.showAutoPostBB = response.autoPostBBButtonClicked
-  } catch (e) {
-    console.error('Error at autoPostBBResponseHandler', e)
+  } catch (err) {
+    console.error('Error at autoPostBBResponseHandler', err)
+    return err
   }
   return res
 }
 
 export default {
-  requestMethod: tableReserveSeatRequest,
+  requestMethod: tableReserveSeat,
   triggerAction: 'UserSeatActionResponse:reservedaction',
   responseHandlers: [
     {

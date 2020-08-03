@@ -8,7 +8,7 @@ function tableStartGameResponseHandler(response) {
     }
   }
 
-  const res = {}
+  const res: any = {}
   res.straddleSeatId = -1
 
   try {
@@ -26,8 +26,9 @@ function tableStartGameResponseHandler(response) {
         res.straddleSeatId = response.details[entries].tableIndex
       }
     }
-  } catch (e) {
-    console.error('Error at startGameResponseHandler', e)
+  } catch (err) {
+    console.error('Error at tableStartGameResponseHandler', err)
+    return err
   }
   return res
 }

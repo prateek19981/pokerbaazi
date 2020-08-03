@@ -1,4 +1,6 @@
-async function changeGameSettings(session, config, gameType) {
+import { LobbyConnector } from '../../connector'
+
+async function changeGameSettings(this: LobbyConnector, config, gameType) {
   const request = {
     type: 'ThemeEngineRequest',
     classObj: {
@@ -15,19 +17,19 @@ async function changeGameSettings(session, config, gameType) {
         avatarImage: config.avatarImage,
         showAutoTableSwitching: config.showAutoTableSwitching,
       },
-      userId: session.userId,
-      sessionId: session.sessionId,
+      userId: this._session.SESSION_ID,
+      sessionId: this._session.USER_ID,
       gameType: gameType,
     },
   }
 
-  return await this.lobbySocket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error: ', err)
-      return err
-    }
-    this.emit('gameSettings', data)
-  })
+  try {
+    const response = await this._socket.emitAsync('request', request)
+    this.emit('gameSettings', response)
+  } catch (err) {
+    console.error('Error at changeGameSettings: ', err)
+    return err
+  }
 }
 
 export default {

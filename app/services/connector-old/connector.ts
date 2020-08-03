@@ -18,8 +18,13 @@ export interface ConnectorConfig {
   OLD_TOURNEY_TABLE: string
 }
 
-abstract class BaseConnector extends EventEmitter.EventEmitter {
+interface SessionData {
+  SESSION_ID: string
+  USER_ID: number
+  USERNAME: string
+}
 
+abstract class BaseConnector extends EventEmitter.EventEmitter {
   _config: ConnectorConfig
 
   _socket: SocketClient
@@ -37,15 +42,18 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   openSocket(url, params): SocketClient {
     if (!this._socket) {
-      const socket = SocketClient.connect(url, {...SOCKET_PARAMS, ...params})
+      const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
       socket.on('response', data => this.handleAutoResponse(data))
       socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
         return new Promise((resolve, reject) => {
-          const timer = setTimeout(() => reject(new Error(`Response timed out: ${timeout}`)), timeout)
+          const timer = setTimeout(
+            () => reject(new Error(`Response timed out: ${timeout}`)),
+            timeout,
+          )
           socket.emit(eventName, request, (err, data) => {
             clearTimeout(timer)
             if (err) reject(err)
-            else resolve(data)
+            else resolve(JSON.parse(data))
           })
         })
       }
@@ -63,8 +71,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   handleAutoResponse(data) {
     const json = JSON.parse(data)
     let action = json.classObj.action
-    if (json.classObj.actionPerformed)
-      action += ':' + json.classObj.actionPerformed
+    if (json.classObj.actionPerformed) action += ':' + json.classObj.actionPerformed
     for (const method of this.modules) {
       if (action === method.triggerAction) {
         for (const handler of method.responseHandlers) {
@@ -78,44 +85,43 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     }
     return false
   }
-
 }
 
 export class LoginConnector extends BaseConnector {
-
   authenticate = loginAuthenticate.requestMethod
 
   getSocket(authToken): SocketClient {
     const config = this.getConfig()
-    const params = {...SOCKET_PARAMS, query: {cookie: 'authToken=' + authToken}} // TODO: Fix and make it work
+    const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + authToken } } // TODO: Fix and make it work
     const url = `${config.OLD_LOBBY}/ws/mainLobby`
     return this.openSocket(url, params)
   }
-
 }
 
 export class LobbyConnector extends BaseConnector {
-
   // TODO: Import and inject LobbyConnector methods
+
+  _session: SessionData
 
   getSocket(authToken): SocketClient {
     const config = this.getConfig()
-    const params = {...SOCKET_PARAMS, query: {cookie: 'authToken=' + authToken}} // TODO: Fix and make it work
+    const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + authToken } } // TODO: Fix and make it work
     const url = `${config.OLD_LOBBY}/ws/mainLobby`
     return this.openSocket(url, params)
   }
-
 }
 
 export class TableConnector extends BaseConnector {
-
   // TODO: Import and inject TableConnector methods
 
-  getSocket(sessionId, roomId, tournamentId, serverId, lobbyId) {
+  getSocket(roomId, tournamentId, serverId, lobbyId) {
     const config = this.getConfig()
-    const params = {...SOCKET_PARAMS, query: {cookie: 'authToken=' + sessionId}} // TODO: Fix and make it work
+    const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + this._session.SESSION_ID } } // TODO: Fix and make it work
     // const namespace = '/ws/' + lobbyId === '1' ? roomId : serverId + ':' + tournamentId + 'T' + roomId
-    const url = config.OLD_TABLE + '/ws/' + (lobbyId === '1' ? roomId : `${serverId}:${tournamentId}T${roomId}`)
+    const url =
+      config.OLD_TABLE +
+      '/ws/' +
+      (lobbyId === '1' ? roomId : `${serverId}:${tournamentId}T${roomId}`)
     return this.openSocket(url, params)
   }
 }

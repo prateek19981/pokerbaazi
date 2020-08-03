@@ -1,23 +1,22 @@
-// TODO: Remove following when done:
-// @ts-nocheck
+import { TableConnector } from '../../connector'
 
-async function tableWaitingListRequest(session, roomId, add) {
+async function tableWaitingList(this: TableConnector, roomId, add, gameType) {
   const request = {
     type: 'WaitingListRequest',
     classObj: {
       add: add,
       roomId: roomId,
-      sessionId: session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error from waitingListRequest', err)
-      return err
-    }
-  })
+  try {
+    await this._socket.emitAsync('request', request)
+  } catch (err) {
+    console.error('Error at tableWaitingList: ', err)
+    return err
+  }
 }
 
 function tableWaitingListResponseHandler(response) {
@@ -29,7 +28,7 @@ function tableWaitingListResponseHandler(response) {
       waitListSize: -1,
     }
   }
-  const res = {}
+  const res: any = {}
   try {
     res.userPosition = Number(response.waitListUsersPosition)
       ? Object.keys(response.waitListUsersPosition)[0]
@@ -37,14 +36,15 @@ function tableWaitingListResponseHandler(response) {
     res.userJoinedWaitingList = response.waitingListButton
     res.showJoinWaitListButton = response.joinWaitListButton
     res.waitListSize = Object.keys(response.waitListUsersPosition).length
-  } catch (e) {
-    console.error('Error at waitingListResponseHandler', e)
+  } catch (err) {
+    console.error('Error at waitingListResponseHandler', err)
+    return err
   }
   return res
 }
 
 export default {
-  requestMethod: tableWaitingListRequest,
+  requestMethod: tableWaitingList,
   triggerAction: 'WaitingListResponse',
   responseHandlers: [
     {

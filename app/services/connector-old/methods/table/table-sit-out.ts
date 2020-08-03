@@ -1,23 +1,24 @@
 import * as util from '../../utils/util-functions'
+import { TableConnector } from '../../connector'
 
-async function tableSitOutRequest(session, roomId, sitOut, type) {
+async function tableSitOut(this: TableConnector, roomId, sitOut, type, gameType) {
   const request = {
     type: 'SitoutRequest',
     classObj: {
       sitOut: sitOut,
       type: type,
       roomId: roomId,
-      sessionId: session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error from method', err)
-      return err
-    }
-  })
+  try {
+    await this._socket.emitAsync('request', request)
+  } catch (err) {
+    console.error('Error at tableSitOut: ', err)
+    return err
+  }
 }
 
 function tableSitOutResponseHandler(response) {
@@ -37,24 +38,26 @@ function tableSitOutResponseHandler(response) {
     util.sitOutParams.map(ele => {
       res[ele] = checkBox[ele]
     })
-  } catch (e) {
-    console.error('Error at sitOutResponseHandler', e)
+  } catch (err) {
+    console.error('Error at sitOutResponseHandler', err)
+    return err
   }
   return res
 }
 
-function tableSitOutAutoResponseHandler() {
+function tableSitOutAutoResponseHandler(data) {
   return { seatId: data.seatId }
 }
 
 export default {
-  requestMethod: tableSitOutRequest,
+  requestMethod: tableSitOut,
   responseHandlers: [
     {
       processMethod: tableSitOutResponseHandler,
       triggerAction: 'SitOutResponse',
       mobxEventName: 'sitOut',
-    }, {
+    },
+    {
       // TODO: Check if it's working after refactoring, since triggerAction: 'sitaction' was in the root
       processMethod: tableSitOutAutoResponseHandler,
       triggerAction: 'sitaction',

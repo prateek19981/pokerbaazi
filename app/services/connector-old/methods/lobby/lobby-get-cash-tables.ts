@@ -1,9 +1,5 @@
-// TODO: Remove following when done:
-// @ts-nocheck
-
 import * as storage from '../../../../utils/storage'
-
-const RESPONSE_TIMEOUT = 15000
+import { LobbyConnector } from '../../connector'
 
 const parseCashGameTableDetails = data => {
   const result = []
@@ -28,9 +24,9 @@ const parseCashGameTableDetails = data => {
   return result
 }
 
-async function cashGameTableListRequest(gameId, gameType, coinType, bigBlind) {
+async function cashGameTableList(this: LobbyConnector, gameId, gameType, coinType, bigBlind) {
   let request = {}
-  if (!this.session) {
+  if (!this._session) {
     try {
       const userInfo = await storage.load('USER_SESSION_ID')
       if (userInfo) {
@@ -46,10 +42,10 @@ async function cashGameTableListRequest(gameId, gameType, coinType, bigBlind) {
           },
         }
       } else {
-        return new Error('getLobbyCashGamesTableList error load user')
+        return new Error('cashGameTableListRequest error load user')
       }
     } catch (err) {
-      return new Error('getLobbyCashGamesTableList err' + err)
+      return new Error('cashGameTableListRequest err' + err)
     }
   } else {
     request = {
@@ -59,27 +55,21 @@ async function cashGameTableListRequest(gameId, gameType, coinType, bigBlind) {
         gameId: gameId,
         gameType: gameType,
         coinType: coinType,
-        sessionId: this.session.sessionId,
-        userId: this.session.userId,
+        sessionId: this._session.SESSION_ID,
+        userId: this._session.USER_ID,
       },
     }
   }
 
-  return await this.lobbySocket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('err', err)
-      return err
-    }
-
-    try {
-      this.emit('fetchTableListResponse', parseCashGameTableDetails(JSON.parse(data)))
-    } catch (err) {
-      console.error('Error parsing CASH_GAME_GROUP_TABLE_REQUEST response: ', err)
-      return err
-    }
-  })
+  try {
+    const response = await this._socket.emitAsync('request', request)
+    this.emit('fetchTableListResponse', parseCashGameTableDetails(response))
+  } catch (err) {
+    console.error('Error at cashGameTableList: ', err)
+    return err
+  }
 }
 
 export default {
-  requestMethod: cashGameTableListRequest,
+  requestMethod: cashGameTableList,
 }

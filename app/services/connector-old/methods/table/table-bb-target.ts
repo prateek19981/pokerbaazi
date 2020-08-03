@@ -1,25 +1,24 @@
-// TODO: Remove following when done:
-// @ts-nocheck
+import { TableConnector } from '../../connector'
 
-async function tableBbTargetRequest(roomId) {
+async function tableBbTarget(this: TableConnector, roomId, bbTarget, gameType) {
   const request = {
     type: 'BBTargetRequest',
     classObj: {
-      bbTarget: 1,
+      bbTarget: bbTarget,
       roomId: roomId,
-      sessionId: this.session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      return err
-    }
-  })
+  try {
+    await this._socket.emitAsync('request', request)
+  } catch (err) {
+    console.error('Error at tableBbTarget: ', err)
+  }
 }
 
 export default {
-  requestMethod: tableBbTargetRequest,
+  requestMethod: tableBbTarget,
   triggerAction: 'BBTargetResponse',
 }

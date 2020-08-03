@@ -1,22 +1,23 @@
-async function tableHandHistoryRequest(roomId) {
+import { TableConnector } from '../../connector'
+
+async function tableHandHistory(this: TableConnector, roomId, gameType) {
   const request = {
     type: 'HandHistoryRequest',
     classObj: {
       roomId: roomId,
-      sessionId: this.session.sessionId,
-      gameType: 1,
+      sessionId: this._session.SESSION_ID,
+      gameType: gameType,
     },
   }
 
-  await this.socket.emitAsync('request', request, (err, data) => {
-    if (err) {
-      console.error('Error from method', err)
-      return err
-    }
-  })
+  try {
+    await this._socket.emitAsync('request', request)
+  } catch (err) {
+    console.error('Error at tableHandHistory: ', err)
+  }
 }
 
 export default {
-  requestMethod: tableHandHistoryRequest,
+  requestMethod: tableHandHistory,
   triggerAction: 'handHistoryResponse',
 }
