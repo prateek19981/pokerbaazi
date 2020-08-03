@@ -1,2 +1,2 @@
-require('./demo.story')
-require('./demo2.story')
+require('./slider.story')
+require('./carousal.story')
