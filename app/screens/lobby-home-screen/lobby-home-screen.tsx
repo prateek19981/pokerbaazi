@@ -67,19 +67,19 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
       })
     }]
 
-    const switchTo = (cardId) => {
+    const switchTo = (preset) => {
       InteractionManager.runAfterInteractions(() => {
-        // switch (cardId) {
-        //   case 'tournaments':
-        //     navigation.navigate('LobbyTournament')
-        //     break
-        //   case 'open-face':
-        //     navigation.navigate('LobbyOfc')
-        //     break
-        //   default:
-        //     navigation.navigate('LobbyCashGames')
-        //     break
-        // }
+        switch (preset) {
+          case 'tournaments':
+            // navigation.navigate('LobbyTournament')
+            break
+          case 'open-face':
+            // navigation.navigate('LobbyOfc')
+            break
+          default:
+            // navigation.navigate('LobbyCashGames')
+            break
+        }
       })
     }
 

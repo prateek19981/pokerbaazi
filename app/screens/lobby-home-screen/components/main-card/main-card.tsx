@@ -1,13 +1,12 @@
-import * as React from 'react'
-import { forwardRef, Ref, useImperativeHandle, useState } from 'react'
-
-import { Image, View, Text, TouchableOpacity, TouchableWithoutFeedback, Animated, Easing, InteractionManager } from 'react-native'
+import React, { forwardRef, Ref, useImperativeHandle, useState, useCallback } from 'react'
+import { Image, View, Text, TouchableOpacity, Animated, Easing, InteractionManager } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
-import { useIsFocused } from '@react-navigation/native'
 
+import { CardView } from '../../../../components'
 import { formatDecimal } from '../../../../utils/format'
-import { lobbyMainCarouselCardStyles as styles } from './main-card.styles'
-import { LobbyMainCarouselCardProps } from './main-card.props'
+
+import { styles } from './main-card.styles'
+import { MainCardProps } from './main-card.props'
 import Presets from './main-card.presets'
 
 import OnlinePlayersCountIcon from './assets/icons/online-players-count-icon.svg'
@@ -18,14 +17,7 @@ import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
 
 const activeOpacityBtn = 0.6
 
-const cardViewParams = {
-  cornerRadius: 20,
-  cardElevation: 20,
-  cardMaxElevation: 20,
-  maxHeight: 450,
-}
-
-export const MainCard: React.FunctionComponent<LobbyMainCarouselCardProps> = forwardRef(
+export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
   (props, ref: Ref<{ enable: any; disable: any }>) => {
     const {
       preset = 'cash-games',
@@ -39,9 +31,6 @@ export const MainCard: React.FunctionComponent<LobbyMainCarouselCardProps> = for
     } = props
     const customProps = Presets[preset]
     const [enabled, setEnabled] = useState(false)
-    const [scale] = React.useState(new Animated.Value(1))
-
-    const isFocused = useIsFocused()
 
     const enable = () => setEnabled(true)
 
@@ -54,49 +43,13 @@ export const MainCard: React.FunctionComponent<LobbyMainCarouselCardProps> = for
       }
     })
 
-    if (!isFocused) {
-      Animated.timing(scale, {
-        toValue: 1,
-        duration: 300,
-        easing: Easing.inOut(Easing.sin),
-        useNativeDriver: true,
-      }).start()
-    }
+    const _onViewTapped = useCallback(() => {
+      !!onViewTapped && onViewTapped(preset)
+    }, [onViewTapped])
 
-    const onPressIn = () => {
-      Animated.timing(scale, {
-        toValue: 0.9,
-        duration: 150,
-        easing: Easing.inOut(Easing.sin),
-        useNativeDriver: true,
-      }).start()
-    }
-
-    const onPressOut = () => {
-      Animated.timing(scale, {
-        toValue: 1,
-        duration: 150,
-        easing: Easing.inOut(Easing.sin),
-        useNativeDriver: true,
-      }).start()
-    }
-
-    const navigate = () => {
-      Animated.sequence([
-        Animated.timing(scale, {
-          toValue: 0.9,
-          duration: 150,
-          easing: Easing.inOut(Easing.sin),
-          useNativeDriver: true,
-        }),
-        Animated.timing(scale, {
-          toValue: 1,
-          duration: 150,
-          easing: Easing.inOut(Easing.sin),
-          useNativeDriver: true,
-        })
-      ]).start((state) => state.finished && onViewTapped())
-    }
+    const _onSeatTapped = useCallback((e) => {
+      !!onSeatTapped && onSeatTapped(e)
+    }, [onSeatTapped])
 
     const getToolTipIcon = (preset, showImage) => {
       if (preset !== 'freerolls') {
@@ -111,120 +64,97 @@ export const MainCard: React.FunctionComponent<LobbyMainCarouselCardProps> = for
     }
 
     return useObserver(() => (
-      <Animated.View
-        style={{
-          transform: [{ scale: scale }],
-        }}
+      <CardView
+        style={[styles.Wrapper, { backgroundColor: customProps.backgroundColor }]}
+        onPress={_onViewTapped}
       >
-        <View
-          style={[
-            styles.Wrapper,
-            { backgroundColor: customProps.backgroundColor, maxHeight: cardViewParams.maxHeight },
-          ]}
+        {toolTip && enabled && (
+          <View style={[styles.ToolTip, (!showImage && styles.ToolTipCorrection)]}>
+            <Text style={styles.ToolTipText}>{customProps.tooolTipText}</Text>
+            <View style={styles.Triangle}/>
+          </View>
+        )}
+        <TouchableOpacity
+          activeOpacity={activeOpacityBtn}
+          disabled={!enabled}
+          style={[styles.ToolTipIconContainer, (!showImage && styles.ToolTipIconContainerCorrection)]}
+          onPress={actionMethod}
+          hitSlop={styles.HitSlop}
         >
-          <TouchableWithoutFeedback
-            onPress={() => {
-              setTimeout(() => { onViewTapped() }, 0)
-            }}
-            onPressIn={onPressIn}
-            onPressOut={onPressOut}
-          >
-            <View
-              // onMoveShouldSetResponder={() => true}
-              // onResponderRelease={() => {
-              //   onViewTapped()
-              // }}
-            >
-              {toolTip && enabled && (
-                <View style={[styles.ToolTip, (!showImage && styles.ToolTipCorrection)]}>
-                  <Text style={styles.ToolTipText}>{customProps.tooolTipText}</Text>
-                  <View style={styles.Triangle}/>
-                </View>
-              )}
-              <TouchableOpacity
-                activeOpacity={activeOpacityBtn}
-                disabled={!enabled}
-                style={[styles.ToolTipIconContainer, (!showImage && styles.ToolTipIconContainerCorrection)]}
-                onPress={actionMethod}
-                hitSlop={styles.HitSlop}
-              >
-                {getToolTipIcon(preset, showImage)}
-              </TouchableOpacity>
+          {getToolTipIcon(preset, showImage)}
+        </TouchableOpacity>
 
-              {showImage && (
-                <View style={[
-                  styles.ImageContainer,
-                  (preset === 'freerolls' && styles.ImageContainerBackground),
-                ]}>
-                  <Image style={styles.ScreenMainImage} fadeDuration={0} source={customProps.imageSrc}/>
-                </View>
-              )}
+        {showImage && (
+          <View style={[
+            styles.ImageContainer,
+            (preset === 'freerolls' && styles.ImageContainerBackground),
+          ]}>
+            <Image style={styles.ScreenMainImage} fadeDuration={0} source={customProps.imageSrc}/>
+          </View>
+        )}
 
-              <View style={styles.TextContainer}>
-                <View style={[styles.Title, (!showImage && styles.TitleCorrection)]}>
-                  <View style={[styles.TitleUnder, { borderBottomColor: customProps.contentTextColor }]}>
-                    <Text style={[styles.TitleText, { color: customProps.contentTextColor }]}>
-                      {customProps.titleOne}
-                    </Text>
-                  </View>
-                  <Text style={[styles.TitleText, { color: customProps.contentTextColor }]}>
-                    {customProps.titleTwo}
-                  </Text>
-                </View>
-                {showStats && (
-                  <View style={[styles.Content, (!showImage && styles.ContentCorrection)]}>
-                    {preset !== 'freerolls' ? (
-                      <OnlinePlayersCountIcon style={styles.ContentIcon}/>
-                    ) : (
-                      <OnlinePlayersCountDarkIcon style={styles.ContentIcon}/>
-                    )}
-                    <Text style={[styles.ContentText, { color: customProps.contentTextColor }]}>
-                    Now Playing
-                    </Text>
-                    <Text
-                      style={[
-                        styles.ContentValue,
-                        (!showImage && styles.ContentValueCorrection),
-                        { color: customProps.contentTextColor },
-                      ]}>
-                      {formatDecimal(totalPlayersCount)}
-                    </Text>
-                  </View>
-                )}
-              </View>
-
-              <View style={styles.ButtonContainer} pointerEvents={!enabled ? 'none' : null}>
-                {customProps.showEyeButton && (
-                  <TouchableOpacity
-                    activeOpacity={activeOpacityBtn}
-                    style={styles.EyeButton}
-                    onPress={navigate}
-                  >
-                    <View style={styles.IconContainer}>
-                      <EyeIcon/>
-                    </View>
-                  </TouchableOpacity>
-                )}
-                <TouchableOpacity
-                  activeOpacity={activeOpacityBtn}
-                  style={[
-                    styles.QuickSeatButtonContainer,
-                    {
-                      backgroundColor: customProps.buttonBackgroundColor,
-                      borderColor: customProps.buttonBorderColor,
-                    },
-                  ]}
-                  onPress={() => setTimeout(onSeatTapped, 0)}
-                >
-                  <Text style={[styles.QuickSeatText, { color: customProps.buttonTextColor }]}>
-                    {`${customProps.buttonText} `}
-                  </Text>
-                </TouchableOpacity>
-              </View>
+        <View style={styles.TextContainer}>
+          <View style={[styles.Title, (!showImage && styles.TitleCorrection)]}>
+            <View style={[styles.TitleUnder, { borderBottomColor: customProps.contentTextColor }]}>
+              <Text style={[styles.TitleText, { color: customProps.contentTextColor }]}>
+                {customProps.titleOne}
+              </Text>
             </View>
-          </TouchableWithoutFeedback>
+            <Text style={[styles.TitleText, { color: customProps.contentTextColor }]}>
+              {customProps.titleTwo}
+            </Text>
+          </View>
+          {showStats && (
+            <View style={[styles.Content, (!showImage && styles.ContentCorrection)]}>
+              {preset !== 'freerolls' ? (
+                <OnlinePlayersCountIcon style={styles.ContentIcon}/>
+              ) : (
+                <OnlinePlayersCountDarkIcon style={styles.ContentIcon}/>
+              )}
+              <Text style={[styles.ContentText, { color: customProps.contentTextColor }]}>
+                    Now Playing
+              </Text>
+              <Text
+                style={[
+                  styles.ContentValue,
+                  (!showImage && styles.ContentValueCorrection),
+                  { color: customProps.contentTextColor },
+                ]}>
+                {formatDecimal(totalPlayersCount)}
+              </Text>
+            </View>
+          )}
         </View>
-      </Animated.View>
+
+        <View style={styles.ButtonContainer} pointerEvents={!enabled ? 'none' : null}>
+          {customProps.showEyeButton && (
+            <TouchableOpacity
+              activeOpacity={activeOpacityBtn}
+              style={styles.EyeButton}
+              onPress={_onViewTapped}
+            >
+              <View style={styles.IconContainer}>
+                <EyeIcon/>
+              </View>
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity
+            activeOpacity={activeOpacityBtn}
+            style={[
+              styles.QuickSeatButtonContainer,
+              {
+                backgroundColor: customProps.buttonBackgroundColor,
+                borderColor: customProps.buttonBorderColor,
+              },
+            ]}
+            onPress={_onSeatTapped}
+          >
+            <Text style={[styles.QuickSeatText, { color: customProps.buttonTextColor }]}>
+              {`${customProps.buttonText} `}
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </CardView>
     ))
   },
 )

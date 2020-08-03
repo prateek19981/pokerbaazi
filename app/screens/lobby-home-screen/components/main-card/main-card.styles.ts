@@ -1,7 +1,14 @@
 import { ImageStyle, TextStyle, ViewStyle, StyleSheet } from 'react-native'
 import { colors } from '../../../../theme'
 
-export const lobbyMainCarouselCardStyles = StyleSheet.create({
+const cardViewParams = {
+  cornerRadius: 20,
+  cardElevation: 20,
+  cardMaxElevation: 20,
+  maxHeight: 450,
+}
+
+export const styles = StyleSheet.create({
 
   ButtonContainer: {
     height: 80,
@@ -194,15 +201,8 @@ export const lobbyMainCarouselCardStyles = StyleSheet.create({
   Wrapper: {
     justifyContent: 'flex-start',
     marginHorizontal: 25,
-    borderRadius: 16,
-    elevation: 21,
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 2,
+    borderRadius: 21,
+    maxHeight: cardViewParams.maxHeight
   } as ViewStyle,
 
   svgIconBlack: {

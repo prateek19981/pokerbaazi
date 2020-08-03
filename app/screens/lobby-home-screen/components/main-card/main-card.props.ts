@@ -1,17 +1,16 @@
 import React, { Ref } from 'react'
 import { GestureResponderEvent } from 'react-native'
 
-export interface LobbyMainCarouselCardProps {
+export interface MainCardProps {
   ref?: Ref<{ enable: any, disable: any }>
   children?: React.ReactNode
   preset: string
   totalPlayersCount?: number
   onSeatTapped?: (e: GestureResponderEvent) => void
-  onViewTapped?: () => void
+  onViewTapped?: (cardId: string) => void
   showEyeButton?: boolean
   showImage?: boolean
   showStats?: boolean
   actionMethod?: (e: GestureResponderEvent) => void
   toolTip?: boolean
-  itemHeight: number
 }

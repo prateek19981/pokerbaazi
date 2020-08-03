@@ -1,5 +1,6 @@
 export * from './lottie-view/lottie-view'
 export * from './avatar-icon/avatar-icon'
+export * from './card-view/card-view'
 export * from './carousel/carousel'
 export * from './carousel/pagination'
 export * from './footer-icon/footer-icon'
