@@ -32,6 +32,7 @@ export const palette = {
   greyEC: '#ECECEC',
   grey36: '#363636',
   grey47: '#474747',
+  grey50: '#505050',
   grey57: '#575757',
   grey61: '#616161',
   grey70: '#707070',
