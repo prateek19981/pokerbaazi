@@ -80,7 +80,8 @@ const RootStack = observer(() => {
       <Stack.Screen name="Start" component={StartScreen}/>
       <Stack.Screen name="Tests" component={TestsScreen}/>
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
-
+      <Stack.Screen name="ServicesScreen" component={ServicesScreen}/>
+    
       {rootStore.isLoggedIn ? (
         <>
           <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
@@ -98,7 +99,6 @@ const RootStack = observer(() => {
           <Stack.Screen name="GuestLogin" component={GuestLoginScreen}/>
           <Stack.Screen name="GuestRegister" component={GuestRegisterScreen}/>
           <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen}/>
-          <Stack.Screen name="ServicesScreen" component={ServicesScreen}/>
         </>
       ) : (
         <>
