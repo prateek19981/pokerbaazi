@@ -2,8 +2,7 @@ import { createDrawerNavigator } from '@react-navigation/drawer'
 import * as React from 'react'
 import styles from '../screens/lobby-drawer/lobby-drawer.styles'
 import { colors } from '../theme'
-import { CarouselScreen } from '../../templates/screens'
-import { LobbyDrawerContent } from '../screens'
+import { LobbyDrawerContent, LobbyHomeScreen } from '../screens'
 
 const Drawer = createDrawerNavigator()
 
@@ -19,7 +18,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = () => {
       }}
       drawerContent={props => <LobbyDrawerContent />}
     >
-      <Drawer.Screen name="lobby-drawer" component={CarouselScreen}/>
+      <Drawer.Screen name="lobby-drawer" component={LobbyHomeScreen}/>
     </Drawer.Navigator>
   )
 }

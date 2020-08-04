@@ -29,6 +29,7 @@ import { StorybookRoot } from '../../storybook'
 
 import { LobbyNavigator } from './lobby-navigator'
 import { LobbyDrawer } from './lobby-drawer-navigator'
+import { GameTableDrawer } from './game-table-drawer-navigator'
 
 import { useStores } from '../models'
 import { observer } from 'mobx-react-lite'
