@@ -34,8 +34,7 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
     const navigation = useNavigation()
 
     const [animView] = useState(new Animated.Value(0))
-    const [sliderValue, setSliderValue] = useState(1)
-    const [sliderRangeValue, setSliderRangeValue] = useState({ maximum: 4, minimum: 2 })
+    const [sliderRangeValue, setSliderRangeValue] = useState({ maximum: 50, minimum: 10 })
     const buttons = filterOptions.map((val, index) => ({
       check: index === 0 ? useState(true) : useState(false),
       selectedFilter: useState(''),
@@ -159,16 +158,14 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
                 horizontal={false}
                 type={'range'}
                 sliderMin={0}
-                sliderMax={5}
+                sliderMax={50}
                 step={1}
-                value={sliderValue}
-                valueMin={10}
-                valueMax={50}
+                valueMin={sliderRangeValue.minimum}
+                valueMax={sliderRangeValue.maximum}
                 handleSize={20}
                 barWidth={10}
                 snapping={true}
                 containerStyle={styles.Slider}
-                onValueChange={setSliderValue}
                 onSelectedRangeChange={setSliderRangeValue}
               />
               <Text style={styles.BuyInLabel}> Max BuyIn</Text>
