@@ -2,16 +2,16 @@ import * as React from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../storybook/views'
 import { View } from 'react-native'
-import { Slider } from '../components'
+import { RangeSlider } from '../components'
 
 declare const module
 
 storiesOf('Poker Story', module)
   // .addDecorator(fn => <StoryScreen>{fn()}</StoryScreen>)
-  .add('Slider Story', () => (
+  .add('Range Slider Story', () => (
     <Story>
       <UseCase text="horizontal + single">
-        <Slider
+        <RangeSlider
           horizontal={true}
           type={'value'}
           sliderMin={0}
@@ -24,7 +24,7 @@ storiesOf('Poker Story', module)
       </UseCase>
 
       <UseCase text="horizontal + range">
-        <Slider
+        <RangeSlider
           horizontal={true}
           type={'range'}
           sliderMin={0}
@@ -39,7 +39,7 @@ storiesOf('Poker Story', module)
       <View style={{ flexDirection: 'row', flex: 1 }}>
         <View style={{ flex: 1 }}>
           <UseCase text="vertical + single">
-            <Slider
+            <RangeSlider
               horizontal={false}
               type={'value'}
               sliderMin={0}
@@ -54,7 +54,7 @@ storiesOf('Poker Story', module)
         </View>
         <View style={{ flex: 1 }}>
           <UseCase text="vertical + range">
-            <Slider
+            <RangeSlider
               horizontal={false}
               type={'range'}
               sliderMin={0}
