@@ -1,51 +1,51 @@
-import { flow, getEnv, types } from "mobx-state-tree";
-import { CashGamesItemModel } from "./cash-games-item";
-import { CashGamesFilterModel, defaultFilterValues } from "./cash-games-filter";
+import { flow, getEnv, types } from 'mobx-state-tree'
+import { CashGamesItemModel } from './cash-games-item'
+import { CashGamesFilterModel, defaultFilterValues } from './cash-games-filter'
 
 export const CashGamesModel = types
-  .model("CashGames")
+  .model('CashGames')
   .props({
     list: types.optional(types.array(CashGamesItemModel), []),
     filteredList: types.optional(types.array(CashGamesItemModel), []),
     filterDetails: types.optional(CashGamesFilterModel, defaultFilterValues),
-    isLoading: false
+    isLoading: false,
   })
   .actions(self => {
-    const lobbyConnector = getEnv(self).lobbyConnector;
+    const lobbyConnector = getEnv(self).lobbyConnector
 
     const setList = list => {
-      self.list = list;
-      self.isLoading = false;
-      self.applyFilter();
-    };
+      self.list = list
+      self.isLoading = false
+      self.applyFilter()
+    }
 
-    const getCashGameList = flow(function* (lobbyId) {
-      self.isLoading = true;
+    const getCashGameList = flow(function*(lobbyId) {
+      self.isLoading = true
 
-      console.log("lobbyConnector", lobbyConnector);
+      console.log('lobbyConnector', lobbyConnector)
       try {
         // @ts-ignore
-        lobbyConnector.on("tableGroupListResponse", data => self.setList(data));
-        yield lobbyConnector.getTableGroupList(lobbyId, 1);
+        lobbyConnector.on('tableGroupListResponse', data => self.setList(data))
+        yield lobbyConnector.getTableGroupList(lobbyId, 1)
       } catch (err) {
-        self.isLoading = false;
-        console.log("Error at getCashGameList: ", err);
+        self.isLoading = false
+        console.log('Error at getCashGameList: ', err)
       }
-    });
+    })
 
     const applyFilter = () => {
       const updatedList = self.list.filter(item => {
-        let isAllowed = true;
-        isAllowed = self.filterDetails.getBlindsFilteredResult(item);
-        if (isAllowed) isAllowed = self.filterDetails.getGameTypeFilteredResult(item);
-        if (isAllowed) isAllowed = self.filterDetails.getBuyInRangeFilteredResult(item);
+        let isAllowed = true
+        isAllowed = self.filterDetails.getBlindsFilteredResult(item)
+        if (isAllowed) isAllowed = self.filterDetails.getGameTypeFilteredResult(item)
+        if (isAllowed) isAllowed = self.filterDetails.getBuyInRangeFilteredResult(item)
 
-        return isAllowed;
+        return isAllowed
       })
       self.filteredList = self.filterDetails
         .sortList(updatedList)
-        .map(ele => ({ ...ele, id: "_filteredList" + ele.id }))
+        .map(ele => ({ ...ele, id: '_filteredList' + ele.id }))
     }
 
-    return { getCashGameList, setList, applyFilter };
+    return { getCashGameList, setList, applyFilter }
   })
