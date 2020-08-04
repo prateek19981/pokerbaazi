@@ -12,6 +12,7 @@ export const cashGamesModalStyles = StyleSheet.create({
   } as ViewStyle,
 
   ModalStyle: {
+    flex: 1,
     justifyContent: 'flex-end',
     margin: 0,
     backgroundColor: colors.palette.transparent,
@@ -74,7 +75,7 @@ export const cashGamesModalStyles = StyleSheet.create({
     alignSelf: 'center',
   } as ViewStyle,
 
-  //------- Header Styles --------- //
+  // ------- Header Styles --------- //
   GameVariantBadge: {
     minWidth: 64,
     height: 20,
@@ -156,7 +157,7 @@ export const cashGamesModalStyles = StyleSheet.create({
     marginLeft: 3,
   } as TextStyle,
 
-  //-------- Filter buttons Styles ----------//
+  // -------- Filter buttons Styles ----------//
 
   FilterButtonContainer: {
     flexDirection: 'row',
@@ -212,7 +213,7 @@ export const cashGamesModalStyles = StyleSheet.create({
     marginLeft: 8,
   },
 
-  //---------- FlatList Styles ---------//
+  // ---------- FlatList Styles ---------//
 
   FlatListContainer: {
     flex: 1,
@@ -224,7 +225,7 @@ export const cashGamesModalStyles = StyleSheet.create({
     borderColor: colors.palette.grey_A2,
   } as ViewStyle,
 
-  //---------- FlatListCard Styles -------- //
+  // ---------- FlatListCard Styles -------- //
 
   CardContainerWrapper: {
     borderBottomWidth: 0.5

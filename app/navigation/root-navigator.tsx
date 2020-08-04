@@ -19,7 +19,9 @@ import {
   GuestWelcomeScreen,
   LoginPassword,
   LoginUsername,
-  // LobbyCashGamesScreen,
+  LobbyCashGamesScreen,
+  LobbyCashGamesFilterModal,
+  LobbyCashGamesModal,
   StartScreen,
   // TestsScreen,
   TourneysListItemModal,
@@ -56,6 +58,8 @@ export type RootParamList = {
 
   LobbyStack: undefined
   LobbyCashGames: undefined
+  LobbyCashGamesFilterModal: undefined
+  LobbyCashGamesModal: undefined
 
   CashierAddCash: undefined
   CashierWithdraw: undefined
@@ -86,7 +90,10 @@ const RootStack = observer(() => {
       {true ? (
         <>
           <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
-          {/* <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen}/> */}
+          <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen}/>
+          <Stack.Screen name="LobbyCashGamesFilterModal" component={LobbyCashGamesFilterModal}/>
+          <Stack.Screen name="LobbyCashGamesModal" component={LobbyCashGamesModal}/>
+
           <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
           <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen}/>
           <Stack.Screen name="CashierVerification" component={CashierVerificationScreen}/>

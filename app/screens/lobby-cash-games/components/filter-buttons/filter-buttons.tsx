@@ -1,5 +1,6 @@
 import React, { FunctionComponent, useRef, useState, memo } from 'react'
 import { Animated, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 
 import styles from './filter-buttons.styles'
 import { colors } from '../../../../theme'
@@ -19,6 +20,8 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = memo(() => {
   const [opacityValue] = useState(new Animated.Value(1))
   const [opacityValueText] = useState(new Animated.Value(0))
   const numberOfFilters = 10
+
+  const navigation = useNavigation()
 
   const buttons = filters.map(() => ({
     check: useState(false),
@@ -41,7 +44,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = memo(() => {
             <TouchableOpacity
               style={styles.OverlayFilterButtonContainer}
               activeOpacity={buttonActiveOpacity}
-              onPress={() => console.warn('navigate to LobbyCashGamesFilterModal')}
+              onPress={() => navigation.navigate('LobbyCashGamesFilterModal')}
             >
               <Animated.View
                 style={[

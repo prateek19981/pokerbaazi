@@ -25,7 +25,7 @@ const customProps = {
   dropDownWidth: 230,
 }
 
-const dropDown = [{
+const dropDownData = [{
   title: 'My Tickets',
   Icon: MyTickets
 }, {
@@ -49,7 +49,7 @@ export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () =
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
-      {dropDown.map(({ Icon, title }, index) => (
+      {dropDownData.map(({ Icon, title }, index) => (
         <TouchableOpacity
           key={`-${index}`}
           activeOpacity={buttonActiveOpacity}
