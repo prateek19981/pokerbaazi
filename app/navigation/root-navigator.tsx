@@ -6,7 +6,8 @@
  */
 import React from 'react'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
-import { createNativeStackNavigator } from 'react-native-screens/native-stack'
+import { createStackNavigator } from '@react-navigation/stack'
+// import { createNativeStackNavigator } from 'react-native-screens/native-stack'
 
 import {
   CashierAddCashScreen,
@@ -27,6 +28,7 @@ import {
   TourneysListItemModal,
   TourneysListSatelliteModal,
   TourneysListScreen,
+  ModalScreen
 } from '../screens'
 
 import { StorybookRoot } from '../../storybook'
@@ -76,14 +78,34 @@ export type RootParamList = {
   LoginPassword: undefined
 }
 
-const Stack = createNativeStackNavigator<RootParamList>()
+const Stack = createStackNavigator<RootParamList>()
 
 const RootStack = observer(() => {
   const rootStore = useStores()
   return (
     <Stack.Navigator
-      initialRouteName="LobbyCashGames"
-      screenOptions={{ headerShown: false, gestureEnabled: true }}
+      // initialRouteName="LobbyCashGames"
+      screenOptions={{
+        headerShown: false,
+        cardStyle: { backgroundColor: 'transparent', opacity: 1 },
+        cardOverlayEnabled: true,
+        cardStyleInterpolator: ({ current: { progress } }) => ({
+          cardStyle: {
+            backgroundColor: 'transparent',
+            opacity: progress.interpolate({
+              inputRange: [0, 0.5, 0.9, 1],
+              outputRange: [0, 0.25, 0.7, 1],
+            }),
+          },
+          overlayStyle: {
+            opacity: progress.interpolate({
+              inputRange: [0, 1],
+              outputRange: [0, 0.5],
+              extrapolate: 'clamp',
+            }),
+          },
+        }),
+      }}
     >
       <Stack.Screen name="Start" component={StartScreen}/>
       {/* <Stack.Screen name="Tests" component={TestsScreen}/> */}
@@ -114,6 +136,7 @@ const RootStack = observer(() => {
 
           <Stack.Screen name="LoginUsername" component={LoginUsername}/>
           <Stack.Screen name="LoginPassword" component={LoginPassword}/>
+          <Stack.Screen options={{ animationEnabled: true }} name="Modal" component={ModalScreen} />
         </>
       )}
 
