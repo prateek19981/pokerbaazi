@@ -6,12 +6,12 @@ import { PaginationProps } from './pagination.props'
 const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
-    bottom: '10%',
+    bottom: 0,
+    left: 0,
+    right: 0,
     flexDirection: 'row',
     justifyContent: 'center',
-    left: 0,
     position: 'absolute',
-    right: 0,
   },
   dot: {
     borderRadius: 3,

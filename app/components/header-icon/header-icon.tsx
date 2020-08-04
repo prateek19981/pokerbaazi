@@ -21,7 +21,6 @@ const styles = StyleSheet.create({
   Container: {
     width: 20,
     height: 20,
-    marginLeft: 20,
   } as ViewStyle,
 
 })

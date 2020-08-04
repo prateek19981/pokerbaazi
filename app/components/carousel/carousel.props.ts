@@ -9,11 +9,6 @@ export interface BaseParams {
   animatedValue: Animated.AnimatedInterpolation
 
   /**
-   * Hight of carousel.
-   */
-  height: number
-
-  /**
    * Width of carousel item.
    */
   itemWidth: number
@@ -44,11 +39,6 @@ export interface CarouselProps {
    * Width of carousel container.
    */
   width: number
-
-  /**
-   * Hight of carousel.
-   */
-  height: number
 
   /**
    * Width of carousel item.
