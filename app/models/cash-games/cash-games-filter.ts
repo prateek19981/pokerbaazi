@@ -84,7 +84,7 @@ export const CashGamesFilterModel = types
       } else {
         return 0;
       }
-    }
+    },
   }))
   .actions(self => {
     const setFilter = (identifier, key, value) => {
@@ -102,7 +102,7 @@ export const CashGamesFilterModel = types
           self.buyIn.counter = self.getCounter(identifier);
         }
       }
-    };
+    }
 
     function getNumberOfFilters() {
       self.totalFilterCount = self.gameType.counter + self.blinds.counter + self.buyIn.counter;
@@ -136,7 +136,7 @@ export const CashGamesFilterModel = types
           item.bigBlind <= midUpperBlinds.big &&
           item.bigBlind >= midLowerBlinds.big) ||
         (self.blinds.high && item.smallBlind >= highBlinds.small && item.bigBlind >= highBlinds.big)
-      );
+      )
     },
 
     sortList(filteredArray) {
@@ -160,6 +160,6 @@ export const CashGamesFilterModel = types
         (self.gameType.plo && item.gameId === 2)
       );
     }
-  }));
+  }))
 
 type CashGamesFilterModelType = Instance<typeof CashGamesFilterModel>

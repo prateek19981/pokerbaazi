@@ -45,7 +45,7 @@ export const CashGamesModel = types
       self.filteredList = self.filterDetails
         .sortList(updatedList)
         .map(ele => ({ ...ele, id: "_filteredList" + ele.id }));
-    };
+    }
 
     return { getCashGameList, setList, applyFilter };
-  });
+  })
