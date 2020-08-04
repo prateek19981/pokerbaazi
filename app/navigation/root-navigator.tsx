@@ -19,6 +19,7 @@ import {
   GuestWelcomeScreen,
   LoginPassword,
   LoginUsername,
+  LobbyCashGamesScreen,
   StartScreen,
   TestsScreen,
   TourneysListItemModal,
@@ -83,7 +84,7 @@ const RootStack = observer(() => {
       {rootStore.isLoggedIn ? (
         <>
           <Stack.Screen name="LobbyStack" component={LobbyNavigator} />
-
+          <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen}/>
           <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen} />
           <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen} />
           <Stack.Screen name="CashierVerification" component={CashierVerificationScreen} />
