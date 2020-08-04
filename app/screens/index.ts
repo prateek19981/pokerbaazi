@@ -12,6 +12,7 @@ export * from './lobby-rewards-screen'
 export * from './lobby-explore-screen'
 export * from './lobby-cashier-screen'
 export * from './lobby-more-screen'
+export * from './lobby-cash-games/lobby-cash-games'
 
 export * from './cash-games-list-filter-modal'
 export * from './cash-games-list-item-modal'

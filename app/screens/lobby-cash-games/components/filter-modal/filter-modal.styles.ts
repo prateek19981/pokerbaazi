@@ -4,8 +4,8 @@ import { colors, fonts } from '../../../../theme'
 export const filterModalStyles = StyleSheet.create({
   EnableFilterButton: {
     borderRadius: 8,
-    backgroundColor: colors.palette.grey_F2,
-    borderColor: colors.palette.grey_70,
+    backgroundColor: colors.palette.greyF2,
+    borderColor: colors.palette.grey70,
     borderWidth: 1,
     marginHorizontal: 8,
   } as ViewStyle,
@@ -13,7 +13,7 @@ export const filterModalStyles = StyleSheet.create({
   EnabledTitle: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: colors.palette.grey_70,
+    color: colors.palette.grey70,
     marginHorizontal: 4,
     lineHeight: 14,
     marginVertical: -2.7,
@@ -38,7 +38,7 @@ export const filterModalStyles = StyleSheet.create({
 
   SortAndFilterTitle: {
     fontSize: 16,
-    color: colors.palette.black_24,
+    color: colors.palette.black24,
     fontFamily: fonts.medium,
   } as TextStyle,
 
@@ -66,7 +66,7 @@ export const filterModalStyles = StyleSheet.create({
   } as ViewStyle,
 
   CloseHandleContainer: {
-    backgroundColor: colors.palette.grey_9D,
+    backgroundColor: colors.palette.grey9D,
     height: 4,
     width: 32,
     borderRadius: 5,
@@ -87,7 +87,7 @@ export const filterModalStyles = StyleSheet.create({
   FilterCategory: {
     flexDirection: 'row',
     borderTopWidth: 1,
-    borderColor: colors.palette.grey_9E,
+    borderColor: colors.palette.grey9E,
     flex: 1,
   } as ViewStyle,
 
@@ -96,12 +96,12 @@ export const filterModalStyles = StyleSheet.create({
     left: 4,
     width: '42.5%',
     height: 48,
-    backgroundColor: colors.palette.red_AE,
+    backgroundColor: colors.palette.redAE,
   } as ViewStyle,
 
   FilterCategoryIndicator: {
     position: 'absolute',
-    borderLeftColor: colors.palette.blue_04,
+    borderLeftColor: colors.palette.blue04,
     borderLeftWidth: 4,
     backgroundColor: colors.palette.white,
     height: 48,
@@ -122,23 +122,23 @@ export const filterModalStyles = StyleSheet.create({
 
   FilterOptions: {
     flex: 3,
-    backgroundColor: colors.palette.grey_FA,
+    backgroundColor: colors.palette.greyFA,
   } as ViewStyle,
 
   FilterTitle: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_70,
+    color: colors.palette.grey70,
     marginHorizontal: 5,
   } as TextStyle,
   FilterTitleUnchecked: {
-    color: colors.palette.grey_70,
+    color: colors.palette.grey70,
   } as TextStyle,
 
   SelectedFilterValue: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.blue_04,
+    color: colors.palette.blue04,
     marginHorizontal: 5,
   } as TextStyle,
 
@@ -164,7 +164,7 @@ export const filterModalStyles = StyleSheet.create({
   } as ViewStyle,
 
   ApplyChangesButtonContainer: {
-    backgroundColor: colors.palette.blue_04,
+    backgroundColor: colors.palette.blue04,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 8,
@@ -173,7 +173,7 @@ export const filterModalStyles = StyleSheet.create({
   FilterOptionsTab: {
     flex: 4,
     borderLeftWidth: 1,
-    borderColor: colors.palette.grey_9E,
+    borderColor: colors.palette.grey9E,
   } as ViewStyle,
 
   ModalButtonContainer: {
@@ -182,7 +182,7 @@ export const filterModalStyles = StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderColor: colors.palette.grey_9E,
+    borderColor: colors.palette.grey9E,
   } as ViewStyle,
 
   SelectionTitle: {
@@ -204,7 +204,7 @@ export const filterModalStyles = StyleSheet.create({
     height: 16,
     width: 16,
     borderWidth: 1,
-    borderColor: colors.palette.blue_04,
+    borderColor: colors.palette.blue04,
   } as ViewStyle,
 
   PlayersFilterContainer: ({
@@ -213,7 +213,7 @@ export const filterModalStyles = StyleSheet.create({
 
   PlayersTitle: {
     fontFamily: fonts.regular,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
     fontSize: 14,
   } as TextStyle,
 
@@ -222,7 +222,7 @@ export const filterModalStyles = StyleSheet.create({
   } as ViewStyle,
 
   RadioButtonTitleSelected: {
-    color: colors.palette.grey_70,
+    color: colors.palette.grey70,
   } as TextStyle,
 
   RadioButtonUncheckedIcon: {
@@ -230,12 +230,12 @@ export const filterModalStyles = StyleSheet.create({
     height: 10,
     width: 10,
     borderWidth: 1,
-    borderColor: colors.palette.black_27,
+    borderColor: colors.palette.black27,
   } as ViewStyle,
 
   ButtonTitle: {
     fontFamily: fonts.regular,
-    color: colors.palette.grey_9E,
+    color: colors.palette.grey9E,
     lineHeight: 16,
     fontSize: 12,
     marginVertical: 5,
@@ -244,7 +244,7 @@ export const filterModalStyles = StyleSheet.create({
   ButtonContainer: {
     borderWidth: 1,
     borderRadius: 6.35,
-    borderColor: colors.palette.grey_9E,
+    borderColor: colors.palette.grey9E,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 7,
@@ -256,12 +256,12 @@ export const filterModalStyles = StyleSheet.create({
     height: 15,
     width: 15,
     borderWidth: 1,
-    borderColor: colors.palette.blue_04,
+    borderColor: colors.palette.blue04,
   } as ViewStyle,
 
   ClearAllButton: {
     fontFamily: fonts.regular,
-    color: colors.palette.blue_04,
+    color: colors.palette.blue04,
     fontSize: 12,
   } as TextStyle,
 
@@ -272,12 +272,12 @@ export const filterModalStyles = StyleSheet.create({
   BuyInTitle: {
     fontSize: 13,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_70,
+    color: colors.palette.grey70,
   } as TextStyle,
 
   BuyInRange: {
     fontSize: 20,
-    color: colors.palette.black_24,
+    color: colors.palette.black24,
     fontFamily: fonts.medium,
     marginTop: 10,
   } as TextStyle,
@@ -285,7 +285,7 @@ export const filterModalStyles = StyleSheet.create({
   BuyInLabel: {
     fontSize: 11,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_70,
+    color: colors.palette.grey70,
   } as TextStyle,
 
   SliderContainer: {

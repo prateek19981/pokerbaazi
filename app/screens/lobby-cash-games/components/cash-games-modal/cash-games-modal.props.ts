@@ -1,4 +1,4 @@
-import { LobbyCashGamesItemInterface } from '../lobby-cash-games-list-item/lobby-cash-games-list-item.props'
+import { LobbyCashGamesItemInterface } from '../list-item/list-item.props'
 
 export interface CashGamesModalProps {
   onClose?: () => void

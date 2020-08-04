@@ -55,7 +55,7 @@ export const styles = StyleSheet.create({
   Icon: {
     height: 24,
     width: 24,
-    marginHorizontal: 4,
+    marginLeft: 24,
   },
   Root: {
     backgroundColor: colors.palette.greyF2,

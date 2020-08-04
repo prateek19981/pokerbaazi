@@ -1,12 +1,12 @@
 import React, { forwardRef, useImperativeHandle, useRef, useCallback } from 'react'
 import { Animated, Image, LayoutChangeEvent, StyleProp, View, ViewStyle } from 'react-native'
-// import _RealLottieView from 'lottie-react-native'
+import _RealLottieView from 'lottie-react-native'
 
 import isStandalone from '../../utils/standalone'
 /**
  * Serialized animation as generated from After Effects
  */
-console.tron.log('isStandalone', !isStandalone())
+// console.tron.log('isStandalone', !isStandalone())
 
 // const RealLottieView = React.lazy(() => new Promise(resolve => {
 //   setTimeout(async () => {
@@ -176,6 +176,6 @@ export const LottieView: React.FunctionComponent<LottieProps> = forwardRef(
       </View>
     ) : (
     // @ts-ignore
-      <View {...props} ref={lottieRef} />
+      <_RealLottieView {...props} ref={lottieRef} />
     )
   })

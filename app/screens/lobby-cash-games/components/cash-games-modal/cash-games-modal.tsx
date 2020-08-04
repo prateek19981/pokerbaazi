@@ -129,7 +129,7 @@ export const CashGamesModal: React.FunctionComponent<CashGamesModalProps> = prop
         </>
       )
     }
-    return (<ActivityIndicator size="large" animating={loading} color={palette.black_30}/>)
+    return (<ActivityIndicator size="large" animating={loading} color={palette.black30}/>)
   }
 
   const renderContent = (isInternetConnection) => {

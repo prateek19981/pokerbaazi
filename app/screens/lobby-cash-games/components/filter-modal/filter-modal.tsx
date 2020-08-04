@@ -2,12 +2,14 @@ import * as React from 'react'
 import { useRef, useState } from 'react'
 import { Animated, Easing, Text, TouchableOpacity, View } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
+import { CheckBox, Slider } from 'react-native-elements'
+
 import { filterModalStyles as styles } from './filter-modal.styles'
 import { FilterModalProps } from './filter-modal-props'
 import RadioForm, { RadioButtonInput } from 'react-native-simple-radio-button'
 import CheckboxFilled from './assets/checkbox-filled.svg'
-import CheckBox from 'react-native-check-box'
-import RangeSlider from 'rn-range-slider'
+// import CheckBox from 'react-native-check-box'
+// import RangeSlider from 'rn-range-slider'
 import { colors } from '../../../../theme'
 
 export const FilterModal: React.FunctionComponent<FilterModalProps> = React.memo(
@@ -54,8 +56,8 @@ export const FilterModal: React.FunctionComponent<FilterModalProps> = React.memo
                     borderWidth={1}
                     buttonSize={10}
                     buttonOuterSize={16}
-                    buttonInnerColor={colors.palette.blue_04}
-                    buttonOuterColor={colors.palette.blue_04}
+                    buttonInnerColor={colors.palette.blue04}
+                    buttonOuterColor={colors.palette.blue04}
                     onPress={() => console.warn('selectSortBy')}
                   />
                   <Text
@@ -89,10 +91,10 @@ export const FilterModal: React.FunctionComponent<FilterModalProps> = React.memo
               >
                 <CheckBox
                   key={index}
-                  isChecked={true}
-                  checkedImage={<CheckboxFilled width={15} height={15}/>}
-                  unCheckedImage={<View style={styles.UnCheckedIcon}/>}
-                  onClick={() => console.warn('buttons[1].check[0]')}
+                  checked={true}
+                  checkedIcon={<CheckboxFilled width={15} height={15}/>}
+                  uncheckedIcon={<View style={styles.UnCheckedIcon}/>}
+                  onPress={() => console.warn('buttons[1].check[0]')}
                 />
                 <Text
                   suppressHighlighting={true}
@@ -124,10 +126,10 @@ export const FilterModal: React.FunctionComponent<FilterModalProps> = React.memo
               >
                 <CheckBox
                   key={index}
-                  isChecked={true}
-                  checkedImage={<CheckboxFilled width={15} height={15}/>}
-                  unCheckedImage={<View style={styles.UnCheckedIcon}/>}
-                  onClick={() => console.warn('buttons[2].check[0]')}
+                  checked={true}
+                  checkedIcon={<CheckboxFilled width={15} height={15}/>}
+                  uncheckedIcon={<View style={styles.UnCheckedIcon}/>}
+                  onPress={() => console.warn('buttons[2].check[0]')}
                 />
                 <Text
                   suppressHighlighting={true}
@@ -161,19 +163,22 @@ export const FilterModal: React.FunctionComponent<FilterModalProps> = React.memo
               <Text style={styles.BuyInLabel}> Max BuyIn</Text>
             </View>
             <View style={styles.SliderContentContainer}>
-              <RangeSlider
+              <Slider
                 ref={_ranger}
                 // style={styles.RangeSlider}
+                minimumValue={10}
+                maximumValue={50}
+
                 rangeEnabled={true}
                 lineWidth={2}
                 min={10}
                 max={50}
                 thumbRadius={13}
                 thumbBorderWidth={0}
-                thumbColor={colors.palette.blue_01}
+                thumbColor={colors.palette.blue01}
                 step={1}
-                selectionColor={colors.palette.blue_01}
-                blankColor={colors.palette.grey_FE}
+                selectionColor={colors.palette.blue01}
+                blankColor={colors.palette.greyFE}
                 // vertical={true}
                 onValueChanged={(low, high) => {
                   setMinBuyIn(low)
@@ -266,7 +271,7 @@ export const FilterModal: React.FunctionComponent<FilterModalProps> = React.memo
                       style={[
                         styles.FilterTitle,
                         {
-                          color: buttons[index].check[0] ? colors.palette.black_24 : colors.palette.grey_70,
+                          color: buttons[index].check[0] ? colors.palette.black24 : colors.palette.grey70,
                           transform: [
                             {
                               translateY:

@@ -77,7 +77,7 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
             // navigation.navigate('LobbyOfc')
             break
           default:
-            // navigation.navigate('LobbyCashGames')
+            navigation.navigate('LobbyCashGames')
             break
         }
       })
@@ -110,6 +110,17 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
     <Pagination animatedValue={animatedValue} total={data.length}/>
   ), [])
 
+  const getLeftComponent = () => (
+    <AvatarIcon icon="avatar-1" style={styles.AvatarIcon}/>
+  )
+
+  const getRightComponent = () => (
+    <View style={styles.HeaderRight}>
+      <HeaderIcon icon="wallet" style={styles.Icon}/>
+      <HeaderIcon icon="notification" style={styles.Icon}/>
+    </View>
+  )
+
   return (
     <View style={styles.Root}>
       <Svg height="160" width="100%" style={styles.BackgroundImage}>
@@ -117,15 +128,8 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
       </Svg>
       <Header
         containerStyle={styles.Header}
-        leftComponent={
-          <AvatarIcon icon="avatar-1" style={styles.AvatarIcon}/>
-        }
-        rightComponent={
-          <View style={styles.HeaderRight}>
-            <HeaderIcon icon="wallet" style={styles.Icon}/>
-            <HeaderIcon icon="notification" style={styles.Icon}/>
-          </View>
-        }
+        leftComponent={getLeftComponent()}
+        rightComponent={getRightComponent()}
       />
       <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.blue04} />
       <View
