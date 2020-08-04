@@ -2,6 +2,9 @@ export * from './intro-screen/intro-screen'
 export * from './start-screen/start-screen'
 export * from './tests-screen/tests-screen'
 
+export * from './game-table-drawer/game-table-drawer'
+export * from './lobby-drawer/lobby-drawer'
+
 // export * from './guest-welcome-screen'
 // export * from './guest-login-screen'
 // export * from './guest-register-screen'
