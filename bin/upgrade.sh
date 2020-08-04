@@ -9,10 +9,17 @@ nodeModules=(
     "react-native-safe-area-context:3.1.1"
 )
 
+nodeModulesUninstall=()
+nodeModulesInstall=()
 for i in ${!nodeModules[@]}; do
     IFS=':'
     read -ra module <<< "${nodeModules[$i]}"
-    echo "${module[0]} ${module[1]}"
-    npm uninstall ${module[0]}
-    npm install "${module[0]}@${module[1]}"
+    nodeModulesUninstall+=" ${module[0]}"
+    nodeModulesInstall+=" ${module[0]}@${module[1]}"
 done
+
+echo "${nodeModulesUninstall}"
+npm uninstall "${nodeModulesUninstall}"
+
+echo "${nodeModulesInstall}"
+npm install "${nodeModulesInstall}"
