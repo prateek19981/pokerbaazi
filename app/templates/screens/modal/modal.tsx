@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import styles from './modal.styles'
 import CrossIcon from './assets/cross-icon.svg'
-import { BlurView } from 'expo-blur';
+import { BlurView } from 'expo-blur'
 
 export interface ModalProps {
   activeRoute: string
@@ -36,8 +36,8 @@ export const ModalScreen: React.FunctionComponent<ModalProps> = observer(props =
           <Text style={styles.Text}>Sit & Go</Text>
         </TouchableOpacity>
       </View>
-      <TouchableOpacity onPress={() => navigation.navigate(activeRoute)} style={styles.CrossIconStyle}>
-       <CrossIcon/>
+      <TouchableOpacity onPress={() => navigation.goBack()} style={styles.CrossIconStyle}>
+        <CrossIcon/>
       </TouchableOpacity>
     </BlurView>
   )
