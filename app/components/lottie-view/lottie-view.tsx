@@ -1,11 +1,20 @@
-import React from 'react'
+import React, { forwardRef, useImperativeHandle, useRef, useCallback } from 'react'
 import { Animated, Image, LayoutChangeEvent, StyleProp, View, ViewStyle } from 'react-native'
-import RealLottieView from 'lottie-react-native'
-import isStandalone from '../../utils/standalone'
+import _RealLottieView from 'lottie-react-native'
 
+import isStandalone from '../../utils/standalone'
 /**
  * Serialized animation as generated from After Effects
  */
+// console.tron.log('isStandalone', !isStandalone())
+
+// const RealLottieView = React.lazy(() => new Promise(resolve => {
+//   setTimeout(async () => {
+//     if (!isStandalone()) {
+//       resolve(import('lottie-react-native'))
+//     }
+//   }, 10000)
+// }))
 export interface AnimationObject {
   v: string
   fr: number
@@ -144,13 +153,29 @@ export interface LottieProps {
 
 }
 
-export const LottieView: React.FunctionComponent<LottieProps> = props => {
-  return !isStandalone ? (
-    <View style={props.style}>
-      <Image style={{ width: '100%', height: '100%' }} source={require('./stub.png')}/>
-    </View>
-  ) : (
+export const LottieView: React.FunctionComponent<LottieProps> = forwardRef(
+  (props, ref) => {
+    const lottieRef = useRef(null)
+
+    const getAction = useCallback((actionName) => () => {
+      if (lottieRef.current && lottieRef.current[actionName]) {
+        lottieRef.current[actionName]()
+      }
+    }, [])
+
+    useImperativeHandle(ref, () => ({
+      play: getAction('play'),
+      reset: getAction('reset'),
+      pause: getAction('pause'),
+      resume: getAction('resume'),
+    }), [getAction])
+
+    return !isStandalone() ? (
+      <View style={props.style}>
+        <Image style={{ width: '100%', height: '100%' }} source={require('./stub.png')}/>
+      </View>
+    ) : (
     // @ts-ignore
-    <RealLottieView {...props} />
-  )
-}
+      <_RealLottieView {...props} ref={lottieRef} />
+    )
+  })

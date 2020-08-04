@@ -22,7 +22,6 @@ export const Carousel = memo((props: CarouselProps) => {
     loop = false,
     data = [],
     width = 0,
-    height = 0,
     style,
     contentContainerStyle,
     renderItem,
@@ -116,8 +115,8 @@ export const Carousel = memo((props: CarouselProps) => {
   }, [loop, _data.length])
 
   const runAnimation = useCallback(({
-                                      index, duration = 150, looped = true, shouldResetAutoplay = true,
-                                    }) => {
+    index, duration = 150, looped = true, shouldResetAutoplay = true,
+  }) => {
     self.isAnimationFinished = false
 
     if (shouldResetAutoplay) {
@@ -214,7 +213,7 @@ export const Carousel = memo((props: CarouselProps) => {
   }, [itemWidth, _data, setIndex, runAnimation])
 
   return (
-    <View style={[{ width, height, overflow: 'hidden' }, style]}>
+    <View style={[{ width, overflow: 'hidden' }, style]}>
       <PanGestureHandler
         activeOffsetX={[-10, 10]}
         activeOffsetY={[-1000000, 1000000]} // Number.POSITIVE_INFINITY
@@ -241,7 +240,6 @@ export const Carousel = memo((props: CarouselProps) => {
                 item,
                 animatedValue,
                 itemWidth,
-                height,
                 index,
               })}
             </View>
@@ -258,7 +256,6 @@ export const Carousel = memo((props: CarouselProps) => {
           })
           : animatedValue,
         itemWidth,
-        height,
       })}
     </View>
   )
