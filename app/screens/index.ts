@@ -7,7 +7,7 @@ export * from './guest-login-screen'
 export * from './guest-register-screen'
 export * from './guest-register-code-screen'
 
-export * from './lobby-home-screen'
+export * from './lobby-home-screen/lobby-home-screen'
 export * from './lobby-rewards-screen'
 export * from './lobby-explore-screen'
 export * from './lobby-cashier-screen'

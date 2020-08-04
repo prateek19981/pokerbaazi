@@ -95,7 +95,7 @@ export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () =
   const getCenterComponent = () => (
     <TouchableOpacity
       style={styles.BlurModalButton}
-      onPress={() => console.log('open navigation screen')}
+      onPress={() => navigation.navigate('Modal')}
     >
       <Text style={styles.TitleText}>{customProps.title}</Text>
       <View style={styles.HeaderTextTriangle}/>

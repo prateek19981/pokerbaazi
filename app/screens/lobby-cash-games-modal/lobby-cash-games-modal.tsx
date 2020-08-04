@@ -1,7 +1,8 @@
 import * as React from 'react'
 import { useState } from 'react'
-import { ActivityIndicator, Animated, FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Animated, FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+import { useNavigation } from '@react-navigation/native'
 
 import { InternetConnectionErrorState, CardView } from '../../components'
 
@@ -28,6 +29,7 @@ export const LobbyCashGamesModal: React.FunctionComponent<CashGamesModalProps> =
   const badgeColors = item && item.gameId && Presets[item.gameId]
   const scrollViewRef = React.useRef(null)
   const [internetConnectionStatus, setInternetConnectionStatus] = useState(true)
+  const navigation = useNavigation()
 
   const handleOnScroll = event => {
     console.log('handleOnScroll>>>', event)
@@ -211,6 +213,9 @@ export const LobbyCashGamesModal: React.FunctionComponent<CashGamesModalProps> =
 
   return (
     <View style={styles.ModalStyle}>
+      <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
+        <View style={{ flex: 1 }} />
+      </TouchableWithoutFeedback>
       <View
         style={styles.CloseButtonContainer}
         hitSlop={styles.HitSlop}
