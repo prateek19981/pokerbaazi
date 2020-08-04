@@ -6,6 +6,7 @@ nodeModules=(
     "lottie-ios:3.1.8"
     "react-native-branch:5.0.0-rc.1"
     "expo-splash-screen:0.5.0"
+    "react-native-safe-area-context:3.1.1"
 )
 
 for i in ${!nodeModules[@]}; do
