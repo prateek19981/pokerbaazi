@@ -14,12 +14,9 @@ nodeModulesInstall=()
 for i in ${!nodeModules[@]}; do
     IFS=':'
     read -ra module <<< "${nodeModules[$i]}"
-    nodeModulesUninstall+=" ${module[0]}"
-    nodeModulesInstall+=" ${module[0]}@${module[1]}"
+    nodeModulesUninstall[${#nodeModulesUninstall[@]}]="${module[0]}"
+    nodeModulesInstall[${#nodeModulesInstall[@]}]="${module[0]}@${module[1]}"
 done
-
-echo "${nodeModulesUninstall}"
-npm uninstall "${nodeModulesUninstall}"
-
-echo "${nodeModulesInstall}"
-npm install "${nodeModulesInstall}"
+npm uninstall $(IFS=' '; echo "${nodeModulesUninstall[*]}")
+eval "npm install $(IFS=' '; echo "${nodeModulesInstall[*]}")"
+ 
