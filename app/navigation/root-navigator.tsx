@@ -19,9 +19,9 @@ import {
   GuestWelcomeScreen,
   LoginPassword,
   LoginUsername,
-  LobbyCashGamesScreen,
+  // LobbyCashGamesScreen,
   StartScreen,
-  TestsScreen,
+  // TestsScreen,
   TourneysListItemModal,
   TourneysListSatelliteModal,
   TourneysListScreen,
@@ -80,13 +80,13 @@ const RootStack = observer(() => {
     <Stack.Navigator initialRouteName="LobbyCashGames" screenOptions={{ headerShown: false, gestureEnabled: true }}>
 
       <Stack.Screen name="Start" component={StartScreen}/>
-      <Stack.Screen name="Tests" component={TestsScreen}/>
+      {/* <Stack.Screen name="Tests" component={TestsScreen}/> */}
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
 
       {true ? (
         <>
           <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
-          <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen}/>
+          {/* <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen}/> */}
           <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
           <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen}/>
           <Stack.Screen name="CashierVerification" component={CashierVerificationScreen}/>
