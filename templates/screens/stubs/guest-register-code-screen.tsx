@@ -1,9 +1,9 @@
 import React from 'react'
-import { StubPage } from '../components'
+import { StubPage } from '../../../app/components'
 
 const headerTitle = ''
 
-const screenTitle = 'Register'
+const screenTitle = 'Register Code'
 
 const headerLinks = {}
 
@@ -12,7 +12,7 @@ const screenLinks = {
   'GuestWelcome': 'Go Back',
 }
 
-export const GuestRegisterScreen: React.FunctionComponent = (props) => {
+export const GuestRegisterCodeScreen: React.FunctionComponent = (props) => {
   return (
     <StubPage
       headerShown={false}

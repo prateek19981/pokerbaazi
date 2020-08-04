@@ -1,24 +1,24 @@
 import React from 'react'
-import { StubPage } from '../components'
+import { StubPage } from '../../../app/components'
 
-const headerTitle = 'Cash Games'
+const headerTitle = 'Cash Game Details'
 
-const screenTitle = 'Cash Games'
+const screenTitle = 'Cash Game Details'
 
 const headerLinks = {
   'ContactUs': 'question',
 }
 
 const screenLinks = {
-  'FilterModal': 'Open Filters Modal',
-  'ItemModal': 'Open Item Modal',
+  'TourneysSatellitesScreen': 'Open Satellites',
   'LobbyStack': 'Go to Lobby',
 }
 
-export const CashGamesListScreen: React.FunctionComponent = (props) => {
+export const CashGamesListItemModal: React.FunctionComponent = (props) => {
   return (
     <StubPage
       headerShown={true}
+      modal={true}
       headerTitle={headerTitle}
       headerLinks={headerLinks}
       screenTitle={screenTitle}

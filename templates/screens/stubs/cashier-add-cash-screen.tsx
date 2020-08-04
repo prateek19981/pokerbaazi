@@ -1,12 +1,11 @@
 import React from 'react'
-import { StubPage } from '../components'
+import { StubPage } from '../../../app/components'
 
-const headerTitle = 'My Transactions'
+const headerTitle = 'Add Cash'
 
-const screenTitle = 'My Transactions'
+const screenTitle = 'Add Cash'
 
 const headerLinks = {
-  'CashierAddCash': 'wallet',
   'ContactUs': 'question',
 }
 
@@ -14,7 +13,7 @@ const screenLinks = {
   'LobbyStack': 'Go Back to Lobby',
 }
 
-export const CashierTransactionsScreen: React.FunctionComponent = (props) => {
+export const CashierAddCashScreen: React.FunctionComponent = (props) => {
   return (
     <StubPage
       barStyle={'light-content'}

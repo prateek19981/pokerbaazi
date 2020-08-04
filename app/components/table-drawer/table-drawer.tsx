@@ -3,8 +3,8 @@ import { Image, Platform, ScrollView, Text, TouchableOpacity, View } from 'react
 import { DrawerContentScrollView } from '@react-navigation/drawer'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
-import { GameTableDrawerProps } from './game-table-drawer.props'
-import styles from './game-table-drawer.styles'
+import { TableDrawerProps } from './table-drawer.props'
+import styles from './table-drawer.styles'
 
 import LobbyIcon from './assets/lobby-icon.svg'
 import StepAwayIcon from './assets/step-away.svg'
@@ -31,7 +31,7 @@ const ITEMS = [
   },
 ]
 
-export const GameTableDrawerContent: React.FunctionComponent<GameTableDrawerProps> = (props) => {
+export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = (props) => {
   const [isShowDropDown, triggerDropDown] = useState(false)
   const [itemsList, setActiveItems] = useState(ITEMS)
 

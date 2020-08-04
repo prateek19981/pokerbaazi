@@ -9,27 +9,28 @@ import { NavigationContainer, NavigationContainerRef } from '@react-navigation/n
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
 
 import {
-  // CashierAddCashScreen,
-  // CashierTransactionsScreen,
-  // CashierVerificationScreen,
-  // CashierWithdrawScreen,
-  // GuestLoginScreen,
-  // GuestRegisterCodeScreen,
-  // GuestRegisterScreen,
-  // GuestWelcomeScreen,
+  CashierAddCashScreen,
+  CashierTransactionsScreen,
+  CashierVerificationScreen,
+  CashierWithdrawScreen,
+  GuestLoginScreen,
+  GuestRegisterCodeScreen,
+  GuestRegisterScreen,
+  GuestWelcomeScreen,
+  LobbyCashGamesScreen,
   LoginPassword,
   LoginUsername,
   StartScreen,
-  // TourneysListItemModal,
-  // TourneysListSatelliteModal,
-  // TourneysListScreen,
+  TourneysListItemModal,
+  TourneysListSatelliteModal,
+  TourneysListScreen,
 } from '../screens'
 
 import { StorybookRoot } from '../../storybook'
 
 import { LobbyNavigator } from './lobby-navigator'
-import { LobbyDrawer } from './lobby-drawer-navigator'
-import { GameTableDrawer } from './game-table-drawer-navigator'
+// import { LobbyDrawer } from './lobby-drawer-navigator'
+// import { TableDrawer } from './table-drawer-navigator'
 
 import { useStores } from '../models'
 import { observer } from 'mobx-react-lite'
@@ -79,29 +80,29 @@ const RootStack = observer(() => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: true }}>
 
-      <Stack.Screen name="Start" component={LobbyDrawer}/>
+      <Stack.Screen name="Start" component={StartScreen}/>
       {/* <Stack.Screen name="Tests" component={TestsScreen}/> */}
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
 
       {rootStore.isLoggedIn ? (
         <>
           <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
-          {/* <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen}/> */}
-          {/* <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
+          <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen}/>
+          <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
           <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen}/>
           <Stack.Screen name="CashierVerification" component={CashierVerificationScreen}/>
           <Stack.Screen name="CashierTransactions" component={CashierTransactionsScreen}/>
 
           <Stack.Screen name="TourneysList" component={TourneysListScreen}/>
           <Stack.Screen name="TourneysListItem" component={TourneysListItemModal}/>
-          <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal}/> */}
+          <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal}/>
         </>
       ) : (
         <>
-          {/* <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen}/>
+          <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen}/>
           <Stack.Screen name="GuestLogin" component={GuestLoginScreen}/>
           <Stack.Screen name="GuestRegister" component={GuestRegisterScreen}/>
-          <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen}/> */}
+          <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen}/>
 
           <Stack.Screen name="LoginUsername" component={LoginUsername}/>
           <Stack.Screen name="LoginPassword" component={LoginPassword}/>

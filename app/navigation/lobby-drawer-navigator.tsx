@@ -1,8 +1,9 @@
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import * as React from 'react'
-import styles from '../screens/lobby-drawer/lobby-drawer.styles'
+import styles from '../components/lobby-drawer/lobby-drawer.styles'
 import { colors } from '../theme'
-import { LobbyDrawerContent, LobbyHomeScreen } from '../screens'
+import { LobbyDrawerContent } from '../components'
+import { LobbyHomeScreen } from '../screens'
 
 const Drawer = createDrawerNavigator()
 

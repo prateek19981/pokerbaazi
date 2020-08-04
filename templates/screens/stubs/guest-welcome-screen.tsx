@@ -1,18 +1,21 @@
 import React from 'react'
-import { StubPage } from '../components'
+import { StubPage } from '../../../app/components'
 
 const headerTitle = ''
 
-const screenTitle = 'Login'
+const screenTitle = 'Welcome to PokerBaazi'
 
 const headerLinks = {}
 
 const screenLinks = {
   'LobbyStack': 'Go to Lobby',
-  'GuestWelcome': 'Go Back',
+  'GuestRegister': 'Go to Register',
+  'GuestRegisterCode': 'Go to Register via Code',
+  'GuestLogin': 'Go to Login',
+  'Start': 'Go Back to Start',
 }
 
-export const GuestLoginScreen: React.FunctionComponent = (props) => {
+export const GuestWelcomeScreen: React.FunctionComponent = (props) => {
   return (
     <StubPage
       headerShown={false}

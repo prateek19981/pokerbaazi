@@ -1,13 +1,15 @@
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import React, { useEffect, useState } from 'react'
 import { colors } from '../theme'
-import styles from '../screens/game-table-drawer/game-table-drawer.styles'
-import { GameTableDrawerProps } from '../screens/game-table-drawer/game-table-drawer.props'
-import { GameTableDrawerContent, LoginUsername } from '../screens'
+import styles from '../components/table-drawer/table-drawer.styles'
+import { TableDrawerProps } from '../components/table-drawer/table-drawer.props'
+import { TableDrawerContent } from '../components'
+
+import { LoginUsername } from '../screens'
 
 const Drawer = createDrawerNavigator()
 
-export const GameTableDrawer: React.FunctionComponent<GameTableDrawerProps> = () => {
+export const TableDrawer: React.FunctionComponent<TableDrawerProps> = () => {
   const [isInitRender, setInitRender] = useState(true)
 
   useEffect(() => {
@@ -21,7 +23,7 @@ export const GameTableDrawer: React.FunctionComponent<GameTableDrawerProps> = ()
         activeTintColor: colors.palette.pinkE9,
         labelStyle: styles.LabelStyle,
       }}
-      drawerContent={props => <GameTableDrawerContent />}
+      drawerContent={props => <TableDrawerContent />}
     >
       <Drawer.Screen name="game-table-drawer" component={LoginUsername}/>
     </Drawer.Navigator>

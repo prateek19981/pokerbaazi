@@ -1,9 +1,9 @@
 import React from 'react'
-import { StubPage } from '../components'
+import { StubPage } from '../../../app/components'
 
-const headerTitle = 'Explore'
+const headerTitle = 'More'
 
-const screenTitle = 'Lobby Explore'
+const screenTitle = 'Lobby More'
 
 const headerLinks = {
   'AddCash': 'wallet',
@@ -12,7 +12,7 @@ const headerLinks = {
 
 const screenLinks = {}
 
-export const LobbyExploreScreen: React.FunctionComponent = (props) => {
+export const LobbyMoreScreen: React.FunctionComponent = (props) => {
   return (
     <StubPage
       headerTitle={headerTitle}

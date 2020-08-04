@@ -1,5 +1,5 @@
 import React from 'react'
-import { StubPage } from '../components'
+import { StubPage } from '../../../app/components'
 
 const headerTitle = 'Cashier'
 

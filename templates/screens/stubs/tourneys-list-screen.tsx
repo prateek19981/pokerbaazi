@@ -1,23 +1,22 @@
 import React from 'react'
-import { StubPage } from '../components'
+import { StubPage } from '../../../app/components'
 
-const headerTitle = 'Verification'
+const headerTitle = 'Tournament Details'
 
-const screenTitle = 'Verification'
+const screenTitle = 'Tournament Details'
 
 const headerLinks = {
-  'CashierAddCash': 'wallet',
   'ContactUs': 'question',
 }
 
 const screenLinks = {
-  'LobbyStack': 'Go Back to Lobby',
+  'TourneysSatellitesScreen': 'Open Satellites',
+  'LobbyStack': 'Go to Lobby',
 }
 
-export const CashierVerificationScreen: React.FunctionComponent = (props) => {
+export const TourneysListScreen: React.FunctionComponent = (props) => {
   return (
     <StubPage
-      barStyle={'light-content'}
       headerShown={true}
       headerTitle={headerTitle}
       headerLinks={headerLinks}
