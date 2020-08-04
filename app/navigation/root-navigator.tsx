@@ -77,13 +77,13 @@ const RootStack = observer(() => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: true }}>
 
+      <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
+
       <Stack.Screen name="Start" component={StartScreen}/>
-      <Stack.Screen name="Tests" component={TestsScreen}/>
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
 
       {rootStore.isLoggedIn ? (
         <>
-          <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
 
           <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
           <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen}/>
