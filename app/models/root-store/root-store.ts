@@ -1,6 +1,12 @@
 import { flow, getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
-import { deleteItemAsync, setItemAsync, USER_ID, USER_SESSION_ID } from '../../utils/secure-storage'
+import {
+  AUTH_TOKEN,
+  deleteItemAsync,
+  setItemAsync,
+  USER_ID,
+  USER_SESSION_ID,
+} from '../../utils/secure-storage'
 import { UserInformationModel, userInformationModelDefaultValue } from '..'
 
 /**
@@ -9,9 +15,10 @@ import { UserInformationModel, userInformationModelDefaultValue } from '..'
 export const RootStoreModel = types
   .model('RootStore')
   .props({
-    sessionId: types.string,
+    authToken: types.maybe(types.string),
+    sessionId: types.maybe(types.string),
     isLoggedIn: types.boolean,
-    userId: types.number,
+    userId: types.maybe(types.number),
     loginError: types.string,
     UserInfoStore: types.optional(
       types.late(() => UserInformationModel),
@@ -44,25 +51,50 @@ export const RootStoreModel = types
       self.userId = data.userId
       self.isLoggedIn = data.isLoggedIn
       self.loginError = data.loginError
+      self.authToken = data.authToken
     },
   }))
   .views(self => ({
     get environment() {
       return getEnv(self) as Environment
     },
-    get connector() {
-      return getEnv(self).connector
+    get lobbyConnector() {
+      return getEnv(self).getLobbyConnector({
+        SESSION_ID: self.sessionId,
+        USER_ID: self.userId,
+        USERNAME: '',
+      })
+    },
+    get loginConnector() {
+      return getEnv(self).getLoginConnector()
     },
   }))
   .actions(self => ({
-    authenticateUser: flow(function* (credentials) {
+    authenticateUser: flow(function*(credentials) {
       try {
-        const result = yield self.environment.api.authenticateUser(credentials)
+        const result = yield self.environment.api.login(credentials)
         if (result.kind === 'ok' && result.data) {
-          const { authToken: sessionId, userId } = result.data
-          setItemAsync(USER_SESSION_ID, sessionId).catch(error => console.log(error))
-          setItemAsync(USER_ID, userId.toString()).catch(error => console.log(error))
-          self.setData({ sessionId, userId, isLoggedIn: true, loginError: '' })
+          const { authToken, userId } = result.data
+          self.loginConnector.getSocket(authToken)
+          const loginSocketResponse = yield self.loginConnector.authenticate(
+            credentials.userName,
+            credentials.password,
+            authToken,
+          )
+          if (loginSocketResponse.sessionId) {
+            setItemAsync(AUTH_TOKEN, authToken).catch(error => console.log(error))
+            setItemAsync(USER_ID, userId.toString()).catch(error => console.log(error))
+            setItemAsync(USER_SESSION_ID, loginSocketResponse.sessionId.toString()).catch(error =>
+              console.log(error),
+            )
+            self.setData({
+              sessionId: loginSocketResponse.sessionId,
+              authToken,
+              userId,
+              isLoggedIn: true,
+              loginError: '',
+            })
+          }
         } else {
           self.setLoginError(result.kind || result)
         }
@@ -70,25 +102,47 @@ export const RootStoreModel = types
         console.log('Login error : ' + error)
       }
     }),
-    checkSession: flow(function* (sessionData) {
-      self.connector.getLobbySocket(sessionData)
-      const response = yield self.connector.getAvatarRequest(sessionData, 1)
-      if (response && response.result === 'Success') {
+    checkSession: flow(function*(sessionData) {
+      const lobbyConnector = getEnv(self).getLobbyConnector({
+        SESSION_ID: sessionData.sessionId,
+        USERNAME: '',
+        USER_ID: sessionData.userId,
+      })
+      try {
+        yield lobbyConnector.getTableGroupList(1, 1)
         self.setData({
-          sessionId: sessionData.sessionId,
-          userId: sessionData.userId,
+          sessionId: '',
+          authToken: '',
+          userId: +sessionData.userId,
           isLoggedIn: true,
           loginError: '',
         })
+      } catch (error) {
+        self.setData({
+          sessionId: '',
+          authToken: '',
+          isLoggedIn: false,
+          loginError: '',
+          userId: -1,
+        })
       }
     }),
-    logoutUser: flow(function* () {
+
+    logout: flow(function*() {
       try {
-        const result = yield self.environment.api.logout(self.sessionId)
+        const result = yield self.environment.api.logout('')
+        yield self.lobbyConnector.logout(1)
         if (result.kind === 'ok') {
+          deleteItemAsync(AUTH_TOKEN).catch(error => console.log(error))
           deleteItemAsync(USER_SESSION_ID).catch(error => console.log(error))
           deleteItemAsync(USER_ID).catch(error => console.log(error))
-          self.setData({ sessionId: '', userId: -1, isLoggedIn: false, loginError: '' })
+          self.setData({
+            sessionId: '',
+            authToken: '',
+            userId: -1,
+            isLoggedIn: false,
+            loginError: '',
+          })
         } else {
           self.setLoginError('error')
         }
@@ -98,8 +152,6 @@ export const RootStoreModel = types
     }),
   }))
 
-export interface RootStore extends Instance<typeof RootStoreModel> {
-}
+export interface RootStore extends Instance<typeof RootStoreModel> {}
 
-export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {
-}
+export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {}
