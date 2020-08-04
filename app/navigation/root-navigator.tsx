@@ -82,7 +82,7 @@ const RootStack = observer(() => {
   const rootStore = useStores()
   return (
     <Stack.Navigator
-      // initialRouteName="LobbyCashGames"
+      initialRouteName="LobbyCashGames"
       screenOptions={{ headerShown: false, gestureEnabled: true }}
     >
       <Stack.Screen name="Start" component={StartScreen}/>

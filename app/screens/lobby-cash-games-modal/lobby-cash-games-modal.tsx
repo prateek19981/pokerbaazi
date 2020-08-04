@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { ActivityIndicator, Animated, FlatList, Text, TouchableOpacity, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 
-import { InternetConnectionErrorState, CardView } from '../../../../components'
+import { InternetConnectionErrorState, CardView } from '../../components'
 
 import { cashGamesModalStyles as styles } from './lobby-cash-games-modal.styles'
 import { CashGamesModalProps } from './lobby-cash-games-modal.props'
@@ -17,7 +17,7 @@ import Anonymous from './assets/anonymous-available-icon.svg'
 import Features from './assets/features-icon.svg'
 import Rit from './assets/rit-icon.svg'
 
-import { palette } from '../../../../theme/palette'
+import { palette } from '../../theme/palette'
 import mockDataTables from './assets/data.json'
 
 const defaultFilters = ['Heads Up', 'Run it twice', 'Hide full tables']

@@ -4,8 +4,8 @@ import { useObserver } from 'mobx-react-lite'
 import { CheckBox } from 'react-native-elements'
 import { useNavigation } from '@react-navigation/native'
 
-import { RangeSlider } from '../../../../../app/components'
-import { colors } from '../../../../../app/theme'
+import { RangeSlider } from '../../../app/components'
+import { colors } from '../../../app/theme'
 
 import { filterModalStyles as styles } from './lobby-cash-games-filter-modal.styles'
 import { LobbyCashGamesFilterModalProps } from './lobby-cash-games-filter-modal.props'
