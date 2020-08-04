@@ -25,7 +25,8 @@
     "solidarity": "solidarity",
     "storybook": "start-storybook -p 9001 -c ./storybook",
     "test": "jest --config=./test/jest.config.js",
-    "adb": "adb reverse tcp:9090 tcp:9090 && adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9001 tcp:9001 && adb reverse tcp:8081 tcp:8081"
+    "adb": "adb reverse tcp:9090 tcp:9090 && adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9001 tcp:9001 && adb reverse tcp:8081 tcp:8081",
+    "reset": "git reset --hard HEAD && git checkout master && git pull && rm -rf node_modules && npm i && expo start -c"
   },
   "dependencies": {
     "ignite-cli": "^3.5.2",
