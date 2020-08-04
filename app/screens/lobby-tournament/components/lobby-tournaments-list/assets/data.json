@@ -1,0 +1,90 @@
+[
+  {
+    "id": "banners"
+  },
+  {
+    "id": "header1",
+    "header": "Late reg available",
+    "headerIcon": "LateReg"
+  },
+  {
+    "id": "card-1",
+    "totalValue": 15,
+    "totalPlayersCount": 564,
+    "minBuyIn": 5.5,
+    "currentDate": "26 Sep",
+    "currentTime": "18:30",
+    "preset": "Started",
+    "showTicket": false,
+    "gameCardTitle": "The Summit: 15 Lac GTD",
+    "featured": true,
+    "gameCardIcon": 1
+  },
+  {
+    "id": "card-2",
+    "totalValue": 15,
+    "totalPlayersCount": 564,
+    "minBuyIn": 5.5,
+    "currentDate": "26 Sep",
+    "currentTime": "18:30",
+    "preset": "Late-Reg",
+    "showTicket": true,
+    "gameCardTitle": "(Satty) Tuesday 2L GTD",
+    "featured": false,
+    "gameCardIcon": 2
+  },
+  {
+    "id": "header2",
+    "header": "Starting in next 2 hours",
+    "headerIcon": "Registering"
+  },
+  {
+    "id": "card-3",
+    "totalValue": 15,
+    "totalPlayersCount": 564,
+    "minBuyIn": 5.5,
+    "currentDate": "26 Sep",
+    "currentTime": "18:30",
+    "preset": "Registering",
+    "showTicket": false,
+    "gameCardTitle": "Sunday PKO 4 LAC GTD",
+    "featured": false,
+    "gameCardIcon": 3
+  },
+  {
+    "id": "header3",
+    "header": "Starting later",
+    "headerIcon": "Announced"
+  },
+  {
+    "id": "card-4",
+    "totalValue": 15,
+    "totalPlayersCount": 564,
+    "minBuyIn": 5.5,
+    "currentDate": "26 Sep",
+    "currentTime": "18:30",
+    "preset": "Announced",
+    "showTicket": false,
+    "gameCardTitle": "The Summit: 15 Lac GTD",
+    "featured": false,
+    "gameCardIcon": 1
+  },
+  {
+    "id": "header4",
+    "header": "Started/Finished",
+    "headerIcon": "Finished"
+  },
+  {
+    "id": "card-5",
+    "totalValue": 15,
+    "totalPlayersCount": 564,
+    "minBuyIn": 5.5,
+    "currentDate": "26 Sep",
+    "currentTime": "18:30",
+    "preset": "Finished",
+    "showTicket": false,
+    "gameCardTitle": "The Summit: 15 Lac GTD",
+    "featured": false,
+    "gameCardIcon": 1
+  }
+]

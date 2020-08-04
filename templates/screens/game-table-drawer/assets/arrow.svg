@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"
+     viewBox="0 0 10 10">
+  <defs>
+    <style>.a{fill:#cccaca;}.b{clip-path:url(#a);}</style>
+    <clipPath id="a">
+      <rect class="a" width="10" height="10" transform="translate(209 163)"/>
+    </clipPath>
+  </defs>
+  <g class="b" transform="translate(-209 -163)">
+    <path fill="#000000"
+          d="M4.985,0a.456.456,0,0,0-.312.137L.133,4.678a.454.454,0,0,0,0,.642l4.54,4.54a.454.454,0,1,0,.642-.642L1.1,5,5.315.78A.454.454,0,0,0,4.985,0Z"
+          transform="translate(216.728 173) rotate(180)"/>
+  </g>
+</svg>

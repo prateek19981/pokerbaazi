@@ -1,0 +1,219 @@
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '../../theme'
+
+export default StyleSheet.create({
+  TitleContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center'
+  },
+  Root: {
+    backgroundColor: colors.palette.grey_F2,
+    flex: 1,
+    height: '100%',
+  } as ViewStyle,
+  ShadowWrapper: {
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4.5,
+  } as ViewStyle,
+  DropDownContainer: {
+    position: 'absolute',
+    right: -10,
+  } as ViewStyle,
+  Flex: {
+    flex: 1,
+  } as ViewStyle,
+  ModalPosition: {
+    justifyContent: 'flex-start',
+  } as ViewStyle,
+  RootPosition: {
+    padding: 0,
+  } as ViewStyle,
+  ContentContainer: {
+    flex: 1,
+    justifyContent: 'space-between',
+  } as ViewStyle,
+  FiltersContainer: {
+    top: 0,
+    marginVertical: 6,
+    zIndex: 1,
+  } as ViewStyle,
+
+
+  Wrapper: {
+    backgroundColor: colors.palette.blue_04,
+    justifyContent: 'flex-end',
+    paddingHorizontal: 10,
+  } as ViewStyle,
+  IconStyle: {
+    height: 32,
+    width: 32,
+    marginHorizontal: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ImageStyle,
+
+  DefaultIconStyle: {
+    backgroundColor: 'red',
+    paddingLeft: 10,
+  } as ImageStyle,
+
+  TwoHeaderIconContainerStyle: {
+    flexDirection: 'row',
+    width: 60,
+    justifyContent: 'space-evenly',
+  } as ViewStyle,
+
+  HeaderContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 5,
+  } as ViewStyle,
+
+  ActionsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: -8,
+  } as ViewStyle,
+
+  TitleContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  } as ViewStyle,
+
+  BackButton: {
+    height: 32,
+    width: 32,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ImageStyle,
+
+  TitleText: {
+    fontSize: 16,
+    color: colors.palette.white,
+    paddingLeft: 4,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  Triangle: {
+    borderWidth: 6,
+    width: 10,
+    marginLeft: 190,
+    borderTopColor: colors.palette.transparent,
+    borderRightColor: colors.palette.transparent,
+    borderBottomColor: colors.palette.white,
+    borderLeftColor: colors.palette.transparent,
+  } as ViewStyle,
+
+  DropDownParentView: {
+    width: 168,
+    alignSelf: 'flex-end',
+    backgroundColor: colors.palette.white,
+    borderRadius: 4,
+    zIndex: 10000,
+  } as ViewStyle,
+
+  DropDownChildView: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    paddingHorizontal: 25,
+    paddingVertical: 12,
+    alignItems: 'center',
+  } as ViewStyle,
+
+  DropDownText: {
+    fontSize: 12,
+    marginLeft: 10,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  DropDownIcon: {
+    justifyContent: 'flex-start',
+  },
+
+  HeaderTextTriangle: {
+    marginTop: 6,
+    marginLeft: 3,
+    borderWidth: 5,
+    borderLeftColor: colors.palette.transparent,
+    borderRightColor: colors.palette.transparent,
+    borderBottomColor: colors.palette.transparent,
+    borderTopColor: colors.palette.white,
+  } as TextStyle,
+
+  NavigationTextNormal: {
+    fontFamily: fonts.regular,
+    fontSize: 16,
+    color: colors.palette.white,
+    marginVertical: 20,
+    textAlign: 'center',
+  } as TextStyle,
+
+  NavigationTextHighlighted: {
+    fontFamily: fonts.medium,
+    fontSize: 20,
+    color: colors.palette.white,
+    marginVertical: 20,
+  } as TextStyle,
+
+  BlurStyle: {
+    position: 'absolute',
+    top: -30,
+    left: -30,
+    bottom: 0,
+    right: 0,
+  } as ViewStyle,
+
+  CrossIconStyle: {
+    bottom: 40,
+    position: 'absolute',
+    alignSelf: 'center',
+  },
+
+  FlatListView: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 370,
+  } as ViewStyle,
+
+  FlatListItem: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    flex: 1,
+  } as ViewStyle,
+
+  DropDownParentTourneyDetailView: {
+    alignSelf: 'flex-end',
+    backgroundColor: colors.palette.white,
+    borderRadius: 4,
+    justifyContent: 'center',
+    marginTop: 6,
+  } as ViewStyle,
+
+  TriangleTourneyDetailView: {
+    position: 'absolute',
+    top: -8,
+    right: 8,
+    borderWidth: 8,
+    borderTopColor: colors.palette.transparent,
+    borderRightColor: colors.palette.transparent,
+    borderBottomColor: colors.palette.white,
+    borderLeftColor: colors.palette.transparent,
+  } as ViewStyle,
+
+  TourneyDetailText: {
+    color: colors.palette.grey_4E,
+    lineHeight: 14,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    marginHorizontal: 10,
+    textAlign: 'center',
+  } as TextStyle,
+})

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "card-1",
+    "averageStack": 1,
+    "currentPlayersCount": 40.00,
+    "maxPlayersCount": 1,
+    "runItTwice": 4,
+    "isAnonymous": 200
+  },
+  {
+    "id": "card-2",
+    "averageStack": 1,
+    "currentPlayersCount": 40.00,
+    "maxPlayersCount": 1,
+    "runItTwice": 4,
+    "isAnonymous": 200
+  },
+  {
+    "id": "card-3",
+    "averageStack": 1,
+    "currentPlayersCount": 40.00,
+    "maxPlayersCount": 1,
+    "runItTwice": 4,
+    "isAnonymous": 200
+  },
+  {
+    "id": "card-4",
+    "averageStack": 1,
+    "currentPlayersCount": 40.00,
+    "maxPlayersCount": 1,
+    "runItTwice": 4,
+    "isAnonymous": 200
+  },
+  {
+    "id": "card-5",
+    "averageStack": 1,
+    "currentPlayersCount": 40.00,
+    "maxPlayersCount": 1,
+    "runItTwice": 4,
+    "isAnonymous": 200
+  }
+]
