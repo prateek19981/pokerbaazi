@@ -1,7 +1,11 @@
 import { ApiResponse, ApisauceInstance, create } from 'apisauce'
 import { getGeneralApiProblem } from './api-problem'
-import { ApiConfig, DEFAULT_API_CONFIG } from './api-config'
 import * as Types from './api.types'
+
+export interface ApiConfig {
+  API_URL: string,
+  API_TIMEOUT: number,
+}
 
 /**
  * Manages all requests to the API.
@@ -22,7 +26,7 @@ export class Api {
    *
    * @param config The configuration to use.
    */
-  constructor(config: ApiConfig = DEFAULT_API_CONFIG) {
+  constructor(config: ApiConfig) {
     this.config = config
   }
 
@@ -36,8 +40,8 @@ export class Api {
   setup() {
     // construct the apisauce instance
     this.apisauce = create({
-      baseURL: this.config.url,
-      timeout: this.config.timeout,
+      baseURL: this.config.API_URL,
+      timeout: this.config.API_TIMEOUT,
       headers: {
         Accept: 'application/json',
       },
@@ -100,8 +104,8 @@ export class Api {
     }
   }
 
-  async authenticateUser({ userName, password }): Promise<Types.UserAuthResult> {
-    const requestData = { userName, password }
+  async login(username, password): Promise<Types.UserAuthResult> {
+    const requestData = { userName: username, password }
     const response: ApiResponse<any> = await this.apisauce.post(`/login`, requestData)
 
     if (!response.ok) {
