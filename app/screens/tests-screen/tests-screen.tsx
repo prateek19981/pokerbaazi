@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo } from 'react'
 import { Animated, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { Header } from 'react-native-elements'
 import { Audio } from 'expo-av'
-import { Carousel, Pagination, Slider } from '../../components'
+import { Carousel, Pagination, RangeSlider } from '../../components'
 import device from '../../utils/device'
 import { useStores } from '../../models'
 import styles, { mainCarousel, tinyCarousel } from './tests-screen.styles'
@@ -27,7 +27,7 @@ export const TestsScreen: React.FunctionComponent = props => {
   //   )
 
   // setTimeout(() => console.log(snapValue.__getValue()), 0)
-  const { GameTableListStore } = useStores()
+  // const { GameTableListStore } = useStores()
   const rootStore = useStores()
   const [sliderValue, setSliderValue] = React.useState(1)
   const [sliderRangeValue, setSliderRangeValue] = React.useState({ maximum: 4, minimum: 2 })
@@ -133,39 +133,39 @@ export const TestsScreen: React.FunctionComponent = props => {
     [],
   )
 
-  function joinRoom() {
-    const animationEvent = [
-      'dealCards',
-      'showSpinner',
-      'stopShowSpinner',
-      'revealCards',
-      'showWinning',
-      'stopShowSpinner',
-      'collectChips',
-      'betChips',
-      'showStaticChips',
-      'shiftSeats',
-      'resetGameTableConfig',
-      'roomConfig',
-      'initialCaption',
-      'showCardsOnAvatar',
-      'showStaticTableCards',
-      'showBackCards',
-      'resetUserActionBadge',
-      'removeBackCards',
-    ]
-    let event
-    console.log('Room joined')
-    setTimeout(async () => {
-      await GameTableListStore.enterRoom({}, roomId, tournamentId, serverId, gameType)
-      GameTableListStore.addTable(roomId)
-      event = await GameTableListStore.tables[0].getEventInstance()
-      await GameTableListStore.tables[0].responseHandler()
-      animationEvent.map(ele => {
-        event.on(ele, data => console.log(new Date().toISOString(), ele, ':', data && data))
-      })
-    }, timeout)
-  }
+  // function joinRoom() {
+  //   const animationEvent = [
+  //     'dealCards',
+  //     'showSpinner',
+  //     'stopShowSpinner',
+  //     'revealCards',
+  //     'showWinning',
+  //     'stopShowSpinner',
+  //     'collectChips',
+  //     'betChips',
+  //     'showStaticChips',
+  //     'shiftSeats',
+  //     'resetGameTableConfig',
+  //     'roomConfig',
+  //     'initialCaption',
+  //     'showCardsOnAvatar',
+  //     'showStaticTableCards',
+  //     'showBackCards',
+  //     'resetUserActionBadge',
+  //     'removeBackCards',
+  //   ]
+  //   let event
+  //   // console.log('Room joined')
+  //   // setTimeout(async () => {
+  //   //   await GameTableListStore.enterRoom({}, roomId, tournamentId, serverId, gameType)
+  //   //   GameTableListStore.addTable(roomId)
+  //   //   event = await GameTableListStore.tables[0].getEventInstance()
+  //   //   await GameTableListStore.tables[0].responseHandler()
+  //   //   animationEvent.map(ele => {
+  //   //     event.on(ele, data => console.log(new Date().toISOString(), ele, ':', data && data))
+  //   //   })
+  //   // }, timeout)
+  // }
 
   return (
     <>
@@ -187,7 +187,7 @@ export const TestsScreen: React.FunctionComponent = props => {
         {/* <Divider style={{ backgroundColor: 'blue' }} /> */}
 
         {/* horizontal + single */}
-        <Slider
+        <RangeSlider
           horizontal={true}
           type={'value'}
           sliderMin={0}
@@ -204,7 +204,7 @@ export const TestsScreen: React.FunctionComponent = props => {
         />
 
         {/* horizontal + range */}
-        <Slider
+        <RangeSlider
           horizontal={true}
           type={'range'}
           sliderMin={0}
@@ -223,7 +223,7 @@ export const TestsScreen: React.FunctionComponent = props => {
         {/* <View style={{ flex: 1, flexDirection: 'row' }}> */}
 
         {/* vertical + single */}
-        <Slider
+        <RangeSlider
           containerStyle={{ flex: 2 }}
           horizontal={false}
           type={'value'}
@@ -241,7 +241,7 @@ export const TestsScreen: React.FunctionComponent = props => {
         />
 
         {/* vertical + range */}
-        <Slider
+        <RangeSlider
           containerStyle={{ flex: 2 }}
           horizontal={false}
           type={'range'}
@@ -284,41 +284,41 @@ export const TestsScreen: React.FunctionComponent = props => {
           renderItem={_renderMainItem}
         />
       </View>
-      <View style={styles.tableContainer}>
-        <TouchableOpacity
-          style={styles.tableButtons}
-          onPress={async () => {
-            if (!GameTableListStore.isLogin) {
-              await rootStore.authenticateUser({ userName: 'User777', password: 'test123' })
-              await GameTableListStore.login()
-            } else console.info('You are already logged in')
-          }}
-        >
-          <Text>Login</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={styles.tableButtons}
-          onPress={async () => {
-            if (GameTableListStore.isLogin) {
-              const isTableActive = GameTableListStore.alreadyOpenTables.includes(roomId)
-              if (!isTableActive) joinRoom()
-              else console.log('Table already open')
-            } else console.info('You are not logged in')
-          }}
-        >
-          <Text>Enter table</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={() => {
-            if (GameTableListStore.isLogin && GameTableListStore.alreadyOpenTables.length !== 0) {
-              GameTableListStore.leaveRoom(roomId, 0)
-            } else console.log('No room joined')
-          }}
-          style={styles.tableButtons}
-        >
-          <Text>Leave table</Text>
-        </TouchableOpacity>
-      </View>
+      {/*<View style={styles.tableContainer}>*/}
+      {/*  <TouchableOpacity*/}
+      {/*    style={styles.tableButtons}*/}
+      {/*    onPress={async () => {*/}
+      {/*      if (!GameTableListStore.isLogin) {*/}
+      {/*        await rootStore.login('User777', 'test123')*/}
+      {/*        await GameTableListStore.login()*/}
+      {/*      } else console.info('You are already logged in')*/}
+      {/*    }}*/}
+      {/*  >*/}
+      {/*    <Text>Login</Text>*/}
+      {/*  </TouchableOpacity>*/}
+      {/*  <TouchableOpacity*/}
+      {/*    style={styles.tableButtons}*/}
+      {/*    onPress={async () => {*/}
+      {/*      if (GameTableListStore.isLogin) {*/}
+      {/*        const isTableActive = GameTableListStore.alreadyOpenTables.includes(roomId)*/}
+      {/*        if (!isTableActive) joinRoom()*/}
+      {/*        else console.log('Table already open')*/}
+      {/*      } else console.info('You are not logged in')*/}
+      {/*    }}*/}
+      {/*  >*/}
+      {/*    <Text>Enter table</Text>*/}
+      {/*  </TouchableOpacity>*/}
+      {/*  <TouchableOpacity*/}
+      {/*    onPress={() => {*/}
+      {/*      if (GameTableListStore.isLogin && GameTableListStore.alreadyOpenTables.length !== 0) {*/}
+      {/*        GameTableListStore.leaveRoom(roomId, 0)*/}
+      {/*      } else console.log('No room joined')*/}
+      {/*    }}*/}
+      {/*    style={styles.tableButtons}*/}
+      {/*  >*/}
+      {/*    <Text>Leave table</Text>*/}
+      {/*  </TouchableOpacity>*/}
+      {/*</View>*/}
     </>
   )
 }

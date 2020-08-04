@@ -78,15 +78,13 @@ const RootStack = observer(() => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: true }}>
 
-      <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
-
       <Stack.Screen name="Start" component={StartScreen}/>
       <Stack.Screen name="Tests" component={TestsScreen}/>
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
 
-      {/* {rootStore.isLoggedIn ? ( */}
-      {true ? (
+      {rootStore.isLoggedIn ? (
         <>
+          <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
           <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen}/>
           <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
           <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen}/>
@@ -96,14 +94,14 @@ const RootStack = observer(() => {
           <Stack.Screen name="TourneysList" component={TourneysListScreen}/>
           <Stack.Screen name="TourneysListItem" component={TourneysListItemModal}/>
           <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal}/>
-
+        </>
+      ) : (
+        <>
           <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen}/>
           <Stack.Screen name="GuestLogin" component={GuestLoginScreen}/>
           <Stack.Screen name="GuestRegister" component={GuestRegisterScreen}/>
           <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen}/>
-        </>
-      ) : (
-        <>
+
           <Stack.Screen name="LoginUsername" component={LoginUsername}/>
           <Stack.Screen name="LoginPassword" component={LoginPassword}/>
         </>

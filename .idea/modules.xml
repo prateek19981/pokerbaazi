@@ -3,8 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/app-logs.iml" filepath="$PROJECT_DIR$/.idea/app-logs.iml" />
-      <module fileurl="file://$PROJECT_DIR$/../new-poker-app/.idea/new-poker-app.iml" filepath="$PROJECT_DIR$/../new-poker-app/.idea/new-poker-app.iml" />
-      <module fileurl="file://$PROJECT_DIR$/../new-poker-base/.idea/new-poker-base.iml" filepath="$PROJECT_DIR$/../new-poker-base/.idea/new-poker-base.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/new-poker-base.iml" filepath="$PROJECT_DIR$/.idea/new-poker-base.iml" />
       <module fileurl="file://$PROJECT_DIR$/../new-poker-keys/.idea/new-poker-keys.iml" filepath="$PROJECT_DIR$/../new-poker-keys/.idea/new-poker-keys.iml" />
     </modules>
   </component>
