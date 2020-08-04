@@ -1,6 +1,6 @@
 import React, { MutableRefObject } from 'react'
 
-export interface FilterModalProps {
+export interface LobbyCashGamesFilterModalProps {
   /**
    * Children components.
    */

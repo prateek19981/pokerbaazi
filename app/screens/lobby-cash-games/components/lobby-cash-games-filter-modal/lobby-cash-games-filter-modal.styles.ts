@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../../../theme'
+import { colors, fonts } from '../../../../../app/theme'
 
 export const filterModalStyles = StyleSheet.create({
   EnableFilterButton: {
@@ -27,6 +27,12 @@ export const filterModalStyles = StyleSheet.create({
     marginRight: 6,
   } as ViewStyle,
 
+  CheckBoxContainerStyle: {
+    backgroundColor: colors.palette.transparent,
+    borderWidth: 0,
+    margin: 0,
+  } as ViewStyle,
+
   SortAndFilter: {
     height: 31,
     flexDirection: 'row',
@@ -43,6 +49,8 @@ export const filterModalStyles = StyleSheet.create({
   } as TextStyle,
 
   ModalStyle: {
+    flex: 1,
+    backgroundColor: colors.palette.transparent,
     justifyContent: 'flex-end',
     margin: 0,
   } as ViewStyle,
@@ -296,11 +304,11 @@ export const filterModalStyles = StyleSheet.create({
 
   SliderContentContainer: {
     flex: 1,
+    alignItems: 'flex-start',
     justifyContent: 'center',
   },
 
   Slider: {
-    width: '30%',
     height: '100%',
   },
   EmptyContainer: {

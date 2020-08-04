@@ -19,7 +19,9 @@ import {
   GuestWelcomeScreen,
   LoginPassword,
   LoginUsername,
-  // LobbyCashGamesScreen,
+  LobbyCashGamesScreen,
+  LobbyCashGamesFilterModal,
+  LobbyCashGamesModal,
   StartScreen,
   // TestsScreen,
   TourneysListItemModal,
@@ -55,6 +57,9 @@ export type RootParamList = {
   GuestRegisterCode: undefined
 
   LobbyStack: undefined
+  LobbyCashGames: undefined
+  LobbyCashGamesFilterModal: undefined
+  LobbyCashGamesModal: undefined
 
   CashierAddCash: undefined
   CashierWithdraw: undefined
@@ -76,8 +81,10 @@ const Stack = createNativeStackNavigator<RootParamList>()
 const RootStack = observer(() => {
   const rootStore = useStores()
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: true }}>
-
+    <Stack.Navigator
+      // initialRouteName="LobbyCashGames"
+      screenOptions={{ headerShown: false, gestureEnabled: true }}
+    >
       <Stack.Screen name="Start" component={StartScreen}/>
       {/* <Stack.Screen name="Tests" component={TestsScreen}/> */}
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
@@ -85,7 +92,10 @@ const RootStack = observer(() => {
       {rootStore.isLoggedIn ? (
         <>
           <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
-          {/* <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen}/> */}
+          <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen}/>
+          <Stack.Screen name="LobbyCashGamesFilterModal" component={LobbyCashGamesFilterModal}/>
+          <Stack.Screen name="LobbyCashGamesModal" component={LobbyCashGamesModal}/>
+
           <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
           <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen}/>
           <Stack.Screen name="CashierVerification" component={CashierVerificationScreen}/>

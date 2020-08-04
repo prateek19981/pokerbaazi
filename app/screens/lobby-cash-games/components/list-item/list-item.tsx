@@ -20,7 +20,7 @@ const gameVariantLabels = [
 ]
 
 const ListItemComponent: React.FunctionComponent<ListItemProps> = props => {
-  const { item, onTap } = props
+  const { item, onPress } = props
 
   const getGameVariant = (gameId) => {
     const label = gameVariantLabels.find((item) => item.key === gameId + '')
@@ -42,7 +42,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = props => {
       <View
         style={styles.CardView}
       >
-        <CardView onPress={() => {}}>
+        <CardView onPress={() => onPress(item)}>
           <View style={styles.ContentContainer}>
             <View style={styles.TopContent}>
               <Image

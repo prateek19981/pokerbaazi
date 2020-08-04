@@ -5,9 +5,9 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 
 import { InternetConnectionErrorState, CardView } from '../../../../components'
 
-import { cashGamesModalStyles as styles } from './cash-games-modal.styles'
-import { CashGamesModalProps } from './cash-games-modal.props'
-import Presets from './cash-games-modal.presets'
+import { cashGamesModalStyles as styles } from './lobby-cash-games-modal.styles'
+import { CashGamesModalProps } from './lobby-cash-games-modal.props'
+import Presets from './lobby-cash-games-modal.presets'
 
 import CrossIcon from './assets/cross-icon.svg'
 import BlindsIcon from './assets/blinds-icon.svg'
@@ -18,11 +18,13 @@ import Features from './assets/features-icon.svg'
 import Rit from './assets/rit-icon.svg'
 
 import { palette } from '../../../../theme/palette'
+import mockDataTables from './assets/data.json'
 
 const defaultFilters = ['Heads Up', 'Run it twice', 'Hide full tables']
 
-export const CashGamesModal: React.FunctionComponent<CashGamesModalProps> = props => {
-  const { item, filters = defaultFilters, itemTables, loading } = props
+export const LobbyCashGamesModal: React.FunctionComponent<CashGamesModalProps> = props => {
+  const { item, filters = defaultFilters, itemTables = mockDataTables, loading } = props.route.params
+
   const badgeColors = item && item.gameId && Presets[item.gameId]
   const scrollViewRef = React.useRef(null)
   const [internetConnectionStatus, setInternetConnectionStatus] = useState(true)
@@ -216,7 +218,7 @@ export const CashGamesModal: React.FunctionComponent<CashGamesModalProps> = prop
       <View style={styles.ModalContainer}>
         <View style={styles.ModalWrapper}>
           <View style={[styles.GameVariantBadge, badgeColors]}>
-            <Text style={styles.GameVariantContent}>{item && item.gameVariant.toUpperCase()}</Text>
+            <Text style={styles.GameVariantContent}>{item && String(item.gameVariant).toUpperCase()}</Text>
           </View>
           <View style={styles.ModalHeaderContainer}>
             <View style={styles.ModalHeaderContent}>

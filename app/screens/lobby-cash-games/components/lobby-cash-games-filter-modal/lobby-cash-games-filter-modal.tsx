@@ -1,29 +1,40 @@
-import * as React from 'react'
-import { useRef, useState } from 'react'
+import React, { useState, memo, FunctionComponent } from 'react'
 import { Animated, Easing, Text, TouchableOpacity, View } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
-import { CheckBox, Slider } from 'react-native-elements'
+import { CheckBox } from 'react-native-elements'
+import { useNavigation } from '@react-navigation/native'
 
-import { filterModalStyles as styles } from './filter-modal.styles'
-import { FilterModalProps } from './filter-modal-props'
-import RadioForm, { RadioButtonInput } from 'react-native-simple-radio-button'
+import { RangeSlider } from '../../../../../app/components'
+import { colors } from '../../../../../app/theme'
+
+import { filterModalStyles as styles } from './lobby-cash-games-filter-modal.styles'
+import { LobbyCashGamesFilterModalProps } from './lobby-cash-games-filter-modal.props'
 import CheckboxFilled from './assets/checkbox-filled.svg'
-// import CheckBox from 'react-native-check-box'
-// import RangeSlider from 'rn-range-slider'
-import { colors } from '../../../../theme'
 
-export const FilterModal: React.FunctionComponent<FilterModalProps> = React.memo(
+const _blindsFilterValues = ['Low', 'Mid', 'High']
+// const _buyInFilterValues = ['Low', 'Mid', 'High']
+const _gameTypeFilterValues = ['Texas', 'PLO']
+const _sortByValues = [
+  { label: 'Players: Low to High', value: 0 },
+  { label: 'Players: High to Low', value: 1 },
+  { label: 'Stakes: Low to High', value: 2 },
+  { label: 'Stakes: High to Low', value: 3 },
+]
+const _filterOptions = ['Sort By', 'Blinds', 'Game Type', 'Buy In']
+
+export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterModalProps> = memo(
   props => {
     const {
-      blindsFilterValues,
-      gameTypeFilterValues,
-      sortByValues,
-      filterOptions,
-      toggleModal,
+      blindsFilterValues = _blindsFilterValues,
+      gameTypeFilterValues = _gameTypeFilterValues,
+      sortByValues = _sortByValues,
+      filterOptions = _filterOptions,
     } = props
 
-    const _ranger = useRef(null)
-    const [animView, setAnimView] = useState(new Animated.Value(0))
+    const navigation = useNavigation()
+
+    const [animView] = useState(new Animated.Value(0))
+    const [sliderRangeValue, setSliderRangeValue] = useState({ maximum: 50, minimum: 10 })
     const buttons = filterOptions.map((val, index) => ({
       check: index === 0 ? useState(true) : useState(false),
       selectedFilter: useState(''),
@@ -38,42 +49,27 @@ export const FilterModal: React.FunctionComponent<FilterModalProps> = React.memo
     const renderFirstFilterSection = () => {
       return (
         <View style={styles.RadioGroupContainer}>
-          <RadioForm animation={false} accessible={false}>
-            {sortByValues.map((obj, i) => {
-              return (
-                <TouchableOpacity
-                  key={i}
-                  style={styles.SelectionContainer}
-                  activeOpacity={1}
-                  onPress={() => console.warn('selectSortBy')}
-                >
-                  <RadioButtonInput
-                    pointerEvents={'none'}
-                    accessible={false}
-                    obj={obj}
-                    index={i}
-                    isSelected={true}
-                    borderWidth={1}
-                    buttonSize={10}
-                    buttonOuterSize={16}
-                    buttonInnerColor={colors.palette.blue04}
-                    buttonOuterColor={colors.palette.blue04}
-                    onPress={() => console.warn('selectSortBy')}
-                  />
-                  <Text
-                    suppressHighlighting={true}
-                    onPress={() => console.warn('selectSortBy')}
-                    style={[
-                      styles.SelectionTitle,
-                      styles.RadioButtonTitleSelected, // TODO: add is selected
-                    ]}
-                  >
-                    {obj.label}
-                  </Text>
-                </TouchableOpacity>
-              )
-            })}
-          </RadioForm>
+          {sortByValues.map((obj, i) => {
+            return (
+              <TouchableOpacity
+                key={i}
+                style={styles.SelectionContainer}
+                activeOpacity={1}
+                onPress={() => console.warn('selectSortBy')}
+              >
+                <CheckBox
+                  title={obj.label}
+                  checkedIcon='dot-circle-o'
+                  uncheckedIcon='circle-o'
+                  checkedColor={colors.palette.blue04}
+                  uncheckedColor={colors.palette.blue04}
+                  checked={false}
+                  containerStyle={styles.CheckBoxContainerStyle}
+                  onPress={() => console.warn('selectSortBy', i)}
+                />
+              </TouchableOpacity>
+            )
+          })}
         </View>
       )
     }
@@ -90,11 +86,10 @@ export const FilterModal: React.FunctionComponent<FilterModalProps> = React.memo
                 onPress={() => console.warn('buttons[1].check[0]')}
               >
                 <CheckBox
-                  key={index}
-                  checked={true}
                   checkedIcon={<CheckboxFilled width={15} height={15}/>}
                   uncheckedIcon={<View style={styles.UnCheckedIcon}/>}
-                  onPress={() => console.warn('buttons[1].check[0]')}
+                  checked={true}
+                  onPress={() => console.warn('buttons[2].check[0]')}
                 />
                 <Text
                   suppressHighlighting={true}
@@ -125,10 +120,9 @@ export const FilterModal: React.FunctionComponent<FilterModalProps> = React.memo
                 onPress={() => console.warn('buttons[2].check[0]')}
               >
                 <CheckBox
-                  key={index}
-                  checked={true}
                   checkedIcon={<CheckboxFilled width={15} height={15}/>}
                   uncheckedIcon={<View style={styles.UnCheckedIcon}/>}
+                  checked={true}
                   onPress={() => console.warn('buttons[2].check[0]')}
                 />
                 <Text
@@ -158,33 +152,23 @@ export const FilterModal: React.FunctionComponent<FilterModalProps> = React.memo
             </Text>
           </View>
           <View style={styles.SliderContainer}>
-            <View style={styles.BuyInLabelContainer}>
-              <Text style={styles.BuyInLabel}>Min BuyIn</Text>
-              <Text style={styles.BuyInLabel}> Max BuyIn</Text>
-            </View>
             <View style={styles.SliderContentContainer}>
-              <Slider
-                ref={_ranger}
-                // style={styles.RangeSlider}
-                minimumValue={10}
-                maximumValue={50}
-
-                rangeEnabled={true}
-                lineWidth={2}
-                min={10}
-                max={50}
-                thumbRadius={13}
-                thumbBorderWidth={0}
-                thumbColor={colors.palette.blue01}
+              <Text style={styles.BuyInLabel}>Min BuyIn</Text>
+              <RangeSlider
+                horizontal={false}
+                type={'range'}
+                sliderMin={0}
+                sliderMax={50}
                 step={1}
-                selectionColor={colors.palette.blue01}
-                blankColor={colors.palette.greyFE}
-                // vertical={true}
-                onValueChanged={(low, high) => {
-                  setMinBuyIn(low)
-                  setMaxBuyIn(high)
-                }}
+                valueMin={sliderRangeValue.minimum}
+                valueMax={sliderRangeValue.maximum}
+                handleSize={20}
+                barWidth={10}
+                snapping={true}
+                containerStyle={styles.Slider}
+                onSelectedRangeChange={setSliderRangeValue}
               />
+              <Text style={styles.BuyInLabel}> Max BuyIn</Text>
             </View>
           </View>
           <View style={styles.EmptyContainer}/>
@@ -211,13 +195,13 @@ export const FilterModal: React.FunctionComponent<FilterModalProps> = React.memo
         <View style={styles.CloseButtonContainer}>
           <TouchableOpacity
             style={styles.CloseHandleContainer}
-            onPress={() => toggleModal(false)}
+            onPress={() => navigation.goBack()}
           />
         </View>
         <View style={styles.ModalContainer}>
           <TouchableOpacity
             style={styles.SortAndFilter}
-            onPress={() => toggleModal(false)}
+            onPress={() => navigation.goBack()}
           >
             <Text style={styles.SortAndFilterTitle}>Sort and Filters</Text>
           </TouchableOpacity>
@@ -347,7 +331,7 @@ export const FilterModal: React.FunctionComponent<FilterModalProps> = React.memo
             <View style={styles.ApplyButton}>
               <TouchableOpacity
                 style={styles.ApplyChangesButtonContainer}
-                onPress={() => toggleModal(false)}
+                onPress={() => navigation.goBack()}
               >
                 <Text style={styles.ApplyFilter}>Apply</Text>
               </TouchableOpacity>
