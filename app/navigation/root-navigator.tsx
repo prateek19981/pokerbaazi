@@ -9,22 +9,20 @@ import { NavigationContainer, NavigationContainerRef } from '@react-navigation/n
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
 
 import {
-  CashierAddCashScreen,
-  CashierTransactionsScreen,
-  CashierVerificationScreen,
-  CashierWithdrawScreen,
-  GuestLoginScreen,
-  GuestRegisterCodeScreen,
-  GuestRegisterScreen,
-  GuestWelcomeScreen,
+  // CashierAddCashScreen,
+  // CashierTransactionsScreen,
+  // CashierVerificationScreen,
+  // CashierWithdrawScreen,
+  // GuestLoginScreen,
+  // GuestRegisterCodeScreen,
+  // GuestRegisterScreen,
+  // GuestWelcomeScreen,
   LoginPassword,
   LoginUsername,
-  // LobbyCashGamesScreen,
   StartScreen,
-  // TestsScreen,
-  TourneysListItemModal,
-  TourneysListSatelliteModal,
-  TourneysListScreen,
+  // TourneysListItemModal,
+  // TourneysListSatelliteModal,
+  // TourneysListScreen,
 } from '../screens'
 
 import { StorybookRoot } from '../../storybook'
@@ -86,21 +84,21 @@ const RootStack = observer(() => {
         <>
           <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
           {/* <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen}/> */}
-          <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
+          {/* <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
           <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen}/>
           <Stack.Screen name="CashierVerification" component={CashierVerificationScreen}/>
           <Stack.Screen name="CashierTransactions" component={CashierTransactionsScreen}/>
 
           <Stack.Screen name="TourneysList" component={TourneysListScreen}/>
           <Stack.Screen name="TourneysListItem" component={TourneysListItemModal}/>
-          <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal}/>
+          <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal}/> */}
         </>
       ) : (
         <>
-          <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen}/>
+          {/* <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen}/>
           <Stack.Screen name="GuestLogin" component={GuestLoginScreen}/>
           <Stack.Screen name="GuestRegister" component={GuestRegisterScreen}/>
-          <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen}/>
+          <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen}/> */}
 
           <Stack.Screen name="LoginUsername" component={LoginUsername}/>
           <Stack.Screen name="LoginPassword" component={LoginPassword}/>
