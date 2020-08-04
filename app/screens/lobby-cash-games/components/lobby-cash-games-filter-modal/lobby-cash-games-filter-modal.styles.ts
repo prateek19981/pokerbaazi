@@ -304,14 +304,11 @@ export const filterModalStyles = StyleSheet.create({
 
   SliderContentContainer: {
     flex: 1,
-    height: 150,
-    marginTop: -50,
-    marginLeft: -40,
+    alignItems: 'flex-start',
     justifyContent: 'center',
   },
 
   Slider: {
-    width: '30%',
     height: '100%',
   },
   EmptyContainer: {

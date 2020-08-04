@@ -62,7 +62,9 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
                   title={obj.label}
                   checkedIcon='dot-circle-o'
                   uncheckedIcon='circle-o'
-                  checked={true}
+                  checkedColor={colors.palette.blue04}
+                  uncheckedColor={colors.palette.blue04}
+                  checked={false}
                   containerStyle={styles.CheckBoxContainerStyle}
                   onPress={() => console.warn('selectSortBy', i)}
                 />
@@ -151,26 +153,25 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
             </Text>
           </View>
           <View style={styles.SliderContainer}>
-            <View style={styles.BuyInLabelContainer}>
-              <Text style={styles.BuyInLabel}>Min BuyIn</Text>
-              <Text style={styles.BuyInLabel}> Max BuyIn</Text>
-            </View>
             <View style={styles.SliderContentContainer}>
+              <Text style={styles.BuyInLabel}>Min BuyIn</Text>
               <RangeSlider
                 horizontal={false}
-                type={'value'}
+                type={'range'}
                 sliderMin={0}
                 sliderMax={5}
                 step={1}
                 value={sliderValue}
-                valueMin={sliderRangeValue.minimum}
-                valueMax={sliderRangeValue.maximum}
+                valueMin={10}
+                valueMax={50}
                 handleSize={20}
                 barWidth={10}
                 snapping={true}
+                containerStyle={styles.Slider}
                 onValueChange={setSliderValue}
                 onSelectedRangeChange={setSliderRangeValue}
               />
+              <Text style={styles.BuyInLabel}> Max BuyIn</Text>
             </View>
           </View>
           <View style={styles.EmptyContainer}/>
