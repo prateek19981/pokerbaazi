@@ -41,10 +41,10 @@ export const CashGamesModel = types
         if (isAllowed) isAllowed = self.filterDetails.getBuyInRangeFilteredResult(item);
 
         return isAllowed;
-      });
+      })
       self.filteredList = self.filterDetails
         .sortList(updatedList)
-        .map(ele => ({ ...ele, id: "_filteredList" + ele.id }));
+        .map(ele => ({ ...ele, id: "_filteredList" + ele.id }))
     }
 
     return { getCashGameList, setList, applyFilter };
