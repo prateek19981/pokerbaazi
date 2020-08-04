@@ -80,9 +80,9 @@ export default StyleSheet.create({
     width: 16,
   } as ViewStyle,
 
-  // Icon: {
-  //   marginLeft: 8,
-  // },
+  Icon: {
+    marginLeft: 8,
+  },
 
   ButtonBorder: {
     borderWidth: 1,

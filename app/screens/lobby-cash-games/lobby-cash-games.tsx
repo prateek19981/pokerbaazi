@@ -13,10 +13,6 @@ import styles from './lobby-cash-games.styles'
 import MyTickets from './assets/my-tickets.svg'
 import RegisteredTourneys from './assets/registered-tourneys.svg'
 import LeaderBoards from './assets/leader-boards.svg'
-import QuestionIcon from './assets/question-icon.svg'
-import WalletIcon from './assets/wallet-icon.svg'
-import Ellipsis from './assets/ellipsis.svg'
-import BackIcon from './assets/back-icon.svg'
 
 const buttonActiveOpacity = 0.6
 
@@ -47,7 +43,6 @@ const dropDown = [{
 }]
 
 export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () => {
-  const [showTooltip, setTooltip] = useState(false)
   const [isShowReconnectingLoader] = useState(false)
 
   const navigation = useNavigation()

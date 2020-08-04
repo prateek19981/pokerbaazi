@@ -56,6 +56,7 @@ export default StyleSheet.create({
   IconMore: {
     marginLeft: 0,
   },
+
   // ------------ modal-styles ----------- //
 
   TitleText: {
