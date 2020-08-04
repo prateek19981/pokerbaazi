@@ -17,6 +17,7 @@ for i in ${!nodeModules[@]}; do
     nodeModulesUninstall[${#nodeModulesUninstall[@]}]="${module[0]}"
     nodeModulesInstall[${#nodeModulesInstall[@]}]="${module[0]}@${module[1]}"
 done
-npm uninstall $(IFS=' '; echo "${nodeModulesUninstall[*]}")
+
+eval "npm uninstall $(IFS=' '; echo "${nodeModulesUninstall[*]}")"
 eval "npm install $(IFS=' '; echo "${nodeModulesInstall[*]}")"
  
