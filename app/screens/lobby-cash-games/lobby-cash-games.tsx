@@ -1,10 +1,11 @@
 import * as React from 'react'
-import { FunctionComponent, useEffect, useState } from 'react'
+import { FunctionComponent, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { Header } from 'react-native-elements'
+import { Header, Tooltip } from 'react-native-elements'
 
-import { LobbyReconnectingLoader, AvatarIcon, HeaderIcon } from '../../components'
+import { LobbyReconnectingLoader, HeaderIcon } from '../../components'
+import { colors } from '../../theme'
 
 import { List, FilterButtons } from './components'
 import styles from './lobby-cash-games.styles'
@@ -24,29 +25,47 @@ export interface LobbyCashGamesProps {
 
 const customProps = {
   title: 'Cash Games',
-  arrowImg: BackIcon,
-  headerIcon1: QuestionIcon,
-  headerIcon2: WalletIcon,
-  headerIcon3: Ellipsis,
-  dropDownIcon1: MyTickets,
-  dropDownIcon2: RegisteredTourneys,
-  dropDownIcon3: LeaderBoards,
-  dropDownIcon4: LeaderBoards,
-  dropDownIcon5: LeaderBoards,
-  dropDownText1: 'Item1',
-  dropDownText2: 'Item2',
-  dropDownText3: 'Item3',
-  dropDownText4: 'Item4',
-  dropDownText5: 'Item5',
-  dropDownHeight: 209,
-  dropDownWidth: 213,
+  dropDownHeight: 220,
+  dropDownWidth: 230,
 }
+
+const dropDown = [{
+  title: 'My Tickets',
+  Icon: MyTickets
+}, {
+  title: 'Registered Tourneys',
+  Icon: RegisteredTourneys
+}, {
+  title: 'Leaderboards',
+  Icon: LeaderBoards
+}, {
+  title: 'Tutorial',
+  Icon: LeaderBoards
+}, {
+  title: 'How to play tournaments',
+  Icon: LeaderBoards
+}]
 
 export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () => {
   const [showTooltip, setTooltip] = useState(false)
   const [isShowReconnectingLoader] = useState(false)
 
   const navigation = useNavigation()
+
+  const renderPopover = () => (
+    <View style={styles.DropDownContentContainer}>
+      {dropDown.map(({ Icon, title }, index) => (
+        <TouchableOpacity
+          key={`-${index}`}
+          activeOpacity={buttonActiveOpacity}
+          style={styles.DropDownItem}
+        >
+          <Icon />
+          <Text style={styles.DropDownText}>{title}</Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  )
 
   const getLeftComponent = () => (
     <HeaderIcon
@@ -58,8 +77,23 @@ export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () =
 
   const getRightComponent = () => (
     <View style={styles.HeaderRight}>
-      <HeaderIcon icon="wallet" style={styles.Icon}/>
-      <HeaderIcon icon="more" style={styles.Icon}/>
+      <HeaderIcon
+        icon="wallet"
+        style={[styles.Icon, styles.IconWallet]}
+      />
+      <Tooltip
+        containerStyle={styles.DropDownContainer}
+        backgroundColor={colors.palette.white}
+        overlayColor={colors.palette.transparent}
+        popover={renderPopover()}
+        height={customProps.dropDownHeight}
+        width={customProps.dropDownWidth}
+      >
+        <HeaderIcon
+          icon="more"
+          style={[styles.Icon, styles.IconMore]}
+        />
+      </Tooltip>
     </View>
   )
 
@@ -82,44 +116,6 @@ export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () =
         rightComponent={getRightComponent()}
       />
       <FilterButtons />
-      {/* <View
-        style={styles.ModalContainer}
-      >
-        <View style={styles.ModalContent}>
-          <View style={styles.Triangle}/>
-          <View
-            style={[
-              styles.DropDownParentView,
-              {
-                height: customProps.dropDownHeight,
-                width: customProps.dropDownWidth,
-              },
-            ]}
-          >
-            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon1 style={styles.DropDownIcon}/>
-              <Text style={styles.DropDownText}>{customProps.dropDownText1}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon2 style={styles.DropDownIcon}/>
-              <Text style={styles.DropDownText}>{customProps.dropDownText2}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon3 style={styles.DropDownIcon}/>
-              <Text style={styles.DropDownText}>{customProps.dropDownText3}</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon4 style={styles.DropDownIcon}/>
-              <Text style={styles.DropDownText}>{customProps.dropDownText4}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon5 style={styles.DropDownIcon}/>
-              <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </View> */}
       <View style={styles.ListContainer}>
         <List showModal={false} connected={true}/>
       </View>

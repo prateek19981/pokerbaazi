@@ -1,5 +1,4 @@
-import * as React from 'react'
-import { FunctionComponent, useRef, useState } from 'react'
+import React, { FunctionComponent, useRef, useState, memo } from 'react'
 import { Animated, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
 import styles from './filter-buttons.styles'
@@ -14,7 +13,7 @@ const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
 export interface FilterButtonsProps {
 }
 
-export const FilterButtons: FunctionComponent<FilterButtonsProps> = () => {
+export const FilterButtons: FunctionComponent<FilterButtonsProps> = memo(() => {
   const _filterButton = filters.map(() => useRef(null))
 
   const [opacityValue] = useState(new Animated.Value(1))
@@ -144,4 +143,4 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = () => {
     </View>
 
   )
-}
+})

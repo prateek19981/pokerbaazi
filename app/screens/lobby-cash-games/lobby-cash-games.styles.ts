@@ -46,9 +46,15 @@ export default StyleSheet.create({
   Icon: {
     justifyContent: 'flex-start',
     alignItems: 'flex-start',
-    height: 24,
+    height: 32,
     width: 24,
+  },
+  IconWallet: {
+    marginRight: 20,
     marginLeft: 18,
+  },
+  IconMore: {
+    marginLeft: 0,
   },
   // ------------ modal-styles ----------- //
 
@@ -135,23 +141,9 @@ export default StyleSheet.create({
     alignSelf: 'center',
   },
 
-  Triangle: {
-    borderWidth: 6,
-    width: 10,
-    marginLeft: 190,
-    borderTopColor: colors.palette.transparent,
-    borderRightColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.white,
-    borderLeftColor: colors.palette.transparent,
-  } as ViewStyle,
-
-  DropDownParentView: {
-    width: 168,
-    alignSelf: 'flex-end',
+  // ----------- DropDown
+  DropDownContainer: {
     backgroundColor: colors.palette.white,
-    borderRadius: 4,
-    zIndex: 10000,
-
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
@@ -159,16 +151,20 @@ export default StyleSheet.create({
     },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
-
     elevation: 4.5,
   } as ViewStyle,
 
-  DropDownChildView: {
+  DropDownContentContainer: {
+    justifyContent: 'flex-start',
+    paddingVertical: 12,
+  } as ViewStyle,
+
+  DropDownItem: {
     flexDirection: 'row',
     justifyContent: 'flex-start',
+    alignItems: 'center',
     paddingHorizontal: 25,
     paddingVertical: 12,
-    alignItems: 'center',
   } as ViewStyle,
 
   DropDownText: {
@@ -176,18 +172,4 @@ export default StyleSheet.create({
     marginLeft: 10,
     fontFamily: fonts.regular,
   } as TextStyle,
-
-  DropDownIcon: {
-    justifyContent: 'flex-start',
-  },
-
-  ModalContainer: {
-    justifyContent: 'flex-start',
-  } as ViewStyle,
-
-  ModalContent: {
-    position: 'absolute',
-    right: -10,
-  } as ViewStyle,
-
 })
