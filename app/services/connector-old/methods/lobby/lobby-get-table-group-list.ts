@@ -27,8 +27,8 @@ const parseTableGroupListData = data => {
   return result.sort((a, b) => b.playersCount - a.playersCount)
 }
 
-async function getTableGroupList(this: LobbyConnector, lobbyId, gameType, authToken) {
-  const socket = await this.getSocket(authToken)
+async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
+  const socket = await this.getSocket()
 
   const request = {
     type: 'TableRequest',

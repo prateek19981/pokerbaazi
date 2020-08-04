@@ -38,6 +38,15 @@ export class Environment {
       console.log('authToken: ', auth.data.authToken)
       this.loginConnector.on('loginResponse', data => console.log('Logged in'))
       const data = await this.loginConnector.authenticate(username, password, auth.data.authToken)
+      // const lobbyConnector = new LobbyConnector(
+      //   {
+      //     SESSION_ID: data.sessionId,
+      //     USER_ID: data.userId,
+      //     USERNAME: data.username,
+      //   },
+      //   config,
+      // )
+      // const tableConnector = new TableConnector(lobbyConnector, config)
       console.log('authenticated: ', data)
     } else {
       console.error('Could not get authToken from REST: ', auth)
