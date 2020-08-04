@@ -60,6 +60,7 @@ import tableTopUpUserChips from './methods/table/table-top-up-user-chips'
 import tableUpdatePlayerNotes from './methods/table/table-update-player-notes'
 import tableUserSitOut from './methods/table/table-user-sit-out'
 import tableUserTurnRemainingTime from './methods/table/table-user-turn-remaining-time'
+import tableWinnerDetailsAction from './methods/table/table-winner-details-action'
 
 import tourneyGetDetails from './methods/tourney/tourney-get-details'
 import tourneyMessages from './methods/tourney/tourney-messages'
@@ -198,7 +199,7 @@ export class LobbyConnector extends BaseConnector {
   }
 
   getLobbyModules() {
-    return [lobbyRefreshCashGameList]
+    return [lobbyRefreshCashGameList, lobbyGetUserCashierDetails, lobbyUpdateGameSettings]
   }
 
   getSession() {
@@ -284,6 +285,7 @@ export class TableConnector extends BaseConnector {
       tableTopUpUserChips,
       tableUpdatePlayerNotes,
       tableUserSitOut,
+      tableWinnerDetailsAction,
     ]
   }
 
