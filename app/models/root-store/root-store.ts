@@ -2,7 +2,7 @@ import { flow, getEnv, Instance, SnapshotOut, types } from "mobx-state-tree";
 import { Environment } from "../environment";
 import { AUTH_TOKEN, deleteItemAsync, setItemAsync, USER_ID, USER_SESSION_ID } from "../../utils/secure-storage";
 import { UserInformationModel, userInformationModelDefaultValue } from "..";
-import { CashGameModel } from "../cash-games/cash-games";
+import { CashGamesModel } from "../cash-games";
 
 /**
  * A RootStore model.
@@ -19,7 +19,7 @@ export const RootStoreModel = types
       types.late(() => UserInformationModel),
       userInformationModelDefaultValue
     ),
-    CashGameStore: types.optional(CashGameModel, {})
+    CashGameStore: types.optional(CashGamesModel, {})
   })
   .actions(self => ({
     setSessionId(value: string) {
