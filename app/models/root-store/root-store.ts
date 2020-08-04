@@ -1,7 +1,7 @@
 import { flow, getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
 import { deleteItemAsync, setItemAsync, USER_ID, USER_SESSION_ID } from '../../utils/secure-storage'
-import { GameTableListModel, UserInformationModel, userInformationModelDefaultValue } from '..'
+import { UserInformationModel, userInformationModelDefaultValue } from '..'
 
 /**
  * A RootStore model.
@@ -13,15 +13,18 @@ export const RootStoreModel = types
     isLoggedIn: types.boolean,
     userId: types.number,
     loginError: types.string,
-    UserInfoStore: types.optional(types.late(() => UserInformationModel), userInformationModelDefaultValue),
-    GameTableListStore: types.optional(
-      types.late(() => GameTableListModel),
-      {
-        tables: [],
-        isLogin: false,
-        alreadyOpenTables: [],
-      },
+    UserInfoStore: types.optional(
+      types.late(() => UserInformationModel),
+      userInformationModelDefaultValue,
     ),
+    // GameTableListStore: types.optional(
+    //   types.late(() => GameTableListModel),
+    //   {
+    //     tables: [],
+    //     isLogin: false,
+    //     alreadyOpenTables: [],
+    //   },
+    // ),
   })
   .actions(self => ({
     setSessionId(value: string) {
@@ -71,7 +74,12 @@ export const RootStoreModel = types
       self.connector.getLobbySocket(sessionData)
       const response = yield self.connector.getAvatarRequest(sessionData, 1)
       if (response && response.result === 'Success') {
-        self.setData({ sessionId: sessionData.sessionId, userId: sessionData.userId, isLoggedIn: true, loginError: '' })
+        self.setData({
+          sessionId: sessionData.sessionId,
+          userId: sessionData.userId,
+          isLoggedIn: true,
+          loginError: '',
+        })
       }
     }),
     logoutUser: flow(function* () {

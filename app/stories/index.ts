@@ -1,2 +1,6 @@
-require('./demo.story')
-require('./demo2.story')
+require('./slider.story')
+require('./carousal.story')
+require('./audio.story')
+require('./lottie.story')
+require('./svg.story')
+require('./services.story')

@@ -40,6 +40,7 @@ export const StartScreen: React.FunctionComponent = observer((props) => {
     title: 'Services Test Screen',
     description: 'Test service integration and binding',
   }]
+
   return (
     <>
       <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'}/>
@@ -68,7 +69,7 @@ export const StartScreen: React.FunctionComponent = observer((props) => {
             </TouchableOpacity>
           ))
         }
-        {rootStore.isLoggedIn ? <TouchableOpacity onPress={rootStore.logoutUser}>
+        {rootStore.isLoggedIn ? <TouchableOpacity onPress={rootStore.logout}>
           <Text>Logout</Text>
         </TouchableOpacity> : null}
       </ScrollView>
