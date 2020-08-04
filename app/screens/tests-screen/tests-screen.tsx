@@ -284,41 +284,42 @@ export const TestsScreen: React.FunctionComponent = props => {
           renderItem={_renderMainItem}
         />
       </View>
-      {/*<View style={styles.tableContainer}>*/}
-      {/*  <TouchableOpacity*/}
-      {/*    style={styles.tableButtons}*/}
-      {/*    onPress={async () => {*/}
-      {/*      if (!GameTableListStore.isLogin) {*/}
-      {/*        await rootStore.login('User777', 'test123')*/}
-      {/*        await GameTableListStore.login()*/}
-      {/*      } else console.info('You are already logged in')*/}
-      {/*    }}*/}
-      {/*  >*/}
-      {/*    <Text>Login</Text>*/}
-      {/*  </TouchableOpacity>*/}
-      {/*  <TouchableOpacity*/}
-      {/*    style={styles.tableButtons}*/}
-      {/*    onPress={async () => {*/}
-      {/*      if (GameTableListStore.isLogin) {*/}
-      {/*        const isTableActive = GameTableListStore.alreadyOpenTables.includes(roomId)*/}
-      {/*        if (!isTableActive) joinRoom()*/}
-      {/*        else console.log('Table already open')*/}
-      {/*      } else console.info('You are not logged in')*/}
-      {/*    }}*/}
-      {/*  >*/}
-      {/*    <Text>Enter table</Text>*/}
-      {/*  </TouchableOpacity>*/}
-      {/*  <TouchableOpacity*/}
-      {/*    onPress={() => {*/}
-      {/*      if (GameTableListStore.isLogin && GameTableListStore.alreadyOpenTables.length !== 0) {*/}
-      {/*        GameTableListStore.leaveRoom(roomId, 0)*/}
-      {/*      } else console.log('No room joined')*/}
-      {/*    }}*/}
-      {/*    style={styles.tableButtons}*/}
-      {/*  >*/}
-      {/*    <Text>Leave table</Text>*/}
-      {/*  </TouchableOpacity>*/}
-      {/*</View>*/}
+
+      {/* <View style={styles.tableContainer}> */}
+      {/*  <TouchableOpacity */}
+      {/*    style={styles.tableButtons} */}
+      {/*    onPress={async () => { */}
+      {/*      if (!GameTableListStore.isLogin) { */}
+      {/*        await rootStore.login('User777', 'test123') */}
+      {/*        await GameTableListStore.login() */}
+      {/*      } else console.info('You are already logged in') */}
+      {/*    }} */}
+      {/*  > */}
+      {/*    <Text>Login</Text> */}
+      {/*  </TouchableOpacity> */}
+      {/*  <TouchableOpacity */}
+      {/*    style={styles.tableButtons} */}
+      {/*    onPress={async () => { */}
+      {/*      if (GameTableListStore.isLogin) { */}
+      {/*        const isTableActive = GameTableListStore.alreadyOpenTables.includes(roomId) */}
+      {/*        if (!isTableActive) joinRoom() */}
+      {/*        else console.log('Table already open') */}
+      {/*      } else console.info('You are not logged in') */}
+      {/*    }} */}
+      {/*  > */}
+      {/*    <Text>Enter table</Text> */}
+      {/*  </TouchableOpacity> */}
+      {/*  <TouchableOpacity */}
+      {/*    onPress={() => { */}
+      {/*      if (GameTableListStore.isLogin && GameTableListStore.alreadyOpenTables.length !== 0) { */}
+      {/*        GameTableListStore.leaveRoom(roomId, 0) */}
+      {/*      } else console.log('No room joined') */}
+      {/*    }} */}
+      {/*    style={styles.tableButtons} */}
+      {/*  > */}
+      {/*    <Text>Leave table</Text> */}
+      {/*  </TouchableOpacity> */}
+      {/* </View> */}
     </>
   )
 }

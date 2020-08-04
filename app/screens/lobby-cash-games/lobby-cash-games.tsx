@@ -4,7 +4,8 @@ import { useNavigation } from '@react-navigation/native'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { Header } from 'react-native-elements'
 
-import { LobbyReconnectingLoader, AvatarIcon, HeaderIcon } from '../../components'
+import { HeaderIcon } from '../../components'
+// import { LobbyReconnectingLoader, AvatarIcon, HeaderIcon } from '../../components'
 
 import { List, FilterButtons } from './components'
 import styles from './lobby-cash-games.styles'
@@ -123,7 +124,7 @@ export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () =
       <View style={styles.ListContainer}>
         <List showModal={false} connected={true}/>
       </View>
-      {isShowReconnectingLoader && <LobbyReconnectingLoader visible={false}/>}
+      {/* {isShowReconnectingLoader && <LobbyReconnectingLoader visible={false}/>} */}
     </View>
   )
 }
