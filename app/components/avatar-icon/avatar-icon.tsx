@@ -11,6 +11,7 @@ const icons = {
 interface AvatarIconProps {
   icon: string
   style?: StyleProp<ViewStyle>
+  onPress?: () => void
 }
 
 const styles = StyleSheet.create({
