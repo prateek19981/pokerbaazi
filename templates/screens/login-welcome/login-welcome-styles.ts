@@ -4,7 +4,7 @@ import { colors, fonts } from '../../../app/theme'
 export default StyleSheet.create({
   Root: {
     flex: 1,
-    backgroundColor: colors.palette.grey_FE,
+    backgroundColor: colors.palette.greyFE,
   } as ViewStyle,
   LoginTextPosition: {
     textAlign: 'right',
@@ -35,13 +35,13 @@ export default StyleSheet.create({
   } as ImageStyle,
 
   PokerBaaziText: {
-    color: colors.palette.grey_47,
+    color: colors.palette.grey47,
     fontSize: 21,
     fontFamily: fonts.medium,
   } as TextStyle,
 
   IndiaKhelgaText: {
-    color: colors.palette.grey_70,
+    color: colors.palette.grey70,
     fontFamily: fonts.italic,
     fontSize: 16,
     marginTop: 26,
@@ -81,7 +81,7 @@ export default StyleSheet.create({
 
   ButtonStyle: {
     alignItems: 'center',
-    backgroundColor: colors.palette.blue_04,
+    backgroundColor: colors.palette.blue04,
     padding: 15,
     marginHorizontal: 20,
     marginBottom: 20,
@@ -103,27 +103,27 @@ export default StyleSheet.create({
   FriendText: {
     fontSize: 13,
     fontFamily: fonts.regular,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
     marginLeft: 20,
   } as TextStyle,
 
   UserText: {
     fontSize: 13,
     fontFamily: fonts.regular,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
     marginRight: 20,
   } as TextStyle,
 
   CodeText: {
     fontSize: 14,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
     marginLeft: 20,
     fontFamily: fonts.medium,
   } as TextStyle,
 
   LoginText: {
     fontSize: 14,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
     marginRight: 20,
     fontFamily: fonts.medium,
   } as TextStyle,
@@ -145,7 +145,7 @@ export default StyleSheet.create({
   LoginTextTwo: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
   } as TextStyle,
 
   HitSlop: {

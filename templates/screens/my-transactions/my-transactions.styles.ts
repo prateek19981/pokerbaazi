@@ -6,7 +6,7 @@ const width = device.screenWidth
 
 export default StyleSheet.create({
   MainContainer: {
-    backgroundColor: colors.palette.grey_F2,
+    backgroundColor: colors.palette.greyF2,
     flex: 1,
   } as ViewStyle,
 
@@ -34,7 +34,7 @@ export default StyleSheet.create({
   IndicatorStyle: {
     height: 3,
     width: 54,
-    backgroundColor: colors.palette.blue_04,
+    backgroundColor: colors.palette.blue04,
     marginHorizontal: (width / 5 - 52) / 2,
   },
 

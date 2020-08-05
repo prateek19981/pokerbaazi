@@ -24,7 +24,7 @@ export default StyleSheet.create({
   GoogleCardViewContainer: {
     flex: 1,
     height: 35,
-    borderColor: colors.palette.grey_E2,
+    borderColor: colors.palette.greyE2,
     borderWidth: 0.5,
     justifyContent: 'center',
     alignItems: 'center',
@@ -60,7 +60,7 @@ export default StyleSheet.create({
     marginHorizontal: 7,
   } as TextStyle,
   OptionDivider: {
-    color: colors.palette.grey_71,
+    color: colors.palette.grey71,
     fontFamily: fonts.regular,
     fontSize: 12,
     textAlign: 'center',
@@ -72,7 +72,7 @@ export default StyleSheet.create({
 
   EmailInputOtpButton: {
     flex: 1,
-    backgroundColor: colors.palette.blue_04,
+    backgroundColor: colors.palette.blue04,
     borderRadius: 2,
     ...middle,
     height: 30,
@@ -90,7 +90,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   MobileVerificationMobileNumber: {
-    color: colors.palette.grey_B3,
+    color: colors.palette.greyB3,
     ...FontSizeAndFamily,
   } as TextStyle,
 
@@ -106,13 +106,13 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   MobileVerificationVerificationText: {
-    color: colors.palette.grey_6FC,
+    color: colors.palette.grey61,
     ...FontSizeAndFamily,
   } as TextStyle,
 
   MobileVerificationWrapper: {
     flexDirection: 'row',
-    borderColor: colors.palette.green_22,
+    borderColor: colors.palette.green22,
     borderRadius: 8,
     height: 66,
     alignItems: 'center',
@@ -135,7 +135,7 @@ export default StyleSheet.create({
   } as TextStyle,
 
   OtpNotificationWrapper: {
-    backgroundColor: colors.palette.gold_FB,
+    backgroundColor: colors.palette.goldFB,
     borderRadius: 8,
     height: 61,
     marginHorizontal: 17,
@@ -148,7 +148,7 @@ export default StyleSheet.create({
     marginHorizontal: 15,
     borderRadius: 5,
     height: 50,
-    backgroundColor: colors.palette.green_22,
+    backgroundColor: colors.palette.green22,
     ...middle,
   } as ViewStyle,
 
@@ -171,7 +171,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   VerifyEmailVerificationText: {
-    color: colors.palette.grey_6FC,
+    color: colors.palette.grey61,
     ...FontSizeAndFamily,
   } as TextStyle,
 
@@ -180,6 +180,6 @@ export default StyleSheet.create({
     marginHorizontal: 16,
   } as ViewStyle,
 
-  Wrapper: { backgroundColor: colors.palette.grey_F2 } as ViewStyle,
+  Wrapper: { backgroundColor: colors.palette.greyF2 } as ViewStyle,
 
 })
