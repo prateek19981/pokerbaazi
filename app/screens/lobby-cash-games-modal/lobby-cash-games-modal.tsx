@@ -1,10 +1,12 @@
 import * as React from 'react'
-import { useState } from 'react'
-import { ActivityIndicator, Animated, FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
+import { useState, useRef } from 'react'
+import { ActivityIndicator, Animated, FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View, InteractionManager } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { useNavigation } from '@react-navigation/native'
 
 import { InternetConnectionErrorState, CardView } from '../../components'
+import { useStores } from '../../models'
+import { observer } from 'mobx-react-lite'
 
 import { cashGamesModalStyles as styles } from './lobby-cash-games-modal.styles'
 import { CashGamesModalProps } from './lobby-cash-games-modal.props'
@@ -21,241 +23,278 @@ import Rit from './assets/rit-icon.svg'
 import { palette } from '../../theme/palette'
 import mockDataTables from './assets/data.json'
 
-const defaultFilters = ['Heads Up', 'Run it twice', 'Hide full tables']
+const arrFilters = [{
+  title: 'Heads Up',
+  key: 'headsUp',
+}, {
+  title: 'Run it twice',
+  key: 'runItTwice'
+}, {
+  title: 'Hide full tables',
+  key: 'hideFullTables'
+}]
 
-export const LobbyCashGamesModal: React.FunctionComponent<CashGamesModalProps> = props => {
-  const { item, filters = defaultFilters, itemTables = mockDataTables, loading } = props.route.params
+export const LobbyCashGamesModal: React.FunctionComponent<CashGamesModalProps> = observer(
+  props => {
+    const { item, gameType = 1 } = props.route.params
+    const store = useStores()
+    const navigation = useNavigation()
 
-  const badgeColors = item && item.gameId && Presets[item.gameId]
-  const scrollViewRef = React.useRef(null)
-  const [internetConnectionStatus, setInternetConnectionStatus] = useState(true)
-  const navigation = useNavigation()
+    const itemTables = store.CashGameStore.tables.filteredList
+    const filters = store.CashGameStore.tables.filterDetails
+    const loading = store.CashGameStore.tables.isLoading
+    const getCashGameTableList = store.CashGameStore.tables.getCashGameTableList
 
-  const handleOnScroll = event => {
-    console.log('handleOnScroll>>>', event)
-  }
+    const badgeColors = item && item.gameId && Presets[item.gameId]
+    const scrollViewRef = React.useRef(null)
 
-  const ANIMATION_DURATION = 250
-  const buttons = filters.map(() => ({
-    check: useState(false),
-    value: useState(new Animated.Value(0)),
-  }))
+    const buttons = useRef(arrFilters.map(({ key }) => (
+      new Animated.Value(filters[key] ? 1 : 0)
+    ))).current
 
-  const getTableContentIcon = (icon) => {
-    if (icon === 'anonymous') {
-      return (<Anonymous height={17} width={16}/>)
+    const [internetConnectionStatus, setInternetConnectionStatus] = useState(true)
+
+    const handleOnScroll = event => {
+      console.log('handleOnScroll>>>', event)
     }
-    return (<Features/>)
-  }
 
-  const _renderListItem = ({ item }) => {
-    const averageStackValue = item.averageStack
-    const currentPlayersCount = item.currentPlayersCount
-    const maxPlayersCount = item.maxPlayersCount
-    const isRIT = item.runItTwice
-    const isAnonymous = item.isAnonymous
-    const iconTitle = isAnonymous ? 'Anonymous' : 'feature'
-    const icon = isAnonymous ? 'anonymous' : 'feature'
+    const ANIMATION_DURATION = 250
 
-    return (
-      <CardView
-        onPress={async () => console.warn('getRoomDetails and navigate to GamesTable')}
-        style={styles.CardContainerWrapper}
-      >
-        <View style={styles.CardContainer}>
-          <View style={styles.TableDetailsContainer}>
-            <Text style={styles.TableDetails}>{averageStackValue}</Text>
-            <Text style={styles.TableDetailsValues}>Avg Stack</Text>
-          </View>
-          {isRIT && (
+    React.useEffect(() => {
+      const task = InteractionManager.runAfterInteractions(() => {
+        getCashGameTableList(
+          item.gameId,
+          gameType,
+          item.coinType,
+          item.bigBlind
+        )
+      })
+      return () => task.cancel()
+    }, [])
+
+    const getTableContentIcon = (icon) => {
+      if (icon === 'anonymous') {
+        return (<Anonymous height={17} width={16}/>)
+      }
+      return (<Features/>)
+    }
+
+    const _renderListItem = ({ item }) => {
+      const averageStackValue = item.averageStack
+      const currentPlayersCount = item.currentPlayersCount
+      const maxPlayersCount = item.maxPlayersCount
+      const isRIT = item.runItTwice
+      const isAnonymous = item.isAnonymous
+      const iconTitle = isAnonymous ? 'Anonymous' : 'feature'
+      const icon = isAnonymous ? 'anonymous' : 'feature'
+
+      return (
+        <CardView
+          onPress={async () => console.warn('getRoomDetails and navigate to GamesTable')}
+          style={styles.CardContainerWrapper}
+        >
+          <View style={styles.CardContainer}>
+            <View style={styles.TableDetailsContainer}>
+              <Text style={styles.TableDetails}>{averageStackValue}</Text>
+              <Text style={styles.TableDetailsValues}>Avg Stack</Text>
+            </View>
+            {isRIT && (
+              <View style={styles.TableDetailsContainer}>
+                <View style={styles.TableContentIcon}>
+                  <Rit/>
+                </View>
+                <Text style={styles.TableDetailsValuesRit}>Run it Twice</Text>
+              </View>
+            )}
             <View style={styles.TableDetailsContainer}>
               <View style={styles.TableContentIcon}>
-                <Rit/>
+                {getTableContentIcon(icon)}
               </View>
-              <Text style={styles.TableDetailsValuesRit}>Run it Twice</Text>
+              <Text style={styles.TableDetailsValuesMiddle}>{iconTitle}</Text>
             </View>
-          )}
-          <View style={styles.TableDetailsContainer}>
-            <View style={styles.TableContentIcon}>
-              {getTableContentIcon(icon)}
+            <View style={styles.TableDetailsContainer}>
+              <Text style={styles.TableDetails}>
+                {item && currentPlayersCount}/{item && maxPlayersCount}
+              </Text>
+              <Text style={styles.TableDetailsValues}>Players</Text>
             </View>
-            <Text style={styles.TableDetailsValuesMiddle}>{iconTitle}</Text>
+            <View style={styles.BottomTableDetailsContainer}>
+              <View
+                style={styles.Arrow}
+                onStartShouldSetResponder={() => true}
+              />
+            </View>
           </View>
-          <View style={styles.TableDetailsContainer}>
-            <Text style={styles.TableDetails}>
-              {item && currentPlayersCount}/{item && maxPlayersCount}
-            </Text>
-            <Text style={styles.TableDetailsValues}>Players</Text>
-          </View>
-          <View style={styles.BottomTableDetailsContainer}>
-            <View
-              style={styles.Arrow}
-              onStartShouldSetResponder={() => true}
-            />
-          </View>
-        </View>
-      </CardView>
-    )
-  }
+        </CardView>
+      )
+    }
 
-  const renderFlatListContent = (isLoading) => {
-    if (!isLoading) {
+    const renderFlatListContent = () => {
+      if (!loading) {
+        return (
+          <>
+            <Svg style={styles.Gradient} pointerEvents="none">
+              <Defs>
+                <LinearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+                  <Stop offset="0" stopColor="#ffffff" stopOpacity="1"/>
+                  <Stop offset="1" stopColor="#ffffff" stopOpacity="0"/>
+                </LinearGradient>
+              </Defs>
+              <Rect x="0" y="0" width="100%" height="100%" fill="url(#grad)"/>
+            </Svg>
+            <View>
+              <FlatList
+                ref={scrollViewRef}
+                onScroll={handleOnScroll}
+                data={itemTables}
+                bounces={true}
+                scrollEnabled={!loading}
+                overScrollMode={'always'}
+                renderItem={_renderListItem}
+                ListHeaderComponent={() => (
+                  <View
+                    style={styles.FlatListContainer}
+                  />
+                )}
+                ListHeaderComponentStyle={{}}
+                keyExtractor={item => item.id.toString()}
+                extraData={item}
+              />
+            </View>
+          </>
+        )
+      }
+      return (<ActivityIndicator size="large" animating={true} color={palette.black30}/>)
+    }
+
+    const renderContent = (isInternetConnection) => {
+      if (!isInternetConnection) {
+        return (<InternetConnectionErrorState connectionStatus={true}/>)
+      }
       return (
         <>
-          <Svg style={styles.Gradient} pointerEvents="none">
-            <Defs>
-              <LinearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-                <Stop offset="0" stopColor="#ffffff" stopOpacity="1"/>
-                <Stop offset="1" stopColor="#ffffff" stopOpacity="0"/>
-              </LinearGradient>
-            </Defs>
-            <Rect x="0" y="0" width="100%" height="100%" fill="url(#grad)"/>
-          </Svg>
-          <View>
-            <FlatList
-              ref={scrollViewRef}
-              onScroll={handleOnScroll}
-              data={itemTables}
-              bounces={true}
-              scrollEnabled={!loading}
-              overScrollMode={'always'}
-              renderItem={_renderListItem}
-              ListHeaderComponent={() => (
-                <View
-                  style={styles.FlatListContainer}
-                />
-              )}
-              ListHeaderComponentStyle={{}}
-              keyExtractor={item => item.id.toString()}
-              extraData={item}
-            />
+          <View style={styles.FilterButtonContainer}>
+            {arrFilters.map(({ title, key }, index) => {
+              const animatedValue = buttons[index]
+
+              const titleColor = animatedValue.interpolate({
+                inputRange: [0, 1],
+                outputRange: [styles.ButtonTitle.color, styles.ButtonTitleChecked.color],
+              })
+
+              const borderColor = animatedValue.interpolate({
+                inputRange: [0, 1],
+                outputRange: [
+                  styles.ButtonBorder.borderColor,
+                  styles.ButtonBorderChecked.borderColor,
+                ],
+              })
+
+              const iconWidth = animatedValue.interpolate({
+                inputRange: [0, 1],
+                outputRange: [0, 16],
+              })
+
+              const iconOpacity = animatedValue
+              const iconScale = animatedValue
+
+              const iconContainerStyle = {
+                width: iconWidth,
+                opacity: iconOpacity,
+                transform: [{ scale: iconScale }],
+              }
+
+              const handleFilterButtonPress = () => {
+                const currentValue = filters[key]
+
+                Animated.timing(buttons[index], {
+                  duration: ANIMATION_DURATION,
+                  useNativeDriver: false,
+                  toValue: currentValue ? 0 : 1,
+                }).start(() => {
+                  filters.set(key, !currentValue)
+                })
+              }
+
+              return (
+                <TouchableOpacity
+                  key={'button-' + index}
+                  style={styles.ButtonContainer}
+                  activeOpacity={0.75}
+                  onPress={() => setTimeout(handleFilterButtonPress, 0)}
+                >
+                  <Animated.View style={styles.ButtonBackground}>
+                    <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
+                      <Animated.Text style={[styles.ButtonTitle, { color: titleColor }]}>
+                        {title}
+                      </Animated.Text>
+                      <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
+                        <CrossIcon height={12} width={12} style={styles.Icon}/>
+                      </Animated.View>
+                    </Animated.View>
+                  </Animated.View>
+                </TouchableOpacity>
+              )
+            })}
+          </View>
+          <View style={styles.TablesTextContainer}>
+            <Text style={styles.TablesText}>
+              {`${itemTables.length ? `${itemTables.length}` : 'There is no'}   tables running`}
+            </Text>
+          </View>
+          <View style={styles.FlatListContainer}>
+            {renderFlatListContent()}
           </View>
         </>
       )
     }
-    return (<ActivityIndicator size="large" animating={loading} color={palette.black30}/>)
-  }
 
-  const renderContent = (isInternetConnection) => {
-    if (!isInternetConnection) {
-      return (<InternetConnectionErrorState connectionStatus={true}/>)
-    }
     return (
-      <>
-        <View style={styles.FilterButtonContainer}>
-          {filters.map((title, index) => {
-            const titleColor = buttons[index].value[0].interpolate({
-              inputRange: [0, 1],
-              outputRange: [styles.ButtonTitle.color, styles.ButtonTitleChecked.color],
-            })
-
-            const borderColor = buttons[index].value[0].interpolate({
-              inputRange: [0, 1],
-              outputRange: [
-                styles.ButtonBorder.borderColor,
-                styles.ButtonBorderChecked.borderColor,
-              ],
-            })
-
-            const iconWidth = buttons[index].value[0].interpolate({
-              inputRange: [0, 1],
-              outputRange: [0, 16],
-            })
-
-            const iconOpacity = buttons[index].value[0]
-
-            const iconScale = buttons[index].value[0]
-
-            const iconContainerStyle = {
-              width: iconWidth,
-              opacity: iconOpacity,
-              transform: [{ scale: iconScale }],
-            }
-
-            const handleFilterButtonPress = () => {
-              Animated.timing(buttons[index].value[0], {
-                duration: ANIMATION_DURATION,
-                useNativeDriver: false,
-                toValue: buttons[index].check[0] ? 0 : 1,
-              }).start()
-              buttons[index].check[1](v => !v)
-            }
-            return (
-              <TouchableOpacity
-                key={'button-' + index}
-                style={styles.ButtonContainer}
-                activeOpacity={0.75}
-                onPress={() => setTimeout(handleFilterButtonPress, 0)}
-              >
-                <Animated.View style={styles.ButtonBackground}>
-                  <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
-                    <Animated.Text style={[styles.ButtonTitle, { color: titleColor }]}>
-                      {title}
-                    </Animated.Text>
-                    <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
-                      <CrossIcon height={12} width={12} style={styles.Icon}/>
-                    </Animated.View>
-                  </Animated.View>
-                </Animated.View>
-              </TouchableOpacity>
-            )
-          })}
-        </View>
-        <View style={styles.TablesTextContainer}>
-          <Text style={styles.TablesText}>3 tables running</Text>
-        </View>
-        <View style={styles.FlatListContainer}>
-          {renderFlatListContent(false)}
-        </View>
-      </>
-    )
-  }
-
-  return (
-    <View style={styles.ModalStyle}>
-      <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
-        <View style={{ flex: 1 }} />
-      </TouchableWithoutFeedback>
-      <View
-        style={styles.CloseButtonContainer}
-        hitSlop={styles.HitSlop}
-      />
-      <View style={styles.ModalContainer}>
-        <View style={styles.ModalWrapper}>
-          <View style={[styles.GameVariantBadge, badgeColors]}>
-            <Text style={styles.GameVariantContent}>{item && String(item.gameVariant).toUpperCase()}</Text>
+      <View style={styles.ModalStyle}>
+        <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
+          <View style={{ flex: 1 }} />
+        </TouchableWithoutFeedback>
+        <View
+          style={styles.CloseButtonContainer}
+          hitSlop={styles.HitSlop}
+        />
+        <View style={styles.ModalContainer}>
+          <View style={styles.ModalWrapper}>
+            <View style={[styles.GameVariantBadge, badgeColors]}>
+              <Text style={styles.GameVariantContent}>{item && String(item.gameVariant).toUpperCase()}</Text>
+            </View>
+            <View style={styles.ModalHeaderContainer}>
+              <View style={styles.ModalHeaderContent}>
+                <View style={styles.ModalHeaderContentValues}>
+                  <BlindsIcon height={18} width={18}/>
+                  <Text style={styles.ContentValue}>
+                    {item && item.smallBlind}/{item && item.bigBlind}
+                  </Text>
+                </View>
+                <Text style={styles.ContentText}>Blinds</Text>
+              </View>
+              <View style={styles.ModalHeaderContent}>
+                <View style={styles.ModalHeaderContentValues}>
+                  <PlayerLogo height={18} width={18}/>
+                  <Text style={styles.ContentValue}>
+                    {item && item.playersCount}
+                    {item && item.playersCount > 0 && '+'}
+                  </Text>
+                </View>
+                <Text style={styles.ContentText}>Playing</Text>
+              </View>
+              <View style={styles.ModalHeaderContent}>
+                <View style={styles.ModalHeaderContentValues}>
+                  <StakesIcon height={18} width={18}/>
+                  <Text style={styles.ContentValue}>{item && item.minBuyIn}K</Text>
+                </View>
+                <Text style={[styles.ContentText, styles.AlignSelf]}>Min Buy-in</Text>
+              </View>
+            </View>
+            {renderContent(internetConnectionStatus)}
           </View>
-          <View style={styles.ModalHeaderContainer}>
-            <View style={styles.ModalHeaderContent}>
-              <View style={styles.ModalHeaderContentValues}>
-                <BlindsIcon height={18} width={18}/>
-                <Text style={styles.ContentValue}>
-                  {item && item.smallBlind}/{item && item.bigBlind}
-                </Text>
-              </View>
-              <Text style={styles.ContentText}>Blinds</Text>
-            </View>
-            <View style={styles.ModalHeaderContent}>
-              <View style={styles.ModalHeaderContentValues}>
-                <PlayerLogo height={18} width={18}/>
-                <Text style={styles.ContentValue}>
-                  {item && item.playersCount}
-                  {item && item.playersCount > 0 && '+'}
-                </Text>
-              </View>
-              <Text style={styles.ContentText}>Playing</Text>
-            </View>
-            <View style={styles.ModalHeaderContent}>
-              <View style={styles.ModalHeaderContentValues}>
-                <StakesIcon height={18} width={18}/>
-                <Text style={styles.ContentValue}>{item && item.minBuyIn}K</Text>
-              </View>
-              <Text style={[styles.ContentText, styles.AlignSelf]}>Min Buy-in</Text>
-            </View>
-          </View>
-          {renderContent(internetConnectionStatus)}
         </View>
       </View>
-    </View>
-  )
-}
+    )
+  }
+)

@@ -92,7 +92,6 @@ export const CashGamesGroupFilterModel = types
       if (identifier === 'sortBy') {
         self.sortBy = key
       } else {
-        console.tron.log('identifier, key, value', identifier, key, value)
         if (identifier === 'gameType') {
           self.gameType[key.toLowerCase()] = value
           self.gameType.counter = self.getCounter(identifier)

@@ -23,7 +23,6 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const navigation = useNavigation()
 
   const activeButton = useRef(new Animated.Value(0)).current
-
   const buttons = useRef(filters.map(el => new Animated.Value(0))).current
   const timing = useRef(null)
 

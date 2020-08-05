@@ -44,9 +44,7 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
 
   const navigation = useNavigation()
 
-  const isLoading = groups.isLoading
-  const filteredList = groups.filteredList
-  const getCashGameList = groups.getCashGameList
+  const { isLoading, filteredList, getCashGameList } = groups
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isMount, setMount] = useState(false)
@@ -119,7 +117,7 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
         itemHeight={ITEM_HEIGHT}
         layoutMargin={12}
         contentContainerStyle={styles.FlatList}
-        data={isLoading && !isMount ? placeholderData : filteredList}
+        data={isLoading && !isShimmerFinished ? placeholderData : filteredList}
         bounces={true}
         overScrollMode={'always'}
         scrollPosition={null}

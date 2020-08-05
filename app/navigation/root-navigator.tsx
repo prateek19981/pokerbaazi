@@ -85,9 +85,9 @@ const Stack = createNativeStackNavigator<RootParamList>()
 
 const RootStack = observer(() => {
   const rootStore = useStores()
+
   return (
     <Stack.Navigator
-      initialRouteName="LobbyStack"
       screenOptions={{
         headerShown: false,
       }}
@@ -141,7 +141,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="GuestRegister" component={GuestRegisterScreen}/>
           <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen}/>
 
-          <Stack.Screen name="LoginUsername" component={LobbyCashGamesScreen}/>
+          <Stack.Screen name="LoginUsername" component={LoginUsername}/>
           <Stack.Screen name="LoginPassword" component={LoginPassword}/>
         </>
       )}
