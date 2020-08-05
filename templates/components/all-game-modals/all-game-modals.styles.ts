@@ -1,8 +1,5 @@
 import { StyleSheet, ColorPropType, Platform, ViewStyle } from 'react-native'
-import { Color } from '../../../../utils/colors'
-import normalize from '../../../../utils/normalize-text'
-import { grid } from '../../common.styles'
-import { tableDimensions } from '../../adjuster'
+import { Color } from '../../../app/utils/colors'
 
 const color = {
   // background: 'rgba(17, 36, 46, 0.2)',
