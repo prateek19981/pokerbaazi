@@ -26,20 +26,20 @@ export default StyleSheet.create({
   ContactTextOne: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_90,
+    color: colors.palette.grey90,
   } as TextStyle,
 
   ContactTextTwo: {
     paddingLeft: 2,
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.blue_01,
+    color: colors.palette.blue01,
   } as TextStyle,
 
   ErrorText: {
     paddingLeft: 2,
     fontSize: 10,
-    color: colors.palette.red_AE,
+    color: colors.palette.redAE,
   } as TextStyle,
 
   FacebookButtonContainer: {
@@ -52,7 +52,7 @@ export default StyleSheet.create({
     flex: 1,
     marginRight: 15,
     height: 35,
-    borderColor: colors.palette.grey_E2,
+    borderColor: colors.palette.greyE2,
     borderWidth: 0.5,
     justifyContent: 'center',
     alignItems: 'center',
@@ -93,7 +93,7 @@ export default StyleSheet.create({
   GoogleCardViewContainer: {
     flex: 1,
     height: 35,
-    borderColor: colors.palette.grey_E2,
+    borderColor: colors.palette.greyE2,
     borderWidth: 0.5,
     justifyContent: 'center',
     alignItems: 'center',
@@ -146,17 +146,17 @@ export default StyleSheet.create({
   LoginTextOne: {
     fontSize: 13,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_57,
+    color: colors.palette.grey57,
   } as TextStyle,
 
   LoginTextTwo: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
   } as TextStyle,
 
   OptionDivider: {
-    color: colors.palette.grey_71,
+    color: colors.palette.grey71,
     fontFamily: fonts.regular,
     fontSize: 12,
     textAlign: 'center',
@@ -173,7 +173,7 @@ export default StyleSheet.create({
   RegistrationButton: {
     marginHorizontal: 10,
     marginTop: 25,
-    backgroundColor: colors.palette.blue_04,
+    backgroundColor: colors.palette.blue04,
     borderRadius: 5,
   } as ViewStyle,
 
@@ -181,12 +181,12 @@ export default StyleSheet.create({
     textAlign: 'center',
     fontFamily: fonts.regular,
     fontSize: 10,
-    color: colors.palette.grey_47,
+    color: colors.palette.grey47,
   } as TextStyle,
 
   TermsTextTwo: {
     fontFamily: fonts.medium,
-    color: colors.palette.grey_47,
+    color: colors.palette.grey47,
   } as TextStyle,
 
   TNCButton: {
@@ -198,7 +198,7 @@ export default StyleSheet.create({
 
   Wrapper: {
     flex: 1,
-    backgroundColor: colors.palette.grey_FA,
+    backgroundColor: colors.palette.greyFA,
   } as ViewStyle,
 
   HitSlop: {
@@ -217,7 +217,7 @@ export default StyleSheet.create({
     marginTop: 5,
     fontFamily: fonts.regular,
     fontSize: 10,
-    color: colors.palette.red_FF,
+    color: colors.palette.redFF,
   } as TextStyle,
 
   TextInput: {

@@ -33,11 +33,11 @@ export const VerifyAccount: React.FunctionComponent<VerifyAccountProps> = (props
               indicatorStyle: {
                 height: 3,
                 width: 52,
-                backgroundColor: colors.palette.blue_04,
+                backgroundColor: colors.palette.blue04,
                 marginHorizontal: (width / 4 - 52) / 2,
               },
               showIcon: true,
-              activeTintColor: colors.palette.blue_04,
+              activeTintColor: colors.palette.blue04,
               inactiveTintColor: 'grey',
               labelStyle: {
                 fontSize: 12,

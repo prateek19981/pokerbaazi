@@ -14,7 +14,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   TimeTitle: {
-    color: colors.palette.grey_4F,
+    color: colors.palette.grey4F,
     fontFamily: fonts.regular,
     fontSize: 12,
   } as TextStyle,
@@ -35,14 +35,14 @@ export default StyleSheet.create({
 
   TimeName: {
     alignItems: 'center',
-    color: colors.palette.grey_4F,
+    color: colors.palette.grey4F,
     fontFamily: fonts.medium,
     fontSize: 10,
   } as TextStyle,
 
   TimeDaysText: {
     alignItems: 'center',
-    color: colors.palette.brown_D4,
+    color: colors.palette.brownD4,
     flexDirection: 'row',
     fontFamily: fonts.regular,
     fontSize: 45,
@@ -50,7 +50,7 @@ export default StyleSheet.create({
 
   TimeHourText: {
     alignItems: 'center',
-    color: colors.palette.cyan_37,
+    color: colors.palette.cyan37,
     flexDirection: 'row',
     fontFamily: fonts.regular,
     fontSize: 45,
@@ -58,7 +58,7 @@ export default StyleSheet.create({
 
   TimeMinutesText: {
     alignItems: 'center',
-    color: colors.palette.grey_4F,
+    color: colors.palette.grey4F,
     flexDirection: 'row',
     fontFamily: fonts.regular,
     fontSize: 45,
@@ -68,7 +68,7 @@ export default StyleSheet.create({
     borderRadius: 2,
     height: 4,
     width: 4,
-    backgroundColor: colors.palette.grey_A2,
+    backgroundColor: colors.palette.greyA2,
     marginRight: 10,
   } as ViewStyle,
 
@@ -76,7 +76,7 @@ export default StyleSheet.create({
     borderRadius: 2,
     height: 4,
     width: 4,
-    backgroundColor: colors.palette.red_D5,
+    backgroundColor: colors.palette.redD5,
     marginRight: 10,
   } as ViewStyle,
 
@@ -93,7 +93,7 @@ export default StyleSheet.create({
 
   TextMinion: {
     fontSize: 10,
-    color: colors.palette.grey_9D,
+    color: colors.palette.grey9D,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -152,7 +152,7 @@ export default StyleSheet.create({
 
   TextHeadline: {
     fontSize: 16,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -190,7 +190,7 @@ export default StyleSheet.create({
   ArrowForwardIconStyle: {
     width: 24,
     height: 24,
-    color: colors.palette.grey_70,
+    color: colors.palette.grey70,
   },
 
   LargeIcon: {
@@ -200,7 +200,7 @@ export default StyleSheet.create({
 
   LinkText: {
     fontSize: 12,
-    color: colors.palette.grey_52,
+    color: colors.palette.grey50,
     fontFamily: fonts.regular,
   } as TextStyle,
 

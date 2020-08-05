@@ -7,13 +7,13 @@ const viewportHeight = device.screenHeight
 
 export default StyleSheet.create({
   MainContainer: {
-    backgroundColor: colors.palette.grey_F2,
+    backgroundColor: colors.palette.greyF2,
     flex: 1,
     height: '100%',
   } as ViewStyle,
 
   Wrapper: {
-    backgroundColor: colors.palette.grey_F2,
+    backgroundColor: colors.palette.greyF2,
     paddingHorizontal: 16,
     paddingTop: 16,
     width: '100%',
@@ -32,7 +32,7 @@ export default StyleSheet.create({
   OverlayFilterButtonContainer: {
     borderWidth: 1,
     borderRadius: 6.35,
-    borderColor: colors.palette.grey_9E,
+    borderColor: colors.palette.grey9E,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 7,
@@ -41,7 +41,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   NumberOfFiltersContainer: {
-    backgroundColor: colors.palette.blue_04,
+    backgroundColor: colors.palette.blue04,
     width: 12,
     height: 12,
     borderRadius: 100,
@@ -82,7 +82,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   ButtonTitle: {
-    color: colors.palette.grey_9E,
+    color: colors.palette.grey9E,
     lineHeight: 17,
     fontSize: 12,
     marginVertical: 5,
@@ -99,7 +99,7 @@ export default StyleSheet.create({
   ButtonBorder: {
     borderWidth: 1,
     borderRadius: 6.35,
-    borderColor: colors.palette.grey_9E,
+    borderColor: colors.palette.grey9E,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 7,

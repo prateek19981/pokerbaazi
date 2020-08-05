@@ -87,7 +87,7 @@ export const InputComponent: React.FunctionComponent<InputComponentProps> = forw
           styles.Wrapper,
           props.customContainerStyle,
           {
-            borderBottomColor: isFieldColorActive ? colors.palette.blue_4A : colors.palette.grey_BF,
+            borderBottomColor: isFieldColorActive ? colors.palette.blue4A : colors.palette.greyBF,
           },
         ]}
       >

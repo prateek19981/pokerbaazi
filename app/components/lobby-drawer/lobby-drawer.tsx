@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Image, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { createDrawerNavigator, DrawerContentScrollView } from '@react-navigation/drawer'
+import { DrawerContentScrollView } from '@react-navigation/drawer'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
