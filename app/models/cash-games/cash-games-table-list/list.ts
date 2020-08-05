@@ -47,7 +47,9 @@ export const CashGamesTableListModel = types
       self.list = list
       self.isLoading = false
     }
-
+    return { setList }
+  })
+  .actions(self => {
     const getCashGameTableList = flow(function*(
       gameId: number,
       gameType: number,
@@ -70,7 +72,7 @@ export const CashGamesTableListModel = types
       return self.list
     })
 
-    return { getCashGameTableList, setList }
+    return { getCashGameTableList }
   })
 
 type CashGamesTableListType = Instance<typeof CashGamesTableListModel>

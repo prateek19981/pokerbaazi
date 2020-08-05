@@ -9,4 +9,5 @@ export const TourneyTableModel = types.model('TourneyTable').props({
   tableId: types.number,
   tableName: types.string,
 })
+
 export interface TourneyTable extends Instance<typeof TourneyTableModel> {}

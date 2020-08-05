@@ -5,4 +5,5 @@ export const TourneyPlayerEntryModel = types.model('TourneyPlayerEntry').props({
   userName: types.string,
   walletAmount: types.number,
 })
+
 export interface TourneyPlayerEntry extends Instance<typeof TourneyPlayerEntryModel> {}

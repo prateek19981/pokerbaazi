@@ -6,8 +6,8 @@ import {
   TourneyDetailsModel,
 } from './tourney-details/tourney-details'
 
-export const TourneyModel = types
-  .model('Tourney')
+export const TourneysModel = types
+  .model('Tourneys')
   .props({
     tourney: types.optional(TourneyListModel, {}),
     tourneyDetails: types.optional(TourneyDetailsModel, defaultTourneyDetailsModelValues),
@@ -18,6 +18,6 @@ export const TourneyModel = types
     },
   }))
 
-export interface Tourney extends Instance<typeof TourneyModel> {
+export interface Tourneys extends Instance<typeof TourneysModel> {
   lobbyConnector
 }

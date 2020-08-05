@@ -3,7 +3,7 @@ import { Environment } from '../environment'
 import * as SecureStore from 'expo-secure-store'
 import { UserInformationModel, userInformationModelDefaultValue } from '..'
 import { CashGamesModel } from '../cash-games'
-import { TourneyModel } from '../tourney'
+import { TourneysModel } from '../tourneys'
 
 /**
  * A RootStore model.
@@ -49,7 +49,7 @@ export const RootStoreModel = types
       userInformationModelDefaultValue,
     ),
     CashGameStore: types.optional(CashGamesModel, {}),
-    TourneyStore: types.optional(TourneyModel, {}),
+    TourneyStore: types.optional(TourneysModel, {}),
   })
   .actions(self => ({
     setSessionId(value: string) {

@@ -1,6 +1,6 @@
 import { flow, getParent, types } from 'mobx-state-tree'
 import { TourneyItemModel } from './item'
-import { Tourney } from '../tourney'
+import { Tourneys } from '../tourneys'
 import { lobbyType } from '../../constants'
 import { defaultFilterValues, TourneyFilterModel } from './filter'
 
@@ -30,7 +30,7 @@ export const TourneyListModel = types
     },
 
     get lobbyConnector() {
-      return getParent<Tourney>(self).lobbyConnector
+      return getParent<Tourneys>(self).lobbyConnector
     },
   }))
   .actions(self => {

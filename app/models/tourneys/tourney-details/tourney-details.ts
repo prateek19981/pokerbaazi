@@ -1,9 +1,9 @@
 import { getParent, Instance, types } from 'mobx-state-tree'
+import { Tourneys } from '../tourneys'
 import { TourneyPlayerEntryModel } from './player-entry'
 import { TourneyPrizeModel } from './prize'
 import { TourneyTableModel } from './table'
-import { Tourney } from '../tourney'
-import { StakeDetailsModel } from './stakeDetails'
+import { StakeDetailsModel } from './stake-details'
 
 export const defaultTourneyDetailsModelValues = {
   isLoading: true,
@@ -48,7 +48,7 @@ export const TourneyDetailsModel = types
   })
   .views(self => ({
     get lobbyConnector() {
-      return getParent<Tourney>(self).lobbyConnector
+      return getParent<Tourneys>(self).lobbyConnector
     },
   }))
   .actions(self => ({
