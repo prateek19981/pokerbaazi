@@ -120,4 +120,4 @@ AccessibilityInfo.addEventListener('screenReaderChanged', handleScreenReaderChan
 
 Dimensions.addEventListener('change', updateConstants)
 
-export default device
+export default Device

@@ -5,11 +5,11 @@ import { listStyles as styles } from './list.styles'
 import { ListItem } from '../index'
 import { LobbyCashGamesItemInterface } from '../list-item/list-item.props'
 import { AnimatedFlatList, PlaceholderContainer } from '../../../../components'
-import device from '../../../../../app/utils/device'
+import { Device } from '../../../../../app/utils/device'
 
 const listData = require('./assets/data.json')
 
-const width = device.screenWidth
+const width = Device.screenWidth
 const ITEM_HEIGHT = 108
 const NUMBER_OF_PLACEHOLDERS = 8
 const placeholdersData = new Array(NUMBER_OF_PLACEHOLDERS).fill(0)

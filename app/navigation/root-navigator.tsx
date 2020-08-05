@@ -87,6 +87,10 @@ const RootStack = observer(() => {
   return (
     <Stack.Navigator initialRouteName="LobbyStack" screenOptions={{ headerShown: false }}>
 
+      <Stack.Screen name="Start" component={StartScreen}/>
+      <Stack.Screen name="Storybook" component={StorybookRoot}/>
+      {/* <Stack.Screen name="Tests" component={TestsScreen}/> */}
+
       {rootStore.isLoggedIn ? (
         <>
           <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
@@ -133,10 +137,6 @@ const RootStack = observer(() => {
         <>
           <Stack.Screen name="LoginUsername" component={LoginUsername}/>
           <Stack.Screen name="LoginPassword" component={LoginPassword}/>
-          <Stack.Screen name="Start" component={StartScreen}/>
-          <Stack.Screen name="Storybook" component={StorybookRoot}/>
-
-          {/* <Stack.Screen name="Tests" component={TestsScreen}/> */}
 
           <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen}/>
           <Stack.Screen name="GuestLogin" component={GuestLoginScreen}/>
