@@ -1,15 +1,15 @@
-import React, { useCallback, useEffect, useRef, useState } from "react"
-import { Text, View } from "react-native"
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { Text, View } from 'react-native'
 
-import { listStyles as styles } from "./list.styles"
-import { ListItem } from ".."
-import { LobbyCashGamesItemInterface } from "../list-item/list-item.props"
-import { AnimatedFlatList, PlaceholderContainer } from "../../../../components"
-import device from "../../../../utils/device"
-import { useStores } from "../../../../models"
-import { observer } from "mobx-react-lite"
+import { listStyles as styles } from './list.styles'
+import { ListItem } from '..'
+import { LobbyCashGamesItemInterface } from '../list-item/list-item.props'
+import { AnimatedFlatList, PlaceholderContainer } from '../../../../components'
+import device from '../../../../utils/device'
+import { useStores } from '../../../../models'
+import { observer } from 'mobx-react-lite'
 
-const listData = require("./assets/data.json")
+const listData = require('./assets/data.json')
 
 const width = device.screenWidth
 const ITEM_HEIGHT = 108
@@ -23,7 +23,7 @@ const placeholdersData = new Array(numberOfPlaceholders).fill(0).reduce((result,
     { height: 16, width: 80, top: offset + 34, left: width / 2 + (width - 64) / 3 - 20 - 16 - 10 },
     { height: 12, width: 60, top: offset + 58, left: 16 },
     { height: 12, width: 60, top: offset + 58, left: width / 2 - 20 - 16 },
-    { height: 12, width: 60, top: offset + 58, left: width / 2 + (width - 64) / 3 - 20 - 16 - 10 }
+    { height: 12, width: 60, top: offset + 58, left: width / 2 + (width - 64) / 3 - 20 - 16 - 10 },
   )
   return result
 }, [])
@@ -36,21 +36,20 @@ export interface LobbyCashGamesListProps {
 const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = observer(props => {
   const { showModal, connected } = props
   const { CashGameStore } = useStores()
-  const { isLoading, list: filteredList } = CashGameStore
+  const { isLoading, filteredList } = CashGameStore
   const [isRefreshing, setRefreshing] = useState(false)
   const [isShimmerFinished, setShimmerFinished] = useState(false)
 
   useEffect(() => {
     CashGameStore.getCashGameList(1)
-    return () => {
-    }
+    return () => {}
   }, [])
 
   const info = useRef({
     isLoading,
     isRefreshing,
     showModal,
-    connected
+    connected,
   })
 
   info.current.isLoading = isLoading
@@ -71,7 +70,7 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = observer
   }
 
   const renderListItem = useCallback(({ item }) => {
-    return <ListItem item={item} onTap={onTap}/>
+    return <ListItem item={item} onTap={onTap} />
   }, [])
 
   return (
