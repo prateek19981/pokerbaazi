@@ -73,6 +73,8 @@ import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import tourneyUserStatus from './methods/tourney/tourney-user-status'
 
 const DEFAULT_RESPONSE_TIMEOUT = 5000
+const MAX_TABLE_CONNECTIONS = 3
+const MAX_TOURNEY_CONNECTIONS = 3
 
 const SOCKET_PARAMS = {
   transports: ['websocket'],
@@ -140,6 +142,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       }
       this._socket = socket
     }
+    console.log(this._socket)
     return this._socket
   }
 
@@ -175,42 +178,6 @@ export class LoginConnector extends BaseConnector {
     const config = this.getConfig()
     const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + authToken } }
     const url = `${config.OLD_LOBBY}/ws/mainLobby`
-    return this.openSocket(url, params)
-  }
-}
-
-export class LobbyConnector extends BaseConnector {
-  logout = lobbyLogout.requestMethod
-  getCashGameTableList = lobbyGetCashGameTableList.requestMethod
-  getRegisteredTourneyList = lobbyGetRegisteredTourneyList.requestMethod
-  getTableGroupList = lobbyGetTableGroupList.requestMethod
-  getUserCashierDetails = lobbyGetUserCashierDetails.requestMethod
-  getUserOpenTableList = lobbyGetUserOpenTableList.requestMethod
-  reJoinTourneyTable = lobbyRejoinTourneyTable.requestMethod
-  getSimilarTable = lobbyGetSimilarTable.requestMethod
-  updateGameSettings = lobbyUpdateGameSettings.requestMethod
-  updateUserAvatar = lobbyUpdateUserAvatar.requestMethod
-
-  _session: SessionData
-
-  constructor(session, config) {
-    super(config)
-    this._session = session
-  }
-
-  getLobbyModules() {
-    return [lobbyRefreshCashGameList, lobbyGetUserCashierDetails, lobbyUpdateGameSettings]
-  }
-
-  getSession() {
-    return this._session
-  }
-
-  getSocket(): SocketClient {
-    const config = this.getConfig()
-    const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + this._session.SESSION_ID } }
-    const url = `${config.OLD_LOBBY}/ws/mainLobby`
-    this.setModules(this.getLobbyModules())
     return this.openSocket(url, params)
   }
 }
@@ -343,5 +310,108 @@ export class TourneyConnector extends BaseConnector {
     this.setModules(this.getTourneyModules())
 
     return this.openSocket(url, params)
+  }
+}
+
+export class LobbyConnector extends BaseConnector {
+  logout = lobbyLogout.requestMethod
+  getCashGameTableList = lobbyGetCashGameTableList.requestMethod
+  getRegisteredTourneyList = lobbyGetRegisteredTourneyList.requestMethod
+  getTableGroupList = lobbyGetTableGroupList.requestMethod
+  getUserCashierDetails = lobbyGetUserCashierDetails.requestMethod
+  getUserOpenTableList = lobbyGetUserOpenTableList.requestMethod
+  reJoinTourneyTable = lobbyRejoinTourneyTable.requestMethod
+  getSimilarTable = lobbyGetSimilarTable.requestMethod
+  updateGameSettings = lobbyUpdateGameSettings.requestMethod
+  updateUserAvatar = lobbyUpdateUserAvatar.requestMethod
+
+  _session: SessionData
+
+  constructor(session, config) {
+    super(config)
+    this._session = session
+  }
+
+  getLobbyModules() {
+    return [lobbyRefreshCashGameList, lobbyGetUserCashierDetails, lobbyUpdateGameSettings]
+  }
+
+  getSession() {
+    return this._session
+  }
+
+  getSocket(): SocketClient {
+    const config = this.getConfig()
+    const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + this._session.SESSION_ID } }
+    const url = `${config.OLD_LOBBY}/ws/mainLobby`
+    this.setModules(this.getLobbyModules())
+    return this.openSocket(url, params)
+  }
+
+  /**
+   * Cash games table filter model.
+   */
+  private tableConnectors = {}
+
+  getTableConnector = id => this.tableConnectors[id]
+
+  getTableConnectors = () => this.tableConnectors
+
+  createTableConnector = (roomId, tournamentId, serverId, lobbyId) => {
+    const connectorsLength = Object.keys(this.tableConnectors).length
+    if (connectorsLength < MAX_TABLE_CONNECTIONS) {
+      const connector = new TableConnector(this, this.getConfig())
+      const socket = connector.getSocket(roomId, tournamentId, serverId, lobbyId)
+      console.log(socket.id)
+      this.tableConnectors[socket.id] = connector
+      return this.tableConnectors[socket.id]
+    } else {
+      console.warn(`Already created maximum(${MAX_TABLE_CONNECTIONS}) connections allowed.`)
+      return null
+    }
+  }
+
+  removeTableConnector = id => {
+    const connector = this.tableConnectors[id]
+    if (connector) {
+      connector.closeSocket()
+      delete this.tableConnectors[id]
+      return connector
+    } else {
+      console.warn(`Table connection doesn't exist.`)
+      return false
+    }
+  }
+
+  private tourneyConnectors = {}
+
+  getTourneyConnector = id => this.tourneyConnectors[id]
+
+  getTourneyConnectors = () => this.tourneyConnectors
+
+  createTourneyConnector = (roomId, tournamentId, serverId, lobbyId) => {
+    const connectorsLength = Object.keys(this.tourneyConnectors).length
+    if (connectorsLength < MAX_TOURNEY_CONNECTIONS) {
+      const connector = new TourneyConnector(this, this.getConfig())
+      const socket = connector.getSocket(roomId, tournamentId, serverId, lobbyId)
+      console.log(socket.id)
+      this.tourneyConnectors[socket.id] = connector
+      return this.tourneyConnectors[socket.id]
+    } else {
+      console.warn(`Already created maximum(${MAX_TOURNEY_CONNECTIONS}) connections allowed.`)
+      return null
+    }
+  }
+
+  removeTourneyConnector = id => {
+    const connector = this.tourneyConnectors[id]
+    if (connector) {
+      connector.closeSocket()
+      delete this.tourneyConnectors[id]
+      return connector
+    } else {
+      console.warn(`Tourney connection doesn't exist.`)
+      return false
+    }
   }
 }
