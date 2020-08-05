@@ -1,4 +1,5 @@
-import { applySnapshot, Instance, types } from 'mobx-state-tree'
+import { Instance, types } from 'mobx-state-tree'
+import merge from 'lodash/merge'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
 
@@ -12,7 +13,7 @@ export const defaultFilterValues = {
   gameType: { texas: false, plo: false, counter: 0 },
   blinds: { low: false, mid: false, high: false, counter: 0 },
   buyIn: { low: false, mid: false, high: false, counter: 0 },
-  buyInRange: { minBuyIn: 0, maxBuyIn: 1000000000000000000, counter: 0 },
+  buyInRange: { minBuyIn: 0, maxBuyIn: 300, counter: 0 },
   totalFilterCount: 0,
 }
 
@@ -20,14 +21,16 @@ export const defaultFilterValues = {
  * Cash games group filter model.
  */
 export const CashGamesGroupFilterModel = types
-  .model('CashGamesGroupFilter')
-  .props({
-    sortBy: types.enumeration('sortBy', [
-      'Players: High to Low',
-      'Players: Low to High',
-      'Stakes: High to Low',
-      'Stakes: Low to High',
-    ]),
+  .model('CashGamesGroupFilter', {
+    sortBy: types.optional(
+      types.enumeration('sortBy', [
+        'Players: High to Low',
+        'Players: Low to High',
+        'Stakes: High to Low',
+        'Stakes: Low to High',
+      ]),
+      'Players: High to Low'
+    ),
     gameType: types.model('gameType', {
       texas: false,
       plo: false,
@@ -106,7 +109,11 @@ export const CashGamesGroupFilterModel = types
     }
 
     function resetFilter() {
-      applySnapshot(self, defaultFilterValues)
+      merge(self, defaultFilterValues)
+    }
+
+    function applyFilter(filter) {
+      merge(self, filter)
     }
 
     function setBuyInRange(minBuyIn, maxBuyIn) {
@@ -114,7 +121,7 @@ export const CashGamesGroupFilterModel = types
       self.buyInRange.maxBuyIn = maxBuyIn
     }
 
-    return { setFilter, resetFilter, setBuyInRange }
+    return { setFilter, resetFilter, applyFilter, setBuyInRange }
   })
   .views(self => ({
     getBuyInRangeFilteredResult(item) {
