@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../../storybook/views'
-import { playSound, unloadSounds } from '../../utils/audio-player'
+import { playSound } from '../../utils/audio-player'
 import { Button } from 'react-native-elements'
 
 declare const module
