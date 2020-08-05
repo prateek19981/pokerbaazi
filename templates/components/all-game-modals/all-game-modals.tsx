@@ -1,0 +1,325 @@
+import React, { FunctionComponent as Component, useCallback, useRef, useState } from "react";
+import { observer } from "mobx-react-lite";
+import { View, Text, Image, TouchableOpacity, TextInput, ScrollView } from "react-native";
+// import { useNavigation } from "@react-navigation/native"
+import Modal from "react-native-modal";
+// import { useStores } from "../models"
+import { styles } from "./all-game-modals.styles";
+import RangeSlider from "rn-range-slider";
+import { debounce } from "lodash";
+// import {
+//   GameTableRebuyMarkup,
+//   GameTableTourneyMarkup,
+//   OpponentPopup,
+//   TournamentBreak,
+// } from '../../../../components'
+// import {
+//   GameTableAddonPopupScreen,
+//   GameTableCommonPopup,
+//   GameTableRebuyPopupScreen,
+//   GameTableThemePopupScreen,
+//   GameTableTopUpPopupScreen,
+//   MiniTournamentLobby,
+// } from '../../../index'
+
+import {
+  AddonModal,
+  CommonModal,
+  MiniTournamentModal,
+  OpponentModal,
+  RebuyModal,
+  TableSettingsModal,
+  TableStatsModal,
+  ThemeModal,
+  TopupModal,
+  TournamentBreakModal,
+  TournamentRebuyModal,
+  TourneyModal
+} from "../index";
+
+interface AllGameModalsProps {
+  visible: boolean
+  toggleModal: () => void
+}
+
+export const AllGameModals: Component<AllGameModalsProps> = observer(
+  function AllGameModals({ ...props }) {
+    // Pull in one of our MST stores
+    // const { someStore, anotherStore } = useStores()
+    // OR
+    // const rootStore = useStores()
+
+    // Pull in navigation via hook
+    // const navigation = useNavigation()
+    // All the DOM refs are declared here.
+    const [showOpponentPopup, setOpponentPopup] = useState(false);
+    const [showSelfPopup, setSelfPopup] = useState(false);
+    const [showModalLayer, setModalLayer] = useState(false);
+    const [showTopupPopup, setTopupPopup] = useState(false);
+    const [showRebuyPopup, setRebuyPopup] = useState(false);
+    const [showBreakPopup, setBreakPopup] = useState(false);
+    const [showAddonPopup, setAddonPopup] = useState(false);
+    const [showBlindPopup, setBlindPopup] = useState(false);
+    const [showItmPopup, setItmPopup] = useState(false);
+    const [showBountyPopup, setBountyPopup] = useState(false);
+    const [showDoubleRebuyPopup, setDoubleRebuyPopup] = useState(false);
+    const [showThemePopup, setThemePopup] = useState(false);
+    const [showCommonPopup, setCommonPopup] = useState(false);
+    const [showMiniLobbyPopup, setMiniLobbyPopup] = useState(false);
+
+    return (
+      <View style={styles.table}>
+        {
+          <View style={{ opacity: showOpponentPopup ? 1 : 0 }}>
+            <OpponentPopup
+              routeName={"Tournament"}
+              keyName={"opponent"}
+              visible={showOpponentPopup}
+              toggleModal={() => {
+                setOpponentPopup(!showOpponentPopup);
+              }}
+            />
+          </View>
+        }
+        {
+          <View style={{ opacity: showSelfPopup ? 1 : 0 }}>
+            <OpponentPopup
+              routeName={"CashGame"}
+              keyName={"self"}
+              visible={showSelfPopup}
+              toggleModal={() => setSelfPopup(!showSelfPopup)}
+            />
+          </View>
+        }
+        {
+          <View style={{ opacity: showTopupPopup ? 1 : 0 }}>
+            <GameTableTopUpPopupScreen
+              visible={showTopupPopup}
+              toggleModal={() => setTopupPopup(!showTopupPopup)}
+            />
+          </View>
+        }
+        {
+          <View style={{ opacity: showRebuyPopup ? 1 : 0 }}>
+            <GameTableRebuyPopupScreen
+              visible={showRebuyPopup}
+              toggleModal={() => setRebuyPopup(!showRebuyPopup)}
+            />
+          </View>
+        }
+        {
+          <View style={{ opacity: showBreakPopup ? 1 : 0 }}>
+            <TournamentBreak
+              addOnBreak={false}
+              visible={showBreakPopup}
+              toggleModal={() => setBreakPopup(!showBreakPopup)}
+            />
+          </View>
+        }
+        {
+          <View style={{ opacity: showAddonPopup ? 1 : 0 }}>
+            <GameTableAddonPopupScreen
+              visible={showAddonPopup}
+              toggleModal={() => setAddonPopup(!showAddonPopup)}
+            />
+          </View>
+        }
+        {
+          <View style={{ opacity: showBlindPopup ? 1 : 0 }}>
+            <GameTableTourneyMarkup
+              titleKey="Blind"
+              blindStructure="Money"
+              visible={showBlindPopup}
+              toggleModal={() => setBlindPopup(!showBlindPopup)}
+            />
+          </View>
+        }
+        {
+          <View style={{ opacity: showItmPopup ? 1 : 0 }}>
+            <GameTableTourneyMarkup
+              titleKey="ITM"
+              descriptiveText="LessThanEqualThree"
+              visible={showItmPopup}
+              toggleModal={() => setItmPopup(!showItmPopup)}
+            />
+          </View>
+        }
+        {
+          <View style={{ opacity: showBountyPopup ? 1 : 0 }}>
+            <GameTableTourneyMarkup
+              titleKey="ITM"
+              tourneyBounty={true}
+              visible={showBountyPopup}
+              toggleModal={() => setBountyPopup(!showBountyPopup)}
+            />
+          </View>
+        }
+        {
+          <View style={{ opacity: showDoubleRebuyPopup ? 1 : 0 }}>
+            <GameTableRebuyMarkup
+              routeKey="Double Re-buy"
+              visible={showDoubleRebuyPopup}
+              toggleModal={() => setDoubleRebuyPopup(!showDoubleRebuyPopup)}
+            />
+          </View>
+        }
+        {
+          <View style={{ opacity: showThemePopup ? 1 : 0 }}>
+            <GameTableThemePopupScreen
+              visible={showThemePopup}
+              toggleModal={() => setThemePopup(!showThemePopup)}
+            />
+          </View>
+        }
+        {
+          <View style={{ opacity: showCommonPopup ? 1 : 0 }}>
+            <GameTableCommonPopup
+              visible={showCommonPopup}
+              toggleModal={() => setCommonPopup(!showCommonPopup)}
+            />
+          </View>
+        }
+        {
+          <View style={{ opacity: showMiniLobbyPopup ? 1 : 0 }}>
+            <MiniTournamentLobby
+              visible={showMiniLobbyPopup}
+              toggleModal={() => setMiniLobbyPopup(!showMiniLobbyPopup)}
+            />
+          </View>
+        }
+        {
+          <ScrollView
+            contentContainerStyle={{
+              flexDirection: "row",
+              flexWrap: "wrap",
+              justifyContent: "space-evenly"
+            }}
+            style={[styles.MarkupContainer]}
+          >
+            <Text
+              style={styles.MarkupButton}
+              onPress={() => {
+                setModalLayer(false);
+                setOpponentPopup(true);
+              }}
+            >
+              Opponent Markup
+            </Text>
+            <Text
+              style={styles.MarkupButton}
+              onPress={() => {
+                setModalLayer(false);
+                setSelfPopup(true);
+              }}
+            >
+              Self Markup
+            </Text>
+            <Text
+              style={styles.MarkupButton}
+              onPress={() => {
+                setModalLayer(false);
+                setTopupPopup(true);
+              }}
+            >
+              Topup Markup
+            </Text>
+            <Text
+              style={styles.MarkupButton}
+              onPress={() => {
+                setModalLayer(false);
+                setRebuyPopup(true);
+              }}
+            >
+              Rebuy Markup
+            </Text>
+            <Text
+              style={styles.MarkupButton}
+              onPress={() => {
+                setModalLayer(false);
+                setBreakPopup(true);
+              }}
+            >
+              Break Markup
+            </Text>
+            <Text
+              style={styles.MarkupButton}
+              onPress={() => {
+                setModalLayer(false);
+                setAddonPopup(true);
+              }}
+            >
+              Addon Markup
+            </Text>
+            <Text
+              style={styles.MarkupButton}
+              onPress={() => {
+                setModalLayer(false);
+                setBlindPopup(true);
+              }}
+            >
+              Blind Markup
+            </Text>
+            <Text
+              style={styles.MarkupButton}
+              onPress={() => {
+                setModalLayer(false);
+                setItmPopup(true);
+              }}
+            >
+              ITM Markup
+            </Text>
+            <Text
+              style={styles.MarkupButton}
+              onPress={() => {
+                setModalLayer(false);
+                setBountyPopup(true);
+              }}
+            >
+              Bounty Markup
+            </Text>
+            <Text
+              ellipsizeMode={"tail"}
+              numberOfLines={2}
+              style={styles.MarkupButton}
+              onPress={() => {
+                setModalLayer(false);
+                setDoubleRebuyPopup(true);
+              }}
+            >
+              Rebuy/Double Rebuy Markup
+            </Text>
+            <Text
+              style={styles.MarkupButton}
+              onPress={() => {
+                setModalLayer(false);
+                setThemePopup(true);
+              }}
+            >
+              Theme Markup
+            </Text>
+            <Text
+              ellipsizeMode={"tail"}
+              numberOfLines={2}
+              style={styles.MarkupButton}
+              onPress={() => {
+                setModalLayer(false);
+                setCommonPopup(true);
+              }}
+            >
+              Common Popup Markup
+            </Text>
+            <Text
+              style={styles.MarkupButton}
+              onPress={() => {
+                setModalLayer(false);
+                setMiniLobbyPopup(true);
+              }}
+            >
+              Mini Lobby
+            </Text>
+          </ScrollView>
+        }
+      </View>
+    );
+  }
+);

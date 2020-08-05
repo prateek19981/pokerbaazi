@@ -1,0 +1,376 @@
+import React, { FunctionComponent as Component, useState, memo } from 'react'
+import { View, Text, TouchableOpacity, TextInput, Image, FlatList } from 'react-native'
+import PlayerIcon from './assets/player-icon.svg'
+import InfoIcon from './assets/info-icon.svg'
+import TickIcon from './assets/tick-icon.svg'
+import Emoji from './assets/emoji.svg'
+import * as Progress from 'react-native-progress'
+import CardView from 'react-native-cardview'
+import Modal from 'react-native-modal'
+import { opponentModalStyles as styles } from './opponent-modal.styles'
+import { OpponentModalProps } from './opponent-modal.props'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import GunFox from './assets/gunfox-lottie.json'
+import LottieView from 'lottie-react-native'
+import Preset from './opponent-modal.presets'
+
+let yellow = '#E5ED17'
+let mustard = '#EBAE23'
+let red = '#DD4545'
+let pink = '#CB2B87'
+let blue = '#156ABF'
+let turquoise = '#19C6BF'
+
+/**
+ * This is a React functional component, ready to
+ *
+ * Component description here for TypeScript tips.
+ */
+
+export const OpponentModal: Component<OpponentModalProps> = memo(props => {
+  const [headerActive, setHeaderActive] = useState('stats')
+  const [colorActive, setColorActive] = useState(blue)
+  const [inputPopup, setInputPopup] = useState(false)
+
+  const tourneyProgress = () => (
+    <View style={styles.TourneyProgressView}>
+      <View style={styles.SeparateProgressView}>
+        <Text style={styles.ProgressTextOrange}>ITM - 18%</Text>
+        <Text style={styles.ProgressText}>% of Tourneys played</Text>
+      </View>
+      <View style={styles.SeparateProgressView}>
+        <Text style={styles.ProgressTextBlue}>FT - 50%</Text>
+        <Text style={styles.ProgressText}>% of ITM</Text>
+      </View>
+      <View style={styles.SeparateProgressView}>
+        <Text style={styles.ProgressTextGreen}>SHIP - 2%</Text>
+        <Text style={styles.ProgressText}>% of Ft</Text>
+      </View>
+    </View>
+  )
+
+  const cashGameProgress = () => (
+    <View style={styles.ProgressBarContainer}>
+      <Text style={styles.OrangeProgressBarText}>WTSD</Text>
+      <Progress.Bar
+        progress={0.18}
+        color={'#EF9F42'}
+        borderColor={'black'}
+        unfilledColor={'#438DE3'}
+        width={257}
+      />
+      <Text style={styles.BlueProgressBarText}>WSD</Text>
+      <View style={styles.PercentageContainer}>
+        <Text style={styles.OrangePercentageText}>18%</Text>
+        <Text style={styles.BluePercentageText}>72%</Text>
+      </View>
+    </View>
+  )
+
+  const firstStatisticsRow = () => (
+    <View style={styles.FirstRowStatView}>
+      <View style={styles.SeparateStatView}>
+        <Text style={styles.PercentageText}>74%</Text>
+        <Text style={styles.CategoryText}>VPIP</Text>
+      </View>
+      <View style={styles.Separator} />
+
+      <View style={styles.SeparateStatView}>
+        <Text style={styles.PercentageText}>58%</Text>
+        <Text style={styles.CategoryText}>PFR</Text>
+      </View>
+      <View style={styles.Separator} />
+
+      <View style={styles.SeparateStatView}>
+        <Text style={styles.PercentageText}>46%</Text>
+        <Text style={styles.CategoryText}>3-Bet</Text>
+      </View>
+      <View style={styles.Separator} />
+
+      <View style={styles.SeparateStatView}>
+        <Text style={styles.PercentageText}>3%</Text>
+        <Text style={styles.CategoryText}>Fold to 3-Bet</Text>
+      </View>
+    </View>
+  )
+
+  const secondStatisticRow = () => (
+    <View style={styles.SecondRowStatView}>
+      <View style={styles.SeparateStatView}>
+        <Text style={styles.PercentageText}>74%</Text>
+        <Text style={styles.CategoryText}>C-Bet</Text>
+      </View>
+      <View style={styles.Separator} />
+
+      <View style={styles.SeparateStatView}>
+        <Text style={styles.PercentageText}>58%</Text>
+        <Text style={styles.CategoryText}>Fold to C-Bet</Text>
+      </View>
+      <View style={styles.Separator} />
+
+      <View style={styles.SeparateStatView}>
+        <Text style={styles.PercentageText}>46%</Text>
+        <Text style={styles.CategoryText}>Steal</Text>
+      </View>
+      <View style={styles.Separator} />
+
+      <View style={styles.SeparateStatView}>
+        <Text style={styles.PercentageText}>3%</Text>
+        <Text style={styles.CategoryText}>Check/Raise</Text>
+      </View>
+    </View>
+  )
+
+  const colorTag = () => (
+    <View style={styles.ColorContainer}>
+      <TouchableOpacity
+        onPress={() => setColorActive(yellow)}
+        activeOpacity={1}
+        style={[styles.ColorTag, { backgroundColor: yellow }]}
+      >
+        {colorActive == yellow ? (
+          <Image source={require('./assets/color-tick-gametable.png')} />
+        ) : null}
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        onPress={() => setColorActive(mustard)}
+        activeOpacity={1}
+        style={[styles.ColorTag, { backgroundColor: mustard }]}
+      >
+        {colorActive == mustard ? (
+          <Image source={require('./assets/color-tick-gametable.png')} />
+        ) : null}
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        onPress={() => setColorActive(red)}
+        activeOpacity={1}
+        style={[styles.ColorTag, { backgroundColor: red }]}
+      >
+        {colorActive == red ? (
+          <Image source={require('./assets/color-tick-gametable.png')} />
+        ) : null}
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        onPress={() => setColorActive(pink)}
+        activeOpacity={1}
+        style={[styles.ColorTag, { backgroundColor: pink }]}
+      >
+        {colorActive == pink ? (
+          <Image source={require('./assets/color-tick-gametable.png')} />
+        ) : null}
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        onPress={() => setColorActive(blue)}
+        activeOpacity={1}
+        style={[styles.ColorTag, { backgroundColor: blue }]}
+      >
+        {colorActive == blue ? (
+          <Image source={require('./assets/color-tick-gametable.png')} />
+        ) : null}
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        onPress={() => setColorActive(turquoise)}
+        activeOpacity={1}
+        style={[styles.ColorTag, { backgroundColor: turquoise }]}
+      >
+        {colorActive == turquoise ? (
+          <Image source={require('./assets/color-tick-gametable.png')} />
+        ) : null}
+      </TouchableOpacity>
+    </View>
+  )
+
+  const notesInputContainer = () => (
+    // <SafeAreaView style={styles.NotesInputWrapper}>
+    <Modal
+      backdropColor={'#00000099'}
+      useNativeDriver={true}
+      isVisible={inputPopup}
+      onSwipeComplete={() => {
+        setInputPopup(false)
+      }}
+      backdropOpacity={1}
+      backdropTransitionOutTiming={0}
+      swipeDirection={['down']}
+      // swipeThreshold={100}
+      scrollOffset={10}
+      propagateSwipe={true}
+      hideModalContentWhileAnimating={true}
+      onBackdropPress={() => {
+        setInputPopup(false)
+      }}
+      style={[styles.ModalStyle, { justifyContent: 'flex-start' }]}
+    >
+      <View style={styles.NotesInputContainer}>
+        <View style={styles.NotesHeader}>
+          <Text style={styles.UserDetailText}>QueensBoulevard</Text>
+        </View>
+        <TouchableOpacity activeOpacity={1} style={styles.NotesTextInput}>
+          <TextInput
+            multiline={true}
+            autoFocus={true}
+            maxLength={250}
+            placeholder={'Type here for player notes'}
+            style={[styles.Input, { color: colorActive }]}
+            placeholderTextColor={'#828683'}
+          />
+        </TouchableOpacity>
+        <Text style={styles.StaticNoteText}>
+          Maximum characters allowed for notes is 250 characters
+        </Text>
+
+        <View style={styles.ButtonContainer}>
+          <TouchableOpacity activeOpacity={0.6}>
+            <CardView
+              style={styles.CancelButton}
+              cornerOverlap={true}
+              cornerRadius={4}
+              setClipChildren={true}
+              cardElevation={2}
+              cardMaxElevation={2}
+            >
+              <Text style={styles.ButtonText}>Cancel</Text>
+            </CardView>
+          </TouchableOpacity>
+
+          <TouchableOpacity activeOpacity={0.6} style={{ marginLeft: 23 }}>
+            <CardView
+              style={styles.SaveButton}
+              cornerOverlap={true}
+              cornerRadius={4}
+              setClipChildren={true}
+              cardElevation={2}
+              cardMaxElevation={2}
+            >
+              <Text style={styles.ButtonText}>Save</Text>
+            </CardView>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </Modal>
+    // </SafeAreaView>
+  )
+
+  const renderItem = () => (
+    <View style={{ width: '25%', alignItems: 'center', padding: 10 }}>
+      <Emoji />
+      {/*<LottieView*/}
+      {/*  style={{ height: 70, width: 70 }}*/}
+      {/*  source={GunFox}*/}
+      {/*/>*/}
+    </View>
+  )
+
+  const lottieContainer = () => (
+    <View style={styles.LottieContainer}>
+      <FlatList
+        data={Preset.lottie}
+        numColumns={4}
+        renderItem={renderItem}
+        keyExtractor={item => item.id.toString()}
+      />
+    </View>
+  )
+  return inputPopup != true ? (
+    <Modal
+      backdropColor={'#00000099'}
+      useNativeDriver={true}
+      isVisible={props.visible}
+      backdropOpacity={1}
+      backdropTransitionOutTiming={0}
+      swipeDirection={['down']}
+      // swipeThreshold={100}
+      scrollOffset={10}
+      propagateSwipe={true}
+      hideModalContentWhileAnimating={true}
+      onBackdropPress={() => {
+        props.toggleModal(false)
+      }}
+      onSwipeComplete={() => {
+        props.toggleModal(false)
+      }}
+      style={styles.ModalStyle}
+    >
+      <View style={styles.PopupContainer}>
+        <View style={styles.UserDetailContainer}>
+          <View style={styles.SubUserDetailContainer}>
+            <View style={styles.ImageContainer}>
+              <View style={styles.BlackImageContainer} />
+              <PlayerIcon style={{ position: 'absolute', zIndex: 3 }} />
+              <Image source={require('./assets/sun-flare.png')} />
+            </View>
+            <View style={styles.UserDetailView}>
+              <Text style={styles.UserDetailText}>
+                Baazigar21 <Text style={styles.UserGroupText}>(Gold)</Text>
+              </Text>
+              <View style={styles.DeviceDetailContainer}>
+                <Text style={styles.UserDetailText}>New Delhi</Text>
+                <Text style={styles.DeviceText}>Device: Mobile</Text>
+              </View>
+            </View>
+          </View>
+        </View>
+
+        <View style={styles.StatisticHeader}>
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={() => setHeaderActive('stats')}
+            style={styles.StatsFirstHeader}
+          >
+            <View style={{ flexDirection: 'row' }}>
+              <Text style={styles.UserDetailText}>
+                {props.routeName == 'CashGame' ? 'Cash Game Stats' : 'Tournament Stats'}
+              </Text>
+              <InfoIcon style={{ position: 'absolute', top: -10, right: -18 }} />
+            </View>
+            {headerActive == 'stats' ? <View style={styles.BlueBarView} /> : null}
+          </TouchableOpacity>
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={() => setHeaderActive('achievements')}
+            style={styles.StatsSecondHeader}
+          >
+            <Text style={styles.UserDetailText}>Achievements</Text>
+            {headerActive != 'stats' ? <View style={styles.BlueBarView} /> : null}
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.StatisticContainer}>
+          <View style={styles.SubStatContainer}>
+            {firstStatisticsRow()}
+            {secondStatisticRow()}
+          </View>
+          {props.routeName == 'CashGame' ? cashGameProgress() : tourneyProgress()}
+        </View>
+
+        {props.keyName == 'opponent' ? (
+          <View>
+            <View style={styles.NotesHeader}>
+              <Text style={styles.UserDetailText}>Player Notes</Text>
+            </View>
+            <View style={styles.NotesContainer}>
+              <TouchableOpacity
+                onPress={() => setInputPopup(true)}
+                activeOpacity={1}
+                style={styles.NotesInput}
+              >
+                <Text style={styles.NotesPlaceholder}>Type here for player notes</Text>
+              </TouchableOpacity>
+              {colorTag()}
+              <Text style={styles.StaticText}>You can color tag this player</Text>
+            </View>
+          </View>
+        ) : (
+          lottieContainer()
+        )}
+      </View>
+    </Modal>
+  ) : (
+    notesInputContainer()
+  )
+})
