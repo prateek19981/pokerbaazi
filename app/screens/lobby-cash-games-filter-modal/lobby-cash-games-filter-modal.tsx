@@ -1,11 +1,11 @@
 import React, { useState, memo, FunctionComponent } from 'react'
-import { Animated, Easing, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, Easing, Text, TouchableOpacity, View, TouchableWithoutFeedback } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
 import { CheckBox } from 'react-native-elements'
 import { useNavigation } from '@react-navigation/native'
 
-import { RangeSlider } from '../../../../../app/components'
-import { colors } from '../../../../../app/theme'
+import { RangeSlider } from '../../../app/components'
+import { colors } from '../../../app/theme'
 
 import { filterModalStyles as styles } from './lobby-cash-games-filter-modal.styles'
 import { LobbyCashGamesFilterModalProps } from './lobby-cash-games-filter-modal.props'
@@ -192,11 +192,11 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
     }
     return useObserver(() => (
       <View style={styles.ModalStyle}>
+        <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
+          <View style={{ flex: 1 }} />
+        </TouchableWithoutFeedback>
         <View style={styles.CloseButtonContainer}>
-          <TouchableOpacity
-            style={styles.CloseHandleContainer}
-            onPress={() => navigation.goBack()}
-          />
+          <View style={styles.CloseHandleContainer} />
         </View>
         <View style={styles.ModalContainer}>
           <TouchableOpacity

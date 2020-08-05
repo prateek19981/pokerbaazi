@@ -1,0 +1,54 @@
+import { flow, getParent, types } from 'mobx-state-tree'
+import { CashGamesItemModel } from './item'
+import { CashGamesGroupFilterModel, defaultFilterValues } from './filter'
+import { CashGames } from '../cash-games'
+
+/**
+ * Cash games group list model.
+ */
+export const CashGamesGroupListModel = types
+  .model('CashGamesGroupList')
+  .props({
+    list: types.optional(types.array(CashGamesItemModel), []),
+    filterDetails: types.optional(CashGamesGroupFilterModel, defaultFilterValues),
+    isLoading: false,
+  })
+  .views(self => ({
+    get filteredList() {
+      const filteredList = self.list.filter(item => {
+        let isAllowed = true
+        isAllowed = self.filterDetails.getBlindsFilteredResult(item)
+        if (isAllowed) isAllowed = self.filterDetails.getGameTypeFilteredResult(item)
+        if (isAllowed) isAllowed = self.filterDetails.getBuyInRangeFilteredResult(item)
+        return isAllowed
+      })
+      self.filterDetails.sortList(filteredList)
+
+      return filteredList
+    },
+
+    get lobbyConnector() {
+      return getParent<CashGames>(self).lobbyConnector
+    },
+  }))
+  .actions(self => {
+    const setList = list => {
+      self.list = list
+      self.isLoading = false
+    }
+
+    const getCashGameList = flow(function*(lobbyId) {
+      self.isLoading = true
+
+      try {
+        // @ts-ignore
+        self.lobbyConnector.on('tableGroupListResponse', data => self.setList(data))
+        yield self.lobbyConnector.getTableGroupList(lobbyId, 1)
+      } catch (err) {
+        self.isLoading = false
+        console.log('Error at getCashGameList: ', err)
+      }
+    })
+
+    return { getCashGameList, setList }
+  })

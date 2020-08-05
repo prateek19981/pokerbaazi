@@ -92,7 +92,7 @@ function getStaticBackCards(res) {
   return { seatIndices: backCards, numberOfCards: 2 }
 }
 
-const extractData = (response, event) => {
+function extractData(this: TableConnector, response) {
   const gameInitResponse = gameInitData(response)
   const seatInfo = util.getSeatInfo(response.spectators)
   const potInfo = getPotInfo(response.timerResponse)
@@ -118,24 +118,25 @@ const extractData = (response, event) => {
   }
 
   const userInitialCaption = getCaptions(response.spectators.details)
-  event.emit('initial', userInitialCaption)
+  this.emit('initial', userInitialCaption)
   if (response.timerResponse) {
-    event.emit('showStaticBackCards', getStaticBackCards(response.spectators.details))
+    this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details))
   }
   if (response.spectators.dealerCards) {
-    event.emit('staticCards', tableCards)
+    this.emit('staticCards', tableCards)
   }
-  event.emit('tableChips', tableChips)
-  event.emit('roomSpecs', roomSpecs)
-  event.emit('themeEngine', themeEngine)
-  event.emit('gameInit', gameInitResponse)
-  event.emit('seatInfo', seatInfo)
-  event.emit('potInfo', potInfo)
-  event.emit('userTurn', util.timeRemainResponseHandler(response.timerResponse))
+  this.emit('tableChips', tableChips)
+  this.emit('roomSpecs', roomSpecs)
+  this.emit('themeEngine', themeEngine)
+  this.emit('gameInit', gameInitResponse)
+  this.emit('seatInfo', seatInfo)
+  this.emit('potInfo', potInfo)
+  this.emit('userTurn', util.timeRemainResponseHandler(response.timerResponse))
+  return true
 }
 
 async function init(this: TableConnector, roomId, tournamentId, serverId, gameType, lobbyId) {
-  const params = await this.getSocket(roomId, tournamentId, serverId, lobbyId)
+  const socket = await this.getSocket(roomId, tournamentId, serverId, lobbyId)
 
   const request = {
     type: 'InitRequest',
@@ -146,10 +147,9 @@ async function init(this: TableConnector, roomId, tournamentId, serverId, gameTy
       gameType: gameType,
     },
   }
-
   try {
-    const response = await params._socket.emitAsync('request', request)
-    extractData(response.classObj, params.event)
+    const response = await socket.emitAsync('request', request)
+    extractData.call(this, response.classObj)
   } catch (err) {
     console.error('Error at init: ', err)
     return err

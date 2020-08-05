@@ -8,7 +8,6 @@
 //
 // It's easier just to leave it here.
 import App from "./app/app.tsx"
-import codePush from 'react-native-code-push'
 import {isExpo} from './app/utils/constants'
 
 // // Should we show storybook instead of our app?
@@ -25,7 +24,7 @@ import {isExpo} from './app/utils/constants'
 //
 // export default RootComponent
 
-export default isExpo ? App : codePush({
+export default isExpo ? App : require('react-native-code-push')({
   checkFrequency: codePush.CheckFrequency.MANUAL,
   installMode: codePush.InstallMode.ON_NEXT_RESTART,
 })(App)
