@@ -1,6 +1,6 @@
 require('./slider.story')
 require('./carousal.story')
-require('./audio.story')
+require('./audio-player/audio-player.story')
 require('./lottie.story')
 require('./svg.story')
 require('./services.story')
