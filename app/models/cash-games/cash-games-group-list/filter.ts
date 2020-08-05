@@ -16,8 +16,11 @@ export const defaultFilterValues = {
   totalFilterCount: 0,
 }
 
-export const CashGamesFilterModel = types
-  .model('CashGamesFilter')
+/**
+ * Cash games group filter model.
+ */
+export const CashGamesGroupFilterModel = types
+  .model('CashGamesGroupFilter')
   .props({
     sortBy: types.enumeration('sortBy', [
       'Players: High to Low',
@@ -162,4 +165,4 @@ export const CashGamesFilterModel = types
     },
   }))
 
-type CashGamesFilterModelType = Instance<typeof CashGamesFilterModel>
+type CashGamesFilterModelType = Instance<typeof CashGamesGroupFilterModel>

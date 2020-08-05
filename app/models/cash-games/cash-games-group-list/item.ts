@@ -1,7 +1,7 @@
 import { Instance, SnapshotOut, types } from 'mobx-state-tree'
 
 /**
- * Cash games screen list item model.
+ * Cash games list item model.
  */
 export const CashGamesItemModel = types.model('CashGamesListItem').props({
   id: types.identifier,

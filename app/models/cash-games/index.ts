@@ -1,1 +1,1 @@
-export * from "./cash-games";
+export * from './cash-games'
