@@ -50,7 +50,6 @@ export const CashGamesGroupFilterModel = types
       maxBuyIn: 10,
       counter: 0,
     }),
-    totalFilterCount: 0,
   })
   .views(self => ({
     getCurrentGameTypeState(title) {
@@ -65,7 +64,6 @@ export const CashGamesGroupFilterModel = types
     getCurrentBuyInRangeState(title) {
       return self.buyInRange[title.toLowerCase()]
     },
-
     getCounter(identifier) {
       if (identifier === 'gameType') {
         let counter = 0
@@ -94,6 +92,7 @@ export const CashGamesGroupFilterModel = types
       if (identifier === 'sortBy') {
         self.sortBy = key
       } else {
+        console.tron.log('identifier, key, value', identifier, key, value)
         if (identifier === 'gameType') {
           self.gameType[key.toLowerCase()] = value
           self.gameType.counter = self.getCounter(identifier)
@@ -107,10 +106,6 @@ export const CashGamesGroupFilterModel = types
       }
     }
 
-    function getNumberOfFilters() {
-      self.totalFilterCount = self.gameType.counter + self.blinds.counter + self.buyIn.counter
-    }
-
     function resetFilter() {
       applySnapshot(self, defaultFilterValues)
     }
@@ -120,13 +115,15 @@ export const CashGamesGroupFilterModel = types
       self.buyInRange.maxBuyIn = maxBuyIn
     }
 
-    return { setFilter, resetFilter, getNumberOfFilters, setBuyInRange }
+    return { setFilter, resetFilter, setBuyInRange }
   })
   .views(self => ({
     getBuyInRangeFilteredResult(item) {
       return self.buyInRange.minBuyIn <= item.minBuyIn && self.buyInRange.maxBuyIn >= item.minBuyIn
     },
-
+    get totalFilterCount() {
+      return self.gameType.counter + self.blinds.counter + self.buyIn.counter
+    },
     getBlindsFilteredResult(item) {
       if (!self.blinds.low && !self.blinds.mid && !self.blinds.high) {
         return true

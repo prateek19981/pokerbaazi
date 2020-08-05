@@ -105,7 +105,7 @@ export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () =
     </TouchableOpacity>
   )
 
-  return useObserver(() => (
+  return (
     <View style={styles.MainContainer}>
       <Header
         containerStyle={styles.Header}
@@ -113,7 +113,9 @@ export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () =
         centerComponent={getCenterComponent()}
         rightComponent={getRightComponent()}
       />
-      <FilterButtons />
+      <FilterButtons
+        filterDetails={store.CashGameStore.groups.filterDetails}
+      />
       <View style={styles.ListContainer}>
         <List
           connected={!isShowReconnectingLoader}
@@ -122,5 +124,5 @@ export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () =
       </View>
       {isShowReconnectingLoader && <LobbyReconnectingLoader visible={false}/>}
     </View>
-  ))
+  )
 }
