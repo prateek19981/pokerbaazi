@@ -50,7 +50,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   TourneyDetailText: {
-    color: colors.palette.grey_4F,
+    color: colors.palette.grey4F,
     lineHeight: 14,
     fontSize: 12,
     fontFamily: fonts.regular,
@@ -86,7 +86,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   Nudge: {
-    backgroundColor: colors.palette.grey_9D,
+    backgroundColor: colors.palette.grey9D,
     height: 4,
     width: 32,
     borderRadius: 5,
@@ -121,7 +121,7 @@ export default StyleSheet.create({
     right: 30,
     left: 30,
     borderRadius: 5,
-    backgroundColor: colors.palette.blue_04,
+    backgroundColor: colors.palette.blue04,
     height: 50,
     justifyContent: 'center',
     alignItems: 'center',
@@ -147,7 +147,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   StaticText: {
-    color: colors.palette.grey_9D,
+    color: colors.palette.grey9D,
     fontFamily: fonts.regular,
     fontSize: 10,
     lineHeight: 12,
@@ -215,7 +215,7 @@ export default StyleSheet.create({
 
   SatellitesText: {
     fontSize: 12,
-    color: colors.palette.grey_9D,
+    color: colors.palette.grey9D,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -231,7 +231,7 @@ export default StyleSheet.create({
     borderRadius: 4,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: colors.palette.red_D5,
+    backgroundColor: colors.palette.redD5,
     height: 35,
   } as ViewStyle,
 
@@ -248,7 +248,7 @@ export default StyleSheet.create({
   TableItem: {
     height: 50,
     flexDirection: 'row',
-    borderBottomColor: colors.palette.grey_EB,
+    borderBottomColor: colors.palette.greyEB,
     borderBottomWidth: 1,
   } as ViewStyle,
 
@@ -269,7 +269,7 @@ export default StyleSheet.create({
   TableHeader: {
     flexDirection: 'row',
     borderBottomWidth: 1,
-    borderBottomColor: colors.palette.grey_A2,
+    borderBottomColor: colors.palette.greyA2,
   } as ViewStyle,
 
   TableColumnWithIcon: {
@@ -282,7 +282,7 @@ export default StyleSheet.create({
 
   TableHeaderText: {
     fontSize: 10,
-    color: colors.palette.grey_71,
+    color: colors.palette.grey71,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -301,7 +301,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   ModalCloseHandleContainer: {
-    backgroundColor: colors.palette.grey_9D,
+    backgroundColor: colors.palette.grey9D,
     height: 4,
     width: 32,
     borderRadius: 5,
@@ -324,13 +324,13 @@ export default StyleSheet.create({
   ModalHeaderTitle: {
     fontSize: 16,
     fontFamily: fonts.medium,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
   } as TextStyle,
 
   ModalErrorText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
     alignSelf: 'center',
   } as TextStyle,
 
@@ -338,7 +338,7 @@ export default StyleSheet.create({
 
   MainContentContainer: {
     flex: 1,
-    backgroundColor: colors.palette.grey_F5,
+    backgroundColor: colors.palette.greyF5,
   } as ViewStyle,
 
   ModalStyle: {
@@ -392,7 +392,7 @@ export default StyleSheet.create({
   IndicatorStyle: {
     height: 3,
     width: 52,
-    backgroundColor: colors.palette.blue_04,
+    backgroundColor: colors.palette.blue04,
     marginHorizontal: (width / 4 - 52) / 2,
   },
 

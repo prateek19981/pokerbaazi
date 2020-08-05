@@ -16,7 +16,7 @@ export const LobbyLoader: React.FunctionComponent<LobbyLoaderProps> = props => {
         <ActivityIndicator
           style={styles.ActivityIndicator}
           hidesWhenStopped={visible}
-          color={colors.palette.blue_04}
+          color={colors.palette.blue04}
           size="large"
         />
         <View style={styles.LoadingTextContainer}>

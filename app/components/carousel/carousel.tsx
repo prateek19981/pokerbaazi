@@ -22,6 +22,7 @@ export const Carousel = memo((props: CarouselProps) => {
     loop = false,
     data = [],
     width = 0,
+    height,
     style,
     contentContainerStyle,
     renderItem,

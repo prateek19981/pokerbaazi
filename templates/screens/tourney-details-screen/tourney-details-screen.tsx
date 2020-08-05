@@ -249,7 +249,7 @@ export const TourneyDetails: React.FunctionComponent = () => {
 
   return (
     <View style={styles.MainContentContainer}>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={colors.palette.blue_04}/>
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={colors.palette.blue04}/>
       <View
         style={styles.ModalStyle}
       >
@@ -272,8 +272,8 @@ export const TourneyDetails: React.FunctionComponent = () => {
             style: styles.TabBarStyle,
             indicatorStyle: styles.IndicatorStyle,
             showIcon: true,
-            activeTintColor: colors.palette.blue_04,
-            inactiveTintColor: colors.palette.grey_F5,
+            activeTintColor: colors.palette.blue04,
+            inactiveTintColor: colors.palette.greyF5,
             labelStyle: styles.LabelStyle,
             iconStyle: styles.NavigatorIconStyle,
             pressColor: colors.palette.transparent,

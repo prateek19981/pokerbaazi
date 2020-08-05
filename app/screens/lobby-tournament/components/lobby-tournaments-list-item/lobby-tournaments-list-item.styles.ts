@@ -92,7 +92,7 @@ export const lobbyTournamentsListItemStyles = StyleSheet.create({
   FeaturedText: {
     lineHeight: 8,
     marginLeft: 25,
-    color: colors.palette.grey_F2,
+    color: colors.palette.greyF2,
     fontSize: 8,
     fontFamily: fonts.medium,
   } as TextStyle,
@@ -108,7 +108,7 @@ export const lobbyTournamentsListItemStyles = StyleSheet.create({
   ContentHeader: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
   } as ViewStyle,
 
   ContentContainer: {
@@ -135,23 +135,23 @@ export const lobbyTournamentsListItemStyles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 32,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_52,
+    color: colors.palette.grey50,
   } as TextStyle,
 
   ContentText: {
     fontSize: 13,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_52,
+    color: colors.palette.grey50,
   } as TextStyle,
 
   BuyInValue: {
-    color: colors.palette.black_2ED,
+    color: colors.palette.black24,
     fontSize: 13,
     fontFamily: fonts.medium,
   } as TextStyle,
 
   CurrentDate: {
-    color: colors.palette.grey_70,
+    color: colors.palette.grey70,
     fontSize: 10,
     paddingLeft: 30,
   } as ViewStyle,
@@ -161,7 +161,7 @@ export const lobbyTournamentsListItemStyles = StyleSheet.create({
   } as ViewStyle,
 
   CurrentTime: {
-    color: colors.palette.black_2E,
+    color: colors.palette.black24,
     fontSize: 16,
     fontFamily: fonts.regular,
     lineHeight: 20,

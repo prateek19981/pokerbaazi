@@ -52,7 +52,7 @@ export const LobbyOffers: React.FunctionComponent<LobbyOffersProps> = (() => {
 
   return (
     <View style={styles.Container}>
-      <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.blue_04}/>
+      <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.blue04}/>
       <View
         style={styles.TopContainer}
         onStartShouldSetResponder={() => {
@@ -78,7 +78,7 @@ export const LobbyOffers: React.FunctionComponent<LobbyOffersProps> = (() => {
             tabBarOptions={{
               indicatorStyle: styles.IndicatorStyle,
               showIcon: true,
-              activeTintColor: colors.palette.blue_04,
+              activeTintColor: colors.palette.blue04,
               inactiveTintColor: 'grey',
               labelStyle: styles.LabelStyle,
               pressColor: colors.palette.transparent,

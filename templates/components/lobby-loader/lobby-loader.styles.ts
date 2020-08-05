@@ -35,7 +35,7 @@ export const lobbyLoaderStyles = StyleSheet.create({
 
   LoadingText: {
     fontSize: 14,
-    color: colors.palette.blue_04,
+    color: colors.palette.blue04,
     marginBottom: 15,
   },
 })

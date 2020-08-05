@@ -132,7 +132,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = () => {
     <Drawer.Navigator
       drawerStyle={styles.DrawerStyle}
       drawerContentOptions={{
-        activeTintColor: colors.palette.pink_E9,
+        activeTintColor: colors.palette.pinkE9,
         labelStyle: styles.LabelStyle,
       }}
       drawerContent={props => <CustomDrawerContent {...props} />}
