@@ -5,7 +5,6 @@ import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'r
 
 import styles from './login-password.styles'
 import { palette } from '../../theme/palette'
-// import { TextInput } from 'react-native-paper'
 import { validate } from '../../utils/validate'
 import { useStores } from '../../models'
 import { Button, Input } from 'react-native-elements'
@@ -42,7 +41,7 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
       if (error && error.password) {
         setErrorMsgForPassword(error.password[0])
       } else {
-        rootStore.login(userName, password)
+        rootStore.authenticateUser({ userName, password })
       }
     }
 
@@ -58,7 +57,7 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
 
     return (
       <View style={styles.Wrapper}>
-        <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue04}/>
+        <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue04} />
         <ScrollView
           contentContainerStyle={styles.ScrollViewStyle}
           keyboardShouldPersistTaps={'handled'}
@@ -69,7 +68,7 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
                 <View style={styles.InputContainer}>
                   <Text style={styles.EmailText}>{userName}</Text>
                   <Input
-                    placeholder='Enter Password'
+                    placeholder="Enter Password"
                     errorMessage={errorMsgForPassword || rootStore.loginError}
                     onChangeText={handleTextChange}
                     value={password}
@@ -77,15 +76,18 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
                     errorStyle={styles.ErrorText}
                     inputStyle={styles.TextInput}
                     secureTextEntry={!isPasswordVisible}
-                    rightIcon={<TouchableOpacity onPress={togglePasswordVisibility}
-                      style={{ width: 20 }}><ViewIcon/></TouchableOpacity>}
+                    rightIcon={
+                      <TouchableOpacity onPress={togglePasswordVisibility} style={{ width: 20 }}>
+                        <ViewIcon />
+                      </TouchableOpacity>
+                    }
                     rightIconContainerStyle={{ width: 20, marginBottom: -10 }}
                   />
                 </View>
                 <View style={styles.LoginView}>
                   <Button
-                    title='LOGIN'
-                    type='solid'
+                    title="LOGIN"
+                    type="solid"
                     raised={true}
                     disabled={!password || !!rootStore.loginError || !!errorMsgForPassword}
                     buttonStyle={styles.NextButtonContainer}

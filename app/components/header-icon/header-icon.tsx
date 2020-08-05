@@ -12,7 +12,7 @@ const icons = {
 interface HeaderIconProps {
   icon: string
   style?: StyleProp<ViewStyle>
-
+  disabled?: boolean
   onPress?(): void
 }
 
@@ -26,12 +26,18 @@ const styles = StyleSheet.create({
 })
 
 export const HeaderIcon: React.FunctionComponent<HeaderIconProps> = (props) => {
-  const { icon, style } = props
+  const { icon, style, disabled, onPress } = props
 
   const Icon = icons[icon.toLowerCase()]
 
   return (
-    <TouchableOpacity {...props} style={[styles.Container, style]} activeOpacity={0.6}>
+    <TouchableOpacity
+      {...props}
+      disabled={!onPress || disabled}
+      onPress={onPress}
+      style={[styles.Container, style]}
+      activeOpacity={0.6}
+    >
       {Icon ? <Icon/> : null}
     </TouchableOpacity>
   )

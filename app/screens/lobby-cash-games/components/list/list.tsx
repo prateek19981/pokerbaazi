@@ -1,5 +1,6 @@
 import React, { useCallback, useRef, useState } from 'react'
 import { Text, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 
 import { listStyles as styles } from './list.styles'
 import { ListItem } from '..'
@@ -35,6 +36,8 @@ export interface LobbyCashGamesListProps {
 const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) => {
   const { showModal, connected } = props
 
+  const navigation = useNavigation()
+
   const [isRefreshing, setRefreshing] = useState(false)
   const [isShimmerFinished, setShimmerFinished] = useState(false)
   const filteredList = listData
@@ -52,8 +55,8 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
   info.current.showModal = showModal
   info.current.connected = connected
 
-  const onTap = useCallback((item: LobbyCashGamesItemInterface) => {
-    console.warn('item', item)
+  const onPress = useCallback((item: LobbyCashGamesItemInterface) => {
+    navigation.navigate('LobbyCashGamesModal', { item })
   }, [])
 
   const onAnimationFinished = useCallback(() => {
@@ -68,7 +71,7 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
     return (
       <ListItem
         item={item}
-        onTap={onTap}
+        onPress={onPress}
       />
     )
   }, [])
