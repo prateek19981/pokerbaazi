@@ -6,8 +6,8 @@ import ArrowIcon from './assets/arrow.svg'
 import getVersion from '../../utils/version'
 import { useStores } from '../../models'
 import { observer } from 'mobx-react-lite'
-import testID from '../../utils/test-id'
-import {isExpo} from '../../utils/constants'
+
+import { isExpo } from '../../utils/constants'
 
 export const StartScreen: React.FunctionComponent = observer(props => {
   const version = getVersion()
@@ -34,10 +34,17 @@ export const StartScreen: React.FunctionComponent = observer(props => {
       description: 'Basic application components tests',
     },
   ]
+
   return (
     <>
       <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'}/>
-      <ScrollView contentContainerStyle={styles.Wrapper} bounces={false} {...testID('StartScreen')}>
+      <ScrollView
+        contentContainerStyle={styles.Wrapper}
+        bounces={false}
+        accessible={true}
+        accessibilityLabel='StartScreen'
+        testID='StartScreen'
+      >
         <View style={styles.Header}>
           <View style={styles.Logo}>
             <Text style={styles.LogoText}>PokerBaazi.com</Text>

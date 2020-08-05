@@ -22,7 +22,6 @@ import { palette } from '../../theme/palette'
 // import { LoginInput } from '../../components'
 import { validate } from '../../utils/validate'
 import { Button, Input } from 'react-native-elements'
-import testID from '../../utils/test-id'
 
 const buttonActiveOpacity = 0.6
 
@@ -61,7 +60,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
   }
 
   return (
-    <SafeAreaView style={styles.ParentContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []} {...testID('StartScreen')}>
+    <SafeAreaView style={styles.ParentContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
       <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue_04}/>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
