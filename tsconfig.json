@@ -23,6 +23,7 @@
   ],
   "include": [
     "app",
+    "templates",
     "test",
     "storybook",
     "custom.d.ts"

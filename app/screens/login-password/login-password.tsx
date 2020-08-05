@@ -1,7 +1,7 @@
 import * as React from 'react'
-import { useState } from 'react'
+import { useRef, useState } from "react";
 import { observer } from 'mobx-react-lite'
-import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from "react-native";
 
 import styles from './login-password.styles'
 import { palette } from '../../theme/palette'
@@ -9,6 +9,7 @@ import { validate } from '../../utils/validate'
 import { useStores } from '../../models'
 import { Button, Input } from 'react-native-elements'
 import ViewIcon from './assets/visibility-icon.svg'
+import { useFocusEffect } from "@react-navigation/native";
 
 const passwordConstraints = {
   password: {
@@ -34,6 +35,17 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
     const [password, setPassword] = useState('')
     const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
     const [isPasswordVisible, setPasswordVisible] = useState(false)
+    const passwordRef = useRef(null)
+
+    useFocusEffect(
+      React.useCallback(() => {
+        const task = InteractionManager.runAfterInteractions(() => {
+          passwordRef.current.focus()
+        })
+
+        return () => task.cancel()
+      }, []),
+    )
 
     const onSubmit = async () => {
       Keyboard.dismiss()
@@ -75,6 +87,7 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
                     onSubmitEditing={onSubmit}
                     errorStyle={styles.ErrorText}
                     inputStyle={styles.TextInput}
+                    ref={passwordRef}
                     secureTextEntry={!isPasswordVisible}
                     rightIcon={
                       <TouchableOpacity onPress={togglePasswordVisibility} style={{ width: 20 }}>

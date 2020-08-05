@@ -16,7 +16,6 @@ import { LobbyCashGamesFilterModalProps } from './lobby-cash-games-filter-modal.
 import CheckboxFilled from './assets/checkbox-filled.svg'
 
 const _blindsFilterValues = ['Low', 'Mid', 'High']
-// const _buyInFilterValues = ['Low', 'Mid', 'High']
 const _gameTypeFilterValues = ['Texas', 'PLO']
 const _sortByValues = [
   { label: 'Players: Low to High', value: 0 },

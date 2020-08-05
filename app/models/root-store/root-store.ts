@@ -1,18 +1,43 @@
 import { flow, getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
-import {
-  AUTH_TOKEN,
-  deleteItemAsync,
-  setItemAsync,
-  USER_ID,
-  USER_SESSION_ID,
-} from '../../utils/secure-storage'
 import { UserInformationModel, userInformationModelDefaultValue } from '..'
 import { CashGamesModel } from '../cash-games'
+import * as SecureStore from "expo-secure-store";
 
 /**
  * A RootStore model.
  */
+
+
+const USER_SESSION_ID = 'USER_SESSION_ID'
+const AUTH_TOKEN = 'AUTH_TOKEN'
+const USER_ID = 'USER_ID'
+
+
+const deleteItemAsync = async (
+  key: string,
+  options?: SecureStore.SecureStoreOptions,
+): Promise<void> => {
+  try {
+    return await SecureStore.deleteItemAsync(key, options)
+  } catch {
+    return null
+  }
+}
+
+const setItemAsync = async (
+  key: string,
+  value: string,
+  options?: SecureStore.SecureStoreOptions,
+): Promise<void> => {
+  try {
+    return await SecureStore.setItemAsync(key, value, options)
+  } catch {
+    return null
+  }
+}
+
+
 export const RootStoreModel = types
   .model('RootStore')
   .props({
