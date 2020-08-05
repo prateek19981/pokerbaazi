@@ -57,13 +57,16 @@ export const CashGamesTableListModel = types
       self.isLoading = true
       try {
         // @ts-ignore
-        self.lobbyConnector.on('cashGameTableListResponse', data => self.setList(data))
+        self.lobbyConnector.on('cashGameTableListResponse', data => {
+          self.setList(data)
+          self.lobbyConnector.removeListener('cashGameTableListResponse')
+        })
         yield self.lobbyConnector.getCashGameTableList(gameId, gameType, coinType, bigBlind)
       } catch (err) {
         self.isLoading = false
         console.log('Error at getCashGameTableList(): ', err)
+        self.lobbyConnector.removeListener('cashGameTableListResponse')
       }
-
       return self.list
     })
 
