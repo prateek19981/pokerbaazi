@@ -14,7 +14,7 @@ export default StyleSheet.create({
     paddingLeft: 2,
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.blue_01,
+    color: colors.palette.blue01,
   } as TextStyle,
 
   ContainerView: {
@@ -43,14 +43,14 @@ export default StyleSheet.create({
     borderBottomWidth: 8,
     borderLeftColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.grey_36,
+    borderBottomColor: colors.palette.grey36,
     transform: [{ rotate: '180deg' }],
     margin: 0,
     marginLeft: 8,
   } as TextStyle,
 
   EnterText: {
-    color: colors.palette.grey_9B,
+    color: colors.palette.grey9B,
     fontSize: 12,
     lineHeight: 14,
   } as TextStyle,
@@ -62,7 +62,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   ErrorText: {
-    color: colors.palette.red_AE,
+    color: colors.palette.redAE,
     fontSize: 10,
     lineHeight: 18,
     fontFamily: fonts.regular,
@@ -80,7 +80,7 @@ export default StyleSheet.create({
     top: '51%',
     width: '100%',
     height: 32,
-    color: colors.palette.green_00,
+    color: colors.palette.green00,
     lineHeight: 1,
     fontSize: 1,
     zIndex: 100,
@@ -95,13 +95,13 @@ export default StyleSheet.create({
   NeedHelpText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_9B,
+    color: colors.palette.grey9B,
   } as TextStyle,
 
   NoOtpText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_8B,
+    color: colors.palette.grey8B,
   } as TextStyle,
 
   NumberView: {
@@ -130,13 +130,13 @@ export default StyleSheet.create({
     height: 32,
     width: 32,
     backgroundColor: colors.palette.white,
-    borderColor: colors.palette.grey_BF,
+    borderColor: colors.palette.greyBF,
     borderWidth: 1,
     justifyContent: 'center',
   } as ViewStyle,
 
   PasteText: {
-    backgroundColor: colors.palette.grey_36,
+    backgroundColor: colors.palette.grey36,
     borderRadius: 2,
     padding: 5,
   } as TextStyle,
@@ -144,7 +144,7 @@ export default StyleSheet.create({
   ResendOtpText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.blue_01,
+    color: colors.palette.blue01,
   } as TextStyle,
 
   Root: {
@@ -169,7 +169,7 @@ export default StyleSheet.create({
   } as TextStyle,
 
   TimerText: {
-    color: colors.palette.red_C2,
+    color: colors.palette.redC2,
     fontFamily: fonts.regular,
     fontSize: 12,
   } as TextStyle,

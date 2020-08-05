@@ -14,7 +14,7 @@ export default StyleSheet.create({
     fontSize: 8,
     fontFamily: fonts.regular,
     lineHeight: 9,
-    color: colors.palette.grey_47,
+    color: colors.palette.grey47,
   } as TextStyle,
 
   LogoContainer: {
@@ -33,7 +33,7 @@ export default StyleSheet.create({
     fontSize: 16,
     lineHeight: 19,
     fontFamily: fonts.bold,
-    color: colors.palette.black_30,
+    color: colors.palette.black30,
     overflow: 'visible',
   } as TextStyle,
 
@@ -41,7 +41,7 @@ export default StyleSheet.create({
     fontSize: 16,
     lineHeight: 19,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_70,
+    color: colors.palette.grey70,
     overflow: 'visible',
   } as TextStyle,
 
@@ -126,13 +126,13 @@ export default StyleSheet.create({
 
   logoSuperscriptText: {
     fontSize: 8,
-    color: colors.palette.grey_47,
+    color: colors.palette.grey47,
     lineHeight: 12,
   } as TextStyle,
 
   logoText: {
     fontSize: 24,
-    color: colors.palette.grey_47,
+    color: colors.palette.grey47,
     lineHeight: 36,
   } as TextStyle,
 

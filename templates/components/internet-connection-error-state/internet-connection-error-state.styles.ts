@@ -4,13 +4,13 @@ import { colors } from '../../../app/theme'
 export const internetConnectionErrorStateStyles = StyleSheet.create({
   ErrorDetail: {
     fontSize: 14,
-    color: colors.palette.grey_97,
+    color: colors.palette.grey97,
   } as TextStyle,
 
   ErrorTitle: {
     fontSize: 20,
     fontWeight: '600',
-    color: colors.palette.grey_61,
+    color: colors.palette.grey61,
     lineHeight: 80,
   } as TextStyle,
 
@@ -22,7 +22,7 @@ export const internetConnectionErrorStateStyles = StyleSheet.create({
   } as ImageStyle,
 
   TryAgain: {
-    color: colors.palette.grey_61,
+    color: colors.palette.grey61,
     textDecorationLine: 'underline',
   } as TextStyle,
 

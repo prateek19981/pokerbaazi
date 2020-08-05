@@ -111,8 +111,8 @@ export const PrizeScreen: React.FunctionComponent<PrizeScreenProps> = (() => {
       <Svg height={heightPercentageToDP(9, 9)} width={widthPercentageToDP(90, 90)}>
         <Defs>
           <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-            <Stop offset="0" stopColor={colors.palette.blue_01} stopOpacity="1"/>
-            <Stop offset="1" stopColor={colors.palette.cyan_37} stopOpacity="1"/>
+            <Stop offset="0" stopColor={colors.palette.blue01} stopOpacity="1"/>
+            <Stop offset="1" stopColor={colors.palette.cyan37} stopOpacity="1"/>
           </LinearGradient>
         </Defs>
         <Rect rx={5} ry={5} x="0" y="0" width="100%" height="100%" fill="url(#grad)"/>

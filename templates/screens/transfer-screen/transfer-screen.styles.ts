@@ -7,7 +7,7 @@ export default StyleSheet.create({
   },
   Wrapper: {
     flex: 1,
-    backgroundColor: colors.palette.grey_F2,
+    backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
   Container: {
     paddingHorizontal: 18,
@@ -20,12 +20,12 @@ export default StyleSheet.create({
     marginBottom: 8,
   } as ViewStyle,
   WithdrawalAvailableBalanceText1: {
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
     fontFamily: fonts.regular,
     fontSize: 16,
   } as TextStyle,
   WithdrawalAvailableBalanceText2: {
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
     fontFamily: fonts.medium,
     fontSize: 18,
   } as TextStyle,
@@ -43,7 +43,7 @@ export default StyleSheet.create({
     marginLeft: 10,
   },
   WithdrawalButton: {
-    backgroundColor: colors.palette.green_22,
+    backgroundColor: colors.palette.green22,
     borderRadius: 5,
     paddingVertical: 16,
   } as ViewStyle,
@@ -58,14 +58,14 @@ export default StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
   OtherGreyStaticText: {
-    color: colors.palette.grey_6FC,
+    color: colors.palette.grey61,
     fontSize: 12,
     lineHeight: 14,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   OtherGreySubText: {
-    color: colors.palette.grey_B3,
+    color: colors.palette.greyB3,
     fontSize: 10,
     lineHeight: 12,
     fontFamily: 'FiraSans-Regular',
@@ -75,7 +75,7 @@ export default StyleSheet.create({
     flex: 1,
   } as ViewStyle,
   Arrow: {
-    borderColor: colors.palette.grey_A2,
+    borderColor: colors.palette.greyA2,
     borderTopWidth: 0,
     borderRightWidth: 2,
     borderBottomWidth: 2,

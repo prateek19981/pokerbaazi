@@ -17,33 +17,33 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   ButtonBackgroundChecked: {
-    borderColor: colors.palette.blue_04,
+    borderColor: colors.palette.blue04,
     backgroundColor: colors.palette.transparent,
   } as ViewStyle,
 
   ButtonBorder: {
     borderWidth: 1,
     borderRadius: 6.35,
-    borderColor: colors.palette.grey_9E,
+    borderColor: colors.palette.grey9E,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 7,
   } as ViewStyle,
 
   ButtonBorderChecked: {
-    borderColor: colors.palette.blue_04,
+    borderColor: colors.palette.blue04,
   } as ViewStyle,
 
   ButtonTitle: {
     fontFamily: fonts.regular,
-    color: colors.palette.grey_9E,
+    color: colors.palette.grey9E,
     lineHeight: 17,
     fontSize: 12,
     marginVertical: 5,
   } as TextStyle,
 
   ButtonTitleChecked: {
-    color: colors.palette.blue_04,
+    color: colors.palette.blue04,
   } as TextStyle,
 
   IconContainer: {

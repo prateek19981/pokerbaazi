@@ -100,7 +100,7 @@ export const Otp = props => {
           keyboardAppearance="dark"
           ref={autoFocus}
           contextMenuHidden={true}
-          selectionColor={colors.palette.black_0E}
+          selectionColor={colors.palette.black0E}
           selectTextOnFocus={false}
           onTouchStart={handleTouchStart}
         />
@@ -146,7 +146,7 @@ export const LoginOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
 
   return (
     <View style={styles.Wrapper}>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={colors.palette.blue_04}/>
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={colors.palette.blue04}/>
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         <View style={styles.OtpNumberView}>
           <Text>OTP sent to 9090909090</Text>
