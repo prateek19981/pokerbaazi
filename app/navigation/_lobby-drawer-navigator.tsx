@@ -13,10 +13,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = () => {
   return (
     <Drawer.Navigator
       drawerStyle={styles.DrawerStyle}
-      drawerContentOptions={{
-        activeTintColor: colors.palette.pinkE9,
-        labelStyle: styles.LabelStyle,
-      }}
+      drawerContentOptions={{ activeTintColor: colors.palette.pinkE9, labelStyle: styles.LabelStyle }}
       drawerContent={props => <LobbyDrawerContent />}
     >
       <Drawer.Screen name="lobby-drawer" component={LobbyHomeScreen}/>

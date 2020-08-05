@@ -243,7 +243,7 @@ export const FilterModal: React.FunctionComponent<FilterModalProps> = React.memo
                       style={[
                         styles.FilterTitle,
                         {
-                          color: buttons[index].check[0] ? colors.palette.black_24 : colors.palette.grey_70,
+                          color: buttons[index].check[0] ? colors.palette.black24 : colors.palette.grey70,
                           transform: [
                             {
                               translateY:

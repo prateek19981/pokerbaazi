@@ -4,7 +4,7 @@ import { colors } from '../../../app/theme'
 export const internetConnectionModalStyles = {
   Wrapper: {
     flexDirection: 'row',
-    backgroundColor: colors.palette.grey_E5,
+    backgroundColor: colors.palette.greyE5,
   } as ViewStyle,
 
   ModalStyle: {
@@ -20,13 +20,13 @@ export const internetConnectionModalStyles = {
   SlowConnectionTitle: {
     fontSize: 16,
     fontWeight: '600',
-    color: colors.palette.grey_61,
+    color: colors.palette.grey61,
     lineHeight: 30,
   } as TextStyle,
 
   SlowConnectionSubTitle: {
     fontSize: 12,
-    color: colors.palette.grey_97,
+    color: colors.palette.grey97,
   } as TextStyle,
 
   CloseIconContainer: {

@@ -7,7 +7,7 @@ import { useObserver } from 'mobx-react-lite'
 import { amountInputStyles as styles } from './amount-input.styles'
 import PasswordVisibleIcon from './assets/password-visible-icon.svg'
 import PasswordInvisibleIcon from './assets/password-invisible-icon.svg'
-import { colors } from '../../../theme'
+import { colors } from '../../../app/theme'
 
 import { AmountInputProps } from './amount-input.props'
 
@@ -76,7 +76,7 @@ export const AmountInput: React.FunctionComponent<AmountInputProps> = props => {
           styles.Wrapper,
           customContainerStyle,
           {
-            borderBottomColor: isFieldColorActive ? colors.palette.blue_04 : colors.palette.grey_BF,
+            borderBottomColor: isFieldColorActive ? colors.palette.blue04 : colors.palette.greyBF,
           },
         ]}
       >
@@ -138,7 +138,7 @@ export const AmountInput: React.FunctionComponent<AmountInputProps> = props => {
                 <Animated.Text
                   style={[
                     styles.StaticText,
-                    { color: colors.palette.blue_04 },
+                    { color: colors.palette.blue04 },
                     {
                       opacity: titlePosition.interpolate({
                         inputRange: [0, 1],

@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useEffect, useRef, useState } from 'react'
-import { Dimensions, FlatList, StatusBar, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
+import { FlatList, StatusBar, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 
 import { observer } from 'mobx-react-lite'
 
@@ -27,7 +27,6 @@ import { LobbyTournamentPpl } from './screens/lobby-tournament-ppl/lobby-tournam
 
 import { useNavigation } from '@react-navigation/native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-// import { BlurView } from '@react-native-community/blur'
 import { BlurView } from 'expo-blur'
 import device from '../../utils/device'
 
@@ -323,11 +322,11 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
             indicatorStyle: {
               height: 3,
               width: 52,
-              backgroundColor: colors.palette.blue_04,
+              backgroundColor: colors.palette.blue04,
               marginHorizontal: (width / 4 - 52) / 2,
             },
             showIcon: true,
-            activeTintColor: colors.palette.blue_04,
+            activeTintColor: colors.palette.blue04,
             inactiveTintColor: 'grey',
             labelStyle: { fontSize: 10, justifyContent: 'center', alignItems: 'center' },
             iconStyle: { height: 20, justifyContent: 'center', alignItems: 'center' },

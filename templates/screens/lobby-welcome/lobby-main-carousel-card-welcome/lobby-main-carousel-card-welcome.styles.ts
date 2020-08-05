@@ -9,26 +9,26 @@ export const lobbyMainCarouselCardWelcomeStyles = StyleSheet.create({
   GreetingText: {
     fontSize: 12,
     lineHeight: 24,
-    color: colors.palette.grey_4F,
+    color: colors.palette.grey4F,
   } as TextStyle,
 
   TipDayText: {
     fontSize: 12,
     lineHeight: 14,
-    color: colors.palette.grey_4F,
+    color: colors.palette.grey4F,
   } as TextStyle,
 
   TipText: {
     fontSize: 10,
     lineHeight: 16,
-    color: colors.palette.grey_4F,
+    color: colors.palette.grey4F,
     fontWeight: '600',
   } as TextStyle,
 
   WelcomeText: {
     fontSize: 19,
     lineHeight: 32,
-    color: colors.palette.grey_4F,
+    color: colors.palette.grey4F,
     fontWeight: '600',
   } as TextStyle,
 

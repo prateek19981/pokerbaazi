@@ -323,11 +323,11 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
             indicatorStyle: {
               height: 3,
               width: 52,
-              backgroundColor: colors.palette.blue_04,
+              backgroundColor: colors.palette.blue04,
               marginHorizontal: (width / 4 - 52) / 2,
             },
             showIcon: true,
-            activeTintColor: colors.palette.blue_04,
+            activeTintColor: colors.palette.blue04,
             inactiveTintColor: 'grey',
             labelStyle: { fontSize: 10, justifyContent: 'center', alignItems: 'center' },
             iconStyle: { height: 20, justifyContent: 'center', alignItems: 'center' },
