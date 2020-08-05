@@ -14,4 +14,5 @@ export interface ListItemProps {
   item?: LobbyCashGamesItemInterface
   isLoading?: boolean
   index?: number
+  isPlaceholder: boolean
 }

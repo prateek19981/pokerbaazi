@@ -20,6 +20,7 @@ const Container: React.FunctionComponent<PlaceholderContainerProps> = (props) =>
     tileHeight,
     itemsOnOneTile,
     duration = 5000,
+    fadeDelay = 0,
     angle = 70,
     onAnimationFinished,
   } = props
@@ -36,6 +37,7 @@ const Container: React.FunctionComponent<PlaceholderContainerProps> = (props) =>
   const fadeOutAnimation = Animated.timing(fadeValue, {
     toValue: 0,
     duration: fadeDuration,
+    delay: fadeDelay,
     useNativeDriver: true,
   })
 

@@ -1,6 +1,6 @@
 
 export const fadeInOut = (params) => {
-  const { current: { progress }, layouts } = params
+  const { current: { progress } } = params
 
   return ({
     cardStyle: {

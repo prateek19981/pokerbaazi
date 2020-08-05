@@ -1,5 +1,5 @@
-import React, { useCallback, useRef, useState } from 'react'
-import { Text, View } from 'react-native'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { Text, View, InteractionManager, Platform } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { listStyles as styles } from './list.styles'
@@ -7,12 +7,14 @@ import { ListItem } from '..'
 import { LobbyCashGamesItemInterface } from '../list-item/list-item.props'
 import { AnimatedFlatList, PlaceholderContainer } from '../../../../components'
 import device from '../../../../utils/device'
-
-const listData = require('./assets/data.json')
+import { CashGamesGroupList } from '../../../../models/cash-games/cash-games-group-list/list'
+import { observer } from 'mobx-react-lite'
 
 const width = device.screenWidth
 const ITEM_HEIGHT = 108
 const numberOfPlaceholders = 8
+const isIOS = Platform.OS === 'ios'
+
 const placeholdersData = new Array(numberOfPlaceholders).fill(0)
   .reduce((result, item, index) => {
     const offset = index * ITEM_HEIGHT
@@ -28,63 +30,96 @@ const placeholdersData = new Array(numberOfPlaceholders).fill(0)
     return result
   }, [])
 
+const placeholderData = new Array(numberOfPlaceholders)
+  .fill({ isPlaceholder: true })
+  .map((el, index) => ({ id: `${index}`, ...el }))
+
 export interface LobbyCashGamesListProps {
-  showModal: boolean,
   connected: boolean,
+  groups: CashGamesGroupList
 }
 
 const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) => {
-  const { showModal, connected } = props
+  const { connected, groups = {} } = props
 
   const navigation = useNavigation()
 
+  const isLoading = groups.isLoading
+  const filteredList = groups.filteredList
+  const getCashGameList = groups.getCashGameList
+
   const [isRefreshing, setRefreshing] = useState(false)
+  const [isMount, setMount] = useState(false)
   const [isShimmerFinished, setShimmerFinished] = useState(false)
-  const filteredList = listData
-  const isLoading = false
 
   const info = useRef({
     isLoading,
     isRefreshing,
-    showModal,
     connected,
-  })
+  }).current
 
-  info.current.isLoading = isLoading
-  info.current.isRefreshing = isRefreshing
-  info.current.showModal = showModal
-  info.current.connected = connected
+  info.isLoading = isLoading
+  info.isRefreshing = isRefreshing
+  info.connected = connected
 
   const onPress = useCallback((item: LobbyCashGamesItemInterface) => {
-    navigation.navigate('LobbyCashGamesModal', { item })
+    const {
+      isLoading,
+      isRefreshing,
+    } = info
+
+    if (!isLoading || !isRefreshing) {
+      navigation.navigate('LobbyCashGamesModal', { item })
+    }
   }, [])
 
   const onAnimationFinished = useCallback(() => {
     setShimmerFinished(true)
   }, [])
 
-  const onRefresh = () => {
-    console.warn('onRefresh')
+  const onRefresh = async () => {
+    try {
+      setRefreshing(true)
+      await getCashGameList()
+    } finally {
+      setRefreshing(false)
+    }
   }
+
+  useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(() => {
+      getCashGameList()
+
+      // fix: transition animation
+      setTimeout(() => {
+        setMount(true)
+      }, 200)
+    })
+
+    return () => task.cancel()
+  }, [])
 
   const renderListItem = useCallback(({ item }) => {
     return (
       <ListItem
         item={item}
+        isPlaceholder={!!item.isPlaceholder}
         onPress={onPress}
       />
     )
   }, [])
 
+  const isPlaceholderVisible = !isMount || isLoading
+
   return (
     <View style={styles.Wrapper}>
       <AnimatedFlatList
-        isEmptyList={!filteredList.length && !isShimmerFinished}
-        shouldAnimate={!isLoading && !isRefreshing && isShimmerFinished}
+        isEmptyList={!filteredList.length && !isShimmerFinished && !isPlaceholderVisible}
+        shouldAnimate={!isLoading && !isRefreshing && isShimmerFinished && !isPlaceholderVisible}
         itemHeight={ITEM_HEIGHT}
         layoutMargin={12}
         contentContainerStyle={styles.FlatList}
-        data={filteredList}
+        data={isLoading && !isMount ? placeholderData : filteredList}
         bounces={true}
         overScrollMode={'always'}
         scrollPosition={null}
@@ -96,15 +131,17 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
           <Text>No tables match your filter criteria.</Text>
         }
         scrollEventThrottle={16}
-        ListHeaderComponentStyle={styles.FlatListHeader}
+        ListHeaderComponentStyle={[styles.FlatListHeader,
+          isIOS ? { zIndex: !isShimmerFinished ? 1 : -1 } : { elevation: !isShimmerFinished ? 1 : 0 }]}
         ListHeaderComponent={
           <PlaceholderContainer
             onAnimationFinished={onAnimationFinished}
             containerStyle={styles.Placeholder}
-            visible={isRefreshing || isLoading}
+            visible={isPlaceholderVisible}
             placeholders={placeholdersData}
             itemsOnOneTile={7}
             tileHeight={ITEM_HEIGHT}
+            fadeDelay={500}
           />
         }
       />
@@ -113,4 +150,4 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
   )
 }
 
-export const List: React.FunctionComponent<LobbyCashGamesListProps> = (ListComponent)
+export const List: React.FunctionComponent<LobbyCashGamesListProps> = observer(ListComponent)
