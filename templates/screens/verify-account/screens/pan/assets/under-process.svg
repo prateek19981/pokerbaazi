@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+     viewBox="0 0 24 24">
+  <defs>
+    <style>.a{fill:#d8d6d6;}.b{clip-path:url(#a);}.c{fill:#fb7a19;}.d{fill:#eceff1;}.e{fill:#fafafa;}</style>
+    <clipPath id="a">
+      <rect class="a" width="24" height="24" transform="translate(319 203)"/>
+    </clipPath>
+  </defs>
+  <g class="b" transform="translate(-319 -203)">
+    <g transform="translate(319 203)">
+      <path class="c"
+            d="M24,2.75A2.752,2.752,0,0,0,21.25,0H2.75A2.752,2.752,0,0,0,0,2.75v18.5A2.752,2.752,0,0,0,2.75,24h18.5A2.752,2.752,0,0,0,24,21.25Zm0,0"/>
+      <g transform="translate(-1 -1)">
+        <path class="d" d="M13,18a1,1,0,1,1-1-1A1,1,0,0,1,13,18Zm0,0" transform="translate(1 1)"/>
+        <path class="e" d="M13,14a1,1,0,0,1-2,0V6a1,1,0,0,1,2,0Zm0,0" transform="translate(1 1)"/>
+      </g>
+    </g>
+  </g>
+</svg>

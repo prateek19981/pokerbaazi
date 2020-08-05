@@ -10,7 +10,7 @@ export interface LobbyCashGamesItemInterface {
 }
 
 export interface ListItemProps {
-  onTap?: (item: object) => void
+  onPress?: (item: object) => void
   item?: LobbyCashGamesItemInterface
   isLoading?: boolean
   index?: number
