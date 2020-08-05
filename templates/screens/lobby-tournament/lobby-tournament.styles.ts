@@ -8,7 +8,7 @@ export default StyleSheet.create({
     alignItems: 'center',
   },
   Root: {
-    backgroundColor: colors.palette.grey_F2,
+    backgroundColor: colors.palette.greyF2,
     flex: 1,
     height: '100%',
   } as ViewStyle,
@@ -47,7 +47,7 @@ export default StyleSheet.create({
 
 
   Wrapper: {
-    backgroundColor: colors.palette.blue_04,
+    backgroundColor: colors.palette.blue04,
     justifyContent: 'flex-end',
     paddingHorizontal: 10,
   } as ViewStyle,
@@ -209,7 +209,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   TourneyDetailText: {
-    color: colors.palette.grey_4E,
+    color: colors.palette.grey4F,
     lineHeight: 14,
     fontSize: 12,
     fontFamily: fonts.regular,

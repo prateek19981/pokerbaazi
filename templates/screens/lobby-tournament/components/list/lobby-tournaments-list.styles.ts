@@ -45,6 +45,6 @@ export const lobbyTournamentsListStyles = StyleSheet.create({
     paddingLeft: 45,
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_52,
+    color: colors.palette.grey50,
   } as TextStyle,
 })
