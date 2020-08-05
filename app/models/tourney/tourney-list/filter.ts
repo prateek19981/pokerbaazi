@@ -1,5 +1,5 @@
 import { applySnapshot, Instance, types } from 'mobx-state-tree'
-import { tourneyType, tourneyStatus } from '../../../utils/constants'
+import { tourneyType, tourneyStatus } from '../../constants'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
 
