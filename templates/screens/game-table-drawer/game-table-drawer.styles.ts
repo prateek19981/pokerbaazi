@@ -4,7 +4,7 @@ import { colors, fonts } from '../../../app/theme'
 export default StyleSheet.create({
   Wrapper: {
     flex: 1,
-    backgroundColor: colors.palette.green_29,
+    backgroundColor: colors.palette.green29,
   } as ViewStyle,
 
   ParentContainer: {
@@ -50,7 +50,7 @@ export default StyleSheet.create({
   } as ImageStyle,
 
   CheckBoxActiveImage: {
-    tintColor: colors.palette.blue_01,
+    tintColor: colors.palette.blue01,
     height: 20,
     width: 20,
   } as ImageStyle,
@@ -130,7 +130,7 @@ export default StyleSheet.create({
 
   Line: {
     height: 1,
-    backgroundColor: colors.palette.grey_DB,
+    backgroundColor: colors.palette.greyDB,
   } as ViewStyle,
 
   HelpContainer: {
@@ -159,7 +159,7 @@ export default StyleSheet.create({
   AppVersionText: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_6FC,
+    color: colors.palette.grey61,
     marginTop: 13,
   } as TextStyle,
 

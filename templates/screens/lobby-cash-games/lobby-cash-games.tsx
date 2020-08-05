@@ -271,12 +271,12 @@ export const LobbyCashGames: FunctionComponent<LobbyCashGamesProps> = () => {
                   {filters.map((title, index) => {
                     const titleColor = buttons[index].value[0].interpolate({
                       inputRange: [0, 1],
-                      outputRange: [colors.palette.grey_9E, colors.palette.blue_04],
+                      outputRange: [colors.palette.grey9E, colors.palette.blue04],
                     })
 
                     const borderColor = buttons[index].value[0].interpolate({
                       inputRange: [0, 1],
-                      outputRange: [colors.palette.grey_9E, colors.palette.blue_04],
+                      outputRange: [colors.palette.grey9E, colors.palette.blue04],
                     })
 
                     const iconWidth = buttons[index].value[0].interpolate({

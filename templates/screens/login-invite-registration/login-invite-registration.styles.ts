@@ -14,13 +14,13 @@ export default StyleSheet.create({
   ContactTextOne: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_90,
+    color: colors.palette.grey90,
   } as TextStyle,
 
   ContactTextTwo: {
     paddingLeft: 2,
     fontSize: 12,
-    color: colors.palette.blue_01,
+    color: colors.palette.blue01,
   } as TextStyle,
 
   Form: {
@@ -47,13 +47,13 @@ export default StyleSheet.create({
   LoginTextOne: {
     fontSize: 13,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_57,
+    color: colors.palette.grey57,
   } as TextStyle,
 
   LoginTextTwo: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
     textAlign: 'right',
   } as TextStyle,
 
@@ -83,7 +83,7 @@ export default StyleSheet.create({
 
   RegistrationBonusTextTwo: {
     lineHeight: 20,
-    color: colors.palette.grey_90,
+    color: colors.palette.grey90,
     fontFamily: fonts.regular,
     fontSize: 10,
   } as ViewStyle,
@@ -91,7 +91,7 @@ export default StyleSheet.create({
   RegistrationButton: {
     marginHorizontal: 10,
     marginTop: 25,
-    backgroundColor: colors.palette.blue_04,
+    backgroundColor: colors.palette.blue04,
     borderRadius: 5,
   } as ViewStyle,
 
@@ -103,17 +103,17 @@ export default StyleSheet.create({
     textAlign: 'center',
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_47,
+    color: colors.palette.grey47,
   } as TextStyle,
 
   TermsTextTwo: {
     fontFamily: fonts.medium,
-    color: colors.palette.grey_47,
+    color: colors.palette.grey47,
   } as TextStyle,
 
   Wrapper: {
     flex: 1,
-    backgroundColor: colors.palette.grey_FA,
+    backgroundColor: colors.palette.greyFA,
   } as ViewStyle,
 
   Fill: {
@@ -143,7 +143,7 @@ export default StyleSheet.create({
     marginHorizontal: 10,
     marginTop: 5,
     fontSize: 10,
-    color: colors.palette.red_FF,
+    color: colors.palette.redFF,
   } as TextStyle,
 
   TextInput: {

@@ -214,7 +214,7 @@ export const LobbyOfc: React.FunctionComponent<LobbyOfcScreenProps> = () => {
 
   return (
     <View style={styles.MainContainer}>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={colors.palette.blue_04}/>
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={colors.palette.blue04}/>
       <View
         style={styles.ModalContainer}
       >

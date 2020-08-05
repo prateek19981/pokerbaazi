@@ -68,31 +68,31 @@ export default StyleSheet.create({
 
   TextPrimary: {
     fontSize: 16,
-    color: colors.palette.grey_4F,
+    color: colors.palette.grey4F,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextHeadline: {
     fontSize: 16,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextPrimaryBlack: {
     fontSize: 16,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextMinion: {
     fontSize: 10,
-    color: colors.palette.grey_9D,
+    color: colors.palette.grey9D,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextCaption: {
     fontSize: 12,
-    color: colors.palette.grey_9D,
+    color: colors.palette.grey9D,
     fontFamily: fonts.regular,
   } as TextStyle,
 

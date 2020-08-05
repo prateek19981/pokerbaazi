@@ -3,7 +3,7 @@ import { colors } from '../../../app/theme'
 
 export default StyleSheet.create({
   Root: {
-    backgroundColor: colors.palette.grey_F2,
+    backgroundColor: colors.palette.greyF2,
     flex: 1,
   } as ViewStyle,
   Primary: {

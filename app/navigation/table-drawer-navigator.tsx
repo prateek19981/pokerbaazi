@@ -5,7 +5,7 @@ import styles from '../components/table-drawer/table-drawer.styles'
 import { TableDrawerProps } from '../components/table-drawer/table-drawer.props'
 import { TableDrawerContent } from '../components'
 
-import { LoginUsername } from '../screens'
+import { LobbyHomeScreen } from '../screens'
 
 const Drawer = createDrawerNavigator()
 
@@ -25,7 +25,7 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = () => {
       }}
       drawerContent={props => <TableDrawerContent />}
     >
-      <Drawer.Screen name="game-table-drawer" component={LoginUsername}/>
+      <Drawer.Screen name="game-table-drawer" component={LobbyHomeScreen}/>
     </Drawer.Navigator>
   )
 }

@@ -29,7 +29,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   Root: {
-    backgroundColor: colors.palette.grey_F2,
+    backgroundColor: colors.palette.greyF2,
     flex: 1,
     height: '100%',
   } as ViewStyle,

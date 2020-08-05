@@ -106,13 +106,13 @@ export const lobbyOfcListItemStyles = StyleSheet.create({
     lineHeight: 32,
     fontFamily: fonts.medium,
     opacity: 0.9,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
   } as TextStyle,
 
   ContentText: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_9B,
+    color: colors.palette.grey9B,
     marginLeft: 1,
   } as TextStyle,
 })

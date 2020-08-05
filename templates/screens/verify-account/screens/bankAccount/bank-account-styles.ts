@@ -9,7 +9,7 @@ export default StyleSheet.create({
     flex: 1,
   },
   Root: {
-    backgroundColor: colors.palette.grey_F2,
+    backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
   ScrollableContainer: {
     flexGrow: 1,
@@ -33,7 +33,7 @@ export default StyleSheet.create({
     borderRadius: 8,
     marginHorizontal: 15,
     marginTop: 15,
-    borderColor: colors.palette.green_22,
+    borderColor: colors.palette.green22,
     borderWidth: 1,
 
     shadowColor: colors.palette.shadowColor,
@@ -69,7 +69,7 @@ export default StyleSheet.create({
   AccountDetails: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_6FC,
+    color: colors.palette.grey61,
     marginLeft: 11,
   } as TextStyle,
 
@@ -81,7 +81,7 @@ export default StyleSheet.create({
     height: 50,
     marginHorizontal: 15,
     marginVertical: 20,
-    backgroundColor: colors.palette.green_22,
+    backgroundColor: colors.palette.green22,
     borderRadius: 5,
     alignItems: 'center',
     justifyContent: 'center',
@@ -108,13 +108,13 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   BankAccountDetailsTextOne: {
-    color: colors.palette.grey_B3,
+    color: colors.palette.greyB3,
     fontSize: 10,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   BankAccountDetailsTextTwo: {
-    color: colors.palette.grey_6FC,
+    color: colors.palette.grey61,
     fontSize: 12,
     fontFamily: fonts.regular,
     marginTop: 3,
@@ -130,13 +130,13 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   NoteText: {
-    color: colors.palette.grey_9E,
+    color: colors.palette.grey9E,
     fontSize: 10,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   NoteContentText: {
-    color: colors.palette.red_D5,
+    color: colors.palette.redD5,
     fontSize: 10,
     fontFamily: fonts.regular,
   } as TextStyle,

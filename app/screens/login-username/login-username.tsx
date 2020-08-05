@@ -14,12 +14,10 @@ import {
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
 
-// import { Card } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { loginUsernameStyles as styles } from './login-username.styles'
 import { palette } from '../../theme/palette'
-// import { LoginInput } from '../../components'
 import { validate } from '../../utils/validate'
 import { Button, Input } from 'react-native-elements'
 
@@ -61,7 +59,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
 
   return (
     <SafeAreaView style={styles.ParentContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue_04}/>
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue04}/>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         keyboardVerticalOffset={64}

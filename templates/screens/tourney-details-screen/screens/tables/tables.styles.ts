@@ -64,7 +64,7 @@ export default StyleSheet.create({
 
   TextPrimary: {
     fontSize: 16,
-    color: colors.palette.grey_4F,
+    color: colors.palette.grey4F,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -83,14 +83,14 @@ export default StyleSheet.create({
 
   ThirdItemOfRowText: {
     fontSize: 16,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   Line: {
     marginBottom: 20,
     height: 1,
-    backgroundColor: colors.palette.black_27,
+    backgroundColor: colors.palette.black27,
     opacity: 0.6,
   } as ViewStyle,
 
@@ -119,7 +119,7 @@ export default StyleSheet.create({
 
   TextCaption: {
     fontSize: 12,
-    color: colors.palette.grey_9D,
+    color: colors.palette.grey9D,
     fontFamily: fonts.regular,
   } as TextStyle,
 
