@@ -1,5 +1,50 @@
 import { LobbyConnector } from '../../connector'
 
+function updateGameSettingsResponseHandler(response) {
+  if (!response) {
+    return {
+      userId: null,
+      avatarImage: null,
+      soundType: null,
+      backGroundType: null,
+      tableType: null,
+      backCardType: null,
+      frontCardType: null,
+      showBBDetails: null,
+      showHandStrength: null,
+      showTableSwitching: null,
+      seatPreference: null,
+      autoMuck: null,
+      updatePlayerNotes: null,
+    }
+  }
+
+  function getGameSettingsParams() {
+    return [
+      'avatarImage',
+      'soundType',
+      'backGroundType',
+      'tableType',
+      'backCardType',
+      'frontCardType',
+      'showBBDetails',
+      'showHandStrength',
+      'autoMuck',
+    ]
+  }
+
+  const res: any = {}
+  getGameSettingsParams().map(ele => {
+    res[ele] = response.themeEngineObject[ele]
+  })
+  res.userId = response.userId
+  res.showTableSwitching = response.themeEngineObject.showAutoTableSwitching
+  res.seatPreference = response.themeEngineObject.seatPreferenceDetails
+  res.updatePlayerNotes = 0 // Do not have this param in older server response
+
+  return res
+}
+
 async function updateGameSettings(this: LobbyConnector, config, gameType) {
   const request = {
     type: 'ThemeEngineRequest',
@@ -24,8 +69,7 @@ async function updateGameSettings(this: LobbyConnector, config, gameType) {
   }
 
   try {
-    const response = await this._socket.emitAsync('request', request)
-    this.emit('updatedGameSettings', response)
+    await this._socket.emitAsync('request', request)
   } catch (err) {
     console.error('Error at updateGameSettings: ', err)
     return err
@@ -34,4 +78,11 @@ async function updateGameSettings(this: LobbyConnector, config, gameType) {
 
 export default {
   requestMethod: updateGameSettings,
+  triggerAction: 'ThemeEngineResponse',
+  responseHandlers: [
+    {
+      processMethod: updateGameSettingsResponseHandler,
+      mobxEventName: 'updatedGameSettings',
+    },
+  ],
 }

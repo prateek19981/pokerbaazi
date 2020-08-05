@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../../../theme'
+import { colors, fonts } from '../../theme'
 
 export const cashGamesModalStyles = StyleSheet.create({
   AlignSelf: {
@@ -8,10 +8,11 @@ export const cashGamesModalStyles = StyleSheet.create({
 
   Wrapper: {
     flex: 1,
-    backgroundColor: 'green',
+    backgroundColor: colors.palette.green22
   } as ViewStyle,
 
   ModalStyle: {
+    flex: 1,
     justifyContent: 'flex-end',
     margin: 0,
     backgroundColor: colors.palette.transparent,
@@ -42,7 +43,7 @@ export const cashGamesModalStyles = StyleSheet.create({
 
   TablesText: {
     fontFamily: fonts.regular,
-    color: colors.palette.black_24,
+    color: colors.palette.black24,
     fontSize: 12,
     fontStyle: 'italic',
   } as TextStyle,
@@ -58,7 +59,7 @@ export const cashGamesModalStyles = StyleSheet.create({
   } as ViewStyle,
 
   CloseButtonContainer: {
-    backgroundColor: colors.palette.grey_9D,
+    backgroundColor: colors.palette.grey9D,
     height: 4,
     width: 32,
     borderRadius: 5,
@@ -67,14 +68,14 @@ export const cashGamesModalStyles = StyleSheet.create({
   } as ViewStyle,
 
   CloseHandleContainer: {
-    backgroundColor: colors.palette.grey_9D,
+    backgroundColor: colors.palette.grey9D,
     height: 4,
     width: 32,
     borderRadius: 5,
     alignSelf: 'center',
   } as ViewStyle,
 
-  //------- Header Styles --------- //
+  // ------- Header Styles --------- //
   GameVariantBadge: {
     minWidth: 64,
     height: 20,
@@ -146,17 +147,17 @@ export const cashGamesModalStyles = StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.medium,
     marginLeft: 4,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
   } as TextStyle,
 
   ContentText: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_9E,
+    color: colors.palette.grey9E,
     marginLeft: 3,
   } as TextStyle,
 
-  //-------- Filter buttons Styles ----------//
+  // -------- Filter buttons Styles ----------//
 
   FilterButtonContainer: {
     flexDirection: 'row',
@@ -176,32 +177,32 @@ export const cashGamesModalStyles = StyleSheet.create({
   } as ViewStyle,
 
   ButtonBackgroundChecked: {
-    backgroundColor: colors.palette.blue_4A,
+    backgroundColor: colors.palette.blue4A,
   } as ViewStyle,
 
   ButtonBorder: {
     borderWidth: 1,
     borderRadius: 6.35,
-    borderColor: colors.palette.grey_9E,
+    borderColor: colors.palette.grey9E,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 7,
   } as ViewStyle,
 
   ButtonBorderChecked: {
-    borderColor: colors.palette.blue_04,
+    borderColor: colors.palette.blue04,
   } as ViewStyle,
 
   ButtonTitle: {
     fontFamily: fonts.light,
-    color: colors.palette.grey_9E,
+    color: colors.palette.grey9E,
     lineHeight: 22,
     fontSize: 12,
     marginVertical: 2,
   } as TextStyle,
 
   ButtonTitleChecked: {
-    color: colors.palette.blue_04,
+    color: colors.palette.blue04,
   } as TextStyle,
 
   IconContainer: {
@@ -212,7 +213,7 @@ export const cashGamesModalStyles = StyleSheet.create({
     marginLeft: 8,
   },
 
-  //---------- FlatList Styles ---------//
+  // ---------- FlatList Styles ---------//
 
   FlatListContainer: {
     flex: 1,
@@ -221,10 +222,10 @@ export const cashGamesModalStyles = StyleSheet.create({
   ListHeaderComponent: {
     height: 5,
     borderBottomWidth: 3,
-    borderColor: colors.palette.grey_A2,
+    borderColor: colors.palette.greyA2,
   } as ViewStyle,
 
-  //---------- FlatListCard Styles -------- //
+  // ---------- FlatListCard Styles -------- //
 
   CardContainerWrapper: {
     borderBottomWidth: 0.5
@@ -259,11 +260,11 @@ export const cashGamesModalStyles = StyleSheet.create({
     marginTop: 5,
     marginBottom: 4,
     fontFamily: fonts.regular,
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
   } as TextStyle,
 
   RITText: {
-    backgroundColor: colors.palette.blue_01,
+    backgroundColor: colors.palette.blue01,
     fontSize: 14,
     color: colors.palette.white,
     fontFamily: fonts.bold,
@@ -276,20 +277,20 @@ export const cashGamesModalStyles = StyleSheet.create({
   TableDetailsValues: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_9D,
+    color: colors.palette.grey9D,
   } as TextStyle,
 
   TableDetailsValuesRit: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_9D,
+    color: colors.palette.grey9D,
     marginTop: 2,
   } as TextStyle,
 
   TableDetailsValuesMiddle: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_9D,
+    color: colors.palette.grey9D,
     marginTop: -2,
   } as TextStyle,
 

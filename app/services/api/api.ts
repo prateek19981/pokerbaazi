@@ -3,8 +3,8 @@ import { getGeneralApiProblem } from './api-problem'
 import * as Types from './api.types'
 
 export interface ApiConfig {
-  API_URL: string,
-  API_TIMEOUT: number,
+  API_URL: string
+  API_TIMEOUT: number
 }
 
 /**
@@ -104,8 +104,7 @@ export class Api {
     }
   }
 
-  async login(username, password): Promise<Types.UserAuthResult> {
-    const requestData = { userName: username, password }
+  async login(requestData): Promise<Types.UserAuthResult> {
     const response: ApiResponse<any> = await this.apisauce.post(`/login`, requestData)
 
     if (!response.ok) {

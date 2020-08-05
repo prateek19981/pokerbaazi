@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useCallback } from 'react'
 import { Animated, StatusBar, View, InteractionManager } from 'react-native'
 import Svg, { Ellipse } from 'react-native-svg'
-import { useNavigation, DrawerActions } from '@react-navigation/native'
+import { useNavigation, DrawerActions, useIsFocused } from '@react-navigation/native'
 import { Header } from 'react-native-elements'
 
 import { Carousel, Pagination, HeaderIcon, AvatarIcon } from '../../components'
@@ -46,6 +46,7 @@ const getMainCardInfo = () => {
 
 export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
   const navigation = useNavigation()
+  const isFocused = useIsFocused()
 
   const {
     showStats,
@@ -160,7 +161,7 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
         data={mainCarouselData}
         contentContainerStyle={styles.MainCarouselContent}
         style={styles.MainCarousel}
-        autoplay
+        autoplay={isFocused}
         loop
         interval={4000}
         renderItem={renderMainItem}
