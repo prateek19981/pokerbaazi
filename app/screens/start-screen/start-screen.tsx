@@ -36,8 +36,8 @@ export const StartScreen: React.FunctionComponent = observer(props => {
   ]
   return (
     <>
-      <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'} {...testID('StartScreen')}/>
-      <ScrollView contentContainerStyle={styles.Wrapper} bounces={false}>
+      <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'}/>
+      <ScrollView contentContainerStyle={styles.Wrapper} bounces={false} {...testID('StartScreen')}>
         <View style={styles.Header}>
           <View style={styles.Logo}>
             <Text style={styles.LogoText}>PokerBaazi.com</Text>
