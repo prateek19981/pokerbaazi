@@ -1,5 +1,5 @@
 import React, { FunctionComponent as Component } from 'react'
-import { View, Text, ScrollView } from 'react-native'
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native'
 
 import { styles } from './game-table-ranking-list.styles'
 import { GameTableRankingListProps } from './game-table-ranking-list.props'
@@ -109,7 +109,7 @@ let listData
 
   const listBounty = () => (
     <ScrollView style={styles.ListContainer}>
-      {listData.map((item, index) => (
+      <TouchableOpacity activeOpacity={1}>{listData.map((item, index) => (
         <View key={index.toString()}style={styles.SubContainer}>
           <View style={styles.RankBountyHeader}>
             <Text style={[styles.ListText, { textAlign: 'center'}]}>{item.rank}</Text>
@@ -125,6 +125,7 @@ let listData
           </View>
         </View>
       ))}
+      </TouchableOpacity>
     </ScrollView>
   )
 
@@ -146,7 +147,7 @@ let listData
       }
       { bounty != true ?
       <ScrollView contentContainerStyle={{ paddingBottom: 35}} style={styles.ListContainer}>
-        {listData.map((item, index) => (
+        <TouchableOpacity activeOpacity={1}>{listData.map((item, index) => (
           <View key={index.toString()}style={styles.SubContainer}>
           <View style={styles.RankHeader}>
           <Text style={[styles.ListText, { textAlign: 'center'}]}>{item.rank}</Text>
@@ -159,6 +160,7 @@ let listData
             </View>
           </View>
           ))}
+        </TouchableOpacity>
       </ScrollView> : listBounty()
       }
     </View>

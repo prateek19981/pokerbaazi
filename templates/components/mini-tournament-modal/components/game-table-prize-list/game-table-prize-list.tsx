@@ -1,5 +1,5 @@
 import React, { FunctionComponent as Component } from 'react'
-import { View, Text, Image, ScrollView } from 'react-native'
+import { View, Text, Image, ScrollView, TouchableOpacity } from 'react-native'
 // import { observer } from "mobx-react-lite"
 // import { useStores } from "../../models"
 import { gameTablePrizeListStyles as styles } from './game-table-prize-list.styles'
@@ -110,7 +110,7 @@ export const GameTablePrizeList: Component<GameTablePrizeListProps> = ({
         </View>
       </View>
       <ScrollView contentContainerStyle={styles.Wrapper}>
-        {renderItems()}
+        <TouchableOpacity activeOpacity={1}>{renderItems()}</TouchableOpacity>
       </ScrollView>
     </View>
   ))

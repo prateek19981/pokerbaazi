@@ -1,6 +1,6 @@
-import React, { FunctionComponent as Component } from 'react'
-import { View, Text, ScrollView } from 'react-native'
-import { styles } from './game-table-blind-list.styles'
+import React, { FunctionComponent as Component } from "react";
+import { View, Text, ScrollView, TouchableOpacity } from "react-native";
+import { styles } from "./game-table-blind-list.styles";
 
 export interface GameTableBlindListProps {
 
@@ -13,85 +13,85 @@ export interface GameTableBlindListProps {
  */
 export const GameTableBlindList: Component<GameTableBlindListProps> = () => {
 
-  let listData
+  let listData;
 
   listData = [
     {
       level: 1,
-      blinds: '600/1200',
+      blinds: "600/1200",
       ante: 75,
       mins: 5
     },
     {
       level: 1,
-      blinds: '600/1200',
+      blinds: "600/1200",
       ante: 75,
       mins: 5
     },
     {
       level: 1,
-      blinds: '600/1200',
+      blinds: "600/1200",
       ante: 75,
       mins: 5
     },
     {
       level: 1,
-      blinds: '600/1200',
+      blinds: "600/1200",
       ante: 75,
       mins: 5
     },
     {
       level: 1,
-      blinds: '600/1200',
+      blinds: "600/1200",
       ante: 75,
       mins: 5
     },
     {
       level: 1,
-      blinds: '600/1200',
+      blinds: "600/1200",
       ante: 75,
       mins: 5
     },
     {
       level: 1,
-      blinds: '600/1200',
+      blinds: "600/1200",
       ante: 75,
       mins: 5
     }, {
       level: 1,
-      blinds: '600/1200',
+      blinds: "600/1200",
       ante: 75,
       mins: 5
     },
     {
       level: 1,
-      blinds: '600/1200',
+      blinds: "600/1200",
       ante: 75,
       mins: 5
     },
     {
       level: 1,
-      blinds: '600/1200',
+      blinds: "600/1200",
       ante: 75,
       mins: 5
     },
     {
       level: 1,
-      blinds: '600/1200',
+      blinds: "600/1200",
       ante: 75,
       mins: 5
     },
     {
       level: 1,
-      blinds: '600/1200',
+      blinds: "600/1200",
       ante: 75,
       mins: 5
     }
 
-  ]
+  ];
 
 
-  return  (
+  return (
     <View>
       <View style={styles.ListHeader}>
         <View style={styles.LevelHeader}>
@@ -107,24 +107,26 @@ export const GameTableBlindList: Component<GameTableBlindListProps> = () => {
           <Text style={styles.HeaderText}>Mins</Text>
         </View>
       </View>
-      <ScrollView contentContainerStyle={{ paddingBottom: 35}} style={styles.ListContainer}>
-        {listData.map((item, index) => (
-          <View key={index.toString()}style={styles.SubContainer}>
-            <View style={styles.LevelHeader}>
-              <Text style={[styles.ListText, { textAlign: 'center'}]}>{item.level}</Text>
+      <ScrollView contentContainerStyle={{ paddingBottom: 35 }} style={styles.ListContainer}>
+        <TouchableOpacity activeOpacity={1}>
+          {listData.map((item, index) => (
+            <View key={index.toString()} style={styles.SubContainer}>
+              <View style={styles.LevelHeader}>
+                <Text style={[styles.ListText, { textAlign: "center" }]}>{item.level}</Text>
+              </View>
+              <View style={styles.BlindsHeader}>
+                <Text style={styles.ListText} key={index.toString()}>{item.blinds}</Text>
+              </View>
+              <View style={styles.AnteHeader}>
+                <Text style={styles.ListText} key={index.toString()}>{item.ante}</Text>
+              </View>
+              <View style={styles.MinsHeader}>
+                <Text style={styles.ListText} key={index.toString()}>{item.mins}</Text>
+              </View>
             </View>
-            <View style={styles.BlindsHeader}>
-              <Text style={styles.ListText}key={index.toString()}>{item.blinds}</Text>
-            </View>
-            <View style={styles.AnteHeader}>
-              <Text style={styles.ListText}key={index.toString()}>{item.ante}</Text>
-            </View>
-            <View style={styles.MinsHeader}>
-              <Text style={styles.ListText}key={index.toString()}>{item.mins}</Text>
-            </View>
-          </View>
-        ))}
+          ))}
+        </TouchableOpacity>
       </ScrollView>
     </View>
-  )
-}
+  );
+};
