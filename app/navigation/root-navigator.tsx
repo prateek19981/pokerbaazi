@@ -34,8 +34,8 @@ import {
 import { StorybookRoot } from '../../storybook'
 
 import { LobbyNavigator } from './lobby-navigator'
-// import { LobbyDrawer } from './lobby-drawer-navigator'
-// import { TableDrawer } from './table-drawer-navigator'
+import { LobbyDrawer } from './lobby-drawer-navigator'
+import { TableDrawer } from './table-drawer-navigator'
 
 import { useStores } from '../models'
 import { observer } from 'mobx-react-lite'
@@ -99,7 +99,7 @@ const RootStack = observer(() => {
         cardOverlayEnabled: true,
       }}
     >
-      <Stack.Screen name="Start" component={StartScreen}/>
+      <Stack.Screen name="Start" component={TableDrawer}/>
       {/* <Stack.Screen name="Tests" component={TestsScreen}/> */}
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
       <Stack.Screen
