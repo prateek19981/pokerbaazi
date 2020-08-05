@@ -1,33 +1,90 @@
-import React, { FunctionComponent, useRef, useState, memo } from 'react'
-import { Animated, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import React, { FunctionComponent, useRef, useEffect } from 'react'
+import { Animated, ScrollView, View, InteractionManager } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+import toLower from 'lodash/toLower'
+import { observer } from 'mobx-react-lite'
 
 import styles from './filter-buttons.styles'
-import { colors } from '../../../../theme'
 
-import CrossIcon from './assets/cross-icon.svg'
-import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
+import { AnimatedButton } from './animated-button'
 
-const buttonActiveOpacity = 0.6
 const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
 
 export interface FilterButtonsProps {
+  filterDetails: any
 }
+const ANIMATION_DURATION = 150
 
-export const FilterButtons: FunctionComponent<FilterButtonsProps> = memo(() => {
-  const _filterButton = filters.map(() => useRef(null))
+export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((props) => {
+  const { filterDetails } = props
 
-  const [opacityValue] = useState(new Animated.Value(1))
-  const [opacityValueText] = useState(new Animated.Value(0))
-  const numberOfFilters = 10
+  const totalFilterCount = filterDetails.totalFilterCount
 
   const navigation = useNavigation()
 
-  const buttons = filters.map(() => ({
-    check: useState(false),
-    value: useState(new Animated.Value(0)),
-    state: useState(false),
-  }))
+  const activeButton = useRef(new Animated.Value(0)).current
+  const buttons = useRef(filters.map(el => new Animated.Value(0))).current
+  const timing = useRef(null)
+
+  const getFilterPrams = (filter) => {
+    const isGameType = filter === 'Texas' || filter === 'PLO'
+    const id = isGameType ? 'gameType' : 'blinds'
+    const key = toLower(filter)
+    const value = !!filterDetails[id][key]
+
+    return { id, key, value }
+  }
+
+  const filterValues = filters.map(getFilterPrams)
+
+  useEffect(() => {
+    const newValue = totalFilterCount ? 1 : 0
+    activeButton.setValue(newValue)
+  }, [totalFilterCount])
+
+  useEffect(() => {
+    filterValues.forEach((el, index) => {
+      buttons[index].setValue(el.value ? 1 : 0)
+    })
+  }, filterValues.map(el => el.value))
+
+  const onPressButtonFilter = (index) => {
+    if (timing.current) {
+      timing.current.stop()
+      timing.current = null
+    }
+
+    const animatedButton = buttons[index]
+    const { id, key, value } = filterValues[index]
+
+    const newValue = !value
+
+    timing.current = [Animated.timing(animatedButton, {
+      duration: ANIMATION_DURATION,
+      useNativeDriver: false,
+      toValue: newValue ? 1 : 0,
+    })]
+
+    if (totalFilterCount === 0 && newValue) {
+      timing.current.push(Animated.timing(activeButton, {
+        duration: ANIMATION_DURATION,
+        useNativeDriver: false,
+        toValue: 1,
+      }))
+    } else if (totalFilterCount === 1 && !newValue) {
+      timing.current.push(Animated.timing(activeButton, {
+        duration: ANIMATION_DURATION,
+        useNativeDriver: false,
+        toValue: 0,
+      }))
+    }
+
+    timing.current = Animated.parallel(timing.current).start(() => {
+      InteractionManager.runAfterInteractions(() => {
+        filterDetails.setFilter(id, key, newValue)
+      })
+    })
+  }
 
   return (
     <View style={styles.PanelContainer}>
@@ -40,110 +97,33 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = memo(() => {
           overScrollMode={'always'}
           showsHorizontalScrollIndicator={false}
         >
-          <View>
-            <TouchableOpacity
-              style={styles.OverlayFilterButtonContainer}
-              activeOpacity={buttonActiveOpacity}
-              onPress={() => navigation.navigate('LobbyCashGamesFilterModal')}
-            >
-              <Animated.View
-                style={[
-                  styles.NumberOfFiltersContainer,
-                  {
-                    opacity: opacityValueText,
-                    transform: [
-                      {
-                        scale: opacityValueText.interpolate({
-                          inputRange: [0, 1],
-                          outputRange: [0, 1],
-                        }),
-                      },
-                    ],
-                  },
-                ]}
-              >
-                <Text style={styles.NumberOfFiltersText}>
-                  {numberOfFilters}
-                </Text>
-              </Animated.View>
-              <Animated.View
-                style={[
-                  styles.FilterOverlayIconContainer,
-                  {
-                    opacity: opacityValue,
-                    transform: [
-                      {
-                        scale: opacityValue.interpolate({
-                          inputRange: [0, 1],
-                          outputRange: [0, 1],
-                        }),
-                      },
-                    ],
-                  },
-                ]}
-              >
-                <LobbyFilterIcon height={10} width={10} style={styles.FilterOverlayIcon}/>
-              </Animated.View>
-              <Text style={styles.ButtonTitle}>Filter</Text>
-            </TouchableOpacity>
-          </View>
+          <AnimatedButton
+            key={'button-Filter'}
+            animatedValue={activeButton}
+            title="Filter"
+            iconPosition="left"
+            index={-1}
+            numberOfFilters={totalFilterCount}
+            onPress={() => navigation.navigate('LobbyCashGamesFilterModal')}
+          />
           <ScrollView horizontal>
             {filters.map((title, index) => {
-              const titleColor = buttons[index].value[0].interpolate({
-                inputRange: [0, 1],
-                outputRange: [colors.palette.grey9E, colors.palette.blue04],
-              })
-
-              const borderColor = buttons[index].value[0].interpolate({
-                inputRange: [0, 1],
-                outputRange: [colors.palette.grey9E, colors.palette.blue04],
-              })
-
-              const iconWidth = buttons[index].value[0].interpolate({
-                inputRange: [0, 1],
-                outputRange: [0, 16],
-              })
-
-              const iconOpacity = buttons[index].value[0]
-              const iconScale = buttons[index].value[0]
-
-              const iconContainerStyle = {
-                width: iconWidth,
-                opacity: iconOpacity,
-                transform: [{ scale: iconScale }],
-              }
+              const animatedValue = buttons[index]
 
               return (
-                <TouchableOpacity
+                <AnimatedButton
                   key={'button-' + index}
-                  style={styles.ButtonContainer}
-                  activeOpacity={buttonActiveOpacity}
-                  ref={_filterButton[index]}
-                  onPress={() => console.warn('handleFilterButtonPress')}
-                >
-                  <Animated.View style={styles.ButtonBackground}>
-                    <Animated.View
-                      style={[styles.ButtonBorder, { borderColor }]}
-                    >
-                      <Animated.Text
-                        style={[styles.ButtonTitle, { color: titleColor }]}
-                      >
-                        {title}
-                      </Animated.Text>
-                      <Animated.View
-                        style={[styles.IconContainer, iconContainerStyle]}
-                      >
-                        <CrossIcon height={12} width={12} style={styles.Icon}/>
-                      </Animated.View>
-                    </Animated.View>
-                  </Animated.View>
-                </TouchableOpacity>
+                  animatedValue={animatedValue}
+                  title={title}
+                  iconPosition="right"
+                  index={index}
+                  onPress={onPressButtonFilter}
+                />
               )
             })}
           </ScrollView>
         </ScrollView>
       </View>
     </View>
-
   )
 })

@@ -9,5 +9,6 @@ export interface PlaceholderContainerProps {
   itemsOnOneTile: number
   duration?: number,
   angle?: number
-  onAnimationFinished?: () => void
+  onAnimationFinished?: () => void,
+  fadeDelay?: number
 }

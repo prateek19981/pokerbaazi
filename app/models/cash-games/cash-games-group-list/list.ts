@@ -1,4 +1,4 @@
-import { flow, getParent, types } from 'mobx-state-tree'
+import { flow, getParent, types, ModelInstanceType } from 'mobx-state-tree'
 import { CashGamesItemModel } from './item'
 import { CashGamesGroupFilterModel, defaultFilterValues } from './filter'
 import { CashGames } from '../cash-games'
@@ -56,3 +56,5 @@ export const CashGamesGroupListModel = types
 
     return { getCashGameGroupList, setList }
   })
+
+export interface CashGamesGroupList extends Instance<typeof CashGamesGroupListModel> {}
