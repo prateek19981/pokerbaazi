@@ -7,8 +7,8 @@ import { useNavigation } from '@react-navigation/native'
 // import { color } from '../../../../theme'
 import { GameTableTournamentHeader } from './components/game-table-tournament-header/game-table-tournament-header'
 import { styles } from './mini-tournament-modal.styles'
-import { Color } from '../../../app/utils/colors'
-import constants from '../../../../utils/constants'
+import { Colors } from '../../../app/theme'
+import { Device } from '../../../../utils'
 import { GameTablePrizeList } from './components/game-table-prize-list/game-table-prize-list'
 import { GameTableRankingList } from './components/game-table-ranking-list/game-table-ranking-list'
 import { GameTableTablesList } from './components/game-table-tables-list/game-table-tables-list'
@@ -59,10 +59,10 @@ export const MiniTournamentModal: Component<MiniTournamentModalProps> = memo(({ 
             style: isIOS
               ? { backgroundColor: Color.BLACK_0F }
               : {
-                  paddingBottom: 0,
-                  height: constants.tabBarHeight,
-                  backgroundColor: Color.BLACK_0F,
-                },
+                paddingBottom: 0,
+                height: Device.tabBarHeight,
+                backgroundColor: Color.BLACK_0F,
+              },
             indicatorStyle: {
               height: 3,
               // width: 52,
