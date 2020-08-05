@@ -6,9 +6,7 @@
  */
 import React from 'react'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
-import { createStackNavigator } from '@react-navigation/stack'
-
-import { fadeInOut, fadeInOutBottom } from './cardStyleInterpolator'
+import { createNativeStackNavigator } from 'react-native-screens/native-stack'
 
 import {
   CashierAddCashScreen,
@@ -83,7 +81,7 @@ export type RootParamList = {
   Modal: undefined
 }
 
-const Stack = createStackNavigator<RootParamList>()
+const Stack = createNativeStackNavigator<RootParamList>()
 
 const RootStack = observer(() => {
   const rootStore = useStores()
@@ -92,35 +90,15 @@ const RootStack = observer(() => {
       initialRouteName="LobbyStack"
       screenOptions={{
         headerShown: false,
-        cardStyle: {
-          backgroundColor: 'transparent',
-          opacity: 1
-        },
-        cardOverlayEnabled: true,
       }}
     >
       <Stack.Screen name="Start" component={StartScreen}/>
       {/* <Stack.Screen name="Tests" component={TestsScreen}/> */}
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
-      <Stack.Screen
-        name="Modal"
-        options={{ cardStyleInterpolator: fadeInOut }}
-        component={ModalScreen}
-      />
       {rootStore.isLoggedIn ? (
         <>
           <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
           <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen}/>
-          <Stack.Screen
-            name="LobbyCashGamesFilterModal"
-            options={{ cardStyleInterpolator: fadeInOutBottom, gestureDirection: 'vertical' }}
-            component={LobbyCashGamesFilterModal}
-          />
-          <Stack.Screen
-            name="LobbyCashGamesModal"
-            options={{ cardStyleInterpolator: fadeInOutBottom, gestureDirection: 'vertical' }}
-            component={LobbyCashGamesModal}
-          />
 
           <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
           <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen}/>
@@ -130,6 +108,25 @@ const RootStack = observer(() => {
           <Stack.Screen name="TourneysList" component={TourneysListScreen}/>
           <Stack.Screen name="TourneysListItem" component={TourneysListItemModal}/>
           <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal}/>
+          <Stack.Screen
+            name="LobbyCashGamesFilterModal"
+            // options={{ cardStyleInterpolator: fadeInOutBottom, gestureDirection: 'vertical' }}
+            component={LobbyCashGamesFilterModal}
+          />
+          <Stack.Screen
+            name="LobbyCashGamesModal"
+            // options={{ cardStyleInterpolator: fadeInOutBottom, gestureDirection: 'vertical' }}
+            component={LobbyCashGamesModal}
+          />
+          <Stack.Screen
+            name="Modal"
+            component={ModalScreen}
+            options={{
+              stackAnimation: "fade",
+              stackPresentation: "transparentModal",
+              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
+            }}
+          />
         </>
       ) : (
         <>
@@ -138,12 +135,10 @@ const RootStack = observer(() => {
           <Stack.Screen name="GuestRegister" component={GuestRegisterScreen}/>
           <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen}/>
 
-          <Stack.Screen name="LoginUsername" component={LoginUsername}/>
+          <Stack.Screen name="LoginUsername" component={LobbyCashGamesScreen}/>
           <Stack.Screen name="LoginPassword" component={LoginPassword}/>
         </>
-
       )}
-
     </Stack.Navigator>
   )
 })
