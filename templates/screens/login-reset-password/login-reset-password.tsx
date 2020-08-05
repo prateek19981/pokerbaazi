@@ -18,7 +18,7 @@ export const LoginResetPassword: React.FunctionComponent<LoginForgotPasswordScre
 
   return (
     <SafeAreaView style={styles.Root} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={colors.palette.blue_04}/>
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={colors.palette.blue04}/>
       <ResendMail style={styles.ResendMailIcon}/>
       <Text style={styles.ResendLinkText}>A link to reset password has been sent to</Text>
       <Text style={styles.EmailText}>pokerplayer.pb@gmail.com</Text>

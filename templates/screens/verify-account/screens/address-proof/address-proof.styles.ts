@@ -27,7 +27,7 @@ export default StyleSheet.create({
     borderStyle: 'dashed',
   },
   AddressProofDescription: {
-    color: colors.palette.grey_6FC,
+    color: colors.palette.grey61,
     ...FontSizeAndFamily,
   } as TextStyle,
   AddressProofLogo: {
@@ -49,7 +49,7 @@ export default StyleSheet.create({
   } as ImageStyle,
 
   AddressVerificationAddressNumber: {
-    color: colors.palette.grey_B3,
+    color: colors.palette.greyB3,
     ...FontSizeAndFamily,
   } as TextStyle,
 
@@ -60,7 +60,7 @@ export default StyleSheet.create({
   } as TextStyle,
 
   AddressVerificationButtonWrapper: {
-    backgroundColor: colors.palette.blue_04,
+    backgroundColor: colors.palette.blue04,
     borderRadius: 5,
     height: 50,
     ...middle,
@@ -80,13 +80,13 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   AddressVerificationVerificationText: {
-    color: colors.palette.grey_6FC,
+    color: colors.palette.grey61,
     ...FontSizeAndFamily,
   } as TextStyle,
 
   AddressVerificationWrapper: {
     flexDirection: 'row',
-    borderColor: colors.palette.green_22,
+    borderColor: colors.palette.green22,
     borderRadius: 8,
     height: 66,
     alignItems: 'center',
@@ -97,7 +97,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   DocumentTypeButtonBorderChecked: {
-    borderColor: colors.palette.blue_04,
+    borderColor: colors.palette.blue04,
   } as ViewStyle,
 
   DocumentTypeButtonButtonBorder: {
@@ -105,7 +105,7 @@ export default StyleSheet.create({
     flexDirection: 'row',
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: colors.palette.grey_ADA,
+    borderColor: colors.palette.greyA2,
     ...middle,
   } as ViewStyle,
 
@@ -115,14 +115,14 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   DocumentTypeButtonTitle: {
-    color: colors.palette.grey_9E,
+    color: colors.palette.grey9E,
     fontSize: 12,
     fontFamily: fonts.light,
     marginHorizontal: 8,
   } as TextStyle,
 
   DocumentTypeButtonTitleChecked: {
-    color: colors.palette.blue_04,
+    color: colors.palette.blue04,
   } as TextStyle,
 
   DocumentTypeButtonWrapper: {
@@ -132,16 +132,16 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   ImageValidationNoteDescription: {
-    color: colors.palette.red_D5,
+    color: colors.palette.redD5,
   } as TextStyle,
 
   ImageValidationNoteNote: {
-    color: colors.palette.grey_9E,
+    color: colors.palette.grey9E,
     ...SubFontSizeAndFamily,
   } as TextStyle,
 
   ImageValidationNoteSubDescription: {
-    color: colors.palette.red_D5,
+    color: colors.palette.redD5,
     ...SubFontSizeAndFamily,
   } as TextStyle,
 
@@ -151,7 +151,7 @@ export default StyleSheet.create({
 
   SelectDocumentDescription: {
     flex: 1,
-    color: colors.palette.grey_6FC,
+    color: colors.palette.grey61,
     ...FontSizeAndFamily,
   } as TextStyle,
 
@@ -169,16 +169,16 @@ export default StyleSheet.create({
 
   UploadDocumentButton: {
     flex: 1,
-    backgroundColor: colors.palette.grey_F8,
+    backgroundColor: colors.palette.greyF5,
     ...middle,
     borderRadius: 5,
-    borderColor: colors.palette.grey_C1,
+    borderColor: colors.palette.greyC5,
     borderWidth: 1,
     overflow: 'hidden',
   } as ViewStyle,
 
   UploadDocumentButtonTitle: {
-    color: colors.palette.blue_04,
+    color: colors.palette.blue04,
     fontSize: 12,
     fontFamily: fonts.light,
     marginHorizontal: 8,
@@ -210,10 +210,10 @@ export default StyleSheet.create({
     marginHorizontal: 15,
     borderRadius: 5,
     height: 50,
-    backgroundColor: colors.palette.green_22,
+    backgroundColor: colors.palette.green22,
     ...middle,
   } as ViewStyle,
   Wrapper: {
-    backgroundColor: colors.palette.grey_F2,
+    backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
 })

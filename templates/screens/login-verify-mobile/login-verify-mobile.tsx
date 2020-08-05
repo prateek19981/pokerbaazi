@@ -30,7 +30,7 @@ export const LoginVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
 
   return (
     <View style={styles.Wrapper}>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={colors.palette.blue_04}/>
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={colors.palette.blue04}/>
       <ScrollView
         contentContainerStyle={styles.ScrollContainer}
         keyboardShouldPersistTaps={'handled'}

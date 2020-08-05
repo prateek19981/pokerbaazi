@@ -16,7 +16,7 @@ export default StyleSheet.create({
 
   TopContainer: {
     height: 90,
-    backgroundColor: colors.palette.blue_04,
+    backgroundColor: colors.palette.blue04,
   } as ViewStyle,
 
   InputContainer: {
@@ -36,7 +36,7 @@ export default StyleSheet.create({
   IndicatorStyle: {
     height: 3,
     width: 107,
-    backgroundColor: colors.palette.blue_04,
+    backgroundColor: colors.palette.blue04,
     marginHorizontal: (width / 2 - 107) / 2,
   },
 
@@ -51,7 +51,7 @@ export default StyleSheet.create({
     height: 40,
     width: 140,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_B1,
+    color: colors.palette.greyB1,
     fontSize: 14,
     lineHeight: 17,
     marginLeft: 20,
@@ -62,7 +62,7 @@ export default StyleSheet.create({
     position: 'absolute',
     right: 17,
     fontFamily: fonts.regular,
-    color: colors.palette.blue_04,
+    color: colors.palette.blue04,
     fontSize: 14,
     lineHeight: 17,
     alignSelf: 'center',

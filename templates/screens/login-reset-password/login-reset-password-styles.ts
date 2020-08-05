@@ -5,7 +5,7 @@ export default StyleSheet.create({
   BlueText: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.blue_01,
+    color: colors.palette.blue01,
     paddingLeft: 2,
   } as TextStyle,
 
@@ -21,7 +21,7 @@ export default StyleSheet.create({
     height: 69,
     backgroundColor: colors.palette.white,
     borderRadius: 4,
-    borderColor: colors.palette.grey_EC,
+    borderColor: colors.palette.greyEC,
     borderWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',
@@ -31,7 +31,7 @@ export default StyleSheet.create({
   EmailText: {
     lineHeight: 19,
     fontSize: 16,
-    color: colors.palette.black_3C,
+    color: colors.palette.black3C,
     fontFamily: fonts.medium,
     alignSelf: 'center',
     marginTop: 7,
@@ -40,12 +40,12 @@ export default StyleSheet.create({
   GreyText: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_8B,
+    color: colors.palette.grey8B,
   } as TextStyle,
 
   GreyTextFirst: {
     fontSize: 14,
-    color: colors.palette.grey_8B,
+    color: colors.palette.grey8B,
     marginTop: 38,
     alignSelf: 'center',
   } as TextStyle,
@@ -53,7 +53,7 @@ export default StyleSheet.create({
   GreyTextSecond: {
     marginLeft: 14,
     fontSize: 14,
-    color: colors.palette.grey_8B,
+    color: colors.palette.grey8B,
   } as TextStyle,
 
   MailIcon: {
@@ -64,7 +64,7 @@ export default StyleSheet.create({
     lineHeight: 17,
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.blue_01,
+    color: colors.palette.blue01,
     alignSelf: 'center',
     marginTop: 7,
   } as TextStyle,
@@ -73,7 +73,7 @@ export default StyleSheet.create({
     lineHeight: 14,
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_9B,
+    color: colors.palette.grey9B,
     alignSelf: 'center',
     marginTop: 29,
   } as TextStyle,
@@ -90,7 +90,7 @@ export default StyleSheet.create({
 
   Root: {
     flex: 1,
-    backgroundColor: colors.palette.grey_F5,
+    backgroundColor: colors.palette.greyF5,
   } as ViewStyle,
 
   ContactUsContainer: {

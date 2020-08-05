@@ -15,7 +15,7 @@ export default StyleSheet.create({
   },
   Root: {
     flex: 1,
-    backgroundColor: colors.palette.grey_F2,
+    backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
 
   CashBalanceTitle: {
@@ -35,14 +35,14 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   StaticText: {
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
     fontSize: 16,
     fontFamily: fonts.regular,
     lineHeight: 19,
   } as TextStyle,
 
   BalanceText: {
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
     fontSize: 18,
     lineHeight: 22,
     fontFamily: fonts.medium,
@@ -65,7 +65,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   Arrow: {
-    borderColor: colors.palette.grey_A2,
+    borderColor: colors.palette.greyA2,
     borderTopWidth: 0,
     borderRightWidth: 2,
     borderBottomWidth: 2,
@@ -93,14 +93,14 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   OtherGreyStaticText: {
-    color: colors.palette.grey_6FC,
+    color: colors.palette.grey61,
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 14,
   } as TextStyle,
 
   OtherGreySubText: {
-    color: colors.palette.grey_B3,
+    color: colors.palette.greyB3,
     fontFamily: fonts.regular,
     fontSize: 10,
     lineHeight: 12,
@@ -133,14 +133,14 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   AmountText: {
-    color: colors.palette.black_27,
+    color: colors.palette.black27,
     fontFamily: fonts.regular,
     fontSize: 14,
     lineHeight: 17,
   } as TextStyle,
 
   GreenText: {
-    color: colors.palette.green_22,
+    color: colors.palette.green22,
     fontFamily: fonts.regular,
     fontSize: 14,
     lineHeight: 17,
@@ -155,7 +155,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   SeparatorView: {
-    backgroundColor: colors.palette.grey_DB,
+    backgroundColor: colors.palette.greyDB,
     height: 1,
     borderRadius: 2,
     marginTop: 10,
@@ -174,12 +174,12 @@ export default StyleSheet.create({
     height: 32,
     width: 92,
     borderRadius: 2,
-    borderColor: colors.palette.blue_04,
+    borderColor: colors.palette.blue04,
     borderWidth: 1,
   } as ViewStyle,
 
   AddDefaultMoneyText: {
-    color: colors.palette.blue_04,
+    color: colors.palette.blue04,
     fontFamily: fonts.regular,
     fontSize: 14,
     lineHeight: 17,
@@ -194,7 +194,7 @@ export default StyleSheet.create({
 
   AddCashButton: {
     height: 50,
-    backgroundColor: colors.palette.green_22,
+    backgroundColor: colors.palette.green22,
     borderRadius: 5,
     justifyContent: 'center',
     alignItems: 'center',
@@ -202,7 +202,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   DescriptiveText: {
-    color: colors.palette.grey_B3,
+    color: colors.palette.greyB3,
     fontFamily: fonts.regular,
     fontSize: 10,
     lineHeight: 12,
@@ -215,7 +215,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   DescriptiveRedText: {
-    color: colors.palette.red_D5,
+    color: colors.palette.redD5,
     fontFamily: fonts.regular,
     fontSize: 10,
     lineHeight: 12,
@@ -223,7 +223,7 @@ export default StyleSheet.create({
   } as TextStyle,
 
   CurrencyText: {
-    color: colors.palette.blue_04,
+    color: colors.palette.blue04,
     fontFamily: fonts.regular,
     fontSize: 22,
     lineHeight: 27,
@@ -231,7 +231,7 @@ export default StyleSheet.create({
   } as TextStyle,
 
   AddCurrencyTextInput: {
-    color: colors.palette.blue_04,
+    color: colors.palette.blue04,
     fontFamily: fonts.regular,
     fontSize: 22,
     height: 25,
@@ -244,7 +244,7 @@ export default StyleSheet.create({
     height: 12,
     width: 12,
     borderRadius: 24,
-    backgroundColor: colors.palette.blue_04,
+    backgroundColor: colors.palette.blue04,
     marginLeft: 7,
   } as ViewStyle,
 
@@ -252,7 +252,7 @@ export default StyleSheet.create({
     flexDirection: 'row',
     height: 35,
     width: 106,
-    borderColor: colors.palette.blue_04,
+    borderColor: colors.palette.blue04,
     borderRadius: 6,
     borderWidth: 1,
     alignItems: 'center',
@@ -260,7 +260,7 @@ export default StyleSheet.create({
   } as ViewStyle,
 
   CouponCodeText: {
-    color: colors.palette.blue_04,
+    color: colors.palette.blue04,
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 14,
@@ -300,7 +300,7 @@ export default StyleSheet.create({
     fontSize: 22,
     height: 30,
     paddingHorizontal: 0,
-    color: colors.palette.blue_04,
+    color: colors.palette.blue04,
   } as TextStyle,
 
   MobilePrefixContainer: {
@@ -314,7 +314,7 @@ export default StyleSheet.create({
 
   MobilePrefixStaticText: {
     lineHeight: 30,
-    color: colors.palette.blue_04,
+    color: colors.palette.blue04,
     fontSize: 22,
   } as TextStyle,
 
