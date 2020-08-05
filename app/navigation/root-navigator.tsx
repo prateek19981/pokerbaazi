@@ -111,12 +111,12 @@ const RootStack = observer(() => {
           <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen}/>
           <Stack.Screen
             name="LobbyCashGamesFilterModal"
-            options={{ cardStyleInterpolator: fadeInOutBottom }}
+            options={{ cardStyleInterpolator: fadeInOutBottom, gestureDirection: 'vertical' }}
             component={LobbyCashGamesFilterModal}
           />
           <Stack.Screen
             name="LobbyCashGamesModal"
-            options={{ cardStyleInterpolator: fadeInOutBottom }}
+            options={{ cardStyleInterpolator: fadeInOutBottom, gestureDirection: 'vertical' }}
             component={LobbyCashGamesModal}
           />
 
