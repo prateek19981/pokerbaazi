@@ -32,7 +32,7 @@ async function getUserTopUpAvailability(this: TableConnector, roomId, index, ove
   try {
     const response = await this._socket.emitAsync('request', request)
     const res = extractInfo(response.classObj)
-    this.emit('topUpLoad', res)
+    this.emit('topUpAvailability', res)
   } catch (err) {
     console.error('Error at getUserTopUpAvailability: ', err)
     return err

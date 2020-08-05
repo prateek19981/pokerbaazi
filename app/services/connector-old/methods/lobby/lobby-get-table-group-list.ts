@@ -27,8 +27,8 @@ const parseTableGroupListData = data => {
   return result.sort((a, b) => b.playersCount - a.playersCount)
 }
 
-async function getTableGroupList(this: LobbyConnector, lobbyId, gameType, authToken) {
-  const socket = await this.getSocket(authToken)
+async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
+  const socket = await this.getSocket()
 
   const request = {
     type: 'TableRequest',
@@ -46,8 +46,7 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType, authTo
     const output = parseTableGroupListData(response)
     this.emit('tableGroupListResponse', output)
   } catch (err) {
-    console.error('Error at getTableGroupList: ', err)
-    return err
+    throw new Error('Error at getTableGroupList: ' + err)
   }
 }
 

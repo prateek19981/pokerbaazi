@@ -60,6 +60,7 @@ import tableTopUpUserChips from './methods/table/table-top-up-user-chips'
 import tableUpdatePlayerNotes from './methods/table/table-update-player-notes'
 import tableUserSitOut from './methods/table/table-user-sit-out'
 import tableUserTurnRemainingTime from './methods/table/table-user-turn-remaining-time'
+import tableWinnerDetailsAction from './methods/table/table-winner-details-action'
 
 import tourneyGetDetails from './methods/tourney/tourney-get-details'
 import tourneyMessages from './methods/tourney/tourney-messages'
@@ -172,7 +173,7 @@ export class LoginConnector extends BaseConnector {
 
   getSocket(authToken): SocketClient {
     const config = this.getConfig()
-    const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + authToken } } // TODO: Fix and make it work
+    const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + authToken } }
     const url = `${config.OLD_LOBBY}/ws/mainLobby`
     return this.openSocket(url, params)
   }
@@ -198,16 +199,16 @@ export class LobbyConnector extends BaseConnector {
   }
 
   getLobbyModules() {
-    return [lobbyRefreshCashGameList]
+    return [lobbyRefreshCashGameList, lobbyGetUserCashierDetails, lobbyUpdateGameSettings]
   }
 
   getSession() {
     return this._session
   }
 
-  getSocket(authToken): SocketClient {
+  getSocket(): SocketClient {
     const config = this.getConfig()
-    const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + authToken } } // TODO: Fix and make it work
+    const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + this._session.SESSION_ID } }
     const url = `${config.OLD_LOBBY}/ws/mainLobby`
     this.setModules(this.getLobbyModules())
     return this.openSocket(url, params)
@@ -284,6 +285,7 @@ export class TableConnector extends BaseConnector {
       tableTopUpUserChips,
       tableUpdatePlayerNotes,
       tableUserSitOut,
+      tableWinnerDetailsAction,
     ]
   }
 
@@ -292,10 +294,10 @@ export class TableConnector extends BaseConnector {
     const params = {
       ...SOCKET_PARAMS,
       query: { cookie: 'authToken=' + this.lobbyConnector.getSession().SESSION_ID },
-    } // TODO: Fix and make it work
+    }
 
-    const url = config.OLD_TABLE + '/ws/' + (lobbyId === '1' ? roomId : `${serverId}:${tournamentId}T${roomId}`)
-
+    const url =
+      config.OLD_TABLE + '/ws/' + (lobbyId === 1 ? roomId : `${serverId}:${tournamentId}T${roomId}`)
     this.setModules(this.getTableModules())
 
     return this.openSocket(url, params)
@@ -332,7 +334,11 @@ export class TourneyConnector extends BaseConnector {
       query: { cookie: 'authToken=' + this.lobbyConnector.getSession().SESSION_ID },
     }
 
-    const url = config.OLD_TOURNEY_TABLE + '/ws/' + `${serverId}:${tournamentId}T` + (lobbyId === '2' ? `D` : `${roomId}`)
+    const url =
+      config.OLD_TOURNEY_TABLE +
+      '/ws/' +
+      `${serverId}:${tournamentId}T` +
+      (lobbyId === 2 ? `D` : `${roomId}`)
 
     this.setModules(this.getTourneyModules())
 
