@@ -106,6 +106,9 @@ export const RootStoreModel = types
       })
       try {
         yield lobbyConnector.getTableGroupList(1, 1)
+        // lobbyConnector.createTableConnector(103329, 1, 1, 1)
+        // lobbyConnector.createTableConnector(103329, 1, 1, 1)
+        // lobbyConnector.createTableConnector(103329, 1, 1, 1)
         self.setData({
           sessionId: '',
           authToken: '',

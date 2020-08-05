@@ -126,7 +126,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   openSocket(url, params): SocketClient {
     if (!this._socket) {
       const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
-      socket.on('connect_error', err => console.log(JSON.stringify(err)))
+      socket.on('connect_error', err => console.log('SOCKET_ERROR' + JSON.stringify(err)))
       socket.on('response', data => this.handleAutoResponse(data))
       socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
         return new Promise((resolve, reject) => {
@@ -367,9 +367,9 @@ export class LobbyConnector extends BaseConnector {
     if (connectorsLength < MAX_TABLE_CONNECTIONS) {
       const connector = new TableConnector(this, this.getConfig())
       const socket = connector.getSocket(roomId, tournamentId, serverId, lobbyId)
-      // console.log(socket.id)
-      this.tableConnectors[socket.id] = connector
-      return this.tableConnectors[socket.id]
+      // console.log('createTableConnector', socket)
+      this.tableConnectors[socket.ids] = connector
+      return this.tableConnectors[socket.ids]
     } else {
       console.warn(`Already created maximum(${MAX_TABLE_CONNECTIONS}) connections allowed.`)
       return null
@@ -399,9 +399,9 @@ export class LobbyConnector extends BaseConnector {
     if (connectorsLength < MAX_TOURNEY_CONNECTIONS) {
       const connector = new TourneyConnector(this, this.getConfig())
       const socket = connector.getSocket(roomId, tournamentId, serverId, lobbyId)
-      // console.log(socket.id)
-      this.tourneyConnectors[socket.id] = connector
-      return this.tourneyConnectors[socket.id]
+      // console.log(socket.ids)
+      this.tourneyConnectors[socket.ids] = connector
+      return this.tourneyConnectors[socket.ids]
     } else {
       console.warn(`Already created maximum(${MAX_TOURNEY_CONNECTIONS}) connections allowed.`)
       return null
