@@ -3,9 +3,11 @@ import { FunctionComponent, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { Header, Tooltip } from 'react-native-elements'
+import { useObserver } from 'mobx-react-lite'
 
 import { LobbyReconnectingLoader, HeaderIcon } from '../../components'
 import { colors } from '../../theme'
+import { useStores } from '../../models'
 
 import { List, FilterButtons } from './components'
 import styles from './lobby-cash-games.styles'
@@ -44,6 +46,7 @@ const dropDownData = [{
 
 export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () => {
   const [isShowReconnectingLoader] = useState(false)
+  const store = useStores()
 
   const navigation = useNavigation()
 
@@ -110,9 +113,14 @@ export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () =
         centerComponent={getCenterComponent()}
         rightComponent={getRightComponent()}
       />
-      <FilterButtons />
+      <FilterButtons
+        filterDetails={store.CashGameStore.groups.filterDetails}
+      />
       <View style={styles.ListContainer}>
-        <List showModal={false} connected={true}/>
+        <List
+          connected={!isShowReconnectingLoader}
+          groups={store.CashGameStore.groups}
+        />
       </View>
       {isShowReconnectingLoader && <LobbyReconnectingLoader visible={false}/>}
     </View>

@@ -83,6 +83,7 @@ const Stack = createNativeStackNavigator<RootParamList>()
 
 const RootStack = observer(() => {
   const rootStore = useStores()
+
   return (
     <Stack.Navigator initialRouteName="LobbyStack" screenOptions={{ headerShown: false }}>
 
@@ -100,8 +101,22 @@ const RootStack = observer(() => {
           <Stack.Screen name="CashierVerification" component={CashierVerificationScreen}/>
           <Stack.Screen name="CashierTransactions" component={CashierTransactionsScreen}/>
 
-          <Stack.Screen name="LobbyCashGamesFilterModal" component={LobbyCashGamesFilterModal}/>
-          <Stack.Screen name="LobbyCashGamesModal" component={LobbyCashGamesModal}/>
+          <Stack.Screen
+            name="LobbyCashGamesFilterModal"
+            options={{
+              stackPresentation: "formSheet",
+              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
+            }}
+            component={LobbyCashGamesFilterModal}
+          />
+          <Stack.Screen
+            name="LobbyCashGamesModal"
+            options={{
+              stackPresentation: "formSheet",
+              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
+            }}
+            component={LobbyCashGamesModal}
+          />
 
           <Stack.Screen
             name="Modal"

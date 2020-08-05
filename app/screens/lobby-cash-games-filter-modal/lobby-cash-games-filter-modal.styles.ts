@@ -1,6 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../../app/theme'
 
+export const MENU_ITEM_HEIGHT = 48
+
 export const filterModalStyles = StyleSheet.create({
   EnableFilterButton: {
     borderRadius: 8,
@@ -112,7 +114,7 @@ export const filterModalStyles = StyleSheet.create({
     borderLeftColor: colors.palette.blue04,
     borderLeftWidth: 4,
     backgroundColor: colors.palette.white,
-    height: 48,
+    height: MENU_ITEM_HEIGHT,
     left: 0,
     top: 0,
     width: '100%',
@@ -120,7 +122,7 @@ export const filterModalStyles = StyleSheet.create({
 
   Filter: {
     padding: 8,
-    height: 48,
+    height: MENU_ITEM_HEIGHT,
     justifyContent: 'center',
   } as ViewStyle,
 
