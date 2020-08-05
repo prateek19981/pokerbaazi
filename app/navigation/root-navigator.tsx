@@ -110,12 +110,18 @@ const RootStack = observer(() => {
           <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal}/>
           <Stack.Screen
             name="LobbyCashGamesFilterModal"
-            // options={{ cardStyleInterpolator: fadeInOutBottom, gestureDirection: 'vertical' }}
+            options={{
+              stackPresentation: "formSheet",
+              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
+            }}
             component={LobbyCashGamesFilterModal}
           />
           <Stack.Screen
             name="LobbyCashGamesModal"
-            // options={{ cardStyleInterpolator: fadeInOutBottom, gestureDirection: 'vertical' }}
+            options={{
+              stackPresentation: "formSheet",
+              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
+            }}
             component={LobbyCashGamesModal}
           />
           <Stack.Screen

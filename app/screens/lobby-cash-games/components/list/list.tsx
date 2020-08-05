@@ -137,7 +137,7 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
           <PlaceholderContainer
             onAnimationFinished={onAnimationFinished}
             containerStyle={styles.Placeholder}
-            visible={isPlaceholderVisible}
+            visible={isPlaceholderVisible && !isRefreshing}
             placeholders={placeholdersData}
             itemsOnOneTile={7}
             tileHeight={ITEM_HEIGHT}
