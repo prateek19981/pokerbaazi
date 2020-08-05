@@ -1,12 +1,16 @@
 import { getParent, Instance, types } from 'mobx-state-tree'
 import { RootStore } from '..'
 import { TourneyListModel } from './tourney-list/list'
+import {
+  defaultTourneyDetailsModelValues,
+  TourneyDetailsModel,
+} from './tourney-details/tourney-details'
 
 export const TourneyModel = types
   .model('Tourney')
   .props({
     tourney: types.optional(TourneyListModel, {}),
-    // tables: types.optional(TourneyTableListModel, {}),
+    tourneyDetails: types.optional(TourneyDetailsModel, defaultTourneyDetailsModelValues),
   })
   .views(self => ({
     get lobbyConnector() {

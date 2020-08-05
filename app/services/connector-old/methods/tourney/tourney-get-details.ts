@@ -46,8 +46,15 @@ function tourneyDetailsResponseHandler(response) {
   return res
 }
 
-async function getDetails(this: TourneyConnector, tournamentId, serverId, gameType, lobbyId) {
-  const _socket = await this.getSocket(tournamentId, serverId, serverId, lobbyId)
+async function getDetails(
+  this: TourneyConnector,
+  roomId,
+  tournamentId,
+  serverId,
+  gameType,
+  lobbyId,
+) {
+  // const _socket = await this.getSocket(roomId, tournamentId, serverId, lobbyId)
 
   const request = {
     type: 'TournamentDetailsRequest',
@@ -60,7 +67,7 @@ async function getDetails(this: TourneyConnector, tournamentId, serverId, gameTy
   }
 
   try {
-    const response = await _socket.emitAsync('request', request)
+    const response = await this._socket.emitAsync('request', request)
     this.emit('tourneyDetailsResponse', tourneyDetailsResponseHandler)
   } catch (err) {
     console.error('Error at getDetails: ', err)

@@ -72,6 +72,7 @@ import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import tourneyUserStatus from './methods/tourney/tourney-user-status'
+import { cyrb53 } from '../../utils/id-generator'
 
 const DEFAULT_RESPONSE_TIMEOUT = 5000
 const MAX_TABLE_CONNECTIONS = 3
@@ -358,18 +359,18 @@ export class LobbyConnector extends BaseConnector {
    */
   private tableConnectors = {}
 
-  getTableConnector = id => this.tableConnectors[id]
-
   getTableConnectors = () => this.tableConnectors
 
   createTableConnector = (roomId, tournamentId, serverId, lobbyId) => {
     const connectorsLength = Object.keys(this.tableConnectors).length
-    if (connectorsLength < MAX_TABLE_CONNECTIONS) {
+    const id = cyrb53(`tourney-${roomId}-${tournamentId}-${serverId}-${lobbyId}`)
+    if (this.tableConnectors[id]) {
+      return this.tableConnectors[id]
+    } else if (connectorsLength < MAX_TABLE_CONNECTIONS) {
       const connector = new TableConnector(this, this.getConfig())
       const socket = connector.getSocket(roomId, tournamentId, serverId, lobbyId)
-      // console.log('createTableConnector', socket)
-      this.tableConnectors[socket.ids] = connector
-      return this.tableConnectors[socket.ids]
+      this.tableConnectors[id] = connector
+      return this.tableConnectors[id]
     } else {
       console.warn(`Already created maximum(${MAX_TABLE_CONNECTIONS}) connections allowed.`)
       return null
@@ -390,18 +391,19 @@ export class LobbyConnector extends BaseConnector {
 
   private tourneyConnectors = {}
 
-  getTourneyConnector = id => this.tourneyConnectors[id]
-
   getTourneyConnectors = () => this.tourneyConnectors
 
   createTourneyConnector = (roomId, tournamentId, serverId, lobbyId) => {
     const connectorsLength = Object.keys(this.tourneyConnectors).length
-    if (connectorsLength < MAX_TOURNEY_CONNECTIONS) {
+
+    const id = cyrb53(`tourney-${roomId}-${tournamentId}-${serverId}-${lobbyId}`)
+    if (this.tourneyConnectors[id]) {
+      return this.tourneyConnectors[id]
+    } else if (connectorsLength < MAX_TOURNEY_CONNECTIONS) {
       const connector = new TourneyConnector(this, this.getConfig())
       const socket = connector.getSocket(roomId, tournamentId, serverId, lobbyId)
-      // console.log(socket.ids)
-      this.tourneyConnectors[socket.ids] = connector
-      return this.tourneyConnectors[socket.ids]
+      this.tourneyConnectors[id] = connector
+      return this.tourneyConnectors[id]
     } else {
       console.warn(`Already created maximum(${MAX_TOURNEY_CONNECTIONS}) connections allowed.`)
       return null

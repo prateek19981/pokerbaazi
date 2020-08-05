@@ -45,11 +45,15 @@ export const TourneyListModel = types
 
       try {
         // @ts-ignore
-        self.lobbyConnector.on('tourneyGroupListResponse', data => self.setList(data))
+        self.lobbyConnector.on('tourneyGroupListResponse', data => {
+          self.setList(data)
+          self.lobbyConnector.removeListener('tourneyGroupListResponse')
+        })
         yield self.lobbyConnector.getTableGroupList(lobbyType.tourney, 1)
       } catch (err) {
         self.isLoading = false
         console.log('Error at getTourneyList: ', err)
+        self.lobbyConnector.removeListener('tourneyGroupListResponse')
       }
     })
 
