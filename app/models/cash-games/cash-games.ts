@@ -1,6 +1,7 @@
-import { flow, getEnv, types } from 'mobx-state-tree'
+import { flow, getParent, types } from 'mobx-state-tree'
 import { CashGamesItemModel } from './cash-games-item'
 import { CashGamesFilterModel, defaultFilterValues } from './cash-games-filter'
+import { RootStore } from '..'
 
 export const CashGamesModel = types
   .model('CashGames')
@@ -11,7 +12,7 @@ export const CashGamesModel = types
     isLoading: false,
   })
   .actions(self => {
-    const lobbyConnector = getEnv(self).lobbyConnector
+    const lobbyConnector = getParent<RootStore>(self).lobbyConnector
 
     const setList = list => {
       self.list = list
