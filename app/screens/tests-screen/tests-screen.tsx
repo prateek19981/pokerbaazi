@@ -1,16 +1,11 @@
 import React, { useCallback, useEffect, useMemo } from 'react'
 import { Animated, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { Header } from 'react-native-elements'
-import { Audio } from 'expo-av'
 import { Carousel, Pagination, RangeSlider } from '../../components'
 import device from '../../utils/device'
 import { useStores } from '../../models'
 import styles, { mainCarousel, tinyCarousel } from './tests-screen.styles'
 
-const soundFlop = require('./assets/sound-flop.mp3')
-const soundTurn = require('./assets/sound-turn.mp3')
-const soundRiver = require('./assets/sound-river.mp3')
-const soundWin = require('./assets/sound-win.mp3')
 const roomId = 101875
 const tournamentId = 100
 const serverId = 1
@@ -44,32 +39,6 @@ export const TestsScreen: React.FunctionComponent = props => {
     'freerolls',
     'sit-and-go',
   ])
-
-  const allSounds = {}
-
-  const loadAudio = async (id, src) => {
-    if (!allSounds[id]) {
-      allSounds[id] = await Audio.Sound.createAsync(src)
-    }
-    return allSounds[id]
-  }
-
-  const playAudio = async id => {
-    try {
-      await allSounds[id].sound.replayAsync()
-    } catch (error) {
-      console.error(error)
-    }
-  }
-
-  useEffect(() => {
-    ;(async () => {
-      await loadAudio('flop', soundFlop)
-      await loadAudio('turn', soundTurn)
-      await loadAudio('river', soundRiver)
-      await loadAudio('win', soundWin)
-    })()
-  })
 
   let showStats = false
   let showImage = false
@@ -180,10 +149,6 @@ export const TestsScreen: React.FunctionComponent = props => {
         {/* <Divider style={{ backgroundColor: 'blue' }} /> */}
         {/* <LottieView style={styles.Lottie} source={Lottie} autoPlay loop/> */}
         {/* <Divider style={{ backgroundColor: 'blue' }} /> */}
-        {/* <TouchableOpacity onPress={() => playAudio('flop')}><Text>Flop</Text></TouchableOpacity> */}
-        {/* <TouchableOpacity onPress={() => playAudio('turn')}><Text>Turn</Text></TouchableOpacity> */}
-        {/* <TouchableOpacity onPress={() => playAudio('river')}><Text>River</Text></TouchableOpacity> */}
-        {/* <TouchableOpacity onPress={() => playAudio('win')}><Text>Win</Text></TouchableOpacity> */}
         {/* <Divider style={{ backgroundColor: 'blue' }} /> */}
 
         {/* horizontal + single */}
