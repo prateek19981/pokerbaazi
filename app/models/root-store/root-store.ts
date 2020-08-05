@@ -13,29 +13,6 @@ const USER_SESSION_ID = 'USER_SESSION_ID'
 const AUTH_TOKEN = 'AUTH_TOKEN'
 const USER_ID = 'USER_ID'
 
-const deleteItemAsync = async (
-  key: string,
-  options?: SecureStore.SecureStoreOptions,
-): Promise<void> => {
-  try {
-    return await SecureStore.deleteItemAsync(key, options)
-  } catch {
-    return null
-  }
-}
-
-const setItemAsync = async (
-  key: string,
-  value: string,
-  options?: SecureStore.SecureStoreOptions,
-): Promise<void> => {
-  try {
-    return await SecureStore.setItemAsync(key, value, options)
-  } catch {
-    return null
-  }
-}
-
 export const RootStoreModel = types
   .model('RootStore')
   .props({
@@ -88,7 +65,7 @@ export const RootStoreModel = types
     },
   }))
   .actions(self => ({
-    authenticateUser: flow(function*(credentials) {
+    authenticateUser: flow(function* (credentials) {
       try {
         const result = yield self.environment.api.login(credentials)
         if (result.kind === 'ok' && result.data) {
@@ -100,11 +77,9 @@ export const RootStoreModel = types
             authToken,
           )
           if (loginSocketResponse.sessionId) {
-            setItemAsync(AUTH_TOKEN, authToken).catch(error => console.log(error))
-            setItemAsync(USER_ID, userId.toString()).catch(error => console.log(error))
-            setItemAsync(USER_SESSION_ID, loginSocketResponse.sessionId.toString()).catch(error =>
-              console.log(error),
-            )
+            SecureStore.setItemAsync(AUTH_TOKEN, authToken).catch(error => console.error(error))
+            SecureStore.setItemAsync(USER_ID, userId.toString()).catch(error => console.error(error))
+            SecureStore.setItemAsync(USER_SESSION_ID, loginSocketResponse.sessionId.toString()).catch(error => console.error(error))
             self.setData({
               sessionId: loginSocketResponse.sessionId,
               authToken,
@@ -120,7 +95,7 @@ export const RootStoreModel = types
         console.error('Login error : ' + error)
       }
     }),
-    checkSession: flow(function*(sessionData) {
+    checkSession: flow(function* (sessionData) {
       const lobbyConnector = getEnv(self).getLobbyConnector({
         SESSION_ID: sessionData.sessionId,
         USERNAME: '',
@@ -149,14 +124,14 @@ export const RootStoreModel = types
       }
     }),
 
-    logout: flow(function*() {
+    logout: flow(function* () {
       try {
         const result = yield self.environment.api.logout('')
         yield self.lobbyConnector.logout(1)
         if (result.kind === 'ok') {
-          deleteItemAsync(AUTH_TOKEN).catch(error => console.log(error))
-          deleteItemAsync(USER_SESSION_ID).catch(error => console.log(error))
-          deleteItemAsync(USER_ID).catch(error => console.log(error))
+          SecureStore.deleteItemAsync(AUTH_TOKEN).catch(error => console.error(error))
+          SecureStore.deleteItemAsync(USER_SESSION_ID).catch(error => console.error(error))
+          SecureStore.deleteItemAsync(USER_ID).catch(error => console.error(error))
           self.setData({
             sessionId: '',
             authToken: '',
@@ -173,6 +148,8 @@ export const RootStoreModel = types
     }),
   }))
 
-export interface RootStore extends Instance<typeof RootStoreModel> {}
+export interface RootStore extends Instance<typeof RootStoreModel> {
+}
 
-export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {}
+export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {
+}

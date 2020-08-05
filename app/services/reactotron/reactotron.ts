@@ -4,8 +4,7 @@ import { RootStore } from '../../models'
 import { onSnapshot } from 'mobx-state-tree'
 import { DEFAULT_REACTOTRON_CONFIG, ReactotronConfig } from './reactotron-config'
 import { mst } from 'reactotron-mst'
-import { clear } from '../../utils/storage'
-import { RootNavigation } from '../../utils/navigation'
+import { Storage, RootNavigation } from '../../utils'
 
 // Teach TypeScript about the bad things we want to do.
 declare global {
@@ -147,7 +146,7 @@ export class Reactotron {
         command: 'resetStore',
         handler: () => {
           console.tron.log('resetting store')
-          clear()
+          Storage.clear()
         },
       })
 

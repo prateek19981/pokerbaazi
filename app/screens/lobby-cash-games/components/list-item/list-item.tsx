@@ -6,7 +6,7 @@ import { CardView } from '../../../../components'
 import styles from './list-item.styles'
 import Presets from './list-item.presets'
 import { ListItemProps } from './list-item.props'
-import { convertNumberToCommasKLC } from '../../../../utils/format'
+import { convertNumberToCommasKLC } from '../../../../utils'
 
 const blindsIcon = require('./assets/cash-games-blinds-icon.png')
 const playersIcon = require('./assets/cash-games-players-icon.png')

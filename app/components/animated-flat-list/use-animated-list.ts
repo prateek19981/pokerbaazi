@@ -3,9 +3,9 @@ import { Animated } from 'react-native'
 import get from 'lodash/get'
 import union from 'lodash/union'
 import isNumber from 'lodash/isNumber'
-import device from '../../utils/device'
+import { Device } from '../../utils'
 
-const width = device.screenWidth
+const width = Device.screenWidth
 
 const START = 0
 const END = 1

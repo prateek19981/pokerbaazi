@@ -6,11 +6,11 @@ import { listStyles as styles } from './list.styles'
 import { ListItem } from '..'
 import { LobbyCashGamesItemInterface } from '../list-item/list-item.props'
 import { AnimatedFlatList, PlaceholderContainer } from '../../../../components'
-import device from '../../../../utils/device'
+import { Device } from '../../../../utils'
 import { CashGamesGroupList } from '../../../../models/cash-games/cash-games-group-list/list'
 import { observer } from 'mobx-react-lite'
 
-const width = device.screenWidth
+const width = Device.screenWidth
 const ITEM_HEIGHT = 108
 const numberOfPlaceholders = 8
 const isIOS = Platform.OS === 'ios'

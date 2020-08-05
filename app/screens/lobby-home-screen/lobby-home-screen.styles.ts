@@ -1,16 +1,16 @@
 import { ViewStyle, StyleSheet } from 'react-native'
 import { colors } from '../../theme'
-import device from '../../utils/device'
+import { Device } from '../../utils'
 
 export const tinyCarousel = {
-  width: device.screenWidth - 40,
+  width: Device.screenWidth - 40,
   height: 140,
   marginTop: 10
 }
 
 export const mainCarousel = {
-  width: device.screenWidth,
-  itemWidth: device.screenWidth * 0.73,
+  width: Device.screenWidth,
+  itemWidth: Device.screenWidth * 0.73,
 }
 
 export const styles = StyleSheet.create({
@@ -33,7 +33,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   MainCarouselContent: {
-    paddingHorizontal: (device.screenWidth - mainCarousel.itemWidth) / 2,
+    paddingHorizontal: (Device.screenWidth - mainCarousel.itemWidth) / 2,
   } as ViewStyle,
 
   Card: {

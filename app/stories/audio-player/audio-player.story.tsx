@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../../storybook/views'
-import { playSound } from '../../utils/audio-player'
+import { AudioPlayer } from '../../utils'
 import { Button } from 'react-native-elements'
 
 declare const module
@@ -10,10 +10,10 @@ storiesOf('Poker Story', module)
   .add('Audio Story', () => (
     <Story>
       <UseCase text="Audio Test">
-        <Button title="Flop" onPress={() => playSound('flop')} containerStyle={{ margin: 10 }} />
-        <Button title="Turn" onPress={() => playSound('turn')} containerStyle={{ margin: 10 }} />
-        <Button title="River" onPress={() => playSound('river')} containerStyle={{ margin: 10 }} />
-        <Button title="Win" onPress={() => playSound('win')} containerStyle={{ margin: 10 }} />
+        <Button title="Flop" onPress={() => AudioPlayer.playSound('flop')} containerStyle={{ margin: 10 }} />
+        <Button title="Turn" onPress={() => AudioPlayer.playSound('turn')} containerStyle={{ margin: 10 }} />
+        <Button title="River" onPress={() => AudioPlayer.playSound('river')} containerStyle={{ margin: 10 }} />
+        <Button title="Win" onPress={() => AudioPlayer.playSound('win')} containerStyle={{ margin: 10 }} />
       </UseCase>
     </Story>
   ))

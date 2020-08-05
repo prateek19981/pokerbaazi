@@ -72,7 +72,7 @@ import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import tourneyUserStatus from './methods/tourney/tourney-user-status'
-import { cyrb53 } from '../../utils/id-generator'
+import { hash } from '../../utils'
 
 const DEFAULT_RESPONSE_TIMEOUT = 5000
 const MAX_TABLE_CONNECTIONS = 3
@@ -198,7 +198,7 @@ export class LobbyConnector extends BaseConnector {
   private _tableConnectors = new Map()
   private _tourneyConnectors = new Map()
 
-  constructor(config, session) {
+  constructor(config, session: SessionData) {
     super(config)
     this._session = session
   }
@@ -212,7 +212,7 @@ export class LobbyConnector extends BaseConnector {
     ]
   }
 
-  getSession() {
+  getSession(): SessionData {
     return this._session
   }
 
@@ -350,7 +350,7 @@ export class TableConnector extends BaseConnector {
   }
 
   getId() {
-    return cyrb53(`table-${this._roomId}-${this._tournamentId}-${this._serverId}-${this._lobbyId}`)
+    return hash(`table-${this._roomId}-${this._tournamentId}-${this._serverId}-${this._lobbyId}`)
   }
 
   remove() {
@@ -397,7 +397,7 @@ export class TourneyConnector extends BaseConnector {
   }
 
   getId() {
-    return cyrb53(`tourney-${this._roomId}-${this._tournamentId}-${this._serverId}-${this._lobbyId}`)
+    return hash(`tourney-${this._roomId}-${this._tournamentId}-${this._serverId}-${this._lobbyId}`)
   }
 
   remove() {

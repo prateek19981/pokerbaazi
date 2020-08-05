@@ -6,7 +6,7 @@ import { isFunction } from 'lodash'
 import styles, { LOGO_TRANSLATE_Y } from './intro-screen.styles'
 import IntroScreenProps from './intro-screen.props'
 import { ProgressBar } from '../../components'
-import device from '../../utils/device'
+import { Device } from '../../utils'
 
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's utilized.
@@ -118,7 +118,7 @@ export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
         <Animated.View style={[styles.ProgressBarContainer, { opacity: progressOpacity }]}>
           <ProgressBar
             progress={progress}
-            width={device.windowWidth * 0.6}
+            width={Device.windowWidth * 0.6}
           />
         </Animated.View>
       </Animated.View>

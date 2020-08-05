@@ -3,7 +3,7 @@ import { useNavigation } from '@react-navigation/native'
 import { Image, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import styles from './start-screen.styles'
 import ArrowIcon from './assets/arrow.svg'
-import getVersion from '../../utils/version'
+import { getVersion } from '../../utils'
 import { useStores } from '../../models'
 import { observer } from 'mobx-react-lite'
 

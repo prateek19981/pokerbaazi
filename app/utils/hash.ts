@@ -1,4 +1,5 @@
-export const cyrb53 = (str, seed = 0) => {
+// See https://stackoverflow.com/a/52171480
+export const hash = (str, seed = 0) => {
   let h1 = 0xdeadbeef ^ seed
   let h2 = 0x41c6ce57 ^ seed
   for (let i = 0, ch; i < str.length; i++) {

@@ -1,7 +1,7 @@
 import React, { useMemo, memo, useState, useRef, useCallback } from 'react'
 import { TouchableOpacity, FlatList, Switch, View, Text, Image, Animated } from 'react-native'
 import { grid } from '../../../app/utils/common.styles'
-import { Color } from '../../../app/utils/colors'
+import { colors } from '../../../app/theme'
 import RangeSlider from 'rn-range-slider'
 import { debounce } from 'lodash'
 
@@ -43,8 +43,10 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
     console.log(index)
     return (
       <View style={[grid.row, grid.middle, { minHeight: 44 }]}>
-        <Text style={[grid.full, { color: '#fff' }]}>{item}</Text>
-        <Switch value={buttons[index].value[0]} onChange={() => toggle(index)}/>
+        <Text style={[grid.full, { color: colors.palette.white }]}>{item}</Text>
+        <Switch value={buttons[index].value[0]}
+          // onChange={() => toggle(index)}
+        />
       </View>
     )
   }
@@ -64,30 +66,33 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
   const [postflop, setPostflop] = useState(3)
 
   return (
-    <View style={{
-      backgroundColor: '#11242E',
-      position: 'absolute',
-      bottom: 0,
-      left: 0,
-      width: '100%',
-      borderTopLeftRadius: 40,
-      borderTopRightRadius: 40,
-    }} onClose={onClose}>
+    <View
+      // onClose={onClose}
+      style={{
+      // backgroundColor: '#11242E',
+        position: 'absolute',
+        bottom: 0,
+        left: 0,
+        width: '100%',
+        borderTopLeftRadius: 40,
+        borderTopRightRadius: 40,
+      }}>
       <View style={{
-        borderColor: '#13181A76',
+        // borderColor: '#13181A76',
         borderWidth: 2,
         borderTopLeftRadius: 40,
         borderTopRightRadius: 40,
         paddingVertical: 20,
       }}>
         <Text style={{
-          color: Color.WHITE, textAlign: 'center',
+          color: colors.palette.white,
+          textAlign: 'center',
           fontFamily: 'FiraSans-Regular',
           fontSize: 14,
         }}>Table Settings</Text>
       </View>
       <View style={{
-        borderBottomColor: Color.WHITE_O_1,
+        borderBottomColor: colors.palette.white,
         borderBottomWidth: 1,
         paddingTop: 10,
         paddingBottom: 10,
@@ -101,7 +106,7 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
           keyExtractor={(item, index) => index.toString()}
         />
 
-        <Text style={{ color: '#ADADAD', marginVertical: 10, fontSize: 14, fontFamily: 'FiraSans-Regular' }}>Customised
+        <Text style={{ /* color: '#ADADAD', */ marginVertical: 10, fontSize: 14, fontFamily: 'FiraSans-Regular' }}>Customised
           Raise Actions</Text>
 
       </View>
@@ -119,7 +124,7 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
           fontSize: 14,
           paddingHorizontal: 0,
           paddingTop: 10,
-          color: '#fff',
+          // color: '#fff',
         }}> Preflop </Text>
 
         <View style={[grid.row, { paddingTop: 10 }]}>
@@ -128,7 +133,7 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
               <View
                 key={key}
                 style={{
-                  borderColor: item.value === preflop ? Color.BLUE_06 : Color.GREY_86,
+                  borderColor: item.value === preflop ? colors.palette.blue : colors.palette.grey,
                   borderWidth: 1,
                   borderRadius: 24 / 2,
                   alignItems: 'center',
@@ -146,7 +151,7 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
                     lineHeight: 17,
                     paddingHorizontal: 0,
                     paddingVertical: 2,
-                    color: '#fff',
+                    // color: '#fff',
                   }}>{item.label}</Text>
                 </TouchableOpacity>
               </View>
@@ -159,7 +164,7 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
       <View style={{ justifyContent: 'center', marginTop: -10 }}>
         <RangeSlider
           ref={ref => (sliderRefs.preFlopSlider = ref)}
-          style={{ height: 60, width: '90%', alignSelf: 'center' }}
+          // style={{ height: 60, width: '90%', alignSelf: 'center' }}
           lineWidth={6}
           min={2}
           max={10}
@@ -168,8 +173,8 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
           step={2}
           selectionColor={'#EF9F42'}
           blankColor={'#272727'}
-          image={true}
-          imagePath={imageUri.uri}
+          // image={true}
+          // imagePath={imageUri.uri}
           onValueChanged={(low: any, high: any, fromUser: any) => {
             preFlopSliderValueHandler(high, low)
           }}
@@ -188,7 +193,7 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
           fontSize: 14,
           paddingHorizontal: 0,
           paddingTop: 10,
-          color: '#fff',
+          // color: '#fff',
         }}> Postflop </Text>
 
         <View style={[grid.row, { paddingTop: 10 }]}>
@@ -197,7 +202,7 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
               <View
                 key={key}
                 style={{
-                  borderColor: item.value === postflop ? Color.BLUE_06 : Color.GREY_86,
+                  borderColor: item.value === postflop ? colors.palette.blue : colors.palette.grey,
                   borderWidth: 1,
                   borderRadius: 24 / 2,
                   alignItems: 'center',
@@ -215,7 +220,7 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
                     lineHeight: 17,
                     paddingHorizontal: 0,
                     paddingVertical: 2,
-                    color: '#fff',
+                    // color: '#fff',
                   }}>{item.label}</Text>
                 </TouchableOpacity>
               </View>
@@ -228,7 +233,7 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
       <View style={{ justifyContent: 'center', marginTop: -10, marginBottom: 10 }}>
         <RangeSlider
           ref={ref => (sliderRefs.postFlopSlider = ref)}
-          style={{ height: 60, width: '90%', alignSelf: 'center' }}
+          // style={{ height: 60, width: '90%', alignSelf: 'center' }}
           lineWidth={6}
           min={2}
           max={10}
@@ -237,8 +242,8 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
           step={2}
           selectionColor={'#EF9F42'}
           blankColor={'#272727'}
-          image={true}
-          imagePath={imageUri.uri}
+          // image={true}
+          // imagePath={imageUri.uri}
           onValueChanged={(low: any, high: any, fromUser: any) => {
             postFlopSliderValueHandler(high, low)
           }}

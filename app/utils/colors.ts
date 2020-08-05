@@ -1,5 +1,3 @@
-'Use Strict'
-
 export const Color = {
   WHITE: '#ffffff',
   TRANSPARENT: 'transparent',
@@ -12,11 +10,11 @@ export const Color = {
   GREY_B3: '#B3B3B3',
   BLUE_04: '#041B67',
   GREY_90: '#909090',
-  BLUE_95: 'rgba(17, 36, 46, 0.95)', // TODO: Use #RRGGBBAA for all following
+  BLUE_95: 'rgba(17, 36, 46, 0.95)',
   WHITE_O_1: 'rgba(255, 255, 255, 0.1)',
-  WHITE_02: 'rgba(255, 255, 255, 0.02)', // TODO: Standardize naming
+  WHITE_02: 'rgba(255, 255, 255, 0.02)',
   BLACK_15: 'rgba(0, 0, 0, 0.15)',
-  BLACK_O_15: 'rgba(0, 0, 0, 0.15)', // TODO: Dedupe
+  BLACK_O_15: 'rgba(0, 0, 0, 0.15)',
   BLACK_O_25: 'rgba(0, 0, 0, 0.25)',
   GOLD_EF: '#EF9F42',
   GREY_CF: '#CFCFCF',

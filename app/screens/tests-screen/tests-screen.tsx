@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo } from 'react'
 import { Animated, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { Header } from 'react-native-elements'
 import { Carousel, Pagination, RangeSlider } from '../../components'
-import device from '../../utils/device'
+import { Device } from '../../utils'
 import { useStores } from '../../models'
 import styles, { mainCarousel, tinyCarousel } from './tests-screen.styles'
 
@@ -43,12 +43,12 @@ export const TestsScreen: React.FunctionComponent = props => {
   let showStats = false
   let showImage = false
 
-  if (device.screenHeight >= 648 + 60) {
+  if (Device.screenHeight >= 648 + 60) {
     showStats = true
     showImage = true
-  } else if (device.screenHeight >= 586 + 40) {
+  } else if (Device.screenHeight >= 586 + 40) {
     showImage = true
-  } else if (device.screenHeight >= 446 + 50) {
+  } else if (Device.screenHeight >= 446 + 50) {
     showStats = true
   }
 
@@ -96,8 +96,8 @@ export const TestsScreen: React.FunctionComponent = props => {
   const mainCarouselStyles = useMemo(
     () => ({
       paddingTop: 5,
-      paddingLeft: (device.screenWidth - mainCarousel.itemWidth) / 2,
-      paddingRight: (device.screenWidth - mainCarousel.itemWidth) / 2,
+      paddingLeft: (Device.screenWidth - mainCarousel.itemWidth) / 2,
+      paddingRight: (Device.screenWidth - mainCarousel.itemWidth) / 2,
     }),
     [],
   )

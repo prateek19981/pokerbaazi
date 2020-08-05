@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useRef, useState } from "react";
+import { useRef, useState } from "react"
 import {
   InteractionManager,
   Keyboard,
@@ -10,7 +10,7 @@ import {
   Text,
   TouchableOpacity,
   View
-} from "react-native";
+} from "react-native"
 
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
@@ -19,9 +19,9 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { loginUsernameStyles as styles } from './login-username.styles'
 import { palette } from '../../theme/palette'
-import { validate } from '../../utils/validate'
+import { validate } from '../../utils'
 import { Button, Input } from 'react-native-elements'
-import { useFocusEffect } from "@react-navigation/native";
+import { useFocusEffect } from "@react-navigation/native"
 
 const buttonActiveOpacity = 0.6
 

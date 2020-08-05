@@ -17,7 +17,7 @@ const loadSound = async (id: string, source?: string | number): Promise<void | A
   return assets[id]
 }
 
-export const unloadSounds = async () => {
+const unloadSounds = async () => {
   const ids = Object.keys(assets)
   await Promise.all(
     sounds.map((sound) => sound.unloadAsync())
@@ -31,12 +31,12 @@ export const unloadSounds = async () => {
   })
 }
 
-export const loadSounds = async (sounds: { [sound: string]: string | number }) => {
+const loadSounds = async (sounds: { [sound: string]: string | number }) => {
   const keys = Object.keys(sounds)
   await Promise.all(keys.map(id => loadSound(id, sounds[id])))
 }
 
-export const playSound = async (id: string): Promise<Audio.Sound | void> => {
+const playSound = async (id: string): Promise<Audio.Sound | void> => {
   try {
     if (assets[id]) {
       const sound: Audio.Sound = new Audio.Sound()
@@ -49,4 +49,11 @@ export const playSound = async (id: string): Promise<Audio.Sound | void> => {
   } catch (error) {
     console.error(error)
   }
+}
+
+export const AudioPlayer = {
+  loadSound,
+  unloadSounds,
+  loadSounds,
+  playSound,
 }

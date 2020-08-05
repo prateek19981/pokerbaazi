@@ -1,96 +1,51 @@
-export function formatCurrency(amount: number) {
+export const formatCurrency = (amount: number) => {
   return String(amount).replace(/(\d)(?=(\d\d)+\d$)/g, '$1,')
 }
 
-export function formatDecimal(amount: number) {
+export const formatDecimal = (amount: number) => {
   return String(amount).replace(/(\d)(?=(\d\d)+\d$)/g, '$1,')
 }
 
-export function isNumber(n) {
-  return /^-?[\d.]+(?:e-?\d+)?$/.test(n)
+export const isNumber = (value: any) => {
+  return /^-?[\d.]+(?:e-?\d+)?$/.test(value)
 }
 
-export function addCommasToNumber(n) {
-  n = n.toString()
-  let lastThree = n.substring(n.length - 3)
-  const otherNumbers = n.substring(0, n.length - 3)
-  if (otherNumbers !== '') {
-    lastThree = ',' + lastThree
-  }
-  const res = otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree
-  return res
+export const addCommasToNumber = (value: number) => {
+  const result = value.toString()
+  const others = result.substring(0, result.length - 3)
+  let lastThree = result.substring(result.length - 3)
+  if (others !== '') lastThree = ',' + lastThree
+  return others.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree
 }
 
-export function addKLCToNumber(n) {
-  let res = n
-  const len = n.toString().length
-  if (len === 4 || len === 5) {
-    res = Math.round((Math.abs(Number(n)) / 1.0e3) * 100) / 100 + 'K'
-  } else if (len === 6 || len === 7) {
-    res = Math.round((Math.abs(Number(n)) / 1.0e5) * 100) / 100 + 'L'
-  } else {
-    res = Math.round((Math.abs(Number(n)) / 1.0e7) * 100) / 100 + 'Cr'
-  }
-  if (res === '100K') {
-    res = '1L'
-  } else if (res === '100L') {
-    res = '1Cr'
-  }
-  return res
+export const addKLCToNumber = (value: number) => {
+  let result = value.toString()
+  const len = value.toString().length
+  if (len === 4 || len === 5) result = Math.round((Math.abs(Number(value)) / 1.0e3) * 100) / 100 + 'K'
+  else if (len === 6 || len === 7) result = Math.round((Math.abs(Number(value)) / 1.0e5) * 100) / 100 + 'L'
+  else result = Math.round((Math.abs(Number(value)) / 1.0e7) * 100) / 100 + 'Cr'
+  if (result === '100K') result = '1L'
+  else if (result === '100L') result = '1Cr'
+  return result
 }
 
-export function convertNumberToCommasKLC(
-  numberValue,
-  forceKLC = false,
-  forceComma = false,
-  forceRound = false,
-) {
+export const convertNumberToCommasKLC = (value, forceKLC = false, forceComma = false, forceRound = false) => {
   try {
-    if (forceRound) {
-      numberValue = Math.floor(numberValue)
+    if (forceRound) value = Math.floor(value)
+    let finalValue = value
+    if (isNumber(value)) {
+      if (value % 1 === 0) value = Math.round(value)
+      const roundedValue = Math.floor(value)
+      const digitCount = roundedValue.toString().length
+      if (digitCount <= 2) finalValue = (value % 1 === 0) ? value : Number(value).toFixed(2)
+      else if (digitCount === 3) finalValue = roundedValue
+      else if (digitCount === 4) finalValue = forceKLC ? addKLCToNumber(roundedValue) : addCommasToNumber(roundedValue)
+      else finalValue = forceComma ? addCommasToNumber(roundedValue) : addKLCToNumber(roundedValue)
     }
-
-    let finalNumberValue = numberValue
-    if (isNumber(numberValue)) {
-      // Below code rounds of 10.0 to 10
-      if (numberValue % 1 === 0) {
-        numberValue = Math.round(numberValue)
-      }
-
-      // Check what the number is by flooring it
-      const roundedNumberValue = Math.floor(numberValue)
-
-      // Find number of digits in number
-      const digitCountRoundedNumberValue = roundedNumberValue.toString().length
-
-      if (digitCountRoundedNumberValue <= 2) {
-        if (numberValue % 1 === 0) {
-          finalNumberValue = numberValue
-        } else {
-          finalNumberValue = Number(numberValue).toFixed(2)
-        }
-      } else if (digitCountRoundedNumberValue === 3) {
-        finalNumberValue = roundedNumberValue
-      } else if (digitCountRoundedNumberValue === 4) {
-        if (forceKLC) {
-          finalNumberValue = addKLCToNumber(roundedNumberValue)
-        } else {
-          finalNumberValue = addCommasToNumber(roundedNumberValue)
-        }
-      } else {
-        if (forceComma) {
-          finalNumberValue = addCommasToNumber(roundedNumberValue)
-        } else {
-          finalNumberValue = addKLCToNumber(roundedNumberValue)
-        }
-      }
-    } else {
-      // Incorrect Input Given
-    }
-    return finalNumberValue
+    return finalValue
   } catch (e) {
-    console.log('Exception in converting number to a readable format.', e)
-    console.log('Tried Number: ', numberValue)
-    return numberValue
+    console.error('Exception in converting number to a readable format.', e)
+    console.error('Tried Number: ', value)
+    return value
   }
 }

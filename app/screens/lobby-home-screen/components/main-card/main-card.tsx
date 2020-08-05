@@ -3,7 +3,7 @@ import { Image, View, Text, TouchableOpacity } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
 
 import { CardView } from '../../../../components'
-import { formatDecimal } from '../../../../utils/format'
+import { formatDecimal } from '../../../../utils'
 import { colors } from '../../../../theme'
 
 import { styles } from './main-card.styles'

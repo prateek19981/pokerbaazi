@@ -2,7 +2,7 @@ import React, { forwardRef, useImperativeHandle, useRef, useCallback } from 'rea
 import { Animated, Image, LayoutChangeEvent, StyleProp, View, ViewStyle } from 'react-native'
 import _RealLottieView from 'lottie-react-native'
 
-import isStandalone from '../../utils/standalone'
+import { isStandalone } from '../../utils'
 /**
  * Serialized animation as generated from After Effects
  */

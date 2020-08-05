@@ -1,15 +1,15 @@
 import * as React from 'react'
-import { useRef, useState } from "react";
+import { useRef, useState } from "react"
 import { observer } from 'mobx-react-lite'
-import { InteractionManager, Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from "react-native";
+import { InteractionManager, Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from "react-native"
 
 import styles from './login-password.styles'
 import { palette } from '../../theme/palette'
-import { validate } from '../../utils/validate'
+import { validate } from '../../utils'
 import { useStores } from '../../models'
 import { Button, Input } from 'react-native-elements'
 import ViewIcon from './assets/visibility-icon.svg'
-import { useFocusEffect } from "@react-navigation/native";
+import { useFocusEffect } from "@react-navigation/native"
 
 const passwordConstraints = {
   password: {

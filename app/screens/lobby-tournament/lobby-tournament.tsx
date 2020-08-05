@@ -28,7 +28,7 @@ import { LobbyTournamentPpl } from './screens/lobby-tournament-ppl/lobby-tournam
 import { useNavigation } from '@react-navigation/native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { BlurView } from 'expo-blur'
-import device from '../../utils/device'
+import { Device } from '../../utils'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -71,9 +71,9 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
   // NOTE: These values are consistent with YouTube
   // header/footer, this is approved by Avneet. Do
   // not change.
-  const width = device.screenWidth
-  const viewportWidth = device.screenWidth
-  const viewportHeight = device.screenHeight
+  const width = Device.screenWidth
+  const viewportWidth = Device.screenWidth
+  const viewportHeight = Device.screenHeight
   const blurModalToggle = () => {
     setNavigationScreen(true)
   }
