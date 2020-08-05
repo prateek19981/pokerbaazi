@@ -26,7 +26,7 @@ export const StartScreen: React.FunctionComponent = observer((props) => {
     title: 'Storybook Prototypes',
     description: 'Develop and prototype new components',
   }, {
-    enabled: true,
+    enabled: false,
     path: 'Tests',
     title: 'Application Components',
     description: 'Basic application components tests',
