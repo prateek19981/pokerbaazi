@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useCallback } from 'react'
 import { Animated, StatusBar, View, InteractionManager } from 'react-native'
 import Svg, { Ellipse } from 'react-native-svg'
-import { useNavigation, useIsFocused } from '@react-navigation/native'
+import { useNavigation, DrawerActions, useIsFocused } from '@react-navigation/native'
 import { Header } from 'react-native-elements'
 
 import { Carousel, Pagination, HeaderIcon, AvatarIcon } from '../../components'
@@ -91,8 +91,9 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
         <MainCard
           preset={item}
           totalPlayersCount={3}
-          onViewTapped={switchTo}
-          onSeatTapped={() => console.log('bye')}
+          // onViewTapped={switchTo}
+          onViewTapped={() => {}}
+          onSeatTapped={() => {}}
           showEyeButton={true}
           showImage={showImage}
           showStats={showStats}
@@ -111,8 +112,13 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
     <Pagination animatedValue={animatedValue} total={data.length}/>
   ), [])
 
+  // @ts-ignore
   const getLeftComponent = () => (
-    <AvatarIcon icon="avatar-1" style={styles.AvatarIcon}/>
+    <AvatarIcon
+      icon="avatar-1"
+      style={styles.AvatarIcon}
+      onPress={() => navigation.dispatch(DrawerActions.toggleDrawer())}
+    />
   )
 
   const getRightComponent = () => (

@@ -93,7 +93,7 @@ export const RootStoreModel = types
           self.setLoginError(result.kind || result)
         }
       } catch (error) {
-        console.log('Login error : ' + error)
+        console.error('Login error : ' + error)
       }
     }),
     checkSession: flow(function*(sessionData) {
