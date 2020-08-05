@@ -1,5 +1,6 @@
 import { Audio } from 'expo-av'
 import { Asset } from 'expo-asset'
+import { PushNotificationIOS } from 'react-native'
 
 const assets: { [name: string]: Promise<void> | Asset } = {}
 const sounds: Audio.Sound[] = []
@@ -46,6 +47,7 @@ export const playSound = async (name: string): Promise<Audio.Sound | void> => {
     if (assets[name]) {
       const sound: Audio.Sound = new Audio.Sound()
       await sound.loadAsync(assets[name] as Asset, { shouldPlay: true })
+      sounds.push(sound)
       return sound
     } else {
       console.log('Audio Not Found', name)
