@@ -4,10 +4,7 @@ import { Asset } from 'expo-asset'
 const assets: { [name: string]: Promise<void> | Asset } = {}
 const sounds: Audio.Sound[] = []
 
-const loadSound = async (
-  id: string,
-  source?: string | number
-): Promise<void | Asset> => {
+const loadSound = async (id: string, source?: string | number): Promise<void | Asset> => {
   if (assets[id]) {
     return assets[id]
   }
@@ -34,9 +31,7 @@ export const unloadSounds = async () => {
   })
 }
 
-export const loadSounds = async (
-  sounds: { [sound: string]: string | number },
-) => {
+export const loadSounds = async (sounds: { [sound: string]: string | number }) => {
   const keys = Object.keys(sounds)
   await Promise.all(keys.map(id => loadSound(id, sounds[id])))
 }
