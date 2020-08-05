@@ -7,7 +7,7 @@ export default {
   responseHandlers: [
     {
       processMethod: refreshCashGameListHandler,
-      mobxEventName: 'refreshCashGameList',
+      mobxEventName: 'refreshCashGameGroup',
     },
   ],
 }

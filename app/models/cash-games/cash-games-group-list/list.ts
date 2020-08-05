@@ -2,7 +2,7 @@ import { flow, getParent, types } from 'mobx-state-tree'
 import { CashGamesItemModel } from './item'
 import { CashGamesGroupFilterModel, defaultFilterValues } from './filter'
 import { CashGames } from '../cash-games'
-
+import { lobbyType } from '../../../utils/constants'
 /**
  * Cash games group list model.
  */
@@ -37,18 +37,18 @@ export const CashGamesGroupListModel = types
       self.isLoading = false
     }
 
-    const getCashGameList = flow(function*(lobbyId) {
+    const getCashGameGroupList = flow(function*() {
       self.isLoading = true
 
       try {
         // @ts-ignore
         self.lobbyConnector.on('tableGroupListResponse', data => self.setList(data))
-        yield self.lobbyConnector.getTableGroupList(lobbyId, 1)
+        yield self.lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
       } catch (err) {
         self.isLoading = false
-        console.log('Error at getCashGameList: ', err)
+        console.log('Error at getCashGameGroupList: ', err)
       }
     })
 
-    return { getCashGameList, setList }
+    return { getCashGameGroupList, setList }
   })

@@ -14,9 +14,10 @@ import lobbyGetSimilarTable from './methods/lobby/lobby-get-similar-table'
 import lobbyRefreshCashGameList from './methods/lobby/lobby-refresh-cash-game-list'
 import lobbyUpdateGameSettings from './methods/lobby/lobby-update-game-settings'
 import lobbyUpdateUserAvatar from './methods/lobby/lobby-update-user-avatar'
+import lobbyTourneyRefreshList from './methods/lobby/lobby-refresh-tourney-list'
 
 import tableAddOnUserChips from './methods/table/table-add-on-user-chips'
-import tableAutoReBuyUserChips from './methods/table/table-auto-re-buy-user-chips'
+import tableAutoReBuyUserChips from './methods/table/table-auto-rebuy-user-chips'
 import tableBurstPopUp from './methods/table/table-burst-pop-up'
 import tableDetailsForSpectators from './methods/table/table-details-for-spectator'
 import tableFlipCardAction from './methods/table/table-flip-card-action'
@@ -38,7 +39,7 @@ import tableLeaveSeat from './methods/table/table-leave-seat'
 import tableNextRoundAction from './methods/table/table-next-round-action'
 import tablePlayerStateChange from './methods/table/table-player-state-change'
 import tableQuit from './methods/table/table-quit'
-import tableReBuyAvailability from './methods/table/table-rebuy-availability'
+import tableReBuyAvailability from './methods/table/table-check-rebuy-availability'
 import tableReBuyChips from './methods/table/table-rebuy-chips'
 import tableReserveSeat from './methods/table/table-reserve-seat'
 import tableReserveSeatCancellation from './methods/table/table-reserve-seat-cancellation'
@@ -199,7 +200,12 @@ export class LobbyConnector extends BaseConnector {
   }
 
   getLobbyModules() {
-    return [lobbyRefreshCashGameList, lobbyGetUserCashierDetails, lobbyUpdateGameSettings]
+    return [
+      lobbyRefreshCashGameList,
+      lobbyGetUserCashierDetails,
+      lobbyUpdateGameSettings,
+      lobbyTourneyRefreshList,
+    ]
   }
 
   getSession() {

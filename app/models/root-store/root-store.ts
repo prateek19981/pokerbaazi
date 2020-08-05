@@ -9,6 +9,7 @@ import {
 } from '../../utils/secure-storage'
 import { UserInformationModel, userInformationModelDefaultValue } from '..'
 import { CashGamesModel } from '../cash-games'
+import { TourneyModel } from '../tourney'
 
 /**
  * A RootStore model.
@@ -26,6 +27,7 @@ export const RootStoreModel = types
       userInformationModelDefaultValue,
     ),
     CashGameStore: types.optional(CashGamesModel, {}),
+    TourneyStore: types.optional(TourneyModel, {}),
   })
   .actions(self => ({
     setSessionId(value: string) {

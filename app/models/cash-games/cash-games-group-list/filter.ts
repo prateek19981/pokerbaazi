@@ -39,12 +39,6 @@ export const CashGamesGroupFilterModel = types
       high: false,
       counter: 0,
     }),
-    buyIn: types.model('buyIn', {
-      low: false,
-      mid: false,
-      high: false,
-      counter: 0,
-    }),
     buyInRange: types.model('buyInRange', {
       minBuyIn: 0,
       maxBuyIn: 10,
@@ -58,9 +52,6 @@ export const CashGamesGroupFilterModel = types
     },
     getCurrentBlindsState(title) {
       return self.blinds[title.toLowerCase()]
-    },
-    getCurrentBuyInState(title) {
-      return self.buyIn[title.toLowerCase()]
     },
     getCurrentBuyInRangeState(title) {
       return self.buyInRange[title.toLowerCase()]
@@ -78,12 +69,6 @@ export const CashGamesGroupFilterModel = types
         self.blinds.mid && counter++
         self.blinds.high && counter++
         return counter
-      } else if (identifier === 'buyIn') {
-        let counter = 0
-        self.buyIn.low && counter++
-        self.buyIn.mid && counter++
-        self.buyIn.high && counter++
-        return counter
       } else {
         return 0
       }
@@ -100,15 +85,12 @@ export const CashGamesGroupFilterModel = types
         } else if (identifier === 'blinds') {
           self.blinds[key.toLowerCase()] = value
           self.blinds.counter = self.getCounter(identifier)
-        } else {
-          self.buyIn[key.toLowerCase()] = value
-          self.buyIn.counter = self.getCounter(identifier)
         }
       }
     }
 
     function getNumberOfFilters() {
-      self.totalFilterCount = self.gameType.counter + self.blinds.counter + self.buyIn.counter
+      self.totalFilterCount = self.gameType.counter + self.blinds.counter
     }
 
     function resetFilter() {
