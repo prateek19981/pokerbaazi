@@ -7,17 +7,28 @@ export const CashGamesModel = types
   .model('CashGames')
   .props({
     list: types.optional(types.array(CashGamesItemModel), []),
-    filteredList: types.optional(types.array(CashGamesItemModel), []),
     filterDetails: types.optional(CashGamesFilterModel, defaultFilterValues),
     isLoading: false,
   })
+  .views(self => ({
+    get filteredList() {
+      const filteredList = self.list.filter(item => {
+        let isAllowed = true
+        isAllowed = self.filterDetails.getBlindsFilteredResult(item)
+        if (isAllowed) isAllowed = self.filterDetails.getGameTypeFilteredResult(item)
+        if (isAllowed) isAllowed = self.filterDetails.getBuyInRangeFilteredResult(item)
+        return isAllowed
+      })
+      self.filterDetails.sortList(filteredList)
+      return filteredList
+    },
+  }))
   .actions(self => {
     const lobbyConnector = getParent<RootStore>(self).lobbyConnector
 
     const setList = list => {
       self.list = list
       self.isLoading = false
-      self.applyFilter()
     }
 
     const getCashGameList = flow(function*(lobbyId) {
@@ -34,19 +45,5 @@ export const CashGamesModel = types
       }
     })
 
-    const applyFilter = () => {
-      const updatedList = self.list.filter(item => {
-        let isAllowed = true
-        isAllowed = self.filterDetails.getBlindsFilteredResult(item)
-        if (isAllowed) isAllowed = self.filterDetails.getGameTypeFilteredResult(item)
-        if (isAllowed) isAllowed = self.filterDetails.getBuyInRangeFilteredResult(item)
-
-        return isAllowed
-      })
-      self.filteredList = self.filterDetails
-        .sortList(updatedList)
-        .map(ele => ({ ...ele, id: '_filteredList' + ele.id }))
-    }
-
-    return { getCashGameList, setList, applyFilter }
+    return { getCashGameList, setList }
   })

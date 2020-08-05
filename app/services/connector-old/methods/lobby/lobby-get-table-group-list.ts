@@ -46,8 +46,7 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
     const output = parseTableGroupListData(response)
     this.emit('tableGroupListResponse', output)
   } catch (err) {
-    console.error('Error at getTableGroupList: ', err)
-    return err
+    throw new Error('Error at getTableGroupList: ' + err)
   }
 }
 
