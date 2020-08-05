@@ -28,11 +28,25 @@ import sounds from './stories/audio-player/assets/sounds'
 // stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
 // https://github.com/kmagiera/react-native-screens#using-native-stack-navigator
 import { enableScreens } from 'react-native-screens'
-import { getItemAsync, USER_ID, USER_SESSION_ID } from './utils/secure-storage'
+import * as SecureStore from "expo-secure-store";
 
 enableScreens()
 
 export const NAVIGATION_PERSISTENCE_KEY = 'NAVIGATION_STATE'
+
+export const USER_SESSION_ID = 'USER_SESSION_ID'
+export const USER_ID = 'USER_ID'
+
+export const getItemAsync = async (
+  key: string,
+  options?: SecureStore.SecureStoreOptions,
+): Promise<string | null> => {
+  try {
+    return await SecureStore.getItemAsync(key, options)
+  } catch {
+    return null
+  }
+}
 
 /**
  * This is the root component of our app.

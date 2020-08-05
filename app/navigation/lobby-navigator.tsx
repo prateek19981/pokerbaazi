@@ -54,6 +54,7 @@ const tabBarOptions = {
 const getTabOptions = (icon) => {
   return {
     tabBarIcon: ({ focused }) => <FooterIcon icon={icon} active={focused}/>,
+
   }
 }
 
@@ -63,7 +64,7 @@ const Drawer = createDrawerNavigator()
 const LobbyTabsNavigator = () => {
   return (
     <LobbyTabs.Navigator tabBarOptions={tabBarOptions}>
-      <LobbyTabs.Screen name="Home" component={LobbyHomeScreen} options={getTabOptions('home')}/>
+      <LobbyTabs.Screen name="Home"  component={LobbyHomeScreen} options={getTabOptions('home')}/>
       <LobbyTabs.Screen name="Rewards" component={LobbyRewardsScreen} options={getTabOptions('rewards')}/>
       <LobbyTabs.Screen name="Explore" component={LobbyExploreScreen} options={getTabOptions('explore')}/>
       <LobbyTabs.Screen name="Cashier" component={LobbyCashierScreen} options={getTabOptions('cashier')}/>

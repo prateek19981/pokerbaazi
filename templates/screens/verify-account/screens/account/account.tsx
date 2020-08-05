@@ -22,7 +22,6 @@ import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
 
 import { InputComponent } from '../../../../components'
-import FormHelper from '../../../../../app/utils/form-helper'
 import { Otp } from '../../../index'
 
 export interface AccountScreenProps {
@@ -47,26 +46,20 @@ export const Account: React.FunctionComponent<AccountScreenProps> = observer(pro
     email: '',
   })
 
-  const fm = new FormHelper(
-    {
-      email: {
-        presence: true,
-        format: {
-          pattern: '^([a-zA-Z0-9_\\-\\.]+)@([a-zA-Z0-9_\\-\\.]+)\\.([a-zA-Z]{2,5})$',
-          message: '^Invalid email id ',
-        },
-        length: {
-          minimum: 10,
-          maximum: 50,
-          message: '^Invalid email length',
-        },
-      },
-    },
-
-    {
-      email: form.email,
-    },
-  )
+  const handleTextChange = text => {
+    setEmail(text)
+    setFormState({ ...form, email: text })
+    if (/^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/.test(text)) {
+      if (text.length >= 10 && text.length <= 50) {
+        setEmail(text)
+        setFormState({ ...form, email: text })
+      } else {
+        setErrorMsgForEmail('Invalid email length')
+      }
+    } else {
+      setErrorMsgForEmail('Invalid email id')
+    }
+  }
 
   return (
     <KeyboardAvoidingView
@@ -129,12 +122,8 @@ export const Account: React.FunctionComponent<AccountScreenProps> = observer(pro
                 returnKeyType={'done'}
                 descriptiveText="No spam, we promise!"
                 isError={errorMsgForEmail}
-                errorText={fm.showErrors('email')}
-                onChangeText={text => {
-                  setEmail(text)
-                  setFormState({ ...form, email: text })
-                  setErrorMsgForEmail('')
-                }}
+                errorText={errorMsgForEmail}
+                onChangeText={handleTextChange}
                 reference={emailRef}
                 onSubmitEditing={() => Keyboard.dismiss()}
               />

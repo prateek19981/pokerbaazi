@@ -1,6 +1,7 @@
 import * as React from 'react'
-import { useState } from 'react'
+import { useRef, useState } from "react";
 import {
+  InteractionManager,
   Keyboard,
   KeyboardAvoidingView,
   Platform,
@@ -8,8 +9,8 @@ import {
   StatusBar,
   Text,
   TouchableOpacity,
-  View,
-} from 'react-native'
+  View
+} from "react-native";
 
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
@@ -20,6 +21,7 @@ import { loginUsernameStyles as styles } from './login-username.styles'
 import { palette } from '../../theme/palette'
 import { validate } from '../../utils/validate'
 import { Button, Input } from 'react-native-elements'
+import { useFocusEffect } from "@react-navigation/native";
 
 const buttonActiveOpacity = 0.6
 
@@ -41,6 +43,17 @@ export interface LoginCredentialsProps {
 export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ navigation }) => {
   const [emailMobileUsername, setEmailMobileUsername] = useState('')
   const [errorMsgForEmailMobileUsername, setErrorMsgForEmailMobileUsername] = useState('')
+  const emailRef = useRef(null)
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const task = InteractionManager.runAfterInteractions(() => {
+        emailRef.current.focus()
+      })
+
+      return () => task.cancel()
+    }, []),
+  )
 
   const onSubmit = () => {
     Keyboard.dismiss()
@@ -107,6 +120,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
                 onSubmitEditing={onSubmit}
                 inputStyle={styles.TextInput}
                 errorStyle={styles.ErrorText}
+                ref={emailRef}
               />
             </View>
             <View style={styles.LoginButtonWrapperContainer}>
