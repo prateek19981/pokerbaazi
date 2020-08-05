@@ -6,7 +6,7 @@ import { CardView } from '../../../../components'
 import styles from './list-item.styles'
 import Presets from './list-item.presets'
 import { ListItemProps } from './list-item.props'
-import { convertNumberToCommasKLC } from '../../../../utils/klc-converter'
+import { convertNumberToCommasKLC } from '../../../../utils/format'
 
 const blindsIcon = require('./assets/cash-games-blinds-icon.png')
 const playersIcon = require('./assets/cash-games-players-icon.png')
@@ -20,7 +20,7 @@ const gameVariantLabels = [
 ]
 
 const ListItemComponent: React.FunctionComponent<ListItemProps> = props => {
-  const { item, onPress } = props
+  const { item, onPress, isPlaceholder } = props
 
   const getGameVariant = (gameId) => {
     const label = gameVariantLabels.find((item) => item.key === gameId + '')
@@ -44,42 +44,48 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = props => {
       >
         <CardView onPress={() => onPress(item)}>
           <View style={styles.ContentContainer}>
-            <View style={styles.TopContent}>
-              <Image
-                style={styles.ContentIcon}
-                source={blindsIcon}
-              />
-              <Text style={styles.ContentValue}>
-                {getContentValue(item)}
-              </Text>
-              <Text style={styles.ContentText}>Blinds</Text>
-            </View>
-            <View style={styles.MiddleContent}>
-              <Image
-                style={styles.ContentIcon}
-                source={playersIcon}
-              />
-              <Text style={styles.ContentValue}>
-                {item && item.playersCount}
-                {item && item.playersCount > 0 && '+'}
-              </Text>
-              <Text style={styles.ContentText}>Playing</Text>
-            </View>
-            <View style={styles.BottomContent}>
-              <Image
-                style={styles.ContentIcon}
-                source={buyInIcon}
-              />
-              <Text
-                style={styles.ContentValue}>{item && convertNumberToCommasKLC(item.minBuyIn, true, false, false)}</Text>
-              <Text style={styles.ContentText}>Min Buy-in</Text>
-            </View>
+            {!isPlaceholder && (
+              <>
+                <View style={styles.TopContent}>
+                  <Image
+                    style={styles.ContentIcon}
+                    source={blindsIcon}
+                  />
+                  <Text style={styles.ContentValue}>
+                    {getContentValue(item)}
+                  </Text>
+                  <Text style={styles.ContentText}>Blinds</Text>
+                </View>
+                <View style={styles.MiddleContent}>
+                  <Image
+                    style={styles.ContentIcon}
+                    source={playersIcon}
+                  />
+                  <Text style={styles.ContentValue}>
+                    {item && item.playersCount}
+                    {item && item.playersCount > 0 && '+'}
+                  </Text>
+                  <Text style={styles.ContentText}>Playing</Text>
+                </View>
+                <View style={styles.BottomContent}>
+                  <Image
+                    style={styles.ContentIcon}
+                    source={buyInIcon}
+                  />
+                  <Text
+                    style={styles.ContentValue}>{item && convertNumberToCommasKLC(item.minBuyIn, true, false, false)}</Text>
+                  <Text style={styles.ContentText}>Min Buy-in</Text>
+                </View>
+              </>
+            )}
           </View>
         </CardView>
       </View>
-      <View style={[styles.GameTypeBadge, Presets[item.gameId]]}>
-        <Text style={styles.GameTypeBadgeText}>{item && getGameVariant(item.gameId).toUpperCase()}</Text>
-      </View>
+      {!isPlaceholder && (
+        <View style={[styles.GameTypeBadge, Presets[item.gameId]]}>
+          <Text style={styles.GameTypeBadgeText}>{item && getGameVariant(item.gameId).toUpperCase()}</Text>
+        </View>
+      )}
     </View>
   )
 }

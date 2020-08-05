@@ -113,7 +113,7 @@ export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps
                 style={[
                   styles.TitleStyle,
                   {
-                    color: colors.palette.grey_B3,
+                    color: colors.palette.greyB3,
                     opacity: titlePosition.interpolate({
                       inputRange: [0, 1],
                       outputRange: [1, 0],
@@ -127,7 +127,7 @@ export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps
                 style={[
                   styles.TitleStyle,
                   {
-                    color: colors.palette.blue_4A,
+                    color: colors.palette.blue4A,
                     opacity: titlePosition.interpolate({
                       inputRange: [0, 1],
                       outputRange: [0, 1],

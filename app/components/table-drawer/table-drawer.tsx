@@ -5,35 +5,17 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { TableDrawerProps } from './table-drawer.props'
 import styles from './table-drawer.styles'
+import Presets from './table-drawer.presets'
 
-import LobbyIcon from './assets/lobby-icon.svg'
-import StepAwayIcon from './assets/step-away.svg'
-import TableSettingsIcon from './assets/table-settings.svg'
-import TableThemesIcon from './assets/table-themes.svg'
 import ExitIcon from './assets/exit-icon.svg'
 import ReBuyIcon from './assets/re-buy-icon.svg'
 import ArrowIcon from './assets/arrow.svg'
 import DropDownArrow from './assets/dropdown-arrow.svg'
 import images from '../lobby-drawer/assets'
 
-const ITEMS = [
-  {
-    name: 'Auto Re-buy',
-    isActive: false,
-  },
-  {
-    name: 'Auto 2x Re-buy',
-    isActive: false,
-  },
-  {
-    name: 'Auto Add-on',
-    isActive: false,
-  },
-]
-
 export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = (props) => {
   const [isShowDropDown, triggerDropDown] = useState(false)
-  const [itemsList, setActiveItems] = useState(ITEMS)
+  const [itemsList, setActiveItems] = useState(Presets.type7.item6.items)
 
   const onPressLogout = () => {
     console.warn('on press logout')
@@ -54,6 +36,8 @@ export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = (pr
     }
     return source
   }
+
+  const contentData = Presets.type7
 
   return (
     <SafeAreaView
@@ -80,22 +64,42 @@ export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = (pr
         <View style={styles.Separator}/>
         <ScrollView>
           <View>
-            <TouchableOpacity style={styles.FirstDrawerIconTextContainer}>
-              <LobbyIcon/>
-              <Text style={styles.DrawerListText}>Lobby</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => triggerDropDown(!isShowDropDown)}
-              style={styles.DrawerRowContainer}
-            >
-              <View style={styles.RightRowContainer}>
-                <StepAwayIcon/>
-                <Text style={styles.DrawerListText}>Sit Out</Text>
-              </View>
-              <View style={styles.LeftRowContainer}>
-                <DropDownArrow style={isShowDropDown ? styles.DropDownOpenIcon : styles.DropDownCloseIcon}/>
-              </View>
-            </TouchableOpacity>
+            {
+              contentData.item1 &&
+              <TouchableOpacity style={styles.FirstDrawerIconTextContainer}>
+                <contentData.item1.icon/>
+                <Text style={styles.DrawerListText}>{contentData.item1.name}</Text>
+              </TouchableOpacity>
+            }
+            {
+              contentData.item2 &&
+              <TouchableOpacity style={styles.FirstDrawerIconTextContainer}>
+                <contentData.item2.icon/>
+                <Text style={styles.DrawerListText}>{contentData.item2.name}</Text>
+              </TouchableOpacity>
+            }
+            {
+              contentData.item2a &&
+              <TouchableOpacity style={styles.FirstDrawerIconTextContainer}>
+                <contentData.item2a.icon/>
+                <Text style={styles.DrawerListText}>{contentData.item2a.name}</Text>
+              </TouchableOpacity>
+            }
+            {
+              contentData.item3 &&
+              <TouchableOpacity
+                onPress={() => triggerDropDown(!isShowDropDown)}
+                style={styles.DrawerRowContainer}
+              >
+                <View style={styles.RightRowContainer}>
+                  <contentData.item3.icon/>
+                  <Text style={styles.DrawerListText}>{contentData.item3.name}</Text>
+                </View>
+                <View style={styles.LeftRowContainer}>
+                  <DropDownArrow style={isShowDropDown ? styles.DropDownOpenIcon : styles.DropDownCloseIcon}/>
+                </View>
+              </TouchableOpacity>
+            }
             {
               isShowDropDown &&
               <View style={styles.DropDownContainer}>
@@ -110,14 +114,20 @@ export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = (pr
                 }
               </View>
             }
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
-              <TableSettingsIcon/>
-              <Text style={styles.DrawerListText}>Table Settings</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
-              <TableThemesIcon/>
-              <Text style={styles.DrawerListText}>Table Themes</Text>
-            </TouchableOpacity>
+            {
+              contentData.item3 &&
+              <TouchableOpacity style={styles.DrawerIconTextContainer}>
+                <contentData.item4.icon/>
+                <Text style={styles.DrawerListText}>{contentData.item4.name}</Text>
+              </TouchableOpacity>
+            }
+            {
+              contentData.item3 &&
+              <TouchableOpacity style={styles.DrawerIconTextContainer}>
+                <contentData.item5.icon/>
+                <Text style={styles.DrawerListText}>{contentData.item4.name}</Text>
+              </TouchableOpacity>
+            }
             <View style={styles.Separator}/>
             {
               itemsList.map((item, index) => {

@@ -83,11 +83,6 @@ export default StyleSheet.create({
     marginRight: -8,
   } as ViewStyle,
 
-  TitleContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  } as ViewStyle,
-
   BackButton: {
     height: 32,
     width: 32,

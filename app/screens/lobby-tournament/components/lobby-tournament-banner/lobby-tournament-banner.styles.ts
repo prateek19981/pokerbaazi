@@ -26,7 +26,7 @@ export const lobbyTournamentBannerStyles = StyleSheet.create({
     height: 6,
     width: 6,
     marginHorizontal: 5,
-    backgroundColor: colors.palette.grey_50,
+    backgroundColor: colors.palette.grey50,
   } as ViewStyle,
   BannerView: {
     width: 288,

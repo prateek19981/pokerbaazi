@@ -1,6 +1,7 @@
 import * as React from 'react'
-import { useState } from 'react'
+import { useRef, useState } from "react";
 import {
+  InteractionManager,
   Keyboard,
   KeyboardAvoidingView,
   Platform,
@@ -8,20 +9,19 @@ import {
   StatusBar,
   Text,
   TouchableOpacity,
-  View,
-} from 'react-native'
+  View
+} from "react-native";
 
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
 
-// import { Card } from 'react-native-paper'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { loginUsernameStyles as styles } from './login-username.styles'
 import { palette } from '../../theme/palette'
-// import { LoginInput } from '../../components'
 import { validate } from '../../utils/validate'
 import { Button, Input } from 'react-native-elements'
+import { useFocusEffect } from "@react-navigation/native";
 
 const buttonActiveOpacity = 0.6
 
@@ -43,6 +43,17 @@ export interface LoginCredentialsProps {
 export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ navigation }) => {
   const [emailMobileUsername, setEmailMobileUsername] = useState('')
   const [errorMsgForEmailMobileUsername, setErrorMsgForEmailMobileUsername] = useState('')
+  const emailRef = useRef(null)
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const task = InteractionManager.runAfterInteractions(() => {
+        emailRef.current.focus()
+      })
+
+      return () => task.cancel()
+    }, []),
+  )
 
   const onSubmit = () => {
     Keyboard.dismiss()
@@ -61,7 +72,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
 
   return (
     <SafeAreaView style={styles.ParentContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue_04}/>
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue04}/>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         keyboardVerticalOffset={64}
@@ -109,6 +120,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
                 onSubmitEditing={onSubmit}
                 inputStyle={styles.TextInput}
                 errorStyle={styles.ErrorText}
+                ref={emailRef}
               />
             </View>
             <View style={styles.LoginButtonWrapperContainer}>

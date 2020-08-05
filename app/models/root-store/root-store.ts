@@ -1,18 +1,41 @@
 import { flow, getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
-import {
-  AUTH_TOKEN,
-  deleteItemAsync,
-  setItemAsync,
-  USER_ID,
-  USER_SESSION_ID,
-} from '../../utils/secure-storage'
+import * as SecureStore from 'expo-secure-store'
 import { UserInformationModel, userInformationModelDefaultValue } from '..'
 import { CashGamesModel } from '../cash-games'
+import { TourneyModel } from '../tourney'
 
 /**
  * A RootStore model.
  */
+
+const USER_SESSION_ID = 'USER_SESSION_ID'
+const AUTH_TOKEN = 'AUTH_TOKEN'
+const USER_ID = 'USER_ID'
+
+const deleteItemAsync = async (
+  key: string,
+  options?: SecureStore.SecureStoreOptions,
+): Promise<void> => {
+  try {
+    return await SecureStore.deleteItemAsync(key, options)
+  } catch {
+    return null
+  }
+}
+
+const setItemAsync = async (
+  key: string,
+  value: string,
+  options?: SecureStore.SecureStoreOptions,
+): Promise<void> => {
+  try {
+    return await SecureStore.setItemAsync(key, value, options)
+  } catch {
+    return null
+  }
+}
+
 export const RootStoreModel = types
   .model('RootStore')
   .props({
@@ -26,6 +49,7 @@ export const RootStoreModel = types
       userInformationModelDefaultValue,
     ),
     CashGameStore: types.optional(CashGamesModel, {}),
+    TourneyStore: types.optional(TourneyModel, {}),
   })
   .actions(self => ({
     setSessionId(value: string) {
@@ -93,7 +117,7 @@ export const RootStoreModel = types
           self.setLoginError(result.kind || result)
         }
       } catch (error) {
-        console.log('Login error : ' + error)
+        console.error('Login error : ' + error)
       }
     }),
     checkSession: flow(function*(sessionData) {
@@ -104,6 +128,9 @@ export const RootStoreModel = types
       })
       try {
         yield lobbyConnector.getTableGroupList(1, 1)
+        // lobbyConnector.createTableConnector(103329, 1, 1, 1)
+        // lobbyConnector.createTableConnector(103329, 1, 1, 1)
+        // lobbyConnector.createTableConnector(103329, 1, 1, 1)
         self.setData({
           sessionId: '',
           authToken: '',

@@ -3,7 +3,7 @@ import { colors, fonts } from '../../../app/theme'
 
 export default StyleSheet.create({
   ErrorText: {
-    color: colors.palette.red_AE,
+    color: colors.palette.redAE,
     fontFamily: fonts.regular,
     fontSize: 8,
     lineHeight: 18,
@@ -50,7 +50,7 @@ export default StyleSheet.create({
     marginBottom: 14,
     borderRadius: 5,
     height: 50,
-    backgroundColor: colors.palette.blue_04,
+    backgroundColor: colors.palette.blue04,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
@@ -63,7 +63,7 @@ export default StyleSheet.create({
   } as TextStyle,
 
   OtpText: {
-    color: colors.palette.grey_90,
+    color: colors.palette.grey90,
     fontSize: 8,
     fontFamily: fonts.regular,
     lineHeight: 18,
@@ -71,10 +71,10 @@ export default StyleSheet.create({
 
   PrefixText: {
     height: 40,
-    borderColor: colors.palette.grey_36,
+    borderColor: colors.palette.grey36,
     borderBottomWidth: 1,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_36,
+    color: colors.palette.grey36,
     fontSize: 14,
     lineHeight: 17,
     width: 32,
@@ -86,11 +86,11 @@ export default StyleSheet.create({
 
   ViewInput: {
     height: 40,
-    color: colors.palette.grey_36,
+    color: colors.palette.grey36,
     fontFamily: fonts.regular,
     fontSize: 14,
     lineHeight: 17,
-    borderColor: colors.palette.grey_36,
+    borderColor: colors.palette.grey36,
     borderBottomWidth: 1,
 
   } as TextStyle,
@@ -108,7 +108,7 @@ export default StyleSheet.create({
     marginHorizontal: 10,
     marginTop: 5,
     fontSize: 10,
-    color: colors.palette.red_FF,
+    color: colors.palette.redFF,
   } as TextStyle,
 
   TextInput: {

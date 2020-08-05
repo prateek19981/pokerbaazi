@@ -17,21 +17,21 @@ export const inputComponentStyles = StyleSheet.create({
     fontSize: 14,
     height: 25,
     paddingHorizontal: 0,
-    color: colors.palette.grey_36,
+    color: colors.palette.grey36,
   } as TextStyle,
 
   inputStyle: {
     fontSize: 14,
     height: 25,
     paddingHorizontal: 0,
-    color: colors.palette.grey_36,
+    color: colors.palette.grey36,
   } as TextStyle,
 
   PhoneCode: {
     fontSize: 14,
     height: 19,
     paddingHorizontal: 0,
-    color: colors.palette.grey_36,
+    color: colors.palette.grey36,
   } as TextStyle,
 
   rowContainer: {
@@ -50,12 +50,12 @@ export const inputComponentStyles = StyleSheet.create({
   InActiveTitleStyle: {
     position: 'absolute',
     left: 0,
-    color: colors.palette.grey_36,
+    color: colors.palette.grey36,
     fontSize: 14,
   } as TextStyle,
 
   ActiveTitleStyle: {
-    color: colors.palette.blue_4A,
+    color: colors.palette.blue4A,
     position: 'absolute',
     left: 0,
     fontSize: 14,
@@ -76,7 +76,7 @@ export const inputComponentStyles = StyleSheet.create({
     marginTop: -5,
     marginLeft: 0,
     fontSize: 10,
-    color: colors.palette.grey_90,
+    color: colors.palette.grey90,
   } as TextStyle,
 
   EyeIcon: {
@@ -90,7 +90,7 @@ export const inputComponentStyles = StyleSheet.create({
     marginTop: -5,
     marginLeft: 0,
     fontSize: 10,
-    color: colors.palette.red_FF,
+    color: colors.palette.redFF,
   } as TextStyle,
 
   AnimatedView: {

@@ -17,6 +17,10 @@ export const CashGamesTableFilterModel = types
     hideFullTables: types.boolean,
   })
   .actions(self => ({
+    set(key, value) {
+      self[key] = value
+    },
+
     setHeadsUp(value) {
       self.headsUp = value
     },

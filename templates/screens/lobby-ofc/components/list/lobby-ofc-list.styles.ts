@@ -42,6 +42,6 @@ export const lobbyOfcListStyles = StyleSheet.create({
     paddingVertical: 5,
     paddingLeft: 45,
     fontSize: 12,
-    color: colors.palette.grey_57,
+    color: colors.palette.grey57,
   } as TextStyle,
 })
