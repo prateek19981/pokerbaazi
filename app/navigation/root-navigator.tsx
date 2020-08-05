@@ -116,6 +116,8 @@ const RootStack = observer(() => {
         </>
       ) : (
         <>
+          <Stack.Screen name="LoginUsername" component={LoginUsername}/>
+          <Stack.Screen name="LoginPassword" component={LoginPassword}/>
           <Stack.Screen name="Start" component={StartScreen}/>
           <Stack.Screen name="Storybook" component={StorybookRoot}/>
 
@@ -125,9 +127,6 @@ const RootStack = observer(() => {
           <Stack.Screen name="GuestLogin" component={GuestLoginScreen}/>
           <Stack.Screen name="GuestRegister" component={GuestRegisterScreen}/>
           <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen}/>
-
-          <Stack.Screen name="LoginUsername" component={LoginUsername}/>
-          <Stack.Screen name="LoginPassword" component={LoginPassword}/>
         </>
       )}
     </Stack.Navigator>

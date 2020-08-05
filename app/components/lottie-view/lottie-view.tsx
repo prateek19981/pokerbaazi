@@ -149,7 +149,9 @@ export interface LottieProps {
   /**
    * A string to identify the component during testing
    */
-  testID?: string
+  testID?: string,
+
+  ref: any
 
 }
 

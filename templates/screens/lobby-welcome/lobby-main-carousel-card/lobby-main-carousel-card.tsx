@@ -1,6 +1,6 @@
 import * as React from 'react'
 
-import { Animated, Easing, Image, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Animated, Easing, Image, Text, TouchableOpacity, View } from "react-native";
 import { useObserver } from 'mobx-react-lite'
 import { useIsFocused } from '@react-navigation/native'
 import { CardView } from '../../../components'
@@ -9,6 +9,7 @@ import { lobbyMainCarouselCardStyles as styles } from './lobby-main-carousel-car
 import { LobbyMainCarouselCardProps } from './lobby-main-carousel-card.props'
 import Presets from './lobby-main-carousel-card.presets'
 
+import { colors } from '../../../../app/theme'
 import OnlinePlayersCountIcon from './assets/icons/online-players-count-icon.svg'
 import OnlinePlayersCountDarkIcon from './assets/icons/online-players-count-dark-icon.svg'
 import EyeIcon from './assets/icons/eye-blink-icon.svg'
@@ -71,12 +72,12 @@ export const LobbyMainCarouselCard: React.FunctionComponent<LobbyMainCarouselCar
     const getToolTipIcon = (preset, showImage) => {
       if (preset !== 'freerolls') {
         if (preset === 'open-face') {
-          return (showImage ? <ToolTipOfc/> : <ToolTipIcon style={styles.SvgIconWhite}/>)
+          return (showImage ? <ToolTipOfc/> : <ToolTipIcon fill={colors.palette.white} />)
         } else {
-          return (<ToolTipIcon style={styles.SvgIconWhite}/>)
+          return (<ToolTipIcon fill={colors.palette.white} />)
         }
       } else {
-        return (<ToolTipIcon style={styles.SvgIconBlack}/>)
+        return (<ToolTipIcon fill={colors.palette.white} />)
       }
     }
 
@@ -84,14 +85,11 @@ export const LobbyMainCarouselCard: React.FunctionComponent<LobbyMainCarouselCar
       <Animated.View
         style={{
           transform: [{ scale: scale }],
+          backgroundColor: customProps.backgroundColor,
+          maxHeight: CARD_VIEW_PARAMS.maxHeight
         }}
       >
-        <CardView
-          style={[
-            styles.Wrapper,
-            { backgroundColor: customProps.backgroundColor, maxHeight: CARD_VIEW_PARAMS.maxHeight },
-          ]}
-        >
+        <CardView style={styles.Wrapper}>
           <View onStartShouldSetResponder={() => true} onResponderRelease={navigate}>
             {toolTip && enabled && (
               <View style={[styles.ToolTip, (!showImage && styles.ToolTipCorrection)]}>
@@ -172,7 +170,12 @@ export const LobbyMainCarouselCard: React.FunctionComponent<LobbyMainCarouselCar
                     borderColor: customProps.buttonBorderColor,
                   },
                 ]}
-                onPress={() => setTimeout(onSeatTapped, 0)}
+                onPress={(event) => setTimeout(
+                  () => {
+                    Alert.alert(JSON.stringify(event))
+                  }, 0
+                  // onSeatTapped, 0
+                )}
               >
                 <Text style={[styles.QuickSeatText, { color: customProps.buttonTextColor }]}>
                   {`${customProps.buttonText} `}

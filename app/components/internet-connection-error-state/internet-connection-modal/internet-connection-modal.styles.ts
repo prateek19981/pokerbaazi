@@ -1,10 +1,10 @@
 import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
-import { Color } from '../../../utils/colors'
+import { colors } from "../../../theme";
 
 export const internetConnectionModalStyles = {
   Wrapper: {
     flexDirection: 'row',
-    backgroundColor: Color.GREY_E5,
+    backgroundColor: colors.palette.greyE5,
   } as ViewStyle,
 
   ModalStyle: {
@@ -20,14 +20,14 @@ export const internetConnectionModalStyles = {
   SlowConnectionTitle: {
     fontSize: 16,
     fontFamily: 'FiraSans-Medium',
-    color: Color.GREY_61,
+    color: colors.palette.grey61,
     lineHeight: 30,
   } as TextStyle,
 
   SlowConnectionSubTitle: {
     fontSize: 12,
     fontFamily: 'FiraSans-Regular',
-    color: Color.GREY_97,
+    color: colors.palette.grey97,
   } as TextStyle,
 
   CloseIconContainer: {
