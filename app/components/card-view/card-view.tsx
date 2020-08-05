@@ -1,11 +1,15 @@
-import React, { useRef } from 'react'
+import React, { useCallback, useRef, memo } from 'react'
 import { Animated, TouchableOpacity, ViewStyle } from 'react-native'
 
 import styles, { shadow } from './card-view.styles'
 
-const AnimatedTile = Animated.createAnimatedComponent(TouchableOpacity)
+const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
-export interface Props {
+const MIN_ELEVATION = 1
+const MAX_ELEVATION = 20
+const DEFAULT_SPEED = 75
+
+export interface CardViewProps {
   children: React.ReactNode,
   style?: ViewStyle | ViewStyle[],
   disabled?: boolean,
@@ -13,31 +17,31 @@ export interface Props {
   speed?: number
 }
 
-export const CardView: React.FunctionComponent<Props> = props => {
-  const { children, style, disabled, onPress, speed = 25 } = props
+export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
+  const { children, style, disabled, onPress, speed = DEFAULT_SPEED } = props
 
-  const animated = useRef(new Animated.Value(5)).current
+  const animated = useRef(new Animated.Value(1)).current
 
   const shadowActive = () => {
-    Animated.spring(animated, {
+    console.log('shadowActive')
+    Animated.timing(animated, {
       toValue: 1,
-      bounciness: 1,
-      speed,
+      duration: speed,
       useNativeDriver: true,
     }).start()
   }
 
   const shadowInActive = () => {
-    Animated.spring(animated, {
-      toValue: 5,
-      bounciness: 1,
-      speed,
+    console.log('shadowInActive')
+    Animated.timing(animated, {
+      toValue: 0,
+      duration: speed,
       useNativeDriver: true,
     }).start()
   }
 
   return (
-    <AnimatedTile
+    <AnimatedTouchableOpacity
       disabled={disabled || !onPress}
       activeOpacity={1}
       onPress={onPress}
@@ -47,9 +51,14 @@ export const CardView: React.FunctionComponent<Props> = props => {
         styles.container,
         style,
         disabled ? styles.disabled : shadow(animated),
+        {
+          transform: [{
+            translateY: Animated.multiply(animated, 5)
+          }],
+        },
       ]}
     >
       {children}
-    </AnimatedTile>
+    </AnimatedTouchableOpacity>
   )
-}
+})
