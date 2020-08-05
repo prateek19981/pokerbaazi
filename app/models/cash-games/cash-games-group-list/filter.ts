@@ -8,8 +8,15 @@ const midLowerBlinds = { small: 10, big: 20 }
 const midUpperBlinds = { small: 100, big: 200 }
 const highBlinds = { small: 200, big: 400 }
 
+export enum SortByEnum {
+  PLAYERS_HIGH_TO_LOW = 'Players: High to Low',
+  PLAYERS_LOW_TO_HIGH = 'Players: Low to High',
+  STAKES_HIGH_TO_LOW = 'Stakes: High to Low',
+  STAKES_LOW_TO_HIGH = 'Stakes: Low to High',
+}
+
 export const defaultFilterValues = {
-  sortBy: 'Players: High to Low',
+  sortBy: SortByEnum.PLAYERS_HIGH_TO_LOW,
   gameType: { texas: false, plo: false, counter: 0 },
   blinds: { low: false, mid: false, high: false, counter: 0 },
   buyIn: { low: false, mid: false, high: false, counter: 0 },
@@ -22,15 +29,7 @@ export const defaultFilterValues = {
  */
 export const CashGamesGroupFilterModel = types
   .model('CashGamesGroupFilter', {
-    sortBy: types.optional(
-      types.enumeration('sortBy', [
-        'Players: High to Low',
-        'Players: Low to High',
-        'Stakes: High to Low',
-        'Stakes: Low to High',
-      ]),
-      'Players: High to Low'
-    ),
+    sortBy: types.enumeration<SortByEnum>(Object.values(SortByEnum)),
     gameType: types.model('gameType', {
       texas: false,
       plo: false,
@@ -47,6 +46,14 @@ export const CashGamesGroupFilterModel = types
       maxBuyIn: 10,
       counter: 0,
     }),
+    buyIn: types.model('gameType', {
+      low: false,
+      mid: false,
+      high: false,
+      counter: 0,
+    }),
+    totalFilterCount: types.integer,
+
   })
   .views(self => ({
     getCurrentGameTypeState(title) {

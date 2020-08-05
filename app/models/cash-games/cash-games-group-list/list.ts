@@ -1,8 +1,9 @@
-import { flow, getParent, types, ModelInstanceType } from 'mobx-state-tree'
+import { flow, getParent, types, Instance } from 'mobx-state-tree'
 import { CashGamesItemModel } from './item'
 import { CashGamesGroupFilterModel, defaultFilterValues } from './filter'
 import { CashGames } from '../cash-games'
-import { lobbyType } from '../../../utils/constants'
+import { lobbyType } from '../../constants'
+
 /**
  * Cash games group list model.
  */
@@ -36,12 +37,13 @@ export const CashGamesGroupListModel = types
       self.list = list
       self.isLoading = false
     }
-
+    return { setList }
+  })
+  .actions(self => {
     const getCashGameGroupList = flow(function*() {
       self.isLoading = true
 
       try {
-        // @ts-ignore
         self.lobbyConnector.on('tableGroupListResponse', data => {
           self.setList(data)
           self.lobbyConnector.removeListener('tableGroupListResponse')
@@ -54,7 +56,7 @@ export const CashGamesGroupListModel = types
       }
     })
 
-    return { getCashGameGroupList, setList }
+    return { getCashGameGroupList }
   })
 
 export interface CashGamesGroupList extends Instance<typeof CashGamesGroupListModel> {}
