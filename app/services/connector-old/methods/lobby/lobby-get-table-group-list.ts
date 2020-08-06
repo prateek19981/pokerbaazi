@@ -13,9 +13,9 @@ const cyrb53 = function(str, seed = 0) {
   return 4294967296 * (2097151 & h2) + (h1 >>> 0)
 }
 
-const parseCashGameGroupListData = data => {
+export const parseCashGameGroupListData = data => {
   const result = []
-  const source = data.classObj.cashGameGroupingDetails
+  const source = data.cashGameGroupingDetails
   for (const coinType of Object.keys(source)) {
     for (const gameId of Object.keys(source[coinType])) {
       for (const bigBlind of Object.keys(source[coinType][gameId])) {
@@ -24,12 +24,13 @@ const parseCashGameGroupListData = data => {
       }
     }
   }
+
   return result.sort((a, b) => b.playersCount - a.playersCount)
 }
 
-function parseTourneyGroupListData(data) {
+export function parseTourneyGroupListData(data) {
   const result = []
-  const source = data.classObj.tournamentGroupingDetails
+  const source = data.tournamentGroupingDetails
   for (const tournamentList of Object.values(source)) {
     // @ts-ignore
     tournamentList.forEach(details => {
@@ -88,11 +89,12 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
   try {
     const response = await socket.emitAsync('request', request)
 
-    if (lobbyId === 1) this.emit('cashGameGroupListResponse', parseCashGameGroupListData(response))
-    else if (lobbyId === 2) {
-      this.emit('tourneyGroupListResponse', parseTourneyGroupListData(response))
-    } else if (lobbyId === 10) this.emit('ofcGroupListResponse', response)
-    else this.emit('freeTourneyGroupListResponse', response)
+    if (lobbyId === 1) {
+      this.emit('cashGameGroupListResponse', parseCashGameGroupListData(response.classObj))
+    } else if (lobbyId === 2) {
+      this.emit('tourneyGroupListResponse', parseTourneyGroupListData(response.classObj))
+    } else if (lobbyId === 10) this.emit('ofcGroupListResponse', response.classObj)
+    else this.emit('freeTourneyGroupListResponse', response.classObj)
   } catch (err) {
     throw new Error('Error at getTableGroupList: ' + err)
   }
