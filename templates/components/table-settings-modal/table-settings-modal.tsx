@@ -2,7 +2,7 @@ import React, { useMemo, memo, useState, useRef, useCallback } from 'react'
 import { TouchableOpacity, FlatList, Switch, View, Text, Image, Animated } from 'react-native'
 import { grid } from '../../../app/utils/common.styles'
 import { Color } from '../../../app/utils/colors'
-import RangeSlider from 'rn-range-slider'
+import { RangeSlider } from '../../../app/components/range-slider/range-slider'
 import { debounce } from 'lodash'
 
 interface TableSettingsModalProps {
