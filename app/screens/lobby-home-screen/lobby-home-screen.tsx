@@ -91,8 +91,9 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
         <MainCard
           preset={item}
           totalPlayersCount={3}
-          onViewTapped={switchTo}
-          onSeatTapped={() => console.log('bye')}
+          // onViewTapped={switchTo}
+          onViewTapped={() => {}}
+          onSeatTapped={() => {}}
           showEyeButton={true}
           showImage={showImage}
           showStats={showStats}

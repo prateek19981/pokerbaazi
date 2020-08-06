@@ -5,7 +5,7 @@ import { View, Text, Image, TouchableOpacity } from 'react-native'
 import * as styles from './game-table-tournament-header.styles'
 import { useObserver } from 'mobx-react-lite'
 import Arrow from './assets/Arrow.svg'
-import { Color } from '../../../../../../utils/colors'
+import { Color } from '../../../../../app/utils/colors'
 import { BlurView } from '@react-native-community/blur'
 
 export interface GameTableTournamentHeaderProps {

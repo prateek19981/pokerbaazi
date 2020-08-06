@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, memo } from 'react'
+import { FunctionComponent as Component, memo } from 'react'
 import { observer } from 'mobx-react-lite'
 import { Text, TouchableOpacity, View, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'

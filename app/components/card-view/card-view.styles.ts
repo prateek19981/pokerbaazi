@@ -15,20 +15,40 @@ export default StyleSheet.create({
 
 // ANIMATION
 export const shadow = animatedValue => ({
-  shadowRadius: animatedValue.interpolate({
-    inputRange: [1, 5],
-    outputRange: [1.0, 3.84],
-  }),
-  elevation: animatedValue,
+
+  shadowColor: "#000",
+  shadowOpacity: 0.34,
+  shadowRadius: 6.27,
   shadowOffset: {
     width: 0,
     height: animatedValue.interpolate({
-      inputRange: [1, 5],
-      outputRange: [1, 2],
+      inputRange: [0, 1],
+      outputRange: [0, 5],
     }),
   },
-  shadowOpacity: animatedValue.interpolate({
-    inputRange: [1, 5],
-    outputRange: [0.18, 0.25],
+
+  elevation: animatedValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, 10],
   }),
+
+  // elevation: animatedValue.interpolate({
+  //   inputRange: [0, 1],
+  //   outputRange: [20, 1],
+  // }),
+  // shadowRadius: animatedValue.interpolate({
+  //   inputRange: [0, 1],
+  //   outputRange: [1.0, 3.84],
+  // }),
+  // shadowOffset: {
+  //   width: 0,
+  //   height: animatedValue.interpolate({
+  //     inputRange: [0, 1],
+  //     outputRange: [1, 2],
+  //   }),
+  // },
+  // shadowOpacity: animatedValue.interpolate({
+  //   inputRange: [0, 1],
+  //   outputRange: [0.18, 0.25],
+  // }),
 })

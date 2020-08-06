@@ -71,7 +71,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
       <View style={styles.table}>
         {
           <View style={{ opacity: showOpponentPopup ? 1 : 0 }}>
-            <OpponentPopup
+            <OpponentModal
               routeName={"Tournament"}
               keyName={"opponent"}
               visible={showOpponentPopup}
@@ -83,7 +83,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showSelfPopup ? 1 : 0 }}>
-            <OpponentPopup
+            <OpponentModal
               routeName={"CashGame"}
               keyName={"self"}
               visible={showSelfPopup}
@@ -93,7 +93,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showTopupPopup ? 1 : 0 }}>
-            <GameTableTopUpPopupScreen
+            <TopupModal
               visible={showTopupPopup}
               toggleModal={() => setTopupPopup(!showTopupPopup)}
             />
@@ -101,7 +101,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showRebuyPopup ? 1 : 0 }}>
-            <GameTableRebuyPopupScreen
+            <RebuyModal
               visible={showRebuyPopup}
               toggleModal={() => setRebuyPopup(!showRebuyPopup)}
             />
@@ -109,7 +109,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showBreakPopup ? 1 : 0 }}>
-            <TournamentBreak
+            <TournamentBreakModal
               addOnBreak={false}
               visible={showBreakPopup}
               toggleModal={() => setBreakPopup(!showBreakPopup)}
@@ -118,7 +118,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showAddonPopup ? 1 : 0 }}>
-            <GameTableAddonPopupScreen
+            <OpponentModal
               visible={showAddonPopup}
               toggleModal={() => setAddonPopup(!showAddonPopup)}
             />
@@ -126,7 +126,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showBlindPopup ? 1 : 0 }}>
-            <GameTableTourneyMarkup
+            <TourneyModal
               titleKey="Blind"
               blindStructure="Money"
               visible={showBlindPopup}
@@ -136,7 +136,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showItmPopup ? 1 : 0 }}>
-            <GameTableTourneyMarkup
+            <TourneyModal
               titleKey="ITM"
               descriptiveText="LessThanEqualThree"
               visible={showItmPopup}
@@ -146,7 +146,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showBountyPopup ? 1 : 0 }}>
-            <GameTableTourneyMarkup
+            <TourneyModal
               titleKey="ITM"
               tourneyBounty={true}
               visible={showBountyPopup}
@@ -156,7 +156,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showDoubleRebuyPopup ? 1 : 0 }}>
-            <GameTableRebuyMarkup
+            <RebuyModal
               routeKey="Double Re-buy"
               visible={showDoubleRebuyPopup}
               toggleModal={() => setDoubleRebuyPopup(!showDoubleRebuyPopup)}
@@ -165,7 +165,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showThemePopup ? 1 : 0 }}>
-            <GameTableThemePopupScreen
+            <ThemeModal
               visible={showThemePopup}
               toggleModal={() => setThemePopup(!showThemePopup)}
             />
@@ -173,7 +173,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showCommonPopup ? 1 : 0 }}>
-            <GameTableCommonPopup
+            <CommonModal
               visible={showCommonPopup}
               toggleModal={() => setCommonPopup(!showCommonPopup)}
             />
@@ -181,7 +181,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showMiniLobbyPopup ? 1 : 0 }}>
-            <MiniTournamentLobby
+            <MiniTournamentModal
               visible={showMiniLobbyPopup}
               toggleModal={() => setMiniLobbyPopup(!showMiniLobbyPopup)}
             />
