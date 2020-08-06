@@ -223,7 +223,7 @@ export class LobbyConnector extends BaseConnector {
     return this.openSocket(url, params)
   }
 
-  createTableConnector = (roomId, tournamentId, serverId, lobbyId) => {
+  getTableConnector = (roomId, tournamentId, serverId, lobbyId) => {
     if (this._tableConnectors.size >= MAX_TABLE_CONNECTIONS) {
       return console.warn(`Already created a maximum of ${MAX_TABLE_CONNECTIONS} table connections`)
     }
@@ -241,7 +241,7 @@ export class LobbyConnector extends BaseConnector {
     return false
   }
 
-  createTourneyConnector = (roomId, tournamentId, serverId, lobbyId) => {
+  getTourneyConnector = (roomId, tournamentId, serverId, lobbyId) => {
     if (this._tourneyConnectors.size >= MAX_TOURNEY_CONNECTIONS) {
       return console.warn(`Already created a maximum of ${MAX_TOURNEY_CONNECTIONS} tourney connections`)
     }
