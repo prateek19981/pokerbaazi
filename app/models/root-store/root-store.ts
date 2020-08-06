@@ -131,6 +131,7 @@ export const RootStoreModel = types
         try {
           self.lobbyConnector.on('cashGameGroupListResponse', listener)
           self.lobbyConnector.on('connect_error', errorListener)
+          // TODO : replace {getTableGroupList} with a light weight request
           yield lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
         } catch (error) {
           self.lobbyConnector.removeListener('connect_error', errorListener)

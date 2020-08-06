@@ -13,28 +13,19 @@ import {
   CashierTransactionsScreen,
   CashierVerificationScreen,
   CashierWithdrawScreen,
-  GuestLoginScreen,
-  GuestRegisterCodeScreen,
-  GuestRegisterScreen,
-  GuestWelcomeScreen,
   LobbyCashGamesScreen,
-  LoginPassword,
-  LoginUsername,
   LobbyCashGamesFilterModal,
   LobbyCashGamesModal,
   StartScreen,
   TourneysListItemModal,
   TourneysListSatelliteModal,
   TourneysListScreen,
-  ModalScreen
+  ModalScreen,
 } from '../screens'
 
 import { StorybookRoot } from '../../storybook'
 
 import { LobbyNavigator } from './lobby-navigator'
-
-import { useStores } from '../models'
-import { observer } from 'mobx-react-lite'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -81,81 +72,64 @@ export type RootParamList = {
 
 const Stack = createNativeStackNavigator<RootParamList>()
 
-const RootStack = observer(() => {
-  const rootStore = useStores()
-
+const RootStack = () => {
   return (
     <Stack.Navigator initialRouteName="LobbyStack" screenOptions={{ headerShown: false }}>
-
-      <Stack.Screen name="Start" component={StartScreen}/>
-      <Stack.Screen name="Storybook" component={StorybookRoot}/>
+      <Stack.Screen name="Start" component={StartScreen} />
+      <Stack.Screen name="Storybook" component={StorybookRoot} />
       {/* <Stack.Screen name="Tests" component={TestsScreen}/> */}
+      <Stack.Screen name="LobbyStack" component={LobbyNavigator} />
+      <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen} />
 
-      {rootStore.isLoggedIn ? (
-        <>
-          <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
-          <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen}/>
+      <Stack.Screen name="TourneysList" component={TourneysListScreen} />
+      <Stack.Screen name="TourneysListItem" component={TourneysListItemModal} />
+      <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal} />
 
-          <Stack.Screen name="TourneysList" component={TourneysListScreen}/>
-          <Stack.Screen name="TourneysListItem" component={TourneysListItemModal}/>
-          <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal}/>
+      <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen} />
+      <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen} />
+      <Stack.Screen name="CashierVerification" component={CashierVerificationScreen} />
+      <Stack.Screen name="CashierTransactions" component={CashierTransactionsScreen} />
 
-          <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
-          <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen}/>
-          <Stack.Screen name="CashierVerification" component={CashierVerificationScreen}/>
-          <Stack.Screen name="CashierTransactions" component={CashierTransactionsScreen}/>
+      <Stack.Screen
+        name="LobbyCashGamesFilterModal"
+        options={{
+          stackPresentation: 'formSheet',
+          contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
+        }}
+        component={LobbyCashGamesFilterModal}
+      />
+      <Stack.Screen
+        name="LobbyCashGamesModal"
+        options={{
+          stackPresentation: 'formSheet',
+          contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
+        }}
+        component={LobbyCashGamesModal}
+      />
 
-          <Stack.Screen
-            name="LobbyCashGamesFilterModal"
-            options={{
-              stackPresentation: "formSheet",
-              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
-            }}
-            component={LobbyCashGamesFilterModal}
-          />
-          <Stack.Screen
-            name="LobbyCashGamesModal"
-            options={{
-              stackPresentation: "formSheet",
-              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
-            }}
-            component={LobbyCashGamesModal}
-          />
-
-          <Stack.Screen
-            name="Modal"
-            component={ModalScreen}
-            options={{
-              stackAnimation: "fade",
-              stackPresentation: "transparentModal",
-              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
-            }}
-          />
-
-        </>
-      ) : (
-        <>
-          <Stack.Screen name="LoginUsername" component={LoginUsername}/>
-          <Stack.Screen name="LoginPassword" component={LoginPassword}/>
-
-          <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen}/>
-          <Stack.Screen name="GuestLogin" component={GuestLoginScreen}/>
-          <Stack.Screen name="GuestRegister" component={GuestRegisterScreen}/>
-          <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen}/>
-        </>
-      )}
+      <Stack.Screen
+        name="Modal"
+        component={ModalScreen}
+        options={{
+          stackAnimation: 'fade',
+          stackPresentation: 'transparentModal',
+          contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
+        }}
+      />
     </Stack.Navigator>
   )
-})
+}
 
-export const RootNavigator = React.forwardRef<NavigationContainerRef,
-  Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
-    return (
-      <NavigationContainer {...props} ref={ref}>
-        <RootStack/>
-      </NavigationContainer>
-    )
-  })
+export const RootNavigator = React.forwardRef<
+  NavigationContainerRef,
+  Partial<React.ComponentProps<typeof NavigationContainer>>
+>((props, ref) => {
+  return (
+    <NavigationContainer {...props} ref={ref}>
+      <RootStack />
+    </NavigationContainer>
+  )
+})
 
 RootNavigator.displayName = 'RootNavigator'
 
