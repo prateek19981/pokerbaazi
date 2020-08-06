@@ -49,7 +49,7 @@ export const TopupModal: Component<TopUpModalProps> = memo(
     }
 
     const sliderValueHandler = useCallback(
-      debounce((value:any) => setSliderValue(value), 200),
+      debounce((value: any) => setSliderValue(value), 200),
       [],
     )
 
@@ -122,40 +122,41 @@ export const TopupModal: Component<TopUpModalProps> = memo(
               />
             </View>
             <View style={styles.SliderContainer}>
-              {/*<View style={styles.SliderContentContainer}>*/}
-                {/*<RangeSlider*/}
-                {/*  ref={ref => (gameTableRefs.slider = ref)}*/}
-                {/*  style={styles.Slider}*/}
-                {/*  lineWidth={6}*/}
-                {/*  min={minValue}*/}
-                {/*  max={maxValue}*/}
-                {/*  initialLowValue={minValue}*/}
-                {/*  initialHighValue={maxValue}*/}
-                {/*  step={maxBuyin}*/}
-                {/*  selectionColor={'#EF9F42'}*/}
-                {/*  blankColor={'#272727'}*/}
-                {/*  image={true}*/}
-                {/*  imagePath={imageUri.uri}*/}
-                {/*  onValueChanged={(low: any, high: any, fromUser: any) => {*/}
-                {/*    sliderValueHandler(high, low)*/}
-                {/*  }}*/}
-                {/*/>*/}
-                <RangeSlider
-                  horizontal={true}
-                  type={'value'}
-                  sliderMin={minValue}
-                  sliderMax={maxValue}
-                  step={maxBuyin}
-                  handleSize={20}
-                  barWidth={10}
-                  snapping={true}
-                  activeColor={'#272727'}
-                  inActiveColor={'#EF9F42'}
-                  onValueChange={(value:any) => {
-                    sliderValueHandler(value)
-                  }}
-                />
-              {/*</View>*/}
+              {/* <View style={styles.SliderContentContainer}> */}
+              {/* <RangeSlider */}
+              {/*  ref={ref => (gameTableRefs.slider = ref)} */}
+              {/*  style={styles.Slider} */}
+              {/*  lineWidth={6} */}
+              {/*  min={minValue} */}
+              {/*  max={maxValue} */}
+              {/*  initialLowValue={minValue} */}
+              {/*  initialHighValue={maxValue} */}
+              {/*  step={maxBuyin} */}
+              {/*  selectionColor={'#EF9F42'} */}
+              {/*  blankColor={'#272727'} */}
+              {/*  image={true} */}
+              {/*  imagePath={imageUri.uri} */}
+              {/*  onValueChanged={(low: any, high: any, fromUser: any) => { */}
+              {/*    sliderValueHandler(high, low) */}
+              {/*  }} */}
+              {/* /> */}
+              <RangeSlider
+                horizontal={true}
+                type={'value'}
+                sliderMin={minValue}
+                sliderMax={maxValue}
+                step={maxBuyin}
+                handleSize={20}
+                barWidth={10}
+                snapping={true}
+                activeColor={'#272727'}
+                inActiveColor={'#EF9F42'}
+                value={+sliderContent}
+                onValueChange={(value: any) => {
+                  sliderValueHandler(value)
+                }}
+              />
+              {/* </View> */}
               <View style={styles.BuyInLabelContainer}>
                 <Text style={styles.BuyInLabel}>{minValue}</Text>
                 <Text style={styles.BuyInLabel}>{maxValue}</Text>
