@@ -5,7 +5,6 @@ import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native'
 import Modal from 'react-native-modal'
 // import { useStores } from "../models"
 import { styles } from './topup-modal.styles'
-// import RangeSlider from 'rn-range-slider'
 import { RangeSlider } from '../../../app/components/range-slider/range-slider'
 import { debounce } from 'lodash'
 
