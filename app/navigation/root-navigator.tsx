@@ -26,7 +26,8 @@ import {
   TourneysListItemModal,
   TourneysListSatelliteModal,
   TourneysListScreen,
-  ModalScreen
+  ModalScreen,
+  WebviewScreen
 } from '../screens'
 
 import { StorybookRoot } from '../../storybook'
@@ -77,6 +78,7 @@ export type RootParamList = {
   LoginPassword: undefined
 
   Modal: undefined
+  Webview: undefined
 }
 
 const Stack = createNativeStackNavigator<RootParamList>()
@@ -89,6 +91,7 @@ const RootStack = observer(() => {
 
       <Stack.Screen name="Start" component={StartScreen}/>
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
+      <Stack.Screen name="Webview" component={WebviewScreen} options={{ headerShown: true }}/>
       {/* <Stack.Screen name="Tests" component={TestsScreen}/> */}
 
       {rootStore.isLoggedIn ? (

@@ -1,7 +1,7 @@
 import { flow, getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
 import * as SecureStore from 'expo-secure-store'
-import { UserInformationModel, userInformationModelDefaultValue } from '..'
+import { UserInformationModel, userInformationModelDefaultValue } from '../user-info/user-info'
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
 import { lobbyType } from '../constants'
