@@ -29,7 +29,7 @@ import { useNavigation } from '@react-navigation/native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 import { BlurView } from 'expo-blur'
-import device from '../../../app/utils/device'
+import { Device } from '../../../app/utils/device'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -72,9 +72,9 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
   // NOTE: These values are consistent with YouTube
   // header/footer, this is approved by Avneet. Do
   // not change.
-  const width = device.screenWidth
-  const viewportWidth = device.screenWidth
-  const viewportHeight = device.screenHeight
+  const width = Device.screenWidth
+  const viewportWidth = Device.screenWidth
+  const viewportHeight = Device.screenHeight
   const blurModalToggle = () => {
     setNavigationScreen(true)
   }
@@ -323,11 +323,11 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
             indicatorStyle: {
               height: 3,
               width: 52,
-              backgroundColor: colors.palette.blue_04,
+              backgroundColor: colors.palette.blue04,
               marginHorizontal: (width / 4 - 52) / 2,
             },
             showIcon: true,
-            activeTintColor: colors.palette.blue_04,
+            activeTintColor: colors.palette.blue04,
             inactiveTintColor: 'grey',
             labelStyle: { fontSize: 10, justifyContent: 'center', alignItems: 'center' },
             iconStyle: { height: 20, justifyContent: 'center', alignItems: 'center' },

@@ -3,7 +3,7 @@ import { useNavigation } from '@react-navigation/native'
 import { Image, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import styles from './start-screen.styles'
 import ArrowIcon from './assets/arrow.svg'
-import getVersion from '../../utils/version'
+import { getVersion } from '../../utils'
 import { useStores } from '../../models'
 import { observer } from 'mobx-react-lite'
 
@@ -15,8 +15,8 @@ export const StartScreen: React.FunctionComponent = observer(props => {
   const startLinks = [
     {
       enabled: true,
-      // path: rootStore.isLoggedIn ? 'LobbyStack' : 'LoginUsername',
-      path: 'LoginUsername',
+      path: rootStore.isLoggedIn ? 'LobbyStack' : 'LoginUsername',
+      // path: 'LoginUsername',
       title: 'Main Application',
       description: 'Open login screen or lobby',
     },

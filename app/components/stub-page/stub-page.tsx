@@ -5,7 +5,7 @@ import { Button } from 'react-native-elements'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { AvatarIcon, HeaderIcon } from '..'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import device from '../../utils/device'
+import { Device } from '../../utils'
 
 interface StubPageProps {
   barStyle?: StatusBarStyle
@@ -65,7 +65,7 @@ export const StubPage: React.FunctionComponent<StubPageProps> = (props) => {
   return (
     <SafeAreaView
       style={styles.Container}
-      edges={device.isIOS ? ['bottom'] : []}
+      edges={Device.isIOS ? ['bottom'] : []}
     >
 
       <StatusBar

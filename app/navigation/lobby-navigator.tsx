@@ -1,5 +1,5 @@
 import React from 'react'
-import device from '../utils/device'
+import { Device } from '../utils'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { FooterIcon, LobbyDrawerContent } from '../components'
@@ -14,7 +14,7 @@ import {
 
 import { colors } from '../theme'
 
-const screenWidth = device.screenWidth
+const screenWidth = Device.screenWidth
 
 const drawerStyle = {
   width: screenWidth * 0.8,
@@ -39,7 +39,7 @@ const tabBarOptions = {
   // We can also use <SafeAreaView> wrapper around <LobbyTabs.Navigator>,
   // as recommended here:
   safeAreaInsets: {
-    bottom: device.isIOS ? null : 0,
+    bottom: Device.isIOS ? null : 0,
   },
   tabStyle: {
     marginTop: 6,
@@ -54,6 +54,7 @@ const tabBarOptions = {
 const getTabOptions = (icon) => {
   return {
     tabBarIcon: ({ focused }) => <FooterIcon icon={icon} active={focused}/>,
+
   }
 }
 

@@ -4,14 +4,14 @@ import { Story, UseCase } from '../../storybook/views'
 import { Animated, Text, View } from 'react-native'
 import { Carousel, Pagination } from '../components'
 import styles, { mainCarousel, tinyCarousel } from '../screens/tests-screen/tests-screen.styles'
-import device from '../utils/device'
+import { Device } from '../utils'
 
 declare const module
 
 const tinyCarouselData = ['lottie-1', 'lottie-2', 'lottie-3']
 const mainCarouselData = ['cash-games', 'tournaments', 'open-face', 'freerolls', 'sit-and-go']
 
-const _renderMainItem = ({ item, animatedValue, index, itemHeight }) => {
+const _renderMainItem = ({ item, index, animatedValue, itemWidth }) => {
   const transform = [
     {
       scale: animatedValue.interpolate({
@@ -43,8 +43,8 @@ const _renderTinyPagination = ({ data, animatedValue }) => (
 
 const mainCarouselStyles = {
   paddingTop: 5,
-  paddingLeft: (device.screenWidth - mainCarousel.itemWidth) / 2,
-  paddingRight: (device.screenWidth - mainCarousel.itemWidth) / 2,
+  paddingLeft: (Device.screenWidth - mainCarousel.itemWidth) / 2,
+  paddingRight: (Device.screenWidth - mainCarousel.itemWidth) / 2,
 }
 storiesOf('Poker Story', module)
   // .addDecorator(fn => <StoryScreen>{fn()}</StoryScreen>)

@@ -1,18 +1,19 @@
 import { flow, getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
-import {
-  AUTH_TOKEN,
-  deleteItemAsync,
-  setItemAsync,
-  USER_ID,
-  USER_SESSION_ID,
-} from '../../utils/secure-storage'
+import * as SecureStore from 'expo-secure-store'
 import { UserInformationModel, userInformationModelDefaultValue } from '..'
 import { CashGamesModel } from '../cash-games'
+import { TourneysModel } from '../tourneys'
+import { lobbyType } from '../constants'
 
 /**
  * A RootStore model.
  */
+
+const USER_SESSION_ID = 'USER_SESSION_ID'
+const AUTH_TOKEN = 'AUTH_TOKEN'
+const USER_ID = 'USER_ID'
+
 export const RootStoreModel = types
   .model('RootStore')
   .props({
@@ -26,6 +27,7 @@ export const RootStoreModel = types
       userInformationModelDefaultValue,
     ),
     CashGameStore: types.optional(CashGamesModel, {}),
+    TourneyStore: types.optional(TourneysModel, {}),
   })
   .actions(self => ({
     setSessionId(value: string) {
@@ -76,11 +78,14 @@ export const RootStoreModel = types
             authToken,
           )
           if (loginSocketResponse.sessionId) {
-            setItemAsync(AUTH_TOKEN, authToken).catch(error => console.log(error))
-            setItemAsync(USER_ID, userId.toString()).catch(error => console.log(error))
-            setItemAsync(USER_SESSION_ID, loginSocketResponse.sessionId.toString()).catch(error =>
-              console.log(error),
+            SecureStore.setItemAsync(AUTH_TOKEN, authToken).catch(error => console.error(error))
+            SecureStore.setItemAsync(USER_ID, userId.toString()).catch(error =>
+              console.error(error),
             )
+            SecureStore.setItemAsync(
+              USER_SESSION_ID,
+              loginSocketResponse.sessionId.toString(),
+            ).catch(error => console.error(error))
             self.setData({
               sessionId: loginSocketResponse.sessionId,
               authToken,
@@ -102,8 +107,8 @@ export const RootStoreModel = types
         USERNAME: '',
         USER_ID: sessionData.userId,
       })
-      try {
-        yield lobbyConnector.getTableGroupList(1, 1)
+
+      const listener = data => {
         self.setData({
           sessionId: '',
           authToken: '',
@@ -111,7 +116,18 @@ export const RootStoreModel = types
           isLoggedIn: true,
           loginError: '',
         })
+      }
+
+      try {
+        self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
+        self.lobbyConnector.on('cashGameGroupListResponse', listener)
+
+        yield lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
+        lobbyConnector.getTableConnector(103329, 1, 1, 1)
+        lobbyConnector.getTableConnector(103329, 1, 1, 1)
+        lobbyConnector.getTableConnector(103329, 1, 1, 1)
       } catch (error) {
+        self.lobbyConnector.on('cashGameGroupListResponse', listener)
         self.setData({
           sessionId: '',
           authToken: '',
@@ -127,9 +143,9 @@ export const RootStoreModel = types
         const result = yield self.environment.api.logout('')
         yield self.lobbyConnector.logout(1)
         if (result.kind === 'ok') {
-          deleteItemAsync(AUTH_TOKEN).catch(error => console.log(error))
-          deleteItemAsync(USER_SESSION_ID).catch(error => console.log(error))
-          deleteItemAsync(USER_ID).catch(error => console.log(error))
+          SecureStore.deleteItemAsync(AUTH_TOKEN).catch(error => console.error(error))
+          SecureStore.deleteItemAsync(USER_SESSION_ID).catch(error => console.error(error))
+          SecureStore.deleteItemAsync(USER_ID).catch(error => console.error(error))
           self.setData({
             sessionId: '',
             authToken: '',

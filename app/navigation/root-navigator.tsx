@@ -83,8 +83,13 @@ const Stack = createNativeStackNavigator<RootParamList>()
 
 const RootStack = observer(() => {
   const rootStore = useStores()
+
   return (
     <Stack.Navigator initialRouteName="LobbyStack" screenOptions={{ headerShown: false }}>
+
+      <Stack.Screen name="Start" component={StartScreen}/>
+      <Stack.Screen name="Storybook" component={StorybookRoot}/>
+      {/* <Stack.Screen name="Tests" component={TestsScreen}/> */}
 
       {rootStore.isLoggedIn ? (
         <>
@@ -100,8 +105,22 @@ const RootStack = observer(() => {
           <Stack.Screen name="CashierVerification" component={CashierVerificationScreen}/>
           <Stack.Screen name="CashierTransactions" component={CashierTransactionsScreen}/>
 
-          <Stack.Screen name="LobbyCashGamesFilterModal" component={LobbyCashGamesFilterModal}/>
-          <Stack.Screen name="LobbyCashGamesModal" component={LobbyCashGamesModal}/>
+          <Stack.Screen
+            name="LobbyCashGamesFilterModal"
+            options={{
+              stackPresentation: "formSheet",
+              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
+            }}
+            component={LobbyCashGamesFilterModal}
+          />
+          <Stack.Screen
+            name="LobbyCashGamesModal"
+            options={{
+              stackPresentation: "formSheet",
+              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
+            }}
+            component={LobbyCashGamesModal}
+          />
 
           <Stack.Screen
             name="Modal"
@@ -116,18 +135,13 @@ const RootStack = observer(() => {
         </>
       ) : (
         <>
-          <Stack.Screen name="Start" component={StartScreen}/>
-          <Stack.Screen name="Storybook" component={StorybookRoot}/>
-
-          {/* <Stack.Screen name="Tests" component={TestsScreen}/> */}
+          <Stack.Screen name="LoginUsername" component={LoginUsername}/>
+          <Stack.Screen name="LoginPassword" component={LoginPassword}/>
 
           <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen}/>
           <Stack.Screen name="GuestLogin" component={GuestLoginScreen}/>
           <Stack.Screen name="GuestRegister" component={GuestRegisterScreen}/>
           <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen}/>
-
-          <Stack.Screen name="LoginUsername" component={LoginUsername}/>
-          <Stack.Screen name="LoginPassword" component={LoginPassword}/>
         </>
       )}
     </Stack.Navigator>

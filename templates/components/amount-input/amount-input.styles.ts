@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../../theme'
+import { colors, fonts } from '../../../app/theme'
 
 export const amountInputStyles = StyleSheet.create({
   PasswordIcon: {
@@ -23,14 +23,14 @@ export const amountInputStyles = StyleSheet.create({
     fontFamily: fonts.regular,
     marginHorizontal: 10,
     fontSize: 10,
-    color: colors.palette.grey_90,
+    color: colors.palette.grey90,
   } as TextStyle,
 
   ErrorText: {
     fontFamily: fonts.regular,
     marginHorizontal: 10,
     fontSize: 10,
-    color: colors.palette.red_FF,
+    color: colors.palette.redFF,
   } as TextStyle,
 
   EyeIcon: {
@@ -56,14 +56,14 @@ export const amountInputStyles = StyleSheet.create({
     fontSize: 22,
     height: 30,
     paddingHorizontal: 0,
-    color: colors.palette.blue_04,
+    color: colors.palette.blue04,
     flex: 1,
   } as TextStyle,
   GreyText: {
-    color: colors.palette.grey_B3,
+    color: colors.palette.greyB3,
   },
   BlueText: {
-    color: colors.palette.blue_4A,
+    color: colors.palette.blue4A,
   },
   TitleStyle: {
     position: 'absolute',

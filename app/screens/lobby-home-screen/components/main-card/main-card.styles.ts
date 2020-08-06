@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
     top: 10,
     left: 0,
     opacity: 0.9,
-  } as ImageStyle,
+  },
 
   ContentText: {
     paddingLeft: 24,

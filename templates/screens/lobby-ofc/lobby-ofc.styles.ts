@@ -5,7 +5,7 @@ const { width: viewportWidth, height: viewportHeight } = Dimensions.get('window'
 
 export default StyleSheet.create({
   MainContainer: {
-    backgroundColor: colors.palette.grey_F2,
+    backgroundColor: colors.palette.greyF2,
     flex: 1,
     height: '100%',
     padding: 0,

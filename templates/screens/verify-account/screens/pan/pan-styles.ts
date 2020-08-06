@@ -13,7 +13,7 @@ export default StyleSheet.create({
     flexGrow: 1,
   },
   Root: {
-    backgroundColor: colors.palette.grey_F2,
+    backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
 
   PanForm: {
@@ -41,7 +41,7 @@ export default StyleSheet.create({
   PanDetails: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_6FC,
+    color: colors.palette.grey61,
     marginLeft: 11,
   } as TextStyle,
 
@@ -53,7 +53,7 @@ export default StyleSheet.create({
     height: 50,
     marginHorizontal: 15,
     marginTop: 14,
-    backgroundColor: colors.palette.green_22,
+    backgroundColor: colors.palette.green22,
     borderRadius: 5,
     alignItems: 'center',
     justifyContent: 'center',
@@ -72,7 +72,7 @@ export default StyleSheet.create({
     marginHorizontal: 15,
     marginTop: 15,
     height: 66,
-    borderColor: colors.palette.gold_FB,
+    borderColor: colors.palette.goldFB,
     borderWidth: 1,
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
@@ -88,7 +88,7 @@ export default StyleSheet.create({
     height: 50,
     marginHorizontal: 30,
     marginTop: 37,
-    backgroundColor: colors.palette.blue_04,
+    backgroundColor: colors.palette.blue04,
     borderRadius: 5,
     alignItems: 'center',
     justifyContent: 'center',
@@ -100,7 +100,7 @@ export default StyleSheet.create({
     marginHorizontal: 15,
     marginTop: 15,
     height: 66,
-    borderColor: colors.palette.green_22,
+    borderColor: colors.palette.green22,
     borderWidth: 1,
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
@@ -133,11 +133,11 @@ export default StyleSheet.create({
   PanTextOne: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_6FC,
+    color: colors.palette.grey61,
   } as TextStyle,
   PanTextTwo: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_B3,
+    color: colors.palette.greyB3,
   } as TextStyle,
 })

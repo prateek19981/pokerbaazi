@@ -1,10 +1,10 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../theme'
-import device from '../../utils/device'
+import { Device } from '../../utils'
 
-const scaleRatio = device.windowWidth / 375
+const scaleRatio = Device.windowWidth / 375
 
-const FOOTER_CONTAINER_HEIGHT = device.windowHeight / 2
+const FOOTER_CONTAINER_HEIGHT = Device.windowHeight / 2
 const LOGO_SIZE = scaleRatio * 96
 
 export const LOGO_TRANSLATE_Y = FOOTER_CONTAINER_HEIGHT / 2
@@ -54,8 +54,8 @@ export default StyleSheet.create({
   } as ViewStyle,
   FooterImage: {
     resizeMode: 'contain',
-    width: device.windowWidth,
-    height: 428 * (device.windowWidth / 375),
+    width: Device.windowWidth,
+    height: 428 * (Device.windowWidth / 375),
   } as ImageStyle,
   FooterText: {
     color: colors.palette.grey,

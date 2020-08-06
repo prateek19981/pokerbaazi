@@ -1,22 +1,22 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '../../theme'
-import device from '../../utils/device'
+import { Device } from '../../utils'
 
 export const tinyCarousel = {
-  width: device.screenWidth - 40,
+  width: Device.screenWidth - 40,
   height: 140,
   marginTop: 10,
 }
 
 export const mainCarousel = {
-  width: device.screenWidth,
-  itemWidth: device.screenWidth * 0.73,
+  width: Device.screenWidth,
+  itemWidth: Device.screenWidth * 0.73,
   height:
-    device.screenHeight -
+    Device.screenHeight -
     tinyCarousel.height -
-    device.tabBarHeight -
+    Device.tabBarHeight -
     tinyCarousel.marginTop -
-    device.statusBarHeight,
+    Device.statusBarHeight,
 }
 
 const blue = 'rgba(14, 34, 84, 0.7)'

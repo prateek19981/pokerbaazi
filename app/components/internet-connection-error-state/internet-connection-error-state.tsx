@@ -3,7 +3,8 @@ import { Image, Text, View } from 'react-native'
 import { internetConnectionErrorStateStyles as styles } from './internet-connection-error-state.styles'
 
 export interface InternetConnectionErrorStateProps {
-  connectionStatus
+  connectionStatus?: any,
+  text?: string
 }
 
 /**

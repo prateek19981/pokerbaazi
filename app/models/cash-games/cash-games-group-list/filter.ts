@@ -1,4 +1,5 @@
-import { applySnapshot, Instance, types } from 'mobx-state-tree'
+import { Instance, types } from 'mobx-state-tree'
+import merge from 'lodash/merge'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
 
@@ -7,12 +8,19 @@ const midLowerBlinds = { small: 10, big: 20 }
 const midUpperBlinds = { small: 100, big: 200 }
 const highBlinds = { small: 200, big: 400 }
 
+export enum SortByEnum {
+  PLAYERS_HIGH_TO_LOW = 'Players: High to Low',
+  PLAYERS_LOW_TO_HIGH = 'Players: Low to High',
+  STAKES_HIGH_TO_LOW = 'Stakes: High to Low',
+  STAKES_LOW_TO_HIGH = 'Stakes: Low to High',
+}
+
 export const defaultFilterValues = {
-  sortBy: 'Players: High to Low',
+  sortBy: SortByEnum.PLAYERS_HIGH_TO_LOW,
   gameType: { texas: false, plo: false, counter: 0 },
   blinds: { low: false, mid: false, high: false, counter: 0 },
   buyIn: { low: false, mid: false, high: false, counter: 0 },
-  buyInRange: { minBuyIn: 0, maxBuyIn: 1000000000000000000, counter: 0 },
+  buyInRange: { minBuyIn: 0, maxBuyIn: 300, counter: 0 },
   totalFilterCount: 0,
 }
 
@@ -20,14 +28,8 @@ export const defaultFilterValues = {
  * Cash games group filter model.
  */
 export const CashGamesGroupFilterModel = types
-  .model('CashGamesGroupFilter')
-  .props({
-    sortBy: types.enumeration('sortBy', [
-      'Players: High to Low',
-      'Players: Low to High',
-      'Stakes: High to Low',
-      'Stakes: Low to High',
-    ]),
+  .model('CashGamesGroupFilter', {
+    sortBy: types.enumeration<SortByEnum>(Object.values(SortByEnum)),
     gameType: types.model('gameType', {
       texas: false,
       plo: false,
@@ -39,18 +41,19 @@ export const CashGamesGroupFilterModel = types
       high: false,
       counter: 0,
     }),
-    buyIn: types.model('buyIn', {
-      low: false,
-      mid: false,
-      high: false,
-      counter: 0,
-    }),
     buyInRange: types.model('buyInRange', {
       minBuyIn: 0,
       maxBuyIn: 10,
       counter: 0,
     }),
-    totalFilterCount: 0,
+    buyIn: types.model('gameType', {
+      low: false,
+      mid: false,
+      high: false,
+      counter: 0,
+    }),
+    totalFilterCount: types.integer,
+
   })
   .views(self => ({
     getCurrentGameTypeState(title) {
@@ -59,13 +62,9 @@ export const CashGamesGroupFilterModel = types
     getCurrentBlindsState(title) {
       return self.blinds[title.toLowerCase()]
     },
-    getCurrentBuyInState(title) {
-      return self.buyIn[title.toLowerCase()]
-    },
     getCurrentBuyInRangeState(title) {
       return self.buyInRange[title.toLowerCase()]
     },
-
     getCounter(identifier) {
       if (identifier === 'gameType') {
         let counter = 0
@@ -77,12 +76,6 @@ export const CashGamesGroupFilterModel = types
         self.blinds.low && counter++
         self.blinds.mid && counter++
         self.blinds.high && counter++
-        return counter
-      } else if (identifier === 'buyIn') {
-        let counter = 0
-        self.buyIn.low && counter++
-        self.buyIn.mid && counter++
-        self.buyIn.high && counter++
         return counter
       } else {
         return 0
@@ -100,19 +93,20 @@ export const CashGamesGroupFilterModel = types
         } else if (identifier === 'blinds') {
           self.blinds[key.toLowerCase()] = value
           self.blinds.counter = self.getCounter(identifier)
-        } else {
-          self.buyIn[key.toLowerCase()] = value
-          self.buyIn.counter = self.getCounter(identifier)
         }
       }
     }
 
     function getNumberOfFilters() {
-      self.totalFilterCount = self.gameType.counter + self.blinds.counter + self.buyIn.counter
+      self.totalFilterCount = self.gameType.counter + self.blinds.counter
     }
 
     function resetFilter() {
-      applySnapshot(self, defaultFilterValues)
+      merge(self, defaultFilterValues)
+    }
+
+    function applyFilter(filter) {
+      merge(self, filter)
     }
 
     function setBuyInRange(minBuyIn, maxBuyIn) {
@@ -120,13 +114,15 @@ export const CashGamesGroupFilterModel = types
       self.buyInRange.maxBuyIn = maxBuyIn
     }
 
-    return { setFilter, resetFilter, getNumberOfFilters, setBuyInRange }
+    return { setFilter, resetFilter, applyFilter, setBuyInRange }
   })
   .views(self => ({
     getBuyInRangeFilteredResult(item) {
       return self.buyInRange.minBuyIn <= item.minBuyIn && self.buyInRange.maxBuyIn >= item.minBuyIn
     },
-
+    get totalFilterCount() {
+      return self.gameType.counter + self.blinds.counter + self.buyIn.counter
+    },
     getBlindsFilteredResult(item) {
       if (!self.blinds.low && !self.blinds.mid && !self.blinds.high) {
         return true

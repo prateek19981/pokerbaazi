@@ -1,8 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../theme'
-import device from '../../utils/device'
+import { Device } from '../../utils'
 
-const width = device.screenWidth
+const width = Device.screenWidth
 
 export default StyleSheet.create({
   Wrapper: {

@@ -1,9 +1,10 @@
 import React, { forwardRef, Ref, useImperativeHandle, useState, useCallback } from 'react'
-import { Image, View, Text, TouchableOpacity, Animated, Easing, InteractionManager } from 'react-native'
+import { Image, View, Text, TouchableOpacity } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
 
 import { CardView } from '../../../../components'
-import { formatDecimal } from '../../../../utils/format'
+import { formatDecimal } from '../../../../utils'
+import { colors } from '../../../../theme'
 
 import { styles } from './main-card.styles'
 import { MainCardProps } from './main-card.props'
@@ -54,12 +55,12 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
     const getToolTipIcon = (preset, showImage) => {
       if (preset !== 'freerolls') {
         if (preset === 'open-face') {
-          return (showImage ? <ToolTipOfc/> : <ToolTipIcon style={styles.svgIconWhite} />)
+          return (showImage ? <ToolTipOfc/> : <ToolTipIcon color={colors.palette.white} />)
         } else {
-          return (<ToolTipIcon style={styles.svgIconWhite} />)
+          return (<ToolTipIcon color={colors.palette.white} />)
         }
       } else {
-        return (<ToolTipIcon style={styles.svgIconBlack}/>)
+        return (<ToolTipIcon color={colors.palette.black}/>)
       }
     }
 

@@ -102,8 +102,8 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
                   <Svg style={styles.CurrentTimeGradient} height="20" width="45">
                     <Defs>
                       <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-                        <Stop offset="0" stopColor={colors.palette.grey_81} stopOpacity="0.3"/>
-                        <Stop offset="1" stopColor={colors.palette.grey_E6} stopOpacity="0.7"/>
+                        <Stop offset="0" stopColor={colors.palette.grey8B} stopOpacity="0.3"/>
+                        <Stop offset="1" stopColor={colors.palette.greyE5} stopOpacity="0.7"/>
                       </LinearGradient>
                       <Text style={styles.CurrentTime}>{currentTime}</Text>
                     </Defs>

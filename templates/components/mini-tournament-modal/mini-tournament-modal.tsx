@@ -7,7 +7,10 @@ import { useNavigation } from '@react-navigation/native'
 // import { color } from '../../../../theme'
 import { GameTableTournamentHeader } from './components/game-table-tournament-header/game-table-tournament-header'
 import { styles } from './mini-tournament-modal.styles'
-import { Color } from '../../../app/utils/colors'
+
+import { colors } from '../../../app/theme'
+import { Device } from '../../../app/utils'
+
 import { GameTablePrizeList } from './components/game-table-prize-list/game-table-prize-list'
 import { GameTableRankingList } from './components/game-table-ranking-list/game-table-ranking-list'
 import { GameTableTablesList } from './components/game-table-tables-list/game-table-tables-list'
@@ -55,33 +58,33 @@ export const MiniTournamentModal: Component<MiniTournamentModalProps> = memo(({ 
         <Tab.Navigator
           initialLayout={{ width: 300, height: 100 }}
           tabBarOptions={{
-            activeTintColor: Color.WHITE,
+            activeTintColor: colors.palette.white,
             style: isIOS
-              ? { backgroundColor: Color.BLACK_0F }
+              ? { backgroundColor: colors.palette.black }
               : {
-                  paddingBottom: 0,
-                  height: 55,
-                  backgroundColor: Color.BLACK_0F,
-                },
+                paddingBottom: 0,
+                height: Device.tabBarHeight,
+                backgroundColor: colors.palette.black,
+              },
             indicatorStyle: {
               height: 3,
               // width: 52,
               borderRadius: 4,
-              backgroundColor: Color.BLUE_1D,
+              backgroundColor: colors.palette.blue,
               // marginHorizontal: (width / 4 - 52) / 2,
             },
-            inactiveTintColor: Color.WHITE,
+            inactiveTintColor: colors.palette.white,
             labelStyle: { fontSize: 12, justifyContent: 'center', alignItems: 'center' },
             pressColor: 'transparent',
-            upperCaseLabel: false,
+            // upperCaseLabel: false,
 
             // safeAreaInsets: isIOS ? {} : { bottom: 0 },
           }}
         >
-          <Tab.Screen name="Ranking" component={GameTableRankingList}></Tab.Screen>
+          <Tab.Screen name="Ranking" component={GameTableRankingList}/>
           <Tab.Screen name="Prize" component={GameTablePrizeList} />
           <Tab.Screen name="Tables" component={GameTableTablesList} />
-          <Tab.Screen name="Blinds" component={GameTableBlindList}></Tab.Screen>
+          <Tab.Screen name="Blinds" component={GameTableBlindList}/>
         </Tab.Navigator>
       </View>
     </Modal>

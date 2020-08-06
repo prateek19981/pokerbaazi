@@ -6,7 +6,7 @@ import { Header } from 'react-native-elements'
 
 import { Carousel, Pagination, HeaderIcon, AvatarIcon } from '../../components'
 import { colors } from '../../theme'
-import device from '../../utils/device'
+import { Device } from '../../utils'
 
 import { styles, tinyCarousel, mainCarousel } from './lobby-home-screen.styles'
 import { MainCard, TinyCard } from './components'
@@ -29,12 +29,12 @@ const getMainCardInfo = () => {
   let showStats = false
   let showImage = false
 
-  if (device.screenHeight >= 648 + 60) {
+  if (Device.screenHeight >= 648 + 60) {
     showStats = true
     showImage = true
-  } else if (device.screenHeight >= 586 + 40) {
+  } else if (Device.screenHeight >= 586 + 40) {
     showImage = true
-  } else if (device.screenHeight >= 446 + 50) {
+  } else if (Device.screenHeight >= 446 + 50) {
     showStats = true
   }
 

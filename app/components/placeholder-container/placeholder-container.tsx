@@ -3,10 +3,10 @@ import { Animated, Easing } from 'react-native'
 import { PlaceholderContainerProps } from './placeholder-container.props'
 import { Placeholder } from '..'
 import { placeholderContainerStyles } from './placeholder-container.styles'
-import device from '../../utils/device'
+import { Device } from '../../utils'
 
-const windowWidth = device.screenWidth
-const windowHeight = device.screenHeight
+const windowWidth = Device.screenWidth
+const windowHeight = Device.screenHeight
 
 const animateValue = new Animated.Value(0)
 const fadeValue = new Animated.Value(1)
@@ -20,6 +20,7 @@ const Container: React.FunctionComponent<PlaceholderContainerProps> = (props) =>
     tileHeight,
     itemsOnOneTile,
     duration = 5000,
+    fadeDelay = 0,
     angle = 70,
     onAnimationFinished,
   } = props
@@ -36,6 +37,7 @@ const Container: React.FunctionComponent<PlaceholderContainerProps> = (props) =>
   const fadeOutAnimation = Animated.timing(fadeValue, {
     toValue: 0,
     duration: fadeDuration,
+    delay: fadeDelay,
     useNativeDriver: true,
   })
 

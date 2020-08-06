@@ -1,0 +1,9 @@
+import { Instance, types } from 'mobx-state-tree'
+
+export const TourneyPlayerEntryModel = types.model('TourneyPlayerEntry').props({
+  rank: types.number,
+  userName: types.string,
+  walletAmount: types.number,
+})
+
+export interface TourneyPlayerEntry extends Instance<typeof TourneyPlayerEntryModel> {}

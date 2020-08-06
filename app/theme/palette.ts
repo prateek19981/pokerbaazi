@@ -19,7 +19,10 @@ export const palette = {
   black0E: '#0E151D',
   black3C: '#3C3A3B',
   black30: '#303030',
+  brownD4: '#D4604F',
+  cyan37: '#3797F1',
   transparent: 'transparent',
+  goldFB: '#FB7A19',
   greyA2: '#A2A5AA',
   grey4F: '#4F5266',
   greyBF: '#BFBFBF',
@@ -64,5 +67,6 @@ export const palette = {
   redD5: '#D53649',
   purple7E: '#7E07AA',
   pinkE9: '#e91e63',
+  yellowE3: '#E5ED17'
 
 }

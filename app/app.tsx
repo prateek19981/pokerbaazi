@@ -10,29 +10,50 @@
  * if you're interested in adding screens and navigators.
  */
 import './i18n'
-import './utils/warnings'
 import React, { useEffect, useRef, useState } from 'react'
+import { YellowBox } from 'react-native'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowSafeAreaInsets, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
 import { initFonts, initIcons, initTheme } from './theme'
-import * as storage from './utils/storage'
 import { canExit, RootNavigator } from './navigation'
-import { setRootNavigation, useBackButtonHandler, useNavigationPersistence } from './utils/navigation'
+import { Storage, setRootNavigation, useBackButtonHandler, useNavigationPersistence } from './utils'
 import { RootStore, RootStoreProvider, setupRootStore } from './models'
 import * as SplashScreen from 'expo-splash-screen'
 import { IntroScreen } from './screens'
-import { loadAudio } from './utils/audio-player'
-import sounds from './stories/audio-player/assets/sounds'
+
+// import { loadSounds } from './utils/audio-player'
+// import sounds from './stories/audio-player/assets/sounds'
+
 // This puts screens in a native ViewController or Activity. If you want fully native
 // stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
 // https://github.com/kmagiera/react-native-screens#using-native-stack-navigator
 import { enableScreens } from 'react-native-screens'
-import { getItemAsync, USER_ID, USER_SESSION_ID } from './utils/secure-storage'
+import * as SecureStore from "expo-secure-store"
 
 enableScreens()
 
+YellowBox.ignoreWarnings([
+  'componentWillMount is deprecated',
+  'componentWillReceiveProps is deprecated',
+  'Require cycle:',
+])
+
 export const NAVIGATION_PERSISTENCE_KEY = 'NAVIGATION_STATE'
+
+export const USER_SESSION_ID = 'USER_SESSION_ID'
+export const USER_ID = 'USER_ID'
+
+export const getItemAsync = async (
+  key: string,
+  options?: SecureStore.SecureStoreOptions,
+): Promise<string | null> => {
+  try {
+    return await SecureStore.getItemAsync(key, options)
+  } catch {
+    return null
+  }
+}
 
 /**
  * This is the root component of our app.
@@ -47,7 +68,7 @@ const App: React.FunctionComponent<{}> = () => {
   useBackButtonHandler(navigationRef, canExit)
 
   const { initialNavigationState, onNavigationStateChange } = useNavigationPersistence(
-    storage,
+    Storage,
     NAVIGATION_PERSISTENCE_KEY,
   )
 
@@ -71,7 +92,7 @@ const App: React.FunctionComponent<{}> = () => {
       await SplashScreen.preventAutoHideAsync()
       await initFonts()
       await initIcons()
-      await loadAudio(sounds)
+      // await loadSounds(sounds)
       await initTheme(setRootTheme)
       await setupRootStore(setRootStore)
       // await validateSessionId()

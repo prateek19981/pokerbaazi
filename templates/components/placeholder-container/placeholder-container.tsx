@@ -3,10 +3,10 @@ import { Animated, Easing } from 'react-native'
 import { PlaceholderContainerProps } from './placeholder-container.props'
 import { Placeholder } from '../index'
 import { placeholderContainerStyles } from './placeholder-container.styles'
-import device from '../../../app/utils/device'
+import { Device } from '../../../app/utils/device'
 
-const windowWidth = device.screenWidth
-const windowHeight = device.screenHeight
+const windowWidth = Device.screenWidth
+const windowHeight = Device.screenHeight
 
 const animateValue = new Animated.Value(0)
 const fadeValue = new Animated.Value(1)

@@ -1,13 +1,13 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../../app/theme'
-import device from '../../../app/utils/device'
+import { Device } from '../../../app/utils/device'
 
-const width = device.screenWidth
+const width = Device.screenWidth
 
 export default StyleSheet.create({
   Wrapper: {
     flex: 1,
-    backgroundColor: colors.palette.grey_FA,
+    backgroundColor: colors.palette.greyFA,
   } as ViewStyle,
 
   ParentContainer: {
@@ -76,12 +76,12 @@ export default StyleSheet.create({
 
   Line: {
     height: 1,
-    backgroundColor: colors.palette.grey_DB,
+    backgroundColor: colors.palette.greyDB,
   } as ViewStyle,
 
   LineWithMargin: {
     height: 1,
-    backgroundColor: colors.palette.grey_DB,
+    backgroundColor: colors.palette.greyDB,
     marginTop: 20,
   } as ViewStyle,
 
@@ -111,7 +111,7 @@ export default StyleSheet.create({
   AppVersionText: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.grey_6FC,
+    color: colors.palette.grey9D,
     marginTop: 13,
   } as TextStyle,
 

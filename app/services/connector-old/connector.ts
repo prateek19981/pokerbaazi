@@ -14,9 +14,10 @@ import lobbyGetSimilarTable from './methods/lobby/lobby-get-similar-table'
 import lobbyRefreshCashGameList from './methods/lobby/lobby-refresh-cash-game-list'
 import lobbyUpdateGameSettings from './methods/lobby/lobby-update-game-settings'
 import lobbyUpdateUserAvatar from './methods/lobby/lobby-update-user-avatar'
+import lobbyTourneyRefreshList from './methods/lobby/lobby-refresh-tourney-list'
 
 import tableAddOnUserChips from './methods/table/table-add-on-user-chips'
-import tableAutoReBuyUserChips from './methods/table/table-auto-re-buy-user-chips'
+import tableAutoReBuyUserChips from './methods/table/table-auto-rebuy-user-chips'
 import tableBurstPopUp from './methods/table/table-burst-pop-up'
 import tableDetailsForSpectators from './methods/table/table-details-for-spectator'
 import tableFlipCardAction from './methods/table/table-flip-card-action'
@@ -38,7 +39,7 @@ import tableLeaveSeat from './methods/table/table-leave-seat'
 import tableNextRoundAction from './methods/table/table-next-round-action'
 import tablePlayerStateChange from './methods/table/table-player-state-change'
 import tableQuit from './methods/table/table-quit'
-import tableReBuyAvailability from './methods/table/table-rebuy-availability'
+import tableReBuyAvailability from './methods/table/table-check-rebuy-availability'
 import tableReBuyChips from './methods/table/table-rebuy-chips'
 import tableReserveSeat from './methods/table/table-reserve-seat'
 import tableReserveSeatCancellation from './methods/table/table-reserve-seat-cancellation'
@@ -71,8 +72,11 @@ import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import tourneyUserStatus from './methods/tourney/tourney-user-status'
+import { hash } from '../../utils'
 
 const DEFAULT_RESPONSE_TIMEOUT = 5000
+const MAX_TABLE_CONNECTIONS = 3
+const MAX_TOURNEY_CONNECTIONS = 3
 
 const SOCKET_PARAMS = {
   transports: ['websocket'],
@@ -94,7 +98,7 @@ export interface ConnectorConfig {
   OLD_TOURNEY_TABLE: string
 }
 
-interface SessionData {
+export interface SessionData {
   SESSION_ID: string
   USER_ID: number
   USERNAME: string
@@ -105,8 +109,6 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   _socket: SocketClient
 
-  modules: Array<any>
-
   constructor(config: ConnectorConfig) {
     super()
     this._config = config
@@ -116,14 +118,14 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     return this._config
   }
 
-  setModules(modules) {
-    this.modules = modules
+  getAutoResponseModules() {
+    return []
   }
 
   openSocket(url, params): SocketClient {
     if (!this._socket) {
       const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
-      socket.on('connect_error', err => console.log(JSON.stringify(err)))
+      socket.on('connect_error', err => console.log('SOCKET_ERROR' + JSON.stringify(err)))
       socket.on('response', data => this.handleAutoResponse(data))
       socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
         return new Promise((resolve, reject) => {
@@ -152,8 +154,11 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   handleAutoResponse(data) {
     const json = JSON.parse(data)
     let action = json.classObj.action
-    if (json.classObj.actionPerformed) action += ':' + json.classObj.actionPerformed
-    for (const method of this.modules) {
+    if (json.classObj.actionPerformed) {
+      action += ':' + json.classObj.actionPerformed
+    }
+    const autoResponseModules = this.getAutoResponseModules()
+    for (const method of autoResponseModules) {
       if (action === method.triggerAction) {
         for (const handler of method.responseHandlers) {
           this.emit(
@@ -191,18 +196,25 @@ export class LobbyConnector extends BaseConnector {
   updateGameSettings = lobbyUpdateGameSettings.requestMethod
   updateUserAvatar = lobbyUpdateUserAvatar.requestMethod
 
-  _session: SessionData
+  private readonly _session: SessionData
+  private _tableConnectors = new Map()
+  private _tourneyConnectors = new Map()
 
-  constructor(session, config) {
+  constructor(config, session: SessionData) {
     super(config)
     this._session = session
   }
 
-  getLobbyModules() {
-    return [lobbyRefreshCashGameList, lobbyGetUserCashierDetails, lobbyUpdateGameSettings]
+  getAutoResponseModules() {
+    return [
+      lobbyRefreshCashGameList,
+      lobbyGetUserCashierDetails,
+      lobbyUpdateGameSettings,
+      lobbyTourneyRefreshList,
+    ]
   }
 
-  getSession() {
+  getSession(): SessionData {
     return this._session
   }
 
@@ -210,8 +222,59 @@ export class LobbyConnector extends BaseConnector {
     const config = this.getConfig()
     const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + this._session.SESSION_ID } }
     const url = `${config.OLD_LOBBY}/ws/mainLobby`
-    this.setModules(this.getLobbyModules())
     return this.openSocket(url, params)
+  }
+
+  getTableConnector = (roomId, tournamentId, serverId, lobbyId) => {
+    if (this._tableConnectors.size >= MAX_TABLE_CONNECTIONS) {
+      return console.warn(`Already created a maximum of ${MAX_TABLE_CONNECTIONS} table connections`)
+    }
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    const connector = new TableConnector(
+      this.getConfig(),
+      this,
+      roomId,
+      tournamentId,
+      serverId,
+      lobbyId,
+    )
+    this._tableConnectors.set(connector.getId(), connector)
+    return connector
+  }
+
+  removeTableConnector = (connector: TableConnector) => {
+    if (this._tableConnectors.delete(connector.getId())) {
+      connector.closeSocket()
+      return connector
+    }
+    return false
+  }
+
+  getTourneyConnector = (roomId, tournamentId, serverId, lobbyId) => {
+    if (this._tourneyConnectors.size >= MAX_TOURNEY_CONNECTIONS) {
+      return console.warn(
+        `Already created a maximum of ${MAX_TOURNEY_CONNECTIONS} tourney connections`,
+      )
+    }
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    const connector = new TourneyConnector(
+      this.getConfig(),
+      this,
+      roomId,
+      tournamentId,
+      serverId,
+      lobbyId,
+    )
+    this._tourneyConnectors.set(connector.getId(), connector)
+    return connector
+  }
+
+  removeTourneyConnector = (connector: TourneyConnector) => {
+    if (this._tourneyConnectors.delete(connector.getId())) {
+      connector.closeSocket()
+      return connector
+    }
+    return false
   }
 }
 
@@ -250,14 +313,22 @@ export class TableConnector extends BaseConnector {
   updatePlayerNotes = tableUpdatePlayerNotes.requestMethod
   userSitOut = tableUserSitOut.requestMethod
 
-  lobbyConnector: LobbyConnector
+  private readonly _lobbyConnector: LobbyConnector
+  private readonly _roomId: string
+  private readonly _tournamentId: string
+  private readonly _serverId: string
+  private readonly _lobbyId: number
 
-  constructor(lobbyConnector, config) {
+  constructor(config, lobbyConnector, roomId, tournamentId, serverId, lobbyId) {
     super(config)
-    this.lobbyConnector = lobbyConnector
+    this._lobbyConnector = lobbyConnector
+    this._roomId = roomId
+    this._tournamentId = tournamentId
+    this._serverId = serverId
+    this._lobbyId = lobbyId
   }
 
-  getTableModules() {
+  getAutoResponseModules() {
     return [
       tableDetailsForSpectators,
       tableFlipCardAction,
@@ -289,18 +360,27 @@ export class TableConnector extends BaseConnector {
     ]
   }
 
-  getSocket(roomId, tournamentId, serverId, lobbyId) {
+  getSocket() {
     const config = this.getConfig()
     const params = {
       ...SOCKET_PARAMS,
-      query: { cookie: 'authToken=' + this.lobbyConnector.getSession().SESSION_ID },
+      query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID },
     }
-
     const url =
-      config.OLD_TABLE + '/ws/' + (lobbyId === 1 ? roomId : `${serverId}:${tournamentId}T${roomId}`)
-    this.setModules(this.getTableModules())
-
+      config.OLD_TABLE +
+      '/ws/' +
+      (this._lobbyId === 1
+        ? this._roomId
+        : `${this._serverId}:${this._tournamentId}T${this._roomId}`)
     return this.openSocket(url, params)
+  }
+
+  getId() {
+    return hash(`table-${this._roomId}-${this._tournamentId}-${this._serverId}-${this._lobbyId}`)
+  }
+
+  remove() {
+    this._lobbyConnector.removeTableConnector(this)
   }
 }
 
@@ -310,14 +390,22 @@ export class TourneyConnector extends BaseConnector {
   setUserRegistrationStatus = tourneySetUserRegistrationStatus.requestMethod
   spectateTable = tourneySpectateTable.requestMethod
 
-  lobbyConnector: LobbyConnector
+  private readonly _lobbyConnector: LobbyConnector
+  private readonly _roomId: string
+  private readonly _tournamentId: string
+  private readonly _serverId: string
+  private readonly _lobbyId: number
 
-  constructor(lobbyConnector, config) {
+  constructor(config, lobbyConnector, roomId, tournamentId, serverId, lobbyId) {
     super(config)
-    this.lobbyConnector = lobbyConnector
+    this._lobbyConnector = lobbyConnector
+    this._roomId = roomId
+    this._tournamentId = tournamentId
+    this._serverId = serverId
+    this._lobbyId = lobbyId
   }
 
-  getTourneyModules() {
+  getAutoResponseModules() {
     return [
       tourneyMessages,
       tourneyRakeAndLoyalty,
@@ -327,21 +415,25 @@ export class TourneyConnector extends BaseConnector {
     ]
   }
 
-  getSocket(roomId, tournamentId, serverId, lobbyId) {
+  getSocket() {
     const config = this.getConfig()
     const params = {
       ...SOCKET_PARAMS,
-      query: { cookie: 'authToken=' + this.lobbyConnector.getSession().SESSION_ID },
+      query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID },
     }
-
     const url =
       config.OLD_TOURNEY_TABLE +
       '/ws/' +
-      `${serverId}:${tournamentId}T` +
-      (lobbyId === 2 ? `D` : `${roomId}`)
-
-    this.setModules(this.getTourneyModules())
-
+      `${this._serverId}:${this._tournamentId}T` +
+      (this._lobbyId === 2 ? `D` : `${this._roomId}`)
     return this.openSocket(url, params)
+  }
+
+  getId() {
+    return hash(`tourney-${this._roomId}-${this._tournamentId}-${this._serverId}-${this._lobbyId}`)
+  }
+
+  remove() {
+    this._lobbyConnector.removeTourneyConnector(this)
   }
 }

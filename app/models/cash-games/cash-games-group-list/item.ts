@@ -14,4 +14,4 @@ export const CashGamesItemModel = types.model('CashGamesListItem').props({
 })
 type CashGamesItemType = Instance<typeof CashGamesItemModel>
 
-type LobbyCashGamesItemSnapshotType = SnapshotOut<typeof CashGamesItemModel>
+type CashGamesItemSnapshotType = SnapshotOut<typeof CashGamesItemModel>
