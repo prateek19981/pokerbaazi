@@ -44,12 +44,12 @@ export const TopupModal: Component<TopUpModalProps> = memo(
       // setSliderContent(minValueStr)
     }
 
-    const setSliderValue = (high: number, low: number) => {
-      setSliderContent(low + '')
+    const setSliderValue = (value: number) => {
+      setSliderContent(value + '')
     }
 
     const sliderValueHandler = useCallback(
-      debounce((high: any, low: any) => setSliderValue(high, low), 200),
+      debounce((value:any) => setSliderValue(value), 200),
       [],
     )
 
@@ -57,7 +57,7 @@ export const TopupModal: Component<TopUpModalProps> = memo(
       console.log('Running.....')
       if (value.length < sliderContent.length || /^\d*$/.test(value)) {
         if (value !== '') {
-          gameTableRefs.slider.setLowValue(parseInt(value))
+          // gameTableRefs.slider.setLowValue(parseInt(value))
         }
         if (value === maxValueStr) {
           setSliderContent(maxValueStr)
@@ -143,12 +143,17 @@ export const TopupModal: Component<TopUpModalProps> = memo(
                 <RangeSlider
                   horizontal={true}
                   type={'value'}
-                  sliderMin={0}
-                  sliderMax={5}
-                  step={1}
+                  sliderMin={minValue}
+                  sliderMax={maxValue}
+                  step={maxBuyin}
                   handleSize={20}
                   barWidth={10}
                   snapping={true}
+                  activeColor={'#272727'}
+                  inActiveColor={'#EF9F42'}
+                  onValueChange={(value:any) => {
+                    sliderValueHandler(value)
+                  }}
                 />
               {/*</View>*/}
               <View style={styles.BuyInLabelContainer}>
