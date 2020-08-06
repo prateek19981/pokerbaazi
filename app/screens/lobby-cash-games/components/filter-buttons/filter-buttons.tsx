@@ -18,7 +18,7 @@ const ANIMATION_DURATION = 150
 export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((props) => {
   const { filterDetails } = props
 
-  const totalFilterCount = filterDetails.totalFilterCount
+  const totalFilterCount = filterDetails.numberOfFilters
 
   const navigation = useNavigation()
 

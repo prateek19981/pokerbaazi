@@ -6,15 +6,7 @@ import { isStandalone } from '../../utils'
 /**
  * Serialized animation as generated from After Effects
  */
-// console.tron.log('isStandalone', !isStandalone())
 
-// const RealLottieView = React.lazy(() => new Promise(resolve => {
-//   setTimeout(async () => {
-//     if (!isStandalone()) {
-//       resolve(import('lottie-react-native'))
-//     }
-//   }, 10000)
-// }))
 export interface AnimationObject {
   v: string
   fr: number

@@ -97,16 +97,14 @@ export const CashGamesGroupFilterModel = types
       }
     }
 
-    function getNumberOfFilters() {
-      self.totalFilterCount = self.gameType.counter + self.blinds.counter
-    }
-
     function resetFilter() {
       merge(self, defaultFilterValues)
     }
 
     function applyFilter(filter) {
       merge(self, filter)
+      self.gameType.counter = self.getCounter('gameType')
+      self.blinds.counter = self.getCounter('blinds')
     }
 
     function setBuyInRange(minBuyIn, maxBuyIn) {
@@ -117,11 +115,12 @@ export const CashGamesGroupFilterModel = types
     return { setFilter, resetFilter, applyFilter, setBuyInRange }
   })
   .views(self => ({
+    get numberOfFilters() {
+      return self.gameType.counter + self.blinds.counter
+    },
+
     getBuyInRangeFilteredResult(item) {
       return self.buyInRange.minBuyIn <= item.minBuyIn && self.buyInRange.maxBuyIn >= item.minBuyIn
-    },
-    get totalFilterCount() {
-      return self.gameType.counter + self.blinds.counter + self.buyIn.counter
     },
     getBlindsFilteredResult(item) {
       if (!self.blinds.low && !self.blinds.mid && !self.blinds.high) {
