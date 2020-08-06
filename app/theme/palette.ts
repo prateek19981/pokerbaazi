@@ -11,7 +11,13 @@ export const palette = {
   angry: '#dd3333',
   blue: '#0175E3',
   darkBlue: '#0f2772',
-
+  white_O_1: 'rgba(255, 255, 255, 0.1)',
+  black_11: '#11242E',
+  blue4A: '#4AA4F8',
+  blue_06: '#0670EB',
+  black_18: '#182932',
+  black_15: 'rgba(0, 0, 0, 0.15)',
+  white_02: 'rgba(255, 255, 255, 0.02)',
   // TODO: Imported from previous project - need to get rid of them
 
   black24: '#242424',
@@ -60,7 +66,6 @@ export const palette = {
   modalBackdropColor: '#0000007E',
   blue01: '#0175E3',
   blue04: '#041b67',
-  blue4A: '#4AA4F8',
   redAE: '#ae2617',
   redC2: '#C26C61',
   redFF: '#FF2800',
