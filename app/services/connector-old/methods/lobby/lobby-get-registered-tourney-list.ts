@@ -1,12 +1,14 @@
 import { LobbyConnector } from '../../connector'
 
 async function getRegisteredTourneyList(this: LobbyConnector, lobbyId, gameType) {
+  const session = this.getSession()
+
   const request = {
     type: 'MyRegTournamentGroupingDetailsRequest',
     classObj: {
       lobbyId: lobbyId,
-      sessionId: this._session.SESSION_ID,
-      userId: this._session.USER_ID,
+      sessionId: session.SESSION_ID,
+      userId: session.USER_ID,
       gameType: gameType,
     },
   }

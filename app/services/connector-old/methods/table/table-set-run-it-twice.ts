@@ -5,12 +5,15 @@ const extractInfo = response => {
 }
 
 async function setRunItTwice(this: TableConnector, roomId, runItTwice, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'RunItTwiceRequest',
     classObj: {
       runItTwice: runItTwice,
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

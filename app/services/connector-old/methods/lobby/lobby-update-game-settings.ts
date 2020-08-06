@@ -46,6 +46,8 @@ function updateGameSettingsResponseHandler(response) {
 }
 
 async function updateGameSettings(this: LobbyConnector, config, gameType) {
+  const session = this.getSession()
+
   const request = {
     type: 'ThemeEngineRequest',
     classObj: {
@@ -62,8 +64,8 @@ async function updateGameSettings(this: LobbyConnector, config, gameType) {
         avatarImage: config.avatarImage,
         showAutoTableSwitching: config.showAutoTableSwitching,
       },
-      userId: this._session.SESSION_ID,
-      sessionId: this._session.USER_ID,
+      userId: session.SESSION_ID,
+      sessionId: session.USER_ID,
       gameType: gameType,
     },
   }

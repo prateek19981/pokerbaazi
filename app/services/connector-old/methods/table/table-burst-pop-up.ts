@@ -1,11 +1,14 @@
 import { TableConnector } from '../../connector'
 
 async function burstPopUp(this: TableConnector, roomId, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'BurstPopupRequest',
     classObj: {
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }
