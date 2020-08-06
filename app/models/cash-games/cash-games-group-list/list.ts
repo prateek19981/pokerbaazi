@@ -43,16 +43,17 @@ export const CashGamesGroupListModel = types
     const getCashGameGroupList = flow(function*() {
       self.isLoading = true
 
+      const listener = data => {
+        self.setList(data)
+        self.lobbyConnector.removeListener('tableGroupListResponse', listener)
+      }
       try {
-        self.lobbyConnector.on('tableGroupListResponse', data => {
-          self.setList(data)
-          self.lobbyConnector.removeListener('tableGroupListResponse')
-        })
+        self.lobbyConnector.on('tableGroupListResponse', listener)
         yield self.lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
       } catch (err) {
         self.isLoading = false
         console.log('Error at getCashGameGroupList: ', err)
-        self.lobbyConnector.removeListener('tableGroupListResponse')
+        self.lobbyConnector.removeListener('tableGroupListResponse', listener)
       }
     })
 

@@ -15,8 +15,8 @@ export const StartScreen: React.FunctionComponent = observer(props => {
   const startLinks = [
     {
       enabled: true,
-      // path: rootStore.isLoggedIn ? 'LobbyStack' : 'LoginUsername',
-      path: 'LoginUsername',
+      path: rootStore.isLoggedIn ? 'LobbyStack' : 'LoginUsername',
+      // path: 'LoginUsername',
       title: 'Main Application',
       description: 'Open login screen or lobby',
     },

@@ -4,6 +4,7 @@ import * as SecureStore from 'expo-secure-store'
 import { UserInformationModel, userInformationModelDefaultValue } from '..'
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
+import { lobbyType } from '../constants'
 
 /**
  * A RootStore model.
@@ -65,7 +66,7 @@ export const RootStoreModel = types
     },
   }))
   .actions(self => ({
-    authenticateUser: flow(function* (credentials) {
+    authenticateUser: flow(function*(credentials) {
       try {
         const result = yield self.environment.api.login(credentials)
         if (result.kind === 'ok' && result.data) {
@@ -78,8 +79,13 @@ export const RootStoreModel = types
           )
           if (loginSocketResponse.sessionId) {
             SecureStore.setItemAsync(AUTH_TOKEN, authToken).catch(error => console.error(error))
-            SecureStore.setItemAsync(USER_ID, userId.toString()).catch(error => console.error(error))
-            SecureStore.setItemAsync(USER_SESSION_ID, loginSocketResponse.sessionId.toString()).catch(error => console.error(error))
+            SecureStore.setItemAsync(USER_ID, userId.toString()).catch(error =>
+              console.error(error),
+            )
+            SecureStore.setItemAsync(
+              USER_SESSION_ID,
+              loginSocketResponse.sessionId.toString(),
+            ).catch(error => console.error(error))
             self.setData({
               sessionId: loginSocketResponse.sessionId,
               authToken,
@@ -95,17 +101,14 @@ export const RootStoreModel = types
         console.error('Login error : ' + error)
       }
     }),
-    checkSession: flow(function* (sessionData) {
+    checkSession: flow(function*(sessionData) {
       const lobbyConnector = getEnv(self).getLobbyConnector({
         SESSION_ID: sessionData.sessionId,
         USERNAME: '',
         USER_ID: sessionData.userId,
       })
-      try {
-        yield lobbyConnector.getTableGroupList(1, 1)
-        // lobbyConnector.createTableConnector(103329, 1, 1, 1)
-        // lobbyConnector.createTableConnector(103329, 1, 1, 1)
-        // lobbyConnector.createTableConnector(103329, 1, 1, 1)
+
+      const listener = data => {
         self.setData({
           sessionId: '',
           authToken: '',
@@ -113,7 +116,18 @@ export const RootStoreModel = types
           isLoggedIn: true,
           loginError: '',
         })
+      }
+
+      try {
+        self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
+        self.lobbyConnector.on('cashGameGroupListResponse', listener)
+
+        yield lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
+        lobbyConnector.getTableConnector(103329, 1, 1, 1)
+        lobbyConnector.getTableConnector(103329, 1, 1, 1)
+        lobbyConnector.getTableConnector(103329, 1, 1, 1)
       } catch (error) {
+        self.lobbyConnector.on('cashGameGroupListResponse', listener)
         self.setData({
           sessionId: '',
           authToken: '',
@@ -124,7 +138,7 @@ export const RootStoreModel = types
       }
     }),
 
-    logout: flow(function* () {
+    logout: flow(function*() {
       try {
         const result = yield self.environment.api.logout('')
         yield self.lobbyConnector.logout(1)
@@ -148,8 +162,6 @@ export const RootStoreModel = types
     }),
   }))
 
-export interface RootStore extends Instance<typeof RootStoreModel> {
-}
+export interface RootStore extends Instance<typeof RootStoreModel> {}
 
-export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {
-}
+export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {}

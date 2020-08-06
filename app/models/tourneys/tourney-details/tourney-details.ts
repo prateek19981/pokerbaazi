@@ -65,22 +65,24 @@ export const TourneyDetailsModel = types
         serverId,
         lobbyId,
       )
+      const stakeDetailsListener = stakeDetails => {
+        self.setData({ stakeDetails })
+        tourneyConnector.removeListener('tournamentStakeDetails', stakeDetailsListener)
+      }
+      const tourneyDetailsListener = data => {
+        self.setData(data)
+        tourneyConnector.removeListener('tourneyDetailsResponse', tourneyDetailsListener)
+      }
       try {
         self.isLoading = true
-        tourneyConnector.on('tournamentStakeDetails', stakeDetails => {
-          self.setData({ stakeDetails })
-          tourneyConnector.removeListener('tournamentStakeDetails')
-        })
-        tourneyConnector.on('tourneyDetailsResponse', data => {
-          self.setData(data)
-          tourneyConnector.removeListener('tourneyDetailsResponse')
-        })
+        tourneyConnector.on('tournamentStakeDetails', stakeDetailsListener)
+        tourneyConnector.on('tourneyDetailsResponse', tourneyDetailsListener)
         tourneyConnector.getDetails(roomId, tournamentId, serverId, gameType, lobbyId)
       } catch (error) {
         console.log('Error at getTourneyDetails: ', error)
         self.isLoading = false
-        tourneyConnector.removeListener('tourneyDetailsResponse')
-        tourneyConnector.removeListener('tournamentStakeDetails')
+        tourneyConnector.removeListener('tourneyDetailsResponse', stakeDetailsListener)
+        tourneyConnector.removeListener('tournamentStakeDetails', tourneyDetailsListener)
       }
     },
   }))
