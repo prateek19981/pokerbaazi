@@ -26,6 +26,7 @@ import {
   TourneysListItemModal,
   TourneysListSatelliteModal,
   TourneysListScreen,
+  TourneysDetailsScreen,
   ModalScreen,
   WebviewScreen
 } from '../screens'
@@ -71,6 +72,7 @@ export type RootParamList = {
   TourneysList: undefined
   TourneysListItem: undefined
   TourneysListSatellite: undefined
+  TourneysDetails: undefined
 
   ScreenLoginCredentials: undefined
   ScreenLoginPassword: undefined
@@ -102,6 +104,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="TourneysList" component={TourneysListScreen}/>
           <Stack.Screen name="TourneysListItem" component={TourneysListItemModal}/>
           <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal}/>
+          <Stack.Screen name="TourneysDetails" component={TourneysDetailsScreen}/>
 
           <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
           <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen}/>
