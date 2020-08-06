@@ -3,8 +3,7 @@ import { TouchableOpacity, FlatList, Switch, View, Text, Image, Animated } from 
 import { grid } from '../../../app/utils/common.styles'
 
 import { colors } from '../../../app/theme'
-import RangeSlider from 'rn-range-slider'
-
+import { RangeSlider } from '../../../app/components/range-slider/range-slider'
 import { debounce } from 'lodash'
 
 interface TableSettingsModalProps {
