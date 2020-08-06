@@ -15,18 +15,16 @@ export const CashGamesGroupListModel = types
     isLoading: false,
   })
   .views(self => ({
-    filteredList() {
-      const filteredList = self.list.filter(item => {
+    get filteredList() {
+      const filteredListData = self.list.filter(item => {
         let isAllowed = true
         isAllowed = self.filterDetails.getBlindsFilteredResult(item)
         if (isAllowed) isAllowed = self.filterDetails.getGameTypeFilteredResult(item)
         if (isAllowed) isAllowed = self.filterDetails.getBuyInRangeFilteredResult(item)
         return isAllowed
       })
-      self.filterDetails.sortList(filteredList)
-      console.log('filteredList', filteredList)
-      console.log('filteredLisasdsat', self.list)
-      return filteredList
+      self.filterDetails.sortList(filteredListData)
+      return filteredListData
     },
 
     get lobbyConnector() {
