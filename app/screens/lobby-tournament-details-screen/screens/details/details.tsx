@@ -13,13 +13,9 @@ const alarmClockIcon = require('../../assets/alarm_clock.png')
 
 const buttonActiveOpacity = 0.6
 
-export interface DetailsScreenProps {
-  showModalMethod?: () => void
-}
+export interface DetailsScreenProps {}
 
-export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = ((props: DetailsScreenProps) => {
-  const { showModalMethod } = props
-
+export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = (props: DetailsScreenProps) => {
   const renderTime = () => (
     <View style={styles.TimeContainer}>
       <View style={styles.TimeContentContainer}>
@@ -158,7 +154,7 @@ export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = ((prop
             </View>
           </TouchableOpacity>
 
-          <TouchableOpacity activeOpacity={buttonActiveOpacity} onPress={() => showModalMethod()}>
+          <TouchableOpacity activeOpacity={buttonActiveOpacity} onPress={() => console.warn('showModalMethod')}>
             <View style={styles.SecondBottomButtonContentContainer}>
               <Text style={styles.LinkText}> Blind Structure </Text>
               <HealpIcon style={styles.LargeIcon}/>
@@ -168,4 +164,4 @@ export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = ((prop
       </ScrollView>
     </View>
   )
-})
+}
