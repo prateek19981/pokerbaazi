@@ -154,7 +154,9 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   handleAutoResponse(data) {
     const json = JSON.parse(data)
     let action = json.classObj.action
-    if (json.classObj.actionPerformed) { action += ':' + json.classObj.actionPerformed }
+    if (json.classObj.actionPerformed) {
+      action += ':' + json.classObj.actionPerformed
+    }
     const autoResponseModules = this.getAutoResponseModules()
     for (const method of autoResponseModules) {
       if (action === method.triggerAction) {
@@ -228,7 +230,14 @@ export class LobbyConnector extends BaseConnector {
       return console.warn(`Already created a maximum of ${MAX_TABLE_CONNECTIONS} table connections`)
     }
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    const connector = new TableConnector(this.getConfig(), this, roomId, tournamentId, serverId, lobbyId)
+    const connector = new TableConnector(
+      this.getConfig(),
+      this,
+      roomId,
+      tournamentId,
+      serverId,
+      lobbyId,
+    )
     this._tableConnectors.set(connector.getId(), connector)
     return connector
   }
@@ -243,10 +252,19 @@ export class LobbyConnector extends BaseConnector {
 
   getTourneyConnector = (roomId, tournamentId, serverId, lobbyId) => {
     if (this._tourneyConnectors.size >= MAX_TOURNEY_CONNECTIONS) {
-      return console.warn(`Already created a maximum of ${MAX_TOURNEY_CONNECTIONS} tourney connections`)
+      return console.warn(
+        `Already created a maximum of ${MAX_TOURNEY_CONNECTIONS} tourney connections`,
+      )
     }
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    const connector = new TableConnector(this.getConfig(), this, roomId, tournamentId, serverId, lobbyId)
+    const connector = new TourneyConnector(
+      this.getConfig(),
+      this,
+      roomId,
+      tournamentId,
+      serverId,
+      lobbyId,
+    )
     this._tourneyConnectors.set(connector.getId(), connector)
     return connector
   }
@@ -344,8 +362,16 @@ export class TableConnector extends BaseConnector {
 
   getSocket() {
     const config = this.getConfig()
-    const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID } }
-    const url = config.OLD_TABLE + '/ws/' + (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tournamentId}T${this._roomId}`)
+    const params = {
+      ...SOCKET_PARAMS,
+      query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID },
+    }
+    const url =
+      config.OLD_TABLE +
+      '/ws/' +
+      (this._lobbyId === 1
+        ? this._roomId
+        : `${this._serverId}:${this._tournamentId}T${this._roomId}`)
     return this.openSocket(url, params)
   }
 
@@ -391,8 +417,15 @@ export class TourneyConnector extends BaseConnector {
 
   getSocket() {
     const config = this.getConfig()
-    const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID } }
-    const url = config.OLD_TOURNEY_TABLE + '/ws/' + `${this._serverId}:${this._tournamentId}T` + (this._lobbyId === 2 ? `D` : `${this._roomId}`)
+    const params = {
+      ...SOCKET_PARAMS,
+      query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID },
+    }
+    const url =
+      config.OLD_TOURNEY_TABLE +
+      '/ws/' +
+      `${this._serverId}:${this._tournamentId}T` +
+      (this._lobbyId === 2 ? `D` : `${this._roomId}`)
     return this.openSocket(url, params)
   }
 
