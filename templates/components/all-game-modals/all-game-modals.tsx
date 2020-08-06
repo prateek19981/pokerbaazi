@@ -5,7 +5,7 @@ import { View, Text, Image, TouchableOpacity, TextInput, ScrollView } from "reac
 import Modal from "react-native-modal";
 // import { useStores } from "../models"
 import { styles } from "./all-game-modals.styles";
-import RangeSlider from "rn-range-slider";
+import { RangeSlider } from '../../../app/components/range-slider/range-slider'
 import { debounce } from "lodash";
 // import {
 //   GameTableRebuyMarkup,

@@ -11,7 +11,7 @@ import { ViewStyle, View, Text, Image, TouchableOpacity, TextInput } from 'react
 // import { useNavigation } from "@react-navigation/native"
 // import { useStores } from "../models"
 import { styles } from './tournament-rebuy-modal.styles'
-import RangeSlider from 'rn-range-slider'
+import { RangeSlider } from '../../../app/components/range-slider/range-slider'
 import { debounce } from 'lodash'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { Color } from '../../../app/utils/colors'
