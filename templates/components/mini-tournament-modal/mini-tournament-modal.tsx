@@ -54,6 +54,7 @@ export const MiniTournamentModal: Component<MiniTournamentModalProps> = memo(({ 
       </View>
       <View style={{ flex: 1, width: '80%', left: '20%' }}>
         <Tab.Navigator
+          initialLayout={{ width: 300, height: 100 }}
           tabBarOptions={{
             activeTintColor: Color.WHITE,
             style: isIOS
