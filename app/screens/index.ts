@@ -7,6 +7,7 @@ export * from './lobby-cash-games/lobby-cash-games'
 export * from './lobby-cash-games-filter-modal/lobby-cash-games-filter-modal'
 export * from './lobby-cash-games-modal/lobby-cash-games-modal'
 export * from './tourneys-details-screen/tourneys-details-screen'
+export * from './tournament-filter-modal/tournament-filter-modal'
 
 export * from './login-username/login-username'
 export * from './login-password/login-password'

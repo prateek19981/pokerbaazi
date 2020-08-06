@@ -29,7 +29,8 @@ import {
   TourneysDetailsScreen,
   ModalScreen,
   WebviewScreen,
-  LobbyTournament
+  LobbyTournament,
+  TournamentFilterModal,
 } from '../screens'
 
 import { StorybookRoot } from '../../storybook'
@@ -74,6 +75,7 @@ export type RootParamList = {
   TourneysListItem: undefined
   TourneysListSatellite: undefined
   TourneysDetails: undefined
+  TournamentFilterModal: undefined
 
   ScreenLoginCredentials: undefined
   ScreenLoginPassword: undefined
@@ -124,6 +126,15 @@ const RootStack = () => {
           contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
         }}
         component={LobbyCashGamesModal}
+      />
+
+      <Stack.Screen
+        name="TournamentFilterModal"
+        options={{
+          stackPresentation: "formSheet",
+          contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
+        }}
+        component={TournamentFilterModal}
       />
 
       <Stack.Screen

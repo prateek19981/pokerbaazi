@@ -1,0 +1,430 @@
+import React, { useState, FunctionComponent, useRef, useCallback } from 'react'
+import { Animated, Easing, Text, TouchableOpacity, View, TouchableWithoutFeedback } from 'react-native'
+import { observer } from 'mobx-react-lite'
+import { CheckBox, Header } from 'react-native-elements'
+import { useNavigation } from '@react-navigation/native'
+import cloneDeep from 'lodash/cloneDeep'
+import toLower from 'lodash/toLower'
+
+import { RangeSlider } from "../../components"
+import { colors } from "../../theme"
+import { useStores } from '../../models'
+
+import { filterModalStyles as styles, MENU_ITEM_HEIGHT } from './tournament-filter-modal.styles'
+import { TournamentFilterModalProps } from './tournament-filter-modal.props'
+import {
+  _formatFilterValues,
+  _gameTypeFilterValues,
+  _categoryFilterValues,
+  _filterOptions,
+  _sortByValues,
+} from './tournament-filter-modal.presets'
+
+import CheckboxFilled from './assets/checkbox-filled.svg'
+import CrossIcon from './assets/cross-icon.svg'
+
+const DEFAULT_MIN_BUY_RANGE = 0
+const DEFAULT_MAX_BUY_RANGE = 300
+
+export const TournamentFilterModal: FunctionComponent<TournamentFilterModalProps> = observer(
+  props => {
+    const {
+      formatFilterValues = _formatFilterValues,
+      gameTypeFilterValues = _gameTypeFilterValues,
+      sortByValues = _sortByValues,
+      filterOptions = _filterOptions,
+      categoryFilterValues = _categoryFilterValues,
+    } = props
+
+    const navigation = useNavigation()
+    const store = useStores()
+
+    const filter = store.TourneyStore.tourney.filterDetails
+    const applyFilter = store.TourneyStore.tourney.filterDetails.setFilter
+
+    const animCurrentSection = useRef(new Animated.Value(0)).current
+    const [form, setForm] = useState(cloneDeep(filter))
+    const [currentSection, setCurrentSection] = useState(0)
+
+    const onSubmit = () => {
+      applyFilter(form)
+      navigation.goBack()
+    }
+
+    const onClear = () => {
+      setForm(cloneDeep(filter))
+    }
+
+    const getNumSelectedFilters = (modelKey) => {
+      if (modelKey === 'sortBy' || modelKey === 'buyIn') {
+        return 0
+      }
+
+      const { counter, ...filter } = form[modelKey]
+
+      delete filter.counter
+
+      return Object.values(filter)
+        .reduce((prev, c) => (prev + (c ? 1 : 0)), 0)
+    }
+
+    const updateValue = useCallback((filterName, value, key = null) => {
+      setForm((prevForm) => {
+        let newForm = {}
+
+        switch (filterName) {
+          case 'sortBy':
+            newForm = {
+              ...prevForm,
+              sortBy: value
+            }
+            break
+          case 'format':
+            newForm = {
+              ...prevForm,
+              [filterName]: {
+                ...prevForm[filterName],
+                [key]: value
+              }
+            } // TODO: Value "all"
+            break
+          case 'buyInRange':
+            newForm = {
+              ...prevForm,
+              buyInRange: {
+                ...prevForm.buyInRange,
+                minBuyIn: value.minimum,
+                maxBuyIn: value.maximum,
+              }
+            }
+            break
+          default:
+            newForm = {
+              ...prevForm,
+              [filterName]: {
+                ...prevForm[filterName],
+                [key]: value
+              }
+            }
+            break
+        }
+        return newForm
+      })
+    }, [])
+
+    const onSelectedRangeChange = useCallback((value) => {
+      updateValue('buyInRange', value)
+    }, [])
+
+    const renderFirstFilterSection = () => {
+      return (
+        <View style={styles.RadioGroupContainer}>
+          {sortByValues.map((el, i) => {
+            return (
+              <View
+                key={i}
+                style={styles.SelectionContainer}
+              >
+                <CheckBox
+                  title={el.label}
+                  checkedIcon='dot-circle-o'
+                  uncheckedIcon='circle-o'
+                  checkedColor={colors.palette.blue04}
+                  uncheckedColor={colors.palette.blue04}
+                  checked={el.label === form.sortBy}
+                  containerStyle={styles.CheckBoxContainerStyle}
+                  onPress={() => updateValue('sortBy', el.label)}
+                />
+              </View>
+            )
+          })}
+        </View>
+      )
+    }
+
+    const renderSecondFilterSection = () => {
+      return (
+        <View style={styles.CheckboxFilterContainer}>
+          {formatFilterValues.map((item, index) => {
+            const isSelected = form.format[item.key]
+
+            return (
+              <TouchableOpacity
+                key={item.key}
+                activeOpacity={1}
+                style={styles.FormatSelectionContainer}
+                onPress={() => updateValue('format', !isSelected, item.key)}
+              >
+                <CheckBox
+                  checkedIcon={<CheckboxFilled width={15} height={15}/>}
+                  uncheckedIcon={<View style={styles.UnCheckedIcon}/>}
+                  checked={isSelected}
+                  onPress={() => updateValue('format', !isSelected, item.key)}
+                />
+                <Text
+                  suppressHighlighting={true}
+                  style={[
+                    styles.SelectionTitle,
+                    !isSelected && styles.RadioButtonTitleSelected,
+                  ]}
+                >
+                  {item.title}
+                </Text>
+              </TouchableOpacity>
+            )
+          })}
+        </View>
+      )
+    }
+
+    const renderThirdFilterSection = () => {
+      return (
+        <View style={styles.CheckboxFilterContainer}>
+          {gameTypeFilterValues.map((title, index) => {
+            const key = toLower(title)
+            const isSelected = form.gameType[key]
+
+            return (
+              <TouchableOpacity
+                key={index}
+                activeOpacity={1}
+                style={styles.SelectionContainer}
+                onPress={() => updateValue('gameType', !isSelected, key)}
+              >
+                <CheckBox
+                  checkedIcon={<CheckboxFilled width={15} height={15}/>}
+                  uncheckedIcon={<View style={styles.UnCheckedIcon}/>}
+                  checked={isSelected}
+                  onPress={() => updateValue('gameType', !isSelected, key)}
+                />
+                <Text
+                  suppressHighlighting={true}
+                  style={[
+                    styles.SelectionTitle,
+                    !isSelected && styles.RadioButtonTitleSelected,
+                  ]}
+                >
+                  {title}
+                </Text>
+              </TouchableOpacity>
+            )
+          })}
+        </View>
+      )
+    }
+
+    const renderForthFilterSection = () => {
+      const minBuyIn = form.buyInRange ? form.buyInRange.minBuyIn : DEFAULT_MIN_BUY_RANGE
+      const maxBuyIn = form.buyInRange ? form.buyInRange.maxBuyIn : DEFAULT_MAX_BUY_RANGE
+      return (
+        <View style={styles.BuyInFilterContainer}>
+          <View style={styles.BuyInValuesContainer}>
+            <Text style={styles.BuyInTitle}>Buy In</Text>
+            <Text style={styles.BuyInRange}>
+              {minBuyIn}k - {maxBuyIn}k
+            </Text>
+          </View>
+          <View style={styles.SliderContainer}>
+            <View style={styles.SliderContentContainer}>
+              <Text style={styles.BuyInLabel}>Min BuyIn</Text>
+              <RangeSlider
+                horizontal={false}
+                type={'range'}
+                sliderMin={0}
+                sliderMax={300}
+                step={1}
+                valueMin={minBuyIn}
+                valueMax={maxBuyIn}
+                handleSize={20}
+                barWidth={10}
+                snapping={true}
+                containerStyle={styles.Slider}
+                onSelectedRangeChange={onSelectedRangeChange}
+              />
+              <Text style={styles.BuyInLabel}> Max BuyIn</Text>
+            </View>
+          </View>
+          <View style={styles.EmptyContainer}/>
+        </View>
+      )
+    }
+
+    const getLeftComponent = () => (
+      <TouchableOpacity
+        onPress={() => navigation.goBack()}
+      >
+        <CrossIcon />
+      </TouchableOpacity>
+    )
+
+    const getRightComponent = () => (
+      <TouchableOpacity
+        onPress={onClear}
+      >
+        <Text style={styles.ClearAllButton}>Clear All</Text>
+      </TouchableOpacity>
+    )
+
+    const getCenterComponent = () => (
+      <Text style={styles.TitleText}>Filters</Text>
+    )
+
+    const renderFifthFilterSection = () => {
+      return (
+        <View style={styles.CheckboxFilterContainer}>
+          {categoryFilterValues.map((item, index) => {
+            const isSelected = form.category[item.key]
+
+            return (
+              <TouchableOpacity
+                key={index}
+                activeOpacity={1}
+                style={styles.SelectionContainer}
+                onPress={() => updateValue('category', !isSelected, item.key)}
+              >
+                <CheckBox
+                  checkedIcon={<CheckboxFilled width={15} height={15}/>}
+                  uncheckedIcon={<View style={styles.UnCheckedIcon}/>}
+                  checked={isSelected}
+                  onPress={() => updateValue('category', !isSelected, item.key)}
+                />
+                <Text
+                  suppressHighlighting={true}
+                  style={[
+                    styles.SelectionTitle,
+                    !isSelected && styles.RadioButtonTitleSelected,
+                  ]}
+                >
+                  {item.title}
+                </Text>
+              </TouchableOpacity>
+            )
+          })}
+        </View>
+      )
+    }
+
+    const sections = [{
+      render: renderFirstFilterSection,
+      modelKey: 'sortBy',
+    }, {
+      render: renderSecondFilterSection,
+      modelKey: 'format',
+    }, {
+      render: renderThirdFilterSection,
+      modelKey: 'gameType',
+    }, {
+      render: renderForthFilterSection,
+      modelKey: 'buyIn',
+    }, {
+      render: renderFifthFilterSection,
+      modelKey: 'category',
+    }]
+
+    const renderFilter = () => {
+      if (sections[currentSection]) {
+        return sections[currentSection].render()
+      }
+
+      return (<View/>)
+    }
+    return (
+      <View style={styles.ModalStyle}>
+        <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
+          <View style={{ flex: 1 }} />
+        </TouchableWithoutFeedback>
+        <View style={styles.CloseButtonContainer}>
+          <View style={styles.CloseHandleContainer} />
+        </View>
+        <View style={styles.ModalContainer}>
+          <Header
+            containerStyle={styles.HeaderContainer}
+            leftComponent={getLeftComponent()}
+            centerComponent={getCenterComponent()}
+            rightComponent={getRightComponent()}
+          />
+          <View style={styles.FilterCategory}>
+            <Animated.View style={styles.FilterOptions}>
+              <Animated.View
+                style={[
+                  styles.FilterCategoryIndicator,
+                  {
+                    transform: [{
+                      translateY: animCurrentSection.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [0, MENU_ITEM_HEIGHT],
+                      })
+                    }]
+                  }
+                ]}
+              />
+              {filterOptions.map((title, index) => {
+                const subTitleOpacity = animCurrentSection.interpolate({
+                  inputRange: [index - 1, index, index + 1],
+                  outputRange: [1, 0, 1],
+                })
+
+                const isCurrentSection = currentSection === index
+                const { modelKey } = sections[index]
+                const numSelectedFilters = getNumSelectedFilters(modelKey)
+                const minBuyIn = form.buyInRange ? form.buyInRange.minBuyIn : DEFAULT_MIN_BUY_RANGE
+                const maxBuyIn = form.buyInRange ? form.buyInRange.maxBuyIn : DEFAULT_MAX_BUY_RANGE
+
+                return (
+                  <TouchableOpacity
+                    key={index}
+                    onPress={() => {
+                      setCurrentSection(index)
+
+                      Animated.timing(animCurrentSection, {
+                        toValue: index,
+                        duration: 200,
+                        easing: Easing.inOut(Easing.linear),
+                        useNativeDriver: true,
+                      }).start()
+                    }}
+                    activeOpacity={1}
+                    style={styles.Filter}
+                  >
+                    <Animated.Text
+                      style={[
+                        styles.FilterTitle,
+                        {
+                          color: isCurrentSection ? colors.palette.black24 : colors.palette.grey70,
+                        },
+                      ]}
+                    >
+                      {title}
+                    </Animated.Text>
+
+                    <Animated.Text
+                      style={[
+                        styles.SelectedFilterValue,
+                        { opacity: subTitleOpacity },
+                      ]}
+                    >
+                      {index === 0 && form.sortBy}
+                      {(index === 1 || index === 2 || index === 4) && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
+                      {index === 3 && minBuyIn + 'k - ' + maxBuyIn + 'k'}
+                    </Animated.Text>
+                  </TouchableOpacity>
+                )
+              })}
+            </Animated.View>
+            <View style={styles.FilterOptionsTab}>{renderFilter()}</View>
+          </View>
+          <View style={styles.ModalButtonContainer}>
+            <View style={styles.ApplyButton}>
+              <TouchableOpacity
+                style={styles.ApplyChangesButtonContainer}
+                onPress={onSubmit}
+              >
+                <Text style={styles.ApplyFilter}>Apply</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </View>
+    )
+  },
+)
