@@ -1,12 +1,15 @@
 import { TableConnector } from '../../connector'
 
 async function joinWaitingList(this: TableConnector, roomId, add, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'WaitingListRequest',
     classObj: {
       add: add,
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

@@ -18,13 +18,16 @@ const extractInfo = response => {
 }
 
 async function getUserTopUpAvailability(this: TableConnector, roomId, index, override, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'TopupLoadRequest',
     classObj: {
       tableIndex: index,
       override: override,
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

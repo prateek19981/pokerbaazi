@@ -1,15 +1,17 @@
 import { LobbyConnector } from '../../connector'
 
 async function getSimilarTable(this: LobbyConnector, tableId, gameType, lobbyId) {
+  const session = this.getSession()
+
   const request = {
     type: 'SimilarTablesRequest',
     classObj: {
       gameType: gameType,
       lobbyId: lobbyId,
       ofcTable: false,
-      sessionId: this._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       tableId: tableId,
-      userId: this._session.USER_ID,
+      userId: session.USER_ID,
     },
   }
 

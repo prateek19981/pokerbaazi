@@ -6,20 +6,20 @@ const parseCashGameTableDetails = data => {
   const source = data.classObj.cashGameGroupTables
   source.map(ele => {
     ele.runItTwiceTable === 0 &&
-    result.push({
-      id: ele.id,
-      averageStack: ele.averageStack,
-      runItTwice: ele.runItTwiceTable !== 0,
-      currentPlayersCount: ele.currentPlayerCount,
-      maxPlayersCount: ele.maxPlayers,
-      roomId: ele.id,
-      tournamentId: ele.tournamentId,
-      serverId: ele.serverId,
-      gameType: data.classObj.gameId,
-      isAnonymous: ele.anonymousTable !== 0,
-      straddle: ele.straddle !== 0,
-      tournamentName: ele.tournamentName,
-    })
+      result.push({
+        id: ele.id,
+        averageStack: ele.averageStack,
+        runItTwice: ele.runItTwiceTable !== 0,
+        currentPlayersCount: ele.currentPlayerCount,
+        maxPlayersCount: ele.maxPlayers,
+        roomId: ele.id,
+        tournamentId: ele.tournamentId,
+        serverId: ele.serverId,
+        gameType: data.classObj.gameId,
+        isAnonymous: ele.anonymousTable !== 0,
+        straddle: ele.straddle !== 0,
+        tournamentName: ele.tournamentName,
+      })
   })
   return result
 }
@@ -27,6 +27,7 @@ const parseCashGameTableDetails = data => {
 async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coinType, bigBlind) {
   let request = {}
   const session = this.getSession()
+
   if (!session) {
     try {
       const userInfo = await Storage.load('USER_SESSION_ID')
