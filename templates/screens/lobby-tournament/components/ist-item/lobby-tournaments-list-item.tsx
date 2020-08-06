@@ -12,7 +12,7 @@ import RibbonUpper from './assets/ribbon-upper.svg'
 import RibbonLower from './assets/ribbon-lower.svg'
 
 import { LobbyTournamentsListItemProps } from './lobby-tournaments-list-item.props'
-import { CardView } from '../../../../components'
+import { CardView } from '../../../../components/card-view/card-view'
 
 import Presets from './lobby-tournaments-list-item.presets'
 

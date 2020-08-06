@@ -78,7 +78,7 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
             // navigation.navigate('LobbyOfc')
             break
           default:
-            navigation.navigate('LobbyCashGames')
+            navigation.navigate('LobbyTournament')
             break
         }
       })

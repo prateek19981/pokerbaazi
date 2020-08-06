@@ -1,7 +1,6 @@
 import * as React from 'react'
 import { Image, Text, View } from 'react-native'
 
-
 import { useObserver } from 'mobx-react-lite'
 
 import { lobbyTournamentsListItemStyles as styles } from './lobby-tournaments-list-item.styles'
@@ -24,13 +23,12 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
 ) => {
   const {
     featured = true,
-    gameCardIcon = '1',
+    gameCardIcon = 1,
     gameCardTitle = 'The Summit: 15 Lac GTD',
     totalValue = '15',
     totalPlayersCount = 564,
     minBuyInValue = 5.5,
-    currentDate = '26 Sep',
-    currentTime = '18:30',
+    currentDate = 1596652200000,
     preset = 'Announced',
     onViewTapped,
     showTicket = true,
@@ -38,8 +36,19 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
 
   const TournamentCardUri = TournamentCardIcon.get(gameCardIcon)
 
-  return useObserver(() => (
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+  ];
 
+  const getDate = (timestamp) => {
+    return `${new Date(timestamp).getDate()} ${monthNames[new Date(timestamp).getMonth()]}`
+  }
+
+  const getTime = (timestamp) => {
+    return `${new Date(currentDate).getHours()}:${new Date(currentDate).getMinutes()}`
+  }
+
+  return useObserver(() => (
     <View
       style={styles.Wrapper}
     >
@@ -92,7 +101,7 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
                 </View>
               </View>
               <View style={[styles.Content, styles.ContentPosition]}>
-                <Text style={[styles.ContentText, styles.CurrentDate]}>{currentDate}</Text>
+                <Text style={[styles.ContentText, styles.CurrentDate]}>{getDate(currentDate)}</Text>
                 <View style={[styles.ContentContainer, styles.IconPosition]}>
                   {showTicket &&
                     <View style={[styles.ContentIcon, styles.TicketIconPaddings]}>
@@ -105,7 +114,7 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
                         <Stop offset="0" stopColor={colors.palette.grey8B} stopOpacity="0.3"/>
                         <Stop offset="1" stopColor={colors.palette.greyE5} stopOpacity="0.7"/>
                       </LinearGradient>
-                      <Text style={styles.CurrentTime}>{currentTime}</Text>
+                      <Text style={styles.CurrentTime}>{getTime(currentDate)}</Text>
                     </Defs>
                     <Rect rx={4} ry={4} height="20" width="45" stroke="none" fill="url(#grad)"/>
                   </Svg>

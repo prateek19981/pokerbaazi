@@ -36,4 +36,4 @@ export * from '../../templates/screens/stubs/cashier-verification-screen'
 export * from '../../templates/screens/stubs/cashier-transactions-screen'
 
 export * from '../../templates/screens/modal/modal'
-export * from '../../templates/screens/lobby-tournament/lobby-tournament'
+export * from '../../app/screens/lobby-tournament/lobby-tournament'
