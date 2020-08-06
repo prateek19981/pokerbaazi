@@ -188,7 +188,7 @@ export class LobbyConnector extends BaseConnector {
   logout = lobbyLogout.requestMethod
   getCashGameTableList = lobbyGetCashGameTableList.requestMethod
   getRegisteredTourneyList = lobbyGetRegisteredTourneyList.requestMethod
-  getTableGroupList = lobbyGetTableGroupList.requestMethod.bind(this)
+  getTableGroupList = lobbyGetTableGroupList.requestMethod
   getUserCashierDetails = lobbyGetUserCashierDetails.requestMethod
   getUserOpenTableList = lobbyGetUserOpenTableList.requestMethod
   reJoinTourneyTable = lobbyRejoinTourneyTable.requestMethod

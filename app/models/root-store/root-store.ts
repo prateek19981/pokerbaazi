@@ -127,6 +127,7 @@ export const RootStoreModel = types
         lobbyConnector.getTableConnector(103329, 1, 1, 1)
         lobbyConnector.getTableConnector(103329, 1, 1, 1)
       } catch (error) {
+        self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
         self.lobbyConnector.on('cashGameGroupListResponse', listener)
         self.setData({
           sessionId: '',
