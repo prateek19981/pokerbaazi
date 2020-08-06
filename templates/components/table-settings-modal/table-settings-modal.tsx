@@ -1,6 +1,5 @@
 import React, { useMemo, memo, useState, useRef, useCallback } from 'react'
 import { TouchableOpacity, FlatList, Switch, View, Text, Image, Animated } from 'react-native'
-import { grid } from '../../../app/utils/common.styles'
 
 import { colors } from '../../../app/theme'
 import { RangeSlider } from '../../../app/components/range-slider/range-slider'
@@ -43,8 +42,8 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
     // console.log(data.indexOf(item))
     console.log(index)
     return (
-      <View style={[grid.row, grid.middle, { minHeight: 44 }]}>
-        <Text style={[grid.full, { color: colors.palette.white }]}>{item}</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 44 }}>
+        <Text style={{ flex: 1, color: colors.palette.white }}>{item}</Text>
         <Switch value={buttons[index].value[0]}
           // onChange={() => toggle(index)}
         />
@@ -112,13 +111,14 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
 
       </View>
 
-      <View style={[grid.row, {
+      <View style={{
         paddingTop: 10,
         paddingBottom: 10,
         paddingLeft: 10,
         paddingRight: 10,
         alignItems: 'center',
-      }]}>
+        flexDirection: 'row'
+      }}>
         <Text style={{
           flex: 1,
           fontFamily: 'FiraSans-Regular',
@@ -128,7 +128,7 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
           // color: '#fff',
         }}> Preflop </Text>
 
-        <View style={[grid.row, { paddingTop: 10 }]}>
+        <View style={{ flexDirection: 'row', paddingTop: 10 }}>
           {
             preflops.map((item, key) => (
               <View
@@ -181,13 +181,14 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
           }}
         />
       </View>
-      <View style={[grid.row, {
+      <View style={{
         paddingTop: 10,
         paddingBottom: 10,
         paddingLeft: 10,
         paddingRight: 10,
         alignItems: 'center',
-      }]}>
+        flexDirection: 'row'
+      }}>
         <Text style={{
           flex: 1,
           fontFamily: 'FiraSans-Regular',
@@ -197,7 +198,7 @@ export const TableSettingsModal: React.FunctionComponent<TableSettingsModalProps
           // color: '#fff',
         }}> Postflop </Text>
 
-        <View style={[grid.row, { paddingTop: 10 }]}>
+        <View style={{ flexDirection: 'row', paddingTop: 10 }}>
           {
             postflops.map((item, key) => (
               <View
