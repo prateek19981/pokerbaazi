@@ -1,5 +1,6 @@
 import { StyleSheet, ColorPropType, Platform, ViewStyle } from 'react-native'
 import { Color } from '../../../app/utils/colors'
+import { fonts } from '../../../app/theme'
 
 const color = {
   // background: 'rgba(17, 36, 46, 0.2)',
@@ -7,12 +8,6 @@ const color = {
   blue: Color.BLUE_95,
   hrBlack: Color.BLACK_15,
   container: Color.WHITE_02,
-}
-
-const font: { [key: string]: string } = {
-  regular: 'FiraSans-Regular',
-  medium: 'FiraSans-Medium',
-  light: 'FiraSans-Light',
 }
 
 export const styles = StyleSheet.create({

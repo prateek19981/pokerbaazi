@@ -82,15 +82,15 @@ export const GameTableTournamentHeader: Component<GameTableTournamentHeaderProps
         <View>
           <View style={{ paddingBottom: 16 }}>
             <View style={[styles.tournament.InnerContainer, { paddingTop: 12 }]}>
-              <View style={[styles.grid.middle, { flex: 1 }]}>
+              <View style={{ alignItems: 'center', flex: 1 }}>
                 <Text style={styles.tournament.InnerHeader}>Level {level}</Text>
                 <Text style={styles.tournament.Contents}>
                   {smallBlind}/{bigBlind}
                 </Text>
               </View>
-              <View style={[styles.grid.middle, { flex: 1.2 }]}>
+              <View style={{ alignItems: 'center', flex: 1.2 }}>
                 <Text style={styles.tournament.InnerHeader}>Blinds up in</Text>
-                <View style={[styles.grid.row, { alignItems: 'center' }]}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <Text style={[styles.tournament.Contents, { fontSize: 32, lineHeight: 30 }]}>
                     {blindsUp}
                   </Text>
@@ -100,7 +100,7 @@ export const GameTableTournamentHeader: Component<GameTableTournamentHeaderProps
                   <Arrow style={[styles.tournament.Contents]} />
                 </View>
               </View>
-              <View style={[styles.grid.middle, { flex: 1 }]}>
+              <View style={{ alignItems: 'center', flex: 1 }}>
                 <Text style={styles.tournament.InnerHeader}>Next Level</Text>
                 <Text style={styles.tournament.Contents}>
                   {nextLevelSB}/{nextLevelBB}
@@ -108,29 +108,29 @@ export const GameTableTournamentHeader: Component<GameTableTournamentHeaderProps
               </View>
             </View>
             <View style={[styles.tournament.InnerContainer, { paddingTop: 12 }]}>
-              <View style={[styles.grid.middle, { flex: 1 }]}>
+              <View style={{ alignItems: 'center', flex: 1 }}>
                 <Text style={styles.tournament.InnerHeader}>Rank</Text>
                 <Text style={styles.tournament.Contents}>{ranking}</Text>
               </View>
-              <View style={[styles.grid.middle, { flex: 1.2 }]}>
+              <View style={{ alignItems: 'center', flex: 1.2 }}>
                 <Image source={require('./assets/Cup.png')} />
                 <Text style={[styles.tournament.Contents, { fontSize: 24, color: '#EF9F42' }]}>
                   15 LAC
                 </Text>
               </View>
-              <View style={[styles.grid.middle, { flex: 1 }]}>
+              <View style={{ alignItems: 'center', flex: 1 }}>
                 <Text style={styles.tournament.InnerHeader}>Entrants</Text>
                 <Text style={styles.tournament.Contents}>{entrants}</Text>
               </View>
             </View>
             <View style={[styles.tournament.InnerContainer]}>
-              <View style={[styles.grid.middle, { flex: 1 }]}>
+              <View style={{ alignItems: 'center', flex: 1 }}>
                 <Text style={styles.tournament.InnerHeader}>Paid</Text>
                 <Text style={styles.tournament.Contents}>{paid}</Text>
               </View>
-              <View style={[styles.grid.middle, { flex: 1.2 }]}>
+              <View style={{ alignItems: 'center', flex: 1.2 }}>
                 <TouchableOpacity
-                  style={[styles.grid.middle, styles.grid.center, styles.tournament.LateRegButton]}
+                  style={styles.tournament.LateRegButton}
                 >
                   <Text style={[styles.tournament.Contents, { paddingTop: 0 }]}>Late Reg</Text>
                 </TouchableOpacity>
@@ -138,7 +138,7 @@ export const GameTableTournamentHeader: Component<GameTableTournamentHeaderProps
                   {`Late Reg Ending in ${lateReg}m`}
                 </Text>
               </View>
-              <View style={[styles.grid.middle, { flex: 1 }]}>
+              <View style={{ flex: 1 , alignItems: 'center' }}>
                 <Text style={styles.tournament.InnerHeader}>Re-Entries</Text>
                 <Text style={styles.tournament.Contents}>{reentries}</Text>
               </View>
@@ -146,15 +146,15 @@ export const GameTableTournamentHeader: Component<GameTableTournamentHeaderProps
           </View>
           <View style={{ height: 8, backgroundColor: Color.BLACK_11 }}></View>
           <View style={[styles.tournament.InnerContainer, { paddingTop: 8, paddingBottom: 8 }]}>
-            <View style={[styles.grid.middle, { flex: 1 }]}>
+            <View style={{ alignItems: 'center' ,flex: 1 }}>
               <Text style={styles.tournament.InnerHeader}>Largest</Text>
               <Text style={styles.tournament.Contents}>{largestValue}</Text>
             </View>
-            <View style={[styles.grid.middle, { flex: 1.2 }]}>
+            <View style={{ alignItems: 'center' , flex: 1.2 }}>
               <Text style={styles.tournament.InnerHeader}>Average</Text>
               <Text style={[styles.tournament.Contents]}>{averageValue}</Text>
             </View>
-            <View style={[styles.grid.middle, { flex: 1 }]}>
+            <View style={{ alignItems: 'center' , flex: 1 }}>
               <Text style={styles.tournament.InnerHeader}>Smallest</Text>
               <Text style={styles.tournament.Contents}>{smallestValue}</Text>
             </View>
@@ -167,11 +167,11 @@ export const GameTableTournamentHeader: Component<GameTableTournamentHeaderProps
               { paddingBottom: 16, backgroundColor: Color.BLACK_11 },
             ]}
           >
-            <View style={[styles.grid.middle, { flex: 1 }]}>
+            <View style={{ alignItems: 'center' , flex: 1 }}>
               <Text style={styles.tournament.InnerHeader}>Players Eliminated</Text>
               <Text style={styles.tournament.Contents}>{playersEliminated}</Text>
             </View>
-            <View style={[styles.grid.middle, { flex: 1 }]}>
+            <View style={{ alignItems: 'center' , flex: 1 }}>
               <Text style={styles.tournament.InnerHeader}>Bounty Collected</Text>
               <Text style={[styles.tournament.Contents]}>{bountyCollected}</Text>
             </View>

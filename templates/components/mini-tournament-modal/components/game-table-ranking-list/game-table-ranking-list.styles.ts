@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native'
 import { Color } from '../../../../../app/utils/colors'
-
+import { fonts } from '../../../../../app/theme'
 
 const color = {
   white: Color.WHITE,
@@ -9,11 +9,6 @@ const color = {
   container: Color.WHITE_02,
 }
 
-const font: { [key: string]: string } = {
-  regular: 'FiraSans-Regular',
-  medium: 'FiraSans-Medium',
-  light: 'FiraSans-Light',
-}
 
 export const styles = StyleSheet.create({
   ListHeader: {
@@ -39,7 +34,7 @@ export const styles = StyleSheet.create({
   },
   HeaderText: {
   fontSize: 11,
-    fontFamily: font.regular,
+    fontFamily: fonts.regular,
     lineHeight: 13,
     color: '#FFFFFF'
   },
@@ -70,7 +65,7 @@ export const styles = StyleSheet.create({
   },
   ListText: {
     fontSize: 12,
-    fontFamily: font.regular,
+    fontFamily: fonts.regular,
     lineHeight: 14,
     color: '#FFFFFF'
   },

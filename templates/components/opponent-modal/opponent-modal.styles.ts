@@ -1,4 +1,5 @@
 import { Dimensions, ImageStyle, TextStyle, ViewStyle } from 'react-native'
+import { fonts } from '../../../app/theme'
 
 export const opponentModalStyles = {
   Wrapper: {
@@ -73,7 +74,7 @@ export const opponentModalStyles = {
     color: '#FFFFFF',
     lineHeight: 17,
     fontSize: 10,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     marginRight: 5
   } as TextStyle,
 
@@ -87,7 +88,7 @@ export const opponentModalStyles = {
     color: '#EFBD60',
     lineHeight: 12,
     fontSize: 9,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     marginLeft: 8
   } as TextStyle,
 
@@ -96,7 +97,7 @@ export const opponentModalStyles = {
     paddingTop: 2,
     lineHeight: 17,
     fontSize: 13,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   StatsFirstHeader: {
@@ -156,14 +157,14 @@ export const opponentModalStyles = {
     color: '#FFFFFF',
     lineHeight: 18,
     fontSize: 15,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   CategoryText: {
     color: '#9D9A9A',
     lineHeight: 13,
     fontSize: 11,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   TourneyProgressView: {
@@ -182,28 +183,28 @@ export const opponentModalStyles = {
     color: '#9D9A9A',
     lineHeight: 11,
     fontSize: 9,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   ProgressTextOrange: {
     color: '#EF9F42',
     lineHeight: 17,
     fontSize: 14,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   ProgressTextBlue: {
     color: '#438DE3',
     lineHeight: 17,
     fontSize: 14,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   ProgressTextGreen: {
     color: '#21B148',
     lineHeight: 17,
     fontSize: 14,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   ProgressBarContainer: {
@@ -217,7 +218,7 @@ export const opponentModalStyles = {
     color: '#EF9F42',
     lineHeight: 13,
     fontSize: 11,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     marginRight: 3
   } as TextStyle,
 
@@ -225,7 +226,7 @@ export const opponentModalStyles = {
     color: '#438DE3',
     lineHeight: 13,
     fontSize: 11,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     marginLeft: 3
   } as TextStyle,
 
@@ -233,7 +234,7 @@ export const opponentModalStyles = {
     color: '#EF9F42',
     lineHeight: 17,
     fontSize: 14,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     marginLeft: 5
   } as TextStyle,
 
@@ -241,7 +242,7 @@ export const opponentModalStyles = {
     color: '#438DE3',
     lineHeight: 17,
     fontSize: 14,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     marginRight: 3
   } as TextStyle,
 
@@ -265,7 +266,7 @@ export const opponentModalStyles = {
     color: '#828683',
     lineHeight: 17,
     fontSize: 14,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     marginLeft: 10,
     marginTop: 10
   } as TextStyle,
@@ -289,7 +290,7 @@ export const opponentModalStyles = {
     color: '#9D9A9A',
     lineHeight: 14,
     fontSize: 12,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     marginLeft: 16
   } as TextStyle,
 
@@ -327,14 +328,14 @@ export const opponentModalStyles = {
     margin: 10,
     fontSize: 14,
    lineHeight: 17,
-   fontFamily: 'FiraSans-Regular'
+   fontFamily: fonts.regular
   } as TextStyle,
 
   StaticNoteText: {
     color: '#9D9A9A',
     lineHeight: 14,
     fontSize: 12,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     textAlign: 'center',
     marginTop: 12
   } as TextStyle,
@@ -365,7 +366,7 @@ export const opponentModalStyles = {
     color: '#FFFFFF',
     lineHeight: 17,
     fontSize: 14,
-    fontFamily: 'FiraSans-Medium',
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   LottieContainer: {

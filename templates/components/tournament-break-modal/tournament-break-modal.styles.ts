@@ -1,11 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { Color } from '../../../app/utils/colors'
-
-const font: { [key: string]: string } = {
-  regular: 'FiraSans-Regular',
-  medium: 'FiraSans-Medium',
-  light: 'FiraSans-Light',
-}
+import { fonts } from '../../../app/theme'
 
 export const styles = StyleSheet.create({
   AddOnButton: {
@@ -19,7 +14,7 @@ export const styles = StyleSheet.create({
   AddOnButtonText: {
     color: Color.WHITE,
     fontSize: 14,
-    fontFamily: font.medium,
+    fontFamily: fonts.medium,
   },
   BreakContainer: {
     flexDirection: 'row',
@@ -31,7 +26,7 @@ export const styles = StyleSheet.create({
   BreakLabel: {
     color: Color.WHITE,
     fontSize: 10,
-    fontFamily: font.regular,
+    fontFamily: fonts.regular,
     marginLeft: 5,
     marginTop: 5,
   },

@@ -1,5 +1,6 @@
 import { Dimensions, StyleSheet } from 'react-native'
 import { Color } from '../../../app/utils/colors'
+import { fonts } from '../../../app/theme'
 
 export const styles = StyleSheet.create({
   ModalStyle: {
@@ -15,7 +16,7 @@ export const styles = StyleSheet.create({
   },
   BlindUpTitleText: {
     fontSize: 10,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     lineHeight: 12,
     color: '#FFFFFF',
   },
@@ -24,7 +25,7 @@ export const styles = StyleSheet.create({
   },
   DescriptionText: {
     fontSize: 20,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     lineHeight: 24,
     color: '#FFFFFF',
     textAlign: 'center',

@@ -1,31 +1,11 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { Color } from '../../../../../app/utils/colors'
-
-const font: { [key: string]: string } = {
-  regular: 'FiraSans-Regular',
-  medium: 'FiraSans-Medium',
-  light: 'FiraSans-Light',
-}
-
-export const grid = StyleSheet.create({
-  row: { flexDirection: 'row' },
-  col: { flex: 1 },
-  wrapper: { paddingLeft: 20, paddingRight: 20 },
-  start: { justifyContent: 'flex-start' },
-  center: { justifyContent: 'center' },
-  end: { justifyContent: 'flex-end' },
-  spaceAround: { justifyContent: 'space-around' },
-  spacBetween: { justifyContent: 'space-between' },
-  spaceEvenly: { justifyContent: 'space-evenly' },
-  middle: { alignItems: 'center' },
-  top: { alignItems: 'flex-start' },
-  bottom: { alignItems: 'flex-end' },
-})
+import { fonts } from '../../../../../app/theme'
 
 export const tournament = StyleSheet.create({
   Contents: {
     fontSize: 14,
-    fontFamily: font.regular,
+    fontFamily: fonts.regular,
     color: Color.WHITE,
     paddingTop: 9,
   },
@@ -44,7 +24,7 @@ export const tournament = StyleSheet.create({
   },
   InnerHeader: {
     fontSize: 13,
-    fontFamily: font.regular,
+    fontFamily: fonts.regular,
     opacity: 0.55,
     color: Color.WHITE,
   },
@@ -53,6 +33,8 @@ export const tournament = StyleSheet.create({
     width: 105,
     height: 25,
     borderRadius: 4,
+    alignItems: 'center',
+    justifyContent: 'center'
   },
   TitleLabel: {
     marginTop: 40,
@@ -60,7 +42,7 @@ export const tournament = StyleSheet.create({
     paddingBottom: 10,
     color: Color.WHITE,
     fontSize: 13,
-    fontFamily: font.regular,
+    fontFamily: fonts.regular,
     textAlign: 'center',
   },
   Wrapper: {

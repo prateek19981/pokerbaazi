@@ -2,6 +2,7 @@ import { Dimensions, ImageStyle, Platform, StyleSheet, TextStyle, View, ViewStyl
 // import { safeAreaInsetsBottom, safeAreaInsetsTop, TABLE_BASE, tableDimensions } from '../../adjuster'
 import { Color } from '../../../app/utils/colors'
 import React from 'react'
+import { fonts } from '../../../app/theme'
 
 const absolute = { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }
 const screen = Dimensions.get('window')
@@ -32,7 +33,7 @@ export const tableStatsModalStyles = StyleSheet.create({
   },
   HeaderText: {
     color: Color.WHITE,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 16,
     textAlign: 'center'
   },
@@ -42,7 +43,7 @@ export const tableStatsModalStyles = StyleSheet.create({
   },
   AntiBankingTimeText: {
     color: Color.WHITE,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 10,
     lineHeight: 12
   },
@@ -54,14 +55,14 @@ export const tableStatsModalStyles = StyleSheet.create({
   },
   ListHeaderTextLeft: {
     color: Color.WHITE,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 16,
     textAlign: 'left',
     marginLeft: 5
   },
   ListHeaderTextRight: {
     color: Color.WHITE,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 16,
     textAlign: 'center',
     marginLeft: 5
@@ -73,7 +74,7 @@ export const tableStatsModalStyles = StyleSheet.create({
   } as ViewStyle,
   ContentListItemText: {
     color: Color.WHITE,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 14,
     textAlign: 'left',
@@ -85,7 +86,7 @@ export const tableStatsModalStyles = StyleSheet.create({
   },
   ContentListCenterItemText: {
     color: Color.WHITE,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 14,
     textAlign: 'center',
@@ -93,7 +94,7 @@ export const tableStatsModalStyles = StyleSheet.create({
   },
   ContentListRightItemText: {
     color: Color.WHITE,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 14,
     textAlign: 'center',
@@ -101,12 +102,12 @@ export const tableStatsModalStyles = StyleSheet.create({
   },
   PieChartDiscriptionText: {
     color: Color.WHITE,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 11,
   },
   HandsPlayedText: {
     color: Color.WHITE,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 14,
   },
   StatsContainer: {
@@ -121,7 +122,7 @@ export const tableStatsModalStyles = StyleSheet.create({
   },
   gaugeText: {
     color: Color.WHITE,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 19,
   },
 })

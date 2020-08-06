@@ -1,5 +1,6 @@
 import { StyleSheet, ColorPropType, Platform, ViewStyle, ImageStyle } from 'react-native'
 import { Color } from '../../../app/utils/colors'
+import { fonts } from '../../../app/theme'
 
 const color = {
   // background: 'rgba(17, 36, 46, 0.2)',
@@ -7,12 +8,6 @@ const color = {
   blue: Color.BLUE_95,
   hrBlack: Color.BLACK_15,
   container: Color.WHITE_02,
-}
-
-const font: { [key: string]: string } = {
-  regular: 'FiraSans-Regular',
-  medium: 'FiraSans-Medium',
-  light: 'FiraSans-Light',
 }
 
 export const styles = StyleSheet.create({
@@ -68,7 +63,7 @@ export const styles = StyleSheet.create({
   },
   AutoButtonLabel: {
     fontSize: 13,
-    fontFamily: font.regular,
+    fontFamily: fonts.regular,
     color: Color.WHITE,
     marginLeft: 7,
   },
@@ -80,7 +75,7 @@ export const styles = StyleSheet.create({
   Balance: {
     color: '#fff',
     textAlign: 'center',
-    fontFamily: font.regular,
+    fontFamily: fonts.regular,
     fontSize: 14,
   },
   BuyInLabelContainer: {
@@ -94,7 +89,7 @@ export const styles = StyleSheet.create({
 
   BuyInLabel: {
     fontSize: 16,
-    fontFamily: font.regular,
+    fontFamily: fonts.regular,
     color: Color.WHITE,
   },
   CheckBoxImage: {
@@ -169,7 +164,7 @@ export const styles = StyleSheet.create({
   },
   Title: {
     color: color.white,
-    fontFamily: font.regular,
+    fontFamily: fonts.regular,
     fontSize: 14,
     textAlign: 'center',
     marginLeft: 4,
@@ -198,7 +193,7 @@ export const styles = StyleSheet.create({
   TopUpButtonText: {
     color: color.white,
     fontSize: 16,
-    fontFamily: font.regular,
+    fontFamily: fonts.regular,
   },
   TopUpInput: {
     height: 35,
@@ -212,7 +207,7 @@ export const styles = StyleSheet.create({
   },
   TopUpText: {
     fontSize: 16,
-    fontFamily: font.regular,
+    fontFamily: fonts.regular,
     color: color.white,
     marginVertical: 2,
   },

@@ -4,6 +4,7 @@ import {
   TextStyle,
   ViewStyle,
 } from 'react-native'
+import { fonts } from '../../../app/theme'
 
 export const commonModalStyles = StyleSheet.create({
   Modal: {
@@ -26,14 +27,14 @@ export const commonModalStyles = StyleSheet.create({
   },
   HeaderText: {
     color: '#ffffff',
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 14,
     textAlign: 'center',
     marginVertical: 10,
   },
   ContentText: {
     color: '#ffffff',
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 14,
     textAlign: 'center',
     marginVertical: 20,
@@ -51,7 +52,7 @@ export const commonModalStyles = StyleSheet.create({
   },
   ButtonText: {
     color: '#ffffff',
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 14,
     textAlign: 'center',
     marginVertical: 10,

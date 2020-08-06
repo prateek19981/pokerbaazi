@@ -1,5 +1,6 @@
 import { TextStyle, ViewStyle, ImageStyle, StyleSheet } from 'react-native'
 import { Color } from '../../../../../app/utils/colors'
+import { fonts } from '../../../../../app/theme'
 
 export const gameTablePrizeListStyles = StyleSheet.create({
   CardWrapper: {
@@ -36,7 +37,7 @@ export const gameTablePrizeListStyles = StyleSheet.create({
 
   TableDetails: {
     fontSize: 12,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     color: Color.WHITE,
   },
 
