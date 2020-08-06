@@ -8,7 +8,7 @@ import { observer } from 'mobx-react-lite'
 import { DetailsScreen, EntriesScreen, PrizeScreen, TablesScreen } from './screens'
 import { useStores } from '../../models'
 
-import styles from './lobby-tournament-details-screen.styles'
+import styles from './tourneys-details-screen.styles'
 import { colors } from '../../../app/theme'
 import { HeaderIcon } from '../../components'
 
@@ -41,40 +41,40 @@ export interface CashGamesModalProps {
 }
 
 const initItem = {
-  roomId: 410560,
-  parentTournamentId: 0,
-  serverId: '2',
+  roomId: 1,
+  parentTournamentId: 410537,
+  serverId: 6,
   lobbyId: 2,
   gameType: 2,
-// id: tourney - 1501104726770633
-// maxPlayers:1500
-// name:Evening DST 3K GTD (RE)
-// playerCount:60
-// winAmount:3000
-// startTime:1596722400000
-// featured:false
-// roomId:410560
-// gameType:2
-// buyIn:30
-// regStartTime:1596636000000
-// regEndTime:1596722400000
-// serverURL:prodtour2.pokerbaazi.com:80
-// serverId:prodtour2.pokerbaazi.com:80
-// lobbyId:2
-// gameId:1
-// coinType:1
-// status:8
-// isRebuy:true
-// isAddon:false
-// multiDay:0
-// bpt:false
-// winTheButtons:false
-// timerTournament:false
-// parentTournamentId:0
-// bountyTournament:false
+  // id: tourney - 1501104726770633
+  // maxPlayers:1500
+  // name:Evening DST 3K GTD (RE)
+  // playerCount:60
+  // winAmount:3000
+  // startTime:1596722400000
+  // featured:false
+  // roomId:410560
+  // gameType:2
+  // buyIn:30
+  // regStartTime:1596636000000
+  // regEndTime:1596722400000
+  // serverURL:prodtour2.pokerbaazi.com:80
+  // serverId:prodtour2.pokerbaazi.com:80
+  // lobbyId:2
+  // gameId:1
+  // coinType:1
+  // status:8
+  // isRebuy:true
+  // isAddon:false
+  // multiDay:0
+  // bpt:false
+  // winTheButtons:false
+  // timerTournament:false
+  // parentTournamentId:0
+  // bountyTournament:false
 }
 
-export const LobbyTournamentDetailsScreen: React.FunctionComponent = observer(
+export const TourneysDetailsScreen: React.FunctionComponent = observer(
   (props: CashGamesModalProps) => {
     // const { item } = props.route.params
     const item = initItem
@@ -82,8 +82,8 @@ export const LobbyTournamentDetailsScreen: React.FunctionComponent = observer(
     const navigation = useNavigation()
     const store = useStores()
 
-    const getTourneyDetails = store.TourneyStore.tourneyDetails.getTourneyDetails
-    // const getTourneyList = store.TourneyStore.tourney.getTourneyList
+    const tourneyDetails = store.TourneyStore.tourneyDetails
+    const getTourneyDetails = tourneyDetails.getTourneyDetails
 
     useEffect(() => {
       const task = InteractionManager.runAfterInteractions(() => {
@@ -94,7 +94,6 @@ export const LobbyTournamentDetailsScreen: React.FunctionComponent = observer(
           item.gameType,
           item.lobbyId,
         )
-        // getTourneyList()
       })
 
       return () => task.cancel()
