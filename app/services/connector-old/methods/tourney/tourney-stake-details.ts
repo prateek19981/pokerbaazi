@@ -1,5 +1,5 @@
 const tournamentStakeResponseHandler = response => {
-  const data = response.classObj.tournamentStakeLevel
+  const data = response.tournamentStakeLevel
   return data && Object.values(data)
 }
 
