@@ -49,11 +49,13 @@ export const CashGamesGroupListModel = types
       }
       try {
         self.lobbyConnector.on('cashGameGroupListResponse', listener)
+        self.lobbyConnector.on('refreshCashGameGroup', listener)
         yield self.lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
       } catch (err) {
         self.isLoading = false
         console.log('Error at getCashGameGroupList: ', err)
         self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
+        self.lobbyConnector.removeListener('refreshCashGameGroup', listener)
       }
     })
 

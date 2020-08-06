@@ -59,7 +59,7 @@ export const TourneyDetailsModel = types
   }))
   .actions(self => ({
     getTourneyDetails(roomId, tournamentId, serverId, gameType, lobbyId) {
-      const tourneyConnector = self.lobbyConnector.createTourneyConnector(
+      const tourneyConnector = self.lobbyConnector.getTourneyConnector(
         roomId,
         tournamentId,
         serverId,

@@ -1,12 +1,10 @@
-function refreshTourneyListHandler(data) {
-  return data
-}
+import { parseTourneyGroupListData } from './lobby-get-table-group-list'
 
 export default {
   triggerAction: 'TournamentRoomRefreshResponse',
   responseHandlers: [
     {
-      processMethod: refreshTourneyListHandler,
+      processMethod: parseTourneyGroupListData,
       mobxEventName: 'refreshTourneyList',
     },
   ],
