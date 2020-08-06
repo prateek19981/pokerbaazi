@@ -10,6 +10,8 @@ export * from './lobby-cash-games-modal/lobby-cash-games-modal'
 export * from './login-username/login-username'
 export * from './login-password/login-password'
 
+export * from './webview-screen/webview-screen'
+
 export * from '../../templates/screens/stubs/guest-welcome-screen'
 export * from '../../templates/screens/stubs/guest-login-screen'
 export * from '../../templates/screens/stubs/guest-register-screen'
