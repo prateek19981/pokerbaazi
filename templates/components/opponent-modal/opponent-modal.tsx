@@ -257,6 +257,7 @@ export const OpponentModal: Component<OpponentModalProps> = memo(props => {
   )
 
   const renderItem = () => (
+    <TouchableOpacity activeOpacity={1} style={{alignItems:'center', flex:1}}>
     <View style={{ width: '25%', alignItems: 'center', padding: 10 }}>
       <Emoji />
       {/*<LottieView*/}
@@ -264,6 +265,7 @@ export const OpponentModal: Component<OpponentModalProps> = memo(props => {
       {/*  source={GunFox}*/}
       {/*/>*/}
     </View>
+    </TouchableOpacity>
   )
 
   const lottieContainer = () => (

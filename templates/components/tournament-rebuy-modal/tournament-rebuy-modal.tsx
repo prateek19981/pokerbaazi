@@ -178,25 +178,35 @@ export const TournamentRebuyModal: Component<TournamentRebuyModalProps> = memo(
               />
             </View>
             <View style={styles.SliderContainer}>
-              <View style={styles.SliderContentContainer}>
+              {/*<View style={styles.SliderContentContainer}>*/}
+                {/*<RangeSlider*/}
+                {/*  ref={ref => (gameTableRefs.slider = ref)}*/}
+                {/*  style={styles.Slider}*/}
+                {/*  lineWidth={6}*/}
+                {/*  min={minValue}*/}
+                {/*  max={maxValue}*/}
+                {/*  initialLowValue={minValue}*/}
+                {/*  initialHighValue={maxValue}*/}
+                {/*  step={maxBuyin}*/}
+                {/*  selectionColor={'#EF9F42'}*/}
+                {/*  blankColor={'#272727'}*/}
+                {/*  image={true}*/}
+                {/*  imagePath={imageUri.uri}*/}
+                {/*  onValueChanged={(low: any, high: any, fromUser: any) => {*/}
+                {/*    sliderValueHandler(high, low)*/}
+                {/*  }}*/}
+                {/*/>*/}
                 <RangeSlider
-                  ref={ref => (gameTableRefs.slider = ref)}
-                  style={styles.Slider}
-                  lineWidth={6}
-                  min={minValue}
-                  max={maxValue}
-                  initialLowValue={minValue}
-                  initialHighValue={maxValue}
-                  step={maxBuyin}
-                  selectionColor={'#EF9F42'}
-                  blankColor={'#272727'}
-                  image={true}
-                  imagePath={imageUri.uri}
-                  onValueChanged={(low: any, high: any, fromUser: any) => {
-                    sliderValueHandler(high, low)
-                  }}
+                  horizontal={true}
+                  type={'value'}
+                  sliderMin={0}
+                  sliderMax={5}
+                  step={1}
+                  handleSize={20}
+                  barWidth={10}
+                  snapping={true}
                 />
-              </View>
+              {/*</View>*/}
               <View style={styles.BuyInLabelContainer}>
                 <Text style={styles.BuyInLabel}>{minValue}</Text>
                 <Text style={styles.BuyInLabel}>{maxValue}</Text>
