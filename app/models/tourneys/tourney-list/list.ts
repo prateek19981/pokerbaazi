@@ -25,7 +25,6 @@ export const TourneyListModel = types
         return isAllowed
       })
       self.filterDetails.sortList(filteredList)
-      // console.log('filteredList', filteredList)
       return filteredList
     },
 
@@ -36,6 +35,7 @@ export const TourneyListModel = types
   .actions(self => {
     const setList = list => {
       self.list = list
+      console.tron.log('getTourneyList', list)
       self.isLoading = false
     }
 
