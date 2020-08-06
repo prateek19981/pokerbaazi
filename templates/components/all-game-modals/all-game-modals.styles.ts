@@ -19,6 +19,7 @@ export const styles = StyleSheet.create({
   table: {
     alignItems: 'center',
     flex: 1,
+    // height: 300,
     justifyContent: 'center',
   },
   MarkupContainer: {
@@ -29,6 +30,9 @@ export const styles = StyleSheet.create({
     right: 0,
     zIndex: 200,
     backgroundColor: 'black',
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-evenly"
   },
   MarkupButton: {
     width: 120,

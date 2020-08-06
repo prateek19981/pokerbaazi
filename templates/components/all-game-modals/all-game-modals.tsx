@@ -5,7 +5,6 @@ import { View, Text, Image, TouchableOpacity, TextInput, ScrollView } from "reac
 import Modal from "react-native-modal";
 // import { useStores } from "../models"
 import { styles } from "./all-game-modals.styles";
-import RangeSlider from "rn-range-slider";
 import { debounce } from "lodash";
 // import {
 //   GameTableRebuyMarkup,
@@ -22,20 +21,33 @@ import { debounce } from "lodash";
 //   MiniTournamentLobby,
 // } from '../../../index'
 
-import {
-  AddonModal,
-  CommonModal,
-  MiniTournamentModal,
-  OpponentModal,
-  RebuyModal,
-  TableSettingsModal,
-  TableStatsModal,
-  ThemeModal,
-  TopupModal,
-  TournamentBreakModal,
-  TournamentRebuyModal,
-  TourneyModal
-} from "../index";
+// import {
+//   AddonModal,
+//   CommonModal,
+//   MiniTournamentModal,
+//   OpponentModal,
+//   RebuyModal,
+//   TableSettingsModal,
+//   TableStatsModal,
+//   ThemeModal,
+//   TopupModal,
+//   TournamentBreakModal,
+//   TournamentRebuyModal,
+//   TourneyModal
+// } from "../index";
+
+import { AddonModal } from '../addon-modal/addon-modal'
+import { CommonModal } from '../common-modal/common-modal'
+import { MiniTournamentModal } from '../mini-tournament-modal/mini-tournament-modal'
+import { OpponentModal } from '../opponent-modal/opponent-modal'
+import { RebuyModal } from '../rebuy-modal/rebuy-modal'
+import { TableSettingsModal } from '../table-settings-modal/table-settings-modal'
+import { TableStatsModal } from '../table-stats-modal/table-stats-modal'
+import { ThemeModal } from '../theme-modal/theme-modal'
+import { TopupModal } from '../topup-modal/topup-modal'
+import { TournamentBreakModal } from '../tournament-break-modal/tournament-break-modal'
+import { TournamentRebuyModal } from '../tournament-rebuy-modal/tournament-rebuy-modal'
+import { TourneyModal } from '../tourney-modal/tourney-modal'
 
 interface AllGameModalsProps {
   visible: boolean
@@ -101,7 +113,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showRebuyPopup ? 1 : 0 }}>
-            <RebuyModal
+            <TournamentRebuyModal
               visible={showRebuyPopup}
               toggleModal={() => setRebuyPopup(!showRebuyPopup)}
             />
@@ -118,7 +130,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showAddonPopup ? 1 : 0 }}>
-            <OpponentModal
+            <AddonModal
               visible={showAddonPopup}
               toggleModal={() => setAddonPopup(!showAddonPopup)}
             />
@@ -164,22 +176,6 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
           </View>
         }
         {
-          <View style={{ opacity: showThemePopup ? 1 : 0 }}>
-            <ThemeModal
-              visible={showThemePopup}
-              toggleModal={() => setThemePopup(!showThemePopup)}
-            />
-          </View>
-        }
-        {
-          <View style={{ opacity: showCommonPopup ? 1 : 0 }}>
-            <CommonModal
-              visible={showCommonPopup}
-              toggleModal={() => setCommonPopup(!showCommonPopup)}
-            />
-          </View>
-        }
-        {
           <View style={{ opacity: showMiniLobbyPopup ? 1 : 0 }}>
             <MiniTournamentModal
               visible={showMiniLobbyPopup}
@@ -188,13 +184,8 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
           </View>
         }
         {
-          <ScrollView
-            contentContainerStyle={{
-              flexDirection: "row",
-              flexWrap: "wrap",
-              justifyContent: "space-evenly"
-            }}
-            style={[styles.MarkupContainer]}
+          <View
+            style={styles.MarkupContainer}
           >
             <Text
               style={styles.MarkupButton}
@@ -317,7 +308,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
             >
               Mini Lobby
             </Text>
-          </ScrollView>
+          </View>
         }
       </View>
     );
