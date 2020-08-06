@@ -1,12 +1,10 @@
-function refreshCashGameListHandler(data) {
-  return data
-}
+import { parseCashGameGroupListData } from './lobby-get-table-group-list'
 
 export default {
   triggerAction: 'RoomRefreshResponse',
   responseHandlers: [
     {
-      processMethod: refreshCashGameListHandler,
+      processMethod: parseCashGameGroupListData,
       mobxEventName: 'refreshCashGameGroup',
     },
   ],

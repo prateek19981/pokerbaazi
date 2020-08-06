@@ -10,6 +10,9 @@ async function setWaitForBigBlindState(
   isAutoPost,
   gameType,
 ) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'WaitBBStateRequest',
     classObj: {
@@ -17,7 +20,7 @@ async function setWaitForBigBlindState(
       status: status,
       autoPostBBCheckBox: isAutoPost,
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

@@ -49,13 +49,16 @@ export const TourneyListModel = types
         self.setList(data)
         self.lobbyConnector.removeListener('tourneyGroupListResponse', listener)
       }
+
       try {
         self.lobbyConnector.on('tourneyGroupListResponse', listener)
+        // self.lobbyConnector.on('refreshTourneyList', listener)
         yield self.lobbyConnector.getTableGroupList(lobbyType.tourney, 1)
       } catch (err) {
         console.log('Error at getTourneyList: ', err)
         self.isLoading = false
         self.lobbyConnector.removeListener('tourneyGroupListResponse', listener)
+        // self.lobbyConnector.removeListener('refreshTourneyList', listener)
       }
     })
 

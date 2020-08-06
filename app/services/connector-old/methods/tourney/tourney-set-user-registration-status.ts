@@ -7,14 +7,17 @@ async function setUserRegistrationStatus(
   serverId,
   gameType,
 ) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'ScheduledTournmentRegRequest',
     classObj: {
       action: action,
       tournamentId: tournamentId,
       gameType: gameType,
-      userId: this.lobbyConnector._session.USER_ID,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      userId: session.USER_ID,
+      sessionId: session.SESSION_ID,
     },
   }
 

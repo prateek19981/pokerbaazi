@@ -29,6 +29,9 @@ const getSeatInfo = response => {
 }
 
 async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoBuyIn, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'JoinTableRequest',
     classObj: {
@@ -36,7 +39,7 @@ async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoB
       tableIndex: seatId,
       autoBuyin: autoBuyIn,
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

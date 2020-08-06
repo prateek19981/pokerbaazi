@@ -1,12 +1,15 @@
 import { TableConnector } from '../../connector'
 
 async function setStraddle(this: TableConnector, roomId, straddle, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'StraddleRequest',
     classObj: {
       straddle: straddle,
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

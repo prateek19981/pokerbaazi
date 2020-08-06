@@ -1,11 +1,13 @@
 import { LobbyConnector } from '../../connector'
 
 async function logout(this: LobbyConnector, gameType) {
+  const session = this.getSession()
+
   const request = {
     type: 'LogoutRequest',
     classObj: {
-      userId: this._session.USER_ID,
-      sessionId: this._session.SESSION_ID,
+      userId: session.USER_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }
