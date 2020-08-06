@@ -23,7 +23,7 @@ export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
   const animated = useRef(new Animated.Value(1)).current
 
   const shadowActive = () => {
-    console.log('shadowActive')
+    // console.log('shadowActive')
     Animated.timing(animated, {
       toValue: 1,
       duration: speed,
@@ -32,7 +32,7 @@ export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
   }
 
   const shadowInActive = () => {
-    console.log('shadowInActive')
+    // console.log('shadowInActive')
     Animated.timing(animated, {
       toValue: 0,
       duration: speed,

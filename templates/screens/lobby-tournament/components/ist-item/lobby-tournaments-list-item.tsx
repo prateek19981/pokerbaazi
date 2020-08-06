@@ -1,7 +1,6 @@
 import * as React from 'react'
 import { Image, Text, View } from 'react-native'
 
-
 import { useObserver } from 'mobx-react-lite'
 
 import { lobbyTournamentsListItemStyles as styles } from './lobby-tournaments-list-item.styles'
@@ -56,7 +55,7 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
 
       <View style={styles.ShadowWrapper}>
         <CardView onPress={() => console.log('navigate')}>
-          <View style={styles.ParentContainer}>
+          <View style={styles.UserInfoContainer}>
             <View style={[styles.Content, styles.ContentPadding]}>
               <TournamentCardUri style={styles.RibbonIcon}/>
             </View>

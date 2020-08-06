@@ -1,7 +1,12 @@
+// TODO: Refactor this drawer according to lobby-drawer
+
 import React, { useState } from 'react'
-import { Image, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { DrawerContentScrollView } from '@react-navigation/drawer'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { observer } from 'mobx-react-lite'
+import { useStores } from '../../models'
+import { Device } from '../../utils'
 
 import { TableDrawerProps } from './table-drawer.props'
 import styles from './table-drawer.styles'
@@ -11,15 +16,14 @@ import ExitIcon from './assets/exit-icon.svg'
 import ReBuyIcon from './assets/re-buy-icon.svg'
 import ArrowIcon from './assets/arrow.svg'
 import DropDownArrow from './assets/dropdown-arrow.svg'
-import images from '../lobby-drawer/assets'
 
-export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = (props) => {
+import { AvatarIcon } from '../avatar-icon/avatar-icon'
+
+export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = observer((props) => {
+  const rootStore = useStores()
+
   const [isShowDropDown, triggerDropDown] = useState(false)
   const [itemsList, setActiveItems] = useState(Presets.type7.item6.items)
-
-  const onPressLogout = () => {
-    console.warn('on press logout')
-  }
 
   const updateActiveItems = (index) => {
     const copyList = [...itemsList]
@@ -27,34 +31,21 @@ export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = (pr
     setActiveItems(copyList)
   }
 
-  const getUserAvatarSource = themeEngineObject => {
-    let source = images.avatar1
-    if (themeEngineObject) {
-      const imageNumber = themeEngineObject.avatarImage
-      const indexAvatar = imageNumber % 9
-      source = images[`avatar${indexAvatar || 1}`]
-    }
-    return source
-  }
-
   const contentData = Presets.type7
 
   return (
     <SafeAreaView
-      edges={Platform.OS === 'ios' ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
       style={styles.Wrapper}
+      edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
     >
       <DrawerContentScrollView contentContainerStyle={styles.ContentContainer} {...props}>
-        <View style={styles.ParentContainer}>
-          <Image
-            style={styles.UserAvatar}
-            source={getUserAvatarSource(1)}
-          />
-          <View style={styles.UserNameContainer}>
-            <Text style={styles.UserLevel}>{'username'}</Text>
-            <View style={styles.UserLevelImageTextContainer}>
-              <Image style={styles.UserLevelImage} source={images.userLevel}/>
-              <Text style={styles.UserLevel}>{'userLevelDrawer'}</Text>
+        <View style={styles.UserInfoContainer}>
+          <AvatarIcon icon={rootStore.UserInfoStore.avatarImage}/>
+          <View style={styles.UserNickname}>
+            <Text style={styles.UserLevelText}>{'username'}</Text>
+            <View style={styles.UserLevelText}>
+              <Image style={styles.UserLevelIcon} source={require('./assets/user-level.png')}/>
+              <Text style={styles.UserLevelText}>{'userLevelDrawer'}</Text>
             </View>
           </View>
           <View style={styles.ProfileArrow}>
@@ -68,21 +59,21 @@ export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = (pr
               contentData.item1 &&
               <TouchableOpacity style={styles.FirstDrawerIconTextContainer}>
                 <contentData.item1.icon/>
-                <Text style={styles.DrawerListText}>{contentData.item1.name}</Text>
+                <Text style={styles.MenuItemText}>{contentData.item1.name}</Text>
               </TouchableOpacity>
             }
             {
               contentData.item2 &&
               <TouchableOpacity style={styles.FirstDrawerIconTextContainer}>
                 <contentData.item2.icon/>
-                <Text style={styles.DrawerListText}>{contentData.item2.name}</Text>
+                <Text style={styles.MenuItemText}>{contentData.item2.name}</Text>
               </TouchableOpacity>
             }
             {
               contentData.item2a &&
               <TouchableOpacity style={styles.FirstDrawerIconTextContainer}>
                 <contentData.item2a.icon/>
-                <Text style={styles.DrawerListText}>{contentData.item2a.name}</Text>
+                <Text style={styles.MenuItemText}>{contentData.item2a.name}</Text>
               </TouchableOpacity>
             }
             {
@@ -93,7 +84,7 @@ export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = (pr
               >
                 <View style={styles.RightRowContainer}>
                   <contentData.item3.icon/>
-                  <Text style={styles.DrawerListText}>{contentData.item3.name}</Text>
+                  <Text style={styles.MenuItemText}>{contentData.item3.name}</Text>
                 </View>
                 <View style={styles.LeftRowContainer}>
                   <DropDownArrow style={isShowDropDown ? styles.DropDownOpenIcon : styles.DropDownCloseIcon}/>
@@ -106,8 +97,8 @@ export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = (pr
                 {
                   [1, 2, 3].map((value, index) => {
                     return (
-                      <TouchableOpacity key={`item-${index}`} style={styles.DrawerIconTextContainer}>
-                        <Text style={styles.DrawerListText}>- Item {index + 1}</Text>
+                      <TouchableOpacity key={`item-${index}`} style={styles.MenuItem}>
+                        <Text style={styles.MenuItemText}>- Item {index + 1}</Text>
                       </TouchableOpacity>
                     )
                   })
@@ -116,16 +107,16 @@ export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = (pr
             }
             {
               contentData.item3 &&
-              <TouchableOpacity style={styles.DrawerIconTextContainer}>
+              <TouchableOpacity style={styles.MenuItem}>
                 <contentData.item4.icon/>
-                <Text style={styles.DrawerListText}>{contentData.item4.name}</Text>
+                <Text style={styles.MenuItemText}>{contentData.item4.name}</Text>
               </TouchableOpacity>
             }
             {
               contentData.item3 &&
-              <TouchableOpacity style={styles.DrawerIconTextContainer}>
+              <TouchableOpacity style={styles.MenuItem}>
                 <contentData.item5.icon/>
-                <Text style={styles.DrawerListText}>{contentData.item4.name}</Text>
+                <Text style={styles.MenuItemText}>{contentData.item4.name}</Text>
               </TouchableOpacity>
             }
             <View style={styles.Separator}/>
@@ -139,7 +130,7 @@ export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = (pr
                   >
                     <View style={styles.RightRowContainer}>
                       <ReBuyIcon/>
-                      <Text style={styles.DrawerListText}>{item.name}</Text>
+                      <Text style={styles.MenuItemText}>{item.name}</Text>
                     </View>
                     <View style={styles.LeftRowContainer}>
                       <Image
@@ -152,12 +143,9 @@ export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = (pr
               })
             }
             <View style={styles.Separator}/>
-            <TouchableOpacity
-              onPress={onPressLogout}
-              style={styles.LastDrawerIconTextContainer}
-            >
+            <TouchableOpacity style={styles.LastDrawerIconTextContainer} onPress={() => rootStore.logout()}>
               <ExitIcon/>
-              <Text style={styles.DrawerListText}>Exit</Text>
+              <Text style={styles.MenuItemText}>Exit</Text>
             </TouchableOpacity>
 
           </View>
@@ -165,4 +153,4 @@ export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = (pr
       </DrawerContentScrollView>
     </SafeAreaView>
   )
-}
+})

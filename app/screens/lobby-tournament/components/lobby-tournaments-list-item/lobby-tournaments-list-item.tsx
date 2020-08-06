@@ -65,7 +65,7 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
 
       <View style={styles.ShadowWrapper}>
         <CardView onPress={() => console.log('navigate')}>
-          <View style={styles.ParentContainer}>
+          <View style={styles.UserInfoContainer}>
             <View style={[styles.Content, styles.ContentPadding]}>
               <TournamentCardUri style={styles.RibbonIcon}/>
             </View>

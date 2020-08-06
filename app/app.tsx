@@ -77,9 +77,9 @@ const App: React.FunctionComponent<{}> = observer(() => {
   useEffect(() => {
     ;(async () => {
       await SplashScreen.preventAutoHideAsync()
+      // await loadSounds(sounds)
       await initFonts()
       await initIcons()
-      // await loadSounds(sounds)
       await initTheme(setRootTheme)
       await setupRootStore(setRootStore)
     })()

@@ -24,10 +24,7 @@ export const RootStoreModel = types
     isLoggedIn: types.boolean,
     userId: types.maybe(types.number),
     loginError: types.string,
-    UserInfoStore: types.optional(
-      types.late(() => UserInformationModel),
-      userInformationModelDefaultValue,
-    ),
+    UserInfoStore: types.optional(types.late(() => UserInformationModel), userInformationModelDefaultValue),
     CashGameStore: types.optional(CashGamesModel, {}),
     TourneyStore: types.optional(TourneysModel, {}),
   })
@@ -67,6 +64,7 @@ export const RootStoreModel = types
     },
   }))
   .actions(self => ({
+
     authenticateUser: flow(function*(credentials) {
       try {
         const result = yield self.environment.api.login(credentials)
@@ -102,6 +100,7 @@ export const RootStoreModel = types
         console.error('Login error : ' + error)
       }
     }),
+
     validateSessionId: flow(function*() {
       const sessionId = yield getItemAsync(USER_SESSION_ID)
       const userId = yield getItemAsync(USER_ID)

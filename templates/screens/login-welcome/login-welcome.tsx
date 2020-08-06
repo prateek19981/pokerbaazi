@@ -17,7 +17,7 @@ export const LoginWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
     <SafeAreaView style={styles.Root} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
       <View style={styles.Root}>
         <StatusBar barStyle={'light-content'} translucent={false}/>
-        <View style={styles.ParentContainer}>
+        <View style={styles.UserInfoContainer}>
           <View style={styles.TopContainer}>
             <View style={styles.LogoContainer}>
               <Image style={styles.PokerBaaziImage} source={images.pokerbaazi_logo}/>

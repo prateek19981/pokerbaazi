@@ -78,7 +78,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
   }
 
   return (
-    <SafeAreaView style={styles.ParentContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
+    <SafeAreaView style={styles.UserInfoContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
       <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue04}/>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
