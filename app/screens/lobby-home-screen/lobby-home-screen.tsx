@@ -43,13 +43,7 @@ const getMainCardInfo = () => {
 export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = observer(props => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
-  const { CashGameStore } = useStores()
 
-  useEffect(() => {
-    CashGameStore.groups.getCashGameGroupList()
-  }, [])
-  console.log('filteredList: ', CashGameStore.groups.filteredList())
-  console.log('List', CashGameStore.groups.list)
   const { showStats, showImage } = getMainCardInfo()
 
   const renderMainItem = useCallback(
