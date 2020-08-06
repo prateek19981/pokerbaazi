@@ -54,15 +54,16 @@ async function getDetails(
   gameType,
   lobbyId,
 ) {
-  // const _socket = await this.getSocket(roomId, tournamentId, serverId, lobbyId)
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
 
   const request = {
     type: 'TournamentDetailsRequest',
     classObj: {
       tournamentId: tournamentId,
       gameType: gameType,
-      userId: this.lobbyConnector._session.USER_ID,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      userId: session.USER_ID,
+      sessionId: session.SESSION_ID,
     },
   }
 

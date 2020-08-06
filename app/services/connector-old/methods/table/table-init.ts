@@ -138,12 +138,15 @@ function extractData(this: TableConnector, response) {
 async function init(this: TableConnector, roomId, tournamentId, serverId, gameType, lobbyId) {
   const socket = await this.getSocket(roomId, tournamentId, serverId, lobbyId)
 
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'InitRequest',
     classObj: {
       messageId: -1,
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

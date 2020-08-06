@@ -2,12 +2,15 @@ import * as util from '../../utils/util-functions'
 import { TableConnector } from '../../connector'
 
 async function sendChatMessage(this: TableConnector, roomId, message, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'ChatMessageRequest',
     classObj: {
       message: message,
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

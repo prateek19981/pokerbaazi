@@ -1,12 +1,15 @@
 import { TableConnector } from '../../connector'
 
 async function sendSmiley(this: TableConnector, roomId, smileyId, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'SmilyRequest',
     classObj: {
       smilyId: smileyId,
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

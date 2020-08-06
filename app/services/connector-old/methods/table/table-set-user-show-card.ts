@@ -17,13 +17,16 @@ const extractInfo = response => {
 }
 
 async function setUserShowCard(this: TableConnector, roomId, showCardNo1, showCardNo2, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'ShowCardRequest',
     classObj: {
       showCardNo1: showCardNo1,
       showCardNo2: showCardNo2,
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

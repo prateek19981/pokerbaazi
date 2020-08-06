@@ -1,13 +1,16 @@
 import { TableConnector } from '../../connector'
 
 async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reserve) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'ReservedRequest',
     classObj: {
       tableIndex: seatId,
       reserve: reserve,
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

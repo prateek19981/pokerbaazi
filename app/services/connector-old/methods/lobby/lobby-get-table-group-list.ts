@@ -72,14 +72,16 @@ function parseTourneyGroupListData(data) {
 async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
   const socket = await this.getSocket()
 
+  const session = this.getSession()
+
   const request = {
     type: 'TableRequest',
     classObj: {
       lobbyId: lobbyId,
       gameId: 0,
       gameType: gameType,
-      sessionId: this._session.SESSION_ID,
-      userId: this._session.USER_ID,
+      sessionId: session.SESSION_ID,
+      userId: session.USER_ID,
     },
   }
 
