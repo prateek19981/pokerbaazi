@@ -3,7 +3,8 @@ import { StatusBar, StatusBarStyle, Text, TouchableOpacity, View } from 'react-n
 import { styles } from './stub-page.styles'
 import { Button } from 'react-native-elements'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { AvatarIcon, HeaderIcon } from '..'
+import { AvatarIcon } from '../avatar-icon/avatar-icon'
+import { HeaderIcon } from '../header-icon/header-icon'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device } from '../../utils'
 

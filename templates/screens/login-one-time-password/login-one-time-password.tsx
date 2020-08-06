@@ -11,7 +11,7 @@ import {
   View,
 } from 'react-native'
 import styles from './login-one-time-password-styles'
-import { useFocusEffect } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors } from '../../../app/theme'
 
 export interface LoginOneTimePasswordScreenProps {
@@ -129,8 +129,16 @@ export const Otp = props => {
     </View>
   )
 }
+
 export const LoginOneTimePassword: React.FunctionComponent<LoginOneTimePasswordScreenProps> = () => {
   const [timerValue, setTimerValue] = useState(25)
+  const navigation = useNavigation()
+  const goToTDSPolicy = () => {
+    navigation.navigate('Webview', {
+      uri: 'https://www.pokerbaazi.com/tds-policy',
+      title: 'TDS Policy'
+    })
+  }
 
   useEffect(() => {
     let timerInterval
@@ -172,7 +180,7 @@ export const LoginOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
         <TouchableOpacity
           activeOpacity={0.6}
           style={styles.BottomContainerView}
-          onPress={() => console.warn('navigateToWebView')}
+          onPress={goToTDSPolicy}
         >
           <Text style={styles.NeedHelpText}>Need Help?</Text>
           <Text style={styles.ContactUsText}>Contact us</Text>

@@ -1,12 +1,15 @@
 import { TableConnector } from '../../connector'
 
 async function topUpUserChips(this: TableConnector, roomId, topUpAmount, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'TopupRequest',
     classObj: {
       topupAmount: topUpAmount,
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

@@ -2,11 +2,14 @@ import * as util from '../../utils/util-functions'
 import { TableConnector } from '../../connector'
 
 async function gameCallAction(this: TableConnector, roomId, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'CallRequest',
     classObj: {
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

@@ -40,11 +40,13 @@ function cashierDetailsResponseHandler(response) {
 }
 
 async function getUserCashierDetails(this: LobbyConnector, gameType) {
+  const session = this.getSession()
+
   const request = {
     type: 'BalanceRefreshRequest',
     classObj: {
-      userId: this._session.USER_ID,
-      sessionId: this._session.SESSION_ID,
+      userId: session.USER_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

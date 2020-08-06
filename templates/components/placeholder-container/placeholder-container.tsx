@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useRef, useState } from 'react'
 import { Animated, Easing } from 'react-native'
 import { PlaceholderContainerProps } from './placeholder-container.props'
-import { Placeholder } from '../index'
+import { Placeholder } from '../placeholder/placeholder'
 import { placeholderContainerStyles } from './placeholder-container.styles'
 import { Device } from '../../../app/utils/device'
 

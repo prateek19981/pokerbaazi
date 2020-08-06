@@ -1,12 +1,15 @@
 import { TableConnector } from '../../connector'
 
 async function setWaitForBigBlindTurn(this: TableConnector, roomId, bbTarget, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'BBTargetRequest',
     classObj: {
       bbTarget: bbTarget,
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

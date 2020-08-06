@@ -70,6 +70,13 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
     setErrorMsgForEmailMobileUsername('')
   }
 
+  const goToContactUs = () => {
+    navigation.navigate('Webview', {
+      uri: 'https://www.pokerbaazi.com/tds-policy',
+      title: 'TDS Policy'
+    })
+  }
+
   return (
     <SafeAreaView style={styles.ParentContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
       <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue04}/>
@@ -139,7 +146,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
             style={styles.ContactTextContainer}
-            onPress={() => console.warn('gotoWebView')}
+            onPress={goToContactUs}
           >
             <Text style={styles.ContactTextOne}>Need Help?</Text>
             <Text style={styles.ContactTextTwo}>Contact Us</Text>

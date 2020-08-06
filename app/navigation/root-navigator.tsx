@@ -13,7 +13,13 @@ import {
   CashierTransactionsScreen,
   CashierVerificationScreen,
   CashierWithdrawScreen,
+  GuestLoginScreen,
+  GuestRegisterCodeScreen,
+  GuestRegisterScreen,
+  GuestWelcomeScreen,
   LobbyCashGamesScreen,
+  LoginPassword,
+  LoginUsername,
   LobbyCashGamesFilterModal,
   LobbyCashGamesModal,
   StartScreen,
@@ -21,11 +27,15 @@ import {
   TourneysListSatelliteModal,
   TourneysListScreen,
   ModalScreen,
+  WebviewScreen,
 } from '../screens'
 
 import { StorybookRoot } from '../../storybook'
 
 import { LobbyNavigator } from './lobby-navigator'
+
+// import { useStores } from '../models'
+// import { observer } from 'mobx-react-lite'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -68,6 +78,7 @@ export type RootParamList = {
   LoginPassword: undefined
 
   Modal: undefined
+  Webview: undefined
 }
 
 const Stack = createNativeStackNavigator<RootParamList>()
@@ -77,7 +88,9 @@ const RootStack = () => {
     <Stack.Navigator initialRouteName="LobbyStack" screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Start" component={StartScreen} />
       <Stack.Screen name="Storybook" component={StorybookRoot} />
+      <Stack.Screen name="Webview" component={WebviewScreen} options={{ headerShown: true }}/>
       {/* <Stack.Screen name="Tests" component={TestsScreen}/> */}
+
       <Stack.Screen name="LobbyStack" component={LobbyNavigator} />
       <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen} />
 
