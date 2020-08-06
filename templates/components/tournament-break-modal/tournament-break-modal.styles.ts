@@ -1,5 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { Color } from '../../../../utils/colors'
+import { Color } from '../../../app/utils/colors'
 
 const font: { [key: string]: string } = {
   regular: 'FiraSans-Regular',

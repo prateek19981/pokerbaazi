@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../../theme'
+import { colors, fonts } from '../../../app/theme'
 
 export default StyleSheet.create({
   BlurView: {

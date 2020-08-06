@@ -1,7 +1,6 @@
 import { Dimensions, ImageStyle, Platform, StyleSheet, TextStyle, View, ViewStyle } from 'react-native'
-import { color } from '../../../../theme'
-import { safeAreaInsetsBottom, safeAreaInsetsTop, TABLE_BASE, tableDimensions } from '../../adjuster'
-import { Color } from '../../../../utils/colors'
+// import { safeAreaInsetsBottom, safeAreaInsetsTop, TABLE_BASE, tableDimensions } from '../../adjuster'
+import { Color } from '../../../app/utils/colors'
 import React from 'react'
 
 const absolute = { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }
@@ -27,8 +26,8 @@ export const tableStatsModalStyles = StyleSheet.create({
     justifyContent: 'center'
   },
   topButtonIcon: {
-    height: 20 * tableDimensions.ratio,
-    width: 20 * tableDimensions.ratio,
+    height: 20, // * tableDimensions.ratio,
+    width: 20, // * tableDimensions.ratio,
     marginRight: 5
   },
   HeaderText: {

@@ -1,5 +1,5 @@
 import { TextStyle, ViewStyle, ImageStyle, StyleSheet } from 'react-native'
-import { Color } from '../../../../../../utils/colors'
+import { Color } from '../../../../../app/utils/colors'
 
 export const gameTablePrizeListStyles = StyleSheet.create({
   CardWrapper: {
