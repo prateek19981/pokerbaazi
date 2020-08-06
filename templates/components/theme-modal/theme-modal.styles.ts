@@ -63,10 +63,10 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   ButtonOrange: {
-    backgroundColor: ThemeColor.raiseButtonBackground,
+    backgroundColor: '#027D4E'
   },
   ButtonGreen: {
-    backgroundColor: ThemeColor.callButtonBackground,
+    backgroundColor: '#C27215',
     marginLeft: 23,
   },
   ButtonText: {

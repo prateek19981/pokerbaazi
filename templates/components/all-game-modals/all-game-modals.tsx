@@ -176,6 +176,22 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
           </View>
         }
         {
+          <View style={{ opacity: showCommonPopup ? 1 : 0 }}>
+            <CommonModal
+              visible={showCommonPopup}
+              toggleModal={() => setCommonPopup(!showCommonPopup)}
+            />
+          </View>
+        }
+        {
+          <View style={{ opacity: showThemePopup ? 1 : 0 }}>
+            <ThemeModal
+              visible={showThemePopup}
+              toggleModal={() => setThemePopup(!showThemePopup)}
+            />
+          </View>
+        }
+        {
           <View style={{ opacity: showMiniLobbyPopup ? 1 : 0 }}>
             <MiniTournamentModal
               visible={showMiniLobbyPopup}
