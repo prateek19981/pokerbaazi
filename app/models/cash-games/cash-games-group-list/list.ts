@@ -15,7 +15,7 @@ export const CashGamesGroupListModel = types
     isLoading: false,
   })
   .views(self => ({
-    get filteredList() {
+    filteredList() {
       const filteredList = self.list.filter(item => {
         let isAllowed = true
         isAllowed = self.filterDetails.getBlindsFilteredResult(item)
@@ -24,7 +24,8 @@ export const CashGamesGroupListModel = types
         return isAllowed
       })
       self.filterDetails.sortList(filteredList)
-
+      console.log('filteredList', filteredList)
+      console.log('filteredLisasdsat', self.list)
       return filteredList
     },
 
@@ -47,6 +48,7 @@ export const CashGamesGroupListModel = types
         self.setList(data)
         self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
       }
+
       try {
         self.lobbyConnector.on('cashGameGroupListResponse', listener)
         self.lobbyConnector.on('refreshCashGameGroup', listener)

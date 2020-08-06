@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FunctionComponent, useState } from 'react'
+import { FunctionComponent, useEffect, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { Header, Tooltip } from 'react-native-elements'
@@ -18,8 +18,7 @@ import LeaderBoards from './assets/leader-boards.svg'
 
 const buttonActiveOpacity = 0.6
 
-export interface LobbyCashGamesProps {
-}
+export interface LobbyCashGamesProps {}
 
 const customProps = {
   title: 'Cash Games',
@@ -27,22 +26,28 @@ const customProps = {
   dropDownWidth: 230,
 }
 
-const dropDownData = [{
-  title: 'My Tickets',
-  Icon: MyTickets
-}, {
-  title: 'Registered Tourneys',
-  Icon: RegisteredTourneys
-}, {
-  title: 'Leaderboards',
-  Icon: LeaderBoards
-}, {
-  title: 'Tutorial',
-  Icon: LeaderBoards
-}, {
-  title: 'How to play tournaments',
-  Icon: LeaderBoards
-}]
+const dropDownData = [
+  {
+    title: 'My Tickets',
+    Icon: MyTickets,
+  },
+  {
+    title: 'Registered Tourneys',
+    Icon: RegisteredTourneys,
+  },
+  {
+    title: 'Leaderboards',
+    Icon: LeaderBoards,
+  },
+  {
+    title: 'Tutorial',
+    Icon: LeaderBoards,
+  },
+  {
+    title: 'How to play tournaments',
+    Icon: LeaderBoards,
+  },
+]
 
 export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () => {
   const [isShowReconnectingLoader] = useState(false)
@@ -66,19 +71,12 @@ export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () =
   )
 
   const getLeftComponent = () => (
-    <HeaderIcon
-      onPress={() => navigation.goBack()}
-      icon="back"
-      style={styles.IconBack}
-    />
+    <HeaderIcon onPress={() => navigation.goBack()} icon="back" style={styles.IconBack} />
   )
 
   const getRightComponent = () => (
     <View style={styles.HeaderRight}>
-      <HeaderIcon
-        icon="wallet"
-        style={[styles.Icon, styles.IconWallet]}
-      />
+      <HeaderIcon icon="wallet" style={[styles.Icon, styles.IconWallet]} />
       <Tooltip
         containerStyle={styles.DropDownContainer}
         backgroundColor={colors.palette.white}
@@ -87,21 +85,15 @@ export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () =
         height={customProps.dropDownHeight}
         width={customProps.dropDownWidth}
       >
-        <HeaderIcon
-          icon="more"
-          style={[styles.Icon, styles.IconMore]}
-        />
+        <HeaderIcon icon="more" style={[styles.Icon, styles.IconMore]} />
       </Tooltip>
     </View>
   )
 
   const getCenterComponent = () => (
-    <TouchableOpacity
-      style={styles.BlurModalButton}
-      onPress={() => navigation.navigate('Modal')}
-    >
+    <TouchableOpacity style={styles.BlurModalButton} onPress={() => navigation.navigate('Modal')}>
       <Text style={styles.TitleText}>{customProps.title}</Text>
-      <View style={styles.HeaderTextTriangle}/>
+      <View style={styles.HeaderTextTriangle} />
     </TouchableOpacity>
   )
 
@@ -113,16 +105,11 @@ export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () =
         centerComponent={getCenterComponent()}
         rightComponent={getRightComponent()}
       />
-      <FilterButtons
-        filterDetails={store.CashGameStore.groups.filterDetails}
-      />
+      <FilterButtons filterDetails={store.CashGameStore.groups.filterDetails} />
       <View style={styles.ListContainer}>
-        <List
-          connected={!isShowReconnectingLoader}
-          groups={store.CashGameStore.groups}
-        />
+        {/*<List connected={!isShowReconnectingLoader} groups={store.CashGameStore.groups} />*/}
       </View>
-      {isShowReconnectingLoader && <LobbyReconnectingLoader visible={false}/>}
+      {isShowReconnectingLoader && <LobbyReconnectingLoader visible={false} />}
     </View>
   )
 }

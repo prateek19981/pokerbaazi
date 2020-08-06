@@ -88,7 +88,6 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
 
   try {
     const response = await socket.emitAsync('request', request)
-
     if (lobbyId === 1) {
       this.emit('cashGameGroupListResponse', parseCashGameGroupListData(response.classObj))
     } else if (lobbyId === 2) {

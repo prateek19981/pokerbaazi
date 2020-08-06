@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback } from 'react'
+import React, { FunctionComponent, useCallback, useEffect } from 'react'
 import { Animated, StatusBar, View, InteractionManager } from 'react-native'
 import Svg, { Ellipse } from 'react-native-svg'
 import { useNavigation, DrawerActions, useIsFocused } from '@react-navigation/native'
@@ -10,6 +10,8 @@ import { Device } from '../../utils'
 
 import { styles, tinyCarousel, mainCarousel } from './lobby-home-screen.styles'
 import { MainCard, TinyCard } from './components'
+import { useStores } from '../../models'
+import { observer } from 'mobx-react-lite'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -17,13 +19,7 @@ export interface LobbyHomeProps {
 }
 
 const tinyCarouselData = ['lottie-1', 'lottie-2', 'lottie-3']
-const mainCarouselData = [
-  'cash-games',
-  'tournaments',
-  'open-face',
-  'freerolls',
-  'sit-and-go',
-]
+const mainCarouselData = ['cash-games', 'tournaments', 'open-face', 'freerolls', 'sit-and-go']
 
 const getMainCardInfo = () => {
   let showStats = false
@@ -40,77 +36,83 @@ const getMainCardInfo = () => {
 
   return {
     showStats,
-    showImage
+    showImage,
   }
 }
 
-export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
+export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = observer(props => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
+  const { CashGameStore } = useStores()
 
-  const {
-    showStats,
-    showImage
-  } = getMainCardInfo()
+  useEffect(() => {
+    CashGameStore.groups.getCashGameGroupList()
+  }, [])
+  console.log('filteredList: ', CashGameStore.groups.filteredList())
+  console.log('List', CashGameStore.groups.list)
+  const { showStats, showImage } = getMainCardInfo()
 
-  const renderMainItem = useCallback(({ item, animatedValue, index }) => {
-    const transform = [{
-      scale: animatedValue.interpolate({
-        inputRange: [index - 1, index, index + 1],
-        outputRange: [0.75, 1, 0.75],
-        extrapolate: 'clamp'
-      })
-    }, {
-      translateX: animatedValue.interpolate({
-        inputRange: [index - 1, index, index + 1],
-        outputRange: [-50, 0, 50],
-        extrapolate: 'clamp'
-      })
-    }]
+  const renderMainItem = useCallback(
+    ({ item, animatedValue, index }) => {
+      const transform = [
+        {
+          scale: animatedValue.interpolate({
+            inputRange: [index - 1, index, index + 1],
+            outputRange: [0.75, 1, 0.75],
+            extrapolate: 'clamp',
+          }),
+        },
+        {
+          translateX: animatedValue.interpolate({
+            inputRange: [index - 1, index, index + 1],
+            outputRange: [-50, 0, 50],
+            extrapolate: 'clamp',
+          }),
+        },
+      ]
 
-    const switchTo = (preset) => {
-      InteractionManager.runAfterInteractions(() => {
-        switch (preset) {
-          case 'tournaments':
-            // navigation.navigate('LobbyTournament')
-            break
-          case 'open-face':
-            // navigation.navigate('LobbyOfc')
-            break
-          default:
-            navigation.navigate('LobbyCashGames')
-            break
-        }
-      })
-    }
+      const switchTo = preset => {
+        InteractionManager.runAfterInteractions(() => {
+          switch (preset) {
+            case 'tournaments':
+              // navigation.navigate('LobbyTournament')
+              break
+            case 'open-face':
+              // navigation.navigate('LobbyOfc')
+              break
+            default:
+              navigation.navigate('LobbyCashGames')
+              break
+          }
+        })
+      }
 
-    return (
-      <Animated.View
-        style={{ transform }}
-      >
-        <MainCard
-          preset={item}
-          totalPlayersCount={3}
-          // onViewTapped={switchTo}
-          onViewTapped={() => {}}
-          onSeatTapped={() => {}}
-          showEyeButton={true}
-          showImage={showImage}
-          showStats={showStats}
-          // actionMethod={props.toggleToolTip()}
-          toolTip={props.toolTip}
-        />
-      </Animated.View>
-    )
-  }, [props.toolTip, props.toggleToolTip])
+      return (
+        <Animated.View style={{ transform }}>
+          <MainCard
+            preset={item}
+            totalPlayersCount={3}
+            onViewTapped={switchTo}
+            // onViewTapped={() => {}}
+            onSeatTapped={() => {}}
+            showEyeButton={true}
+            showImage={showImage}
+            showStats={showStats}
+            // actionMethod={props.toggleToolTip()}
+            toolTip={props.toolTip}
+          />
+        </Animated.View>
+      )
+    },
+    [props.toolTip, props.toggleToolTip],
+  )
 
-  const renderTinyItem = useCallback(({ item }) => (
-    <TinyCard preset={item} />
-  ), [])
+  const renderTinyItem = useCallback(({ item }) => <TinyCard preset={item} />, [])
 
-  const renderTinyPagination = useCallback(({ data, animatedValue }) => (
-    <Pagination animatedValue={animatedValue} total={data.length}/>
-  ), [])
+  const renderTinyPagination = useCallback(
+    ({ data, animatedValue }) => <Pagination animatedValue={animatedValue} total={data.length} />,
+    [],
+  )
 
   // @ts-ignore
   const getLeftComponent = () => (
@@ -123,8 +125,8 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
 
   const getRightComponent = () => (
     <View style={styles.HeaderRight}>
-      <HeaderIcon icon="wallet" style={styles.Icon}/>
-      <HeaderIcon icon="notification" style={styles.Icon}/>
+      <HeaderIcon icon="wallet" style={styles.Icon} />
+      <HeaderIcon icon="notification" style={styles.Icon} />
     </View>
   )
 
@@ -138,15 +140,23 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
         leftComponent={getLeftComponent()}
         rightComponent={getRightComponent()}
       />
-      <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.blue04} />
+      <StatusBar
+        barStyle="light-content"
+        translucent={true}
+        backgroundColor={colors.palette.blue04}
+      />
       <View
-        style={[styles.Card, {
-          height: tinyCarousel.height,
-          marginTop: tinyCarousel.marginTop,
-          width: tinyCarousel.width,
-          backgroundColor: colors.palette.white,
-          shadowColor: colors.palette.shadowColor,
-        }]}>
+        style={[
+          styles.Card,
+          {
+            height: tinyCarousel.height,
+            marginTop: tinyCarousel.marginTop,
+            width: tinyCarousel.width,
+            backgroundColor: colors.palette.white,
+            shadowColor: colors.palette.shadowColor,
+          },
+        ]}
+      >
         <Carousel
           width={tinyCarousel.width}
           itemWidth={tinyCarousel.width}
@@ -169,4 +179,4 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
       />
     </View>
   )
-}
+})
