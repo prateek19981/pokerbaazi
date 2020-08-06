@@ -16,7 +16,7 @@ import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowSafeAreaInsets, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
 import { initFonts, initIcons, initTheme } from './theme'
-import { canExit, RootNavigator } from './navigation'
+import { canExit, RootNavigator, LoginNavigator } from './navigation'
 import { Storage, setRootNavigation, useBackButtonHandler, useNavigationPersistence } from './utils'
 import { RootStore, RootStoreProvider, setupRootStore } from './models'
 import * as SplashScreen from 'expo-splash-screen'
@@ -29,7 +29,8 @@ import { IntroScreen } from './screens'
 // stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
 // https://github.com/kmagiera/react-native-screens#using-native-stack-navigator
 import { enableScreens } from 'react-native-screens'
-import * as SecureStore from "expo-secure-store"
+import * as SecureStore from 'expo-secure-store'
+import { observer } from 'mobx-react-lite'
 
 enableScreens()
 
@@ -72,20 +73,6 @@ const App: React.FunctionComponent<{}> = () => {
     NAVIGATION_PERSISTENCE_KEY,
   )
 
-  const validateSessionId = async () => {
-    try {
-      const sessionId = await getItemAsync(USER_SESSION_ID)
-      const userId = await getItemAsync(USER_ID)
-      if (sessionId && userId) {
-        await rootStore.checkSession({ userId, sessionId })
-      } else {
-        rootStore.setIsLoggedIn(false)
-      }
-    } catch (err) {
-      rootStore.setIsLoggedIn(false)
-    }
-  }
-
   // Kick off initial async loading actions, like loading fonts and RootStore
   useEffect(() => {
     ;(async () => {
@@ -95,13 +82,12 @@ const App: React.FunctionComponent<{}> = () => {
       // await loadSounds(sounds)
       await initTheme(setRootTheme)
       await setupRootStore(setRootStore)
-      // await validateSessionId()
     })()
   }, [])
 
   useEffect(() => {
     if (rootStore) {
-      validateSessionId().catch(error => console.log(error))
+      rootStore.validateSessionId().catch(error => console.log(error))
     }
   }, [rootStore])
 
