@@ -72,8 +72,8 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
 
   const goToContactUs = () => {
     navigation.navigate('Webview', {
-      uri: 'https://www.pokerbaazi.com/tds-policy',
-      title: 'TDS Policy'
+      uri: 'https://www.pokerbaazi.com/support',
+      title: 'Contact Us'
     })
   }
 

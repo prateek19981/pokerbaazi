@@ -88,7 +88,6 @@ const RootStack = observer(() => {
 
   return (
     <Stack.Navigator initialRouteName="LobbyStack" screenOptions={{ headerShown: false }}>
-
       <Stack.Screen name="Start" component={StartScreen}/>
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
       <Stack.Screen name="Webview" component={WebviewScreen} options={{ headerShown: true }}/>
