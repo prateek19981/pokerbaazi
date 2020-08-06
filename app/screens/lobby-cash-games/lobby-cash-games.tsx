@@ -1,9 +1,8 @@
 import * as React from 'react'
-import { FunctionComponent, useEffect, useState } from 'react'
+import { FunctionComponent, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { Header, Tooltip } from 'react-native-elements'
-import { useObserver } from 'mobx-react-lite'
 
 import { LobbyReconnectingLoader, HeaderIcon } from '../../components'
 import { colors } from '../../theme'
@@ -107,7 +106,7 @@ export const LobbyCashGamesScreen: FunctionComponent<LobbyCashGamesProps> = () =
       />
       <FilterButtons filterDetails={store.CashGameStore.groups.filterDetails} />
       <View style={styles.ListContainer}>
-        {/*<List connected={!isShowReconnectingLoader} groups={store.CashGameStore.groups} />*/}
+        <List connected={!isShowReconnectingLoader} groups={store.CashGameStore.groups} />
       </View>
       {isShowReconnectingLoader && <LobbyReconnectingLoader visible={false} />}
     </View>
