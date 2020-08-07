@@ -5,6 +5,7 @@ import { FlatList, Text, View, Image, TouchableOpacity } from 'react-native'
 import { BlindStructureModalScreenStyles as styles } from './blind-structure-modal-screen.styles'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '../../../../models'
+import { addKLCToNumber } from '../../../../utils/format'
 import ArrowAboveIcon from './assets/arrow-above-icon.svg'
 
 export interface BlindStructureModalScreenProps {
@@ -17,19 +18,28 @@ export const BlindStructureModalScreen: FunctionComponent<BlindStructureModalScr
 
   const stakeDetails = store.TourneyStore.tourneyDetails.stakeDetails
 
+  const addKLC = (value: number) => {
+    const result = value.toString()
+    const len = result.length
+    if (len > 4) {
+      return addKLCToNumber(value)
+    }
+    return result
+  }
+
   const renderTableItem = ({ item }) => (
     <View style={[styles.row, { height: 50 }]}>
       <View style={styles.column}>
-        <Text style={styles.paragraph}> {item.level}</Text>
+        <Text style={styles.paragraph}> {addKLC(item.level)}</Text>
       </View>
       <View style={styles.column}>
-        <Text style={styles.paragraph}> {item.smallBlind} /  {item.bigBlind} </Text>
+        <Text style={styles.paragraph}> {addKLC(item.smallBlind)} /  {addKLC(item.bigBlind)} </Text>
       </View>
       <View style={styles.column}>
-        <Text style={styles.paragraph}> {item.ante}</Text>
+        <Text style={styles.paragraph}> {addKLC(item.ante)}</Text>
       </View>
       <View style={styles.column}>
-        <Text style={styles.paragraph}> {item.levelPeriod}</Text>
+        <Text style={styles.paragraph}> {addKLC(item.levelPeriod)}</Text>
       </View>
     </View>
   )
