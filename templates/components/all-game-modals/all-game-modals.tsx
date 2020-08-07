@@ -41,13 +41,13 @@ import { CommonModal } from '../common-modal/common-modal'
 import { MiniTournamentModal } from '../mini-tournament-modal/mini-tournament-modal'
 import { OpponentModal } from '../opponent-modal/opponent-modal'
 import { RebuyModal } from '../rebuy-modal/rebuy-modal'
-import { TableSettingsModal } from '../table-settings-modal/table-settings-modal'
 import { TableStatsModal } from '../table-stats-modal/table-stats-modal'
 import { ThemeModal } from '../theme-modal/theme-modal'
 import { TopupModal } from '../topup-modal/topup-modal'
 import { TournamentBreakModal } from '../tournament-break-modal/tournament-break-modal'
 import { TournamentRebuyModal } from '../tournament-rebuy-modal/tournament-rebuy-modal'
 import { TourneyModal } from '../tourney-modal/tourney-modal'
+import { ModalTableSettings } from '../modal-table-settings/modal-table-settings'
 
 interface AllGameModalsProps {
   visible: boolean
@@ -78,6 +78,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
     const [showThemePopup, setThemePopup] = useState(false);
     const [showCommonPopup, setCommonPopup] = useState(false);
     const [showMiniLobbyPopup, setMiniLobbyPopup] = useState(false);
+    const [showTableSettingsPopup, setTableSettingsPopup] = useState(false);
 
     return (
       <View style={styles.table}>
@@ -196,6 +197,14 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
             <MiniTournamentModal
               visible={showMiniLobbyPopup}
               toggleModal={() => setMiniLobbyPopup(!showMiniLobbyPopup)}
+            />
+          </View>
+        }
+        {
+          <View style={{ opacity: showTableSettingsPopup ? 1 : 0 }}>
+            <ModalTableSettings
+              visible={showTableSettingsPopup}
+              toggleModal={() => setTableSettingsPopup(!showTableSettingsPopup)}
             />
           </View>
         }
@@ -323,6 +332,15 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
               }}
             >
               Mini Lobby
+            </Text>
+            <Text
+              style={styles.MarkupButton}
+              onPress={() => {
+                setModalLayer(false);
+                setTableSettingsPopup(true);
+              }}
+            >
+              Table Settings
             </Text>
           </View>
         }
