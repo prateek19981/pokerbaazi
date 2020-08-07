@@ -69,10 +69,12 @@ export const TourneyDetailsModel = types
         self.setData({ stakeDetails })
         tourneyConnector.removeListener('tournamentStakeDetails', stakeDetailsListener)
       }
+
       const tourneyDetailsListener = data => {
         self.setData(data)
         tourneyConnector.removeListener('tourneyDetailsResponse', tourneyDetailsListener)
       }
+
       try {
         self.isLoading = true
         tourneyConnector.on('tournamentStakeDetails', stakeDetailsListener)
@@ -84,6 +86,15 @@ export const TourneyDetailsModel = types
         tourneyConnector.removeListener('tourneyDetailsResponse', stakeDetailsListener)
         tourneyConnector.removeListener('tournamentStakeDetails', tourneyDetailsListener)
       }
+    },
+    tourneySetRegistration(action, tournamentId, serverId, gameType, roomId, lobbyId) {
+      const tourneyConnector = self.lobbyConnector.getTourneyConnector(
+        roomId,
+        tournamentId,
+        serverId,
+        lobbyId,
+      )
+      tourneyConnector.setUserRegistrationStatus(action, tournamentId, serverId, gameType)
     },
   }))
 

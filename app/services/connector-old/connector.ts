@@ -73,10 +73,24 @@ import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import tourneyUserStatus from './methods/tourney/tourney-user-status'
 import { hash } from '../../utils'
+import Constants from 'expo-constants'
+import { Platform } from 'react-native'
 
 const DEFAULT_RESPONSE_TIMEOUT = 5000
 const MAX_TABLE_CONNECTIONS = 3
 const MAX_TOURNEY_CONNECTIONS = 3
+
+const getUserAgent = () => {
+  const deviceName = Constants.deviceName
+  const platform = Constants.platform.ios
+
+  const deviceInfo =
+    Platform.OS === 'ios'
+      ? `${Constants.platform.ios.model} ${Constants.platform.ios.systemVersion} ${Platform.OS}`
+      : `${Platform.OS} ${Constants.platform.android.versionCode} `
+
+  return ` ${deviceName} ${deviceInfo}`
+}
 
 const SOCKET_PARAMS = {
   transports: ['websocket'],
@@ -88,7 +102,8 @@ const SOCKET_PARAMS = {
     // TODO: Create a function for generating user-agent string.
     // 1. https://en.wikipedia.org/wiki/User_agent#Format_for_human-operated_web_browsers
     // 2. https://docs.expo.io/versions/latest/sdk/constants/#properties
-    'User-Agent': 'Device User Agent',
+    // 'User-Agent': 'Device User Agent',
+    'User-Agent': getUserAgent(),
   },
 }
 
@@ -256,6 +271,12 @@ export class LobbyConnector extends BaseConnector {
         `Already created a maximum of ${MAX_TOURNEY_CONNECTIONS} tourney connections`,
       )
     }
+    const tourneyKeyHash = hash(`tourney-${roomId}-${tournamentId}-${serverId}-${lobbyId}`)
+
+    if (this._tourneyConnectors.get(tourneyKeyHash)) {
+      return this._tourneyConnectors.get(tourneyKeyHash)
+    }
+
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
     const connector = new TourneyConnector(
       this.getConfig(),

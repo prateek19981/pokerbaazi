@@ -1,5 +1,9 @@
 import { TourneyConnector } from '../../connector'
 
+function registrationResponseHandler(response) {
+  return { success: response.success, message: response.message }
+}
+
 async function setUserRegistrationStatus(
   this: TourneyConnector,
   action,
@@ -26,9 +30,9 @@ async function setUserRegistrationStatus(
     const action = response.classObj.action
 
     if (action === 'TournamentRegResponse') {
-      this.emit('tourneyRegResponse', response)
+      this.emit('tourneyRegResponse', registrationResponseHandler(response.classObj))
     } else {
-      this.emit('tourneyUnRegResponse', response)
+      this.emit('tourneyUnRegResponse', registrationResponseHandler(response.classObj))
     }
   } catch (err) {
     console.error('Error at setUserRegistrationStatus: ', err)

@@ -7,8 +7,46 @@ const lowBuyIn = 5
 const midBuyIn = 10
 const highBuyIn = 50
 
+export enum SortByEnum {
+  TIME_ASCENDING = 'Time: Ascending',
+  TIME_DESCENDING = 'Time: Descending',
+  BUY_IN_LOW_TO_HIGH = 'BuyIn: Low to High',
+  BUY_IN_HIGH_TO_LOW = 'BuyIn: High to Low',
+  PRIZE_HIGH_TO_LOW = 'Prize: High to Low',
+}
+
+interface BuyInInterface {
+  low: boolean
+  mid: boolean
+  high: boolean
+  counter: number
+}
+
+export const BuyIn: BuyInInterface = {
+  low: true,
+  mid: true,
+  high: true,
+  counter: 0,
+}
+const obj = {
+  lateRegistration: false,
+  upcoming: false,
+  started: false,
+  finished: false,
+  hideSatellites: false,
+  counter: 0,
+}
+
+export const category = {
+  lateRegistration: { label: 'Last Registration', defaultValue: false },
+  upcoming: { label: 'Last Registration', defaultValue: false },
+  started: { label: 'Last Registration', defaultValue: false },
+  finished: { label: 'Last Registration', defaultValue: false },
+  hideSatellites: { label: 'Last Registration', defaultValue: false },
+}
+
 export const defaultFilterValues = {
-  sortBy: 'Time: Ascending',
+  sortBy: SortByEnum.TIME_ASCENDING,
   gameType: { texas: false, plo: false, counter: 0 },
   buyIn: { low: false, mid: false, high: false, counter: 0 },
   format: {
@@ -23,6 +61,14 @@ export const defaultFilterValues = {
     liveTournaments: false,
     counter: 0,
   },
+  // category: {
+  //   lateRegistration: { label: 'Last Registration', defaultValue: false },
+  //   upcoming: { label: 'Last Registration', defaultValue: false },
+  //   started: { label: 'Last Registration', defaultValue: false },
+  //   finished: { label: 'Last Registration', defaultValue: false },
+  //   hideSatellites: { label: 'Last Registration', defaultValue: false },
+  //   counter: 0,
+  // },
   category: {
     lateRegistration: false,
     upcoming: false,
@@ -40,13 +86,7 @@ export const defaultFilterValues = {
 export const TourneyFilterModel = types
   .model('TourneyFilter')
   .props({
-    sortBy: types.enumeration('sortBy', [
-      'Time: Ascending',
-      'Time: Descending',
-      'BuyIn: Low to High',
-      'BuyIn: High to Low',
-      'Prize: High to Low',
-    ]),
+    sortBy: types.enumeration<SortByEnum>(Object.values(SortByEnum)),
     gameType: types.model('gameType', {
       texas: false,
       plo: false,
@@ -70,6 +110,13 @@ export const TourneyFilterModel = types
       liveTournaments: false,
       counter: 0,
     }),
+    // category: types.model(
+    //   'category',
+    //   Object.keys(category).reduce((acc, ele) => {
+    //     acc[ele] = category[ele].defaultValue
+    //     return acc
+    //   }, {}),
+    // ),
     category: types.model('category', {
       lateRegistration: false,
       upcoming: false,
@@ -78,7 +125,6 @@ export const TourneyFilterModel = types
       hideSatellites: false,
       counter: 0,
     }),
-    totalFilterCount: 0,
   })
   .views(self => ({
     getCurrentGameTypeState(key) {
