@@ -4,22 +4,27 @@ import { Vibration, View } from 'react-native'
 
 import styles from '../../lobby-tournament.styles'
 
-import { LobbyTournamentFilterButtonsPanel, LobbyTournamentsList } from '../../components'
+import { LobbyTournamentsList } from '../../components'
 
 import { InternetConnectionErrorState, LobbyLoader } from '../../../../components'
 
 import { useIsFocused } from '@react-navigation/native'
 import NetInfo from '@react-native-community/netinfo'
+import { useStores } from '../../../../models'
 
 export interface LobbyExploreScreenProps {
   navigation: any
 }
 
 export const LobbyTournamentNps: React.FunctionComponent<LobbyExploreScreenProps> = (props) => {
-  // const { someStore } = useStores()
   const isFocused = useIsFocused()
   const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
   const [count, toggleItemVisiblity] = useState(0)
+
+  const store = useStores()
+  const tourney = store.TourneyStore.tourney
+  const { isLoading, npsList } = tourney
+
   useEffect(() => {
     if (isFocused) {
       if (count === 0) {
@@ -43,14 +48,14 @@ export const LobbyTournamentNps: React.FunctionComponent<LobbyExploreScreenProps
   return (
     <View style={styles.ContentContainer}>
       {count !== 0 ? <><View style={styles.FiltersContainer}>
-        <LobbyTournamentFilterButtonsPanel
-          filters={['Upcoming', 'Featured', 'My Tickets']}
-        />
+        {/* <LobbyTournamentFilterButtonsPanel */}
+        {/*  filters={['Upcoming', 'Featured', 'My Tickets']} */}
+        {/* /> */}
       </View>
       {internetConnectionStatus ? (
         <InternetConnectionErrorState connectionStatus={getConnectionStatus}/>
       ) : (
-        <LobbyTournamentsList/>
+        <LobbyTournamentsList tourneyList={npsList} />
       )}</> : <LobbyLoader visible={true}/>}
     </View>
   )
