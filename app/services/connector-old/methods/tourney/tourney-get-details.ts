@@ -13,7 +13,7 @@ function tourneyDetailsResponseHandler(response) {
   res.entries = data.tournamentPlayerList.map(ele => ({
     rank: ele.rank,
     walletAmount: ele.walletAmount,
-    username: ele.username,
+    username: ele.userName,
   }))
 
   const tourneyDetails: any = data.details
@@ -30,6 +30,7 @@ function tourneyDetailsResponseHandler(response) {
   res.addOns = tourneyDetails.tournmentAddOnCount
   res.lateRegEndTime = tourneyDetails.lateRegEndTime
   res.rebuyInCount = tourneyDetails.tournmentRebuyInCount
+  res.regButtonType = tourneyDetails.tournmentRegButtonType
 
   const tableList = data.tournamentTablesList
 

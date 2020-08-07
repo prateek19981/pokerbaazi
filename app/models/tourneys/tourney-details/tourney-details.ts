@@ -32,6 +32,7 @@ export const TourneyDetailsModel = types
     isLoading: types.boolean,
     playerEntriesList: types.optional(types.array(TourneyPlayerEntryModel), []),
     tableList: types.optional(types.array(TourneyTableModel), []),
+    satelliteTableList: types.optional(types.array(TourneyTableModel), []),
     prizeList: types.optional(types.array(TourneyPrizeModel), []),
     stakeDetails: types.optional(types.array(StakeDetailsModel), []),
     description: types.string,
@@ -47,10 +48,24 @@ export const TourneyDetailsModel = types
     lateRegEndTime: types.number,
     rebuyInCount: types.number,
     isRegistered: types.boolean,
+    regButtonType: types.number,
+    satelliteCount: types.number,
   })
   .views(self => ({
     get lobbyConnector() {
       return getParent<Tourneys>(self).lobbyConnector
+    },
+    get satelliteTableList() {
+      let count = 0
+      const satelliteList = self.tableList.filter(ele => {
+        if (ele.status === 1) {
+          count++
+          return true
+        }
+        return false
+      })
+      self.satelliteCount = count
+      return satelliteList
     },
   }))
   .actions(self => ({
@@ -60,7 +75,6 @@ export const TourneyDetailsModel = types
     },
     setRegStatus(data) {
       self.isRegistered = data.isRegistered
-      // console.log('isRegistered', self.isRegistered, data)
     },
   }))
   .actions(self => ({
