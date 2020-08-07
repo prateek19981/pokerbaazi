@@ -14,6 +14,7 @@ export const palette = {
   white_O_1: 'rgba(255, 255, 255, 0.1)',
   black_11: '#11242E',
   black_13: '#13181A',
+  blue_112: '#11242EE6',
   blue4A: '#4AA4F8',
   blue_06: '#0670EB',
   black_18: '#182932',

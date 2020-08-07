@@ -48,6 +48,7 @@ import { TournamentBreakModal } from '../tournament-break-modal/tournament-break
 import { TournamentRebuyModal } from '../tournament-rebuy-modal/tournament-rebuy-modal'
 import { TourneyModal } from '../tourney-modal/tourney-modal'
 import { ModalTableSettings } from '../modal-table-settings/modal-table-settings'
+import { ModalGameTableStats } from '../modal-game-table-stats/modal-game-table-stats'
 
 interface AllGameModalsProps {
   visible: boolean
@@ -79,6 +80,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
     const [showCommonPopup, setCommonPopup] = useState(false);
     const [showMiniLobbyPopup, setMiniLobbyPopup] = useState(false);
     const [showTableSettingsPopup, setTableSettingsPopup] = useState(false);
+    const [showGameStats, setGameStats] = useState(false);
 
     return (
       <View style={styles.table}>
@@ -205,6 +207,14 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
             <ModalTableSettings
               visible={showTableSettingsPopup}
               toggleModal={() => setTableSettingsPopup(!showTableSettingsPopup)}
+            />
+          </View>
+        }
+        {
+          <View style={{ opacity: showGameStats ? 1 : 0 }}>
+            <ModalGameTableStats
+              visible={showGameStats}
+              toggleModal={() => setGameStats(!showGameStats)}
             />
           </View>
         }
@@ -341,6 +351,15 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
               }}
             >
               Table Settings
+            </Text>
+            <Text
+              style={styles.MarkupButton}
+              onPress={() => {
+                setModalLayer(false);
+                setGameStats(true);
+              }}
+            >
+              Game Stats
             </Text>
           </View>
         }

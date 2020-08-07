@@ -29,6 +29,7 @@
     "reset": "git reset --hard HEAD && git checkout master && git pull && rm -rf node_modules && npm i && expo start -c"
   },
   "dependencies": {
+    "@react-native-community/art": "^1.2.0",
     "@react-native-community/async-storage": "^1.11.0",
     "@react-native-community/blur": "^3.6.0",
     "@react-native-community/masked-view": "0.1.10",
@@ -65,7 +66,7 @@
     "react-native-elements": "^2.0.4",
     "react-native-gesture-handler": "~1.6.0",
     "react-native-modal": "^11.5.6",
-    "react-native-pie": "^1.1.2",
+    "react-native-pie": "^0.1.0",
     "react-native-progress": "^4.1.2",
     "react-native-reanimated": "~1.9.0",
     "react-native-safe-area-context": "~3.0.7",
