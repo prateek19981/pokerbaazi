@@ -49,6 +49,7 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isMount, setMount] = useState(false)
   const [isShimmerFinished, setShimmerFinished] = useState(false)
+  const timer = useRef(null)
 
   const info = useRef({
     isLoading,
@@ -89,12 +90,15 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
       getCashGameGroupList()
 
       // fix: transition animation
-      setTimeout(() => {
+      timer.current = setTimeout(() => {
         setMount(true)
       }, 200)
     })
 
-    return () => task.cancel()
+    return () => {
+      task.cancel()
+      clearTimeout(timer.current)
+    }
   }, [])
 
   const renderListItem = useCallback(({ item }) => {
