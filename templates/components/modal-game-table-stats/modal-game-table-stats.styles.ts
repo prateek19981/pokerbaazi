@@ -1,22 +1,20 @@
 import { Dimensions, ImageStyle, Platform, StyleSheet, TextStyle, View, ViewStyle } from 'react-native'
-import { fonts } from '../../../app/theme'
-import { Color } from '../../../app/utils/colors'
+import { colors, fonts } from '../../../app/theme'
 import React from 'react'
 
-const absolute = { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }
 const screen = Dimensions.get('window')
 
-export const tableSettingsModalStyles = {
+export const modalGameTableStatsStyles = {
   Wrapper: {
-    backgroundColor: '#00000067',
-    width: '20%',
+    justifyContent: 'flex-end',
+    margin: 0,
   },
   BgContainer: {
-    backgroundColor: '#11242EE6',
-    borderColor: '#13181A',
-    width: '80%',
+    backgroundColor: colors.palette.blue_112,
+    borderColor: colors.palette.black_13,
     height: screen.height,
-    // left: '20%',
+    width: '80%',
+    left: '20%',
     justifyContent: 'space-between'
   },
   HeaderContainer: {
@@ -31,7 +29,7 @@ export const tableSettingsModalStyles = {
     marginRight: 5
   },
   HeaderText: {
-    color: '#ffffff',
+    color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 16,
     textAlign: 'center'
@@ -41,7 +39,7 @@ export const tableSettingsModalStyles = {
     marginLeft: 10
   },
   AntiBankingTimeText: {
-    color: Color.WHITE,
+    color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 10,
     lineHeight: 12
@@ -53,14 +51,14 @@ export const tableSettingsModalStyles = {
     justifyContent: 'flex-start'
   },
   ListHeaderTextLeft: {
-    color: Color.WHITE,
+    color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 16,
     textAlign: 'left',
     marginLeft: 5
   },
   ListHeaderTextRight: {
-    color: Color.WHITE,
+    color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 16,
     textAlign: 'center',
@@ -72,7 +70,7 @@ export const tableSettingsModalStyles = {
     justifyContent: 'space-between'
   } as ViewStyle,
   ContentListItemText: {
-    color: Color.WHITE,
+    color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 14,
@@ -84,7 +82,7 @@ export const tableSettingsModalStyles = {
     color: '#FDD885',
   },
   ContentListCenterItemText: {
-    color: Color.WHITE,
+    color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 14,
@@ -92,7 +90,7 @@ export const tableSettingsModalStyles = {
     // alignSelf: 'center'
   },
   ContentListRightItemText: {
-    color: Color.WHITE,
+    color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 14,
@@ -100,12 +98,12 @@ export const tableSettingsModalStyles = {
     // alignSelf: 'center'
   },
   PieChartDiscriptionText: {
-    color: Color.WHITE,
+    color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 11,
   },
   HandsPlayedText: {
-    color: Color.WHITE,
+    color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 14,
   },
@@ -120,7 +118,7 @@ export const tableSettingsModalStyles = {
     justifyContent: 'center',
   },
   gaugeText: {
-    color: Color.WHITE,
+    color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 19,
   },

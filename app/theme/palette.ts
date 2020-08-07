@@ -13,6 +13,8 @@ export const palette = {
   darkBlue: '#0f2772',
   white_O_1: 'rgba(255, 255, 255, 0.1)',
   black_11: '#11242E',
+  black_13: '#13181A',
+  blue_112: '#11242EE6',
   blue4A: '#4AA4F8',
   blue_06: '#0670EB',
   black_18: '#182932',
@@ -58,6 +60,8 @@ export const palette = {
   transparent: 'transparent',
   black_22:'#0D1B22',
   white_a0:'#A3A0A0',
+  white_AD: '#ADADAD',
+  white_86: '#868686',
   // TODO: Imported from previous project - need to get rid of them
 
   black24: '#242424',
