@@ -55,11 +55,6 @@ export const LobbyTournamentAll: React.FunctionComponent<LobbyExploreScreenProps
   }
   return (
     <View style={styles.ContentContainer}>
-      {/* <View style={styles.FiltersContainer}> */}
-      {/*  <LobbyTournamentFilterButtonsPanel */}
-      {/*    filters={['Upcoming', 'Featured', 'Hide Satellites', 'My Tickets']} */}
-      {/*  /> */}
-      {/* </View> */}
       {internetConnectionStatus ? (
         <InternetConnectionErrorState connectionStatus={getConnectionStatus}/>
       ) : loader ? (

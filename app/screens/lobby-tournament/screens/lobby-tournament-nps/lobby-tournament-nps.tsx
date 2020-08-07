@@ -10,16 +10,21 @@ import { InternetConnectionErrorState, LobbyLoader } from '../../../../component
 
 import { useIsFocused } from '@react-navigation/native'
 import NetInfo from '@react-native-community/netinfo'
+import { useStores } from '../../../../models'
 
 export interface LobbyExploreScreenProps {
   navigation: any
 }
 
 export const LobbyTournamentNps: React.FunctionComponent<LobbyExploreScreenProps> = (props) => {
-  // const { someStore } = useStores()
   const isFocused = useIsFocused()
   const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
   const [count, toggleItemVisiblity] = useState(0)
+
+  const store = useStores()
+  const tourney = store.TourneyStore.tourney
+  const { isLoading, npsList } = tourney
+
   useEffect(() => {
     if (isFocused) {
       if (count === 0) {
@@ -50,7 +55,7 @@ export const LobbyTournamentNps: React.FunctionComponent<LobbyExploreScreenProps
       {internetConnectionStatus ? (
         <InternetConnectionErrorState connectionStatus={getConnectionStatus}/>
       ) : (
-        <LobbyTournamentsList/>
+        <LobbyTournamentsList tourneyList={npsList} />
       )}</> : <LobbyLoader visible={true}/>}
     </View>
   )

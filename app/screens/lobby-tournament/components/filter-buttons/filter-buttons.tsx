@@ -107,7 +107,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
             iconPosition="left"
             index={-1}
             numberOfFilters={totalFilterCount}
-            onPress={() => navigation.navigate('LobbyCashGamesFilterModal')}
+            onPress={() => navigation.navigate('TournamentFilterModal')}
           />
           <ScrollView horizontal>
             {filters.map((title, index) => {
