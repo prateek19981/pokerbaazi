@@ -8,20 +8,20 @@ import styles from './filter-buttons.styles'
 
 import { AnimatedButton } from './animated-button'
 
-const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
+const filters = ['Texas', 'PLO']
 
 export interface FilterButtonsProps {
   filterDetails: any
+  filterOfTourney: any
 }
 const ANIMATION_DURATION = 150
 
 export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((props) => {
-  const { filterDetails, filterDetails2 } = props
+  const { filterDetails, filterOfTourney } = props
 
-  const totalFilterCount = filterDetails.numberOfFilters
+  const totalFilterCount = filterOfTourney.numberOfFilters
 
-  // console.warn(filterDetails2.totalFilterCount)
-  // console.warn(filterDetails2)
+  // console.warn(filterOfTourney.totalFilterCount)
 
   const navigation = useNavigation()
 
@@ -85,7 +85,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
     timing.current = Animated.parallel(timing.current).start(() => {
       InteractionManager.runAfterInteractions(() => {
         console.warn(id, key, newValue)
-        // filterDetails2.setFilter(id, key, newValue)
+        filterOfTourney.setFilter(id, key, newValue)
       })
     })
   }

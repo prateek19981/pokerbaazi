@@ -199,18 +199,19 @@ export const TourneyFilterModel = types
       }
     }
 
-    function getNumberOfFilters() {
-      self.totalFilterCount =
-        self.gameType.counter + self.format.counter + self.buyIn.counter + self.category.counter
-    }
-
     function resetFilter() {
       applySnapshot(self, defaultFilterValues)
     }
 
-    return { setFilter, resetFilter, getNumberOfFilters }
+    return { setFilter, resetFilter }
   })
   .views(self => ({
+    get numberOfFilters() {
+      return (
+        self.gameType.counter + self.format.counter + self.buyIn.counter + self.category.counter
+      )
+    },
+
     getFormatFilteredResult(item) {
       if (
         self.format.all ||

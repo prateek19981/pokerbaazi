@@ -106,7 +106,7 @@ export const TournamentTabBar: React.FunctionComponent<TouranmentTabBarProps> = 
           )
         })}
       </View>
-      <FilterButtons filterDetails2={store.TourneyStore.tourney.filterDetails} filterDetails={store.CashGameStore.groups.filterDetails} />
+      <FilterButtons filterOfTourney={store.TourneyStore.tourney.filterDetails} filterDetails={store.CashGameStore.groups.filterDetails} />
       <LobbyTournamentBanner />
     </View>
   )
