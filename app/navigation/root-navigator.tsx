@@ -31,6 +31,8 @@ import {
   WebviewScreen,
   LobbyTournament,
   TournamentFilterModal,
+  TourneyDetailsModalScreen,
+  BlindStructureModalScreen,
 } from '../screens'
 
 import { StorybookRoot } from '../../storybook'
@@ -87,6 +89,9 @@ export type RootParamList = {
   Modal: undefined
   Webview: undefined
   LobbyTournament: undefined
+
+  TourneyDetailsModal: undefined
+  BlindStructureModal: undefined
 }
 
 const Stack = createNativeStackNavigator<RootParamList>()
@@ -100,11 +105,11 @@ const RootStack = observer(() => {
     >
       {!rootStore.isLoggedIn ? (
         <>
-          <Stack.Screen name="Start" component={StartScreen} />
+          <Stack.Screen name="Start" component={LobbyTournament} />
           <Stack.Screen name="Storybook" component={StorybookRoot} />
           <Stack.Screen name="Webview" component={WebviewScreen} options={{ headerShown: true }} />
           {/* <Stack.Screenname="Tests" component={TestsScreen}/> */}
-          <Stack.Screen name="LoginUsername" component={LoginUsername} />
+        <Stack.Screen name="LoginUsername" component={LoginUsername} />
           <Stack.Screen name="LoginPassword" component={LoginPassword} />
 
           <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen} />
@@ -122,8 +127,10 @@ const RootStack = observer(() => {
           <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal} />
           <Stack.Screen name="TourneysDetails" component={TourneysDetailsScreen} />
           <Stack.Screen name="LobbyTournament" component={LobbyTournament} />
+          <Stack.Screen name="TourneyDetailsModal" component={TourneyDetailsModalScreen}/>
+          <Stack.Screen name="BlindStructureModal" component={BlindStructureModalScreen}/> */}
 
-          <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen} />
+           <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen} />
           <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen} />
           <Stack.Screen name="CashierVerification" component={CashierVerificationScreen} />
           <Stack.Screen name="CashierTransactions" component={CashierTransactionsScreen} />
@@ -163,7 +170,7 @@ const RootStack = observer(() => {
               contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
             }}
           />
-        </>
+        </> 
       )}
     </Stack.Navigator>
   )
