@@ -1,5 +1,6 @@
 import React from 'react'
 import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 
 import styles from './details.styles'
 
@@ -16,6 +17,8 @@ const buttonActiveOpacity = 0.6
 export interface DetailsScreenProps {}
 
 export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = (props: DetailsScreenProps) => {
+  const navigation = useNavigation()
+
   const renderTime = () => (
     <View style={styles.TimeContainer}>
       <View style={styles.TimeContentContainer}>
@@ -154,7 +157,7 @@ export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = (props
             </View>
           </TouchableOpacity>
 
-          <TouchableOpacity activeOpacity={buttonActiveOpacity} onPress={() => console.warn('showModalMethod')}>
+          <TouchableOpacity activeOpacity={buttonActiveOpacity} onPress={() => navigation.navigate('BlindStructureModal')}>
             <View style={styles.SecondBottomButtonContentContainer}>
               <Text style={styles.LinkText}> Blind Structure </Text>
               <HealpIcon style={styles.LargeIcon}/>

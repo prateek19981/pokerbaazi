@@ -1,0 +1,386 @@
+import { Dimensions, ImageStyle, TextStyle, ViewStyle, StyleSheet } from "react-native";
+import { colors, fonts } from "../../../app/theme";
+
+export const modalOpponentStyles = StyleSheet.create({
+  Wrapper: {
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: colors.palette.black_90,
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    zIndex: 400
+  } as ViewStyle,
+
+  ModalStyle: {
+    margin: 0,
+    // justifyContent: 'center',
+    zIndex: 400
+  } as ViewStyle,
+
+  PopupContainer: {
+    width: Dimensions.get("window").width,
+    backgroundColor: colors.palette.black_18,
+    borderWidth: 2,
+    borderColor: colors.palette.black_4e
+  } as ViewStyle,
+
+  UserDetailContainer: {
+    height: 85
+  } as ViewStyle,
+
+  StatisticHeader: {
+    height: 38,
+    backgroundColor: colors.palette.black_1c,
+    flexDirection: "row"
+  } as ViewStyle,
+
+  StatisticContainer: {
+    height: 186
+  } as ViewStyle,
+
+  NotesHeader: {
+    height: 30,
+    backgroundColor: colors.palette.black_46,
+    alignItems: "center",
+    justifyContent: "center"
+  } as ViewStyle,
+
+  NotesContainer: {
+    height: 191
+  } as ViewStyle,
+
+  SubUserDetailContainer: {
+    marginLeft: 28,
+    marginRight: 12,
+    marginTop: 12,
+    flexDirection: "row"
+  } as ViewStyle,
+
+  ImageContainer: {
+    justifyContent: "center",
+    alignItems: "center"
+  } as ViewStyle,
+
+  DeviceDetailContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 2
+  } as ViewStyle,
+
+  DeviceText: {
+    color: colors.palette.white,
+    lineHeight: 17,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    marginRight: 5
+  } as TextStyle,
+
+  UserDetailView: {
+    justifyContent: "center",
+    flex: 1,
+    paddingLeft: 10
+  } as ViewStyle,
+
+  UserGroupText: {
+    color: colors.palette.yellow_60,
+    lineHeight: 12,
+    fontSize: 9,
+    fontFamily: fonts.regular,
+    marginLeft: 8
+  } as TextStyle,
+
+  UserDetailText: {
+    color: colors.palette.white,
+    paddingTop: 2,
+    lineHeight: 17,
+    fontSize: 13,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  StatsFirstHeader: {
+    flex: 0.5,
+    justifyContent: "center",
+    alignItems: "center"
+  } as ViewStyle,
+
+  StatsSecondHeader: {
+    flex: 0.5,
+    justifyContent: "center",
+    alignItems: "center"
+  } as ViewStyle,
+
+  BlueBarView: {
+    backgroundColor: colors.palette.blue_e7,
+    width: 65,
+    height: 2,
+    position: "absolute",
+    bottom: 0
+  } as ViewStyle,
+
+  SubStatContainer: {
+    height: 122,
+    borderColor: colors.palette.grey,
+    borderBottomWidth: 0.5
+  } as ViewStyle,
+
+  FirstRowStatView: {
+    height: 61,
+    flexDirection: "row",
+    justifyContent: "space-around",
+    alignItems: "center"
+  } as ViewStyle,
+
+  SecondRowStatView: {
+    height: 61,
+    borderColor: colors.palette.grey,
+    borderTopWidth: 0.5,
+    flexDirection: "row",
+    justifyContent: "space-around",
+    alignItems: "center"
+  } as ViewStyle,
+
+  SeparateStatView: {
+    alignItems: "center",
+    width: 80
+  } as ViewStyle,
+
+  Separator: {
+    backgroundColor: colors.palette.grey,
+    height: 19,
+    width: 0.5
+  } as ViewStyle,
+
+  PercentageText: {
+    color: colors.palette.white,
+    lineHeight: 18,
+    fontSize: 15,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  CategoryText: {
+    color: colors.palette.grey_9a,
+    lineHeight: 13,
+    fontSize: 11,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  TourneyProgressView: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    alignItems: "center",
+    height: 64
+  } as ViewStyle,
+
+  SeparateProgressView: {
+    alignItems: "center",
+    width: 100
+  } as ViewStyle,
+
+  ProgressText: {
+    color: colors.palette.grey_9a,
+    lineHeight: 11,
+    fontSize: 9,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  ProgressTextOrange: {
+    color: colors.palette.yellow_42,
+    lineHeight: 17,
+    fontSize: 14,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  ProgressTextBlue: {
+    color: colors.palette.blue_e3,
+    lineHeight: 17,
+    fontSize: 14,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  ProgressTextGreen: {
+    color: colors.palette.green_48,
+    lineHeight: 17,
+    fontSize: 14,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  ProgressBarContainer: {
+    alignItems: "center",
+    justifyContent: "center",
+    height: 64,
+    flexDirection: "row"
+  } as ViewStyle,
+
+  OrangeProgressBarText: {
+    color: colors.palette.yellow_42,
+    lineHeight: 13,
+    fontSize: 11,
+    fontFamily: fonts.regular,
+    marginRight: 3
+  } as TextStyle,
+
+  BlueProgressBarText: {
+    color: colors.palette.blue_e3,
+    lineHeight: 13,
+    fontSize: 11,
+    fontFamily: fonts.regular,
+    marginLeft: 3
+  } as TextStyle,
+
+  OrangePercentageText: {
+    color: colors.palette.yellow_42,
+    lineHeight: 17,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    marginLeft: 5
+  } as TextStyle,
+
+  BluePercentageText: {
+    color: colors.palette.blue_e3,
+    lineHeight: 17,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    marginRight: 3
+  } as TextStyle,
+
+  PercentageContainer: {
+    position: "absolute",
+    width: 257,
+    height: 40,
+    justifyContent: "space-between",
+    flexDirection: "row"
+  } as ViewStyle,
+
+  NotesInput: {
+    backgroundColor: colors.palette.grey_42,
+    borderRadius: 4,
+    marginTop: 5,
+    marginHorizontal: 7,
+    height: 102
+  } as ViewStyle,
+
+  NotesPlaceholder: {
+    color: colors.palette.grey_83,
+    lineHeight: 17,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    marginLeft: 10,
+    marginTop: 10
+  } as TextStyle,
+
+  ColorContainer: {
+    margin: 15,
+    height: 32,
+    justifyContent: "space-between",
+    flexDirection: "row"
+  } as ViewStyle,
+
+  ColorTag: {
+    height: 32,
+    width: 32,
+    borderRadius: 16,
+    justifyContent: "center",
+    alignItems: "center"
+  } as ViewStyle,
+
+  StaticText: {
+    color: colors.palette.grey_9a,
+    lineHeight: 14,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    marginLeft: 16
+  } as TextStyle,
+
+  NotesInputWrapper: {
+    alignItems: "center",
+    flex: 1,
+    backgroundColor: colors.palette.black_90,
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    zIndex: 400
+  } as ViewStyle,
+
+  NotesInputContainer: {
+    height: 279,
+    width: Dimensions.get("window").width,
+    backgroundColor: colors.palette.black_18,
+    borderWidth: 2,
+    borderColor: colors.palette.black_4e,
+    marginTop: "16%"
+  } as ViewStyle,
+
+  NotesTextInput: {
+    backgroundColor: colors.palette.grey_42,
+    borderRadius: 4,
+    marginTop: 5,
+    marginHorizontal: 7,
+    height: 145
+  } as ViewStyle,
+
+  Input: {
+    padding: 0,
+    margin: 10,
+    fontSize: 14,
+    lineHeight: 17,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  StaticNoteText: {
+    color: colors.palette.grey_9a,
+    lineHeight: 14,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    textAlign: "center",
+    marginTop: 12
+  } as TextStyle,
+
+  ButtonContainer: {
+    flexDirection: "row",
+    marginTop: 20,
+    alignSelf: "center"
+  } as ViewStyle,
+
+  CancelButton: {
+    height: 35,
+    width: 115,
+    backgroundColor: colors.palette.orange_15,
+    justifyContent: "center",
+    alignItems: "center"
+  } as ViewStyle,
+
+  SaveButton: {
+    height: 35,
+    width: 115,
+    backgroundColor: colors.palette.green_4e,
+    justifyContent: "center",
+    alignItems: "center"
+  } as ViewStyle,
+
+  ButtonText: {
+    color: colors.palette.white,
+    lineHeight: 17,
+    fontSize: 14,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  LottieContainer: {
+    backgroundColor: colors.palette.black_1c,
+    width: Dimensions.get("window").width,
+    height: 219
+  } as ViewStyle,
+
+  BlackImageContainer: {
+    backgroundColor:  colors.palette.black,
+    height: 52,
+    width: 52,
+    borderRadius: 26,
+    position: "absolute",
+    zIndex: 2
+  } as ViewStyle
+})

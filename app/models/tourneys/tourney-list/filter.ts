@@ -199,11 +199,6 @@ export const TourneyFilterModel = types
       }
     }
 
-    // function getNumberOfFilters() {
-    //   self.totalFilterCount =
-    //     self.gameType.counter + self.format.counter + self.buyIn.counter + self.category.counter
-    // }
-
     function resetFilter() {
       applySnapshot(self, defaultFilterValues)
     }
@@ -216,6 +211,7 @@ export const TourneyFilterModel = types
         self.gameType.counter + self.format.counter + self.buyIn.counter + self.category.counter
       )
     },
+
     getFormatFilteredResult(item) {
       if (
         self.format.all ||
