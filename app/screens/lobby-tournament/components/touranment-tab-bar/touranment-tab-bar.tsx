@@ -25,6 +25,7 @@ const getIcon = (index) => {
 }
 
 const windowWidth = Device.screenWidth
+const BUTTON_ACTIVE_OPACITY = 0.6
 
 const {
   multiply,
@@ -85,6 +86,7 @@ export const TournamentTabBar: React.FunctionComponent<TouranmentTabBarProps> = 
           return (
             <TouchableOpacity
               key={`tab-${index}`}
+              activeOpacity={BUTTON_ACTIVE_OPACITY}
               accessibilityStates={isFocused ? ['selected'] : []}
               accessibilityLabel={options.tabBarAccessibilityLabel}
               testID={options.tabBarTestID}

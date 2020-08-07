@@ -323,42 +323,12 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
       <View style={styles.Flex}>
         <Tab.Navigator
           initialLayout={{ width: width, height: 100 }}
-          tabBarOptions={{
-            showIcon: true,
-            labelStyle: { fontSize: 10, justifyContent: 'center', alignItems: 'center' },
-            iconStyle: { height: 20, justifyContent: 'center', alignItems: 'center' },
-            pressColor: 'transparent',
-          }}
           tabBar={props => <TournamentTabBar {...props} />}
         >
-          <Tab.Screen
-            options={{
-              tabBarIcon: ({ focused }) => (focused ? <AllActiveIcon /> : <AllActiveIcon />),
-            }}
-            name="All"
-            component={LobbyTournamentAll}
-          />
-          <Tab.Screen
-            options={{
-              tabBarIcon: ({ focused }) => (focused ? <SatellitesIcon /> : <SatellitesIcon />),
-            }}
-            name="Satellites"
-            component={LobbyTournamentSatellites}
-          />
-          <Tab.Screen
-            options={{
-              tabBarIcon: ({ focused }) => (focused ? <NpsIcon /> : <NpsIcon />),
-            }}
-            name="Nps"
-            component={LobbyTournamentNps}
-          />
-          <Tab.Screen
-            options={{
-              tabBarIcon: ({ focused }) => (focused ? <PplIcon /> : <PplIcon />),
-            }}
-            name="Ppl"
-            component={LobbyTournamentPpl}
-          />
+          <Tab.Screen name="All" component={LobbyTournamentAll} />
+          <Tab.Screen name="Satellites" component={LobbyTournamentSatellites} />
+          <Tab.Screen name="Nps" component={LobbyTournamentNps} />
+          <Tab.Screen name="Ppl" component={LobbyTournamentPpl} />
         </Tab.Navigator>
       </View>
     </View>
