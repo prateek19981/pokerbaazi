@@ -21,7 +21,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const totalFilterCount = filterDetails.numberOfFilters
 
   // console.warn(filterDetails2.totalFilterCount)
-  console.warn(filterDetails2)
+  // console.warn(filterDetails2)
 
   const navigation = useNavigation()
 
@@ -84,7 +84,8 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
     timing.current = Animated.parallel(timing.current).start(() => {
       InteractionManager.runAfterInteractions(() => {
-        filterDetails2.setFilter(id, key, newValue)
+        console.warn(id, key, newValue)
+        // filterDetails2.setFilter(id, key, newValue)
       })
     })
   }
