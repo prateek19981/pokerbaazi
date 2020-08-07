@@ -14,5 +14,6 @@ export interface LobbyTournamentsListItemProps {
   currentTime?: string
   registrationAvailability?: string
   onViewTapped?: (e: GestureResponderEvent) => boolean
+  onPress?: () => void
   showTicket?: boolean
 }

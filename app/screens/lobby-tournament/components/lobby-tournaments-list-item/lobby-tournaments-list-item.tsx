@@ -19,7 +19,6 @@ import TournamentCardIcon from './assets'
 import { colors } from '../../../../theme'
 import { getDate, getTime, addKLCToNumber } from '../../../../utils/format'
 
-
 export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsListItemProps> = (
   props,
 ) => {
@@ -33,6 +32,7 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
     currentDate = 1596652200000,
     preset = 'Announced',
     onViewTapped,
+    onPress,
     showTicket = true,
   } = props
 
@@ -54,7 +54,7 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
       }
 
       <View style={styles.ShadowWrapper}>
-        <CardView onPress={() => console.log('navigate')}>
+        <CardView onPress={onPress}>
           <View style={styles.UserInfoContainer}>
             <View style={[styles.Content, styles.ContentPadding]}>
               <TournamentCardUri style={styles.RibbonIcon}/>
@@ -78,7 +78,7 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
                   </View>
                 </View>
 
-                <View style={[styles.BuyInContainer]}>
+                <View style={styles.BuyInContainer}>
                   <View style={styles.BuyIn}>
                     <Text style={[styles.ContentText, styles.ContentLineHeight]}>Buy-in:</Text>
                   </View>

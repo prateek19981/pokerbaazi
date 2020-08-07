@@ -81,7 +81,7 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = observer((prop
             // navigation.navigate('LobbyOfc')
             break
           default:
-            navigation.navigate('LobbyTournament')
+            navigation.navigate('LobbyCashGames')
             break
         }
       })

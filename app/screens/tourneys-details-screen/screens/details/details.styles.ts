@@ -69,7 +69,6 @@ export default StyleSheet.create({
     height: 4,
     width: 4,
     backgroundColor: colors.palette.greyA2,
-    marginRight: 10,
   } as ViewStyle,
 
   TimeCircleRed: {
@@ -163,12 +162,12 @@ export default StyleSheet.create({
 
   ContainerItemsCenter: {
     flex: 1,
-    alignItems: 'flex-start',
+    alignItems: 'center',
   } as ViewStyle,
 
   ContainerItemsFlexEnd: {
     flex: 1,
-    alignItems: 'flex-start',
+    alignItems: 'flex-end',
   } as ViewStyle,
 
   CircleContainer: {

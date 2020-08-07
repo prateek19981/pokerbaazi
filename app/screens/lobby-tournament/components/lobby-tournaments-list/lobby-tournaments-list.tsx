@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { useEffect, useState, useMemo } from 'react'
 import { FlatList, SectionList, Text, View } from "react-native"
+import { useNavigation } from '@react-navigation/native'
 
 import { lobbyTournamentsListStyles as styles } from './lobby-tournaments-list.styles'
 import LateReg from './assets/late-reg-available-icon.svg'
@@ -22,6 +23,7 @@ export interface LobbyTournamentsListProps {
 
 export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListProps> = props => {
   const [refresh, setRefresh] = useState(false)
+  const navigation = useNavigation()
   const { tourneyList = [], getTourneyList, setPullToRefresh, pullToRefresh } = props
   const titles = ["Late reg available", "Starting in next 2 hours", "Starting later", "Started/Finished"]
 
@@ -68,8 +70,8 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
         {(title === 1 && data[1].data.length) ? <Starting style={styles.ContentIcon} /> : null}
         {(title === 2 && data[2].data.length) ? <StartingLater style={styles.ContentIcon} /> : null}
         {(title === 3 && data[3].data.length) ? <StartedFinished style={styles.ContentIcon} /> : null}
-        {(data[title].data.length ) ?
-          <Text style={styles.ContentValue}>{titles[title]}</Text> : null}
+        {(data[title].data.length)
+          ? <Text style={styles.ContentValue}>{titles[title]}</Text> : null}
       </View>
     )
   }
@@ -86,8 +88,8 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
         minBuyInValue={item.buyIn}
         currentDate={item.startTime}
         preset={item.status}
-        onViewTapped={() => {
-          return true
+        onPress={() => {
+          navigation.navigate('TourneysDetails', { item })
         }}
         showTicket={true}
       />
