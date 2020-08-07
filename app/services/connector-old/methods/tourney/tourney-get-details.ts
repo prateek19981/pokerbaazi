@@ -7,7 +7,7 @@ function tourneyDetailsResponseHandler(response) {
   res.prizeList = data.tournamentPriceList.map(ele => ({
     label: ele.lable,
     visible: ele.visible === 'true',
-    value: ele.value,
+    value: String(ele.value),
   }))
 
   res.playerEntriesList = data.tournamentPlayerList.map(ele => ({
@@ -23,8 +23,8 @@ function tourneyDetailsResponseHandler(response) {
   res.reEntries = tourneyDetails.tournmentMaxEntries
   res.status = tourneyDetails.tournmentStatus
   res.buyIn = +tourneyDetails.tournmentBuyIn
-  res.startingStake = tourneyDetails.startingStake
-  res.averageStake = tourneyDetails.averageStake
+  res.startingStake = +tourneyDetails.startingStake
+  res.averageStake = +tourneyDetails.averageStake
   res.breakIn = tourneyDetails.nextBreak
   res.currentLevel = tourneyDetails.currentLevel
   res.addOns = tourneyDetails.tournmentAddOnCount

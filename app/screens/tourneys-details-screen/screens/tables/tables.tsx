@@ -74,8 +74,13 @@ export const TablesScreen: React.FunctionComponent<TablesScreenProps> = observer
         data={tableList}
         ListHeaderComponent={renderHeader}
         renderItem={({ item }) => renderItem(item)}
-        keyExtractor={item => String(item.tableId)}
+        keyExtractor={item => String(item.tableName)}
         contentContainerStyle={styles.FlatListContentContainer}
+        ListEmptyComponent={
+          <View style={styles.EmptyList}>
+            <Text style={styles.TextCaption}>There is no tables</Text>
+          </View>
+        }
       />
     </View>
   )

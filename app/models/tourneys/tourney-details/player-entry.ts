@@ -1,7 +1,7 @@
 import { Instance, types } from 'mobx-state-tree'
 
 export const TourneyPlayerEntryModel = types.model('TourneyPlayerEntry').props({
-  rank: types.number,
+  rank: types.maybeNull(types.number),
   userName: types.maybe(types.string),
   walletAmount: types.number,
 })

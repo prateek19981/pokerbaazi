@@ -1,6 +1,9 @@
 import { toRound } from './number'
 
 export const getMoneyValue = (value) => {
+  if (typeof value !== 'number') {
+    return 0
+  }
   const isThousands = value >= 1000
 
   const v = isThousands
