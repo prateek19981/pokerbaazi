@@ -139,7 +139,13 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
           socket.emit(eventName, request, (err, data) => {
             clearTimeout(timer)
             if (err) reject(err)
-            else resolve(JSON.parse(data))
+            else {
+              try {
+                resolve(JSON.parse(data))
+              } catch (error) {
+                resolve(true)
+              }
+            }
           })
         })
       }
