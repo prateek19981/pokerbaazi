@@ -1,7 +1,7 @@
-import { Dimensions, ImageStyle, TextStyle, ViewStyle } from "react-native";
+import { Dimensions, ImageStyle, TextStyle, ViewStyle, StyleSheet } from "react-native";
 import { colors, fonts } from "../../../app/theme";
 
-export const opponentModalStyles = {
+export const opponentModalStyles = StyleSheet.create({
   Wrapper: {
     justifyContent: "center",
     alignItems: "center",
@@ -383,4 +383,4 @@ export const opponentModalStyles = {
     position: "absolute",
     zIndex: 2
   } as ViewStyle
-};
+})

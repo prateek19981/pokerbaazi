@@ -1,7 +1,8 @@
 import { colors, fonts } from "../../../app/theme";
 import React from "react";
+import { StyleSheet } from "react-native";
 
-export const modalTableSettingsStyles = {
+export const modalTableSettingsStyles = StyleSheet.create({
   Modal: {
     backgroundColor: "transparent",
     flex: 1,
@@ -110,4 +111,4 @@ export const modalTableSettingsStyles = {
   }
 
 
-};
+})

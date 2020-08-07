@@ -4,7 +4,7 @@ import React from 'react'
 
 const screen = Dimensions.get('window')
 
-export const modalGameTableStatsStyles = {
+export const modalGameTableStatsStyles = StyleSheet.create({
   Wrapper: {
     justifyContent: 'flex-end',
     margin: 0,
@@ -122,4 +122,4 @@ export const modalGameTableStatsStyles = {
     fontFamily: fonts.regular,
     fontSize: 19,
   },
-}
+})
