@@ -13,12 +13,13 @@ export interface AnimatedButtonProps {
    onPress: any
    index: any
    title: any
+  displayTitle: any
    iconPosition: any
    numberOfFilters?: number
 }
 
 export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) => {
-  const { animatedValue, onPress, index, title, iconPosition = 'right', numberOfFilters = 0 } = props
+  const { animatedValue, onPress, index, title, displayTitle, iconPosition = 'right', numberOfFilters = 0 } = props
 
   const titleColor = animatedValue.interpolate({
     inputRange: [0, 1],
@@ -107,7 +108,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
           <Animated.Text
             style={[styles.ButtonTitle, { color: titleColor }]}
           >
-            {title}
+            {displayTitle}
           </Animated.Text>
           {iconPosition === 'right' && (
             <Animated.View

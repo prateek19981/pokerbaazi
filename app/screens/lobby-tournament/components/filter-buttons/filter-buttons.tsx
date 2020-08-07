@@ -8,7 +8,8 @@ import styles from './filter-buttons.styles'
 
 import { AnimatedButton } from './animated-button'
 
-const filters = ['Texas', 'PLO']
+const names = { Texas: 'Texas', PLO: 'PLO', freezeOut: 'Freeze-Out', reEntry: 'Re-Entry', reBuyAddOn: 'Rebuy+Addon', timeBomb: 'Time Bomb', multiFight: 'Multi Fight', knockOut: 'Knockout', winTheButtons: 'Win The Buttons', liveTournaments: 'Live Tournaments' }
+const filters = ['Texas', 'PLO', 'freezeOut', 'reEntry', 'reBuyAddOn', 'timeBomb', 'multiFight', 'knockOut', 'winTheButtons', 'liveTournaments']
 
 export interface FilterButtonsProps {
   filterDetails: any
@@ -31,8 +32,8 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
   const getFilterPrams = (filter) => {
     const isGameType = filter === 'Texas' || filter === 'PLO'
-    const id = isGameType ? 'gameType' : 'blinds'
-    const key = toLower(filter)
+    const id = isGameType ? 'gameType' : 'format'
+    const key = isGameType ? toLower(filter) : filter
     const value = !!filterOfTourney[id][key]
 
     return { id, key, value }
@@ -84,9 +85,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
     timing.current = Animated.parallel(timing.current).start(() => {
       InteractionManager.runAfterInteractions(() => {
-        // console.warn(id, key, newValue)
         filterOfTourney.setFilter(id, key, newValue)
-        // filterOfTourney.setFilter('gameType', 'texas', true)
       })
     })
   }
@@ -106,6 +105,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
             key={'button-Filter'}
             animatedValue={activeButton}
             title="Filter"
+            displayTitle="Filter"
             iconPosition="left"
             index={-1}
             numberOfFilters={totalFilterCount}
@@ -120,6 +120,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
                   key={'button-' + index}
                   animatedValue={animatedValue}
                   title={title}
+                  displayTitle={names[title]}
                   iconPosition="right"
                   index={index}
                   onPress={onPressButtonFilter}
