@@ -63,6 +63,7 @@ export const TourneyListModel = types
       self.isLoading = true
 
       const listener = data => {
+        console.log('data', data)
         self.setList(data)
         self.lobbyConnector.removeListener('tourneyGroupListResponse', listener)
       }
