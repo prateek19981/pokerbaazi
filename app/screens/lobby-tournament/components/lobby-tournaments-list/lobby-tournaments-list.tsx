@@ -125,7 +125,7 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
         refreshing={pullToRefresh}
         onRefresh={onRefresh}
         ListEmptyComponent={_renderEmptyListComponent}
-        ListHeaderComponent={<LobbyTournamentBanner />}
+        // ListHeaderComponent={<LobbyTournamentBanner />}
         renderSectionHeader={({ section: { title } }) => renderSectionTitle(title)}
       />
     </View>

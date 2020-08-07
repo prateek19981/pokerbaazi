@@ -60,28 +60,28 @@ export const StubPage: React.FunctionComponent<StubPageProps> = observer((props)
     </View>
   )
 
-  useFocusEffect(() => {
-    let rootNavigator = navigation
-
-    if (!modal) {
-      while (rootNavigator) {
-        const parentNavigator = rootNavigator.dangerouslyGetParent()
-        if (parentNavigator !== undefined) { rootNavigator = parentNavigator } else break
-      }
-    }
-
-    rootNavigator.setOptions({
-      headerStyle: styles.HeaderView,
-      headerTintColor: styles.TitleText.color,
-      headerTitleStyle: styles.TitleText,
-      mode: modal ? 'modal' : null,
-      headerShown,
-      headerTitle: headerTitle,
-      title: headerTitle,
-      headerLeft: sideLeft,
-      headerRight: sideRight,
-    })
-  })
+  // useFocusEffect(() => {
+  //   let rootNavigator = navigation
+  //
+  //   if (!modal) {
+  //     while (rootNavigator) {
+  //       const parentNavigator = rootNavigator.dangerouslyGetParent()
+  //       if (parentNavigator !== undefined) { rootNavigator = parentNavigator } else break
+  //     }
+  //   }
+  //
+  //   rootNavigator.setOptions({
+  //     headerStyle: styles.HeaderView,
+  //     headerTintColor: styles.TitleText.color,
+  //     headerTitleStyle: styles.TitleText,
+  //     mode: modal ? 'modal' : null,
+  //     headerShown,
+  //     headerTitle: headerTitle,
+  //     title: headerTitle,
+  //     headerLeft: sideLeft,
+  //     headerRight: sideRight,
+  //   })
+  // })
 
   return (
     <SafeAreaView

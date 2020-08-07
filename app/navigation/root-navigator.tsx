@@ -104,7 +104,7 @@ const RootStack = observer(() => {
   return (
     <Stack.Navigator
       initialRouteName={rootStore.isLoggedIn ? 'LobbyStack' : 'Start'}
-      // screenOptions={{ headerShown: false }}
+      screenOptions={{ headerShown: false }}
     >
       {!rootStore.isLoggedIn ? (
         <>
@@ -174,7 +174,7 @@ const RootStack = observer(() => {
               contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
             }}
           />
-        </> 
+        </>
       )}
     </Stack.Navigator>
   )
