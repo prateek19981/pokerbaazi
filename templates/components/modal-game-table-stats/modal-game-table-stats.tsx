@@ -3,7 +3,7 @@ import { View, Text, FlatList, TouchableOpacity, Image } from 'react-native'
 import { modalGameTableStatsStyles as styles } from './modal-game-table-stats.styles'
 import { observer, useObserver } from 'mobx-react-lite'
 import data from './data/data.json'
-import Pie from 'react-native-pie'
+// import Pie from 'react-native-pie'
 import { props } from 'ramda'
 import Modal from 'react-native-modal'
 export interface ModalGameTableStatsProps {
@@ -141,7 +141,7 @@ export const ModalGameTableStats: Component<ModalGameTableStatsProps> = memo(
               }}
             >
               <View>
-                <Pie
+                {/*<Pie
                   radius={34}
                   innerRadius={30}
                   sections={[
@@ -161,14 +161,14 @@ export const ModalGameTableStats: Component<ModalGameTableStatsProps> = memo(
                   backgroundColor={'#000000'}
                   dividerSize={0}
                   strokeCap={'butt'}
-                />
+                />*/}
                 <View style={styles.gauge}>
                   <Text style={styles.gaugeText}>60</Text>
                 </View>
               </View>
 
               <View>
-                <Pie
+                {/*<Pie
                   radius={34}
                   innerRadius={30}
                   sections={[
@@ -184,7 +184,7 @@ export const ModalGameTableStats: Component<ModalGameTableStatsProps> = memo(
                   backgroundColor={'#000000'}
                   dividerSize={0}
                   strokeCap={'butt'}
-                />
+                />*/}
                 <View style={styles.gauge}>
                   <Text style={styles.gaugeText}>30</Text>
                 </View>
