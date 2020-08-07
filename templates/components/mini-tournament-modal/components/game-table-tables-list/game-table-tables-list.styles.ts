@@ -1,30 +1,29 @@
 import { TextStyle, ViewStyle, ImageStyle, StyleSheet } from 'react-native'
-import { Color } from '../../../../../app/utils/colors'
-import { fonts } from '../../../../../app/theme'
+import { colors, fonts } from '../../../../../app/theme'
 
 export const GameTableTablesListStyles = StyleSheet.create({
   CardWrapper: {
     borderBottomWidth: 0.5,
-    borderColor: '#283B45',
+    borderColor: colors.palette.black_45,
   },
   CardContainer: {
     flexDirection: 'row',
     height: 40,
-    backgroundColor: Color.BLACK_2D,
+    backgroundColor: colors.palette.black_2d,
   },
   HeaderContainer: {
     flexDirection: 'row',
     height: 40,
-    backgroundColor: Color.BLACK_16,
+    backgroundColor: colors.palette.black_46,
   },
   Wrapper: {
     flexGrow: 1,
     justifyContent: 'center',
-    backgroundColor: Color.BLACK_2D,
+    backgroundColor: colors.palette.black_2d,
     paddingBottom: 35
   },
   TableCircle: {
-    backgroundColor: '#17512A',
+    backgroundColor: colors.palette.black_2a,
     borderRadius: 15,
     height: 18,
     width: 38,
@@ -50,28 +49,28 @@ export const GameTableTablesListStyles = StyleSheet.create({
   TableDetails: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: Color.WHITE,
+    color: colors.palette.white,
   },
 
   TableDetailsValues: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: Color.WHITE,
+    color: colors.palette.white,
   },
 
   Arrow: {
-    color: Color.WHITE,
+    color: colors.palette.white,
     borderTopWidth: 0,
     borderRightWidth: 1,
     borderBottomWidth: 1,
     borderLeftWidth: 0,
     padding: 3,
     transform: [{ rotate: '-45deg' }],
-    borderBottomColor: Color.WHITE,
-    borderRightColor: Color.WHITE,
+    borderBottomColor: colors.palette.white,
+    borderRightColor: colors.palette.white,
   },
 
   MainContainer: {
-    backgroundColor: Color.BLACK_2D
+    backgroundColor: colors.palette.black_2d
   }
 })

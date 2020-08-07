@@ -1,19 +1,10 @@
 import { StyleSheet } from 'react-native'
-import { Color } from '../../../../../app/utils/colors'
-import { fonts } from '../../../../../app/theme'
-
-const color = {
-  white: Color.WHITE,
-  blue: Color.BLUE_95,
-  hrBlack: Color.BLACK_15,
-  container: Color.WHITE_02,
-}
-
+import { colors, fonts } from '../../../../../app/theme'
 
 export const styles = StyleSheet.create({
   ListHeader: {
     height: 30,
-    backgroundColor: '#163646',
+    backgroundColor: colors.palette.black_46,
     flexDirection: 'row'
   },
   RankHeader:{
@@ -36,7 +27,7 @@ export const styles = StyleSheet.create({
   fontSize: 11,
     fontFamily: fonts.regular,
     lineHeight: 13,
-    color: '#FFFFFF'
+    color: colors.palette.white
   },
   RankBountyHeader: {
     flex:0.20,
@@ -61,18 +52,18 @@ export const styles = StyleSheet.create({
   },
   ListContainer: {
     height: '100%',
-    backgroundColor: '#15282F'
+    backgroundColor: colors.palette.black_2f
   },
   ListText: {
     fontSize: 12,
     fontFamily: fonts.regular,
     lineHeight: 14,
-    color: '#FFFFFF'
+    color: colors.palette.white
   },
   SubContainer: {
     flexDirection: 'row',
     height: 40,
     borderBottomWidth: 0.5,
-    borderBottomColor: '#283B45'
+    borderBottomColor: colors.palette.black_45
   }
 })

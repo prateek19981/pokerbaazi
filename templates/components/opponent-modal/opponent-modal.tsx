@@ -13,13 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import GunFox from './assets/gunfox-lottie.json'
 import LottieView from 'lottie-react-native'
 import Preset from './opponent-modal.presets'
-
-let yellow = '#E5ED17'
-let mustard = '#EBAE23'
-let red = '#DD4545'
-let pink = '#CB2B87'
-let blue = '#156ABF'
-let turquoise = '#19C6BF'
+import { colors } from "../../../app/theme"
 
 /**
  * This is a React functional component, ready to
@@ -29,7 +23,7 @@ let turquoise = '#19C6BF'
 
 export const OpponentModal: Component<OpponentModalProps> = memo(props => {
   const [headerActive, setHeaderActive] = useState('stats')
-  const [colorActive, setColorActive] = useState(blue)
+  const [colorActive, setColorActive] = useState(colors.palette.blue_bf)
   const [inputPopup, setInputPopup] = useState(false)
 
   const tourneyProgress = () => (
@@ -124,61 +118,61 @@ export const OpponentModal: Component<OpponentModalProps> = memo(props => {
   const colorTag = () => (
     <View style={styles.ColorContainer}>
       <TouchableOpacity
-        onPress={() => setColorActive(yellow)}
+        onPress={() => setColorActive(colors.palette.yellowE3)}
         activeOpacity={1}
-        style={[styles.ColorTag, { backgroundColor: yellow }]}
+        style={[styles.ColorTag, { backgroundColor: colors.palette.yellowE3 }]}
       >
-        {colorActive == yellow ? (
+        {colorActive == colors.palette.yellowE3 ? (
           <Image source={require('./assets/color-tick-gametable.png')} />
         ) : null}
       </TouchableOpacity>
 
       <TouchableOpacity
-        onPress={() => setColorActive(mustard)}
+        onPress={() => setColorActive(colors.palette.orange_23)}
         activeOpacity={1}
-        style={[styles.ColorTag, { backgroundColor: mustard }]}
+        style={[styles.ColorTag, { backgroundColor: colors.palette.orange_23 }]}
       >
-        {colorActive == mustard ? (
+        {colorActive == colors.palette.orange_23 ? (
           <Image source={require('./assets/color-tick-gametable.png')} />
         ) : null}
       </TouchableOpacity>
 
       <TouchableOpacity
-        onPress={() => setColorActive(red)}
+        onPress={() => setColorActive(colors.palette.red_45)}
         activeOpacity={1}
-        style={[styles.ColorTag, { backgroundColor: red }]}
+        style={[styles.ColorTag, { backgroundColor: colors.palette.red_45 }]}
       >
-        {colorActive == red ? (
+        {colorActive == colors.palette.red_45 ? (
           <Image source={require('./assets/color-tick-gametable.png')} />
         ) : null}
       </TouchableOpacity>
 
       <TouchableOpacity
-        onPress={() => setColorActive(pink)}
+        onPress={() => setColorActive(colors.palette.pink_87)}
         activeOpacity={1}
-        style={[styles.ColorTag, { backgroundColor: pink }]}
+        style={[styles.ColorTag, { backgroundColor: colors.palette.pink_87 }]}
       >
-        {colorActive == pink ? (
+        {colorActive == colors.palette.pink_87 ? (
           <Image source={require('./assets/color-tick-gametable.png')} />
         ) : null}
       </TouchableOpacity>
 
       <TouchableOpacity
-        onPress={() => setColorActive(blue)}
+        onPress={() => setColorActive(colors.palette.blue_bf)}
         activeOpacity={1}
-        style={[styles.ColorTag, { backgroundColor: blue }]}
+        style={[styles.ColorTag, { backgroundColor: colors.palette.blue_bf }]}
       >
-        {colorActive == blue ? (
+        {colorActive == colors.palette.blue_bf ? (
           <Image source={require('./assets/color-tick-gametable.png')} />
         ) : null}
       </TouchableOpacity>
 
       <TouchableOpacity
-        onPress={() => setColorActive(turquoise)}
+        onPress={() => setColorActive(colors.palette.turquoise_bf)}
         activeOpacity={1}
-        style={[styles.ColorTag, { backgroundColor: turquoise }]}
+        style={[styles.ColorTag, { backgroundColor: colors.palette.turquoise_bf }]}
       >
-        {colorActive == turquoise ? (
+        {colorActive == colors.palette.turquoise_bf ? (
           <Image source={require('./assets/color-tick-gametable.png')} />
         ) : null}
       </TouchableOpacity>

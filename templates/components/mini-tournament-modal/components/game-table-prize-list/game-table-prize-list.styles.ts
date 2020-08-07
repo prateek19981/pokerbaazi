@@ -1,26 +1,25 @@
 import { TextStyle, ViewStyle, ImageStyle, StyleSheet } from 'react-native'
-import { Color } from '../../../../../app/utils/colors'
-import { fonts } from '../../../../../app/theme'
+import { colors, fonts } from '../../../../../app/theme'
 
 export const gameTablePrizeListStyles = StyleSheet.create({
   CardWrapper: {
     borderBottomWidth: 0.5,
-    borderColor: '#283B45',
+    borderColor: colors.palette.black_45,
   },
   CardContainer: {
     flexDirection: 'row',
     height: 40,
-    backgroundColor: Color.BLACK_2D,
+    backgroundColor: colors.palette.black_2d,
   } as ViewStyle,
   HeaderContainer: {
     flexDirection: 'row',
     height: 40,
-    backgroundColor: Color.BLACK_16,
+    backgroundColor: colors.palette.black_46,
   },
   Wrapper: {
     flexGrow: 1,
     justifyContent: 'center',
-    backgroundColor: Color.BLACK_2D,
+    backgroundColor: colors.palette.black_2d,
     paddingBottom: 35
   },
 
@@ -38,10 +37,10 @@ export const gameTablePrizeListStyles = StyleSheet.create({
   TableDetails: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: Color.WHITE,
+    color: colors.palette.white,
   },
 
   MainContainer: {
-    backgroundColor: Color.BLACK_2D
+    backgroundColor: colors.palette.black_2d
   }
 })

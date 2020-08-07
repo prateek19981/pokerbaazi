@@ -4,7 +4,7 @@ import {
   TextStyle,
   ViewStyle,
 } from 'react-native'
-import { fonts } from '../../../app/theme'
+import { colors, fonts } from '../../../app/theme'
 
 export const commonModalStyles = StyleSheet.create({
   Modal: {
@@ -14,26 +14,26 @@ export const commonModalStyles = StyleSheet.create({
     margin: 0,
   },
   Wrapper: {
-    backgroundColor: '#00000067',
+    backgroundColor: colors.palette.black_67,
     height: '100%',
     justifyContent: 'center',
   },
   PopupContainer: {
-    backgroundColor: '#182932',
-    borderColor: '#13181A',
+    backgroundColor: colors.palette.black_18,
+    borderColor: colors.palette.black_1a,
     height: 274,
     width: '100%',
     alignSelf: 'center',
   },
   HeaderText: {
-    color: '#ffffff',
+    color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 14,
     textAlign: 'center',
     marginVertical: 10,
   },
   ContentText: {
-    color: '#ffffff',
+    color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 14,
     textAlign: 'center',
@@ -41,7 +41,7 @@ export const commonModalStyles = StyleSheet.create({
     marginHorizontal: 24,
   },
   OkButtonContainer: {
-    backgroundColor: '#163646',
+    backgroundColor: colors.palette.black_46,
     borderRadius: 5,
     // bottom: 24,
     width: 113,
@@ -51,7 +51,7 @@ export const commonModalStyles = StyleSheet.create({
     marginHorizontal: 5,
   },
   ButtonText: {
-    color: '#ffffff',
+    color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 14,
     textAlign: 'center',

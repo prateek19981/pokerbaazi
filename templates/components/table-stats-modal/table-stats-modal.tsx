@@ -4,7 +4,7 @@ import { tableStatsModalStyles as styles } from './table-stats-modal.styles'
 import { observer, useObserver } from 'mobx-react-lite'
 import data from './data/data.json'
 import Pie from 'react-native-pie'
-import { Color } from '../../../app/utils/colors'
+import { colors } from "../../../app/theme"
 import { props } from 'ramda'
 import Modal from 'react-native-modal'
 export interface TableStatsModalProps {
@@ -62,7 +62,7 @@ export const TableStatsModal: Component<TableStatsModalProps> = memo(
     }
     return useObserver(() => (
       <Modal
-        backdropColor={'#00000099'}
+        backdropColor={colors.palette.black_99}
         useNativeDriver={false}
         isVisible={props.visible}
         backdropOpacity={1}
@@ -113,7 +113,7 @@ export const TableStatsModal: Component<TableStatsModalProps> = memo(
                 bounces={false}
                 keyExtractor={item => item.id}
                 ItemSeparatorComponent={() => {
-                  return <View style={{ width: '100%', height: 1, backgroundColor: '#283B45' }} />
+                  return <View style={{ width: '100%', height: 1, backgroundColor: colors.palette.black_45 }} />
                 }}
               />
             </View>
@@ -147,18 +147,18 @@ export const TableStatsModal: Component<TableStatsModalProps> = memo(
                   sections={[
                     {
                       percentage: 30,
-                      color: '#11B88B',
+                      color: colors.palette.green_8b,
                     },
                     {
                       percentage: 40,
-                      color: '#F29443',
+                      color: colors.palette.orange_43,
                     },
                     {
                       percentage: 30,
-                      color: '#E5164E',
+                      color: colors.palette.red_4e,
                     },
                   ]}
-                  backgroundColor={'#000000'}
+                  backgroundColor={colors.palette.black}
                   dividerSize={0}
                   strokeCap={'butt'}
                 />
@@ -174,14 +174,14 @@ export const TableStatsModal: Component<TableStatsModalProps> = memo(
                   sections={[
                     {
                       percentage: 50,
-                      color: '#11B88B',
+                      color: colors.palette.green_8b,
                     },
                     {
                       percentage: 50,
-                      color: '#F29443',
+                      color: colors.palette.orange_43,
                     },
                   ]}
-                  backgroundColor={'#000000'}
+                  backgroundColor={colors.palette.black}
                   dividerSize={0}
                   strokeCap={'butt'}
                 />
@@ -200,19 +200,19 @@ export const TableStatsModal: Component<TableStatsModalProps> = memo(
               <View style={{ marginLeft: 10 }}>
                 <View style={{ flexDirection: 'row', marginVertical: 7 }}>
                   <View
-                    style={{ width: 11, height: 11, backgroundColor: '#11B88B', marginRight: 5 }}
+                    style={{ width: 11, height: 11, backgroundColor: colors.palette.green_8b, marginRight: 5 }}
                   ></View>
                   <Text style={styles.PieChartDiscriptionText}>On SB : 1</Text>
                 </View>
                 <View style={{ flexDirection: 'row', marginVertical: 7 }}>
                   <View
-                    style={{ width: 11, height: 11, backgroundColor: '#F29443', marginRight: 5 }}
+                    style={{ width: 11, height: 11, backgroundColor: colors.palette.orange_43, marginRight: 5 }}
                   ></View>
                   <Text style={styles.PieChartDiscriptionText}>On BB : 1</Text>
                 </View>
                 <View style={{ flexDirection: 'row', marginVertical: 7 }}>
                   <View
-                    style={{ width: 11, height: 11, backgroundColor: '#E5164E', marginRight: 5 }}
+                    style={{ width: 11, height: 11, backgroundColor: colors.palette.red_4e, marginRight: 5 }}
                   ></View>
                   <Text style={styles.PieChartDiscriptionText}>Others : 1</Text>
                 </View>
@@ -220,13 +220,13 @@ export const TableStatsModal: Component<TableStatsModalProps> = memo(
               <View style={{ marginRight: -10 }}>
                 <View style={{ flexDirection: 'row', marginVertical: 7 }}>
                   <View
-                    style={{ width: 11, height: 11, backgroundColor: '#11B88B', marginRight: 5 }}
+                    style={{ width: 11, height: 11, backgroundColor: colors.palette.green_8b, marginRight: 5 }}
                   ></View>
                   <Text style={styles.PieChartDiscriptionText}>Showdown : 1</Text>
                 </View>
                 <View style={{ flexDirection: 'row', marginVertical: 7 }}>
                   <View
-                    style={{ width: 11, height: 11, backgroundColor: '#F29443', marginRight: 5 }}
+                    style={{ width: 11, height: 11, backgroundColor: colors.palette.orange_43, marginRight: 5 }}
                   ></View>
                   <Text style={styles.PieChartDiscriptionText}>No Showdown : 1</Text>
                 </View>

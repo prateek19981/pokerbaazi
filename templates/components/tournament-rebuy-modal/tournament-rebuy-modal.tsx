@@ -14,10 +14,11 @@ import { styles } from './tournament-rebuy-modal.styles'
 import { RangeSlider } from '../../../app/components/range-slider/range-slider'
 import { debounce } from 'lodash'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
-import { Color } from '../../../app/utils/colors'
+// import { Color } from '../../../app/utils/colors'
 import ReBuyIcon from './assets/auto-re-buy-icon.svg'
 import InfoIcon from './assets/InfoIcon.svg'
 import Modal from 'react-native-modal'
+import { colors } from '../../../app/theme'
 
 interface TournamentRebuyModalProps {
   balance?: string
@@ -160,8 +161,8 @@ export const TournamentRebuyModal: Component<TournamentRebuyModalProps> = memo(
                   size={40}
                   width={2}
                   fill={progressPercents}
-                  tintColor={Color.BLUE_06}
-                  backgroundColor={Color.BLACK_1A}
+                  tintColor={colors.palette.blue_06}
+                  backgroundColor={colors.palette.black_a1a}
                   children={() => <Text style={styles.progressNumber}>{progressPercents / 5}</Text>}
                 />
               </View>
@@ -223,8 +224,8 @@ export const TournamentRebuyModal: Component<TournamentRebuyModalProps> = memo(
                       styles.AutoButton,
                       item.isActive ? styles.AutoButtonShadow : null,
                       {
-                        borderColor: item.isActive ? Color.BLUE_06 : Color.BLACK_17,
-                        backgroundColor: item.isActive ? Color.BLUE_18 : Color.BLACK_17,
+                        borderColor: item.isActive ? colors.palette.blue_06 : colors.palette.black_24,
+                        backgroundColor: item.isActive ? colors.palette.blue_48 : colors.palette.black_24,
                       },
                     ]}
                   >

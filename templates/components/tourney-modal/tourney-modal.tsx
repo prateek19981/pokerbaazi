@@ -5,6 +5,7 @@ import { TourneyModalProps } from './tourney-modal.props'
 import Modal from 'react-native-modal'
 import InfoIcon from './assets/info-icon.svg'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+import { colors } from '../../../app/theme'
 
 /**
  * This is a React functional component, ready to
@@ -41,7 +42,7 @@ export const TourneyModal: Component<TourneyModalProps> = memo(
 
     return (
       <Modal
-        backdropColor={'#00000099'}
+        backdropColor={colors.palette.black_99}
         useNativeDriver={false}
         isVisible={props.visible}
         backdropOpacity={1}
@@ -63,8 +64,8 @@ export const TourneyModal: Component<TourneyModalProps> = memo(
           <Svg width="219" height="74" style={styles.SvgContainer}>
             <Defs>
               <LinearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-                <Stop offset="0" stopColor="#163646" stopOpacity="1" />
-                <Stop offset="1" stopColor="#0D1B22" stopOpacity="1" />
+                <Stop offset="0" stopColor={colors.palette.black_46} stopOpacity="1" />
+                <Stop offset="1" stopColor={colors.palette.black_22} stopOpacity="1" />
               </LinearGradient>
             </Defs>
             <Rect
@@ -75,7 +76,7 @@ export const TourneyModal: Component<TourneyModalProps> = memo(
               width="219"
               height="74"
               strokeWidth="0"
-              stroke="rgb(0,0,0)"
+              stroke={colors.palette.black}
               fill="url(#grad)"
             />
             <View style={styles.BlindUpTitleView}>
@@ -92,8 +93,8 @@ export const TourneyModal: Component<TourneyModalProps> = memo(
           <Svg width="100%" height="275" style={styles.SvgContainer}>
             <Defs>
               <LinearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-                <Stop offset="0" stopColor="#163646" stopOpacity="1" />
-                <Stop offset="1" stopColor="#0D1B22" stopOpacity="1" />
+                <Stop offset="0" stopColor={colors.palette.black_46} stopOpacity="1" />
+                <Stop offset="1" stopColor={colors.palette.black_22} stopOpacity="1" />
               </LinearGradient>
             </Defs>
             <Rect
@@ -104,7 +105,7 @@ export const TourneyModal: Component<TourneyModalProps> = memo(
               width="100%"
               height="275"
               strokeWidth="0"
-              stroke="rgb(0,0,0)"
+              stroke={colors.palette.black}
               fill="url(#grad)"
             />
             {props.tourneyBounty != true ? (

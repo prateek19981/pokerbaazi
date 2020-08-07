@@ -7,6 +7,7 @@ import { styles } from './tournament-break-modal.styles'
 import { useObserver } from 'mobx-react-lite'
 import Break from './assets/break.svg'
 import { Svg, Rect, Defs, LinearGradient, Stop } from 'react-native-svg'
+import { colors } from '../../../app/theme'
 
 export interface TournamentBreakModalProps {
   // isVisible?: boolean
@@ -71,7 +72,7 @@ export const TournamentBreakModal: Component<TournamentBreakModalProps> = ({
   //'#00000099'
   return useObserver(() => (
     <Modal
-      backdropColor={'#00000099'}
+      backdropColor={colors.palette.black_99}
       useNativeDriver={false}
       isVisible={props.visible}
       backdropOpacity={0}
@@ -101,8 +102,8 @@ export const TournamentBreakModal: Component<TournamentBreakModalProps> = ({
         <Svg width="219" height="74">
           <Defs>
             <LinearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor="#163646" stopOpacity="1" />
-              <Stop offset="1" stopColor="#0D1B22" stopOpacity="1" />
+              <Stop offset="0" stopColor={colors.palette.black_46} stopOpacity="1" />
+              <Stop offset="1" stopColor={colors.palette.black_22} stopOpacity="1" />
             </LinearGradient>
           </Defs>
           <Rect
@@ -113,7 +114,7 @@ export const TournamentBreakModal: Component<TournamentBreakModalProps> = ({
             width="219"
             height="74"
             strokeWidth="0"
-            stroke="rgb(0,0,0)"
+            stroke={colors.palette.black}
             fill="url(#grad)"
           />
           <View style={styles.BreakModal}>
@@ -129,8 +130,8 @@ export const TournamentBreakModal: Component<TournamentBreakModalProps> = ({
               <Svg width="28" height="39" style={styles.SVGLabel}>
                 <Defs>
                   <LinearGradient id="grad1" x1="0" y1="0" x2="0" y2="1">
-                    <Stop offset="0" stopColor="#FFFFFF" stopOpacity="1" />
-                    <Stop offset="1" stopColor="#A3A0A0" stopOpacity="1" />
+                    <Stop offset="0" stopColor={colors.palette.white} stopOpacity="1" />
+                    <Stop offset="1" stopColor={colors.palette.white_a0} stopOpacity="1" />
                   </LinearGradient>
                 </Defs>
                 <Rect x="0" y="0" width="28" rx={'2'} ry={'2'} height="39" fill="url(#grad1)" />
@@ -141,8 +142,8 @@ export const TournamentBreakModal: Component<TournamentBreakModalProps> = ({
               <Svg width="28" height="39" style={styles.SVGLabel}>
                 <Defs>
                   <LinearGradient id="grad2" x1="0" y1="0" x2="0" y2="1">
-                    <Stop offset="0" stopColor="#FFFFFF" stopOpacity="1" />
-                    <Stop offset="1" stopColor="#A3A0A0" stopOpacity="1" />
+                    <Stop offset="0" stopColor={colors.palette.white} stopOpacity="1" />
+                    <Stop offset="1" stopColor={colors.palette.white_a0} stopOpacity="1" />
                   </LinearGradient>
                 </Defs>
                 <Rect x="0" y="0" width="28" rx={'2'} ry={'2'} height="39" fill="url(#grad2)" />
@@ -156,8 +157,8 @@ export const TournamentBreakModal: Component<TournamentBreakModalProps> = ({
               <Svg width="28" height="39" style={styles.SVGLabel}>
                 <Defs>
                   <LinearGradient id="grad3" x1="0" y1="0" x2="0" y2="1">
-                    <Stop offset="0" stopColor="#FFFFFF" stopOpacity="1" />
-                    <Stop offset="1" stopColor="#A3A0A0" stopOpacity="1" />
+                    <Stop offset="0" stopColor={colors.palette.white} stopOpacity="1" />
+                    <Stop offset="1" stopColor={colors.palette.white_a0} stopOpacity="1" />
                   </LinearGradient>
                 </Defs>
                 <Rect x="0" y="0" width="28" height="39" rx={'2'} ry={'2'} fill="url(#grad3)" />
@@ -168,8 +169,8 @@ export const TournamentBreakModal: Component<TournamentBreakModalProps> = ({
               <Svg width="28" height="39" style={styles.SVGLabel}>
                 <Defs>
                   <LinearGradient id="grad4" x1="0" y1="0" x2="0" y2="1">
-                    <Stop offset="0" stopColor="#FFFFFF" stopOpacity="1" />
-                    <Stop offset="1" stopColor="#A3A0A0" stopOpacity="1" />
+                    <Stop offset="0" stopColor={colors.palette.white} stopOpacity="1" />
+                    <Stop offset="1" stopColor={colors.palette.white_a0} stopOpacity="1" />
                   </LinearGradient>
                 </Defs>
                 <Rect x="0" y="0" width="28" height="39" rx={'2'} ry={'2'} fill="url(#grad4)" />

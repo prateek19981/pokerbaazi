@@ -1,10 +1,10 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { Color } from '../../../app/utils/colors'
-import { fonts } from '../../../app/theme'
+// import { Color } from '../../../app/utils/colors'
+import { colors, fonts } from '../../../app/theme'
 
 export const styles = StyleSheet.create({
   AddOnButton: {
-    backgroundColor: Color.GREEN_02,
+    backgroundColor: colors.palette.green_4e,
     height: 35,
     width: 115,
     borderRadius: 5,
@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   AddOnButtonText: {
-    color: Color.WHITE,
+    color: colors.palette.white,
     fontSize: 14,
     fontFamily: fonts.medium,
   },
@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   BreakLabel: {
-    color: Color.WHITE,
+    color: colors.palette.white,
     fontSize: 10,
     fontFamily: fonts.regular,
     marginLeft: 5,
@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
     fontFamily: 'FiraSans-Regular',
     fontSize: 29,
     textAlign: 'center',
-    color: Color.BLACK,
+    color: colors.palette.black,
     lineHeight: 39,
   },
   Modal: {

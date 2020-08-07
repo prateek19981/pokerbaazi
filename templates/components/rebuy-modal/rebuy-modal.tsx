@@ -4,8 +4,9 @@ import { View, Text, TouchableOpacity } from 'react-native'
 import { styles } from './rebuy-modal.styles'
 import { RebuyModalProps } from './rebuy-modal.props'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
-import { Color } from '../../../app/utils/colors'
+// import { Color } from '../../../app/utils/colors'
 import Modal from 'react-native-modal'
+import { colors } from "../../../app/theme"
 
 /**
  * This is a React functional component, ready to
@@ -69,8 +70,8 @@ export const RebuyModal: Component<RebuyModalProps> = memo(
                   size={40}
                   width={2}
                   fill={progressPercents}
-                  tintColor={Color.BLUE_06}
-                  backgroundColor={Color.BLACK_1A}
+                  tintColor={colors.palette.blue_06}
+                  backgroundColor={colors.palette.black_1a}
                   children={() => <Text style={styles.ProgressNumber}>{progressPercents / 5}</Text>}
                 />
               </View>
