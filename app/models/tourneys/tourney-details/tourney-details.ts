@@ -4,6 +4,7 @@ import { TourneyPlayerEntryModel } from './player-entry'
 import { TourneyPrizeModel } from './prize'
 import { TourneyTableModel } from './table'
 import { StakeDetailsModel } from './stake-details'
+import { WinnerListModel } from './winner-list'
 
 export const defaultTourneyDetailsModelValues = {
   isLoading: true,
@@ -17,13 +18,17 @@ export const defaultTourneyDetailsModelValues = {
   status: 0,
   buyIn: 0,
   startingStake: 0,
-  averageStake: 0,
-  breakIn: 0,
+  averageStake: '0',
+  breakIn: '0',
   currentLevel: '',
   addOns: 0,
   lateRegEndTime: 0,
   rebuyInCount: 0,
   isRegistered: false,
+  tournamentWinnerList: null,
+  regStartTime: '',
+  regButtonType: '1',
+  satelliteCount: 0,
 }
 
 export const TourneyDetailsModel = types
@@ -32,6 +37,7 @@ export const TourneyDetailsModel = types
     isLoading: types.boolean,
     playerEntriesList: types.optional(types.array(TourneyPlayerEntryModel), []),
     tableList: types.optional(types.array(TourneyTableModel), []),
+    satelliteTableList: types.optional(types.array(TourneyTableModel), []),
     prizeList: types.optional(types.array(TourneyPrizeModel), []),
     stakeDetails: types.optional(types.array(StakeDetailsModel), []),
     description: types.string,
@@ -40,28 +46,36 @@ export const TourneyDetailsModel = types
     status: types.number,
     buyIn: types.number,
     startingStake: types.number,
-    averageStake: types.number,
-    breakIn: types.number,
+    averageStake: types.string,
+    breakIn: types.string,
     currentLevel: types.string,
     addOns: types.number,
     lateRegEndTime: types.number,
     rebuyInCount: types.number,
+    regStartTime: types.string,
+    regButtonType: types.string,
+    satelliteCount: types.number,
     isRegistered: types.boolean,
+    winnerList: types.maybeNull(types.array(WinnerListModel)),
   })
   .views(self => ({
     get lobbyConnector() {
       return getParent<Tourneys>(self).lobbyConnector
     },
+
+    get satelliteTablesList() {
+      return self.tableList.filter(ele => {
+        return ele.status === 1
+      })
+    },
   }))
   .actions(self => ({
     setData(data) {
       Object.keys(data).forEach(key => (self[key] = data[key]))
-      console.tron.log('setData', self)
       self.isLoading = false
     },
     setRegStatus(data) {
       self.isRegistered = data.isRegistered
-      // console.log('isRegistered', self.isRegistered, data)
     },
   }))
   .actions(self => ({
