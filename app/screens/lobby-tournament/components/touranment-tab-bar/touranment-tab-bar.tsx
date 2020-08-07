@@ -6,13 +6,14 @@ import {
 import Animated from 'react-native-reanimated'
 import { TouranmentTabBarProps } from './touranment-tab-bar.props'
 import { styles } from './touranment-tab-bar.styles'
-import { LobbyTournamentBanner } from '..'
+import { LobbyTournamentBanner, FilterButtons } from '..'
 import { Device } from '../../../../utils'
 
 import AllActiveIcon from '../../assets/all-active-icon.svg'
 import SatellitesIcon from '../../assets/satellites-icon.svg'
 import NpsIcon from '../../assets/nps-icon.svg'
 import PplIcon from '../../assets/ppl-icon.svg'
+import { useStores } from '../../../../models'
 
 const getIcon = (index) => {
   switch (index) {
@@ -34,6 +35,7 @@ const {
 
 export const TournamentTabBar: React.FunctionComponent<TouranmentTabBarProps> = ({ state, descriptors, navigation, position, tables, setTables }) => {
   const TAB_WITH = windowWidth / state.routes.length
+  const store = useStores()
   return (
     <View>
       <View style={styles.TabsContainer}>
@@ -104,6 +106,7 @@ export const TournamentTabBar: React.FunctionComponent<TouranmentTabBarProps> = 
           )
         })}
       </View>
+      <FilterButtons filterDetails2={store.TourneyStore.tourney.filterDetails} filterDetails={store.CashGameStore.groups.filterDetails} />
       <LobbyTournamentBanner />
     </View>
   )

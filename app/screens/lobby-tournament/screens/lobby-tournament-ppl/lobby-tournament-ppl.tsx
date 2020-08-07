@@ -6,7 +6,7 @@ import styles from '../../lobby-tournament.styles'
 
 import { InternetConnectionErrorState, LobbyLoader } from '../../../../components'
 
-import { LobbyTournamentFilterButtonsPanel, LobbyTournamentsList } from '../../components'
+import { LobbyTournamentsList } from '../../components'
 
 import { useIsFocused } from '@react-navigation/native'
 import NetInfo from '@react-native-community/netinfo'
@@ -42,9 +42,9 @@ export const LobbyTournamentPpl: React.FunctionComponent<LobbyExploreScreenProps
   return (
     <View style={styles.ContentContainer}>
       {count !== 0 ? <><View style={styles.FiltersContainer}>
-        <LobbyTournamentFilterButtonsPanel
-          filters={['Upcoming', 'Featured', 'Hide Satellites', 'My Tickets']}
-        />
+        {/* <LobbyTournamentFilterButtonsPanel */}
+        {/*  filters={['Upcoming', 'Featured', 'Hide Satellites', 'My Tickets']} */}
+        {/* /> */}
       </View>
       {internetConnectionStatus ? (
         <InternetConnectionErrorState connectionStatus={getConnectionStatus}/>
