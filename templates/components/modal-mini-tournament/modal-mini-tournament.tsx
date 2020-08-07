@@ -4,9 +4,8 @@ import { Platform, Text, TouchableOpacity, View, ViewStyle } from 'react-native'
 import Modal from 'react-native-modal'
 import { useNavigation } from '@react-navigation/native'
 // import { useStores } from "../models"
-// import { color } from '../../../../theme'
 import { GameTableTournamentHeader } from './components/game-table-tournament-header/game-table-tournament-header'
-import { styles } from './mini-tournament-modal.styles'
+import { styles } from './modal-mini-tournament.styles'
 
 import { colors } from '../../../app/theme'
 import { Device } from '../../../app/utils'
@@ -16,12 +15,12 @@ import { GameTableRankingList } from './components/game-table-ranking-list/game-
 import { GameTableTablesList } from './components/game-table-tables-list/game-table-tables-list'
 import { GameTableBlindList } from './components/game-table-blind-list/game-table-blind-list'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { MiniTournamentModalProps } from './mini-tournament-modal.props'
+import { ModalMiniTournamentProps } from './modal-mini-tournament.props'
 
 const isIOS = Platform.OS === 'ios'
 const Tab = createMaterialTopTabNavigator()
 
-export const MiniTournamentModal: Component<MiniTournamentModalProps> = memo(({ ...props }) => {
+export const ModalMiniTournament: Component<ModalMiniTournamentProps> = memo(({ ...props }) => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
@@ -31,7 +30,7 @@ export const MiniTournamentModal: Component<MiniTournamentModalProps> = memo(({ 
   const navigation = useNavigation()
   return (
     <Modal
-      backdropColor={'#00000099'}
+      backdropColor={colors.palette.black_90}
       useNativeDriver={false}
       isVisible={props.visible}
       backdropOpacity={1}

@@ -7,12 +7,12 @@ import Emoji from './assets/emoji.svg'
 import * as Progress from 'react-native-progress'
 import { CardView } from '../../../app/components/card-view/card-view'
 import Modal from 'react-native-modal'
-import { opponentModalStyles as styles } from './opponent-modal.styles'
-import { OpponentModalProps } from './opponent-modal.props'
+import { modalOpponentStyles as styles } from './modal-opponent.styles'
+import { ModalOpponentProps } from './modal-opponent.props'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import GunFox from './assets/gunfox-lottie.json'
 import LottieView from 'lottie-react-native'
-import Preset from './opponent-modal.presets'
+import Preset from './modal-opponent.presets'
 import { colors } from "../../../app/theme"
 
 /**
@@ -21,7 +21,7 @@ import { colors } from "../../../app/theme"
  * Component description here for TypeScript tips.
  */
 
-export const OpponentModal: Component<OpponentModalProps> = memo(props => {
+export const ModalOpponent: Component<ModalOpponentProps> = memo(props => {
   const [headerActive, setHeaderActive] = useState('stats')
   const [colorActive, setColorActive] = useState(colors.palette.blue_bf)
   const [inputPopup, setInputPopup] = useState(false)
@@ -48,9 +48,9 @@ export const OpponentModal: Component<OpponentModalProps> = memo(props => {
       <Text style={styles.OrangeProgressBarText}>WTSD</Text>
       <Progress.Bar
         progress={0.18}
-        color={'#EF9F42'}
-        borderColor={'black'}
-        unfilledColor={'#438DE3'}
+        color={colors.palette.yellow_42}
+        borderColor={colors.palette.black}
+        unfilledColor={colors.palette.blue_e3}
         width={257}
       />
       <Text style={styles.BlueProgressBarText}>WSD</Text>
@@ -182,7 +182,7 @@ export const OpponentModal: Component<OpponentModalProps> = memo(props => {
   const notesInputContainer = () => (
     // <SafeAreaView style={styles.NotesInputWrapper}>
     <Modal
-      backdropColor={'#00000099'}
+      backdropColor={colors.palette.black_90}
       useNativeDriver={true}
       isVisible={inputPopup}
       onSwipeComplete={() => {
@@ -211,7 +211,7 @@ export const OpponentModal: Component<OpponentModalProps> = memo(props => {
             maxLength={250}
             placeholder={'Type here for player notes'}
             style={[styles.Input, { color: colorActive }]}
-            placeholderTextColor={'#828683'}
+            placeholderTextColor={colors.palette.grey_83}
           />
         </TouchableOpacity>
         <Text style={styles.StaticNoteText}>
@@ -274,7 +274,7 @@ export const OpponentModal: Component<OpponentModalProps> = memo(props => {
   )
   return inputPopup != true ? (
     <Modal
-      backdropColor={'#00000099'}
+      backdropColor={colors.palette.black_90}
       useNativeDriver={true}
       isVisible={props.visible}
       backdropOpacity={1}

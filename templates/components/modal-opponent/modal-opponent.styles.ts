@@ -1,7 +1,7 @@
 import { Dimensions, ImageStyle, TextStyle, ViewStyle, StyleSheet } from "react-native";
 import { colors, fonts } from "../../../app/theme";
 
-export const opponentModalStyles = StyleSheet.create({
+export const modalOpponentStyles = StyleSheet.create({
   Wrapper: {
     justifyContent: "center",
     alignItems: "center",

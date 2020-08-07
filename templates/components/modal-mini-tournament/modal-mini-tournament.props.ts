@@ -1,6 +1,6 @@
 
 
-export interface MiniTournamentModalProps {
+export interface ModalMiniTournamentProps {
 
   /**
    * For showing modal

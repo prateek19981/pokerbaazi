@@ -1,7 +1,7 @@
 import { KeyboardTypeOptions } from 'react-native'
 
 
-export interface OpponentModalProps {
+export interface ModalOpponentProps {
   /**
    * route from which you are opening the popup ( routeName = CashGame for CASH_GAME_LIST ) ( routeName = Tournament for TOURNAMENT_LIST )
    */

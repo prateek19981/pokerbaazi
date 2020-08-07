@@ -38,8 +38,8 @@ import { debounce } from "lodash";
 
 import { ModalAddon } from '../modal-addon/modal-addon'
 import { ModalCommon } from '../modal-common/modal-common'
-import { MiniTournamentModal } from '../mini-tournament-modal/mini-tournament-modal'
-import { OpponentModal } from '../opponent-modal/opponent-modal'
+import { ModalMiniTournament } from '../modal-mini-tournament/modal-mini-tournament'
+import { ModalOpponent } from '../modal-opponent/modal-opponent'
 import { RebuyModal } from '../rebuy-modal/rebuy-modal'
 import { TableStatsModal } from '../table-stats-modal/table-stats-modal'
 import { ThemeModal } from '../theme-modal/theme-modal'
@@ -86,7 +86,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
       <View style={styles.table}>
         {
           <View style={{ opacity: showOpponentPopup ? 1 : 0 }}>
-            <OpponentModal
+            <ModalOpponent
               routeName={"Tournament"}
               keyName={"opponent"}
               visible={showOpponentPopup}
@@ -98,7 +98,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showSelfPopup ? 1 : 0 }}>
-            <OpponentModal
+            <ModalOpponent
               routeName={"CashGame"}
               keyName={"self"}
               visible={showSelfPopup}
@@ -196,7 +196,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showMiniLobbyPopup ? 1 : 0 }}>
-            <MiniTournamentModal
+            <ModalMiniTournament
               visible={showMiniLobbyPopup}
               toggleModal={() => setMiniLobbyPopup(!showMiniLobbyPopup)}
             />
