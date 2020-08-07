@@ -9,10 +9,16 @@ interface State {
 }
 
 export interface TouranmentTabBarProps {
-  state?: State;
-  descriptors?: object;
-  navigation?: Navigation;
-  position?: number;
-  tables?: Array<string>;
-  setTables?: (arg) => void
+  // state?: State;
+  // descriptors?: object;
+  // navigation?: Navigation;
+  // position?: number;
+  // tables?: Array<string>;
+  // setTables?: (arg) => void
+  state?: any,
+  descriptors?: any,
+  navigation?: any,
+  position?: any,
+  tables?: any,
+  setTables?: any,
 }
