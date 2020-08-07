@@ -13,20 +13,24 @@ import {
   CashierTransactionsScreen,
   CashierVerificationScreen,
   CashierWithdrawScreen,
+  GuestLoginScreen,
+  GuestRegisterCodeScreen,
+  GuestRegisterScreen,
+  GuestWelcomeScreen,
   LobbyCashGamesScreen,
+  LoginPassword,
+  LoginUsername,
   LobbyCashGamesFilterModal,
   LobbyCashGamesModal,
   StartScreen,
   TourneysListItemModal,
   TourneysListSatelliteModal,
   TourneysListScreen,
+  TourneysDetailsScreen,
   ModalScreen,
-  LoginUsername,
-  LoginPassword,
-  GuestWelcomeScreen,
-  GuestLoginScreen,
-  GuestRegisterScreen,
-  GuestRegisterCodeScreen,
+  WebviewScreen,
+  LobbyTournament,
+  TournamentFilterModal,
 } from '../screens'
 
 import { StorybookRoot } from '../../storybook'
@@ -34,6 +38,9 @@ import { StorybookRoot } from '../../storybook'
 import { LobbyNavigator } from './lobby-navigator'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '../models'
+
+// import { useStores } from '../models'
+// import { observer } from 'mobx-react-lite'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -69,6 +76,8 @@ export type RootParamList = {
   TourneysList: undefined
   TourneysListItem: undefined
   TourneysListSatellite: undefined
+  TourneysDetails: undefined
+  TournamentFilterModal: undefined
 
   ScreenLoginCredentials: undefined
   ScreenLoginPassword: undefined
@@ -76,6 +85,8 @@ export type RootParamList = {
   LoginPassword: undefined
 
   Modal: undefined
+  Webview: undefined
+  LobbyTournament: undefined
 }
 
 const Stack = createNativeStackNavigator<RootParamList>()
@@ -91,7 +102,8 @@ const RootStack = observer(() => {
         <>
           <Stack.Screen name="Start" component={StartScreen} />
           <Stack.Screen name="Storybook" component={StorybookRoot} />
-          {/* <Stack.Screen name="Tests" component={TestsScreen}/> */}
+          <Stack.Screen name="Webview" component={WebviewScreen} options={{ headerShown: true }} />
+          {/* <Stack.Screenname="Tests" component={TestsScreen}/> */}
           <Stack.Screen name="LoginUsername" component={LoginUsername} />
           <Stack.Screen name="LoginPassword" component={LoginPassword} />
 
@@ -108,6 +120,8 @@ const RootStack = observer(() => {
           <Stack.Screen name="TourneysList" component={TourneysListScreen} />
           <Stack.Screen name="TourneysListItem" component={TourneysListItemModal} />
           <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal} />
+          <Stack.Screen name="TourneysDetails" component={TourneysDetailsScreen} />
+          <Stack.Screen name="LobbyTournament" component={LobbyTournament} />
 
           <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen} />
           <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen} />
@@ -129,6 +143,15 @@ const RootStack = observer(() => {
               contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
             }}
             component={LobbyCashGamesModal}
+          />
+
+          <Stack.Screen
+            name="TournamentFilterModal"
+            options={{
+              stackPresentation: 'formSheet',
+              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
+            }}
+            component={TournamentFilterModal}
           />
 
           <Stack.Screen

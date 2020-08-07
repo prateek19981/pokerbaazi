@@ -3,7 +3,7 @@ import { Text, View, InteractionManager, Platform } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { listStyles as styles } from './list.styles'
-import { ListItem } from '..'
+import { ListItem } from '../list-item/list-item'
 import { LobbyCashGamesItemInterface } from '../list-item/list-item.props'
 import { AnimatedFlatList, PlaceholderContainer } from '../../../../components'
 import { Device } from '../../../../utils'
@@ -44,7 +44,7 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
 
   const navigation = useNavigation()
 
-  const { isLoading, filteredList, getCashGameList } = groups
+  const { isLoading, filteredList, getCashGameGroupList } = groups
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isMount, setMount] = useState(false)
@@ -78,7 +78,7 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
   const onRefresh = async () => {
     try {
       setRefreshing(true)
-      await getCashGameList()
+      await getCashGameGroupList()
     } finally {
       setRefreshing(false)
     }
@@ -86,7 +86,7 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
-      getCashGameList()
+      getCashGameGroupList()
 
       // fix: transition animation
       setTimeout(() => {
@@ -109,15 +109,16 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
 
   const isPlaceholderVisible = !isMount || isLoading
 
+  // TODO: fix conditions
   return (
     <View style={styles.Wrapper}>
       <AnimatedFlatList
-        isEmptyList={!filteredList.length && !isShimmerFinished && !isPlaceholderVisible}
+        isEmptyList={!filteredList.length && isShimmerFinished && !isPlaceholderVisible}
         shouldAnimate={!isLoading && !isRefreshing && isShimmerFinished && !isPlaceholderVisible}
         itemHeight={ITEM_HEIGHT}
         layoutMargin={12}
         contentContainerStyle={styles.FlatList}
-        data={isLoading && !isShimmerFinished ? placeholderData : filteredList}
+        data={isLoading && isPlaceholderVisible && !isRefreshing ? placeholderData : filteredList}
         bounces={true}
         overScrollMode={'always'}
         scrollPosition={null}
@@ -139,7 +140,6 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
             placeholders={placeholdersData}
             itemsOnOneTile={7}
             tileHeight={ITEM_HEIGHT}
-            fadeDelay={500}
           />
         }
       />

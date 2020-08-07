@@ -1,14 +1,16 @@
 import { LobbyConnector } from '../../connector'
 
 async function rejoinTourneyTable(this: LobbyConnector, tournamentId, gameType) {
+  const session = this.getSession()
+
   const request = {
     type: 'TournamentJoinNowTableRequest',
     classObj: {
       tournamentId: tournamentId,
       gameType: gameType,
-      userId: this._session.USER_ID,
-      userName: this._session.USERNAME,
-      sessionId: this._session.SESSION_ID,
+      userId: session.USER_ID,
+      userName: session.USERNAME,
+      sessionId: session.SESSION_ID,
     },
   }
 

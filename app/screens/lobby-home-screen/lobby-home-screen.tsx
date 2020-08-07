@@ -1,15 +1,17 @@
 import React, { FunctionComponent, useCallback } from 'react'
-import { Animated, StatusBar, View, InteractionManager } from 'react-native'
+import { Animated, InteractionManager, StatusBar, View } from 'react-native'
 import Svg, { Ellipse } from 'react-native-svg'
-import { useNavigation, DrawerActions, useIsFocused } from '@react-navigation/native'
+import { DrawerActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { Header } from 'react-native-elements'
 
-import { Carousel, Pagination, HeaderIcon, AvatarIcon } from '../../components'
+import { AvatarIcon, Carousel, HeaderIcon, Pagination } from '../../components'
 import { colors } from '../../theme'
 import { Device } from '../../utils'
 
-import { styles, tinyCarousel, mainCarousel } from './lobby-home-screen.styles'
+import { mainCarousel, styles, tinyCarousel } from './lobby-home-screen.styles'
 import { MainCard, TinyCard } from './components'
+import { observer } from 'mobx-react-lite'
+import { useStores } from '../../models'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -40,17 +42,18 @@ const getMainCardInfo = () => {
 
   return {
     showStats,
-    showImage
+    showImage,
   }
 }
 
-export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
+export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = observer((props) => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
+  const rootStore = useStores()
 
   const {
     showStats,
-    showImage
+    showImage,
   } = getMainCardInfo()
 
   const renderMainItem = useCallback(({ item, animatedValue, index }) => {
@@ -58,14 +61,14 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
       scale: animatedValue.interpolate({
         inputRange: [index - 1, index, index + 1],
         outputRange: [0.75, 1, 0.75],
-        extrapolate: 'clamp'
-      })
+        extrapolate: 'clamp',
+      }),
     }, {
       translateX: animatedValue.interpolate({
         inputRange: [index - 1, index, index + 1],
         outputRange: [-50, 0, 50],
-        extrapolate: 'clamp'
-      })
+        extrapolate: 'clamp',
+      }),
     }]
 
     const switchTo = (preset) => {
@@ -78,7 +81,7 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
             // navigation.navigate('LobbyOfc')
             break
           default:
-            navigation.navigate('LobbyCashGames')
+            navigation.navigate('LobbyTournament')
             break
         }
       })
@@ -91,9 +94,10 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
         <MainCard
           preset={item}
           totalPlayersCount={3}
-          // onViewTapped={switchTo}
-          onViewTapped={() => {}}
-          onSeatTapped={() => {}}
+          onViewTapped={switchTo}
+          // onViewTapped={() => {}}
+          onSeatTapped={() => {
+          }}
           showEyeButton={true}
           showImage={showImage}
           showStats={showStats}
@@ -105,7 +109,7 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
   }, [props.toolTip, props.toggleToolTip])
 
   const renderTinyItem = useCallback(({ item }) => (
-    <TinyCard preset={item} />
+    <TinyCard preset={item}/>
   ), [])
 
   const renderTinyPagination = useCallback(({ data, animatedValue }) => (
@@ -114,8 +118,7 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
 
   // @ts-ignore
   const getLeftComponent = () => (
-    <AvatarIcon
-      icon="avatar-1"
+    <AvatarIcon icon={rootStore.UserInfoStore.avatarImage}
       style={styles.AvatarIcon}
       onPress={() => navigation.dispatch(DrawerActions.toggleDrawer())}
     />
@@ -131,14 +134,14 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
   return (
     <View style={styles.Root}>
       <Svg height="160" width="100%" style={styles.BackgroundImage}>
-        <Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.palette.blue04} />
+        <Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.palette.blue04}/>
       </Svg>
       <Header
         containerStyle={styles.Header}
         leftComponent={getLeftComponent()}
         rightComponent={getRightComponent()}
       />
-      <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.blue04} />
+      <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.blue04}/>
       <View
         style={[styles.Card, {
           height: tinyCarousel.height,
@@ -169,4 +172,4 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = props => {
       />
     </View>
   )
-}
+})

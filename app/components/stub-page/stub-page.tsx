@@ -3,7 +3,10 @@ import { StatusBar, StatusBarStyle, Text, TouchableOpacity, View } from 'react-n
 import { styles } from './stub-page.styles'
 import { Button } from 'react-native-elements'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { AvatarIcon, HeaderIcon } from '..'
+import { observer } from 'mobx-react-lite'
+import { useStores } from '../../models'
+import { AvatarIcon } from '../avatar-icon/avatar-icon'
+import { HeaderIcon } from '../header-icon/header-icon'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device } from '../../utils'
 
@@ -17,7 +20,7 @@ interface StubPageProps {
   screenLinks?: { [key: string]: string }
 }
 
-export const StubPage: React.FunctionComponent<StubPageProps> = (props) => {
+export const StubPage: React.FunctionComponent<StubPageProps> = observer((props) => {
   const {
     barStyle = null,
     modal = false,
@@ -29,10 +32,12 @@ export const StubPage: React.FunctionComponent<StubPageProps> = (props) => {
     children = [],
   } = props
 
+  const rootStore = useStores()
+
   const navigation = useNavigation()
 
   const sideLeft = () => (
-    <AvatarIcon icon="avatar-1"/>
+    <AvatarIcon icon={rootStore.UserInfoStore.avatarImage}/>
   )
 
   const sideRight = () => (
@@ -91,4 +96,4 @@ export const StubPage: React.FunctionComponent<StubPageProps> = (props) => {
 
     </SafeAreaView>
   )
-}
+})

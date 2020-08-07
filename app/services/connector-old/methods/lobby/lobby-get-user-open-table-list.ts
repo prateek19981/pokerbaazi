@@ -1,11 +1,13 @@
 import { LobbyConnector } from '../../connector'
 
 async function getUserOpenTableList(this: LobbyConnector, lobbyId, gameType, gameId) {
+  const session = this.getSession()
+
   const request = {
     type: 'userPlayedTableRequest',
     classObj: {
-      sessionId: this._session.SESSION_ID,
-      userId: this._session.USER_ID,
+      sessionId: session.SESSION_ID,
+      userId: session.USER_ID,
       gameType: gameType,
       lobbyId: lobbyId,
       gameId: gameId,

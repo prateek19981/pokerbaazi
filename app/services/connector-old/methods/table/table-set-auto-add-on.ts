@@ -1,12 +1,15 @@
 import { TableConnector } from '../../connector'
 
 async function setAutoAddOn(this: TableConnector, roomId, addonTarget, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'AutoAddonTargetRequest',
     classObj: {
       addonTarget: addonTarget,
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

@@ -25,7 +25,6 @@ export const TourneyListModel = types
         return isAllowed
       })
       self.filterDetails.sortList(filteredList)
-      // console.log('filteredList', filteredList)
       return filteredList
     },
 
@@ -49,6 +48,7 @@ export const TourneyListModel = types
         self.setList(data)
         self.lobbyConnector.removeListener('tourneyGroupListResponse', listener)
       }
+
       try {
         self.lobbyConnector.on('tourneyGroupListResponse', listener)
         // self.lobbyConnector.on('refreshTourneyList', listener)

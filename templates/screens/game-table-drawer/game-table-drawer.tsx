@@ -63,16 +63,16 @@ function CustomDrawerContent(props) {
       style={styles.Wrapper}
     >
       <DrawerContentScrollView contentContainerStyle={styles.ContentContainer} {...props}>
-        <View style={styles.ParentContainer}>
+        <View style={styles.UserInfoContainer}>
           <Image
             style={styles.UserAvatar}
             source={getUserAvatarSource(1)}
           />
-          <View style={styles.UserNameContainer}>
-            <Text style={styles.UserLevel}>{'username'}</Text>
-            <View style={styles.UserLevelImageTextContainer}>
-              <Image style={styles.UserLevelImage} source={images.userLevel}/>
-              <Text style={styles.UserLevel}>{'userLevelDrawer'}</Text>
+          <View style={styles.UserNickname}>
+            <Text style={styles.UserLevelText}>{'username'}</Text>
+            <View style={styles.UserLevelText}>
+              <Image style={styles.UserLevelIcon} source={images.userLevel}/>
+              <Text style={styles.UserLevelText}>{'userLevelDrawer'}</Text>
             </View>
           </View>
           <View style={styles.ProfileArrow}>
@@ -84,7 +84,7 @@ function CustomDrawerContent(props) {
           <View>
             <TouchableOpacity style={styles.FirstDrawerIconTextContainer}>
               <LobbyIcon/>
-              <Text style={styles.DrawerListText}>Lobby</Text>
+              <Text style={styles.MenuItemText}>Lobby</Text>
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => triggerDropDown(!isShowDropDown)}
@@ -92,7 +92,7 @@ function CustomDrawerContent(props) {
             >
               <View style={styles.RightRowContainer}>
                 <StepAwayIcon/>
-                <Text style={styles.DrawerListText}>Sit Out</Text>
+                <Text style={styles.MenuItemText}>Sit Out</Text>
               </View>
               <View style={styles.LeftRowContainer}>
                 <DropDownArrow style={isShowDropDown ? styles.DropDownOpenIcon : styles.DropDownCloseIcon}/>
@@ -104,21 +104,21 @@ function CustomDrawerContent(props) {
                 {
                   [1, 2, 3].map((value, index) => {
                     return (
-                      <TouchableOpacity key={`item-${index}`} style={styles.DrawerIconTextContainer}>
-                        <Text style={styles.DrawerListText}>- Item {index + 1}</Text>
+                      <TouchableOpacity key={`item-${index}`} style={styles.MenuItem}>
+                        <Text style={styles.MenuItemText}>- Item {index + 1}</Text>
                       </TouchableOpacity>
                     )
                   })
                 }
               </View>
             }
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
+            <TouchableOpacity style={styles.MenuItem}>
               <TableSettingsIcon/>
-              <Text style={styles.DrawerListText}>Table Settings</Text>
+              <Text style={styles.MenuItemText}>Table Settings</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
+            <TouchableOpacity style={styles.MenuItem}>
               <TableThemesIcon/>
-              <Text style={styles.DrawerListText}>Table Themes</Text>
+              <Text style={styles.MenuItemText}>Table Themes</Text>
             </TouchableOpacity>
             <View style={styles.Separator}/>
             {
@@ -131,7 +131,7 @@ function CustomDrawerContent(props) {
                   >
                     <View style={styles.RightRowContainer}>
                       <ReBuyIcon/>
-                      <Text style={styles.DrawerListText}>{item.name}</Text>
+                      <Text style={styles.MenuItemText}>{item.name}</Text>
                     </View>
                     <View style={styles.LeftRowContainer}>
                       <Image
@@ -149,7 +149,7 @@ function CustomDrawerContent(props) {
               style={styles.LastDrawerIconTextContainer}
             >
               <ExitIcon/>
-              <Text style={styles.DrawerListText}>Exit</Text>
+              <Text style={styles.MenuItemText}>Exit</Text>
             </TouchableOpacity>
 
           </View>

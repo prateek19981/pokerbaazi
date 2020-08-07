@@ -8,6 +8,9 @@ async function autoReBuyUserChips(
   doubleReBuy,
   leaveTourney,
 ) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const request = {
     type: 'RebuyAutoButtonRequest',
     classObj: {
@@ -15,7 +18,7 @@ async function autoReBuyUserChips(
       doubleRebuy: doubleReBuy,
       leaveTourne: leaveTourney,
       roomId: roomId,
-      sessionId: this.lobbyConnector._session.SESSION_ID,
+      sessionId: session.SESSION_ID,
       gameType: gameType,
     },
   }

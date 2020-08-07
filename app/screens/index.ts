@@ -6,9 +6,13 @@ export * from './lobby-home-screen/lobby-home-screen'
 export * from './lobby-cash-games/lobby-cash-games'
 export * from './lobby-cash-games-filter-modal/lobby-cash-games-filter-modal'
 export * from './lobby-cash-games-modal/lobby-cash-games-modal'
+export * from './tourneys-details-screen/tourneys-details-screen'
+export * from './tournament-filter-modal/tournament-filter-modal'
 
 export * from './login-username/login-username'
 export * from './login-password/login-password'
+
+export * from './webview-screen/webview-screen'
 
 export * from '../../templates/screens/stubs/guest-welcome-screen'
 export * from '../../templates/screens/stubs/guest-login-screen'
@@ -34,4 +38,4 @@ export * from '../../templates/screens/stubs/cashier-verification-screen'
 export * from '../../templates/screens/stubs/cashier-transactions-screen'
 
 export * from '../../templates/screens/modal/modal'
-export * from '../../templates/screens/lobby-tournament/lobby-tournament'
+export * from '../../app/screens/lobby-tournament/lobby-tournament'

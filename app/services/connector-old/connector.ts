@@ -331,6 +331,10 @@ export class TableConnector extends BaseConnector {
     this._lobbyId = lobbyId
   }
 
+  getLobbyConnector(): LobbyConnector {
+    return this._lobbyConnector
+  }
+
   getAutoResponseModules() {
     return [
       tableDetailsForSpectators,
@@ -406,6 +410,10 @@ export class TourneyConnector extends BaseConnector {
     this._tournamentId = tournamentId
     this._serverId = serverId
     this._lobbyId = lobbyId
+  }
+
+  getLobbyConnector(): LobbyConnector {
+    return this._lobbyConnector
   }
 
   getAutoResponseModules() {

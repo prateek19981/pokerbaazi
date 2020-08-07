@@ -7,7 +7,7 @@ export default StyleSheet.create({
     backgroundColor: colors.palette.green29,
   } as ViewStyle,
 
-  ParentContainer: {
+  UserInfoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
@@ -16,7 +16,7 @@ export default StyleSheet.create({
     marginLeft: 21,
   } as ImageStyle,
 
-  UserLevelImageTextContainer: {
+  UserLevelText: {
     flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
@@ -27,7 +27,7 @@ export default StyleSheet.create({
     width: 50,
   } as ImageStyle,
 
-  UserNameContainer: {
+  UserNickname: {
     marginLeft: 12,
   } as ViewStyle,
 
@@ -55,13 +55,13 @@ export default StyleSheet.create({
     width: 20,
   } as ImageStyle,
 
-  UserLevelImage: {
+  UserLevelIcon: {
     marginLeft: 5,
     height: 30,
     width: 30,
   } as ImageStyle,
 
-  UserLevel: {
+  UserLevelText: {
     marginLeft: 5,
     color: colors.palette.white,
   } as TextStyle,
@@ -72,7 +72,7 @@ export default StyleSheet.create({
     marginRight: 18,
   } as ViewStyle,
 
-  DrawerIconTextContainer: {
+  MenuItem: {
     flexDirection: 'row',
     marginLeft: 22,
     marginTop: 18,
@@ -121,7 +121,7 @@ export default StyleSheet.create({
     marginLeft: 22,
   } as ViewStyle,
 
-  DrawerListText: {
+  MenuItemText: {
     marginLeft: 17,
     fontSize: 14,
     fontFamily: fonts.regular,
