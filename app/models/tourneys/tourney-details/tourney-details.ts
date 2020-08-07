@@ -13,14 +13,14 @@ export const defaultTourneyDetailsModelValues = {
   stakeDetails: [],
   description: '',
   prizeAmount: 0,
-  reEntries: '',
-  status: '',
+  reEntries: 0,
+  status: 0,
   buyIn: 0,
   startingStake: 0,
   averageStake: 0,
-  breakIn: '',
+  breakIn: 0,
   currentLevel: '',
-  addOns: '',
+  addOns: 0,
   lateRegEndTime: 0,
   rebuyInCount: 0,
   isRegistered: false,
@@ -37,14 +37,14 @@ export const TourneyDetailsModel = types
     stakeDetails: types.optional(types.array(StakeDetailsModel), []),
     description: types.string,
     prizeAmount: types.number,
-    reEntries: types.string,
-    status: types.string,
+    reEntries: types.number,
+    status: types.number,
     buyIn: types.number,
     startingStake: types.number,
     averageStake: types.number,
-    breakIn: types.string,
+    breakIn: types.number,
     currentLevel: types.string,
-    addOns: types.string,
+    addOns: types.number,
     lateRegEndTime: types.number,
     rebuyInCount: types.number,
     isRegistered: types.boolean,
@@ -71,6 +71,7 @@ export const TourneyDetailsModel = types
   .actions(self => ({
     setData(data) {
       Object.keys(data).forEach(key => (self[key] = data[key]))
+      console.tron.log('setData', self)
       self.isLoading = false
     },
     setRegStatus(data) {

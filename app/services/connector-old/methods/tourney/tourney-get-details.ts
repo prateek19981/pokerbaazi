@@ -10,7 +10,7 @@ function tourneyDetailsResponseHandler(response) {
     value: ele.value,
   }))
 
-  res.entries = data.tournamentPlayerList.map(ele => ({
+  res.playerEntriesList = data.tournamentPlayerList.map(ele => ({
     rank: ele.rank,
     walletAmount: ele.walletAmount,
     username: ele.userName,
@@ -22,7 +22,7 @@ function tourneyDetailsResponseHandler(response) {
   res.prizeAmount = tourneyDetails.tournmentPrize
   res.reEntries = tourneyDetails.tournmentMaxEntries
   res.status = tourneyDetails.tournmentStatus
-  res.buyIn = tourneyDetails.tournmentBuyIn
+  res.buyIn = +tourneyDetails.tournmentBuyIn
   res.startingStake = tourneyDetails.startingStake
   res.averageStake = tourneyDetails.averageStake
   res.breakIn = tourneyDetails.nextBreak
@@ -34,15 +34,15 @@ function tourneyDetailsResponseHandler(response) {
 
   const tableList = data.tournamentTablesList
 
-  res.tableList = {
-    playerCount: tableList.currentPlayersCount,
-    status: tableList.status,
-    maxStake: tableList.largestStake,
-    minStake: tableList.smallestStake,
-    tournamentId: tableList.tournamentId,
-    tableId: tableList.tableId,
-    tableName: tableList.tableName,
-  }
+  res.tableList = tableList.map(el => ({
+    playerCount: el.currentPlayersCount,
+    status: el.status,
+    maxStake: el.largestStake,
+    minStake: el.smallestStake,
+    tournamentId: el.tournamentId,
+    tableId: el.tableId,
+    tableName: el.tableName,
+  }))
 
   return res
 }
