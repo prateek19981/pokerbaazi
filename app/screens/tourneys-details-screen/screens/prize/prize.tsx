@@ -4,7 +4,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { observer } from 'mobx-react-lite'
 import last from 'lodash/last'
 
-import styles, { heightPercentageToDP, widthPercentageToDP } from './prize.styles'
+import styles, { ITEM_HEIGHT, ITEM_WIDTH } from './prize.styles'
 import { colors } from '../../../../../app/theme'
 import { useStores } from '../../../../models'
 import { getMoneyValue } from '../../../../utils/currency'
@@ -22,15 +22,31 @@ const userIcon = require('../../assets/user.png')
 export interface PrizeScreenProps {
 }
 
+const getItemData = (item, isWinnerList) => {
+  const position = isWinnerList ? item.rank : item.label
+  const title = isWinnerList ? item.playerName : '-'
+  const value = isWinnerList ? item.winAmount : item.value
+
+  const [money, percents] = typeof value === 'string'
+    ? value.split(' ')
+    : [0, 0]
+  return { position, title, money, percents }
+}
+
 export const PrizeScreen: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   const store = useStores()
+
   const prizeList = store.TourneyStore.tourneyDetails.prizeList
+  const winnerList = store.TourneyStore.tourneyDetails.winnerList
+
   const prizeAmount = store.TourneyStore.tourneyDetails.prizeAmount
 
+  const isWinnerList = !!winnerList && !!winnerList.length
+  const list = isWinnerList ? winnerList : prizeList
+  const isAllItemsVisible = list && list.length < 6
+
   const renderItem = useCallback((item) => {
-    const [money, percents] = typeof item.value === 'string'
-      ? item.value.split(' ')
-      : [0, 0]
+    const { position, title, money, percents } = getItemData(item, isWinnerList)
 
     return (
       <View style={styles.ItemContainer}>
@@ -40,22 +56,22 @@ export const PrizeScreen: React.FunctionComponent<PrizeScreenProps> = observer((
               (item.label === 1 && <Image source={gobletGold} style={styles.IconLarge}/>) ||
               (item.label === 2 && <Image source={gobletSilver} style={styles.IconLarge}/>) ||
               (item.label === 3 && <Image source={gobletBronze} style={styles.IconLarge}/>) ||
-              (<Text style={styles.TextPrimary}>{item.label}</Text>)
+              (<Text style={styles.TextPrimary}>{position}</Text>)
             }
           </View>
           <View style={styles.SecondItemRowContent}>
-            <Text style={styles.TextPrimary}>-</Text>
+            <Text style={styles.TextPrimary}>{title}</Text>
           </View>
           <View style={styles.ThirdItemRowContent}>
             <Image source={moneyIcon} style={styles.moneyIconStyle}/>
             <Text style={styles.TextPrimaryBlack}>
-              {getMoneyValue(+money)}  {percents}
+              {`${getMoneyValue(+money)}  ${percents}`}
             </Text>
           </View>
         </View>
       </View>
     )
-  }, [])
+  }, [isWinnerList])
 
   const renderHeader = () => {
     return (
@@ -73,7 +89,7 @@ export const PrizeScreen: React.FunctionComponent<PrizeScreenProps> = observer((
             <View style={styles.ContainerCentered}>
               <View style={styles.RowContainerCentered}>
                 <Image source={userIcon} style={styles.HeaderIconStyle}/>
-                <Text style={styles.TextHeadline}>4</Text>
+                <Text style={styles.TextHeadline}>{list ? list.length : 0}</Text>
               </View>
             </View>
           </View>
@@ -101,15 +117,17 @@ export const PrizeScreen: React.FunctionComponent<PrizeScreenProps> = observer((
     )
   }
 
-  const lastItem = last(prizeList)
   const renderListFooter = () => {
-    const [money, percents] = lastItem && typeof lastItem.value === 'string'
-      ? lastItem.value.split(' ')
-      : [0, 0]
+    const lastItem = last(list)
 
-    return lastItem ? (
+    if (!lastItem || isAllItemsVisible) {
+      return undefined
+    }
+    const { position, title, money, percents } = getItemData(lastItem, isWinnerList)
+
+    return (
       <View style={styles.ListFooterContainer}>
-        <Svg height={heightPercentageToDP(9, 9)} width={widthPercentageToDP(90, 90)}>
+        <Svg height={ITEM_HEIGHT} width={ITEM_WIDTH}>
           <Defs>
             <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
               <Stop offset="0" stopColor={colors.palette.blue01} stopOpacity="1"/>
@@ -120,23 +138,24 @@ export const PrizeScreen: React.FunctionComponent<PrizeScreenProps> = observer((
         </Svg>
         <View style={styles.LinearGradientContainer}>
           <View style={styles.LinearGradientContentContainer}>
-            <Text style={styles.LinearGradientId}>{lastItem.label}</Text>
-            <Text style={styles.QueensBoulevardText}>-</Text>
+            <Text style={styles.LinearGradientId}>{position}</Text>
+            <Text style={styles.QueensBoulevardText}>{title}</Text>
             <Image source={moneyIcon} style={styles.moneyIconStyle}/>
             <Text style={styles.LinearGradientText}>{getMoneyValue(+money)}  {percents}</Text>
           </View>
         </View>
       </View>
-    ) : undefined
+    )
   }
 
   return (
     <View style={styles.MainContainer}>
       <FlatList
-        data={prizeList}
+        data={!isAllItemsVisible ? list.slice(0, list.length - 1) : list}
         ListHeaderComponent={renderHeader}
         renderItem={({ item }) => renderItem(item)}
-        keyExtractor={item => String(item.label)}
+        keyExtractor={item => String(isWinnerList ? item.rank : item.label)}
+
         contentContainerStyle={styles.FlatListContentContainer}
         ListEmptyComponent={
           <View style={styles.EmptyList}>
