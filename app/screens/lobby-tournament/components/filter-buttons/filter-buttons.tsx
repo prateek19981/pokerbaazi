@@ -84,7 +84,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
     timing.current = Animated.parallel(timing.current).start(() => {
       InteractionManager.runAfterInteractions(() => {
-        console.warn(id, key, newValue)
+        // console.warn(id, key, newValue)
         filterOfTourney.setFilter(id, key, newValue)
         // filterOfTourney.setFilter('gameType', 'texas', true)
       })
