@@ -17,13 +17,15 @@ export interface LobbyExploreScreenProps {
 }
 
 export const LobbyTournamentNps: React.FunctionComponent<LobbyExploreScreenProps> = (props) => {
+  // const { someStore } = useStores()
   const isFocused = useIsFocused()
   const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
+  const [pullToRefresh, setPullToRefresh] = useState(false)
   const [count, toggleItemVisiblity] = useState(0)
 
   const store = useStores()
   const tourney = store.TourneyStore.tourney
-  const { isLoading, npsList } = tourney
+  const { isLoading, npsList, getTourneyList } = tourney
 
   useEffect(() => {
     if (isFocused) {
@@ -47,16 +49,18 @@ export const LobbyTournamentNps: React.FunctionComponent<LobbyExploreScreenProps
   }
   return (
     <View style={styles.ContentContainer}>
-      {count !== 0 ? <><View style={styles.FiltersContainer}>
-        {/* <LobbyTournamentFilterButtonsPanel */}
-        {/*  filters={['Upcoming', 'Featured', 'My Tickets']} */}
-        {/* /> */}
-      </View>
       {internetConnectionStatus ? (
         <InternetConnectionErrorState connectionStatus={getConnectionStatus}/>
+      ) : (isLoading && !pullToRefresh) ? (
+        <LobbyLoader visible={true}/>
       ) : (
-        <LobbyTournamentsList tourneyList={npsList} />
-      )}</> : <LobbyLoader visible={true}/>}
+        <LobbyTournamentsList
+          tourneyList={npsList}
+          getTourneyList={getTourneyList}
+          setPullToRefresh={setPullToRefresh}
+          pullToRefresh={pullToRefresh}
+        />
+      )}
     </View>
   )
 }

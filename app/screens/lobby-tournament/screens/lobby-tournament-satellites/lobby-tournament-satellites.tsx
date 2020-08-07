@@ -9,7 +9,7 @@ import { LobbyTournamentsList } from '../../components'
 
 import { useIsFocused } from '@react-navigation/native'
 import NetInfo from '@react-native-community/netinfo'
-import { useStores } from '../../../../models'
+import { useStores } from "../../../../models"
 
 export interface LobbyExploreScreenProps {
   navigation: any
@@ -18,11 +18,12 @@ export interface LobbyExploreScreenProps {
 export const LobbyTournamentSatellites: React.FunctionComponent<LobbyExploreScreenProps> = (props) => {
   const isFocused = useIsFocused()
   const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
+  const [pullToRefresh, setPullToRefresh] = useState(false)
   const [count, toggleItemVisiblity] = useState(0)
 
   const store = useStores()
   const tourney = store.TourneyStore.tourney
-  const { isLoading, satelliteList } = tourney
+  const { isLoading, satelliteList, getTourneyList } = tourney
 
   useEffect(() => {
     if (isFocused) {
@@ -46,12 +47,18 @@ export const LobbyTournamentSatellites: React.FunctionComponent<LobbyExploreScre
   }
   return (
     <View style={styles.ContentContainer}>
-      {count !== 0 ? <><View style={styles.FiltersContainer} />
-        {internetConnectionStatus ? (
-          <InternetConnectionErrorState connectionStatus={getConnectionStatus}/>
-        ) : (
-          <LobbyTournamentsList tourneyList={satelliteList} />
-        )}</> : <LobbyLoader visible={true}/>}
+      {internetConnectionStatus ? (
+        <InternetConnectionErrorState connectionStatus={getConnectionStatus}/>
+      ) : (isLoading && !pullToRefresh) ? (
+        <LobbyLoader visible={true}/>
+      ) : (
+        <LobbyTournamentsList
+          tourneyList={satelliteList}
+          getTourneyList={getTourneyList}
+          setPullToRefresh={setPullToRefresh}
+          pullToRefresh={pullToRefresh}
+        />
+      )}
     </View>
   )
 }

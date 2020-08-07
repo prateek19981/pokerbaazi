@@ -21,13 +21,10 @@ export const LobbyTournamentAll: React.FunctionComponent<LobbyExploreScreenProps
   const isFocused = useIsFocused()
   const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
   const [loader, setLoader] = useState(false)
+  const [pullToRefresh, setPullToRefresh] = useState(false)
   const store = useStores()
   const tourney = store.TourneyStore.tourney
   const { isLoading, filterDetails, list, filteredList, getTourneyList } = tourney
-
-  useEffect(() => {
-
-  }, [isFocused, list])
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -42,7 +39,6 @@ export const LobbyTournamentAll: React.FunctionComponent<LobbyExploreScreenProps
       const unsubscribe = props.navigation.addListener('tabPress', e => {
         Vibration.vibrate(200)
       })
-      console.log('tourney', list, isLoading)
       return unsubscribe
     })
     return () => task.cancel()
@@ -57,10 +53,15 @@ export const LobbyTournamentAll: React.FunctionComponent<LobbyExploreScreenProps
     <View style={styles.ContentContainer}>
       {internetConnectionStatus ? (
         <InternetConnectionErrorState connectionStatus={getConnectionStatus}/>
-      ) : loader ? (
+      ) : (isLoading && !pullToRefresh) ? (
         <LobbyLoader visible={loader}/>
       ) : (
-        <LobbyTournamentsList tourneyList={filteredList}/>
+        <LobbyTournamentsList
+          tourneyList={filteredList}
+          getTourneyList={getTourneyList}
+          setPullToRefresh={setPullToRefresh}
+          pullToRefresh={pullToRefresh}
+        />
       )}
     </View>
   )
