@@ -1,37 +1,22 @@
-import { StyleSheet, ViewStyle } from 'react-native'
-import { colors } from '../../../../theme'
+import { Dimensions, StyleSheet, ViewStyle, ImageStyle } from "react-native";
+const width = Dimensions.get('window').width
 
-export const lobbyTournamentBannerStyles = StyleSheet.create({
-  Wrapper: {
-    justifyContent: 'center',
+export default StyleSheet.create({
+  CardViewContainer: { width,
+    alignItems: 'center',
+    borderRadius: 8
   } as ViewStyle,
-
-  Slider: {
-    width: '100%',
-    overflow: 'visible',
-  } as ViewStyle,
-
-  SliderContentContainer: {
-    paddingLeft: 1,
-    paddingRight: 40,
-  } as ViewStyle,
-
-  PaginationContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-  } as ViewStyle,
-
-  PaginationDot: {
-    borderRadius: 3,
-    height: 6,
-    width: 6,
-    marginHorizontal: 5,
-    backgroundColor: colors.palette.grey50,
-  } as ViewStyle,
-  BannerView: {
-    width: 288,
+  CardView: {
+    marginBottom: 20,
+    width: width - 30,
+    borderRadius: 8,
     height: 66,
-    backgroundColor: colors.palette.transparent,
-    overflow: 'visible',
+    alignItems: 'center',
+    backgroundColor: 'transparent'
   } as ViewStyle,
+  CardViewImage: {
+    width: width - 30,
+    height: 66,
+    borderRadius: 8
+  } as ImageStyle
 })

@@ -5,6 +5,7 @@ import { UserInformationModel, userInformationModelDefaultValue } from '../user-
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
 import { lobbyType } from '../constants'
+import { getItemAsync } from '../../app'
 
 /**
  * A RootStore model.
@@ -17,15 +18,13 @@ const USER_ID = 'USER_ID'
 export const RootStoreModel = types
   .model('RootStore')
   .props({
+    isSessionVerified: types.boolean,
     authToken: types.maybe(types.string),
     sessionId: types.maybe(types.string),
     isLoggedIn: types.boolean,
     userId: types.maybe(types.number),
     loginError: types.string,
-    UserInfoStore: types.optional(
-      types.late(() => UserInformationModel),
-      userInformationModelDefaultValue,
-    ),
+    UserInfoStore: types.optional(types.late(() => UserInformationModel), userInformationModelDefaultValue),
     CashGameStore: types.optional(CashGamesModel, {}),
     TourneyStore: types.optional(TourneysModel, {}),
   })
@@ -42,12 +41,11 @@ export const RootStoreModel = types
     setLoginError(value: string) {
       self.loginError = value
     },
+    setSessionVerified(value: boolean) {
+      self.isSessionVerified = value
+    },
     setData(data: any) {
-      self.sessionId = data.sessionId
-      self.userId = data.userId
-      self.isLoggedIn = data.isLoggedIn
-      self.loginError = data.loginError
-      self.authToken = data.authToken
+      Object.keys(data).forEach(key => (self[key] = data[key]))
     },
   }))
   .views(self => ({
@@ -66,6 +64,7 @@ export const RootStoreModel = types
     },
   }))
   .actions(self => ({
+
     authenticateUser: flow(function*(credentials) {
       try {
         const result = yield self.environment.api.login(credentials)
@@ -101,41 +100,45 @@ export const RootStoreModel = types
         console.error('Login error : ' + error)
       }
     }),
-    checkSession: flow(function*(sessionData) {
-      const lobbyConnector = getEnv(self).getLobbyConnector({
-        SESSION_ID: sessionData.sessionId,
-        USERNAME: '',
-        USER_ID: sessionData.userId,
-      })
 
-      const listener = data => {
-        self.setData({
-          sessionId: '',
-          authToken: '',
-          userId: +sessionData.userId,
-          isLoggedIn: true,
-          loginError: '',
+    validateSessionId: flow(function*() {
+      const sessionId = yield getItemAsync(USER_SESSION_ID)
+      const userId = yield getItemAsync(USER_ID)
+      if (sessionId && userId) {
+        const lobbyConnector = getEnv(self).getLobbyConnector({
+          SESSION_ID: sessionId,
+          USERNAME: '',
+          USER_ID: userId,
         })
-      }
 
-      try {
-        self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
-        self.lobbyConnector.on('cashGameGroupListResponse', listener)
+        const listener = data =>
+          self.setData({
+            sessionId,
+            userId: +userId,
+            isLoggedIn: true,
+            loginError: '',
+            isSessionVerified: true,
+          })
 
-        yield lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
-        lobbyConnector.getTableConnector(103329, 1, 1, 1)
-        lobbyConnector.getTableConnector(103329, 1, 1, 1)
-        lobbyConnector.getTableConnector(103329, 1, 1, 1)
-      } catch (error) {
-        self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
-        self.lobbyConnector.on('cashGameGroupListResponse', listener)
-        self.setData({
-          sessionId: '',
-          authToken: '',
-          isLoggedIn: false,
-          loginError: '',
-          userId: -1,
-        })
+        // eslint-disable-next-line handle-callback-err
+        const errorListener = error => {
+          self.setSessionVerified(true)
+          self.lobbyConnector.removeListener('connect_error', errorListener)
+          self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
+        }
+
+        try {
+          self.lobbyConnector.on('cashGameGroupListResponse', listener)
+          self.lobbyConnector.on('connect_error', errorListener)
+          // TODO : replace {getTableGroupList} with a light weight request
+          yield lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
+        } catch (error) {
+          self.lobbyConnector.removeListener('connect_error', errorListener)
+          self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
+          self.setSessionVerified(true)
+        }
+      } else {
+        self.setSessionVerified(true)
       }
     }),
 

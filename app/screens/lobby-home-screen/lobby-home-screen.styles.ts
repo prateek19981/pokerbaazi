@@ -50,7 +50,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
   AvatarIcon: {
     height: 32,
-    width: 32
+    width: 32,
+    borderColor: colors.palette.white,
+    borderRadius: 16,
+    borderWidth: 1.5,
   },
   Icon: {
     height: 24,

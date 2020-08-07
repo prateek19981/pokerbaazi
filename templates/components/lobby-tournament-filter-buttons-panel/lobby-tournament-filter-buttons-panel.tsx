@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { Animated, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
 import { useObserver } from 'mobx-react-lite'
+import { useNavigation } from "@react-navigation/native"
 
 import { lobbyTournamentFilterButtonsPanelStyles as styles } from './lobby-tournament-filter-buttons-panel.styles'
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
@@ -28,6 +29,7 @@ export const LobbyTournamentFilterButtonsPanel: React.FunctionComponent<LobbyTou
   props,
 ) => {
   const { filters = [] } = props
+  const navigation = useNavigation()
   const _filterButton = gameTypeFilterValues.map(() => useRef(null))
   const [modalVisible, setModalVisible] = useState(false)
   return useObserver(() => (
@@ -40,19 +42,10 @@ export const LobbyTournamentFilterButtonsPanel: React.FunctionComponent<LobbyTou
         overScrollMode={'always'}
         showsHorizontalScrollIndicator={false}
       >
-        {/*<FilterModal*/}
-        {/*  blindsFilterValues={blindsFilterValues}*/}
-        {/*  buyInFilterValues={buyInFilterValues}*/}
-        {/*  gameTypeFilterValues={gameTypeFilterValues}*/}
-        {/*  sortByValues={sortByValues}*/}
-        {/*  filterOptions={filterOptions}*/}
-        {/*  _filterButtonRef={_filterButton}*/}
-        {/*  visible={modalVisible}*/}
-        {/*  toggleModal={() => setModalVisible(modalVisible)}*/}
-        {/*/>*/}
         <View>
           <TouchableOpacity
             style={styles.OverlayFilterButtonContainer}
+            onPress={() => navigation.navigate('TournamentFilterModal')}
             activeOpacity={0.75}
           >
             <View style={styles.FilterOverlayIconContainer}>

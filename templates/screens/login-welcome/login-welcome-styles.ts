@@ -9,7 +9,7 @@ export default StyleSheet.create({
   LoginTextPosition: {
     textAlign: 'right',
   } as ViewStyle,
-  ParentContainer: {
+  UserInfoContainer: {
     position: 'absolute',
     top: 0,
     left: 0,
