@@ -57,7 +57,7 @@ export const BlindStructureModalScreen: FunctionComponent<BlindStructureModalScr
       </View>
       <View style={[styles.column, { flexDirection: 'row' }]}>
         <Text style={styles.minion}> Blinds Up</Text>
-        <ArrowAboveIcon />
+        {/* <ArrowAboveIcon /> */}
       </View>
     </View>
   )
