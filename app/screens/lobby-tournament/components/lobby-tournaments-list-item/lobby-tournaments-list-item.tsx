@@ -6,7 +6,7 @@ import { useObserver } from 'mobx-react-lite'
 import { lobbyTournamentsListItemStyles as styles } from './lobby-tournaments-list-item.styles'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import SmallCupIcon from './assets/small-cup-icon.svg'
-import TicketIcon from './assets/ticket-icon.svg'
+// import TicketIcon from './assets/ticket-icon.svg'
 import RibbonUpper from './assets/ribbon-upper.svg'
 import RibbonLower from './assets/ribbon-lower.svg'
 
@@ -17,6 +17,7 @@ import Presets from './lobby-tournaments-list-item.presets'
 
 import TournamentCardIcon from './assets'
 import { colors } from '../../../../theme'
+import { getDate, getTime, addKLCToNumber } from '../../../../utils/format'
 
 export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsListItemProps> = (
   props,
@@ -25,28 +26,17 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
     featured = true,
     gameCardIcon = 1,
     gameCardTitle = 'The Summit: 15 Lac GTD',
-    totalValue = '15',
+    totalValue = 15,
     totalPlayersCount = 564,
     minBuyInValue = 5.5,
     currentDate = 1596652200000,
     preset = 'Announced',
     onViewTapped,
+    onPress,
     showTicket = true,
   } = props
 
   const TournamentCardUri = TournamentCardIcon.get(gameCardIcon)
-
-  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
-    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
-  ];
-
-  const getDate = (timestamp) => {
-    return `${new Date(timestamp).getDate()} ${monthNames[new Date(timestamp).getMonth()]}`
-  }
-
-  const getTime = (timestamp) => {
-    return `${new Date(currentDate).getHours()}:${new Date(currentDate).getMinutes()}`
-  }
 
   return useObserver(() => (
     <View
@@ -64,7 +54,7 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
       }
 
       <View style={styles.ShadowWrapper}>
-        <CardView onPress={() => console.log('navigate')}>
+        <CardView onPress={onPress}>
           <View style={styles.UserInfoContainer}>
             <View style={[styles.Content, styles.ContentPadding]}>
               <TournamentCardUri style={styles.RibbonIcon}/>
@@ -74,11 +64,10 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
                 <View>
                   <Text numberOfLines={1} style={styles.ContentHeader}>{gameCardTitle}</Text>
                 </View>
-
                 <View style={styles.ContentContainer}>
                   <View>
                     <SmallCupIcon style={styles.ContentIcon}/>
-                    <Text style={styles.ContentValue}>{totalValue}L</Text>
+                    <Text style={styles.ContentValue}>{addKLCToNumber(totalValue)}</Text>
                   </View>
                   <View>
                     <Image
@@ -89,7 +78,7 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
                   </View>
                 </View>
 
-                <View style={[styles.BuyInContainer]}>
+                <View style={styles.BuyInContainer}>
                   <View style={styles.BuyIn}>
                     <Text style={[styles.ContentText, styles.ContentLineHeight]}>Buy-in:</Text>
                   </View>
@@ -99,7 +88,7 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
                       source={require('./assets/cash-games-buyIn-icon.png')}
                     />
                     <Text style={[styles.ContentValue, styles.BuyInValue, styles.ContentLineHeight]}>
-                      {minBuyInValue}
+                      {addKLCToNumber(minBuyInValue)}
                     </Text>
                   </View>
                 </View>
@@ -107,11 +96,6 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
               <View style={[styles.Content, styles.ContentPosition]}>
                 <Text style={[styles.ContentText, styles.CurrentDate]}>{getDate(currentDate)}</Text>
                 <View style={[styles.ContentContainer, styles.IconPosition]}>
-                  {showTicket &&
-                    <View style={[styles.ContentIcon, styles.TicketIconPaddings]}>
-                      <TicketIcon />
-                    </View>
-                  }
                   <Svg style={styles.CurrentTimeGradient} height="20" width="45">
                     <Defs>
                       <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">

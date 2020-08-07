@@ -31,6 +31,8 @@ import {
   WebviewScreen,
   LobbyTournament,
   TournamentFilterModal,
+  TourneyDetailsModalScreen,
+  BlindStructureModalScreen,
 } from '../screens'
 
 import { colors } from '../theme'
@@ -85,6 +87,9 @@ export type RootParamList = {
   Modal: undefined
   Webview: undefined
   LobbyTournament: undefined
+
+  TourneyDetailsModal: undefined
+  BlindStructureModal: undefined
 }
 
 const sideLeft = () => (
@@ -99,7 +104,7 @@ const RootStack = observer(() => {
   return (
     <Stack.Navigator
       initialRouteName={rootStore.isLoggedIn ? 'LobbyStack' : 'Start'}
-      // screenOptions={{ headerShown: false }}
+      screenOptions={{ headerShown: false }}
     >
       {!rootStore.isLoggedIn ? (
         <>
@@ -126,6 +131,8 @@ const RootStack = observer(() => {
           <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal} />
           <Stack.Screen name="TourneysDetails" component={TourneysDetailsScreen} />
           <Stack.Screen name="LobbyTournament" component={LobbyTournament} />
+          <Stack.Screen name="TourneyDetailsModal" component={TourneyDetailsModalScreen}/>
+          <Stack.Screen name="BlindStructureModal" component={BlindStructureModalScreen}/>
 
           <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen} />
           <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen} />

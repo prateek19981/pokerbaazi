@@ -49,3 +49,21 @@ export const convertNumberToCommasKLC = (value, forceKLC = false, forceComma = f
     return value
   }
 }
+
+
+const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+];
+
+export  const getDate = (timestamp) => {
+  return `${new Date(timestamp).getDate()} ${monthNames[new Date(timestamp).getMonth()]}`
+}
+
+export const getTime = (timestamp) => {
+  const hours = new Date(timestamp).getHours()
+  let minutes = String(new Date(timestamp).getMinutes())
+  if (minutes.length === 1) {
+    minutes = `0${minutes}`
+  }
+  return `${hours}:${minutes}`
+}

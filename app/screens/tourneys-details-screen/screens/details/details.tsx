@@ -1,5 +1,10 @@
-import React from 'react'
+import React, { useState, useRef } from 'react'
 import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
+
+import { useStores } from '../../../../models'
+import { getMoneyValue } from '../../../../utils/currency'
 
 import styles from './details.styles'
 
@@ -15,34 +20,50 @@ const buttonActiveOpacity = 0.6
 
 export interface DetailsScreenProps {}
 
-export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = (props: DetailsScreenProps) => {
+export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = observer((props: DetailsScreenProps) => {
+  const store = useStores()
+  const [state, setState] = useState(false)
+  const navigation = useNavigation()
+
+  const timer = useRef(null)
+  useIsFocused()
+  const tourneyDetails = store.TourneyStore.tourneyDetails
+
+  // useEffect(() => {
+
+  // }, [])
+
+  const remainsDays = '00'
+  const remainsHours = '02'
+  const remainsMins = '15'
+
   const renderTime = () => (
     <View style={styles.TimeContainer}>
       <View style={styles.TimeContentContainer}>
         <Text style={styles.TimeTitle}>Running since</Text>
         <View style={styles.rowContainer}>
           <View style={styles.TimeItem}>
-            <Text style={styles.TimeDaysText}>00</Text>
+            <Text style={styles.TimeDaysText}>{remainsDays}</Text>
             <Text style={styles.TimeName}>DAYS</Text>
           </View>
           <View style={styles.TimeItem}>
-            <Text style={styles.TimeHourText}>02</Text>
+            <Text style={styles.TimeHourText}>{remainsHours}</Text>
             <Text style={styles.TimeName}>HOURS</Text>
           </View>
           <View style={styles.TimeItem}>
-            <Text style={styles.TimeMinutesText}>15</Text>
+            <Text style={styles.TimeMinutesText}>{remainsMins}</Text>
             <Text style={styles.TimeName}>MINUTES</Text>
           </View>
         </View>
         <View style={styles.TimeBottomContainer}>
           <View style={styles.TimeCircleRed}/>
-          <Text style={styles.TimeTitle}>Late reg ends in 45 min</Text>
+          <Text style={styles.TimeTitle}>Late reg ends in {tourneyDetails.lateRegEndTime} min</Text>
         </View>
       </View>
       <View style={styles.rowContainer}>
         <View style={styles.TimeSecondItem}>
           <Text style={styles.TextMinion}>Current Level</Text>
-          <Text style={styles.TextParagraph}>10</Text>
+          <Text style={styles.TextParagraph}>{tourneyDetails.currentLevel || 0}</Text>
         </View>
         <View style={styles.TimeSecondItem}>
           <Text style={styles.TextMinion}>Blinds Up</Text>
@@ -68,7 +89,7 @@ export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = (props
                   source={moneyIcon}
                   style={styles.IconStyle}
                 />
-                <Text style={styles.TextHeadline}>5,500</Text>
+                <Text style={styles.TextHeadline}>{tourneyDetails.buyIn}</Text>
               </View>
               <Text style={styles.TextMinion}>Buy in</Text>
             </View>
@@ -78,7 +99,9 @@ export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = (props
                   source={gobletIcon}
                   style={styles.IconStyle}
                 />
-                <Text style={styles.TextHeadline}>5.46L</Text>
+                <Text style={styles.TextHeadline}>
+                  {getMoneyValue(tourneyDetails.prizeAmount)}
+                </Text>
               </View>
               <Text style={styles.TextMinion}>Prize</Text>
             </View>
@@ -88,9 +111,9 @@ export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = (props
                   source={userIcon}
                   style={styles.IconStyle}
                 />
-                <Text style={styles.TextHeadline}>546</Text>
+                <Text style={styles.TextHeadline}>{tourneyDetails.playerEntriesList.length}</Text>
               </View>
-              <Text style={styles.TextMinion}>457 Re-entries</Text>
+              <Text style={styles.TextMinion}>{tourneyDetails.reEntries} Re-entries</Text>
             </View>
           </View>
           <View style={styles.SecondCardContainer}>
@@ -107,11 +130,11 @@ export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = (props
             </View>
             <View style={styles.rowContainer}>
               <View style={styles.ContainerItemsFlexEnd}>
-                <Text style={styles.TextParagraph}>7,000</Text>
+                <Text style={styles.TextParagraph}>{tourneyDetails.startingStake}</Text>
               </View>
               <View style={styles.InsertView}/>
               <View style={styles.ContainerItemsFlexStart}>
-                <Text style={styles.TextParagraph}>4,833</Text>
+                <Text style={styles.TextParagraph}>{tourneyDetails.averageStake || '-'}</Text>
               </View>
             </View>
             <View style={styles.BreakInContainer}>
@@ -121,7 +144,7 @@ export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = (props
                   source={alarmClockIcon}
                   style={styles.IconStyle}
                 />
-                <Text style={styles.TextParagraph}>35 min</Text>
+                <Text style={styles.TextParagraph}>{tourneyDetails.breakIn || 0} min</Text>
               </View>
             </View>
             <View style={styles.rowContainer}>
@@ -138,11 +161,13 @@ export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = (props
 
             <View style={styles.rowContainer}>
               <View style={styles.ContainerItemsFlexEnd}>
-                <Text style={styles.TextParagraph}>2 until level 9</Text>
+                <Text style={styles.TextParagraph}>{tourneyDetails.rebuyInCount} until level 9</Text>
               </View>
               <View style={styles.InsertView}/>
               <View style={styles.ContainerItemsFlexStart}>
-                <Text style={styles.TextParagraph}>Yes</Text>
+                <Text style={styles.TextParagraph}>
+                  {tourneyDetails.addOns === 0 ? 'No' : 'Yes'}
+                </Text>
               </View>
             </View>
           </View>
@@ -154,7 +179,7 @@ export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = (props
             </View>
           </TouchableOpacity>
 
-          <TouchableOpacity activeOpacity={buttonActiveOpacity} onPress={() => console.warn('showModalMethod')}>
+          <TouchableOpacity activeOpacity={buttonActiveOpacity} onPress={() => navigation.navigate('BlindStructureModal')}>
             <View style={styles.SecondBottomButtonContentContainer}>
               <Text style={styles.LinkText}> Blind Structure </Text>
               <HealpIcon style={styles.LargeIcon}/>
@@ -164,4 +189,4 @@ export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = (props
       </ScrollView>
     </View>
   )
-}
+})
