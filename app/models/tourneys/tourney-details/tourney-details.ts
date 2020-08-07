@@ -4,6 +4,7 @@ import { TourneyPlayerEntryModel } from './player-entry'
 import { TourneyPrizeModel } from './prize'
 import { TourneyTableModel } from './table'
 import { StakeDetailsModel } from './stake-details'
+import { WinnerListModel } from './winner-list'
 
 export const defaultTourneyDetailsModelValues = {
   isLoading: true,
@@ -13,17 +14,21 @@ export const defaultTourneyDetailsModelValues = {
   stakeDetails: [],
   description: '',
   prizeAmount: 0,
-  reEntries: '',
-  status: '',
+  reEntries: 0,
+  status: 0,
   buyIn: 0,
   startingStake: 0,
-  averageStake: 0,
-  breakIn: '',
+  averageStake: '0',
+  breakIn: '0',
   currentLevel: '',
-  addOns: '',
+  addOns: 0,
   lateRegEndTime: 0,
   rebuyInCount: 0,
   isRegistered: false,
+  tournamentWinnerList: null,
+  regStartTime: '',
+  regButtonType: '1',
+  satelliteCount: 0,
 }
 
 export const TourneyDetailsModel = types
@@ -32,25 +37,36 @@ export const TourneyDetailsModel = types
     isLoading: types.boolean,
     playerEntriesList: types.optional(types.array(TourneyPlayerEntryModel), []),
     tableList: types.optional(types.array(TourneyTableModel), []),
+    satelliteTableList: types.optional(types.array(TourneyTableModel), []),
     prizeList: types.optional(types.array(TourneyPrizeModel), []),
     stakeDetails: types.optional(types.array(StakeDetailsModel), []),
     description: types.string,
     prizeAmount: types.number,
-    reEntries: types.string,
-    status: types.string,
+    reEntries: types.number,
+    status: types.number,
     buyIn: types.number,
     startingStake: types.number,
-    averageStake: types.number,
+    averageStake: types.string,
     breakIn: types.string,
     currentLevel: types.string,
-    addOns: types.string,
+    addOns: types.number,
     lateRegEndTime: types.number,
     rebuyInCount: types.number,
+    regStartTime: types.string,
+    regButtonType: types.string,
+    satelliteCount: types.number,
     isRegistered: types.boolean,
+    winnerList: types.maybeNull(types.array(WinnerListModel)),
   })
   .views(self => ({
     get lobbyConnector() {
       return getParent<Tourneys>(self).lobbyConnector
+    },
+
+    get satelliteTablesList() {
+      return self.tableList.filter(ele => {
+        return ele.status === 1
+      })
     },
   }))
   .actions(self => ({
@@ -60,7 +76,6 @@ export const TourneyDetailsModel = types
     },
     setRegStatus(data) {
       self.isRegistered = data.isRegistered
-      // console.log('isRegistered', self.isRegistered, data)
     },
   }))
   .actions(self => ({

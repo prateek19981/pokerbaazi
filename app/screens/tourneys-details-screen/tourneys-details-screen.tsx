@@ -41,37 +41,10 @@ export interface CashGamesModalProps {
 }
 
 const initItem = {
-  roomId: 1,
-  parentTournamentId: 410537,
-  serverId: 6,
-  lobbyId: 2,
+  tournamentId: 410608,
+  serverId: 3,
   gameType: 2,
-  // id: tourney - 1501104726770633
-  // maxPlayers:1500
-  // name:Evening DST 3K GTD (RE)
-  // playerCount:60
-  // winAmount:3000
-  // startTime:1596722400000
-  // featured:false
-  // roomId:410560
-  // gameType:2
-  // buyIn:30
-  // regStartTime:1596636000000
-  // regEndTime:1596722400000
-  // serverURL:prodtour2.pokerbaazi.com:80
-  // serverId:prodtour2.pokerbaazi.com:80
-  // lobbyId:2
-  // gameId:1
-  // coinType:1
-  // status:8
-  // isRebuy:true
-  // isAddon:false
-  // multiDay:0
-  // bpt:false
-  // winTheButtons:false
-  // timerTournament:false
-  // parentTournamentId:0
-  // bountyTournament:false
+  serverURL: 'prodtour3.pokerbaazi.com:80'
 }
 
 export const TourneysDetailsScreen: React.FunctionComponent = observer(
@@ -88,12 +61,12 @@ export const TourneysDetailsScreen: React.FunctionComponent = observer(
     useEffect(() => {
       const task = InteractionManager.runAfterInteractions(() => {
         getTourneyDetails(
-          item.roomId,
-          item.parentTournamentId,
+          item.tournamentId,
           item.serverId,
           item.gameType,
-          item.lobbyId,
+          item.serverURL
         )
+        // store.TourneyStore.tourney.getTourneyList()
       })
 
       return () => task.cancel()
@@ -122,7 +95,7 @@ export const TourneysDetailsScreen: React.FunctionComponent = observer(
               <TouchableOpacity
                 activeOpacity={buttonActiveOpacity}
                 style={styles.ButtonTriggerTable}
-                onPress={() => console.warn('setBalanceCheckPopup')}
+                onPress={() => navigation.navigate('BlindStructureModal')}
               >
                 <Text style={styles.ButtonTriggerTableText}>
                 Observe Table
