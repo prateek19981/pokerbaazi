@@ -63,7 +63,7 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
 
   useEffect(() => {
     console.log('tourneyList length', tourneyList)
-  } , [])
+  }, [])
 
   return (
     <View style={styles.Wrapper}>
@@ -82,7 +82,7 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
           }, 1000)
         }}
         ListEmptyComponent={_renderEmptyListComponent}
-        ListHeaderComponent={<LobbyTournamentBanner />}
+        // ListHeaderComponent={<LobbyTournamentBanner />}
       />
     </View>
   )
