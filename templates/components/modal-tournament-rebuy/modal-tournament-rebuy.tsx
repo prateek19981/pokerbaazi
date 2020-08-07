@@ -96,7 +96,7 @@ export const ModalTournamentRebuy: Component<ModalTournamentRebuyProps> = memo((
       setActiveItems(copyList)
     }
 
-    const changeText = (value: string | any[] | ((prevState: string) => string)) => {
+    const changeText = (value: string | any | ((prevState: string) => string)) => {
       console.log('Running.....')
       if (value.length < sliderContent.length || /^\d*$/.test(value)) {
         if (value !== '') {

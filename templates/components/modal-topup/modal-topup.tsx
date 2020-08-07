@@ -53,7 +53,7 @@ export const ModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24.52K'
       [],
     )
 
-    const changeText = (value: string | any[] | ((prevState: string) => string)) => {
+    const changeText = (value: string | any | ((prevState: string) => string)) => {
       console.log('Running.....')
       if (value.length < sliderContent.length || /^\d*$/.test(value)) {
         if (value !== '') {
