@@ -33,14 +33,12 @@ import {
   TournamentFilterModal,
 } from '../screens'
 
-import { StorybookRoot } from '../../storybook'
+import { colors } from '../theme'
+import { AvatarIcon } from '../../app/components/avatar-icon/avatar-icon'
 
 import { LobbyNavigator } from './lobby-navigator'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '../models'
-
-// import { useStores } from '../models'
-// import { observer } from 'mobx-react-lite'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -89,19 +87,24 @@ export type RootParamList = {
   LobbyTournament: undefined
 }
 
+const sideLeft = () => (
+  <AvatarIcon icon="avatar-1"/>
+)
+
 const Stack = createNativeStackNavigator<RootParamList>()
 
 const RootStack = observer(() => {
   const rootStore = useStores()
+
   return (
     <Stack.Navigator
       initialRouteName={rootStore.isLoggedIn ? 'LobbyStack' : 'Start'}
-      screenOptions={{ headerShown: false }}
+      // screenOptions={{ headerShown: false }}
     >
       {!rootStore.isLoggedIn ? (
         <>
           <Stack.Screen name="Start" component={StartScreen} />
-          <Stack.Screen name="Storybook" component={StorybookRoot} />
+          {/* <Stack.Screen name="Storybook" component={StorybookRoot} /> */}
           <Stack.Screen name="Webview" component={WebviewScreen} options={{ headerShown: true }} />
           {/* <Stack.Screenname="Tests" component={TestsScreen}/> */}
           <Stack.Screen name="LoginUsername" component={LoginUsername} />
@@ -114,7 +117,8 @@ const RootStack = observer(() => {
         </>
       ) : (
         <>
-          <Stack.Screen name="LobbyStack" component={LobbyNavigator} />
+
+          <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
           <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen} />
 
           <Stack.Screen name="TourneysList" component={TourneysListScreen} />
