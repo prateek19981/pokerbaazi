@@ -1,7 +1,7 @@
 import { flow, getParent, types } from 'mobx-state-tree'
 import { TourneyItemModel } from './item'
 import { Tourneys } from '../tourneys'
-import { lobbyType } from '../../constants'
+import { lobbyType, tourneyType } from '../../constants'
 import { defaultFilterValues, TourneyFilterModel } from './filter'
 
 /**
@@ -26,6 +26,24 @@ export const TourneyListModel = types
       })
       self.filterDetails.sortList(filteredList)
       return filteredList
+    },
+
+    get satelliteList() {
+      return self.list.filter(item => {
+        return item.type.includes(tourneyType.satellite)
+      })
+    },
+
+    get plsList() {
+      return self.list.filter(item => {
+        return item.type.includes(tourneyType.special1)
+      })
+    },
+
+    get nlpList() {
+      return self.list.filter(item => {
+        return item.type.includes(tourneyType.special2)
+      })
     },
 
     get lobbyConnector() {
