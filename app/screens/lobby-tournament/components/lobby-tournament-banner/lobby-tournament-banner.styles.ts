@@ -18,5 +18,10 @@ export default StyleSheet.create({
     width: width - 30,
     height: 66,
     borderRadius: 8
-  } as ImageStyle
+  } as ImageStyle,
+  Gradient: {
+    position: 'absolute',
+    flex: 1,
+    zIndex: 100
+  }
 })

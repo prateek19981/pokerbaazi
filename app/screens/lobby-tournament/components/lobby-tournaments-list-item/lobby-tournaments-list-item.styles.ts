@@ -104,6 +104,9 @@ export const lobbyTournamentsListItemStyles = StyleSheet.create({
   },
 
   Content: {} as ViewStyle,
+  MainContent: {
+    width: '60%'
+  },
 
   ContentHeader: {
     fontSize: 12,
@@ -112,8 +115,19 @@ export const lobbyTournamentsListItemStyles = StyleSheet.create({
   } as ViewStyle,
 
   ContentContainer: {
+    width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
+  } as ViewStyle,
+
+   BuyInContainer: {
+     width: '100%',
+     flexDirection: 'row',
+    justifyContent: 'flex-start'
+   } as ViewStyle,
+
+  BuyIn: {
+    marginRight: 8
   } as ViewStyle,
 
   RibbonIcon: {

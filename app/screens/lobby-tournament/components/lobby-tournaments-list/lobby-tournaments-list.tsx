@@ -40,11 +40,11 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
           gameCardTitle={item.name}
           gameCardIcon={item.gameType}
           featured={item.featured}
-          totalValue={item.playerCount}
-          totalPlayersCount={item.winAmount}
+          totalValue={item.winAmount}
+          totalPlayersCount={item.playerCount}
           minBuyInValue={item.buyIn}
-          currentDate={item.currentDate}
-          preset={item.gameType}
+          currentDate={item.startTime}
+          preset={item.status}
           onViewTapped={() => {
             return true
           }}
@@ -62,7 +62,7 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
   }
 
   useEffect(() => {
-    console.log('tourneyList length', tourneyList.length)
+    console.log('tourneyList length', tourneyList)
   } , [])
 
   return (
