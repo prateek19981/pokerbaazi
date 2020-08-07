@@ -13,7 +13,6 @@ export interface EntriesScreenProps {
 
 export const EntriesScreen: React.FunctionComponent<EntriesScreenProps> = observer(() => {
   const store = useStores()
-
   const playerEntriesList = store.TourneyStore.tourneyDetails.playerEntriesList
 
   const renderItem = useCallback((item) => {
@@ -57,7 +56,7 @@ export const EntriesScreen: React.FunctionComponent<EntriesScreenProps> = observ
   return (
     <View style={styles.MainContainer}>
       <FlatList
-        data={playerEntriesList}
+        data={playerEntriesList.slice()}
         ListHeaderComponent={renderHeader}
         renderItem={({ item }) => renderItem(item)}
         keyExtractor={item => String(item.rank)}

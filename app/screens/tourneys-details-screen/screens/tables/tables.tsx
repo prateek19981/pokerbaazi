@@ -71,7 +71,7 @@ export const TablesScreen: React.FunctionComponent<TablesScreenProps> = observer
   return (
     <View style={styles.MainContainer}>
       <FlatList
-        data={tableList}
+        data={tableList.slice()}
         ListHeaderComponent={renderHeader}
         renderItem={({ item }) => renderItem(item)}
         keyExtractor={item => String(item.tableName)}

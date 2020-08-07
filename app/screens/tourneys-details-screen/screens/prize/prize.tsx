@@ -151,7 +151,7 @@ export const PrizeScreen: React.FunctionComponent<PrizeScreenProps> = observer((
   return (
     <View style={styles.MainContainer}>
       <FlatList
-        data={!isAllItemsVisible ? list.slice(0, list.length - 1) : list}
+        data={!isAllItemsVisible ? list.slice(0, list.length - 1) : list.slice()}
         ListHeaderComponent={renderHeader}
         renderItem={({ item }) => renderItem(item)}
         keyExtractor={item => String(isWinnerList ? item.rank : item.label)}

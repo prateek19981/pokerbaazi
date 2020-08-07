@@ -1,6 +1,7 @@
-import React from 'react'
+import React, { useState, useRef } from 'react'
 import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import { useIsFocused } from '@react-navigation/native'
 
 import { useStores } from '../../../../models'
 import { getMoneyValue } from '../../../../utils/currency'
@@ -21,7 +22,18 @@ export interface DetailsScreenProps {}
 
 export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = observer((props: DetailsScreenProps) => {
   const store = useStores()
+  const [state, setState] = useState(false)
+  const timer = useRef(null)
+  useIsFocused()
   const tourneyDetails = store.TourneyStore.tourneyDetails
+
+  // useEffect(() => {
+
+  // }, [])
+
+  const remainsDays = '00'
+  const remainsHours = '02'
+  const remainsMins = '15'
 
   const renderTime = () => (
     <View style={styles.TimeContainer}>
@@ -29,15 +41,15 @@ export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = observ
         <Text style={styles.TimeTitle}>Running since</Text>
         <View style={styles.rowContainer}>
           <View style={styles.TimeItem}>
-            <Text style={styles.TimeDaysText}>00</Text>
+            <Text style={styles.TimeDaysText}>{remainsDays}</Text>
             <Text style={styles.TimeName}>DAYS</Text>
           </View>
           <View style={styles.TimeItem}>
-            <Text style={styles.TimeHourText}>02</Text>
+            <Text style={styles.TimeHourText}>{remainsHours}</Text>
             <Text style={styles.TimeName}>HOURS</Text>
           </View>
           <View style={styles.TimeItem}>
-            <Text style={styles.TimeMinutesText}>15</Text>
+            <Text style={styles.TimeMinutesText}>{remainsMins}</Text>
             <Text style={styles.TimeName}>MINUTES</Text>
           </View>
         </View>
@@ -147,7 +159,7 @@ export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = observ
 
             <View style={styles.rowContainer}>
               <View style={styles.ContainerItemsFlexEnd}>
-                <Text style={styles.TextParagraph}>2 until level 9</Text>
+                <Text style={styles.TextParagraph}>{tourneyDetails.rebuyInCount} until level 9</Text>
               </View>
               <View style={styles.InsertView}/>
               <View style={styles.ContainerItemsFlexStart}>

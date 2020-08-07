@@ -191,11 +191,12 @@ export default StyleSheet.create({
 
   LinearGradientContentContainer: {
     flexDirection: 'row',
-    paddingHorizontal: 20,
+    paddingRight: 20,
+    paddingLeft: 40,
   } as ViewStyle,
 
   LinearGradientId: {
-    width: 40,
+    width: 20,
     color: colors.palette.white,
     fontFamily: fonts.regular,
   },

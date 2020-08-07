@@ -25,7 +25,7 @@ function tourneyDetailsResponseHandler(response) {
   res.buyIn = +tourneyDetails.tournmentBuyIn
   res.startingStake = +tourneyDetails.startingStake
   res.averageStake = +tourneyDetails.averageStake
-  res.breakIn = tourneyDetails.nextBreak
+  res.breakIn = +tourneyDetails.nextBreak
   res.currentLevel = tourneyDetails.currentLevel
   res.addOns = tourneyDetails.tournmentAddOnCount
   res.lateRegEndTime = tourneyDetails.lateRegEndTime

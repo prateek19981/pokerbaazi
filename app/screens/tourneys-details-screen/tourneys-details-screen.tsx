@@ -9,6 +9,8 @@ import { DetailsScreen, EntriesScreen, PrizeScreen, TablesScreen } from './scree
 import { useStores } from '../../models'
 
 import styles from './tourneys-details-screen.styles'
+import Presets from './tourneys-details-screen.presets'
+
 import { colors } from '../../../app/theme'
 import { HeaderIcon } from '../../components'
 
@@ -39,13 +41,6 @@ export interface CashGamesModalProps {
 }
 
 const initItem = {
-  // tournamentId: 410608,
-  // serverId: 3,
-  // gameType: 2,
-  // name: 'The Summit: 15 Lac GTD',
-  // serverURL: 'prodtour3.pokerbaazi.com:80',
-  // status: ''
-
   "id": "tourney-3206205865187088",
   "maxPlayers": 2500,
   "name": "5 Seat GTD RE-Satty PPL#4 20 LAC GTD",
@@ -91,6 +86,8 @@ export const TourneysDetailsScreen: React.FunctionComponent = observer(
     const tourneyDetails = store.TourneyStore.tourneyDetails
     const getTourneyDetails = tourneyDetails.getTourneyDetails
 
+    const buttonDetails = Presets[item.status] ? Presets[item.status] : Presets[3]
+
     useEffect(() => {
       const task = InteractionManager.runAfterInteractions(() => {
         getTourneyDetails(
@@ -126,14 +123,14 @@ export const TourneysDetailsScreen: React.FunctionComponent = observer(
                 </Text>
               </View>
             </TouchableOpacity>
-            <View style={styles.ButtonTriggerTableContainer}>
+            <View style={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}>
               <TouchableOpacity
                 activeOpacity={buttonActiveOpacity}
                 style={styles.ButtonTriggerTable}
                 onPress={() => console.warn('setBalanceCheckPopup')}
               >
                 <Text style={styles.ButtonTriggerTableText}>
-                Observe Table
+                  {buttonDetails.title}
                 </Text>
                 <ArrowForwardIcon
                   height={16}
