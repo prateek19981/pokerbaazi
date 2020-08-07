@@ -40,46 +40,51 @@ export interface CashGamesModalProps {
   }
 }
 
-const initItem = {
-  "id": "tourney-3206205865187088",
-  "maxPlayers": 2500,
-  "name": "5 Seat GTD RE-Satty PPL#4 20 LAC GTD",
-  "playerCount": 46,
-  "winAmount": 0,
-  "startTime": 1596803400000,
-  "featured": false,
-  "roomId": 410663,
-  "type": [
-    1,
-    2,
-    4
-  ],
-  "gameType": 2,
-  "buyIn": 500,
-  "regStartTime": 1596749100000,
-  "regEndTime": 1596803400000,
-  "serverURL": "prodtour4.pokerbaazi.com:80",
-  "serverId": 4,
-  "lobbyId": 2,
-  "gameId": 1,
-  "coinType": 1,
-  "status": 8,
-  "isRebuy": true,
-  "isAddon": false,
-  "multiDay": 0,
-  "bpt": false,
-  "winTheButtons": false,
-  "timerTournament": false,
-  "parentTournamentId": 408627,
-  "tournamentId": 410663,
-  "bountyTournament": false
-}
+// const initItem = {
+//   "id": "tourney-3206205865187088",
+//   "maxPlayers": 2500,
+//   "name": "5 Seat GTD RE-Satty PPL#4 20 LAC GTD",
+//   "playerCount": 46,
+//   "winAmount": 0,
+//   "startTime": 1596803400000,
+//   "featured": false,
+//   "roomId": 410663,
+//   "type": [
+//     1,
+//     2,
+//     4
+//   ],
+//   "gameType": 2,
+//   "buyIn": 500,
+//   "regStartTime": 1596749100000,
+//   "regEndTime": 1596803400000,
+//   "serverURL": "prodtour4.pokerbaazi.com:80",
+//   "serverId": 4,
+//   "lobbyId": 2,
+//   "gameId": 1,
+//   "coinType": 1,
+//   "status": 8,
+//   "isRebuy": true,
+//   "isAddon": false,
+//   "multiDay": 0,
+//   "bpt": false,
+//   "winTheButtons": false,
+//   "timerTournament": false,
+//   "parentTournamentId": 408627,
+//   "tournamentId": 410663,
+//   "bountyTournament": false
+// }
 
+const getServerId = (serverId) => {
+  const [first] = serverId.split('.')
+
+  return +(first[first.length - 1])
+}
 export const TourneysDetailsScreen: React.FunctionComponent = observer(
   (props: CashGamesModalProps) => {
-    // const { item } = props.route.params
-    const item = initItem
+    const { item } = props.route.params
 
+    console.tron.log('item', item)
     const navigation = useNavigation()
     const store = useStores()
 
@@ -92,7 +97,7 @@ export const TourneysDetailsScreen: React.FunctionComponent = observer(
       const task = InteractionManager.runAfterInteractions(() => {
         getTourneyDetails(
           item.tournamentId,
-          item.serverId,
+          getServerId(item.serverId),
           item.gameType,
           item.serverURL
         )
