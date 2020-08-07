@@ -92,7 +92,16 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
         currentDate={item.startTime}
         preset={item.status}
         onPress={() => {
-          navigation.navigate('TourneysDetails', { item })
+          navigation.navigate('TourneysDetails', {
+            item: {
+              status: item.status,
+              tournamentId: item.tournamentId,
+              serverId: item.serverId,
+              gameType: item.gameType,
+              serverURL: item.serverURL,
+              name: item.name
+            }
+          })
         }}
         showTicket={true}
       />
