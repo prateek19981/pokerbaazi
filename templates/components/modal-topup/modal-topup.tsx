@@ -34,9 +34,6 @@ export const ModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24.52K'
     // Pull in navigation via hook
     // const navigation = useNavigation()
     // All the DOM refs are declared here.
-    const gameTableRefs = useRef({
-      slider: null,
-    }).current
 
     const [sliderContent, setSliderContent] = useState(minValueStr)
 
@@ -54,12 +51,8 @@ export const ModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24.52K'
     )
 
     const changeText = (value: string | any | ((prevState: string) => string)) => {
-      console.log('Running.....')
       if (value.length < sliderContent.length || /^\d*$/.test(value)) {
-        if (value !== '') {
-          // gameTableRefs.slider.setLowValue(parseInt(value))
-        }
-        if (value === maxValueStr) {
+        if (value >= maxValueStr) {
           setSliderContent(maxValueStr)
         } else {
           setSliderContent(value)
@@ -122,24 +115,6 @@ export const ModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24.52K'
               />
             </View>
             <View style={styles.SliderContainer}>
-              {/* <View style={styles.SliderContentContainer}> */}
-              {/* <RangeSlider */}
-              {/*  ref={ref => (gameTableRefs.slider = ref)} */}
-              {/*  style={styles.Slider} */}
-              {/*  lineWidth={6} */}
-              {/*  min={minValue} */}
-              {/*  max={maxValue} */}
-              {/*  initialLowValue={minValue} */}
-              {/*  initialHighValue={maxValue} */}
-              {/*  step={maxBuyin} */}
-              {/*  selectionColor={'#EF9F42'} */}
-              {/*  blankColor={'#272727'} */}
-              {/*  image={true} */}
-              {/*  imagePath={imageUri.uri} */}
-              {/*  onValueChanged={(low: any, high: any, fromUser: any) => { */}
-              {/*    sliderValueHandler(high, low) */}
-              {/*  }} */}
-              {/* /> */}
               <RangeSlider
                 horizontal={true}
                 type={'value'}
@@ -149,14 +124,13 @@ export const ModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24.52K'
                 handleSize={20}
                 barWidth={10}
                 snapping={true}
-                activeColor={'#272727'}
-                inActiveColor={'#EF9F42'}
+                activeColor={colors.palette.black_27}
+                inActiveColor={colors.palette.yellow_42}
                 value={+sliderContent}
                 onValueChange={(value: any) => {
                   sliderValueHandler(value)
                 }}
               />
-              {/* </View> */}
               <View style={styles.BuyInLabelContainer}>
                 <Text style={styles.BuyInLabel}>{minValue}</Text>
                 <Text style={styles.BuyInLabel}>{maxValue}</Text>

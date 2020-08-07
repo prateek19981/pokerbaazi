@@ -62,6 +62,7 @@ export const palette = {
   white_a0:'#A3A0A0',
   white_AD: '#ADADAD',
   white_86: '#868686',
+  black_27:'#272727',
   // TODO: Imported from previous project - need to get rid of them
 
   black24: '#242424',
