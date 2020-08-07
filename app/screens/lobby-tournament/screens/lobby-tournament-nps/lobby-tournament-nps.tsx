@@ -15,7 +15,7 @@ export interface LobbyExploreScreenProps {
   navigation: any
 }
 
-export const LobbyTournamentNps: React.FunctionComponent<LobbyExploreScreenProps> = ((props) => {
+export const LobbyTournamentNps: React.FunctionComponent<LobbyExploreScreenProps> = (props) => {
   // const { someStore } = useStores()
   const isFocused = useIsFocused()
   const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
@@ -47,11 +47,11 @@ export const LobbyTournamentNps: React.FunctionComponent<LobbyExploreScreenProps
           filters={['Upcoming', 'Featured', 'My Tickets']}
         />
       </View>
-        {internetConnectionStatus ? (
-          <InternetConnectionErrorState connectionStatus={getConnectionStatus}/>
-        ) : (
-          <LobbyTournamentsList/>
-        )}</> : <LobbyLoader visible={true}/>}
+      {internetConnectionStatus ? (
+        <InternetConnectionErrorState connectionStatus={getConnectionStatus}/>
+      ) : (
+        <LobbyTournamentsList/>
+      )}</> : <LobbyLoader visible={true}/>}
     </View>
   )
-})
+}

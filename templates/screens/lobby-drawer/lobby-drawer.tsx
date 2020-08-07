@@ -42,16 +42,16 @@ const CustomDrawerContent = (props) => {
     <SafeAreaView edges={Platform.OS === 'ios' ? ['right', 'bottom', 'left'] : ['right', 'left']}
       style={styles.Wrapper}>
       <DrawerContentScrollView contentContainerStyle={styles.ContentContainer} {...props}>
-        <View style={styles.ParentContainer}>
+        <View style={styles.UserInfoContainer}>
           <Image
             style={styles.UserAvatar}
             source={getUserAvatarSource(1)}
           />
-          <View style={styles.UserNameContainer}>
+          <View style={styles.UserNickname}>
             <Text>{'username'}</Text>
-            <View style={styles.UserLevelImageTextContainer}>
-              <Image style={styles.UserLevelImage} source={images.userLevel}/>
-              <Text style={styles.UserLevel}>{'userLevelDrawer'}</Text>
+            <View style={styles.UserLevelText}>
+              <Image style={styles.UserLevelIcon} source={images.userLevel}/>
+              <Text style={styles.UserLevelText}>{'userLevelDrawer'}</Text>
             </View>
           </View>
           <View style={styles.ProfileArrow}>
@@ -62,50 +62,50 @@ const CustomDrawerContent = (props) => {
         <ScrollView>
           <View>
             <TouchableOpacity
-              style={styles.DrawerIconTextContainer}
+              style={styles.MenuItem}
               onPress={() => console.warn('navigate to start')}
             >
               <MyProfileIcon/>
-              <Text style={styles.DrawerListText}>My Profile</Text>
+              <Text style={styles.MenuItemText}>My Profile</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
+            <TouchableOpacity style={styles.MenuItem}>
               <CashierIcon/>
-              <Text style={styles.DrawerListText}>Cashier</Text>
+              <Text style={styles.MenuItemText}>Cashier</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
+            <TouchableOpacity style={styles.MenuItem}>
               <PromotionsIcon/>
-              <Text style={styles.DrawerListText}>Promotions & Offers</Text>
+              <Text style={styles.MenuItemText}>Promotions & Offers</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
+            <TouchableOpacity style={styles.MenuItem}>
               <RewardsIcon/>
-              <Text style={styles.DrawerListText}>Rewards</Text>
+              <Text style={styles.MenuItemText}>Rewards</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
+            <TouchableOpacity style={styles.MenuItem}>
               <MyCareerIcon/>
-              <Text style={styles.DrawerListText}>My Career</Text>
+              <Text style={styles.MenuItemText}>My Career</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
+            <TouchableOpacity style={styles.MenuItem}>
               <MyTransactionsIcon/>
-              <Text style={styles.DrawerListText}>My Transactions</Text>
+              <Text style={styles.MenuItemText}>My Transactions</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
+            <TouchableOpacity style={styles.MenuItem}>
               <MyTicketsIcon/>
-              <Text style={styles.DrawerListText}>My Tickets</Text>
+              <Text style={styles.MenuItemText}>My Tickets</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
+            <TouchableOpacity style={styles.MenuItem}>
               <LeaderboardsIcon/>
-              <Text style={styles.DrawerListText}>Leaderboards</Text>
+              <Text style={styles.MenuItemText}>Leaderboards</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
+            <TouchableOpacity style={styles.MenuItem}>
               <HandHistoryIcon/>
-              <Text style={styles.DrawerListText}>Hand History</Text>
+              <Text style={styles.MenuItemText}>Hand History</Text>
             </TouchableOpacity>
             <TouchableOpacity
               onPress={onPressLogout}
               style={styles.LastDrawerIconTextContainer}
             >
               <HandHistoryIcon/>
-              <Text style={styles.DrawerListText}>Logout</Text>
+              <Text style={styles.MenuItemText}>Logout</Text>
             </TouchableOpacity>
           </View>
         </ScrollView>
