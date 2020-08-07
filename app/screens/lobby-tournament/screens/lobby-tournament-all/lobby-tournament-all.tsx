@@ -26,10 +26,6 @@ export const LobbyTournamentAll: React.FunctionComponent<LobbyExploreScreenProps
   const tourney = store.TourneyStore.tourney
   const { isLoading, filterDetails, list, filteredList, getTourneyList } = tourney
 
-  // useEffect(() => {
-  //
-  // }, [isFocused, list])
-
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       getTourneyList()
@@ -43,7 +39,6 @@ export const LobbyTournamentAll: React.FunctionComponent<LobbyExploreScreenProps
       const unsubscribe = props.navigation.addListener('tabPress', e => {
         Vibration.vibrate(200)
       })
-      console.log('tourney', list, isLoading)
       return unsubscribe
     })
     return () => task.cancel()

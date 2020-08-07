@@ -64,47 +64,34 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
   const renderSectionTitle = (title) => {
     return (
       <View style={styles.Content}>
-        {title === 0 && <LateReg style={styles.ContentIcon} />}
-        {title === 1 && <Starting style={styles.ContentIcon} />}
-        {title === 2 && <StartingLater style={styles.ContentIcon} />}
-        {title === 3 && <StartedFinished style={styles.ContentIcon} />}
-        <Text style={styles.ContentValue}>{titles[title]}</Text>
+        {(title === 0 && data[0].data.length) ? <LateReg style={styles.ContentIcon} /> : null}
+        {(title === 1 && data[1].data.length) ? <Starting style={styles.ContentIcon} /> : null}
+        {(title === 2 && data[2].data.length) ? <StartingLater style={styles.ContentIcon} /> : null}
+        {(title === 3 && data[3].data.length) ? <StartedFinished style={styles.ContentIcon} /> : null}
+        {(data[title].data.length ) ?
+          <Text style={styles.ContentValue}>{titles[title]}</Text> : null}
       </View>
     )
   }
 
   // @ts-ignore
   const _renderListItem = ({ item, index }) => {
-    if (item.id === 'banners') {
-      return null
-    } else if (item.header) {
-      return (
-        <View style={styles.Content}>
-          {item.headerIcon === 'LateReg' && <LateReg style={styles.ContentIcon} />}
-          {item.headerIcon === 'Registering' && <Starting style={styles.ContentIcon} />}
-          {item.headerIcon === 'Announced' && <StartingLater style={styles.ContentIcon} />}
-          {item.headerIcon === 'Finished' && <StartedFinished style={styles.ContentIcon} />}
-          <Text style={styles.ContentValue}>{item.header}</Text>
-        </View>
-      )
-    } else if (!item.header) {
-      return (
-        <LobbyTournamentsListItem
-          gameCardTitle={item.name}
-          gameCardIcon={Math.ceil(index % 2) + 1}
-          featured={item.featured}
-          totalValue={item.winAmount}
-          totalPlayersCount={item.playerCount}
-          minBuyInValue={item.buyIn}
-          currentDate={item.startTime}
-          preset={item.status}
-          onViewTapped={() => {
-            return true
-          }}
-          showTicket={true}
-        />
-      )
-    }
+    return (
+      <LobbyTournamentsListItem
+        gameCardTitle={item.name}
+        gameCardIcon={Math.ceil(index % 2) + 1}
+        featured={item.featured}
+        totalValue={item.winAmount}
+        totalPlayersCount={item.playerCount}
+        minBuyInValue={item.buyIn}
+        currentDate={item.startTime}
+        preset={item.status}
+        onViewTapped={() => {
+          return true
+        }}
+        showTicket={true}
+      />
+    )
   }
   const _renderEmptyListComponent = () => {
     return (
