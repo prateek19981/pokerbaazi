@@ -31,18 +31,40 @@ function tourneyDetailsResponseHandler(response) {
   res.lateRegEndTime = tourneyDetails.lateRegEndTime
   res.rebuyInCount = tourneyDetails.tournmentRebuyInCount
   res.regButtonType = tourneyDetails.tournmentRegButtonType
+  res.regStartTime = tourneyDetails.regStartTime
 
   const tableList = data.tournamentTablesList
 
-  res.tableList = tableList.map(el => ({
-    playerCount: el.currentPlayersCount,
-    status: el.status,
-    maxStake: el.largestStake,
-    minStake: el.smallestStake,
-    tournamentId: el.tournamentId,
-    tableId: el.tableId,
-    tableName: el.tableName,
-  }))
+  tableList &&
+    (res.tableList = tableList.map(el => ({
+      playerCount: el.currentPlayersCount,
+      status: el.status,
+      maxStake: el.largestStake,
+      minStake: el.smallestStake,
+      tournamentId: el.tournamentId,
+      tableId: el.tableId,
+      tableName: el.tableName,
+    })))
+
+  let count = 0
+  if (res.tableList) {
+    res.satelliteTableList = res.tableList.filter(ele => {
+      if (ele.status === 1) {
+        count++
+        return true
+      }
+      return false
+    })
+  } else res.satelliteTableList = []
+  res.satelliteCount = count
+  const winnerList = data.tournamentWinnerList
+  if (winnerList) {
+    res.winnerList = winnerList.map(ele => ({
+      rank: ele.rank,
+      playerName: ele.userName,
+      winAmount: ele.prizeDetails,
+    }))
+  } else res.winnerList = null
 
   return res
 }
