@@ -46,14 +46,7 @@ function tourneyDetailsResponseHandler(response) {
   return res
 }
 
-async function getDetails(
-  this: TourneyConnector,
-  roomId,
-  tournamentId,
-  serverId,
-  gameType,
-  lobbyId,
-) {
+async function getDetails(this: TourneyConnector, tournamentId, serverId, gameType) {
   const socket = this.getSocket()
 
   const lobbyConnector = this.getLobbyConnector()

@@ -23,6 +23,7 @@ export const defaultTourneyDetailsModelValues = {
   addOns: '',
   lateRegEndTime: 0,
   rebuyInCount: 0,
+  isRegistered: false,
 }
 
 export const TourneyDetailsModel = types
@@ -45,6 +46,7 @@ export const TourneyDetailsModel = types
     addOns: types.string,
     lateRegEndTime: types.number,
     rebuyInCount: types.number,
+    isRegistered: types.boolean,
   })
   .views(self => ({
     get lobbyConnector() {
@@ -56,14 +58,17 @@ export const TourneyDetailsModel = types
       Object.keys(data).forEach(key => (self[key] = data[key]))
       self.isLoading = false
     },
+    setRegStatus(data) {
+      self.isRegistered = data.isRegistered
+      // console.log('isRegistered', self.isRegistered, data)
+    },
   }))
   .actions(self => ({
-    getTourneyDetails(roomId, tournamentId, serverId, gameType, lobbyId) {
+    getTourneyDetails(tournamentId, serverId, gameType, serverURL) {
       const tourneyConnector = self.lobbyConnector.getTourneyConnector(
-        roomId,
         tournamentId,
         serverId,
-        lobbyId,
+        serverURL,
       )
       const stakeDetailsListener = stakeDetails => {
         self.setData({ stakeDetails })
@@ -79,22 +84,34 @@ export const TourneyDetailsModel = types
         self.isLoading = true
         tourneyConnector.on('tournamentStakeDetails', stakeDetailsListener)
         tourneyConnector.on('tourneyDetailsResponse', tourneyDetailsListener)
-        tourneyConnector.getDetails(roomId, tournamentId, serverId, gameType, lobbyId)
-      } catch (error) {
-        console.log('Error at getTourneyDetails: ', error)
+        tourneyConnector.getDetails(tournamentId, serverId, gameType)
+      } catch (err) {
+        console.log('Error at getTourneyDetails: ', err)
         self.isLoading = false
         tourneyConnector.removeListener('tourneyDetailsResponse', stakeDetailsListener)
         tourneyConnector.removeListener('tournamentStakeDetails', tourneyDetailsListener)
       }
     },
-    tourneySetRegistration(action, tournamentId, serverId, gameType, roomId, lobbyId) {
+
+    setTourneyRegistration(action, tournamentId, serverId, gameType, serverURL) {
       const tourneyConnector = self.lobbyConnector.getTourneyConnector(
-        roomId,
         tournamentId,
         serverId,
-        lobbyId,
+        serverURL,
       )
-      tourneyConnector.setUserRegistrationStatus(action, tournamentId, serverId, gameType)
+
+      const tourneyRegListener = data => {
+        self.setRegStatus(data)
+        tourneyConnector.removeListener('tourneyRegStatus', tourneyRegListener)
+      }
+
+      try {
+        tourneyConnector.on('tourneyRegStatus', tourneyRegListener)
+        tourneyConnector.setUserRegistrationStatus(action, tournamentId, serverId, gameType)
+      } catch (err) {
+        console.log('Error at setTourneyRegistration: ', err)
+        tourneyConnector.removeListener('tourneyRegStatus', tourneyRegListener)
+      }
     },
   }))
 

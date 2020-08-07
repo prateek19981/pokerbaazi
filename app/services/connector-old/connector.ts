@@ -73,24 +73,14 @@ import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import tourneyUserStatus from './methods/tourney/tourney-user-status'
 import { hash } from '../../utils'
-import Constants from 'expo-constants'
-import { Platform } from 'react-native'
+import * as Device from 'expo-device'
 
 const DEFAULT_RESPONSE_TIMEOUT = 5000
 const MAX_TABLE_CONNECTIONS = 3
 const MAX_TOURNEY_CONNECTIONS = 3
 
-const getUserAgent = () => {
-  const deviceName = Constants.deviceName
-  const platform = Constants.platform.ios
-
-  const deviceInfo =
-    Platform.OS === 'ios'
-      ? `${Constants.platform.ios.model} ${Constants.platform.ios.systemVersion} ${Platform.OS}`
-      : `${Platform.OS} ${Constants.platform.android.versionCode} `
-
-  return ` ${deviceName} ${deviceInfo}`
-}
+const getUserAgent = () =>
+  `${Device.modelName} ${Device.manufacturer} ${Device.brand} (${Device.osName} ${Device.osVersion}; Build/${Device.osBuildId};)`
 
 const SOCKET_PARAMS = {
   transports: ['websocket'],
@@ -99,10 +89,6 @@ const SOCKET_PARAMS = {
   reconnectionAttempts: 5,
 
   extraHeaders: {
-    // TODO: Create a function for generating user-agent string.
-    // 1. https://en.wikipedia.org/wiki/User_agent#Format_for_human-operated_web_browsers
-    // 2. https://docs.expo.io/versions/latest/sdk/constants/#properties
-    // 'User-Agent': 'Device User Agent',
     'User-Agent': getUserAgent(),
   },
 }
@@ -268,13 +254,13 @@ export class LobbyConnector extends BaseConnector {
     return false
   }
 
-  getTourneyConnector = (roomId, tournamentId, serverId, lobbyId) => {
+  getTourneyConnector = (tournamentId, serverId, serverURL) => {
     if (this._tourneyConnectors.size >= MAX_TOURNEY_CONNECTIONS) {
       return console.warn(
         `Already created a maximum of ${MAX_TOURNEY_CONNECTIONS} tourney connections`,
       )
     }
-    const tourneyKeyHash = hash(`tourney-${roomId}-${tournamentId}-${serverId}-${lobbyId}`)
+    const tourneyKeyHash = hash(`tourney-${tournamentId}-${serverId}`)
 
     if (this._tourneyConnectors.get(tourneyKeyHash)) {
       return this._tourneyConnectors.get(tourneyKeyHash)
@@ -284,10 +270,9 @@ export class LobbyConnector extends BaseConnector {
     const connector = new TourneyConnector(
       this.getConfig(),
       this,
-      roomId,
       tournamentId,
       serverId,
-      lobbyId,
+      serverURL,
     )
     this._tourneyConnectors.set(connector.getId(), connector)
     return connector
@@ -419,18 +404,16 @@ export class TourneyConnector extends BaseConnector {
   spectateTable = tourneySpectateTable.requestMethod
 
   private readonly _lobbyConnector: LobbyConnector
-  private readonly _roomId: string
   private readonly _tournamentId: string
   private readonly _serverId: string
-  private readonly _lobbyId: number
+  private readonly _serverURL: string
 
-  constructor(config, lobbyConnector, roomId, tournamentId, serverId, lobbyId) {
+  constructor(config, lobbyConnector, tournamentId, serverId, serverURL) {
     super(config)
     this._lobbyConnector = lobbyConnector
-    this._roomId = roomId
     this._tournamentId = tournamentId
     this._serverId = serverId
-    this._lobbyId = lobbyId
+    this._serverURL = serverURL
   }
 
   getLobbyConnector(): LobbyConnector {
@@ -453,16 +436,12 @@ export class TourneyConnector extends BaseConnector {
       ...SOCKET_PARAMS,
       query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID },
     }
-    const url =
-      config.OLD_TOURNEY_TABLE +
-      '/ws/' +
-      `${this._serverId}:${this._tournamentId}T` +
-      (this._lobbyId === 2 ? `D` : `${this._roomId}`)
+    const url = 'wss://' + this._serverURL + '/ws/' + `${this._serverId}:${this._tournamentId}TD`
     return this.openSocket(url, params)
   }
 
   getId() {
-    return hash(`tourney-${this._roomId}-${this._tournamentId}-${this._serverId}-${this._lobbyId}`)
+    return hash(`tourney-${this._tournamentId}-${this._serverId}`)
   }
 
   remove() {

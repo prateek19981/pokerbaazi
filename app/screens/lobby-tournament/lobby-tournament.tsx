@@ -1,6 +1,13 @@
 import * as React from 'react'
 import { useEffect, useRef, useState } from 'react'
-import { FlatList, StatusBar, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
+import {
+  FlatList,
+  StatusBar,
+  Text,
+  TouchableOpacity,
+  TouchableWithoutFeedback,
+  View,
+} from 'react-native'
 
 import { observer } from 'mobx-react-lite'
 
@@ -34,8 +41,7 @@ import { useStores } from '../../models'
 
 const Tab = createMaterialTopTabNavigator()
 
-export interface LobbyTournamentProps {
-}
+export interface LobbyTournamentProps {}
 
 const customProps = {
   title: 'Tournaments',
@@ -68,7 +74,6 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
   const store = useStores()
   const torney = store.TourneyStore.tourney
 
-
   const infoActionMethod = () => {
     setTooltip(true)
   }
@@ -84,15 +89,12 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
   }
 
   useEffect(() => {
-    console.log('list', torney)
+    // console.log('list', tourney)
     navigation.setOptions({
       headerCenter: () => (
-        <TouchableOpacity
-          style={styles.TitleContainer}
-          onPress={blurModalToggle}
-        >
+        <TouchableOpacity style={styles.TitleContainer} onPress={blurModalToggle}>
           <Text style={styles.TitleText}>{customProps.title}</Text>
-          <View style={styles.HeaderTextTriangle}/>
+          <View style={styles.HeaderTextTriangle} />
         </TouchableOpacity>
       ),
       headerRight: () => (
@@ -102,7 +104,7 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
             style={styles.IconStyle}
             hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
           >
-            <customProps.headerIcon2/>
+            <customProps.headerIcon2 />
           </TouchableOpacity>
           <TouchableOpacity
             activeOpacity={0.6}
@@ -110,7 +112,7 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
             style={styles.IconStyle}
             hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
           >
-            <customProps.headerIcon3/>
+            <customProps.headerIcon3 />
           </TouchableOpacity>
         </View>
       ),
@@ -236,10 +238,7 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
   const blurModal = () => (
     <View>
       <BlurView
-        style={[
-          styles.BlurStyle,
-          { height: viewportHeight + 300, width: viewportWidth + 100 },
-        ]}
+        style={[styles.BlurStyle, { height: viewportHeight + 300, width: viewportWidth + 100 }]}
         blurType="dark"
         blurAmount={20}
         reducedTransparencyFallbackColor={colors.palette.white}
@@ -270,21 +269,21 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
           setNavigationScreen(v => !v)
         }}
       >
-        <CrossIcon
-          style={styles.CrossIconStyle}
-        />
+        <CrossIcon style={styles.CrossIconStyle} />
       </TouchableOpacity>
     </View>
   )
 
   return (
     <View style={[styles.Root, styles.RootPosition]}>
-      <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.transparent}/>
-      <View
-        style={styles.ModalPosition}
-      >
+      <StatusBar
+        barStyle="light-content"
+        translucent={true}
+        backgroundColor={colors.palette.transparent}
+      />
+      <View style={styles.ModalPosition}>
         <View style={styles.DropDownContainer}>
-          <View style={styles.Triangle}/>
+          <View style={styles.Triangle} />
           <View
             style={[
               styles.DropDownParentView,
@@ -296,24 +295,24 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
             ]}
           >
             <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon1 style={styles.DropDownIcon}/>
+              <customProps.dropDownIcon1 style={styles.DropDownIcon} />
               <Text style={styles.DropDownText}>{customProps.dropDownText1}</Text>
             </TouchableOpacity>
             <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon2 style={styles.DropDownIcon}/>
+              <customProps.dropDownIcon2 style={styles.DropDownIcon} />
               <Text style={styles.DropDownText}>{customProps.dropDownText2}</Text>
             </TouchableOpacity>
             <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon3 style={styles.DropDownIcon}/>
+              <customProps.dropDownIcon3 style={styles.DropDownIcon} />
               <Text style={styles.DropDownText}>{customProps.dropDownText3}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon4 style={styles.DropDownIcon}/>
+              <customProps.dropDownIcon4 style={styles.DropDownIcon} />
               <Text style={styles.DropDownText}>{customProps.dropDownText4}</Text>
             </TouchableOpacity>
             <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon5 style={styles.DropDownIcon}/>
+              <customProps.dropDownIcon5 style={styles.DropDownIcon} />
               <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text>
             </TouchableOpacity>
           </View>
@@ -341,28 +340,28 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
         >
           <Tab.Screen
             options={{
-              tabBarIcon: ({ focused }) => (focused ? <AllActiveIcon/> : <AllActiveIcon/>),
+              tabBarIcon: ({ focused }) => (focused ? <AllActiveIcon /> : <AllActiveIcon />),
             }}
             name="All"
             component={LobbyTournamentAll}
           />
           <Tab.Screen
             options={{
-              tabBarIcon: ({ focused }) => (focused ? <SatellitesIcon/> : <SatellitesIcon/>),
+              tabBarIcon: ({ focused }) => (focused ? <SatellitesIcon /> : <SatellitesIcon />),
             }}
             name="Satellites"
             component={LobbyTournamentSatellites}
           />
           <Tab.Screen
             options={{
-              tabBarIcon: ({ focused }) => (focused ? <NpsIcon/> : <NpsIcon/>),
+              tabBarIcon: ({ focused }) => (focused ? <NpsIcon /> : <NpsIcon />),
             }}
             name="Nps"
             component={LobbyTournamentNps}
           />
           <Tab.Screen
             options={{
-              tabBarIcon: ({ focused }) => (focused ? <PplIcon/> : <PplIcon/>),
+              tabBarIcon: ({ focused }) => (focused ? <PplIcon /> : <PplIcon />),
             }}
             name="Ppl"
             component={LobbyTournamentPpl}
