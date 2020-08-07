@@ -4,7 +4,7 @@ import { InteractionManager, Vibration, View, Text } from "react-native"
 
 import styles from '../../lobby-tournament.styles'
 
-import { LobbyTournamentFilterButtonsPanel, LobbyTournamentsList } from '../../components'
+import { LobbyTournamentsList } from '../../components'
 
 import { InternetConnectionErrorState, LobbyLoader } from '../../../../components'
 
@@ -56,11 +56,6 @@ export const LobbyTournamentAll: React.FunctionComponent<LobbyExploreScreenProps
   }
   return (
     <View style={styles.ContentContainer}>
-      <View style={styles.FiltersContainer}>
-        <LobbyTournamentFilterButtonsPanel
-          filters={['Upcoming', 'Featured', 'Hide Satellites', 'My Tickets']}
-        />
-      </View>
       {internetConnectionStatus ? (
         <InternetConnectionErrorState connectionStatus={getConnectionStatus}/>
       ) : (isLoading && !pullToRefresh) ? (
