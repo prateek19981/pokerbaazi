@@ -1,12 +1,17 @@
 import * as React from 'react'
-import { Image, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { DrawerContentScrollView } from '@react-navigation/drawer'
+import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { observer } from 'mobx-react-lite'
+import { useStores } from '../../models'
+import { Device, getVersion } from '../../utils'
+import { Divider } from 'react-native-elements'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import styles from './lobby-drawer.styles'
-import images from './assets'
 
+// TODO: Render all these icons using custom font
 import MyProfileIcon from './assets/my-profile.svg'
 import CashierIcon from './assets/cashier.svg'
 import PromotionsIcon from './assets/promotions.svg'
@@ -19,106 +24,68 @@ import HandHistoryIcon from './assets/hand-history.svg'
 import HelpDeskIcon from './assets/help-desk.svg'
 import ArrowIcon from './assets/arrow.svg'
 
-const onPressLogout = () => {
-  console.warn('on press logout')
-}
+import { AvatarIcon } from '../avatar-icon/avatar-icon'
 
-const getUserAvatarSource = themeEngineObject => {
-  let source = images.avatar1
-  if (themeEngineObject) {
-    const imageNumber = themeEngineObject.avatarImage
-    const indexAvatar = imageNumber % 9
-    source = images[`avatar${indexAvatar || 1}`]
+export const LobbyDrawerContent: React.FunctionComponent<LobbyDrawerProps> = observer((props) => {
+  const rootStore = useStores()
+  const navigation = useNavigation()
+
+  const onPressLogout = () => {
+    navigation.dispatch(DrawerActions.closeDrawer())
+    rootStore.logout()
   }
-  return source
-}
-
-export const LobbyDrawerContent: React.FunctionComponent<LobbyDrawerProps> = (props: LobbyDrawerProps) => {
-  const version = '1.0' // TODO: need add current version app
 
   return (
-    <SafeAreaView edges={Platform.OS === 'ios' ? ['right', 'bottom', 'left'] : ['right', 'left']}
-      style={styles.Wrapper}>
-      <DrawerContentScrollView contentContainerStyle={styles.ContentContainer} {...props}>
-        <View style={styles.ParentContainer}>
-          <Image
-            style={styles.UserAvatar}
-            source={getUserAvatarSource(1)}
-          />
-          <View style={styles.UserNameContainer}>
-            <Text>{'username'}</Text>
-            <View style={styles.UserLevelImageTextContainer}>
-              <Image style={styles.UserLevelImage} source={images.userLevel}/>
-              <Text style={styles.UserLevel}>{'userLevelDrawer'}</Text>
+    <SafeAreaView
+      style={styles.Wrapper}
+      edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
+    >
+      <DrawerContentScrollView {...props}>
+
+        <View style={styles.UserInfoContainer}>
+          <AvatarIcon style={styles.AvatarImage} icon={rootStore.UserInfoStore.avatarImage}/>
+          <View style={styles.UserDetails}>
+            <Text style={styles.UserNickname}>
+              {rootStore.UserInfoStore.userNickname}
+            </Text>
+            <View style={styles.UserLevel}>
+              <Image style={styles.UserLevelIcon} source={require('./assets/user-level.png')}/>
+              <Text style={styles.UserLevelText}>{rootStore.UserInfoStore.userLevel}</Text>
             </View>
           </View>
           <View style={styles.ProfileArrow}>
             <ArrowIcon/>
           </View>
         </View>
-        <View style={styles.LineWithMargin}/>
-        <ScrollView>
-          <View>
-            <TouchableOpacity
-              style={styles.DrawerIconTextContainer}
-              onPress={() => console.warn('navigate to start')}
-            >
-              <MyProfileIcon/>
-              <Text style={styles.DrawerListText}>My Profile</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
-              <CashierIcon/>
-              <Text style={styles.DrawerListText}>Cashier</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
-              <PromotionsIcon/>
-              <Text style={styles.DrawerListText}>Promotions & Offers</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
-              <RewardsIcon/>
-              <Text style={styles.DrawerListText}>Rewards</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
-              <MyCareerIcon/>
-              <Text style={styles.DrawerListText}>My Career</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
-              <MyTransactionsIcon/>
-              <Text style={styles.DrawerListText}>My Transactions</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
-              <MyTicketsIcon/>
-              <Text style={styles.DrawerListText}>My Tickets</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
-              <LeaderboardsIcon/>
-              <Text style={styles.DrawerListText}>Leaderboards</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.DrawerIconTextContainer}>
-              <HandHistoryIcon/>
-              <Text style={styles.DrawerListText}>Hand History</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={onPressLogout}
-              style={styles.LastDrawerIconTextContainer}
-            >
-              <HandHistoryIcon/>
-              <Text style={styles.DrawerListText}>Logout</Text>
-            </TouchableOpacity>
-          </View>
-        </ScrollView>
-        <View style={styles.Line}/>
+
+        <Divider/>
+
+        <TouchableOpacity style={styles.MenuItem}><MyProfileIcon/><Text style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.MenuItem}><CashierIcon/><Text style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.MenuItem}><PromotionsIcon/><Text style={styles.MenuItemText}>Promotions & Offers</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.MenuItem}><RewardsIcon/><Text style={styles.MenuItemText}>Rewards</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.MenuItem}><MyCareerIcon/><Text style={styles.MenuItemText}>My Career</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.MenuItem}><MyTransactionsIcon/><Text style={styles.MenuItemText}>My Transactions</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.MenuItem}><MyTicketsIcon/><Text style={styles.MenuItemText}>My Tickets</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.MenuItem}><LeaderboardsIcon/><Text style={styles.MenuItemText}>Leaderboards</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.MenuItem}><HandHistoryIcon/><Text style={styles.MenuItemText}>Hand History</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.MenuItem} onPress={onPressLogout}><HandHistoryIcon/><Text style={styles.MenuItemText}>Logout</Text></TouchableOpacity>
+
+        <Divider/>
+
         <View style={styles.HelpContainer}>
           <View style={styles.HelpIconText}>
             <HelpDeskIcon/>
             <Text style={styles.HelpText}>Helpdesk</Text>
-            <ArrowIcon style={styles.HelpArrow}/>
+            <ArrowIcon style={styles.HelpArrow} width={10} height={10}/>
           </View>
           <Text style={styles.AppVersionText}>
-            App Version: {Platform.OS}-{version}
+            App Version: {getVersion()}
           </Text>
         </View>
+
       </DrawerContentScrollView>
+
     </SafeAreaView>
   )
-}
+})

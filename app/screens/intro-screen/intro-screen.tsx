@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Image, StatusBar, Text } from 'react-native'
 import * as SplashScreen from 'expo-splash-screen'
 import { timing } from '../../theme'
@@ -16,11 +16,13 @@ const images = {
   tourneyDetails: require('./assets/tourneyDetails.png'),
 }
 
-export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
+export const IntroScreen: FunctionComponent<IntroScreenProps> = props => {
+  const { canBeHidden } = props
   const fadeOutValue = useRef(new Animated.Value(1)).current
   const animatedValue = useRef(new Animated.Value(0)).current
 
   const [progress, setProgress] = useState(0)
+  const [isLoaded, setLoaded] = useState(0)
 
   // useEffect(() => {
   //   if (progress >= 100) {
@@ -30,8 +32,6 @@ export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
 
   //     return task.cancel()
   //   }
-  // }, [progress])
-
   const startFadeOut = useCallback(async () => {
     await SplashScreen.hideAsync()
 
@@ -98,9 +98,14 @@ export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
     extrapolate: 'clamp',
   })
 
+  // }, [progress])
+  useEffect(() => {
+    canBeHidden && isLoaded && startFadeOut()
+  }, [canBeHidden, isLoaded])
+
   return (
     <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
-      <StatusBar hidden={true}/>
+      <StatusBar hidden={true} />
 
       <Animated.View style={[styles.LogoTextContainer, { opacity: logoTextOpacity }]}>
         <Text style={styles.LogoText}>PokerBaazi.com</Text>
@@ -111,21 +116,15 @@ export const IntroScreen: FunctionComponent<IntroScreenProps> = (props) => {
       </Animated.Text>
 
       <Animated.View style={[styles.FooterContainer, { opacity: footerOpacity }]}>
-        <Image
-          style={styles.FooterImage}
-          source={images.tourneyDetails}
-        />
+        <Image style={styles.FooterImage} source={images.tourneyDetails} />
         <Animated.View style={[styles.ProgressBarContainer, { opacity: progressOpacity }]}>
-          <ProgressBar
-            progress={progress}
-            width={Device.windowWidth * 0.6}
-          />
+          <ProgressBar progress={progress} width={Device.windowWidth * 0.6} />
         </Animated.View>
       </Animated.View>
       <Animated.Image
         style={[styles.Logo, { transform: [{ translateY: logoTranslateY }] }]}
         source={images.logo}
-        onLoad={startFadeOut}
+        onLoad={() => setLoaded(true)}
       />
     </Animated.View>
   )

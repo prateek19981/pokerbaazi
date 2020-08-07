@@ -34,7 +34,7 @@ export function parseTourneyGroupListData(data) {
   for (const tournamentList of Object.values(source)) {
     // @ts-ignore
     tournamentList.forEach(details => {
-      const id = 'tourney-' + cyrb53(`${details.coinType}-${details.gameId}-${details.roomId}`)
+      const id = 'tourney-' + cyrb53(`${details.coinType}-${details.gameId}-${details.id}`)
       result.push({
         id,
         maxPlayers: details.tournamentMaxPlayers,
@@ -62,6 +62,7 @@ export function parseTourneyGroupListData(data) {
         winTheButtons: !!details.winTheButton,
         timerTournament: !!details.timerTournament,
         parentTournamentId: details.parentTournamentId,
+        tournamentId: details.id,
         bountyTournament: !!details.bountyTournament,
       })
     })

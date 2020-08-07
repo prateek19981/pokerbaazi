@@ -45,12 +45,12 @@ export default StyleSheet.create({
     zIndex: 1,
   } as ViewStyle,
 
-
   Wrapper: {
     backgroundColor: colors.palette.blue04,
     justifyContent: 'flex-end',
     paddingHorizontal: 10,
   } as ViewStyle,
+
   IconStyle: {
     height: 32,
     width: 32,
@@ -60,7 +60,7 @@ export default StyleSheet.create({
   } as ImageStyle,
 
   DefaultIconStyle: {
-    backgroundColor: 'red',
+    backgroundColor: colors.palette.redAE,
     paddingLeft: 10,
   } as ImageStyle,
 
