@@ -33,7 +33,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
     const isGameType = filter === 'Texas' || filter === 'PLO'
     const id = isGameType ? 'gameType' : 'blinds'
     const key = toLower(filter)
-    const value = !!filterDetails[id][key]
+    const value = !!filterOfTourney[id][key]
 
     return { id, key, value }
   }
