@@ -35,6 +35,8 @@ import { BlurView } from 'expo-blur'
 import { Device } from '../../utils'
 
 import { useStores } from '../../models'
+import { Header } from 'react-native-elements'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const Tab = createMaterialTopTabNavigator()
 

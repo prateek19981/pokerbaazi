@@ -15,7 +15,7 @@ import data from './assets/data.json'
 import { observer } from 'mobx-react-lite'
 
 export interface LobbyTournamentsListProps {
-  tourneyList?: object[]
+  tourneyList?: any
   getTourneyList?: () => void
   setPullToRefresh?: (boolean) => void
   pullToRefresh?: boolean
@@ -59,8 +59,11 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
         DATA[3].data.push(el)
       }
     })
-    return DATA
-    console.log('tourneyList length', tourneyList)
+    if (DATA[0].data.length || DATA[1].data.length || DATA[2].data.length || DATA[3].data.length) {
+      return DATA
+    } else {
+      return []
+    }
   }, [tourneyList])
 
   const renderSectionTitle = (title) => {
@@ -89,7 +92,16 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
         currentDate={item.startTime}
         preset={item.status}
         onPress={() => {
-          navigation.navigate('TourneysDetails', { item })
+          navigation.navigate('TourneysDetails', {
+            item: {
+              status: item.status,
+              tournamentId: item.tournamentId,
+              serverId: item.serverId,
+              gameType: item.gameType,
+              serverURL: item.serverURL,
+              name: item.name
+            }
+          })
         }}
         showTicket={true}
       />
@@ -125,7 +137,8 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
         refreshing={pullToRefresh}
         onRefresh={onRefresh}
         ListEmptyComponent={_renderEmptyListComponent}
-        ListHeaderComponent={<LobbyTournamentBanner />}
+        // ListHeaderComponent={<LobbyTournamentBanner />}
+        stickySectionHeadersEnabled={false}
         renderSectionHeader={({ section: { title } }) => renderSectionTitle(title)}
       />
     </View>

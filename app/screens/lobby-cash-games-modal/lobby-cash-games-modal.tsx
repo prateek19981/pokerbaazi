@@ -11,6 +11,7 @@ import { observer } from 'mobx-react-lite'
 import { cashGamesModalStyles as styles } from './lobby-cash-games-modal.styles'
 import { CashGamesModalProps } from './lobby-cash-games-modal.props'
 import Presets from './lobby-cash-games-modal.presets'
+import { getGameVariant } from '../../utils/game'
 
 import CrossIcon from './assets/cross-icon.svg'
 import BlindsIcon from './assets/blinds-icon.svg'
@@ -261,7 +262,7 @@ export const LobbyCashGamesModal: React.FunctionComponent<CashGamesModalProps> =
         <View style={styles.ModalContainer}>
           <View style={styles.ModalWrapper}>
             <View style={[styles.GameVariantBadge, badgeColors]}>
-              <Text style={styles.GameVariantContent}>{item && String(item.gameVariant).toUpperCase()}</Text>
+              <Text style={styles.GameVariantContent}>{item && getGameVariant(item.gameId).toUpperCase()}</Text>
             </View>
             <View style={styles.ModalHeaderContainer}>
               <View style={styles.ModalHeaderContent}>
