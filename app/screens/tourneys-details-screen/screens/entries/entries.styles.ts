@@ -85,6 +85,11 @@ export default StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
+  EmptyList: {
+    flex: 1,
+    alignItems: 'center'
+  } as ViewStyle,
+
   ChipsContainer: {
     flex: 1,
     alignItems: 'flex-end',

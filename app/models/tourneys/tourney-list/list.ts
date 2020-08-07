@@ -1,11 +1,11 @@
 import { flow, getParent, types } from 'mobx-state-tree'
 import { TourneyItemModel } from './item'
 import { Tourneys } from '../tourneys'
-import { lobbyType } from '../../constants'
+import { lobbyType, tourneyType } from '../../constants'
 import { defaultFilterValues, TourneyFilterModel } from './filter'
 
 /**
- * Cash games group list model.
+ * Tourney group list model.
  */
 export const TourneyListModel = types
   .model('TourneyList')
@@ -28,6 +28,24 @@ export const TourneyListModel = types
       return filteredList
     },
 
+    get satelliteList() {
+      return self.list.filter(item => {
+        return item.type.includes(tourneyType.satellite)
+      })
+    },
+
+    get plsList() {
+      return self.list.filter(item => {
+        return item.type.includes(tourneyType.special1)
+      })
+    },
+
+    get nlpList() {
+      return self.list.filter(item => {
+        return item.type.includes(tourneyType.special2)
+      })
+    },
+
     get lobbyConnector() {
       return getParent<Tourneys>(self).lobbyConnector
     },
@@ -45,6 +63,7 @@ export const TourneyListModel = types
       self.isLoading = true
 
       const listener = data => {
+        console.log('data', data)
         self.setList(data)
         self.lobbyConnector.removeListener('tourneyGroupListResponse', listener)
       }

@@ -26,34 +26,27 @@ export const LobbyTournamentAll: React.FunctionComponent<LobbyExploreScreenProps
   const { isLoading, filterDetails, list, filteredList, getTourneyList } = tourney
 
   useEffect(() => {
-    if (isFocused) {
-      NetInfo.fetch().then(state => {
-        setInternetConnectionStatus(!state.isConnected)
-      })
-      getTourneyList()
-    }
-    setTimeout(() => {
-      setLoader(false)
-    }, 1000)
-    const unsubscribe = props.navigation.addListener('tabPress', e => {
-      Vibration.vibrate(200)
-    })
-    console.log('tourney', list, isLoading)
-    return unsubscribe
+
   }, [isFocused, list])
 
-  // useEffect(() => {
-  //   const task = InteractionManager.runAfterInteractions(() => {
-  //     getTourneyList()
-  //
-  //     // fix: transition animation
-  //     // setTimeout(() => {
-  //     //   setMount(true)
-  //     // }, 200)
-  //   })
-  //
-  //   return () => task.cancel()
-  // }, [])
+  useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(() => {
+      getTourneyList()
+        NetInfo.fetch().then(state => {
+          setInternetConnectionStatus(!state.isConnected)
+        })
+        getTourneyList()
+      setTimeout(() => {
+        setLoader(false)
+      }, 1000)
+      const unsubscribe = props.navigation.addListener('tabPress', e => {
+        Vibration.vibrate(200)
+      })
+      console.log('tourney', list, isLoading)
+      return unsubscribe
+    })
+    return () => task.cancel()
+  }, [])
 
   const getConnectionStatus = () => {
     NetInfo.fetch().then(state => {
@@ -72,7 +65,7 @@ export const LobbyTournamentAll: React.FunctionComponent<LobbyExploreScreenProps
       ) : loader ? (
         <LobbyLoader visible={loader}/>
       ) : (
-        <LobbyTournamentsList tourneyList={list}/>
+        <LobbyTournamentsList tourneyList={filteredList}/>
       )}
     </View>
   )
