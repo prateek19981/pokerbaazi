@@ -1,10 +1,10 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import { FlatList, Image, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import styles from './entries.styles'
 import { useStores } from '../../../../models'
-import { toRound } from '../../../../utils/number'
+import { getMoneyValue } from '../../../../utils/currency'
 
 const gamesChipIcon = require('../../assets/games_сhip.png')
 
@@ -16,7 +16,7 @@ export const EntriesScreen: React.FunctionComponent<EntriesScreenProps> = observ
 
   const playerEntriesList = store.TourneyStore.tourneyDetails.playerEntriesList
 
-  const renderItem = (item) => {
+  const renderItem = useCallback((item) => {
     return (
       <View style={styles.ItemContainer}>
         <View style={styles.CardContainer}>
@@ -31,13 +31,13 @@ export const EntriesScreen: React.FunctionComponent<EntriesScreenProps> = observ
               source={gamesChipIcon}
               style={styles.gamesChipIconStyle}/>
             <Text style={styles.TextPrimaryBlack}>
-              {item.walletAmount ? toRound(item.walletAmount / 1000, 3) : 0} L
+              {getMoneyValue(item.walletAmount)}
             </Text>
           </View>
         </View>
       </View>
     )
-  }
+  }, [])
 
   const renderHeader = () => {
     return (

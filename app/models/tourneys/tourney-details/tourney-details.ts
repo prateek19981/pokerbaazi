@@ -56,7 +56,6 @@ export const TourneyDetailsModel = types
   .actions(self => ({
     setData(data) {
       Object.keys(data).forEach(key => (self[key] = data[key]))
-      console.tron.log('setData', self)
       self.isLoading = false
     },
     setRegStatus(data) {

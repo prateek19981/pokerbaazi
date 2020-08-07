@@ -59,11 +59,18 @@ export default StyleSheet.create({
 
   SecondItemRowContent: {
     flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   } as ViewStyle,
 
   ThirdItemRowContent: {
     flexDirection: 'row',
     alignItems: 'center',
+  } as ViewStyle,
+
+  EmptyList: {
+    flex: 1,
+    alignItems: 'center'
   } as ViewStyle,
 
   TextPrimary: {
