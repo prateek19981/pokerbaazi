@@ -319,7 +319,6 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
           </View>
         </View>
       </View>
-
       {/*{blurModal()}*/}
       <View style={styles.Flex}>
         <Tab.Navigator

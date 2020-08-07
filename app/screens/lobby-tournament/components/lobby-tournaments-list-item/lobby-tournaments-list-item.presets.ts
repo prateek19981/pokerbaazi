@@ -1,19 +1,19 @@
 import { colors } from '../../../../theme'
 
 export default {
-  1: {
+  0: {
     registrationAvailability: 'Announced',
     backgroundColor: colors.palette.blue04,
   },
-  2: {
+  1: {
     registrationAvailability: 'Registering',
     backgroundColor: colors.palette.blue04,
   },
-  3: {
-    registrationAvailability: 'Late Reg',
+  2: {
+    registrationAvailability: 'Seating',
     backgroundColor: colors.palette.green00,
   },
-  4: {
+  3: {
     registrationAvailability: 'Started',
     backgroundColor: colors.palette.yellowE3,
   },
@@ -21,4 +21,12 @@ export default {
     registrationAvailability: 'Finished',
     backgroundColor: colors.palette.redC2,
   },
+  6: {
+    registrationAvailability: 'Cancelled',
+    backgroundColor: colors.palette.redC2,
+  },
+  8: {
+    registrationAvailability: 'Late Reg',
+    backgroundColor: colors.palette.redC2,
+  }
 }

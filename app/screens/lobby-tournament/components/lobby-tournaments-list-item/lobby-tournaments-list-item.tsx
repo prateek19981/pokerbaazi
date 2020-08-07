@@ -70,8 +70,11 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
               <TournamentCardUri style={styles.RibbonIcon}/>
             </View>
             <View style={[styles.ContentContainer, styles.Flex]}>
-              <View style={styles.Content}>
-                <Text style={styles.ContentHeader}>{gameCardTitle}</Text>
+              <View style={styles.MainContent}>
+                <View>
+                  <Text numberOfLines={1} style={styles.ContentHeader}>{gameCardTitle}</Text>
+                </View>
+
                 <View style={styles.ContentContainer}>
                   <View>
                     <SmallCupIcon style={styles.ContentIcon}/>
@@ -85,8 +88,9 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
                     <Text style={styles.ContentValue}>{totalPlayersCount}</Text>
                   </View>
                 </View>
-                <View style={styles.ContentContainer}>
-                  <View>
+
+                <View style={[styles.BuyInContainer]}>
+                  <View style={styles.BuyIn}>
                     <Text style={[styles.ContentText, styles.ContentLineHeight]}>Buy-in:</Text>
                   </View>
                   <View style={styles.BuyInWrapper}>
@@ -95,7 +99,7 @@ export const LobbyTournamentsListItem: React.FunctionComponent<LobbyTournamentsL
                       source={require('./assets/cash-games-buyIn-icon.png')}
                     />
                     <Text style={[styles.ContentValue, styles.BuyInValue, styles.ContentLineHeight]}>
-                      {minBuyInValue}K
+                      {minBuyInValue}
                     </Text>
                   </View>
                 </View>
