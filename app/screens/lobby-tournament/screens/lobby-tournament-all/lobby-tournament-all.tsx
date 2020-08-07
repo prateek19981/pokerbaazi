@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
-import { InteractionManager, Vibration, View, Text } from "react-native";
+import { InteractionManager, Vibration, View, Text } from "react-native"
 
 import styles from '../../lobby-tournament.styles'
 
@@ -10,7 +10,7 @@ import { InternetConnectionErrorState, LobbyLoader } from '../../../../component
 
 import NetInfo from '@react-native-community/netinfo'
 import { useIsFocused } from '@react-navigation/native'
-import { observer } from "mobx-react-lite";
+import { observer } from "mobx-react-lite"
 import { useStores } from '../../../../models'
 
 export interface LobbyExploreScreenProps {
@@ -21,6 +21,7 @@ export const LobbyTournamentAll: React.FunctionComponent<LobbyExploreScreenProps
   const isFocused = useIsFocused()
   const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
   const [loader, setLoader] = useState(false)
+  const [pullToRefresh, setPullToRefresh] = useState(false)
   const store = useStores()
   const tourney = store.TourneyStore.tourney
   const { isLoading, filterDetails, list, filteredList, getTourneyList } = tourney
@@ -32,10 +33,10 @@ export const LobbyTournamentAll: React.FunctionComponent<LobbyExploreScreenProps
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       getTourneyList()
-        NetInfo.fetch().then(state => {
-          setInternetConnectionStatus(!state.isConnected)
-        })
-        getTourneyList()
+      NetInfo.fetch().then(state => {
+        setInternetConnectionStatus(!state.isConnected)
+      })
+      getTourneyList()
       setTimeout(() => {
         setLoader(false)
       }, 1000)
@@ -62,10 +63,15 @@ export const LobbyTournamentAll: React.FunctionComponent<LobbyExploreScreenProps
       </View>
       {internetConnectionStatus ? (
         <InternetConnectionErrorState connectionStatus={getConnectionStatus}/>
-      ) : isLoading ? (
+      ) : (isLoading && !pullToRefresh) ? (
         <LobbyLoader visible={loader}/>
       ) : (
-        <LobbyTournamentsList tourneyList={filteredList} />
+        <LobbyTournamentsList
+          tourneyList={filteredList}
+          getTourneyList={getTourneyList}
+          setPullToRefresh={setPullToRefresh}
+          pullToRefresh={pullToRefresh}
+        />
       )}
     </View>
   )

@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useEffect, useState, useMemo } from 'react'
-import { FlatList, SectionList, Text, View } from "react-native";
+import { FlatList, SectionList, Text, View } from "react-native"
 
 import { lobbyTournamentsListStyles as styles } from './lobby-tournaments-list.styles'
 import LateReg from './assets/late-reg-available-icon.svg'
@@ -14,16 +14,16 @@ import data from './assets/data.json'
 import { observer } from 'mobx-react-lite'
 
 export interface LobbyTournamentsListProps {
-  tourneyList: object[]
+  tourneyList?: object[]
+  getTourneyList?: () => void
+  setPullToRefresh?: (boolean) => void
+  pullToRefresh?: boolean
 }
 
 export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListProps> = props => {
   const [refresh, setRefresh] = useState(false)
-  const { tourneyList = [] } = props
+  const { tourneyList = [], getTourneyList, setPullToRefresh, pullToRefresh } = props
   const titles = ["Late reg available", "Starting in next 2 hours", "Starting later", "Started/Finished"]
-
-
-
 
   const data = useMemo(() => {
     const DATA = [
@@ -43,15 +43,15 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
         title: 3,
         data: []
       }
-    ];
+    ]
     tourneyList.forEach((el, index) => {
       if (el.status === 3 || el.status === 8) {
         DATA[0].data.push(el)
       }
-      if (el.status === 1 &&  (Date.now() - el.startTime < 7200)) {
+      if (el.status === 1 && (Date.now() - el.startTime < 7200)) {
         DATA[1].data.push(el)
       }
-      if (el.status === 0 || el.status === 1 &&  (Date.now() - el.startTime > 7200)) {
+      if (el.status === 0 || el.status === 1 && (Date.now() - el.startTime > 7200)) {
         DATA[2].data.push(el)
       } else {
         DATA[3].data.push(el)
@@ -59,8 +59,7 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
     })
     return DATA
     console.log('tourneyList length', tourneyList)
-  } , [tourneyList])
-
+  }, [tourneyList])
 
   const renderSectionTitle = (title) => {
     return (
@@ -115,17 +114,16 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
     )
   }
 
-  // const onRefresh = async () => {
-  //   try {
-  //     setRefresh(true)
-  //     await getTourneyList()
-  //   } finally {
-  //     setTimeout(() => {
-  //       setRefresh(false)
-  //     }, 1000)
-  //   }
-  // }
-
+  const onRefresh = async () => {
+    try {
+      setPullToRefresh(true)
+      await getTourneyList()
+    } finally {
+      setTimeout(() => {
+        setPullToRefresh(false)
+      }, 1000)
+    }
+  }
 
   return (
     <View style={styles.Wrapper}>
@@ -135,13 +133,8 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
         overScrollMode={'always'}
         renderItem={_renderListItem}
         keyExtractor={(item) => item.id}
-        refreshing={refresh}
-        onRefresh={() => {
-          setRefresh(true)
-          setTimeout(() => {
-            setRefresh(false)
-          }, 1000)
-        }}
+        refreshing={pullToRefresh}
+        onRefresh={onRefresh}
         ListEmptyComponent={_renderEmptyListComponent}
         ListHeaderComponent={<LobbyTournamentBanner />}
         renderSectionHeader={({ section: { title } }) => renderSectionTitle(title)}
