@@ -29,6 +29,7 @@ export const defaultTourneyDetailsModelValues = {
   regStartTime: '',
   regButtonType: '1',
   satelliteCount: 0,
+  tourneyStartTime: '',
 }
 
 export const TourneyDetailsModel = types
@@ -57,6 +58,7 @@ export const TourneyDetailsModel = types
     satelliteCount: types.number,
     isRegistered: types.boolean,
     winnerList: types.maybeNull(types.array(WinnerListModel)),
+    tourneyStartTime: types.string,
   })
   .views(self => ({
     get lobbyConnector() {

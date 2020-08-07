@@ -32,6 +32,8 @@ function tourneyDetailsResponseHandler(response) {
   res.rebuyInCount = tourneyDetails.tournmentRebuyInCount
   res.regButtonType = tourneyDetails.tournmentRegButtonType
   res.regStartTime = tourneyDetails.regStartTime
+  res.playerCount = tourneyDetails.tournmentRegPlayerCount
+  res.tourneyStartTime = tourneyDetails.tournmentStartTime
 
   const tableList = data.tournamentTablesList
 
