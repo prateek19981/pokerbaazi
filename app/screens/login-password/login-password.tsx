@@ -10,6 +10,7 @@ import { useStores } from '../../models'
 import { Button, Input } from 'react-native-elements'
 import ViewIcon from './assets/visibility-icon.svg'
 import { useFocusEffect } from '@react-navigation/native'
+import { useNavigation } from "@react-navigation/native"
 
 const passwordConstraints = {
   password: {
@@ -35,7 +36,14 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
   const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
   const [isPasswordVisible, setPasswordVisible] = useState(false)
   const passwordRef = useRef(null)
-
+  const navigation = useNavigation()
+ 
+  const goToContactUs = () => {
+    navigation.navigate('Webview', {
+      uri: 'https://www.pokerbaazi.com/support',
+      title: 'Contact Us'
+    })
+  }
   useFocusEffect(
     React.useCallback(() => {
       const task = InteractionManager.runAfterInteractions(() => {
@@ -128,7 +136,7 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
             style={styles.HelpContactUsView}
-            onPress={() => console.warn('handleNeedHelpBtn')}
+            onPress={goToContactUs}
           >
             <Text style={styles.HelpText}>Need Help?</Text>
             <Text style={styles.ContactText}> Contact Us</Text>

@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react'
 import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { useIsFocused } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 
 import { useStores } from '../../../../models'
 import { getMoneyValue } from '../../../../utils/currency'
@@ -23,6 +23,8 @@ export interface DetailsScreenProps {}
 export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = observer((props: DetailsScreenProps) => {
   const store = useStores()
   const [state, setState] = useState(false)
+  const navigation = useNavigation()
+
   const timer = useRef(null)
   useIsFocused()
   const tourneyDetails = store.TourneyStore.tourneyDetails
@@ -177,7 +179,7 @@ export const DetailsScreen: React.FunctionComponent<DetailsScreenProps> = observ
             </View>
           </TouchableOpacity>
 
-          <TouchableOpacity activeOpacity={buttonActiveOpacity} onPress={() => console.warn('showModalMethod')}>
+          <TouchableOpacity activeOpacity={buttonActiveOpacity} onPress={() => navigation.navigate('BlindStructureModal')}>
             <View style={styles.SecondBottomButtonContentContainer}>
               <Text style={styles.LinkText}> Blind Structure </Text>
               <HealpIcon style={styles.LargeIcon}/>

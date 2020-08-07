@@ -42,9 +42,9 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
     )
   }
   if ((sliderMax - sliderMin) % step !== 0) {
-    console.warn(
-      'Slider length should be divisible by step value (i.e. sliderMax - sliderMin) should be divisible by step)',
-    )
+    // console.warn(
+    //   'Slider length should be divisible by step value (i.e. sliderMax - sliderMin) should be divisible by step)',
+    // )
   }
 
   const [snapStep, setSnapStep] = useState(1)
@@ -123,8 +123,9 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
           ? normalizeValue(getValueFromCoordinate(currentOffsetMin.current + translationX))
           : normalizeValue(getValueFromCoordinate(currentOffsetMin.current + translationY)))
       if (newValue !== currentValue.current) {
-        currentValue.current = newValue
-        onValueChange && onValueChange(currentValue.current)
+        currentValue.current = step * Math.round(newValue / step)
+        onValueChange &&
+          onValueChange(horizontal ? sliderMax - currentValue.current : currentValue.current)
       }
     }
   }).current
@@ -226,8 +227,9 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
         }
       } else {
         if (newValue !== currentValue.current) {
-          currentValue.current = newValue
-          onValueChange && onValueChange(currentValue.current)
+          currentValue.current = step * Math.round(newValue / step)
+          onValueChange &&
+            onValueChange(horizontal ? sliderMax - currentValue.current : currentValue.current)
         }
       }
     }
@@ -320,6 +322,14 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
   useEffect(() => {
     if (snapStep > minimumDifference.current) minimumDifference.current = snapStep
   }, [snapStep])
+
+  useEffect(() => {
+    const updatedValue = normalizeValue(value)
+    console.log((updatedValue - sliderMin) * (maxAnimationValue.current / (sliderMax - sliderMin)))
+    animatedRangeMinX.setOffset(
+      (updatedValue - sliderMin) * (maxAnimationValue.current / (sliderMax - sliderMin)),
+    )
+  }, [value])
 
   const onLayout = useRef(
     ({

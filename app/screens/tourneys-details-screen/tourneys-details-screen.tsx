@@ -127,7 +127,7 @@ export const TourneysDetailsScreen: React.FunctionComponent = observer(
               <TouchableOpacity
                 activeOpacity={buttonActiveOpacity}
                 style={styles.ButtonTriggerTable}
-                onPress={() => console.warn('setBalanceCheckPopup')}
+                onPress={() => navigation.navigate('BlindStructureModal')}
               >
                 <Text style={styles.ButtonTriggerTableText}>
                   {buttonDetails.title}
