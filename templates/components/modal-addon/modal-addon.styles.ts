@@ -3,7 +3,7 @@ import { colors, fonts } from '../../../app/theme'
 
 export const styles = StyleSheet.create({
   BalanceContainer: {
-    borderBottomColor: colors.palette.white_O_1, //Color.WHITE_O_1,
+    borderBottomColor: colors.palette.white_O_1,
     borderBottomWidth: 1,
     paddingVertical: 21,
     flexDirection: 'row',

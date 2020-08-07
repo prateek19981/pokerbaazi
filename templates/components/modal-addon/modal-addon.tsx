@@ -3,17 +3,17 @@ import { observer } from 'mobx-react-lite'
 import { ViewStyle, Text, View, Image, TouchableOpacity, TextInput } from 'react-native'
 // import { useNavigation } from "@react-navigation/native"
 // import { useStores } from "../models"
-import { styles } from './addon-modal.styles'
+import { styles } from './modal-addon.styles'
 import Modal from 'react-native-modal'
+import { colors } from '../../../app/theme'
 
-interface AddonModalProps {
+interface ModalAddonProps {
   balance?: string
   visible: boolean
   toggleModal: () => void
 }
 
-export const AddonModal: Component<AddonModalProps> = memo(
-  observer(function AddonModal({ balance = '24.52K', ...props }) {
+export const ModalAddon: Component<ModalAddonProps> = memo( ({ balance = '24.52K', ...props }) => {
     // Pull in one of our MST stores
     // const { someStore, anotherStore } = useStores()
     // OR
@@ -23,7 +23,7 @@ export const AddonModal: Component<AddonModalProps> = memo(
     // const navigation = useNavigation()
     return (
       <Modal
-        backdropColor={'#00000099'}
+        backdropColor={colors.palette.black_90}
         useNativeDriver={false}
         isVisible={props.visible}
         backdropOpacity={1}
@@ -65,5 +65,4 @@ export const AddonModal: Component<AddonModalProps> = memo(
         </View>
       </Modal>
     )
-  }),
-)
+  })

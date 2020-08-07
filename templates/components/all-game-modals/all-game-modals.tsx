@@ -36,8 +36,8 @@ import { debounce } from "lodash";
 //   TourneyModal
 // } from "../index";
 
-import { AddonModal } from '../addon-modal/addon-modal'
-import { CommonModal } from '../common-modal/common-modal'
+import { ModalAddon } from '../modal-addon/modal-addon'
+import { ModalCommon } from '../modal-common/modal-common'
 import { MiniTournamentModal } from '../mini-tournament-modal/mini-tournament-modal'
 import { OpponentModal } from '../opponent-modal/opponent-modal'
 import { RebuyModal } from '../rebuy-modal/rebuy-modal'
@@ -133,7 +133,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showAddonPopup ? 1 : 0 }}>
-            <AddonModal
+            <ModalAddon
               visible={showAddonPopup}
               toggleModal={() => setAddonPopup(!showAddonPopup)}
             />
@@ -180,7 +180,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showCommonPopup ? 1 : 0 }}>
-            <CommonModal
+            <ModalCommon
               visible={showCommonPopup}
               toggleModal={() => setCommonPopup(!showCommonPopup)}
             />

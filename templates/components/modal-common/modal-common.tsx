@@ -1,23 +1,19 @@
-import React, { FunctionComponent as Component, memo } from 'react'
-import { observer } from 'mobx-react-lite'
-import { Text, TouchableOpacity, View, ViewStyle } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import React, { FunctionComponent as Component, memo } from "react";
+import { observer } from "mobx-react-lite";
+import { Text, TouchableOpacity, View, ViewStyle } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 // import { useStores } from "../models"
-import { commonModalStyles as styles } from './common-modal.styles'
-// import * as index from 'index'
-import Modal from 'react-native-modal'
+import { modalCommonStyles as styles } from "./modal-common.styles";
+import Modal from "react-native-modal";
+import { colors } from "../../../app/theme";
 
-interface CommonModalProps {
+interface ModalCommonProps {
   showButtons?: []
   visible?: boolean
   toggleModal?: () => void
 }
 
-export const CommonModal: Component<CommonModalProps> = memo(
-  observer(function CommonModal({
-    showButtons = ['Okay', 'Cancel', 'Done'],
-    ...props
-  }) {
+export const ModalCommon: Component<ModalCommonProps> = memo(({showButtons = ["Okay", "Cancel", "Done"],...props}) => {
     // Pull in one of our MST stores
     // const { someStore, anotherStore } = useStores()
     // OR
@@ -26,25 +22,25 @@ export const CommonModal: Component<CommonModalProps> = memo(
 
     // const { showButtons } = props
 
-    const navigation = useNavigation()
-    const buttons = ['Okay', 'Cancel', 'Done']
+    const navigation = useNavigation();
+    const buttons = ["Okay", "Cancel", "Done"];
     return (
       <Modal
-        backdropColor={'#00000099'}
+        backdropColor={colors.palette.black_90}
         useNativeDriver={false}
         isVisible={props.visible}
         backdropOpacity={1}
         backdropTransitionOutTiming={0}
-        swipeDirection={['down']}
+        swipeDirection={["down"]}
         // swipeThreshold={100}
         scrollOffset={10}
         propagateSwipe={true}
         hideModalContentWhileAnimating={true}
         onSwipeComplete={() => {
-          props.toggleModal()
+          props.toggleModal();
         }}
         onBackdropPress={() => {
-          props.toggleModal()
+          props.toggleModal();
         }}
         style={styles.Modal}
       >
@@ -57,15 +53,7 @@ export const CommonModal: Component<CommonModalProps> = memo(
             in this content.
           </Text>
           <View
-            style={{
-              flexDirection: 'row',
-              bottom: 24,
-              height: 40,
-              position: 'absolute',
-              width: '90%',
-              marginHorizontal: '5%',
-              justifyContent: 'center',
-            }}
+            style={styles.Container}
           >
             {buttons
               .filter(button => showButtons.includes(button))
@@ -78,17 +66,9 @@ export const CommonModal: Component<CommonModalProps> = memo(
                   <Text style={styles.ButtonText}>{item}</Text>
                 </TouchableOpacity>
               ))}
-
-            {/*<TouchableOpacity style={styles.OkButtonContainer} onPress={() => navigation.goBack()}>*/}
-            {/*  <Text style={styles.ButtonText}>Cancel</Text>*/}
-            {/*</TouchableOpacity>*/}
-            {/*<TouchableOpacity style={styles.OkButtonContainer} onPress={() => navigation.goBack()}>*/}
-            {/*  <Text style={styles.ButtonText}>Done</Text>*/}
-            {/*</TouchableOpacity>*/}
           </View>
         </View>
         {/*</View>*/}
       </Modal>
-    )
-  }),
-)
+    );
+  })

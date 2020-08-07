@@ -6,7 +6,7 @@ import {
 } from 'react-native'
 import { colors, fonts } from '../../../app/theme'
 
-export const commonModalStyles = StyleSheet.create({
+export const modalCommonStyles = StyleSheet.create({
   Modal: {
     backgroundColor: 'transparent',
     flex: 1,
@@ -57,4 +57,13 @@ export const commonModalStyles = StyleSheet.create({
     textAlign: 'center',
     marginVertical: 10,
   },
+  Container:{
+    flexDirection: 'row',
+    bottom: 24,
+    height: 40,
+    position: 'absolute',
+    width: '90%',
+    marginHorizontal: '5%',
+    justifyContent: 'center',
+  }
 })
