@@ -27,7 +27,7 @@ export const defaultTourneyDetailsModelValues = {
   isRegistered: false,
   tournamentWinnerList: null,
   regStartTime: '',
-  regButtonType: '1',
+  regButtonType: 1,
   satelliteCount: 0,
   tourneyStartTime: '',
 }
@@ -54,7 +54,7 @@ export const TourneyDetailsModel = types
     lateRegEndTime: types.number,
     rebuyInCount: types.number,
     regStartTime: types.string,
-    regButtonType: types.string,
+    regButtonType: types.number,
     satelliteCount: types.number,
     isRegistered: types.boolean,
     winnerList: types.maybeNull(types.array(WinnerListModel)),
