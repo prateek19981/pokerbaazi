@@ -1,10 +1,9 @@
 import { flow, getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
 import * as SecureStore from 'expo-secure-store'
-import { UserInformationModel, userInformationModelDefaultValue } from '../user-info/user-info'
+import { UserInformationModel, userInformationModelDefaultValue } from '../user-info'
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
-import { lobbyType } from '../constants'
 import { getItemAsync } from '../../app'
 
 /**
@@ -24,7 +23,10 @@ export const RootStoreModel = types
     isLoggedIn: types.boolean,
     userId: types.maybe(types.number),
     loginError: types.string,
-    UserInfoStore: types.optional(types.late(() => UserInformationModel), userInformationModelDefaultValue),
+    UserInfoStore: types.optional(
+      types.late(() => UserInformationModel),
+      userInformationModelDefaultValue,
+    ),
     CashGameStore: types.optional(CashGamesModel, {}),
     TourneyStore: types.optional(TourneysModel, {}),
   })
@@ -64,7 +66,6 @@ export const RootStoreModel = types
     },
   }))
   .actions(self => ({
-
     authenticateUser: flow(function*(credentials) {
       try {
         const result = yield self.environment.api.login(credentials)
@@ -124,17 +125,16 @@ export const RootStoreModel = types
         const errorListener = error => {
           self.setSessionVerified(true)
           self.lobbyConnector.removeListener('connect_error', errorListener)
-          self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
+          self.lobbyConnector.removeListener('cashierDetails', listener)
         }
 
         try {
-          self.lobbyConnector.on('cashGameGroupListResponse', listener)
+          self.lobbyConnector.on('cashierDetails', listener)
           self.lobbyConnector.on('connect_error', errorListener)
-          // TODO : replace {getTableGroupList} with a light weight request
-          yield lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
+          yield lobbyConnector.getUserCashierDetails(1)
         } catch (error) {
           self.lobbyConnector.removeListener('connect_error', errorListener)
-          self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
+          self.lobbyConnector.removeListener('cashierDetails', listener)
           self.setSessionVerified(true)
         }
       } else {

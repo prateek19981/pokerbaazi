@@ -80,13 +80,26 @@ export const TournamentFilterModal: FunctionComponent<TournamentFilterModalProps
             }
             break
           case 'format':
-            newForm = {
-              ...prevForm,
-              [filterName]: {
-                ...prevForm[filterName],
-                [key]: value
+            if (key === 'all') {
+              const formatValues = prevForm[filterName]
+              Object.keys(formatValues).forEach((key) => {
+                if (key !== 'counter') formatValues[key] = true
+              })
+              newForm = {
+                ...prevForm,
+                format: formatValues,
               }
-            } // TODO: Value "all"
+            } else {
+              const allKey = 'all'
+              newForm = {
+                ...prevForm,
+                [filterName]: {
+                  ...prevForm[filterName],
+                  [key]: value,
+                  'all': false,
+                }
+              }
+            }
             break
           case 'buyInRange':
             newForm = {
