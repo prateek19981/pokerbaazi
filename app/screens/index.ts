@@ -37,3 +37,7 @@ export * from '../../templates/screens/stubs/cashier-transactions-screen'
 
 export * from '../../templates/screens/modal/modal'
 export * from '../../templates/screens/lobby-tournament/lobby-tournament'
+
+export * from './tourney-details-screen/tourney-details-screen'
+export * from './tourney-details-screen/screens/modal-screen/modal-screen'
+export * from './tourney-details-screen/screens/blind-structure-modal-screen/blind-structure-modal-screen'

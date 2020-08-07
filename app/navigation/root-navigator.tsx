@@ -27,7 +27,10 @@ import {
   TourneysListSatelliteModal,
   TourneysListScreen,
   ModalScreen,
-  WebviewScreen
+  WebviewScreen,
+  TourneyDetailsScreen,
+  TourneyDetailsModalScreen,
+  BlindStructureModalScreen
 } from '../screens'
 
 import { StorybookRoot } from '../../storybook'
@@ -88,6 +91,10 @@ const RootStack = observer(() => {
 
   return (
     <Stack.Navigator initialRouteName="LobbyStack" screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="TourneyDetailsScreen" component={TourneyDetailsScreen}/>
+      <Stack.Screen name="TourneyDetailsModal" component={TourneyDetailsModalScreen}/>
+      <Stack.Screen name="BlindStructureModal" component={BlindStructureModalScreen}/>
+
       <Stack.Screen name="Start" component={StartScreen}/>
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
       <Stack.Screen name="Webview" component={WebviewScreen} options={{ headerShown: true }}/>
