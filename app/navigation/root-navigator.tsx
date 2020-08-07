@@ -134,7 +134,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="TourneyDetailsModal" component={TourneyDetailsModalScreen}/>
           <Stack.Screen name="BlindStructureModal" component={BlindStructureModalScreen}/>
 
-           <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen} />
+          <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen} />
           <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen} />
           <Stack.Screen name="CashierVerification" component={CashierVerificationScreen} />
           <Stack.Screen name="CashierTransactions" component={CashierTransactionsScreen} />
