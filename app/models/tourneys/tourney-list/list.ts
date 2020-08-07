@@ -87,7 +87,7 @@ export const TourneyListModel = types
         console.log('Error at getTourneyList: ', err)
         self.isLoading = false
         self.lobbyConnector.removeListener('tourneyGroupListResponse', groupListListener)
-        self.lobbyConnector.removeListener('refreshTourneyList')
+        self.lobbyConnector.removeListener('refreshTourneyList', () => {})
       }
     })
 
