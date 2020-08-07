@@ -6,8 +6,8 @@ const headerTitle = 'Rewards'
 const screenTitle = 'Lobby Rewards'
 
 const headerLinks = {
-  'AddCash': 'wallet',
-  'ContactUs': 'question',
+  'Cashier': 'wallet',
+  'Webview': 'question',
 }
 
 const screenLinks = {}

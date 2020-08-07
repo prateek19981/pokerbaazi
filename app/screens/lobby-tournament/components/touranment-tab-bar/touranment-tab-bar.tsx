@@ -14,6 +14,8 @@ import SatellitesIcon from '../../assets/satellites-icon.svg'
 import NpsIcon from '../../assets/nps-icon.svg'
 import PplIcon from '../../assets/ppl-icon.svg'
 import { useStores } from '../../../../models'
+import { Header } from 'react-native-elements'
+import { AvatarIcon, HeaderIcon } from '../../../../components'
 
 const getIcon = (index) => {
   switch (index) {
@@ -35,9 +37,25 @@ const {
 
 export const TournamentTabBar: React.FunctionComponent<TouranmentTabBarProps> = ({ state, descriptors, navigation, position, tables, setTables }) => {
   const TAB_WITH = windowWidth / state.routes.length
-  const store = useStores()
+  const rootStore = useStores()
+
+  const sideLeft = () => (
+    <HeaderIcon onPress={() => navigation.navigate('LobbyStack')} icon="back" style={styles.IconBack} />
+  )
+
+  const sideRight = () => (
+    <View style={styles.HeaderActions}>
+    </View>
+  )
+
   return (
     <View>
+      <Header
+        containerStyle={styles.HeaderView}
+        leftComponent={sideLeft()}
+        centerComponent={{ text: 'Tournaments', style: styles.TitleText }}
+        rightComponent={sideRight()}
+      />
       <View style={styles.TabsContainer}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key]
@@ -106,8 +124,8 @@ export const TournamentTabBar: React.FunctionComponent<TouranmentTabBarProps> = 
           )
         })}
       </View>
-      <FilterButtons filterOfTourney={store.TourneyStore.tourney.filterDetails} filterDetails={store.CashGameStore.groups.filterDetails} />
-      {/*<LobbyTournamentBanner />*/}
+      <FilterButtons filterOfTourney={rootStore.TourneyStore.tourney.filterDetails} filterDetails={rootStore.CashGameStore.groups.filterDetails} />
+      <LobbyTournamentBanner />
     </View>
   )
 }

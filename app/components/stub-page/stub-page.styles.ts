@@ -23,8 +23,8 @@ export const styles = {
   } as ViewStyle,
 
   TitleText: {
-    fontSize: 12,
-    // fontFamily: fonts.regular, // Does not apply for headerTitleStyle!
+    fontSize: 18,
+    fontFamily: fonts.regular, // Does not apply for headerTitleStyle!
     color: colors.palette.white,
   } as TextStyle,
 

@@ -44,7 +44,9 @@ export const StubPage: React.FunctionComponent<StubPageProps> = observer((props)
   const navigation = useNavigation()
 
   const sideLeft = () => (
-    <AvatarIcon icon={rootStore.UserInfoStore.avatarImage}/>
+    <AvatarIcon icon={rootStore.UserInfoStore.avatarImage}
+      onPress={() => navigation.dispatch(DrawerActions.toggleDrawer())}
+    />
   )
 
   const sideRight = () => (
@@ -54,34 +56,37 @@ export const StubPage: React.FunctionComponent<StubPageProps> = observer((props)
           style={styles.HeaderActionIcon}
           key={key}
           icon={headerLinks[key]}
-          onPress={() => navigation.navigate(key)}
+          onPress = { key == 'Webview' ? () =>  navigation.navigate('Webview', {
+            uri: 'https://www.pokerbaazi.com/tds-policy',
+            title: 'TDS Policy'
+          }) : () =>  navigation.navigate(key)  }
         />),
       )}
     </View>
   )
 
-  useFocusEffect(() => {
-    let rootNavigator = navigation
-
-    if (!modal) {
-      while (rootNavigator) {
-        const parentNavigator = rootNavigator.dangerouslyGetParent()
-        if (parentNavigator !== undefined) { rootNavigator = parentNavigator } else break
-      }
-    }
-
-    rootNavigator.setOptions({
-      headerStyle: styles.HeaderView,
-      headerTintColor: styles.TitleText.color,
-      headerTitleStyle: styles.TitleText,
-      mode: modal ? 'modal' : null,
-      headerShown,
-      headerTitle: headerTitle,
-      title: headerTitle,
-      headerLeft: sideLeft,
-      headerRight: sideRight,
-    })
-  })
+  // useFocusEffect(() => {
+  //   let rootNavigator = navigation
+  //
+  //   if (!modal) {
+  //     while (rootNavigator) {
+  //       const parentNavigator = rootNavigator.dangerouslyGetParent()
+  //       if (parentNavigator !== undefined) { rootNavigator = parentNavigator } else break
+  //     }
+  //   }
+  //
+  //   rootNavigator.setOptions({
+  //     headerStyle: styles.HeaderView,
+  //     headerTintColor: styles.TitleText.color,
+  //     headerTitleStyle: styles.TitleText,
+  //     mode: modal ? 'modal' : null,
+  //     headerShown,
+  //     headerTitle: headerTitle,
+  //     title: headerTitle,
+  //     headerLeft: sideLeft,
+  //     headerRight: sideRight,
+  //   })
+  // })
 
   return (
     <SafeAreaView

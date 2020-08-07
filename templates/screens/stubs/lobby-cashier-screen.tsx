@@ -6,8 +6,8 @@ const headerTitle = 'Cashier'
 const screenTitle = 'Lobby Cashier'
 
 const headerLinks = {
-  'AddCash': 'wallet',
-  'ContactUs': 'question',
+  'Cashier': 'wallet',
+  'Webview': 'question',
 }
 
 const screenLinks = {
