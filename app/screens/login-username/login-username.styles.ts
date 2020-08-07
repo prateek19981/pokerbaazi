@@ -219,7 +219,7 @@ export const loginUsernameStyles = StyleSheet.create({
     marginHorizontal: 10,
   } as ViewStyle,
 
-  ParentContainer: {
+  UserInfoContainer: {
     backgroundColor: palette.greyFA,
     flex: 1,
   } as ViewStyle,

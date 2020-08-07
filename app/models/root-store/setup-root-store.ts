@@ -26,7 +26,14 @@ export async function createEnvironment() {
  */
 export async function setupRootStore(callback = null) {
   let rootStore: RootStore
-  const data = { isLoggedIn: false, authToken: '', sessionId: '', userId: -1, loginError: '' }
+  const data = {
+    isSessionVerified: false,
+    isLoggedIn: false,
+    authToken: '',
+    sessionId: '',
+    userId: -1,
+    loginError: '',
+  }
 
   // prepare the environment that will be associated with the RootStore.
   const env = await createEnvironment()

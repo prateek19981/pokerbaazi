@@ -30,6 +30,8 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { BlurView } from 'expo-blur'
 import { Device } from '../../utils'
 
+import { useStores } from '../../models'
+
 const Tab = createMaterialTopTabNavigator()
 
 export interface LobbyTournamentProps {
@@ -63,6 +65,9 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
   let contentOffsetY = 0
   const pageOffsetY = 0
   const [itemVar, setItemVar] = useState(null)
+  const store = useStores()
+  const torney = store.TourneyStore.tourney
+
 
   const infoActionMethod = () => {
     setTooltip(true)
@@ -79,6 +84,7 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
   }
 
   useEffect(() => {
+    console.log('list', torney)
     navigation.setOptions({
       headerCenter: () => (
         <TouchableOpacity
@@ -314,7 +320,7 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
         </View>
       </View>
 
-      {blurModal()}
+      {/*{blurModal()}*/}
       <View style={styles.Flex}>
         <Tab.Navigator
           initialLayout={{ width: width, height: 100 }}

@@ -25,7 +25,6 @@ export const TourneyListModel = types
         return isAllowed
       })
       self.filterDetails.sortList(filteredList)
-      // console.log('filteredList', filteredList)
       return filteredList
     },
 

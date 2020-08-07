@@ -2,88 +2,72 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../theme'
 import { Device } from '../../utils'
 
-const width = Device.screenWidth
-
 export default StyleSheet.create({
+
   Wrapper: {
     flex: 1,
     backgroundColor: colors.palette.greyFA,
   } as ViewStyle,
 
-  ParentContainer: {
+  UserInfoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    paddingBottom: 24
   } as ViewStyle,
 
   AvatarImage: {
-    marginLeft: 21,
+    width: 48,
+    height: 48,
+    marginLeft: 16,
+    marginRight: 8,
   } as ImageStyle,
 
-  UserLevelImageTextContainer: {
+  UserDetails: {
+    flexDirection: 'column',
+  } as ViewStyle,
+
+  UserNickname: {
+    marginLeft: 8,
+  } as ViewStyle,
+
+  UserLevel: {
     flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
 
-  UserAvatar: {
-    marginLeft: 5,
-    height: 50,
-    width: 50,
+  UserLevelIcon: {
+    width: 34,
+    height: 26,
+    marginLeft: 2,
   } as ImageStyle,
 
-  UserNameContainer: {
-    marginLeft: 12,
-  } as ViewStyle,
-
-  UserLevelImage: {
-    marginLeft: 5,
-    height: 30,
-    width: 30,
-  } as ImageStyle,
-
-  UserLevel: {
-    marginLeft: 5,
+  UserLevelText: {
+    marginLeft: 0,
   } as TextStyle,
 
   ProfileArrow: {
     flex: 1,
     alignItems: 'flex-end',
-    marginRight: 18,
+    marginRight: 24,
   } as ViewStyle,
 
   ContentContainer: {
     flex: 1,
   } as ViewStyle,
 
-  DrawerIconTextContainer: {
+  MenuItem: {
     flexDirection: 'row',
-    marginLeft: 22,
-    marginTop: 31,
+    marginLeft: 24,
+    marginTop: 16,
+    marginBottom: 16,
   } as ViewStyle,
 
-  LastDrawerIconTextContainer: {
-    flexDirection: 'row',
-    marginLeft: 22,
-    marginTop: 31,
-    paddingBottom: 31,
-  } as ViewStyle,
-
-  DrawerListText: {
-    marginLeft: 17,
+  MenuItemText: {
+    marginLeft: 16,
     fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.black,
   } as TextStyle,
-
-  Line: {
-    height: 1,
-    backgroundColor: colors.palette.greyDB,
-  } as ViewStyle,
-
-  LineWithMargin: {
-    height: 1,
-    backgroundColor: colors.palette.greyDB,
-    marginTop: 20,
-  } as ViewStyle,
 
   HelpContainer: {
     justifyContent: 'flex-end',
@@ -101,27 +85,18 @@ export default StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.black,
-    marginLeft: 9,
+    marginLeft: 8,
   } as TextStyle,
 
   HelpArrow: {
-    marginLeft: 12,
+    marginLeft: 8,
   },
 
   AppVersionText: {
     fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.greyFC,
-    marginTop: 13,
+    marginTop: 12,
   } as TextStyle,
-
-  DrawerStyle: {
-    width: width * 0.81,
-  },
-
-  LabelStyle: {
-    fontSize: 14,
-    color: colors.palette.black,
-  },
 
 })

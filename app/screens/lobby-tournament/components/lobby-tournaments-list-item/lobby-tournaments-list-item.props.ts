@@ -5,7 +5,7 @@ export interface LobbyTournamentsListItemProps {
   children?: React.ReactNode
   preset?: string
   featured?: boolean
-  gameCardIcon?: string
+  gameCardIcon?: number
   gameCardTitle?: string
   totalValue?: number
   totalPlayersCount?: number

@@ -11,7 +11,7 @@ export const lobbyTournamentsListItemStyles = StyleSheet.create({
   Wrapper: {
     flex: 1,
   } as ViewStyle,
-  ParentContainer: {
+  UserInfoContainer: {
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -173,7 +173,7 @@ export const lobbyTournamentsListItemStyles = StyleSheet.create({
     right: 0,
     bottom: 0,
     borderTopLeftRadius: 8,
-    borderBottomRightRadius: 8,
+    borderBottomRightRadius: 6,
     paddingHorizontal: 10,
     paddingVertical: 4,
     width: 111,

@@ -125,7 +125,10 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   openSocket(url, params): SocketClient {
     if (!this._socket) {
       const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
-      socket.on('connect_error', err => console.log('SOCKET_ERROR' + JSON.stringify(err)))
+      socket.on('connect_error', err => {
+        this.emit('connect_error', err)
+        console.log('SOCKET_ERROR' + JSON.stringify(err))
+      })
       socket.on('response', data => this.handleAutoResponse(data))
       socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
         return new Promise((resolve, reject) => {
