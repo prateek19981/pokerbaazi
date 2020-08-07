@@ -107,8 +107,8 @@ const RootStack = observer(() => {
           {/* <Stack.Screen name="Storybook" component={StorybookRoot} /> */}
           <Stack.Screen name="Webview" component={WebviewScreen} options={{ headerShown: true }} />
           {/* <Stack.Screenname="Tests" component={TestsScreen}/> */}
-          <Stack.Screen name="LoginUsername" component={LoginUsername} />
-          <Stack.Screen name="LoginPassword" component={LoginPassword} />
+          <Stack.Screen name="LoginUsername" options={{headerShown: false}} component={LoginUsername} />
+          <Stack.Screen name="LoginPassword"  options={{headerShown: false}} component={LoginPassword} />
 
           <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen} />
           <Stack.Screen name="GuestLogin" component={GuestLoginScreen} />
@@ -119,8 +119,8 @@ const RootStack = observer(() => {
         <>
 
           <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
+          <Stack.Screen name="Webview" component={WebviewScreen} options={{ headerShown: true }} />
           <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen} />
-
           <Stack.Screen name="TourneysList" component={TourneysListScreen} />
           <Stack.Screen name="TourneysListItem" component={TourneysListItemModal} />
           <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal} />

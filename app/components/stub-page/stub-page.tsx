@@ -44,7 +44,9 @@ export const StubPage: React.FunctionComponent<StubPageProps> = observer((props)
   const navigation = useNavigation()
 
   const sideLeft = () => (
-    <AvatarIcon icon={rootStore.UserInfoStore.avatarImage}/>
+    <AvatarIcon icon={rootStore.UserInfoStore.avatarImage}
+      onPress={() => navigation.dispatch(DrawerActions.toggleDrawer())}
+    />
   )
 
   const sideRight = () => (
@@ -54,7 +56,10 @@ export const StubPage: React.FunctionComponent<StubPageProps> = observer((props)
           style={styles.HeaderActionIcon}
           key={key}
           icon={headerLinks[key]}
-          onPress={() => navigation.navigate(key)}
+          onPress = { key == 'Webview' ? () =>  navigation.navigate('Webview', {
+            uri: 'https://www.pokerbaazi.com/tds-policy',
+            title: 'TDS Policy'
+          }) : () =>  navigation.navigate(key)  }
         />),
       )}
     </View>
