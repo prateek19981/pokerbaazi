@@ -83,7 +83,7 @@ export const TournamentFilterModal: FunctionComponent<TournamentFilterModalProps
             if (key === 'all') {
               const formatValues = prevForm[filterName]
               Object.keys(formatValues).forEach((key) => {
-                if (key !== 'counter') formatValues[key] = true
+                if (key !== 'counter') formatValues[key] = value
               })
               newForm = {
                 ...prevForm,
