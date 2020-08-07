@@ -25,9 +25,9 @@ export const LobbyTournamentAll: React.FunctionComponent<LobbyExploreScreenProps
   const tourney = store.TourneyStore.tourney
   const { isLoading, filterDetails, list, filteredList, getTourneyList } = tourney
 
-  useEffect(() => {
-
-  }, [isFocused, list])
+  // useEffect(() => {
+  //
+  // }, [isFocused, list])
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -62,10 +62,10 @@ export const LobbyTournamentAll: React.FunctionComponent<LobbyExploreScreenProps
       </View>
       {internetConnectionStatus ? (
         <InternetConnectionErrorState connectionStatus={getConnectionStatus}/>
-      ) : loader ? (
+      ) : isLoading ? (
         <LobbyLoader visible={loader}/>
       ) : (
-        <LobbyTournamentsList tourneyList={filteredList}/>
+        <LobbyTournamentsList tourneyList={filteredList} />
       )}
     </View>
   )

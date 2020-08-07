@@ -1,6 +1,6 @@
 import * as React from 'react'
-import { useEffect, useState } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import { useEffect, useState, useMemo } from 'react'
+import { FlatList, SectionList, Text, View } from "react-native";
 
 import { lobbyTournamentsListStyles as styles } from './lobby-tournaments-list.styles'
 import LateReg from './assets/late-reg-available-icon.svg'
@@ -20,8 +20,62 @@ export interface LobbyTournamentsListProps {
 export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListProps> = props => {
   const [refresh, setRefresh] = useState(false)
   const { tourneyList = [] } = props
+  const titles = ["Late reg available", "Starting in next 2 hours", "Starting later", "Started/Finished"]
+
+
+
+
+  const data = useMemo(() => {
+    const DATA = [
+      {
+        title: 0,
+        data: []
+      },
+      {
+        title: 1,
+        data: []
+      },
+      {
+        title: 2,
+        data: []
+      },
+      {
+        title: 3,
+        data: []
+      }
+    ];
+    tourneyList.forEach((el, index) => {
+      if (el.status === 3 || el.status === 8) {
+        DATA[0].data.push(el)
+      }
+      if (el.status === 1 &&  (Date.now() - el.startTime < 7200)) {
+        DATA[1].data.push(el)
+      }
+      if (el.status === 0 || el.status === 1 &&  (Date.now() - el.startTime > 7200)) {
+        DATA[2].data.push(el)
+      } else {
+        DATA[3].data.push(el)
+      }
+    })
+    return DATA
+    console.log('tourneyList length', tourneyList)
+  } , [tourneyList])
+
+
+  const renderSectionTitle = (title) => {
+    return (
+      <View style={styles.Content}>
+        {title === 0 && <LateReg style={styles.ContentIcon} />}
+        {title === 1 && <Starting style={styles.ContentIcon} />}
+        {title === 2 && <StartingLater style={styles.ContentIcon} />}
+        {title === 3 && <StartedFinished style={styles.ContentIcon} />}
+        <Text style={styles.ContentValue}>{titles[title]}</Text>
+      </View>
+    )
+  }
+
   // @ts-ignore
-  const _renderListItem = ({ item }) => {
+  const _renderListItem = ({ item, index }) => {
     if (item.id === 'banners') {
       return null
     } else if (item.header) {
@@ -38,7 +92,7 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
       return (
         <LobbyTournamentsListItem
           gameCardTitle={item.name}
-          gameCardIcon={item.gameType}
+          gameCardIcon={Math.ceil(index % 2) + 1}
           featured={item.featured}
           totalValue={item.winAmount}
           totalPlayersCount={item.playerCount}
@@ -61,15 +115,22 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
     )
   }
 
-  useEffect(() => {
-    console.log('tourneyList length', tourneyList)
-  } , [])
+  // const onRefresh = async () => {
+  //   try {
+  //     setRefresh(true)
+  //     await getTourneyList()
+  //   } finally {
+  //     setTimeout(() => {
+  //       setRefresh(false)
+  //     }, 1000)
+  //   }
+  // }
+
 
   return (
     <View style={styles.Wrapper}>
-      <FlatList
-        contentContainerStyle={styles.ContentContainerStyle}
-        data={tourneyList}
+      <SectionList
+        sections={data}
         bounces={true}
         overScrollMode={'always'}
         renderItem={_renderListItem}
@@ -83,6 +144,7 @@ export const LobbyTournamentsList: React.FunctionComponent<LobbyTournamentsListP
         }}
         ListEmptyComponent={_renderEmptyListComponent}
         ListHeaderComponent={<LobbyTournamentBanner />}
+        renderSectionHeader={({ section: { title } }) => renderSectionTitle(title)}
       />
     </View>
   )
