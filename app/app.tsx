@@ -16,7 +16,7 @@ import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowSafeAreaInsets, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
 import { initFonts, initIcons, initTheme } from './theme'
-import { canExit, RootNavigator, LoginNavigator } from './navigation'
+import { canExit, RootNavigator } from './navigation'
 import { Storage, setRootNavigation, useBackButtonHandler, useNavigationPersistence } from './utils'
 import { RootStore, RootStoreProvider, setupRootStore } from './models'
 import * as SplashScreen from 'expo-splash-screen'
@@ -109,14 +109,12 @@ const App: React.FunctionComponent<{}> = observer(() => {
     <ThemeProvider theme={rootTheme}>
       <RootStoreProvider value={rootStore}>
         <SafeAreaProvider initialSafeAreaInsets={initialWindowSafeAreaInsets}>
-          {rootStore.isLoggedIn ? (
+          {rootStore.isSessionVerified ? (
             <RootNavigator
               ref={navigationRef}
               initialState={initialNavigationState}
               onStateChange={onNavigationStateChange}
             />
-          ) : rootStore.isSessionVerified ? (
-            <LoginNavigator />
           ) : null}
           {hideIntro || (
             <IntroScreen canBeHidden={hideIntroScreen} onFinished={() => setHideIntro(true)} />
