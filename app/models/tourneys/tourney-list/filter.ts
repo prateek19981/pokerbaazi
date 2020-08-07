@@ -125,6 +125,7 @@ export const TourneyFilterModel = types
       hideSatellites: false,
       counter: 0,
     }),
+    totalFilterCount: 0,
   })
   .views(self => ({
     getCurrentGameTypeState(key) {
