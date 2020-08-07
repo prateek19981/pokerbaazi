@@ -53,23 +53,22 @@ export const BlindStructureModalScreen: FunctionComponent<BlindStructureModalScr
   )
   return (
     <Modal title={'Blind Structure'}>
-      <FlatList
-        contentContainerStyle={{
-          height: 400
-        }}
-        data={stakeDetails}
-        bounces={true}
-        scrollEnabled={true}
-        overScrollMode={'always'}
-        renderItem={item => renderTableItem(item)}
-        keyExtractor={(item, index) => `blind-${index}`}
-        ListEmptyComponent={() => (
-          <View style={styles.empty}>
-            <Text>Error in loading data!</Text>
-          </View>
-        )}
-        ListHeaderComponent={renderTableHeader}
-      />
+      <View style={{ height: 400 }}>
+        <FlatList
+          data={stakeDetails}
+          bounces={true}
+          scrollEnabled={true}
+          overScrollMode={'always'}
+          renderItem={item => renderTableItem(item)}
+          keyExtractor={(item, index) => `blind-${index}`}
+          ListEmptyComponent={() => (
+            <View style={styles.empty}>
+              <Text>Error in loading data!</Text>
+            </View>
+          )}
+          ListHeaderComponent={renderTableHeader}
+        />
+      </View>
     </Modal>
   )
 })
