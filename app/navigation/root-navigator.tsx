@@ -112,7 +112,7 @@ const RootStack = observer(() => {
           {/* <Stack.Screen name="Storybook" component={StorybookRoot} /> */}
           <Stack.Screen name="Webview" component={WebviewScreen} options={{ headerShown: true }} />
           {/* <Stack.Screenname="Tests" component={TestsScreen}/> */}
-        <Stack.Screen name="LoginUsername" component={LoginUsername} />
+          <Stack.Screen name="LoginUsername" component={LoginUsername} />
           <Stack.Screen name="LoginPassword" component={LoginPassword} />
 
           <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen} />

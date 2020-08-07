@@ -54,7 +54,9 @@ export const BlindStructureModalScreen: FunctionComponent<BlindStructureModalScr
   return (
     <Modal title={'Blind Structure'}>
       <FlatList
-        contentContainerStyle={{}}
+        contentContainerStyle={{
+          height: 400
+        }}
         data={stakeDetails}
         bounces={true}
         scrollEnabled={true}
