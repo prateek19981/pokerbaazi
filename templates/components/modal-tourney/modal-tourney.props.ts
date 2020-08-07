@@ -1,6 +1,6 @@
 
 
-export interface TourneyModalProps {
+export interface ModalTourneyProps {
 
   /**
    * (titleKey = Blind for blind tourney markup) (titleKey = ITM for Itm/bounty tourney markup)

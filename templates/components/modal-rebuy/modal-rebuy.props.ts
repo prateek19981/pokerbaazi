@@ -1,4 +1,4 @@
-export interface RebuyModalProps {
+export interface ModalRebuyProps {
   /**
    *  ( routeKey = Re-buy for [ Re-buy ]) ( routeKey = Double Re-buy for [ Double Re-buy ])
    */

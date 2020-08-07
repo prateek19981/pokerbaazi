@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, useState } from 'react'
+import React, { FunctionComponent as Component, useState, memo } from 'react'
 import { observer } from 'mobx-react-lite'
 import {
   Image,
@@ -11,16 +11,16 @@ import {
 } from 'react-native'
 // import { useNavigation } from "@react-navigation/native"
 // import { useStores } from "../models"
-import { styles } from './theme-modal.styles'
+import { styles } from './modal-theme.styles'
 import Modal from 'react-native-modal'
+import { colors } from '../../../app/theme'
 
-interface ThemeModalProps {
+interface ModalThemeProps {
   visible?: boolean
   toggleModal?: () => void
 }
 
-export const ThemeModal: Component<ThemeModalProps> = observer(
-  function ThemeModal(props) {
+export const ModalTheme: Component<ModalThemeProps> = memo(props => {
     // Pull in one of our MST stores
     // const { someStore, anotherStore } = useStores()
     // OR
@@ -259,7 +259,7 @@ export const ThemeModal: Component<ThemeModalProps> = observer(
 
     return (
       <Modal
-        backdropColor={'#00000099'}
+        backdropColor={colors.palette.black_90}
         useNativeDriver={false}
         isVisible={props.visible}
         backdropOpacity={1}

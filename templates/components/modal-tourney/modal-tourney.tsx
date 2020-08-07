@@ -1,7 +1,7 @@
 import React, { FunctionComponent as Component, memo } from 'react'
 import { View, Text, Dimensions } from 'react-native'
-import { styles } from './tourney-modal.styles'
-import { TourneyModalProps } from './tourney-modal.props'
+import { styles } from './modal-tourney.styles'
+import { ModalTourneyProps } from './modal-tourney.props'
 import Modal from 'react-native-modal'
 import InfoIcon from './assets/info-icon.svg'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
@@ -12,7 +12,7 @@ import { colors } from '../../../app/theme'
  *
  * Component description here for TypeScript tips.
  */
-export const TourneyModal: Component<TourneyModalProps> = memo(
+export const ModalTourney: Component<ModalTourneyProps> = memo(
   ({ ...props }) => {
     // titleKey = props.route.params.titleKey
     // blindStructure = props.route.params.blindStructure

@@ -10,7 +10,7 @@ import { observer } from 'mobx-react-lite'
 import { ViewStyle, View, Text, Image, TouchableOpacity, TextInput } from 'react-native'
 // import { useNavigation } from "@react-navigation/native"
 // import { useStores } from "../models"
-import { styles } from './tournament-rebuy-modal.styles'
+import { styles } from './modal-tournament-rebuy.styles'
 import { RangeSlider } from '../../../app/components/range-slider/range-slider'
 import { debounce } from 'lodash'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
@@ -20,7 +20,7 @@ import InfoIcon from './assets/InfoIcon.svg'
 import Modal from 'react-native-modal'
 import { colors } from '../../../app/theme'
 
-interface TournamentRebuyModalProps {
+interface ModalTournamentRebuyProps {
   balance?: string
   title?: string
   visible: boolean
@@ -47,8 +47,8 @@ const maxBuyin = 400
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 const imageUri = Image.resolveAssetSource(sliderThumb)
 
-export const TournamentRebuyModal: Component<TournamentRebuyModalProps> = memo(
-  observer(function TournamentRebuyModal({ balance = '24.52K', title = '(NLH)', ...props }) {
+export const ModalTournamentRebuy: Component<ModalTournamentRebuyProps> = memo(({ balance = '24.52K', title = '(NLH)', ...props }) => {
+  // observer(function TournamentRebuyModal({ balance = '24.52K', title = '(NLH)', ...props }) {
     // Pull in one of our MST stores
     // const { someStore, anotherStore } = useStores()
     // OR
@@ -113,7 +113,7 @@ export const TournamentRebuyModal: Component<TournamentRebuyModalProps> = memo(
     // @ts-ignore
     return (
       <Modal
-        backdropColor={'#00000099'}
+        backdropColor={colors.palette.black_90}
         useNativeDriver={false}
         isVisible={props.visible}
         backdropOpacity={1}
@@ -252,5 +252,4 @@ export const TournamentRebuyModal: Component<TournamentRebuyModalProps> = memo(
         </View>
       </Modal>
     )
-  }),
-)
+  })

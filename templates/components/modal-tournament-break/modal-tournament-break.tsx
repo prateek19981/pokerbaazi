@@ -3,13 +3,13 @@ import { View, Text, TouchableOpacity } from 'react-native'
 // import { observer } from "mobx-react-lite"
 // import { useStores } from "../../models"
 import Modal from 'react-native-modal'
-import { styles } from './tournament-break-modal.styles'
+import { styles } from './modal-tournament-break.styles'
 import { useObserver } from 'mobx-react-lite'
 import Break from './assets/break.svg'
 import { Svg, Rect, Defs, LinearGradient, Stop } from 'react-native-svg'
 import { colors } from '../../../app/theme'
 
-export interface TournamentBreakModalProps {
+export interface ModalTournamentBreakProps {
   // isVisible?: boolean
   onClose?: () => void
   breakTime?: number
@@ -24,7 +24,7 @@ export interface TournamentBreakModalProps {
  *
  * Component description here for TypeScript tips.
  */
-export const TournamentBreakModal: Component<TournamentBreakModalProps> = ({
+export const ModalTournamentBreak: Component<ModalTournamentBreakProps> = ({
   onClose,
   // isVisible,
   breakTime = 5,

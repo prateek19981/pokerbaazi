@@ -1,8 +1,8 @@
 import React, { FunctionComponent as Component, useEffect, useState, memo } from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
 
-import { styles } from './rebuy-modal.styles'
-import { RebuyModalProps } from './rebuy-modal.props'
+import { styles } from './modal-rebuy.styles'
+import { ModalRebuyProps } from './modal-rebuy.props'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 // import { Color } from '../../../app/utils/colors'
 import Modal from 'react-native-modal'
@@ -13,7 +13,7 @@ import { colors } from "../../../app/theme"
  *
  * Component description here for TypeScript tips.
  */
-export const RebuyModal: Component<RebuyModalProps> = memo(
+export const ModalRebuy: Component<ModalRebuyProps> = memo(
   ({ routeKey, ...props }) => {
     const [progressPercents, setProgressPercents] = useState(0)
 
@@ -34,7 +34,7 @@ export const RebuyModal: Component<RebuyModalProps> = memo(
 
     return (
       <Modal
-        backdropColor={'#00000099'}
+        backdropColor={colors.palette.black_90}
         useNativeDriver={false}
         isVisible={props.visible}
         onBackdropPress={() => {

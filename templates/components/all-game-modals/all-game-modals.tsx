@@ -40,13 +40,13 @@ import { ModalAddon } from '../modal-addon/modal-addon'
 import { ModalCommon } from '../modal-common/modal-common'
 import { ModalMiniTournament } from '../modal-mini-tournament/modal-mini-tournament'
 import { ModalOpponent } from '../modal-opponent/modal-opponent'
-import { RebuyModal } from '../rebuy-modal/rebuy-modal'
+import { ModalRebuy } from '../modal-rebuy/modal-rebuy'
 import { TableStatsModal } from '../table-stats-modal/table-stats-modal'
-import { ThemeModal } from '../theme-modal/theme-modal'
-import { TopupModal } from '../topup-modal/topup-modal'
-import { TournamentBreakModal } from '../tournament-break-modal/tournament-break-modal'
-import { TournamentRebuyModal } from '../tournament-rebuy-modal/tournament-rebuy-modal'
-import { TourneyModal } from '../tourney-modal/tourney-modal'
+import { ModalTheme } from '../modal-theme/modal-theme'
+import { ModalTopup } from '../modal-topup/modal-topup'
+import { ModalTournamentBreak } from '../modal-tournament-break/modal-tournament-break'
+import { ModalTournamentRebuy } from '../modal-tournament-rebuy/modal-tournament-rebuy'
+import { ModalTourney } from '../modal-tourney/modal-tourney'
 import { ModalTableSettings } from '../modal-table-settings/modal-table-settings'
 import { ModalGameTableStats } from '../modal-game-table-stats/modal-game-table-stats'
 
@@ -108,7 +108,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showTopupPopup ? 1 : 0 }}>
-            <TopupModal
+            <ModalTopup
               visible={showTopupPopup}
               toggleModal={() => setTopupPopup(!showTopupPopup)}
             />
@@ -116,7 +116,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showRebuyPopup ? 1 : 0 }}>
-            <TournamentRebuyModal
+            <ModalTournamentRebuy
               visible={showRebuyPopup}
               toggleModal={() => setRebuyPopup(!showRebuyPopup)}
             />
@@ -124,7 +124,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showBreakPopup ? 1 : 0 }}>
-            <TournamentBreakModal
+            <ModalTournamentBreak
               addOnBreak={false}
               visible={showBreakPopup}
               toggleModal={() => setBreakPopup(!showBreakPopup)}
@@ -141,7 +141,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showBlindPopup ? 1 : 0 }}>
-            <TourneyModal
+            <ModalTourney
               titleKey="Blind"
               blindStructure="Money"
               visible={showBlindPopup}
@@ -151,7 +151,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showItmPopup ? 1 : 0 }}>
-            <TourneyModal
+            <ModalTourney
               titleKey="ITM"
               descriptiveText="LessThanEqualThree"
               visible={showItmPopup}
@@ -161,7 +161,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showBountyPopup ? 1 : 0 }}>
-            <TourneyModal
+            <ModalTourney
               titleKey="ITM"
               tourneyBounty={true}
               visible={showBountyPopup}
@@ -171,7 +171,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showDoubleRebuyPopup ? 1 : 0 }}>
-            <RebuyModal
+            <ModalRebuy
               routeKey="Double Re-buy"
               visible={showDoubleRebuyPopup}
               toggleModal={() => setDoubleRebuyPopup(!showDoubleRebuyPopup)}
@@ -188,7 +188,7 @@ export const AllGameModals: Component<AllGameModalsProps> = observer(
         }
         {
           <View style={{ opacity: showThemePopup ? 1 : 0 }}>
-            <ThemeModal
+            <ModalTheme
               visible={showThemePopup}
               toggleModal={() => setThemePopup(!showThemePopup)}
             />

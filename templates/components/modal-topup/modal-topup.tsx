@@ -4,11 +4,12 @@ import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native'
 // import { useNavigation } from "@react-navigation/native"
 import Modal from 'react-native-modal'
 // import { useStores } from "../models"
-import { styles } from './topup-modal.styles'
+import { styles } from './modal-topup.styles'
 import { RangeSlider } from '../../../app/components/range-slider/range-slider'
 import { debounce } from 'lodash'
+import { colors } from '../../../app/theme'
 
-interface TopUpModalProps {
+interface ModalTopUpProps {
   balance?: string
   title?: string
   visible: boolean
@@ -24,8 +25,7 @@ const maxBuyin = 400
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 const imageUri = Image.resolveAssetSource(sliderThumb)
 
-export const TopupModal: Component<TopUpModalProps> = memo(
-  observer(function TopUpModal({ balance = '24.52K', title = '(NLH)', ...props }) {
+export const ModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24.52K', title = '(NLH)', ...props }) => {
     // Pull in one of our MST stores
     // const { someStore, anotherStore } = useStores()
     // OR
@@ -69,7 +69,7 @@ export const TopupModal: Component<TopUpModalProps> = memo(
 
     return (
       <Modal
-        backdropColor={'#00000099'}
+        backdropColor={colors.palette.black_90}
         useNativeDriver={false}
         isVisible={props.visible}
         backdropOpacity={1}
@@ -176,5 +176,4 @@ export const TopupModal: Component<TopUpModalProps> = memo(
         </View>
       </Modal>
     )
-  }),
-)
+  })
