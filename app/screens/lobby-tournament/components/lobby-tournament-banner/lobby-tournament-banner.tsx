@@ -33,7 +33,9 @@ export const LobbyTournamentBanner: React.FunctionComponent<LobbyTournamentBanne
   )
 
   const renderTinyPagination = useCallback(({ data, animatedValue }) => (
+    <View style={{ marginBottom: 2}}>
     <Pagination animatedValue={animatedValue} total={data.length}/>
+    </View>
   ), [])
 
   return useObserver(() => (
