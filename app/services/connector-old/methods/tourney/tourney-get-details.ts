@@ -64,7 +64,7 @@ async function getDetails(this: TourneyConnector, tournamentId, serverId, gameTy
 
   try {
     const response = await socket.emitAsync('request', request)
-    this.emit('tourneyDetailsResponse', tourneyDetailsResponseHandler)
+    this.emit('tourneyDetailsResponse', tourneyDetailsResponseHandler(response))
   } catch (err) {
     console.error('Error at getDetails: ', err)
     return err
