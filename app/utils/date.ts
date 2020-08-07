@@ -19,7 +19,7 @@ export const getDateDiff = (firstDate, secondDate) => {
   const second = new Date(secondDate)
   const diff = second.valueOf() - first.valueOf()
 
-  if (diff < 0 || typeof diff !== 'number') {
+  if (diff < 0 || !diff) {
     return [0, 0, 0]
   }
 
