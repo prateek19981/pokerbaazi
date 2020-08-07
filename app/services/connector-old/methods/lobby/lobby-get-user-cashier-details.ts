@@ -41,7 +41,7 @@ function cashierDetailsResponseHandler(response) {
 
 async function getUserCashierDetails(this: LobbyConnector, gameType) {
   const session = this.getSession()
-
+  const socket = this.getSocket()
   const request = {
     type: 'BalanceRefreshRequest',
     classObj: {
@@ -52,15 +52,15 @@ async function getUserCashierDetails(this: LobbyConnector, gameType) {
   }
 
   try {
-    await this._socket.emitAsync('request', request)
+    await socket.emitAsync('request', request)
   } catch (err) {
-    console.error('Error at getUserCashierDetails: ', err)
-    return err
+    throw new Error('Error at getUserCashierDetails: ' + err)
   }
 }
 
 export default {
   requestMethod: getUserCashierDetails,
+  triggerAction: 'BalanceRefreshResponse',
   responseHandlers: [
     {
       processMethod: cashierDetailsResponseHandler,
