@@ -31,6 +31,7 @@ import { LobbyTournamentAll } from './screens/lobby-tournament-all/lobby-tournam
 import { LobbyTournamentNps } from './screens/lobby-tournament-nps/lobby-tournament-nps'
 import { LobbyTournamentSatellites } from './screens/lobby-tournament-satellites/lobby-tournament-satellites'
 import { LobbyTournamentPpl } from './screens/lobby-tournament-ppl/lobby-tournament-ppl'
+import { TournamentTabBar } from './components'
 
 import { useNavigation } from '@react-navigation/native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
@@ -281,44 +282,44 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
         translucent={true}
         backgroundColor={colors.palette.transparent}
       />
-      <View style={styles.ModalPosition}>
-        <View style={styles.DropDownContainer}>
-          <View style={styles.Triangle} />
-          <View
-            style={[
-              styles.DropDownParentView,
-              styles.ShadowWrapper,
-              {
-                height: customProps.dropDownHeight,
-                width: customProps.dropDownWidth,
-              },
-            ]}
-          >
-            <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon1 style={styles.DropDownIcon} />
-              <Text style={styles.DropDownText}>{customProps.dropDownText1}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon2 style={styles.DropDownIcon} />
-              <Text style={styles.DropDownText}>{customProps.dropDownText2}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon3 style={styles.DropDownIcon} />
-              <Text style={styles.DropDownText}>{customProps.dropDownText3}</Text>
-            </TouchableOpacity>
+      {/* <View style={styles.ModalPosition}> */}
+      {/*  <View style={styles.DropDownContainer}> */}
+      {/*    <View style={styles.Triangle} /> */}
+      {/*    <View */}
+      {/*      style={[ */}
+      {/*        styles.DropDownParentView, */}
+      {/*        styles.ShadowWrapper, */}
+      {/*        { */}
+      {/*          height: customProps.dropDownHeight, */}
+      {/*          width: customProps.dropDownWidth, */}
+      {/*        }, */}
+      {/*      ]} */}
+      {/*    > */}
+      {/*      <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
+      {/*        <customProps.dropDownIcon1 style={styles.DropDownIcon} /> */}
+      {/*        <Text style={styles.DropDownText}>{customProps.dropDownText1}</Text> */}
+      {/*      </TouchableOpacity> */}
+      {/*      <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
+      {/*        <customProps.dropDownIcon2 style={styles.DropDownIcon} /> */}
+      {/*        <Text style={styles.DropDownText}>{customProps.dropDownText2}</Text> */}
+      {/*      </TouchableOpacity> */}
+      {/*      <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
+      {/*        <customProps.dropDownIcon3 style={styles.DropDownIcon} /> */}
+      {/*        <Text style={styles.DropDownText}>{customProps.dropDownText3}</Text> */}
+      {/*      </TouchableOpacity> */}
 
-            <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon4 style={styles.DropDownIcon} />
-              <Text style={styles.DropDownText}>{customProps.dropDownText4}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon5 style={styles.DropDownIcon} />
-              <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </View>
-      {/*{blurModal()}*/}
+      {/*      <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
+      {/*        <customProps.dropDownIcon4 style={styles.DropDownIcon} /> */}
+      {/*        <Text style={styles.DropDownText}>{customProps.dropDownText4}</Text> */}
+      {/*      </TouchableOpacity> */}
+      {/*      <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
+      {/*        <customProps.dropDownIcon5 style={styles.DropDownIcon} /> */}
+      {/*        <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text> */}
+      {/*      </TouchableOpacity> */}
+      {/*    </View> */}
+      {/*  </View> */}
+      {/* </View> */}
+      {/* {blurModal()} */}
       <View style={styles.Flex}>
         <Tab.Navigator
           initialLayout={{ width: width, height: 100 }}
@@ -336,6 +337,7 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
             iconStyle: { height: 20, justifyContent: 'center', alignItems: 'center' },
             pressColor: 'transparent',
           }}
+          tabBar={props => <TournamentTabBar {...props} />}
         >
           <Tab.Screen
             options={{

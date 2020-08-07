@@ -2,3 +2,4 @@ export * from '../../../../templates/components/lobby-tournament-filter-buttons-
 export * from './lobby-tournaments-list/lobby-tournaments-list'
 export * from './lobby-tournaments-list-item/lobby-tournaments-list-item'
 export * from './lobby-tournament-banner/lobby-tournament-banner'
+export * from './touranment-tab-bar/touranment-tab-bar'
