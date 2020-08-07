@@ -5,7 +5,7 @@ import { lobbyType, tourneyType } from '../../constants'
 import { defaultFilterValues, TourneyFilterModel } from './filter'
 
 /**
- * Cash games group list model.
+ * Tourney group list model.
  */
 export const TourneyListModel = types
   .model('TourneyList')

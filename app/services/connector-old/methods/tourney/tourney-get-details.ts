@@ -13,7 +13,7 @@ function tourneyDetailsResponseHandler(response) {
   res.playerEntriesList = data.tournamentPlayerList.map(ele => ({
     rank: ele.rank,
     walletAmount: ele.walletAmount,
-    username: ele.username,
+    username: ele.userName,
   }))
 
   const tourneyDetails: any = data.details
@@ -30,18 +30,41 @@ function tourneyDetailsResponseHandler(response) {
   res.addOns = tourneyDetails.tournmentAddOnCount
   res.lateRegEndTime = tourneyDetails.lateRegEndTime
   res.rebuyInCount = tourneyDetails.tournmentRebuyInCount
+  res.regButtonType = tourneyDetails.tournmentRegButtonType
+  res.regStartTime = tourneyDetails.regStartTime
 
   const tableList = data.tournamentTablesList
 
-  res.tableList = tableList.map(el => ({
-    playerCount: el.currentPlayersCount,
-    status: el.status,
-    maxStake: el.largestStake,
-    minStake: el.smallestStake,
-    tournamentId: el.tournamentId,
-    tableId: el.tableId,
-    tableName: el.tableName,
-  }))
+  tableList &&
+    (res.tableList = tableList.map(el => ({
+      playerCount: el.currentPlayersCount,
+      status: el.status,
+      maxStake: el.largestStake,
+      minStake: el.smallestStake,
+      tournamentId: el.tournamentId,
+      tableId: el.tableId,
+      tableName: el.tableName,
+    })))
+
+  let count = 0
+  if (res.tableList) {
+    res.satelliteTableList = res.tableList.filter(ele => {
+      if (ele.status === 1) {
+        count++
+        return true
+      }
+      return false
+    })
+  } else res.satelliteTableList = []
+  res.satelliteCount = count
+  const winnerList = data.tournamentWinnerList
+  if (winnerList) {
+    res.winnerList = winnerList.map(ele => ({
+      rank: ele.rank,
+      playerName: ele.userName,
+      winAmount: ele.prizeDetails,
+    }))
+  } else res.winnerList = null
 
   return res
 }
