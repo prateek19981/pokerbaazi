@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, useCallback, useRef, useState } from "react";
+import React, { FunctionComponent as Component, useCallback, useRef, useState, memo } from "react";
 import { observer } from "mobx-react-lite";
 import { View, Text, Image, TouchableOpacity, TextInput, ScrollView } from "react-native";
 // import { useNavigation } from "@react-navigation/native"
@@ -6,35 +6,6 @@ import Modal from "react-native-modal";
 // import { useStores } from "../models"
 import { styles } from "./all-game-modals.styles";
 import { debounce } from "lodash";
-// import {
-//   GameTableRebuyMarkup,
-//   GameTableTourneyMarkup,
-//   OpponentPopup,
-//   TournamentBreak,
-// } from '../../../../components'
-// import {
-//   GameTableAddonPopupScreen,
-//   GameTableCommonPopup,
-//   GameTableRebuyPopupScreen,
-//   GameTableThemePopupScreen,
-//   GameTableTopUpPopupScreen,
-//   MiniTournamentLobby,
-// } from '../../../index'
-
-// import {
-//   AddonModal,
-//   CommonModal,
-//   MiniTournamentModal,
-//   OpponentModal,
-//   RebuyModal,
-//   TableSettingsModal,
-//   TableStatsModal,
-//   ThemeModal,
-//   TopupModal,
-//   TournamentBreakModal,
-//   TournamentRebuyModal,
-//   TourneyModal
-// } from "../index";
 
 import { ModalAddon } from '../modal-addon/modal-addon'
 import { ModalCommon } from '../modal-common/modal-common'
@@ -54,8 +25,7 @@ interface AllGameModalsProps {
   toggleModal: () => void
 }
 
-export const AllGameModals: Component<AllGameModalsProps> = observer(
-  function AllGameModals({ ...props }) {
+export const AllGameModals: Component<AllGameModalsProps> = memo(props => {
     // Pull in one of our MST stores
     // const { someStore, anotherStore } = useStores()
     // OR
