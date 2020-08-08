@@ -138,15 +138,39 @@ export const TableTabBar: React.FunctionComponent<HeaderProps> = ({
 }
 
 storiesOf('Poker Story', module).add('Game Table Story', () => {
-  const [tables, setTables] = useState(['Table 1'])
+  const [tables, setTables] = useState([{ title: 'Table 1', tableId: '' }])
+  const joinSimilar = async () => {
+    const res = await store.getSimilarTable()
+    const id = store.createTable(res)
+    setTables([...tables, { title: 'Table', id: id }])
+  }
+
+  const leaveTable = id => {
+    tables.forEach((ele, index) => {
+      ele.tableId === id && tables.splice(index, 1)
+    })
+  }
   return (
     <Story>
       <UseCase text="Game Table">
         <Tab.Navigator
-          tabBar={props => <TableTabBar {...props} tables={tables} setTables={setTables} />}
+          tabBar={props => (
+            <TableTabBar
+              {...props}
+              tables={tables}
+              setTables={setTables}
+              joinSimilar={joinSimilar}
+            />
+          )}
         >
           {tables.map((table, index) => {
-            return <Tab.Screen key={`table_${index}`} name={table} component={GameTable} />
+            return (
+              <Tab.Screen
+                key={`table_${index}`}
+                name={table}
+                component={props => <GameTable table={table} />}
+              />
+            )
           })}
         </Tab.Navigator>
       </UseCase>
