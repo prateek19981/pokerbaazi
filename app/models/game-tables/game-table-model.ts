@@ -1055,7 +1055,7 @@ export const GameTable = types
       smileyRequest,
       getProfitLossDetails,
       userStatistics,
-      sit,
+      // sit,
       joinWaitingList,
       showCardRequest,
       autoPostBb,
