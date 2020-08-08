@@ -1,12 +1,11 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { Color } from '../../../../../app/utils/colors'
-import { fonts } from '../../../../../app/theme'
+import { colors, fonts } from '../../../../../app/theme'
 
 export const tournament = StyleSheet.create({
   Contents: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: Color.WHITE,
+    color: colors.palette.white,
     paddingTop: 9,
   },
   Container: {
@@ -26,10 +25,10 @@ export const tournament = StyleSheet.create({
     fontSize: 13,
     fontFamily: fonts.regular,
     opacity: 0.55,
-    color: Color.WHITE,
+    color: colors.palette.white,
   },
   LateRegButton: {
-    backgroundColor: '#027D4E',
+    backgroundColor: colors.palette.green_4e,
     width: 105,
     height: 25,
     borderRadius: 4,
@@ -40,7 +39,7 @@ export const tournament = StyleSheet.create({
     marginTop: 40,
     // marginBottom: 10,
     paddingBottom: 10,
-    color: Color.WHITE,
+    color: colors.palette.white,
     fontSize: 13,
     fontFamily: fonts.regular,
     textAlign: 'center',

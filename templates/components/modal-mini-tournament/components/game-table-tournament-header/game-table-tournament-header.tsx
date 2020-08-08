@@ -5,7 +5,7 @@ import { View, Text, Image, TouchableOpacity } from 'react-native'
 import * as styles from './game-table-tournament-header.styles'
 import { useObserver } from 'mobx-react-lite'
 import Arrow from './assets/Arrow.svg'
-import { Color } from '../../../../../app/utils/colors'
+import { colors } from '../../../../../app/theme'
 import { BlurView } from '@react-native-community/blur'
 
 export interface GameTableTournamentHeaderProps {
@@ -64,7 +64,7 @@ export const GameTableTournamentHeader: Component<GameTableTournamentHeaderProps
 
   return useObserver(() => (
     <View style={styles.tournament.Wrapper}>
-      <View style={{ backgroundColor: Color.BLACK_11 }}>
+      <View style={{ backgroundColor: colors.palette.black_11 }}>
         <Text style={styles.tournament.TitleLabel}>{title}</Text>
       </View>
       <View style={[styles.tournament.Container]}>
@@ -76,7 +76,7 @@ export const GameTableTournamentHeader: Component<GameTableTournamentHeaderProps
             bottom: 0,
             left: 0,
             opacity: 0.6,
-            backgroundColor: Color.BLACK_11,
+            backgroundColor: colors.palette.black_11,
           }}
         />
         <View>
@@ -114,7 +114,7 @@ export const GameTableTournamentHeader: Component<GameTableTournamentHeaderProps
               </View>
               <View style={{ alignItems: 'center', flex: 1.2 }}>
                 <Image source={require('./assets/Cup.png')} />
-                <Text style={[styles.tournament.Contents, { fontSize: 24, color: '#EF9F42' }]}>
+                <Text style={[styles.tournament.Contents, { fontSize: 24, color: colors.palette.yellow_42 }]}>
                   15 LAC
                 </Text>
               </View>
@@ -144,7 +144,7 @@ export const GameTableTournamentHeader: Component<GameTableTournamentHeaderProps
               </View>
             </View>
           </View>
-          <View style={{ height: 8, backgroundColor: Color.BLACK_11 }}></View>
+          <View style={{ height: 8, backgroundColor: colors.palette.black_11 }}></View>
           <View style={[styles.tournament.InnerContainer, { paddingTop: 8, paddingBottom: 8 }]}>
             <View style={{ alignItems: 'center' ,flex: 1 }}>
               <Text style={styles.tournament.InnerHeader}>Largest</Text>
@@ -164,7 +164,7 @@ export const GameTableTournamentHeader: Component<GameTableTournamentHeaderProps
           <View
             style={[
               styles.tournament.InnerContainer,
-              { paddingBottom: 16, backgroundColor: Color.BLACK_11 },
+              { paddingBottom: 16, backgroundColor: colors.palette.black_11 },
             ]}
           >
             <View style={{ alignItems: 'center' , flex: 1 }}>
@@ -177,7 +177,7 @@ export const GameTableTournamentHeader: Component<GameTableTournamentHeaderProps
             </View>
           </View>
         )}
-        <View style={{ height: 8, backgroundColor: Color.BLACK_11 }}></View>
+        <View style={{ height: 8, backgroundColor: colors.palette.black_11 }}></View>
       </View>
     </View>
   ))

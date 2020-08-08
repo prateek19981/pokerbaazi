@@ -1,5 +1,5 @@
 import { StyleSheet, ColorPropType, Platform, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../../app/theme'
+import { colors, fonts } from '../../theme'
 
 export const styles = StyleSheet.create({
   table: {
