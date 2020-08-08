@@ -235,6 +235,10 @@ export class LobbyConnector extends BaseConnector {
     return this.openSocket(url, params)
   }
 
+  getTableConnectorById = tableKeyHash => {
+    return this._tableConnectors.get(tableKeyHash)
+  }
+
   getTableConnector = (roomId, tournamentId, serverId, lobbyId) => {
     if (this._tableConnectors.size >= MAX_TABLE_CONNECTIONS) {
       return console.warn(`Already created a maximum of ${MAX_TABLE_CONNECTIONS} table connections`)
