@@ -85,7 +85,7 @@ export const ModalGameTableStats: Component<ModalGameTableStatsProps> = memo(
         <View style={styles.BgContainer}>
           <View>
             <View style={styles.HeaderContainer}>
-              <Image style={styles.topButtonIcon} source={require('../../assets/stats.png')} />
+              <Image style={styles.topButtonIcon} source={require('./assets/stats.png')} />
               <Text style={styles.HeaderText}>Game Results</Text>
             </View>
             <View style={styles.AntiBankingTimeContainer}>

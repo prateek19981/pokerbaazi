@@ -7,18 +7,18 @@ import Modal from "react-native-modal";
 import { styles } from "./all-game-modals.styles";
 import { debounce } from "lodash";
 
-import { ModalAddon } from '../modal-addon/modal-addon'
-import { ModalCommon } from '../modal-common/modal-common'
-import { ModalMiniTournament } from '../modal-mini-tournament/modal-mini-tournament'
-import { ModalOpponent } from '../modal-opponent/modal-opponent'
-import { ModalRebuy } from '../modal-rebuy/modal-rebuy'
-import { ModalTheme } from '../modal-theme/modal-theme'
-import { ModalTopup } from '../modal-topup/modal-topup'
-import { ModalTournamentBreak } from '../modal-tournament-break/modal-tournament-break'
-import { ModalTournamentRebuy } from '../modal-tournament-rebuy/modal-tournament-rebuy'
-import { ModalTourney } from '../modal-tourney/modal-tourney'
-import { ModalTableSettings } from '../modal-table-settings/modal-table-settings'
-import { ModalGameTableStats } from '../modal-game-table-stats/modal-game-table-stats'
+import { ModalAddon } from '../../../templates/components/modal-addon/modal-addon'
+import { ModalCommon } from '../../../templates/components/modal-common/modal-common'
+import { ModalMiniTournament } from '../../../templates/components/modal-mini-tournament/modal-mini-tournament'
+import { ModalOpponent } from '../../../templates/components/modal-opponent/modal-opponent'
+import { ModalRebuy } from '../../../templates/components/modal-rebuy/modal-rebuy'
+import { ModalTheme } from '../../../templates/components/modal-theme/modal-theme'
+import { ModalTopup } from '../../../templates/components/modal-topup/modal-topup'
+import { ModalTournamentBreak } from '../../../templates/components/modal-tournament-break/modal-tournament-break'
+import { ModalTournamentRebuy } from '../../../templates/components/modal-tournament-rebuy/modal-tournament-rebuy'
+import { ModalTourney } from '../../../templates/components/modal-tourney/modal-tourney'
+import { ModalTableSettings } from '../../../templates/components/modal-table-settings/modal-table-settings'
+import { ModalGameTableStats } from '../../../templates/components/modal-game-table-stats/modal-game-table-stats'
 
 interface AllGameModalsProps {
   visible: boolean
