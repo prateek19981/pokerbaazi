@@ -30,6 +30,8 @@ export default StyleSheet.create({
     flex: 1,
   } as ViewStyle,
   ModalPosition: {
+    top: 60,
+    zIndex: 1000,
     justifyContent: 'flex-start',
   } as ViewStyle,
   RootPosition: {

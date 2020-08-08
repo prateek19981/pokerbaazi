@@ -5,19 +5,26 @@ import { Vibration, View } from 'react-native'
 import styles from '../../lobby-tournament.styles'
 
 import { InternetConnectionErrorState, LobbyLoader } from '../../../../components'
-import { LobbyTournamentFilterButtonsPanel, LobbyTournamentsList } from '../../components'
+import { LobbyTournamentsList } from '../../components'
 
 import { useIsFocused } from '@react-navigation/native'
 import NetInfo from '@react-native-community/netinfo'
+import { useStores } from "../../../../models"
 
 export interface LobbyExploreScreenProps {
   navigation: any
 }
 
-export const LobbyTournamentSatellites: React.FunctionComponent<LobbyExploreScreenProps> = ((props) => {
+export const LobbyTournamentSatellites: React.FunctionComponent<LobbyExploreScreenProps> = (props) => {
   const isFocused = useIsFocused()
   const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
+  const [pullToRefresh, setPullToRefresh] = useState(false)
   const [count, toggleItemVisiblity] = useState(0)
+
+  const store = useStores()
+  const tourney = store.TourneyStore.tourney
+  const { isLoading, satelliteList, getTourneyList } = tourney
+
   useEffect(() => {
     if (isFocused) {
       if (count === 0) {
@@ -40,16 +47,18 @@ export const LobbyTournamentSatellites: React.FunctionComponent<LobbyExploreScre
   }
   return (
     <View style={styles.ContentContainer}>
-      {count !== 0 ? <><View style={styles.FiltersContainer}>
-        <LobbyTournamentFilterButtonsPanel
-          filters={['Upcoming', 'Featured', 'My Tickets']}
-        />
-      </View>
       {internetConnectionStatus ? (
         <InternetConnectionErrorState connectionStatus={getConnectionStatus}/>
+      ) : (isLoading && !pullToRefresh) ? (
+        <LobbyLoader visible={true}/>
       ) : (
-        <LobbyTournamentsList/>
-      )}</> : <LobbyLoader visible={true}/>}
+        <LobbyTournamentsList
+          tourneyList={satelliteList}
+          getTourneyList={getTourneyList}
+          setPullToRefresh={setPullToRefresh}
+          pullToRefresh={pullToRefresh}
+        />
+      )}
     </View>
   )
-})
+}

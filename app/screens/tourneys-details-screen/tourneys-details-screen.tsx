@@ -9,6 +9,8 @@ import { DetailsScreen, EntriesScreen, PrizeScreen, TablesScreen } from './scree
 import { useStores } from '../../models'
 
 import styles from './tourneys-details-screen.styles'
+import Presets from './tourneys-details-screen.presets'
+
 import { colors } from '../../../app/theme'
 import { HeaderIcon } from '../../components'
 
@@ -23,8 +25,6 @@ const tablesIcon = require('./assets/tables.png')
 const Tab = createMaterialTopTabNavigator()
 
 const customProps = {
-  title: 'The Summit: 15 Lac GTD',
-  dropDownText: 'Win from an assured prize-pool of 30 LAC GTD. Winner gets a 4 nights trip to Goa.',
   dropDownHeight: 112,
   dropDownWidth: 226,
 }
@@ -34,50 +34,27 @@ const buttonActiveOpacity = 0.6
 export interface CashGamesModalProps {
   route: {
     params: {
-      item?: any
-      gameType?: number
+      item: {
+        status: number
+        tournamentId: number
+        serverId: string
+        gameType: number
+        serverURL: string,
+        name: string
+      }
     }
   }
 }
 
-const initItem = {
-  roomId: 1,
-  parentTournamentId: 410537,
-  serverId: 6,
-  lobbyId: 2,
-  gameType: 2,
-  // id: tourney - 1501104726770633
-  // maxPlayers:1500
-  // name:Evening DST 3K GTD (RE)
-  // playerCount:60
-  // winAmount:3000
-  // startTime:1596722400000
-  // featured:false
-  // roomId:410560
-  // gameType:2
-  // buyIn:30
-  // regStartTime:1596636000000
-  // regEndTime:1596722400000
-  // serverURL:prodtour2.pokerbaazi.com:80
-  // serverId:prodtour2.pokerbaazi.com:80
-  // lobbyId:2
-  // gameId:1
-  // coinType:1
-  // status:8
-  // isRebuy:true
-  // isAddon:false
-  // multiDay:0
-  // bpt:false
-  // winTheButtons:false
-  // timerTournament:false
-  // parentTournamentId:0
-  // bountyTournament:false
+const getServerId = (serverId) => {
+  const [first] = serverId.split('.')
+
+  return +(first[first.length - 1])
 }
 
 export const TourneysDetailsScreen: React.FunctionComponent = observer(
   (props: CashGamesModalProps) => {
-    // const { item } = props.route.params
-    const item = initItem
+    const { item } = props.route.params
 
     const navigation = useNavigation()
     const store = useStores()
@@ -85,17 +62,18 @@ export const TourneysDetailsScreen: React.FunctionComponent = observer(
     const tourneyDetails = store.TourneyStore.tourneyDetails
     const getTourneyDetails = tourneyDetails.getTourneyDetails
 
+    const buttonDetails = Presets[item.status] ? Presets[item.status] : Presets[3]
+
     useEffect(() => {
       const task = InteractionManager.runAfterInteractions(() => {
         getTourneyDetails(
-          item.roomId,
-          item.parentTournamentId,
-          item.serverId,
+          item.tournamentId,
+          getServerId(item.serverId),
           item.gameType,
-          item.lobbyId,
+          item.serverURL
         )
       })
-
+      store.TourneyStore.tourney.getTourneyList()
       return () => task.cancel()
     }, [])
 
@@ -108,6 +86,7 @@ export const TourneysDetailsScreen: React.FunctionComponent = observer(
             <TouchableOpacity
               activeOpacity={buttonActiveOpacity}
               style={styles.SatellitesButton}
+              disabled={!tourneyDetails.satelliteCount}
               onPress={() => console.warn('navigation to Satellites')}
             >
               <View style={styles.SatellitesContainer}>
@@ -115,17 +94,19 @@ export const TourneysDetailsScreen: React.FunctionComponent = observer(
                   source={satellitesIcon}
                   style={styles.satellitesIconStyle}
                 />
-                <Text style={styles.SatellitesText}>5 satellites</Text>
+                <Text style={styles.SatellitesText}>
+                  {tourneyDetails.satelliteCount} satellites
+                </Text>
               </View>
             </TouchableOpacity>
-            <View style={styles.ButtonTriggerTableContainer}>
+            <View style={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}>
               <TouchableOpacity
                 activeOpacity={buttonActiveOpacity}
                 style={styles.ButtonTriggerTable}
-                onPress={() => console.warn('setBalanceCheckPopup')}
+                onPress={() => navigation.navigate('BlindStructureModal')}
               >
                 <Text style={styles.ButtonTriggerTableText}>
-                Observe Table
+                  {buttonDetails.title}
                 </Text>
                 <ArrowForwardIcon
                   height={16}
@@ -142,7 +123,7 @@ export const TourneysDetailsScreen: React.FunctionComponent = observer(
     const renderPopover = () => (
       <View style={styles.DropDownContentContainer}>
         <Text style={styles.TourneyDetailText}>
-          {customProps.dropDownText}
+          {tourneyDetails.description}
         </Text>
       </View>
     )
@@ -165,7 +146,7 @@ export const TourneysDetailsScreen: React.FunctionComponent = observer(
     )
 
     const getCenterComponent = () => (
-      <Text style={styles.TitleText}>The Summit 30 LAC GTD</Text>
+      <Text style={styles.TitleText} numberOfLines={1}>{item.name}</Text>
     )
 
     const tabs = useMemo(() => ([{

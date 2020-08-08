@@ -4,6 +4,7 @@ import { colors } from '../../../app/theme'
 export const lobbyLoaderStyles = StyleSheet.create({
 
   ParentView: {
+    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,

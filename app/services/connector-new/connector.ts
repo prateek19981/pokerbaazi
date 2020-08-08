@@ -3,7 +3,7 @@ import {
   advancePlayerActionRequest,
   autoPostBBRStateRequest,
   chatRequest,
-  eventObj,
+  // eventObj,
   joinGameRequest,
   joinGameRequestAfterSitOut,
   joinRoomRequest,
@@ -15,7 +15,7 @@ import {
   quitTableRequest,
   reserveSeatRequest,
   runItTwiceRequest,
-  serverConfig,
+  // serverConfig,
   showCardsRequest,
   sitOutRequest,
   smileyRequest,
@@ -65,7 +65,8 @@ export class SfsConnector {
   }
 
   async initSFS() {
-    this.sfs = await new SFS2X.SmartFox(serverConfig)
+    // this.sfs = await new SFS2X.SmartFox(serverConfig)
+    this.sfs = await new SFS2X.SmartFox({})
     this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
   }
 
@@ -112,7 +113,7 @@ export class SfsConnector {
   onJoinSecondRoom(evtParams) {
     // console.log("onJoinSecondRoom method called ", evtParams.room._name)
     const room = evtParams.room
-    eventObj.emit('roomData', room)
+    // eventObj.emit('roomData', room)
   }
 
   onRoomJoined(evtParams: any) {
@@ -132,7 +133,7 @@ export class SfsConnector {
     try {
       const parsedResult = JSON.parse(params.getUtfString('data'))
       // console.log(eventName, parsedResult)
-      eventObj.emit(eventName, [{ ...parsedResult }])
+      // eventObj.emit(eventName, [{ ...parsedResult }])
     } catch (error) {
       console.log('error in parseResponse method ', error)
     }

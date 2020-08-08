@@ -123,4 +123,8 @@ export default StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
+  EmptyList: {
+    flex: 1,
+    alignItems: 'center'
+  } as ViewStyle,
 })

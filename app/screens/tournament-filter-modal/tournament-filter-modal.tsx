@@ -80,13 +80,26 @@ export const TournamentFilterModal: FunctionComponent<TournamentFilterModalProps
             }
             break
           case 'format':
-            newForm = {
-              ...prevForm,
-              [filterName]: {
-                ...prevForm[filterName],
-                [key]: value
+            if (key === 'all') {
+              const formatValues = prevForm[filterName]
+              Object.keys(formatValues).forEach((key) => {
+                if (key !== 'counter') formatValues[key] = value
+              })
+              newForm = {
+                ...prevForm,
+                format: formatValues,
               }
-            } // TODO: Value "all"
+            } else {
+              const allKey = 'all'
+              newForm = {
+                ...prevForm,
+                [filterName]: {
+                  ...prevForm[filterName],
+                  [key]: value,
+                  'all': false,
+                }
+              }
+            }
             break
           case 'buyInRange':
             newForm = {
@@ -251,6 +264,7 @@ export const TournamentFilterModal: FunctionComponent<TournamentFilterModalProps
 
     const getLeftComponent = () => (
       <TouchableOpacity
+        style={styles.ItemLeftHeaderContainer}
         onPress={() => navigation.goBack()}
       >
         <CrossIcon />
@@ -259,6 +273,7 @@ export const TournamentFilterModal: FunctionComponent<TournamentFilterModalProps
 
     const getRightComponent = () => (
       <TouchableOpacity
+        style={styles.ItemRightHeaderContainer}
         onPress={onClear}
       >
         <Text style={styles.ClearAllButton}>Clear All</Text>
@@ -266,7 +281,9 @@ export const TournamentFilterModal: FunctionComponent<TournamentFilterModalProps
     )
 
     const getCenterComponent = () => (
-      <Text style={styles.TitleText}>Filters</Text>
+      <View style={styles.ItemCenterHeaderContainer}>
+        <Text style={styles.TitleText}>Filters</Text>
+      </View>
     )
 
     const renderFifthFilterSection = () => {
@@ -359,11 +376,6 @@ export const TournamentFilterModal: FunctionComponent<TournamentFilterModalProps
                 ]}
               />
               {filterOptions.map((title, index) => {
-                const subTitleOpacity = animCurrentSection.interpolate({
-                  inputRange: [index - 1, index, index + 1],
-                  outputRange: [1, 0, 1],
-                })
-
                 const isCurrentSection = currentSection === index
                 const { modelKey } = sections[index]
                 const numSelectedFilters = getNumSelectedFilters(modelKey)
@@ -398,10 +410,7 @@ export const TournamentFilterModal: FunctionComponent<TournamentFilterModalProps
                     </Animated.Text>
 
                     <Animated.Text
-                      style={[
-                        styles.SelectedFilterValue,
-                        { opacity: subTitleOpacity },
-                      ]}
+                      style={styles.SelectedFilterValue}
                     >
                       {index === 0 && form.sortBy}
                       {(index === 1 || index === 2 || index === 4) && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}

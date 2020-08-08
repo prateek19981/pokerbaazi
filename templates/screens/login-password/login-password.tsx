@@ -9,6 +9,7 @@ import { validate } from '../../../app/utils/validate'
 import { useStores } from '../../../app/models'
 import { Button } from 'react-native-elements'
 import { InputComponent } from '../../components'
+import { useNavigation } from "@react-navigation/native"
 
 const passwordConstraints = {
   password: {
@@ -33,6 +34,7 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
     const { userName } = route.params
     const [password, setPassword] = useState('')
     const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
+    const navigation = useNavigation()
 
     const onSubmit = async () => {
       Keyboard.dismiss()
@@ -48,6 +50,13 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
       setPassword(text)
       errorMsgForPassword.length && setErrorMsgForPassword('')
       rootStore.loginError.length && rootStore.setLoginError('')
+    }
+
+    const goToContactUs = () => {
+      navigation.navigate('Webview', {
+        uri: 'https://www.pokerbaazi.com/support',
+        title: 'Contact Us'
+      })
     }
 
     return (
@@ -108,7 +117,7 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
             <TouchableOpacity
               activeOpacity={BUTTON_ACTIVE_OPACITY}
               style={styles.HelpContactUsView}
-              onPress={() => console.warn('handleNeedHelpBtn')}
+              onPress={goToContactUs}
             >
               <Text style={styles.HelpText}>Need Help?</Text>
               <Text style={styles.ContactText}> Contact Us</Text>

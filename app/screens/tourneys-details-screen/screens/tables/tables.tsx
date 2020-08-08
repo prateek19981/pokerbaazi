@@ -1,9 +1,11 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import { FlatList, Image, Text, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 
 import styles from './tables.styles'
 
 import TableNumbericon from '../../assets/Icon/table-number-icon.svg'
+import { useStores } from '../../../../models'
 
 const userIcon = require('../../assets/user.png')
 const gamesChipIcon = require('../../assets/games_сhip.png')
@@ -11,46 +13,37 @@ const gamesChipIcon = require('../../assets/games_сhip.png')
 export interface TablesScreenProps {
 }
 
-export const TablesScreen: React.FunctionComponent<TablesScreenProps> = (() => {
-  const DATA = [
-    { id: 1, users: 8, max: '40.22K', min: '2.46L' },
-    { id: 2, users: 8, max: '40.22K', min: '2.46L' },
-    { id: 3, users: 8, max: '40.22K', min: '2.46L' },
-    { id: 4, users: 8, max: '40.22K', min: '2.46L' },
-    { id: 5, users: 8, max: '40.22K', min: '2.46L' },
-    { id: 6, users: 8, max: '40.22K', min: '2.46L' },
-    { id: 7, users: 8, max: '40.22K', min: '2.46L' },
-    { id: 8, users: 8, max: '40.22K', min: '2.46L' },
-    { id: 9, users: 8, max: '40.22K', min: '2.46L' },
-    { id: 10, users: 8, max: '40.22K', min: '2.46L' },
-    { id: 11, users: 8, max: '40.22K', min: '2.46L' },
-    { id: 12, users: 8, max: '40.22K', min: '2.46L' },
-    { id: 13, users: 8, max: '40.22K', min: '2.46L' },
-    { id: 14, users: 8, max: '40.22K', min: '2.46L' },
-  ]
+export const TablesScreen: React.FunctionComponent<TablesScreenProps> = observer(() => {
+  const store = useStores()
 
-  const renderItem = (item) => {
+  const tableList = store.TourneyStore.tourneyDetails.tableList
+
+  const renderItem = useCallback((item) => {
+    const [skip, tableNumber] = typeof item.tableName === 'string'
+      ? item.tableName.split('#')
+      : [0, 0]
+
     return (
       <View style={styles.ItemContainer}>
         <View style={styles.ItemContentContainer}>
           <View style={styles.FirstItemOfRow}>
             <TableNumbericon style={styles.FirstItemOfRowIcon}/>
-            <Text style={styles.FirstItemOfRowText}>No.{item.id}</Text>
+            <Text style={styles.FirstItemOfRowText}>No. {tableNumber}</Text>
           </View>
           <View style={styles.SecondItemOfRow}>
             <Image source={userIcon} style={styles.SecondItemOfRowIcon}/>
-            <Text style={styles.TextPrimary}>{item.users}</Text>
+            <Text style={styles.TextPrimary}>{item.playerCount}</Text>
           </View>
           <View style={styles.ThirdItemOfRow}>
             <Image source={gamesChipIcon} style={styles.ThirdItemOfRowIcon}/>
             <Text style={styles.ThirdItemOfRowText}>
-              {item.max}/{item.min}
+              {item.minStake}/{item.maxStake}
             </Text>
           </View>
         </View>
       </View>
     )
-  }
+  }, [])
 
   const renderHeader = () => {
     return (
@@ -62,7 +55,7 @@ export const TablesScreen: React.FunctionComponent<TablesScreenProps> = (() => {
               <Text style={styles.TextCaption}>Table No.</Text>
             </View>
 
-            <View style={[styles.HeaderSecondItemOfRow]}>
+            <View style={styles.HeaderSecondItemOfRow}>
               <Text style={styles.TextCaption}>Players</Text>
             </View>
 
@@ -78,11 +71,16 @@ export const TablesScreen: React.FunctionComponent<TablesScreenProps> = (() => {
   return (
     <View style={styles.MainContainer}>
       <FlatList
-        data={DATA}
+        data={tableList.slice()}
         ListHeaderComponent={renderHeader}
         renderItem={({ item }) => renderItem(item)}
-        keyExtractor={item => String(item.id)}
+        keyExtractor={item => String(item.tableName)}
         contentContainerStyle={styles.FlatListContentContainer}
+        ListEmptyComponent={
+          <View style={styles.EmptyList}>
+            <Text style={styles.TextCaption}>There is no tables</Text>
+          </View>
+        }
       />
     </View>
   )

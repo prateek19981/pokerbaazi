@@ -48,7 +48,7 @@ const tabBarOptions = {
     fontSize: 10,
     marginBottom: 8,
   },
-  style: { height: 60 },
+  // style: { height: 60 },
 }
 
 const getTabOptions = (icon) => {

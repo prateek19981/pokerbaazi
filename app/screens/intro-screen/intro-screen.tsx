@@ -22,7 +22,7 @@ export const IntroScreen: FunctionComponent<IntroScreenProps> = props => {
   const animatedValue = useRef(new Animated.Value(0)).current
 
   const [progress, setProgress] = useState(0)
-  const [isLoaded, setLoaded] = useState(0)
+  const [isLoaded, setLoaded] = useState(false)
 
   // useEffect(() => {
   //   if (progress >= 100) {
