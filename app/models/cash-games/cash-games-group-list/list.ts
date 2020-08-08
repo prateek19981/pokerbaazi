@@ -34,8 +34,10 @@ export const CashGamesGroupListModel = types
   .actions(self => {
     const setList = list => {
       self.list = list
+      self.filterDetails.setBuyInRange(list)
       self.isLoading = false
     }
+
     return { setList }
   })
   .actions(self => {

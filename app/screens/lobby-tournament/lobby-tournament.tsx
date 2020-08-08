@@ -88,7 +88,6 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
   }
 
   useEffect(() => {
-    // console.log('list', tourney)
     navigation.setOptions({
       headerCenter: () => (
         <TouchableOpacity style={styles.TitleContainer} onPress={blurModalToggle}>

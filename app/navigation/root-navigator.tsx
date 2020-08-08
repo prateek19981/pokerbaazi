@@ -36,11 +36,12 @@ import {
 } from '../screens'
 
 import { colors } from '../theme'
-import { AvatarIcon } from '../../app/components/avatar-icon/avatar-icon'
+import { AvatarIcon } from '../components'
 
 import { LobbyNavigator } from './lobby-navigator'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '../models'
+import { StorybookRoot } from '../../storybook'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -92,9 +93,7 @@ export type RootParamList = {
   BlindStructureModal: undefined
 }
 
-const sideLeft = () => (
-  <AvatarIcon icon="avatar-1"/>
-)
+const sideLeft = () => <AvatarIcon icon="avatar-1" />
 
 const Stack = createNativeStackNavigator<RootParamList>()
 
@@ -109,11 +108,19 @@ const RootStack = observer(() => {
       {!rootStore.isLoggedIn ? (
         <>
           <Stack.Screen name="Start" component={StartScreen} />
-          {/* <Stack.Screen name="Storybook" component={StorybookRoot} /> */}
+          <Stack.Screen name="Storybook" component={StorybookRoot} />
           <Stack.Screen name="Webview" component={WebviewScreen} options={{ headerShown: true }} />
           {/* <Stack.Screenname="Tests" component={TestsScreen}/> */}
-          <Stack.Screen name="LoginUsername" options={{headerShown: false}} component={LoginUsername} />
-          <Stack.Screen name="LoginPassword"  options={{headerShown: false}} component={LoginPassword} />
+          <Stack.Screen
+            name="LoginUsername"
+            options={{ headerShown: false }}
+            component={LoginUsername}
+          />
+          <Stack.Screen
+            name="LoginPassword"
+            options={{ headerShown: false }}
+            component={LoginPassword}
+          />
 
           <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen} />
           <Stack.Screen name="GuestLogin" component={GuestLoginScreen} />
@@ -122,8 +129,7 @@ const RootStack = observer(() => {
         </>
       ) : (
         <>
-
-          <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
+          <Stack.Screen name="LobbyStack" component={LobbyNavigator} />
           <Stack.Screen name="Webview" component={WebviewScreen} options={{ headerShown: true }} />
           <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen} />
           <Stack.Screen name="TourneysList" component={TourneysListScreen} />
@@ -131,8 +137,8 @@ const RootStack = observer(() => {
           <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal} />
           <Stack.Screen name="TourneysDetails" component={TourneysDetailsScreen} />
           <Stack.Screen name="LobbyTournament" component={LobbyTournament} />
-          <Stack.Screen name="TourneyDetailsModal" component={TourneyDetailsModalScreen}/>
-          <Stack.Screen name="BlindStructureModal" component={BlindStructureModalScreen}/>
+          <Stack.Screen name="TourneyDetailsModal" component={TourneyDetailsModalScreen} />
+          <Stack.Screen name="BlindStructureModal" component={BlindStructureModalScreen} />
 
           <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen} />
           <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen} />

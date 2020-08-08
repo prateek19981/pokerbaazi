@@ -1,5 +1,12 @@
 import React, { useState, FunctionComponent, useRef, useCallback } from 'react'
-import { Animated, Easing, Text, TouchableOpacity, View, TouchableWithoutFeedback } from 'react-native'
+import {
+  Animated,
+  Easing,
+  Text,
+  TouchableOpacity,
+  View,
+  TouchableWithoutFeedback,
+} from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CheckBox } from 'react-native-elements'
 import { useNavigation } from '@react-navigation/native'
@@ -11,7 +18,10 @@ import { RangeSlider } from '../../../app/components'
 import { colors } from '../../../app/theme'
 import { useStores } from '../../models'
 
-import { filterModalStyles as styles, MENU_ITEM_HEIGHT } from './lobby-cash-games-filter-modal.styles'
+import {
+  filterModalStyles as styles,
+  MENU_ITEM_HEIGHT,
+} from './lobby-cash-games-filter-modal.styles'
 import { LobbyCashGamesFilterModalProps } from './lobby-cash-games-filter-modal.props'
 import CheckboxFilled from './assets/checkbox-filled.svg'
 
@@ -43,6 +53,7 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
     const animCurrentSection = useRef(new Animated.Value(0)).current
     const [form, setForm] = useState(cloneDeep(filter))
     const [currentSection, setCurrentSection] = useState(0)
+    // const { minBuyIn, maxBuyIn } = filter.getBuyInRangeState()
 
     const onSubmit = () => {
       applyFilter(form)
@@ -53,7 +64,7 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
       setForm(cloneDeep(filter))
     }
 
-    const getNumSelectedFilters = (modelKey) => {
+    const getNumSelectedFilters = modelKey => {
       if (modelKey === 'sortBy' || modelKey === 'buyIn') {
         return 0
       }
@@ -62,19 +73,18 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
 
       delete filter.counter
 
-      return Object.values(filter)
-        .reduce((prev, c) => (prev + (c ? 1 : 0)), 0)
+      return Object.values(filter).reduce((prev, c) => prev + (c ? 1 : 0), 0)
     }
 
     const updateValue = useCallback((filterName, value, key = null) => {
-      setForm((prevForm) => {
+      setForm(prevForm => {
         let newForm = {}
 
         switch (filterName) {
           case 'sortBy':
             newForm = {
               ...prevForm,
-              sortBy: value
+              sortBy: value,
             }
             break
           case 'buyInRange':
@@ -84,7 +94,7 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
                 ...prevForm.buyInRange,
                 minBuyIn: value.minimum,
                 maxBuyIn: value.maximum,
-              }
+              },
             }
             break
           default:
@@ -92,8 +102,8 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
               ...prevForm,
               [filterName]: {
                 ...prevForm[filterName],
-                [key]: value
-              }
+                [key]: value,
+              },
             }
             break
         }
@@ -101,7 +111,7 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
       })
     }, [])
 
-    const onSelectedRangeChange = useCallback((value) => {
+    const onSelectedRangeChange = useCallback(value => {
       updateValue('buyInRange', value)
     }, [])
 
@@ -110,14 +120,11 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
         <View style={styles.RadioGroupContainer}>
           {sortByValues.map((el, i) => {
             return (
-              <View
-                key={i}
-                style={styles.SelectionContainer}
-              >
+              <View key={i} style={styles.SelectionContainer}>
                 <CheckBox
                   title={el.label}
-                  checkedIcon='dot-circle-o'
-                  uncheckedIcon='circle-o'
+                  checkedIcon="dot-circle-o"
+                  uncheckedIcon="circle-o"
                   checkedColor={colors.palette.blue04}
                   uncheckedColor={colors.palette.blue04}
                   checked={el.label === form.sortBy}
@@ -146,17 +153,14 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
                 onPress={() => updateValue('blinds', !isSelected, key)}
               >
                 <CheckBox
-                  checkedIcon={<CheckboxFilled width={15} height={15}/>}
-                  uncheckedIcon={<View style={styles.UnCheckedIcon}/>}
+                  checkedIcon={<CheckboxFilled width={15} height={15} />}
+                  uncheckedIcon={<View style={styles.UnCheckedIcon} />}
                   checked={isSelected}
                   onPress={() => updateValue('blinds', !isSelected, key)}
                 />
                 <Text
                   suppressHighlighting={true}
-                  style={[
-                    styles.SelectionTitle,
-                    !isSelected && styles.RadioButtonTitleSelected,
-                  ]}
+                  style={[styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected]}
                 >
                   {title}
                 </Text>
@@ -182,17 +186,14 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
                 onPress={() => updateValue('gameType', !isSelected, key)}
               >
                 <CheckBox
-                  checkedIcon={<CheckboxFilled width={15} height={15}/>}
-                  uncheckedIcon={<View style={styles.UnCheckedIcon}/>}
+                  checkedIcon={<CheckboxFilled width={15} height={15} />}
+                  uncheckedIcon={<View style={styles.UnCheckedIcon} />}
                   checked={isSelected}
                   onPress={() => updateValue('gameType', !isSelected, key)}
                 />
                 <Text
                   suppressHighlighting={true}
-                  style={[
-                    styles.SelectionTitle,
-                    !isSelected && styles.RadioButtonTitleSelected,
-                  ]}
+                  style={[styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected]}
                 >
                   {title}
                 </Text>
@@ -232,31 +233,36 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
               <Text style={styles.BuyInLabel}> Max BuyIn</Text>
             </View>
           </View>
-          <View style={styles.EmptyContainer}/>
+          <View style={styles.EmptyContainer} />
         </View>
       )
     }
 
-    const sections = [{
-      render: renderFirstFilterSection,
-      modelKey: 'sortBy',
-    }, {
-      render: renderSecondFilterSection,
-      modelKey: 'blinds',
-    }, {
-      render: renderThirdFilterSection,
-      modelKey: 'gameType',
-    }, {
-      render: renderForthFilterSection,
-      modelKey: 'buyIn',
-    }]
+    const sections = [
+      {
+        render: renderFirstFilterSection,
+        modelKey: 'sortBy',
+      },
+      {
+        render: renderSecondFilterSection,
+        modelKey: 'blinds',
+      },
+      {
+        render: renderThirdFilterSection,
+        modelKey: 'gameType',
+      },
+      {
+        render: renderForthFilterSection,
+        modelKey: 'buyIn',
+      },
+    ]
 
     const renderFilter = () => {
       if (sections[currentSection]) {
         return sections[currentSection].render()
       }
 
-      return (<View/>)
+      return <View />
     }
     return (
       <View style={styles.ModalStyle}>
@@ -267,10 +273,7 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
           <View style={styles.CloseHandleContainer} />
         </View>
         <View style={styles.ModalContainer}>
-          <TouchableOpacity
-            style={styles.SortAndFilter}
-            onPress={() => navigation.goBack()}
-          >
+          <TouchableOpacity style={styles.SortAndFilter} onPress={() => navigation.goBack()}>
             <Text style={styles.SortAndFilterTitle}>Sort and Filters</Text>
           </TouchableOpacity>
 
@@ -280,13 +283,15 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
                 style={[
                   styles.FilterCategoryIndicator,
                   {
-                    transform: [{
-                      translateY: animCurrentSection.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [0, MENU_ITEM_HEIGHT],
-                      })
-                    }]
-                  }
+                    transform: [
+                      {
+                        translateY: animCurrentSection.interpolate({
+                          inputRange: [0, 1],
+                          outputRange: [0, MENU_ITEM_HEIGHT],
+                        }),
+                      },
+                    ],
+                  },
                 ]}
               />
               {filterOptions.map((title, index) => {
@@ -327,14 +332,14 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
                     </Animated.Text>
 
                     <Animated.Text
-                      style={[
-                        styles.SelectedFilterValue,
-                        { opacity: subTitleOpacity },
-                      ]}
+                      style={[styles.SelectedFilterValue, { opacity: subTitleOpacity }]}
                     >
                       {index === 0 && form.sortBy}
-                      {(index === 1 || index === 2) && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
-                      {index === 3 && form.buyInRange.minBuyIn + 'k - ' + form.buyInRange.maxBuyIn + 'k'}
+                      {(index === 1 || index === 2) && numSelectedFilters
+                        ? `${numSelectedFilters} Selected`
+                        : ''}
+                      {index === 3 &&
+                        form.buyInRange.minBuyIn + 'k - ' + form.buyInRange.maxBuyIn + 'k'}
                     </Animated.Text>
                   </TouchableOpacity>
                 )
@@ -344,17 +349,12 @@ export const LobbyCashGamesFilterModal: FunctionComponent<LobbyCashGamesFilterMo
           </View>
           <View style={styles.ModalButtonContainer}>
             <View style={styles.FilterResetButton}>
-              <TouchableOpacity
-                onPress={onClear}
-              >
+              <TouchableOpacity onPress={onClear}>
                 <Text style={styles.ClearAllButton}>Clear All</Text>
               </TouchableOpacity>
             </View>
             <View style={styles.ApplyButton}>
-              <TouchableOpacity
-                style={styles.ApplyChangesButtonContainer}
-                onPress={onSubmit}
-              >
+              <TouchableOpacity style={styles.ApplyChangesButtonContainer} onPress={onSubmit}>
                 <Text style={styles.ApplyFilter}>Apply</Text>
               </TouchableOpacity>
             </View>
