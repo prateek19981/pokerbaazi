@@ -4,7 +4,7 @@ import { Story, UseCase } from '../../storybook/views'
 import { Animated, Text, View } from 'react-native'
 // import styles, { } from '../screens/tests-screen/tests-screen.styles'
 import device from '../utils/device'
-import { AllGameModals } from '../../templates/components/all-game-modals/all-game-modals'
+import { AllGameModals } from './all-game-modals/all-game-modals'
 
 declare const module
 

@@ -13,8 +13,6 @@ interface ModalTableSettingsProps {
   toggleModal: () => void
 }
 
-const sliderThumb = require("../../assets/thumb-slilder-gameplay.png");
-const imageUri = Image.resolveAssetSource(sliderThumb);
 export const ModalTableSettings: React.FunctionComponent<ModalTableSettingsProps> = memo(({ onClose, toggleModal, visible }) => {
   const sliderRefs = useRef({
     preFlopSlider: null,
