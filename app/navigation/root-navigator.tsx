@@ -34,6 +34,7 @@ import {
   TourneyDetailsModalScreen,
   BlindStructureModalScreen,
 } from '../screens'
+import { StorybookRoot } from '../../storybook/storybook'
 
 import { colors } from '../theme'
 import { AvatarIcon } from '../components'
