@@ -68,21 +68,21 @@ function handStrengthResponseHandler(response) {
   try {
     const handListUserId = response.userId && response.userId.split('|')
     handListUserId &&
-    handListUserId.map(id => {
-      handList.push({
-        userBestHand: {
-          userCards: getUserCards(id),
-          tableCards: response.dealerWinCards
-            ? util.getBestHandOrTableCards('tableCards', response)
-            : null,
-          bestHandCards: response.dealerCards
-            ? util.getBestHandOrTableCards('bestHandCards', response)
-            : null,
-          handRank: getHandRankAndInfo('handRank'),
-          handInfo: getHandRankAndInfo('handInfo'),
-        },
+      handListUserId.map(id => {
+        handList.push({
+          userBestHand: {
+            userCards: getUserCards(id),
+            tableCards: response.dealerWinCards
+              ? util.getBestHandOrTableCards('tableCards', response)
+              : null,
+            bestHandCards: response.dealerCards
+              ? util.getBestHandOrTableCards('bestHandCards', response)
+              : null,
+            handRank: getHandRankAndInfo('handRank'),
+            handInfo: getHandRankAndInfo('handInfo'),
+          },
+        })
       })
-    })
   } catch (err) {
     console.error('Error at handStrengthResponseHandler ', err)
     return err
@@ -96,17 +96,17 @@ function dealerCardsInfoResponseHandler(response) {
   if (!response) {
     return {
       dealerCards: {
-        FLOP: [],
-        TURN: [],
-        RIVER: [],
+        flop: [],
+        turn: [],
+        river: [],
       },
     }
   }
   let resp = []
   const res = {
-    FLOP: [],
-    TURN: [],
-    RIVER: [],
+    flop: [],
+    turn: [],
+    river: [],
   }
 
   try {
@@ -115,15 +115,15 @@ function dealerCardsInfoResponseHandler(response) {
     resp = resp.concat(array)
     splitCards.map((ele, index) => {
       if (index === 2) {
-        res.FLOP = resp
+        res.flop = resp
         resp = []
       }
       if (index === 3) {
-        res.TURN = resp
+        res.turn = resp
         resp = []
       }
       if (index === 4) {
-        res.RIVER = resp
+        res.river = resp
       }
     })
   } catch (err) {
