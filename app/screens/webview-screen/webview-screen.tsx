@@ -1,6 +1,7 @@
 import * as React from 'react'
 import WebView from 'react-native-webview'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
+import { colors } from '../../../app/theme'
 
 interface WebviewScreenProps {
   route?: any
@@ -13,12 +14,12 @@ export const WebviewScreen: React.FunctionComponent<WebviewScreenProps> = ({ rou
   const { uri, title } = route.params
   navigation.setOptions({
     headerStyle: {
-      backgroundColor: '#041B67',
+      backgroundColor: colors.palette.blue04,
       fontSize: 12,
     },
-    headerTintColor: '#FFF',
+    headerTintColor: colors.palette.white,
     headerShown,
-    headerTitle: title || '',
+    headerTitle: title,
   })
   return (
     <WebView

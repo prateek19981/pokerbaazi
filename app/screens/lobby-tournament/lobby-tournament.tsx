@@ -14,10 +14,6 @@ import { observer } from 'mobx-react-lite'
 import styles from './lobby-tournament.styles'
 import { colors } from '../../theme'
 
-import AllActiveIcon from './assets/all-active-icon.svg'
-import SatellitesIcon from './assets/satellites-icon.svg'
-import NpsIcon from './assets/nps-icon.svg'
-import PplIcon from './assets/ppl-icon.svg'
 import MyTickets from './assets/my-tickets.svg'
 import RegisteredTourneys from './assets/registered-tourneys.svg'
 import LeaderBoards from './assets/leader-boards.svg'
@@ -31,6 +27,7 @@ import { LobbyTournamentAll } from './screens/lobby-tournament-all/lobby-tournam
 import { LobbyTournamentNps } from './screens/lobby-tournament-nps/lobby-tournament-nps'
 import { LobbyTournamentSatellites } from './screens/lobby-tournament-satellites/lobby-tournament-satellites'
 import { LobbyTournamentPpl } from './screens/lobby-tournament-ppl/lobby-tournament-ppl'
+import { TournamentTabBar } from './components'
 
 import { useNavigation } from '@react-navigation/native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
@@ -38,6 +35,8 @@ import { BlurView } from 'expo-blur'
 import { Device } from '../../utils'
 
 import { useStores } from '../../models'
+import { Header } from 'react-native-elements'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -281,90 +280,53 @@ export const LobbyTournament: React.FunctionComponent<LobbyTournamentProps> = ob
         translucent={true}
         backgroundColor={colors.palette.transparent}
       />
-      <View style={styles.ModalPosition}>
-        <View style={styles.DropDownContainer}>
-          <View style={styles.Triangle} />
-          <View
-            style={[
-              styles.DropDownParentView,
-              styles.ShadowWrapper,
-              {
-                height: customProps.dropDownHeight,
-                width: customProps.dropDownWidth,
-              },
-            ]}
-          >
-            <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon1 style={styles.DropDownIcon} />
-              <Text style={styles.DropDownText}>{customProps.dropDownText1}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon2 style={styles.DropDownIcon} />
-              <Text style={styles.DropDownText}>{customProps.dropDownText2}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon3 style={styles.DropDownIcon} />
-              <Text style={styles.DropDownText}>{customProps.dropDownText3}</Text>
-            </TouchableOpacity>
+      {/* <View style={styles.ModalPosition}> */}
+      {/*  <View style={styles.DropDownContainer}> */}
+      {/*    <View style={styles.Triangle} /> */}
+      {/*    <View */}
+      {/*      style={[ */}
+      {/*        styles.DropDownParentView, */}
+      {/*        styles.ShadowWrapper, */}
+      {/*        { */}
+      {/*          height: customProps.dropDownHeight, */}
+      {/*          width: customProps.dropDownWidth, */}
+      {/*        }, */}
+      {/*      ]} */}
+      {/*    > */}
+      {/*      <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
+      {/*        <customProps.dropDownIcon1 style={styles.DropDownIcon} /> */}
+      {/*        <Text style={styles.DropDownText}>{customProps.dropDownText1}</Text> */}
+      {/*      </TouchableOpacity> */}
+      {/*      <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
+      {/*        <customProps.dropDownIcon2 style={styles.DropDownIcon} /> */}
+      {/*        <Text style={styles.DropDownText}>{customProps.dropDownText2}</Text> */}
+      {/*      </TouchableOpacity> */}
+      {/*      <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
+      {/*        <customProps.dropDownIcon3 style={styles.DropDownIcon} /> */}
+      {/*        <Text style={styles.DropDownText}>{customProps.dropDownText3}</Text> */}
+      {/*      </TouchableOpacity> */}
 
-            <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon4 style={styles.DropDownIcon} />
-              <Text style={styles.DropDownText}>{customProps.dropDownText4}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon5 style={styles.DropDownIcon} />
-              <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </View>
-      {/*{blurModal()}*/}
+      {/*      <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
+      {/*        <customProps.dropDownIcon4 style={styles.DropDownIcon} /> */}
+      {/*        <Text style={styles.DropDownText}>{customProps.dropDownText4}</Text> */}
+      {/*      </TouchableOpacity> */}
+      {/*      <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
+      {/*        <customProps.dropDownIcon5 style={styles.DropDownIcon} /> */}
+      {/*        <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text> */}
+      {/*      </TouchableOpacity> */}
+      {/*    </View> */}
+      {/*  </View> */}
+      {/* </View> */}
+      {/* {blurModal()} */}
       <View style={styles.Flex}>
         <Tab.Navigator
           initialLayout={{ width: width, height: 100 }}
-          tabBarOptions={{
-            indicatorStyle: {
-              height: 3,
-              width: 52,
-              backgroundColor: colors.palette.blue04,
-              marginHorizontal: (width / 4 - 52) / 2,
-            },
-            showIcon: true,
-            activeTintColor: colors.palette.blue04,
-            inactiveTintColor: 'grey',
-            labelStyle: { fontSize: 10, justifyContent: 'center', alignItems: 'center' },
-            iconStyle: { height: 20, justifyContent: 'center', alignItems: 'center' },
-            pressColor: 'transparent',
-          }}
+          tabBar={props => <TournamentTabBar {...props} />}
         >
-          <Tab.Screen
-            options={{
-              tabBarIcon: ({ focused }) => (focused ? <AllActiveIcon /> : <AllActiveIcon />),
-            }}
-            name="All"
-            component={LobbyTournamentAll}
-          />
-          <Tab.Screen
-            options={{
-              tabBarIcon: ({ focused }) => (focused ? <SatellitesIcon /> : <SatellitesIcon />),
-            }}
-            name="Satellites"
-            component={LobbyTournamentSatellites}
-          />
-          <Tab.Screen
-            options={{
-              tabBarIcon: ({ focused }) => (focused ? <NpsIcon /> : <NpsIcon />),
-            }}
-            name="Nps"
-            component={LobbyTournamentNps}
-          />
-          <Tab.Screen
-            options={{
-              tabBarIcon: ({ focused }) => (focused ? <PplIcon /> : <PplIcon />),
-            }}
-            name="Ppl"
-            component={LobbyTournamentPpl}
-          />
+          <Tab.Screen name="All" component={LobbyTournamentAll} />
+          <Tab.Screen name="Satellites" component={LobbyTournamentSatellites} />
+          <Tab.Screen name="Nps" component={LobbyTournamentNps} />
+          <Tab.Screen name="Ppl" component={LobbyTournamentPpl} />
         </Tab.Navigator>
       </View>
     </View>

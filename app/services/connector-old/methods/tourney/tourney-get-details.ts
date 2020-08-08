@@ -7,13 +7,13 @@ function tourneyDetailsResponseHandler(response) {
   res.prizeList = data.tournamentPriceList.map(ele => ({
     label: ele.lable,
     visible: ele.visible === 'true',
-    value: ele.value,
+    value: String(ele.value),
   }))
 
   res.playerEntriesList = data.tournamentPlayerList.map(ele => ({
     rank: ele.rank,
     walletAmount: ele.walletAmount,
-    username: ele.userName,
+    userName: ele.userName,
   }))
 
   const tourneyDetails: any = data.details
@@ -23,15 +23,17 @@ function tourneyDetailsResponseHandler(response) {
   res.reEntries = tourneyDetails.tournmentMaxEntries
   res.status = tourneyDetails.tournmentStatus
   res.buyIn = +tourneyDetails.tournmentBuyIn
-  res.startingStake = tourneyDetails.startingStake
-  res.averageStake = tourneyDetails.averageStake
-  res.breakIn = tourneyDetails.nextBreak
+  res.startingStake = +tourneyDetails.startingStake
+  res.averageStake = +tourneyDetails.averageStake
+  res.breakIn = +tourneyDetails.nextBreak
   res.currentLevel = tourneyDetails.currentLevel
   res.addOns = tourneyDetails.tournmentAddOnCount
   res.lateRegEndTime = tourneyDetails.lateRegEndTime
   res.rebuyInCount = tourneyDetails.tournmentRebuyInCount
-  res.regButtonType = tourneyDetails.tournmentRegButtonType
+  res.regButtonType = +tourneyDetails.tournmentRegButtonType
   res.regStartTime = tourneyDetails.regStartTime
+  res.playerCount = tourneyDetails.tournmentRegPlayerCount
+  res.tourneyStartTime = tourneyDetails.tournmentStartTime
 
   const tableList = data.tournamentTablesList
 
@@ -84,7 +86,6 @@ async function getDetails(this: TourneyConnector, tournamentId, serverId, gameTy
       sessionId: session.SESSION_ID,
     },
   }
-
   try {
     const response = await socket.emitAsync('request', request)
     this.emit('tourneyDetailsResponse', tourneyDetailsResponseHandler(response))

@@ -19,13 +19,16 @@ export const heightPercentageToDP = (heightPercentAndroid, heightPercentIos) => 
   return PixelRatio.roundToNearestPixel((screenHeight * heightPercentIos) / 100)
 }
 
+export const ITEM_WIDTH = screenWidth - 40
+export const ITEM_HEIGHT = heightPercentageToDP(9, 9)
+
 export default StyleSheet.create({
   MainContainer: {
     flex: 1,
   } as ViewStyle,
 
   FlatListContentContainer: {
-    paddingBottom: 20,
+    paddingBottom: ITEM_HEIGHT,
   } as ViewStyle,
 
   ItemContainer: {
@@ -59,11 +62,17 @@ export default StyleSheet.create({
 
   SecondItemRowContent: {
     flex: 1,
+    justifyContent: 'center',
   } as ViewStyle,
 
   ThirdItemRowContent: {
     flexDirection: 'row',
     alignItems: 'center',
+  } as ViewStyle,
+
+  EmptyList: {
+    flex: 1,
+    alignItems: 'center'
   } as ViewStyle,
 
   TextPrimary: {
@@ -165,6 +174,8 @@ export default StyleSheet.create({
     position: 'absolute',
     bottom: 10,
     paddingHorizontal: 20,
+    right: 0,
+    left: 0,
   } as ViewStyle,
 
   LinearGradientContainer: {
@@ -180,11 +191,12 @@ export default StyleSheet.create({
 
   LinearGradientContentContainer: {
     flexDirection: 'row',
-    paddingHorizontal: 20,
+    paddingRight: 20,
+    paddingLeft: 40,
   } as ViewStyle,
 
   LinearGradientId: {
-    width: 40,
+    width: 20,
     color: colors.palette.white,
     fontFamily: fonts.regular,
   },

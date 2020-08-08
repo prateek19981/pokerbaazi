@@ -38,12 +38,23 @@ export const filterModalStyles = StyleSheet.create({
   HeaderContainer: {
     height: 60,
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     alignItems: 'center',
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
-    paddingBottom: 10,
     backgroundColor: colors.palette.blue04,
+  } as ViewStyle,
+
+  ItemLeftHeaderContainer: {
+    height: 55,
+  } as ViewStyle,
+
+  ItemRightHeaderContainer: {
+    height: 40,
+  } as ViewStyle,
+
+  ItemCenterHeaderContainer: {
+    height: 45,
   } as ViewStyle,
 
   TitleText: {
@@ -184,8 +195,8 @@ export const filterModalStyles = StyleSheet.create({
   } as ViewStyle,
 
   ApplyButton: {
-    flex: 0.4,
-    marginRight: 16,
+    flex: 0.45,
+    height: 45,
   } as ViewStyle,
 
   ApplyChangesButtonContainer: {
@@ -203,7 +214,7 @@ export const filterModalStyles = StyleSheet.create({
 
   ModalButtonContainer: {
     flexDirection: 'row',
-    height: 60,
+    height: 70,
     justifyContent: 'space-around',
     alignItems: 'center',
     borderTopWidth: 1,

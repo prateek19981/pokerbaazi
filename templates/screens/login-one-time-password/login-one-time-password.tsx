@@ -133,10 +133,10 @@ export const Otp = props => {
 export const LoginOneTimePassword: React.FunctionComponent<LoginOneTimePasswordScreenProps> = () => {
   const [timerValue, setTimerValue] = useState(25)
   const navigation = useNavigation()
-  const goToTDSPolicy = () => {
+  const goToContactUs = () => {
     navigation.navigate('Webview', {
-      uri: 'https://www.pokerbaazi.com/tds-policy',
-      title: 'TDS Policy'
+      uri: 'https://www.pokerbaazi.com/support',
+      title: 'Contact Us'
     })
   }
 
@@ -180,7 +180,7 @@ export const LoginOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
         <TouchableOpacity
           activeOpacity={0.6}
           style={styles.BottomContainerView}
-          onPress={goToTDSPolicy}
+          onPress={goToContactUs}
         >
           <Text style={styles.NeedHelpText}>Need Help?</Text>
           <Text style={styles.ContactUsText}>Contact us</Text>

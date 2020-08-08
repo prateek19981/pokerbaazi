@@ -1,16 +1,16 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
-import { InteractionManager, Vibration, View, Text } from "react-native";
+import { InteractionManager, Vibration, View, Text } from "react-native"
 
 import styles from '../../lobby-tournament.styles'
 
-import { LobbyTournamentFilterButtonsPanel, LobbyTournamentsList } from '../../components'
+import { LobbyTournamentsList } from '../../components'
 
 import { InternetConnectionErrorState, LobbyLoader } from '../../../../components'
 
 import NetInfo from '@react-native-community/netinfo'
 import { useIsFocused } from '@react-navigation/native'
-import { observer } from "mobx-react-lite";
+import { observer } from "mobx-react-lite"
 import { useStores } from '../../../../models'
 
 export interface LobbyExploreScreenProps {
@@ -21,28 +21,24 @@ export const LobbyTournamentAll: React.FunctionComponent<LobbyExploreScreenProps
   const isFocused = useIsFocused()
   const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
   const [loader, setLoader] = useState(false)
+  const [pullToRefresh, setPullToRefresh] = useState(false)
   const store = useStores()
   const tourney = store.TourneyStore.tourney
   const { isLoading, filterDetails, list, filteredList, getTourneyList } = tourney
 
   useEffect(() => {
-
-  }, [isFocused, list])
-
-  useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       getTourneyList()
-        NetInfo.fetch().then(state => {
-          setInternetConnectionStatus(!state.isConnected)
-        })
-        getTourneyList()
+      NetInfo.fetch().then(state => {
+        setInternetConnectionStatus(!state.isConnected)
+      })
+      getTourneyList()
       setTimeout(() => {
         setLoader(false)
       }, 1000)
       const unsubscribe = props.navigation.addListener('tabPress', e => {
         Vibration.vibrate(200)
       })
-      console.log('tourney', list, isLoading)
       return unsubscribe
     })
     return () => task.cancel()
@@ -55,17 +51,17 @@ export const LobbyTournamentAll: React.FunctionComponent<LobbyExploreScreenProps
   }
   return (
     <View style={styles.ContentContainer}>
-      <View style={styles.FiltersContainer}>
-        <LobbyTournamentFilterButtonsPanel
-          filters={['Upcoming', 'Featured', 'Hide Satellites', 'My Tickets']}
-        />
-      </View>
       {internetConnectionStatus ? (
         <InternetConnectionErrorState connectionStatus={getConnectionStatus}/>
-      ) : loader ? (
+      ) : (isLoading && !pullToRefresh) ? (
         <LobbyLoader visible={loader}/>
       ) : (
-        <LobbyTournamentsList tourneyList={filteredList}/>
+        <LobbyTournamentsList
+          tourneyList={filteredList}
+          getTourneyList={getTourneyList}
+          setPullToRefresh={setPullToRefresh}
+          pullToRefresh={pullToRefresh}
+        />
       )}
     </View>
   )

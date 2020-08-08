@@ -18,8 +18,8 @@ export const defaultTourneyDetailsModelValues = {
   status: 0,
   buyIn: 0,
   startingStake: 0,
-  averageStake: '0',
-  breakIn: '0',
+  averageStake: 0,
+  breakIn: 0,
   currentLevel: '',
   addOns: 0,
   lateRegEndTime: 0,
@@ -27,8 +27,9 @@ export const defaultTourneyDetailsModelValues = {
   isRegistered: false,
   tournamentWinnerList: null,
   regStartTime: '',
-  regButtonType: '1',
+  regButtonType: 1,
   satelliteCount: 0,
+  tourneyStartTime: '',
 }
 
 export const TourneyDetailsModel = types
@@ -46,17 +47,18 @@ export const TourneyDetailsModel = types
     status: types.number,
     buyIn: types.number,
     startingStake: types.number,
-    averageStake: types.string,
-    breakIn: types.string,
+    averageStake: types.number,
+    breakIn: types.number,
     currentLevel: types.string,
     addOns: types.number,
     lateRegEndTime: types.number,
     rebuyInCount: types.number,
     regStartTime: types.string,
-    regButtonType: types.string,
+    regButtonType: types.number,
     satelliteCount: types.number,
     isRegistered: types.boolean,
     winnerList: types.maybeNull(types.array(WinnerListModel)),
+    tourneyStartTime: types.string,
   })
   .views(self => ({
     get lobbyConnector() {

@@ -1,5 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../../../theme'
+import { Device } from '../../../../utils'
+
+
 
 export const lobbyTournamentsListStyles = StyleSheet.create({
   Wrapper: {
@@ -21,6 +24,7 @@ export const lobbyTournamentsListStyles = StyleSheet.create({
   } as ViewStyle,
   Content: {
     flexDirection: 'row',
+    marginTop: 8
   } as ViewStyle,
 
   ContentContainerStyle: {
@@ -30,7 +34,9 @@ export const lobbyTournamentsListStyles = StyleSheet.create({
   EmptyListComponent: {
     justifyContent: 'center',
     alignItems: 'center',
-    flex: 1,
+    width: Device.screenWidth,
+    height: Device.screenWidth,
+    position: 'absolute'
   } as ViewStyle,
 
   ContentIcon: {
