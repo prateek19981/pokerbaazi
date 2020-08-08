@@ -81,7 +81,7 @@ export default StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderRadius: 10,
 
-    shadowColor: '#000',
+    shadowColor: colors.palette.black,
     shadowOffset: {
       width: 0,
       height: 2,
