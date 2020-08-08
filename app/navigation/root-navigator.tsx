@@ -34,6 +34,7 @@ import {
   TourneyDetailsModalScreen,
   BlindStructureModalScreen,
 } from '../screens'
+import { StorybookRoot } from '../../storybook/storybook'
 
 import { colors } from '../theme'
 import { AvatarIcon } from '../../app/components/avatar-icon/avatar-icon'
@@ -109,7 +110,7 @@ const RootStack = observer(() => {
       {!rootStore.isLoggedIn ? (
         <>
           <Stack.Screen name="Start" component={StartScreen} />
-          {/* <Stack.Screen name="Storybook" component={StorybookRoot} /> */}
+          <Stack.Screen name="Storybook" component={StorybookRoot} />
           <Stack.Screen name="Webview" component={WebviewScreen} options={{ headerShown: true }} />
           {/* <Stack.Screenname="Tests" component={TestsScreen}/> */}
           <Stack.Screen name="LoginUsername" options={{headerShown: false}} component={LoginUsername} />
