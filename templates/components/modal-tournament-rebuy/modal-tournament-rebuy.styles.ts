@@ -73,7 +73,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   Balance: {
-    color: '#fff',
+    color: colors.palette.white,
     textAlign: 'center',
     fontFamily: fonts.regular,
     fontSize: 14,

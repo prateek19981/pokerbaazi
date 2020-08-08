@@ -2,16 +2,18 @@ import React, { FunctionComponent as Component, memo } from 'react'
 import { View, Text, FlatList, TouchableOpacity, Image } from 'react-native'
 import { modalGameTableStatsStyles as styles } from './modal-game-table-stats.styles'
 import { observer, useObserver } from 'mobx-react-lite'
+import Svg, { Defs, Path, ClipPath, LinearGradient, Rect, Stop } from 'react-native-svg'
 import data from './data/data.json'
+import { VictoryPie } from 'victory-native'
 // import Pie from 'react-native-pie'
 import { props } from 'ramda'
 import Modal from 'react-native-modal'
+import { colors } from '../../../app/theme'
 export interface ModalGameTableStatsProps {
   visible: boolean
 
   toggleModal: () => void
 }
-
 /**
  * This is a React functional component, ready to
  *
@@ -62,7 +64,7 @@ export const ModalGameTableStats: Component<ModalGameTableStatsProps> = memo(
     }
     return useObserver(() => (
       <Modal
-        backdropColor={'#00000099'}
+        backdropColor={colors.palette.black_99}
         useNativeDriver={false}
         isVisible={props.visible}
         backdropOpacity={1}
@@ -113,7 +115,7 @@ export const ModalGameTableStats: Component<ModalGameTableStatsProps> = memo(
                 bounces={false}
                 keyExtractor={item => item.id}
                 ItemSeparatorComponent={() => {
-                  return <View style={{ width: '100%', height: 1, backgroundColor: '#283B45' }} />
+                  return <View style={{ width: '100%', height: 1, backgroundColor: colors.palette.black_45 }} />
                 }}
               />
             </View>
@@ -136,55 +138,40 @@ export const ModalGameTableStats: Component<ModalGameTableStatsProps> = memo(
               style={{
                 flexDirection: 'row',
                 justifyContent: 'space-between',
-                marginHorizontal: 50,
-                marginVertical: 20,
+                marginHorizontal: 10,
+                marginVertical: 5,
               }}
             >
               <View>
-                {/*<Pie
-                  radius={34}
-                  innerRadius={30}
-                  sections={[
-                    {
-                      percentage: 30,
-                      color: '#11B88B',
-                    },
-                    {
-                      percentage: 40,
-                      color: '#F29443',
-                    },
-                    {
-                      percentage: 30,
-                      color: '#E5164E',
-                    },
+                <VictoryPie
+                  data={[
+                    { x: 1, y: '10%', label: ""},
+                    { x: 2, y: '40%', label: ""},
+                    { x: 3, y: '50%', label: ""},
                   ]}
-                  backgroundColor={'#000000'}
-                  dividerSize={0}
-                  strokeCap={'butt'}
-                />*/}
+                  colorScale={[colors.palette.green_8b,colors.palette.orange_43,colors.palette.red_4e]}
+                  width={68*2}
+                  height={68*2}
+                  innerRadius={30}
+                />
+
                 <View style={styles.gauge}>
                   <Text style={styles.gaugeText}>60</Text>
                 </View>
               </View>
 
               <View>
-                {/*<Pie
-                  radius={34}
-                  innerRadius={30}
-                  sections={[
-                    {
-                      percentage: 50,
-                      color: '#11B88B',
-                    },
-                    {
-                      percentage: 50,
-                      color: '#F29443',
-                    },
+                <VictoryPie
+                  data={[
+                    { x: 1, y: '50%', label: ""},
+                    { x: 2, y: '50%', label: ""},
                   ]}
-                  backgroundColor={'#000000'}
-                  dividerSize={0}
-                  strokeCap={'butt'}
-                />*/}
+                  colorScale={[colors.palette.green_8b, colors.palette.orange_43]}
+                  width={68*2}
+                  height={68*2}
+                  innerRadius={30}
+
+                />
                 <View style={styles.gauge}>
                   <Text style={styles.gaugeText}>30</Text>
                 </View>
@@ -200,33 +187,33 @@ export const ModalGameTableStats: Component<ModalGameTableStatsProps> = memo(
               <View style={{ marginLeft: 10 }}>
                 <View style={{ flexDirection: 'row', marginVertical: 7 }}>
                   <View
-                    style={{ width: 11, height: 11, backgroundColor: '#11B88B', marginRight: 5 }}
+                    style={{ width: 11, height: 11, backgroundColor: colors.palette.green_8b, marginRight: 5 }}
                   ></View>
                   <Text style={styles.PieChartDiscriptionText}>On SB : 1</Text>
                 </View>
                 <View style={{ flexDirection: 'row', marginVertical: 7 }}>
                   <View
-                    style={{ width: 11, height: 11, backgroundColor: '#F29443', marginRight: 5 }}
+                    style={{ width: 11, height: 11, backgroundColor: colors.palette.orange_43, marginRight: 5 }}
                   ></View>
-                  <Text style={styles.PieChartDiscriptionText}>On BB : 1</Text>
+                  <Text style={styles.PieChartDiscriptionText}>On BB : 4</Text>
                 </View>
                 <View style={{ flexDirection: 'row', marginVertical: 7 }}>
                   <View
-                    style={{ width: 11, height: 11, backgroundColor: '#E5164E', marginRight: 5 }}
+                    style={{ width: 11, height: 11, backgroundColor: colors.palette.red_4e, marginRight: 5 }}
                   ></View>
-                  <Text style={styles.PieChartDiscriptionText}>Others : 1</Text>
+                  <Text style={styles.PieChartDiscriptionText}>Others : 5</Text>
                 </View>
               </View>
               <View style={{ marginRight: -10 }}>
                 <View style={{ flexDirection: 'row', marginVertical: 7 }}>
                   <View
-                    style={{ width: 11, height: 11, backgroundColor: '#11B88B', marginRight: 5 }}
+                    style={{ width: 11, height: 11, backgroundColor: colors.palette.green_8b, marginRight: 5 }}
                   ></View>
                   <Text style={styles.PieChartDiscriptionText}>Showdown : 1</Text>
                 </View>
                 <View style={{ flexDirection: 'row', marginVertical: 7 }}>
                   <View
-                    style={{ width: 11, height: 11, backgroundColor: '#F29443', marginRight: 5 }}
+                    style={{ width: 11, height: 11, backgroundColor: colors.palette.orange_43, marginRight: 5 }}
                   ></View>
                   <Text style={styles.PieChartDiscriptionText}>No Showdown : 1</Text>
                 </View>

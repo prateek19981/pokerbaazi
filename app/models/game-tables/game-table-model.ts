@@ -789,11 +789,111 @@ export const GameTable = types
       }
     })
 
+    const sendChatMessage = flow(function*(message: string) {
+      try {
+        tableConnector.sendChatMessage(self.roomId, message, self.gameType)
+      } catch (err) {
+        console.error('Error at chatting() in game-table-model ', err)
+      }
+    })
+
+    const sendSmiley = flow(function*(smileyId: number) {
+      try {
+        tableConnector.sendSmiley(self.roomId, smileyId, self.gameType)
+      } catch (err) {
+        console.error('Error at smiley() in game-table-model ', err)
+      }
+    })
+
+    const getUserTopUpAvailability = flow(function*(seatId: number, isOverride: boolean) {
+      try {
+        tableConnector.getUserTopUpAvailability(self.roomId, seatId, isOverride, self.gameType)
+      } catch (err) {
+        console.error('Error at topUpLoad() in game-table-model ', err)
+      }
+    })
+
+    const topUpUserChips = flow(function*(topUpAmount: number) {
+      try {
+        tableConnector.topUpUserChips(self.roomId, topUpAmount, self.gameType)
+      } catch (err) {
+        console.error('Error at topUp() in game-table-model ', err)
+      }
+    })
+
+    const setRunItTwice = flow(function* setRunItTwice(runItTwice: boolean) {
+      try {
+        tableConnector.setRunItTwice(self.roomId, runItTwice, self.gameType)
+      } catch (err) {
+        console.error('Error at rit() in game-table-model ', err)
+      }
+    })
+
+    const setWaitForBigBlindState = flow(function*(
+      isAutoPost: boolean,
+      status: string,
+      seatId: number,
+    ) {
+      try {
+        tableConnector.autoPostBBRStateRequest(
+          self.roomId,
+          self.tournamentId,
+          self.serverId,
+          status,
+          seatId,
+          isAutoPost,
+          self.gameType,
+        )
+      } catch (err) {
+        console.error('Error at autoPostBb() in game-table-model ', err)
+      }
+    })
+
     const userSitOut = flow(function*(doSitOut: boolean, sitOutType: number) {
       try {
         tableConnector.userSitOut(self.roomId, doSitOut, sitOutType, self.gameType)
       } catch (err) {
         console.error('Error at sitOut() in game-table-model ', err)
+      }
+    })
+
+    const updatePlayerNotes = flow(function*(
+      userName: string,
+      message: string,
+      type: string,
+      room: object,
+      session: string,
+      color: string,
+      clickAction: string,
+    ) {
+      try {
+        tableConnector.updatePlayerNotes(
+          userName,
+          self.roomId,
+          message,
+          color,
+          type,
+          self.gameType,
+          clickAction,
+        )
+      } catch (err) {
+        console.error('Error at playerNotes() in game-table-model ', err)
+      }
+    })
+
+    const setUserShowCard = flow(function*(showCardNo1: number, showCardNo2: number) {
+      try {
+        tableConnector.showCardsRequest(self.roomId, showCardNo1, showCardNo2, self.gameType)
+      } catch (err) {
+        console.error('Error at showCards() in game-table-model ', err)
+      }
+    })
+
+    const setStraddle = flow(function*(straddle: boolean) {
+      try {
+        tableConnector.straddleRequest(self.roomId, straddle, self.gameType)
+      } catch (err) {
+        console.error('Error at straddle() in game-table-model ', err)
       }
     })
 
@@ -812,262 +912,184 @@ export const GameTable = types
         console.error('Error at quitTable() in game-table-model ', err)
       }
     })
-    // ----------------------------------------------------------------------------------------
-    // ----------------------------------------------------------------------------------------
-    // ----------------------------------------------------------------------------------------
-    function joinRoomRequest(roomName: string) {
+
+    const gameCallAction = flow(function*() {
       try {
-        tableConnector.joinRoomRequest(roomName)
+        tableConnector.gameCallAction(self.roomId, self.gameType)
       } catch (err) {
-        console.error('error in joinRoomRequest ', err)
+        console.error('Error at gameCallAction() in game-table-model ', err)
       }
-    }
-    const similarTableRequest = flow(function*(tableId, gameType, lobbyId) {
+    })
+
+    const gameCheckAction = flow(function*() {
       try {
-        const res = yield tableConnector.similarTablesRequest(tableId, gameType, lobbyId)
-        console.log(res)
+        tableConnector.gameCheckAction(self.roomId, self.gameType)
+      } catch (err) {
+        console.error('Error at gameCheckAction() in game-table-model ', err)
+      }
+    })
+
+    const gameRaiseAction = flow(function*(betAmount: number) {
+      try {
+        tableConnector.gameRaiseAction(self.roomId, betAmount, self.gameType)
+      } catch (err) {
+        console.error('Error at gameRaiseAction() in game-table-model ', err)
+      }
+    })
+
+    const gameFoldAction = flow(function*(betAmount: number) {
+      try {
+        tableConnector.gameFoldAction(self.roomId, self.gameType)
+      } catch (err) {
+        console.error('Error at gameFoldAction() in game-table-model ', err)
+      }
+    })
+
+    const addOnUserChips = flow(function*() {
+      try {
+        tableConnector.addOnUserChips(self.roomId, self.gameType)
+      } catch (err) {
+        console.error('Error at gameFoldAction() in game-table-model ', err)
+      }
+    })
+
+    const reBuyAvailability = flow(function*(seatId) {
+      try {
+        tableConnector.reBuyAvailability(self.roomId, self.gameType, seatId)
+      } catch (err) {
+        console.error('Error at gameFoldAction() in game-table-model ', err)
+      }
+    })
+    const setAutoAddOn = flow(function*(seatId) {
+      try {
+        tableConnector.setAutoAddOn(self.roomId, seatId, self.gameType)
+      } catch (err) {
+        console.error('Error at gameFoldAction() in game-table-model ', err)
+      }
+    })
+
+    const autoReBuyUserChips = flow(function*(finalReBuy, doubleReBuy, leaveTourney) {
+      try {
+        tableConnector.autoReBuyUserChips(
+          self.roomId,
+          self.gameType,
+          finalReBuy,
+          doubleReBuy,
+          leaveTourney,
+        )
+      } catch (err) {
+        console.error('Error at gameFoldAction() in game-table-model ', err)
+      }
+    })
+
+    const burstPopUp = flow(function*() {
+      try {
+        tableConnector.burstPopUp(self.roomId, self.gameType)
+      } catch (err) {
+        console.error('Error at gameFoldAction() in game-table-model ', err)
+      }
+    })
+
+    const getGameHandHistory = flow(function*() {
+      try {
+        tableConnector.getGameHandHistory(self.roomId, self.gameType)
+      } catch (err) {
+        console.error('Error at gameFoldAction() in game-table-model ', err)
+      }
+    })
+
+    const getUserAddOnAvailability = flow(function*(seatId) {
+      try {
+        tableConnector.getUserAddOnAvailability(self.roomId, seatId, self.gameType)
+      } catch (err) {
+        console.error('Error at gameFoldAction() in game-table-model ', err)
+      }
+    })
+
+    const reBuyChips = flow(function*() {
+      try {
+        tableConnector.reBuyChips(self.roomId, self.gameType)
+      } catch (err) {
+        console.error('Error at gameFoldAction() in game-table-model ', err)
+      }
+    })
+
+    const setAutoReBuy = flow(function*(seatId) {
+      try {
+        tableConnector.setAutoReBuy(self.roomId, seatId, self.gameType)
+      } catch (err) {
+        console.error('Error at gameFoldAction() in game-table-model ', err)
+      }
+    })
+
+    const setWaitForBigBlindTurn = flow(function*(seatId) {
+      try {
+        tableConnector.setWaitForBigBlindTurn(self.roomId, seatId, self.gameType)
+      } catch (err) {
+        console.error('Error at gameFoldAction() in game-table-model ', err)
+      }
+    })
+
+    const getSimilarTable = flow(function*() {
+      try {
+        const res = yield self.lobbyConnector.getSimilarTable(
+          self.roomId,
+          self.gameType,
+          self.lobbyId,
+        )
+        getParent<RootStore>(self, 2).createGameTableConnection()
         return res
       } catch (err) {
         console.error('Error at similarTableRequest() in game-table-model ', err)
       }
     })
 
-    function topUpLoadRequest(isOverride: boolean, room: object, session: string, seatId: number) {
-      try {
-        tableConnector.topUpLoadRequest(
-          isOverride,
-          room,
-          session,
-          self.roomId,
-          self.tournamentId,
-          self.serverId,
-          seatId,
-        )
-      } catch (err) {
-        console.error('Error at topUpLoad() in game-table-model ', err)
-      }
-    }
-
-    function topUp(topUpAmount: number, room: object, session: string) {
-      try {
-        tableConnector.topUpRequest(
-          topUpAmount,
-          room,
-          session,
-          self.roomId,
-          self.tournamentId,
-          self.serverId,
-        )
-      } catch (err) {
-        console.error('Error at topUp() in game-table-model ', err)
-      }
-    }
-
-    function chatRequest(message: string, room: object, session: string) {
-      try {
-        tableConnector.chatRequest(
-          message,
-          room,
-          session,
-          self.roomId,
-          self.tournamentId,
-          self.serverId,
-        )
-      } catch (err) {
-        console.error('Error at chatting() in game-table-model ', err)
-      }
-    }
-
-    function smileyRequest(smileyId: number, room: object, session: string) {
-      try {
-        tableConnector.smileyRequest(
-          smileyId,
-          room,
-          session,
-          self.roomId,
-          self.tournamentId,
-          self.serverId,
-        )
-      } catch (err) {
-        console.error('Error at smiley() in game-table-model ', err)
-      }
-    }
-
-    function showCardRequest(
-      showCardsList: [],
-      room: object,
-      session: string,
-      showCardNo1: number,
-      showCardNo2: number,
-    ) {
-      try {
-        tableConnector.showCardsRequest(
-          showCardsList,
-          room,
-          session,
-          self.roomId,
-          self.tournamentId,
-          self.serverId,
-          showCardNo1,
-          showCardNo2,
-        )
-      } catch (err) {
-        console.error('Error at showCards() in game-table-model ', err)
-      }
-    }
-
-    function autoPostBb(
-      isAutoPost: boolean,
-      room: object,
-      session: string,
-      status: string,
-      tableIndex: number,
-    ) {
-      try {
-        tableConnector.autoPostBBRStateRequest(
-          isAutoPost,
-          room,
-          session,
-          self.roomId,
-          self.tournamentId,
-          self.serverId,
-          status,
-          tableIndex,
-        )
-      } catch (err) {
-        console.error('Error at autoPostBb() in game-table-model ', err)
-      }
-    }
-
-    function userAction(userAction: number, betAmount: number, room: object, session: string) {
-      try {
-        tableConnector.userActionRequest(
-          userAction,
-          betAmount,
-          room,
-          session,
-          self.roomId,
-          self.tournamentId,
-          self.serverId,
-        )
-      } catch (err) {
-        console.error('Error at rit() in game-table-model ', err)
-      }
-    }
-
-    function runItTwiceRequest(runItTwice: boolean, room: object, session: string) {
-      try {
-        tableConnector.runItTwiceRequest(
-          runItTwice,
-          room,
-          session,
-          self.roomId,
-          self.tournamentId,
-          self.serverId,
-        )
-      } catch (err) {
-        console.error('Error at rit() in game-table-model ', err)
-      }
-    }
-
-    function playerNotesRequest(
-      message: string,
-      type: string,
-      room: object,
-      session: string,
-      color: string,
-    ) {
-      try {
-        tableConnector.playerNotesRequest(
-          message,
-          type,
-          room,
-          session,
-          self.roomId,
-          self.tournamentId,
-          self.serverId,
-          color,
-        )
-      } catch (err) {
-        console.error('Error at playerNotes() in game-table-model ', err)
-      }
-    }
-
-    function straddleRequest(straddle: boolean, room: object, session: string) {
-      try {
-        tableConnector.straddleRequest(
-          straddle,
-          room,
-          session,
-          self.roomId,
-          self.tournamentId,
-          self.serverId,
-        )
-      } catch (err) {
-        console.error('Error at straddle() in game-table-model ', err)
-      }
-    }
-
-    function joinGameRequestAfterSitOut(
-      doSitOut: boolean,
-      sitOutType: number,
-      room: object,
-      session: string,
-      roomId: number,
-      tournamentId: number,
-      serverId: number,
-    ) {
-      try {
-        tableConnector.sitOutRequest(
-          doSitOut,
-          sitOutType,
-          room,
-          session,
-          roomId,
-          tournamentId,
-          serverId,
-        )
-      } catch (err) {
-        console.error('Error at joinGame() in game-table-model ', err)
-      }
-    }
-
-    function disconnectGameSocket(index) {
+    const disconnectGameSocket = flow(function*() {
       try {
         self.lobbyConnector.removeTableConnector(tableConnector)
         self.alreadyOpen = false
       } catch (err) {
         console.error('Error at disconnectGameSocket() in game-table-model ', err)
       }
-    }
+    })
 
     return {
-      init,
-      joinGame,
       responseHandler,
+      init,
       loginRequest,
-      reserveSeat,
-      joinGameRequestAfterSitOut,
-      leaveSeat,
-      topUpLoadRequest,
-      topUp,
-      chatRequest,
-      smileyRequest,
-      getProfitLossDetails,
-      userStatistics,
-      // sit,
       joinWaitingList,
-      showCardRequest,
-      autoPostBb,
-      userAction,
-      runItTwiceRequest,
-      playerNotesRequest,
-      straddleRequest,
+      reserveSeat,
+      joinGame,
+      userStatistics,
+      getProfitLossDetails,
       setUserAdvanceAction,
+      sendChatMessage,
+      sendSmiley,
+      getUserTopUpAvailability,
+      topUpUserChips,
+      setRunItTwice,
+      setWaitForBigBlindState,
+      userSitOut,
+      updatePlayerNotes,
+      setUserShowCard,
+      setStraddle,
+      leaveSeat,
       quitTable,
-      joinRoomRequest,
+      gameCallAction,
+      gameCheckAction,
+      gameRaiseAction,
+      gameFoldAction,
+      addOnUserChips,
+      reBuyAvailability,
+      setAutoAddOn,
+      autoReBuyUserChips,
+      burstPopUp,
+      getGameHandHistory,
+      getUserAddOnAvailability,
+      reBuyChips,
+      setAutoReBuy,
+      setWaitForBigBlindTurn,
+      getSimilarTable,
       disconnectGameSocket,
-      similarTableRequest,
-      // getTableEvents,
     }
   })

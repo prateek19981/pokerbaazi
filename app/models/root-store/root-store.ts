@@ -187,6 +187,11 @@ export const RootStoreModel = types
       self.GameTables.get(tableConnector.getId()).initRequest()
       return tableConnector.getId()
     }),
+    removeGameTableConnection: flow(function*(tableKeyHash) {
+      const tableConnector = self.lobbyConnector.getTableConnectorById(tableKeyHash)
+      self.lobbyConnector.removeTableConnector(tableConnector)
+      self.GameTables.delete(tableKeyHash)
+    }),
   }))
 
 export interface RootStore extends Instance<typeof RootStoreModel> {

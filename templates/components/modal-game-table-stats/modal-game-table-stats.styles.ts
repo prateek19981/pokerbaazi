@@ -45,7 +45,7 @@ export const modalGameTableStatsStyles = StyleSheet.create({
     lineHeight: 12
   },
   ListHeaderContainer: {
-    backgroundColor: '#163646',
+    backgroundColor: colors.palette.black_46,
     flexDirection: 'row',
     paddingHorizontal: 10,
     justifyContent: 'flex-start'
@@ -79,7 +79,7 @@ export const modalGameTableStatsStyles = StyleSheet.create({
     // alignSelf: 'center'
   },
   ContentTextForMe: {
-    color: '#FDD885',
+    color: colors.palette.yellow_85,
   },
   ContentListCenterItemText: {
     color: colors.palette.white,
@@ -112,8 +112,8 @@ export const modalGameTableStatsStyles = StyleSheet.create({
   },
   gauge: {
     position: 'absolute',
-    width: 68,
-    height: 68,
+    width: 68*2,
+    height: 68*2,
     alignItems: 'center',
     justifyContent: 'center',
   },

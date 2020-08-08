@@ -264,7 +264,7 @@ export const styles = StyleSheet.create({
     margin: 0,
   },
   BlueBarView: {
-    backgroundColor: '#1D7BE7',
+    backgroundColor: colors.palette.blue_e7,
     width: 53,
     height: 3,
     position: 'absolute',
