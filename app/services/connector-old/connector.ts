@@ -239,6 +239,11 @@ export class LobbyConnector extends BaseConnector {
     if (this._tableConnectors.size >= MAX_TABLE_CONNECTIONS) {
       return console.warn(`Already created a maximum of ${MAX_TABLE_CONNECTIONS} table connections`)
     }
+    const tableKeyHash = hash(`table-${roomId}-${tournamentId}-${serverId}-${lobbyId}`)
+    if (this._tableConnectors.get(tableKeyHash)) {
+      return this._tableConnectors.get(tableKeyHash)
+    }
+
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
     const connector = new TableConnector(
       this.getConfig(),

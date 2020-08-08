@@ -5,6 +5,8 @@ import { UserInformationModel, userInformationModelDefaultValue } from '../user-
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
 import { getItemAsync } from '../../app'
+import { GameTable } from '../game-tables'
+import { instance } from '../game-tables/game-table-model-instance'
 
 /**
  * A RootStore model.
@@ -29,6 +31,7 @@ export const RootStoreModel = types
     ),
     CashGameStore: types.optional(CashGamesModel, {}),
     TourneyStore: types.optional(TourneysModel, {}),
+    GameTables: types.map(GameTable),
   })
   .actions(self => ({
     setSessionId(value: string) {
@@ -165,7 +168,29 @@ export const RootStoreModel = types
       }
     }),
   }))
+  .actions(self => ({
+    createGameTableConnection: flow(function*(roomId, tournamentId, serverId, lobbyId) {
+      const tableConnector = self.lobbyConnector.getTableConnector(
+        roomId,
+        tournamentId,
+        serverId,
+        lobbyId,
+      )
+      self.GameTables.set(tableConnector.getId(), {
+        ...instance,
+        roomId,
+        tournamentId,
+        serverId,
+        lobbyId,
+      })
+      self.GameTables.get(tableConnector.getId()).responseHandler()
+      self.GameTables.get(tableConnector.getId()).initRequest()
+      return tableConnector.getId()
+    }),
+  }))
 
-export interface RootStore extends Instance<typeof RootStoreModel> {}
+export interface RootStore extends Instance<typeof RootStoreModel> {
+  lobbyConnector: any
+}
 
 export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {}
