@@ -181,12 +181,16 @@ export const RootStoreModel = types
         roomId,
         tournamentId,
         serverId,
-        // lobbyId,
+        lobbyId,
       })
+      self.GameTables.get(tableConnector.getId()).responseHandler()
+      self.GameTables.get(tableConnector.getId()).initRequest()
       return tableConnector.getId()
     }),
   }))
 
-export interface RootStore extends Instance<typeof RootStoreModel> {}
+export interface RootStore extends Instance<typeof RootStoreModel> {
+  lobbyConnector: any
+}
 
 export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {}
