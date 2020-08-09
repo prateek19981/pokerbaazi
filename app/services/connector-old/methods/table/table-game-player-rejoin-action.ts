@@ -3,7 +3,7 @@ function playerRejoinResponseHandler(data) {
 }
 
 export default {
-  triggerAction: 'backaction',
+  triggerAction: 'backAction',
   responseHandlers: [
     {
       processMethod: playerRejoinResponseHandler,

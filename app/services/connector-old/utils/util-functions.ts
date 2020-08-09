@@ -96,15 +96,15 @@ export const getUserCards = data => {
           value: Number(cards[1]) > 10 ? inSuites(cards[1]) : inWords(cards[1]),
         })
         if (index === 2) {
-          res.FLOP = resp
+          res.flop = resp
           resp = []
         }
         if (index === 3) {
-          res.TURN = resp
+          res.turn = resp
           resp = []
         }
         if (index === 4) {
-          res.RIVER = resp
+          res.river = resp
         }
       }
     })

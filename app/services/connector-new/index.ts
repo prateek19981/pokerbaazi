@@ -20,6 +20,6 @@ export { default as runItTwiceRequest } from './methods/game-table/run-it-twice-
 export { default as playerNotesRequest } from './methods/game-table/player-notes-request'
 export { default as straddleRequest } from './methods/game-table/straddle-request'
 export { default as advancePlayerActionRequest } from './methods/game-table/advance-player-action-request'
-export { default as joinGameRequestAfterSitout } from './methods/game-table/join-game-request-after-sitout'
+export { default as joinGameRequestAfterSitOut } from './methods/game-table/join-game-request-after-sitout'
 export { default as quitTableRequest } from './methods/game-table/quit-table-request'
 export { default as lobbyDummyRequest } from './methods/game-table/lobby-dummy-request'

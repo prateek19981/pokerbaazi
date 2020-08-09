@@ -5,7 +5,7 @@ import {
   chatRequest,
   // eventObj,
   joinGameRequest,
-  joinGameRequestAfterSitout,
+  joinGameRequestAfterSitOut,
   joinRoomRequest,
   leaveSeatRequest,
   lobbyDummyRequest,
@@ -56,7 +56,7 @@ export class SfsConnector {
   playerNotesRequest = playerNotesRequest
   straddleRequest = straddleRequest
   advancePlayerActionRequest = advancePlayerActionRequest
-  joinGameRequestAfterSitout = joinGameRequestAfterSitout
+  joinGameRequestAfterSitOut = joinGameRequestAfterSitOut
   quitTableRequest = quitTableRequest
   lobbyDummyRequest = lobbyDummyRequest
 

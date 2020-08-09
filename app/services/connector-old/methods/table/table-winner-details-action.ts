@@ -143,5 +143,9 @@ export default {
       processMethod: autoMuckCards,
       mobxEventName: 'autoMuckCards',
     },
+    {
+      processMethod: null,
+      mobxEventName: 'resetUserBadge',
+    },
   ],
 }

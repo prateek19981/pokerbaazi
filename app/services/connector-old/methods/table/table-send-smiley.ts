@@ -43,7 +43,7 @@ function smileyResponseHandler(response) {
 
 export default {
   requestMethod: sendSmiley,
-  triggerAction: 'SmilyResponse',
+  triggerAction: 'SmileyResponse',
   responseHandlers: [
     {
       processMethod: smileyResponseHandler,
