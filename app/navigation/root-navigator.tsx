@@ -9,6 +9,7 @@ import { NavigationContainer, NavigationContainerRef } from '@react-navigation/n
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
 
 import {
+  BlindStructureModalScreen,
   CashierAddCashScreen,
   CashierTransactionsScreen,
   CashierVerificationScreen,
@@ -17,26 +18,23 @@ import {
   GuestRegisterCodeScreen,
   GuestRegisterScreen,
   GuestWelcomeScreen,
-  LobbyCashGamesScreen,
-  LoginPassword,
-  LoginUsername,
   LobbyCashGamesFilterModal,
   LobbyCashGamesModal,
+  LobbyCashGamesScreen,
+  LobbyTournament,
+  LoginPassword,
+  LoginUsername,
+  LobbyNavigationModalScreen,
   StartScreen,
+  TournamentFilterModal,
+  TourneyDetailsModalScreen,
+  TourneysDetailsScreen,
   TourneysListItemModal,
   TourneysListSatelliteModal,
   TourneysListScreen,
-  TourneysDetailsScreen,
-  ModalScreen,
-  WebviewScreen,
-  LobbyTournament,
-  TournamentFilterModal,
-  TourneyDetailsModalScreen,
-  BlindStructureModalScreen,
+  WebViewScreen,
 } from '../screens'
 import { StorybookRoot } from '../../storybook/storybook'
-
-import { colors } from '../theme'
 import { AvatarIcon } from '../../app/components/avatar-icon/avatar-icon'
 
 import { LobbyNavigator } from './lobby-navigator'
@@ -80,13 +78,11 @@ export type RootParamList = {
   TourneysDetails: undefined
   TournamentFilterModal: undefined
 
-  ScreenLoginCredentials: undefined
-  ScreenLoginPassword: undefined
   LoginUsername: undefined
   LoginPassword: undefined
 
-  Modal: undefined
-  Webview: undefined
+  LobbyNavigationModal: undefined
+  WebView: undefined
   LobbyTournament: undefined
 
   TourneyDetailsModal: undefined
@@ -109,36 +105,37 @@ const RootStack = observer(() => {
     >
       {!rootStore.isLoggedIn ? (
         <>
-          <Stack.Screen name="Start" component={StartScreen} />
-          <Stack.Screen name="Storybook" component={StorybookRoot} />
-          <Stack.Screen name="Webview" component={WebviewScreen} options={{ headerShown: true }} />
-          {/* <Stack.Screenname="Tests" component={TestsScreen}/> */}
-          <Stack.Screen name="LoginUsername" options={{headerShown: false}} component={LoginUsername} />
-          <Stack.Screen name="LoginPassword"  options={{headerShown: false}} component={LoginPassword} />
+          <Stack.Screen name="Start" component={StartScreen}/>
+          <Stack.Screen name="Storybook" component={StorybookRoot}/>
+          <Stack.Screen name="WebView" component={WebViewScreen} options={{ headerShown: true }}/>
 
-          <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen} />
-          <Stack.Screen name="GuestLogin" component={GuestLoginScreen} />
-          <Stack.Screen name="GuestRegister" component={GuestRegisterScreen} />
-          <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen} />
+          <Stack.Screen name="LoginUsername" options={{ headerShown: false }} component={LoginUsername}/>
+          <Stack.Screen name="LoginPassword" options={{ headerShown: false }} component={LoginPassword}/>
+
+          <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen}/>
+          <Stack.Screen name="GuestLogin" component={GuestLoginScreen}/>
+          <Stack.Screen name="GuestRegister" component={GuestRegisterScreen}/>
+          <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen}/>
         </>
       ) : (
         <>
-
           <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
-          <Stack.Screen name="Webview" component={WebviewScreen} options={{ headerShown: true }} />
-          <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen} />
-          <Stack.Screen name="TourneysList" component={TourneysListScreen} />
-          <Stack.Screen name="TourneysListItem" component={TourneysListItemModal} />
-          <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal} />
-          <Stack.Screen name="TourneysDetails" component={TourneysDetailsScreen} />
-          <Stack.Screen name="LobbyTournament" component={LobbyTournament} />
+
+          <Stack.Screen name="WebView" component={WebViewScreen} options={{ headerShown: true }}/>
+
+          <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen}/>
+          <Stack.Screen name="TourneysList" component={TourneysListScreen}/>
+          <Stack.Screen name="TourneysListItem" component={TourneysListItemModal}/>
+          <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal}/>
+          <Stack.Screen name="TourneysDetails" component={TourneysDetailsScreen}/>
+          <Stack.Screen name="LobbyTournament" component={LobbyTournament}/>
           <Stack.Screen name="TourneyDetailsModal" component={TourneyDetailsModalScreen}/>
           <Stack.Screen name="BlindStructureModal" component={BlindStructureModalScreen}/>
 
-          <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen} />
-          <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen} />
-          <Stack.Screen name="CashierVerification" component={CashierVerificationScreen} />
-          <Stack.Screen name="CashierTransactions" component={CashierTransactionsScreen} />
+          <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
+          <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen}/>
+          <Stack.Screen name="CashierVerification" component={CashierVerificationScreen}/>
+          <Stack.Screen name="CashierTransactions" component={CashierTransactionsScreen}/>
 
           <Stack.Screen
             name="LobbyCashGamesFilterModal"
@@ -148,6 +145,7 @@ const RootStack = observer(() => {
             }}
             component={LobbyCashGamesFilterModal}
           />
+
           <Stack.Screen
             name="LobbyCashGamesModal"
             options={{
@@ -167,30 +165,29 @@ const RootStack = observer(() => {
           />
 
           <Stack.Screen
-            name="Modal"
-            component={ModalScreen}
+            name="LobbyNavigationModal"
+            component={LobbyNavigationModalScreen}
             options={{
               stackAnimation: 'fade',
               stackPresentation: 'transparentModal',
               contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
             }}
           />
+
         </>
       )}
     </Stack.Navigator>
   )
 })
 
-export const RootNavigator = React.forwardRef<
-  NavigationContainerRef,
-  Partial<React.ComponentProps<typeof NavigationContainer>>
->((props, ref) => {
-  return (
-    <NavigationContainer {...props} ref={ref}>
-      <RootStack />
-    </NavigationContainer>
-  )
-})
+export const RootNavigator = React.forwardRef<NavigationContainerRef,
+  Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
+    return (
+      <NavigationContainer {...props} ref={ref}>
+        <RootStack/>
+      </NavigationContainer>
+    )
+  })
 
 RootNavigator.displayName = 'RootNavigator'
 
@@ -203,5 +200,5 @@ RootNavigator.displayName = 'RootNavigator'
  *
  * `canExit` is used in ./app/app.tsx in the `useBackButtonHandler` hook.
  */
-const exitRoutes = ['start', 'tests', 'storybook']
+const exitRoutes = ['Start', 'LobbyStack']
 export const canExit = (routeName: string) => exitRoutes.includes(routeName)

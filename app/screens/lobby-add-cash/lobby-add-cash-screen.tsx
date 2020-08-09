@@ -1,0 +1,327 @@
+import * as React from 'react'
+import { useRef, useState } from 'react'
+import {
+  Animated,
+  Easing,
+  InteractionManager,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StatusBar,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native'
+import styles from './lobby-add-cash-screen.styles'
+import OfferIcon from './assets/offer-icon.svg'
+import LockIcon from './assets/lock-icon.svg'
+import { useFocusEffect } from '@react-navigation/native'
+import { CardView } from '../../components'
+import { colors } from '../../../app/theme'
+
+export interface LobbyAddCashScreenProps {
+}
+
+const BUTTON_ACTIVE_OPACITY = 0.6
+
+export const LobbyAddCashScreen: React.FunctionComponent<LobbyAddCashScreenProps> = () => {
+  const [value, onChangeText] = useState('')
+  const [couponApplied, setCoupon] = useState(true)
+  const _amount = useRef(null)
+
+  let [isFieldActive, setIsFieldActive] = useState(false)
+  const titlePosition = new Animated.Value(isFieldActive ? 1 : 0)
+  let [isFieldColorActive, setIsFieldColorActive] = useState(false)
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const task = InteractionManager.runAfterInteractions(() => {
+        _amount.current.focus()
+      })
+
+      return () => task.cancel()
+    }, []),
+  )
+
+  const handleFocus = () => {
+    if (!isFieldActive) {
+      Animated.parallel([
+        Animated.timing(titlePosition, {
+          toValue: 1,
+          duration: 100,
+          easing: Easing.ease,
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        setIsFieldColorActive((isFieldColorActive = true))
+        setIsFieldActive((isFieldActive = true))
+      })
+    } else {
+      setIsFieldColorActive((isFieldColorActive = true))
+    }
+  }
+
+  const handleBlur = () => {
+    if (!value.trim()) {
+      Animated.parallel([
+        Animated.timing(titlePosition, {
+          toValue: 0,
+          duration: 100,
+          easing: Easing.ease,
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        setIsFieldActive((isFieldActive = false))
+        setIsFieldColorActive((isFieldColorActive = false))
+      })
+    } else {
+      setIsFieldColorActive((isFieldColorActive = false))
+    }
+  }
+
+  const addCashCardView = () => {
+    return (
+      <CardView style={styles.MainCardView}
+      >
+        <View style={styles.CouponContainer}>
+          <View style={styles.AnimatedView}>
+            <Animated.View
+              style={[
+                styles.Absolute,
+                {
+                  transform: [
+                    {
+                      translateY: titlePosition.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [0, -20],
+                      }),
+                    },
+                    {
+                      scale: titlePosition.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [1, 0.7],
+                      }),
+                    },
+                    { perspective: 1000 },
+                  ],
+                },
+              ]}
+            >
+              <Animated.Text
+                style={[
+                  styles.TitleStyle,
+                  {
+                    color: colors.palette.greyB3,
+                    opacity: titlePosition.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [1, 0],
+                    }),
+                  },
+                ]}
+              >
+                Amount
+              </Animated.Text>
+              <Animated.Text
+                style={[
+                  styles.TitleStyle,
+                  {
+                    color: colors.palette.blue4A,
+                    opacity: titlePosition.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [0, 1],
+                    }),
+                  },
+                ]}
+              >
+                Amount
+              </Animated.Text>
+            </Animated.View>
+            <View style={styles.MobilePrefixContainer}>
+              {isFieldActive ? (
+                <View style={styles.MobilePrefix}>
+                  <Animated.Text
+                    style={[
+                      styles.MobilePrefixStaticText,
+                      {
+                        opacity: titlePosition.interpolate({
+                          inputRange: [0, 1],
+                          outputRange: [0, 1],
+                        }),
+                      },
+                    ]}
+                  >
+                    {'\u20B9'}
+                  </Animated.Text>
+                </View>
+              ) : null}
+
+              <TextInput
+                style={styles.TextInput}
+                maxLength={5}
+                ref={_amount}
+                underlineColorAndroid={colors.palette.transparent}
+                onFocus={handleFocus}
+                onBlur={handleBlur}
+                value={value.replace(/\s/g, '')}
+                returnKeyType={'done'}
+                onChangeText={text => {
+                  if (/^\d*$/.test(text)) {
+                    onChangeText(text)
+                  }
+                }}
+                keyboardType={'number-pad'}
+              />
+            </View>
+          </View>
+          {couponApplied ? (
+            <View style={styles.CouponView}>
+              <Text style={styles.CouponCodeText}>WELCOME100</Text>
+              <TouchableOpacity onPress={() => setCoupon(false)} style={styles.CrossButtonView}/>
+            </View>
+          ) : null}
+        </View>
+
+        <View style={styles.SeparatorView}/>
+
+        <View style={styles.AddDefaultMoneyContainer}>
+          <TouchableOpacity
+            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            onPress={() => {
+              setTimeout(() => onChangeText('1000'), 100)
+              handleFocus()
+            }}
+            style={styles.AddDefaultMoneyView}
+          >
+            <Text style={styles.AddDefaultMoneyText}>{'\u20B9'}1000</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            onPress={() => {
+              setTimeout(() => onChangeText('3000'), 100)
+              handleFocus()
+            }}
+            style={styles.AddDefaultMoneyView}
+          >
+            <Text style={styles.AddDefaultMoneyText}>{'\u20B9'}3000</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            onPress={() => {
+              setTimeout(() => onChangeText('5000'), 100)
+              handleFocus()
+            }}
+            style={styles.AddDefaultMoneyView}
+          >
+            <Text style={styles.AddDefaultMoneyText}>{'\u20B9'}5000</Text>
+          </TouchableOpacity>
+        </View>
+
+        <TouchableOpacity
+          activeOpacity={BUTTON_ACTIVE_OPACITY}
+          style={styles.AddCashButton}
+          onPress={() => Keyboard.dismiss()}
+        >
+          <Text style={styles.AddCashText}>ADD CASH</Text>
+        </TouchableOpacity>
+
+        <Text style={styles.DescriptiveText}>
+          To play In PokerBaazi, you need to be 18 years or above, and not a resident of
+          <Text style={styles.DescriptiveRedText}>
+            {' '}
+            Assam, Nagaland, Odisha, Sikkim or Telangana
+          </Text>
+        </Text>
+      </CardView>
+    )
+  }
+
+  const offerCardView = () => {
+    return (
+      <CardView
+        style={styles.CardContainer}
+        onPress={() => console.warn('navigate to Offers')}
+      >
+        <OfferIcon style={styles.CardIconOffset}/>
+        <View style={styles.DescriptionCardContainer}>
+          <Text style={styles.OtherGreyStaticText}>Offers</Text>
+          <Text style={styles.OtherGreySubText}>Deposit codes & offers</Text>
+        </View>
+        <View style={styles.ArrowContainer}>
+          <View style={styles.Arrow}/>
+        </View>
+      </CardView>
+    )
+  }
+
+  const depositCardView = () => {
+    return (
+      <CardView
+        style={styles.CardContainer}
+        onPress={() => {
+        }}
+      >
+        <LockIcon style={styles.CardIconOffset}/>
+        <View style={styles.DescriptionCardContainer}>
+          <Text style={styles.OtherGreyStaticText}>Deposit Limits</Text>
+          <Text style={styles.OtherGreySubText}>Set your deposit limits</Text>
+        </View>
+        <View style={styles.ArrowContainer}>
+          <View style={styles.Arrow}/>
+        </View>
+      </CardView>
+    )
+  }
+
+  return (
+    <View style={styles.Root}>
+      <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.transparent}/>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={styles.Flex}
+      >
+        <ScrollView
+          contentContainerStyle={styles.ScrollableContainer}
+          overScrollMode={'always'}
+          showsHorizontalScrollIndicator={false}
+          keyboardShouldPersistTaps={'handled'}
+        >
+          <View style={styles.CashBalanceHeader}>
+            <View style={styles.CashBalanceTitle}>
+              <Text style={styles.StaticText}>Cash Balance</Text>
+            </View>
+            <View style={styles.CashBalanceValue}>
+              <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
+            </View>
+          </View>
+
+          {addCashCardView()}
+          <CardView
+            disabled
+            style={styles.InternalCardView}
+          >
+            <View style={styles.FirstDetailView}>
+              <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
+              <Text style={styles.AmountText}>{'\u20B9'}25</Text>
+            </View>
+
+            <View style={styles.SecondDetailView}>
+              <Text style={styles.OtherGreyStaticText}>Available Limit</Text>
+              <Text style={styles.AmountText}>{'\u20B9'}85,000</Text>
+            </View>
+
+            <View style={styles.ThirdDetailView}>
+              <Text style={styles.OtherGreyStaticText}>KYC Status</Text>
+              <Text style={styles.GreenText}>Approved</Text>
+            </View>
+          </CardView>
+          {offerCardView()}
+          {depositCardView()}
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </View>
+  )
+}

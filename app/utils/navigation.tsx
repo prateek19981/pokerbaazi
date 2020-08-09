@@ -53,7 +53,7 @@ export function useBackButtonHandler(
     const onBackPress = () => {
       const navigation = ref.current
 
-      if (navigation == null) {
+      if (navigation === null) {
         return false
       }
 

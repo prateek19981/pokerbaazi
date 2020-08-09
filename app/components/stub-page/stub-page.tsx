@@ -1,8 +1,8 @@
 import React from 'react'
-import { StatusBar, StatusBarStyle, Text, TouchableOpacity, View } from 'react-native'
+import { StatusBar, StatusBarStyle, TouchableOpacity, View } from 'react-native'
 import { styles } from './stub-page.styles'
-import { Header, Button } from 'react-native-elements'
-import { useFocusEffect, useNavigation, DrawerActions } from '@react-navigation/native'
+import { Button, Header } from 'react-native-elements'
+import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '../../models'
 import { AvatarIcon } from '../avatar-icon/avatar-icon'
@@ -16,9 +16,9 @@ interface StubPageProps {
   modal?: boolean
   headerShown?: boolean
   headerTitle?: string
-  headerLinks?: { [key: string]: string }
+  headerLinks?: {icon: string, name: string, key?: string, params?: Record<string, any>}[]
   screenTitle?: string
-  screenLinks?: { [key: string]: string }
+  screenLinks?: {title: string, name: string, key?: string, params?: Record<string, any>}[]
 }
 
 // TODO: Known problems:
@@ -43,6 +43,13 @@ export const StubPage: React.FunctionComponent<StubPageProps> = observer((props)
 
   const navigation = useNavigation()
 
+  const goToContactUs = () => {
+    navigation.navigate('WebView', {
+      uri: 'https://www.pokerbaazi.com/support',
+      title: 'Contact Us'
+    })
+  }
+
   const sideLeft = () => (
     <AvatarIcon icon={rootStore.UserInfoStore.avatarImage}
       onPress={() => navigation.dispatch(DrawerActions.toggleDrawer())}
@@ -51,16 +58,13 @@ export const StubPage: React.FunctionComponent<StubPageProps> = observer((props)
 
   const sideRight = () => (
     <View style={styles.HeaderActions}>
-      {headerLinks && Object.keys(headerLinks).map(key =>
-        (<HeaderIcon
+      {headerLinks && headerLinks.map(link =>
+        <HeaderIcon
           style={styles.HeaderActionIcon}
-          key={key}
-          icon={headerLinks[key]}
-          onPress = { key == 'Webview' ? () =>  navigation.navigate('Webview', {
-            uri: 'https://www.pokerbaazi.com/tds-policy',
-            title: 'TDS Policy'
-          }) : () =>  navigation.navigate(key)  }
-        />),
+          key={link.name}
+          icon={link.icon}
+          onPress={() => navigation.navigate({ name: link.name, key: link.key || null, params: link.params || {} })}
+        />,
       )}
     </View>
   )
@@ -99,7 +103,7 @@ export const StubPage: React.FunctionComponent<StubPageProps> = observer((props)
         // hidden={barStyle === null}
         showHideTransition={'slide'}
         barStyle={barStyle}
-        backgroundColor= {colors.palette.blue04}
+        backgroundColor={colors.palette.blue04}
         translucent={true}
         networkActivityIndicatorVisible={true}
       />
@@ -112,13 +116,13 @@ export const StubPage: React.FunctionComponent<StubPageProps> = observer((props)
       />
 
       <View style={styles.ScreenContent}>
-        {screenLinks && Object.keys(screenLinks).map(key =>
+        {screenLinks && screenLinks.map(link =>
           <Button
-            key={key}
+            key={link.name}
             type="clear"
-            title={screenLinks[key]}
-            onPress={() => navigation.navigate(key)}
+            title={link.title}
             TouchableComponent={TouchableOpacity}
+            onPress={() => navigation.navigate({ name: link.name, key: link.key || null, params: link.params || {} })}
           />,
         )}
       </View>

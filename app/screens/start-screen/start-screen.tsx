@@ -8,15 +8,14 @@ import { useStores } from '../../models'
 import { observer } from 'mobx-react-lite'
 
 export const StartScreen: React.FunctionComponent = observer(props => {
-  const version = getVersion()
   const navigation = useNavigation()
   const rootStore = useStores()
+  const version = getVersion()
 
   const startLinks = [
     {
       enabled: true,
       path: rootStore.isLoggedIn ? 'LobbyStack' : 'LoginUsername',
-      // path: 'LoginUsername',
       title: 'Main Application',
       description: 'Open login screen or lobby',
     },
@@ -66,11 +65,11 @@ export const StartScreen: React.FunctionComponent = observer(props => {
               </TouchableOpacity>
             ),
         )}
-        {rootStore.isLoggedIn ? (
-          <TouchableOpacity onPress={rootStore.logout}>
-            <Text>Logout</Text>
-          </TouchableOpacity>
-        ) : null}
+        {/* {rootStore.isLoggedIn ? ( */}
+        {/*  <TouchableOpacity onPress={rootStore.logout}> */}
+        {/*    <Text>Logout</Text> */}
+        {/*  </TouchableOpacity> */}
+        {/* ) : null} */}
       </ScrollView>
     </>
   )

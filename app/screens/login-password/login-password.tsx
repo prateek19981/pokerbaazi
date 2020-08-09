@@ -9,8 +9,7 @@ import { validate } from '../../utils'
 import { useStores } from '../../models'
 import { Button, Input } from 'react-native-elements'
 import ViewIcon from './assets/visibility-icon.svg'
-import { useFocusEffect } from '@react-navigation/native'
-import { useNavigation } from "@react-navigation/native"
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 
 const passwordConstraints = {
   password: {
@@ -37,9 +36,9 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
   const [isPasswordVisible, setPasswordVisible] = useState(false)
   const passwordRef = useRef(null)
   const navigation = useNavigation()
- 
+
   const goToContactUs = () => {
-    navigation.navigate('Webview', {
+    navigation.navigate('WebView', {
       uri: 'https://www.pokerbaazi.com/support',
       title: 'Contact Us'
     })
@@ -122,14 +121,14 @@ export const LoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
             style={styles.ForgotPasswordView}
-            onPress={() => console.warn('navigateToResetPassword')}
+            onPress={() => {}}
           >
             <Text style={styles.ForgetPasswordText}>Forgot Password?</Text>
           </TouchableOpacity>
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
             style={styles.LoginWithPhoneView}
-            onPress={() => console.warn('navigateToVerifyMobile')}
+            onPress={() => {}}
           >
             <Text style={styles.LoginText}>Login using phone number</Text>
           </TouchableOpacity>

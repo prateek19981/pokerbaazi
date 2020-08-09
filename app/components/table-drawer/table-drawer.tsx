@@ -97,7 +97,7 @@ export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = obs
                 {
                   [1, 2, 3].map((value, index) => {
                     return (
-                      <TouchableOpacity key={`item-${index}`} style={styles.MenuItem}>
+                      <TouchableOpacity key={`item-${index}`} style={styles.Button}>
                         <Text style={styles.MenuItemText}>- Item {index + 1}</Text>
                       </TouchableOpacity>
                     )
@@ -107,14 +107,14 @@ export const TableDrawerContent: React.FunctionComponent<TableDrawerProps> = obs
             }
             {
               contentData.item3 &&
-              <TouchableOpacity style={styles.MenuItem}>
+              <TouchableOpacity style={styles.Button}>
                 <contentData.item4.icon/>
                 <Text style={styles.MenuItemText}>{contentData.item4.name}</Text>
               </TouchableOpacity>
             }
             {
               contentData.item3 &&
-              <TouchableOpacity style={styles.MenuItem}>
+              <TouchableOpacity style={styles.Button}>
                 <contentData.item5.icon/>
                 <Text style={styles.MenuItemText}>{contentData.item4.name}</Text>
               </TouchableOpacity>

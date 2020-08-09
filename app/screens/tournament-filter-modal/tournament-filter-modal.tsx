@@ -64,8 +64,7 @@ export const TournamentFilterModal: FunctionComponent<TournamentFilterModalProps
 
       delete filter.counter
 
-      return Object.values(filter)
-        .reduce((prev, c) => (prev + (c ? 1 : 0)), 0)
+      return Object.values(filter).reduce((prev, c) => (prev as number + (c ? 1 : 0)), 0)
     }
 
     const updateValue = useCallback((filterName, value, key = null) => {

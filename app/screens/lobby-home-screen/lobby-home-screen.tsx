@@ -18,7 +18,12 @@ export interface LobbyHomeProps {
   toolTip?: boolean
 }
 
-const tinyCarouselData = ['lottie-1', 'lottie-2', 'lottie-3']
+const tinyCarouselData = [
+  'lottie-1',
+  'lottie-2',
+  'lottie-3',
+]
+
 const mainCarouselData = [
   'cash-games',
   'tournaments',
@@ -74,14 +79,13 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = observer((prop
     const switchTo = (preset) => {
       InteractionManager.runAfterInteractions(() => {
         switch (preset) {
+          case 'cash-games':
+            navigation.navigate('LobbyCashGames')
+            break
           case 'tournaments':
             navigation.navigate('LobbyTournament')
             break
-          case 'open-face':
-            // navigation.navigate('LobbyOfc')
-            break
           default:
-            navigation.navigate('LobbyCashGames')
             break
         }
       })
@@ -116,7 +120,6 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = observer((prop
     <Pagination animatedValue={animatedValue} total={data.length}/>
   ), [])
 
-  // @ts-ignore
   const getLeftComponent = () => (
     <AvatarIcon icon={rootStore.UserInfoStore.avatarImage}
       style={styles.AvatarIcon}
@@ -167,7 +170,7 @@ export const LobbyHomeScreen: FunctionComponent<LobbyHomeProps> = observer((prop
         style={styles.MainCarousel}
         autoplay={isFocused}
         loop
-        interval={4000}
+        interval={5000}
         renderItem={renderMainItem}
       />
     </View>

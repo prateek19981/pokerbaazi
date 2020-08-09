@@ -55,7 +55,7 @@ export default StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
-  MenuItem: {
+  Button: {
     flexDirection: 'row',
     marginLeft: 24,
     marginTop: 16,

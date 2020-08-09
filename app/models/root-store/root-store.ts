@@ -5,8 +5,8 @@ import { UserInformationModel, userInformationModelDefaultValue } from '../user-
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
 import { getItemAsync } from '../../app'
-import { GameTable } from '../game-tables'
-import { instance } from '../game-tables/game-table-model-instance'
+import { GameTable } from '../game-table'
+import { instance } from '../game-table/game-table-model-instance'
 
 /**
  * A RootStore model.

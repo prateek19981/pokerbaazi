@@ -60,16 +60,16 @@ export const LobbyDrawerContent: React.FunctionComponent<LobbyDrawerProps> = obs
 
         <Divider/>
 
-        <TouchableOpacity style={styles.MenuItem}><MyProfileIcon/><Text style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.MenuItem}><CashierIcon/><Text style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.MenuItem}><PromotionsIcon/><Text style={styles.MenuItemText}>Promotions & Offers</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.MenuItem}><RewardsIcon/><Text style={styles.MenuItemText}>Rewards</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.MenuItem}><MyCareerIcon/><Text style={styles.MenuItemText}>My Career</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.MenuItem}><MyTransactionsIcon/><Text style={styles.MenuItemText}>My Transactions</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.MenuItem}><MyTicketsIcon/><Text style={styles.MenuItemText}>My Tickets</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.MenuItem}><LeaderboardsIcon/><Text style={styles.MenuItemText}>Leaderboards</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.MenuItem}><HandHistoryIcon/><Text style={styles.MenuItemText}>Hand History</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.MenuItem} onPress={onPressLogout}><HandHistoryIcon/><Text style={styles.MenuItemText}>Logout</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.Button}><MyProfileIcon/><Text style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.Button}><CashierIcon/><Text style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.Button}><PromotionsIcon/><Text style={styles.MenuItemText}>Promotions & Offers</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.Button}><RewardsIcon/><Text style={styles.MenuItemText}>Rewards</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.Button}><MyCareerIcon/><Text style={styles.MenuItemText}>My Career</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.Button}><MyTransactionsIcon/><Text style={styles.MenuItemText}>My Transactions</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.Button}><MyTicketsIcon/><Text style={styles.MenuItemText}>My Tickets</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.Button}><LeaderboardsIcon/><Text style={styles.MenuItemText}>Leaderboards</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.Button}><HandHistoryIcon/><Text style={styles.MenuItemText}>Hand History</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.Button} onPress={onPressLogout}><HandHistoryIcon/><Text style={styles.MenuItemText}>Logout</Text></TouchableOpacity>
 
         <Divider/>
 

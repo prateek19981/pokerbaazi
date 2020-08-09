@@ -143,7 +143,7 @@ export interface LottieProps {
    */
   testID?: string,
 
-  ref: any
+  ref?: any
 
 }
 

@@ -1,66 +1,12 @@
 import React, { FunctionComponent, useEffect } from 'react'
-import { addons } from '@storybook/addons'
-import { configure, getStorybookUI, getStorybook } from '@storybook/react-native'
+import { configure, getStorybook, getStorybookUI } from '@storybook/react-native'
 import { createStackNavigator, HeaderBackButton } from '@react-navigation/stack'
-import { StoryBookScreen } from '../app/stories/story-book-screen'
+import { Welcome } from './views'
 import { useNavigation } from '@react-navigation/native'
-require('../app/stories')
+import { colors } from '../app/theme'
+import { StyleSheet, StatusBar } from 'react-native'
+
 declare let module
-
-addons.setConfig({
-  /**
-   * show story component as full screen
-   * @type {Boolean}
-   */
-  isFullscreen: true,
-
-  /**
-   * display panel that shows a list of stories
-   * @type {Boolean}
-   */
-  showNav: true,
-
-  /**
-   * display panel that shows addon configurations
-   * @type {Boolean}
-   */
-  showPanel: true,
-
-  /**
-   * where to show the addon panel
-   * @type {('bottom'|'right')}
-   */
-  panelPosition: 'bottom',
-
-  /**
-   * sidebar tree animations
-   * @type {Boolean}
-   */
-  sidebarAnimations: true,
-
-  /**
-   * enable/disable shortcuts
-   * @type {Boolean}
-   */
-  enableShortcuts: true,
-
-  /**
-   * show/hide tool bar
-   * @type {Boolean}
-   */
-  isToolshown: true,
-
-  /**
-   * theme storybook, see link below
-   */
-  theme: undefined,
-
-  /**
-   * id to select an addon panel
-   * @type {String}
-   */
-  selectedPanel: undefined,
-})
 
 configure(() => require('./storybook-registry'), module)
 
@@ -77,9 +23,28 @@ const storyBook = getStorybook()
 export const StorybookRoot: FunctionComponent = (props) => {
   const navigation = useNavigation()
 
+  const headerLeft = () => <HeaderBackButton
+    tintColor={colors.palette.white}
+    style={{ labelStyle: { color: colors.palette.white } }}
+    onPress={() => navigation.goBack()}
+  />
+
+  // const backToStart = <HeaderBackButton
+  //   tintColor={colors.palette.white}
+  //   style={{ labelStyle: { color: colors.palette.white } }}
+  //   onPress={() => navigation.goBack()}
+  // />
+
+  const headerProps = {
+    // headerTitleAlign: 'center',
+    headerBackTitle: 'Back',
+    headerTintColor: colors.palette.white,
+    headerStyle: { backgroundColor: colors.palette.blue04 },
+    // headerLeft: (a, b, c) => console.log(a, b, c),
+  }
+
   useEffect(() => {
     ;(async () => {
-      // await initFonts()
       // @ts-ignore
       if (typeof __TEST__ === 'undefined' || !__TEST__) {
         const Reactotron = require('../app/services/reactotron')
@@ -90,21 +55,16 @@ export const StorybookRoot: FunctionComponent = (props) => {
   }, [])
 
   return (
-    <Stack.Navigator>
-      <Stack.Screen
-        name={'Story Book'}
-        component={StoryBookScreen}
-        options={{
-          headerTitleAlign: 'center',
-          headerLeft: () => <HeaderBackButton onPress={() => navigation.goBack()} />,
-        }}
-      />
-      {storyBook &&
-        storyBook.map(storyItem =>
+    <>
+      <StatusBar animated={true} barStyle={'light-content'} translucent={true}/>
+      <Stack.Navigator>
+        <Stack.Screen name={'Storybook'} component={Welcome} options={{ ...headerProps, headerLeft }}/>
+        {storyBook && storyBook.map(storyItem =>
           storyItem.stories.map(story => (
-            <Stack.Screen key={story.name} name={story.name} component={story.render} />
+            <Stack.Screen key={story.name} name={story.name} component={story.render} options={headerProps}/>
           )),
         )}
-    </Stack.Navigator>
+      </Stack.Navigator>
+    </>
   )
 }

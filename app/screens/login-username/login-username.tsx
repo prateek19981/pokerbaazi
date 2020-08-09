@@ -1,7 +1,7 @@
 import * as React from 'react'
-import { useRef, useState } from "react"
+import { useState } from 'react'
 import {
-  InteractionManager,
+  // InteractionManager,
   Keyboard,
   KeyboardAvoidingView,
   Platform,
@@ -9,8 +9,8 @@ import {
   StatusBar,
   Text,
   TouchableOpacity,
-  View
-} from "react-native"
+  View,
+} from 'react-native'
 
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
@@ -18,12 +18,12 @@ import Google from './assets/google-logo.svg'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { loginUsernameStyles as styles } from './login-username.styles'
-import { palette } from '../../theme/palette'
-import { validate } from '../../utils'
-import { Button, Input } from 'react-native-elements'
-import { useFocusEffect } from "@react-navigation/native"
+import { colors } from '../../../app/theme'
+import { validate } from '../../../app/utils/validate'
+import { Button } from 'react-native-elements'
+import { InputComponent } from '../../components'
 
-const buttonActiveOpacity = 0.6
+const BUTTON_ACTIVE_OPACITY = 0.6
 
 const userNameConstraints = {
   emailMobileUsername: {
@@ -43,17 +43,18 @@ export interface LoginCredentialsProps {
 export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ navigation }) => {
   const [emailMobileUsername, setEmailMobileUsername] = useState('')
   const [errorMsgForEmailMobileUsername, setErrorMsgForEmailMobileUsername] = useState('')
-  const emailRef = useRef(null)
 
-  useFocusEffect(
-    React.useCallback(() => {
-      const task = InteractionManager.runAfterInteractions(() => {
-        emailRef.current.focus()
-      })
-
-      return () => task.cancel()
-    }, []),
-  )
+  // const emailRef = useRef(null)
+  //
+  // useFocusEffect(
+  //   React.useCallback(() => {
+  //     const task = InteractionManager.runAfterInteractions(() => {
+  //       emailRef.current.focus()
+  //     })
+  //
+  //     return () => task.cancel()
+  //   }, []),
+  // )
 
   const onSubmit = () => {
     Keyboard.dismiss()
@@ -71,7 +72,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
   }
 
   const goToContactUs = () => {
-    navigation.navigate('Webview', {
+    navigation.navigate('WebView', {
       uri: 'https://www.pokerbaazi.com/support',
       title: 'Contact Us'
     })
@@ -79,7 +80,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
 
   return (
     <SafeAreaView style={styles.UserInfoContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={palette.blue04}/>
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={colors.palette.blue04}/>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         keyboardVerticalOffset={64}
@@ -100,7 +101,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
                 containerStyle={styles.SocialLoginButtonContainer}
                 buttonStyle={styles.SocialLoginButton}
                 titleStyle={styles.SocialLoginButtonText}
-                onPress={() => console.warn('navigateToDrawer')}
+                onPress={() => {}}
                 icon={<View style={styles.SocialLoginButtonIcon}><Facebook/></View>}
               />
               <Button
@@ -110,7 +111,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
                 containerStyle={styles.SocialLoginButtonContainer}
                 buttonStyle={styles.SocialLoginButton}
                 titleStyle={styles.SocialLoginButtonText}
-                onPress={() => console.warn('navigateToDrawer')}
+                onPress={() => {}}
                 icon={<View style={styles.SocialLoginButtonIcon}><Google/></View>}
               />
             </View>
@@ -118,16 +119,17 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
               <Text style={styles.OptionDivider}>or</Text>
             </View>
             <View style={styles.MarginH10}>
-              <Input
-                placeholder='Email/Mobile/Username'
-                placeholderTextColor={palette.darkGrey}
-                errorMessage={errorMsgForEmailMobileUsername}
-                onChangeText={handleOnTextChange}
+              <InputComponent
+                placeholder={'Email/Mobile/Username'}
+                keyboardType={'email-address'}
                 value={emailMobileUsername}
+                returnKeyType={'next'}
+                descriptiveText="No spam, we promise!"
+                isError={errorMsgForEmailMobileUsername}
+                errorText={errorMsgForEmailMobileUsername}
+                onChangeText={handleOnTextChange}
                 onSubmitEditing={onSubmit}
-                inputStyle={styles.TextInput}
-                errorStyle={styles.ErrorText}
-                ref={emailRef}
+                reference={null}
               />
             </View>
             <View style={styles.LoginButtonWrapperContainer}>
@@ -144,7 +146,7 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
 
           </View>
           <TouchableOpacity
-            activeOpacity={buttonActiveOpacity}
+            activeOpacity={BUTTON_ACTIVE_OPACITY}
             style={styles.ContactTextContainer}
             onPress={goToContactUs}
           >
@@ -154,8 +156,8 @@ export const LoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ 
           <View style={styles.RegisterContainer}>
             <TouchableOpacity
               hitSlop={styles.RegisterBtnHitSlop}
-              activeOpacity={buttonActiveOpacity}
-              onPress={() => console.warn('navigateToRegister')}
+              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              onPress={() => {}}
             >
               <Text style={styles.NotMemberText}>Not a member?</Text>
               <Text style={styles.RegisterText}>Register</Text>

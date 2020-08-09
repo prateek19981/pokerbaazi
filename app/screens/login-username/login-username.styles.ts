@@ -1,15 +1,15 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { palette } from '../../theme/palette'
+import { colors } from '../../../app/theme'
 
 export const loginUsernameStyles = StyleSheet.create({
 
   CardWrapper: {
-    backgroundColor: palette.white,
+    backgroundColor: colors.palette.white,
     borderRadius: 6,
     marginTop: 13,
     marginHorizontal: 20,
 
-    shadowColor: palette.black,
+    shadowColor: colors.palette.black,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -30,13 +30,13 @@ export const loginUsernameStyles = StyleSheet.create({
 
   ContactTextOne: {
     fontSize: 12,
-    color: palette.grey90,
+    color: colors.palette.grey90,
   } as TextStyle,
 
   ContactTextTwo: {
     paddingLeft: 2,
     fontSize: 12,
-    color: palette.blue01,
+    color: colors.palette.blue01,
   } as TextStyle,
 
   FacebookButtonContainer: {
@@ -50,7 +50,7 @@ export const loginUsernameStyles = StyleSheet.create({
     marginLeft: 10,
     marginRight: 15,
     height: 35,
-    borderColor: palette.greyE2,
+    borderColor: colors.palette.greyE2,
     borderWidth: 0.5,
     justifyContent: 'center',
     alignItems: 'center',
@@ -63,12 +63,12 @@ export const loginUsernameStyles = StyleSheet.create({
     marginRight: 15,
     flexDirection: 'row',
     height: 35,
-    borderColor: palette.greyE2,
+    borderColor: colors.palette.greyE2,
     borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 4,
-    backgroundColor: palette.white,
+    backgroundColor: colors.palette.white,
   } as ViewStyle,
 
   SocialLoginButtonContainer: {
@@ -79,12 +79,12 @@ export const loginUsernameStyles = StyleSheet.create({
 
   SocialLoginButton: {
     height: 40,
-    backgroundColor: palette.transparent,
+    backgroundColor: colors.palette.transparent,
   } as ViewStyle,
 
   SocialLoginButtonText: {
     fontSize: 12,
-    color: palette.black,
+    color: colors.palette.black,
   } as TextStyle,
 
   SocialLoginButtonIcon: {
@@ -96,13 +96,13 @@ export const loginUsernameStyles = StyleSheet.create({
   GoogleCardViewContainer: {
     flex: 1,
     height: 35,
-    borderColor: palette.greyE2,
+    borderColor: colors.palette.greyE2,
     borderWidth: 0.5,
     justifyContent: 'center',
     marginRight: 10,
     borderRadius: 4,
 
-    shadowColor: palette.black,
+    shadowColor: colors.palette.black,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -117,17 +117,17 @@ export const loginUsernameStyles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     height: 35,
-    borderColor: palette.greyE2,
+    borderColor: colors.palette.greyE2,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
     borderRadius: 4,
-    backgroundColor: palette.transparent,
+    backgroundColor: colors.palette.transparent,
   } as ViewStyle,
 
   GoogleText: {
     fontSize: 12,
-    color: palette.black,
+    color: colors.palette.black,
     marginHorizontal: 7,
   } as TextStyle,
 
@@ -157,24 +157,24 @@ export const loginUsernameStyles = StyleSheet.create({
   NextButtonContainer: {
     borderRadius: 5,
     height: 50,
-    backgroundColor: palette.blue04,
+    backgroundColor: colors.palette.blue04,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
 
   NextText: {
-    color: palette.white,
+    color: colors.palette.white,
     fontSize: 16,
   } as TextStyle,
 
   NotMemberText: {
     fontSize: 13,
-    color: palette.grey57,
+    color: colors.palette.grey57,
     marginRight: 18,
   } as TextStyle,
 
   OptionDivider: {
-    color: palette.grey71,
+    color: colors.palette.grey71,
     fontSize: 12,
     textAlign: 'center',
   } as TextStyle,
@@ -189,7 +189,7 @@ export const loginUsernameStyles = StyleSheet.create({
   RegisterText: {
     fontWeight: '600',
     fontSize: 14,
-    color: palette.black27,
+    color: colors.palette.black27,
     marginRight: 18,
     lineHeight: 20,
     textAlign: 'right',
@@ -201,7 +201,7 @@ export const loginUsernameStyles = StyleSheet.create({
 
   UsernameTextInput: {
     borderBottomWidth: 1,
-    borderBottomColor: palette.greyDB,
+    borderBottomColor: colors.palette.greyDB,
     height: 35,
   } as TextStyle,
 
@@ -220,7 +220,7 @@ export const loginUsernameStyles = StyleSheet.create({
   } as ViewStyle,
 
   UserInfoContainer: {
-    backgroundColor: palette.greyFA,
+    backgroundColor: colors.palette.greyFA,
     flex: 1,
   } as ViewStyle,
 
@@ -239,13 +239,13 @@ export const loginUsernameStyles = StyleSheet.create({
     marginHorizontal: 10,
     marginTop: 5,
     fontSize: 10,
-    color: palette.redFF,
+    color: colors.palette.redFF,
   } as TextStyle,
 
   TextInput: {
-    backgroundColor: palette.transparent,
+    backgroundColor: colors.palette.transparent,
     fontSize: 14,
-    color: palette.darkGrey,
+    color: colors.palette.darkGrey,
     marginBottom: -10,
   },
 })

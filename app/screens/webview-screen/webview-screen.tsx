@@ -3,13 +3,13 @@ import WebView from 'react-native-webview'
 import { useNavigation } from '@react-navigation/native'
 import { colors } from '../../../app/theme'
 
-interface WebviewScreenProps {
+interface WebViewScreenProps {
   route?: any
 }
 
 const headerShown = true
 
-export const WebviewScreen: React.FunctionComponent<WebviewScreenProps> = ({ route }) => {
+export const WebViewScreen: React.FunctionComponent<WebViewScreenProps> = ({ route }) => {
   const navigation = useNavigation()
   const { uri, title } = route.params
   navigation.setOptions({
