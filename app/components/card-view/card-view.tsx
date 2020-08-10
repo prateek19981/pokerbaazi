@@ -1,6 +1,5 @@
 import React, { useRef, memo } from 'react'
-import { Animated, TouchableOpacity } from 'react-native'
-
+import { Animated, TouchableOpacity, View } from 'react-native'
 import { CardViewProps } from './card-view.props'
 import { styles, shadow } from './card-view.styles'
 

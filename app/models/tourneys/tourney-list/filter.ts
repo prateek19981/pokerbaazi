@@ -48,7 +48,7 @@ export const category = {
 export const defaultFilterValues = {
   sortBy: SortByEnum.TIME_ASCENDING,
   gameType: { texas: false, plo: false, counter: 0 },
-  buyIn: { low: false, mid: false, high: false, counter: 0 },
+  buyIn: { minBuyIn: 0, maxBuyIn: 300 },
   format: {
     all: false,
     freezeOut: false,
@@ -93,10 +93,8 @@ export const TourneyFilterModel = types
       counter: 0,
     }),
     buyIn: types.model('buyIn', {
-      low: false,
-      mid: false,
-      high: false,
-      counter: 0,
+      minBuyIn: 0,
+      maxBuyIn: 10,
     }),
     format: types.model('format', {
       all: false,
@@ -131,12 +129,15 @@ export const TourneyFilterModel = types
     getCurrentGameTypeState(key) {
       return self.gameType[key]
     },
+
     getCurrentFormatState(key) {
       return self.format[key]
     },
+
     getCurrentBuyInState(key) {
-      return self.buyIn[key]
+      return { minBuyIn: self.buyIn.minBuyIn, maxBuyIn: self.buyIn.maxBuyIn }
     },
+
     getCurrentCategoryState(key) {
       return self.category[key]
     },
@@ -159,12 +160,6 @@ export const TourneyFilterModel = types
         self.format.winTheButtons && counter++
         self.format.liveTournaments && counter++
         return counter
-      } else if (identifier === 'buyIn') {
-        let counter = 0
-        self.buyIn.low && counter++
-        self.buyIn.mid && counter++
-        self.buyIn.high && counter++
-        return counter
       } else if (identifier === 'category') {
         let counter = 0
         self.category.lateRegistration && counter++
@@ -177,39 +172,8 @@ export const TourneyFilterModel = types
         return 0
       }
     },
-  }))
-  .actions(self => {
-    const setFilter = (identifier, key, value) => {
-      if (identifier === 'sortBy') {
-        self.sortBy = key
-      } else {
-        if (identifier === 'gameType') {
-          self.gameType[key] = value
-          self.gameType.counter = self.getCounter(identifier)
-        } else if (identifier === 'buyIn') {
-          self.buyIn[key] = value
-          self.buyIn.counter = self.getCounter(identifier)
-        } else if (identifier === 'format') {
-          self.format[key] = value
-          self.format.counter = self.getCounter(identifier)
-        } else if (identifier === 'category') {
-          self.category[key] = value
-          self.category.counter = self.getCounter(identifier)
-        }
-      }
-    }
-
-    function resetFilter() {
-      applySnapshot(self, defaultFilterValues)
-    }
-
-    return { setFilter, resetFilter }
-  })
-  .views(self => ({
     get numberOfFilters() {
-      return (
-        self.gameType.counter + self.format.counter + self.buyIn.counter + self.category.counter
-      )
+      return self.gameType.counter + self.format.counter + self.category.counter
     },
 
     getFormatFilteredResult(item) {
@@ -239,15 +203,26 @@ export const TourneyFilterModel = types
       )
     },
 
-    getBuyInFilteredResult(item) {
-      if (!self.buyIn.low && !self.buyIn.mid && !self.buyIn.high) return true
-
-      return (
-        (self.buyIn.low && item.buyIn <= lowBuyIn) ||
-        (self.buyIn.mid && item.buyIn > lowBuyIn && item.buyIn < highBuyIn) ||
-        (self.buyIn.high && item.buyIn >= highBuyIn)
-      )
+    setBuyInRange(list) {
+      let maxBuyIn = 0
+      let minBuyIn = Number.MAX_VALUE
+      list.map(ele => {
+        ele.buyIn > maxBuyIn && (maxBuyIn = ele.buyIn)
+        ele.buyIn < minBuyIn && (minBuyIn = ele.buyIn)
+      })
+      self.buyIn.minBuyIn = minBuyIn
+      self.buyIn.maxBuyIn = maxBuyIn
     },
+
+    // getBuyInFilteredResult(item) {
+    //   if (!self.buyIn.low && !self.buyIn.mid && !self.buyIn.high) return true
+    //
+    //   return (
+    //     (self.buyIn.low && item.buyIn <= lowBuyIn) ||
+    //     (self.buyIn.mid && item.buyIn > lowBuyIn && item.buyIn < highBuyIn) ||
+    //     (self.buyIn.high && item.buyIn >= highBuyIn)
+    //   )
+    // },
 
     getCategoryFilteredResult(item) {
       if (
@@ -293,5 +268,29 @@ export const TourneyFilterModel = types
       )
     },
   }))
+  .actions(self => {
+    const setFilter = (identifier, key, value) => {
+      if (identifier === 'sortBy') {
+        self.sortBy = key
+      } else {
+        if (identifier === 'gameType') {
+          self.gameType[key] = value
+          self.gameType.counter = self.getCounter(identifier)
+        } else if (identifier === 'format') {
+          self.format[key] = value
+          self.format.counter = self.getCounter(identifier)
+        } else if (identifier === 'category') {
+          self.category[key] = value
+          self.category.counter = self.getCounter(identifier)
+        }
+      }
+    }
+
+    function resetFilter() {
+      applySnapshot(self, defaultFilterValues)
+    }
+
+    return { setFilter, resetFilter }
+  })
 
 type TourneyFilterModelType = Instance<typeof TourneyFilterModel>

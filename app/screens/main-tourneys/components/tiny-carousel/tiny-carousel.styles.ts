@@ -11,6 +11,7 @@ export const styles = StyleSheet.create({
     borderRadius: 8
   } as ViewStyle,
   CardView: {
+    marginTop: 10,
     marginBottom: 20,
     width: width - 30,
     borderRadius: 8,

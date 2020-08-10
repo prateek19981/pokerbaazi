@@ -94,7 +94,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   PanelContainer: {
-    marginBottom: 10,
     paddingBottom: 10,
     zIndex: 1,
   } as ViewStyle,

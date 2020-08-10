@@ -27,14 +27,12 @@ function MainTourneyDetailsResponseHandler(response) {
   res.averageStake = +MainTourneyDetails.averageStake
   res.breakIn = +MainTourneyDetails.nextBreak
   res.currentLevel = MainTourneyDetails.currentLevel
-  res.addOns = MainTourneyDetails.tournmentAddOnCount
   res.lateRegEndTime = MainTourneyDetails.lateRegEndTime
-  res.rebuyInCount = MainTourneyDetails.tournmentRebuyInCount
   res.regButtonType = +MainTourneyDetails.tournmentRegButtonType
   res.regStartTime = MainTourneyDetails.regStartTime
-  res.playerCount = MainTourneyDetails.tournmentRegPlayerCount
   res.tourneyStartTime = MainTourneyDetails.tournmentStartTime
-
+  res.lateRegEndLevel = MainTourneyDetails.lateRegEndLevel
+  MainTourneyDetails.nextLevelIn && (res.nextLevelIn = MainTourneyDetails.nextLevelIn)
   const tableList = data.tournamentTablesList
 
   tableList &&
@@ -48,18 +46,24 @@ function MainTourneyDetailsResponseHandler(response) {
       tableName: el.tableName,
     })))
 
-  let count = 0
-  if (res.tableList) {
-    res.satelliteTableList = res.tableList.filter(ele => {
-      if (ele.status === 1) {
-        count++
-        return true
-      }
-      return false
-    })
-  } else res.satelliteTableList = []
-  res.satelliteCount = count
+  if (data.childTournamentDetails) {
+    res.satelliteTourneyList = data.childTournamentDetails.map(ele => ({
+      tourneyPlayerCount: ele.tournamentPlayerCount,
+      tourneyWinAmount: ele.tournamentWinAmount,
+      tourneyStatus: ele.tournamentStatus,
+      buyIn: ele.buyIn,
+      entryFee: ele.entryFee,
+      tourneyName: ele.tournamentName,
+      tourneyStartTime: ele.tournamentStartTime,
+      serverURL: ele.serverURL,
+      serverId: ele.serverId,
+      tourneyId: ele.id,
+    }))
+    res.satelliteTourneyCount = data.childTournamentDetails.length
+  } else res.satelliteTourneyList = []
+
   const winnerList = data.tournamentWinnerList
+
   if (winnerList) {
     res.winnerList = winnerList.map(ele => ({
       rank: ele.rank,
@@ -68,6 +72,24 @@ function MainTourneyDetailsResponseHandler(response) {
     }))
   } else res.winnerList = null
 
+  res.parentTourneyDetails = []
+
+  if (data.parentTournamentDetails) {
+    res.parentTourneyDetails.push({
+      tourneyPlayerCount: data.parentTournamentDetails.tournamentPlayerCount,
+      tourneyWinAmount: data.parentTournamentDetails.tournamentWinAmount,
+      tourneyStatus: data.parentTournamentDetails.tournamentStatus,
+      buyIn: data.parentTournamentDetails.buyIn,
+      entryFee: data.parentTournamentDetails.entryFee,
+      tourneyName: data.parentTournamentDetails.tournamentName,
+      tourneyStartTime: data.parentTournamentDetails.tournamentStartTime,
+      serverURL: data.parentTournamentDetails.serverURL,
+      serverId: data.parentTournamentDetails.serverId,
+      tourneyId: data.parentTournamentDetails.id,
+    })
+  }
+
+  res.isUserRegistered = data.isRegisteredUser === 'true'
   return res
 }
 
