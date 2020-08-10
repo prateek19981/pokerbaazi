@@ -33,6 +33,7 @@ export const RootStoreModel = types
     authToken: types.maybe(types.string),
     sessionId: types.maybe(types.string),
     isLoggedIn: types.boolean,
+    isLoading: types.boolean,
     userId: types.maybe(types.number),
     loginError: types.string,
     UserInfoStore: types.optional(
@@ -52,6 +53,9 @@ export const RootStoreModel = types
     },
     setIsLoggedIn(value: boolean) {
       self.isLoggedIn = value
+    },
+    setIsLoading(value: boolean) {
+      self.isLoading = value
     },
     setLoginError(value: string) {
       self.loginError = value
@@ -81,6 +85,7 @@ export const RootStoreModel = types
   .actions(self => ({
     authenticateUser: flow(function*(credentials) {
       try {
+        self.setIsLoading(true)
         const result = yield self.environment.api.login(credentials)
         if (result.kind === 'ok' && result.data) {
           const { authToken, userId } = result.data
@@ -102,11 +107,13 @@ export const RootStoreModel = types
               authToken,
               userId,
               isLoggedIn: true,
+              isLoading: false,
               loginError: '',
             })
           }
         } else {
           self.setLoginError(result.kind || result)
+          self.setIsLoading(false)
         }
       } catch (err) {
         console.error('Login error: ', err)

@@ -29,6 +29,7 @@ export async function setupRootStore(callback = null) {
   const data = {
     isSessionVerified: false,
     isLoggedIn: false,
+    isLoading: false,
     authToken: '',
     sessionId: '',
     userId: -1,

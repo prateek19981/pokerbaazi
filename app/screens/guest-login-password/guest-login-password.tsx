@@ -93,6 +93,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
                     buttonStyle={styles.NextButtonContainer}
                     titleStyle={styles.NextText}
                     onPress={onSubmit}
+                    loading={rootStore.isLoading}
                   />
                 </View>
               </View>
