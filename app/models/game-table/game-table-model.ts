@@ -2,7 +2,7 @@ import { flow, getParent, types } from 'mobx-state-tree'
 import { WinnerDetails } from './winner-details'
 import { Seat } from './seat'
 import { CardType } from './card-type'
-import * as tableEvents from '../../utils/animation-events'
+import * as TABLE_EVENTS from '../../utils/animation-events'
 import * as SFSMethods from '../../services/connector-sfs/methods/sfs-connector-methods'
 import { RootStore } from '..'
 import { Card } from './card'
@@ -519,14 +519,6 @@ export const GameTable = types
      */
     tournamentName: types.string,
   })
-  .actions(self => ({
-    // setRoomDetails(roomId, tournamentId, serverId, lobbyId, tournamentName) {
-    //   self.roomId = roomId
-    //   self.serverId = serverId
-    //   self.tournamentId = tournamentId
-    //   self.tournamentName = tournamentName
-    // },
-  }))
   .views(self => ({
     get lobbyConnector() {
       return getParent<RootStore>(self, 2).lobbyConnector
@@ -550,7 +542,7 @@ export const GameTable = types
       const tableConnector = self.tableConnector
       switch (uiEvent) {
         case SFSMethods.GAME_READY:
-          tableConnector.emit(tableEvents.DEAL_CARDS, {
+          tableConnector.emit(TABLE_EVENTS.DEAL_CARDS, {
             seatIndices: data,
             numberOfCards: getNumberOfCards(self.gameType),
           })
@@ -563,7 +555,7 @@ export const GameTable = types
           ) {
             break
           }
-          tableConnector.emit(tableEvents.SHOW_SPINNER, {
+          tableConnector.emit(TABLE_EVENTS.SHOW_SPINNER, {
             seatId: data.whoseTurn,
             timerName: data.timerName,
             time: data.timeCounter,
@@ -573,22 +565,22 @@ export const GameTable = types
           self.prvWhoseTurn = data.whoseTurn
           break
         case SFSMethods.DEALER_CARDS:
-          tableConnector.emit(tableEvents.REVEAL_CARDS, getDealerCards(data))
-          tableConnector.emit(tableEvents.POT_SPLIT_ANIMATION, {
+          tableConnector.emit(TABLE_EVENTS.REVEAL_CARDS, getDealerCards(data))
+          tableConnector.emit(TABLE_EVENTS.POT_SPLIT_ANIMATION, {
             potList: self.potAmountList,
             potListRit: self.potAmountListRit,
           })
           break
         case SFSMethods.WINNER_INFO:
-          tableConnector.emit(tableEvents.SHOW_WINNING, {
+          tableConnector.emit(TABLE_EVENTS.SHOW_WINNING, {
             winnerInfo: getWinnerSeatIndices(data, self.seatInfoDataList),
           })
-          tableConnector.emit(tableEvents.COLLECT_CHIPS)
+          tableConnector.emit(TABLE_EVENTS.COLLECT_CHIPS)
           break
         case SFSMethods.SEAT: {
           const action = data.currentUserActionInfo.lastUserTurnAction
-          if (action === tableEvents.CALL || action === tableEvents.RAISE || action === 'Allin') {
-            tableConnector.emit(tableEvents.BET_CHIPS, {
+          if ([TABLE_EVENTS.CALL, TABLE_EVENTS.ALL_IN, TABLE_EVENTS.RAISE].includes(action)) {
+            tableConnector.emit(TABLE_EVENTS.BET_CHIPS, {
               amount: data.currentUserActionInfo.betAmount,
               seatId: data.currentUserActionInfo.seatId,
             })
@@ -634,10 +626,10 @@ export const GameTable = types
       self.seatInfoDataList.map(ele => {
         if (ele.seatId === data.seatId) {
           if (identifier === 'connectionState') {
-            data.status === 2 && (ele.caption = tableEvents.DISCONNECTED)
+            data.status === 2 && (ele.caption = TABLE_EVENTS.DISCONNECTED)
             data.status === 0 && (ele.caption = 'connected')
-          } else if (identifier === tableEvents.SIT_OUT) {
-            ele.caption = tableEvents.SIT_OUT
+          } else if (identifier === TABLE_EVENTS.SIT_OUT) {
+            ele.caption = TABLE_EVENTS.SIT_OUT
           } else {
             ele.caption = ''
           }
@@ -678,17 +670,17 @@ export const GameTable = types
     const tableConnector = self.tableConnector
 
     const responseHandler = flow(function*() {
-      tableConnector.on('userStateChangeResponse', data => {
+      tableConnector.on(SFSMethods.USER_STATE_CHANGE_RESPONSE, data => {
         self.setUserStatedBadge(data, 'connectionState')
       })
-      tableConnector.on('backAction', data => self.setUserStatedBadge(data, ''))
+      tableConnector.on(SFSMethods.BACK_ACTION, data => self.setUserStatedBadge(data, ''))
 
       tableConnector.on(SFSMethods.SITOUT, data =>
-        self.setUserStatedBadge(data, tableEvents.SIT_OUT),
+        self.setUserStatedBadge(data, TABLE_EVENTS.SIT_OUT),
       )
 
-      tableConnector.on('winnerBalance', data => self.updateUserBalance(data))
-      tableConnector.on('resetUserBadge', () => self.resetBadge())
+      tableConnector.on(SFSMethods.WINNER_BALANCE, data => self.updateUserBalance(data))
+      tableConnector.on(SFSMethods.RESET_USER_BADGE, () => self.resetBadge())
 
       SFSMethods.events.map((event: string) => {
         tableConnector.on(event, data => {
@@ -699,7 +691,7 @@ export const GameTable = types
           }
         })
       })
-      tableConnector.on('UserJoinActionResponse', data => {
+      tableConnector.on(SFSMethods.USER_JOIN_ACTION_RESPONSE, data => {
         self.populateSeatInfo(data)
       })
       tableConnector.on(SFSMethods.SEAT, data => {
@@ -727,14 +719,6 @@ export const GameTable = types
         )
       } catch (err) {
         console.error('Could not init(): ', err)
-      }
-    })
-
-    const loginRequest = flow(function*(username: string, password: string) {
-      try {
-        const res = yield tableConnector.loginRequest(username, password)
-      } catch (err) {
-        console.error('Could not login(): ', err)
       }
     })
 
@@ -946,7 +930,7 @@ export const GameTable = types
       try {
         tableConnector.addOnUserChips(self.roomId, self.gameType)
       } catch (err) {
-        console.error('Error at gameFoldAction() in game-table-model ', err)
+        console.error('Error at addOnUserChips() in game-table-model ', err)
       }
     })
 
@@ -954,14 +938,14 @@ export const GameTable = types
       try {
         tableConnector.reBuyAvailability(self.roomId, self.gameType, seatId)
       } catch (err) {
-        console.error('Error at gameFoldAction() in game-table-model ', err)
+        console.error('Error at reBuyAvailability() in game-table-model ', err)
       }
     })
     const setAutoAddOn = flow(function*(seatId) {
       try {
         tableConnector.setAutoAddOn(self.roomId, seatId, self.gameType)
       } catch (err) {
-        console.error('Error at gameFoldAction() in game-table-model ', err)
+        console.error('Error at setAutoAddOn() in game-table-model ', err)
       }
     })
 
@@ -975,7 +959,7 @@ export const GameTable = types
           leaveTourney,
         )
       } catch (err) {
-        console.error('Error at gameFoldAction() in game-table-model ', err)
+        console.error('Error at autoReBuyUserChips() in game-table-model ', err)
       }
     })
 
@@ -983,7 +967,7 @@ export const GameTable = types
       try {
         tableConnector.burstPopUp(self.roomId, self.gameType)
       } catch (err) {
-        console.error('Error at gameFoldAction() in game-table-model ', err)
+        console.error('Error at burstPopUp() in game-table-model ', err)
       }
     })
 
@@ -991,7 +975,7 @@ export const GameTable = types
       try {
         tableConnector.getGameHandHistory(self.roomId, self.gameType)
       } catch (err) {
-        console.error('Error at gameFoldAction() in game-table-model ', err)
+        console.error('Error at getGameHandHistory() in game-table-model ', err)
       }
     })
 
@@ -999,7 +983,7 @@ export const GameTable = types
       try {
         tableConnector.getUserAddOnAvailability(self.roomId, seatId, self.gameType)
       } catch (err) {
-        console.error('Error at gameFoldAction() in game-table-model ', err)
+        console.error('Error at getUserAddOnAvailability() in game-table-model ', err)
       }
     })
 
@@ -1007,7 +991,7 @@ export const GameTable = types
       try {
         tableConnector.reBuyChips(self.roomId, self.gameType)
       } catch (err) {
-        console.error('Error at gameFoldAction() in game-table-model ', err)
+        console.error('Error at reBuyChips() in game-table-model ', err)
       }
     })
 
@@ -1015,7 +999,7 @@ export const GameTable = types
       try {
         tableConnector.setAutoReBuy(self.roomId, seatId, self.gameType)
       } catch (err) {
-        console.error('Error at gameFoldAction() in game-table-model ', err)
+        console.error('Error at setAutoReBuy() in game-table-model ', err)
       }
     })
 
@@ -1023,7 +1007,7 @@ export const GameTable = types
       try {
         tableConnector.setWaitForBigBlindTurn(self.roomId, seatId, self.gameType)
       } catch (err) {
-        console.error('Error at gameFoldAction() in game-table-model ', err)
+        console.error('Error at setWaitForBigBlindTurn() in game-table-model ', err)
       }
     })
 
@@ -1037,7 +1021,7 @@ export const GameTable = types
         getParent<RootStore>(self, 2).createGameTableConnection()
         return res
       } catch (err) {
-        console.error('Error at similarTableRequest() in game-table-model ', err)
+        console.error('Error at getSimilarTable() in game-table-model ', err)
       }
     })
 
@@ -1053,7 +1037,6 @@ export const GameTable = types
     return {
       responseHandler,
       init,
-      loginRequest,
       joinWaitingList,
       reserveSeat,
       joinGame,
