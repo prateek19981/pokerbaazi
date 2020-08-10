@@ -55,6 +55,13 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
     setErrorMsgForPassword('')
   }
 
+  const handleContactUsBtn = () => {
+    navigation.navigate('WebView', {
+      uri: 'https://www.pokerbaazi.com/support',
+      title: 'Contact Us',
+    })
+  }
+
   return (
     <SafeAreaView style={styles.Wrapper} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
       <ScrollView
@@ -135,7 +142,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
             style={styles.RegistrationButton}
-            onPress={() => navigation.navigate('GuestOneTimePassword')}
+            onPress={() => navigation.navigate('GuestOneTimePassword', { userName: '', password: ''})}
           >
             <Text style={styles.RegisterButtonText}>REGISTER</Text>
           </TouchableOpacity>
@@ -153,7 +160,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
         <TouchableOpacity
           activeOpacity={buttonActiveOpacity}
           style={styles.ContactTextContainer}
-          onPress={() => console.warn('handleContactUsBtn')}
+          onPress={handleContactUsBtn}
         >
           <Text style={styles.ContactTextOne}>Need Help?</Text>
           <Text style={styles.ContactTextTwo}>Contact Us</Text>

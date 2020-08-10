@@ -4,7 +4,6 @@ import {
   Clipboard,
   InteractionManager,
   ScrollView,
-  StatusBar,
   Text,
   TextInput,
   TouchableOpacity,
@@ -13,12 +12,15 @@ import {
 import { styles } from './guest-one-time-password.styles'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors } from '../../../app/theme'
+import { useStores } from '../../models'
 
 export interface LoginOneTimePasswordScreenProps {
+  route: any
 }
 
 export const Otp = props => {
-  const { navigateToScreen = null, shouldAutoFocus = true } = props
+  const { shouldAutoFocus = true, userName = '', password = '' } = props
+  const rootStore = useStores()
   const autoFocus = React.useRef(null)
   const [flag, setFlag] = useState(false)
   const [hasFocus, setHasFocus] = useState(false)
@@ -28,8 +30,6 @@ export const Otp = props => {
   const [input, setInput] = useState('')
   const [value, setValue] = useState('')
   const [errorMsg, setErrorMsg] = useState('')
-  const nextScreen = () => {
-  }
 
   const isFocus = index => {
     return hasFocus && index === input.length
@@ -42,7 +42,7 @@ export const Otp = props => {
     if (/^\d*$/.test(value)) {
       setValue(value)
       setInput(value.split(''))
-      if (value.length === 6) navigateToScreen && nextScreen()
+      if (value.length === 6) rootStore.authenticateUser({ userName, password })
     }
     setErrorMsg('')
   }
@@ -130,8 +130,9 @@ export const Otp = props => {
   )
 }
 
-export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordScreenProps> = () => {
+export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordScreenProps> = ({ route }) => {
   const [timerValue, setTimerValue] = useState(25)
+  const { userName = '', password = '' } = route.params
   const navigation = useNavigation()
   const goToContactUs = () => {
     navigation.navigate('WebView', {
@@ -159,7 +160,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
           <Text>OTP sent to 9090909090</Text>
         </View>
         <View style={styles.OtpContainer}>
-          <Otp navigateToScreen={'DrawerNavigation'}/>
+          <Otp userName={userName} password={password} />
         </View>
         <View style={styles.MiddleContainer}>
           <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>

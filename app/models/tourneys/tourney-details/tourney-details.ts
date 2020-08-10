@@ -82,7 +82,10 @@ export const MainTourneyDetailsModel = types
   .actions(self => ({
     setData(data) {
       try {
-        data && Object.keys(data).forEach(key => (self[key] = data[key]))
+        data &&
+          Object.keys(data).forEach(key => {
+            self[key] = data[key]
+          })
       } catch (e) {
         console.log('Error: ', data, e)
       }
