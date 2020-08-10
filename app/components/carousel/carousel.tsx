@@ -16,7 +16,7 @@ const {
 } = Animated
 
 export const Carousel = memo((props: CarouselProps) => {
-  const containerRef = useRef(null)
+  // const containerRef = useRef(null)
   const {
     itemWidth = 0,
     initialIndex = 0,
@@ -139,12 +139,14 @@ export const Carousel = memo((props: CarouselProps) => {
         easing: Easing.out(Easing.ease),
         useNativeDriver: true,
       }),
-    ]).start(() => {
+    ]).start(({ finished }) => {
       self.isAnimationFinished = true
       if (looped) {
         runLoop()
       }
-      containerRef.current.setNativeProps({ pointerEvents: 'auto' })
+      // if (finished) {
+      //   containerRef.current.setNativeProps({ pointerEvents: 'auto' })
+      // }
     })
   }, [runLoop])
 
@@ -193,14 +195,11 @@ export const Carousel = memo((props: CarouselProps) => {
     const velocityX = get(e, ['nativeEvent', 'velocityX'], 0)
     const translationX = get(e, ['nativeEvent', 'translationX'], 0)
     const state = get(e, ['nativeEvent', 'state'], State.UNDETERMINED)
-    containerRef.current.setNativeProps({ pointerEvents: 'none' })
+    // containerRef.current.setNativeProps({ pointerEvents: 'none' })
 
     self.isMoving = true
     if (isMoveEnd(state)) {
       self.isMoving = false
-
-      self.isMoving = false
-
       const nextIndex = translationX > 0 ? self.index - 1 : self.index + 1
 
       const canChangeIndex = nextIndex >= 0 && nextIndex <= _data.length - 1
@@ -234,7 +233,7 @@ export const Carousel = memo((props: CarouselProps) => {
               ],
             }]}>
           <View
-            ref={containerRef}
+            // ref={containerRef}
             style={[contentContainerStyle, {
               width: _data.length * itemWidth,
               flexDirection: 'row',
