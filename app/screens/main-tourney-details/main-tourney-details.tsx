@@ -109,7 +109,7 @@ export const MainTourneyDetails: React.FunctionComponent = observer(
               {buttonDetails && (<TouchableOpacity
                 activeOpacity={buttonActiveOpacity}
                 style={styles.ButtonTriggerTable}
-                onPress={() => navigation.navigate('MainTourneyBlindsModal')}
+                onPress={() => navigation.navigate('MainTourneyDetailsModal')}
               >
                 <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
                 <ArrowForwardIcon height={16} width={16} color={colors.palette.white} />
