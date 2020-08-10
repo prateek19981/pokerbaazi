@@ -11,7 +11,7 @@ const loadSound = async (id: string, source?: string | number): Promise<void | A
   const asset = Asset.fromModule(source)
   assets[id] = asset.downloadAsync().then(() => {
     assets[id] = asset
-  }).catch(() => {
+  }).catch((err) => {
     delete assets[id]
   })
   return assets[id]
@@ -26,7 +26,7 @@ const unloadSounds = async () => {
     if (assets[id]) {
       delete assets[id]
     } else {
-      console.log('Audio Not Found', id)
+      console.error('Audio was not found: ', id)
     }
   })
 }
@@ -44,10 +44,10 @@ const playSound = async (id: string): Promise<Audio.Sound | void> => {
       sounds.push(sound)
       return sound
     } else {
-      console.log('Audio Not Found', id)
+      console.error('Audio was not found: ', id)
     }
-  } catch (error) {
-    console.error(error)
+  } catch (err) {
+    console.error(err)
   }
 }
 

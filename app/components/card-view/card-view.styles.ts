@@ -1,13 +1,13 @@
 import { StyleSheet } from 'react-native'
 import { colors } from '../../theme'
 
-export default StyleSheet.create({
-  container: {
+export const styles = StyleSheet.create({
+  Container: {
     shadowColor: colors.palette.black,
     borderRadius: 6,
     backgroundColor: colors.palette.white,
   },
-  disabled: {
+  Disabled: {
     borderWidth: 1,
     borderColor: colors.palette.greyE2,
   },
@@ -19,7 +19,7 @@ export const shadow = animatedValue => ({
   shadowColor: "#000",
   shadowOpacity: 0.34,
   shadowRadius: 6.27,
-  shadowOffset: {
+  ShadowOffset: {
     width: 0,
     height: animatedValue.interpolate({
       inputRange: [0, 1],

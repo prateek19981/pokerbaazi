@@ -1,25 +1,48 @@
 import * as React from 'react'
 import { Text, TextStyle, View, ViewStyle } from 'react-native'
 
-const Root: ViewStyle = { backgroundColor: '#eee' }
-const Title: TextStyle = { fontWeight: '600', color: '#3d3d3d' }
-const TitleWrapper: ViewStyle = {}
+const Root: ViewStyle = {
+  backgroundColor: '#eee',
+  borderTopColor: '#e6e6e6',
+  borderTopWidth: 1,
+  borderBottomColor: '#e6e6e6',
+  borderBottomWidth: 1,
+}
+
+const Title: TextStyle = {
+  fontWeight: '600',
+  color: '#3d3d3d',
+  textAlign: 'center',
+}
+
+const TitleWrapper: ViewStyle = {
+  paddingTop: 2,
+}
+
 const UseCaseWrapper: ViewStyle = {
+  // display: 'none',
   position: 'absolute',
   top: 0,
   left: 0,
   right: 0,
-  borderTopColor: '#e6e6e6',
-  borderTopWidth: 1,
+  paddingTop: 8,
   flexDirection: 'row',
+  justifyContent: 'center',
 }
+
 const UseCaseText: TextStyle = {
   fontSize: 10,
   color: '#666',
   paddingHorizontal: 4,
   paddingBottom: 2,
 }
-const Usage: TextStyle = { color: '#666', fontSize: 10, paddingTop: 0 }
+
+const Usage: TextStyle = {
+  color: '#666',
+  fontSize: 10,
+  paddingTop: 0,
+}
+
 const Header: ViewStyle = {
   paddingTop: 20,
   paddingBottom: 10,
@@ -27,20 +50,17 @@ const Header: ViewStyle = {
   borderBottomColor: '#e6e6e6',
   borderBottomWidth: 1,
 }
-const Component: ViewStyle = { backgroundColor: '#fff' }
+
+const Component: ViewStyle = {
+  backgroundColor: '#fff',
+}
 
 export interface UseCaseProps {
-  /** The title. */
   text: string
-  /** When should we be using this? */
   usage?: string
-  /** The component use case. */
   children: React.ReactNode
-  /** A style override. Rarely used. */
   style?: ViewStyle
-  /** Don't use any padding because it's important to see the spacing. */
   noPad?: boolean
-  /** Don't use background color because it's important to see the color. */
   noBackground?: boolean
 }
 

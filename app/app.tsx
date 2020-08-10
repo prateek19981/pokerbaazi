@@ -13,14 +13,14 @@ import './i18n'
 import React, { useEffect, useRef, useState } from 'react'
 import { YellowBox } from 'react-native'
 import { NavigationContainerRef } from '@react-navigation/native'
-import { initialWindowSafeAreaInsets, SafeAreaProvider } from 'react-native-safe-area-context'
+import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
 import { initFonts, initIcons, initTheme } from './theme'
 import { canExit, RootNavigator } from './navigation'
 import { Storage, setRootNavigation, useBackButtonHandler, useNavigationPersistence } from './utils'
 import { RootStore, RootStoreProvider, setupRootStore } from './models'
 import * as SplashScreen from 'expo-splash-screen'
-import { IntroScreen } from './screens'
+import { AppUpdate } from './screens'
 
 // import { loadSounds } from './utils/audio-player'
 // import sounds from './stories/audio-player/assets/sounds'
@@ -59,7 +59,7 @@ export const getItemAsync = async (
 /**
  * This is the root component of our app.
  */
-const App: React.FunctionComponent<{}> = observer(() => {
+const App: React.FunctionComponent = observer(() => {
   const navigationRef = useRef<NavigationContainerRef>()
   const [rootStore, setRootStore] = useState<RootStore | undefined>(undefined)
   const [rootTheme, setRootTheme] = useState(null)
@@ -87,7 +87,7 @@ const App: React.FunctionComponent<{}> = observer(() => {
 
   useEffect(() => {
     if (rootStore) {
-      rootStore.validateSessionId().catch(error => console.log(error))
+      rootStore.validateSessionId().catch((err) => console.error(err))
     }
   }, [rootStore])
 
@@ -108,7 +108,7 @@ const App: React.FunctionComponent<{}> = observer(() => {
   return (
     <ThemeProvider theme={rootTheme}>
       <RootStoreProvider value={rootStore}>
-        <SafeAreaProvider initialSafeAreaInsets={initialWindowSafeAreaInsets}>
+        <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
           {rootStore.isSessionVerified ? (
             <RootNavigator
               ref={navigationRef}
@@ -117,7 +117,7 @@ const App: React.FunctionComponent<{}> = observer(() => {
             />
           ) : null}
           {hideIntro || (
-            <IntroScreen canBeHidden={hideIntroScreen} onFinished={() => setHideIntro(true)} />
+            <AppUpdate canBeHidden={hideIntroScreen} onFinished={() => setHideIntro(true)} />
           )}
         </SafeAreaProvider>
       </RootStoreProvider>

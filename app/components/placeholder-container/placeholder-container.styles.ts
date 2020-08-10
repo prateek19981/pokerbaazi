@@ -1,6 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 
-export const placeholderContainerStyles = StyleSheet.create({
+export const styles = StyleSheet.create({
   Wrapper: {
     position: 'absolute',
     top: 0,

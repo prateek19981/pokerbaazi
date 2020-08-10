@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import { PlaceholderContainerProps } from './placeholder-container.props'
-import { placeholderContainerStyles } from './placeholder-container.styles'
+import { styles } from './placeholder-container.styles'
 import { Device } from '../../utils'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors as appColors } from '../../theme'
@@ -113,8 +113,7 @@ const Placeholder: React.FunctionComponent<PlaceholderContainerProps> = props =>
 
   const renderPlaceholderItem = (item, index) => {
     const { width, height, top, left } = item || {}
-    const { x1 = 0, y1 = 0, x2 = 1, y2 = 1, startPosition = 0, endPosition = 0 } =
-      animationData[index] || {}
+    const { x1 = 0, y1 = 0, x2 = 1, y2 = 1, startPosition = 0, endPosition = 0 } = animationData[index] || {}
     const animateValueX = animateValue.interpolate({
       inputRange: [0, 1],
       outputRange: [startPosition, endPosition],
@@ -123,15 +122,12 @@ const Placeholder: React.FunctionComponent<PlaceholderContainerProps> = props =>
     return (
       <View
         key={`Placeholder${index}`}
-        style={[
-          placeholderContainerStyles.PlaceholderWrapper,
-          { width, height, backgroundColor, top, left },
-        ]}
+        style={[styles.PlaceholderWrapper, { width, height, backgroundColor, top, left }]}
       >
-        <View style={[placeholderContainerStyles.ContentContainer, { width, height }]}>
+        <View style={[styles.ContentContainer, { width, height }]}>
           <AnimatedSvg
             style={[
-              placeholderContainerStyles.Flex,
+              styles.Flex,
               {
                 opacity: fadeValue.interpolate({
                   inputRange: [0, 0.99, 1],
@@ -157,10 +153,7 @@ const Placeholder: React.FunctionComponent<PlaceholderContainerProps> = props =>
     )
   }
   return (
-    <Animated.View
-      pointerEvents={'none'}
-      style={[placeholderContainerStyles.Wrapper, { opacity: fadeValue }, containerStyle]}
-    >
+    <Animated.View pointerEvents={'none'} style={[styles.Wrapper, { opacity: fadeValue }, containerStyle]}>
       {placeholders.map(renderPlaceholderItem)}
     </Animated.View>
   )
