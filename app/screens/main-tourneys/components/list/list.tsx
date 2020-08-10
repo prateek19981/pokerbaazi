@@ -22,7 +22,7 @@ export interface MainTourneysListProps {
   pullToRefresh?: boolean
 }
 
-export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = props => {
+export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = observer((props) => {
   const [refresh, setRefresh] = useState(false)
   const navigation = useNavigation()
   const { tourneyList = [], getTourneyList, setPullToRefresh, pullToRefresh } = props
@@ -36,18 +36,24 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
       { title: 3, data: [] }
     ]
     tourneyList.forEach((el, index) => {
-      if (el.status === 3 || el.status === 8) {
+      if (el.status === 8) {
         DATA[0].data.push(el)
       }
       if (el.status === 1 && (Date.now() - el.startTime < 7200)) {
-        DATA[1].data.push(el)
+        const toStart = el.startTime - new Date().getTime()
+        if (toStart < 7200000) {
+          DATA[1].data.push(el)
+        } else {
+          DATA[2].data.push(el)
+        }
       }
-      if (el.status === 0 || el.status === 1 && (Date.now() - el.startTime > 7200)) {
+      if (el.status === 0) {
         DATA[2].data.push(el)
-      } else {
+      } else if (el.status === 3 || el.status === 5) {
         DATA[3].data.push(el)
       }
     })
+    DATA[3].data = DATA[3].data.sort((a, b) => a.status - b.status)
     if (DATA[0].data.length || DATA[1].data.length || DATA[2].data.length || DATA[3].data.length) {
       return DATA
     } else {
@@ -126,10 +132,9 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
         refreshing={pullToRefresh}
         onRefresh={onRefresh}
         ListEmptyComponent={_renderEmptyListComponent}
-        // ListHeaderComponent={<TinyCarousel />}
         stickySectionHeadersEnabled={false}
         renderSectionHeader={({ section: { title } }) => renderSectionTitle(title)}
       />
     </View>
   )
-}
+})
