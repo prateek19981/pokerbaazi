@@ -353,12 +353,12 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
           <View style={styles.CloseHandleContainer} />
         </View>
         <View style={styles.ModalContainer}>
-          {/* <Header */}
-          {/*  containerStyle={styles.HeaderContainer} */}
-          {/*  leftComponent={getLeftComponent()} */}
-          {/*  centerComponent={getCenterComponent()} */}
-          {/*  rightComponent={getRightComponent()} */}
-          {/* /> */}
+          <Header
+            containerStyle={styles.HeaderContainer}
+            leftComponent={getLeftComponent()}
+            centerComponent={getCenterComponent()}
+            rightComponent={getRightComponent()}
+          />
           <View style={styles.FilterCategory}>
             <Animated.View style={styles.FilterOptions}>
               <Animated.View
