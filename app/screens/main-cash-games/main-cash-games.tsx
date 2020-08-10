@@ -2,7 +2,7 @@ import * as React from 'react'
 import { FunctionComponent, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { Header, Tooltip } from 'react-native-elements'
+import { Tooltip } from 'react-native-elements'
 
 import { LobbyReconnectingLoader, IconHeader } from '../../components'
 import { colors } from '../../theme'
@@ -14,6 +14,7 @@ import { styles } from './main-cash-games.styles'
 import MyTickets from './assets/my-tickets.svg'
 import RegisteredTourneys from './assets/registered-tourneys.svg'
 import LeaderBoards from './assets/leader-boards.svg'
+import { ScreenHeader } from '../../components/screen-header/screen-header'
 
 const buttonActiveOpacity = 0.6
 
@@ -57,20 +58,12 @@ export const MainCashGames: FunctionComponent<MainCashGamesProps> = () => {
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ Icon, title }, index) => (
-        <TouchableOpacity
-          key={`-${index}`}
-          activeOpacity={buttonActiveOpacity}
-          style={styles.DropDownItem}
-        >
+        <TouchableOpacity key={`-${index}`} activeOpacity={buttonActiveOpacity} style={styles.DropDownItem}>
           <Icon />
           <Text style={styles.DropDownText}>{title}</Text>
         </TouchableOpacity>
       ))}
     </View>
-  )
-
-  const getLeftComponent = () => (
-    <IconHeader onPress={() => navigation.goBack()} icon="back" style={styles.IconBack} />
   )
 
   const getRightComponent = () => (
@@ -98,9 +91,8 @@ export const MainCashGames: FunctionComponent<MainCashGamesProps> = () => {
 
   return (
     <View style={styles.MainContainer}>
-      <Header
+      <ScreenHeader
         containerStyle={styles.Header}
-        leftComponent={getLeftComponent()}
         centerComponent={getCenterComponent()}
         rightComponent={getRightComponent()}
       />
