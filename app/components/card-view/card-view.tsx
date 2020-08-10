@@ -1,6 +1,5 @@
 import React, { useRef, memo } from 'react'
-import { Animated, TouchableOpacity } from 'react-native'
-
+import { Animated, TouchableOpacity, View } from 'react-native'
 import { CardViewProps } from './card-view.props'
 import { styles, shadow } from './card-view.styles'
 
@@ -35,7 +34,7 @@ export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
     <AnimatedTouchableOpacity
       disabled={disabled || !onPress}
       activeOpacity={1}
-      onPress={onPress}
+      onPress={(onPress)}
       onPressIn={shadowActive}
       onPressOut={shadowInActive}
       style={[

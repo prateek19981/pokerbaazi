@@ -19,8 +19,7 @@ export const defaultFilterValues = {
   sortBy: SortByEnum.PLAYERS_HIGH_TO_LOW,
   gameType: { texas: false, plo: false, counter: 0 },
   blinds: { low: false, mid: false, high: false, counter: 0 },
-  buyIn: { low: false, mid: false, high: false, counter: 0 },
-  buyInRange: { minBuyIn: 0, maxBuyIn: 300, counter: 0 },
+  buyInRange: { minBuyIn: 0, maxBuyIn: 300 },
   totalFilterCount: 0,
 }
 
@@ -44,27 +43,22 @@ export const CashGamesGroupFilterModel = types
     buyInRange: types.model('buyInRange', {
       minBuyIn: 0,
       maxBuyIn: 10,
-      counter: 0,
-    }),
-    buyIn: types.model('gameType', {
-      low: false,
-      mid: false,
-      high: false,
-      counter: 0,
     }),
     totalFilterCount: types.integer,
-
   })
   .views(self => ({
     getCurrentGameTypeState(title) {
       return self.gameType[title.toLowerCase()]
     },
+
     getCurrentBlindsState(title) {
       return self.blinds[title.toLowerCase()]
     },
-    getCurrentBuyInRangeState(title) {
-      return self.buyInRange[title.toLowerCase()]
+
+    getBuyInRangeState() {
+      return { minBuyIn: self.buyInRange.minBuyIn, maxBuyIn: self.buyInRange.maxBuyIn }
     },
+
     getCounter(identifier) {
       if (identifier === 'gameType') {
         let counter = 0
@@ -81,40 +75,7 @@ export const CashGamesGroupFilterModel = types
         return 0
       }
     },
-  }))
-  .actions(self => {
-    const setFilter = (identifier, key, value) => {
-      if (identifier === 'sortBy') {
-        self.sortBy = key
-      } else {
-        if (identifier === 'gameType') {
-          self.gameType[key.toLowerCase()] = value
-          self.gameType.counter = self.getCounter(identifier)
-        } else if (identifier === 'blinds') {
-          self.blinds[key.toLowerCase()] = value
-          self.blinds.counter = self.getCounter(identifier)
-        }
-      }
-    }
 
-    function resetFilter() {
-      merge(self, defaultFilterValues)
-    }
-
-    function applyFilter(filter) {
-      merge(self, filter)
-      self.gameType.counter = self.getCounter('gameType')
-      self.blinds.counter = self.getCounter('blinds')
-    }
-
-    function setBuyInRange(minBuyIn, maxBuyIn) {
-      self.buyInRange.minBuyIn = minBuyIn
-      self.buyInRange.maxBuyIn = maxBuyIn
-    }
-
-    return { setFilter, resetFilter, applyFilter, setBuyInRange }
-  })
-  .views(self => ({
     get numberOfFilters() {
       return self.gameType.counter + self.blinds.counter
     },
@@ -122,6 +83,7 @@ export const CashGamesGroupFilterModel = types
     getBuyInRangeFilteredResult(item) {
       return self.buyInRange.minBuyIn <= item.minBuyIn && self.buyInRange.maxBuyIn >= item.minBuyIn
     },
+
     getBlindsFilteredResult(item) {
       if (!self.blinds.low && !self.blinds.mid && !self.blinds.high) {
         return true
@@ -159,5 +121,43 @@ export const CashGamesGroupFilterModel = types
       )
     },
   }))
+  .actions(self => {
+    const setFilter = (identifier, key, value) => {
+      if (identifier === 'sortBy') {
+        self.sortBy = key
+      } else {
+        if (identifier === 'gameType') {
+          self.gameType[key.toLowerCase()] = value
+          self.gameType.counter = self.getCounter(identifier)
+        } else if (identifier === 'blinds') {
+          self.blinds[key.toLowerCase()] = value
+          self.blinds.counter = self.getCounter(identifier)
+        }
+      }
+    }
+
+    const setBuyInRange = list => {
+      let maxBuyIn = 0
+      let minBuyIn = Number.MAX_VALUE
+      list.map(ele => {
+        ele.minBuyIn > maxBuyIn && (maxBuyIn = ele.minBuyIn)
+        ele.minBuyIn < minBuyIn && (minBuyIn = ele.minBuyIn)
+      })
+      self.buyInRange.minBuyIn = minBuyIn
+      self.buyInRange.maxBuyIn = maxBuyIn
+    }
+
+    function resetFilter() {
+      merge(self, defaultFilterValues)
+    }
+
+    function applyFilter(filter) {
+      merge(self, filter)
+      self.gameType.counter = self.getCounter('gameType')
+      self.blinds.counter = self.getCounter('blinds')
+    }
+
+    return { setFilter, resetFilter, applyFilter, setBuyInRange }
+  })
 
 type CashGamesFilterModelType = Instance<typeof CashGamesGroupFilterModel>

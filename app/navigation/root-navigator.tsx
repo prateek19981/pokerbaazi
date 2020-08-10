@@ -46,6 +46,7 @@ import {
   TableModalTourney,
   TableModalTourneyBreak,
   TableModalTourneyRebuy,
+  WebViewScreen,
 } from '../screens'
 
 import { LobbyNavigator } from './lobby-navigator'
@@ -106,6 +107,7 @@ export type RootParamList = {
   TableModalTourney: undefined
   TableModalTourneyBreak: undefined
   TableModalTourneyRebuy: undefined
+  WebView: undefined
 }
 
 const Stack = createNativeStackNavigator<RootParamList>()
@@ -132,7 +134,7 @@ const RootStack = observer(() => {
       <Stack.Screen name="AppDebug" component={AppDebug}/>
       <Stack.Screen name="AppUpdate" component={AppUpdate}/>
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
-      {/* <Stack.Screen name="ContactUs" component={ContactUs}/> */}
+      <Stack.Screen name="WebView" component={WebViewScreen}/>
 
       {!rootStore.isLoggedIn ? (
         <>

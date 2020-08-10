@@ -22,6 +22,7 @@ import { colors } from '../../../app/theme'
 import { validate } from '../../../app/utils/validate'
 import { Button } from 'react-native-elements'
 import { BetterInput } from '../../components'
+import { ScreenHeader } from '../../components/screen-header/screen-header'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 
@@ -74,39 +75,43 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   const goToContactUs = () => {
     navigation.navigate('WebView', {
       uri: 'https://www.pokerbaazi.com/support',
-      title: 'Contact Us'
+      title: 'Contact Us',
     })
   }
 
   return (
     <SafeAreaView style={styles.UserInfoContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
-      <ScrollView
-        contentContainerStyle={styles.ScrollContainer}
-        keyboardShouldPersistTaps={'handled'}
-      >
-        <View
-          style={styles.CardWrapper}
-        >
+      <ScreenHeader title={'Username'} />
+      <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
+        <View style={styles.CardWrapper}>
           <View style={styles.LoginButtonContainer}>
             <Button
-              title='Facebook'
-              type='solid'
+              title="Facebook"
+              type="solid"
               raised={true}
               containerStyle={styles.SocialLoginButtonContainer}
               buttonStyle={styles.SocialLoginButton}
               titleStyle={styles.SocialLoginButtonText}
               onPress={() => {}}
-              icon={<View style={styles.SocialLoginButtonIcon}><Facebook/></View>}
+              icon={
+                <View style={styles.SocialLoginButtonIcon}>
+                  <Facebook />
+                </View>
+              }
             />
             <Button
-              title='Google'
-              type='solid'
+              title="Google"
+              type="solid"
               raised={true}
               containerStyle={styles.SocialLoginButtonContainer}
               buttonStyle={styles.SocialLoginButton}
               titleStyle={styles.SocialLoginButtonText}
               onPress={() => {}}
-              icon={<View style={styles.SocialLoginButtonIcon}><Google/></View>}
+              icon={
+                <View style={styles.SocialLoginButtonIcon}>
+                  <Google />
+                </View>
+              }
             />
           </View>
           <View>
@@ -128,8 +133,8 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
           </View>
           <View style={styles.LoginButtonWrapperContainer}>
             <Button
-              title='NEXT'
-              type='solid'
+              title="NEXT"
+              type="solid"
               raised={true}
               disabled={!emailMobileUsername}
               buttonStyle={styles.NextButtonContainer}
@@ -137,7 +142,6 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
               onPress={onSubmit}
             />
           </View>
-
         </View>
         <TouchableOpacity
           activeOpacity={BUTTON_ACTIVE_OPACITY}

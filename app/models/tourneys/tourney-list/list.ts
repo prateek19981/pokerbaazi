@@ -18,7 +18,7 @@ export const TourneyListModel = types
     get filteredList() {
       const filteredList = self.list.filter(item => {
         let isAllowed = true
-        isAllowed = self.filterDetails.getBuyInFilteredResult(item)
+        // isAllowed = self.filterDetails.getBuyInFilteredResult(item)
         if (isAllowed) isAllowed = self.filterDetails.getGameTypeFilteredResult(item)
         if (isAllowed) isAllowed = self.filterDetails.getFormatFilteredResult(item)
         if (isAllowed) isAllowed = self.filterDetails.getCategoryFilteredResult(item)
@@ -53,8 +53,10 @@ export const TourneyListModel = types
   .actions(self => {
     const setList = list => {
       self.list = list
+      self.filterDetails.setBuyInRange(list)
       self.isLoading = false
     }
+
     const updateList = list => {
       for (let i = 0; i < list.length; i++) {
         for (let j = 0; j < self.list.length; j++) {

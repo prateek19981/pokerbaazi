@@ -8,14 +8,13 @@ import { getMoneyValue } from '../../../../utils/currency'
 
 const gamesChipIcon = require('../../assets/games-сhip.png')
 
-export interface EntriesScreenProps {
-}
+export interface EntriesScreenProps {}
 
 export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() => {
   const store = useStores()
   const playerEntriesList = store.TourneyStore.MainTourneyDetails.playerEntriesList
 
-  const renderItem = useCallback((item) => {
+  const renderItem = useCallback(item => {
     return (
       <View style={styles.ItemContainer}>
         <View style={styles.CardContainer}>
@@ -26,12 +25,8 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
             <Text style={styles.TextPrimary}>{item.userName || `${'User'} ${item.rank}`} </Text>
           </View>
           <View style={styles.ThirdItemRowContent}>
-            <Image
-              source={gamesChipIcon}
-              style={styles.GamesChipIconStyle}/>
-            <Text style={styles.TextPrimaryBlack}>
-              {getMoneyValue(item.walletAmount)}
-            </Text>
+            <Image source={gamesChipIcon} style={styles.GamesChipIconStyle} />
+            <Text style={styles.TextPrimaryBlack}>{getMoneyValue(item.walletAmount)}</Text>
           </View>
         </View>
       </View>
@@ -59,7 +54,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
         data={playerEntriesList.slice()}
         ListHeaderComponent={renderHeader}
         renderItem={({ item }) => renderItem(item)}
-        keyExtractor={item => String(item.rank)}
+        keyExtractor={item => item.userName}
         contentContainerStyle={styles.FlatListContentContainer}
         ListEmptyComponent={
           <View style={styles.EmptyList}>

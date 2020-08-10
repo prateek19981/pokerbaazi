@@ -1,14 +1,12 @@
 import React from 'react'
 import { StubTemplate } from '../components'
 
-export const CashGamesListStub: React.FunctionComponent = (props) => {
+export const CashGamesListStub: React.FunctionComponent = props => {
   const headerTitle = 'Cash Games'
 
   const screenTitle = 'Cash Games'
 
-  const headerLinks = [
-    { icon: 'question', name: 'ContactUs' },
-  ]
+  const headerLinks = [{ icon: 'question', name: 'ContactUs' }]
 
   const screenLinks = [
     { title: 'Open Filters Modal', name: 'FilterModal' },
@@ -27,7 +25,7 @@ export const CashGamesListStub: React.FunctionComponent = (props) => {
   )
 }
 
-export const CashGamesListFilterModalStub: React.FunctionComponent = (props) => {
+export const CashGamesListFilterModalStub: React.FunctionComponent = props => {
   const headerTitle = 'Filters'
 
   const screenTitle = 'Cash Games Filters'
@@ -52,14 +50,12 @@ export const CashGamesListFilterModalStub: React.FunctionComponent = (props) => 
   )
 }
 
-export const CashGamesListItemModalStub: React.FunctionComponent = (props) => {
+export const CashGamesListItemModalStub: React.FunctionComponent = props => {
   const headerTitle = 'Cash Game Details'
 
   const screenTitle = 'Cash Game Details'
 
-  const headerLinks = [
-    { icon: 'question', name: 'ContactUs' },
-  ]
+  const headerLinks = [{ icon: 'question', name: 'ContactUs' }]
 
   const screenLinks = [
     { title: 'Open Satellites', name: 'TourneysSatellitesScreen' },
@@ -78,18 +74,14 @@ export const CashGamesListItemModalStub: React.FunctionComponent = (props) => {
   )
 }
 
-export const CashierAddCashStub: React.FunctionComponent = (props) => {
+export const CashierAddCashStub: React.FunctionComponent = props => {
   const headerTitle = 'Add Cash'
 
   const screenTitle = 'Add Cash'
 
-  const headerLinks = [
-    { icon: 'question', name: 'ContactUs' },
-  ]
+  const headerLinks = [{ icon: 'question', name: 'ContactUs' }]
 
-  const screenLinks = [
-    { title: 'Go Back to Lobby', name: 'LobbyNavigator' },
-  ]
+  const screenLinks = [{ title: 'Go Back to Lobby', name: 'LobbyNavigator' }]
 
   return (
     <StubTemplate
@@ -103,7 +95,7 @@ export const CashierAddCashStub: React.FunctionComponent = (props) => {
   )
 }
 
-export const CashierVerificationStub: React.FunctionComponent = (props) => {
+export const CashierVerificationStub: React.FunctionComponent = props => {
   const headerTitle = 'Verification'
 
   const screenTitle = 'Verification'
@@ -113,9 +105,7 @@ export const CashierVerificationStub: React.FunctionComponent = (props) => {
     { icon: 'question', name: 'ContactUs' },
   ]
 
-  const screenLinks = [
-    { title: 'Go Back to Lobby', name: 'LobbyNavigator' },
-  ]
+  const screenLinks = [{ title: 'Go Back to Lobby', name: 'LobbyNavigator' }]
 
   return (
     <StubTemplate
@@ -129,7 +119,7 @@ export const CashierVerificationStub: React.FunctionComponent = (props) => {
   )
 }
 
-export const CashierTransactionsStub: React.FunctionComponent = (props) => {
+export const CashierTransactionsStub: React.FunctionComponent = props => {
   const headerTitle = 'My Transactions'
   const screenTitle = 'My Transactions'
 
@@ -138,9 +128,7 @@ export const CashierTransactionsStub: React.FunctionComponent = (props) => {
     { icon: 'question', name: 'ContactUs' },
   ]
 
-  const screenLinks = [
-    { title: 'Go Back to Lobby', name: 'LobbyNavigator' },
-  ]
+  const screenLinks = [{ title: 'Go Back to Lobby', name: 'LobbyNavigator' }]
 
   return (
     <StubTemplate
@@ -154,7 +142,7 @@ export const CashierTransactionsStub: React.FunctionComponent = (props) => {
   )
 }
 
-export const CashierWithdrawStub: React.FunctionComponent = (props) => {
+export const CashierWithdrawStub: React.FunctionComponent = props => {
   const headerTitle = 'Withdraw'
 
   const screenTitle = 'Withdraw'
@@ -164,9 +152,7 @@ export const CashierWithdrawStub: React.FunctionComponent = (props) => {
     { icon: 'question', name: 'ContactUs' },
   ]
 
-  const screenLinks = [
-    { title: 'Go Back to Lobby', name: 'LobbyNavigator' },
-  ]
+  const screenLinks = [{ title: 'Go Back to Lobby', name: 'LobbyNavigator' }]
 
   return (
     <StubTemplate
@@ -180,7 +166,7 @@ export const CashierWithdrawStub: React.FunctionComponent = (props) => {
   )
 }
 
-export const GuestLoginStub: React.FunctionComponent = (props) => {
+export const GuestLoginStub: React.FunctionComponent = props => {
   const headerTitle = ''
 
   const screenTitle = 'Login'
@@ -203,7 +189,7 @@ export const GuestLoginStub: React.FunctionComponent = (props) => {
   )
 }
 
-export const GuestRegisterStub: React.FunctionComponent = (props) => {
+export const GuestRegisterStub: React.FunctionComponent = props => {
   const headerTitle = ''
 
   const screenTitle = 'Register'
@@ -226,7 +212,7 @@ export const GuestRegisterStub: React.FunctionComponent = (props) => {
   )
 }
 
-export const GuestRegisterCodeStub: React.FunctionComponent = (props) => {
+export const GuestRegisterCodeStub: React.FunctionComponent = props => {
   const headerTitle = ''
 
   const screenTitle = 'Register Code'
@@ -249,7 +235,7 @@ export const GuestRegisterCodeStub: React.FunctionComponent = (props) => {
   )
 }
 
-export const GuestWelcomeStub: React.FunctionComponent = (props) => {
+export const GuestWelcomeStub: React.FunctionComponent = props => {
   const headerTitle = ''
 
   const screenTitle = 'Welcome to PokerBaazi'
@@ -275,7 +261,7 @@ export const GuestWelcomeStub: React.FunctionComponent = (props) => {
   )
 }
 
-export const LobbyCashierStub: React.FunctionComponent = (props) => {
+export const LobbyCashierStub: React.FunctionComponent = props => {
   const headerTitle = 'Cashier'
 
   const screenTitle = 'Lobby Cashier'
@@ -287,8 +273,8 @@ export const LobbyCashierStub: React.FunctionComponent = (props) => {
 
   const screenLinks = [
     { title: 'Go to Add Cash', name: 'CashierAddCash' },
-    { title: 'Go to Withdraw', name: 'CashierWithdraw' },
-    { title: 'Go to Verify Account', name: 'CashierVerification' },
+    { title: 'Go to Withdraw', name: 'CashierWithdrawFunds' },
+    { title: 'Go to Verify Account', name: 'CashierVerifyAccount' },
     { title: 'Go to My Transactions', name: 'CashierTransactions' },
   ]
 
@@ -302,7 +288,7 @@ export const LobbyCashierStub: React.FunctionComponent = (props) => {
   )
 }
 
-export const LobbyExploreStub: React.FunctionComponent = (props) => {
+export const LobbyExploreStub: React.FunctionComponent = props => {
   const headerTitle = 'Explore'
 
   const screenTitle = 'Lobby Explore'
@@ -324,7 +310,7 @@ export const LobbyExploreStub: React.FunctionComponent = (props) => {
   )
 }
 
-export const LobbyMoreStub: React.FunctionComponent = (props) => {
+export const LobbyMoreStub: React.FunctionComponent = props => {
   const headerTitle = 'More'
 
   const screenTitle = 'Lobby More'
@@ -346,7 +332,7 @@ export const LobbyMoreStub: React.FunctionComponent = (props) => {
   )
 }
 
-export const LobbyRewardsStub: React.FunctionComponent = (props) => {
+export const LobbyRewardsStub: React.FunctionComponent = props => {
   const headerTitle = 'Rewards'
 
   const screenTitle = 'Lobby Rewards'
@@ -368,7 +354,7 @@ export const LobbyRewardsStub: React.FunctionComponent = (props) => {
   )
 }
 
-export const TourneysListStub: React.FunctionComponent = (props) => {
+export const TourneysListStub: React.FunctionComponent = props => {
   const headerTitle = 'Tournament Details'
 
   const screenTitle = 'Tournament Details'
@@ -394,14 +380,12 @@ export const TourneysListStub: React.FunctionComponent = (props) => {
   )
 }
 
-export const TourneysListItemModalStub: React.FunctionComponent = (props) => {
+export const TourneysListItemModalStub: React.FunctionComponent = props => {
   const headerTitle = 'Tournament Details'
 
   const screenTitle = 'Tournament Details'
 
-  const headerLinks = [
-    { icon: 'question', name: 'ContactUs' },
-  ]
+  const headerLinks = [{ icon: 'question', name: 'ContactUs' }]
 
   const screenLinks = [
     { title: 'Open Satellites', name: 'TourneysSatellitesScreen' },
@@ -420,7 +404,7 @@ export const TourneysListItemModalStub: React.FunctionComponent = (props) => {
   )
 }
 
-export const TourneysListSatelliteModalStub: React.FunctionComponent = (props) => {
+export const TourneysListSatelliteModalStub: React.FunctionComponent = props => {
   const headerTitle = 'Rewards'
 
   const screenTitle = 'Lobby Rewards'
