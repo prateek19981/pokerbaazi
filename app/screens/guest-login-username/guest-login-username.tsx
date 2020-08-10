@@ -163,7 +163,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
           <TouchableOpacity
             hitSlop={styles.RegisterBtnHitSlop}
             activeOpacity={BUTTON_ACTIVE_OPACITY}
-            onPress={() => {}}
+            onPress={() => navigation.navigate('GuestRegister')}
           >
             <Text style={styles.NotMemberText}>Not a member?</Text>
             <Text style={styles.RegisterText}>Register</Text>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Keyboard, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { BetterInput, CardView } from '../../components'
@@ -26,10 +26,6 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [errorMsgForEmail, setErrorMsgForEmail] = useState('')
   const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
-
-  const onSubmit = async () => {
-    Keyboard.dismiss()
-  }
 
   const handleTextChange = text => {
     setInviteCode(text)
@@ -138,7 +134,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
         <TouchableOpacity
           activeOpacity={BUTTON_ACTIVE_OPACITY}
           style={styles.RegistrationButton}
-          onPress={onSubmit}
+          onPress={() => navigation.navigate('GuestOneTimePassword', { userName: '', password: ''})}
         >
           <Text style={styles.RegisterButtonText}>REGISTER</Text>
         </TouchableOpacity>
@@ -165,8 +161,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
         <TouchableOpacity
           hitSlop={styles.HitSlop}
           activeOpacity={BUTTON_ACTIVE_OPACITY}
-          onPress={() => {
-          }}
+          onPress={() => navigation.navigate('GuestLoginUsername')}
         >
           <Text style={styles.LoginTextOne}>Already a user?</Text>
           <Text style={styles.LoginTextTwo}>Login</Text>

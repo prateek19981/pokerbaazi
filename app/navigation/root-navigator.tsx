@@ -142,7 +142,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="GuestResetPassword" component={GuestResetPassword}/>
           <Stack.Screen name="GuestSplash" component={GuestSplash}/>
           <Stack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile}/>
-          <Stack.Screen name="GuestWelcome" component={GuestWelcome}/>
+          <Stack.Screen options={{stackAnimation: 'fade'}} name="GuestWelcome" component={GuestWelcome}/>
         </>
       ) : (
         <>

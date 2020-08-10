@@ -2,6 +2,8 @@ import * as React from 'react'
 import { Image, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
+import { useNavigation } from '@react-navigation/native'
+
 import { styles } from './guest-welcome.styles'
 import { Device } from '../../utils'
 
@@ -14,6 +16,8 @@ export interface LoginWelcomeScreenProps {
 const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = () => {
+  const navigation = useNavigation()
+
   return (
     <SafeAreaView style={styles.Root} edges={Device.isIOS ? ['bottom'] : []}>
       <View style={styles.Root}>
@@ -32,7 +36,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
             <TouchableOpacity
               activeOpacity={1}
               style={styles.ButtonStyle}
-              onPress={() => {}}
+              onPress={() => navigation.navigate('GuestRegister')}
             >
               <Text style={styles.RegisterText}>REGISTER</Text>
             </TouchableOpacity>
@@ -40,7 +44,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
               <TouchableOpacity
                 hitSlop={styles.HitSlop}
                 activeOpacity={BUTTON_ACTIVE_OPACITY}
-                onPress={() => {}}
+                onPress={() => navigation.navigate('GuestRegisterInvite')}
               >
                 <Text style={styles.LoginTextOne}>Invited by a friend?</Text>
                 <Text style={styles.LoginTextTwo}>Enter Code</Text>
@@ -48,7 +52,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
               <TouchableOpacity
                 hitSlop={styles.HitSlop}
                 activeOpacity={BUTTON_ACTIVE_OPACITY}
-                onPress={() => {}}
+                onPress={() => navigation.navigate('GuestLoginUsername')}
               >
                 <Text style={styles.LoginTextOne}>Already a user?</Text>
                 <Text style={[styles.LoginTextTwo, styles.LoginTextPosition]}>Login</Text>
