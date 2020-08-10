@@ -6,38 +6,51 @@
  */
 import React from 'react'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
-import { createNativeStackNavigator } from 'react-native-screens/native-stack'
+import { createNativeStackNavigator, NativeStackNavigationOptions } from 'react-native-screens/native-stack'
 
 import {
-  BlindStructureModalScreen,
-  CashierAddCashScreen,
-  CashierTransactionsScreen,
-  CashierVerificationScreen,
-  CashierWithdrawScreen,
-  GuestLoginScreen,
-  GuestRegisterCodeScreen,
-  GuestRegisterScreen,
-  GuestWelcomeScreen,
-  LobbyCashGamesFilterModal,
-  LobbyCashGamesModal,
-  LobbyCashGamesScreen,
-  LobbyTournament,
-  LoginPassword,
-  LoginUsername,
-  LobbyNavigationModalScreen,
-  StartScreen,
-  TournamentFilterModal,
-  TourneyDetailsModalScreen,
-  TourneysDetailsScreen,
-  TourneysListItemModal,
-  TourneysListSatelliteModal,
-  TourneysListScreen,
-  WebViewScreen,
+  AppDebug,
+  AppUpdate,
+  CashierAddCash,
+  CashierTransactions,
+  CashierTransferFunds,
+  CashierVerifyAccount,
+  CashierWithdrawFunds,
+  GuestLoginPassword,
+  GuestLoginUsername,
+  GuestOneTimePassword,
+  GuestRegister,
+  GuestRegisterInvite,
+  GuestResetPassword,
+  GuestSplash,
+  GuestVerifyMobile,
+  GuestWelcome,
+  MainCashGames,
+  MainCashGamesFilterModal,
+  MainCashGamesItemModal,
+  MainNavigationModal,
+  MainOpenFace,
+  MainTourneyDetails,
+  MainTourneys,
+  MainTourneyBlindsModal,
+  MainTourneyFilterModal,
+  TableModalAddon,
+  TableModalCommon,
+  TableModalGameTableStats,
+  TableModalMiniTourney,
+  TableModalOpponent,
+  TableModalRebuy,
+  TableModalSettings,
+  TableModalTheme,
+  TableModalTopup,
+  TableModalTourney,
+  TableModalTourneyBreak,
+  TableModalTourneyRebuy,
 } from '../screens'
-import { StorybookRoot } from '../../storybook/storybook'
-import { AvatarIcon } from '../../app/components/avatar-icon/avatar-icon'
 
 import { LobbyNavigator } from './lobby-navigator'
+
+import { StorybookRoot } from '../../storybook/storybook'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '../models'
 
@@ -52,127 +65,120 @@ import { useStores } from '../models'
  *   https://reactnavigation.org/docs/typescript#type-checking-the-navigator
  */
 export type RootParamList = {
-  Start: undefined
-  Tests: undefined
+  AppDebug: undefined
+  AppUpdate: undefined
   Storybook: undefined
-  Services: undefined
-
-  GuestWelcome: undefined
-  GuestLogin: undefined
-  GuestRegister: undefined
-  GuestRegisterCode: undefined
-
-  LobbyStack: undefined
-  LobbyCashGames: undefined
-  LobbyCashGamesFilterModal: undefined
-  LobbyCashGamesModal: undefined
-
   CashierAddCash: undefined
-  CashierWithdraw: undefined
-  CashierVerification: undefined
   CashierTransactions: undefined
-
-  TourneysList: undefined
-  TourneysListItem: undefined
-  TourneysListSatellite: undefined
-  TourneysDetails: undefined
-  TournamentFilterModal: undefined
-
-  LoginUsername: undefined
-  LoginPassword: undefined
-
-  LobbyNavigationModal: undefined
-  WebView: undefined
-  LobbyTournament: undefined
-
-  TourneyDetailsModal: undefined
-  BlindStructureModal: undefined
+  CashierTransferFunds: undefined
+  CashierVerifyAccount: undefined
+  CashierWithdrawFunds: undefined
+  GuestLoginPassword: undefined
+  GuestLoginUsername: undefined
+  GuestOneTimePassword: undefined
+  GuestRegister: undefined
+  GuestRegisterInvite: undefined
+  GuestResetPassword: undefined
+  GuestSplash: undefined
+  GuestVerifyMobile: undefined
+  GuestWelcome: undefined
+  LobbyNavigator: undefined
+  LobbyHome: undefined
+  LobbyOffers: undefined
+  MainCashGames: undefined
+  MainCashGamesFilterModal: undefined
+  MainCashGamesItemModal: undefined
+  MainNavigationModal: undefined
+  MainOpenFace: undefined
+  MainTourneyDetails: undefined
+  MainTourneys: undefined
+  MainTourneyBlindsModal: undefined
+  MainTourneyFilterModal: undefined
+  TableModalAddon: undefined
+  TableModalCommon: undefined
+  TableModalGameTableStats: undefined
+  TableModalMiniTourney: undefined
+  TableModalOpponent: undefined
+  TableModalRebuy: undefined
+  TableModalSettings: undefined
+  TableModalTheme: undefined
+  TableModalTopup: undefined
+  TableModalTourney: undefined
+  TableModalTourneyBreak: undefined
+  TableModalTourneyRebuy: undefined
 }
 
-const sideLeft = () => (
-  <AvatarIcon icon="avatar-1"/>
-)
-
 const Stack = createNativeStackNavigator<RootParamList>()
+
+const transparentModalOptions: NativeStackNavigationOptions = {
+  stackAnimation: 'fade',
+  stackPresentation: 'transparentModal',
+  contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
+}
+
+const regularModalOptions: NativeStackNavigationOptions = {
+  stackPresentation: 'formSheet',
+  contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
+}
 
 const RootStack = observer(() => {
   const rootStore = useStores()
 
   return (
     <Stack.Navigator
-      initialRouteName={rootStore.isLoggedIn ? 'LobbyStack' : 'Start'}
+      initialRouteName={rootStore.isLoggedIn ? 'LobbyNavigator' : 'AppDebug'}
       screenOptions={{ headerShown: false }}
     >
+      <Stack.Screen name="AppDebug" component={AppDebug}/>
+      <Stack.Screen name="AppUpdate" component={AppUpdate}/>
+      <Stack.Screen name="Storybook" component={StorybookRoot}/>
+      {/* <Stack.Screen name="ContactUs" component={ContactUs}/> */}
+
       {!rootStore.isLoggedIn ? (
         <>
-          <Stack.Screen name="Start" component={StartScreen}/>
-          <Stack.Screen name="Storybook" component={StorybookRoot}/>
-          <Stack.Screen name="WebView" component={WebViewScreen} options={{ headerShown: true }}/>
-
-          <Stack.Screen name="LoginUsername" options={{ headerShown: false }} component={LoginUsername}/>
-          <Stack.Screen name="LoginPassword" options={{ headerShown: false }} component={LoginPassword}/>
-
-          <Stack.Screen name="GuestWelcome" component={GuestWelcomeScreen}/>
-          <Stack.Screen name="GuestLogin" component={GuestLoginScreen}/>
-          <Stack.Screen name="GuestRegister" component={GuestRegisterScreen}/>
-          <Stack.Screen name="GuestRegisterCode" component={GuestRegisterCodeScreen}/>
+          <Stack.Screen name="GuestLoginPassword" component={GuestLoginPassword}/>
+          <Stack.Screen name="GuestLoginUsername" component={GuestLoginUsername}/>
+          <Stack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword}/>
+          <Stack.Screen name="GuestRegister" component={GuestRegister}/>
+          <Stack.Screen name="GuestRegisterInvite" component={GuestRegisterInvite}/>
+          <Stack.Screen name="GuestResetPassword" component={GuestResetPassword}/>
+          <Stack.Screen name="GuestSplash" component={GuestSplash}/>
+          <Stack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile}/>
+          <Stack.Screen name="GuestWelcome" component={GuestWelcome}/>
         </>
       ) : (
         <>
-          <Stack.Screen name="LobbyStack" component={LobbyNavigator}/>
+          <Stack.Screen name="LobbyNavigator" component={LobbyNavigator}/>
 
-          <Stack.Screen name="WebView" component={WebViewScreen} options={{ headerShown: true }}/>
+          <Stack.Screen name="MainCashGames" component={MainCashGames}/>
+          <Stack.Screen name="MainOpenFace" component={MainOpenFace}/>
+          <Stack.Screen name="MainTourneyDetails" component={MainTourneyDetails}/>
+          <Stack.Screen name="MainTourneys" component={MainTourneys}/>
+          <Stack.Screen name="MainNavigationModal" component={MainNavigationModal} options={transparentModalOptions}/>
 
-          <Stack.Screen name="LobbyCashGames" component={LobbyCashGamesScreen}/>
-          <Stack.Screen name="TourneysList" component={TourneysListScreen}/>
-          <Stack.Screen name="TourneysListItem" component={TourneysListItemModal}/>
-          <Stack.Screen name="TourneysListSatellite" component={TourneysListSatelliteModal}/>
-          <Stack.Screen name="TourneysDetails" component={TourneysDetailsScreen}/>
-          <Stack.Screen name="LobbyTournament" component={LobbyTournament}/>
-          <Stack.Screen name="TourneyDetailsModal" component={TourneyDetailsModalScreen}/>
-          <Stack.Screen name="BlindStructureModal" component={BlindStructureModalScreen}/>
+          <Stack.Screen name="CashierAddCash" component={CashierAddCash}/>
+          <Stack.Screen name="CashierTransactions" component={CashierTransactions}/>
+          <Stack.Screen name="CashierTransferFunds" component={CashierTransferFunds}/>
+          <Stack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount}/>
+          <Stack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds}/>
 
-          <Stack.Screen name="CashierAddCash" component={CashierAddCashScreen}/>
-          <Stack.Screen name="CashierWithdraw" component={CashierWithdrawScreen}/>
-          <Stack.Screen name="CashierVerification" component={CashierVerificationScreen}/>
-          <Stack.Screen name="CashierTransactions" component={CashierTransactionsScreen}/>
+          <Stack.Screen name="TableModalAddon" component={TableModalAddon}/>
+          <Stack.Screen name="TableModalCommon" component={TableModalCommon}/>
+          <Stack.Screen name="TableModalGameTableStats" component={TableModalGameTableStats}/>
+          <Stack.Screen name="TableModalMiniTourney" component={TableModalMiniTourney}/>
+          <Stack.Screen name="TableModalOpponent" component={TableModalOpponent}/>
+          <Stack.Screen name="TableModalRebuy" component={TableModalRebuy}/>
+          <Stack.Screen name="TableModalSettings" component={TableModalSettings}/>
+          <Stack.Screen name="TableModalTheme" component={TableModalTheme}/>
+          <Stack.Screen name="TableModalTopup" component={TableModalTopup}/>
+          <Stack.Screen name="TableModalTourney" component={TableModalTourney}/>
+          <Stack.Screen name="TableModalTourneyBreak" component={TableModalTourneyBreak}/>
+          <Stack.Screen name="TableModalTourneyRebuy" component={TableModalTourneyRebuy}/>
 
-          <Stack.Screen
-            name="LobbyCashGamesFilterModal"
-            options={{
-              stackPresentation: 'formSheet',
-              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
-            }}
-            component={LobbyCashGamesFilterModal}
-          />
-
-          <Stack.Screen
-            name="LobbyCashGamesModal"
-            options={{
-              stackPresentation: 'formSheet',
-              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
-            }}
-            component={LobbyCashGamesModal}
-          />
-
-          <Stack.Screen
-            name="TournamentFilterModal"
-            options={{
-              stackPresentation: 'formSheet',
-              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
-            }}
-            component={TournamentFilterModal}
-          />
-
-          <Stack.Screen
-            name="LobbyNavigationModal"
-            component={LobbyNavigationModalScreen}
-            options={{
-              stackAnimation: 'fade',
-              stackPresentation: 'transparentModal',
-              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
-            }}
-          />
+          <Stack.Screen name="MainCashGamesFilterModal" component={MainCashGamesFilterModal} options={regularModalOptions}/>
+          <Stack.Screen name="MainCashGamesItemModal" component={MainCashGamesItemModal} options={regularModalOptions}/>
+          <Stack.Screen name="MainTourneyBlindsModal" component={MainTourneyBlindsModal} options={regularModalOptions}/>
+          <Stack.Screen name="MainTourneyFilterModal" component={MainTourneyFilterModal} options={regularModalOptions}/>
 
         </>
       )}
@@ -200,5 +206,5 @@ RootNavigator.displayName = 'RootNavigator'
  *
  * `canExit` is used in ./app/app.tsx in the `useBackButtonHandler` hook.
  */
-const exitRoutes = ['Start', 'LobbyStack']
+const exitRoutes = ['AppDebug', 'LobbyNavigator']
 export const canExit = (routeName: string) => exitRoutes.includes(routeName)

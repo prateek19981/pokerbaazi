@@ -1,5 +1,5 @@
 import { Api } from '../services/api'
-import { LobbyConnector, LoginConnector } from '../services/connector-old'
+import { LobbyConnector, LoginConnector } from '../services/connector-ws'
 
 const ReactotronDev = __DEV__ && require('../services/reactotron').Reactotron
 
@@ -38,39 +38,5 @@ export class Environment {
   async setup() {
     if (__DEV__) await this.reactotron.setup()
     await this.api.setup()
-    // await this.testLogin()
   }
-
-  // async testLogin() {
-  //   // const username = 'user303'
-  //   // const password = 'test123'
-  //
-  //   const username = 'staspoker'
-  //   const password = 'Test@1234'
-  //   // const config = require('./../config/env.prod')
-  //
-  //   const auth = await this.api.login({ userName: username, password })
-  //
-  //   console.log('testLogin: ', config)
-  //   console.log('authResult: ', auth)
-  //
-  //   if (auth.kind === 'ok') {
-  //     console.log('authToken: ', auth.data.authToken)
-  //     this.loginConnector.on('loginResponse', data => console.log('Logged in'))
-  //     const data = await this.loginConnector.authenticate(username, password, auth.data.authToken)
-  //     const lobbyConnector = new LobbyConnector(config, {
-  //       SESSION_ID: data.sessionId,
-  //       USER_ID: data.userId,
-  //       USERNAME: data.username,
-  //     })
-  //     await lobbyConnector.getTableGroupList(2, 1)
-  //     const tourneyConnector = lobbyConnector.getTourneyConnector(103329, 410567, 1, 1)
-  //     // const tableConnector = lobbyConnector.getTableConnector(103329, 1, 1, 1)
-  //     // console.log(tableConnector.getId())
-  //     // tableConnector.init(tableConnector.getId())
-  //     // console.log('authenticated: ', data)
-  //   } else {
-  //     console.error('Could not get authToken from REST: ', auth)
-  //   }
-  // }
 }

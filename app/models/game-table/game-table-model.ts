@@ -3,7 +3,7 @@ import { WinnerDetails } from './winner-details'
 import { Seat } from './seat'
 import { CardType } from './card-type'
 import * as tableEvents from '../../utils/animation-events'
-import * as SFSMethods from '../../services/connector-new/methods/sfs-connector-methods'
+import * as SFSMethods from '../../services/connector-sfs/methods/sfs-connector-methods'
 import { RootStore } from '..'
 import { Card } from './card'
 import { SitOutDetails } from './sit-out-details'
@@ -525,7 +525,6 @@ export const GameTable = types
     //   self.serverId = serverId
     //   self.tournamentId = tournamentId
     //   self.tournamentName = tournamentName
-    //   console.log('self.roomId', self.roomId, self.serverId, self.tournamentId, self.gameType)
     // },
   }))
   .views(self => ({
@@ -549,7 +548,6 @@ export const GameTable = types
     },
     emitDataToAnimationApi({ uiEvent, dataHandler, updateModel }: any, data: any) {
       const tableConnector = self.tableConnector
-      console.log(uiEvent)
       switch (uiEvent) {
         case SFSMethods.GAME_READY:
           tableConnector.emit(tableEvents.DEAL_CARDS, {
@@ -633,7 +631,6 @@ export const GameTable = types
       }
     },
     setUserStatedBadge(data: any, identifier: any) {
-      // console.log('setUserStatedBadge', data, identifier)
       self.seatInfoDataList.map(ele => {
         if (ele.seatId === data.seatId) {
           if (identifier === 'connectionState') {

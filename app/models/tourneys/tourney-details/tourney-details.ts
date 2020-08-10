@@ -6,7 +6,7 @@ import { TourneyTableModel } from './table'
 import { StakeDetailsModel } from './stake-details'
 import { WinnerListModel } from './winner-list'
 
-export const defaultTourneyDetailsModelValues = {
+export const defaultMainTourneyDetailsModelValues = {
   isLoading: true,
   playerEntriesList: [],
   tableList: [],
@@ -32,8 +32,8 @@ export const defaultTourneyDetailsModelValues = {
   tourneyStartTime: '',
 }
 
-export const TourneyDetailsModel = types
-  .model('TourneyDetails')
+export const MainTourneyDetailsModel = types
+  .model('MainTourneyDetails')
   .props({
     isLoading: types.boolean,
     playerEntriesList: types.optional(types.array(TourneyPlayerEntryModel), []),
@@ -81,7 +81,7 @@ export const TourneyDetailsModel = types
     },
   }))
   .actions(self => ({
-    getTourneyDetails(tournamentId, serverId, gameType, serverURL) {
+    getMainTourneyDetails(tournamentId, serverId, gameType, serverURL) {
       const tourneyConnector = self.lobbyConnector.getTourneyConnector(
         tournamentId,
         serverId,
@@ -92,21 +92,21 @@ export const TourneyDetailsModel = types
         tourneyConnector.removeListener('tournamentStakeDetails', stakeDetailsListener)
       }
 
-      const tourneyDetailsListener = data => {
+      const MainTourneyDetailsListener = data => {
         self.setData(data)
-        tourneyConnector.removeListener('tourneyDetailsResponse', tourneyDetailsListener)
+        tourneyConnector.removeListener('MainTourneyDetailsResponse', MainTourneyDetailsListener)
       }
 
       try {
         self.isLoading = true
         tourneyConnector.on('tournamentStakeDetails', stakeDetailsListener)
-        tourneyConnector.on('tourneyDetailsResponse', tourneyDetailsListener)
+        tourneyConnector.on('MainTourneyDetailsResponse', MainTourneyDetailsListener)
         tourneyConnector.getDetails(tournamentId, serverId, gameType)
       } catch (err) {
-        console.log('Error at getTourneyDetails: ', err)
+        console.error('Error at getMainTourneyDetails: ', err)
         self.isLoading = false
-        tourneyConnector.removeListener('tourneyDetailsResponse', stakeDetailsListener)
-        tourneyConnector.removeListener('tournamentStakeDetails', tourneyDetailsListener)
+        tourneyConnector.removeListener('MainTourneyDetailsResponse', stakeDetailsListener)
+        tourneyConnector.removeListener('tournamentStakeDetails', MainTourneyDetailsListener)
       }
     },
 
@@ -126,10 +126,10 @@ export const TourneyDetailsModel = types
         tourneyConnector.on('tourneyRegStatus', tourneyRegListener)
         tourneyConnector.setUserRegistrationStatus(action, tournamentId, serverId, gameType)
       } catch (err) {
-        console.log('Error at setTourneyRegistration: ', err)
+        console.error('Error at setTourneyRegistration: ', err)
         tourneyConnector.removeListener('tourneyRegStatus', tourneyRegListener)
       }
     },
   }))
 
-export interface TourneyDetails extends Instance<typeof TourneyDetailsModel> {}
+export interface MainTourneyDetails extends Instance<typeof MainTourneyDetailsModel> {}

@@ -1,7 +1,8 @@
-import React, { useCallback, useRef, memo } from 'react'
-import { Animated, TouchableOpacity, ViewStyle } from 'react-native'
+import React, { useRef, memo } from 'react'
+import { Animated, TouchableOpacity } from 'react-native'
 
-import styles, { shadow } from './card-view.styles'
+import { CardViewProps } from './card-view.props'
+import { styles, shadow } from './card-view.styles'
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
@@ -9,21 +10,12 @@ const MIN_ELEVATION = 1
 const MAX_ELEVATION = 20
 const DEFAULT_SPEED = 75
 
-export interface CardViewProps {
-  children: React.ReactNode,
-  style?: ViewStyle | ViewStyle[],
-  disabled?: boolean,
-  onPress?: () => void,
-  speed?: number
-}
-
 export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
   const { children, style, disabled, onPress, speed = DEFAULT_SPEED } = props
 
   const animated = useRef(new Animated.Value(1)).current
 
   const shadowActive = () => {
-    // console.log('shadowActive')
     Animated.timing(animated, {
       toValue: 1,
       duration: speed,
@@ -32,7 +24,6 @@ export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
   }
 
   const shadowInActive = () => {
-    // console.log('shadowInActive')
     Animated.timing(animated, {
       toValue: 0,
       duration: speed,
@@ -48,9 +39,9 @@ export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
       onPressIn={shadowActive}
       onPressOut={shadowInActive}
       style={[
-        styles.container,
+        styles.Container,
         style,
-        disabled ? styles.disabled : shadow(animated),
+        disabled ? styles.Disabled : shadow(animated),
         {
           transform: [{
             translateY: Animated.multiply(animated, 5)

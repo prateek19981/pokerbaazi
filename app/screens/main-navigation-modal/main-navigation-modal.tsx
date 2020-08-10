@@ -1,0 +1,44 @@
+import * as React from 'react'
+import { View, Text, TouchableOpacity } from 'react-native'
+
+import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
+import { styles } from './main-navigation-modal.styles'
+import CrossIcon from './assets/cross-icon.svg'
+import { BlurView } from 'expo-blur'
+
+export interface ModalProps {
+  activeRoute: string
+}
+
+export const MainNavigationModal: React.FunctionComponent<ModalProps> = observer(props => {
+  const navigation = useNavigation()
+  const { activeRoute = 'GuestLoginPassword' } = props
+  return (
+    <BlurView tint={'dark'} intensity={80} style={styles.BlurView}>
+      <View style={styles.ContentContainer}>
+        <TouchableOpacity>
+          <Text style={styles.Text}>Home</Text>
+        </TouchableOpacity>
+        <TouchableOpacity>
+          <Text style={[styles.Text, activeRoute === 'GuestLoginPassword' && styles.ActiveText]}>Cash Games</Text>
+        </TouchableOpacity>
+        <TouchableOpacity>
+          <Text style={styles.Text}>Tournaments</Text>
+        </TouchableOpacity>
+        <TouchableOpacity>
+          <Text style={styles.Text}>OFC</Text>
+        </TouchableOpacity>
+        <TouchableOpacity>
+          <Text style={styles.Text}>Freerolls & Practice</Text>
+        </TouchableOpacity>
+        <TouchableOpacity>
+          <Text style={styles.Text}>Sit & Go</Text>
+        </TouchableOpacity>
+      </View>
+      <TouchableOpacity onPress={() => navigation.goBack()} style={styles.CrossIconStyle}>
+        <CrossIcon/>
+      </TouchableOpacity>
+    </BlurView>
+  )
+})

@@ -1,4 +1,4 @@
-import * as SFSMethods from '../../../services/connector-new/methods/sfs-connector-methods'
+import * as SFSMethods from '../../../services/connector-sfs/methods/sfs-connector-methods'
 import * as tableEvents from '../../../utils/animation-events'
 
 export const getNumberOfCards = (gameType: number) => {

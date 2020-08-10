@@ -4,21 +4,26 @@ import { Text, View } from 'react-native'
 // import { useStores } from "../models"
 import { styles } from './table-modals.styles'
 
-import { ModalAddon } from './../../../app/components/modal-addon/modal-addon'
-import { ModalCommon } from './../../../app/components/modal-common/modal-common'
-import { ModalMiniTournament } from './../../../app/components/modal-mini-tournament/modal-mini-tournament'
-import { ModalOpponent } from './../../../app/components/modal-opponent/modal-opponent'
-import { ModalRebuy } from './../../../app/components/modal-rebuy/modal-rebuy'
-import { ModalTheme } from './../../../app/components/modal-theme/modal-theme'
-import { ModalTopup } from './../../../app/components/modal-topup/modal-topup'
-import { ModalTournamentBreak } from './../../../app/components/modal-tournament-break/modal-tournament-break'
-import { ModalTournamentRebuy } from './../../../app/components/modal-tournament-rebuy/modal-tournament-rebuy'
-import { ModalTourney } from './../../../app/components/modal-tourney/modal-tourney'
-import { ModalTableSettings } from './../../../app/components/modal-table-settings/modal-table-settings'
-import { ModalGameTableStats } from './../../../app/components/modal-game-table-stats/modal-game-table-stats'
+import { Button } from 'react-native-elements'
+
+import {
+  TableModalAddon,
+  TableModalCommon,
+  TableModalGameTableStats,
+  TableModalMiniTourney,
+  TableModalOpponent,
+  TableModalRebuy,
+  TableModalSettings,
+  TableModalTheme,
+  TableModalTopup,
+  TableModalTourneyBreak,
+  TableModalTourneyRebuy,
+  TableModalTourney,
+} from './../../../app/screens'
 
 interface TableModalsProps {
   visible: boolean
+
   toggleModal: () => void
 }
 
@@ -43,8 +48,8 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
   return (
     <View style={styles.table}>
       <View style={{ opacity: showOpponentPopup ? 1 : 0 }}>
-        <ModalOpponent
-          routeName={'Tournament'}
+        <TableModalOpponent
+          routeName={'Tourney'}
           keyName={'opponent'}
           visible={showOpponentPopup}
           toggleModal={() => {
@@ -53,7 +58,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
         />
       </View>
       <View style={{ opacity: showSelfPopup ? 1 : 0 }}>
-        <ModalOpponent
+        <TableModalOpponent
           routeName={'CashGame'}
           keyName={'self'}
           visible={showSelfPopup}
@@ -61,32 +66,32 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
         />
       </View>
       <View style={{ opacity: showTopupPopup ? 1 : 0 }}>
-        <ModalTopup
+        <TableModalTopup
           visible={showTopupPopup}
           toggleModal={() => setTopupPopup(!showTopupPopup)}
         />
       </View>
       <View style={{ opacity: showRebuyPopup ? 1 : 0 }}>
-        <ModalTournamentRebuy
+        <TableModalTourneyRebuy
           visible={showRebuyPopup}
           toggleModal={() => setRebuyPopup(!showRebuyPopup)}
         />
       </View>
       <View style={{ opacity: showBreakPopup ? 1 : 0 }}>
-        <ModalTournamentBreak
+        <TableModalTourneyBreak
           addOnBreak={false}
           visible={showBreakPopup}
           toggleModal={() => setBreakPopup(!showBreakPopup)}
         />
       </View>
       <View style={{ opacity: showAddonPopup ? 1 : 0 }}>
-        <ModalAddon
+        <TableModalAddon
           visible={showAddonPopup}
           toggleModal={() => setAddonPopup(!showAddonPopup)}
         />
       </View>
       <View style={{ opacity: showBlindPopup ? 1 : 0 }}>
-        <ModalTourney
+        <TableModalTourney
           titleKey="Blind"
           blindStructure="Money"
           visible={showBlindPopup}
@@ -94,7 +99,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
         />
       </View>
       <View style={{ opacity: showItmPopup ? 1 : 0 }}>
-        <ModalTourney
+        <TableModalTourney
           titleKey="ITM"
           descriptiveText="LessThanEqualThree"
           visible={showItmPopup}
@@ -102,7 +107,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
         />
       </View>
       <View style={{ opacity: showBountyPopup ? 1 : 0 }}>
-        <ModalTourney
+        <TableModalTourney
           titleKey="ITM"
           tourneyBounty={true}
           visible={showBountyPopup}
@@ -110,58 +115,58 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
         />
       </View>
       <View style={{ opacity: showDoubleRebuyPopup ? 1 : 0 }}>
-        <ModalRebuy
+        <TableModalRebuy
           routeKey="Double Re-buy"
           visible={showDoubleRebuyPopup}
           toggleModal={() => setDoubleRebuyPopup(!showDoubleRebuyPopup)}
         />
       </View>
       <View style={{ opacity: showCommonPopup ? 1 : 0 }}>
-        <ModalCommon
+        <TableModalCommon
           visible={showCommonPopup}
           toggleModal={() => setCommonPopup(!showCommonPopup)}
         />
       </View>
       <View style={{ opacity: showThemePopup ? 1 : 0 }}>
-        <ModalTheme
+        <TableModalTheme
           visible={showThemePopup}
           toggleModal={() => setThemePopup(!showThemePopup)}
         />
       </View>
       <View style={{ opacity: showMiniLobbyPopup ? 1 : 0 }}>
-        <ModalMiniTournament
+        <TableModalMiniTourney
           visible={showMiniLobbyPopup}
           toggleModal={() => setMiniLobbyPopup(!showMiniLobbyPopup)}
         />
       </View>
       <View style={{ opacity: showTableSettingsPopup ? 1 : 0 }}>
-        <ModalTableSettings
+        <TableModalSettings
           visible={showTableSettingsPopup}
           toggleModal={() => setTableSettingsPopup(!showTableSettingsPopup)}
         />
       </View>
       <View style={{ opacity: showGameStats ? 1 : 0 }}>
-        <ModalGameTableStats
+        <TableModalGameTableStats
           visible={showGameStats}
           toggleModal={() => setGameStats(!showGameStats)}
         />
       </View>
       <View style={styles.MarkupContainer}>
-        <Text style={styles.MarkupButton} onPress={() => { setModalLayer(false); setOpponentPopup(true) }}>Opponent</Text>
-        <Text style={styles.MarkupButton} onPress={() => { setModalLayer(false); setSelfPopup(true) }}>Self</Text>
-        <Text style={styles.MarkupButton} onPress={() => { setModalLayer(false); setTopupPopup(true) }}>Topup</Text>
-        <Text style={styles.MarkupButton} onPress={() => { setModalLayer(false); setRebuyPopup(true) }}>Rebuy</Text>
-        <Text style={styles.MarkupButton} onPress={() => { setModalLayer(false); setBreakPopup(true) }}>Break</Text>
-        <Text style={styles.MarkupButton} onPress={() => { setModalLayer(false); setAddonPopup(true) }}>Addon</Text>
-        <Text style={styles.MarkupButton} onPress={() => { setModalLayer(false); setBlindPopup(true) }}>Blind</Text>
-        <Text style={styles.MarkupButton} onPress={() => { setModalLayer(false); setItmPopup(true) }}>ITM</Text>
-        <Text style={styles.MarkupButton} onPress={() => { setModalLayer(false); setBountyPopup(true) }}>Bounty</Text>
-        <Text style={styles.MarkupButton} onPress={() => { setModalLayer(false); setDoubleRebuyPopup(true) }}>Rebuy</Text>
-        <Text style={styles.MarkupButton} onPress={() => { setModalLayer(false); setThemePopup(true) }}>Theme</Text>
-        <Text style={styles.MarkupButton} onPress={() => { setModalLayer(false); setCommonPopup(true) }}>Common Popup</Text>
-        <Text style={styles.MarkupButton} onPress={() => { setModalLayer(false); setMiniLobbyPopup(true) }}>Mini Lobby</Text>
-        <Text style={styles.MarkupButton} onPress={() => { setModalLayer(false); setTableSettingsPopup(true) }}>Settings</Text>
-        <Text style={styles.MarkupButton} onPress={() => { setModalLayer(false); setGameStats(true) }}>Game Stats</Text>
+        <Button title="Opponent" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setOpponentPopup(true) }}/>
+        <Button title="Self" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setSelfPopup(true) }}/>
+        <Button title="Topup" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setTopupPopup(true) }}/>
+        <Button title="Rebuy" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setRebuyPopup(true) }}/>
+        <Button title="Break" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setBreakPopup(true) }}/>
+        <Button title="Addon" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setAddonPopup(true) }}/>
+        <Button title="Blind" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setBlindPopup(true) }}/>
+        <Button title="ITM" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setItmPopup(true) }}/>
+        <Button title="Bounty" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setBountyPopup(true) }}/>
+        <Button title="Rebuy" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setDoubleRebuyPopup(true) }}/>
+        <Button title="Theme" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setThemePopup(true) }}/>
+        <Button title="Common Popup" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setCommonPopup(true) }}/>
+        <Button title="Mini Lobby" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setMiniLobbyPopup(true) }}/>
+        <Button title="Settings" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setTableSettingsPopup(true) }}/>
+        <Button title="Game Stats" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setGameStats(true) }}/>
       </View>
     </View>
   )

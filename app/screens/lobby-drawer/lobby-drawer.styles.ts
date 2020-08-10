@@ -1,0 +1,102 @@
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '../../theme'
+import { Device } from '../../utils'
+
+export const styles = StyleSheet.create({
+
+  Wrapper: {
+    flex: 1,
+    backgroundColor: colors.palette.greyFA,
+  } as ViewStyle,
+
+  UserInfoContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingBottom: 24
+  } as ViewStyle,
+
+  AvatarImage: {
+    width: 48,
+    height: 48,
+    marginLeft: 16,
+    marginRight: 8,
+  } as ImageStyle,
+
+  UserDetails: {
+    flexDirection: 'column',
+  } as ViewStyle,
+
+  UserNickname: {
+    marginLeft: 8,
+  } as ViewStyle,
+
+  UserLevel: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  UserLevelIcon: {
+    width: 34,
+    height: 26,
+    marginLeft: 2,
+  } as ImageStyle,
+
+  UserLevelText: {
+    marginLeft: 0,
+  } as TextStyle,
+
+  ProfileArrow: {
+    flex: 1,
+    alignItems: 'flex-end',
+    marginRight: 24,
+  } as ViewStyle,
+
+  ContentContainer: {
+    flex: 1,
+  } as ViewStyle,
+
+  Button: {
+    flexDirection: 'row',
+    marginLeft: 24,
+    marginTop: 16,
+    marginBottom: 16,
+  } as ViewStyle,
+
+  MenuItemText: {
+    marginLeft: 16,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.black,
+  } as TextStyle,
+
+  HelpContainer: {
+    justifyContent: 'flex-end',
+    marginBottom: 24,
+    alignItems: 'center',
+    height: 75,
+  } as ViewStyle,
+
+  HelpIconText: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  HelpText: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.black,
+    marginLeft: 8,
+  } as TextStyle,
+
+  HelpArrow: {
+    marginLeft: 8,
+  },
+
+  AppVersionText: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.greyFC,
+    marginTop: 12,
+  } as TextStyle,
+
+})
