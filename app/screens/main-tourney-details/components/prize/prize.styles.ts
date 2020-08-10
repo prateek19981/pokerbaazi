@@ -1,4 +1,4 @@
-import { ImageStyle, PixelRatio, Platform, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, PixelRatio, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../../../theme'
 import { Device } from '../../../../utils'
 
@@ -6,14 +6,14 @@ const screenWidth = Device.screenWidth
 const screenHeight = Device.screenHeight
 
 export const widthPercentageToDP = (widthPercentAndroid, widthPercentIos) => {
-  if (Platform.OS === 'android') {
+  if (Device.isAndroid) {
     return PixelRatio.roundToNearestPixel((screenWidth * widthPercentAndroid) / 100)
   }
   return PixelRatio.roundToNearestPixel((screenWidth * widthPercentIos) / 100)
 }
 
 export const heightPercentageToDP = (heightPercentAndroid, heightPercentIos) => {
-  if (Platform.OS === 'android') {
+  if (Device.isAndroid) {
     return PixelRatio.roundToNearestPixel((screenHeight * heightPercentAndroid) / 100)
   }
   return PixelRatio.roundToNearestPixel((screenHeight * heightPercentIos) / 100)

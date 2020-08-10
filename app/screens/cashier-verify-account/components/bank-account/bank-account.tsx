@@ -5,7 +5,6 @@ import {
   InteractionManager,
   Keyboard,
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   Text,
   TouchableOpacity,

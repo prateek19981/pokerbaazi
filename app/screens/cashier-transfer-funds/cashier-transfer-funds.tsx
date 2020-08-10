@@ -3,7 +3,6 @@ import { useRef, useState } from 'react'
 import {
   Keyboard,
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   StatusBar,
   Text,

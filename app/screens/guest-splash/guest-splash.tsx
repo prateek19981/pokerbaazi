@@ -7,6 +7,8 @@ import FastWithdrawalIcon from './assets/fast_withdrawals.svg'
 import CleanGamePlayIcon from './assets/clean_gameplay.svg'
 import SecureAppIcon from './assets/secure_app.svg'
 
+import { useNavigation } from '@react-navigation/native'
+
 import { styles } from './guest-splash.styles'
 
 const logo = require('./assets/logo.png')
@@ -16,9 +18,14 @@ export interface SplashScreenProps {
 }
 
 export const GuestSplash: React.FunctionComponent<SplashScreenProps> = () => {
+  const navigation = useNavigation()
+
   useEffect(() => {
-    const interval = setInterval(() => {
-      clearInterval(interval)
+    // const interval = setInterval(() => {
+    //   clearInterval(interval)
+    // }, 2000)
+    setTimeout(() => {
+     return navigation.navigate('GuestWelcome')
     }, 2000)
   }, [])
   return (

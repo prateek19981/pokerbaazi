@@ -1,4 +1,4 @@
-import { StyleSheet, ColorPropType, Platform, ViewStyle } from 'react-native'
+import { StyleSheet, ColorPropType, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../theme'
 
 export const styles = StyleSheet.create({
