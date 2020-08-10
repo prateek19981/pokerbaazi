@@ -519,15 +519,6 @@ export const GameTable = types
      */
     tournamentName: types.string,
   })
-  .actions(self => ({
-    // setRoomDetails(roomId, tournamentId, serverId, lobbyId, tournamentName) {
-    //   self.roomId = roomId
-    //   self.serverId = serverId
-    //   self.tournamentId = tournamentId
-    //   self.tournamentName = tournamentName
-    //   console.log('self.roomId', self.roomId, self.serverId, self.tournamentId, self.gameType)
-    // },
-  }))
   .views(self => ({
     get lobbyConnector() {
       return getParent<RootStore>(self, 2).lobbyConnector
@@ -549,7 +540,6 @@ export const GameTable = types
     },
     emitDataToAnimationApi({ uiEvent, dataHandler, updateModel }: any, data: any) {
       const tableConnector = self.tableConnector
-      console.log(uiEvent)
       switch (uiEvent) {
         case SFSMethods.GAME_READY:
           tableConnector.emit(tableEvents.DEAL_CARDS, {
@@ -633,7 +623,6 @@ export const GameTable = types
       }
     },
     setUserStatedBadge(data: any, identifier: any) {
-      // console.log('setUserStatedBadge', data, identifier)
       self.seatInfoDataList.map(ele => {
         if (ele.seatId === data.seatId) {
           if (identifier === 'connectionState') {
@@ -679,7 +668,6 @@ export const GameTable = types
   }))
   .actions(self => {
     const tableConnector = self.tableConnector
-
     const responseHandler = flow(function*() {
       tableConnector.on('userStateChangeResponse', data => {
         self.setUserStatedBadge(data, 'connectionState')
@@ -1037,8 +1025,16 @@ export const GameTable = types
           self.gameType,
           self.lobbyId,
         )
-        getParent<RootStore>(self, 2).createGameTableConnection()
-        return res
+        if (res) {
+          return getParent<RootStore>(self, 2).createGameTableConnection(
+            res.id,
+            res.tournamentId,
+            +res.serverId,
+            res.lobbyId,
+          )
+        } else {
+          console.log('No similar table found')
+        }
       } catch (err) {
         console.error('Error at similarTableRequest() in game-table-model ', err)
       }

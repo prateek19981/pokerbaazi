@@ -184,7 +184,7 @@ export const RootStoreModel = types
         lobbyId,
       })
       self.GameTables.get(tableConnector.getId()).responseHandler()
-      self.GameTables.get(tableConnector.getId()).initRequest()
+      self.GameTables.get(tableConnector.getId()).init()
       return tableConnector.getId()
     }),
     removeGameTableConnection: flow(function*(tableKeyHash) {

@@ -38,11 +38,11 @@ const Tab = createMaterialTopTabNavigator()
 const GameTable: React.FunctionComponent<GameTable> = ({ route }) => {
   const store = useStores()
   const { table, leaveTable } = route.params
-  const tableConnector = useRef(store.GameTables.get(table.tableId)).current
-  console.log(route)
+  const tableConnector = useRef(store.GameTables.get(table.tableId).tableConnector).current
+
   useEffect(() => {
     animationEvent.forEach(ele => {
-      tableConnector.on(ele, data => console.log(data))
+      tableConnector.on(ele, data => console.log(table.tableId, ': ', ele))
     })
   }, [])
 
@@ -87,6 +87,7 @@ interface HeaderProps {
   position?: number
   tables?: Array<string>
   setTables?: (arg) => void
+  joinSimilar
 }
 
 export const TableTabBar: React.FunctionComponent<HeaderProps> = ({
@@ -96,6 +97,7 @@ export const TableTabBar: React.FunctionComponent<HeaderProps> = ({
   position,
   tables,
   setTables,
+  joinSimilar,
 }) => {
   const navigationApp = useNavigation()
   const [isCrossFadeAnim, triggerCrossFadeAnim] = useState<boolean>(true)
@@ -144,27 +146,25 @@ export const TableTabBar: React.FunctionComponent<HeaderProps> = ({
             justifyContent: 'center',
             alignItems: 'center',
           }}
-          onPress={() =>
-            setTables([...tables, { title: `Table ${state.routes.length + 1}`, id: 'id' }])
-          }
+          onPress={() => joinSimilar(tables[state.index].tableId)}
         >
           <Text style={{}}>Join Similar</Text>
         </TouchableOpacity>
-      ) : (
-        <TouchableOpacity
-          style={{
-            borderWidth: 2,
-            borderRadius: 40,
-            width: 60,
-            height: 40,
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}
-          onPress={() => setTables(tables.slice(0, 1))}
-        >
-          <Text style={{}}>Leave</Text>
-        </TouchableOpacity>
-      )}
+      ) : null
+      // <TouchableOpacity
+      //   style={{
+      //     borderWidth: 2,
+      //     borderRadius: 40,
+      //     width: 60,
+      //     height: 40,
+      //     justifyContent: 'center',
+      //     alignItems: 'center',
+      //   }}
+      //   onPress={() => setTables(tables.slice(0, 1))}
+      // >
+      //   <Text style={{}}>Leave</Text>
+      // </TouchableOpacity>
+      }
     </View>
   )
 }
@@ -176,18 +176,15 @@ storiesOf('Poker Story', module).add('Game Table Story', () => {
 
   useEffect(() => {
     ;(async () => {
-      const tableId = await store.createGameTableConnection(1, 1, 1, 1)
+      const tableId = await store.createGameTableConnection(103329, 1, 1, 1)
       console.log('tableId', tableId)
       setTables([{ title: 'Table 1', tableId }])
     })()
-
-    // setId([...id, tableId])
   }, [])
 
-  const joinSimilar = async (id, data) => {
-    const res = await store.GameTables.get(id).similarTableRequest(1, 1, 1)
-    const tableId = store.createGameTableConnection(1, 1, 1, 1)
-    // setTables([...tables, { title: 'Table', id: id }])
+  const joinSimilar = async id => {
+    const tableId = await store.GameTables.get(id).getSimilarTable()
+    setTables([...tables, { title: 'Table', tableId }])
   }
 
   const leaveTable = id => {
@@ -213,9 +210,9 @@ storiesOf('Poker Story', module).add('Game Table Story', () => {
             return (
               <Tab.Screen
                 key={`table_${index}`}
-                name={table.title}
+                name={`table_${index}`}
                 component={GameTable}
-                initialParams={{ table: table, leaveTable: leaveTable }}
+                initialParams={{ table: table, leaveTable: leaveTable, joinSimilar: joinSimilar }}
               />
             )
           })}
