@@ -71,25 +71,38 @@ export const TourneyListModel = types
     return { setList, updateList }
   })
   .actions(self => {
-    const getTourneyList = flow(function*() {
+    const fetch = flow(function*() {
+      yield self.lobbyConnector.getTableGroupList(lobbyType.tourney, 1)
+    })
+
+    const subscribe = flow(function*() {
       self.isLoading = true
 
       const groupListListener = data => {
         self.setList(data)
+      }
+
+      const refreshTourneyListListener = data => {
+        self.updateList(data)
+      }
+
+      const unsubscribe = () => {
         self.lobbyConnector.removeListener('tourneyGroupListResponse', groupListListener)
+        self.lobbyConnector.removeListener('refreshTourneyList', refreshTourneyListListener)
       }
 
       try {
         self.lobbyConnector.on('tourneyGroupListResponse', groupListListener)
-        self.lobbyConnector.on('refreshTourneyList', data => self.updateList(data))
-        yield self.lobbyConnector.getTableGroupList(lobbyType.tourney, 1)
+        self.lobbyConnector.on('refreshTourneyList', refreshTourneyListListener)
+        yield fetch()
       } catch (err) {
         console.error('Error at getTourneyList: ', err)
         self.isLoading = false
-        self.lobbyConnector.removeListener('tourneyGroupListResponse', groupListListener)
-        self.lobbyConnector.removeListener('refreshTourneyList', () => {})
+        unsubscribe()
       }
+
+      return unsubscribe
     })
 
-    return { getTourneyList }
+    return { subscribe, fetch }
   })

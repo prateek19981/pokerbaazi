@@ -25,15 +25,13 @@ export const TabAll: React.FunctionComponent<LobbyExploreScreenProps> = observer
   const [pullToRefresh, setPullToRefresh] = useState(false)
   const store = useStores()
   const tourney = store.TourneyStore.tourney
-  const { isLoading, filterDetails, list, filteredList, getTourneyList } = tourney
+  const { isLoading, filterDetails, list, filteredList, fetch } = tourney
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
-      getTourneyList()
       NetInfo.fetch().then(state => {
         setInternetConnectionStatus(!state.isConnected)
       })
-      getTourneyList()
       setTimeout(() => {
         setLoader(false)
       }, 1000)
@@ -59,7 +57,7 @@ export const TabAll: React.FunctionComponent<LobbyExploreScreenProps> = observer
       ) : (
         <MainTourneysList
           tourneyList={filteredList}
-          getTourneyList={getTourneyList}
+          getTourneyList={fetch}
           setPullToRefresh={setPullToRefresh}
           pullToRefresh={pullToRefresh}
         />
