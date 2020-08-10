@@ -1018,8 +1018,17 @@ export const GameTable = types
           self.gameType,
           self.lobbyId,
         )
-        getParent<RootStore>(self, 2).createGameTableConnection()
-        return res
+        if (res) {
+          return getParent<RootStore>(self, 2).createGameTableConnection(
+            res.id,
+            res.tournamentId,
+            +res.serverId,
+            res.lobbyId,
+          )
+        } else {
+          console.log('No similar table found')
+          return null
+        }
       } catch (err) {
         console.error('Error at getSimilarTable() in game-table-model ', err)
       }

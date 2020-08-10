@@ -9,16 +9,8 @@ export default {
     title: 'Observe Table',
     backgroundColor: colors.palette.redC5,
   },
-  5: {
-    title: 'Finished',
-    backgroundColor: colors.palette.redC5,
-  },
-  6: {
-    title: 'Cancelled',
-    backgroundColor: colors.palette.redC5,
-  },
   8: {
     title: 'Late Reg',
     backgroundColor: colors.palette.green0F,
-  }
+  },
 }
