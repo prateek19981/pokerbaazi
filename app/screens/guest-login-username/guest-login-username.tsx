@@ -1,12 +1,10 @@
 import * as React from 'react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   // InteractionManager,
   Keyboard,
-  KeyboardAvoidingView,
   Platform,
   ScrollView,
-  StatusBar,
   Text,
   TouchableOpacity,
   View,
@@ -18,11 +16,12 @@ import Google from './assets/google-logo.svg'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { styles } from './guest-login-username.styles'
-import { colors } from '../../../app/theme'
 import { validate } from '../../../app/utils/validate'
 import { Button } from 'react-native-elements'
 import { BetterInput } from '../../components'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
+import * as SecureStore from 'expo-secure-store'
+import { USER_NAME } from '../../models'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 
@@ -56,7 +55,15 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   //     return () => task.cancel()
   //   }, []),
   // )
-
+  useEffect(() => {
+    if (__DEV__) {
+      ;(async () => {
+        const userName = await SecureStore.getItemAsync(USER_NAME)
+        setEmailMobileUsername(userName || '')
+      })()
+    }
+    return () => {}
+  }, [])
   const onSubmit = () => {
     Keyboard.dismiss()
     const error = validate(userNameConstraints, { emailMobileUsername })
@@ -128,6 +135,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
               errorText={errorMsgForEmailMobileUsername}
               onChangeText={handleOnTextChange}
               onSubmitEditing={onSubmit}
+              autoFocus={true}
               reference={null}
             />
           </View>
