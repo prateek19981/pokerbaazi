@@ -91,11 +91,11 @@ export const SwipeModal: FunctionComponent<ModalProps> = memo(({ title, children
             hitSlop={styles.HitSlop}
           />
           <View style={styles.ModalContainer}>
-            <TouchableOpacity onPress={close}>
+            <TouchableWithoutFeedback onPress={close}>
               <View style={styles.ModalHeaderContainer}>
                 <Text style={styles.ModalHeaderTitle}> { title } </Text>
               </View>
-            </TouchableOpacity>
+            </TouchableWithoutFeedback>
             <View>
               {children}
             </View>

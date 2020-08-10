@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
 
   ButtonContainer: {
     flex: 1,
-    height: 70,
+    marginTop: 10,
     alignItems: "center",
     justifyContent: "center",
   } as ViewStyle,
