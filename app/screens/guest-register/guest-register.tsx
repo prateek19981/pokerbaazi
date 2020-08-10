@@ -11,6 +11,8 @@ import {
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
+import { useNavigation } from '@react-navigation/native'
+
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
 import { styles } from './guest-register.styles'
@@ -24,6 +26,7 @@ const buttonActiveOpacity = 0.6
 const maxLengthMobNumber = 10
 
 export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => {
+  const navigation = useNavigation()
   const [mobile, setMobile] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -132,7 +135,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
             style={styles.RegistrationButton}
-            onPress={onSubmit}
+            onPress={() => navigation.navigate('GuestOneTimePassword')}
           >
             <Text style={styles.RegisterButtonText}>REGISTER</Text>
           </TouchableOpacity>
@@ -159,7 +162,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
           <TouchableOpacity
             hitSlop={styles.HitSlop}
             activeOpacity={buttonActiveOpacity}
-            onPress={() => {}}
+            onPress={() => navigation.navigate('GuestRegisterInvite')}
           >
             <Text style={styles.LoginTextOne}>Invited by a friend?</Text>
             <Text style={styles.LoginTextTwo}>Enter Code</Text>
@@ -167,7 +170,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
           <TouchableOpacity
             hitSlop={styles.HitSlop}
             activeOpacity={buttonActiveOpacity}
-            onPress={() => {}}
+            onPress={() => navigation.navigate('GuestLoginUsername')}
           >
             <Text style={styles.LoginTextOne}>Already a user?</Text>
             <Text style={[styles.LoginTextTwo, styles.LoginTextPosition]}>Login</Text>

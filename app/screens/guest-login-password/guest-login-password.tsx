@@ -102,14 +102,14 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
             <TouchableOpacity
               activeOpacity={BUTTON_ACTIVE_OPACITY}
               style={styles.ForgotPasswordView}
-              onPress={() => {}}
+              onPress={() => navigation.navigate('GuestResetPassword')}
             >
               <Text style={styles.ForgetPasswordText}>Forgot Password?</Text>
             </TouchableOpacity>
             <TouchableOpacity
               activeOpacity={BUTTON_ACTIVE_OPACITY}
               style={styles.LoginWithPhoneView}
-              onPress={() => {}}
+              onPress={() => navigation.navigate('GuestVerifyMobile')}
             >
               <Text style={styles.LoginText}>Login using phone number</Text>
             </TouchableOpacity>

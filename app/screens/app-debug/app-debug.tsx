@@ -26,6 +26,12 @@ export const AppDebug: React.FunctionComponent = observer(props => {
       description: 'Develop and prototype new components',
     },
     {
+      enabled: true,
+      path: 'GuestSplash',
+      title: 'Guest',
+      description: 'Develop and prototype new components',
+    },
+    {
       enabled: false,
       path: 'Tests',
       title: 'Application Components',
