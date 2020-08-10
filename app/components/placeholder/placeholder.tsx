@@ -1,59 +1,162 @@
-import * as React from 'react'
-import { Animated, View } from 'react-native'
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import { styles } from './placeholder.styles'
+import React, { memo, useEffect, useRef, useState } from 'react'
+import { Animated, Easing, View } from 'react-native'
 import { PlaceholderProps } from './placeholder.props'
+import { styles } from './placeholder.styles'
+import { Device } from '../../utils'
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors as appColors } from '../../theme'
 
+const windowWidth = Device.screenWidth
+const windowHeight = Device.screenHeight
+
+const animateValue = new Animated.Value(0)
+const fadeValue = new Animated.Value(1)
 const AnimatedSvg = Animated.createAnimatedComponent(Svg)
 
-export const Placeholder: React.FunctionComponent<PlaceholderProps> = React.memo((props) => {
+const PlaceholderView: React.FunctionComponent<PlaceholderProps> = props => {
   const {
-    style,
-    width = null,
-    height = null,
+    visible,
+    placeholders,
+    containerStyle,
+    fadeDuration = 150,
+    tileHeight,
+    itemsOnOneTile,
+    duration = 5000,
+    fadeDelay = 0,
+    angle = 70,
+    onAnimationFinished,
     colors = [appColors.palette.greyC5, appColors.palette.greyEB, appColors.palette.greyC5],
     backgroundColor = appColors.palette.greyC5,
-    location = [0.10, 0.5, 0.90],
-    animateValue,
-    animationProps,
-    opacity,
-    top,
-    left,
+    location = [0.1, 0.5, 0.9],
   } = props
 
-  if (colors.length !== location.length) {
-    throw new Error('Placeholder: Length of colors and location props should be equal')
-  }
-  const { x1 = 0, y1 = 0, x2 = 1, y2 = 1, startPosition = 0, endPosition = 0 } = animationProps || {}
+  const [animationData, setAnimationData] = useState([])
+  const shimmerAnimation = useRef(
+    Animated.loop(
+      Animated.timing(animateValue, {
+        toValue: 1,
+        duration,
+        easing: Easing.linear,
+        useNativeDriver: true,
+      }),
+    ),
+  ).current
 
-  const animateValueX = animateValue.interpolate({
-    inputRange: [0, 1],
-    outputRange: [startPosition, endPosition],
+  const fadeOutAnimation = Animated.timing(fadeValue, {
+    toValue: 0,
+    duration: fadeDuration,
+    delay: fadeDelay,
+    useNativeDriver: true,
   })
 
-  return (
-    <View
-      style={[styles.Wrapper, { width, height, backgroundColor, top, left, ...style }]}
-    >
+  const setPlaceholderVisibility = () => {
+    fadeOutAnimation.start(({ finished }) => {
+      if (finished) {
+        !!onAnimationFinished && onAnimationFinished()
+      }
+    })
+  }
+
+  const getShimmerHorizontalShift = height => {
+    const radius = height / Math.sin((angle * Math.PI) / 180)
+    return radius * Math.cos((angle * Math.PI) / 180)
+  }
+
+  const onTileMeasure = () => {
+    const tileItemsMeasures = []
+    for (let index = 0; index < itemsOnOneTile; index++) {
+      const { top: y, height, width } = placeholders[index]
+      const x =
+        placeholders[index].left +
+        Number(containerStyle ? containerStyle.marginLeft || containerStyle.marginHorizontal : 0)
+
+      const travelDistance = getShimmerHorizontalShift(windowHeight) + windowWidth
+      const centerX = x + width / 2
+      const factorX = 16 / width
+      const factorY = 16 / height
+      const angleX = Math.sin(angle * (Math.PI / 180)) * factorX
+      const angleY = Math.cos(angle * (Math.PI / 180)) * factorY
+
+      for (let tileIndex = 0; tileIndex < placeholders.length / itemsOnOneTile; tileIndex++) {
+        const centerY = y + tileHeight * tileIndex + height / 2
+        const animationShift = getShimmerHorizontalShift(centerY)
+        tileItemsMeasures[tileIndex * itemsOnOneTile + index] = {
+          x1: 0.5 - angleX,
+          y1: 0.5 - angleY,
+          x2: 0.5 + angleX,
+          y2: 0.5 + angleY,
+          startPosition: -centerX - animationShift,
+          endPosition: -centerX - animationShift + travelDistance,
+        }
+      }
+    }
+    setAnimationData([...tileItemsMeasures])
+    shimmerAnimation.start()
+  }
+
+  useEffect(() => {
+    fadeValue.setValue(1)
+    onTileMeasure()
+    return () => {
+      shimmerAnimation.stop()
+      onAnimationFinished && onAnimationFinished()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (visible) {
+      fadeValue.setValue(1)
+    } else {
+      setPlaceholderVisibility()
+    }
+  }, [visible])
+
+  const renderPlaceholderItem = (item, index) => {
+    const { width, height, top, left } = item || {}
+    const { x1 = 0, y1 = 0, x2 = 1, y2 = 1, startPosition = 0, endPosition = 0 } = animationData[index] || {}
+    const animateValueX = animateValue.interpolate({
+      inputRange: [0, 1],
+      outputRange: [startPosition, endPosition],
+    })
+
+    return (
       <View
-        style={[styles.ContentContainer, { width, height }]}
+        key={`Placeholder${index}`}
+        style={[styles.PlaceholderWrapper, { width, height, backgroundColor, top, left }]}
       >
-        <AnimatedSvg style={[styles.Flex, {
-          opacity: opacity && opacity.interpolate({ inputRange: [0, 0.99, 1], outputRange: [0, 0.5, 1] }),
-          transform: [{ translateX: animateValueX }],
-        }]}
-        width="100%" height="100%">
-          <Defs>
-            <LinearGradient id="grad" x1={x1} y1={y1} x2={x2} y2={y2}>
-              {colors.map((color, index) => (
-                <Stop key={index} offset={location[index]} stopColor={color}/>
-              ))}
-            </LinearGradient>
-          </Defs>
-          <Rect x="0" y="0" width="100%" height="100%" fill="url(#grad)"/>
-        </AnimatedSvg>
+        <View style={[styles.ContentContainer, { width, height }]}>
+          <AnimatedSvg
+            style={[
+              styles.Flex,
+              {
+                opacity: fadeValue.interpolate({
+                  inputRange: [0, 0.99, 1],
+                  outputRange: [0, 0.5, 1],
+                }),
+                transform: [{ translateX: animateValueX }],
+              },
+            ]}
+            width="100%"
+            height="100%"
+          >
+            <Defs>
+              <LinearGradient id="grad" x1={x1} y1={y1} x2={x2} y2={y2}>
+                {colors.map((color, index) => (
+                  <Stop key={index} offset={location[index]} stopColor={color} />
+                ))}
+              </LinearGradient>
+            </Defs>
+            <Rect x="0" y="0" width="100%" height="100%" fill="url(#grad)" />
+          </AnimatedSvg>
+        </View>
       </View>
-    </View>
+    )
+  }
+  return (
+    <Animated.View pointerEvents={'none'} style={[styles.Wrapper, { opacity: fadeValue }, containerStyle]}>
+      {placeholders.map(renderPlaceholderItem)}
+    </Animated.View>
   )
-})
+}
+
+export const Placeholder = memo(PlaceholderView)

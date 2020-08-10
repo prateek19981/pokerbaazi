@@ -82,6 +82,21 @@ export const QUIT_TABLE = 'quitTable'
 export const ROOM_DATA = 'roomData'
 export const ROOM_SPECS = 'roomSpecs'
 export const THEME_ENGINE = 'themeEngine'
+export const INITIAL = 'initial'
+export const STOP_SPINNER = 'stopSpinner'
+export const COLLECT_TABLE_CHIPS = 'collectTableChips'
+export const AUTO_MUCK_CARDS = 'autoMuckCards'
+export const TABLE_CHIPS = 'tableChips'
+export const SHOW_STATIC_BACK_CARDS = 'showStaticBackCards'
+export const RESET_USER_BADGE = 'resetUserBadge'
+export const RESET_GAME_TABLE = 'resetGameTable'
+export const STATIC_CARDS = 'staticCards'
+export const REMOVE_BACK_CARD = 'removeBackCard'
+export const ROUND_STOP_RESPONSE = 'RoundStopResponse'
+export const USER_STATE_CHANGE_RESPONSE = 'userStateChangeResponse'
+export const BACK_ACTION = 'backAction'
+export const WINNER_BALANCE = 'winnerBalance'
+export const USER_JOIN_ACTION_RESPONSE = 'UserJoinActionResponse'
 
 /**
  * Array of all events
@@ -124,4 +139,19 @@ export const events = [
   ROOM_SPECS,
   THEME_ENGINE,
   TOTAL_POT_INFO,
+  INITIAL,
+  STOP_SPINNER,
+  COLLECT_TABLE_CHIPS,
+  AUTO_MUCK_CARDS,
+  TABLE_CHIPS,
+  SHOW_STATIC_BACK_CARDS,
+  RESET_USER_BADGE,
+  RESET_GAME_TABLE,
+  STATIC_CARDS,
+  REMOVE_BACK_CARD,
+  ROUND_STOP_RESPONSE,
+  USER_STATE_CHANGE_RESPONSE,
+  BACK_ACTION,
+  WINNER_BALANCE,
+  USER_JOIN_ACTION_RESPONSE,
 ]
