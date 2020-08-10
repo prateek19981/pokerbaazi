@@ -126,9 +126,10 @@ const RootStack = observer(() => {
 
   return (
     <Stack.Navigator
-      initialRouteName={rootStore.isLoggedIn ? 'LobbyNavigator' : 'AppDebug'}
+      initialRouteName={rootStore.isLoggedIn ? 'LobbyNavigator' : 'LobbyNavigator'}
       screenOptions={{ headerShown: false }}
     >
+      <Stack.Screen name="LobbyNavigator" component={LobbyNavigator}/>
       <Stack.Screen name="AppDebug" component={AppDebug}/>
       <Stack.Screen name="AppUpdate" component={AppUpdate}/>
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
