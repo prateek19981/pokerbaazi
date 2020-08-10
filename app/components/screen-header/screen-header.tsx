@@ -2,7 +2,8 @@ import React, { memo } from 'react'
 import { ScreenHeaderProps } from './screen-header.props'
 import { styles } from './screen-header.styles'
 import { Header } from 'react-native-elements'
-import { IconAvatar, IconHeader } from '..'
+import { IconAvatar } from '../icon-avatar/icon-avatar'
+import { IconHeader } from '../icon-header/icon-header'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 
 const HeaderView: React.FunctionComponent<ScreenHeaderProps> = props => {

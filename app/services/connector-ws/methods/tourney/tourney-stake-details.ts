@@ -6,6 +6,8 @@ const tournamentStakeResponseHandler = response => {
   res.rebuyEndLevel = data.rebuyEndLevel
   res.addonAvailable = !!data.addonAvailable
   res.lateRegAvailable = !!data.lateRegAvailable
+
+  return res
 }
 
 export default {
