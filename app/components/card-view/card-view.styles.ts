@@ -15,7 +15,6 @@ export const styles = StyleSheet.create({
 
 // ANIMATION
 export const shadow = animatedValue => ({
-
   shadowColor: "#000",
   shadowOpacity: 0.34,
   shadowRadius: 6.27,
