@@ -4,7 +4,6 @@ import {
   // InteractionManager,
   Keyboard,
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   StatusBar,
   Text,
@@ -22,6 +21,7 @@ import { colors } from '../../../app/theme'
 import { validate } from '../../../app/utils/validate'
 import { Button } from 'react-native-elements'
 import { BetterInput } from '../../components'
+import { Device } from '../../utils'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 
@@ -79,7 +79,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   }
 
   return (
-    <SafeAreaView style={styles.UserInfoContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
+    <SafeAreaView style={styles.UserInfoContainer} edges={Device.isIOS ? ['bottom'] : []}>
       <ScrollView
         contentContainerStyle={styles.ScrollContainer}
         keyboardShouldPersistTaps={'handled'}

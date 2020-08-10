@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import {
   Keyboard,
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   StatusBar,
   Text,
@@ -16,6 +15,7 @@ import Google from './assets/google-logo.svg'
 import { styles } from './guest-register.styles'
 import { colors } from '../../../app/theme'
 import { BetterInput, CardView } from '../../components'
+import { Device } from '../../utils'
 
 export interface GuestRegisterProps {
 }
@@ -53,7 +53,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
   }
 
   return (
-    <SafeAreaView style={styles.Wrapper} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
+    <SafeAreaView style={styles.Wrapper} edges={Device.isIOS ? ['bottom'] : []}>
       <ScrollView
         contentContainerStyle={styles.ScrollViewContentContainer}
         keyboardShouldPersistTaps={'handled'}

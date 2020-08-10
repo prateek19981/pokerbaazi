@@ -6,7 +6,6 @@ import {
   InteractionManager,
   Keyboard,
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   StatusBar,
   Text,

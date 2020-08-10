@@ -1,8 +1,9 @@
 import * as React from 'react'
-import { Image, Platform, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { Image, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { styles } from './guest-welcome.styles'
+import { Device } from '../../utils'
 
 import PokerBaaziText from './assets/pokerbaazi-text.svg'
 import images from './assets'
@@ -14,7 +15,7 @@ const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = () => {
   return (
-    <SafeAreaView style={styles.Root} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
+    <SafeAreaView style={styles.Root} edges={Device.isIOS ? ['bottom'] : []}>
       <View style={styles.Root}>
         <View style={styles.UserInfoContainer}>
           <View style={styles.TopContainer}>
