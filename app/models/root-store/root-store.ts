@@ -4,10 +4,20 @@ import * as SecureStore from 'expo-secure-store'
 import { UserInformationModel, userInformationModelDefaultValue } from '../user-info'
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
-import { getItemAsync } from '../../app'
+// import { getItemAsync } from '../../app'
 import { GameTable } from '../game-table'
 import { instance } from '../game-table/game-table-model-instance'
 
+export const getItemAsync = async (
+  key: string,
+  options?: SecureStore.SecureStoreOptions,
+): Promise<string | null> => {
+  try {
+    return await SecureStore.getItemAsync(key, options)
+  } catch {
+    return null
+  }
+}
 /**
  * A RootStore model.
  */

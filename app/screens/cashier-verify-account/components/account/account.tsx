@@ -22,7 +22,7 @@ import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
 
 import { BetterInput } from '../../../../components'
-import { Otp } from '../../../index'
+import { Otp } from '../../../guest-one-time-password/guest-one-time-password'
 
 export interface AccountScreenProps {
 }
