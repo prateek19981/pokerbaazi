@@ -1,4 +1,4 @@
-import React, { useMemo, useEffect } from 'react'
+import React, { useMemo, useEffect, useRef } from 'react'
 import { Image, StatusBar, Text, TouchableOpacity, View, InteractionManager } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useNavigation } from '@react-navigation/native'
@@ -58,23 +58,29 @@ export const MainTourneyDetails: React.FunctionComponent = observer(
 
     const navigation = useNavigation()
     const store = useStores()
+    const unsubscribe = useRef(null)
 
     const MainTourneyDetails = store.TourneyStore.MainTourneyDetails
-    const getMainTourneyDetails = MainTourneyDetails.getMainTourneyDetails
+    const subscribe = MainTourneyDetails.subscribe
 
     const buttonDetails = Presets[item.status] ? Presets[item.status] : Presets[3]
 
     useEffect(() => {
       const task = InteractionManager.runAfterInteractions(() => {
-        getMainTourneyDetails(
+        unsubscribe.current = subscribe(
           item.tournamentId,
           getServerId(item.serverId),
           item.gameType,
           item.serverURL
         )
       })
-      store.TourneyStore.tourney.getTourneyList()
-      return () => task.cancel()
+
+      return () => {
+        task.cancel()
+        if (unsubscribe.current) {
+          unsubscribe.current()
+        }
+      }
     }, [])
 
     const renderIcon = source => <Image source={source} style={styles.LargeIcon}/>
@@ -169,6 +175,12 @@ export const MainTourneyDetails: React.FunctionComponent = observer(
 
     return (
       <View style={styles.MainContentContainer}>
+        <Header
+          containerStyle={styles.Header}
+          leftComponent={getLeftComponent()}
+          centerComponent={getCenterComponent()}
+          rightComponent={getRightComponent()}
+        />
         <View style={styles.NavigatorContainer}>
           <Tab.Navigator
             initialLayout={styles.InitialLayout}
