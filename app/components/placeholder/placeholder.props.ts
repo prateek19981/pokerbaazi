@@ -1,6 +1,6 @@
 import { ViewStyle } from 'react-native'
 
-export interface PlaceholderContainerProps {
+export interface PlaceholderProps {
   placeholders: { width?: number; height?: number; left?: number; top?: number }[]
   visible: boolean
   containerStyle?: ViewStyle

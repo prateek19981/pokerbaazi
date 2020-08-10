@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { styles } from './list.styles'
 import { ListItem } from '..'
 import { MainCashGamesItemInterface } from '../list-item/list-item.props'
-import { AnimatedList, PlaceholderContainer } from '../../../../components'
+import { AnimatedList, Placeholder } from '../../../../components'
 import { Device } from '../../../../utils'
 import { CashGamesGroupList } from '../../../../models/cash-games/cash-games-group-list/list'
 import { observer } from 'mobx-react-lite'
@@ -124,13 +124,11 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
         ListHeaderComponentStyle={
           [
             styles.FlatListHeader,
-            Device.isIOS
-              ? { zIndex: !isShimmerFinished ? 1 : -1 }
-              : { elevation: !isShimmerFinished ? 1 : 0 },
+            Device.isIOS ? { zIndex: !isShimmerFinished ? 1 : -1 } : { elevation: !isShimmerFinished ? 1 : 0 },
           ] as ViewStyle
         }
         ListHeaderComponent={
-          <PlaceholderContainer
+          <Placeholder
             onAnimationFinished={onAnimationFinished}
             containerStyle={styles.Placeholder}
             visible={isPlaceholderVisible && !isRefreshing}

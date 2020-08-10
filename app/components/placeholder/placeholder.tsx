@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
-import { PlaceholderContainerProps } from './placeholder-container.props'
-import { styles } from './placeholder-container.styles'
+import { PlaceholderProps } from './placeholder.props'
+import { styles } from './placeholder.styles'
 import { Device } from '../../utils'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors as appColors } from '../../theme'
@@ -13,7 +13,7 @@ const animateValue = new Animated.Value(0)
 const fadeValue = new Animated.Value(1)
 const AnimatedSvg = Animated.createAnimatedComponent(Svg)
 
-const Placeholder: React.FunctionComponent<PlaceholderContainerProps> = props => {
+const PlaceholderView: React.FunctionComponent<PlaceholderProps> = props => {
   const {
     visible,
     placeholders,
@@ -159,4 +159,4 @@ const Placeholder: React.FunctionComponent<PlaceholderContainerProps> = props =>
   )
 }
 
-export const PlaceholderContainer = memo(Placeholder)
+export const Placeholder = memo(PlaceholderView)
