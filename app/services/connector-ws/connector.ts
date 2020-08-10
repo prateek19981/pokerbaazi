@@ -133,10 +133,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       socket.on('response', data => this.handleAutoResponse(data))
       socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
         return new Promise((resolve, reject) => {
-          const timer = setTimeout(
-            () => reject(new Error(`Response timed out: ${timeout}`)),
-            timeout,
-          )
+          const timer = setTimeout(() => reject(new Error(`Response timed out: ${timeout}`)), timeout)
           socket.emit(eventName, request, (err, data) => {
             clearTimeout(timer)
             if (err) reject(err)
@@ -171,10 +168,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     for (const method of autoResponseModules) {
       if (action === method.triggerAction) {
         for (const handler of method.responseHandlers) {
-          this.emit(
-            handler.mobxEventName,
-            handler.processMethod && handler.processMethod(json.classObj),
-          )
+          this.emit(handler.mobxEventName, handler.processMethod && handler.processMethod(json.classObj))
         }
         return true
       }
@@ -216,12 +210,7 @@ export class LobbyConnector extends BaseConnector {
   }
 
   getAutoResponseModules() {
-    return [
-      lobbyRefreshCashGameList,
-      lobbyGetUserCashierDetails,
-      lobbyUpdateGameSettings,
-      lobbyTourneyRefreshList,
-    ]
+    return [lobbyRefreshCashGameList, lobbyGetUserCashierDetails, lobbyUpdateGameSettings, lobbyTourneyRefreshList]
   }
 
   getSession(): SessionData {
@@ -241,6 +230,7 @@ export class LobbyConnector extends BaseConnector {
 
   getTableConnector = (roomId, tournamentId, serverId, lobbyId) => {
     const tableKeyHash = hash(`table-${roomId}-${tournamentId}-${serverId}-${lobbyId}`)
+
     if (this._tableConnectors.get(tableKeyHash)) {
       return this._tableConnectors.get(tableKeyHash)
     }
@@ -250,14 +240,7 @@ export class LobbyConnector extends BaseConnector {
     }
 
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    const connector = new TableConnector(
-      this.getConfig(),
-      this,
-      roomId,
-      tournamentId,
-      serverId,
-      lobbyId,
-    )
+    const connector = new TableConnector(this.getConfig(), this, roomId, tournamentId, serverId, lobbyId)
     this._tableConnectors.set(connector.getId(), connector)
     return connector
   }
@@ -272,9 +255,7 @@ export class LobbyConnector extends BaseConnector {
 
   getTourneyConnector = (tournamentId, serverId, serverURL) => {
     if (this._tourneyConnectors.size >= MAX_TOURNEY_CONNECTIONS) {
-      return console.warn(
-        `Already created a maximum of ${MAX_TOURNEY_CONNECTIONS} tourney connections`,
-      )
+      return console.warn(`Already created a maximum of ${MAX_TOURNEY_CONNECTIONS} tourney connections`)
     }
     const tourneyKeyHash = hash(`tourney-${tournamentId}-${serverId}`)
 
@@ -283,13 +264,7 @@ export class LobbyConnector extends BaseConnector {
     }
 
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    const connector = new TourneyConnector(
-      this.getConfig(),
-      this,
-      tournamentId,
-      serverId,
-      serverURL,
-    )
+    const connector = new TourneyConnector(this.getConfig(), this, tournamentId, serverId, serverURL)
     this._tourneyConnectors.set(connector.getId(), connector)
     return connector
   }
@@ -398,9 +373,7 @@ export class TableConnector extends BaseConnector {
     const url =
       config.OLD_TABLE +
       '/ws/' +
-      (this._lobbyId === 1
-        ? this._roomId
-        : `${this._serverId}:${this._tournamentId}T${this._roomId}`)
+      (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tournamentId}T${this._roomId}`)
     return this.openSocket(url, params)
   }
 
@@ -437,13 +410,7 @@ export class TourneyConnector extends BaseConnector {
   }
 
   getAutoResponseModules() {
-    return [
-      tourneyMessages,
-      tourneyRakeAndLoyalty,
-      tourneyRakeAndLoyaltyTour,
-      tourneyStakeDetails,
-      tourneyUserStatus,
-    ]
+    return [tourneyMessages, tourneyRakeAndLoyalty, tourneyRakeAndLoyaltyTour, tourneyStakeDetails, tourneyUserStatus]
   }
 
   getSocket() {

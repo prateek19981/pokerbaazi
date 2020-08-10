@@ -1,11 +1,11 @@
 import { storiesOf } from '@storybook/react-native'
-import { Story, UseCase } from '../../storybook/views'
+import { Story, UseCase } from '../../views'
 import { Text, View, TouchableOpacity, StyleSheet, ViewStyle, TextStyle } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import React, { useEffect, useRef, useState } from 'react'
 import Animated from 'react-native-reanimated'
 import { useNavigation } from '@react-navigation/native'
-import { useStores } from '../models'
+import { useStores } from '../../../app/models'
 
 declare const module
 
@@ -29,6 +29,7 @@ const animationEvent = [
   'resetUserActionBadge',
   'removeBackCards',
 ]
+
 interface GameTable {
   leaveTable?: (args) => void
   tableId?: Array<number>
@@ -42,6 +43,7 @@ const styles = StyleSheet.create({
     height: 250,
   } as ViewStyle,
 
+  // eslint-disable-next-line react-native/no-color-literals
   TableId: {
     fontSize: 16,
     padding: 15,
@@ -53,6 +55,7 @@ const styles = StyleSheet.create({
     padding: 15,
   } as TextStyle,
 
+  // eslint-disable-next-line react-native/no-color-literals
   ExitButton: {
     backgroundColor: '#00a6fb',
     borderWidth: 2,
@@ -90,6 +93,7 @@ const styles = StyleSheet.create({
 
 const Tab = createMaterialTopTabNavigator()
 
+// @ts-ignore
 const GameTable: React.FunctionComponent<GameTable> = ({ route }) => {
   const store = useStores()
   const { tableId, leaveTable } = route.params
@@ -229,9 +233,7 @@ storiesOf('Poker Story', module).add('Game Table Story', () => {
   return (
     <Story>
       <UseCase text="Game Table">
-        <Tab.Navigator
-          tabBar={props => <TableTabBar {...props} tableId={tableId} joinSimilar={joinSimilar} />}
-        >
+        <Tab.Navigator tabBar={props => <TableTabBar {...props} tableId={tableId} joinSimilar={joinSimilar} />}>
           {tableId.map((tableId, index) => {
             return (
               <Tab.Screen
