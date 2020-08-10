@@ -25,7 +25,7 @@ export const TabNps: React.FunctionComponent<TabNpsProps> = (props) => {
 
   const store = useStores()
   const tourney = store.TourneyStore.tourney
-  const { isLoading, npsList, getTourneyList } = tourney
+  const { isLoading, npsList, fetch } = tourney
 
   useEffect(() => {
     if (isFocused) {
@@ -56,7 +56,7 @@ export const TabNps: React.FunctionComponent<TabNpsProps> = (props) => {
       ) : (
         <MainTourneysList
           tourneyList={npsList}
-          getTourneyList={getTourneyList}
+          getTourneyList={fetch}
           setPullToRefresh={setPullToRefresh}
           pullToRefresh={pullToRefresh}
         />

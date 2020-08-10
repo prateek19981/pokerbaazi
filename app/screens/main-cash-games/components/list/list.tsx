@@ -46,25 +46,29 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
   const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
   const navigation = useNavigation()
 
-  const { isLoading, filteredList, getCashGameGroupList } = groups
+  const { isLoading, filteredList, fetch, subscribe } = groups
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isMount, setMount] = useState(false)
   const [isShimmerFinished, setShimmerFinished] = useState(false)
   const timer = useRef(null)
 
-  const info = useRef({
+  const self = useRef({
     isLoading,
     isRefreshing,
     connected,
+    unsubscribe: null
   }).current
 
-  info.isLoading = isLoading
-  info.isRefreshing = isRefreshing
-  info.connected = connected
+  self.isLoading = isLoading
+  self.isRefreshing = isRefreshing
+  self.connected = connected
 
   const onPress = useCallback((item: MainCashGamesItemInterface) => {
-    const { isLoading, isRefreshing } = info
+    const {
+      isLoading,
+      isRefreshing,
+    } = self
 
     if (!isLoading || !isRefreshing) {
       navigation.navigate('MainCashGamesModal', { item })
@@ -78,7 +82,7 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
   const onRefresh = async () => {
     try {
       setRefreshing(true)
-      await getCashGameGroupList()
+      await fetch()
     } finally {
       setRefreshing(false)
     }
@@ -88,8 +92,9 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
     NetInfo.fetch().then(state => {
       setInternetConnectionStatus(!state.isConnected)
     })
-    const task = InteractionManager.runAfterInteractions(() => {
-      getCashGameGroupList()
+
+    const task = InteractionManager.runAfterInteractions(async () => {
+      self.unsubscribe = await subscribe()
 
       // fix: transition animation
       timer.current = setTimeout(() => {
@@ -100,6 +105,9 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
     return () => {
       task.cancel()
       clearTimeout(timer.current)
+      if (self.unsubscribe) {
+        self.unsubscribe()
+      }
     }
   }, [])
 
