@@ -31,7 +31,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
       toolTip,
     } = props
     const customProps = Presets[preset]
-    const [enabled, setEnabled] = useState(false)
+    const [enabled, setEnabled] = useState(true)
 
     const enable = () => setEnabled(true)
 
@@ -132,7 +132,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
             <TouchableOpacity
               activeOpacity={activeOpacityBtn}
               style={styles.EyeButton}
-              onPress={_onViewTapped}
+              onPress={(_onViewTapped)}
             >
               <View style={styles.IconContainer}>
                 <EyeIcon/>
