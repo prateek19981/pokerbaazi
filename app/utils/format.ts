@@ -50,12 +50,11 @@ export const convertNumberToCommasKLC = (value, forceKLC = false, forceComma = f
   }
 }
 
-
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
-];
+]
 
-export  const getDate = (timestamp) => {
+export const getDate = (timestamp) => {
   return `${new Date(timestamp).getDate()} ${monthNames[new Date(timestamp).getMonth()]}`
 }
 

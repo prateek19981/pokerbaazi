@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Animated, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import styles from './placeholder.styles'
+import { styles } from './placeholder.styles'
 import { PlaceholderProps } from './placeholder.props'
 import { colors as appColors } from '../../theme'
 

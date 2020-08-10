@@ -1,6 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 
-export const rangeSliderStyles = StyleSheet.create({
+export const styles = StyleSheet.create({
   Wrapper: {
     justifyContent: 'space-between',
     alignItems: 'center',

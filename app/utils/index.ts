@@ -1,6 +1,5 @@
 export * from './audio-player'
 export * from './hash'
-export * from './colors'
 export * from './navigation'
 export * from './format'
 export * from './red'

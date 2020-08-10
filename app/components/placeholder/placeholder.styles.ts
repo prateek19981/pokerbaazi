@@ -1,6 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 
-export default StyleSheet.create({
+export const styles = StyleSheet.create({
   Flex: {
     flex: 1
   },

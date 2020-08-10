@@ -3,7 +3,7 @@ import { Animated, Easing } from 'react-native'
 import { PlaceholderContainerProps } from './placeholder-container.props'
 // import { Placeholder } from '..'
 import { Placeholder } from '../placeholder/placeholder'
-import { placeholderContainerStyles } from './placeholder-container.styles'
+import { styles } from './placeholder-container.styles'
 import { Device } from '../../utils'
 
 const windowWidth = Device.screenWidth
@@ -105,7 +105,7 @@ const Container: React.FunctionComponent<PlaceholderContainerProps> = (props) =>
   return (
     <Animated.View
       pointerEvents={'none'}
-      style={[placeholderContainerStyles.Wrapper, {
+      style={[styles.Wrapper, {
         opacity: fadeValue,
       }, containerStyle]}>
       {

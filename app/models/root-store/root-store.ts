@@ -4,10 +4,20 @@ import * as SecureStore from 'expo-secure-store'
 import { UserInformationModel, userInformationModelDefaultValue } from '../user-info'
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
-import { getItemAsync } from '../../app'
-import { GameTable } from '../game-tables'
-import { instance } from '../game-tables/game-table-model-instance'
+// import { getItemAsync } from '../../app'
+import { GameTable } from '../game-table'
+import { instance } from '../game-table/game-table-model-instance'
 
+export const getItemAsync = async (
+  key: string,
+  options?: SecureStore.SecureStoreOptions,
+): Promise<string | null> => {
+  try {
+    return await SecureStore.getItemAsync(key, options)
+  } catch {
+    return null
+  }
+}
 /**
  * A RootStore model.
  */
@@ -81,14 +91,12 @@ export const RootStoreModel = types
             authToken,
           )
           if (loginSocketResponse.sessionId) {
-            SecureStore.setItemAsync(AUTH_TOKEN, authToken).catch(error => console.error(error))
-            SecureStore.setItemAsync(USER_ID, userId.toString()).catch(error =>
-              console.error(error),
-            )
+            SecureStore.setItemAsync(AUTH_TOKEN, authToken).catch((err) => console.error(err))
+            SecureStore.setItemAsync(USER_ID, userId.toString()).catch((err) => console.error(err))
             SecureStore.setItemAsync(
               USER_SESSION_ID,
               loginSocketResponse.sessionId.toString(),
-            ).catch(error => console.error(error))
+            ).catch((err) => console.error(err))
             self.setData({
               sessionId: loginSocketResponse.sessionId,
               authToken,
@@ -100,8 +108,8 @@ export const RootStoreModel = types
         } else {
           self.setLoginError(result.kind || result)
         }
-      } catch (error) {
-        console.error('Login error : ' + error)
+      } catch (err) {
+        console.error('Login error: ', err)
       }
     }),
 
@@ -135,7 +143,7 @@ export const RootStoreModel = types
           self.lobbyConnector.on('cashierDetails', listener)
           self.lobbyConnector.on('connect_error', errorListener)
           yield lobbyConnector.getUserCashierDetails(1)
-        } catch (error) {
+        } catch (err) {
           self.lobbyConnector.removeListener('connect_error', errorListener)
           self.lobbyConnector.removeListener('cashierDetails', listener)
           self.setSessionVerified(true)
@@ -150,9 +158,9 @@ export const RootStoreModel = types
         const result = yield self.environment.api.logout('')
         yield self.lobbyConnector.logout(1)
         if (result.kind === 'ok') {
-          SecureStore.deleteItemAsync(AUTH_TOKEN).catch(error => console.error(error))
-          SecureStore.deleteItemAsync(USER_SESSION_ID).catch(error => console.error(error))
-          SecureStore.deleteItemAsync(USER_ID).catch(error => console.error(error))
+          SecureStore.deleteItemAsync(AUTH_TOKEN).catch((err) => console.error(err))
+          SecureStore.deleteItemAsync(USER_SESSION_ID).catch((err) => console.error(err))
+          SecureStore.deleteItemAsync(USER_ID).catch((err) => console.error(err))
           self.setData({
             sessionId: '',
             authToken: '',
