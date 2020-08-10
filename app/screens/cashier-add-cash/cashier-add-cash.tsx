@@ -1,27 +1,15 @@
 import * as React from 'react'
 import { useRef, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  InteractionManager,
-  Keyboard,
-  KeyboardAvoidingView,
-  ScrollView,
-  StatusBar,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { Animated, Easing, InteractionManager, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
 import { useFocusEffect } from '@react-navigation/native'
 import { CardView } from '../../components'
 import { colors } from '../../../app/theme'
+import { ScreenHeader } from '../../components/screen-header/screen-header'
 
-export interface LobbyAddCashScreenProps {
-}
+export interface LobbyAddCashScreenProps {}
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 
@@ -82,8 +70,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const addCashCardView = () => {
     return (
-      <CardView style={styles.MainCardView}
-      >
+      <CardView style={styles.MainCardView}>
         <View style={styles.CouponContainer}>
           <View style={styles.AnimatedView}>
             <Animated.View
@@ -177,12 +164,12 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           {couponApplied ? (
             <View style={styles.CouponView}>
               <Text style={styles.CouponCodeText}>WELCOME100</Text>
-              <TouchableOpacity onPress={() => setCoupon(false)} style={styles.CrossButtonView}/>
+              <TouchableOpacity onPress={() => setCoupon(false)} style={styles.CrossButtonView} />
             </View>
           ) : null}
         </View>
 
-        <View style={styles.SeparatorView}/>
+        <View style={styles.SeparatorView} />
 
         <View style={styles.AddDefaultMoneyContainer}>
           <TouchableOpacity
@@ -229,10 +216,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
         <Text style={styles.DescriptiveText}>
           To play In PokerBaazi, you need to be 18 years or above, and not a resident of
-          <Text style={styles.DescriptiveRedText}>
-            {' '}
-            Assam, Nagaland, Odisha, Sikkim or Telangana
-          </Text>
+          <Text style={styles.DescriptiveRedText}> Assam, Nagaland, Odisha, Sikkim or Telangana</Text>
         </Text>
       </CardView>
     )
@@ -240,17 +224,14 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const offerCardView = () => {
     return (
-      <CardView
-        style={styles.CardContainer}
-        onPress={() => {}}
-      >
-        <OfferIcon style={styles.CardIconOffset}/>
+      <CardView style={styles.CardContainer} onPress={() => {}}>
+        <OfferIcon style={styles.CardIconOffset} />
         <View style={styles.DescriptionCardContainer}>
           <Text style={styles.OtherGreyStaticText}>Offers</Text>
           <Text style={styles.OtherGreySubText}>Deposit codes & offers</Text>
         </View>
         <View style={styles.ArrowContainer}>
-          <View style={styles.Arrow}/>
+          <View style={styles.Arrow} />
         </View>
       </CardView>
     )
@@ -258,18 +239,14 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const depositCardView = () => {
     return (
-      <CardView
-        style={styles.CardContainer}
-        onPress={() => {
-        }}
-      >
-        <LockIcon style={styles.CardIconOffset}/>
+      <CardView style={styles.CardContainer} onPress={() => {}}>
+        <LockIcon style={styles.CardIconOffset} />
         <View style={styles.DescriptionCardContainer}>
           <Text style={styles.OtherGreyStaticText}>Deposit Limits</Text>
           <Text style={styles.OtherGreySubText}>Set your deposit limits</Text>
         </View>
         <View style={styles.ArrowContainer}>
-          <View style={styles.Arrow}/>
+          <View style={styles.Arrow} />
         </View>
       </CardView>
     )
@@ -277,6 +254,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   return (
     <View style={styles.Root}>
+      <ScreenHeader title={'Add Cash'} />
       <View style={styles.CashBalanceHeader}>
         <View style={styles.CashBalanceTitle}>
           <Text style={styles.StaticText}>Cash Balance</Text>
@@ -287,10 +265,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       </View>
 
       {addCashCardView()}
-      <CardView
-        disabled
-        style={styles.InternalCardView}
-      >
+      <CardView disabled style={styles.InternalCardView}>
         <View style={styles.FirstDetailView}>
           <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
           <Text style={styles.AmountText}>{'\u20B9'}25</Text>

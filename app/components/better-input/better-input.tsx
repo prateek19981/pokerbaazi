@@ -60,12 +60,8 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   const renderRightIcon = () => {
     if (props.iconVisible) {
       return (
-        <TouchableOpacity
-          hitSlop={styles.HitSlop}
-          style={styles.EyeIcon}
-          onPress={() => setSecureEntry(!secureEntry)}
-        >
-          {secureEntry ? <PasswordInvisibleIcon width={18}/> : <PasswordVisibleIcon width={18}/>}
+        <TouchableOpacity hitSlop={styles.HitSlop} style={styles.EyeIcon} onPress={() => setSecureEntry(!secureEntry)}>
+          {secureEntry ? <PasswordInvisibleIcon width={18} /> : <PasswordVisibleIcon width={18} />}
         </TouchableOpacity>
       )
     }
@@ -74,9 +70,9 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
 
   const renderLeftIcon = () => {
     if (props.placeholder === 'Mobile No.' && isFieldActive) {
-      return (<Text style={styles.PhoneCode}>+91</Text>)
+      return <Text style={styles.PhoneCode}>+91</Text>
     } else if (props.placeholder === 'Amount' && isFieldActive) {
-      return (<Text style={styles.PhoneCode}>{'\u20B9'}</Text>)
+      return <Text style={styles.PhoneCode}>{'\u20B9'}</Text>
     }
     return null
   }
@@ -129,7 +125,8 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
               {props.placeholder}
             </Animated.Text>
             <Animated.Text
-              style={[isFieldColorActive ? styles.ActiveTitleStyle : styles.InActiveTitleStyle,
+              style={[
+                isFieldColorActive ? styles.ActiveTitleStyle : styles.InActiveTitleStyle,
                 {
                   opacity: titlePosition.interpolate({
                     inputRange: [0, 1],
@@ -161,6 +158,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
               onSubmitEditing={props.onSubmitEditing}
               rightIcon={renderRightIcon()}
               leftIcon={renderLeftIcon()}
+              autoFocus={props.autoFocus}
             />
           </View>
         </View>

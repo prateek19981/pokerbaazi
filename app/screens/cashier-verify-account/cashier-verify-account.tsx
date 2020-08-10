@@ -8,17 +8,18 @@ import { NavigationContainer } from '@react-navigation/native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import device from '../../../app/utils/device'
 import { Account, AddressProof, BankAccount, Pan } from './components'
+import { ScreenHeader } from '../../components/screen-header/screen-header'
 
 const Tab = createMaterialTopTabNavigator()
 
-export interface VerifyAccountProps {
-}
+export interface VerifyAccountProps {}
 
 export const CashierVerifyAccount: React.FunctionComponent<VerifyAccountProps> = props => {
   const width = device.screenWidth
 
   return (
     <View style={styles.Root}>
+      <ScreenHeader title={'Verification'} />
       <View style={styles.NavigatorContainer}>
         <NavigationContainer independent={true}>
           <Tab.Navigator
@@ -44,10 +45,10 @@ export const CashierVerifyAccount: React.FunctionComponent<VerifyAccountProps> =
               pressColor: 'transparent',
             }}
           >
-            <Tab.Screen name="Account" component={Account}/>
-            <Tab.Screen name="Address Proof" component={AddressProof}/>
-            <Tab.Screen name="Pan" component={Pan}/>
-            <Tab.Screen name="Bank Account" component={BankAccount}/>
+            <Tab.Screen name="Account" component={Account} />
+            <Tab.Screen name="Address Proof" component={AddressProof} />
+            <Tab.Screen name="Pan" component={Pan} />
+            <Tab.Screen name="Bank Account" component={BankAccount} />
           </Tab.Navigator>
         </NavigationContainer>
       </View>

@@ -1,11 +1,9 @@
 import * as React from 'react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   // InteractionManager,
   Keyboard,
-  KeyboardAvoidingView,
   ScrollView,
-  StatusBar,
   Text,
   TouchableOpacity,
   View,
@@ -17,10 +15,12 @@ import Google from './assets/google-logo.svg'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { styles } from './guest-login-username.styles'
-import { colors } from '../../../app/theme'
 import { validate } from '../../../app/utils/validate'
 import { Button } from 'react-native-elements'
 import { BetterInput } from '../../components'
+import { ScreenHeader } from '../../components/screen-header/screen-header'
+import * as SecureStore from 'expo-secure-store'
+import { USER_NAME } from '../../models'
 import { Device } from '../../utils'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
@@ -55,7 +55,15 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   //     return () => task.cancel()
   //   }, []),
   // )
-
+  useEffect(() => {
+    if (__DEV__) {
+      ;(async () => {
+        const userName = await SecureStore.getItemAsync(USER_NAME)
+        setEmailMobileUsername(userName || '')
+      })()
+    }
+    return () => {}
+  }, [])
   const onSubmit = () => {
     Keyboard.dismiss()
     const error = validate(userNameConstraints, { emailMobileUsername })
@@ -74,39 +82,43 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   const goToContactUs = () => {
     navigation.navigate('WebView', {
       uri: 'https://www.pokerbaazi.com/support',
-      title: 'Contact Us'
+      title: 'Contact Us',
     })
   }
 
   return (
     <SafeAreaView style={styles.UserInfoContainer} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScrollView
-        contentContainerStyle={styles.ScrollContainer}
-        keyboardShouldPersistTaps={'handled'}
-      >
-        <View
-          style={styles.CardWrapper}
-        >
+      <ScreenHeader title={'Username'} />
+      <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
+        <View style={styles.CardWrapper}>
           <View style={styles.LoginButtonContainer}>
             <Button
-              title='Facebook'
-              type='solid'
+              title="Facebook"
+              type="solid"
               raised={true}
               containerStyle={styles.SocialLoginButtonContainer}
               buttonStyle={styles.SocialLoginButton}
               titleStyle={styles.SocialLoginButtonText}
               onPress={() => {}}
-              icon={<View style={styles.SocialLoginButtonIcon}><Facebook/></View>}
+              icon={
+                <View style={styles.SocialLoginButtonIcon}>
+                  <Facebook />
+                </View>
+              }
             />
             <Button
-              title='Google'
-              type='solid'
+              title="Google"
+              type="solid"
               raised={true}
               containerStyle={styles.SocialLoginButtonContainer}
               buttonStyle={styles.SocialLoginButton}
               titleStyle={styles.SocialLoginButtonText}
               onPress={() => {}}
-              icon={<View style={styles.SocialLoginButtonIcon}><Google/></View>}
+              icon={
+                <View style={styles.SocialLoginButtonIcon}>
+                  <Google />
+                </View>
+              }
             />
           </View>
           <View>
@@ -123,13 +135,14 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
               errorText={errorMsgForEmailMobileUsername}
               onChangeText={handleOnTextChange}
               onSubmitEditing={onSubmit}
+              autoFocus={true}
               reference={null}
             />
           </View>
           <View style={styles.LoginButtonWrapperContainer}>
             <Button
-              title='NEXT'
-              type='solid'
+              title="NEXT"
+              type="solid"
               raised={true}
               disabled={!emailMobileUsername}
               buttonStyle={styles.NextButtonContainer}
@@ -137,7 +150,6 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
               onPress={onSubmit}
             />
           </View>
-
         </View>
         <TouchableOpacity
           activeOpacity={BUTTON_ACTIVE_OPACITY}

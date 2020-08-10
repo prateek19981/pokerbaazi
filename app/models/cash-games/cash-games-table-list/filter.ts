@@ -33,9 +33,8 @@ export const CashGamesTableFilterModel = types
       self.hideFullTables = value
     },
 
-    // TODO: Confirm this from Avneet/Nishant
     getHeadsUpFilteredResult(item) {
-      return true
+      return item.maxPlayersCount === 2
     },
 
     getRunItTwiceFilteredResult(item) {
