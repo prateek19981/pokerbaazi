@@ -3,7 +3,7 @@ import { Text, View, InteractionManager, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { styles } from './list.styles'
-import { ListItem } from '..'
+import { ListItem } from '../list-item/list-item'
 import { MainCashGamesItemInterface } from '../list-item/list-item.props'
 import { AnimatedList } from '../../../../components/animated-list/animated-list'
 import { Placeholder } from '../../../../components/placeholder/placeholder'
