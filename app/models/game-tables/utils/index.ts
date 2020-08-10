@@ -1,5 +1,5 @@
 import * as SFSMethods from '../../../services/connector-new/methods/sfs-connector-methods'
-import * as tableEvents from '../../../utils/animation-events'
+import * as TABLE_EVENTS from '../../../utils/animation-events'
 
 export const getNumberOfCards = (gameType: number) => {
   switch (gameType) {
@@ -58,24 +58,24 @@ export const eventsWithAnimation = {
   [SFSMethods.SEAT]: { uiEvent: SFSMethods.SEAT },
   [SFSMethods.WINNER_INFO]: { uiEvent: SFSMethods.WINNER_INFO },
   [SFSMethods.DEALER_CARDS]: { uiEvent: SFSMethods.DEALER_CARDS },
-  initial: { uiEvent: tableEvents.INITIAL_CAPTION },
-  stopSpinner: { uiEvent: tableEvents.STOP_SHOW_SPINNER },
-  collectTableChips: { uiEvent: tableEvents.COLLECT_CHIPS },
-  autoMuckCards: { uiEvent: 'showCardsOnAvatar' },
-  tableChips: {
-    uiEvent: tableEvents.SHOW_STATIC_CHIPS,
+  [SFSMethods.INITIAL]: { uiEvent: TABLE_EVENTS.INITIAL_CAPTION },
+  [SFSMethods.STOP_SPINNER]: { uiEvent: TABLE_EVENTS.STOP_SHOW_SPINNER },
+  [SFSMethods.COLLECT_TABLE_CHIPS]: { uiEvent: TABLE_EVENTS.COLLECT_CHIPS },
+  [SFSMethods.AUTO_MUCK_CARDS]: { uiEvent: TABLE_EVENTS.SHOW_CARDS_ON_AVATAR },
+  [SFSMethods.TABLE_CHIPS]: {
+    uiEvent: TABLE_EVENTS.SHOW_STATIC_CHIPS,
     updateModel: true,
   },
-  showStaticBackCards: {
-    uiEvent: tableEvents.SHOW_BACK_CARDS,
+  [SFSMethods.SHOW_STATIC_BACK_CARDS]: {
+    uiEvent: TABLE_EVENTS.SHOW_BACK_CARDS,
     updateModel: true,
   },
-  resetUserBadge: {
-    uiEvent: tableEvents.RESET_USER_ACTION_BADGE,
+  [SFSMethods.RESET_USER_BADGE]: {
+    uiEvent: TABLE_EVENTS.RESET_USER_ACTION_BADGE,
     updateModel: true,
   },
-  resetGameTable: {
-    uiEvent: tableEvents.RESET_GAME_TABLE_CONFIG,
+  [SFSMethods.RESET_GAME_TABLE]: {
+    uiEvent: TABLE_EVENTS.RESET_GAME_TABLE_CONFIG,
     updateModel: true,
     dataHandler: () => ({
       prvTimerName: '',
@@ -83,21 +83,21 @@ export const eventsWithAnimation = {
       prvWhoseTurn: '',
     }),
   },
-  staticCards: {
-    uiEvent: tableEvents.SHOW_STATIC_TABLE_CARDS,
+  [SFSMethods.STATIC_CARDS]: {
+    uiEvent: TABLE_EVENTS.SHOW_STATIC_TABLE_CARDS,
     updateModel: true,
     dataHandler: getDealerCards,
   },
-  removeBackCard: {
-    uiEvent: tableEvents.REMOVE_BACK_CARDS,
+  [SFSMethods.REMOVE_BACK_CARD]: {
+    uiEvent: TABLE_EVENTS.REMOVE_BACK_CARDS,
     updateModel: true,
     dataHandler: data => ({ seatId: data.seatId }),
   },
-  RoundStopResponse: {
-    uiEvent: 'resetGameTable',
+  [SFSMethods.ROUND_STOP_RESPONSE]: {
+    uiEvent: TABLE_EVENTS.RESET_GAME_TABLE,
   },
   [SFSMethods.ROOM_SPECS]: {
-    uiEvent: tableEvents.ROOM_CONFIG,
+    uiEvent: TABLE_EVENTS.ROOM_CONFIG,
     updateModel: true,
     dataHandler: data => ({ alreadyOpen: true }),
   },
