@@ -1,18 +1,19 @@
 import React, { memo, useEffect, useRef, useState } from 'react'
-import { Animated, Easing } from 'react-native'
+import { Animated, Easing, View } from 'react-native'
 import { PlaceholderContainerProps } from './placeholder-container.props'
-// import { Placeholder } from '..'
-import { Placeholder } from '../placeholder/placeholder'
 import { placeholderContainerStyles } from './placeholder-container.styles'
 import { Device } from '../../utils'
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+import { colors as appColors } from '../../theme'
 
 const windowWidth = Device.screenWidth
 const windowHeight = Device.screenHeight
 
 const animateValue = new Animated.Value(0)
 const fadeValue = new Animated.Value(1)
+const AnimatedSvg = Animated.createAnimatedComponent(Svg)
 
-const Container: React.FunctionComponent<PlaceholderContainerProps> = (props) => {
+const Placeholder: React.FunctionComponent<PlaceholderContainerProps> = props => {
   const {
     visible,
     placeholders,
@@ -24,16 +25,22 @@ const Container: React.FunctionComponent<PlaceholderContainerProps> = (props) =>
     fadeDelay = 0,
     angle = 70,
     onAnimationFinished,
+    colors = [appColors.palette.greyC5, appColors.palette.greyEB, appColors.palette.greyC5],
+    backgroundColor = appColors.palette.greyC5,
+    location = [0.1, 0.5, 0.9],
   } = props
 
-  const [animationData, setAnimationData] = useState(null)
-  const shimmerAnimation = useRef(Animated.loop(
-    Animated.timing(animateValue, {
-      toValue: 1,
-      duration,
-      easing: Easing.linear,
-      useNativeDriver: true,
-    }))).current
+  const [animationData, setAnimationData] = useState([])
+  const shimmerAnimation = useRef(
+    Animated.loop(
+      Animated.timing(animateValue, {
+        toValue: 1,
+        duration,
+        easing: Easing.linear,
+        useNativeDriver: true,
+      }),
+    ),
+  ).current
 
   const fadeOutAnimation = Animated.timing(fadeValue, {
     toValue: 0,
@@ -50,16 +57,18 @@ const Container: React.FunctionComponent<PlaceholderContainerProps> = (props) =>
     })
   }
 
-  const getShimmerHorizontalShift = (height) => {
+  const getShimmerHorizontalShift = height => {
     const radius = height / Math.sin((angle * Math.PI) / 180)
-    return (radius * Math.cos((angle * Math.PI) / 180))
+    return radius * Math.cos((angle * Math.PI) / 180)
   }
 
   const onTileMeasure = () => {
     const tileItemsMeasures = []
     for (let index = 0; index < itemsOnOneTile; index++) {
       const { top: y, height, width } = placeholders[index]
-      const x = placeholders[index].left + Number(containerStyle ? (containerStyle.marginLeft || containerStyle.marginHorizontal) : 0)
+      const x =
+        placeholders[index].left +
+        Number(containerStyle ? containerStyle.marginLeft || containerStyle.marginHorizontal : 0)
 
       const travelDistance = getShimmerHorizontalShift(windowHeight) + windowWidth
       const centerX = x + width / 2
@@ -69,7 +78,7 @@ const Container: React.FunctionComponent<PlaceholderContainerProps> = (props) =>
       const angleY = Math.cos(angle * (Math.PI / 180)) * factorY
 
       for (let tileIndex = 0; tileIndex < placeholders.length / itemsOnOneTile; tileIndex++) {
-        const centerY = y + (tileHeight * tileIndex) + (height / 2)
+        const centerY = y + tileHeight * tileIndex + height / 2
         const animationShift = getShimmerHorizontalShift(centerY)
         tileItemsMeasures[tileIndex * itemsOnOneTile + index] = {
           x1: 0.5 - angleX,
@@ -102,29 +111,59 @@ const Container: React.FunctionComponent<PlaceholderContainerProps> = (props) =>
     }
   }, [visible])
 
+  const renderPlaceholderItem = (item, index) => {
+    const { width, height, top, left } = item || {}
+    const { x1 = 0, y1 = 0, x2 = 1, y2 = 1, startPosition = 0, endPosition = 0 } =
+      animationData[index] || {}
+    const animateValueX = animateValue.interpolate({
+      inputRange: [0, 1],
+      outputRange: [startPosition, endPosition],
+    })
+
+    return (
+      <View
+        key={`Placeholder${index}`}
+        style={[
+          placeholderContainerStyles.PlaceholderWrapper,
+          { width, height, backgroundColor, top, left },
+        ]}
+      >
+        <View style={[placeholderContainerStyles.ContentContainer, { width, height }]}>
+          <AnimatedSvg
+            style={[
+              placeholderContainerStyles.Flex,
+              {
+                opacity: fadeValue.interpolate({
+                  inputRange: [0, 0.99, 1],
+                  outputRange: [0, 0.5, 1],
+                }),
+                transform: [{ translateX: animateValueX }],
+              },
+            ]}
+            width="100%"
+            height="100%"
+          >
+            <Defs>
+              <LinearGradient id="grad" x1={x1} y1={y1} x2={x2} y2={y2}>
+                {colors.map((color, index) => (
+                  <Stop key={index} offset={location[index]} stopColor={color} />
+                ))}
+              </LinearGradient>
+            </Defs>
+            <Rect x="0" y="0" width="100%" height="100%" fill="url(#grad)" />
+          </AnimatedSvg>
+        </View>
+      </View>
+    )
+  }
   return (
     <Animated.View
       pointerEvents={'none'}
-      style={[placeholderContainerStyles.Wrapper, {
-        opacity: fadeValue,
-      }, containerStyle]}>
-      {
-        placeholders.map((item, i) => (
-          <Placeholder
-            key={`Placeholder-${i}`}
-            height={item.height}
-            width={item.width}
-            top={item.top}
-            left={item.left}
-            visible={true}
-            animateValue={animateValue}
-            animationProps={animationData && animationData[i]}
-            opacity={fadeValue}
-          />
-        ))
-      }
+      style={[placeholderContainerStyles.Wrapper, { opacity: fadeValue }, containerStyle]}
+    >
+      {placeholders.map(renderPlaceholderItem)}
     </Animated.View>
   )
 }
 
-export const PlaceholderContainer = memo(Container)
+export const PlaceholderContainer = memo(Placeholder)

@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Text, View, InteractionManager, Platform } from 'react-native'
+import { Text, View, InteractionManager, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { listStyles as styles } from './list.styles'
-import { ListItem } from '../list-item/list-item'
+import { ListItem } from '..'
 import { LobbyCashGamesItemInterface } from '../list-item/list-item.props'
 import { AnimatedFlatList, PlaceholderContainer } from '../../../../components'
 import { Device } from '../../../../utils'
@@ -13,33 +13,31 @@ import { observer } from 'mobx-react-lite'
 const width = Device.screenWidth
 const ITEM_HEIGHT = 108
 const numberOfPlaceholders = 8
-const isIOS = Platform.OS === 'ios'
 
-const placeholdersData = new Array(numberOfPlaceholders).fill(0)
-  .reduce((result, item, index) => {
-    const offset = index * ITEM_HEIGHT
-    result.push(
-      { height: 21, width: 80, top: offset - 5, left: 10 },
-      { height: 16, width: 80, top: offset + 34, left: 16 },
-      { height: 16, width: 80, top: offset + 34, left: width / 2 - 20 - 16 },
-      { height: 16, width: 80, top: offset + 34, left: width / 2 + (width - 64) / 3 - 20 - 16 - 10 },
-      { height: 12, width: 60, top: offset + 58, left: 16 },
-      { height: 12, width: 60, top: offset + 58, left: width / 2 - 20 - 16 },
-      { height: 12, width: 60, top: offset + 58, left: width / 2 + (width - 64) / 3 - 20 - 16 - 10 },
-    )
-    return result
-  }, [])
+const placeholdersData = new Array(numberOfPlaceholders).fill(0).reduce((result, item, index) => {
+  const offset = index * ITEM_HEIGHT
+  result.push(
+    { height: 23, width: 80, top: offset - 4, left: 10 },
+    { height: 16, width: 80, top: offset + 38, left: 16 },
+    { height: 16, width: 80, top: offset + 38, left: width / 2 - 20 - 16 },
+    { height: 16, width: 80, top: offset + 38, left: width / 2 + (width - 64) / 3 - 20 - 16 - 10 },
+    { height: 13, width: 60, top: offset + 62, left: 16 },
+    { height: 13, width: 60, top: offset + 62, left: width / 2 - 20 - 16 },
+    { height: 13, width: 60, top: offset + 62, left: width / 2 + (width - 64) / 3 - 20 - 16 - 10 },
+  )
+  return result
+}, [])
 
 const placeholderData = new Array(numberOfPlaceholders)
   .fill({ isPlaceholder: true })
   .map((el, index) => ({ id: `${index}`, ...el }))
 
 export interface LobbyCashGamesListProps {
-  connected: boolean,
+  connected: boolean
   groups: CashGamesGroupList
 }
 
-const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) => {
+const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = props => {
   const { connected, groups = {} } = props
 
   const navigation = useNavigation()
@@ -62,10 +60,7 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
   info.connected = connected
 
   const onPress = useCallback((item: LobbyCashGamesItemInterface) => {
-    const {
-      isLoading,
-      isRefreshing,
-    } = info
+    const { isLoading, isRefreshing } = info
 
     if (!isLoading || !isRefreshing) {
       navigation.navigate('LobbyCashGamesModal', { item })
@@ -102,13 +97,7 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
   }, [])
 
   const renderListItem = useCallback(({ item }) => {
-    return (
-      <ListItem
-        item={item}
-        isPlaceholder={!!item.isPlaceholder}
-        onPress={onPress}
-      />
-    )
+    return <ListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onPress} />
   }, [])
 
   const isPlaceholderVisible = !isMount || isLoading
@@ -130,12 +119,16 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
         renderItem={renderListItem}
         refreshing={isRefreshing}
         onRefresh={onRefresh}
-        ListEmptyComponent={
-          <Text>No tables match your filter criteria.</Text>
-        }
+        ListEmptyComponent={<Text>No tables match your filter criteria.</Text>}
         scrollEventThrottle={16}
-        ListHeaderComponentStyle={[styles.FlatListHeader,
-          isIOS ? { zIndex: !isShimmerFinished ? 1 : -1 } : { elevation: !isShimmerFinished ? 1 : 0 }]}
+        ListHeaderComponentStyle={
+          [
+            styles.FlatListHeader,
+            Device.isIOS
+              ? { zIndex: !isShimmerFinished ? 1 : -1 }
+              : { elevation: !isShimmerFinished ? 1 : 0 },
+          ] as ViewStyle
+        }
         ListHeaderComponent={
           <PlaceholderContainer
             onAnimationFinished={onAnimationFinished}
@@ -147,7 +140,6 @@ const ListComponent: React.FunctionComponent<LobbyCashGamesListProps> = (props) 
           />
         }
       />
-
     </View>
   )
 }
