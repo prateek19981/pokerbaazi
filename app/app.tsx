@@ -59,7 +59,7 @@ export const getItemAsync = async (
 /**
  * This is the root component of our app.
  */
-const App: React.FunctionComponent<{}> = observer(() => {
+const App: React.FunctionComponent = observer(() => {
   const navigationRef = useRef<NavigationContainerRef>()
   const [rootStore, setRootStore] = useState<RootStore | undefined>(undefined)
   const [rootTheme, setRootTheme] = useState(null)

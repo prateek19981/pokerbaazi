@@ -19,6 +19,8 @@ export const styles = StyleSheet.create({
   UserLevelText: {
     flexDirection: 'row',
     alignItems: 'center',
+    marginLeft: 5,
+    color: colors.palette.white,
   } as ViewStyle,
 
   UserAvatar: {
@@ -34,7 +36,7 @@ export const styles = StyleSheet.create({
   Separator: {
     width: '100%',
     marginTop: 18,
-    height: StyleSheet.hairlineWidth,
+    height: 1,
     backgroundColor: colors.palette.white,
     opacity: 0.1,
   } as ImageStyle,
@@ -60,11 +62,6 @@ export const styles = StyleSheet.create({
     height: 30,
     width: 30,
   } as ImageStyle,
-
-  UserLevelText: {
-    marginLeft: 5,
-    color: colors.palette.white,
-  } as TextStyle,
 
   ProfileArrow: {
     flex: 1,
