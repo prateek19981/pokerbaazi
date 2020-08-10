@@ -32,9 +32,8 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   const MainTourneyDetails = store.TourneyStore.MainTourneyDetails
   const isLoading = store.TourneyStore.MainTourneyDetails.isLoading
 
-  const regStartTime = store.TourneyStore.MainTourneyDetails.regStartTime
-
-  const [remainsDays, remainsHours, remainsMins] = getDateDiff(regStartTime, Date.now())
+  const tourneyStartTime = store.TourneyStore.MainTourneyDetails.tourneyStartTime
+  const [remainsDays, remainsHours, remainsMins] = getDateDiff(tourneyStartTime, Date.now())
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
