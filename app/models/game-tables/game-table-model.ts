@@ -1034,6 +1034,7 @@ export const GameTable = types
           )
         } else {
           console.log('No similar table found')
+          return null
         }
       } catch (err) {
         console.error('Error at similarTableRequest() in game-table-model ', err)
