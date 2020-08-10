@@ -39,27 +39,36 @@ export const CashGamesGroupListModel = types
     return { setList }
   })
   .actions(self => {
-    const getCashGameGroupList = flow(function*() {
+    const fetch = flow(function*() {
+      yield self.lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
+    })
+
+    const subscribe = flow(function*() {
       self.isLoading = true
 
       const listener = data => {
         self.setList(data)
+      }
+
+      const unsubscribe = () => {
         self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
+        self.lobbyConnector.removeListener('refreshCashGameGroup', listener)
       }
 
       try {
         self.lobbyConnector.on('cashGameGroupListResponse', listener)
         self.lobbyConnector.on('refreshCashGameGroup', listener)
-        yield self.lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
+        yield fetch()
       } catch (err) {
         console.error('Error at getCashGameGroupList: ', err)
         self.isLoading = false
-        self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
-        self.lobbyConnector.removeListener('refreshCashGameGroup', listener)
+        unsubscribe()
       }
+
+      return unsubscribe
     })
 
-    return { getCashGameGroupList }
+    return { subscribe, fetch }
   })
 
 export interface CashGamesGroupList extends Instance<typeof CashGamesGroupListModel> {}

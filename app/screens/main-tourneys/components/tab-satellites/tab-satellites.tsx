@@ -23,7 +23,7 @@ export const TabSatellites: React.FunctionComponent<TabSatellitesProps> = (props
 
   const store = useStores()
   const tourney = store.TourneyStore.tourney
-  const { isLoading, satelliteList, getTourneyList } = tourney
+  const { isLoading, satelliteList, fetch } = tourney
 
   useEffect(() => {
     if (isFocused) {
@@ -54,7 +54,7 @@ export const TabSatellites: React.FunctionComponent<TabSatellitesProps> = (props
       ) : (
         <MainTourneysList
           tourneyList={satelliteList}
-          getTourneyList={getTourneyList}
+          getTourneyList={fetch}
           setPullToRefresh={setPullToRefresh}
           pullToRefresh={pullToRefresh}
         />
