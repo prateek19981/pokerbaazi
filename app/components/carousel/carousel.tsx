@@ -16,7 +16,7 @@ const {
 } = Animated
 
 export const Carousel = memo((props: CarouselProps) => {
-  // const containerRef = useRef(null)
+  const containerRef = useRef(null)
   const {
     itemWidth = 0,
     initialIndex = 0,
@@ -139,14 +139,11 @@ export const Carousel = memo((props: CarouselProps) => {
         easing: Easing.out(Easing.ease),
         useNativeDriver: true,
       }),
-    ]).start(({ finished }) => {
+    ]).start(() => {
       self.isAnimationFinished = true
       if (looped) {
         runLoop()
       }
-      // if (finished) {
-      //   containerRef.current.setNativeProps({ pointerEvents: 'auto' })
-      // }
     })
   }, [runLoop])
 
@@ -195,8 +192,8 @@ export const Carousel = memo((props: CarouselProps) => {
     const velocityX = get(e, ['nativeEvent', 'velocityX'], 0)
     const translationX = get(e, ['nativeEvent', 'translationX'], 0)
     const state = get(e, ['nativeEvent', 'state'], State.UNDETERMINED)
-    // containerRef.current.setNativeProps({ pointerEvents: 'none' })
-
+    //     containerRef.current.setNativeProps({ pointerEvents: 'none' })
+    // console.log(state)
     self.isMoving = true
     if (isMoveEnd(state)) {
       self.isMoving = false
@@ -226,31 +223,25 @@ export const Carousel = memo((props: CarouselProps) => {
       >
         <Animated.View
           style={[
-            { width: _data.length * itemWidth },
+            contentContainerStyle,
+            { flexDirection: 'row', width: _data.length * itemWidth },
             {
               transform: [
                 { translateX },
               ],
             }]}>
-          <View
-            // ref={containerRef}
-            style={[contentContainerStyle, {
-              width: _data.length * itemWidth,
-              flexDirection: 'row',
-            }]}>
-
-            {_data.map((item, index) => (
-              <View
-                key={index}
-                style={{ width: itemWidth }}>
-                {renderItem({
-                  item,
-                  animatedValue,
-                  itemWidth,
-                  index,
-                })}
-              </View>
-            ))}</View>
+          {_data.map((item, index) => (
+            <View
+              key={index}
+              style={{ width: itemWidth }}>
+              {renderItem({
+                item,
+                animatedValue,
+                itemWidth,
+                index,
+              })}
+            </View>
+          ))}
         </Animated.View>
       </PanGestureHandler>
       {!!renderPagination && renderPagination({
