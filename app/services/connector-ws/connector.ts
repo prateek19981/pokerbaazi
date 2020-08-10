@@ -75,7 +75,7 @@ import tourneyUserStatus from './methods/tourney/tourney-user-status'
 import { hash } from '../../utils'
 import * as Device from 'expo-device'
 
-const DEFAULT_RESPONSE_TIMEOUT = 5000
+const DEFAULT_RESPONSE_TIMEOUT = 10000
 const MAX_TABLE_CONNECTIONS = 3
 const MAX_TOURNEY_CONNECTIONS = 3
 
