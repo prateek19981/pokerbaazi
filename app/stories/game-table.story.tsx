@@ -59,7 +59,7 @@ const GameTable: React.FunctionComponent<GameTable> = ({ route }) => {
           width: 100,
         }}
         onPress={() => {
-          route.params.leaveTable('id')
+          route.params.leaveTable(table.tableId)
         }}
       >
         <Text>Exit</Text>
@@ -176,7 +176,7 @@ storiesOf('Poker Story', module).add('Game Table Story', () => {
 
   useEffect(() => {
     ;(async () => {
-      const tableId = await store.createGameTableConnection(103329, 1, 1, 1)
+      const tableId = await store.createGameTableConnection(100406, 1, 1, 1)
       console.log('tableId', tableId)
       setTables([{ title: 'Table 1', tableId }])
     })()
@@ -189,7 +189,7 @@ storiesOf('Poker Story', module).add('Game Table Story', () => {
 
   const leaveTable = id => {
     setTables(tables.filter((ele, index) => ele.tableId !== id))
-    // store.removeTable(id)
+    store.removeGameTableConnection(id)
   }
   if (!tables.length) return null
 
