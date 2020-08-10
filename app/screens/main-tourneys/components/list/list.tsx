@@ -9,7 +9,8 @@ import Starting from './assets/starting-next-hours-icon.svg'
 import StartingLater from './assets/starting-later-icon.svg'
 import StartedFinished from './assets/started-finished-icon.svg'
 
-import { ListItem, TinyCarousel } from '..'
+import { ListItem } from '../list-item/list-item'
+import { TinyCarousel } from '../tiny-carousel/tiny-carousel'
 
 import data from './assets/data.json'
 import { observer } from 'mobx-react-lite'

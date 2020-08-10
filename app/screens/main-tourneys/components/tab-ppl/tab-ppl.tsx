@@ -4,9 +4,9 @@ import { Vibration, View } from 'react-native'
 
 import { styles } from '../../main-tourneys.styles'
 
-import { InternetError, LoadProgress } from '../../../../components'
-
-import { MainTourneysList } from '../../components'
+import { InternetError } from '../../../../components/internet-error/internet-error'
+import { LoadProgress } from '../../../../components/load-progress/load-progress'
+import { MainTourneysList } from '../../components/list/list'
 
 import { useIsFocused } from '@react-navigation/native'
 import NetInfo from '@react-native-community/netinfo'
