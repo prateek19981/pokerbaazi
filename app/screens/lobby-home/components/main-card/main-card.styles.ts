@@ -94,12 +94,15 @@ export const styles = StyleSheet.create({
     flex: 1,
     borderWidth: 1,
     borderColor: colors.palette.white,
+    borderRadius: 4,
+    flexDirection: 'row',
+  } as ViewStyle,
+  QuickSeatButtonInner: {
+    width: '100%',
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 4,
-  } as ViewStyle,
-
+  },
   QuickSeatText: {
     fontSize: 14,
     fontFamily: 'FiraSans-Medium',
