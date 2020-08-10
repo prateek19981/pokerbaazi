@@ -26,11 +26,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blue04,
   } as ViewStyle,
 
-  HeaderActions: {
+  HeaderRight: {
     flexDirection: 'row',
   } as ViewStyle,
 
-  HeaderActionIcon: {
+  HeaderRightIcon: {
     marginLeft: 8,
   } as ViewStyle,
 
