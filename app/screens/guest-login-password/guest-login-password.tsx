@@ -1,17 +1,16 @@
 import * as React from 'react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
 import { styles } from './guest-login-password.styles'
-import { colors } from '../../../app/theme'
 import { validate } from '../../../app/utils/validate'
-import { useStores } from '../../../app/models'
+import { USER_PASSWORD, useStores } from '../../../app/models'
 import { Button } from 'react-native-elements'
 import { BetterInput } from '../../components'
 import { useNavigation } from '@react-navigation/native'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import * as SecureStore from 'expo-secure-store'
 
 const passwordConstraints = {
   password: {
@@ -60,6 +59,17 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
     })
   }
 
+  useEffect(() => {
+    if (__DEV__) {
+      ;(async () => {
+        const userPassword = await SecureStore.getItemAsync(USER_PASSWORD)
+        setPassword(userPassword || '')
+        setErrorMsgForPassword('')
+      })()
+    }
+    return () => {}
+  }, [])
+
   return (
     <View style={styles.Wrapper}>
       <ScreenHeader title={'Password'} />
@@ -81,6 +91,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
                   onChangeText={handleTextChange}
                   reference={null}
                   onSubmitEditing={onSubmit}
+                  autoFocus={true}
                 />
               </View>
               <View style={styles.LoginView}>
