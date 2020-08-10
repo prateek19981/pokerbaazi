@@ -22,5 +22,6 @@ export interface BetterInputProps {
   placeholderInactiveFontSize?: number
   customAnimatedViewStyle?: object
   placeholderInactiveColor?: string
+  autoFocus?: boolean
   ref?: Ref<{ handleFocus: any; handleBlur: any }>
 }
