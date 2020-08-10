@@ -39,17 +39,17 @@ export interface CashGamesModalProps {
         tournamentId: number
         serverId: string
         gameType: number
-        serverURL: string,
+        serverURL: string
         name: string
       }
     }
   }
 }
 
-const getServerId = (serverId) => {
+const getServerId = serverId => {
   const [first] = serverId.split('.')
 
-  return +(first[first.length - 1])
+  return +first[first.length - 1]
 }
 
 export const MainTourneyDetails: React.FunctionComponent = observer(
@@ -63,7 +63,7 @@ export const MainTourneyDetails: React.FunctionComponent = observer(
     const MainTourneyDetails = store.TourneyStore.MainTourneyDetails
     const subscribe = MainTourneyDetails.subscribe
 
-    const buttonDetails = Presets[item.status] ? Presets[item.status] : Presets[3]
+    const buttonDetails = Presets[item.status] ? Presets[item.status] : Presets[8]
 
     useEffect(() => {
       const task = InteractionManager.runAfterInteractions(() => {
@@ -106,20 +106,15 @@ export const MainTourneyDetails: React.FunctionComponent = observer(
               </View>
             </TouchableOpacity>
             <View style={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}>
-              <TouchableOpacity
+              {buttonDetails && (<TouchableOpacity
                 activeOpacity={buttonActiveOpacity}
                 style={styles.ButtonTriggerTable}
                 onPress={() => navigation.navigate('MainTourneyBlindsModal')}
               >
-                <Text style={styles.ButtonTriggerTableText}>
-                  {buttonDetails.title}
-                </Text>
-                <ArrowForwardIcon
-                  height={16}
-                  width={16}
-                  color={colors.palette.white}
-                />
+                <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
+                <ArrowForwardIcon height={16} width={16} color={colors.palette.white} />
               </TouchableOpacity>
+              )}
             </View>
           </View>
         </View>
@@ -128,9 +123,7 @@ export const MainTourneyDetails: React.FunctionComponent = observer(
 
     const renderPopover = () => (
       <View style={styles.DropDownContentContainer}>
-        <Text style={styles.TourneyDetailText}>
-          {MainTourneyDetails.description}
-        </Text>
+        <Text style={styles.TourneyDetailText}>{MainTourneyDetails.description}</Text>
       </View>
     )
 

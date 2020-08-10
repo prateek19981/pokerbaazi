@@ -38,6 +38,7 @@ YellowBox.ignoreWarnings([
   'componentWillMount is deprecated',
   'componentWillReceiveProps is deprecated',
   'Require cycle:',
+  'Require cycle are allowed,',
 ])
 
 export const NAVIGATION_PERSISTENCE_KEY = 'NAVIGATION_STATE'
@@ -45,10 +46,7 @@ export const NAVIGATION_PERSISTENCE_KEY = 'NAVIGATION_STATE'
 export const USER_SESSION_ID = 'USER_SESSION_ID'
 export const USER_ID = 'USER_ID'
 
-export const getItemAsync = async (
-  key: string,
-  options?: SecureStore.SecureStoreOptions,
-): Promise<string | null> => {
+export const getItemAsync = async (key: string, options?: SecureStore.SecureStoreOptions): Promise<string | null> => {
   try {
     return await SecureStore.getItemAsync(key, options)
   } catch {
@@ -87,7 +85,7 @@ const App: React.FunctionComponent = observer(() => {
 
   useEffect(() => {
     if (rootStore) {
-      rootStore.validateSessionId().catch((err) => console.error(err))
+      rootStore.validateSessionId().catch(err => console.error(err))
     }
   }, [rootStore])
 
@@ -116,9 +114,7 @@ const App: React.FunctionComponent = observer(() => {
               onStateChange={onNavigationStateChange}
             />
           ) : null}
-          {hideIntro || (
-            <AppUpdate canBeHidden={hideIntroScreen} onFinished={() => setHideIntro(true)} />
-          )}
+          {hideIntro || <AppUpdate canBeHidden={hideIntroScreen} onFinished={() => setHideIntro(true)} />}
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

@@ -22,9 +22,7 @@ const buttonActiveOpacity = 0.6
 
 export interface DetailsScreenProps {}
 
-const getInFormat = (value) => [
-  String(value).length === 1 ? `0${value}` : value
-]
+const getInFormat = value => [String(value).length === 1 ? `0${value}` : value]
 
 export const Details: React.FunctionComponent<DetailsScreenProps> = observer((props: DetailsScreenProps) => {
   const store = useStores()
@@ -34,9 +32,8 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   const MainTourneyDetails = store.TourneyStore.MainTourneyDetails
   const isLoading = store.TourneyStore.MainTourneyDetails.isLoading
 
-  const regStartTime = store.TourneyStore.MainTourneyDetails.regStartTime
-
-  const [remainsDays, remainsHours, remainsMins] = getDateDiff(regStartTime, Date.now())
+  const tourneyStartTime = store.TourneyStore.MainTourneyDetails.tourneyStartTime
+  const [remainsDays, remainsHours, remainsMins] = getDateDiff(tourneyStartTime, Date.now())
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -65,8 +62,12 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
           </View>
         </View>
         <View style={styles.TimeBottomContainer}>
-          <View style={styles.TimeCircleRed}/>
-          <Text style={styles.TimeTitle}>Late reg ends in {MainTourneyDetails.lateRegEndTime} min</Text>
+          {MainTourneyDetails.lateRegAvailable && (
+            <>
+              <View style={styles.TimeCircleRed} />
+              <Text style={styles.TimeTitle}>Late reg ends in {MainTourneyDetails.lateRegEndTime} min</Text>
+            </>
+          )}
         </View>
       </View>
       <View style={styles.RowContainer}>
@@ -76,11 +77,15 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
         </View>
         <View style={styles.TimeSecondItem}>
           <Text style={styles.TextMinion}>Blinds Up</Text>
-          <Text style={styles.TextParagraph}>3 min</Text>
+          <Text style={styles.TextParagraph}>
+            {MainTourneyDetails.nextLevelIn > 0 ? MainTourneyDetails.nextLevelIn : '-'} min
+          </Text>
         </View>
         <View style={styles.TimeSecondItem}>
-          <Text style={styles.TextMinion}>Late Registratio</Text>
-          <Text style={styles.TextParagraph}>Level 21</Text>
+          <Text style={styles.TextMinion}>Late Registration</Text>
+          <Text style={styles.TextParagraph}>
+            Level {MainTourneyDetails.lateRegEndLevel > 0 ? MainTourneyDetails.lateRegEndLevel : '-'}
+          </Text>
         </View>
       </View>
     </View>
@@ -88,7 +93,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
 
   return (
     <View style={styles.MainContainer}>
-      {(isLoading || !isMount) && (<LoadProgress />)}
+      {(isLoading || !isMount) && <LoadProgress />}
       {!isLoading && isMount && (
         <ScrollView>
           <View style={styles.ContentContainer}>
@@ -96,32 +101,21 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
             <View style={styles.FirstCardContainer}>
               <View style={styles.ContainerItemsFlexStart}>
                 <View style={styles.RowContainerCentered}>
-                  <Image
-                    source={moneyIcon}
-                    style={styles.IconStyle}
-                  />
+                  <Image source={moneyIcon} style={styles.IconStyle} />
                   <Text style={styles.TextHeadline}>{MainTourneyDetails.buyIn}</Text>
                 </View>
                 <Text style={styles.TextMinion}>Buy in</Text>
               </View>
               <View style={styles.ContainerItemsCenter}>
                 <View style={styles.RowContainerCentered}>
-                  <Image
-                    source={gobletIcon}
-                    style={styles.IconStyle}
-                  />
-                  <Text style={styles.TextHeadline}>
-                    {getMoneyValue(MainTourneyDetails.prizeAmount)}
-                  </Text>
+                  <Image source={gobletIcon} style={styles.IconStyle} />
+                  <Text style={styles.TextHeadline}>{getMoneyValue(MainTourneyDetails.prizeAmount)}</Text>
                 </View>
                 <Text style={styles.TextMinion}>Prize</Text>
               </View>
               <View style={styles.ContainerItemsFlexEnd}>
                 <View style={styles.RowContainerCentered}>
-                  <Image
-                    source={userIcon}
-                    style={styles.IconStyle}
-                  />
+                  <Image source={userIcon} style={styles.IconStyle} />
                   <Text style={styles.TextHeadline}>{MainTourneyDetails.playerEntriesList.length}</Text>
                 </View>
                 <Text style={styles.TextMinion}>{MainTourneyDetails.reEntries} Re-entries</Text>
@@ -133,7 +127,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
                   <Text style={styles.TextMinion}>Starting Stack</Text>
                 </View>
                 <View style={styles.CircleContainer}>
-                  <View style={styles.Circle}/>
+                  <View style={styles.Circle} />
                 </View>
                 <View style={styles.ContainerItemsFlexStart}>
                   <Text style={styles.TextMinion}>Average Stack</Text>
@@ -143,7 +137,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
                 <View style={styles.ContainerItemsFlexEnd}>
                   <Text style={styles.TextParagraph}>{MainTourneyDetails.startingStake}</Text>
                 </View>
-                <View style={styles.InsertView}/>
+                <View style={styles.InsertView} />
                 <View style={styles.ContainerItemsFlexStart}>
                   <Text style={styles.TextParagraph}>{MainTourneyDetails.averageStake || '-'}</Text>
                 </View>
@@ -151,19 +145,20 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
               <View style={styles.BreakInContainer}>
                 <Text style={styles.TextMinion}>Break in</Text>
                 <View style={styles.RowContainerCentered}>
-                  <Image
-                    source={alarmClockIcon}
-                    style={styles.IconStyle}
-                  />
-                  <Text style={styles.TextParagraph}>{MainTourneyDetails.breakIn || 0} min</Text>
+                  <Image source={alarmClockIcon} style={styles.IconStyle} />
+                  <Text style={styles.TextParagraph}>{MainTourneyDetails.breakIn || '-'} min</Text>
                 </View>
               </View>
               <View style={styles.RowContainer}>
                 <View style={styles.ContainerItemsFlexEnd}>
-                  <Text style={styles.TextMinion}>Re-buys</Text>
+                  {MainTourneyDetails.rebuyInCount > 0 ? (
+                    <Text style={styles.TextMinion}>Re-buys</Text>
+                  ) : (
+                    <Text style={styles.TextMinion}>Re-entries</Text>
+                  )}
                 </View>
                 <View style={styles.CircleContainer}>
-                  <View style={styles.Circle}/>
+                  <View style={styles.Circle} />
                 </View>
                 <View style={styles.ContainerItemsFlexStart}>
                   <Text style={styles.TextMinion}>Addons</Text>
@@ -172,34 +167,39 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
 
               <View style={styles.RowContainer}>
                 <View style={styles.ContainerItemsFlexEnd}>
-                  <Text style={styles.TextParagraph}>{MainTourneyDetails.rebuyInCount} until level 9</Text>
-                </View>
-                <View style={styles.InsertView}/>
-                <View style={styles.ContainerItemsFlexStart}>
                   <Text style={styles.TextParagraph}>
-                    {MainTourneyDetails.addOns === 0 ? 'No' : 'Yes'}
+                    {MainTourneyDetails.rebuyInCount} until level {MainTourneyDetails.rebuyEndLevel}
                   </Text>
+                </View>
+                <View style={styles.InsertView} />
+                <View style={styles.ContainerItemsFlexStart}>
+                  <Text style={styles.TextParagraph}>{MainTourneyDetails.addonAvailable ? 'Yes' : 'No'}</Text>
                 </View>
               </View>
             </View>
+            {MainTourneyDetails.parentTourneyDetails.length > 0 && (
+              <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.FirstBottomButton}>
+                <View style={styles.FirstBottomButtonContentContainer}>
+                  <Text style={styles.LinkText}>
+                    Satellite to {MainTourneyDetails.parentTourneyDetails[0].tourneyName}
+                  </Text>
+                  <ArrowForwardIcon style={styles.ArrowForwardIconStyle} />
+                </View>
+              </TouchableOpacity>
+            )}
 
-            <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.FirstBottomButton}>
-              <View style={styles.FirstBottomButtonContentContainer}>
-                <Text style={styles.LinkText}> Satellite to Flight 1D EndBoss 5 Cr GTD (RE) </Text>
-                <ArrowForwardIcon style={styles.ArrowForwardIconStyle}/>
-              </View>
-            </TouchableOpacity>
-
-            <TouchableOpacity activeOpacity={buttonActiveOpacity} onPress={() => navigation.navigate('MainTourneyBlindsModal')}>
+            <TouchableOpacity
+              activeOpacity={buttonActiveOpacity}
+              onPress={() => navigation.navigate('MainTourneyBlindsModal')}
+            >
               <View style={styles.SecondBottomButtonContentContainer}>
                 <Text style={styles.LinkText}> Blind Structure </Text>
-                <HealpIcon style={styles.LargeIcon}/>
+                <HealpIcon style={styles.LargeIcon} />
               </View>
             </TouchableOpacity>
           </View>
         </ScrollView>
       )}
-
     </View>
   )
 })

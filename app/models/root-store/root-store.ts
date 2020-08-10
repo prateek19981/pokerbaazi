@@ -8,10 +8,7 @@ import { TourneysModel } from '../tourneys'
 import { GameTable } from '../game-table'
 import { instance } from '../game-table/game-table-model-instance'
 
-export const getItemAsync = async (
-  key: string,
-  options?: SecureStore.SecureStoreOptions,
-): Promise<string | null> => {
+export const getItemAsync = async (key: string, options?: SecureStore.SecureStoreOptions): Promise<string | null> => {
   try {
     return await SecureStore.getItemAsync(key, options)
   } catch {
@@ -25,6 +22,8 @@ export const getItemAsync = async (
 const USER_SESSION_ID = 'USER_SESSION_ID'
 const AUTH_TOKEN = 'AUTH_TOKEN'
 const USER_ID = 'USER_ID'
+export const USER_NAME = 'USER_NAME'
+export const USER_PASSWORD = 'USER_PASSWORD'
 
 export const RootStoreModel = types
   .model('RootStore')
@@ -33,6 +32,7 @@ export const RootStoreModel = types
     authToken: types.maybe(types.string),
     sessionId: types.maybe(types.string),
     isLoggedIn: types.boolean,
+    isLoading: types.boolean,
     userId: types.maybe(types.number),
     loginError: types.string,
     UserInfoStore: types.optional(
@@ -52,6 +52,9 @@ export const RootStoreModel = types
     },
     setIsLoggedIn(value: boolean) {
       self.isLoggedIn = value
+    },
+    setIsLoading(value: boolean) {
+      self.isLoading = value
     },
     setLoginError(value: string) {
       self.loginError = value
@@ -81,6 +84,7 @@ export const RootStoreModel = types
   .actions(self => ({
     authenticateUser: flow(function*(credentials) {
       try {
+        self.setIsLoading(true)
         const result = yield self.environment.api.login(credentials)
         if (result.kind === 'ok' && result.data) {
           const { authToken, userId } = result.data
@@ -91,22 +95,27 @@ export const RootStoreModel = types
             authToken,
           )
           if (loginSocketResponse.sessionId) {
-            SecureStore.setItemAsync(AUTH_TOKEN, authToken).catch((err) => console.error(err))
-            SecureStore.setItemAsync(USER_ID, userId.toString()).catch((err) => console.error(err))
-            SecureStore.setItemAsync(
-              USER_SESSION_ID,
-              loginSocketResponse.sessionId.toString(),
-            ).catch((err) => console.error(err))
+            SecureStore.setItemAsync(AUTH_TOKEN, authToken).catch(err => console.error(err))
+            SecureStore.setItemAsync(USER_ID, userId.toString()).catch(err => console.error(err))
+            SecureStore.setItemAsync(USER_SESSION_ID, loginSocketResponse.sessionId.toString()).catch(err =>
+              console.error(err),
+            )
+            if (__DEV__) {
+              SecureStore.setItemAsync(USER_NAME, credentials.userName.toString()).catch(err => console.error(err))
+              SecureStore.setItemAsync(USER_PASSWORD, credentials.password.toString()).catch(err => console.error(err))
+            }
             self.setData({
               sessionId: loginSocketResponse.sessionId,
               authToken,
               userId,
               isLoggedIn: true,
+              isLoading: false,
               loginError: '',
             })
           }
         } else {
           self.setLoginError(result.kind || result)
+          self.setIsLoading(false)
         }
       } catch (err) {
         console.error('Login error: ', err)
@@ -158,9 +167,9 @@ export const RootStoreModel = types
         const result = yield self.environment.api.logout('')
         yield self.lobbyConnector.logout(1)
         if (result.kind === 'ok') {
-          SecureStore.deleteItemAsync(AUTH_TOKEN).catch((err) => console.error(err))
-          SecureStore.deleteItemAsync(USER_SESSION_ID).catch((err) => console.error(err))
-          SecureStore.deleteItemAsync(USER_ID).catch((err) => console.error(err))
+          SecureStore.deleteItemAsync(AUTH_TOKEN).catch(err => console.error(err))
+          SecureStore.deleteItemAsync(USER_SESSION_ID).catch(err => console.error(err))
+          SecureStore.deleteItemAsync(USER_ID).catch(err => console.error(err))
           self.setData({
             sessionId: '',
             authToken: '',
@@ -178,12 +187,7 @@ export const RootStoreModel = types
   }))
   .actions(self => ({
     createGameTableConnection: flow(function*(roomId, tournamentId, serverId, lobbyId) {
-      const tableConnector = self.lobbyConnector.getTableConnector(
-        roomId,
-        tournamentId,
-        serverId,
-        lobbyId,
-      )
+      const tableConnector = self.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
       self.GameTables.set(tableConnector.getId(), {
         ...instance,
         roomId,
@@ -192,7 +196,7 @@ export const RootStoreModel = types
         lobbyId,
       })
       self.GameTables.get(tableConnector.getId()).responseHandler()
-      self.GameTables.get(tableConnector.getId()).initRequest()
+      self.GameTables.get(tableConnector.getId()).init()
       return tableConnector.getId()
     }),
     removeGameTableConnection: flow(function*(tableKeyHash) {

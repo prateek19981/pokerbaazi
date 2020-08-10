@@ -1,9 +1,10 @@
 import * as React from 'react'
-import { Alert, Platform, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { colors } from '../../../app/theme'
 import { styles } from './guest-reset-password.styles'
+import { Device } from '../../utils'
 
 import ResendMail from './assets/resend-mail.svg'
 import MailBox from './assets/mail-box.svg'
@@ -17,7 +18,7 @@ export const GuestResetPassword: React.FunctionComponent<LoginForgotPasswordScre
   const handleResendEmail = () => Alert.alert('Under Development')
 
   return (
-    <SafeAreaView style={styles.Root} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
+    <SafeAreaView style={styles.Root} edges={Device.isIOS ? ['bottom'] : []}>
       <ResendMail style={styles.ResendMailIcon}/>
       <Text style={styles.ResendLinkText}>A link to reset password has been sent to</Text>
       <Text style={styles.EmailText}>pokerplayer.pb@gmail.com</Text>
