@@ -1,8 +1,8 @@
 import React from 'react'
-import { StatusBar, StatusBarStyle, TouchableOpacity, View } from 'react-native'
+import { TouchableOpacity, View } from 'react-native'
 import { StubTemplateProps } from './stub-template.props'
 import { styles } from './stub-template.styles'
-import { Button, Header } from 'react-native-elements'
+import { Button } from 'react-native-elements'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '../../models'
@@ -10,7 +10,7 @@ import { IconAvatar } from '../icon-avatar/icon-avatar'
 import { IconHeader } from '../icon-header/icon-header'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device } from '../../utils'
-import { colors } from '../../theme'
+import { ScreenHeader } from '../screen-header/screen-header'
 
 // TODO: Known problems:
 //
@@ -18,7 +18,7 @@ import { colors } from '../../theme'
 // 2. On Android react-navigation header is not rendering title
 // 3. Can't apply fontFamily for headerTitleStyle (iOS, cannot find fontFamily 'FiraSans-Regular')
 
-export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer((props) => {
+export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer(props => {
   const {
     barStyle = null,
     modal = false,
@@ -37,26 +37,28 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
   const goToContactUs = () => {
     navigation.navigate('WebView', {
       uri: 'https://www.pokerbaazi.com/support',
-      title: 'Contact Us'
+      title: 'Contact Us',
     })
   }
 
   const sideLeft = () => (
-    <IconAvatar icon={rootStore.UserInfoStore.avatarImage}
+    <IconAvatar
+      icon={rootStore.UserInfoStore.avatarImage}
       onPress={() => navigation.dispatch(DrawerActions.toggleDrawer())}
     />
   )
 
   const sideRight = () => (
     <View style={styles.HeaderActions}>
-      {headerLinks && headerLinks.map(link =>
-        <IconHeader
-          style={styles.HeaderActionIcon}
-          key={link.name}
-          icon={link.icon}
-          onPress={() => navigation.navigate({ name: link.name, key: link.key || null, params: link.params || {} })}
-        />,
-      )}
+      {headerLinks &&
+        headerLinks.map(link => (
+          <IconHeader
+            style={styles.HeaderActionIcon}
+            key={link.name}
+            icon={link.icon}
+            onPress={() => navigation.navigate({ name: link.name, key: link.key || null, params: link.params || {} })}
+          />
+        ))}
     </View>
   )
 
@@ -84,10 +86,8 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
   // })
 
   return (
-    <SafeAreaView
-      style={styles.Container}
-      edges={Device.isIOS ? ['bottom'] : []}
-    >
+    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+      <ScreenHeader title={headerTitle} showBackButton={false} />
 
       {/* <StatusBar */}
       {/*  // animated={true} */}
@@ -107,17 +107,17 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
       {/* /> */}
 
       <View style={styles.Contents}>
-        {screenLinks && screenLinks.map(link =>
-          <Button
-            key={link.name}
-            type="clear"
-            title={link.title}
-            TouchableComponent={TouchableOpacity}
-            onPress={() => navigation.navigate({ name: link.name, key: link.key || null, params: link.params || {} })}
-          />,
-        )}
+        {screenLinks &&
+          screenLinks.map(link => (
+            <Button
+              key={link.name}
+              type="clear"
+              title={link.title}
+              TouchableComponent={TouchableOpacity}
+              onPress={() => navigation.navigate({ name: link.name, key: link.key || null, params: link.params || {} })}
+            />
+          ))}
       </View>
-
     </SafeAreaView>
   )
 })
