@@ -42,7 +42,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
     >
       <DrawerContentScrollView {...props}>
 
-        <View style={styles.UserInfoContainer}>
+        <TouchableOpacity style={styles.UserInfoContainer} onPress={() => navigation.navigate('Storybook')}>
           <IconAvatar style={styles.AvatarImage} icon={rootStore.UserInfoStore.avatarImage}/>
           <View style={styles.UserDetails}>
             <Text style={styles.UserNickname}>
@@ -56,7 +56,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
           <View style={styles.ProfileArrow}>
             <ArrowIcon/>
           </View>
-        </View>
+        </TouchableOpacity>
 
         <Divider/>
 

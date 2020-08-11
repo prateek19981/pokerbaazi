@@ -48,7 +48,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer(() =>
   const renderHeader = () => {
     return (
       <View>
-        <View style={styles.Line}/>
+        {/* <View style={styles.Line}/> */}
         <View style={styles.HeaderContainer}>
           <View style={styles.HeaderRowContainer}>
             <View style={styles.HeaderFirstItemOfRow}>
