@@ -62,7 +62,7 @@ const App: React.FunctionComponent = observer(() => {
   const [rootStore, setRootStore] = useState<RootStore | undefined>(undefined)
   const [rootTheme, setRootTheme] = useState(null)
   const [hideIntro, setHideIntro] = useState(false)
-  const [hideIntroScreen, setHideIntroScreen] = useState(false)
+
   setRootNavigation(navigationRef)
   useBackButtonHandler(navigationRef, canExit)
 
@@ -73,29 +73,19 @@ const App: React.FunctionComponent = observer(() => {
 
   // Kick off initial async loading actions, like loading fonts and RootStore
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       await SplashScreen.preventAutoHideAsync()
       // await loadSounds(sounds)
       await initFonts()
       await initIcons()
       await initTheme(setRootTheme)
-      await setupRootStore(setRootStore)
+      const store = await setupRootStore(setRootStore)
+      await store.validateSessionId()
     })()
   }, [])
 
-  useEffect(() => {
-    if (rootStore) {
-      rootStore.validateSessionId().catch(err => console.error(err))
-    }
-  }, [rootStore])
+  const hideIntroScreen = !!rootStore && rootStore.isSessionVerified
 
-  useEffect(() => {
-    if (rootStore && rootStore.isSessionVerified) {
-      setHideIntroScreen(true)
-    }
-  }, [rootStore && rootStore.isSessionVerified])
-
-  //
   // Before we show the app, we have to wait for our state to be ready.
   // In the meantime, don't render anything. This will be the background
   // color set in native by rootView's background color. You can replace

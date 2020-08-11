@@ -153,6 +153,7 @@ export const RootStoreModel = types
           self.lobbyConnector.on('connect_error', errorListener)
           yield lobbyConnector.getUserCashierDetails(1)
         } catch (err) {
+          console.error(err)
           self.lobbyConnector.removeListener('connect_error', errorListener)
           self.lobbyConnector.removeListener('cashierDetails', listener)
           self.setSessionVerified(true)
