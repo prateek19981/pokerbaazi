@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useContext } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Text, View, FlatList } from 'react-native'
 import { styles } from './common.styles'
 import { useStores } from '../../../app/models'

@@ -1,7 +1,6 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Text, View, TouchableOpacity, Alert } from 'react-native'
-import { Story } from '../../views'
 import { useNavigation } from '@react-navigation/native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '../../../app/models'
@@ -74,25 +73,19 @@ storiesOf('Poker Story', module).add('Table Events', () => {
     })
   })
 
-  return (
-    <Story>
-      {
-        (store.isLoggedIn && tableId.length) ? (
-          <Tab.Navigator>
-            {tableId.map((id, index) => (<Tab.Screen
-              key={`table_${id}`}
-              name={`Table_${id}`}
-              component={Screen}
-              initialParams={{ tableId: id }}
-              options={{ tabBarLabel: `Table ${index + 1}` }}
-            />))}
-          </Tab.Navigator>
-        ) : (
-          <View style={styles.Empty}>
-            <Text> Please log in and try again</Text>
-          </View>
-        )
-      }
-    </Story>
+  return (store.isLoggedIn && tableId.length) ? (
+    <Tab.Navigator>
+      {tableId.map((id, index) => (<Tab.Screen
+        key={`table_${id}`}
+        name={`Table_${id}`}
+        component={Screen}
+        initialParams={{ tableId: id }}
+        options={{ tabBarLabel: `Table ${index + 1}` }}
+      />))}
+    </Tab.Navigator>
+  ) : (
+    <View style={styles.Empty}>
+      <Text> Please log in and try again</Text>
+    </View>
   )
 })
