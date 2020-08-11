@@ -1,4 +1,9 @@
 import { StyleSheet, ViewStyle } from 'react-native'
+import back from './assets/back.svg'
+import more from './assets/more.svg'
+import notification from './assets/notification.svg'
+import question from './assets/question.svg'
+import wallet from './assets/wallet.svg'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -8,9 +13,9 @@ export const styles = StyleSheet.create({
 })
 
 export const icons = {
-  'back': require('./assets/back.svg').default,
-  'more': require('./assets/more.svg').default,
-  'notification': require('./assets/notification.svg').default,
-  'question': require('./assets/question.svg').default,
-  'wallet': require('./assets/wallet.svg').default,
+  back,
+  more,
+  notification,
+  question,
+  wallet,
 }
