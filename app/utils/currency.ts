@@ -1,6 +1,6 @@
 import { toRound } from './number'
 
-export const getMoneyValue = (value) => {
+export const getMoneyValue = (value, afterDot = 2) => {
   if (typeof value !== 'number') {
     return 0
   }
@@ -8,7 +8,7 @@ export const getMoneyValue = (value) => {
 
   const v = isThousands
     ? toRound(value / 1000, 1)
-    : toRound(value, 2)
+    : toRound(value, afterDot)
   const c = isThousands ? 'K' : 'L'
 
   return `${v}${c}`

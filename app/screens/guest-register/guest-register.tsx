@@ -16,7 +16,7 @@ import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
 import { styles } from './guest-register.styles'
 import { colors } from '../../../app/theme'
-import { BetterInput, CardView } from '../../components'
+import { BetterInput, CardView, ScreenHeader } from '../../components'
 import { Device } from '../../utils'
 
 export interface GuestRegisterProps {
@@ -64,6 +64,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
 
   return (
     <SafeAreaView style={styles.Wrapper} edges={Device.isIOS ? ['bottom'] : []}>
+      <ScreenHeader title={'Register'} />
       <ScrollView
         contentContainerStyle={styles.ScrollViewContentContainer}
         keyboardShouldPersistTaps={'handled'}

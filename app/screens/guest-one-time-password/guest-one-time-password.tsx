@@ -12,6 +12,7 @@ import {
 import { styles } from './guest-one-time-password.styles'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors } from '../../../app/theme'
+import { ScreenHeader } from '../../components'
 import { useStores } from '../../models'
 
 export interface LoginOneTimePasswordScreenProps {
@@ -155,6 +156,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
 
   return (
     <View style={styles.Wrapper}>
+      <ScreenHeader title={'One time password'} />
       <ScrollView contentContainerStyle={styles.ScrollContainer}>
         <View style={styles.OtpNumberView}>
           <Text>OTP sent to 9090909090</Text>

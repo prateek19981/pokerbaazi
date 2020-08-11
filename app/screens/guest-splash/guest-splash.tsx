@@ -10,6 +10,7 @@ import SecureAppIcon from './assets/secure_app.svg'
 import { useNavigation } from '@react-navigation/native'
 
 import { styles } from './guest-splash.styles'
+import { ScreenHeader } from '../../components'
 
 const logo = require('./assets/logo.png')
 const bgImage = require('./assets/bg.png')
@@ -30,6 +31,7 @@ export const GuestSplash: React.FunctionComponent<SplashScreenProps> = () => {
   }, [])
   return (
     <View style={styles.Wrapper}>
+      <ScreenHeader title={'Splash screen'} />
       <View style={styles.LogoContainer}>
         <View>
           <Image style={styles.Logo} source={logo}/>
