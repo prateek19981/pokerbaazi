@@ -135,7 +135,6 @@ const RootStack = observer(() => {
     >
       {!rootStore.isLoggedIn ? (
         <>
-          <Stack.Screen name="AppDebug" component={AppDebug}/>
           <Stack.Screen name="GuestLoginPassword" component={GuestLoginPassword}/>
           <Stack.Screen name="GuestLoginUsername" component={GuestLoginUsername}/>
           <Stack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword}/>
@@ -144,7 +143,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="GuestResetPassword" component={GuestResetPassword}/>
           <Stack.Screen name="GuestSplash" component={GuestSplash}/>
           <Stack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile}/>
-          <Stack.Screen options={{stackAnimation: 'fade'}} name="GuestWelcome" component={GuestWelcome}/>
+          <Stack.Screen options={{ stackAnimation: 'fade' }} name="GuestWelcome" component={GuestWelcome}/>
         </>
       ) : (
         <>
@@ -183,6 +182,7 @@ const RootStack = observer(() => {
 
         </>
       )}
+      <Stack.Screen name="AppDebug" component={AppDebug}/>
       <Stack.Screen name="AppUpdate" component={AppUpdate}/>
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
       <Stack.Screen name="WebView" component={WebViewScreen}/>
