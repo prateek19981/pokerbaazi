@@ -45,7 +45,7 @@ export const AppDebug: React.FunctionComponent = observer(props => {
     },
   ]
   return (
-    <>
+    <View style={styles.Wrapper}>
       <View style={styles.Header}>
         <View style={styles.Logo}>
           <Text style={styles.LogoText}>PokerBaazi.com</Text>
@@ -80,6 +80,6 @@ export const AppDebug: React.FunctionComponent = observer(props => {
       {/*    <Text>Logout</Text> */}
       {/*  </TouchableOpacity> */}
       {/* ) : null} */}
-    </>
+    </View>
   )
 })
