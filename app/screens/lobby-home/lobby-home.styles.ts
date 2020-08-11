@@ -41,10 +41,10 @@ export const styles = StyleSheet.create({
   Card: {
     alignSelf: 'center',
     borderRadius: 16,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.30,
-    shadowRadius: 4.65,
-    elevation: 8,
+    // shadowOffset: { width: 0, height: 4 },
+    // shadowOpacity: 0.30,
+    // shadowRadius: 4.65,
+    // elevation: 8,
   } as ViewStyle,
   IconAvatar: {
     height: 32,

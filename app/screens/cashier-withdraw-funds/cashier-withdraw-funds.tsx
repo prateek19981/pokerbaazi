@@ -29,7 +29,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const withdrawalCardView = () => {
     return (
-      <CardView style={styles.SmallCardView} onPress={() => {}}>
+      <CardView style={styles.SmallCardView} isTouchable={true} onPress={() => {}}>
         <SummaryIcon style={styles.ButtonIconPosition} />
         <View style={styles.ButtonTextContainer}>
           <Text style={styles.OtherGreyStaticText}>Withdrawal Summary</Text>

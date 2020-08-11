@@ -79,15 +79,15 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
 
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.23,
-    shadowRadius: 2.62,
-
-    elevation: 7,
+    // shadowColor: '#000',
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 2,
+    // },
+    // shadowOpacity: 0.23,
+    // shadowRadius: 2.62,
+    //
+    // elevation: 7,
   } as ViewStyle,
 
   GoogleCardViewContainer: {
@@ -101,14 +101,14 @@ export const styles = StyleSheet.create({
 
     backgroundColor: colors.palette.white,
 
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 4.5,
+    // shadowColor: colors.palette.shadowColor,
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 2,
+    // },
+    // shadowOpacity: 0.25,
+    // shadowRadius: 3.84,
+    // elevation: 4.5,
   } as ViewStyle,
 
   GoogleText: {

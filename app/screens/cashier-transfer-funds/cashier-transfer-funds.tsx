@@ -23,6 +23,7 @@ const withdrawalCardView = () => {
   return (
     <CardView
       style={styles.SmallCardView}
+      isTouchable={true}
       onPress={() => {
       }}
     >

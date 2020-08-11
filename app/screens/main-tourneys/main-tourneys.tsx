@@ -30,6 +30,7 @@ import {
   TabSatellites,
   TabPpl,
 } from './components'
+import { CardView } from '../../components'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -286,43 +287,43 @@ export const MainTourneys: React.FunctionComponent<MainTourneyProps> = observer(
   return (
     <View style={[styles.Root, styles.RootPosition]}>
 
-      {/* <View style={styles.ModalPosition}> */}
-      {/*  <View style={styles.DropDownContainer}> */}
-      {/*    <View style={styles.Triangle} /> */}
-      {/*    <View */}
-      {/*      style={[ */}
-      {/*        styles.DropDownParentView, */}
-      {/*        styles.ShadowWrapper, */}
-      {/*        { */}
-      {/*          height: customProps.dropDownHeight, */}
-      {/*          width: customProps.dropDownWidth, */}
-      {/*        }, */}
-      {/*      ]} */}
-      {/*    > */}
-      {/*      <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
-      {/*        <customProps.dropDownIcon1 style={styles.DropDownIcon} /> */}
-      {/*        <Text style={styles.DropDownText}>{customProps.dropDownText1}</Text> */}
-      {/*      </TouchableOpacity> */}
-      {/*      <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
-      {/*        <customProps.dropDownIcon2 style={styles.DropDownIcon} /> */}
-      {/*        <Text style={styles.DropDownText}>{customProps.dropDownText2}</Text> */}
-      {/*      </TouchableOpacity> */}
-      {/*      <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
-      {/*        <customProps.dropDownIcon3 style={styles.DropDownIcon} /> */}
-      {/*        <Text style={styles.DropDownText}>{customProps.dropDownText3}</Text> */}
-      {/*      </TouchableOpacity> */}
+       {/*<View style={styles.ModalPosition}> */}
+       {/* <View style={styles.DropDownContainer}> */}
+       {/*   <View style={styles.Triangle} /> */}
+       {/*   <CardView */}
+       {/*     style={[ */}
+       {/*       styles.DropDownParentView, */}
+       {/*       styles.ShadowWrapper, */}
+       {/*       { */}
+       {/*         height: customProps.dropDownHeight, */}
+       {/*         width: customProps.dropDownWidth, */}
+       {/*       }, */}
+       {/*     ]} */}
+       {/*   > */}
+       {/*     <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
+       {/*       <customProps.dropDownIcon1 style={styles.DropDownIcon} /> */}
+       {/*       <Text style={styles.DropDownText}>{customProps.dropDownText1}</Text> */}
+       {/*     </TouchableOpacity> */}
+       {/*     <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
+       {/*       <customProps.dropDownIcon2 style={styles.DropDownIcon} /> */}
+       {/*       <Text style={styles.DropDownText}>{customProps.dropDownText2}</Text> */}
+       {/*     </TouchableOpacity> */}
+       {/*     <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
+       {/*       <customProps.dropDownIcon3 style={styles.DropDownIcon} /> */}
+       {/*       <Text style={styles.DropDownText}>{customProps.dropDownText3}</Text> */}
+       {/*     </TouchableOpacity> */}
 
-      {/*      <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
-      {/*        <customProps.dropDownIcon4 style={styles.DropDownIcon} /> */}
-      {/*        <Text style={styles.DropDownText}>{customProps.dropDownText4}</Text> */}
-      {/*      </TouchableOpacity> */}
-      {/*      <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
-      {/*        <customProps.dropDownIcon5 style={styles.DropDownIcon} /> */}
-      {/*        <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text> */}
-      {/*      </TouchableOpacity> */}
-      {/*    </View> */}
-      {/*  </View> */}
-      {/* </View> */}
+       {/*     <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
+       {/*       <customProps.dropDownIcon4 style={styles.DropDownIcon} /> */}
+       {/*       <Text style={styles.DropDownText}>{customProps.dropDownText4}</Text> */}
+       {/*     </TouchableOpacity> */}
+       {/*     <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
+       {/*       <customProps.dropDownIcon5 style={styles.DropDownIcon} /> */}
+       {/*       <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text> */}
+       {/*     </TouchableOpacity> */}
+       {/*   </CardView> */}
+       {/* </View> */}
+       {/*</View> */}
       {/* {blurModal()} */}
       <View style={styles.Flex}>
         <Tab.Navigator

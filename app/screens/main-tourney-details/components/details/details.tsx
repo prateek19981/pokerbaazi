@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { Image, ScrollView, Text, TouchableOpacity, View, InteractionManager } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-import { LoadProgress } from '../../../../components'
+import { CardView, LoadProgress } from '../../../../components'
 
 import { useStores } from '../../../../models'
 import { getMoneyValue } from '../../../../utils/currency'
@@ -44,7 +44,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   }, [])
 
   const renderTime = () => (
-    <View style={styles.TimeContainer}>
+    <CardView style={styles.TimeContainer}>
       <View style={styles.TimeContentContainer}>
         <Text style={styles.TimeTitle}>Running since</Text>
         <View style={styles.RowContainer}>
@@ -88,7 +88,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
           </Text>
         </View>
       </View>
-    </View>
+    </CardView>
   )
 
   return (
@@ -98,7 +98,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
         <ScrollView>
           <View style={styles.ContentContainer}>
             {renderTime()}
-            <View style={styles.FirstCardContainer}>
+            <CardView style={styles.FirstCardContainer}>
               <View style={styles.ContainerItemsFlexStart}>
                 <View style={styles.RowContainerCentered}>
                   <Image source={moneyIcon} style={styles.IconStyle} />
@@ -120,8 +120,8 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
                 </View>
                 <Text style={styles.TextMinion}>{MainTourneyDetails.reEntries} Re-entries</Text>
               </View>
-            </View>
-            <View style={styles.SecondCardContainer}>
+            </CardView>
+            <CardView style={styles.SecondCardContainer}>
               <View style={styles.RowContainer}>
                 <View style={styles.ContainerItemsFlexEnd}>
                   <Text style={styles.TextMinion}>Starting Stack</Text>
@@ -176,7 +176,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
                   <Text style={styles.TextParagraph}>{MainTourneyDetails.addonAvailable ? 'Yes' : 'No'}</Text>
                 </View>
               </View>
-            </View>
+            </CardView>
             {MainTourneyDetails.parentTourneyDetails.length > 0 && (
               <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.FirstBottomButton}>
                 <View style={styles.FirstBottomButtonContentContainer}>

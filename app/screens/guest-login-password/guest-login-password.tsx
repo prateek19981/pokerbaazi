@@ -7,7 +7,7 @@ import { styles } from './guest-login-password.styles'
 import { validate } from '../../../app/utils/validate'
 import { USER_PASSWORD, useStores } from '../../../app/models'
 import { Button } from 'react-native-elements'
-import { BetterInput } from '../../components'
+import { BetterInput, CardView } from '../../components'
 import { useNavigation } from '@react-navigation/native'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import * as SecureStore from 'expo-secure-store'
@@ -75,7 +75,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
       <ScreenHeader title={'Password'} />
       <ScrollView contentContainerStyle={styles.ScrollViewStyle} keyboardShouldPersistTaps={'handled'}>
         <View style={styles.CardViewParentView}>
-          <View style={styles.TopContainer}>
+          <CardView style={styles.TopContainer}>
             <View style={styles.FormContainer}>
               <View style={styles.InputContainer}>
                 <Text style={styles.EmailText}>{userName}</Text>
@@ -107,7 +107,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
                 />
               </View>
             </View>
-          </View>
+          </CardView>
         </View>
         <View style={styles.MiddleContainer}>
           <TouchableOpacity

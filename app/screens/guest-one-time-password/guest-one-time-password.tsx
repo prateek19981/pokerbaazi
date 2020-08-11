@@ -13,6 +13,7 @@ import { styles } from './guest-one-time-password.styles'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors } from '../../../app/theme'
 import { useStores } from '../../models'
+import { CardView } from '../../components'
 
 export interface LoginOneTimePasswordScreenProps {
   route: any
@@ -159,9 +160,9 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
         <View style={styles.OtpNumberView}>
           <Text>OTP sent to 9090909090</Text>
         </View>
-        <View style={styles.OtpContainer}>
+        <CardView style={styles.OtpContainer}>
           <Otp userName={userName} password={password} />
-        </View>
+        </CardView>
         <View style={styles.MiddleContainer}>
           <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
           {timerValue > 0 ? (

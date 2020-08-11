@@ -17,7 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './guest-login-username.styles'
 import { validate } from '../../../app/utils/validate'
 import { Button } from 'react-native-elements'
-import { BetterInput } from '../../components'
+import { BetterInput, CardView } from '../../components'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import * as SecureStore from 'expo-secure-store'
 import { USER_NAME } from '../../models'
@@ -90,7 +90,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
     <SafeAreaView style={styles.UserInfoContainer} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Username'} />
       <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
-        <View style={styles.CardWrapper}>
+        <CardView style={styles.CardWrapper}>
           <View style={styles.LoginButtonContainer}>
             <Button
               title="Facebook"
@@ -150,7 +150,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
               onPress={onSubmit}
             />
           </View>
-        </View>
+        </CardView>
         <TouchableOpacity
           activeOpacity={BUTTON_ACTIVE_OPACITY}
           style={styles.ContactTextContainer}

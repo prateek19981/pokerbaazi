@@ -19,6 +19,7 @@ import ReBuyIcon from './assets/auto-re-buy-icon.svg'
 import InfoIcon from './assets/InfoIcon.svg'
 import Modal from 'react-native-modal'
 import { colors } from '../../../app/theme'
+import { CardView } from '../../components'
 
 interface TableModalTourneyRebuyProps {
   balance?: string
@@ -188,8 +189,8 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
           <View style={styles.AutoButtonContainer}>
             {itemsList.map((item, index) => {
               return (
-                <TouchableOpacity
-                  activeOpacity={1}
+                <CardView
+                  isTouchable={true}
                   onPress={() => updateActiveItems(index)}
                   key={`item-${index}`}
                   style={[
@@ -207,7 +208,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                   />
                   <Text style={styles.AutoButtonLabel}>{item.name}</Text>
                   <InfoIcon style={{ position: "absolute", top: -22, right: -2 }}/>
-                </TouchableOpacity>
+                </CardView>
               )
             })}
           </View>
