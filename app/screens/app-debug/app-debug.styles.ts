@@ -61,14 +61,14 @@ export const styles = StyleSheet.create({
     margin: 10,
     padding: 20,
 
-    shadowColor: colors.palette.black,
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
-    shadowOpacity: 0.22,
-    shadowRadius: 2.22,
-    elevation: 2,
+    // shadowColor: colors.palette.black,
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 1,
+    // },
+    // shadowOpacity: 0.22,
+    // shadowRadius: 2.22,
+    // elevation: 2,
   },
 
   CardImage: {

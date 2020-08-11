@@ -10,7 +10,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
   Container: {
-    paddingHorizontal: 18,
     paddingTop: 25,
     paddingBottom: 62,
   } as ViewStyle,
@@ -18,6 +17,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 8,
+    marginHorizontal: 15
   } as ViewStyle,
   WithdrawalAvailableBalanceText1: {
     color: colors.palette.black27,
@@ -46,6 +46,7 @@ export const styles = StyleSheet.create({
     padding: 14,
     paddingBottom: 26,
     marginBottom: 16,
+    marginHorizontal: 15
   } as ViewStyle,
   WithdrawalInputBoxContainer: {
     height: 42,
@@ -121,6 +122,7 @@ export const styles = StyleSheet.create({
     height: 66,
     paddingHorizontal: 10,
     paddingVertical: 20,
+    marginHorizontal: 15
   } as ViewStyle,
   OtherGreyStaticText: {
     color: colors.palette.grey61,

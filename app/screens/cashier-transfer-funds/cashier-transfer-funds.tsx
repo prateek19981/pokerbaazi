@@ -23,7 +23,7 @@ import { useFocusEffect } from '@react-navigation/native'
 
 const withdrawalCardView = () => {
   return (
-    <CardView style={styles.SmallCardView} onPress={() => {}}>
+    <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
       <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
           <SummaryIcon style={styles.ButtonIconPosition} />
@@ -94,7 +94,7 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
             <Text style={styles.WithdrawalButtonText}>TRANSFER</Text>
           </TouchableOpacity>
         </View>
-        {withdrawalCardView()}
+        {/*{withdrawalCardView()}*/}
       </View>
     </View>
   )

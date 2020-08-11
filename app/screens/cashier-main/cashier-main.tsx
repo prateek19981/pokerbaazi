@@ -15,9 +15,9 @@ import {
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
-import { useFocusEffect } from '@react-navigation/native'
+
 import { CardView } from '../../components'
-import { colors } from '../../../app/theme'
+
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { useNavigation } from '@react-navigation/native'
 import SummaryIcon from '../cashier-withdraw-funds/assets/summary-icon.svg'
@@ -260,7 +260,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
 
   const myTransactionsCard = () => {
     return (
-    <CardView style={styles.SmallCardView} onPress={() => navigation.navigate('CashierTransactions')}>
+    <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigation.navigate('CashierTransactions')}>
       <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
           <SummaryIcon style={styles.ButtonIconPosition} />
@@ -277,9 +277,16 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
     )
   }
 
+  const goToOffers = () => {
+    navigation.navigate('WebView', {
+      uri: 'https://www.pokerbaazi.com/promotions',
+      title: 'Offers & Promotions',
+    })
+  }
+
   const offersAndPromotionsCard = () => {
     return (
-      <CardView style={styles.SmallCardView} onPress={() => {}}>
+      <CardView  isTouchable={true} style={styles.SmallCardView} onPress={goToOffers}>
         <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
             <OfferIcon style={styles.ButtonIconPosition} />
@@ -298,7 +305,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
 
   const responsibleGamingCard = () => {
     return (
-    <CardView style={styles.SmallCardView} onPress={() => {}}>
+    <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
       <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
           <LockIcon style={styles.CardIconOffset} />
@@ -319,7 +326,6 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
     <View style={styles.Root}>
       <ScreenHeader title={'Cashier'} />
       <ScrollView style={styles.ContentContainer}>
-
       {cashBalanceCard()}
       {commissionBalanceCard()}
       {otherBalancesCard()}
@@ -331,7 +337,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
         </View>
         {myTransactionsCard()}
         {offersAndPromotionsCard()}
-        {responsibleGamingCard()}
+        {/*{responsibleGamingCard()}*/}
       </View>
       <View style={styles.PaddingBottom} />
       </ScrollView>

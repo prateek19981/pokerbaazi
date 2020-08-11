@@ -8,6 +8,7 @@ import { Device } from '../../utils'
 
 import ResendMail from './assets/resend-mail.svg'
 import MailBox from './assets/mail-box.svg'
+import { ScreenHeader } from '../../components'
 
 export interface LoginForgotPasswordScreenProps {
 }
@@ -19,6 +20,7 @@ export const GuestResetPassword: React.FunctionComponent<LoginForgotPasswordScre
 
   return (
     <SafeAreaView style={styles.Root} edges={Device.isIOS ? ['bottom'] : []}>
+      <ScreenHeader title={'Reset password'} />
       <ResendMail style={styles.ResendMailIcon}/>
       <Text style={styles.ResendLinkText}>A link to reset password has been sent to</Text>
       <Text style={styles.EmailText}>pokerplayer.pb@gmail.com</Text>

@@ -9,6 +9,7 @@ import { useFocusEffect } from '@react-navigation/native'
 import { CardView } from '../../components'
 import { colors } from '../../../app/theme'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
+import { useNavigation } from '@react-navigation/native'
 
 export interface LobbyAddCashScreenProps {}
 
@@ -18,6 +19,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const [value, onChangeText] = useState('')
   const [couponApplied, setCoupon] = useState(true)
   const _amount = useRef(null)
+  const navigation = useNavigation()
 
   let [isFieldActive, setIsFieldActive] = useState(false)
   const titlePosition = new Animated.Value(isFieldActive ? 1 : 0)
@@ -225,9 +227,17 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     )
   }
 
+  const goToOffers = () => {
+    navigation.navigate('WebView', {
+      uri: 'https://www.pokerbaazi.com/promotions',
+      title: 'Offers & Promotions',
+    })
+  }
+
+
   const offersAndPromotionsCard = () => {
     return (
-      <CardView style={styles.SmallCardView} onPress={() => {}}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={goToOffers}>
         <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
             <OfferIcon style={styles.ButtonIconPosition} />
@@ -246,7 +256,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const responsibleGamingCard = () => {
     return (
-      <CardView style={styles.SmallCardView} onPress={() => {}}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
         <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
             <LockIcon style={styles.CardIconOffset} />
@@ -287,14 +297,13 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           <Text style={styles.OtherGreyStaticText}>Available Limit</Text>
           <Text style={styles.AmountText}>{'\u20B9'}85,000</Text>
         </View>
-
         <View style={styles.ThirdDetailView}>
           <Text style={styles.OtherGreyStaticText}>KYC Status</Text>
           <Text style={styles.GreenText}>Approved</Text>
         </View>
       </View>
       {offersAndPromotionsCard()}
-      {responsibleGamingCard()}
+      {/*{responsibleGamingCard()}*/}
       <View style={styles.PaddingBottom} />
       </ScrollView>
     </View>

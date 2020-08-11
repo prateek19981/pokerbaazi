@@ -10,6 +10,7 @@ import toLower from 'lodash/toLower'
 import { RangeSlider } from '../../components'
 import { colors } from '../../theme'
 import { useStores } from '../../models'
+import { Device, getMoneyValue } from "../../utils"
 
 import { styles, MENU_ITEM_HEIGHT } from './main-tourney-filter-modal.styles'
 import { MainTourneyFilterModalProps } from './main-tourney-filter-modal.props'
@@ -23,7 +24,6 @@ import {
 
 import CheckboxFilled from './assets/checkbox-filled.svg'
 import CrossIcon from './assets/cross-icon.svg'
-import { Device } from '../../utils'
 
 const DEFAULT_MIN_BUY_RANGE = 0
 const DEFAULT_MAX_BUY_RANGE = 300
@@ -42,7 +42,8 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
     const store = useStores()
 
     const filter = store.TourneyStore.tourney.filterDetails
-    const applyFilter = store.TourneyStore.tourney.filterDetails.setFilter
+    const applyFilter = store.TourneyStore.tourney.filterDetails.applyFilter
+    const resetFilter = store.TourneyStore.tourney.filterDetails.resetFilter
 
     const animCurrentSection = useRef(new Animated.Value(0)).current
     const [form, setForm] = useState(cloneDeep(filter))
@@ -54,7 +55,8 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
     }
 
     const onClear = () => {
-      setForm(cloneDeep(filter))
+      resetFilter()
+      navigation.goBack()
     }
 
     const getNumSelectedFilters = (modelKey) => {
@@ -102,11 +104,11 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
               }
             }
             break
-          case 'buyInRange':
+          case 'buyIn':
             newForm = {
               ...prevForm,
-              buyInRange: {
-                ...prevForm.buyInRange,
+              buyIn: {
+                ...prevForm.buyIn,
                 minBuyIn: value.minimum,
                 maxBuyIn: value.maximum,
               }
@@ -127,7 +129,7 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
     }, [])
 
     const onSelectedRangeChange = useCallback((value) => {
-      updateValue('buyInRange', value)
+      updateValue('buyIn', value)
     }, [])
 
     const renderFirstFilterSection = () => {
@@ -145,9 +147,9 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
                   uncheckedIcon='circle-o'
                   checkedColor={colors.palette.blue04}
                   uncheckedColor={colors.palette.blue04}
-                  checked={el.label === form.sortBy}
+                  checked={el.value === form.sortBy}
                   containerStyle={styles.CheckBoxContainerStyle}
-                  onPress={() => updateValue('sortBy', el.label)}
+                  onPress={() => updateValue('sortBy', el.value)}
                 />
               </View>
             )
@@ -228,25 +230,25 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
     }
 
     const renderForthFilterSection = () => {
-      const minBuyIn = form.buyInRange ? form.buyInRange.minBuyIn : DEFAULT_MIN_BUY_RANGE
-      const maxBuyIn = form.buyInRange ? form.buyInRange.maxBuyIn : DEFAULT_MAX_BUY_RANGE
+      const minBuyIn = form.buyIn ? form.buyIn.minBuyIn : DEFAULT_MIN_BUY_RANGE
+      const maxBuyIn = form.buyIn ? form.buyIn.maxBuyIn : DEFAULT_MAX_BUY_RANGE
       return (
         <View style={styles.BuyInFilterContainer}>
           <View style={styles.BuyInValuesContainer}>
             <Text style={styles.BuyInTitle}>Buy In</Text>
             <Text style={styles.BuyInRange}>
-              {minBuyIn}k - {maxBuyIn}k
+              {getMoneyValue(form.buyIn.minBuyIn, 0)} - {getMoneyValue(form.buyIn.maxBuyIn, 0)}
             </Text>
           </View>
           <View style={styles.SliderContainer}>
             <View style={styles.SliderContentContainer}>
-              <Text style={styles.BuyInLabel}>Min BuyIn</Text>
+              <Text style={styles.BuyInLabel}>Max BuyIn</Text>
               <RangeSlider
                 horizontal={false}
                 type={'range'}
-                sliderMin={0}
-                sliderMax={300}
-                step={1}
+                sliderMin={minBuyIn}
+                sliderMax={maxBuyIn}
+                step={1000}
                 valueMin={minBuyIn}
                 valueMax={maxBuyIn}
                 handleSize={20}
@@ -255,7 +257,7 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
                 containerStyle={styles.Slider}
                 onSelectedRangeChange={onSelectedRangeChange}
               />
-              <Text style={styles.BuyInLabel}> Max BuyIn</Text>
+              <Text style={styles.BuyInLabel}> Min BuyIn</Text>
             </View>
           </View>
           <View style={styles.EmptyContainer}/>
@@ -380,8 +382,8 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
                 const isCurrentSection = currentSection === index
                 const { modelKey } = sections[index]
                 const numSelectedFilters = getNumSelectedFilters(modelKey)
-                const minBuyIn = form.buyInRange ? form.buyInRange.minBuyIn : DEFAULT_MIN_BUY_RANGE
-                const maxBuyIn = form.buyInRange ? form.buyInRange.maxBuyIn : DEFAULT_MAX_BUY_RANGE
+                const minBuyIn = getMoneyValue(form.buyIn.minBuyIn, 0)
+                const maxBuyIn = getMoneyValue(form.buyIn.maxBuyIn, 0)
 
                 return (
                   <TouchableOpacity
@@ -392,7 +394,7 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
                       Animated.timing(animCurrentSection, {
                         toValue: index,
                         duration: 200,
-                        easing: Easing.inOut(Easing.linear),
+                        easing: Easing.inOut(Easing.circle),
                         useNativeDriver: true,
                       }).start()
                     }}
@@ -415,7 +417,7 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
                     >
                       {index === 0 && form.sortBy}
                       {(index === 1 || index === 2 || index === 4) && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
-                      {index === 3 && minBuyIn + 'k - ' + maxBuyIn + 'k'}
+                      {index === 3 && minBuyIn + ' - ' + maxBuyIn}
                     </Animated.Text>
                   </TouchableOpacity>
                 )

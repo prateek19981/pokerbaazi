@@ -42,7 +42,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const withdrawalCardView = () => {
     return (
-      <CardView style={styles.SmallCardView} onPress={() => navigation.navigate('CashierTransactions')}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigation.navigate('CashierTransactions')}>
         <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
             <SummaryIcon style={styles.ButtonIconPosition} />
@@ -61,7 +61,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const accountCardView = () => {
     return (
-    <CardView style={styles.SmallCardView} onPress={() => {}}>
+    <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
       <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
           <AccountIcon style={styles.ButtonIconPosition} />
@@ -80,7 +80,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const tdsCardView = () => {
     return (
-    <CardView style={styles.SmallCardView} onPress={() => {}}>
+    <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
       <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
           <TDSIcon style={styles.ButtonIconPosition} />
@@ -99,7 +99,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const balanceMechanicsCardView = () => {
     return (
-    <CardView style={styles.SmallCardView} onPress={() => {}}>
+    <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
       <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
           <BalanceMechanics style={styles.ButtonIconPosition} />
@@ -178,9 +178,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             </View>
           </View>
           {withdrawalCardView()}
-          {accountCardView()}
-          {tdsCardView()}
-          {balanceMechanicsCardView()}
         </View>
       </ScrollView>
     </View>

@@ -11,7 +11,6 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   ContentContainer: {
-    paddingHorizontal: 15
   } as ViewStyle,
   PaddingBottom: {
     height: 20
@@ -39,7 +38,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     height: 22,
     marginTop: 24,
-    marginBottom: 8
+    marginBottom: 8,
+    marginHorizontal: 15
   } as ViewStyle,
 
   StaticText: {
@@ -70,6 +70,7 @@ export const styles = StyleSheet.create({
     },
     borderRadius: 6,
     backgroundColor: colors.palette.white,
+    marginHorizontal: 15
   } as ViewStyle,
 
   InternalCardView: {
@@ -107,6 +108,7 @@ export const styles = StyleSheet.create({
     height: 66,
     paddingHorizontal: 10,
     paddingVertical: 20,
+    marginHorizontal: 15
   } as ViewStyle,
 
   OtherGreyStaticText: {
