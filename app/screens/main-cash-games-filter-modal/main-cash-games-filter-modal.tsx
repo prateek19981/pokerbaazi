@@ -40,6 +40,7 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
     const store = useStores()
 
     const filter = store.CashGameStore.groups.filterDetails
+    console.warn(filter)
     const applyFilter = store.CashGameStore.groups.filterDetails.applyFilter
 
     const animCurrentSection = useRef(new Animated.Value(0)).current
@@ -220,8 +221,8 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
               <RangeSlider
                 horizontal={false}
                 type={'range'}
-                sliderMin={0}
-                sliderMax={300}
+                sliderMin={form.buyInRange.minBuyIn}
+                sliderMax={form.buyInRange.maxBuyIn}
                 step={1}
                 valueMin={form.buyInRange.minBuyIn}
                 valueMax={form.buyInRange.maxBuyIn}
@@ -231,7 +232,7 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
                 containerStyle={styles.Slider}
                 onSelectedRangeChange={onSelectedRangeChange}
               />
-              <Text style={styles.BuyInLabel}> Min BuyIn</Text>
+              <Text style={styles.BuyInLabel}>Min BuyIn</Text>
             </View>
           </View>
           <View style={styles.EmptyContainer}/>

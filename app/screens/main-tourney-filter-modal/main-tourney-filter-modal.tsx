@@ -42,6 +42,7 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
     const store = useStores()
 
     const filter = store.TourneyStore.tourney.filterDetails
+    console.warn(filter)
     const applyFilter = store.TourneyStore.tourney.filterDetails.setFilter
 
     const animCurrentSection = useRef(new Animated.Value(0)).current
@@ -102,11 +103,11 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
               }
             }
             break
-          case 'buyInRange':
+          case 'buyIn':
             newForm = {
               ...prevForm,
-              buyInRange: {
-                ...prevForm.buyInRange,
+              buyIn: {
+                ...prevForm.buyIn,
                 minBuyIn: value.minimum,
                 maxBuyIn: value.maximum,
               }
@@ -127,7 +128,7 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
     }, [])
 
     const onSelectedRangeChange = useCallback((value) => {
-      updateValue('buyInRange', value)
+      updateValue('buyIn', value)
     }, [])
 
     const renderFirstFilterSection = () => {
@@ -228,8 +229,8 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
     }
 
     const renderForthFilterSection = () => {
-      const minBuyIn = form.buyInRange ? form.buyInRange.minBuyIn : DEFAULT_MIN_BUY_RANGE
-      const maxBuyIn = form.buyInRange ? form.buyInRange.maxBuyIn : DEFAULT_MAX_BUY_RANGE
+      const minBuyIn = form.buyIn ? form.buyIn.minBuyIn : DEFAULT_MIN_BUY_RANGE
+      const maxBuyIn = form.buyIn ? form.buyIn.maxBuyIn : DEFAULT_MAX_BUY_RANGE
       return (
         <View style={styles.BuyInFilterContainer}>
           <View style={styles.BuyInValuesContainer}>
@@ -244,8 +245,8 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
               <RangeSlider
                 horizontal={false}
                 type={'range'}
-                sliderMin={0}
-                sliderMax={300}
+                sliderMin={minBuyIn}
+                sliderMax={maxBuyIn}
                 step={1}
                 valueMin={minBuyIn}
                 valueMax={maxBuyIn}
@@ -380,8 +381,8 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
                 const isCurrentSection = currentSection === index
                 const { modelKey } = sections[index]
                 const numSelectedFilters = getNumSelectedFilters(modelKey)
-                const minBuyIn = form.buyInRange ? form.buyInRange.minBuyIn : DEFAULT_MIN_BUY_RANGE
-                const maxBuyIn = form.buyInRange ? form.buyInRange.maxBuyIn : DEFAULT_MAX_BUY_RANGE
+                const minBuyIn = form.buyIn ? form.buyIn.minBuyIn : DEFAULT_MIN_BUY_RANGE
+                const maxBuyIn = form.buyIn ? form.buyIn.maxBuyIn : DEFAULT_MAX_BUY_RANGE
 
                 return (
                   <TouchableOpacity
