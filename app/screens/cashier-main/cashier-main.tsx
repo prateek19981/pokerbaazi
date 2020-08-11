@@ -1,0 +1,335 @@
+import * as React from 'react'
+import { useRef, useState } from 'react'
+import {
+  Animated,
+  Easing,
+  InteractionManager,
+  Keyboard,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+  ScrollView,
+  Image,
+} from 'react-native'
+import { styles } from './cashier-add-cash.styles'
+import OfferIcon from './assets/offer-icon.svg'
+import LockIcon from './assets/lock-icon.svg'
+import { useFocusEffect } from '@react-navigation/native'
+import { CardView } from '../../components'
+import { colors } from '../../../app/theme'
+import { ScreenHeader } from '../../components/screen-header/screen-header'
+import SummaryIcon from '../cashier-withdraw-funds/assets/summary-icon.svg'
+
+export interface CashierMain {}
+
+const BUTTON_ACTIVE_OPACITY = 0.6
+
+export const CashierMain: React.FunctionComponent<CashierMain> = () => {
+  const [value, onChangeText] = useState('')
+  let [isFieldActive, setIsFieldActive] = useState(false)
+  const titlePosition = new Animated.Value(isFieldActive ? 1 : 0)
+  let [isFieldColorActive, setIsFieldColorActive] = useState(false)
+
+
+  const handleFocus = () => {
+    if (!isFieldActive) {
+      Animated.parallel([
+        Animated.timing(titlePosition, {
+          toValue: 1,
+          duration: 100,
+          easing: Easing.ease,
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        setIsFieldColorActive((isFieldColorActive = true))
+        setIsFieldActive((isFieldActive = true))
+      })
+    } else {
+      setIsFieldColorActive((isFieldColorActive = true))
+    }
+  }
+
+  const handleBlur = () => {
+    if (!value.trim()) {
+      Animated.parallel([
+        Animated.timing(titlePosition, {
+          toValue: 0,
+          duration: 100,
+          easing: Easing.ease,
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        setIsFieldActive((isFieldActive = false))
+        setIsFieldColorActive((isFieldColorActive = false))
+      })
+    } else {
+      setIsFieldColorActive((isFieldColorActive = false))
+    }
+  }
+
+  const cashBalanceCard = () => {
+    return (
+      <>
+        <View style={styles.CashBalanceHeader}>
+          <View style={styles.CashBalanceTitle}>
+            <Text style={styles.StaticText}>Cash Balance</Text>
+          </View>
+          <View style={styles.CashBalanceValue}>
+            <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
+          </View>
+        </View>
+        <CardView style={styles.CardView}>
+          <View style={[styles.CardViewContentContainer, styles.FirstColumnCustom]}>
+            <View style={styles.CardViewContent}>
+              <View style={styles.LeftColumn}>
+                <Image
+                  style={styles.BuyInIcon}
+                  source={require('./assets/cash-games-buyIn-icon.png')}
+                />
+                <Text style={styles.ContentText}>Withdrawable</Text>
+                <Image
+                  style={styles.InfoIcon}
+                  source={require('./assets/info.png')}
+                />
+                <TouchableOpacity
+                  onPress={() => {}}
+                  activeOpacity={BUTTON_ACTIVE_OPACITY}
+                  style={styles.VerifyButton}
+                >
+                  <Text style={styles.VerifyNowText}>
+                    VERIFY NOW
+                  </Text>
+                </TouchableOpacity>
+              </View>
+              <View>
+                <Text style={styles.AmountText}>{'\u20B9'}25,568</Text>
+              </View>
+            </View>
+          </View>
+          <View style={[styles.CardViewContentContainer, styles.SecondColumnCustom]}>
+            <View style={styles.CardViewContent}>
+              <View style={styles.LeftColumn}>
+                <Image
+                  style={styles.BuyInIcon}
+                  source={require('./assets/cash-games-buyIn-icon.png')}
+                />
+                <Text style={styles.ContentText}>Real Cash Bonus</Text>
+                <Image
+                  style={styles.InfoIcon}
+                  source={require('./assets/info.png')}
+                />
+              </View>
+              <View>
+                <Text style={styles.AmountText}>{'\u20B9'}4,500</Text>
+              </View>
+            </View>
+          </View>
+          <View style={styles.ButtonsContainer}>
+            <TouchableOpacity
+              onPress={() => {}}
+              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              style={[styles.Button, styles.LeftButton]}
+            >
+              <Text style={styles.ButtonText}>ADD CASH</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {}}
+              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              style={[styles.Button, styles.RightButton]}
+            >
+              <Text style={styles.ButtonText}>WITHDRAW</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={styles.VerifyTextContainer}>
+            <Text style={styles.VerifyText}>Verify your account before making a withdrawal</Text>
+          </View>
+        </CardView>
+      </>
+    )
+  }
+
+  const commissionBalanceCard = () => {
+    return (
+      <>
+        <View style={styles.CashBalanceHeader}>
+          <View style={styles.CashBalanceTitle}>
+            <Text style={styles.StaticText}>Commission Balance</Text>
+          </View>
+          <View style={styles.CashBalanceValue}>
+            <Text style={styles.BalanceText}>{'\u20B9'}14,000</Text>
+          </View>
+        </View>
+        <CardView style={styles.CardView}>
+          <View style={[styles.CardViewContentContainer, styles.SecondColumnCustom]}>
+            <View style={styles.CardViewContent}>
+              <View style={styles.LeftColumn}>
+                <Image
+                  style={styles.BuyInIcon}
+                  source={require('./assets/cash-games-buyIn-icon.png')}
+                />
+                <Text style={styles.ContentText}>Withdrawable</Text>
+                <Image
+                  style={styles.InfoIcon}
+                  source={require('./assets/info.png')}
+                />
+              </View>
+              <View>
+                <Text style={styles.AmountText}>{'\u20B9'}14,000</Text>
+              </View>
+            </View>
+          </View>
+          <View style={[styles.ButtonsContainer, styles.CommissionBalanceButtons]}>
+            <TouchableOpacity style={[styles.Button, styles.LeftButton]}>
+              <Text style={styles.ButtonText}>TRANSFER</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={[styles.Button, styles.RightButton]}>
+              <Text style={styles.ButtonText}>WITHDRAW</Text>
+            </TouchableOpacity>
+          </View>
+        </CardView>
+      </>
+    )
+  }
+
+
+  const otherBalancesCard = () => {
+    return (
+      <>
+        <View style={styles.CashBalanceHeader}>
+          <View style={styles.CashBalanceTitle}>
+            <Text style={styles.StaticText}>Other Balances</Text>
+          </View>
+        </View>
+        <CardView style={styles.CardView}>
+          <View style={[styles.CardViewContentContainer, styles.FirstColumnCustom]}>
+            <View style={styles.CardViewContent}>
+              <View style={styles.LeftColumn}>
+                <Image
+                  style={styles.ChipIcon}
+                  source={require('./assets/chip.png')}
+                />
+                <Text style={styles.ContentText}>Practice Chips</Text>
+                <Image
+                  style={styles.InfoIcon}
+                  source={require('./assets/info.png')}
+                />
+                <View style={styles.VerifyButton}>
+                  <Text style={styles.VerifyNowText}>
+                    CLAIM
+                  </Text>
+                </View>
+              </View>
+              <View>
+                <Text style={styles.AmountText}>{'\u20B9'}25,568</Text>
+              </View>
+            </View>
+          </View>
+          <View style={[styles.CardViewContentContainer]}>
+            <View style={styles.CardViewContent}>
+              <View style={styles.LeftColumn}>
+                <Image
+                  style={styles.ChipIcon}
+                  source={require('./assets/chip.png')}
+                />
+                <Text style={styles.ContentText}>Reward Points</Text>
+                <Image
+                  style={styles.InfoIcon}
+                  source={require('./assets/info.png')}
+                />
+                <View style={styles.VerifyButton}>
+                  <Text style={styles.VerifyNowText}>
+                    STORE
+                  </Text>
+                </View>
+              </View>
+              <View>
+                <Text style={styles.AmountText}>{'\u20B9'}25,568</Text>
+              </View>
+            </View>
+          </View>
+        </CardView>
+      </>
+    )
+  }
+
+  const myTransactionsCard = () => {
+    return (
+    <CardView style={styles.SmallCardView} onPress={() => {}}>
+      <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
+          <SummaryIcon style={styles.ButtonIconPosition} />
+          <View style={styles.ButtonTextContainer}>
+            <Text style={styles.OtherGreyStaticText}>My Transactions</Text>
+            <Text style={styles.OtherGreySubText}>Deposits, Withdrawls, Tax Summaries</Text>
+          </View>
+        </View>
+        <View style={styles.ArrowContainer}>
+          <View style={styles.Arrow} />
+        </View>
+      </View>
+    </CardView>
+    )
+  }
+
+  const offersAndPromotionsCard = () => {
+    return (
+      <CardView style={styles.SmallCardView} onPress={() => {}}>
+        <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
+            <OfferIcon style={styles.ButtonIconPosition} />
+            <View style={styles.ButtonTextContainer}>
+              <Text style={styles.OtherGreyStaticText}>Offers & Promotions</Text>
+              <Text style={styles.OtherGreySubText}>View latest offers and promotions</Text>
+            </View>
+          </View>
+          <View style={styles.ArrowContainer}>
+            <View style={styles.Arrow} />
+          </View>
+        </View>
+      </CardView>
+    )
+  }
+
+  const responsibleGamingCard = () => {
+    return (
+    <CardView style={styles.SmallCardView} onPress={() => {}}>
+      <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
+          <LockIcon style={styles.CardIconOffset} />
+          <View style={styles.ButtonTextContainer}>
+            <Text style={styles.OtherGreyStaticText}>Responsible Gaming</Text>
+            <Text style={styles.OtherGreySubText}>Responsible Gaming</Text>
+          </View>
+        </View>
+        <View style={styles.ArrowContainer}>
+          <View style={styles.Arrow} />
+        </View>
+      </View>
+    </CardView>
+    )
+  }
+
+  return (
+    <View style={styles.Root}>
+      <ScreenHeader title={'Add Cash'} />
+      <ScrollView style={styles.ContentContainer}>
+
+      {cashBalanceCard()}
+      {commissionBalanceCard()}
+      {otherBalancesCard()}
+      <View style={styles.CardsContainer}>
+        <View style={styles.CashBalanceHeader}>
+          <View style={styles.CashBalanceTitle}>
+            <Text style={styles.StaticText}>Other Balances</Text>
+          </View>
+        </View>
+        {myTransactionsCard()}
+        {offersAndPromotionsCard()}
+        {responsibleGamingCard()}
+      </View>
+      <View style={styles.PaddingBottom} />
+      </ScrollView>
+    </View>
+  )
+}

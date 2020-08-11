@@ -10,6 +10,13 @@ export const styles = StyleSheet.create({
   Flex: {
     flex: 1,
   },
+  ContentContainer: {
+    paddingHorizontal: 15
+  } as ViewStyle,
+  PaddingBottom: {
+    height: 20
+  } as ViewStyle,
+
   Absolute: {
     position: 'absolute',
   },

@@ -33,7 +33,7 @@ export const AppDebug: React.FunctionComponent = observer(props => {
     },
     {
       enabled: true,
-      path: 'CashierAddCash',
+      path: 'CashierMain',
       title: 'Cashier',
       description: 'Develop and prototype new components',
     },

@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useRef, useState } from 'react'
-import { Animated, Easing, InteractionManager, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Animated, Easing, InteractionManager, Keyboard, Text, TextInput, TouchableOpacity, View, ScrollView } from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
@@ -255,6 +255,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   return (
     <View style={styles.Root}>
       <ScreenHeader title={'Add Cash'} />
+      <ScrollView style={styles.ContentContainer}>
       <View style={styles.CashBalanceHeader}>
         <View style={styles.CashBalanceTitle}>
           <Text style={styles.StaticText}>Cash Balance</Text>
@@ -283,6 +284,8 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       </CardView>
       {offerCardView()}
       {depositCardView()}
+      <View style={styles.PaddingBottom} />
+      </ScrollView>
     </View>
   )
 }
