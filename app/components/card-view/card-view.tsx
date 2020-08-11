@@ -30,7 +30,10 @@ export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
       useNativeDriver: false,
     }).start()
   }
-
+  const translateY = animated.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, -5],
+  })
   return (
     <Animated.View style={[
       styles.Container,
@@ -38,7 +41,7 @@ export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
       disabled ? styles.Disabled : shadow(animatedShadow),
       {
         transform: [{
-          translateY: Animated.multiply(animated, -5)
+          translateY,
         }],
       },
     ]}>
