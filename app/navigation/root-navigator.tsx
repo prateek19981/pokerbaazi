@@ -11,6 +11,7 @@ import { createNativeStackNavigator, NativeStackNavigationOptions } from 'react-
 import {
   AppDebug,
   AppUpdate,
+  CashierMain,
   CashierAddCash,
   CashierTransactions,
   CashierTransferFunds,
@@ -70,6 +71,7 @@ export type RootParamList = {
   AppDebug: undefined
   AppUpdate: undefined
   Storybook: undefined
+  CashierMain: undefined
   CashierAddCash: undefined
   CashierTransactions: undefined
   CashierTransferFunds: undefined
@@ -155,12 +157,6 @@ const RootStack = observer(() => {
           <Stack.Screen name="MainTourneys" component={MainTourneys}/>
           <Stack.Screen name="MainNavigationModal" component={MainNavigationModal} options={transparentModalOptions}/>
 
-          <Stack.Screen name="CashierAddCash" component={CashierAddCash}/>
-          <Stack.Screen name="CashierTransactions" component={CashierTransactions}/>
-          <Stack.Screen name="CashierTransferFunds" component={CashierTransferFunds}/>
-          <Stack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount}/>
-          <Stack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds}/>
-
           <Stack.Screen name="TableModalAddon" component={TableModalAddon}/>
           <Stack.Screen name="TableModalCommon" component={TableModalCommon}/>
           <Stack.Screen name="TableModalGameTableStats" component={TableModalGameTableStats}/>
@@ -183,6 +179,14 @@ const RootStack = observer(() => {
         </>
       )}
       <Stack.Screen name="AppDebug" component={AppDebug}/>
+
+      <Stack.Screen name="CashierMain" component={CashierMain}/>
+      <Stack.Screen name="CashierAddCash" component={CashierAddCash}/>
+      <Stack.Screen name="CashierTransactions" component={CashierTransactions}/>
+      <Stack.Screen name="CashierTransferFunds" component={CashierTransferFunds}/>
+      <Stack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount}/>
+      <Stack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds}/>
+
       <Stack.Screen name="AppUpdate" component={AppUpdate}/>
       <Stack.Screen name="Storybook" component={StorybookRoot}/>
       <Stack.Screen name="WebView" component={WebViewScreen}/>
@@ -213,5 +217,5 @@ RootNavigator.displayName = 'RootNavigator'
  *
  * `canExit` is used in ./app/app.tsx in the `useBackButtonHandler` hook.
  */
-const exitRoutes = ['AppDebug', 'LobbyNavigator']
+const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (routeName: string) => exitRoutes.includes(routeName)

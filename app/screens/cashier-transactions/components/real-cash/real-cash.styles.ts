@@ -2,6 +2,10 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../../../theme'
 
 export const styles = StyleSheet.create({
+  CardsContainer: {
+    marginTop: 20,
+    paddingHorizontal: 10
+  },
   Row: {
     flexDirection: 'row',
   },
@@ -20,6 +24,43 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.blue04,
     backgroundColor: colors.palette.transparent,
   } as ViewStyle,
+
+
+  CardContainer: {
+    paddingVertical: 12,
+    marginBottom: 10
+  },
+
+  leftText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.greyFC
+  },
+
+  rightText: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.greyB3
+  },
+
+  textContainer: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 15,
+    borderBottomColor: colors.palette.greyF0,
+    borderBottomWidth: 1,
+    paddingBottom: 12
+  },
+
+  CardContent: {
+    paddingHorizontal: 15,
+    paddingTop: 20,
+    paddingBottom: 8,
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
 
   ButtonBorder: {
     borderWidth: 1,
@@ -61,4 +102,16 @@ export const styles = StyleSheet.create({
   Icon: {
     marginLeft: 0,
   },
+
+  CashBalanceValue: {
+    flex: 0.5,
+    alignItems: 'flex-end',
+  } as ViewStyle,
+
+  BalanceText: {
+    color: colors.palette.black27,
+    fontSize: 18,
+    lineHeight: 22,
+    fontFamily: fonts.medium,
+  } as TextStyle,
 })

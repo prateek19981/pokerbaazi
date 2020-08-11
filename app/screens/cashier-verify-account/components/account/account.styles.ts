@@ -31,13 +31,14 @@ export const styles = StyleSheet.create({
     marginRight: 10,
     borderRadius: 4,
     shadowColor: colors.palette.shadowColor,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    // elevation: 4.5,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4.5,
+
   } as ViewStyle,
   GoogleButtonContainer: {
     flexDirection: 'row',
@@ -178,6 +179,18 @@ export const styles = StyleSheet.create({
   VerifyEmailWrapper: {
     backgroundColor: colors.palette.white,
     marginHorizontal: 16,
+    paddingHorizontal: 10,
+    paddingVertical: 20,
+    justifyContent: 'center',
+    shadowColor: colors.palette.shadowColor,
+    shadowOpacity: 0.34,
+    shadowRadius: 6.27,
+    shadowOffset: {
+      width: 0,
+      height: 5,
+      elevation: 10
+    },
+    borderRadius: 6
   } as ViewStyle,
 
   Wrapper: { backgroundColor: colors.palette.greyF2 } as ViewStyle,

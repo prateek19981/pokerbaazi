@@ -82,7 +82,7 @@ export const Account: React.FunctionComponent<AccountScreenProps> = observer(pro
           <Text style={styles.VerifyEmailVerificationText}>Verify your email address</Text>
         </View>
         <View style={[styles.LoginButtonContainer, styles.LobbyButtonPosition]}>
-          <CardView style={styles.GoogleCardViewContainer}>
+          <CardView disabled style={styles.GoogleCardViewContainer}>
             <TouchableOpacity
               activeOpacity={0.6}
               style={styles.GoogleButtonContainer}
@@ -93,7 +93,7 @@ export const Account: React.FunctionComponent<AccountScreenProps> = observer(pro
               <Text style={styles.FacebookText}>Facebook</Text>
             </TouchableOpacity>
           </CardView>
-          <CardView style={styles.GoogleCardViewContainer}>
+          <CardView disabled style={styles.GoogleCardViewContainer}>
             <TouchableOpacity
               activeOpacity={0.6}
               style={styles.GoogleButtonContainer}
