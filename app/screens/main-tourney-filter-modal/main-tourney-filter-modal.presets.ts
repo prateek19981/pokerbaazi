@@ -1,3 +1,5 @@
+import { SortByEnum } from '../../models/tourneys/tourney-list/filter'
+
 export const _formatFilterValues = [
   {
     key: 'all',
@@ -61,10 +63,10 @@ export const _categoryFilterValues = [
 
 export const _gameTypeFilterValues = ['Texas', 'PLO']
 export const _sortByValues = [
-  { label: 'Time: Ascending', value: 0 },
-  { label: 'Time: Descending', value: 1 },
-  { label: 'Buy-in: Low to High', value: 2 },
-  { label: 'Buy-in: High to Low', value: 3 },
-  { label: 'Prize: High to Low', value: 4 },
+  { label: 'Time: Ascending', value: SortByEnum.TIME_ASCENDING },
+  { label: 'Time: Descending', value: SortByEnum.TIME_DESCENDING },
+  { label: 'Buy-in: Low to High', value: SortByEnum.BUY_IN_LOW_TO_HIGH },
+  { label: 'Buy-in: High to Low', value: SortByEnum.BUY_IN_HIGH_TO_LOW },
+  { label: 'Prize: High to Low', value: SortByEnum.PRIZE_HIGH_TO_LOW },
 ]
 export const _filterOptions = ['Sort By', 'Format', 'Game Type', 'Buy In', 'Category']
