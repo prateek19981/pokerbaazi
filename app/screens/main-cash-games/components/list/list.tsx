@@ -50,7 +50,7 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isMount, setMount] = useState(false)
-  const [isShimmerFinished, setShimmerFinished] = useState(false)
+  const [isShimmerFinished, setShimmerFinished] = useState(true)
   const timer = useRef(null)
 
   const self = useRef({
