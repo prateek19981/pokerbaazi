@@ -3,7 +3,7 @@ import { Animated, InteractionManager, StatusBar, View } from 'react-native'
 import Svg, { Ellipse } from 'react-native-svg'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 
-import { IconHeader, Carousel, Pagination } from '../../components'
+import { IconHeader, Carousel, Pagination, CardView } from '../../components'
 import { colors } from '../../theme'
 import { Device } from '../../utils'
 
@@ -128,7 +128,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         avatarImage={rootStore.UserInfoStore.avatarImage}
       />
       <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.blue04} />
-      <View
+      <CardView
         style={[
           styles.Card,
           {
@@ -147,7 +147,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
           renderItem={renderTinyItem}
           renderPagination={renderTinyPagination}
         />
-      </View>
+      </CardView>
       <Carousel
         width={mainCarousel.width}
         itemWidth={mainCarousel.itemWidth}

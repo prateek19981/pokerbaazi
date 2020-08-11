@@ -29,7 +29,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const withdrawalCardView = () => {
     return (
-      <CardView style={styles.SmallCardView} onPress={() => {}}>
+      <CardView style={styles.SmallCardView} isTouchable={true} onPress={() => {}}>
         <SummaryIcon style={styles.ButtonIconPosition} />
         <View style={styles.ButtonTextContainer}>
           <Text style={styles.OtherGreyStaticText}>Withdrawal Summary</Text>
@@ -44,7 +44,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const accountCardView = () => {
     return (
-      <CardView style={styles.SmallCardView} onPress={() => {}}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
         <AccountIcon style={styles.ButtonIconPosition} />
         <View style={styles.ButtonTextContainer}>
           <Text style={styles.OtherGreyStaticText}>{bankAccountDetails}</Text>
@@ -59,7 +59,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const tdsCardView = () => {
     return (
-      <CardView style={styles.SmallCardView} onPress={() => {}}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
         <TDSIcon style={styles.ButtonIconPosition} />
         <View style={styles.ButtonTextContainer}>
           <Text style={styles.OtherGreyStaticText}>TDS Policy</Text>
@@ -74,7 +74,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const balanceMechanicsCardView = () => {
     return (
-      <CardView style={styles.SmallCardView} onPress={() => {}}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
         <BalanceMechanics style={styles.ButtonIconPosition} />
         <View style={styles.ButtonTextContainer}>
           <Text style={styles.OtherGreyStaticText}>Balance Mechanics</Text>

@@ -222,11 +222,6 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
           <TouchableOpacity activeOpacity={0.6}>
             <CardView
               style={styles.CancelButton}
-              cornerOverlap={true}
-              cornerRadius={4}
-              setClipChildren={true}
-              cardElevation={2}
-              cardMaxElevation={2}
             >
               <Text style={styles.ButtonText}>Cancel</Text>
             </CardView>
@@ -235,11 +230,6 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
           <TouchableOpacity activeOpacity={0.6} style={{ marginLeft: 23 }}>
             <CardView
               style={styles.SaveButton}
-              cornerOverlap={true}
-              cornerRadius={4}
-              setClipChildren={true}
-              cardElevation={2}
-              cardMaxElevation={2}
             >
               <Text style={styles.ButtonText}>Save</Text>
             </CardView>

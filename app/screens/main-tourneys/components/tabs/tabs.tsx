@@ -13,6 +13,7 @@ import { useStores } from '../../../../models'
 import { TinyCarousel } from '../tiny-carousel/tiny-carousel'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
 import { ScreenHeader } from '../../../../components/screen-header/screen-header'
+import { CardView } from '../../../../components'
 
 const getIcon = index => {
   switch (index) {
@@ -50,7 +51,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
   return (
     <View>
       <ScreenHeader title={'Tournaments'} rightComponent={getRightComponent()} />
-      <View style={styles.TabsContainer}>
+      <CardView style={styles.TabsContainer}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key]
           const label =
@@ -115,7 +116,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
             </TouchableOpacity>
           )
         })}
-      </View>
+      </CardView>
       <FilterButtons
         filterOfTourney={rootStore.TourneyStore.tourney.filterDetails}
         filterDetails={rootStore.CashGameStore.groups.filterDetails}
