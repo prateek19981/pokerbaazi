@@ -71,7 +71,7 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
     } = self
 
     if (!isLoading || !isRefreshing) {
-      navigation.navigate('MainCashGamesModal', { item })
+      navigation.navigate('MainCashGamesItemModal', { item })
     }
   }, [])
 
