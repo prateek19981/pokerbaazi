@@ -1,5 +1,6 @@
-import { applySnapshot, Instance, types } from 'mobx-state-tree'
+import { Instance, types } from 'mobx-state-tree'
 import { tourneyType, tourneyStatus } from '../../constants'
+import merge from 'lodash/merge'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
 
@@ -48,7 +49,7 @@ export const category = {
 export const defaultFilterValues = {
   sortBy: SortByEnum.TIME_ASCENDING,
   gameType: { texas: false, plo: false, counter: 0 },
-  buyIn: { minBuyIn: 0, maxBuyIn: 300 },
+  buyIn: { minBuyIn: 0, maxBuyIn: 300000 },
   format: {
     all: false,
     freezeOut: false,
@@ -94,7 +95,7 @@ export const TourneyFilterModel = types
     }),
     buyIn: types.model('buyIn', {
       minBuyIn: 0,
-      maxBuyIn: 10,
+      maxBuyIn: 300000,
     }),
     format: types.model('format', {
       all: false,
@@ -287,10 +288,17 @@ export const TourneyFilterModel = types
     }
 
     function resetFilter() {
-      applySnapshot(self, defaultFilterValues)
+      merge(self, defaultFilterValues)
     }
 
-    return { setFilter, resetFilter }
+    function applyFilter(filter) {
+      merge(self, filter)
+      self.gameType.counter = self.getCounter('gameType')
+      self.format.counter = self.getCounter('format')
+      self.category.counter = self.getCounter('category')
+    }
+
+    return { setFilter, applyFilter, resetFilter }
   })
 
 type TourneyFilterModelType = Instance<typeof TourneyFilterModel>

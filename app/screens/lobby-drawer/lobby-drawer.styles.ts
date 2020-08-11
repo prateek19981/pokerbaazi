@@ -41,6 +41,12 @@ export const styles = StyleSheet.create({
     marginLeft: 2,
   } as ImageStyle,
 
+  BugIcon: {
+    width: 26,
+    height: 26,
+    marginLeft: 2,
+  } as ImageStyle,
+
   UserLevelText: {
     marginLeft: 0,
   } as TextStyle,

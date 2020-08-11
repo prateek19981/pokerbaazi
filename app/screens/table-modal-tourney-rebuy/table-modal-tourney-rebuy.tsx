@@ -13,6 +13,7 @@ import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import InfoIcon from './assets/InfoIcon.svg'
 import Modal from 'react-native-modal'
 import { colors } from '../../../app/theme'
+import { CardView } from '../../components'
 
 interface TableModalTourneyRebuyProps {
   balance?: string
@@ -178,8 +179,8 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
           <View style={styles.AutoButtonContainer}>
             {itemsList.map((item, index) => {
               return (
-                <TouchableOpacity
-                  activeOpacity={1}
+                <CardView
+                  isTouchable={true}
                   onPress={() => updateActiveItems(index)}
                   key={`item-${index}`}
                   style={[

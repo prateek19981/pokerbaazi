@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { FlatList, StatusBar, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 
-import { InternetError, LoadProgress } from '../../components'
+import { CardView, InternetError, LoadProgress } from '../../components'
 
 // TODO: Use own buttons panel
 // import { MainTourneyFilterButtonsPanel } from '../../components'
@@ -222,7 +222,7 @@ export const MainOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
       >
         <View style={styles.ModalContentContainer}>
           <View style={styles.Triangle}/>
-          <View
+          <CardView
             style={[
               styles.DropDownParentView,
               {
@@ -252,7 +252,7 @@ export const MainOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
               <customProps.dropDownIcon5 style={styles.DropDownIcon}/>
               <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text>
             </TouchableOpacity>
-          </View>
+          </CardView>
         </View>
       </View>
       {blurModal()}

@@ -13,14 +13,14 @@ export const styles = StyleSheet.create({
     height: '100%',
   } as ViewStyle,
   ShadowWrapper: {
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 4.5,
+    // shadowColor: colors.palette.shadowColor,
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 2,
+    // },
+    // shadowOpacity: 0.25,
+    // shadowRadius: 3.84,
+    // elevation: 4.5,
   } as ViewStyle,
   DropDownContainer: {
     position: 'absolute',

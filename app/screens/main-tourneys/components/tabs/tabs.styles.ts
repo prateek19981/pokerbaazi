@@ -5,6 +5,7 @@ export const styles = StyleSheet.create({
   TabsContainer: {
     flexDirection: 'row',
     backgroundColor: colors.palette.white,
+    borderRadius: 0,
   } as ViewStyle,
 
   ButtonContainer: {

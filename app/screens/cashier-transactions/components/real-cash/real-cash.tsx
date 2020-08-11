@@ -1,10 +1,10 @@
 import * as React from 'react'
 import { useRef, useState } from 'react'
 import { observer, useObserver } from 'mobx-react-lite'
-import { Animated, TouchableOpacity, View } from 'react-native'
+import { Animated, TouchableOpacity, View, Text } from 'react-native'
 import { styles } from './real-cash.styles'
 import RightIcon from './assets/right-icon.svg'
-import { FilterButtonsProps } from '../../../../components'
+import { CardView, FilterButtonsProps } from '../../../../components'
 
 const ANIMATION_DURATION = 250
 
@@ -92,6 +92,73 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer((
   return (
     <View>
       <FilterButtons filters={['Deposits', 'Withdrawals', 'All Transactions']}/>
+      <View style={styles.CardsContainer}>
+        <CardView style={styles.CardContainer} >
+          <View style={styles.textContainer}>
+            <Text style={styles.leftText}>
+              12113696100620111259
+            </Text>
+            <Text style={styles.rightText}>
+              13th May, 2020 14:58:08
+            </Text>
+          </View>
+          <View style={styles.CardContent}>
+            <View>
+              <Text style={styles.leftText}>
+                Deposit
+              </Text>
+              <Text style={[styles.rightText, { color: '#22C347'}]}>Success</Text>
+            </View>
+            <View style={styles.CashBalanceValue}>
+              <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
+            </View>
+          </View>
+        </CardView>
+
+        <CardView style={styles.CardContainer} >
+          <View style={styles.textContainer}>
+            <Text style={styles.leftText}>
+              12113696100620111259
+            </Text>
+            <Text style={styles.rightText}>
+              13th May, 2020 14:58:08
+            </Text>
+          </View>
+          <View style={styles.CardContent}>
+            <View>
+              <Text style={styles.leftText}>
+                Deposit
+              </Text>
+              <Text style={[styles.rightText, { color: '#E5C200'}]}>Pending</Text>
+            </View>
+            <View style={styles.CashBalanceValue}>
+              <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
+            </View>
+          </View>
+        </CardView>
+
+        <CardView style={styles.CardContainer} >
+          <View style={styles.textContainer}>
+            <Text style={styles.leftText}>
+              12113696100620111259
+            </Text>
+            <Text style={styles.rightText}>
+              13th May, 2020 14:58:08
+            </Text>
+          </View>
+          <View style={styles.CardContent}>
+            <View>
+              <Text style={styles.leftText}>
+                Deposit
+              </Text>
+              <Text style={[styles.rightText, { color: '#DE6473'}]}>Failed</Text>
+            </View>
+            <View style={styles.CashBalanceValue}>
+              <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
+            </View>
+          </View>
+        </CardView>
+      </View>
     </View>
   )
 })

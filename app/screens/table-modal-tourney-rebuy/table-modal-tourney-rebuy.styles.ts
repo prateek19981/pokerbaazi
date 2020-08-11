@@ -40,15 +40,15 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   AutoButtonShadow: {
-    shadowColor: colors.palette.blue06,
-    shadowOffset: {
-      width: 0,
-      height: 0,
-    },
-    shadowOpacity: 0.55,
-    shadowRadius: 14.78,
-
-    elevation: 22,
+    // shadowColor: colors.palette.blue06,
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 0,
+    // },
+    // shadowOpacity: 0.55,
+    // shadowRadius: 14.78,
+    //
+    // elevation: 22,
   },
   AutoButtonLabel: {
     fontSize: 13,

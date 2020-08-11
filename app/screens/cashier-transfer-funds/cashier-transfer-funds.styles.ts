@@ -10,7 +10,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
   Container: {
-    paddingHorizontal: 18,
     paddingTop: 25,
     paddingBottom: 62,
   } as ViewStyle,
@@ -18,6 +17,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 8,
+    marginHorizontal: 15
   } as ViewStyle,
   WithdrawalAvailableBalanceText1: {
     color: colors.palette.black27,
@@ -34,10 +34,20 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 14,
     paddingBottom: 26,
-    marginBottom: 10,
+    marginBottom: 16,
+
+    shadowColor: colors.palette.shadowColor,
+    shadowOpacity: 0.34,
+    shadowRadius: 6.27,
+    shadowOffset: {
+      width: 0,
+      height: 5,
+      elevation: 10
+    },
+    marginHorizontal: 15
   } as ViewStyle,
   ButtonIconPosition: {
-    marginLeft: 16,
+    marginLeft: 6,
   },
   ButtonTextContainer: {
     marginLeft: 10,
@@ -52,10 +62,10 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   } as TextStyle,
   SmallCardView: {
-    marginTop: 10,
+    marginBottom: 10,
     height: 66,
-    flexDirection: 'row',
-    alignItems: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 20,
   } as ViewStyle,
   OtherGreyStaticText: {
     color: colors.palette.grey61,
@@ -71,8 +81,9 @@ export const styles = StyleSheet.create({
     fontFamily: 'FiraSans-Regular',
   } as TextStyle,
   ArrowContainer: {
-    alignItems: 'flex-end',
-    flex: 1,
+    width: 18,
+    height: 24,
+    justifyContent: 'center'
   } as ViewStyle,
   Arrow: {
     borderColor: colors.palette.greyA2,
