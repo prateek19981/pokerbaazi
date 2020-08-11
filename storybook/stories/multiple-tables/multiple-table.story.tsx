@@ -33,6 +33,7 @@ const animationEvent = [
 interface GameTable {
   leaveTable?: (args) => void
   tableId?: Array<number>
+  route
 }
 
 const styles = StyleSheet.create({
@@ -93,10 +94,9 @@ const styles = StyleSheet.create({
 
 const Tab = createMaterialTopTabNavigator()
 
-// @ts-ignore
 const GameTable: React.FunctionComponent<GameTable> = ({ route }) => {
   const store = useStores()
-  const { tableId, leaveTable } = route.params
+  const { tableId, leaveTable, table } = route.params
   const [logs, setLogs] = useState<string>('')
   const tableConnector = useRef(store.GameTables.get(tableId).tableConnector).current
 
@@ -117,7 +117,8 @@ const GameTable: React.FunctionComponent<GameTable> = ({ route }) => {
       <TouchableOpacity
         style={styles.ExitButton}
         onPress={() => {
-          leaveTable(tableId)
+          console.log(table, table.length)
+          table.length > 1 && leaveTable(tableId)
         }}
       >
         <Text>Exit</Text>
@@ -206,7 +207,9 @@ storiesOf('Poker Story', module).add('Game Table Story', () => {
 
   useEffect(() => {
     ;(async () => {
-      const tableId = await store.createGameTableConnection(103339, 1, 1, 1)
+      // const authToken = await store.authenticateUser({ userName: 'sourav24071998', password: 'Test@123456' })
+      // await store.CashGameStore.groups.getCashGameGroupList()
+      const tableId = await store.createGameTableConnection(103336, 1, 1, 1)
       setTableId(table => table.concat([tableId]))
     })()
   }, [])
@@ -220,12 +223,11 @@ storiesOf('Poker Story', module).add('Game Table Story', () => {
     }
     return null
   }
-
   const leaveTable = id => {
-    if (tableId.length > 1) {
-      setTableId(table => table.filter((ele, index) => ele !== id))
-      store.removeGameTableConnection(id)
-    } else console.log('Cannot leave table')
+    // if (tableId.length > 1) {
+    setTableId(table => table.filter((ele, index) => ele !== id))
+    store.removeGameTableConnection(id)
+    // } else console.log('Cannot leave table')
   }
 
   if (!tableId.length) return null
@@ -234,13 +236,13 @@ storiesOf('Poker Story', module).add('Game Table Story', () => {
     <Story>
       <UseCase text="Game Table">
         <Tab.Navigator tabBar={props => <TableTabBar {...props} tableId={tableId} joinSimilar={joinSimilar} />}>
-          {tableId.map((tableId, index) => {
+          {tableId.map((id, index) => {
             return (
               <Tab.Screen
-                key={`table_${tableId}`}
-                name={`Table_${tableId}`}
+                key={`table_${id}`}
+                name={`Table_${id}`}
                 component={GameTable}
-                initialParams={{ leaveTable, joinSimilar, tableId }}
+                initialParams={{ leaveTable, joinSimilar, tableId: id, table: tableId }}
               />
             )
           })}
