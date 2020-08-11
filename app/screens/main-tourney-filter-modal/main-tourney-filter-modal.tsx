@@ -240,7 +240,7 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
           </View>
           <View style={styles.SliderContainer}>
             <View style={styles.SliderContentContainer}>
-              <Text style={styles.BuyInLabel}>Min BuyIn</Text>
+              <Text style={styles.BuyInLabel}>Max BuyIn</Text>
               <RangeSlider
                 horizontal={false}
                 type={'range'}
@@ -255,7 +255,7 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
                 containerStyle={styles.Slider}
                 onSelectedRangeChange={onSelectedRangeChange}
               />
-              <Text style={styles.BuyInLabel}> Max BuyIn</Text>
+              <Text style={styles.BuyInLabel}> Min BuyIn</Text>
             </View>
           </View>
           <View style={styles.EmptyContainer}/>

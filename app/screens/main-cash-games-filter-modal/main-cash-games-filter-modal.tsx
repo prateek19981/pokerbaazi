@@ -216,7 +216,7 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
           </View>
           <View style={styles.SliderContainer}>
             <View style={styles.SliderContentContainer}>
-              <Text style={styles.BuyInLabel}>Min BuyIn</Text>
+              <Text style={styles.BuyInLabel}>Max BuyIn</Text>
               <RangeSlider
                 horizontal={false}
                 type={'range'}
@@ -231,7 +231,7 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
                 containerStyle={styles.Slider}
                 onSelectedRangeChange={onSelectedRangeChange}
               />
-              <Text style={styles.BuyInLabel}> Max BuyIn</Text>
+              <Text style={styles.BuyInLabel}> Min BuyIn</Text>
             </View>
           </View>
           <View style={styles.EmptyContainer}/>
@@ -292,11 +292,6 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
                 ]}
               />
               {filterOptions.map((title, index) => {
-                const subTitleOpacity = animCurrentSection.interpolate({
-                  inputRange: [index - 1, index, index + 1],
-                  outputRange: [1, 0, 1],
-                })
-
                 const isCurrentSection = currentSection === index
                 const { modelKey } = sections[index]
                 const numSelectedFilters = getNumSelectedFilters(modelKey)
@@ -331,7 +326,6 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
                     <Animated.Text
                       style={[
                         styles.SelectedFilterValue,
-                        { opacity: subTitleOpacity },
                       ]}
                     >
                       {index === 0 && form.sortBy}
