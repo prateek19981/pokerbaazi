@@ -11,6 +11,20 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.greyE2,
   },
+  ContainerWithShadow: {
+    borderRadius: 6,
+    backgroundColor: colors.palette.white,
+
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.23,
+    shadowRadius: 2.62,
+
+    elevation: 4,
+  },
 })
 
 // ANIMATION

@@ -69,6 +69,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
       <CardView
         style={[styles.Wrapper, { backgroundColor: customProps.backgroundColor }]}
         onPress={_onViewTapped}
+        isShowAnimation={true}
       >
         {toolTip && enabled && (
           <View style={[styles.ToolTip, (!showImage && styles.ToolTipCorrection)]}>
