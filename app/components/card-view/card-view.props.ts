@@ -8,4 +8,5 @@ export interface CardViewProps {
   onPress?: () => void,
   speed?: number,
   isShowAnimation?: boolean,
+  isTouchable?: boolean,
 }
