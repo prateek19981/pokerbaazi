@@ -9,15 +9,15 @@ export const styles = StyleSheet.create({
     marginTop: 13,
     marginHorizontal: 20,
 
-    shadowColor: colors.palette.black,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-
-    elevation: 5,
+    // shadowColor: colors.palette.black,
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 2,
+    // },
+    // shadowOpacity: 0.25,
+    // shadowRadius: 3.84,
+    //
+    // elevation: 5,
   } as ViewStyle,
 
   ContactTextContainer: {
@@ -102,15 +102,15 @@ export const styles = StyleSheet.create({
     marginRight: 10,
     borderRadius: 4,
 
-    shadowColor: colors.palette.black,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.23,
-    shadowRadius: 2.62,
-
-    elevation: 7,
+    // shadowColor: colors.palette.black,
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 2,
+    // },
+    // shadowOpacity: 0.23,
+    // shadowRadius: 2.62,
+    //
+    // elevation: 7,
   },
 
   GoogleSignInButton: {

@@ -230,6 +230,8 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
     }
 
     const renderForthFilterSection = () => {
+      const minBuyIn = form.buyIn ? form.buyIn.minBuyIn : DEFAULT_MIN_BUY_RANGE
+      const maxBuyIn = form.buyIn ? form.buyIn.maxBuyIn : DEFAULT_MAX_BUY_RANGE
       return (
         <View style={styles.BuyInFilterContainer}>
           <View style={styles.BuyInValuesContainer}>
@@ -240,22 +242,22 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
           </View>
           <View style={styles.SliderContainer}>
             <View style={styles.SliderContentContainer}>
-              <Text style={styles.BuyInLabel}>Min BuyIn</Text>
+              <Text style={styles.BuyInLabel}>Max BuyIn</Text>
               <RangeSlider
                 horizontal={false}
                 type={'range'}
-                sliderMin={0}
-                sliderMax={300000}
+                sliderMin={minBuyIn}
+                sliderMax={maxBuyIn}
                 step={1000}
-                valueMin={form.buyIn.minBuyIn}
-                valueMax={form.buyIn.maxBuyIn}
+                valueMin={minBuyIn}
+                valueMax={maxBuyIn}
                 handleSize={20}
                 barWidth={10}
                 snapping={true}
                 containerStyle={styles.Slider}
                 onSelectedRangeChange={onSelectedRangeChange}
               />
-              <Text style={styles.BuyInLabel}> Max BuyIn</Text>
+              <Text style={styles.BuyInLabel}> Min BuyIn</Text>
             </View>
           </View>
           <View style={styles.EmptyContainer}/>
@@ -392,7 +394,7 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
                       Animated.timing(animCurrentSection, {
                         toValue: index,
                         duration: 200,
-                        easing: Easing.inOut(Easing.linear),
+                        easing: Easing.inOut(Easing.circle),
                         useNativeDriver: true,
                       }).start()
                     }}

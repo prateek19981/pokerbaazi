@@ -28,10 +28,10 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = props => {
     <View
       style={styles.Wrapper}
     >
-      <View
+      <CardView
         style={styles.CardView}
       >
-        <CardView shadowRatio={0.1} onPress={() => onPress(item)}>
+        <CardView isTouchable={true} shadowRatio={0.1} onPress={() => onPress(item)}>
           <View style={styles.ContentContainer}>
             {!isPlaceholder && (
               <>
@@ -69,7 +69,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = props => {
             )}
           </View>
         </CardView>
-      </View>
+      </CardView>
       {!isPlaceholder && (
         <View style={[styles.GameTypeBadge, Presets[item.gameId]]}>
           <Text style={styles.GameTypeBadgeText}>{item && getGameVariant(item.gameId).toUpperCase()}</Text>

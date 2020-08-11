@@ -33,15 +33,15 @@ export const styles = StyleSheet.create({
     marginHorizontal: 20,
     marginTop: 14,
 
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-
-    elevation: 5,
+    // shadowColor: '#000',
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 2,
+    // },
+    // shadowOpacity: 0.25,
+    // shadowRadius: 3.84,
+    //
+    // elevation: 5,
   } as ViewStyle,
 
   NextButtonContainer: {

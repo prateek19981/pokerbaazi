@@ -17,10 +17,10 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
 
   return (
     <View style={styles.Wrapper}>
-      <View
+      <CardView
         style={styles.CardView}
       >
-        <CardView onPress={() => console.warn('on Ofc Tap')}>
+        <CardView isTouchable={true} onPress={() => console.warn('on Ofc Tap')}>
           <View style={styles.ContentContainer}>
             <View style={styles.Content}>
               <Image
@@ -52,7 +52,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
             </View>
           </View>
         </CardView>
-      </View>
+      </CardView>
       <View style={[styles.GameTypeBadge, Presets[item.gameId]]}>
         <Text style={styles.GameTypeBadgeText}>{item && item.gameId.toUpperCase()}</Text>
       </View>

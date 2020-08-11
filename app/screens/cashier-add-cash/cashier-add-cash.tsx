@@ -224,7 +224,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const offerCardView = () => {
     return (
-      <CardView style={styles.CardContainer} onPress={() => {}}>
+      <CardView isTouchable={true} style={styles.CardContainer} onPress={() => {}}>
         <OfferIcon style={styles.CardIconOffset} />
         <View style={styles.DescriptionCardContainer}>
           <Text style={styles.OtherGreyStaticText}>Offers</Text>
@@ -239,7 +239,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const depositCardView = () => {
     return (
-      <CardView style={styles.CardContainer} onPress={() => {}}>
+      <CardView isTouchable={true} style={styles.CardContainer} onPress={() => {}}>
         <LockIcon style={styles.CardIconOffset} />
         <View style={styles.DescriptionCardContainer}>
           <Text style={styles.OtherGreyStaticText}>Deposit Limits</Text>

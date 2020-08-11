@@ -1,9 +1,9 @@
 {
-  "devToolsPort": 19002,
   "expoServerPort": 19000,
-  "packagerPort": 19015,
-  "packagerPid": 79050,
   "expoServerNgrokUrl": null,
   "packagerNgrokUrl": null,
-  "ngrokPid": null
+  "ngrokPid": null,
+  "devToolsPort": 19002,
+  "packagerPort": 19016,
+  "packagerPid": 80032
 }
