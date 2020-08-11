@@ -19,6 +19,7 @@ import { useFocusEffect } from '@react-navigation/native'
 import { CardView } from '../../components'
 import { colors } from '../../../app/theme'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
+import { useNavigation } from '@react-navigation/native'
 import SummaryIcon from '../cashier-withdraw-funds/assets/summary-icon.svg'
 
 export interface CashierMain {}
@@ -30,6 +31,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
   let [isFieldActive, setIsFieldActive] = useState(false)
   const titlePosition = new Animated.Value(isFieldActive ? 1 : 0)
   let [isFieldColorActive, setIsFieldColorActive] = useState(false)
+  const navigation = useNavigation()
 
 
   const handleFocus = () => {
@@ -79,7 +81,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
             <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
           </View>
         </View>
-        <CardView style={styles.CardView}>
+        <View style={styles.CardView}>
           <View style={[styles.CardViewContentContainer, styles.FirstColumnCustom]}>
             <View style={styles.CardViewContent}>
               <View style={styles.LeftColumn}>
@@ -93,7 +95,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
                   source={require('./assets/info.png')}
                 />
                 <TouchableOpacity
-                  onPress={() => {}}
+                  onPress={() => navigation.navigate('CashierVerifyAccount')}
                   activeOpacity={BUTTON_ACTIVE_OPACITY}
                   style={styles.VerifyButton}
                 >
@@ -127,14 +129,14 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
           </View>
           <View style={styles.ButtonsContainer}>
             <TouchableOpacity
-              onPress={() => {}}
+              onPress={() => navigation.navigate('CashierAddCash')}
               activeOpacity={BUTTON_ACTIVE_OPACITY}
               style={[styles.Button, styles.LeftButton]}
             >
               <Text style={styles.ButtonText}>ADD CASH</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              onPress={() => {}}
+              onPress={() => navigation.navigate('CashierWithdrawFunds')}
               activeOpacity={BUTTON_ACTIVE_OPACITY}
               style={[styles.Button, styles.RightButton]}
             >
@@ -144,7 +146,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
           <View style={styles.VerifyTextContainer}>
             <Text style={styles.VerifyText}>Verify your account before making a withdrawal</Text>
           </View>
-        </CardView>
+        </View>
       </>
     )
   }
@@ -160,7 +162,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
             <Text style={styles.BalanceText}>{'\u20B9'}14,000</Text>
           </View>
         </View>
-        <CardView style={styles.CardView}>
+        <View style={styles.CardView}>
           <View style={[styles.CardViewContentContainer, styles.SecondColumnCustom]}>
             <View style={styles.CardViewContent}>
               <View style={styles.LeftColumn}>
@@ -180,14 +182,17 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
             </View>
           </View>
           <View style={[styles.ButtonsContainer, styles.CommissionBalanceButtons]}>
-            <TouchableOpacity style={[styles.Button, styles.LeftButton]}>
+            <TouchableOpacity
+              onPress={() => navigation.navigate('CashierTransferFunds')}
+              style={[styles.Button, styles.LeftButton]}
+            >
               <Text style={styles.ButtonText}>TRANSFER</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.Button, styles.RightButton]}>
+            <TouchableOpacity onPress={() => navigation.navigate('CashierWithdrawFunds')} style={[styles.Button, styles.RightButton]}>
               <Text style={styles.ButtonText}>WITHDRAW</Text>
             </TouchableOpacity>
           </View>
-        </CardView>
+        </View>
       </>
     )
   }
@@ -201,7 +206,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
             <Text style={styles.StaticText}>Other Balances</Text>
           </View>
         </View>
-        <CardView style={styles.CardView}>
+        <View style={styles.CardView}>
           <View style={[styles.CardViewContentContainer, styles.FirstColumnCustom]}>
             <View style={styles.CardViewContent}>
               <View style={styles.LeftColumn}>
@@ -248,14 +253,14 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
               </View>
             </View>
           </View>
-        </CardView>
+        </View>
       </>
     )
   }
 
   const myTransactionsCard = () => {
     return (
-    <CardView style={styles.SmallCardView} onPress={() => {}}>
+    <CardView style={styles.SmallCardView} onPress={() => navigation.navigate('CashierTransactions')}>
       <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
           <SummaryIcon style={styles.ButtonIconPosition} />
@@ -312,7 +317,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
 
   return (
     <View style={styles.Root}>
-      <ScreenHeader title={'Add Cash'} />
+      <ScreenHeader title={'Cashier'} />
       <ScrollView style={styles.ContentContainer}>
 
       {cashBalanceCard()}

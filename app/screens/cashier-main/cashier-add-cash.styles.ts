@@ -32,11 +32,20 @@ export const styles = StyleSheet.create({
     textAlign: 'justify',
   },
 
-
   CardView: {
     paddingHorizontal: 10,
     paddingVertical: 20,
     justifyContent: 'center',
+    shadowColor: colors.palette.shadowColor,
+    shadowOpacity: 0.34,
+    shadowRadius: 6.27,
+    shadowOffset: {
+      width: 0,
+      height: 5,
+      elevation: 10
+    },
+    borderRadius: 6,
+    backgroundColor: colors.palette.white,
   },
 
   CardViewContentContainer: {
@@ -105,6 +114,13 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-end',
   } as ViewStyle,
 
+  BalanceText: {
+    color: colors.palette.black27,
+    fontSize: 18,
+    lineHeight: 22,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
   CashBalanceHeader: {
     flexDirection: 'row',
     height: 22,
@@ -118,14 +134,6 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     lineHeight: 19,
   } as TextStyle,
-
-  BalanceText: {
-    color: colors.palette.black27,
-    fontSize: 18,
-    lineHeight: 22,
-    fontFamily: fonts.medium,
-  } as TextStyle,
-
 
 
   MainCardView: {

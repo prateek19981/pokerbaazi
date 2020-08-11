@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useRef, useState } from 'react'
-import { Animated, Image, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, Image, InteractionManager, Keyboard, Text, TouchableOpacity, View } from 'react-native'
 
 import { useFocusEffect } from '@react-navigation/native'
 
@@ -8,6 +8,8 @@ import { styles } from './address-proof.styles'
 import Id from './assets/id-card.svg'
 import Checked from './assets/checked-mark.svg'
 import Plus from './assets/plus.svg'
+import { BetterInput } from '../../../../components'
+import { FilterButtons } from '../../../cashier-transactions/components'
 // import { LoginInput } from '../../../../components'
 
 export interface AddressProofScreenProps {}
@@ -41,69 +43,31 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
         <Id style={styles.AddressProofLogo} />
         <Text style={styles.AddressProofDescription}>Upload your address proof</Text>
       </View>
-      <View style={styles.SelectDocumentWrapper}>
+      <View style={[styles.SelectDocumentWrapper]}>
         <Text style={styles.SelectDocumentDescription}>Select Document Type</Text>
         <View style={styles.DocumentTypeButtonWrapper}>
-          {documentType.map((value, index) => {
-            const titleColor = buttons[index].value[0].interpolate({
-              inputRange: [0, 1],
-              outputRange: [styles.DocumentTypeButtonTitle.color, styles.DocumentTypeButtonTitleChecked.color],
-            })
-
-            const borderColor = buttons[index].value[0].interpolate({
-              inputRange: [0, 1],
-              outputRange: [
-                styles.DocumentTypeButtonButtonBorder.borderColor,
-                buttons[index].check[1] && styles.DocumentTypeButtonBorderChecked.borderColor,
-              ],
-            })
-
-            const iconWidth = buttons[index].value[0].interpolate({
-              inputRange: [0, 1],
-              outputRange: [0, 12 + 4],
-            })
-
-            const iconOpacity = buttons[index].value[0]
-
-            const iconScale = buttons[index].value[0]
-
-            const iconContainerStyle = {
-              width: iconWidth,
-              opacity: iconOpacity,
-              transform: [{ scale: iconScale }],
-            }
-
-            return (
-              <TouchableOpacity
-                activeOpacity={0.75}
-                key={index}
-                style={styles.DocumentTypeButtonButtonWrapper}
-                ref={documentTypeRef[index]}
-                onPress={() => {}}
-              >
-                <Animated.View style={[styles.DocumentTypeButtonButtonBorder, { borderColor }]}>
-                  <Animated.View style={[styles.DocumentTypeButtonIcon, iconContainerStyle]}>
-                    <Checked height={12} width={12} />
-                  </Animated.View>
-                  <Animated.Text style={[styles.DocumentTypeButtonTitle, { color: titleColor }]}>{value}</Animated.Text>
-                </Animated.View>
-              </TouchableOpacity>
-            )
-          })}
+          <FilterButtons filters={['Aadhar', 'Others']}/>
         </View>
       </View>
-      {/* <LoginInput */}
-      {/*  placeholder={'Document Number'} */}
-      {/*  descriptiveText={'Unique Document Number'} */}
-      {/*  onChangeText={text => { */}
-      {/*    setDocumentNumber(text) */}
-      {/*  }} */}
-      {/*  reference={documentRef} */}
-      {/*  onSubmitEditing={() => { */}
-      {/*    Keyboard.dismiss() */}
-      {/*  }} */}
-      {/*  value={documentNumber} */}
-      {/* /> */}
+      <BetterInput
+        placeholder={'Document Number'}
+        descriptiveText={' '}
+        maxLength={5}
+        returnKeyType={'done'}
+        keyboardType={'number-pad'}
+        value={documentNumber}
+        iconVisible={false}
+        onChangeText={text => {
+          if (/^\d*$/.test(text)) {
+            setDocumentNumber(text)
+          }
+        }}
+        onSubmitEditing={() => {
+          Keyboard.dismiss()
+        }}
+        reference={documentRef}
+      />
+      <Text style={styles.DocumentNumberText}>Unique Document Number</Text>
       <View style={styles.UploadDocumentWrapper}>
         <TouchableOpacity
           style={[

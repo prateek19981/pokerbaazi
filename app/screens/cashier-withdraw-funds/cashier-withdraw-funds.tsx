@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useRef, useState } from 'react'
-import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
 import { observer } from 'mobx-react-lite'
 
@@ -14,6 +14,7 @@ import BalanceMechanics from './assets/balance-mechanics-icon.svg'
 import { CashierWithdrawFundsProps } from './cashier-withdraw-funds.props'
 import { CardView, BetterInput } from '../../components'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 
 export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsProps> = observer(props => {
   const {
@@ -26,17 +27,33 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
   const amountRef = useRef(null)
+  const navigation = useNavigation()
+
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const task = InteractionManager.runAfterInteractions(() => {
+        amountRef.current.focus()
+      })
+
+      return () => task.cancel()
+    }, []),
+  )
 
   const withdrawalCardView = () => {
     return (
-      <CardView style={styles.SmallCardView} onPress={() => {}}>
-        <SummaryIcon style={styles.ButtonIconPosition} />
-        <View style={styles.ButtonTextContainer}>
-          <Text style={styles.OtherGreyStaticText}>Withdrawal Summary</Text>
-          <Text style={styles.OtherGreySubText}>View your withdrawal transactions</Text>
-        </View>
-        <View style={styles.ArrowContainer}>
-          <View style={styles.Arrow} />
+      <CardView style={styles.SmallCardView} onPress={() => navigation.navigate('CashierTransactions')}>
+        <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
+            <SummaryIcon style={styles.ButtonIconPosition} />
+            <View style={styles.ButtonTextContainer}>
+              <Text style={styles.OtherGreyStaticText}>My Transactions</Text>
+              <Text style={styles.OtherGreySubText}>Deposits, Withdrawls, Tax Summaries</Text>
+            </View>
+          </View>
+          <View style={styles.ArrowContainer}>
+            <View style={styles.Arrow} />
+          </View>
         </View>
       </CardView>
     )
@@ -44,46 +61,58 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const accountCardView = () => {
     return (
-      <CardView style={styles.SmallCardView} onPress={() => {}}>
-        <AccountIcon style={styles.ButtonIconPosition} />
-        <View style={styles.ButtonTextContainer}>
-          <Text style={styles.OtherGreyStaticText}>{bankAccountDetails}</Text>
-          <Text style={styles.OtherGreySubText}>Change Bank Account</Text>
+    <CardView style={styles.SmallCardView} onPress={() => {}}>
+      <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
+          <AccountIcon style={styles.ButtonIconPosition} />
+          <View style={styles.ButtonTextContainer}>
+            <Text style={styles.OtherGreyStaticText}>{bankAccountDetails}</Text>
+            <Text style={styles.OtherGreySubText}>Change Bank Account</Text>
+          </View>
         </View>
         <View style={styles.ArrowContainer}>
           <View style={styles.Arrow} />
         </View>
-      </CardView>
+      </View>
+    </CardView>
     )
   }
 
   const tdsCardView = () => {
     return (
-      <CardView style={styles.SmallCardView} onPress={() => {}}>
-        <TDSIcon style={styles.ButtonIconPosition} />
-        <View style={styles.ButtonTextContainer}>
-          <Text style={styles.OtherGreyStaticText}>TDS Policy</Text>
-          <Text style={styles.OtherGreySubText}>Set your deposit limits</Text>
+    <CardView style={styles.SmallCardView} onPress={() => {}}>
+      <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
+          <TDSIcon style={styles.ButtonIconPosition} />
+          <View style={styles.ButtonTextContainer}>
+            <Text style={styles.OtherGreyStaticText}>TDS Policy</Text>
+            <Text style={styles.OtherGreySubText}>Set your deposit limits</Text>
+          </View>
         </View>
         <View style={styles.ArrowContainer}>
           <View style={styles.Arrow} />
         </View>
-      </CardView>
+      </View>
+    </CardView>
     )
   }
 
   const balanceMechanicsCardView = () => {
     return (
-      <CardView style={styles.SmallCardView} onPress={() => {}}>
-        <BalanceMechanics style={styles.ButtonIconPosition} />
-        <View style={styles.ButtonTextContainer}>
-          <Text style={styles.OtherGreyStaticText}>Balance Mechanics</Text>
-          <Text style={styles.OtherGreySubText}>Click to check how your balance is used</Text>
+    <CardView style={styles.SmallCardView} onPress={() => {}}>
+      <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
+          <BalanceMechanics style={styles.ButtonIconPosition} />
+          <View style={styles.ButtonTextContainer}>
+            <Text style={styles.OtherGreyStaticText}>Balance Mechanics</Text>
+            <Text style={styles.OtherGreySubText}>Click to check how your balance is used</Text>
+          </View>
         </View>
         <View style={styles.ArrowContainer}>
           <View style={styles.Arrow} />
         </View>
-      </CardView>
+      </View>
+    </CardView>
     )
   }
 
@@ -96,7 +125,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <Text style={styles.WithdrawalAvailableBalanceText1}>Withdrawable Balance</Text>
             <Text style={styles.WithdrawalAvailableBalanceText2}>₹{withDrawableAvailableBalance}</Text>
           </View>
-          <CardView style={styles.WithdrawContainer}>
+          <View style={styles.WithdrawContainer}>
             <BetterInput
               placeholder={'Amount'}
               descriptiveText={' '}
@@ -118,8 +147,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <TouchableOpacity onPress={() => {}} style={styles.WithdrawalButton}>
               <Text style={styles.WithdrawalButtonText}>WITHDRAW</Text>
             </TouchableOpacity>
-          </CardView>
-          <CardView style={styles.BalanceDetailsContainer}>
+          </View>
+          <View style={[styles.WithdrawContainer, { marginBottom: 16}]}>
             <View style={styles.BalanceDetails}>
               <View style={styles.TotalCashTextContainer}>
                 <Text style={styles.TotalCashText}>Total Cash Balance</Text>
@@ -141,13 +170,13 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
               </View>
               <Text style={styles.TotalCashBalanceText}>₹{lockedBalance}</Text>
             </View>
-            <View style={[styles.BalanceDetails, styles.BalanceDetailsPosition]}>
+            <View style={[styles.BalanceDetails, { paddingBottom: 0}]}>
               <View style={styles.TotalCashTextContainer}>
                 <Text style={styles.TotalCashText}>KYC Status</Text>
               </View>
               <Text style={[styles.TotalCashBalanceText, styles.KYCTextColor]}>{kycStatus}</Text>
             </View>
-          </CardView>
+          </View>
           {withdrawalCardView()}
           {accountCardView()}
           {tdsCardView()}

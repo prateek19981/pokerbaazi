@@ -39,6 +39,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     height: 22,
     marginTop: 24,
+    marginBottom: 8
   } as ViewStyle,
 
   StaticText: {
@@ -56,9 +57,19 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   MainCardView: {
-    height: 273,
-    marginTop: 7,
-    paddingHorizontal: 14,
+    paddingHorizontal: 10,
+    paddingVertical: 20,
+    justifyContent: 'center',
+    shadowColor: colors.palette.shadowColor,
+    shadowOpacity: 0.34,
+    shadowRadius: 6.27,
+    shadowOffset: {
+      width: 0,
+      height: 5,
+      elevation: 10
+    },
+    borderRadius: 6,
+    backgroundColor: colors.palette.white,
   } as ViewStyle,
 
   InternalCardView: {
@@ -66,9 +77,18 @@ export const styles = StyleSheet.create({
     paddingVertical: 14,
   } as ViewStyle,
 
+  ButtonIconPosition: {
+    marginLeft: 6,
+  },
+
+  ButtonTextContainer: {
+    marginLeft: 10,
+  },
+
   ArrowContainer: {
-    alignItems: 'flex-end',
-    flex: 1,
+    width: 18,
+    height: 24,
+    justifyContent: 'center'
   } as ViewStyle,
 
   Arrow: {
@@ -83,20 +103,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SmallCardView: {
+    marginBottom: 10,
     height: 66,
-    marginTop: 16,
-    backgroundColor: colors.palette.white,
-    borderRadius: 10,
-
-    shadowColor: colors.palette.black,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-
-    elevation: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 20,
   } as ViewStyle,
 
   OtherGreyStaticText: {
@@ -248,10 +258,6 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CrossButtonView: {
-    height: 12,
-    width: 12,
-    borderRadius: 24,
-    backgroundColor: colors.palette.blue04,
     marginLeft: 7,
   } as ViewStyle,
 
@@ -278,11 +284,10 @@ export const styles = StyleSheet.create({
     marginTop: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    // borderRadius: 8,
   },
 
   CardIconOffset: {
-    marginLeft: 16,
+    marginLeft: 6,
   },
 
   Input: {

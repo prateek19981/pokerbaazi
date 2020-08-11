@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { useRef, useState } from 'react'
 import {
+  InteractionManager,
   Keyboard,
   KeyboardAvoidingView,
   ScrollView,
@@ -13,26 +14,27 @@ import {
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './cashier-transfer-funds.styles'
-import { colors } from '../../../app/theme'
 import SummaryIcon from './assets/summary-icon.svg'
 
 import { CashierTransferFundsProps } from './cashier-transfer-funds.props'
-import { CardView, BetterInput } from '../../components'
+import { CardView, BetterInput, ScreenHeader } from '../../components'
+import { useFocusEffect } from '@react-navigation/native'
+
 
 const withdrawalCardView = () => {
   return (
-    <CardView
-      style={styles.SmallCardView}
-      onPress={() => {
-      }}
-    >
-      <SummaryIcon style={styles.ButtonIconPosition}/>
-      <View style={styles.ButtonTextContainer}>
-        <Text style={styles.OtherGreyStaticText}>Commission Summary</Text>
-        <Text style={styles.OtherGreySubText}>View your commission transactions</Text>
-      </View>
-      <View style={styles.ArrowContainer}>
-        <View style={styles.Arrow}/>
+    <CardView style={styles.SmallCardView} onPress={() => {}}>
+      <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
+          <SummaryIcon style={styles.ButtonIconPosition} />
+          <View style={styles.ButtonTextContainer}>
+            <Text style={styles.OtherGreyStaticText}>Commission Summary</Text>
+            <Text style={styles.OtherGreySubText}>View your commission transactions</Text>
+          </View>
+        </View>
+        <View style={styles.ArrowContainer}>
+          <View style={styles.Arrow} />
+        </View>
       </View>
     </CardView>
   )
@@ -47,9 +49,20 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
 
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
 
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const task = InteractionManager.runAfterInteractions(() => {
+        amountRef.current.focus()
+      })
+
+      return () => task.cancel()
+    }, []),
+  )
+
   return (
     <View style={styles.Wrapper}>
-
+      <ScreenHeader title={'Transfer'} />
       <View style={styles.Container}>
         <View style={styles.WithdrawalAvailableBalance}>
           <Text style={styles.WithdrawalAvailableBalanceText1}>Commission Balance</Text>
@@ -57,9 +70,9 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
                 ₹{withDrawableAvailableBalance}
           </Text>
         </View>
-        <CardView style={styles.WithdrawContainer}>
+        <View style={styles.WithdrawContainer}>
           <BetterInput
-            placeholder={'Amount'}
+            placeholder={'Commission'}
             descriptiveText={' '}
             maxLength={5}
             returnKeyType={'done'}
@@ -74,13 +87,13 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
             onSubmitEditing={() => {
               Keyboard.dismiss()
             }}
-            reference={amountRef}
+              reference={amountRef}
           />
           <TouchableOpacity onPress={() => {
           }} style={styles.WithdrawalButton}>
             <Text style={styles.WithdrawalButtonText}>TRANSFER</Text>
           </TouchableOpacity>
-        </CardView>
+        </View>
         {withdrawalCardView()}
       </View>
     </View>

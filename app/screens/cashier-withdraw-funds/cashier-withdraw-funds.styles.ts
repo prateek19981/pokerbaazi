@@ -5,9 +5,6 @@ export const styles = StyleSheet.create({
   Flex: {
     flex: 1,
   },
-  BalanceDetailsPosition: {
-    paddingBottom: 13,
-  },
   Wrapper: {
     flex: 1,
     backgroundColor: colors.palette.greyF2,
@@ -33,11 +30,22 @@ export const styles = StyleSheet.create({
     fontSize: 18,
   } as TextStyle,
   WithdrawContainer: {
-    backgroundColor: colors.palette.white,
+    paddingHorizontal: 10,
+    paddingVertical: 20,
+    justifyContent: 'center',
+    shadowColor: colors.palette.shadowColor,
+    shadowOpacity: 0.34,
+    shadowRadius: 6.27,
+    shadowOffset: {
+      width: 0,
+      height: 5,
+      elevation: 10
+    },
     borderRadius: 8,
+    backgroundColor: colors.palette.white,
     padding: 14,
     paddingBottom: 26,
-    marginBottom: 10,
+    marginBottom: 16,
   } as ViewStyle,
   WithdrawalInputBoxContainer: {
     height: 42,
@@ -51,7 +59,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
   ButtonIconPosition: {
-    marginLeft: 16,
+    marginLeft: 6,
   },
   ButtonTextContainer: {
     marginLeft: 10,
@@ -64,9 +72,11 @@ export const styles = StyleSheet.create({
     paddingLeft: 13,
   } as ViewStyle,
   WithdrawalButton: {
+    marginTop: 10,
     backgroundColor: colors.palette.green22,
     borderRadius: 5,
     paddingVertical: 16,
+    marginHorizontal: 8
   } as ViewStyle,
   WithdrawalButtonText: {
     color: colors.palette.white,
@@ -107,10 +117,10 @@ export const styles = StyleSheet.create({
     color: colors.palette.green22,
   } as TextStyle,
   SmallCardView: {
-    marginTop: 10,
+    marginBottom: 10,
     height: 66,
-    flexDirection: 'row',
-    alignItems: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 20,
   } as ViewStyle,
   OtherGreyStaticText: {
     color: colors.palette.grey61,
@@ -126,8 +136,9 @@ export const styles = StyleSheet.create({
     fontFamily: 'FiraSans-Regular',
   } as TextStyle,
   ArrowContainer: {
-    alignItems: 'flex-end',
-    flex: 1,
+    width: 18,
+    height: 24,
+    justifyContent: 'center'
   } as ViewStyle,
   Arrow: {
     borderColor: colors.palette.greyA2,
@@ -138,7 +149,7 @@ export const styles = StyleSheet.create({
     padding: 5,
     borderLeftWidth: 0,
     transform: [{ rotate: '-45deg' }],
-  } as TextStyle,
+  } as ViewStyle,
   CurrencyText: {
     color: colors.palette.blue04,
     fontSize: 22,

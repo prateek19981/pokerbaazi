@@ -17,7 +17,8 @@ export const styles = StyleSheet.create({
   Form: {
     marginHorizontal: 15,
     marginTop: 15,
-
+    backgroundColor: colors.palette.white,
+    borderRadius: 8,
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
