@@ -198,7 +198,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                   />
                   <Text style={styles.AutoButtonLabel}>{item.name}</Text>
                   <InfoIcon style={{ position: 'absolute', top: -22, right: -2 }}/>
-                </TouchableOpacity>
+                </CardView>
               )
             })}
           </View>

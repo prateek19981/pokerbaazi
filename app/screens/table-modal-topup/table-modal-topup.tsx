@@ -21,7 +21,7 @@ const minBuyin = 200
 const maxBuyin = 400
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 Image.resolveAssetSource(sliderThumb)
-export const TableModelTopUp: Component<ModalTopUpProps> = memo(({ balance = '24.52K', title = '(NLH)', ...props }) => {
+export const TableModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24.52K', title = '(NLH)', ...props }) => {
   const [sliderContent, setSliderContent] = useState(minValueStr)
 
   const sliderReset = () => {
