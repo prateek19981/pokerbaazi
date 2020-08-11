@@ -392,7 +392,7 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
                       Animated.timing(animCurrentSection, {
                         toValue: index,
                         duration: 200,
-                        easing: Easing.inOut(Easing.linear),
+                        easing: Easing.inOut(Easing.circle),
                         useNativeDriver: true,
                       }).start()
                     }}

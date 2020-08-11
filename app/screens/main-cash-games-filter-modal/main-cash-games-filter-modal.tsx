@@ -306,7 +306,7 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
                       Animated.timing(animCurrentSection, {
                         toValue: index,
                         duration: 200,
-                        easing: Easing.inOut(Easing.linear),
+                        easing: Easing.inOut(Easing.circle),
                         useNativeDriver: true,
                       }).start()
                     }}
