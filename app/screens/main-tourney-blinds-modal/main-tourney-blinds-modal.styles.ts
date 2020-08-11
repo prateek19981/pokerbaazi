@@ -1,0 +1,83 @@
+import { StyleSheet, TextStyle, ViewStyle } from "react-native"
+import { colors, fonts } from '../../theme'
+
+export const styles = StyleSheet.create({
+  ModalStyle: {
+    flex: 1,
+    backgroundColor: colors.palette.transparent,
+    justifyContent: 'flex-end',
+    margin: 0,
+  } as ViewStyle,
+
+  ModalContainer: {
+    height: '80%',
+    backgroundColor: colors.palette.white,
+    borderTopLeftRadius: 32,
+    borderTopRightRadius: 32,
+  } as ViewStyle,
+
+  BlindStructure: {
+    height: 31,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginVertical: 10,
+    marginHorizontal: 20,
+  } as ViewStyle,
+
+  BlindStructureTitle: {
+    fontSize: 16,
+    color: colors.palette.black24,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  ListContainer: {
+  } as ViewStyle,
+
+  CloseButtonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    paddingBottom: 6,
+    paddingTop: 15,
+  } as ViewStyle,
+
+  CloseHandleContainer: {
+    backgroundColor: colors.palette.grey9D,
+    height: 4,
+    width: 32,
+    borderRadius: 5,
+    alignSelf: 'center',
+  } as ViewStyle,
+
+  Header: {
+    flexDirection: 'row',
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.greyA7,
+  } as ViewStyle,
+
+  Row: {
+    flexDirection: 'row',
+    borderBottomColor: colors.palette.greyE6,
+    borderBottomWidth: 1,
+  } as ViewStyle,
+
+  Column: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 10,
+  } as ViewStyle,
+
+  Minion: {
+    fontSize: 10, color: colors.palette.grey71, fontFamily: fonts.regular,
+  },
+
+  Paragraph: { fontSize: 14, fontFamily: fonts.regular },
+
+  Empty: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 250,
+  } as ViewStyle,
+
+})

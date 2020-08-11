@@ -1,7 +1,7 @@
 import { onSnapshot } from 'mobx-state-tree'
 import { RootStore, RootStoreModel } from './root-store'
 import { Environment } from '../environment'
-import * as storage from '../../utils/storage'
+import { Storage } from '../../utils'
 
 /**
  * The key we'll be saving our state as within async storage.
@@ -26,7 +26,15 @@ export async function createEnvironment() {
  */
 export async function setupRootStore(callback = null) {
   let rootStore: RootStore
-  const data = { isLoggedIn: false, authToken: '', sessionId: '', userId: -1, loginError: '' }
+  const data = {
+    isSessionVerified: false,
+    isLoggedIn: false,
+    isLoading: false,
+    authToken: '',
+    sessionId: '',
+    userId: -1,
+    loginError: '',
+  }
 
   // prepare the environment that will be associated with the RootStore.
   const env = await createEnvironment()
@@ -45,7 +53,7 @@ export async function setupRootStore(callback = null) {
     env.reactotron.setRootStore(rootStore, data)
   }
   // track changes & save to storage
-  onSnapshot(rootStore, snapshot => storage.save(ROOT_STATE_STORAGE_KEY, snapshot))
+  onSnapshot(rootStore, snapshot => Storage.save(ROOT_STATE_STORAGE_KEY, snapshot))
 
   if (callback) {
     callback(rootStore)

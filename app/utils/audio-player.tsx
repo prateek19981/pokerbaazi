@@ -11,13 +11,13 @@ const loadSound = async (id: string, source?: string | number): Promise<void | A
   const asset = Asset.fromModule(source)
   assets[id] = asset.downloadAsync().then(() => {
     assets[id] = asset
-  }).catch(() => {
+  }).catch((err) => {
     delete assets[id]
   })
   return assets[id]
 }
 
-export const unloadSounds = async () => {
+const unloadSounds = async () => {
   const ids = Object.keys(assets)
   await Promise.all(
     sounds.map((sound) => sound.unloadAsync())
@@ -26,17 +26,17 @@ export const unloadSounds = async () => {
     if (assets[id]) {
       delete assets[id]
     } else {
-      console.log('Audio Not Found', id)
+      console.error('Audio was not found: ', id)
     }
   })
 }
 
-export const loadSounds = async (sounds: { [sound: string]: string | number }) => {
+const loadSounds = async (sounds: { [sound: string]: string | number }) => {
   const keys = Object.keys(sounds)
   await Promise.all(keys.map(id => loadSound(id, sounds[id])))
 }
 
-export const playSound = async (id: string): Promise<Audio.Sound | void> => {
+const playSound = async (id: string): Promise<Audio.Sound | void> => {
   try {
     if (assets[id]) {
       const sound: Audio.Sound = new Audio.Sound()
@@ -44,9 +44,16 @@ export const playSound = async (id: string): Promise<Audio.Sound | void> => {
       sounds.push(sound)
       return sound
     } else {
-      console.log('Audio Not Found', id)
+      console.error('Audio was not found: ', id)
     }
-  } catch (error) {
-    console.error(error)
+  } catch (err) {
+    console.error(err)
   }
+}
+
+export const AudioPlayer = {
+  loadSound,
+  unloadSounds,
+  loadSounds,
+  playSound,
 }

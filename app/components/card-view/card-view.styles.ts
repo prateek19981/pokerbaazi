@@ -1,13 +1,13 @@
 import { StyleSheet } from 'react-native'
 import { colors } from '../../theme'
 
-export default StyleSheet.create({
-  container: {
+export const styles = StyleSheet.create({
+  Container: {
     shadowColor: colors.palette.black,
     borderRadius: 6,
     backgroundColor: colors.palette.white,
   },
-  disabled: {
+  Disabled: {
     borderWidth: 1,
     borderColor: colors.palette.greyE2,
   },
@@ -15,40 +15,25 @@ export default StyleSheet.create({
 
 // ANIMATION
 export const shadow = animatedValue => ({
-
-  shadowColor: "#000",
-  shadowOpacity: 0.34,
-  shadowRadius: 6.27,
+  shadowColor: colors.palette.shadowColor,
+  shadowOpacity: animatedValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0.25, 0.34],
+  }),
+  shadowRadius: animatedValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: [3.84, 6.27],
+  }),
   shadowOffset: {
     width: 0,
     height: animatedValue.interpolate({
       inputRange: [0, 1],
-      outputRange: [0, 5],
+      outputRange: [2, 5],
     }),
   },
 
   elevation: animatedValue.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, 10],
+    outputRange: [3, 10],
   }),
-
-  // elevation: animatedValue.interpolate({
-  //   inputRange: [0, 1],
-  //   outputRange: [20, 1],
-  // }),
-  // shadowRadius: animatedValue.interpolate({
-  //   inputRange: [0, 1],
-  //   outputRange: [1.0, 3.84],
-  // }),
-  // shadowOffset: {
-  //   width: 0,
-  //   height: animatedValue.interpolate({
-  //     inputRange: [0, 1],
-  //     outputRange: [1, 2],
-  //   }),
-  // },
-  // shadowOpacity: animatedValue.interpolate({
-  //   inputRange: [0, 1],
-  //   outputRange: [0.18, 0.25],
-  // }),
 })

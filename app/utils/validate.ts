@@ -2,7 +2,7 @@ import { contains } from 'ramda'
 
 const ValidateJS = require('validate.js')
 
-// HACK(steve): wierd typescript situation because of strange typings
+// HACK(steve): Weird TypeScript situation because of strange typings.
 const Validate: any = ValidateJS.default ? ValidateJS.default : ValidateJS
 
 /**
@@ -47,9 +47,7 @@ export interface ValidationErrors {
  * @param rules The rules to apply.
  * @param data The object to validate.
  */
-export function validate(rules: ValidationRules, data: {}): ValidationErrors {
-  if (typeof data !== 'object') {
-    return {} as ValidationErrors
-  }
+export const validate = (rules: ValidationRules, data: {}): ValidationErrors => {
+  if (typeof data !== 'object') return {} as ValidationErrors
   return Validate(data, rules, { fullMessages: false }) || {}
 }

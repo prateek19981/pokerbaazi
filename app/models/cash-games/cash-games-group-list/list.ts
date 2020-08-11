@@ -1,7 +1,8 @@
-import { flow, getParent, types } from 'mobx-state-tree'
+import { flow, getParent, types, Instance } from 'mobx-state-tree'
 import { CashGamesItemModel } from './item'
 import { CashGamesGroupFilterModel, defaultFilterValues } from './filter'
 import { CashGames } from '../cash-games'
+import { lobbyType } from '../../constants'
 
 /**
  * Cash games group list model.
@@ -15,16 +16,15 @@ export const CashGamesGroupListModel = types
   })
   .views(self => ({
     get filteredList() {
-      const filteredList = self.list.filter(item => {
+      const filteredListData = self.list.filter(item => {
         let isAllowed = true
         isAllowed = self.filterDetails.getBlindsFilteredResult(item)
         if (isAllowed) isAllowed = self.filterDetails.getGameTypeFilteredResult(item)
         if (isAllowed) isAllowed = self.filterDetails.getBuyInRangeFilteredResult(item)
         return isAllowed
       })
-      self.filterDetails.sortList(filteredList)
-
-      return filteredList
+      self.filterDetails.sortList(filteredListData)
+      return filteredListData
     },
 
     get lobbyConnector() {
@@ -34,21 +34,43 @@ export const CashGamesGroupListModel = types
   .actions(self => {
     const setList = list => {
       self.list = list
+      self.filterDetails.setBuyInRange(list)
       self.isLoading = false
     }
 
-    const getCashGameList = flow(function*(lobbyId) {
-      self.isLoading = true
-
-      try {
-        // @ts-ignore
-        self.lobbyConnector.on('tableGroupListResponse', data => self.setList(data))
-        yield self.lobbyConnector.getTableGroupList(lobbyId, 1)
-      } catch (err) {
-        self.isLoading = false
-        console.log('Error at getCashGameList: ', err)
-      }
+    return { setList }
+  })
+  .actions(self => {
+    const fetch = flow(function*() {
+      yield self.lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
     })
 
-    return { getCashGameList, setList }
+    const subscribe = flow(function*() {
+      self.isLoading = true
+
+      const listener = data => {
+        self.setList(data)
+      }
+
+      const unsubscribe = () => {
+        self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
+        self.lobbyConnector.removeListener('refreshCashGameGroup', listener)
+      }
+
+      try {
+        self.lobbyConnector.on('cashGameGroupListResponse', listener)
+        self.lobbyConnector.on('refreshCashGameGroup', listener)
+        yield fetch()
+      } catch (err) {
+        console.error('Error at getCashGameGroupList: ', err)
+        self.isLoading = false
+        unsubscribe()
+      }
+
+      return unsubscribe
+    })
+
+    return { subscribe, fetch }
   })
+
+export interface CashGamesGroupList extends Instance<typeof CashGamesGroupListModel> {}

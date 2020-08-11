@@ -1,24 +1,8 @@
 import React, { memo, useMemo } from 'react'
-import { Animated, StyleSheet, View } from 'react-native'
+import { Animated, View } from 'react-native'
 
 import { PaginationProps } from './pagination.props'
-
-const styles = StyleSheet.create({
-  container: {
-    alignItems: 'center',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    position: 'absolute',
-  },
-  dot: {
-    borderRadius: 3,
-    height: 6,
-    width: 6,
-  },
-})
+import { styles } from './pagination.styles'
 
 export const Pagination = memo((props: PaginationProps) => {
   const {
@@ -46,7 +30,7 @@ export const Pagination = memo((props: PaginationProps) => {
         <Animated.View
           key={`pagination-dot-${i}`}
           style={[
-            styles.dot,
+            styles.Dot,
             additionalStyle,
           ]}
         />
@@ -57,7 +41,7 @@ export const Pagination = memo((props: PaginationProps) => {
 
   return (
     <View
-      style={styles.container}
+      style={styles.Container}
     >
       {dots}
     </View>

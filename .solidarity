@@ -1,6 +1,21 @@
 {
   "$schema": "http://json.schemastore.org/solidaritySchema",
   "requirements": {
-    "Node": [{ "rule": "cli", "binary": "node", "semver": ">=12.16.1" }]
+    "Node": [
+      {
+        "rule": "cli",
+        "binary": "node",
+        "semver": ">=12.16.1"
+      }
+    ],
+    "Expo": [
+      {
+        "rule": "cli",
+        "binary": "expo",
+        "version": "--version",
+        "semver": ">=3.23.3",
+        "platform": "darwin"
+      }
+    ]
   }
 }

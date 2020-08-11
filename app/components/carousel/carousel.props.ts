@@ -40,7 +40,7 @@ export interface CarouselProps {
    */
   width: number
 
-  height: number
+  height?: number
 
   /**
    * Width of carousel item.

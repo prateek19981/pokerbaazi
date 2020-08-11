@@ -1,0 +1,66 @@
+import * as React from 'react'
+import { Image, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
+
+import { useNavigation } from '@react-navigation/native'
+
+import { styles } from './guest-welcome.styles'
+import { Device } from '../../utils'
+
+import PokerBaaziText from './assets/pokerbaazi-text.svg'
+import images from './assets'
+
+export interface LoginWelcomeScreenProps {
+}
+
+const BUTTON_ACTIVE_OPACITY = 0.6
+
+export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = () => {
+  const navigation = useNavigation()
+
+  return (
+    <SafeAreaView style={styles.Root} edges={Device.isIOS ? ['bottom'] : []}>
+      <View style={styles.Root}>
+        <View style={styles.UserInfoContainer}>
+          <View style={styles.TopContainer}>
+            <View style={styles.LogoContainer}>
+              <Image style={styles.PokerBaaziImage} source={images.pokerbaazi_logo}/>
+              <PokerBaaziText/>
+            </View>
+            <Text style={styles.IndiaKhelgaText}>"Ab India Khelega Poker"</Text>
+          </View>
+          <View style={styles.MiddleContainer}>
+            <Image style={styles.PlayerIcon} source={images.player_icon}/>
+          </View>
+          <View style={styles.BottomContainer}>
+            <TouchableOpacity
+              activeOpacity={1}
+              style={styles.ButtonStyle}
+              onPress={() => navigation.navigate('GuestRegister')}
+            >
+              <Text style={styles.RegisterText}>REGISTER</Text>
+            </TouchableOpacity>
+            <View style={styles.LoginContainer}>
+              <TouchableOpacity
+                hitSlop={styles.HitSlop}
+                activeOpacity={BUTTON_ACTIVE_OPACITY}
+                onPress={() => navigation.navigate('GuestRegisterInvite')}
+              >
+                <Text style={styles.LoginTextOne}>Invited by a friend?</Text>
+                <Text style={styles.LoginTextTwo}>Enter Code</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                hitSlop={styles.HitSlop}
+                activeOpacity={BUTTON_ACTIVE_OPACITY}
+                onPress={() => navigation.navigate('GuestLoginUsername')}
+              >
+                <Text style={styles.LoginTextOne}>Already a user?</Text>
+                <Text style={[styles.LoginTextTwo, styles.LoginTextPosition]}>Login</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </View>
+    </SafeAreaView>
+  )
+}

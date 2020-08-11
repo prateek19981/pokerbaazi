@@ -1,0 +1,87 @@
+import React, { useCallback } from 'react'
+import { FlatList, Image, Text, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+
+import { styles } from './tables.styles'
+
+import TableNumbericon from '../../assets/icon/table-number-icon.svg'
+import { useStores } from '../../../../models'
+
+const userIcon = require('../../assets/user.png')
+const gamesChipIcon = require('../../assets/games-сhip.png')
+
+export interface TablesScreenProps {
+}
+
+export const Tables: React.FunctionComponent<TablesScreenProps> = observer(() => {
+  const store = useStores()
+
+  const tableList = store.TourneyStore.MainTourneyDetails.tableList
+
+  const renderItem = useCallback((item) => {
+    const [skip, tableNumber] = typeof item.tableName === 'string'
+      ? item.tableName.split('#')
+      : [0, 0]
+
+    return (
+      <View style={styles.ItemContainer}>
+        <View style={styles.ItemContentContainer}>
+          <View style={styles.FirstItemOfRow}>
+            <TableNumbericon style={styles.FirstItemOfRowIcon}/>
+            <Text style={styles.FirstItemOfRowText}>No. {tableNumber}</Text>
+          </View>
+          <View style={styles.SecondItemOfRow}>
+            <Image source={userIcon} style={styles.SecondItemOfRowIcon}/>
+            <Text style={styles.TextPrimary}>{item.playerCount}</Text>
+          </View>
+          <View style={styles.ThirdItemOfRow}>
+            <Image source={gamesChipIcon} style={styles.ThirdItemOfRowIcon}/>
+            <Text style={styles.ThirdItemOfRowText}>
+              {item.minStake}/{item.maxStake}
+            </Text>
+          </View>
+        </View>
+      </View>
+    )
+  }, [])
+
+  const renderHeader = () => {
+    return (
+      <View>
+        {/* <View style={styles.Line}/> */}
+        <View style={styles.HeaderContainer}>
+          <View style={styles.HeaderRowContainer}>
+            <View style={styles.HeaderFirstItemOfRow}>
+              <Text style={styles.TextCaption}>Table No.</Text>
+            </View>
+
+            <View style={styles.HeaderSecondItemOfRow}>
+              <Text style={styles.TextCaption}>Players</Text>
+            </View>
+
+            <View style={styles.HeaderThirdItemOfRow}>
+              <Text style={styles.TextCaption}>Min/Max</Text>
+            </View>
+          </View>
+        </View>
+      </View>
+    )
+  }
+
+  return (
+    <View style={styles.MainContainer}>
+      <FlatList
+        data={tableList.slice()}
+        ListHeaderComponent={renderHeader}
+        renderItem={({ item }) => renderItem(item)}
+        keyExtractor={item => String(item.tableName)}
+        contentContainerStyle={styles.FlatListContentContainer}
+        ListEmptyComponent={
+          <View style={styles.EmptyList}>
+            <Text style={styles.TextCaption}>There is no tables</Text>
+          </View>
+        }
+      />
+    </View>
+  )
+})

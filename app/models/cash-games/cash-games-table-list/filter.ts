@@ -17,6 +17,10 @@ export const CashGamesTableFilterModel = types
     hideFullTables: types.boolean,
   })
   .actions(self => ({
+    set(key, value) {
+      self[key] = value
+    },
+
     setHeadsUp(value) {
       self.headsUp = value
     },
@@ -29,9 +33,8 @@ export const CashGamesTableFilterModel = types
       self.hideFullTables = value
     },
 
-    // TODO: Confirm this from Avneet/Nishant
     getHeadsUpFilteredResult(item) {
-      return true
+      return item.maxPlayersCount === 2
     },
 
     getRunItTwiceFilteredResult(item) {

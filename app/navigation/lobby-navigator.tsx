@@ -1,20 +1,21 @@
 import React from 'react'
-import device from '../utils/device'
+import { Device } from '../utils'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
-import { FooterIcon, LobbyDrawerContent } from '../components'
+import { IconFooter } from '../components'
 
 import {
-  LobbyCashierScreen,
-  LobbyExploreScreen,
-  LobbyHomeScreen,
-  LobbyMoreScreen,
-  LobbyRewardsScreen,
+  LobbyDrawer,
+  LobbyHome,
+  LobbyRewardsStub,
+  LobbyExploreStub,
+  LobbyCashierStub,
+  LobbyMoreStub,
 } from '../screens'
 
 import { colors } from '../theme'
 
-const screenWidth = device.screenWidth
+const screenWidth = Device.screenWidth
 
 const drawerStyle = {
   width: screenWidth * 0.8,
@@ -39,7 +40,7 @@ const tabBarOptions = {
   // We can also use <SafeAreaView> wrapper around <LobbyTabs.Navigator>,
   // as recommended here:
   safeAreaInsets: {
-    bottom: device.isIOS ? null : 0,
+    bottom: Device.isIOS ? null : 0,
   },
   tabStyle: {
     marginTop: 6,
@@ -48,12 +49,12 @@ const tabBarOptions = {
     fontSize: 10,
     marginBottom: 8,
   },
-  style: { height: 60 },
+  // style: { height: 60 },
 }
 
 const getTabOptions = (icon) => {
   return {
-    tabBarIcon: ({ focused }) => <FooterIcon icon={icon} active={focused}/>,
+    tabBarIcon: ({ focused }) => <IconFooter icon={icon} active={focused}/>,
   }
 }
 
@@ -63,11 +64,11 @@ const Drawer = createDrawerNavigator()
 const LobbyTabsNavigator = () => {
   return (
     <LobbyTabs.Navigator tabBarOptions={tabBarOptions}>
-      <LobbyTabs.Screen name="Home" component={LobbyHomeScreen} options={getTabOptions('home')}/>
-      <LobbyTabs.Screen name="Rewards" component={LobbyRewardsScreen} options={getTabOptions('rewards')}/>
-      <LobbyTabs.Screen name="Explore" component={LobbyExploreScreen} options={getTabOptions('explore')}/>
-      <LobbyTabs.Screen name="Cashier" component={LobbyCashierScreen} options={getTabOptions('cashier')}/>
-      <LobbyTabs.Screen name="More" component={LobbyMoreScreen} options={getTabOptions('more')}/>
+      <LobbyTabs.Screen name="Home" component={LobbyHome} options={getTabOptions('home')}/>
+      <LobbyTabs.Screen name="Rewards" component={LobbyRewardsStub} options={getTabOptions('rewards')}/>
+      <LobbyTabs.Screen name="Explore" component={LobbyExploreStub} options={getTabOptions('explore')}/>
+      <LobbyTabs.Screen name="Cashier" component={LobbyCashierStub} options={getTabOptions('cashier')}/>
+      <LobbyTabs.Screen name="More" component={LobbyMoreStub} options={getTabOptions('more')}/>
     </LobbyTabs.Navigator>
   )
 }
@@ -77,7 +78,7 @@ const LobbyDrawerNavigator = () => {
     <Drawer.Navigator
       drawerStyle={drawerStyle}
       drawerContentOptions={drawerContentOptions}
-      drawerContent={props => <LobbyDrawerContent/>}
+      drawerContent={props => <LobbyDrawer/>}
     >
       <Drawer.Screen name="lobby-drawer" component={LobbyTabsNavigator}/>
     </Drawer.Navigator>

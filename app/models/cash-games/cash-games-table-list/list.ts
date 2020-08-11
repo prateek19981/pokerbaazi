@@ -47,7 +47,9 @@ export const CashGamesTableListModel = types
       self.list = list
       self.isLoading = false
     }
-
+    return { setList }
+  })
+  .actions(self => {
     const getCashGameTableList = flow(function*(
       gameId: number,
       gameType: number,
@@ -55,19 +57,23 @@ export const CashGamesTableListModel = types
       bigBlind: number,
     ) {
       self.isLoading = true
+
+      const listener = data => {
+        self.setList(data)
+        self.lobbyConnector.removeListener('cashGameTableListResponse', listener)
+      }
       try {
-        // @ts-ignore
-        self.lobbyConnector.on('cashGameTableListResponse', data => self.setList(data))
+        self.lobbyConnector.on('cashGameTableListResponse', listener)
         yield self.lobbyConnector.getCashGameTableList(gameId, gameType, coinType, bigBlind)
       } catch (err) {
+        console.error('Error at getCashGameTableList(): ', err)
         self.isLoading = false
-        console.log('Error at getCashGameTableList(): ', err)
+        self.lobbyConnector.removeListener('cashGameTableListResponse', listener)
       }
-
       return self.list
     })
 
-    return { getCashGameTableList, setList }
+    return { getCashGameTableList }
   })
 
 type CashGamesTableListType = Instance<typeof CashGamesTableListModel>

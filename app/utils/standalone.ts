@@ -1,3 +1,3 @@
 import Constants from 'expo-constants'
 
-export default () => Constants.appOwnership === 'standalone'
+export const isStandalone = () => Constants.appOwnership === 'standalone'
