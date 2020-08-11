@@ -42,7 +42,6 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
     const store = useStores()
 
     const filter = store.TourneyStore.tourney.filterDetails
-    console.warn(filter)
     const applyFilter = store.TourneyStore.tourney.filterDetails.setFilter
 
     const animCurrentSection = useRef(new Animated.Value(0)).current
