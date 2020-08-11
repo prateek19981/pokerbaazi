@@ -47,6 +47,7 @@ import {
   TableModalTourneyBreak,
   TableModalTourneyRebuy,
   WebViewScreen,
+  MainTourneyDetailsModal,
 } from '../screens'
 
 import { LobbyNavigator } from './lobby-navigator'
@@ -95,6 +96,7 @@ export type RootParamList = {
   MainTourneys: undefined
   MainTourneyBlindsModal: undefined
   MainTourneyFilterModal: undefined
+  MainTourneyDetailsModal: undefined
   TableModalAddon: undefined
   TableModalCommon: undefined
   TableModalGameTableStats: undefined
@@ -142,7 +144,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="GuestResetPassword" component={GuestResetPassword}/>
           <Stack.Screen name="GuestSplash" component={GuestSplash}/>
           <Stack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile}/>
-          <Stack.Screen name="GuestWelcome" component={GuestWelcome}/>
+          <Stack.Screen options={{stackAnimation: 'fade'}} name="GuestWelcome" component={GuestWelcome}/>
         </>
       ) : (
         <>
@@ -177,6 +179,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="MainCashGamesItemModal" component={MainCashGamesItemModal} options={regularModalOptions}/>
           <Stack.Screen name="MainTourneyBlindsModal" component={MainTourneyBlindsModal} options={regularModalOptions}/>
           <Stack.Screen name="MainTourneyFilterModal" component={MainTourneyFilterModal} options={regularModalOptions}/>
+          <Stack.Screen name="MainTourneyDetailsModal" component={MainTourneyDetailsModal} options={regularModalOptions}/>
 
         </>
       )}

@@ -8,12 +8,23 @@ export const styles = {
     alignItems: 'center',
   } as ViewStyle,
 
-  HeaderActions: {
+  Header: {
+    alignItems: 'center',
+    borderBottomWidth: 0,
+    paddingHorizontal: 21,
+    backgroundColor: colors.palette.blue04,
+    height: 100,
+    marginBottom: 12,
+  } as ViewStyle,
+
+  HeaderRight: {
     flexDirection: 'row',
   } as ViewStyle,
 
-  HeaderActionIcon: {
-    marginLeft: 8,
+  HeaderRightIcon: {
+    height: 24,
+    width: 24,
+    marginLeft: 24,
   } as ViewStyle,
 
   HeaderView: {

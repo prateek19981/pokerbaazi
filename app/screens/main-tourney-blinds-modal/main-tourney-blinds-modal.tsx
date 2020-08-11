@@ -1,12 +1,12 @@
 import * as React from 'react'
 import { FunctionComponent } from 'react'
-import { SwipeModal } from '../../components'
-import { FlatList, Text, View, Image, TouchableOpacity } from 'react-native'
+import { FlatList, Text, TouchableWithoutFeedback, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './main-tourney-blinds-modal.styles'
+import { Device, addKLCToNumber } from '../../utils'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '../../models'
-import { addKLCToNumber } from '../../utils'
-import ArrowAboveIcon from './assets/arrow-above-icon.svg'
+import { useNavigation } from '@react-navigation/native'
 
 export interface MainTourneyBlindsModalProps {
   route: any
@@ -16,6 +16,7 @@ export const MainTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
   const store = useStores()
 
   const stakeDetails = store.TourneyStore.MainTourneyDetails.stakeDetails
+  const navigation = useNavigation()
 
   const addKLC = (value: number) => {
     const result = value.toString()
@@ -61,23 +62,34 @@ export const MainTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
     </View>
   )
   return (
-    <SwipeModal title={'Blind Structure'}>
-      <View style={{ height: 400 }}>
-        <FlatList
-          data={stakeDetails}
-          bounces={true}
-          scrollEnabled={true}
-          overScrollMode={'always'}
-          renderItem={item => renderTableItem(item)}
-          keyExtractor={(item, index) => `blind-${index}`}
-          ListHeaderComponent={renderTableHeader}
-          ListEmptyComponent={() => (
-            <View style={styles.Empty}>
-              <Text>Error in loading data!</Text>
-            </View>
-          )}
-        />
+    <SafeAreaView style={styles.ModalStyle} edges={Device.isIOS ? ['bottom'] : []}>
+      <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
+        <View style={{ flex: 1 }} />
+      </TouchableWithoutFeedback>
+      <View style={styles.CloseButtonContainer}>
+        <View style={styles.CloseHandleContainer} />
       </View>
-    </SwipeModal>
+      <View style={styles.ModalContainer}>
+        <View style={styles.BlindStructure}>
+          <Text style={styles.BlindStructureTitle}>Blind Structure</Text>
+        </View>
+        <View style={styles.ListContainer}>
+          <FlatList
+            data={stakeDetails}
+            bounces={true}
+            scrollEnabled={true}
+            overScrollMode={'always'}
+            renderItem={item => renderTableItem(item)}
+            keyExtractor={(item, index) => `blind-${index}`}
+            ListHeaderComponent={renderTableHeader}
+            ListEmptyComponent={() => (
+              <View style={styles.Empty}>
+                <Text>Error in loading data!</Text>
+              </View>
+            )}
+          />
+        </View>
+      </View>
+    </SafeAreaView>
   )
 })

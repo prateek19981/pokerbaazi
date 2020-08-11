@@ -21,6 +21,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.transparent,
     borderBottomWidth: 0,
     paddingHorizontal: 21,
+    height: 100,
+    marginBottom: 12,
   } as ViewStyle,
 
   HeaderRight: {
@@ -39,14 +41,10 @@ export const styles = StyleSheet.create({
   Card: {
     alignSelf: 'center',
     borderRadius: 16,
-    elevation: 10,
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.30,
+    shadowRadius: 4.65,
+    elevation: 8,
   } as ViewStyle,
   IconAvatar: {
     height: 32,

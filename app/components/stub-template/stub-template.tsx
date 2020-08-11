@@ -1,5 +1,5 @@
 import React from 'react'
-import { TouchableOpacity, View } from 'react-native'
+import { StatusBar, TouchableOpacity, View } from 'react-native'
 import { StubTemplateProps } from './stub-template.props'
 import { styles } from './stub-template.styles'
 import { Button } from 'react-native-elements'
@@ -11,6 +11,7 @@ import { IconHeader } from '../icon-header/icon-header'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device } from '../../utils'
 import { ScreenHeader } from '../screen-header/screen-header'
+import { colors } from '../../theme'
 
 // TODO: Known problems:
 //
@@ -41,19 +42,19 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
     })
   }
 
-  const sideLeft = () => (
+  const getLeftComponent = () => (
     <IconAvatar
       icon={rootStore.UserInfoStore.avatarImage}
       onPress={() => navigation.dispatch(DrawerActions.toggleDrawer())}
     />
   )
 
-  const sideRight = () => (
-    <View style={styles.HeaderActions}>
+  const getRightComponent = () => (
+    <View style={styles.HeaderRight}>
       {headerLinks &&
         headerLinks.map(link => (
           <IconHeader
-            style={styles.HeaderActionIcon}
+            style={styles.HeaderRightIcon}
             key={link.name}
             icon={link.icon}
             onPress={() => navigation.navigate({ name: link.name, key: link.key || null, params: link.params || {} })}
@@ -87,7 +88,13 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
 
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={headerTitle} showBackButton={false} />
+      <ScreenHeader
+        containerStyle={styles.Header}
+        rightComponent={getRightComponent()}
+        showUserAvatar={true}
+        avatarImage={rootStore.UserInfoStore.avatarImage}
+      />
+      <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.blue04} />
 
       {/* <StatusBar */}
       {/*  // animated={true} */}
