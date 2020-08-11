@@ -1,14 +1,5 @@
-import { StyleSheet, ColorPropType, ViewStyle, ImageStyle } from 'react-native'
-// import { colors } from '../../theme'
+import { StyleSheet, ViewStyle, ImageStyle } from 'react-native'
 import { colors, fonts } from '../../theme'
-
-// const color = {
-//   // background: 'rgba(17, 36, 46, 0.2)',
-//   white: colors.palette.white,
-//   blue: colors.palette.blue95,
-//   hrBlack: colors.palette.black15,
-//   container: colors.palette.white02,
-// }
 
 export const styles = StyleSheet.create({
   AddCashProgressContainer: {
@@ -21,9 +12,7 @@ export const styles = StyleSheet.create({
     borderBottomColor: colors.palette.whiteO1,
     borderBottomWidth: 1,
   },
-  AddCashBalanceContainer: {
-    // backgroundColor: 'red',
-  },
+  AddCashBalanceContainer: {},
   AddCashContainer: {
     marginTop: 7,
     alignItems: 'center',
@@ -105,7 +94,6 @@ export const styles = StyleSheet.create({
   Container: {
     backgroundColor: colors.palette.white02,
     minHeight: 150,
-    // alignItems: 'center',
   },
   Header: {
     borderBottomColor: colors.palette.black15,
@@ -122,7 +110,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderRadius: 5,
     height: 2,
-    // marginBottom: 11,
     width: 24,
   },
   ProgressNumber: {
@@ -131,14 +118,10 @@ export const styles = StyleSheet.create({
   },
   Ranges: {
     flexDirection: 'row',
-    // marginTop: 5,
-    // flexGrow: 1,
     marginTop: 100,
     height: 30,
-    // alignItems: 'flex-end',
   },
   Slider: {
-    // flex: 1,
     height: 60,
     width: 350,
   },
@@ -149,15 +132,10 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
   } as ViewStyle,
 
-  SliderContentContainer: {
-    // justifyContent: 'center',
-    // alignItems: 'center',
-    // height: 60,
-    // width: 257,
-  },
+  SliderContentContainer: {},
   SmallText: {
     color: colors.palette.white,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: 'FireSans-Regular',
     fontSize: 12,
     paddingHorizontal: 0,
     paddingVertical: 0,
@@ -216,7 +194,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   Wrapper: {
-    // height: 481,
     backgroundColor: colors.palette.black18,
     borderTopLeftRadius: 40,
     borderTopRightRadius: 40,

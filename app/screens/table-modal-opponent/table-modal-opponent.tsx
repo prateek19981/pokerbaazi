@@ -2,28 +2,18 @@ import React, { FunctionComponent as Component, useState, memo } from 'react'
 import { View, Text, TouchableOpacity, TextInput, Image, FlatList } from 'react-native'
 import PlayerIcon from './assets/player-icon.svg'
 import InfoIcon from './assets/info-icon.svg'
-import TickIcon from './assets/tick-icon.svg'
 import Emoji from './assets/emoji.svg'
 import * as Progress from 'react-native-progress'
 import { CardView } from '../../../app/components/card-view/card-view'
 import Modal from 'react-native-modal'
 import { styles } from './table-modal-opponent.styles'
 import { TableModalOpponentProps } from './table-modal-opponent.props'
-import { SafeAreaView } from 'react-native-safe-area-context'
-import GunFox from './assets/gunfox-lottie.json'
-import LottieView from 'lottie-react-native'
 import Preset from './table-modal-opponent.presets'
 import { colors } from '../../../app/theme'
 
-/**
- * This is a React functional component, ready to
- *
- * Component description here for TypeScript tips.
- */
-
 export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props => {
   const [headerActive, setHeaderActive] = useState('stats')
-  const [colorActive, setColorActive] = useState(colors.palette.bluebf)
+  const [colorActive, setColorActive] = useState(colors.palette.blueBF)
   const [inputPopup, setInputPopup] = useState(false)
 
   const tourneyProgress = () => (
@@ -45,12 +35,12 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
 
   const cashGameProgress = () => (
     <View style={styles.ProgressBarContainer}>
-      <Text style={styles.OrangeProgressBarText}>WTSD</Text>
+      <Text style={styles.OrangeProgressBarText}>WATS</Text>
       <Progress.Bar
         progress={0.18}
         color={colors.palette.yellow42}
         borderColor={colors.palette.black}
-        unfilledColor={colors.palette.bluee3}
+        unfilledColor={colors.palette.blueE3}
         width={257}
       />
       <Text style={styles.BlueProgressBarText}>WSD</Text>
@@ -67,19 +57,19 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
         <Text style={styles.PercentageText}>74%</Text>
         <Text style={styles.CategoryText}>VPIP</Text>
       </View>
-      <View style={styles.Separator} />
+      <View style={styles.Separator}/>
 
       <View style={styles.SeparateStatView}>
         <Text style={styles.PercentageText}>58%</Text>
         <Text style={styles.CategoryText}>PFR</Text>
       </View>
-      <View style={styles.Separator} />
+      <View style={styles.Separator}/>
 
       <View style={styles.SeparateStatView}>
         <Text style={styles.PercentageText}>46%</Text>
         <Text style={styles.CategoryText}>3-Bet</Text>
       </View>
-      <View style={styles.Separator} />
+      <View style={styles.Separator}/>
 
       <View style={styles.SeparateStatView}>
         <Text style={styles.PercentageText}>3%</Text>
@@ -94,19 +84,19 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
         <Text style={styles.PercentageText}>74%</Text>
         <Text style={styles.CategoryText}>C-Bet</Text>
       </View>
-      <View style={styles.Separator} />
+      <View style={styles.Separator}/>
 
       <View style={styles.SeparateStatView}>
         <Text style={styles.PercentageText}>58%</Text>
         <Text style={styles.CategoryText}>Fold to C-Bet</Text>
       </View>
-      <View style={styles.Separator} />
+      <View style={styles.Separator}/>
 
       <View style={styles.SeparateStatView}>
         <Text style={styles.PercentageText}>46%</Text>
         <Text style={styles.CategoryText}>Steal</Text>
       </View>
-      <View style={styles.Separator} />
+      <View style={styles.Separator}/>
 
       <View style={styles.SeparateStatView}>
         <Text style={styles.PercentageText}>3%</Text>
@@ -123,7 +113,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
         style={[styles.ColorTag, { backgroundColor: colors.palette.yellowE3 }]}
       >
         {colorActive === colors.palette.yellowE3 ? (
-          <Image source={require('./assets/color-tick-gametable.png')} />
+          <Image source={require('./assets/color-tick-gameTable.png')}/>
         ) : null}
       </TouchableOpacity>
 
@@ -133,7 +123,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
         style={[styles.ColorTag, { backgroundColor: colors.palette.orange23 }]}
       >
         {colorActive === colors.palette.orange23 ? (
-          <Image source={require('./assets/color-tick-gametable.png')} />
+          <Image source={require('./assets/color-tick-gameTable.png')}/>
         ) : null}
       </TouchableOpacity>
 
@@ -143,7 +133,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
         style={[styles.ColorTag, { backgroundColor: colors.palette.red45 }]}
       >
         {colorActive === colors.palette.red45 ? (
-          <Image source={require('./assets/color-tick-gametable.png')} />
+          <Image source={require('./assets/color-tick-gameTable.png')}/>
         ) : null}
       </TouchableOpacity>
 
@@ -153,34 +143,33 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
         style={[styles.ColorTag, { backgroundColor: colors.palette.pink87 }]}
       >
         {colorActive === colors.palette.pink87 ? (
-          <Image source={require('./assets/color-tick-gametable.png')} />
+          <Image source={require('./assets/color-tick-gameTable.png')}/>
         ) : null}
       </TouchableOpacity>
 
       <TouchableOpacity
-        onPress={() => setColorActive(colors.palette.bluebf)}
+        onPress={() => setColorActive(colors.palette.blueBF)}
         activeOpacity={1}
-        style={[styles.ColorTag, { backgroundColor: colors.palette.bluebf }]}
+        style={[styles.ColorTag, { backgroundColor: colors.palette.blueBF }]}
       >
-        {colorActive === colors.palette.bluebf ? (
-          <Image source={require('./assets/color-tick-gametable.png')} />
+        {colorActive === colors.palette.blueBF ? (
+          <Image source={require('./assets/color-tick-gameTable.png')}/>
         ) : null}
       </TouchableOpacity>
 
       <TouchableOpacity
-        onPress={() => setColorActive(colors.palette.turquoisebf)}
+        onPress={() => setColorActive(colors.palette.turquoiseBF)}
         activeOpacity={1}
-        style={[styles.ColorTag, { backgroundColor: colors.palette.turquoisebf }]}
+        style={[styles.ColorTag, { backgroundColor: colors.palette.turquoiseBF }]}
       >
-        {colorActive === colors.palette.turquoisebf ? (
-          <Image source={require('./assets/color-tick-gametable.png')} />
+        {colorActive === colors.palette.turquoiseBF ? (
+          <Image source={require('./assets/color-tick-gameTable.png')}/>
         ) : null}
       </TouchableOpacity>
     </View>
   )
 
   const notesInputContainer = () => (
-    // <SafeAreaView style={styles.NotesInputWrapper}>
     <Modal
       backdropColor={colors.palette.black90}
       useNativeDriver={true}
@@ -191,7 +180,6 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
       backdropOpacity={1}
       backdropTransitionOutTiming={0}
       swipeDirection={['down']}
-      // swipeThreshold={100}
       scrollOffset={10}
       propagateSwipe={true}
       hideModalContentWhileAnimating={true}
@@ -222,12 +210,13 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
           <TouchableOpacity activeOpacity={0.6}>
             <CardView
               style={styles.CancelButton}
+
+            >
               cornerOverlap={true}
               cornerRadius={4}
               setClipChildren={true}
               cardElevation={2}
               cardMaxElevation={2}
-            >
               <Text style={styles.ButtonText}>Cancel</Text>
             </CardView>
           </TouchableOpacity>
@@ -235,29 +224,26 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
           <TouchableOpacity activeOpacity={0.6} style={{ marginLeft: 23 }}>
             <CardView
               style={styles.SaveButton}
+
+            >
               cornerOverlap={true}
               cornerRadius={4}
               setClipChildren={true}
               cardElevation={2}
               cardMaxElevation={2}
-            >
               <Text style={styles.ButtonText}>Save</Text>
             </CardView>
           </TouchableOpacity>
         </View>
       </View>
     </Modal>
-    // </SafeAreaView>
   )
 
   const renderItem = () => (
     <TouchableOpacity activeOpacity={1} style={{ alignItems: 'center', flex: 1 }}>
       <View style={{ width: '25%', alignItems: 'center', padding: 10 }}>
-        <Emoji />
-        {/* <LottieView */}
-        {/*  style={{ height: 70, width: 70 }} */}
-        {/*  source={GunFox} */}
-        {/* /> */}
+        <Emoji/>
+
       </View>
     </TouchableOpacity>
   )
@@ -272,7 +258,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
       />
     </View>
   )
-  return inputPopup != true ? (
+  return inputPopup !== true ? (
     <Modal
       backdropColor={colors.palette.black90}
       useNativeDriver={true}
@@ -280,7 +266,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
       backdropOpacity={1}
       backdropTransitionOutTiming={0}
       swipeDirection={['down']}
-      // swipeThreshold={100}
+
       scrollOffset={10}
       propagateSwipe={true}
       hideModalContentWhileAnimating={true}
@@ -296,9 +282,9 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
         <View style={styles.UserDetailContainer}>
           <View style={styles.SubUserDetailContainer}>
             <View style={styles.ImageContainer}>
-              <View style={styles.BlackImageContainer} />
-              <PlayerIcon style={{ position: 'absolute', zIndex: 3 }} />
-              <Image source={require('./assets/sun-flare.png')} />
+              <View style={styles.BlackImageContainer}/>
+              <PlayerIcon style={{ position: 'absolute', zIndex: 3 }}/>
+              <Image source={require('./assets/sun-flare.png')}/>
             </View>
             <View style={styles.UserDetailView}>
               <Text style={styles.UserDetailText}>
@@ -322,9 +308,9 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
               <Text style={styles.UserDetailText}>
                 {props.routeName === 'CashGame' ? 'Cash Game Stats' : 'Tournament Stats'}
               </Text>
-              <InfoIcon style={{ position: 'absolute', top: -10, right: -18 }} />
+              <InfoIcon style={{ position: 'absolute', top: -10, right: -18 }}/>
             </View>
-            {headerActive === 'stats' ? <View style={styles.BlueBarView} /> : null}
+            {headerActive === 'stats' ? <View style={styles.BlueBarView}/> : null}
           </TouchableOpacity>
           <TouchableOpacity
             activeOpacity={1}
@@ -332,7 +318,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
             style={styles.StatsSecondHeader}
           >
             <Text style={styles.UserDetailText}>Achievements</Text>
-            {headerActive != 'stats' ? <View style={styles.BlueBarView} /> : null}
+            {headerActive !== 'stats' ? <View style={styles.BlueBarView}/> : null}
           </TouchableOpacity>
         </View>
 

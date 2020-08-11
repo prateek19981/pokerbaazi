@@ -1,9 +1,9 @@
-import { StyleSheet, ColorPropType, Platform, ViewStyle } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../theme'
 
 export const styles = StyleSheet.create({
   AddCashBalanceContainer: {
-    borderBottomColor: colors.palette.white_O1,
+    borderBottomColor: colors.palette.whiteO1,
     borderBottomWidth: 1,
     paddingTop: 21,
     paddingBottom: 21,
@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   AddCashButton: {
-    backgroundColor: colors.palette.green4e,
+    backgroundColor: colors.palette.green4E,
     alignItems: 'center',
     borderRadius: 4,
     justifyContent: 'center',
@@ -66,39 +66,26 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderRadius: 5,
     height: 2,
-    // marginBottom: 11,
     width: 24,
   },
   Ranges: {
     flexDirection: 'row',
-    // marginTop: 5,
-    // flexGrow: 1,
     marginTop: 100,
     height: 30,
-    // alignItems: 'flex-end',
   },
   Slider: {
-    // flex: 1,
     height: 60,
     width: 350,
   },
   SliderContainer: {
-    // backgroundColor: 'green',
     width: 350,
     marginTop: 35,
     marginBottom: 111,
     alignItems: 'center',
   } as ViewStyle,
-
-  SliderContentContainer: {
-    // justifyContent: 'center',
-    // alignItems: 'center',
-    // height: 60,
-    // width: 257,
-  },
   SmallText: {
     color: colors.palette.white,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: 'FireSans-Regular',
     fontSize: 12,
     paddingHorizontal: 0,
     paddingVertical: 0,
@@ -155,7 +142,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   Wrapper: {
-    // height: 481,
     backgroundColor: colors.palette.black18,
     borderTopLeftRadius: 40,
     borderTopRightRadius: 40,
@@ -165,6 +151,5 @@ export const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     margin: 0,
-    // margin: 0,
   },
 })

@@ -1,4 +1,4 @@
-import { StyleSheet, ColorPropType, ViewStyle } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../theme'
 
 export const styles = StyleSheet.create({
@@ -45,11 +45,10 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 4,
     justifyContent: 'center',
-    // margin: 6,
     overflow: 'hidden',
   },
   ButtonOrange: {
-    backgroundColor: colors.palette.green4E
+    backgroundColor: colors.palette.green4E,
   },
   ButtonGreen: {
     backgroundColor: colors.palette.orange15,
@@ -85,7 +84,6 @@ export const styles = StyleSheet.create({
     alignItems: 'stretch',
     flex: 1,
     justifyContent: 'center',
-    // marginBottom: 18,
   },
   Header: {
     borderBottomColor: colors.palette.black15,
@@ -106,31 +104,21 @@ export const styles = StyleSheet.create({
   },
   Ranges: {
     flexDirection: 'row',
-    // marginTop: 5,
-    // flexGrow: 1,
     marginTop: 100,
     height: 30,
-    // alignItems: 'flex-end',
   },
   Slider: {
-    // flex: 1,
     height: 60,
     width: 350,
   },
   SliderContainer: {
-    // backgroundColor: 'green',
     width: 350,
     marginTop: 35,
     marginBottom: 111,
     alignItems: 'center',
   } as ViewStyle,
 
-  SliderContentContainer: {
-    // justifyContent: 'center',
-    // alignItems: 'center',
-    // height: 60,
-    // width: 257,
-  },
+  SliderContentContainer: {},
   SmallText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
@@ -150,7 +138,7 @@ export const styles = StyleSheet.create({
   TabContainer: {
     flexDirection: 'row',
     height: 43,
-    backgroundColor: colors.palette.black1c,
+    backgroundColor: colors.palette.black1C,
   },
   Tabs: {
     flex: 1,
@@ -169,21 +157,17 @@ export const styles = StyleSheet.create({
   },
   ThemeBorderBlue: {
     borderWidth: 1.5,
-    borderColor: colors.palette.bluee7,
+    borderColor: colors.palette.blueE7,
   },
   ThemeBorderBlack: {
     borderWidth: 1.5,
     borderColor: colors.palette.black38,
   },
   ThemesContainer: {
-    // flex: 1,
     height: 177,
     flexDirection: 'row',
-    // marginLeft: 24,
-    // marginRight: 29,
     marginTop: 8,
     alignItems: 'flex-start',
-    // backgroundColor: 'green',
   },
   ThemesItems: {
     alignItems: 'center',
@@ -264,7 +248,7 @@ export const styles = StyleSheet.create({
     margin: 0,
   },
   BlueBarView: {
-    backgroundColor: colors.palette.bluee7,
+    backgroundColor: colors.palette.blueE7,
     width: 53,
     height: 3,
     position: 'absolute',

@@ -1,23 +1,22 @@
 import { colors, fonts } from '../../theme'
-import React from 'react'
 import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
   Modal: {
-    backgroundColor: "transparent",
+    backgroundColor: colors.palette.transparent,
     flex: 1,
-    justifyContent: "flex-end",
-    margin: 0
+    justifyContent: 'flex-end',
+    margin: 0,
   },
   Wrapper: {
     backgroundColor: colors.palette.black11,
-    position: "absolute",
+    position: 'absolute',
     bottom: 0,
     left: 0,
-    width: "100%",
+    width: '100%',
     borderTopLeftRadius: 40,
     borderTopRightRadius: 40,
-    borderWidth: 1
+    borderWidth: 1,
   },
   HeaderContainer: {
     borderWidth: 1,
@@ -28,11 +27,11 @@ export const styles = StyleSheet.create({
   },
   HeaderText: {
     color: colors.palette.white,
-    textAlign: "center",
+    textAlign: 'center',
     fontFamily: fonts.regular,
     fontSize: 14,
     lineHeight: 35,
-    paddingTop: 10
+    paddingTop: 10,
   },
   Nodge: {
     alignSelf: 'center',
@@ -40,7 +39,7 @@ export const styles = StyleSheet.create({
     borderRadius: 5,
     height: 2,
     width: 24,
-    marginTop: -10
+    marginTop: -10,
   },
   ContentContainer: {
     borderBottomColor: colors.palette.white,
@@ -48,13 +47,13 @@ export const styles = StyleSheet.create({
     paddingTop: 10,
     paddingBottom: 10,
     paddingLeft: 20,
-    paddingRight: 20
+    paddingRight: 20,
   },
   SepratorText: {
     marginVertical: 10,
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.whiteAD
+    color: colors.palette.whiteAD,
   },
   FooterContainer: {
     paddingTop: 10,
@@ -62,7 +61,7 @@ export const styles = StyleSheet.create({
     paddingLeft: 10,
     paddingRight: 10,
     alignItems: 'center',
-    flexDirection: 'row'
+    flexDirection: 'row',
   },
   PreFlopText: {
     flex: 1,
@@ -74,7 +73,7 @@ export const styles = StyleSheet.create({
   },
   SliderButtonsContainer: {
     flexDirection: 'row',
-    paddingTop: 10
+    paddingTop: 10,
   },
   ButtonContainer: {
     borderWidth: 1,
@@ -92,22 +91,22 @@ export const styles = StyleSheet.create({
     lineHeight: 17,
     paddingHorizontal: 0,
     paddingVertical: 2,
-    color: colors.palette.white86
+    color: colors.palette.white86,
   },
   SliderContainer: {
     justifyContent: 'center',
-    marginTop: -10
+    marginTop: -10,
   },
   ItemContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 44
+    minHeight: 44,
   },
   ItemText: {
     flex: 1,
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 14
-  }
+    fontSize: 14,
+  },
 
 })

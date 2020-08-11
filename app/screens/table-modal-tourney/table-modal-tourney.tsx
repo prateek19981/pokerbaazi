@@ -1,5 +1,5 @@
 import React, { FunctionComponent as Component, memo } from 'react'
-import { View, Text, Dimensions } from 'react-native'
+import { View, Text } from 'react-native'
 import { styles } from './table-modal-tourney.styles'
 import { TableModalTourneyProps } from './table-modal-tourney.props'
 import Modal from 'react-native-modal'
@@ -7,18 +7,8 @@ import InfoIcon from './assets/info-icon.svg'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors } from '../../../app/theme'
 
-/**
- * This is a React functional component, ready to
- *
- * Component description here for TypeScript tips.
- */
 export const TableModalTourney: Component<TableModalTourneyProps> = memo(
   ({ ...props }) => {
-    // titleKey = props.route.params.titleKey
-    // blindStructure = props.route.params.blindStructure
-    // tourneyBounty = props.route.params.tourneyBounty
-    // descriptiveText = props.route.params.descriptiveText
-
     let prizeDescriptionText
     let blindStructureValue
 
@@ -48,7 +38,6 @@ export const TableModalTourney: Component<TableModalTourneyProps> = memo(
         backdropOpacity={1}
         backdropTransitionOutTiming={0}
         swipeDirection={['down']}
-        // swipeThreshold={100}
         scrollOffset={10}
         propagateSwipe={true}
         hideModalContentWhileAnimating={true}
@@ -64,8 +53,8 @@ export const TableModalTourney: Component<TableModalTourneyProps> = memo(
           <Svg width="219" height="74" style={styles.SvgContainer}>
             <Defs>
               <LinearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-                <Stop offset="0" stopColor={colors.palette.black46} stopOpacity="1" />
-                <Stop offset="1" stopColor={colors.palette.black22} stopOpacity="1" />
+                <Stop offset="0" stopColor={colors.palette.black46} stopOpacity="1"/>
+                <Stop offset="1" stopColor={colors.palette.black22} stopOpacity="1"/>
               </LinearGradient>
             </Defs>
             <Rect
@@ -80,7 +69,7 @@ export const TableModalTourney: Component<TableModalTourneyProps> = memo(
               fill="url(#grad)"
             />
             <View style={styles.BlindUpTitleView}>
-              <InfoIcon style={styles.InfoIcon} />
+              <InfoIcon style={styles.InfoIcon}/>
               <Text style={styles.BlindUpTitleText}>Blinds up</Text>
             </View>
             <View>
@@ -93,8 +82,8 @@ export const TableModalTourney: Component<TableModalTourneyProps> = memo(
           <Svg width="100%" height="275" style={styles.SvgContainer}>
             <Defs>
               <LinearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-                <Stop offset="0" stopColor={colors.palette.black46} stopOpacity="1" />
-                <Stop offset="1" stopColor={colors.palette.black22} stopOpacity="1" />
+                <Stop offset="0" stopColor={colors.palette.black46} stopOpacity="1"/>
+                <Stop offset="1" stopColor={colors.palette.black22} stopOpacity="1"/>
               </LinearGradient>
             </Defs>
             <Rect
@@ -108,7 +97,7 @@ export const TableModalTourney: Component<TableModalTourneyProps> = memo(
               stroke={colors.palette.black}
               fill="url(#grad)"
             />
-            {props.tourneyBounty != true ? (
+            {props.tourneyBounty !== true ? (
               <View style={styles.Container}>
                 <Text style={styles.DescriptionText}>Tournament Bust</Text>
                 <Text style={styles.DescriptionText}>{prizeDescriptionText}</Text>

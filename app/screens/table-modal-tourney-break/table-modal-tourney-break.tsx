@@ -1,7 +1,5 @@
 import React, { FunctionComponent as Component, useEffect, useState } from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
-// import { observer } from 'mobx-react-lite'
-// import { useStores } from '../../models'
 import Modal from 'react-native-modal'
 import { styles } from './table-modal-tourney-break.styles'
 import { useObserver } from 'mobx-react-lite'
@@ -10,7 +8,6 @@ import { Svg, Rect, Defs, LinearGradient, Stop } from 'react-native-svg'
 import { colors } from '../../../app/theme'
 
 export interface ModalTournamentBreakProps {
-  // isVisible?: boolean
   onClose?: () => void
   breakTime?: number
   addOnBreak?: boolean
@@ -19,33 +16,12 @@ export interface ModalTournamentBreakProps {
   toggleModal: () => void
 }
 
-/**
- * This is a React functional component, ready to
- *
- * Component description here for TypeScript tips.
- */
 export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
   onClose,
-  // isVisible,
   breakTime = 5,
   addOnBreak = true,
   ...props
 }) => {
-  // Note: if you want your componeobservernt to refresh when data is updated in the store,
-  // wrap this component in `` like so:
-  // `export const AwesomeComponent = observer(function AwesomeComponent { ... })`
-
-  // Enable this line to retrieve data from the rootStore (or other store)
-  // const rootStore = useStores()
-  // or
-  // const { otherStore, userStore } = useStores()
-
-  // addOnBreak = props.route.params.addOnBreak
-
-  const handleClose = () => {
-    onClose && onClose()
-  }
-
   let timerInterval
 
   const [timerValues, setTimerValues] = useState(breakTime * 60)
@@ -69,7 +45,6 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
     return () => clearTimeout(timerInterval)
   }, [timerValues])
 
-  // '#00000099'
   return useObserver(() => (
     <Modal
       backdropColor={colors.palette.black99}
@@ -78,7 +53,6 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
       backdropOpacity={0}
       backdropTransitionOutTiming={0}
       swipeDirection={['down']}
-      // swipeThreshold={100}
       scrollOffset={10}
       propagateSwipe={true}
       hideModalContentWhileAnimating={true}
@@ -131,7 +105,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
                 <Defs>
                   <LinearGradient id="grad1" x1="0" y1="0" x2="0" y2="1">
                     <Stop offset="0" stopColor={colors.palette.white} stopOpacity="1" />
-                    <Stop offset="1" stopColor={colors.palette.whitea0} stopOpacity="1" />
+                    <Stop offset="1" stopColor={colors.palette.whiteA0} stopOpacity="1" />
                   </LinearGradient>
                 </Defs>
                 <Rect x="0" y="0" width="28" rx={'2'} ry={'2'} height="39" fill="url(#grad1)" />
@@ -143,7 +117,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
                 <Defs>
                   <LinearGradient id="grad2" x1="0" y1="0" x2="0" y2="1">
                     <Stop offset="0" stopColor={colors.palette.white} stopOpacity="1" />
-                    <Stop offset="1" stopColor={colors.palette.whitea0} stopOpacity="1" />
+                    <Stop offset="1" stopColor={colors.palette.whiteA0} stopOpacity="1" />
                   </LinearGradient>
                 </Defs>
                 <Rect x="0" y="0" width="28" rx={'2'} ry={'2'} height="39" fill="url(#grad2)" />
@@ -158,7 +132,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
                 <Defs>
                   <LinearGradient id="grad3" x1="0" y1="0" x2="0" y2="1">
                     <Stop offset="0" stopColor={colors.palette.white} stopOpacity="1" />
-                    <Stop offset="1" stopColor={colors.palette.whitea0} stopOpacity="1" />
+                    <Stop offset="1" stopColor={colors.palette.whiteA0} stopOpacity="1" />
                   </LinearGradient>
                 </Defs>
                 <Rect x="0" y="0" width="28" height="39" rx={'2'} ry={'2'} fill="url(#grad3)" />
@@ -170,7 +144,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
                 <Defs>
                   <LinearGradient id="grad4" x1="0" y1="0" x2="0" y2="1">
                     <Stop offset="0" stopColor={colors.palette.white} stopOpacity="1" />
-                    <Stop offset="1" stopColor={colors.palette.whitea0} stopOpacity="1" />
+                    <Stop offset="1" stopColor={colors.palette.whiteA0} stopOpacity="1" />
                   </LinearGradient>
                 </Defs>
                 <Rect x="0" y="0" width="28" height="39" rx={'2'} ry={'2'} fill="url(#grad4)" />
