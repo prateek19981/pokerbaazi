@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react'
 import {
   // InteractionManager,
   Keyboard,
-  Platform,
   ScrollView,
   Text,
   TouchableOpacity,
@@ -22,6 +21,7 @@ import { BetterInput } from '../../components'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import * as SecureStore from 'expo-secure-store'
 import { USER_NAME } from '../../models'
+import { Device } from '../../utils'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 
@@ -87,7 +87,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   }
 
   return (
-    <SafeAreaView style={styles.UserInfoContainer} edges={Platform.OS === 'ios' ? ['bottom'] : []}>
+    <SafeAreaView style={styles.UserInfoContainer} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Username'} />
       <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
         <View style={styles.CardWrapper}>
@@ -163,7 +163,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
           <TouchableOpacity
             hitSlop={styles.RegisterBtnHitSlop}
             activeOpacity={BUTTON_ACTIVE_OPACITY}
-            onPress={() => {}}
+            onPress={() => navigation.navigate('GuestRegister')}
           >
             <Text style={styles.NotMemberText}>Not a member?</Text>
             <Text style={styles.RegisterText}>Register</Text>

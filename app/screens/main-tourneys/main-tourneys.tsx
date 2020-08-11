@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useEffect, useRef, useState } from 'react'
-import { FlatList, StatusBar, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
+import { FlatList, Text, InteractionManager, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 
 import { observer } from 'mobx-react-lite'
 
@@ -34,6 +34,7 @@ import {
 const Tab = createMaterialTopTabNavigator()
 
 export interface MainTourneyProps {
+  navigation: any
 }
 
 const customProps = {
@@ -60,12 +61,14 @@ export const MainTourneys: React.FunctionComponent<MainTourneyProps> = observer(
   const [showTooltip, setTooltip] = useState(false)
   const [navigationScreen, setNavigationScreen] = useState(false)
   const flatListRef = useRef(null)
+  const unsubscribe = useRef(null)
+
   const navigation = useNavigation()
   let contentOffsetY = 0
   const pageOffsetY = 0
   const [itemVar, setItemVar] = useState(null)
   const store = useStores()
-  const torney = store.TourneyStore.tourney
+  const { subscribe } = store.TourneyStore.tourney
 
   const infoActionMethod = () => {
     setTooltip(true)
@@ -125,6 +128,19 @@ export const MainTourneys: React.FunctionComponent<MainTourneyProps> = observer(
     },
     { title: 'Sit & Go', key: 'sitAndGo' },
   ]
+
+  useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(async () => {
+      unsubscribe.current = await subscribe()
+    })
+
+    return () => {
+      task.cancel()
+      if (unsubscribe.current) {
+        unsubscribe.current()
+      }
+    }
+  }, [])
 
   const onScrollMomentum = e => {
     const contentOffset = e.nativeEvent.contentOffset.y

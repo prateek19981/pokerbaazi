@@ -2,6 +2,7 @@ import React, { useState, FunctionComponent, useRef, useCallback } from 'react'
 import { Animated, Easing, Text, TouchableOpacity, View, TouchableWithoutFeedback } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CheckBox, Header } from 'react-native-elements'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
 import toLower from 'lodash/toLower'
@@ -22,6 +23,7 @@ import {
 
 import CheckboxFilled from './assets/checkbox-filled.svg'
 import CrossIcon from './assets/cross-icon.svg'
+import { Device } from '../../utils'
 
 const DEFAULT_MIN_BUY_RANGE = 0
 const DEFAULT_MAX_BUY_RANGE = 300
@@ -345,7 +347,7 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
       return (<View/>)
     }
     return (
-      <View style={styles.ModalStyle}>
+      <SafeAreaView style={styles.ModalStyle} edges={Device.isIOS ? ['bottom'] : []}>
         <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
           <View style={{ flex: 1 }} />
         </TouchableWithoutFeedback>
@@ -432,7 +434,7 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
             </View>
           </View>
         </View>
-      </View>
+      </SafeAreaView>
     )
   },
 )

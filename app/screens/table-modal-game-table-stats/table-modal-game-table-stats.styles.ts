@@ -1,4 +1,4 @@
-import { Dimensions, ImageStyle, Platform, StyleSheet, TextStyle, View, ViewStyle } from 'react-native'
+import { Dimensions, ImageStyle, StyleSheet, TextStyle, View, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../theme'
 import React from 'react'
 

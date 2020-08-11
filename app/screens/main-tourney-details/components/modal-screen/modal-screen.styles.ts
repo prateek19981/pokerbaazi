@@ -2,6 +2,54 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../../../theme'
 
 export const styles = StyleSheet.create({
+  ModalStyle: {
+    flex: 1,
+    backgroundColor: colors.palette.transparent,
+    justifyContent: 'flex-end',
+    margin: 0,
+  } as ViewStyle,
+
+  ModalContainer: {
+    height: '40%',
+    backgroundColor: colors.palette.white,
+    borderTopLeftRadius: 32,
+    borderTopRightRadius: 32,
+  } as ViewStyle,
+
+  BackDropContainer: {
+    flex: 5,
+  } as ViewStyle,
+
+  CloseButtonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    paddingBottom: 6,
+    paddingTop: 15,
+  } as ViewStyle,
+
+  CloseHandleContainer: {
+    backgroundColor: colors.palette.grey9D,
+    height: 4,
+    width: 32,
+    borderRadius: 5,
+    alignSelf: 'center',
+  } as ViewStyle,
+
+  TitleContainer: {
+    height: 31,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginVertical: 10,
+    marginHorizontal: 20,
+  } as ViewStyle,
+
+  TitleText: {
+    fontSize: 16,
+    color: colors.palette.black24,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
   Container: {
     height: 260,
     backgroundColor: colors.palette.white,

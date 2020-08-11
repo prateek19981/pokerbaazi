@@ -79,6 +79,7 @@ export const MainTourneyDetailsModel = types
       return getParent<Tourneys>(self).lobbyConnector
     },
   }))
+
   .actions(self => ({
     setData(data) {
       try {
@@ -96,29 +97,38 @@ export const MainTourneyDetailsModel = types
     },
   }))
   .actions(self => ({
-    getMainTourneyDetails(tournamentId, serverId, gameType, serverURL) {
-      const tourneyConnector = self.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverURL)
-      const stakeDetailsListener = data => {
-        self.setData(data)
-        tourneyConnector.removeListener('tournamentStakeDetails', stakeDetailsListener)
+    subscribe(tournamentId, serverId, gameType, serverURL) {
+      const tourneyConnector = self.lobbyConnector.getTourneyConnector(
+        tournamentId,
+        serverId,
+        serverURL,
+      )
+      const stakeDetailsListener = stakeDetails => {
+        self.setData({ stakeDetails })
       }
 
-      const MainTourneyDetailsListener = data => {
+      const mainTourneyDetailsListener = data => {
         self.setData(data)
-        tourneyConnector.removeListener('MainTourneyDetailsResponse', MainTourneyDetailsListener)
+      }
+
+      const unsubscribe = () => {
+        tourneyConnector.removeListener('tournamentStakeDetails', stakeDetailsListener)
+        tourneyConnector.removeListener('MainTourneyDetailsResponse', mainTourneyDetailsListener)
+        self.lobbyConnector.removeTourneyConnector(tourneyConnector)
       }
 
       try {
         self.isLoading = true
         tourneyConnector.on('tournamentStakeDetails', stakeDetailsListener)
-        tourneyConnector.on('MainTourneyDetailsResponse', MainTourneyDetailsListener)
+        tourneyConnector.on('MainTourneyDetailsResponse', mainTourneyDetailsListener)
         tourneyConnector.getDetails(tournamentId, serverId, gameType)
       } catch (err) {
         console.error('Error at getMainTourneyDetails: ', err)
         self.isLoading = false
-        tourneyConnector.removeListener('MainTourneyDetailsResponse', stakeDetailsListener)
-        tourneyConnector.removeListener('tournamentStakeDetails', MainTourneyDetailsListener)
+        unsubscribe()
       }
+
+      return unsubscribe
     },
 
     setTourneyRegistration(action, tournamentId, serverId, gameType, serverURL) {

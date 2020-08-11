@@ -1,15 +1,18 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Text, View, InteractionManager, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+import NetInfo from '@react-native-community/netinfo'
 
 import { styles } from './list.styles'
 import { ListItem } from '../list-item/list-item'
 import { MainCashGamesItemInterface } from '../list-item/list-item.props'
 import { AnimatedList } from '../../../../components/animated-list/animated-list'
-import { Placeholder } from '../../../../components/placeholder/placeholder'
+// import { Placeholder } from '../../../../components/placeholder/placeholder'
 import { Device } from '../../../../utils'
 import { CashGamesGroupList } from '../../../../models/cash-games/cash-games-group-list/list'
 import { observer } from 'mobx-react-lite'
+import { LoadProgress } from '../../../../components/load-progress/load-progress'
+import { InternetError } from '../../../../components/internet-error/internet-error'
 
 const width = Device.screenWidth
 const ITEM_HEIGHT = 108
@@ -40,28 +43,32 @@ export interface MainCashGamesListProps {
 
 const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => {
   const { connected, groups = {} } = props
-
+  const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
   const navigation = useNavigation()
 
-  const { isLoading, filteredList, getCashGameGroupList } = groups
+  const { isLoading, filteredList, fetch, subscribe } = groups
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isMount, setMount] = useState(false)
   const [isShimmerFinished, setShimmerFinished] = useState(false)
   const timer = useRef(null)
 
-  const info = useRef({
+  const self = useRef({
     isLoading,
     isRefreshing,
     connected,
+    unsubscribe: null
   }).current
 
-  info.isLoading = isLoading
-  info.isRefreshing = isRefreshing
-  info.connected = connected
+  self.isLoading = isLoading
+  self.isRefreshing = isRefreshing
+  self.connected = connected
 
   const onPress = useCallback((item: MainCashGamesItemInterface) => {
-    const { isLoading, isRefreshing } = info
+    const {
+      isLoading,
+      isRefreshing,
+    } = self
 
     if (!isLoading || !isRefreshing) {
       navigation.navigate('MainCashGamesModal', { item })
@@ -75,15 +82,19 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
   const onRefresh = async () => {
     try {
       setRefreshing(true)
-      await getCashGameGroupList()
+      await fetch()
     } finally {
       setRefreshing(false)
     }
   }
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      getCashGameGroupList()
+    NetInfo.fetch().then(state => {
+      setInternetConnectionStatus(!state.isConnected)
+    })
+
+    const task = InteractionManager.runAfterInteractions(async () => {
+      self.unsubscribe = await subscribe()
 
       // fix: transition animation
       timer.current = setTimeout(() => {
@@ -94,6 +105,9 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
     return () => {
       task.cancel()
       clearTimeout(timer.current)
+      if (self.unsubscribe) {
+        self.unsubscribe()
+      }
     }
   }, [])
 
@@ -103,42 +117,53 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
 
   const isPlaceholderVisible = !isMount || isLoading
 
+  const getConnectionStatus = () => {
+    NetInfo.fetch().then(state => {
+      setInternetConnectionStatus(!state.isConnected)
+    })
+  }
   // TODO: fix conditions
   return (
     <View style={styles.Wrapper}>
-      <AnimatedList
-        isEmptyList={!filteredList.length && isShimmerFinished && !isPlaceholderVisible}
-        shouldAnimate={!isLoading && !isRefreshing && isShimmerFinished && !isPlaceholderVisible}
-        itemHeight={ITEM_HEIGHT}
-        layoutMargin={12}
-        contentContainerStyle={styles.FlatList}
-        data={isLoading && isPlaceholderVisible && !isRefreshing ? placeholderData : filteredList}
-        bounces={true}
-        overScrollMode={'always'}
-        scrollPosition={null}
-        scrollEnabled={!(isRefreshing || isLoading)}
-        renderItem={renderListItem}
-        refreshing={isRefreshing}
-        onRefresh={onRefresh}
-        ListEmptyComponent={<Text>No tables match your filter criteria.</Text>}
-        scrollEventThrottle={16}
-        ListHeaderComponentStyle={
+      {
+        internetConnectionStatus ? (
+          <InternetError connectionStatus={getConnectionStatus}/>
+        ) : isPlaceholderVisible ? (
+          <LoadProgress visible={true}/>
+        ) : (
+          <AnimatedList
+            isEmptyList={!filteredList.length && isShimmerFinished && !isPlaceholderVisible}
+            shouldAnimate={!isLoading && !isRefreshing && isShimmerFinished && !isPlaceholderVisible}
+            itemHeight={ITEM_HEIGHT}
+            layoutMargin={12}
+            contentContainerStyle={styles.FlatList}
+            data={isLoading && isPlaceholderVisible && !isRefreshing ? placeholderData : filteredList}
+            bounces={true}
+            overScrollMode={'always'}
+            scrollPosition={null}
+            scrollEnabled={!(isRefreshing || isLoading)}
+            renderItem={renderListItem}
+            refreshing={isRefreshing}
+            onRefresh={onRefresh}
+            ListEmptyComponent={<Text>No tables match your filter criteria.</Text>}
+            scrollEventThrottle={16}
+            ListHeaderComponentStyle={
           [
             styles.FlatListHeader,
             Device.isIOS ? { zIndex: !isShimmerFinished ? 1 : -1 } : { elevation: !isShimmerFinished ? 1 : 0 },
           ] as ViewStyle
-        }
-        ListHeaderComponent={
-          <Placeholder
-            onAnimationFinished={onAnimationFinished}
-            containerStyle={styles.Placeholder}
-            visible={isPlaceholderVisible && !isRefreshing}
-            placeholders={placeholdersData}
-            itemsOnOneTile={7}
-            tileHeight={ITEM_HEIGHT}
-          />
-        }
-      />
+            }
+            // ListHeaderComponent={
+            //   <Placeholder
+            //     onAnimationFinished={onAnimationFinished}
+            //     containerStyle={styles.Placeholder}
+            //     visible={isPlaceholderVisible && !isRefreshing}
+            //     placeholders={placeholdersData}
+            //     itemsOnOneTile={7}
+            //     tileHeight={ITEM_HEIGHT}
+            //   />
+            // }
+          />)}
     </View>
   )
 }

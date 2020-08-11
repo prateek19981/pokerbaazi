@@ -1,6 +1,7 @@
 import React, { forwardRef, Ref, useImperativeHandle, useState, useCallback } from 'react'
-import { Image, View, Text, TouchableOpacity } from 'react-native'
+import { Image, View, Text } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
+import { TouchableOpacity } from 'react-native-gesture-handler'
 
 import { CardView } from '../../../../components'
 import { formatDecimal } from '../../../../utils'
@@ -31,7 +32,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
       toolTip,
     } = props
     const customProps = Presets[preset]
-    const [enabled, setEnabled] = useState(false)
+    const [enabled, setEnabled] = useState(true)
 
     const enable = () => setEnabled(true)
 
@@ -129,18 +130,24 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
 
         <View style={styles.ButtonContainer} pointerEvents={!enabled ? 'none' : null}>
           {customProps.showEyeButton && (
-            <TouchableOpacity
-              activeOpacity={activeOpacityBtn}
-              style={styles.EyeButton}
-              onPress={_onViewTapped}
-            >
-              <View style={styles.IconContainer}>
-                <EyeIcon/>
-              </View>
-            </TouchableOpacity>
+            <View style={styles.EyeButton}>
+              <TouchableOpacity
+                activeOpacity={activeOpacityBtn}
+                onPress={(_onViewTapped)}
+              >
+                <View style={styles.IconContainer}>
+                  <EyeIcon/>
+                </View>
+              </TouchableOpacity>
+            </View>
+
           )}
+ 
+
+
           <TouchableOpacity
             activeOpacity={activeOpacityBtn}
+            onPress={_onSeatTapped}
             style={[
               styles.QuickSeatButtonContainer,
               {
@@ -148,11 +155,12 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
                 borderColor: customProps.buttonBorderColor,
               },
             ]}
-            onPress={_onSeatTapped}
           >
-            <Text style={[styles.QuickSeatText, { color: customProps.buttonTextColor }]}>
-              {`${customProps.buttonText} `}
-            </Text>
+            <View style={styles.QuickSeatButtonInner}>
+              <Text style={[styles.QuickSeatText, { color: customProps.buttonTextColor }]}>
+                {`${customProps.buttonText} `}
+              </Text>
+            </View>
           </TouchableOpacity>
         </View>
       </CardView>

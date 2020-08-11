@@ -47,6 +47,7 @@ import {
   TableModalTourneyBreak,
   TableModalTourneyRebuy,
   WebViewScreen,
+  MainTourneyDetailsModal,
 } from '../screens'
 
 import { LobbyNavigator } from './lobby-navigator'
@@ -95,6 +96,7 @@ export type RootParamList = {
   MainTourneys: undefined
   MainTourneyBlindsModal: undefined
   MainTourneyFilterModal: undefined
+  MainTourneyDetailsModal: undefined
   TableModalAddon: undefined
   TableModalCommon: undefined
   TableModalGameTableStats: undefined
@@ -131,13 +133,9 @@ const RootStack = observer(() => {
       initialRouteName={rootStore.isLoggedIn ? 'LobbyNavigator' : 'AppDebug'}
       screenOptions={{ headerShown: false }}
     >
-      <Stack.Screen name="AppDebug" component={AppDebug}/>
-      <Stack.Screen name="AppUpdate" component={AppUpdate}/>
-      <Stack.Screen name="Storybook" component={StorybookRoot}/>
-      <Stack.Screen name="WebView" component={WebViewScreen}/>
-
       {!rootStore.isLoggedIn ? (
         <>
+          <Stack.Screen name="AppDebug" component={AppDebug}/>
           <Stack.Screen name="GuestLoginPassword" component={GuestLoginPassword}/>
           <Stack.Screen name="GuestLoginUsername" component={GuestLoginUsername}/>
           <Stack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword}/>
@@ -146,7 +144,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="GuestResetPassword" component={GuestResetPassword}/>
           <Stack.Screen name="GuestSplash" component={GuestSplash}/>
           <Stack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile}/>
-          <Stack.Screen name="GuestWelcome" component={GuestWelcome}/>
+          <Stack.Screen options={{stackAnimation: 'fade'}} name="GuestWelcome" component={GuestWelcome}/>
         </>
       ) : (
         <>
@@ -181,9 +179,16 @@ const RootStack = observer(() => {
           <Stack.Screen name="MainCashGamesItemModal" component={MainCashGamesItemModal} options={regularModalOptions}/>
           <Stack.Screen name="MainTourneyBlindsModal" component={MainTourneyBlindsModal} options={regularModalOptions}/>
           <Stack.Screen name="MainTourneyFilterModal" component={MainTourneyFilterModal} options={regularModalOptions}/>
+          <Stack.Screen name="MainTourneyDetailsModal" component={MainTourneyDetailsModal} options={regularModalOptions}/>
 
         </>
       )}
+      <Stack.Screen name="AppUpdate" component={AppUpdate}/>
+      <Stack.Screen name="Storybook" component={StorybookRoot}/>
+      <Stack.Screen name="WebView" component={WebViewScreen}/>
+
+      {/* <Stack.Screen name="ContactUs" component={ContactUs}/> */}
+
     </Stack.Navigator>
   )
 })

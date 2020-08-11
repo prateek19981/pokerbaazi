@@ -42,7 +42,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
     if (error && error.password) {
       setErrorMsgForPassword(error.password[0])
     } else {
-      rootStore.authenticateUser({ userName, password })
+      navigation.navigate('GuestOneTimePassword', {userName, password})
     }
   }
 
@@ -102,7 +102,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
                   disabled={!password || !!rootStore.loginError || !!errorMsgForPassword}
                   buttonStyle={styles.NextButtonContainer}
                   titleStyle={styles.NextText}
-                  onPress={onSubmit}
+                  onPress={() => onSubmit()}
                   loading={rootStore.isLoading}
                 />
               </View>
@@ -110,10 +110,18 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
           </View>
         </View>
         <View style={styles.MiddleContainer}>
-          <TouchableOpacity activeOpacity={BUTTON_ACTIVE_OPACITY} style={styles.ForgotPasswordView} onPress={() => {}}>
+          <TouchableOpacity
+            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            style={styles.ForgotPasswordView}
+            onPress={() => navigation.navigate('GuestResetPassword')}
+          >
             <Text style={styles.ForgetPasswordText}>Forgot Password?</Text>
           </TouchableOpacity>
-          <TouchableOpacity activeOpacity={BUTTON_ACTIVE_OPACITY} style={styles.LoginWithPhoneView} onPress={() => {}}>
+          <TouchableOpacity
+            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            style={styles.LoginWithPhoneView}
+            onPress={() => navigation.navigate('GuestVerifyMobile')}
+          >
             <Text style={styles.LoginText}>Login using phone number</Text>
           </TouchableOpacity>
           <TouchableOpacity

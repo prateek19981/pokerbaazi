@@ -1,6 +1,6 @@
 import React, { FunctionComponent as Component, memo } from 'react'
 import { observer } from 'mobx-react-lite'
-import { Platform, Text, TouchableOpacity, View, ViewStyle } from 'react-native'
+import { Text, TouchableOpacity, View, ViewStyle } from 'react-native'
 import Modal from 'react-native-modal'
 import { useNavigation } from '@react-navigation/native'
 // import { useStores } from '../models'
@@ -17,7 +17,6 @@ import { BlindList } from './components/blind-list/blind-list'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { TableModalMiniTourneyProps } from './table-modal-mini-tourney.props'
 
-const isIOS = Platform.OS === 'ios'
 const Tab = createMaterialTopTabNavigator()
 
 export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo(({ ...props }) => {
@@ -52,7 +51,7 @@ export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo
           initialLayout={{ width: 300, height: 100 }}
           tabBarOptions={{
             activeTintColor: colors.palette.white,
-            style: isIOS
+            style: Device.isIOS
               ? { backgroundColor: colors.palette.black }
               : {
                 paddingBottom: 0,
@@ -71,7 +70,7 @@ export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo
             pressColor: 'transparent',
             // upperCaseLabel: false,
 
-            // safeAreaInsets: isIOS ? {} : { bottom: 0 },
+            // safeAreaInsets: Device.isIOS ? {} : { bottom: 0 },
           }}
         >
           <Tab.Screen name="Ranking" component={RankingList}/>
