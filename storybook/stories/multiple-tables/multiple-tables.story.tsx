@@ -21,6 +21,7 @@ storiesOf('Poker Story', module).add('Game Table Story', () => {
     ;(async () => {
       if (store.isLoggedIn) {
         const tableId = await store.createGameTableConnection(103339, 1, 1, 1)
+
         setTableId(table => table.concat([tableId]))
       }
     })()
@@ -28,10 +29,12 @@ storiesOf('Poker Story', module).add('Game Table Story', () => {
 
   const joinSimilar = async () => {
     const currentTableId = tableId[tableId.length - 1] + ''
-    const id = await store.GameTables.get(currentTableId).getSimilarTable()
-    if (id) {
-      setTableId(table => [...table, id])
-      return id
+    const table = await store.GameTables.get(currentTableId)
+    const tableID = await table.getSimilarTable()
+
+    if (tableID) {
+      setTableId(table => [...table, tableID])
+      return tableID
     }
     return null
   }
