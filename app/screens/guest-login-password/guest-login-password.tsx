@@ -42,7 +42,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
     if (error && error.password) {
       setErrorMsgForPassword(error.password[0])
     } else {
-      navigation.navigate('GuestOneTimePassword', {userName, password})
+      rootStore.authenticateUser({ userName, password })
     }
   }
 
@@ -99,7 +99,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
                   title="LOGIN"
                   type="solid"
                   raised={true}
-                  disabled={!password || !!rootStore.loginError || !!errorMsgForPassword}
+                  disabled={!password || !!rootStore.loginError || !!errorMsgForPassword || rootStore.isLoading}
                   buttonStyle={styles.NextButtonContainer}
                   titleStyle={styles.NextText}
                   onPress={() => onSubmit()}
