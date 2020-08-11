@@ -5,7 +5,6 @@ export const styles = StyleSheet.create({
 
   Wrapper: {
     flex: 1,
-    flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 20,

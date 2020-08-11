@@ -26,18 +26,18 @@ export const AppDebug: React.FunctionComponent = observer(props => {
       title: 'Storybook Prototypes',
       description: 'Develop and prototype new components',
     },
-    {
-      enabled: true,
-      path: 'GuestSplash',
-      title: 'Guest',
-      description: 'Develop and prototype new components',
-    },
-    {
-      enabled: true,
-      path: 'CashierMain',
-      title: 'Cashier',
-      description: 'Develop and prototype new components',
-    },
+    // {
+    //   enabled: true,
+    //   path: 'GuestSplash',
+    //   title: 'Guest',
+    //   description: 'Develop and prototype new components',
+    // },
+    // {
+    //   enabled: true,
+    //   path: 'CashierAddCash',
+    //   title: 'Cashier',
+    //   description: 'Develop and prototype new components',
+    // },
     {
       enabled: false,
       path: 'Tests',
@@ -46,7 +46,7 @@ export const AppDebug: React.FunctionComponent = observer(props => {
     },
   ]
   return (
-    <>
+    <ScrollView contentContainerStyle={styles.Wrapper}>
       <View style={styles.Header}>
         <View style={styles.Logo}>
           <Text style={styles.LogoText}>PokerBaazi.com</Text>
@@ -81,6 +81,6 @@ export const AppDebug: React.FunctionComponent = observer(props => {
       {/*    <Text>Logout</Text> */}
       {/*  </TouchableOpacity> */}
       {/* ) : null} */}
-    </>
+    </ScrollView>
   )
 })

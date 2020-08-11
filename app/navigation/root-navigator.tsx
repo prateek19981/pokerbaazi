@@ -137,7 +137,6 @@ const RootStack = observer(() => {
     >
       {!rootStore.isLoggedIn ? (
         <>
-          <Stack.Screen name="AppDebug" component={AppDebug}/>
           <Stack.Screen name="GuestLoginPassword" component={GuestLoginPassword}/>
           <Stack.Screen name="GuestLoginUsername" component={GuestLoginUsername}/>
           <Stack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword}/>
@@ -146,7 +145,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="GuestResetPassword" component={GuestResetPassword}/>
           <Stack.Screen name="GuestSplash" component={GuestSplash}/>
           <Stack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile}/>
-          <Stack.Screen options={{stackAnimation: 'fade'}} name="GuestWelcome" component={GuestWelcome}/>
+          <Stack.Screen options={{ stackAnimation: 'fade' }} name="GuestWelcome" component={GuestWelcome}/>
         </>
       ) : (
         <>
@@ -179,6 +178,7 @@ const RootStack = observer(() => {
 
         </>
       )}
+      <Stack.Screen name="AppDebug" component={AppDebug}/>
 
       <Stack.Screen name="CashierMain" component={CashierMain}/>
       <Stack.Screen name="CashierAddCash" component={CashierAddCash}/>
@@ -217,5 +217,5 @@ RootNavigator.displayName = 'RootNavigator'
  *
  * `canExit` is used in ./app/app.tsx in the `useBackButtonHandler` hook.
  */
-const exitRoutes = ['AppDebug', 'LobbyNavigator']
+const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (routeName: string) => exitRoutes.includes(routeName)
