@@ -70,12 +70,13 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
         shadowRatio={2}
         style={[styles.Wrapper, { backgroundColor: customProps.backgroundColor }]}
         onPress={_onViewTapped}
+        isShowAnimation={true}
       >
         {toolTip && enabled && (
-          <View style={[styles.ToolTip, (!showImage && styles.ToolTipCorrection)]}>
+          <CardView style={[styles.ToolTip, (!showImage && styles.ToolTipCorrection)]}>
             <Text style={styles.ToolTipText}>{customProps.tooolTipText}</Text>
             <View style={styles.Triangle}/>
-          </View>
+          </CardView>
         )}
         <TouchableOpacity
           activeOpacity={activeOpacityBtn}

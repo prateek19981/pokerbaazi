@@ -1,5 +1,5 @@
 import React, { useRef, memo } from 'react'
-import { Animated } from 'react-native'
+import { Animated, View } from 'react-native'
 import { CardViewProps } from './card-view.props'
 import { styles, shadow } from './card-view.styles'
 import { TouchableOpacity } from 'react-native-gesture-handler'
@@ -8,8 +8,8 @@ const MIN_ELEVATION = 1
 const MAX_ELEVATION = 20
 const DEFAULT_SPEED = 75
 
-export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
-  const { children, style, disabled, onPress, shadowRatio = 1, speed = DEFAULT_SPEED } = props
+export const RenderCardViewWithAnimation: React.FunctionComponent<CardViewProps> = memo(props => {
+  const { children, style, disabled, onPress, speed = DEFAULT_SPEED, shadowRatio = 1 } = props
 
   const animated = useRef(new Animated.Value(1)).current
 
@@ -55,6 +55,50 @@ export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
         {children}
       </TouchableOpacity>
     </Animated.View>
-
   )
+})
+
+const renderCardViewWithTouchable = (children, style, disabled, onPress) => {
+  return (
+    <TouchableOpacity
+      style={[
+        styles.ContainerWithShadow,
+        style,
+      ]}
+      disabled={disabled || !onPress}
+      activeOpacity={0.6}
+      onPress={(onPress)}
+    >
+      {children}
+    </TouchableOpacity>)
+}
+
+const renderCardView = (children, style) => {
+  return (
+    <View style={[
+      styles.ContainerWithShadow,
+      style,
+    ]}>
+      {children}
+    </View>
+  )
+}
+
+export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
+  const { children, style, disabled, onPress, speed = DEFAULT_SPEED, isShowAnimation, isTouchable } = props
+
+  if (isShowAnimation) {
+    return (
+      <RenderCardViewWithAnimation
+        children={children}
+        style={style}
+        disabled={disabled}
+        onPress={onPress}
+        speed={speed}
+      />)
+  }
+
+  if (isTouchable) { return (renderCardViewWithTouchable(children, style, disabled, onPress))}
+
+  return (renderCardView(children, style))
 })

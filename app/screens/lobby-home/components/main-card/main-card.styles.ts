@@ -156,15 +156,15 @@ export const styles = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: colors.palette.white,
 
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 10,
-    },
-    shadowOpacity: 0.53,
-    shadowRadius: 13.97,
-
-    elevation: 21,
+    // shadowColor: colors.palette.shadowColor,
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 10,
+    // },
+    // shadowOpacity: 0.53,
+    // shadowRadius: 13.97,
+    //
+    // elevation: 21,
   } as ViewStyle,
 
   ToolTipCorrection: {

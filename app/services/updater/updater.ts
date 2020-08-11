@@ -1,0 +1,140 @@
+import { Platform } from 'react-native'
+import get from 'lodash/get'
+
+import * as storage from '../../utils/storage'
+
+import { UpdaterApk } from './update-apk'
+import { UpdaterIpa } from './update-ipa'
+import { UpdaterCodePush } from './update-code-push'
+import { isTrueString, isSkippedVersion } from './utils'
+
+const ROOT_STORAGE_KEY = 'UPDATE_VERSION_SKIP'
+
+interface OptionsApk {
+  enabled: boolean | string
+  url: string
+}
+
+interface OptionsIpa {
+  enabled: boolean | string
+  url: string
+}
+
+interface OptionsApp {
+  enabled: boolean | string
+}
+
+interface Options {
+  apk: OptionsApk
+  ipa: OptionsIpa
+  app: OptionsApp
+}
+
+export class Updater {
+  private readonly options: Options
+  private updater: UpdaterApk | UpdaterIpa | UpdaterCodePush
+  private skippedVersions: { [key: string]: string[] }
+  private updaters: {
+    apk: UpdaterApk,
+    ipa: UpdaterIpa,
+    app: UpdaterCodePush,
+  }
+
+  constructor(options: Options) {
+    this.options = options
+    this.updaters = {
+      apk: new UpdaterApk(),
+      ipa: new UpdaterIpa(),
+      app: new UpdaterCodePush(),
+    }
+    this.updater = null
+    this.skippedVersions = {}
+  }
+
+  private getKeysUpdaters = () => {
+    const updaters: [any] = ['app']
+
+    if (Platform.OS === 'ios') {
+      updaters.push('ipa')
+    }
+
+    if (Platform.OS === 'android') {
+      updaters.push('apk')
+    }
+
+    return updaters
+  }
+
+  public async checkForUpdate() {
+    const updatersKeys = this.getKeysUpdaters()
+
+    this.skippedVersions = (await storage.load(ROOT_STORAGE_KEY)) || {}
+
+    const res = await Promise.all(
+      updatersKeys.map(key => {
+        const updater = this.updaters[key]
+        const updaterOptions = this.options[key]
+
+        const url = key === 'app' ? undefined : updaterOptions.url
+
+        return isTrueString(updaterOptions.enabled)
+          ? updater.checkForUpdate(url)
+            .catch((e) => {
+              console.log('ERROR:', e)
+              return null
+            })
+          : null
+      })
+    )
+
+    updatersKeys.forEach((key, index) => {
+      const info = res[index]
+
+      if (info && !isSkippedVersion(this.skippedVersions, info)) {
+        this.updater = this.updaters[key]
+      }
+    })
+
+    return this.updater
+      ? Object.assign({}, this.updater.info)
+      : null
+  }
+
+  public download(...params) {
+    if (this.updater && this.type !== 'app-store') {
+      return this.updater.download(...params)
+    }
+  }
+
+  public async install() {
+    if (this.updater) {
+      await this.updater.install()
+    }
+  }
+
+  public get version() {
+    return get(this.updater, ['info', 'version'])
+  }
+
+  public get type() {
+    return get(this.updater, ['info', 'type'])
+  }
+
+  public get force() {
+    return get(this.updater, ['info', 'force'])
+  }
+
+  public async skip() {
+    if (!this.force) {
+      try {
+        if (!this.skippedVersions[this.type]) {
+          this.skippedVersions[this.type] = []
+        }
+        this.skippedVersions[this.type].push(this.version)
+        await storage.save(ROOT_STORAGE_KEY, this.skippedVersions)
+      } catch (err) {
+        console.log("Updater skip:", err)
+      }
+    }
+  }
+}

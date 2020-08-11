@@ -48,6 +48,7 @@ export const Carousel = memo((props: CarouselProps) => {
   }, [data, loop])
 
   const self = useRef((() => {
+    const refs = []
     const index = loop ? initialIndex + 2 : initialIndex
 
     const x = {
@@ -56,6 +57,7 @@ export const Carousel = memo((props: CarouselProps) => {
     }
 
     return ({
+      refs,
       isAnimationFinished: true,
       isMoving: false,
       index,
@@ -68,6 +70,17 @@ export const Carousel = memo((props: CarouselProps) => {
       ),
     })
   })()).current
+
+  const setPointerEvents = (index, isEnabled) => {
+    self.refs[index].setNativeProps({ pointerEvents: isEnabled ? 'auto' : 'none' })
+  }
+
+  const setRef = (ref, index) => {
+    self.refs[index] = ref
+    if (ref && index !== self.index) {
+      setPointerEvents(index, false)
+    }
+  }
 
   const { animatedValue, translateX } = useMemo(() => {
     const max = (_data.length - 1) * -itemWidth
@@ -147,8 +160,10 @@ export const Carousel = memo((props: CarouselProps) => {
   }, [runLoop])
 
   const setIndex = useCallback(({ index, animated = true, ...rest }) => {
-    self.index = index
+    setPointerEvents(index, true)
+    setPointerEvents(self.index, false)
 
+    self.index = index
     if (animated) {
       runAnimation({ index, ...rest })
     } else {
@@ -235,6 +250,7 @@ export const Carousel = memo((props: CarouselProps) => {
           }]}>
           {_data.map((item, index) => (
             <View
+              ref={(ref) => setRef(ref, index)}
               key={index}
               style={{ width: itemWidth }}>
               {renderItem({

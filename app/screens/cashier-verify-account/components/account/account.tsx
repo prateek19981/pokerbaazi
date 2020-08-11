@@ -20,7 +20,7 @@ import Envelope from './assets/envelope-logo.svg'
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
 
-import { BetterInput } from '../../../../components'
+import { BetterInput, CardView } from '../../../../components'
 import { Otp } from '../../../guest-one-time-password/guest-one-time-password'
 
 export interface AccountScreenProps {
@@ -82,7 +82,7 @@ export const Account: React.FunctionComponent<AccountScreenProps> = observer(pro
           <Text style={styles.VerifyEmailVerificationText}>Verify your email address</Text>
         </View>
         <View style={[styles.LoginButtonContainer, styles.LobbyButtonPosition]}>
-          <View style={styles.GoogleCardViewContainer}>
+          <CardView style={styles.GoogleCardViewContainer}>
             <TouchableOpacity
               activeOpacity={0.6}
               style={styles.GoogleButtonContainer}
@@ -92,8 +92,8 @@ export const Account: React.FunctionComponent<AccountScreenProps> = observer(pro
               <Facebook/>
               <Text style={styles.FacebookText}>Facebook</Text>
             </TouchableOpacity>
-          </View>
-          <View style={styles.GoogleCardViewContainer}>
+          </CardView>
+          <CardView style={styles.GoogleCardViewContainer}>
             <TouchableOpacity
               activeOpacity={0.6}
               style={styles.GoogleButtonContainer}
@@ -103,7 +103,7 @@ export const Account: React.FunctionComponent<AccountScreenProps> = observer(pro
               <Google/>
               <Text style={styles.GoogleText}>Google</Text>
             </TouchableOpacity>
-          </View>
+          </CardView>
         </View>
         <View style={{}}>
           <Text style={styles.OptionDivider}>or</Text>

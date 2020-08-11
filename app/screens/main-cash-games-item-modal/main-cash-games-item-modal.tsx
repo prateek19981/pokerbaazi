@@ -89,6 +89,7 @@ export const MainCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
       return (
         <CardView
+          isTouchable={true}
           onPress={async () => {}}
           style={styles.CardContainerWrapper}
         >

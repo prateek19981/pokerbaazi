@@ -217,12 +217,12 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
           </View>
           <View style={styles.SliderContainer}>
             <View style={styles.SliderContentContainer}>
-              <Text style={styles.BuyInLabel}>Min BuyIn</Text>
+              <Text style={styles.BuyInLabel}>Max BuyIn</Text>
               <RangeSlider
                 horizontal={false}
                 type={'range'}
-                sliderMin={0}
-                sliderMax={300000}
+                sliderMin={form.buyInRange.minBuyIn}
+                sliderMax={form.buyInRange.maxBuyIn}
                 step={1000}
                 valueMin={form.buyInRange.minBuyIn}
                 valueMax={form.buyInRange.maxBuyIn}
@@ -232,7 +232,7 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
                 containerStyle={styles.Slider}
                 onSelectedRangeChange={onSelectedRangeChange}
               />
-              <Text style={styles.BuyInLabel}> Max BuyIn</Text>
+              <Text style={styles.BuyInLabel}>Min BuyIn</Text>
             </View>
           </View>
           <View style={styles.EmptyContainer}/>
@@ -293,11 +293,6 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
                 ]}
               />
               {filterOptions.map((title, index) => {
-                const subTitleOpacity = animCurrentSection.interpolate({
-                  inputRange: [index - 1, index, index + 1],
-                  outputRange: [1, 0, 1],
-                })
-
                 const isCurrentSection = currentSection === index
                 const { modelKey } = sections[index]
                 const numSelectedFilters = getNumSelectedFilters(modelKey)
@@ -311,7 +306,7 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
                       Animated.timing(animCurrentSection, {
                         toValue: index,
                         duration: 200,
-                        easing: Easing.inOut(Easing.linear),
+                        easing: Easing.inOut(Easing.circle),
                         useNativeDriver: true,
                       }).start()
                     }}
@@ -332,7 +327,6 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
                     <Animated.Text
                       style={[
                         styles.SelectedFilterValue,
-                        { opacity: subTitleOpacity },
                       ]}
                     >
                       {index === 0 && form.sortBy}

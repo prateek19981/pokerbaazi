@@ -42,7 +42,7 @@ export const ListItem: React.FunctionComponent<ListItemProps> = (
     <View
       style={styles.Wrapper}
     >
-      {featured && <View
+      {featured && <CardView
         style={styles.GameTypeBadge}
       >
         <View style={styles.RibbonLowerPaddings}>
@@ -50,11 +50,11 @@ export const ListItem: React.FunctionComponent<ListItemProps> = (
         </View>
         <RibbonUpper height={34} width={84}/>
         <Text style={[styles.Ribbon, styles.FeaturedText]}>FEATURED</Text>
-      </View>
+      </CardView>
       }
 
-      <View style={styles.ShadowWrapper}>
-        <CardView onPress={onPress}>
+      <CardView style={styles.ShadowWrapper}>
+        <CardView isTouchable={true} onPress={onPress}>
           <View style={styles.UserInfoContainer}>
             <View style={[styles.Content, styles.ContentPadding]}>
               <TournamentCardUri style={styles.RibbonIcon}/>
@@ -126,7 +126,7 @@ export const ListItem: React.FunctionComponent<ListItemProps> = (
             </View>
           </View>
         </CardView>
-      </View>
+      </CardView>
     </View>
   ))
 }

@@ -4,7 +4,7 @@ import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'r
 
 import { styles } from './guest-verify-mobile.styles'
 import { colors } from '../../../app/theme'
-import { BetterInput } from '../../components'
+import { BetterInput, ScreenHeader, CardView } from '../../components'
 
 export interface LoginVerifyMobileScreenProps {
 }
@@ -30,11 +30,12 @@ export const GuestVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
 
   return (
     <View style={styles.Wrapper}>
+      <ScreenHeader title={'Verify mobile'} />
       <ScrollView
         contentContainerStyle={styles.ScrollContainer}
         keyboardShouldPersistTaps={'handled'}
       >
-        <View
+        <CardView
           style={styles.MiddleContainer}
         >
           <View style={styles.FormContainer}>
@@ -62,7 +63,7 @@ export const GuestVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
               <Text style={styles.NextText}>GET OTP</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </CardView>
       </ScrollView>
     </View>
   )
