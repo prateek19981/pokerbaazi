@@ -18,6 +18,8 @@ import LockIcon from './assets/lock-icon.svg'
 
 import { CardView } from '../../components'
 
+import { useStores } from '../../models'
+
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { useNavigation } from '@react-navigation/native'
 import SummaryIcon from '../cashier-withdraw-funds/assets/summary-icon.svg'
@@ -32,7 +34,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
   const titlePosition = new Animated.Value(isFieldActive ? 1 : 0)
   let [isFieldColorActive, setIsFieldColorActive] = useState(false)
   const navigation = useNavigation()
-
+  const rootStore = useStores()
 
   const handleFocus = () => {
     if (!isFieldActive) {
@@ -322,9 +324,23 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
     )
   }
 
+  const renderRightHeaderComponent = () => (
+    <TouchableOpacity
+      onPress={() => navigation.navigate('CashierAddCash')}
+      style={styles.RightComponent}
+    >
+      <Text style={styles.RightComponentText}>ADD CASH</Text>
+    </TouchableOpacity>
+  )
+
   return (
     <View style={styles.Root}>
-      <ScreenHeader title={'Cashier'} />
+      <ScreenHeader
+        showUserAvatar={true}
+        avatarImage={rootStore.UserInfoStore.avatarImage}
+        rightComponent={renderRightHeaderComponent()}
+        title={'Cashier'}
+      />
       <ScrollView style={styles.ContentContainer}>
       {cashBalanceCard()}
       {commissionBalanceCard()}
