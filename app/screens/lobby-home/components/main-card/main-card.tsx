@@ -142,8 +142,6 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
             </View>
 
           )}
- 
-
 
           <TouchableOpacity
             activeOpacity={activeOpacityBtn}
