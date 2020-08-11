@@ -80,7 +80,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
               <ArrowIcon style={styles.HelpArrow} width={10} height={10}/>
             </View>
             <Text style={styles.AppVersionText}>
-              App Version: {getVersion()}
+              App Version: {getVersion(false)}
             </Text>
           </TouchableOpacity>
         ) : (
@@ -91,7 +91,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
               <ArrowIcon style={styles.HelpArrow} width={10} height={10}/>
             </View>
             <Text style={styles.AppVersionText}>
-              App Version: {getVersion()}
+              App Version: {getVersion(true)}
             </Text>
           </View>
         )}
