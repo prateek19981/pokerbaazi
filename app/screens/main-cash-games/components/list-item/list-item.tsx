@@ -31,7 +31,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = props => {
       <View
         style={styles.CardView}
       >
-        <CardView onPress={() => onPress(item)}>
+        <CardView shadowRatio={0.1} onPress={() => onPress(item)}>
           <View style={styles.ContentContainer}>
             {!isPlaceholder && (
               <>
