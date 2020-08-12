@@ -6,18 +6,11 @@ const width = Device.screenWidth
 
 export const styles = StyleSheet.create({
   // ------------ Header
-  Header: {
-    backgroundColor: colors.palette.blue04,
-  } as ViewStyle,
 
   HeaderRight: {
     flexDirection: 'row',
   } as ViewStyle,
 
-  IconBack: {
-    height: 40,
-    width: 40
-  },
   Icon: {
     justifyContent: 'flex-start',
     alignItems: 'flex-start',

@@ -46,11 +46,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
   const TAB_WITH = windowWidth / state.routes.length
   const rootStore = useStores()
 
-  const getRightComponent = () => <View style={styles.HeaderActions} />
-
   return (
     <View>
-      <ScreenHeader title={'Tournaments'} rightComponent={getRightComponent()} />
       <CardView style={styles.TabsContainer}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key]
@@ -58,8 +55,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
             options.tabBarLabel !== undefined
               ? options.tabBarLabel
               : options.title !== undefined
-              ? options.title
-              : route.name
+                ? options.title
+                : route.name
 
           const isFocused = state.index === index
 

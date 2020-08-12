@@ -1,8 +1,8 @@
 import React, { useMemo, useEffect, useRef } from 'react'
-import { Image, StatusBar, Text, TouchableOpacity, View, InteractionManager } from 'react-native'
+import { Image, Text, TouchableOpacity, View, InteractionManager } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useNavigation } from '@react-navigation/native'
-import { Header, Tooltip } from 'react-native-elements'
+import { Tooltip } from 'react-native-elements'
 import { observer } from 'mobx-react-lite'
 
 import { Details, Entries, Prize, Tables } from './components'
@@ -12,7 +12,7 @@ import { styles } from './main-tourney-details.styles'
 import Presets from './main-tourney-details.presets'
 
 import { colors } from '../../theme'
-import { CardView, IconHeader } from '../../components'
+import { CardView, IconHeader, ScreenHeader } from '../../components'
 
 import ArrowForwardIcon from './assets/icon/ios-arrow-forward.svg'
 
@@ -118,8 +118,6 @@ export const MainTourneyDetails: React.FunctionComponent = observer((props: Cash
     </View>
   )
 
-  const getLeftComponent = () => <IconHeader onPress={() => navigation.goBack()} icon="back" style={styles.IconBack} />
-
   const getRightComponent = () => (
     <Tooltip
       containerStyle={styles.DropDownContainer}
@@ -131,12 +129,6 @@ export const MainTourneyDetails: React.FunctionComponent = observer((props: Cash
     >
       <IconHeader icon="question" style={[styles.Icon, styles.IconQuestion]} />
     </Tooltip>
-  )
-
-  const getCenterComponent = () => (
-    <Text style={styles.TitleText} numberOfLines={1}>
-      {item.name}
-    </Text>
   )
 
   const tabs = useMemo(
@@ -167,10 +159,8 @@ export const MainTourneyDetails: React.FunctionComponent = observer((props: Cash
 
   return (
     <View style={styles.MainContentContainer}>
-      <Header
-        containerStyle={styles.Header}
-        leftComponent={getLeftComponent()}
-        centerComponent={getCenterComponent()}
+      <ScreenHeader
+        title={item.name}
         rightComponent={getRightComponent()}
       />
       <View style={styles.NavigatorContainer}>

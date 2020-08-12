@@ -1,10 +1,13 @@
 import React, { memo } from 'react'
+import { View, TouchableOpacity, Text } from 'react-native'
+import { Header } from 'react-native-elements'
+import { DrawerActions, useNavigation } from '@react-navigation/native'
+
+import { commonStyles } from '../../theme'
 import { ScreenHeaderProps } from './screen-header.props'
 import { styles } from './screen-header.styles'
-import { Header } from 'react-native-elements'
 import { IconAvatar } from '../icon-avatar/icon-avatar'
 import { IconHeader } from '../icon-header/icon-header'
-import { DrawerActions, useNavigation } from '@react-navigation/native'
 
 const HeaderView: React.FunctionComponent<ScreenHeaderProps> = props => {
   const {
@@ -16,6 +19,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = props => {
     showBackButton = true,
     onBackButtonPress,
     showUserAvatar,
+    showTitleDropDown,
     avatarImage,
     onUserAvatarPress,
   } = props
@@ -39,8 +43,21 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = props => {
 
   const getTitleComponent = () => ({
     text: title,
-    style: styles.TitleText,
+    style: commonStyles.HeaderTitle,
   })
+
+  const getRightComponent = () => (
+    <View style={styles.ContainerRight}>
+      {rightComponent}
+    </View>
+  )
+
+  const getCenterComponent = () => (
+    <TouchableOpacity style={styles.CenterContainer} onPress={() => navigation.navigate('MainNavigationModal')}>
+      <Text style={commonStyles.HeaderTitle}>{title}</Text>
+      <View style={styles.Triangle} />
+    </TouchableOpacity>
+  )
 
   return (
     <Header
@@ -48,8 +65,8 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = props => {
       leftComponent={
         leftComponent || (showUserAvatar && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent())
       }
-      rightComponent={rightComponent}
-      centerComponent={centerComponent || getTitleComponent()}
+      rightComponent={getRightComponent()}
+      centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent()}
     />
   )
 }

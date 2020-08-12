@@ -1,11 +1,11 @@
 import * as React from 'react'
-import { useEffect, useRef, useState } from 'react'
-import { FlatList, Text, InteractionManager, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
+import { useEffect, useRef } from 'react'
+import { InteractionManager, View } from 'react-native'
 
 import { observer } from 'mobx-react-lite'
+import { ScreenHeader } from '../../components'
 
 import { styles } from './main-tourneys.styles'
-import { colors } from '../../theme'
 
 import MyTickets from './assets/my-tickets.svg'
 import RegisteredTourneys from './assets/registered-tourneys.svg'
@@ -14,11 +14,8 @@ import QuestionIcon from './assets/question-icon.svg'
 import WalletIcon from './assets/wallet-icon.svg'
 import Ellipsis from './assets/ellipsis.svg'
 import BackIcon from './assets/back-icon.svg'
-import CrossIcon from './assets/cross-icon.svg'
 
-import { useNavigation } from '@react-navigation/native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { BlurView } from 'expo-blur'
 import { Device } from '../../utils'
 
 import { useStores } from '../../models'
@@ -30,7 +27,6 @@ import {
   TabSatellites,
   TabPpl,
 } from './components'
-import { CardView } from '../../components'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -59,76 +55,15 @@ const customProps = {
 }
 
 export const MainTourneys: React.FunctionComponent<MainTourneyProps> = observer(props => {
-  const [showTooltip, setTooltip] = useState(false)
-  const [navigationScreen, setNavigationScreen] = useState(false)
-  const flatListRef = useRef(null)
   const unsubscribe = useRef(null)
-
-  const navigation = useNavigation()
-  let contentOffsetY = 0
-  const pageOffsetY = 0
-  const [itemVar, setItemVar] = useState(null)
   const store = useStores()
-  const { subscribe } = store.TourneyStore.tourney
 
-  const infoActionMethod = () => {
-    setTooltip(true)
-  }
+  const { subscribe } = store.TourneyStore.tourney
 
   // NOTE: These values are consistent with YouTube
   // header/footer, this is approved by Avneet. Do
   // not change.
   const width = Device.screenWidth
-  const viewportWidth = Device.screenWidth
-  const viewportHeight = Device.screenHeight
-  const blurModalToggle = () => {
-    setNavigationScreen(true)
-  }
-
-  useEffect(() => {
-    navigation.setOptions({
-      headerCenter: () => (
-        <TouchableOpacity style={styles.TitleContainer} onPress={blurModalToggle}>
-          <Text style={styles.TitleText}>{customProps.title}</Text>
-          <View style={styles.HeaderTextTriangle}/>
-        </TouchableOpacity>
-      ),
-      headerRight: () => (
-        <View style={styles.ActionsContainer}>
-          <TouchableOpacity
-            activeOpacity={0.6}
-            style={styles.IconStyle}
-            hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-          >
-            <customProps.headerIcon2/>
-          </TouchableOpacity>
-          <TouchableOpacity
-            activeOpacity={0.6}
-            onPress={infoActionMethod}
-            style={styles.IconStyle}
-            hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-          >
-            <customProps.headerIcon3/>
-          </TouchableOpacity>
-        </View>
-      ),
-    })
-  })
-
-  let dataArr: any = [
-    { title: 'Home', key: 'home' },
-    {
-      title: 'Cash Games',
-      key: 'cashGames',
-    },
-    { title: 'Tournaments', key: 'tournaments' },
-    { title: 'OFC', key: 'ofc' },
-    {
-      title: 'Freerolls & Practice',
-      key: 'freeRollsAndPractice',
-    },
-    { title: 'Sit & Go', key: 'sitAndGo' },
-  ]
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
@@ -143,199 +78,42 @@ export const MainTourneys: React.FunctionComponent<MainTourneyProps> = observer(
     }
   }, [])
 
-  const onScrollMomentum = e => {
-    const contentOffset = e.nativeEvent.contentOffset.y
-    contentOffsetY < contentOffset ? addingValuesInListOnEndReached() : loadMoreOnTop()
-    contentOffsetY = contentOffset
-  }
-
-  const _renderListItem = ({ item }) => {
-    return (
-      <TouchableWithoutFeedback
-        style={styles.FlatListItem}
-        onPress={() => {
-        }}
-      >
-        <Text
-          style={
-            customProps.title === item.title
-              ? {
-                ...styles.NavigationTextNormal,
-                ...{ fontFamily: 'FiraSans-Medium', fontSize: 20 },
-              }
-              : styles.NavigationTextNormal
-          }
-        >
-          {item.title}
-        </Text>
-      </TouchableWithoutFeedback>
-    )
-  }
-
-  const addingValuesInListOnEndReached = () => {
-    const i = dataArr.length
-    dataArr.push({ title: 'Home', key: 'home' + i })
-    dataArr.push({ title: 'Cash Games', key: 'cashGames' + i })
-    dataArr.push({ title: 'Tournaments', key: 'tournaments' + i })
-    dataArr.push({ title: 'OFC', key: 'ofc' + i })
-    dataArr.push({ title: 'Freerolls & Practice', key: 'freeRollsAndPractice' + i })
-    dataArr.push({ title: 'Sit & Go', key: 'sitAndGo' + i })
-  }
-
-  const loadMoreOnTop = () => {
-    const i = dataArr.length
-    dataArr.unshift({ title: 'Sit & Go', key: 'sitAndGo' + i })
-    dataArr.unshift({ title: 'Freerolls & Practice', key: 'freeRollsAndPractice' + i })
-    dataArr.unshift({ title: 'OFC', key: 'ofc' + i })
-    dataArr.unshift({ title: 'Tournaments', key: 'tournaments' + i })
-    dataArr.unshift({ title: 'Cash Games', key: 'cashGames' + i })
-    dataArr.unshift({ title: 'Home', key: 'home' + i })
-    const newOffset = pageOffsetY + 690
-    contentOffsetY = newOffset
-    scrollToOffset(newOffset)
-  }
-
-  const switchToCashGames = React.useMemo(
-    () => () => {
-      setItemVar(null)
-      navigation.navigate('MainCashGames')
-    },
-    [navigation],
-  )
-
-  const switchToTournament = React.useMemo(
-    () => () => {
-      setItemVar(null)
-      navigation.navigate('MainTourney')
-    },
-    [navigation],
-  )
-
-  const switchToWelcome = React.useMemo(
-    () => () => {
-      setItemVar(null)
-      navigation.navigate('DrawerNavigation')
-    },
-    [navigation],
-  )
-
-  const switchToOfc = React.useMemo(
-    () => () => {
-      setItemVar(null)
-      navigation.navigate('LobbyOfc')
-    },
-    [navigation],
-  )
-
-  const scrollToOffset = offset => {
-    flatListRef.current !== null
-      ? flatListRef.current.scrollToOffset({ animated: false, offset })
-      : null
-  }
-
-  const navigationMethod = () => {
-    if (itemVar && itemVar.title === 'Home') {
-      switchToWelcome()
-    } else if (itemVar && itemVar.title === 'Cash Games') {
-      switchToCashGames()
-    } else if (itemVar && itemVar.title === 'Tournaments') {
-      switchToTournament()
-    } else if (itemVar && itemVar.title === 'OFC') {
-      switchToOfc()
-    }
-  }
-
-  const blurModal = () => (
-    <View>
-      <BlurView
-        style={[styles.BlurStyle, { height: viewportHeight + 300, width: viewportWidth + 100 }]}
-        blurType="dark"
-        blurAmount={20}
-        reducedTransparencyFallbackColor={colors.palette.white}
-      />
-      <View style={styles.FlatListView}>
-        <FlatList
-          data={dataArr}
-          onScrollBeginDrag={onScrollMomentum}
-          renderItem={_renderListItem}
-          onEndReachedThreshold={0.1}
-          onEndReached={addingValuesInListOnEndReached}
-          showsVerticalScrollIndicator={false}
-          refreshing={false}
-          ref={flatListRef}
-          overScrollMode={'never'}
-          bounces={false}
-          removeClippedSubviews={true}
-          getItemLayout={(data, index) => ({
-            index,
-            offset: 60 * index,
-            length: 60,
-          })}
-        />
-      </View>
-      <TouchableOpacity
-        onPress={() => {
-          dataArr = []
-          setNavigationScreen(v => !v)
-        }}
-      >
-        <CrossIcon style={styles.CrossIconStyle}/>
-      </TouchableOpacity>
-    </View>
-  )
+  // const getRightComponent = () => (
+  //   <>
+  //     <TouchableOpacity
+  //       activeOpacity={0.6}
+  //       style={styles.IconStyle}
+  //       hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+  //     >
+  //       <customProps.headerIcon2/>
+  //     </TouchableOpacity>
+  //     <TouchableOpacity
+  //       activeOpacity={0.6}
+  //       onPress={infoActionMethod}
+  //       style={styles.IconStyle}
+  //       hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+  //     >
+  //       <customProps.headerIcon3/>
+  //     </TouchableOpacity>
+  //   </>
+  // )
 
   return (
     <View style={[styles.Root, styles.RootPosition]}>
-
-       {/*<View style={styles.ModalPosition}> */}
-       {/* <View style={styles.DropDownContainer}> */}
-       {/*   <View style={styles.Triangle} /> */}
-       {/*   <CardView */}
-       {/*     style={[ */}
-       {/*       styles.DropDownParentView, */}
-       {/*       styles.ShadowWrapper, */}
-       {/*       { */}
-       {/*         height: customProps.dropDownHeight, */}
-       {/*         width: customProps.dropDownWidth, */}
-       {/*       }, */}
-       {/*     ]} */}
-       {/*   > */}
-       {/*     <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
-       {/*       <customProps.dropDownIcon1 style={styles.DropDownIcon} /> */}
-       {/*       <Text style={styles.DropDownText}>{customProps.dropDownText1}</Text> */}
-       {/*     </TouchableOpacity> */}
-       {/*     <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
-       {/*       <customProps.dropDownIcon2 style={styles.DropDownIcon} /> */}
-       {/*       <Text style={styles.DropDownText}>{customProps.dropDownText2}</Text> */}
-       {/*     </TouchableOpacity> */}
-       {/*     <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
-       {/*       <customProps.dropDownIcon3 style={styles.DropDownIcon} /> */}
-       {/*       <Text style={styles.DropDownText}>{customProps.dropDownText3}</Text> */}
-       {/*     </TouchableOpacity> */}
-
-       {/*     <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
-       {/*       <customProps.dropDownIcon4 style={styles.DropDownIcon} /> */}
-       {/*       <Text style={styles.DropDownText}>{customProps.dropDownText4}</Text> */}
-       {/*     </TouchableOpacity> */}
-       {/*     <TouchableOpacity activeOpacity={0.6} style={styles.DropDownChildView}> */}
-       {/*       <customProps.dropDownIcon5 style={styles.DropDownIcon} /> */}
-       {/*       <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text> */}
-       {/*     </TouchableOpacity> */}
-       {/*   </CardView> */}
-       {/* </View> */}
-       {/*</View> */}
-      {/* {blurModal()} */}
-      <View style={styles.Flex}>
-        <Tab.Navigator
-          initialLayout={{ width: width, height: 100 }}
-          tabBar={props => <Tabs {...props} />}
-        >
-          <Tab.Screen name="All" component={TabAll}/>
-          <Tab.Screen name="Satellites" component={TabSatellites}/>
-          <Tab.Screen name="Nps" component={TabNps}/>
-          <Tab.Screen name="Ppl" component={TabPpl}/>
-        </Tab.Navigator>
-      </View>
+      <ScreenHeader
+        title={customProps.title}
+        showTitleDropDown
+        // rightComponent={getRightComponent()}
+      />
+      <Tab.Navigator
+        initialLayout={{ width: width, height: 100 }}
+        tabBar={props => <Tabs {...props} />}
+      >
+        <Tab.Screen name="All" component={TabAll}/>
+        <Tab.Screen name="Satellites" component={TabSatellites}/>
+        <Tab.Screen name="Nps" component={TabNps}/>
+        <Tab.Screen name="Ppl" component={TabPpl}/>
+      </Tab.Navigator>
     </View>
   )
 })

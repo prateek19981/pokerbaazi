@@ -7,4 +7,5 @@ export interface ScreenHeaderProps extends HeaderProps {
   showUserAvatar?: boolean
   avatarImage?
   onUserAvatarPress?: () => void
+  showTitleDropDown?: boolean
 }

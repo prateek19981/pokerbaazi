@@ -1,5 +1,5 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { StyleSheet, ViewStyle, TextStyle } from 'react-native'
+import { colors } from '../../theme'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -7,6 +7,25 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 21,
     backgroundColor: colors.palette.blue04,
   } as ViewStyle,
+
+  ContainerRight: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  CenterContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  Triangle: {
+    marginTop: 6,
+    marginLeft: 3,
+    borderWidth: 5,
+    borderLeftColor: colors.palette.transparent,
+    borderRightColor: colors.palette.transparent,
+    borderBottomColor: colors.palette.transparent,
+    borderTopColor: colors.palette.white,
+  } as TextStyle,
 
   IconBack: {
     height: 40,
@@ -20,9 +39,4 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1.5,
   },
-  TitleText: {
-    fontSize: 18,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-  } as TextStyle,
 })
