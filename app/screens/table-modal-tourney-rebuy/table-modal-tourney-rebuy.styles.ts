@@ -135,7 +135,7 @@ export const styles = StyleSheet.create({
   SliderContentContainer: {},
   SmallText: {
     color: colors.palette.white,
-    fontFamily: 'FireSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 12,
     paddingHorizontal: 0,
     paddingVertical: 0,

@@ -73,7 +73,7 @@ const App: React.FunctionComponent = observer(() => {
 
   // Kick off initial async loading actions, like loading fonts and RootStore
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       await SplashScreen.preventAutoHideAsync()
       await AudioPlayer.loadSounds(sounds)
       await initFonts()

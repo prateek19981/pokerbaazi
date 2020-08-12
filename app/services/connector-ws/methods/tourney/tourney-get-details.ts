@@ -32,7 +32,10 @@ function MainTourneyDetailsResponseHandler(response) {
   res.regStartTime = MainTourneyDetails.regStartTime
   res.tourneyStartTime = MainTourneyDetails.tournmentStartTime
   res.lateRegEndLevel = MainTourneyDetails.lateRegEndLevel
+  res.tourneyStatus = MainTourneyDetails.tournmentStatus
+
   MainTourneyDetails.nextLevelIn && (res.nextLevelIn = MainTourneyDetails.nextLevelIn)
+
   const tableList = data.tournamentTablesList
 
   tableList &&
