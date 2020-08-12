@@ -134,7 +134,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
         return new Promise((resolve, reject) => {
           const timer = setTimeout(() => {
-            socket.connected && reject(new Error(`Response timed out: ${timeout}`))
+            reject(new Error(`Response timed out: ${timeout}`))
           }, timeout)
           socket.emit(eventName, request, (err, data) => {
             clearTimeout(timer)
