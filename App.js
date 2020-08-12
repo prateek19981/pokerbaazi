@@ -8,14 +8,13 @@
 //
 // It's easier just to leave it here.
 import App from "./app/app.tsx"
+let RootComponent = App
+if (!__DEV__) {
+    const codePush = require("react-native-code-push")
+        RootComponent = codePush({
+        checkFrequency: codePush.CheckFrequency.MANUAL,
+        installMode: codePush.InstallMode.ON_NEXT_RESTART,
+    })(App)
+}
 
-export default App
-
-// import App from "./app/app.tsx"
-// import codePush from 'react-native-code-push'
-// import {isExpo} from './app/utils/constants'
-//
-// export default isExpo ? App : codePush({
-//   checkFrequency: codePush.CheckFrequency.MANUAL,
-//   installMode: codePush.InstallMode.ON_NEXT_RESTART,
-// })(App)
+export default RootComponent
