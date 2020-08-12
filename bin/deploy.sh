@@ -9,7 +9,8 @@ cd $FASTLANE_ROOT_PATH
 npm install --no-progress --cache $NPM_CACHE_PATH
 sh ./bin/eject.sh
 
-if [$IS_IOS] then
+if [$IS_IOS]
+then
     export RCT_METRO_PORT=8082;
     LaunchPackager='THIS_DIR=$(cd -P "$(dirname "$(readlink "${BASH_SOURCE[0]}" || echo "${BASH_SOURCE[0]}")")" && pwd);' 
     LaunchPackager+="export RCT_METRO_PORT=${RCT_METRO_PORT};"
@@ -43,7 +44,8 @@ bundle exec fastlane pull_vault
 
 $FASTLANE_COMMAND=$IS_IOS && 'ios' || 'android'
 
-if [$E2E] then
+if [$E2E]
+then
     #Build Testing e2e
     bundle exec fastlane $FASTLANE_COMMAND build mode:testing
 
@@ -51,7 +53,8 @@ if [$E2E] then
     bundle exec fastlane $FASTLANE_COMMAND test mode:testing
 fi
 
-if [$DEPLOY] then
+if [$DEPLOY]
+then
     bundle exec fastlane $FASTLANE_COMMAND deploy
 fi
 
