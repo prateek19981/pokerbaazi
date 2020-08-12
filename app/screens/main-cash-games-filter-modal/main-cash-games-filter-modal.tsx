@@ -221,8 +221,8 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
               <RangeSlider
                 horizontal={false}
                 type={'range'}
-                sliderMin={form.buyInRange.minBuyIn}
-                sliderMax={form.buyInRange.maxBuyIn}
+                sliderMin={filter.buyInRange.minBuyIn}
+                sliderMax={filter.buyInRange.maxBuyIn}
                 step={1000}
                 valueMin={form.buyInRange.minBuyIn}
                 valueMax={form.buyInRange.maxBuyIn}
