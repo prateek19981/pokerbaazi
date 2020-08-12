@@ -5,10 +5,11 @@ import SvgImage from './assets/svg-image.svg'
 
 declare const module
 
-storiesOf('Poker Story', module).add('Display SVGs', () => (
-  <Story>
-    <UseCase text="SVG Test">
-      <SvgImage />
-    </UseCase>
-  </Story>
-))
+storiesOf('Poker Story', module)
+  .add('Display SVGs', () => (
+    <Story>
+      <UseCase text="SVG Test">
+        <SvgImage height={100}/>
+      </UseCase>
+    </Story>
+  ))

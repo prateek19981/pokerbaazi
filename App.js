@@ -11,7 +11,7 @@ import App from "./app/app.tsx"
 let RootComponent = App
 if (!__DEV__) {
     const codePush = require("react-native-code-push")
-        RootComponent = codePush({
+    RootComponent = codePush({
         checkFrequency: codePush.CheckFrequency.MANUAL,
         installMode: codePush.InstallMode.ON_NEXT_RESTART,
     })(App)

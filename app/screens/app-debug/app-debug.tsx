@@ -23,7 +23,7 @@ export const AppDebug: React.FunctionComponent = observer(props => {
     {
       enabled: true,
       path: 'Storybook',
-      title: 'Storybook Prototypes',
+      title: 'Component showcase and prototypes',
       description: 'Develop and prototype new components',
     },
     // {
