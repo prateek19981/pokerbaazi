@@ -108,8 +108,8 @@ const GameTable: React.FunctionComponent<GameTable> = props => {
   useEffect(() => {
     animationEvent.forEach(ele => {
       tableConnector.on(ele, data => {
-        setLogs(log => log.concat(' Event: ' + ele + '\n'))
-        setResData(res => res.concat(JSON.stringify(data)))
+        setLogs(log => log.concat('\n' + ' Event: ' + ele + '\n'))
+        setResData(res => res.concat('\n' + JSON.stringify(data)))
       })
     })
     return () => tableConnector.removeAllListeners()
@@ -171,6 +171,11 @@ interface HeaderProps {
 }
 
 export const TableTabBar: React.FunctionComponent<HeaderProps> = ({ state, navigation, joinSimilar }) => {
+  const handlePress = async () => {
+    const id = await joinSimilar()
+    id && navigation.navigate(`Table_${id}`)
+  }
+
   return (
     <View style={{ flexDirection: 'row', height: 50, margin: 15 }}>
       {state.routes.map((route, index) => {
@@ -199,13 +204,7 @@ export const TableTabBar: React.FunctionComponent<HeaderProps> = ({ state, navig
         )
       })}
       {state.routes.length < 3 && (
-        <TouchableOpacity
-          style={styles.JoinSimilarButton}
-          onPress={async () => {
-            const id = await joinSimilar()
-            id && navigation.navigate(`Table_${id}`)
-          }}
-        >
+        <TouchableOpacity style={styles.JoinSimilarButton} onPress={handlePress}>
           <Text style={styles.JoinSimilarText}>Join Similar</Text>
         </TouchableOpacity>
       )}
