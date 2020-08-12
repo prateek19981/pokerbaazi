@@ -12,7 +12,7 @@ export class Notification {
     }
 
     configure (onOpenNotification) {
-      
+
         PushNotification.configure({
             onRegister: function(token){
                 debag('[Notification Service] onRegister: ', token)
@@ -87,5 +87,5 @@ export class Notification {
             PushNotification.cancelAllLocalNotifications()
         }
     }
-    
+
 }

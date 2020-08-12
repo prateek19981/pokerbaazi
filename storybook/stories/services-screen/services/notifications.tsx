@@ -1,6 +1,6 @@
 import React, { useEffect } from "react"
 import { TouchableOpacity, Text } from "react-native"
-import { Notification } from '../../../services/notification'
+import { Notification } from '../../../../app/services/notification'
 import { Box } from '../components/box'
 const debag = (...args) =>  __DEV__ && console.log(...args)
 
