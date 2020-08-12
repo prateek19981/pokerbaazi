@@ -976,8 +976,7 @@ export const GameTable = types
       try {
         const res = yield self.lobbyConnector.getSimilarTable(self.roomId, self.gameType, self.lobbyId)
         if (res) {
-          // @ts-ignore
-          return getParent<RootStore>(self, 2).createGameTableConnection(
+          return yield getParent<RootStore>(self, 2).createGameTableConnection(
             res.id,
             res.tournamentId,
             +res.serverId,

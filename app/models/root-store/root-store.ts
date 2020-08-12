@@ -20,7 +20,6 @@ export const getItemAsync = async (key: string, options?: SecureStore.SecureStor
  */
 
 const USER_SESSION_ID = 'USER_SESSION_ID'
-const AUTH_TOKEN = 'AUTH_TOKEN'
 const USER_ID = 'USER_ID'
 export const USER_NAME = 'USER_NAME'
 export const USER_PASSWORD = 'USER_PASSWORD'
@@ -95,7 +94,6 @@ export const RootStoreModel = types
             authToken,
           )
           if (loginSocketResponse.sessionId) {
-            SecureStore.setItemAsync(AUTH_TOKEN, authToken).catch(err => console.error(err))
             SecureStore.setItemAsync(USER_ID, userId.toString()).catch(err => console.error(err))
             SecureStore.setItemAsync(USER_SESSION_ID, loginSocketResponse.sessionId.toString()).catch(err =>
               console.error(err),
@@ -168,7 +166,6 @@ export const RootStoreModel = types
         const result = yield self.environment.api.logout('')
         yield self.lobbyConnector.logout(1)
         if (result.kind === 'ok') {
-          SecureStore.deleteItemAsync(AUTH_TOKEN).catch(err => console.error(err))
           SecureStore.deleteItemAsync(USER_SESSION_ID).catch(err => console.error(err))
           SecureStore.deleteItemAsync(USER_ID).catch(err => console.error(err))
           self.setData({
