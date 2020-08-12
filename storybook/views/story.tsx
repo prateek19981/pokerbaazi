@@ -1,16 +1,20 @@
 import * as React from 'react'
-import { ScrollView, View, ViewStyle } from 'react-native'
+import { ScrollView, ViewStyle, StyleSheet } from 'react-native'
 
 export interface StoryProps {
   children?: React.ReactNode
 }
 
-const Root: ViewStyle = { flex: 1 }
+const styles = StyleSheet.create({
+  Container: {
+    flex: 1,
+  } as ViewStyle,
+})
 
 export function Story(props: StoryProps) {
   return (
-    <View style={Root}>
-      <ScrollView>{props.children}</ScrollView>
-    </View>
+    <ScrollView contentContainerStyle={styles.Container}>
+      {props.children}
+    </ScrollView>
   )
 }
