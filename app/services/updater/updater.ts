@@ -133,7 +133,7 @@ export class Updater {
         this.skippedVersions[this.type].push(this.version)
         await storage.save(ROOT_STORAGE_KEY, this.skippedVersions)
       } catch (err) {
-        console.log("Updater skip:", err)
+        console.log('Updater skip:', err)
       }
     }
   }
