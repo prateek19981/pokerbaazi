@@ -60,7 +60,7 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(({ routeKey
                 tintColor={colors.palette.blue06}
                 backgroundColor={colors.palette.black1A}
               />
-              children={() => <Text style={styles.ProgressNumber}>{progressPercents / 5}</Text>}
+              <Text style={styles.ProgressNumber}>{progressPercents / 5}</Text>
             </View>
           </View>
           {routeKey === 'Re-buy' ? (

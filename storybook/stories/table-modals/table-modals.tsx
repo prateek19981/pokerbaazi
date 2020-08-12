@@ -157,7 +157,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           }}
         />
         <Button
-          title="Rebuy"
+          title="Normal Rebuy"
           containerStyle={styles.MarkupButton}
           onPress={() => {
             setModalLayer(false)
@@ -205,7 +205,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           }}
         />
         <Button
-          title="Rebuy"
+          title="Double Rebuy"
           containerStyle={styles.MarkupButton}
           onPress={() => {
             setModalLayer(false)

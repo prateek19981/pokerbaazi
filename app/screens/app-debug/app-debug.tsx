@@ -23,21 +23,9 @@ export const AppDebug: React.FunctionComponent = observer(props => {
     {
       enabled: true,
       path: 'Storybook',
-      title: 'Component showcase and prototypes',
-      description: 'Develop and prototype new components',
+      title: 'Storybook prototypes',
+      description: 'Components playground',
     },
-    // {
-    //   enabled: true,
-    //   path: 'GuestSplash',
-    //   title: 'Guest',
-    //   description: 'Develop and prototype new components',
-    // },
-    // {
-    //   enabled: true,
-    //   path: 'CashierAddCash',
-    //   title: 'Cashier',
-    //   description: 'Develop and prototype new components',
-    // },
     {
       enabled: false,
       path: 'Tests',
