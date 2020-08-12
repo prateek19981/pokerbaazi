@@ -1,5 +1,5 @@
 import { ImageStyle, TextStyle, ViewStyle, StyleSheet } from 'react-native'
-import { colors } from '../../../../theme'
+import { colors, fonts } from '../../../../theme'
 
 const cardViewParams = {
   cornerRadius: 20,
@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
     paddingLeft: 24,
     fontSize: 14,
     lineHeight: 36,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     opacity: 0.9,
     color: colors.palette.white,
   } as TextStyle,
@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
   ContentValue: {
     paddingLeft: 24,
     fontSize: 16,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     color: colors.palette.white,
   } as TextStyle,
 
@@ -91,7 +91,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   QuickSeatButtonContainer: {
-    flex: 1,
+    // flex: 1,
+    width: '100%',
     borderWidth: 1,
     borderColor: colors.palette.white,
     borderRadius: 4,
@@ -105,7 +106,7 @@ export const styles = StyleSheet.create({
   },
   QuickSeatText: {
     fontSize: 14,
-    fontFamily: 'FiraSans-Medium',
+    fontFamily: fonts.medium,
     lineHeight: 30,
   } as TextStyle,
 
@@ -136,7 +137,7 @@ export const styles = StyleSheet.create({
   TitleText: {
     lineHeight: 26,
     fontSize: 22,
-    fontFamily: 'FiraSans-Bold',
+    fontFamily: fonts.bold,
   } as TextStyle,
 
   TitleUnder: {

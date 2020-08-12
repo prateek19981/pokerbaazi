@@ -23,7 +23,7 @@ export const TabSatellites: React.FunctionComponent<TabSatellitesProps> = (props
 
   const store = useStores()
   const tourney = store.TourneyStore.tourney
-  const { isLoading, satelliteList, fetch } = tourney
+  const { isLoading, satelliteList, fetch, isTimeoutError } = tourney
 
   useEffect(() => {
     if (isFocused) {
@@ -40,15 +40,15 @@ export const TabSatellites: React.FunctionComponent<TabSatellitesProps> = (props
     return unsubscribe
   }, [isFocused])
 
-  const getConnectionStatus = () => {
-    NetInfo.fetch().then((state) => {
-      setInternetConnectionStatus(!state.isConnected)
-    })
-  }
+  // const getConnectionStatus = () => {
+  //   NetInfo.fetch().then((state) => {
+  //     setInternetConnectionStatus(!state.isConnected)
+  //   })
+  // }
   return (
     <View style={styles.ContentContainer}>
-      {internetConnectionStatus ? (
-        <InternetError connectionStatus={getConnectionStatus}/>
+      {isTimeoutError ? (
+        <InternetError connectionStatus={() => {}}/>
       ) : (isLoading && !pullToRefresh) ? (
         <LoadProgress visible={true}/>
       ) : (

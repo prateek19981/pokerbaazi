@@ -94,6 +94,7 @@ export const RootStoreModel = types
             authToken,
           )
           if (loginSocketResponse.sessionId) {
+            self.UserInfoStore.setUserData(loginSocketResponse)
             SecureStore.setItemAsync(USER_ID, userId.toString()).catch(err => console.error(err))
             SecureStore.setItemAsync(USER_SESSION_ID, loginSocketResponse.sessionId.toString()).catch(err =>
               console.error(err),
@@ -130,7 +131,7 @@ export const RootStoreModel = types
           USER_ID: userId,
         })
 
-        const listener = data =>
+        const listener = () => {
           self.setData({
             sessionId,
             userId: +userId,
@@ -138,10 +139,17 @@ export const RootStoreModel = types
             loginError: '',
             isSessionVerified: true,
           })
+        }
 
         // eslint-disable-next-line handle-callback-err
         const errorListener = error => {
-          self.setSessionVerified(true)
+          self.setData({
+            sessionId: '',
+            userId: -1,
+            isLoggedIn: false,
+            loginError: '',
+            isSessionVerified: true,
+          })
           self.lobbyConnector.removeListener('connect_error', errorListener)
           self.lobbyConnector.removeListener('cashierDetails', listener)
         }
@@ -151,10 +159,7 @@ export const RootStoreModel = types
           self.lobbyConnector.on('connect_error', errorListener)
           yield lobbyConnector.getUserCashierDetails(1)
         } catch (err) {
-          console.error(err)
-          self.lobbyConnector.removeListener('connect_error', errorListener)
-          self.lobbyConnector.removeListener('cashierDetails', listener)
-          self.setSessionVerified(true)
+          errorListener(err)
         }
       } else {
         self.setSessionVerified(true)

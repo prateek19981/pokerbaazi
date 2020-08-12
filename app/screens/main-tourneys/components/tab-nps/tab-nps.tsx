@@ -25,7 +25,7 @@ export const TabNps: React.FunctionComponent<TabNpsProps> = (props) => {
 
   const store = useStores()
   const tourney = store.TourneyStore.tourney
-  const { isLoading, npsList, fetch } = tourney
+  const { isLoading, npsList, fetch, isTimeoutError } = tourney
 
   useEffect(() => {
     if (isFocused) {
@@ -42,15 +42,15 @@ export const TabNps: React.FunctionComponent<TabNpsProps> = (props) => {
     return unsubscribe
   }, [isFocused])
 
-  const getConnectionStatus = () => {
-    NetInfo.fetch().then((state) => {
-      setInternetConnectionStatus(!state.isConnected)
-    })
-  }
+  // const getConnectionStatus = () => {
+  //   NetInfo.fetch().then((state) => {
+  //     setInternetConnectionStatus(!state.isConnected)
+  //   })
+  // }
   return (
     <View style={styles.ContentContainer}>
-      {internetConnectionStatus ? (
-        <InternetError connectionStatus={getConnectionStatus}/>
+      {isTimeoutError ? (
+        <InternetError connectionStatus={() => {}}/>
       ) : (isLoading && !pullToRefresh) ? (
         <LoadProgress visible={true}/>
       ) : (

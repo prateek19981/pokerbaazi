@@ -206,7 +206,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.greyB3,
     fontSize: 10,
     lineHeight: 12,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   FirstDetailView: {

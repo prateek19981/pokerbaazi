@@ -33,13 +33,20 @@ export const UserInformationModel = types
     userNickname: types.maybe(types.string),
     userBalance: types.maybeNull(types.number),
     avatarId: types.maybe(types.number),
+    userLevel: types.maybe(types.string)
   })
   .views((self) => ({
     get avatarImage () {
       return 'avatar-' + self.avatarId % 8
     }
   }))
-  .actions((self) => ({})) // eslint-disable-line @typescript-eslint/no-unused-vars
+  .actions((self) => ({
+    setUserData(value) {
+      self.userNickname = value.userName
+      self.avatarId = value.avatarNumber
+      self.userLevel = value.loyaltyLevelText
+    }
+  })) // eslint-disable-line @typescript-eslint/no-unused-vars
 
 // export const UserInformationStore = types
 //   .model('UserInformationStore', {

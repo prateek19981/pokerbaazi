@@ -13,6 +13,7 @@ export const CashGamesGroupListModel = types
     list: types.optional(types.array(CashGamesItemModel), []),
     filterDetails: types.optional(CashGamesGroupFilterModel, defaultFilterValues),
     isLoading: false,
+    isTimeoutError: false,
   })
   .views(self => ({
     get filteredList() {
@@ -36,6 +37,7 @@ export const CashGamesGroupListModel = types
       self.list = list
       self.filterDetails.setBuyInRange(list)
       self.isLoading = false
+      self.isTimeoutError = false
     }
 
     return { setList }
@@ -46,6 +48,7 @@ export const CashGamesGroupListModel = types
     })
 
     const subscribe = flow(function*() {
+      self.isTimeoutError = false
       self.isLoading = true
 
       const listener = data => {
@@ -62,7 +65,8 @@ export const CashGamesGroupListModel = types
         self.lobbyConnector.on('refreshCashGameGroup', listener)
         yield fetch()
       } catch (err) {
-        console.error('Error at getCashGameGroupList: ', err)
+        console.warn('Error at getCashGameGroupList: ', err)
+        self.isTimeoutError = true
         self.isLoading = false
         unsubscribe()
       }

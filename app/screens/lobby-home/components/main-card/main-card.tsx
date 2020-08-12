@@ -49,9 +49,9 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
       !!onViewTapped && onViewTapped(preset)
     }, [onViewTapped])
 
-    const _onSeatTapped = useCallback((e) => {
-      !!onSeatTapped && onSeatTapped(e)
-    }, [onSeatTapped])
+    // const _onSeatTapped = useCallback((e) => {
+    //   !!onSeatTapped && onSeatTapped(e)
+    // }, [onSeatTapped])
 
     const getToolTipIcon = (preset, showImage) => {
       if (preset !== 'freerolls') {
@@ -142,17 +142,16 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
                 </View>
               </TouchableOpacity>
             </View>
-
           )}
-
           <TouchableOpacity
             activeOpacity={activeOpacityBtn}
-            onPress={_onSeatTapped}
+            onPress={_onViewTapped}
             style={[
               styles.QuickSeatButtonContainer,
               {
                 backgroundColor: customProps.buttonBackgroundColor,
                 borderColor: customProps.buttonBorderColor,
+                zIndex: 100
               },
             ]}
           >

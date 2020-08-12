@@ -3,7 +3,7 @@ import { ScrollView, Text, View } from 'react-native'
 
 import { styles } from './commissions.styles'
 import { CardView } from '../../../../components'
-import { FilterButtons } from '..'
+import { FilterButtons } from '../real-cash/real-cash'
 import { colors } from '../../../../theme'
 
 export interface CommissionsScreenProps {

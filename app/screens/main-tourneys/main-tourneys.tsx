@@ -6,6 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { ScreenHeader } from '../../components'
 
 import { styles } from './main-tourneys.styles'
+import { colors, fonts } from '../../theme'
 
 import MyTickets from './assets/my-tickets.svg'
 import RegisteredTourneys from './assets/registered-tourneys.svg'

@@ -3,7 +3,7 @@ import { FunctionComponent, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { Tooltip } from 'react-native-elements'
 
-import { LobbyReconnectingLoader, IconHeader, ScreenHeader } from '../../components'
+import { LobbyReconnectingLoader, IconHeader, InternetError, ScreenHeader } from '../../components'
 import { colors } from '../../theme'
 import { useStores } from '../../models'
 
@@ -51,6 +51,8 @@ export const MainCashGames: FunctionComponent<MainCashGamesProps> = () => {
   const [isShowReconnectingLoader] = useState(false)
   const store = useStores()
 
+  const { isTimeoutError } = store.CashGameStore.groups
+
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ Icon, title }, index) => (
@@ -87,7 +89,11 @@ export const MainCashGames: FunctionComponent<MainCashGamesProps> = () => {
       />
       <FilterButtons filterDetails={store.CashGameStore.groups.filterDetails} />
       <View style={styles.ListContainer}>
-        <List connected={!isShowReconnectingLoader} groups={store.CashGameStore.groups} />
+        {
+          isTimeoutError
+            ? (<InternetError connectionStatus={() => {}} />)
+            : (<List connected={!isShowReconnectingLoader} groups={store.CashGameStore.groups} />)
+        }
       </View>
       {isShowReconnectingLoader && <LobbyReconnectingLoader visible={false} />}
     </View>

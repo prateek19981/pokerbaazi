@@ -25,12 +25,12 @@ const getMainCardInfo = () => {
   let showStats = false
   let showImage = false
 
-  if (Device.screenHeight >= 648 + 60) {
+  if (Device.screenHeight >= 678 + 60) {
     showStats = true
     showImage = true
-  } else if (Device.screenHeight >= 586 + 40) {
+  } else if (Device.screenHeight >= 616 + 40) {
     showImage = true
-  } else if (Device.screenHeight >= 446 + 50) {
+  } else if (Device.screenHeight >= 476 + 50) {
     showStats = true
   }
 
