@@ -1,4 +1,5 @@
 import { Platform } from 'react-native'
+import { fonts } from './fonts'
 
 /**
  * You can find a list of available fonts on both iOS and Android here:
@@ -18,12 +19,12 @@ export const typography = {
   /**
    * The primary font.  Used in most places.
    */
-  primary: Platform.select({ ios: 'FiraSans-Regular', android: 'FiraSans-Regular' }),
+  primary: Platform.select({ ios: fonts.regular, android: fonts.regular }),
 
   /**
    * An alternate font used for perhaps titles and stuff.
    */
-  secondary: Platform.select({ ios: 'FiraSans-Regular', android: 'FiraSans-Regular' }),
+  secondary: Platform.select({ ios: fonts.regular, android: fonts.regular }),
 
   /**
    * Lets get fancy with a monospace font!

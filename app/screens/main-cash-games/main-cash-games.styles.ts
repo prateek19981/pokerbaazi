@@ -12,37 +12,12 @@ export const styles = StyleSheet.create({
     height: '100%',
   } as ViewStyle,
 
-  BlurModalButton: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-  } as ViewStyle,
-
-  ButtonTitle: {
-    color: colors.palette.grey9E,
-    lineHeight: 17,
-    fontSize: 12,
-    marginVertical: 5,
-  } as TextStyle,
-
   ListContainer: {
     flex: 1,
   } as ViewStyle,
 
   // header
 
-  Header: {
-    backgroundColor: colors.palette.blue04,
-  } as ViewStyle,
-
-  HeaderRight: {
-    flexDirection: 'row',
-  } as ViewStyle,
-
-  IconBack: {
-    height: 40,
-    width: 40
-  },
   Icon: {
     justifyContent: 'flex-start',
     alignItems: 'flex-start',
@@ -58,38 +33,6 @@ export const styles = StyleSheet.create({
   },
 
   // ------------ modal-styles ----------- //
-
-  TitleText: {
-    fontSize: 16,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-    paddingLeft: 4,
-  } as TextStyle,
-
-  HeaderTextTriangle: {
-    marginTop: 6,
-    marginLeft: 3,
-    borderWidth: 5,
-    borderLeftColor: colors.palette.transparent,
-    borderRightColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.transparent,
-    borderTopColor: colors.palette.white,
-  } as TextStyle,
-
-  ActionsContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: -8,
-  } as ViewStyle,
-
-  IconStyle: {
-    height: 32,
-    width: 32,
-    marginHorizontal: 8,
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ImageStyle,
 
   HitSlop: {
     top: 4,

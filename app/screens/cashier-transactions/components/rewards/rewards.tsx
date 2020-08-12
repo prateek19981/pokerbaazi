@@ -2,7 +2,7 @@ import * as React from 'react'
 import { ScrollView, Text, View } from 'react-native'
 
 import { styles } from './rewards.styles'
-import { FilterButtons } from '..'
+import { FilterButtons } from '../real-cash/real-cash'
 import { CardView } from '../../../../components'
 
 export interface RewardsScreenProps {

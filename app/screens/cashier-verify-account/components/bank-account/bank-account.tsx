@@ -4,7 +4,6 @@ import { useRef, useState } from 'react'
 import {
   InteractionManager,
   Keyboard,
-  KeyboardAvoidingView,
   ScrollView,
   Text,
   TouchableOpacity,

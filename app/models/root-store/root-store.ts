@@ -94,6 +94,7 @@ export const RootStoreModel = types
             authToken,
           )
           if (loginSocketResponse.sessionId) {
+            self.UserInfoStore.setUserData(loginSocketResponse)
             SecureStore.setItemAsync(USER_ID, userId.toString()).catch(err => console.error(err))
             SecureStore.setItemAsync(USER_SESSION_ID, loginSocketResponse.sessionId.toString()).catch(err =>
               console.error(err),
