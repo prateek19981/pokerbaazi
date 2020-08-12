@@ -6,6 +6,7 @@ import data from './data/data.json'
 import { VictoryPie } from 'victory-native'
 import Modal from 'react-native-modal'
 import { colors } from '../../../app/theme'
+import Svg, {Circle} from 'react-native-svg'
 
 export interface ModalGameTableStatsProps {
   visible: boolean
@@ -126,18 +127,14 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
                 marginVertical: 5,
               }}
             >
-              <View>
-                <VictoryPie
-                  data={[
-                    { x: 1, y: '10%', label: '' },
-                    { x: 2, y: '40%', label: '' },
-                    { x: 3, y: '50%', label: '' },
-                  ]}
-                  colorScale={[colors.palette.green8B, colors.palette.orange43, colors.palette.red4E]}
-                  width={68 * 2}
-                  height={68 * 2}
-                  innerRadius={30}
-                />
+              <View style={{height: 140, width: 140}}>
+                <Svg width="100%" height="100%" viewBox="0 0 42 20" class="donut">
+                  <Circle class="donut-hole" cx="21" cy="10" r="10" fill="transparent"></Circle>
+                  <Circle class="donut-segment" cx="21" cy="10" r="10" fill="transparent" stroke="#00ff00" stroke-width="10" stroke-dasharray="85 15" stroke-dashoffset="25"></Circle>
+                  <Circle class="donut-segment" cx="21" cy="10" r="10" fill="transparent" stroke="#ff0000" stroke-width="10" stroke-dasharray="15 85" stroke-dashoffset="40"></Circle>
+
+              </Svg>
+
                 <View style={styles.Gauge}>
                   <Text style={styles.GaugeText}>60</Text>
                 </View>
