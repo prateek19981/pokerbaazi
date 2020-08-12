@@ -4,16 +4,25 @@ import { styles } from './table-modal-theme.styles'
 import Modal from 'react-native-modal'
 import { colors } from '../../theme'
 
+const sheart13 = require('./assets/heart-13.png')
+const club4 = require('./assets/club-4.png')
+const diamond13 = require('./assets/diamond-13.png')
+const heart13 = require('./assets/heart-13.png')
+const smallTable = require('./assets/small-table.png')
+const smallTable1 = require('./assets/small-table-1.png')
+const spade14 = require('./assets/spade-14.png')
+const club4small = require('./assets/club-4-small.png')
+
 interface ModalThemeProps {
   visible?: boolean
   toggleModal?: () => void
 }
 
 const cardImageSources = [
-  require('./assets/heart_13.png'),
-  require('./assets/club_4.png'),
-  require('./assets/diamond_13.png'),
-  require('./assets/heart_13.png'),
+  sheart13,
+  club4,
+  diamond13,
+  heart13,
 ]
 
 const themeTabItems = [
@@ -88,7 +97,7 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <Image style={{ alignSelf: 'center' }} source={require('./assets/small_table.png')} />
+            <Image style={{ alignSelf: 'center' }} source={smallTable}/>
           </View>
           <View style={styles.ThemesItems}>
             <Text style={styles.ThemesLabel}>{item.name}</Text>
@@ -126,7 +135,7 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <Image style={{ alignSelf: 'center' }} source={require('./assets/small_table.png')} />
+            <Image style={{ alignSelf: 'center' }} source={smallTable}/>
           </View>
           <View style={styles.ThemesItems}>
             <Text style={styles.ThemesLabel}>{item.name}</Text>
@@ -188,13 +197,13 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
         </View>
         <View style={styles.Container}>
           <View style={styles.TableView}>
-            <Image source={require('./assets/small_table_1.png')} />
+            <Image source={smallTable1}/>
             <View style={styles.CardView}>
-              <Image source={require('./assets/spade_14.png')} />
-              <Image source={require('./assets/club_4_small.png')} />
-              <Image source={require('./assets/spade_14.png')} />
-              <Image source={require('./assets/club_4_small.png')} />
-              <Image source={require('./assets/spade_14.png')} />
+              <Image source={spade14}/>
+              <Image source={club4small}/>
+              <Image source={spade14}/>
+              <Image source={club4small}/>
+              <Image source={spade14}/>
             </View>
           </View>
           <View style={styles.TabContainer}>

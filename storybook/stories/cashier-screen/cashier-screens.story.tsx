@@ -13,7 +13,12 @@ export const CashierScreen: React.FunctionComponent = () => {
   return (
     <Story>
       <UseCase text="Cashier Screen">
+        <Button title="Main" onPress={() => navigation.navigate('CashierMain')} containerStyle={{ margin: 10 }} />
         <Button title="Add Cash" onPress={() => navigation.navigate('CashierAddCash')} containerStyle={{ margin: 10 }} />
+        <Button title="Transactions" onPress={() => navigation.navigate('CashierTransactions')} containerStyle={{ margin: 10 }} />
+        <Button title="Transfer Funds" onPress={() => navigation.navigate('CashierTransferFunds')} containerStyle={{ margin: 10 }} />
+        <Button title="Verify Account" onPress={() => navigation.navigate('CashierVerifyAccount')} containerStyle={{ margin: 10 }} />
+        <Button title="Withdraw Funds" onPress={() => navigation.navigate('CashierWithdrawFunds')} containerStyle={{ margin: 10 }} />
       </UseCase>
     </Story>
   )
@@ -21,4 +26,3 @@ export const CashierScreen: React.FunctionComponent = () => {
 
 storiesOf('Poker Story', module)
   .add('Cashier', () => (<CashierScreen/>))
-

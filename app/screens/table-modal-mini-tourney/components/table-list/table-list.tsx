@@ -6,6 +6,8 @@ import { styles } from './table-list.styles'
 import { useObserver } from 'mobx-react-lite'
 import PlayerIcon from './assets/playerIcon.svg'
 
+const chips = require('./assets/chips.png')
+
 export interface TableListProps {
   players?: number
   min?: number
@@ -129,7 +131,7 @@ export const TableList: Component<TableListProps> = ({
             </View>
             <View style={styles.TableDetailsContainer}>
               <View style={styles.TableContentIcon}>
-                <Image source={require('./assets/Chips.png')} style={{ marginRight: 5 }} />
+                <Image source={chips} style={{ marginRight: 5 }} />
                 <Text style={styles.TableDetails}>
                   {item.min}K/{item.max}K
                 </Text>

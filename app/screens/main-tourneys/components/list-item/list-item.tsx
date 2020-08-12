@@ -19,6 +19,9 @@ import TournamentCardIcon from './assets'
 import { colors } from '../../../../theme'
 import { getDate, getTime, addKLCToNumber } from '../../../../utils/format'
 
+const cashGamesPlayersIcon = require('./assets/cash-games-players-icon.png')
+const cashGamesBuyInIcon = require('./assets/cash-games-buyIn-icon.png')
+
 export const ListItem: React.FunctionComponent<ListItemProps> = (
   props,
 ) => {
@@ -72,7 +75,7 @@ export const ListItem: React.FunctionComponent<ListItemProps> = (
                   <View>
                     <Image
                       style={styles.ContentIcon}
-                      source={require('./assets/cash-games-players-icon.png')}
+                      source={cashGamesPlayersIcon}
                     />
                     <Text style={styles.ContentValue}>{totalPlayersCount}</Text>
                   </View>
@@ -85,7 +88,7 @@ export const ListItem: React.FunctionComponent<ListItemProps> = (
                   <View style={styles.BuyInWrapper}>
                     <Image
                       style={[styles.ContentIcon, styles.ContentIconPosition]}
-                      source={require('./assets/cash-games-buyIn-icon.png')}
+                      source={cashGamesBuyInIcon}
                     />
                     <Text style={[styles.ContentValue, styles.BuyInValue, styles.ContentLineHeight]}>
                       {addKLCToNumber(minBuyInValue)}

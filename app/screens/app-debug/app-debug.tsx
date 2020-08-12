@@ -8,6 +8,9 @@ import { getVersion } from '../../utils'
 import { useStores } from '../../models'
 import { observer } from 'mobx-react-lite'
 
+const door = require('./assets/door.png')
+const bug = require('./assets/bug.png')
+
 const testID = 'StartScreen'
 export const AppDebug: React.FunctionComponent = observer(props => {
   const navigation = useNavigation()
@@ -48,7 +51,7 @@ export const AppDebug: React.FunctionComponent = observer(props => {
           <Text style={styles.LogoTextSuper}>TM</Text>
         </View>
         <View style={styles.Version}>
-          <Image style={styles.VersionBug} source={require('./assets/bug.png')} />
+          <Image style={styles.VersionBug} source={bug} />
           <Text style={styles.VersionLabel}>Debug Version</Text>
           <Text style={styles.VersionValue}>{version}</Text>
         </View>
@@ -62,7 +65,7 @@ export const AppDebug: React.FunctionComponent = observer(props => {
               style={styles.Card}
               onPress={() => navigation.navigate(item.path)}
             >
-              <Image style={styles.CardImage} source={require('./assets/door.png')} />
+              <Image style={styles.CardImage} source={door} />
               <View style={styles.CardContent}>
                 <Text style={styles.CardContentTitle}>{item.title}</Text>
                 <Text style={styles.CardContentDescription}>{item.description}</Text>
