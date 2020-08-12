@@ -28,14 +28,14 @@ export const styles = StyleSheet.create({
   ShadowWrapper: {
     marginHorizontal: 16,
     marginVertical: 8,
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 4.5,
+    // shadowColor: colors.palette.shadowColor,
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 2,
+    // },
+    // shadowOpacity: 0.25,
+    // shadowRadius: 3.84,
+    // elevation: 4.5,
   } as ViewStyle,
   ContentPadding: {
     paddingHorizontal: 16,
@@ -78,14 +78,14 @@ export const styles = StyleSheet.create({
     top: 7,
     left: 1,
     zIndex: 1,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
-    shadowOpacity: 0.22,
-    shadowRadius: 2.22,
-    elevation: 7,
+    // shadowColor: '#000',
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 1,
+    // },
+    // shadowOpacity: 0.22,
+    // shadowRadius: 2.22,
+    // elevation: 7,
     backgroundColor: colors.palette.transparent,
   } as ViewStyle,
 

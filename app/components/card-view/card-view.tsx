@@ -8,16 +8,18 @@ const MIN_ELEVATION = 1
 const MAX_ELEVATION = 20
 const DEFAULT_SPEED = 75
 
-export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
-  const { children, style, disabled, onPress, speed = DEFAULT_SPEED } = props
+export const RenderCardViewWithAnimation: React.FunctionComponent<CardViewProps> = memo(props => {
+  const { children, style, disabled, onPress, speed = DEFAULT_SPEED, shadowRatio = 1 } = props
 
-  const animated = useRef(new Animated.Value(0)).current
+  const animated = useRef(new Animated.Value(1)).current
+
+  const animatedShadow = Animated.multiply(animated, shadowRatio)
 
   const shadowActive = () => {
     Animated.timing(animated, {
       toValue: 1,
       duration: speed,
-      useNativeDriver: true,
+      useNativeDriver: false,
     }).start()
   }
 
@@ -25,31 +27,78 @@ export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
     Animated.timing(animated, {
       toValue: 0,
       duration: speed,
-      useNativeDriver: true,
+      useNativeDriver: false,
     }).start()
   }
-
+  const translateY = animated.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, -5],
+  })
   return (
     <Animated.View style={[
       styles.Container,
       style,
-      disabled ? styles.Disabled : shadow(animated),
+      disabled ? styles.Disabled : shadow(animatedShadow),
       {
         transform: [{
-          translateY: Animated.multiply(animated, -5)
+          translateY,
         }],
       },
     ]}>
       <TouchableOpacity
         disabled={disabled || !onPress}
         activeOpacity={1}
-        onPress={(onPress)}
-        onPressIn={shadowActive}
-        onPressOut={shadowInActive}
+        onPress={onPress}
+        onPressIn={shadowInActive}
+        onPressOut={shadowActive}
       >
         {children}
       </TouchableOpacity>
     </Animated.View>
-
   )
+})
+
+const renderCardViewWithTouchable = (children, style, disabled, onPress) => {
+  return (
+    <TouchableOpacity
+      style={[
+        styles.ContainerWithShadow,
+        style,
+      ]}
+      disabled={disabled || !onPress}
+      activeOpacity={0.6}
+      onPress={(onPress)}
+    >
+      {children}
+    </TouchableOpacity>)
+}
+
+const renderCardView = (children, style) => {
+  return (
+    <View style={[
+      styles.ContainerWithShadow,
+      style,
+    ]}>
+      {children}
+    </View>
+  )
+}
+
+export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
+  const { children, style, disabled, onPress, speed = DEFAULT_SPEED, isShowAnimation, isTouchable } = props
+
+  if (isShowAnimation) {
+    return (
+      <RenderCardViewWithAnimation
+        children={children}
+        style={style}
+        disabled={disabled}
+        onPress={onPress}
+        speed={speed}
+      />)
+  }
+
+  if (isTouchable) { return (renderCardViewWithTouchable(children, style, disabled, onPress))}
+
+  return (renderCardView(children, style))
 })

@@ -5,6 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { styles } from './entries.styles'
 import { useStores } from '../../../../models'
 import { getMoneyValue } from '../../../../utils/currency'
+import { CardView } from '../../../../components'
 
 const gamesChipIcon = require('../../assets/games-сhip.png')
 
@@ -17,7 +18,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
   const renderItem = useCallback(item => {
     return (
       <View style={styles.ItemContainer}>
-        <View style={styles.CardContainer}>
+        <CardView style={styles.CardContainer}>
           <View style={styles.FistItemRowContent}>
             <Text style={styles.TextParagraph}>{item.rank}</Text>
           </View>
@@ -28,7 +29,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
             <Image source={gamesChipIcon} style={styles.GamesChipIconStyle} />
             <Text style={styles.TextPrimaryBlack}>{getMoneyValue(item.walletAmount)}</Text>
           </View>
-        </View>
+        </CardView>
       </View>
     )
   }, [])

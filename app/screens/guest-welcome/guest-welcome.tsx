@@ -9,6 +9,7 @@ import { Device } from '../../utils'
 
 import PokerBaaziText from './assets/pokerbaazi-text.svg'
 import images from './assets'
+import { ScreenHeader } from '../../components'
 
 export interface LoginWelcomeScreenProps {
 }
@@ -20,6 +21,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
 
   return (
     <SafeAreaView style={styles.Root} edges={Device.isIOS ? ['bottom'] : []}>
+      <ScreenHeader title={'Register'} />
       <View style={styles.Root}>
         <View style={styles.UserInfoContainer}>
           <View style={styles.TopContainer}>

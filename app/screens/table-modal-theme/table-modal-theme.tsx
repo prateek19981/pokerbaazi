@@ -1,7 +1,5 @@
 import React, { FunctionComponent as Component, memo, useState } from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
-// import { useNavigation } from '@react-navigation/native'
-// import { useStores } from '../models'
 import { styles } from './table-modal-theme.styles'
 import Modal from 'react-native-modal'
 import { colors } from '../../../app/theme'
@@ -173,16 +171,6 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
     setTabActiveItems(copyList)
   }
 
-  // const renderItems = list => {
-  //   const tabs = { tab1: null, tab2: null, tab3: null }
-  //   for (let index = 0; index < list.length; index++) {
-  //     // if (list[index].isActive) {
-  //     tabs['tab' + index] = list[index].callee()
-  //     // }
-  //   }
-  //   return tabs
-  // }
-
   return (
     <Modal
       backdropColor={colors.palette.black90}
@@ -191,7 +179,6 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
       backdropOpacity={1}
       backdropTransitionOutTiming={0}
       swipeDirection={['down']}
-      // swipeThreshold={100}
       scrollOffset={10}
       propagateSwipe={true}
       hideModalContentWhileAnimating={true}
@@ -203,7 +190,6 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
       }}
       style={styles.Modal}
     >
-      {/* <View style={styles.Modal}> */}
       <View style={styles.Wrapper}>
         <View style={styles.Header}>
           <View style={styles.Nodge}/>
@@ -234,12 +220,11 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
             ))}
           </View>
           <View style={styles.ThemesContainer}>
-            {tabItemsList.map((tabs, index) => tabs.isActive && tabs.callee())}
+            {tabItemsList.map((tabs) => tabs.isActive && tabs.callee())}
           </View>
         </View>
         <View style={styles.Bottom}>{renderFooter()}</View>
       </View>
-      {/* </View> */}
     </Modal>
   )
 })

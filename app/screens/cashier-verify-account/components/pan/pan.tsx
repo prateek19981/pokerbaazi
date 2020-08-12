@@ -9,7 +9,7 @@ import VerifiedPan from './assets/verified-pan.svg'
 
 import { useFocusEffect } from '@react-navigation/native'
 
-import { BetterInput } from '../../../../components'
+import { BetterInput, CardView } from '../../../../components'
 
 export interface PanScreenProps {
 }
@@ -31,7 +31,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = (props) => {
   )
 
   let content = (
-    <View style={styles.PanForm}>
+    <CardView style={styles.PanForm}>
       <View style={styles.PanTextContainer}>
         <PanCard/>
         <Text style={styles.PanDetails}>Enter your PAN Details</Text>
@@ -57,13 +57,13 @@ export const Pan: React.FunctionComponent<PanScreenProps> = (props) => {
         style={styles.VerifyButtonContainer}>
         <Text style={styles.VerifyText}>VERIFY</Text>
       </TouchableOpacity>
-    </View>
+    </CardView>
   )
 
   if (underProcessPan) {
     content = (
       <View>
-        <View style={styles.UnderProcessPanCardView}>
+        <CardView style={styles.UnderProcessPanCardView}>
           <View style={styles.UnderProcessVerifiedContainer}>
             <View style={styles.PanIconTextView}>
               <PanCard/>
@@ -74,7 +74,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = (props) => {
             </View>
             <UnderProcess/>
           </View>
-        </View>
+        </CardView>
         <TouchableOpacity
           onPress={() => {
           }}
@@ -87,7 +87,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = (props) => {
 
   if (verifiedPan) {
     content = (
-      <View
+      <CardView
         /* eslint-disable-next-line react-native/no-color-literals */
         style={styles.VerifiedPanCardView}
       >
@@ -101,7 +101,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = (props) => {
           </View>
           <VerifiedPan/>
         </View>
-      </View>
+      </CardView>
     )
   }
 

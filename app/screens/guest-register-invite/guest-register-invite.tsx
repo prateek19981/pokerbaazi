@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { BetterInput, CardView } from '../../components'
+import { BetterInput, CardView, ScreenHeader } from '../../components'
 
 import { styles } from './guest-register-invite.styles'
 
@@ -65,6 +65,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
 
   return (
     <>
+      <ScreenHeader title={'Invite'} />
       <View style={styles.RegistrationBonusContainer}>
         <WalletIcon/>
         <View style={styles.RegistrationBonusTextContainer}>

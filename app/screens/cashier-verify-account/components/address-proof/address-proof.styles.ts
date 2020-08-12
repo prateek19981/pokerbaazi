@@ -19,6 +19,13 @@ export const styles = StyleSheet.create({
     marginRight: 7,
   } as ViewStyle,
 
+  DocumentNumberText: {
+   fontSize: 10,
+   fontFamily: fonts.regular,
+   color: colors.palette.grey90,
+   marginLeft: 10
+  },
+
   BackSideButtonPosition: {
     marginRight: 8,
   } as ViewStyle,
@@ -129,9 +136,11 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     flex: 1.2,
+    marginBottom: 17
   } as ViewStyle,
 
   ImageValidationNoteDescription: {
+    fontSize: 10,
     color: colors.palette.redD5,
   } as TextStyle,
 
@@ -165,6 +174,15 @@ export const styles = StyleSheet.create({
     marginHorizontal: 17,
     marginVertical: 17,
     backgroundColor: colors.palette.white,
+    borderRadius: 8,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4.5,
   } as ViewStyle,
 
   UploadDocumentButton: {

@@ -19,7 +19,7 @@ export const defaultFilterValues = {
   sortBy: SortByEnum.PLAYERS_HIGH_TO_LOW,
   gameType: { texas: false, plo: false, counter: 0 },
   blinds: { low: false, mid: false, high: false, counter: 0 },
-  buyInRange: { minBuyIn: 0, maxBuyIn: 300 },
+  buyInRange: { minBuyIn: 0, maxBuyIn: 300000 },
   totalFilterCount: 0,
 }
 
@@ -42,7 +42,7 @@ export const CashGamesGroupFilterModel = types
     }),
     buyInRange: types.model('buyInRange', {
       minBuyIn: 0,
-      maxBuyIn: 10,
+      maxBuyIn: 300000,
     }),
     totalFilterCount: types.integer,
   })

@@ -1,8 +1,5 @@
 import {
-  ImageStyle,
   StyleSheet,
-  TextStyle,
-  ViewStyle,
 } from 'react-native'
 import { colors, fonts } from '../../theme'
 
@@ -43,11 +40,8 @@ export const styles = StyleSheet.create({
   OkButtonContainer: {
     backgroundColor: colors.palette.black46,
     borderRadius: 5,
-    // bottom: 24,
     width: 113,
     height: 40,
-    // alignSelf: 'center',
-    // position: 'absolute'
     marginHorizontal: 5,
   },
   ButtonText: {
@@ -65,5 +59,5 @@ export const styles = StyleSheet.create({
     width: '90%',
     marginHorizontal: '5%',
     justifyContent: 'center',
-  }
+  },
 })

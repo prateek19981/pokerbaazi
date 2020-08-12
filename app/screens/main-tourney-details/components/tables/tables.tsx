@@ -6,6 +6,7 @@ import { styles } from './tables.styles'
 
 import TableNumbericon from '../../assets/icon/table-number-icon.svg'
 import { useStores } from '../../../../models'
+import { CardView } from '../../../../components'
 
 const userIcon = require('../../assets/user.png')
 const gamesChipIcon = require('../../assets/games-сhip.png')
@@ -25,7 +26,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer(() =>
 
     return (
       <View style={styles.ItemContainer}>
-        <View style={styles.ItemContentContainer}>
+        <CardView style={styles.ItemContentContainer}>
           <View style={styles.FirstItemOfRow}>
             <TableNumbericon style={styles.FirstItemOfRowIcon}/>
             <Text style={styles.FirstItemOfRowText}>No. {tableNumber}</Text>
@@ -40,7 +41,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer(() =>
               {item.minStake}/{item.maxStake}
             </Text>
           </View>
-        </View>
+        </CardView>
       </View>
     )
   }, [])

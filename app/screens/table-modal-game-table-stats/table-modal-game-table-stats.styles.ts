@@ -1,6 +1,5 @@
-import { Dimensions, ImageStyle, StyleSheet, TextStyle, View, ViewStyle } from 'react-native'
+import { Dimensions, StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../theme'
-import React from 'react'
 
 const screen = Dimensions.get('window')
 
@@ -15,59 +14,58 @@ export const styles = StyleSheet.create({
     height: screen.height,
     width: '80%',
     left: '20%',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
   },
   HeaderContainer: {
-    // flex: 1,
     flexDirection: 'row',
     marginVertical: 20,
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   TopButtonIcon: {
-    height: 20, //  * tableDimensions.ratio,
-    width: 20, // * tableDimensions.ratio,
-    marginRight: 5
+    height: 20,
+    width: 20,
+    marginRight: 5,
   },
   HeaderText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 16,
-    textAlign: 'center'
+    textAlign: 'center',
   },
   AntiBankingTimeContainer: {
     marginVertical: 10,
-    marginLeft: 10
+    marginLeft: 10,
   },
   AntiBankingTimeText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 10,
-    lineHeight: 12
+    lineHeight: 12,
   },
   ListHeaderContainer: {
     backgroundColor: colors.palette.black46,
     flexDirection: 'row',
     paddingHorizontal: 10,
-    justifyContent: 'flex-start'
+    justifyContent: 'flex-start',
   },
   ListHeaderTextLeft: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 16,
     textAlign: 'left',
-    marginLeft: 5
+    marginLeft: 5,
   },
   ListHeaderTextRight: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 16,
     textAlign: 'center',
-    marginLeft: 5
+    marginLeft: 5,
   },
   ContentListItem: {
     flexDirection: 'row',
     marginHorizontal: 10,
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
   } as ViewStyle,
   ContentListItemText: {
     color: colors.palette.white,
@@ -75,8 +73,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 14,
     textAlign: 'left',
-    marginLeft: 5
-    // alignSelf: 'center'
+    marginLeft: 5,
   },
   ContentTextForMe: {
     color: colors.palette.yellow85,
@@ -87,7 +84,6 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 14,
     textAlign: 'center',
-    // alignSelf: 'center'
   },
   ContentListRightItemText: {
     color: colors.palette.white,
@@ -95,7 +91,6 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 14,
     textAlign: 'center',
-    // alignSelf: 'center'
   },
   PieChartDiscriptionText: {
     color: colors.palette.white,
@@ -108,7 +103,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
   },
   StatsContainer: {
-    height: screen.height / 2
+    height: screen.height / 2,
   },
   Gauge: {
     position: 'absolute',

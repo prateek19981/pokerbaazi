@@ -3,6 +3,7 @@ import { useNavigation } from '@react-navigation/native'
 import { Image, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './app-debug.styles'
 import ArrowIcon from './assets/arrow.svg'
+import { CardView } from '../../components'
 import { getVersion } from '../../utils'
 import { useStores } from '../../models'
 import { observer } from 'mobx-react-lite'
@@ -25,18 +26,18 @@ export const AppDebug: React.FunctionComponent = observer(props => {
       title: 'Storybook Prototypes',
       description: 'Develop and prototype new components',
     },
-    {
-      enabled: true,
-      path: 'GuestSplash',
-      title: 'Guest',
-      description: 'Develop and prototype new components',
-    },
-    {
-      enabled: true,
-      path: 'CashierAddCash',
-      title: 'Cashier',
-      description: 'Develop and prototype new components',
-    },
+    // {
+    //   enabled: true,
+    //   path: 'GuestSplash',
+    //   title: 'Guest',
+    //   description: 'Develop and prototype new components',
+    // },
+    // {
+    //   enabled: true,
+    //   path: 'CashierAddCash',
+    //   title: 'Cashier',
+    //   description: 'Develop and prototype new components',
+    // },
     {
       enabled: false,
       path: 'Tests',
@@ -45,7 +46,7 @@ export const AppDebug: React.FunctionComponent = observer(props => {
     },
   ]
   return (
-    <>
+    <ScrollView contentContainerStyle={styles.Wrapper}>
       <View style={styles.Header}>
         <View style={styles.Logo}>
           <Text style={styles.LogoText}>PokerBaazi.com</Text>
@@ -60,11 +61,11 @@ export const AppDebug: React.FunctionComponent = observer(props => {
       {startLinks.map(
         (item, index) =>
           item.enabled && (
-            <TouchableOpacity
+            <CardView
               key={index}
+              isTouchable={true}
               style={styles.Card}
               onPress={() => navigation.navigate(item.path)}
-              activeOpacity={0.6}
             >
               <Image style={styles.CardImage} source={require('./assets/door.png')} />
               <View style={styles.CardContent}>
@@ -72,7 +73,7 @@ export const AppDebug: React.FunctionComponent = observer(props => {
                 <Text style={styles.CardContentDescription}>{item.description}</Text>
               </View>
               <ArrowIcon style={styles.CardContentArrow} />
-            </TouchableOpacity>
+            </CardView>
           ),
       )}
       {/* {rootStore.isLoggedIn ? ( */}
@@ -80,6 +81,6 @@ export const AppDebug: React.FunctionComponent = observer(props => {
       {/*    <Text>Logout</Text> */}
       {/*  </TouchableOpacity> */}
       {/* ) : null} */}
-    </>
+    </ScrollView>
   )
 })

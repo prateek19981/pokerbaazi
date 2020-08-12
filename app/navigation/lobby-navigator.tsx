@@ -11,6 +11,7 @@ import {
   LobbyExploreStub,
   LobbyCashierStub,
   LobbyMoreStub,
+  CashierMain
 } from '../screens'
 
 import { colors } from '../theme'
@@ -67,7 +68,7 @@ const LobbyTabsNavigator = () => {
       <LobbyTabs.Screen name="Home" component={LobbyHome} options={getTabOptions('home')}/>
       <LobbyTabs.Screen name="Rewards" component={LobbyRewardsStub} options={getTabOptions('rewards')}/>
       <LobbyTabs.Screen name="Explore" component={LobbyExploreStub} options={getTabOptions('explore')}/>
-      <LobbyTabs.Screen name="Cashier" component={LobbyCashierStub} options={getTabOptions('cashier')}/>
+      <LobbyTabs.Screen name="Cashier" component={CashierMain} options={getTabOptions('cashier')}/>
       <LobbyTabs.Screen name="More" component={LobbyMoreStub} options={getTabOptions('more')}/>
     </LobbyTabs.Navigator>
   )
