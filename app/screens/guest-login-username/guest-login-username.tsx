@@ -7,6 +7,7 @@ import {
   Text,
   TouchableOpacity,
   View,
+  StatusBar,
 } from 'react-native'
 
 import Facebook from './assets/facebook-logo.svg'
@@ -89,6 +90,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   return (
     <SafeAreaView style={styles.UserInfoContainer} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Username'} />
+      <StatusBar animated={true} barStyle={'light-content'} translucent={true}/>
       <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
         <CardView style={styles.CardWrapper}>
           <View style={styles.LoginButtonContainer}>

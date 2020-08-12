@@ -4,9 +4,11 @@ import { View, Text, Image, TouchableOpacity } from 'react-native'
 // import { useStores } from '../../models'
 import { styles } from './tourney-header.styles'
 import { useObserver } from 'mobx-react-lite'
-import Arrow from './assets/Arrow.svg'
+import Arrow from './assets/arrow.svg'
 import { colors } from '../../../../../app/theme'
 import { BlurView } from '@react-native-community/blur'
+
+const cup = require('./assets/cup.png')
 
 export interface GameTableTournamentHeaderProps {
   title?: string
@@ -113,7 +115,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = ({
                 <Text style={styles.Contents}>{ranking}</Text>
               </View>
               <View style={{ alignItems: 'center', flex: 1.2 }}>
-                <Image source={require('./assets/Cup.png')} />
+                <Image source={cup} />
                 <Text style={[styles.Contents, { fontSize: 24, color: colors.palette.yellow42 }]}>
                   15 LAC
                 </Text>

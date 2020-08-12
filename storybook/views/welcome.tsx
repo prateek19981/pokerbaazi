@@ -6,8 +6,9 @@ import { useNavigation } from '@react-navigation/native'
 
 const styles = StyleSheet.create({
   Container: {
-    padding: 50,
-    justifyContent: 'center',
+    paddingHorizontal: 50,
+    paddingVertical: 20,
+    flex: 1,
     alignItems: 'center',
   } as ViewStyle,
   Button: {
@@ -16,7 +17,6 @@ const styles = StyleSheet.create({
   } as ViewStyle,
   Welcome: {
     lineHeight: 24,
-    marginBottom: 24,
     textAlign: 'center',
   } as TextStyle,
 })

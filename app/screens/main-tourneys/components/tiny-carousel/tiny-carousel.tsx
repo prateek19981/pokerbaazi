@@ -6,6 +6,8 @@ import { useCallback } from 'react'
 import { styles } from './tiny-carousel.styles'
 import { LinearGradient } from 'expo-linear-gradient'
 
+const banner = require('../../assets/banner.png')
+
 export interface TinyCarouselProps {
   style?: ViewStyle | Array<ViewStyle>
   text?: string
@@ -16,7 +18,6 @@ const ENTRIES = ['banner-1', 'banner-2', 'banner-3']
 export const TinyCarousel: React.FunctionComponent<TinyCarouselProps> = (
   props,
 ) => {
-  const banner = require('../../assets/banner.png')
   const width = Dimensions.get('window').width
 
   const renderTinyItem = () => (

@@ -4,11 +4,11 @@ import { ActivityIndicator, Image, Text, View } from 'react-native'
 import { styles } from './internet-reconnect.styles'
 import { colors } from '../../theme'
 
+const logoIcon = require('./assets/pokerbaazi-logo.png')
+
 export interface LobbyReconnectingLoaderProps {
   visible?: boolean
 }
-
-const logoIcon = require('./assets/pokerbaazi-logo.png')
 
 export const LobbyReconnectingLoader: React.FunctionComponent<LobbyReconnectingLoaderProps> = props => {
   const { visible } = props
