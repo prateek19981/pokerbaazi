@@ -107,10 +107,7 @@ function extractData(this: TableConnector, response) {
     for (const value in Object.values(details)) {
       captionInfo.push({
         seatId: Number(details[value].tableIndex),
-        caption:
-          details[value].userAction === null
-            ? details[value].userFold && 'Fold'
-            : details[value].userAction,
+        caption: details[value].userAction === null ? details[value].userFold && 'Fold' : details[value].userAction,
         playerId: details[value].userId,
       })
     }

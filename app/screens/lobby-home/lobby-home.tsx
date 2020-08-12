@@ -11,7 +11,7 @@ import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { MainCard, TinyCard } from './components'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '../../models'
-import { ScreenHeader } from '../../components/screen-header/screen-header'
+import { ScreenHeader } from '../../components'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void

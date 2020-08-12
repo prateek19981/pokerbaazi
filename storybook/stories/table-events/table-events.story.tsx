@@ -21,7 +21,7 @@ storiesOf('Poker Story', module).add('Table Events', () => {
   useEffect(() => {
     ;(async () => {
       if (store.isLoggedIn) {
-        const tableId = await store.createGameTableConnection(103339, 1, 1, 1)
+        const tableId = await store.createGameTableConnection(100406, 1, 1, 1)
         setTableId(table => table.concat([tableId]))
       }
     })()
@@ -42,7 +42,7 @@ storiesOf('Poker Story', module).add('Table Events', () => {
 
   const leaveTable = id => {
     if (tableId.length > 1) {
-      setTableId(table => table.filter((ele) => ele !== id))
+      setTableId(table => table.filter(ele => ele !== id))
       store.removeGameTableConnection(id)
     } else console.log('Cannot leave table')
   }
@@ -59,29 +59,31 @@ storiesOf('Poker Story', module).add('Table Events', () => {
               }
             }}
           >
-            <Plus fill={'white'}/>
+            <Plus fill={'white'} />
           </TouchableOpacity>
           <TouchableOpacity
             onPress={async () => {
               leaveTable(tableId[tableId.length - 1])
             }}
           >
-            <Minus fill={'white'}/>
+            <Minus fill={'white'} />
           </TouchableOpacity>
         </View>
-      )
+      ),
     })
   })
 
-  return (store.isLoggedIn && tableId.length) ? (
+  return store.isLoggedIn && tableId.length ? (
     <Tab.Navigator>
-      {tableId.map((id, index) => (<Tab.Screen
-        key={`table_${id}`}
-        name={`Table_${id}`}
-        component={Screen}
-        initialParams={{ tableId: id }}
-        options={{ tabBarLabel: `Table ${index + 1}` }}
-      />))}
+      {tableId.map((id, index) => (
+        <Tab.Screen
+          key={`table_${id}`}
+          name={`Table_${id}`}
+          component={Screen}
+          initialParams={{ tableId: id }}
+          options={{ tabBarLabel: `Table ${index + 1}` }}
+        />
+      ))}
     </Tab.Navigator>
   ) : (
     <View style={styles.Empty}>

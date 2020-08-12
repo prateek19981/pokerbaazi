@@ -15,6 +15,22 @@ export const styles = StyleSheet.create({
     marginTop: 30
   },
 
+  RightComponent: {
+    width: 85,
+    height: 25,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: colors.palette.white,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+
+  RightComponentText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.white
+  },
+
   VerifyButton: {
     width: 92,
     height: 21,

@@ -1,22 +1,14 @@
 import React, { FunctionComponent as Component, useEffect, useState, memo } from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
-
 import { styles } from './table-modal-rebuy.styles'
 import { TableModalRebuyProps } from './table-modal-rebuy.props'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
-// import { Color } from '../../../app/utils/colors'
 import Modal from 'react-native-modal'
 import { colors } from '../../../app/theme'
 
-/**
- * This is a React functional component, ready to
- *
- * Component description here for TypeScript tips.
- */
 export const TableModalRebuy: Component<TableModalRebuyProps> = memo(
   ({ routeKey, ...props }) => {
     const [progressPercents, setProgressPercents] = useState(0)
-
     useEffect(() => {
       let timeout
       if (progressPercents / 5 < 20) {
@@ -29,8 +21,6 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(
         clearTimeout(timeout)
       }
     }, [progressPercents])
-
-    // routeKey = props.route.params.routeKey
 
     return (
       <Modal
@@ -46,16 +36,14 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(
         backdropOpacity={1}
         backdropTransitionOutTiming={0}
         swipeDirection={['down']}
-        // swipeThreshold={100}
         scrollOffset={10}
         propagateSwipe={true}
         hideModalContentWhileAnimating={true}
         style={styles.Modal}
       >
-        {/* <View style={styles.Modal}> */}
         <View style={styles.Wrapper}>
           <View style={styles.Header}>
-            <View style={styles.Nodge} />
+            <View style={styles.Nodge}/>
             <Text style={styles.Title}>Re-buy</Text>
           </View>
           <View style={styles.Container}>
@@ -71,9 +59,8 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(
                   width={2}
                   fill={progressPercents}
                   tintColor={colors.palette.blue06}
-                  backgroundColor={colors.palette.black1a}
-                  children={() => <Text style={styles.ProgressNumber}>{progressPercents / 5}</Text>}
-                />
+                  backgroundColor={colors.palette.black1A}/>
+                children={() => <Text style={styles.ProgressNumber}>{progressPercents / 5}</Text>}
               </View>
             </View>
             {routeKey === 'Re-buy' ? (
@@ -96,22 +83,24 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(
 
             {routeKey === 'Re-buy' ? (
               <View style={styles.TopUpButtonContainer}>
-                <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={() => {}}>
+                <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={() => {
+                }}>
                   <Text style={styles.TopUpButtonText}>Rebuy</Text>
                 </TouchableOpacity>
               </View>
             ) : (
               <View style={styles.TopUpDoubleButtonContainer}>
-                <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={() => {}}>
+                <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={() => {
+                }}>
                   <Text style={styles.TopUpButtonText}>Rebuy</Text>
                 </TouchableOpacity>
-                <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={() => {}}>
+                <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={() => {
+                }}>
                   <Text style={styles.TopUpButtonText}>Double Rebuy</Text>
                 </TouchableOpacity>
               </View>
             )}
           </View>
-          {/* </View> */}
         </View>
       </Modal>
     )

@@ -20,7 +20,6 @@ export const styles = StyleSheet.create({
   },
   Container: {
     backgroundColor: colors.palette.white02,
-    // minHeight: 150,
   },
   Header: {
     borderBottomColor: colors.palette.black15,
@@ -70,14 +69,12 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.white,
     lineHeight: 17,
-    // marginVertical: 7,
   },
   TopUpText: {
     fontSize: 16,
     fontFamily: fonts.regular,
     color: colors.palette.white,
     lineHeight: 19,
-    // marginVertical: 7,
   },
   TopUpContainer: {
     flexDirection: 'row',
@@ -106,7 +103,6 @@ export const styles = StyleSheet.create({
 
   TopUpDoubleContainer: {
     flexDirection: 'row',
-    // justifyContent: 'center',
     marginLeft: 25,
     alignItems: 'center',
     marginTop: 40,

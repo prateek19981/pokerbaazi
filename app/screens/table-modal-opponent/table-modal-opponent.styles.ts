@@ -1,4 +1,4 @@
-import { Dimensions, ImageStyle, TextStyle, ViewStyle, StyleSheet } from 'react-native'
+import { Dimensions, TextStyle, ViewStyle, StyleSheet } from 'react-native'
 import { colors, fonts } from '../../theme'
 
 export const styles = StyleSheet.create({
@@ -16,7 +16,6 @@ export const styles = StyleSheet.create({
 
   ModalStyle: {
     margin: 0,
-    // justifyContent: 'center',
     zIndex: 400
   } as ViewStyle,
 
@@ -24,7 +23,7 @@ export const styles = StyleSheet.create({
     width: Dimensions.get("window").width,
     backgroundColor: colors.palette.black18,
     borderWidth: 2,
-    borderColor: colors.palette.black4e
+    borderColor: colors.palette.black4E
   } as ViewStyle,
 
   UserDetailContainer: {
@@ -33,7 +32,7 @@ export const styles = StyleSheet.create({
 
   StatisticHeader: {
     height: 38,
-    backgroundColor: colors.palette.black1c,
+    backgroundColor: colors.palette.black1C,
     flexDirection: "row"
   } as ViewStyle,
 
@@ -113,7 +112,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BlueBarView: {
-    backgroundColor: colors.palette.bluee7,
+    backgroundColor: colors.palette.blueE7,
     width: 65,
     height: 2,
     position: "absolute",
@@ -161,7 +160,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CategoryText: {
-    color: colors.palette.grey9a,
+    color: colors.palette.grey9A,
     lineHeight: 13,
     fontSize: 11,
     fontFamily: fonts.regular
@@ -180,7 +179,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ProgressText: {
-    color: colors.palette.grey9a,
+    color: colors.palette.grey9A,
     lineHeight: 11,
     fontSize: 9,
     fontFamily: fonts.regular
@@ -194,7 +193,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ProgressTextBlue: {
-    color: colors.palette.bluee3,
+    color: colors.palette.blueE3,
     lineHeight: 17,
     fontSize: 14,
     fontFamily: fonts.regular
@@ -223,7 +222,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   BlueProgressBarText: {
-    color: colors.palette.bluee3,
+    color: colors.palette.blueE3,
     lineHeight: 13,
     fontSize: 11,
     fontFamily: fonts.regular,
@@ -239,7 +238,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   BluePercentageText: {
-    color: colors.palette.bluee3,
+    color: colors.palette.blueE3,
     lineHeight: 17,
     fontSize: 14,
     fontFamily: fonts.regular,
@@ -287,7 +286,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   StaticText: {
-    color: colors.palette.grey9a,
+    color: colors.palette.grey9A,
     lineHeight: 14,
     fontSize: 12,
     fontFamily: fonts.regular,
@@ -311,7 +310,7 @@ export const styles = StyleSheet.create({
     width: Dimensions.get("window").width,
     backgroundColor: colors.palette.black18,
     borderWidth: 2,
-    borderColor: colors.palette.black4e,
+    borderColor: colors.palette.black4E,
     marginTop: "16%"
   } as ViewStyle,
 
@@ -332,7 +331,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   StaticNoteText: {
-    color: colors.palette.grey9a,
+    color: colors.palette.grey9A,
     lineHeight: 14,
     fontSize: 12,
     fontFamily: fonts.regular,
@@ -357,7 +356,7 @@ export const styles = StyleSheet.create({
   SaveButton: {
     height: 35,
     width: 115,
-    backgroundColor: colors.palette.green4e,
+    backgroundColor: colors.palette.green4E,
     justifyContent: "center",
     alignItems: "center"
   } as ViewStyle,
@@ -370,7 +369,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   LottieContainer: {
-    backgroundColor: colors.palette.black1c,
+    backgroundColor: colors.palette.black1C,
     width: Dimensions.get("window").width,
     height: 219
   } as ViewStyle,

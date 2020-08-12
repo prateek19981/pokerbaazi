@@ -1,5 +1,3 @@
-import { KeyboardTypeOptions } from 'react-native'
-
 export interface TableModalOpponentProps {
   /**
    * route from which you are opening the popup ( routeName = CashGame for CASH_GAME_LIST ) ( routeName = Tournament for TOURNAMENT_LIST )
@@ -17,7 +15,7 @@ export interface TableModalOpponentProps {
   toggleModal?: (arg) => void
 
   /**
-   * Visiblity of popup
+   * Visibility of popup
    */
 
   visible: boolean

@@ -1,8 +1,5 @@
 import React, { FunctionComponent as Component, memo } from 'react'
-import { observer } from 'mobx-react-lite'
-import { ViewStyle, Text, View, Image, TouchableOpacity, TextInput } from 'react-native'
-// import { useNavigation } from '@react-navigation/native'
-// import { useStores } from '../models'
+import { Text, View, TouchableOpacity } from 'react-native'
 import { styles } from './table-modal-addon.styles'
 import Modal from 'react-native-modal'
 import { colors } from '../../../app/theme'
@@ -22,7 +19,6 @@ export const TableModalAddon: Component<TableModalAddonProps> = memo(({ balance 
       backdropOpacity={1}
       backdropTransitionOutTiming={0}
       swipeDirection={['down']}
-      // swipeThreshold={100}
       scrollOffset={10}
       propagateSwipe={true}
       hideModalContentWhileAnimating={true}
@@ -36,7 +32,7 @@ export const TableModalAddon: Component<TableModalAddonProps> = memo(({ balance 
     >
       <View style={styles.Wrapper}>
         <View style={styles.Header}>
-          <View style={styles.Nodge} />
+          <View style={styles.Nodge}/>
           <Text style={styles.Title}>Add-on</Text>
         </View>
         <View style={styles.Container}>
@@ -50,7 +46,8 @@ export const TableModalAddon: Component<TableModalAddonProps> = memo(({ balance 
           </View>
 
           <View style={styles.TopUpButtonContainer}>
-            <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={() => {}}>
+            <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={() => {
+            }}>
               <Text style={styles.TopUpButtonText}>Rebuy</Text>
             </TouchableOpacity>
           </View>

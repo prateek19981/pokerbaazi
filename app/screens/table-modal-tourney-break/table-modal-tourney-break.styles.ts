@@ -1,4 +1,4 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet } from 'react-native'
 import { colors, fonts } from '../../theme'
 
 export const styles = StyleSheet.create({
@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
   },
   TimerColon: {
     fontSize: 17,
-    color: 'white',
+    color: colors.palette.white,
     textAlign: 'center',
     marginLeft: 3,
   },
@@ -46,20 +46,17 @@ export const styles = StyleSheet.create({
     marginLeft: 3,
   },
   TimerLabel: {
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: 'FireSans-Regular',
     fontSize: 29,
     textAlign: 'center',
     color: colors.palette.black,
     lineHeight: 39,
   },
   Modal: {
-    // backgroundColor: 'green',
     justifyContent: 'center',
     margin: 0,
-    // flex: 1,
   },
   TimerContainer: {
-    // flex: 1,
     alignItems: 'center',
   },
   AddOnButtonContainer: {
@@ -67,9 +64,7 @@ export const styles = StyleSheet.create({
     bottom: 30,
     left: 0,
     right: 0,
-    // flex: 0.5,
     alignItems: 'center',
-    // justifyContent: 'flex-end',
     paddingBottom: 34,
   },
 })

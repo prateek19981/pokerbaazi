@@ -11,12 +11,7 @@ import { UserProfit } from './user-profit'
 import { RoomConfig } from './room-config'
 import { UserAction } from './user-action'
 import { ThemeEngineDetails } from './theme-engine'
-import {
-  eventsWithAnimation,
-  getDealerCards,
-  getNumberOfCards,
-  getWinnerSeatIndices,
-} from './utils'
+import { eventsWithAnimation, getDealerCards, getNumberOfCards, getWinnerSeatIndices } from './utils'
 
 /**
  * All the states required for the game table.
@@ -526,12 +521,7 @@ export const GameTable = types
   }))
   .views(self => ({
     get tableConnector() {
-      return self.lobbyConnector.getTableConnector(
-        self.roomId,
-        self.tournamentId,
-        self.serverId,
-        self.lobbyId,
-      )
+      return self.lobbyConnector.getTableConnector(self.roomId, self.tournamentId, self.serverId, self.lobbyId)
     },
   }))
   .actions(self => ({
@@ -603,8 +593,7 @@ export const GameTable = types
   .actions(self => ({
     populateFieldsFromResponse(identifier: string, data: any) {
       if (!data) return
-      eventsWithAnimation[identifier] &&
-        self.emitDataToAnimationApi(eventsWithAnimation[identifier], data)
+      eventsWithAnimation[identifier] && self.emitDataToAnimationApi(eventsWithAnimation[identifier], data)
       try {
         for (const [key, value] of Object.entries(data)) {
           if (key === 'totalPotAmount' && value === null) continue
@@ -675,9 +664,7 @@ export const GameTable = types
       })
       tableConnector.on(SFSMethods.BACK_ACTION, data => self.setUserStatedBadge(data, ''))
 
-      tableConnector.on(SFSMethods.SITOUT, data =>
-        self.setUserStatedBadge(data, TABLE_EVENTS.SIT_OUT),
-      )
+      tableConnector.on(SFSMethods.SITOUT, data => self.setUserStatedBadge(data, TABLE_EVENTS.SIT_OUT))
 
       tableConnector.on(SFSMethods.WINNER_BALANCE, data => self.updateUserBalance(data))
       tableConnector.on(SFSMethods.RESET_USER_BADGE, () => self.resetBadge())
@@ -702,21 +689,13 @@ export const GameTable = types
       })
 
       Object.keys(eventsWithAnimation).forEach(eventKey => {
-        tableConnector.on(eventKey, data =>
-          self.emitDataToAnimationApi(eventsWithAnimation[eventKey], data),
-        )
+        tableConnector.on(eventKey, data => self.emitDataToAnimationApi(eventsWithAnimation[eventKey], data))
       })
     })
 
     const init = flow(function*() {
       try {
-        tableConnector.init(
-          self.roomId,
-          self.tournamentId,
-          self.serverId,
-          self.gameType,
-          self.lobbyId,
-        )
+        tableConnector.init(self.roomId, self.tournamentId, self.serverId, self.gameType, self.lobbyId)
       } catch (err) {
         console.error('Could not init(): ', err)
       }
@@ -810,11 +789,7 @@ export const GameTable = types
       }
     })
 
-    const setWaitForBigBlindState = flow(function*(
-      isAutoPost: boolean,
-      status: string,
-      seatId: number,
-    ) {
+    const setWaitForBigBlindState = flow(function*(isAutoPost: boolean, status: string, seatId: number) {
       try {
         tableConnector.autoPostBBRStateRequest(
           self.roomId,
@@ -848,15 +823,7 @@ export const GameTable = types
       clickAction: string,
     ) {
       try {
-        tableConnector.updatePlayerNotes(
-          userName,
-          self.roomId,
-          message,
-          color,
-          type,
-          self.gameType,
-          clickAction,
-        )
+        tableConnector.updatePlayerNotes(userName, self.roomId, message, color, type, self.gameType, clickAction)
       } catch (err) {
         console.error('Error at playerNotes() in game-table-model ', err)
       }
@@ -951,13 +918,7 @@ export const GameTable = types
 
     const autoReBuyUserChips = flow(function*(finalReBuy, doubleReBuy, leaveTourney) {
       try {
-        tableConnector.autoReBuyUserChips(
-          self.roomId,
-          self.gameType,
-          finalReBuy,
-          doubleReBuy,
-          leaveTourney,
-        )
+        tableConnector.autoReBuyUserChips(self.roomId, self.gameType, finalReBuy, doubleReBuy, leaveTourney)
       } catch (err) {
         console.error('Error at autoReBuyUserChips() in game-table-model ', err)
       }
@@ -1013,12 +974,9 @@ export const GameTable = types
 
     const getSimilarTable = flow(function*() {
       try {
-        const res = yield self.lobbyConnector.getSimilarTable(
-          self.roomId,
-          self.gameType,
-          self.lobbyId,
-        )
+        const res = yield self.lobbyConnector.getSimilarTable(self.roomId, self.gameType, self.lobbyId)
         if (res) {
+          // @ts-ignore
           return getParent<RootStore>(self, 2).createGameTableConnection(
             res.id,
             res.tournamentId,

@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { storiesOf } from '@storybook/react-native'
-import { Story, UseCase } from './../../views'
+import { Story, UseCase } from '../../views'
 import SvgImage from './assets/svg-image.svg'
 
 declare const module
