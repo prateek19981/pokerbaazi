@@ -1,7 +1,5 @@
 import React, { FunctionComponent as Component, memo, useState } from 'react'
-import { Text, View } from 'react-native'
-// import { useNavigation } from "@react-navigation/native"
-// import { useStores } from "../models"
+import { View } from 'react-native'
 import { styles } from './table-modals.styles'
 
 import { Button } from 'react-native-elements'
@@ -19,7 +17,7 @@ import {
   TableModalTourneyBreak,
   TableModalTourneyRebuy,
   TableModalTourney,
-} from './../../../app/screens'
+} from '../../../app/screens'
 
 interface TableModalsProps {
   visible: boolean
@@ -66,16 +64,10 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
         />
       </View>
       <View style={{ opacity: showTopupPopup ? 1 : 0 }}>
-        <TableModalTopup
-          visible={showTopupPopup}
-          toggleModal={() => setTopupPopup(!showTopupPopup)}
-        />
+        <TableModalTopup visible={showTopupPopup} toggleModal={() => setTopupPopup(!showTopupPopup)} />
       </View>
       <View style={{ opacity: showRebuyPopup ? 1 : 0 }}>
-        <TableModalTourneyRebuy
-          visible={showRebuyPopup}
-          toggleModal={() => setRebuyPopup(!showRebuyPopup)}
-        />
+        <TableModalTourneyRebuy visible={showRebuyPopup} toggleModal={() => setRebuyPopup(!showRebuyPopup)} />
       </View>
       <View style={{ opacity: showBreakPopup ? 1 : 0 }}>
         <TableModalTourneyBreak
@@ -85,10 +77,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
         />
       </View>
       <View style={{ opacity: showAddonPopup ? 1 : 0 }}>
-        <TableModalAddon
-          visible={showAddonPopup}
-          toggleModal={() => setAddonPopup(!showAddonPopup)}
-        />
+        <TableModalAddon visible={showAddonPopup} toggleModal={() => setAddonPopup(!showAddonPopup)} />
       </View>
       <View style={{ opacity: showBlindPopup ? 1 : 0 }}>
         <TableModalTourney
@@ -122,16 +111,10 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
         />
       </View>
       <View style={{ opacity: showCommonPopup ? 1 : 0 }}>
-        <TableModalCommon
-          visible={showCommonPopup}
-          toggleModal={() => setCommonPopup(!showCommonPopup)}
-        />
+        <TableModalCommon visible={showCommonPopup} toggleModal={() => setCommonPopup(!showCommonPopup)} />
       </View>
       <View style={{ opacity: showThemePopup ? 1 : 0 }}>
-        <TableModalTheme
-          visible={showThemePopup}
-          toggleModal={() => setThemePopup(!showThemePopup)}
-        />
+        <TableModalTheme visible={showThemePopup} toggleModal={() => setThemePopup(!showThemePopup)} />
       </View>
       <View style={{ opacity: showMiniLobbyPopup ? 1 : 0 }}>
         <TableModalMiniTourney
@@ -146,29 +129,130 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
         />
       </View>
       <View style={{ opacity: showGameStats ? 1 : 0 }}>
-        <TableModalGameTableStats
-          visible={showGameStats}
-          toggleModal={() => setGameStats(!showGameStats)}
-        />
+        <TableModalGameTableStats visible={showGameStats} toggleModal={() => setGameStats(!showGameStats)} />
       </View>
       <View style={styles.MarkupContainer}>
-        <Button title="Opponent" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setOpponentPopup(true) }}/>
-        <Button title="Self" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setSelfPopup(true) }}/>
-        <Button title="Topup" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setTopupPopup(true) }}/>
-        <Button title="Rebuy" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setRebuyPopup(true) }}/>
-        <Button title="Break" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setBreakPopup(true) }}/>
-        <Button title="Addon" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setAddonPopup(true) }}/>
-        <Button title="Blind" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setBlindPopup(true) }}/>
-        <Button title="ITM" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setItmPopup(true) }}/>
-        <Button title="Bounty" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setBountyPopup(true) }}/>
-        <Button title="Rebuy" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setDoubleRebuyPopup(true) }}/>
-        <Button title="Theme" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setThemePopup(true) }}/>
-        <Button title="Common Popup" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setCommonPopup(true) }}/>
-        <Button title="Mini Lobby" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setMiniLobbyPopup(true) }}/>
-        <Button title="Settings" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setTableSettingsPopup(true) }}/>
-        <Button title="Game Stats" containerStyle={styles.MarkupButton} onPress={() => { setModalLayer(false); setGameStats(true) }}/>
+        <Button
+          title="Opponent"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setOpponentPopup(true)
+          }}
+        />
+        <Button
+          title="Self"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setSelfPopup(true)
+          }}
+        />
+        <Button
+          title="Topup"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setTopupPopup(true)
+          }}
+        />
+        <Button
+          title="Rebuy"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setRebuyPopup(true)
+          }}
+        />
+        <Button
+          title="Break"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setBreakPopup(true)
+          }}
+        />
+        <Button
+          title="Addon"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setAddonPopup(true)
+          }}
+        />
+        <Button
+          title="Blind"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setBlindPopup(true)
+          }}
+        />
+        <Button
+          title="ITM"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setItmPopup(true)
+          }}
+        />
+        <Button
+          title="Bounty"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setBountyPopup(true)
+          }}
+        />
+        <Button
+          title="Rebuy"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setDoubleRebuyPopup(true)
+          }}
+        />
+        <Button
+          title="Theme"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setThemePopup(true)
+          }}
+        />
+        <Button
+          title="Common Popup"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setCommonPopup(true)
+          }}
+        />
+        <Button
+          title="Mini Lobby"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setMiniLobbyPopup(true)
+          }}
+        />
+        <Button
+          title="Settings"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setTableSettingsPopup(true)
+          }}
+        />
+        <Button
+          title="Game Stats"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setGameStats(true)
+          }}
+        />
       </View>
     </View>
   )
-},
-)
+})

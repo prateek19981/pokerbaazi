@@ -2,9 +2,9 @@ import React, { FunctionComponent as Component, memo, useCallback, useState } fr
 import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native'
 import Modal from 'react-native-modal'
 import { styles } from './table-modal-topup.styles'
-import { RangeSlider } from '../../../app/components/range-slider/range-slider'
+import { RangeSlider } from '../../components'
 import { debounce } from 'lodash'
-import { colors } from '../../../app/theme'
+import { colors } from '../../theme'
 
 interface ModalTopUpProps {
   balance?: string
@@ -13,19 +13,19 @@ interface ModalTopUpProps {
   toggleModal: () => void
 }
 
-const maxValue = 50000
-const maxValueStr = '50000'
-const minValue = 5000
-const minValueStr = '5000'
+const maxValue = 40000
+const maxValueStr = '40000'
+const minValue = 4000
+const minValueStr = '4000'
 const minBuyin = 200
 const maxBuyin = 400
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 Image.resolveAssetSource(sliderThumb)
+
 export const TableModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24.52K', title = '(NLH)', ...props }) => {
   const [sliderContent, setSliderContent] = useState(minValueStr)
 
-  const sliderReset = () => {
-  }
+  const sliderReset = () => {}
 
   const setSliderValue = (value: number) => {
     setSliderContent(value + '')
@@ -67,9 +67,9 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24
     >
       <View style={styles.Wrapper}>
         <View style={styles.Header}>
-          <View style={styles.Nodge}/>
+          <View style={styles.Nodge} />
           <View style={styles.TitleContainer}>
-            <Image source={require('./assets/chips/Chips.png')}/>
+            <Image source={require('./assets/chips/Chips.png')} />
             <Text style={styles.Title}>
               {minBuyin}/{maxBuyin}
               {title}
@@ -123,11 +123,7 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24
           </View>
 
           <View style={styles.TopUpButtonContainer}>
-            <TouchableOpacity
-              activeOpacity={0.3}
-              style={styles.TopUpButton}
-              onPress={sliderReset}
-            >
+            <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={sliderReset}>
               <Text style={styles.TopUpButtonText}>Top-up</Text>
             </TouchableOpacity>
           </View>

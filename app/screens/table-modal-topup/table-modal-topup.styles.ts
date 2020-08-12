@@ -85,7 +85,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
   SmallText: {
     color: colors.palette.white,
-    fontFamily: 'FireSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 12,
     paddingHorizontal: 0,
     paddingVertical: 0,

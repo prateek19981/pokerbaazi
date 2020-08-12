@@ -23,6 +23,7 @@ storiesOf('Poker Story', module).add('Table Events', () => {
       try {
         if (store.isLoggedIn) {
           const tableId = await store.createGameTableConnection(100406, 1, 1, 1)
+          await store.CashGameStore.groups.fetch()
           setTableId(table => table.concat([tableId]))
         }
       } catch (error) {
