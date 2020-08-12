@@ -18,9 +18,10 @@ if [$IS_IOS] then
     rm -rf ./ios/Pods
     rm -rf ./ios/Podfile.lock
     pod install --repo-update --project-directory=./ios
-else
-    npx jetify
 fi
+
+$IS_ANDROIS && npx jetify
+
 
 function killMetro {
  lsof -n -i4TCP:$RCT_METRO_PORT | sed '1 d' | awk '{print $2}' | xargs kill -9

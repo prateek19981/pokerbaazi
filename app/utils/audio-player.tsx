@@ -11,7 +11,7 @@ const loadSound = async (id: string, source?: string | number): Promise<void | A
   const asset = Asset.fromModule(source)
   assets[id] = asset.downloadAsync().then(() => {
     assets[id] = asset
-  }).catch((err) => {
+  }).catch(() => {
     delete assets[id]
   })
   return assets[id]
