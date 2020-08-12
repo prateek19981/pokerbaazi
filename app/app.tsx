@@ -22,8 +22,8 @@ import { RootStore, RootStoreProvider, setupRootStore } from './models'
 import * as SplashScreen from 'expo-splash-screen'
 import { AppUpdate } from './screens'
 
-// import { loadSounds } from './utils/audio-player'
-// import sounds from './stories/audio-player/assets/sounds'
+import { AudioPlayer } from './utils/audio-player'
+import sounds from '../storybook/stories/audio-player/assets/sounds'
 
 // This puts screens in a native ViewController or Activity. If you want fully native
 // stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
@@ -75,7 +75,7 @@ const App: React.FunctionComponent = observer(() => {
   useEffect(() => {
     ;(async () => {
       await SplashScreen.preventAutoHideAsync()
-      // await loadSounds(sounds)
+      await AudioPlayer.loadSounds(sounds)
       await initFonts()
       await initIcons()
       await initTheme(setRootTheme)
