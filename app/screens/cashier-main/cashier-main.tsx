@@ -24,6 +24,10 @@ import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { useNavigation } from '@react-navigation/native'
 import SummaryIcon from '../cashier-withdraw-funds/assets/summary-icon.svg'
 
+const cashGamesBuyInIcon = require('./assets/cash-games-buyIn-icon.png')
+const info = require('./assets/info.png')
+const chip = require('./assets/chip.png')
+
 export interface CashierMain {}
 
 const BUTTON_ACTIVE_OPACITY = 0.6
@@ -89,12 +93,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
               <View style={styles.LeftColumn}>
                 <Image
                   style={styles.BuyInIcon}
-                  source={require('./assets/cash-games-buyIn-icon.png')}
+                  source={cashGamesBuyInIcon}
                 />
                 <Text style={styles.ContentText}>Withdrawable</Text>
                 <Image
                   style={styles.InfoIcon}
-                  source={require('./assets/info.png')}
+                  source={chip}
                 />
                 <TouchableOpacity
                   onPress={() => navigation.navigate('CashierVerifyAccount')}
@@ -116,12 +120,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
               <View style={styles.LeftColumn}>
                 <Image
                   style={styles.BuyInIcon}
-                  source={require('./assets/cash-games-buyIn-icon.png')}
+                  source={cashGamesBuyInIcon}
                 />
                 <Text style={styles.ContentText}>Real Cash Bonus</Text>
                 <Image
                   style={styles.InfoIcon}
-                  source={require('./assets/info.png')}
+                  source={info}
                 />
               </View>
               <View>
@@ -170,12 +174,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
               <View style={styles.LeftColumn}>
                 <Image
                   style={styles.BuyInIcon}
-                  source={require('./assets/cash-games-buyIn-icon.png')}
+                  source={cashGamesBuyInIcon}
                 />
                 <Text style={styles.ContentText}>Withdrawable</Text>
                 <Image
                   style={styles.InfoIcon}
-                  source={require('./assets/info.png')}
+                  source={info}
                 />
               </View>
               <View>
@@ -199,7 +203,6 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
     )
   }
 
-
   const otherBalancesCard = () => {
     return (
       <>
@@ -214,12 +217,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
               <View style={styles.LeftColumn}>
                 <Image
                   style={styles.ChipIcon}
-                  source={require('./assets/chip.png')}
+                  source={chip}
                 />
                 <Text style={styles.ContentText}>Practice Chips</Text>
                 <Image
                   style={styles.InfoIcon}
-                  source={require('./assets/info.png')}
+                  source={info}
                 />
                 <View style={styles.VerifyButton}>
                   <Text style={styles.VerifyNowText}>
@@ -232,17 +235,17 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
               </View>
             </View>
           </View>
-          <View style={[styles.CardViewContentContainer]}>
+          <View style={styles.CardViewContentContainer}>
             <View style={styles.CardViewContent}>
               <View style={styles.LeftColumn}>
                 <Image
                   style={styles.ChipIcon}
-                  source={require('./assets/chip.png')}
+                  source={chip}
                 />
                 <Text style={styles.ContentText}>Reward Points</Text>
                 <Image
                   style={styles.InfoIcon}
-                  source={require('./assets/info.png')}
+                  source={info}
                 />
                 <View style={styles.VerifyButton}>
                   <Text style={styles.VerifyNowText}>
@@ -262,20 +265,20 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
 
   const myTransactionsCard = () => {
     return (
-    <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigation.navigate('CashierTransactions')}>
-      <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
-          <SummaryIcon style={styles.ButtonIconPosition} />
-          <View style={styles.ButtonTextContainer}>
-            <Text style={styles.OtherGreyStaticText}>My Transactions</Text>
-            <Text style={styles.OtherGreySubText}>Deposits, Withdrawls, Tax Summaries</Text>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigation.navigate('CashierTransactions')}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <SummaryIcon style={styles.ButtonIconPosition} />
+            <View style={styles.ButtonTextContainer}>
+              <Text style={styles.OtherGreyStaticText}>My Transactions</Text>
+              <Text style={styles.OtherGreySubText}>Deposits, Withdrawls, Tax Summaries</Text>
+            </View>
+          </View>
+          <View style={styles.ArrowContainer}>
+            <View style={styles.Arrow} />
           </View>
         </View>
-        <View style={styles.ArrowContainer}>
-          <View style={styles.Arrow} />
-        </View>
-      </View>
-    </CardView>
+      </CardView>
     )
   }
 
@@ -288,9 +291,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
 
   const offersAndPromotionsCard = () => {
     return (
-      <CardView  isTouchable={true} style={styles.SmallCardView} onPress={goToOffers}>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={goToOffers}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <OfferIcon style={styles.ButtonIconPosition} />
             <View style={styles.ButtonTextContainer}>
               <Text style={styles.OtherGreyStaticText}>Offers & Promotions</Text>
@@ -307,20 +310,20 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
 
   const responsibleGamingCard = () => {
     return (
-    <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
-      <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
-          <LockIcon style={styles.CardIconOffset} />
-          <View style={styles.ButtonTextContainer}>
-            <Text style={styles.OtherGreyStaticText}>Responsible Gaming</Text>
-            <Text style={styles.OtherGreySubText}>Responsible Gaming</Text>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <LockIcon style={styles.CardIconOffset} />
+            <View style={styles.ButtonTextContainer}>
+              <Text style={styles.OtherGreyStaticText}>Responsible Gaming</Text>
+              <Text style={styles.OtherGreySubText}>Responsible Gaming</Text>
+            </View>
+          </View>
+          <View style={styles.ArrowContainer}>
+            <View style={styles.Arrow} />
           </View>
         </View>
-        <View style={styles.ArrowContainer}>
-          <View style={styles.Arrow} />
-        </View>
-      </View>
-    </CardView>
+      </CardView>
     )
   }
 
@@ -342,20 +345,20 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
         title={'Cashier'}
       />
       <ScrollView style={styles.ContentContainer}>
-      {cashBalanceCard()}
-      {commissionBalanceCard()}
-      {otherBalancesCard()}
-      <View style={styles.CardsContainer}>
-        <View style={styles.CashBalanceHeader}>
-          <View style={styles.CashBalanceTitle}>
-            <Text style={styles.StaticText}>Other Balances</Text>
+        {cashBalanceCard()}
+        {commissionBalanceCard()}
+        {otherBalancesCard()}
+        <View style={styles.CardsContainer}>
+          <View style={styles.CashBalanceHeader}>
+            <View style={styles.CashBalanceTitle}>
+              <Text style={styles.StaticText}>Other Balances</Text>
+            </View>
           </View>
+          {myTransactionsCard()}
+          {offersAndPromotionsCard()}
+          {/* {responsibleGamingCard()} */}
         </View>
-        {myTransactionsCard()}
-        {offersAndPromotionsCard()}
-        {/*{responsibleGamingCard()}*/}
-      </View>
-      <View style={styles.PaddingBottom} />
+        <View style={styles.PaddingBottom} />
       </ScrollView>
     </View>
   )

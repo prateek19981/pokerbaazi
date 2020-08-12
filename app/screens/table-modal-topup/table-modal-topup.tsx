@@ -6,6 +6,9 @@ import { RangeSlider } from '../../components'
 import { debounce } from 'lodash'
 import { colors } from '../../theme'
 
+const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
+const chips = require('./assets/chips/chips.png')
+
 interface ModalTopUpProps {
   balance?: string
   title?: string
@@ -19,7 +22,6 @@ const minValue = 4000
 const minValueStr = '4000'
 const minBuyin = 200
 const maxBuyin = 400
-const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 Image.resolveAssetSource(sliderThumb)
 
 export const TableModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24.52K', title = '(NLH)', ...props }) => {
@@ -69,7 +71,7 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24
         <View style={styles.Header}>
           <View style={styles.Nodge} />
           <View style={styles.TitleContainer}>
-            <Image source={require('./assets/chips/Chips.png')} />
+            <Image source={chips}/>
             <Text style={styles.Title}>
               {minBuyin}/{maxBuyin}
               {title}

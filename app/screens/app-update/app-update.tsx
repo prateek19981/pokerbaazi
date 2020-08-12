@@ -11,10 +11,8 @@ import { Device } from '../../utils'
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's utilized.
 
-const images = {
-  logo: require('./../../../assets/splash.png'),
-  MainTourneyDetails: require('./assets/tourney-details.png'),
-}
+const splash = require('./../../../assets/splash.png')
+const tourneyDetails = require('./assets/tourney-details.png')
 
 export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const { canBeHidden } = props
@@ -114,14 +112,14 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
       </Animated.Text>
 
       <Animated.View style={[styles.FooterContainer, { opacity: footerOpacity }]}>
-        <Image style={styles.FooterImage} source={images.MainTourneyDetails} />
+        <Image style={styles.FooterImage} source={tourneyDetails} />
         <Animated.View style={[styles.ProgressBarContainer, { opacity: progressOpacity }]}>
           <ProgressBar progress={progress} width={Device.windowWidth * 0.6} />
         </Animated.View>
       </Animated.View>
       <Animated.Image
         style={[styles.Logo, { transform: [{ translateY: logoTranslateY }] }]}
-        source={images.logo}
+        source={splash}
         onLoad={() => setLoaded(true)}
       />
     </Animated.View>

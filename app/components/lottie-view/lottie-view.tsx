@@ -2,8 +2,9 @@ import React, { forwardRef, useImperativeHandle, useRef, useCallback } from 'rea
 import { Animated, Image, LayoutChangeEvent, StyleProp, View, ViewStyle } from 'react-native'
 import RealLottieView from 'lottie-react-native'
 
-import { isStandalone } from '../../utils'
+import { isExpo } from '../../utils'
 
+const stub = require('./stub.png')
 export interface AnimationObject {
   v: string
   fr: number
@@ -61,9 +62,9 @@ export const LottieView: React.FunctionComponent<LottieProps> = forwardRef(
       resume: getAction('resume'),
     }), [getAction])
 
-    return !isStandalone() ? (
+    return isExpo() ? (
       <View style={props.style}>
-        <Image style={{ width: '100%', height: '100%' }} source={require('./stub.png')}/>
+        <Image style={{ width: '100%', height: '100%' }} source={stub}/>
       </View>
     ) : (
       // @ts-ignore
