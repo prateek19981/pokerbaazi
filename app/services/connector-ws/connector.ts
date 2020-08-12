@@ -135,7 +135,6 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
         return new Promise((resolve, reject) => {
           // const tempTimeout = request.type === 'TableRequest' ? 100 : DEFAULT_RESPONSE_TIMEOUT // for testing network error
-          // console.warn('>>>', request.type === 'TableRequest')
           const timer = setTimeout(() => {
             reject(new Error(`Response timed out: ${timeout}`))
           }, DEFAULT_RESPONSE_TIMEOUT)

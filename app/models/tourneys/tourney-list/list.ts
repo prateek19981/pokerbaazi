@@ -13,6 +13,7 @@ export const TourneyListModel = types
     list: types.optional(types.array(TourneyItemModel), []),
     filterDetails: types.optional(TourneyFilterModel, defaultFilterValues),
     isLoading: false,
+    isTimeoutError: false,
   })
   .views(self => ({
     get filteredList() {
@@ -55,6 +56,7 @@ export const TourneyListModel = types
       self.list = list
       self.filterDetails.setBuyInRange(list)
       self.isLoading = false
+      self.isTimeoutError = false
     }
 
     const updateList = list => {
@@ -79,6 +81,7 @@ export const TourneyListModel = types
 
     const subscribe = flow(function*() {
       self.isLoading = true
+      self.isTimeoutError = false
 
       const groupListListener = data => {
         self.setList(data)
@@ -98,8 +101,9 @@ export const TourneyListModel = types
         self.lobbyConnector.on('refreshTourneyList', refreshTourneyListListener)
         yield fetch()
       } catch (err) {
-        console.error('Error at getTourneyList: ', err)
+        console.warn('Error at getTourneyList: ', err)
         self.isLoading = false
+        self.isTimeoutError = true
         unsubscribe()
       }
 
