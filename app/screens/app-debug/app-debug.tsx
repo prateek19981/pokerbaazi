@@ -8,6 +8,7 @@ import { getVersion } from '../../utils'
 import { useStores } from '../../models'
 import { observer } from 'mobx-react-lite'
 
+const testID = 'StartScreen'
 export const AppDebug: React.FunctionComponent = observer(props => {
   const navigation = useNavigation()
   const rootStore = useStores()
@@ -23,21 +24,9 @@ export const AppDebug: React.FunctionComponent = observer(props => {
     {
       enabled: true,
       path: 'Storybook',
-      title: 'Storybook Prototypes',
-      description: 'Develop and prototype new components',
+      title: 'Storybook prototypes',
+      description: 'Components playground',
     },
-    // {
-    //   enabled: true,
-    //   path: 'GuestSplash',
-    //   title: 'Guest',
-    //   description: 'Develop and prototype new components',
-    // },
-    // {
-    //   enabled: true,
-    //   path: 'CashierAddCash',
-    //   title: 'Cashier',
-    //   description: 'Develop and prototype new components',
-    // },
     {
       enabled: false,
       path: 'Tests',
@@ -45,8 +34,14 @@ export const AppDebug: React.FunctionComponent = observer(props => {
       description: 'Basic application components tests',
     },
   ]
+
   return (
-    <ScrollView contentContainerStyle={styles.Wrapper}>
+    <ScrollView
+      contentContainerStyle={styles.Wrapper}
+      accessible={true}
+      accessibilityLabel={testID}
+      testID={testID}
+    >
       <View style={styles.Header}>
         <View style={styles.Logo}>
           <Text style={styles.LogoText}>PokerBaazi.com</Text>

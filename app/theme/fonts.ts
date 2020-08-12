@@ -1,12 +1,12 @@
 import * as Font from 'expo-font'
 
 const defaultFontNames = {
-  'light': 'FiraSans-Light',
-  'regular': 'FiraSans-Regular',
-  'medium': 'FiraSans-Medium',
-  'semibold': 'FiraSans-SemiBold',
-  'bold': 'FiraSans-Bold',
-  'italic': 'FiraSans-Italic',
+  light: 'FiraSans-Light',
+  regular: 'FiraSans-Regular',
+  medium: 'FiraSans-Medium',
+  semibold: 'FiraSans-SemiBold',
+  bold: 'FiraSans-Bold',
+  italic: 'FiraSans-Italic',
 }
 
 const defaultFontPaths = {

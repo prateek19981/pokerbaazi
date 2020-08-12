@@ -20,31 +20,48 @@ storiesOf('Poker Story', module).add('Table Events', () => {
 
   useEffect(() => {
     ;(async () => {
-      if (store.isLoggedIn) {
-        const tableId = await store.createGameTableConnection(100406, 1, 1, 1)
-        setTableId(table => table.concat([tableId]))
+      try {
+        if (store.isLoggedIn) {
+          const tableId = await store.createGameTableConnection(100406, 1, 1, 1)
+          await store.CashGameStore.groups.fetch()
+          setTableId(table => table.concat([tableId]))
+        }
+      } catch (error) {
+        console.log(error)
       }
     })()
   }, [])
 
+  const joinSimilarDisabled = tableId.length >= 3
   const joinSimilar = async () => {
-    const currentTableId = tableId[tableId.length - 1] + ''
-    const table = await store.GameTables.get(currentTableId)
-    const tableID = await table.getSimilarTable()
-    if (tableID) {
-      setTableId(table => [...table, tableID])
-      return tableID
-    } else {
-      Alert.alert("Didn't find a similar table")
+    try {
+      if (!joinSimilarDisabled) {
+        const currentTableId = tableId[tableId.length - 1] + ''
+        const table = await store.GameTables.get(currentTableId)
+        const tableID = await table.getSimilarTable()
+        if (tableID) {
+          setTableId(table => [...table, tableID])
+          navigation.navigate(`Table_${tableID}`)
+        } else {
+          Alert.alert("Didn't find a similar table")
+        }
+      }
+    } catch (error) {
+      console.log(error)
     }
-    return null
   }
 
-  const leaveTable = id => {
-    if (tableId.length > 1) {
-      setTableId(table => table.filter(ele => ele !== id))
-      store.removeGameTableConnection(id)
-    } else console.log('Cannot leave table')
+  const leaveTableDisabled = tableId.length <= 1
+  const leaveTable = () => {
+    const id = tableId[tableId.length - 1]
+    try {
+      if (!leaveTableDisabled) {
+        setTableId(table => table.filter(ele => ele !== id))
+        store.removeGameTableConnection(id)
+      }
+    } catch (error) {
+      console.log(error)
+    }
   }
 
   useLayoutEffect(() => {
@@ -52,19 +69,16 @@ storiesOf('Poker Story', module).add('Table Events', () => {
       headerRight: () => (
         <View style={styles.HeaderRight}>
           <TouchableOpacity
-            onPress={async () => {
-              if (tableId.length < 3) {
-                const id = await joinSimilar()
-                id && navigation.navigate(`Table_${id}`)
-              }
-            }}
+            onPress={joinSimilar}
+            disabled={joinSimilarDisabled}
+            style={joinSimilarDisabled && styles.disabled}
           >
             <Plus fill={'white'} />
           </TouchableOpacity>
           <TouchableOpacity
-            onPress={async () => {
-              leaveTable(tableId[tableId.length - 1])
-            }}
+            disabled={leaveTableDisabled}
+            style={leaveTableDisabled && styles.disabled}
+            onPress={leaveTable}
           >
             <Minus fill={'white'} />
           </TouchableOpacity>
@@ -77,7 +91,7 @@ storiesOf('Poker Story', module).add('Table Events', () => {
     <Tab.Navigator>
       {tableId.map((id, index) => (
         <Tab.Screen
-          key={`table_${id}`}
+          key={`table_${id}_${index}`}
           name={`Table_${id}`}
           component={Screen}
           initialParams={{ tableId: id }}

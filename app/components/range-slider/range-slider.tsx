@@ -285,6 +285,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
       const animationRangeMinValue =
         snapStep * Math.round((currentOffsetMin.current - maxAnimationValue.current) / snapStep) +
         minimumDifference.current
+      console.log('slider', animationRangeMinValue, animationRangeMinValue >= 0 ? -1 : animationRangeMinValue)
       setMaxRangeInterpolationConfig({
         inputRange: [animationRangeMinValue >= 0 ? -1 : animationRangeMinValue, 0],
         outputRange: [animationRangeMinValue >= 0 ? -1 : animationRangeMinValue, 0],
@@ -297,14 +298,14 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
 
   useEffect(() => {
     currentOffsetMax.current =
-      Math.round((valueMax - sliderMin) * pointToValueRatio.current) - maxAnimationValue.current
+      Math.round((currentMaxValue.current - sliderMin) * pointToValueRatio.current) - maxAnimationValue.current
     horizontal
       ? animatedRangeMaxX.setOffset(currentOffsetMax.current)
       : animatedRangeMaxY.setOffset(currentOffsetMax.current)
   }, [maxRangeInterpolationConfig])
 
   useEffect(() => {
-    currentOffsetMin.current = Math.round((valueMin - sliderMin) * pointToValueRatio.current)
+    currentOffsetMin.current = Math.round((currentMinValue.current - sliderMin) * pointToValueRatio.current)
     horizontal
       ? animatedRangeMinX.setOffset(currentOffsetMin.current)
       : animatedRangeMinY.setOffset(currentOffsetMin.current)
@@ -318,18 +319,16 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
     if (!isGestureActive.current) {
       currentMinValue.current = valueMin
       currentOffsetMin.current = Math.round(valueMin * pointToValueRatio.current)
-      horizontal
-        ? animatedRangeMinX.setOffset(currentOffsetMin.current)
-        : animatedRangeMinY.setOffset(currentOffsetMin.current)
+
+      const animationRangeMinValue =
+        snapStep * Math.round((currentOffsetMin.current - maxAnimationValue.current) / snapStep) +
+        minimumDifference.current
+      setMaxRangeInterpolationConfig({
+        inputRange: [animationRangeMinValue >= 0 ? -1 : animationRangeMinValue, 0],
+        outputRange: [animationRangeMinValue >= 0 ? -1 : animationRangeMinValue, 0],
+        extrapolate: 'clamp',
+      })
     }
-    const animationRangeMinValue =
-      snapStep * Math.round((currentOffsetMin.current - maxAnimationValue.current) / snapStep) +
-      minimumDifference.current
-    setMaxRangeInterpolationConfig({
-      inputRange: [animationRangeMinValue >= 0 ? -1 : animationRangeMinValue, 0],
-      outputRange: [animationRangeMinValue >= 0 ? -1 : animationRangeMinValue, 0],
-      extrapolate: 'clamp',
-    })
   }, [valueMin])
 
   useEffect(() => {
@@ -337,10 +336,6 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
       currentMaxValue.current = valueMax
       currentOffsetMax.current =
         Math.round((valueMax - sliderMin) * pointToValueRatio.current) - maxAnimationValue.current
-      horizontal
-        ? animatedRangeMaxX.setOffset(currentOffsetMax.current)
-        : animatedRangeMaxY.setOffset(currentOffsetMax.current)
-
       const animationRangeMaxValue =
         snapStep * Math.round((maxAnimationValue.current + currentOffsetMax.current) / snapStep) -
         minimumDifference.current
@@ -405,8 +400,8 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
         style={{
           position: 'absolute',
           alignSelf: 'center',
-          width: horizontal ? containerSize.current : barWidth,
-          height: horizontal ? barWidth : containerSize.current,
+          width: horizontal ? '100%' : barWidth,
+          height: horizontal ? barWidth : '100%',
         }}
       >
         <View
