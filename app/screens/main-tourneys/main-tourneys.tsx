@@ -5,7 +5,7 @@ import { FlatList, Text, InteractionManager, TouchableOpacity, TouchableWithoutF
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './main-tourneys.styles'
-import { colors } from '../../theme'
+import { colors, fonts } from '../../theme'
 
 import MyTickets from './assets/my-tickets.svg'
 import RegisteredTourneys from './assets/registered-tourneys.svg'
@@ -161,7 +161,7 @@ export const MainTourneys: React.FunctionComponent<MainTourneyProps> = observer(
             customProps.title === item.title
               ? {
                 ...styles.NavigationTextNormal,
-                ...{ fontFamily: 'FiraSans-Medium', fontSize: 20 },
+                ...{ fontFamily: fonts.medium, fontSize: 20 },
               }
               : styles.NavigationTextNormal
           }

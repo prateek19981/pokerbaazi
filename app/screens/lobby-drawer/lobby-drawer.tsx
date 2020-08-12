@@ -25,6 +25,7 @@ import HelpDeskIcon from './assets/help-desk.svg'
 import ArrowIcon from './assets/arrow.svg'
 
 import { IconAvatar } from '../../components'
+import { useEffect } from 'react'
 
 export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const rootStore = useStores()
@@ -35,6 +36,15 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
     rootStore.logout()
   }
 
+  const onPressNavigateToScreen = (screen = null, params = {}) => {
+    navigation.dispatch(DrawerActions.closeDrawer())
+    screen && navigation.navigate(screen, params)
+  }
+
+  useEffect(() => {
+    console.log('rootStore', rootStore)
+  })
+
   return (
     <SafeAreaView
       style={styles.Wrapper}
@@ -42,7 +52,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
     >
       <DrawerContentScrollView {...props}>
 
-        <TouchableOpacity style={styles.UserInfoContainer} onPress={() => navigation.navigate('Storybook')}>
+        <TouchableOpacity style={styles.UserInfoContainer} onPress={() => {}}>
           <IconAvatar style={styles.AvatarImage} icon={rootStore.UserInfoStore.avatarImage}/>
           <View style={styles.UserDetails}>
             <Text style={styles.UserNickname}>
@@ -60,16 +70,16 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
 
         <Divider/>
 
-        <TouchableOpacity style={styles.Button}><MyProfileIcon/><Text style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.Button}><CashierIcon/><Text style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.Button}><PromotionsIcon/><Text style={styles.MenuItemText}>Promotions & Offers</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.Button}><RewardsIcon/><Text style={styles.MenuItemText}>Rewards</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.Button}><MyCareerIcon/><Text style={styles.MenuItemText}>My Career</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.Button}><MyTransactionsIcon/><Text style={styles.MenuItemText}>My Transactions</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.Button}><MyTicketsIcon/><Text style={styles.MenuItemText}>My Tickets</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.Button}><LeaderboardsIcon/><Text style={styles.MenuItemText}>Leaderboards</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.Button}><HandHistoryIcon/><Text style={styles.MenuItemText}>Hand History</Text></TouchableOpacity>
-        <TouchableOpacity style={styles.Button} onPress={onPressLogout}><HandHistoryIcon/><Text style={styles.MenuItemText}>Logout</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><MyProfileIcon/><Text style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><CashierIcon/><Text style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><PromotionsIcon/><Text style={styles.MenuItemText}>Promotions & Offers</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><RewardsIcon/><Text style={styles.MenuItemText}>Rewards</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><MyCareerIcon/><Text style={styles.MenuItemText}>My Career</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><MyTransactionsIcon/><Text style={styles.MenuItemText}>My Transactions</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><MyTicketsIcon/><Text style={styles.MenuItemText}>My Tickets</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><LeaderboardsIcon/><Text style={styles.MenuItemText}>Leaderboards</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><HandHistoryIcon/><Text style={styles.MenuItemText}>Hand History</Text></TouchableOpacity>
+        <TouchableOpacity onPress={onPressLogout} style={styles.Button}><HandHistoryIcon/><Text style={styles.MenuItemText}>Logout</Text></TouchableOpacity>
 
         <Divider/>
         {__DEV__ ? (
