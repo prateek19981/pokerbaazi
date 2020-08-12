@@ -6,13 +6,13 @@ import NetInfo from '@react-native-community/netinfo'
 import { styles } from './list.styles'
 import { ListItem } from '../list-item/list-item'
 import { MainCashGamesItemInterface } from '../list-item/list-item.props'
-import { AnimatedList } from '../../../../components/animated-list/animated-list'
+import { AnimatedList } from '../../../../components'
 // import { Placeholder } from '../../../../components/placeholder/placeholder'
 import { Device } from '../../../../utils'
 import { CashGamesGroupList } from '../../../../models/cash-games/cash-games-group-list/list'
 import { observer } from 'mobx-react-lite'
-import { LoadProgress } from '../../../../components/load-progress/load-progress'
-import { InternetError } from '../../../../components/internet-error/internet-error'
+import { LoadProgress } from '../../../../components'
+import { InternetError } from '../../../../components'
 
 const width = Device.screenWidth
 const ITEM_HEIGHT = 108
@@ -57,7 +57,7 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
     isLoading,
     isRefreshing,
     connected,
-    unsubscribe: null
+    unsubscribe: null,
   }).current
 
   self.isLoading = isLoading
@@ -65,10 +65,7 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
   self.connected = connected
 
   const onPress = useCallback((item: MainCashGamesItemInterface) => {
-    const {
-      isLoading,
-      isRefreshing,
-    } = self
+    const { isLoading, isRefreshing } = self
 
     if (!isLoading || !isRefreshing) {
       navigation.navigate('MainCashGamesItemModal', { item })
@@ -125,45 +122,45 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
   // TODO: fix conditions
   return (
     <View style={styles.Wrapper}>
-      {
-        internetConnectionStatus ? (
-          <InternetError connectionStatus={getConnectionStatus}/>
-        ) : isPlaceholderVisible ? (
-          <LoadProgress visible={true}/>
-        ) : (
-          <AnimatedList
-            isEmptyList={!filteredList.length && isShimmerFinished && !isPlaceholderVisible}
-            shouldAnimate={!isLoading && !isRefreshing && isShimmerFinished && !isPlaceholderVisible}
-            itemHeight={ITEM_HEIGHT}
-            layoutMargin={12}
-            contentContainerStyle={styles.FlatList}
-            data={isLoading && isPlaceholderVisible && !isRefreshing ? placeholderData : filteredList}
-            bounces={true}
-            overScrollMode={'always'}
-            scrollPosition={null}
-            scrollEnabled={!(isRefreshing || isLoading)}
-            renderItem={renderListItem}
-            refreshing={isRefreshing}
-            onRefresh={onRefresh}
-            ListEmptyComponent={<Text>No tables match your filter criteria.</Text>}
-            scrollEventThrottle={16}
-            ListHeaderComponentStyle={
-          [
-            styles.FlatListHeader,
-            Device.isIOS ? { zIndex: !isShimmerFinished ? 1 : -1 } : { elevation: !isShimmerFinished ? 1 : 0 },
-          ] as ViewStyle
-            }
-            // ListHeaderComponent={
-            //   <Placeholder
-            //     onAnimationFinished={onAnimationFinished}
-            //     containerStyle={styles.Placeholder}
-            //     visible={isPlaceholderVisible && !isRefreshing}
-            //     placeholders={placeholdersData}
-            //     itemsOnOneTile={7}
-            //     tileHeight={ITEM_HEIGHT}
-            //   />
-            // }
-          />)}
+      {internetConnectionStatus ? (
+        <InternetError connectionStatus={getConnectionStatus} />
+      ) : isPlaceholderVisible ? (
+        <LoadProgress visible={true} />
+      ) : (
+        <AnimatedList
+          isEmptyList={!filteredList.length && isShimmerFinished && !isPlaceholderVisible}
+          shouldAnimate={!isLoading && !isRefreshing && isShimmerFinished && !isPlaceholderVisible}
+          itemHeight={ITEM_HEIGHT}
+          layoutMargin={12}
+          contentContainerStyle={styles.FlatList}
+          data={isLoading && isPlaceholderVisible && !isRefreshing ? placeholderData : filteredList}
+          bounces={true}
+          overScrollMode={'always'}
+          scrollPosition={null}
+          scrollEnabled={!(isRefreshing || isLoading)}
+          renderItem={renderListItem}
+          refreshing={isRefreshing}
+          onRefresh={onRefresh}
+          ListEmptyComponent={<Text>No tables match your filter criteria.</Text>}
+          scrollEventThrottle={16}
+          ListHeaderComponentStyle={
+            [
+              styles.FlatListHeader,
+              Device.isIOS ? { zIndex: !isShimmerFinished ? 1 : -1 } : { elevation: !isShimmerFinished ? 1 : 0 },
+            ] as ViewStyle
+          }
+          // ListHeaderComponent={
+          //   <Placeholder
+          //     onAnimationFinished={onAnimationFinished}
+          //     containerStyle={styles.Placeholder}
+          //     visible={isPlaceholderVisible && !isRefreshing}
+          //     placeholders={placeholdersData}
+          //     itemsOnOneTile={7}
+          //     tileHeight={ITEM_HEIGHT}
+          //   />
+          // }
+        />
+      )}
     </View>
   )
 }
