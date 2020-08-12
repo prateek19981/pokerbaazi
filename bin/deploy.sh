@@ -42,7 +42,7 @@ security -v unlock-keychain -p "${KEYCHAIN_PASSWORD}" "${KEYCHAIN_PATH}"
 # Secrets
 bundle exec fastlane pull_vault
 
-$FASTLANE_COMMAND=$($IS_IOS && echo "ios" || echo "android")
+FASTLANE_COMMAND=$($IS_IOS && echo "ios" || echo "android")
 
 if [$E2E]
 then
