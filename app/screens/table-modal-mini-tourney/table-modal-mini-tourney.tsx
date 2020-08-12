@@ -1,9 +1,6 @@
 import React, { FunctionComponent as Component, memo } from 'react'
-import { observer } from 'mobx-react-lite'
-import { Text, TouchableOpacity, View, ViewStyle } from 'react-native'
+import { View } from 'react-native'
 import Modal from 'react-native-modal'
-import { useNavigation } from '@react-navigation/native'
-// import { useStores } from '../models'
 import { TourneyHeader } from './components/tourney-header/tourney-header'
 import { styles } from './table-modal-mini-tourney.styles'
 
@@ -20,7 +17,6 @@ import { TableModalMiniTourneyProps } from './table-modal-mini-tourney.props'
 const Tab = createMaterialTopTabNavigator()
 
 export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo(({ ...props }) => {
-  const navigation = useNavigation()
   return (
     <Modal
       backdropColor={colors.palette.black90}
@@ -29,7 +25,6 @@ export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo
       backdropOpacity={1}
       backdropTransitionOutTiming={0}
       swipeDirection={['right']}
-      // swipeThreshold={100}
       scrollOffset={10}
       propagateSwipe={true}
       hideModalContentWhileAnimating={true}
@@ -44,7 +39,7 @@ export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo
       style={styles.Modal}
     >
       <View style={{ width: '80%', left: '20%' }}>
-        <TourneyHeader />
+        <TourneyHeader/>
       </View>
       <View style={{ flex: 1, width: '80%', left: '20%' }}>
         <Tab.Navigator
@@ -60,22 +55,17 @@ export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo
               },
             indicatorStyle: {
               height: 3,
-              // width: 52,
               borderRadius: 4,
               backgroundColor: colors.palette.blue,
-              // marginHorizontal: (width / 4 - 52) / 2,
             },
             inactiveTintColor: colors.palette.white,
             labelStyle: { fontSize: 12, justifyContent: 'center', alignItems: 'center' },
             pressColor: 'transparent',
-            // upperCaseLabel: false,
-
-            // safeAreaInsets: Device.isIOS ? {} : { bottom: 0 },
           }}
         >
           <Tab.Screen name="Ranking" component={RankingList}/>
-          <Tab.Screen name="Prize" component={PrizeList} />
-          <Tab.Screen name="Tables" component={TableList} />
+          <Tab.Screen name="Prize" component={PrizeList}/>
+          <Tab.Screen name="Tables" component={TableList}/>
           <Tab.Screen name="Blinds" component={BlindList}/>
         </Tab.Navigator>
       </View>

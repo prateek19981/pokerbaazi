@@ -1,9 +1,6 @@
-import React, { FunctionComponent as Component, memo, useCallback, useRef, useState } from 'react'
-import { observer } from 'mobx-react-lite'
+import React, { FunctionComponent as Component, memo, useCallback, useState } from 'react'
 import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native'
-// import { useNavigation } from '@react-navigation/native'
 import Modal from 'react-native-modal'
-// import { useStores } from '../models'
 import { styles } from './table-modal-topup.styles'
 import { RangeSlider } from '../../../app/components/range-slider/range-slider'
 import { debounce } from 'lodash'
@@ -23,13 +20,11 @@ const minValueStr = '5000'
 const minBuyin = 200
 const maxBuyin = 400
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
-const imageUri = Image.resolveAssetSource(sliderThumb)
-
+Image.resolveAssetSource(sliderThumb)
 export const TableModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24.52K', title = '(NLH)', ...props }) => {
   const [sliderContent, setSliderContent] = useState(minValueStr)
 
   const sliderReset = () => {
-    // setSliderContent(minValueStr)
   }
 
   const setSliderValue = (value: number) => {
@@ -59,7 +54,6 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24
       backdropOpacity={1}
       backdropTransitionOutTiming={0}
       swipeDirection={['down']}
-      // swipeThreshold={100}
       scrollOffset={10}
       propagateSwipe={true}
       hideModalContentWhileAnimating={true}
@@ -73,9 +67,9 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24
     >
       <View style={styles.Wrapper}>
         <View style={styles.Header}>
-          <View style={styles.Nodge} />
+          <View style={styles.Nodge}/>
           <View style={styles.TitleContainer}>
-            <Image source={require('./assets/chips/Chips.png')} />
+            <Image source={require('./assets/chips/Chips.png')}/>
             <Text style={styles.Title}>
               {minBuyin}/{maxBuyin}
               {title}

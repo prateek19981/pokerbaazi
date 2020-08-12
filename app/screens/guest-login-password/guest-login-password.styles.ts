@@ -110,15 +110,15 @@ export const styles = StyleSheet.create({
     borderRadius: 6,
     marginHorizontal: 20,
 
-    shadowColor: colors.palette.black,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-
-    elevation: 5,
+    // shadowColor: colors.palette.black,
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 2,
+    // },
+    // shadowOpacity: 0.25,
+    // shadowRadius: 3.84,
+    //
+    // elevation: 5,
   } as ViewStyle,
 
   Wrapper: {

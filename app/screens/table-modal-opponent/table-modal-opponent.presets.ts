@@ -1,6 +1,5 @@
 import GunFox from './assets/gunfox-lottie.json'
 
-
 export default {
   'lottie':
     [
@@ -21,7 +20,7 @@ export default {
         id: 4
       },
       {
-      source: GunFox,
+        source: GunFox,
         id: 5
       },
       {

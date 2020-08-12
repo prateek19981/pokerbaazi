@@ -6,7 +6,6 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
 import toLower from 'lodash/toLower'
-import join from 'lodash/join'
 
 import { RangeSlider } from '../../components'
 import { colors } from '../../theme'
@@ -15,7 +14,7 @@ import { useStores } from '../../models'
 import { styles, MENU_ITEM_HEIGHT } from './main-cash-games-filter-modal.styles'
 import { MainCashGamesFilterModalProps } from './main-cash-games-filter-modal.props'
 import CheckboxFilled from './assets/checkbox-filled.svg'
-import { Device } from "../../utils";
+import { Device, getMoneyValue } from "../../utils"
 
 const _blindsFilterValues = ['Low', 'Mid', 'High']
 const _gameTypeFilterValues = ['Texas', 'PLO']
@@ -41,6 +40,7 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
 
     const filter = store.CashGameStore.groups.filterDetails
     const applyFilter = store.CashGameStore.groups.filterDetails.applyFilter
+    const resetFilter = store.CashGameStore.groups.filterDetails.resetFilter
 
     const animCurrentSection = useRef(new Animated.Value(0)).current
     const [form, setForm] = useState(cloneDeep(filter))
@@ -52,7 +52,8 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
     }
 
     const onClear = () => {
-      setForm(cloneDeep(filter))
+      resetFilter()
+      navigation.goBack()
     }
 
     const getNumSelectedFilters = (modelKey) => {
@@ -211,18 +212,18 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
           <View style={styles.BuyInValuesContainer}>
             <Text style={styles.BuyInTitle}>Buy In</Text>
             <Text style={styles.BuyInRange}>
-              {form.buyInRange.minBuyIn}k - {form.buyInRange.maxBuyIn}k
+              {getMoneyValue(form.buyInRange.minBuyIn, 0)} - {getMoneyValue(form.buyInRange.maxBuyIn, 0)}
             </Text>
           </View>
           <View style={styles.SliderContainer}>
             <View style={styles.SliderContentContainer}>
-              <Text style={styles.BuyInLabel}>Min BuyIn</Text>
+              <Text style={styles.BuyInLabel}>Max BuyIn</Text>
               <RangeSlider
                 horizontal={false}
                 type={'range'}
-                sliderMin={0}
-                sliderMax={300}
-                step={1}
+                sliderMin={form.buyInRange.minBuyIn}
+                sliderMax={form.buyInRange.maxBuyIn}
+                step={1000}
                 valueMin={form.buyInRange.minBuyIn}
                 valueMax={form.buyInRange.maxBuyIn}
                 handleSize={20}
@@ -231,7 +232,7 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
                 containerStyle={styles.Slider}
                 onSelectedRangeChange={onSelectedRangeChange}
               />
-              <Text style={styles.BuyInLabel}> Max BuyIn</Text>
+              <Text style={styles.BuyInLabel}>Min BuyIn</Text>
             </View>
           </View>
           <View style={styles.EmptyContainer}/>
@@ -292,11 +293,6 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
                 ]}
               />
               {filterOptions.map((title, index) => {
-                const subTitleOpacity = animCurrentSection.interpolate({
-                  inputRange: [index - 1, index, index + 1],
-                  outputRange: [1, 0, 1],
-                })
-
                 const isCurrentSection = currentSection === index
                 const { modelKey } = sections[index]
                 const numSelectedFilters = getNumSelectedFilters(modelKey)
@@ -310,7 +306,7 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
                       Animated.timing(animCurrentSection, {
                         toValue: index,
                         duration: 200,
-                        easing: Easing.inOut(Easing.linear),
+                        easing: Easing.inOut(Easing.circle),
                         useNativeDriver: true,
                       }).start()
                     }}
@@ -331,12 +327,11 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
                     <Animated.Text
                       style={[
                         styles.SelectedFilterValue,
-                        { opacity: subTitleOpacity },
                       ]}
                     >
                       {index === 0 && form.sortBy}
                       {(index === 1 || index === 2) && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
-                      {index === 3 && form.buyInRange.minBuyIn + 'k - ' + form.buyInRange.maxBuyIn + 'k'}
+                      {index === 3 && getMoneyValue(form.buyInRange.minBuyIn, 0) + ' - ' + getMoneyValue(form.buyInRange.maxBuyIn, 0)}
                     </Animated.Text>
                   </TouchableOpacity>
                 )

@@ -21,14 +21,14 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
     padding: 20,
 
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 4.5,
+    // shadowColor: colors.palette.shadowColor,
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 2,
+    // },
+    // shadowOpacity: 0.25,
+    // shadowRadius: 3.84,
+    // elevation: 4.5,
   } as ViewStyle,
 
   FirstItemOfRow: {

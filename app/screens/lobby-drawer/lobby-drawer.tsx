@@ -42,7 +42,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
     >
       <DrawerContentScrollView {...props}>
 
-        <View style={styles.UserInfoContainer}>
+        <TouchableOpacity style={styles.UserInfoContainer} onPress={() => navigation.navigate('Storybook')}>
           <IconAvatar style={styles.AvatarImage} icon={rootStore.UserInfoStore.avatarImage}/>
           <View style={styles.UserDetails}>
             <Text style={styles.UserNickname}>
@@ -56,7 +56,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
           <View style={styles.ProfileArrow}>
             <ArrowIcon/>
           </View>
-        </View>
+        </TouchableOpacity>
 
         <Divider/>
 
@@ -72,17 +72,29 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
         <TouchableOpacity style={styles.Button} onPress={onPressLogout}><HandHistoryIcon/><Text style={styles.MenuItemText}>Logout</Text></TouchableOpacity>
 
         <Divider/>
-
-        <View style={styles.HelpContainer}>
-          <View style={styles.HelpIconText}>
-            <HelpDeskIcon/>
-            <Text style={styles.HelpText}>Helpdesk</Text>
-            <ArrowIcon style={styles.HelpArrow} width={10} height={10}/>
+        {__DEV__ ? (
+          <TouchableOpacity style={styles.HelpContainer} onPress={() => navigation.navigate('AppDebug')}>
+            <View style={styles.HelpIconText}>
+              <Image style={styles.BugIcon} source={require('./assets/bug.png')} />
+              <Text style={styles.HelpText}>Debug screen </Text>
+              <ArrowIcon style={styles.HelpArrow} width={10} height={10}/>
+            </View>
+            <Text style={styles.AppVersionText}>
+              App Version: {getVersion(false)}
+            </Text>
+          </TouchableOpacity>
+        ) : (
+          <View style={styles.HelpContainer}>
+            <View style={styles.HelpIconText}>
+              <HelpDeskIcon/>
+              <Text style={styles.HelpText}>Helpdesk</Text>
+              <ArrowIcon style={styles.HelpArrow} width={10} height={10}/>
+            </View>
+            <Text style={styles.AppVersionText}>
+              App Version: {getVersion(true)}
+            </Text>
           </View>
-          <Text style={styles.AppVersionText}>
-            App Version: {getVersion()}
-          </Text>
-        </View>
+        )}
 
       </DrawerContentScrollView>
 

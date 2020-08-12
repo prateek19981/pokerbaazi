@@ -41,7 +41,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
   )
 
   let content = (
-    <CardView style={styles.Form}>
+    <View style={styles.Form}>
       <View style={styles.CardTextContainer}>
         <BankCard/>
         <Text style={styles.AccountDetails}>Enter your Bank Account Details</Text>
@@ -90,13 +90,13 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
       >
         <Text style={styles.SubmitText}>SUBMIT</Text>
       </TouchableOpacity>
-    </CardView>
+    </View>
   )
 
   if (bankAccount) {
     content = (
       <>
-        <View style={styles.VerifiedBankContainer}>
+        <CardView style={styles.VerifiedBankContainer}>
           <View style={styles.VerifyCardTextContainer}>
             <View style={styles.VerifyCardTextView}>
               <BankCard/>
@@ -119,7 +119,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
               <Text style={styles.BankAccountDetailsTextTwo}>ICICI</Text>
             </View>
           </View>
-        </View>
+        </CardView>
 
         <View style={styles.NoteContainer}>
           <View style={styles.NoteView}>

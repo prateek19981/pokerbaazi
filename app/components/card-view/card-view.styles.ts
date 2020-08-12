@@ -11,43 +11,43 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.greyE2,
   },
+  ContainerWithShadow: {
+    borderRadius: 6,
+    backgroundColor: colors.palette.white,
+
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.23,
+    shadowRadius: 2.62,
+
+    elevation: 4,
+  },
 })
 
 // ANIMATION
 export const shadow = animatedValue => ({
-  shadowColor: "#000",
-  shadowOpacity: 0.34,
-  shadowRadius: 6.27,
-  ShadowOffset: {
+  shadowColor: colors.palette.shadowColor,
+  shadowOpacity: animatedValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0.25, 0.34],
+  }),
+  shadowRadius: animatedValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: [3.84, 6.27],
+  }),
+  shadowOffset: {
     width: 0,
     height: animatedValue.interpolate({
       inputRange: [0, 1],
-      outputRange: [0, 5],
+      outputRange: [2, 5],
     }),
   },
 
   elevation: animatedValue.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, 10],
+    outputRange: [3, 10],
   }),
-
-  // elevation: animatedValue.interpolate({
-  //   inputRange: [0, 1],
-  //   outputRange: [20, 1],
-  // }),
-  // shadowRadius: animatedValue.interpolate({
-  //   inputRange: [0, 1],
-  //   outputRange: [1.0, 3.84],
-  // }),
-  // shadowOffset: {
-  //   width: 0,
-  //   height: animatedValue.interpolate({
-  //     inputRange: [0, 1],
-  //     outputRange: [1, 2],
-  //   }),
-  // },
-  // shadowOpacity: animatedValue.interpolate({
-  //   inputRange: [0, 1],
-  //   outputRange: [0.18, 0.25],
-  // }),
 })

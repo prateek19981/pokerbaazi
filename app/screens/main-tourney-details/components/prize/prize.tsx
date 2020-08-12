@@ -10,6 +10,7 @@ import { useStores } from '../../../../models'
 import { getMoneyValue } from '../../../../utils/currency'
 
 import HealpIcon from '../../assets/icon/healp.svg'
+import { CardView } from '../../../../components'
 
 const gobletGold = require('../../assets/goblet-gold.png')
 const gobletSilver = require('../../assets/goblet-silver.png')
@@ -48,7 +49,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
 
       return (
         <View style={styles.ItemContainer}>
-          <View style={styles.CardContainer}>
+          <CardView style={styles.CardContainer}>
             <View style={styles.FistItemRowContent}>
               {(item.label === 1 && <Image source={gobletGold} style={styles.IconLarge} />) ||
                 (item.label === 2 && <Image source={gobletSilver} style={styles.IconLarge} />) ||
@@ -63,7 +64,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
               <Image source={moneyIcon} style={styles.MoneyIconStyle} />
               <Text style={styles.TextPrimaryBlack}>{`${getMoneyValue(+money)}  ${percents}`}</Text>
             </View>
-          </View>
+          </CardView>
         </View>
       )
     },

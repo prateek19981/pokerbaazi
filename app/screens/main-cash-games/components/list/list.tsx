@@ -50,7 +50,7 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isMount, setMount] = useState(false)
-  const [isShimmerFinished, setShimmerFinished] = useState(false)
+  const [isShimmerFinished, setShimmerFinished] = useState(true)
   const timer = useRef(null)
 
   const self = useRef({
@@ -68,7 +68,7 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
     const { isLoading, isRefreshing } = self
 
     if (!isLoading || !isRefreshing) {
-      navigation.navigate('MainCashGamesModal', { item })
+      navigation.navigate('MainCashGamesItemModal', { item })
     }
   }, [])
 

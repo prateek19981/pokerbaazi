@@ -12,7 +12,7 @@ import { styles } from './main-tourney-details.styles'
 import Presets from './main-tourney-details.presets'
 
 import { colors } from '../../../app/theme'
-import { IconHeader } from '../../components'
+import { CardView, IconHeader } from '../../components'
 
 import ArrowForwardIcon from './assets/icon/ios-arrow-forward.svg'
 
@@ -87,7 +87,7 @@ export const MainTourneyDetails: React.FunctionComponent = observer(
 
     const renderFooter = () => {
       return (
-        <View style={styles.Footer}>
+        <CardView style={styles.Footer}>
           <View style={styles.FooterContentContainer}>
             <TouchableOpacity
               activeOpacity={buttonActiveOpacity}
@@ -117,7 +117,7 @@ export const MainTourneyDetails: React.FunctionComponent = observer(
               )}
             </View>
           </View>
-        </View>
+        </CardView>
       )
     }
 
