@@ -7,7 +7,7 @@ import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
 import toLower from 'lodash/toLower'
 
-import { RangeSlider } from '../../components'
+import { RangeSlider, ScreenHeader } from '../../components'
 import { colors } from '../../theme'
 import { useStores } from '../../models'
 import { Device, getMoneyValue } from "../../utils"
@@ -357,8 +357,7 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
           <View style={styles.CloseHandleContainer} />
         </View>
         <View style={styles.ModalContainer}>
-          <Header
-            containerStyle={styles.HeaderContainer}
+          <ScreenHeader
             leftComponent={getLeftComponent()}
             centerComponent={getCenterComponent()}
             rightComponent={getRightComponent()}

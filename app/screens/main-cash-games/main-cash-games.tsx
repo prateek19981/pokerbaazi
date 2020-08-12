@@ -1,10 +1,9 @@
 import * as React from 'react'
 import { FunctionComponent, useState } from 'react'
-import { useNavigation } from '@react-navigation/native'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { Tooltip } from 'react-native-elements'
 
-import { LobbyReconnectingLoader, IconHeader, InternetError } from '../../components'
+import { LobbyReconnectingLoader, IconHeader, InternetError, ScreenHeader } from '../../components'
 import { colors } from '../../theme'
 import { useStores } from '../../models'
 
@@ -14,7 +13,6 @@ import { styles } from './main-cash-games.styles'
 import MyTickets from './assets/my-tickets.svg'
 import RegisteredTourneys from './assets/registered-tourneys.svg'
 import LeaderBoards from './assets/leader-boards.svg'
-import { ScreenHeader } from '../../components/screen-header/screen-header'
 
 const buttonActiveOpacity = 0.6
 
@@ -53,7 +51,6 @@ export const MainCashGames: FunctionComponent<MainCashGamesProps> = () => {
   const [isShowReconnectingLoader] = useState(false)
   const store = useStores()
 
-  const navigation = useNavigation()
   const { isTimeoutError } = store.CashGameStore.groups
 
   const renderPopover = () => (
@@ -68,7 +65,7 @@ export const MainCashGames: FunctionComponent<MainCashGamesProps> = () => {
   )
 
   const getRightComponent = () => (
-    <View style={styles.HeaderRight}>
+    <>
       <IconHeader icon="wallet" style={[styles.Icon, styles.IconWallet]} />
       <Tooltip
         containerStyle={styles.DropDownContainer}
@@ -80,28 +77,21 @@ export const MainCashGames: FunctionComponent<MainCashGamesProps> = () => {
       >
         <IconHeader icon="more" style={[styles.Icon, styles.IconMore]} />
       </Tooltip>
-    </View>
-  )
-
-  const getCenterComponent = () => (
-    <TouchableOpacity style={styles.BlurModalButton} onPress={() => navigation.navigate('MainNavigationModal')}>
-      <Text style={styles.TitleText}>{customProps.title}</Text>
-      <View style={styles.HeaderTextTriangle} />
-    </TouchableOpacity>
+    </>
   )
 
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader
-        containerStyle={styles.Header}
-        centerComponent={getCenterComponent()}
+        title={customProps.title}
+        showTitleDropDown
         rightComponent={getRightComponent()}
       />
       <FilterButtons filterDetails={store.CashGameStore.groups.filterDetails} />
       <View style={styles.ListContainer}>
         {
           isTimeoutError
-          ? (<InternetError connectionStatus={() => {}} />)
+            ? (<InternetError connectionStatus={() => {}} />)
             : (<List connected={!isShowReconnectingLoader} groups={store.CashGameStore.groups} />)
         }
       </View>
