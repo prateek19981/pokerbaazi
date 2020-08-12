@@ -15,6 +15,9 @@ if [$IS_IOS] then
     LaunchPackager+="export RCT_METRO_PORT=${RCT_METRO_PORT};"
     LaunchPackager+='. "$THIS_DIR/packager.sh"'
     echo "${LaunchPackager}; exit 0" > "${FASTLANE_ROOT_PATH}/node_modules/react-native/scripts/launchPackager.command"
+    rm -rf ./ios/Pods
+    rm -rf ./ios/Podfile.lock
+    pod install --repo-update --project-directory=./ios
 else
     npx jetify
 fi
