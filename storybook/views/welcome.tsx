@@ -7,7 +7,6 @@ import { useNavigation } from '@react-navigation/native'
 const styles = StyleSheet.create({
   Container: {
     padding: 50,
-    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
@@ -22,7 +21,7 @@ const styles = StyleSheet.create({
   } as TextStyle,
 })
 
-export const Welcome: React.FunctionComponent = props => {
+export const Welcome: React.FunctionComponent = () => {
   const navigation = useNavigation()
   const storyBook = getStorybook()
 

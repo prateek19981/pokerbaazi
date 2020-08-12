@@ -5,7 +5,7 @@ import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '../../models'
-import { Device, getVersion } from '../../utils'
+import { Device, getVersion, getVersionFlags } from '../../utils'
 import { Divider } from 'react-native-elements'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
@@ -38,7 +38,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
   return (
     <SafeAreaView
       style={styles.Wrapper}
-      edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
+      edges={Device.isIOS ? ['right', 'bottom', 'left'] : ['right', 'left']}
     >
       <DrawerContentScrollView {...props}>
 
@@ -73,14 +73,17 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
 
         <Divider/>
         {__DEV__ ? (
-          <TouchableOpacity style={styles.HelpContainer} onPress={() => navigation.navigate('AppDebug')}>
+          <TouchableOpacity style={[styles.HelpContainer, styles.HelpContainerDebag]} onPress={() => navigation.navigate('AppDebug')}>
             <View style={styles.HelpIconText}>
               <Image style={styles.BugIcon} source={require('./assets/bug.png')} />
               <Text style={styles.HelpText}>Debug screen </Text>
               <ArrowIcon style={styles.HelpArrow} width={10} height={10}/>
             </View>
             <Text style={styles.AppVersionText}>
-              App Version: {getVersion(false)}
+              Version: {getVersion(true)}
+            </Text>
+            <Text style={styles.AppVersionText}>
+              Flags: {getVersionFlags()}
             </Text>
           </TouchableOpacity>
         ) : (
