@@ -7,14 +7,16 @@
 // side effect of breaking other tooling like mobile-center and react-native-rename.
 //
 // It's easier just to leave it here.
+import React from 'react'
 import App from "./app/app.tsx"
 let RootComponent = App
+
 if (!__DEV__) {
     const codePush = require("react-native-code-push")
     RootComponent = codePush({
         checkFrequency: codePush.CheckFrequency.MANUAL,
         installMode: codePush.InstallMode.ON_NEXT_RESTART,
-    })(App)
+    })(() => (<App/>))
 }
 
 export default RootComponent

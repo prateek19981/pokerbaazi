@@ -20,7 +20,6 @@ export const getItemAsync = async (key: string, options?: SecureStore.SecureStor
  */
 
 const USER_SESSION_ID = 'USER_SESSION_ID'
-const AUTH_TOKEN = 'AUTH_TOKEN'
 const USER_ID = 'USER_ID'
 export const USER_NAME = 'USER_NAME'
 export const USER_PASSWORD = 'USER_PASSWORD'
@@ -96,7 +95,6 @@ export const RootStoreModel = types
           )
           if (loginSocketResponse.sessionId) {
             self.UserInfoStore.setUserData(loginSocketResponse)
-            SecureStore.setItemAsync(AUTH_TOKEN, authToken).catch(err => console.error(err))
             SecureStore.setItemAsync(USER_ID, userId.toString()).catch(err => console.error(err))
             SecureStore.setItemAsync(USER_SESSION_ID, loginSocketResponse.sessionId.toString()).catch(err =>
               console.error(err),

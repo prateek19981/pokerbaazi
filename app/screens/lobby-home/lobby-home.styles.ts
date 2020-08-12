@@ -17,13 +17,6 @@ export const styles = StyleSheet.create({
   BackgroundImage: {
     ...StyleSheet.absoluteFillObject
   },
-  Header: {
-    backgroundColor: colors.palette.transparent,
-    borderBottomWidth: 0,
-    paddingHorizontal: 21,
-    height: 100,
-    marginBottom: 12,
-  } as ViewStyle,
 
   HeaderRight: {
     flexDirection: 'row',

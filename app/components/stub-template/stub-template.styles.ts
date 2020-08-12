@@ -8,15 +8,6 @@ export const styles = {
     alignItems: 'center',
   } as ViewStyle,
 
-  Header: {
-    alignItems: 'center',
-    borderBottomWidth: 0,
-    paddingHorizontal: 21,
-    backgroundColor: colors.palette.blue04,
-    height: 100,
-    marginBottom: 12,
-  } as ViewStyle,
-
   HeaderRight: {
     flexDirection: 'row',
   } as ViewStyle,
