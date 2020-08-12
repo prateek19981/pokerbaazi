@@ -7,6 +7,8 @@ import { VictoryPie } from 'victory-native'
 import Modal from 'react-native-modal'
 import { colors } from '../../../app/theme'
 
+const stats = require('./assets/stats.png')
+
 export interface ModalGameTableStatsProps {
   visible: boolean
   toggleModal: () => void
@@ -71,7 +73,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
         <View style={styles.BgContainer}>
           <View>
             <View style={styles.HeaderContainer}>
-              <Image style={styles.TopButtonIcon} source={require('./assets/stats.png')}/>
+              <Image style={styles.TopButtonIcon} source={stats}/>
               <Text style={styles.HeaderText}>Game Results</Text>
             </View>
             <View style={styles.AntiBankingTimeContainer}>

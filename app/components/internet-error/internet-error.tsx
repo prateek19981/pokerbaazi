@@ -2,6 +2,8 @@ import * as React from 'react'
 import { Image, Text, View } from 'react-native'
 import { styles } from './internet-error.styles'
 
+const noInternetConnection = require('./assets/no-internet-connection.png')
+
 export interface InternetConnectionErrorStateProps {
   connectionStatus?: any,
   text?: string
@@ -21,7 +23,7 @@ export const InternetError: React.FunctionComponent<InternetConnectionErrorState
     <View style={styles.Wrapper}>
       <Image
         style={styles.NoConnectionImage}
-        source={require('./assets/no-internet-connection.png')}
+        source={noInternetConnection}
       />
       <Text style={styles.ErrorTitle}>No Network Available</Text>
       <Text style={styles.ErrorDetail}>
