@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Animated, Image, View } from 'react-native'
+import debounce from 'lodash/debounce'
+
 import { PanGestureHandler, State, TapGestureHandler } from 'react-native-gesture-handler'
 import { RangeSliderProps } from './range-slider.props'
 import { styles } from './range-slider.styles'
@@ -29,7 +31,16 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
     step,
     onValueChange,
     onSelectedRangeChange,
+    isDebounce = true
   } = props
+
+  const _onSelectedRangeChange = isDebounce && !!onSelectedRangeChange
+    ? debounce(onSelectedRangeChange, 150)
+    : onSelectedRangeChange
+
+  const _onValueChange = isDebounce && !!onValueChange
+    ? debounce(onValueChange, 150)
+    : onValueChange
 
   if (sliderMin >= sliderMax) {
     throw Error(`Maximum slider value (${sliderMax}) should be greater than minimum slider value (${sliderMin})`)
@@ -88,11 +99,11 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
           : normalizeValue(getValueFromCoordinate(-(currentOffsetMax.current + translationY))))
       if (newMaxValue !== currentMaxValue.current && newMaxValue > currentMinValue.current) {
         currentMaxValue.current = newMaxValue
-        onSelectedRangeChange &&
-          onSelectedRangeChange({
-            minimum: currentMinValue.current,
-            maximum: currentMaxValue.current,
-          })
+        _onSelectedRangeChange &&
+        _onSelectedRangeChange({
+          minimum: currentMinValue.current,
+          maximum: currentMaxValue.current,
+        })
       }
     }
   }).current
@@ -104,11 +115,11 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
         : normalizeValue(getValueFromCoordinate(currentOffsetMin.current + translationY))
       if (newMinValue !== currentMinValue.current && newMinValue < currentMaxValue.current) {
         currentMinValue.current = newMinValue
-        onSelectedRangeChange &&
-          onSelectedRangeChange({
-            minimum: currentMinValue.current,
-            maximum: currentMaxValue.current,
-          })
+        _onSelectedRangeChange &&
+        _onSelectedRangeChange({
+          minimum: currentMinValue.current,
+          maximum: currentMaxValue.current,
+        })
       }
     } else {
       const newValue =
@@ -118,7 +129,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
           : normalizeValue(getValueFromCoordinate(currentOffsetMin.current + translationY)))
       if (newValue !== currentValue.current) {
         currentValue.current = step * Math.round(newValue / step)
-        onValueChange && onValueChange(horizontal ? sliderMax - currentValue.current : currentValue.current)
+        _onValueChange && _onValueChange(horizontal ? sliderMax - currentValue.current : currentValue.current)
       }
     }
   }).current
@@ -209,16 +220,16 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
         ) {
           currentMinValue.current = newMinValue
           currentMaxValue.current = newMaxValue
-          onSelectedRangeChange &&
-            onSelectedRangeChange({
-              minimum: currentMinValue.current,
-              maximum: currentMaxValue.current,
-            })
+          _onSelectedRangeChange &&
+          _onSelectedRangeChange({
+            minimum: currentMinValue.current,
+            maximum: currentMaxValue.current,
+          })
         }
       } else {
         if (newValue !== currentValue.current) {
           currentValue.current = step * Math.round(newValue / step)
-          onValueChange && onValueChange(horizontal ? sliderMax - currentValue.current : currentValue.current)
+          _onValueChange && _onValueChange(horizontal ? sliderMax - currentValue.current : currentValue.current)
         }
       }
     }
@@ -431,24 +442,24 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
                     {
                       translateX: horizontal
                         ? Animated.subtract(
-                            Animated.subtract(
-                              Animated.add(animatedRangeMinX, snapStep / 2),
-                              Animated.modulo(Animated.add(animatedRangeMinX, snapStep / 2), snapStep),
-                            ).interpolate(minRangeInterpolationConfig as Animated.InterpolationConfigType),
-                            maxAnimationValue.current + handleSize * 2,
-                          )
+                          Animated.subtract(
+                            Animated.add(animatedRangeMinX, snapStep / 2),
+                            Animated.modulo(Animated.add(animatedRangeMinX, snapStep / 2), snapStep),
+                          ).interpolate(minRangeInterpolationConfig as Animated.InterpolationConfigType),
+                          maxAnimationValue.current + handleSize * 2,
+                        )
                         : 0,
                     },
                     {
                       translateY: horizontal
                         ? 0
                         : Animated.subtract(
-                            Animated.subtract(
-                              Animated.add(animatedRangeMinY, snapStep / 2),
-                              Animated.modulo(Animated.add(animatedRangeMinY, snapStep / 2), snapStep),
-                            ).interpolate(minRangeInterpolationConfig as Animated.InterpolationConfigType),
-                            maxAnimationValue.current + handleSize * 2,
-                          ),
+                          Animated.subtract(
+                            Animated.add(animatedRangeMinY, snapStep / 2),
+                            Animated.modulo(Animated.add(animatedRangeMinY, snapStep / 2), snapStep),
+                          ).interpolate(minRangeInterpolationConfig as Animated.InterpolationConfigType),
+                          maxAnimationValue.current + handleSize * 2,
+                        ),
                     },
                   ],
                 }}
@@ -464,24 +475,24 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
                       {
                         translateX: horizontal
                           ? Animated.add(
-                              Animated.subtract(
-                                Animated.add(animatedRangeMaxX, snapStep / 2),
-                                Animated.modulo(Animated.add(animatedRangeMaxX, snapStep / 2), snapStep),
-                              ).interpolate(maxRangeInterpolationConfig as Animated.InterpolationConfigType),
-                              maxAnimationValue.current,
-                            )
+                            Animated.subtract(
+                              Animated.add(animatedRangeMaxX, snapStep / 2),
+                              Animated.modulo(Animated.add(animatedRangeMaxX, snapStep / 2), snapStep),
+                            ).interpolate(maxRangeInterpolationConfig as Animated.InterpolationConfigType),
+                            maxAnimationValue.current,
+                          )
                           : 0,
                       },
                       {
                         translateY: horizontal
                           ? 0
                           : Animated.add(
-                              Animated.subtract(
-                                Animated.add(animatedRangeMaxY, snapStep / 2),
-                                Animated.modulo(Animated.add(animatedRangeMaxY, snapStep / 2), snapStep),
-                              ).interpolate(maxRangeInterpolationConfig as Animated.InterpolationConfigType),
-                              maxAnimationValue.current,
-                            ),
+                            Animated.subtract(
+                              Animated.add(animatedRangeMaxY, snapStep / 2),
+                              Animated.modulo(Animated.add(animatedRangeMaxY, snapStep / 2), snapStep),
+                            ).interpolate(maxRangeInterpolationConfig as Animated.InterpolationConfigType),
+                            maxAnimationValue.current,
+                          ),
                       },
                     ],
                   }}
@@ -498,18 +509,18 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
               {
                 translateX: horizontal
                   ? Animated.subtract(
-                      Animated.add(animatedRangeMinX, snapStep / 2),
-                      Animated.modulo(Animated.add(animatedRangeMinX, snapStep / 2), snapStep),
-                    ).interpolate(minRangeInterpolationConfig as Animated.InterpolationConfigType)
+                    Animated.add(animatedRangeMinX, snapStep / 2),
+                    Animated.modulo(Animated.add(animatedRangeMinX, snapStep / 2), snapStep),
+                  ).interpolate(minRangeInterpolationConfig as Animated.InterpolationConfigType)
                   : 0,
               },
               {
                 translateY: horizontal
                   ? 0
                   : Animated.subtract(
-                      Animated.add(animatedRangeMinY, snapStep / 2),
-                      Animated.modulo(Animated.add(animatedRangeMinY, snapStep / 2), snapStep),
-                    ).interpolate(minRangeInterpolationConfig as Animated.InterpolationConfigType),
+                    Animated.add(animatedRangeMinY, snapStep / 2),
+                    Animated.modulo(Animated.add(animatedRangeMinY, snapStep / 2), snapStep),
+                  ).interpolate(minRangeInterpolationConfig as Animated.InterpolationConfigType),
               },
             ],
           }}
@@ -539,18 +550,18 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
                 {
                   translateX: horizontal
                     ? Animated.subtract(
-                        Animated.add(animatedRangeMaxX, snapStep / 2),
-                        Animated.modulo(Animated.add(animatedRangeMaxX, snapStep / 2), snapStep),
-                      ).interpolate(maxRangeInterpolationConfig as Animated.InterpolationConfigType)
+                      Animated.add(animatedRangeMaxX, snapStep / 2),
+                      Animated.modulo(Animated.add(animatedRangeMaxX, snapStep / 2), snapStep),
+                    ).interpolate(maxRangeInterpolationConfig as Animated.InterpolationConfigType)
                     : 0,
                 },
                 {
                   translateY: horizontal
                     ? 0
                     : Animated.subtract(
-                        Animated.add(animatedRangeMaxY, snapStep / 2),
-                        Animated.modulo(Animated.add(animatedRangeMaxY, snapStep / 2), snapStep),
-                      ).interpolate(maxRangeInterpolationConfig as Animated.InterpolationConfigType),
+                      Animated.add(animatedRangeMaxY, snapStep / 2),
+                      Animated.modulo(Animated.add(animatedRangeMaxY, snapStep / 2), snapStep),
+                    ).interpolate(maxRangeInterpolationConfig as Animated.InterpolationConfigType),
                 },
               ],
             }}
