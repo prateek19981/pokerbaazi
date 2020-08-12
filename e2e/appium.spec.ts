@@ -8,11 +8,9 @@ let appium: Appium
 const isBrowserstack: boolean = String(process.env.BROWSERSTACK) === 'true'
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
 
-
-
 jest
   .setTimeout(
-    (isBrowserstack && 90000) ||
+    (isBrowserstack && 110000) ||
    60000)
 beforeAll(async () => {
   try {
