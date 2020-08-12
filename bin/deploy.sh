@@ -42,13 +42,16 @@ bundle exec fastlane pull_vault
 
 $FASTLANE_COMMAND=$IS_IOS && 'ios' || 'android'
 
-#Build Testing e2e
-bundle exec fastlane $FASTLANE_COMMAND build mode:testing
+if [$E2E] then
+    #Build Testing e2e
+    bundle exec fastlane $FASTLANE_COMMAND build mode:testing
 
-# Browserstack Testing e2e
-bundle exec fastlane $FASTLANE_COMMAND test mode:testing
+    # Browserstack Testing e2e
+    bundle exec fastlane $FASTLANE_COMMAND test mode:testing
+fi
 
-# Deploy
-bundle exec fastlane $FASTLANE_COMMAND deploy
+if [$DEPLOY] then
+    bundle exec fastlane $FASTLANE_COMMAND deploy
+fi
 
 $IS_IOS && killMetro
