@@ -4,10 +4,10 @@ source ~/.zshenv
 set -ex
 
 # Environment
-# export GIT_SSH_COMMAND="ssh -i /Users/administrator/.ssh/id_rsa -o StrictHostKeyChecking=no"
-# export FASTLANE_ROOT_PATH="${bamboo.build.working.directory}/base"
-# export FASTLANE_TOOLS_PATH="${bamboo.build.working.directory}/tools"
-echo 'ok'
+export GIT_SSH_COMMAND="ssh -i /Users/administrator/.ssh/id_rsa -o StrictHostKeyChecking=no"
+export FASTLANE_ROOT_PATH="${bamboo.build.working.directory}/base"
+export FASTLANE_TOOLS_PATH="${bamboo.build.working.directory}/tools"
+echo $FASTLANE_TOOLS_PATH
 # cd $FASTLANE_ROOT_PATH
 # npm install --no-progress --cache /Users/administrator/Bamboo/temp/npm-cache
 # sh ./bin/eject.sh
