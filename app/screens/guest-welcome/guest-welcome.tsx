@@ -8,8 +8,10 @@ import { styles } from './guest-welcome.styles'
 import { Device } from '../../utils'
 
 import PokerBaaziText from './assets/pokerbaazi-text.svg'
-import images from './assets'
 import { ScreenHeader } from '../../components'
+
+const playerIcon = require('./assets/player-icon.png')
+const pokerBaaziLogo = require('./assets/pokerbaazi-logo.png')
 
 export interface LoginWelcomeScreenProps {
 }
@@ -26,13 +28,13 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
         <View style={styles.UserInfoContainer}>
           <View style={styles.TopContainer}>
             <View style={styles.LogoContainer}>
-              <Image style={styles.PokerBaaziImage} source={images.pokerbaazi_logo}/>
+              <Image style={styles.PokerBaaziImage} source={pokerBaaziLogo}/>
               <PokerBaaziText/>
             </View>
             <Text style={styles.IndiaKhelgaText}>"Ab India Khelega Poker"</Text>
           </View>
           <View style={styles.MiddleContainer}>
-            <Image style={styles.PlayerIcon} source={images.player_icon}/>
+            <Image style={styles.PlayerIcon} source={playerIcon}/>
           </View>
           <View style={styles.BottomContainer}>
             <TouchableOpacity
