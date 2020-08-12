@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import {
   Keyboard,
-  KeyboardAvoidingView,
   ScrollView,
   StatusBar,
   Text,
@@ -55,10 +54,17 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
     setErrorMsgForPassword('')
   }
 
-  const handleContactUsBtn = () => {
+  const handleContactUsButton = () => {
     navigation.navigate('WebView', {
       uri: 'https://www.pokerbaazi.com/support',
       title: 'Contact Us',
+    })
+  }
+
+  const handleTermsAndConditionsButton = () => {
+    navigation.navigate('WebView', {
+      uri: 'https://www.pokerbaazi.com/terms-and-conditions',
+      title: 'Terms and Conditions',
     })
   }
 
@@ -148,7 +154,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
             style={styles.TNCButton}
-            onPress={() => console.warn('handleTNCButton')}
+            onPress={handleTermsAndConditionsButton}
           >
             <Text style={styles.TermsTextOne}>
                 By registering, I agree to PokerBaazi's{' '}
@@ -159,7 +165,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
         <TouchableOpacity
           activeOpacity={buttonActiveOpacity}
           style={styles.ContactTextContainer}
-          onPress={handleContactUsBtn}
+          onPress={handleContactUsButton}
         >
           <Text style={styles.ContactTextOne}>Need Help?</Text>
           <Text style={styles.ContactTextTwo}>Contact Us</Text>

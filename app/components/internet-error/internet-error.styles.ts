@@ -1,16 +1,16 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '../../theme'
+import { colors, fonts } from '../../theme'
 
 export const styles = StyleSheet.create({
   ErrorDetail: {
     fontSize: 14,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     color: colors.palette.grey97,
   } as TextStyle,
 
   ErrorTitle: {
     fontSize: 20,
-    fontFamily: 'FiraSans-Medium',
+    fontFamily: fonts.medium,
     color: colors.palette.grey61,
     lineHeight: 80,
   } as TextStyle,

@@ -42,15 +42,8 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
     })
   }
 
-  const getLeftComponent = () => (
-    <IconAvatar
-      icon={rootStore.UserInfoStore.avatarImage}
-      onPress={() => navigation.dispatch(DrawerActions.toggleDrawer())}
-    />
-  )
-
   const getRightComponent = () => (
-    <View style={styles.HeaderRight}>
+    <>
       {headerLinks &&
         headerLinks.map(link => (
           <IconHeader
@@ -60,41 +53,18 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
             onPress={() => navigation.navigate({ name: link.name, key: link.key || null, params: link.params || {} })}
           />
         ))}
-    </View>
+    </>
   )
-
-  // useFocusEffect(() => {
-  //   let rootNavigator = navigation
-  //
-  //   if (!modal) {
-  //     while (rootNavigator) {
-  //       const parentNavigator = rootNavigator.dangerouslyGetParent()
-  //       if (parentNavigator !== undefined) { rootNavigator = parentNavigator } else break
-  //     }
-  //   }
-  //
-  //   rootNavigator.setOptions({
-  //     headerStyle: styles.HeaderView,
-  //     headerTintColor: styles.TitleText.color,
-  //     headerTitleStyle: styles.TitleText,
-  //     mode: modal ? 'modal' : null,
-  //     headerShown,
-  //     headerTitle: headerTitle,
-  //     title: headerTitle,
-  //     headerLeft: sideLeft,
-  //     headerRight: sideRight,
-  //   })
-  // })
 
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader
-        containerStyle={styles.Header}
         rightComponent={getRightComponent()}
+        title={headerTitle}
         showUserAvatar={true}
         avatarImage={rootStore.UserInfoStore.avatarImage}
       />
-      <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.blue04} />
+      <StatusBar barStyle="light-content" translucent={false} backgroundColor={colors.palette.blue04} />
 
       {/* <StatusBar */}
       {/*  // animated={true} */}
@@ -104,13 +74,6 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
       {/*  backgroundColor={colors.palette.blue04} */}
       {/*  translucent={true} */}
       {/*  networkActivityIndicatorVisible={true} */}
-      {/* /> */}
-
-      {/* <Header */}
-      {/*  containerStyle={styles.HeaderView} */}
-      {/*  leftComponent={sideLeft()} */}
-      {/*  centerComponent={{ text: headerTitle, style: styles.TitleText }} */}
-      {/*  rightComponent={sideRight()} */}
       {/* /> */}
 
       <View style={styles.Contents}>

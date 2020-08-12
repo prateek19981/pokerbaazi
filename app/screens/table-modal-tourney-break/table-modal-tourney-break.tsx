@@ -1,11 +1,11 @@
 import React, { FunctionComponent as Component, useEffect, useState } from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
+import { View, Text, TouchableOpacity, Dimensions } from 'react-native'
 import Modal from 'react-native-modal'
 import { styles } from './table-modal-tourney-break.styles'
 import { useObserver } from 'mobx-react-lite'
 import Break from './assets/break.svg'
 import { Svg, Rect, Defs, LinearGradient, Stop } from 'react-native-svg'
-import { colors } from '../../../app/theme'
+import { colors } from '../../theme'
 
 export interface ModalTournamentBreakProps {
   onClose?: () => void
@@ -32,9 +32,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
       : Math.floor(timerValues / 60).toString()
 
   const timerInSec =
-    (timerValues % 60).toString().length === 1
-      ? '0' + (timerValues % 60).toString()
-      : (timerValues % 60).toString()
+    (timerValues % 60).toString().length === 1 ? '0' + (timerValues % 60).toString() : (timerValues % 60).toString()
 
   useEffect(() => {
     if (timerValues > 0) {

@@ -1,8 +1,9 @@
 import React from 'react'
 import { Image, Text, TextInput } from 'react-native'
+import { fonts } from './fonts'
 
 const defaultTextStyle = {
-  fontFamily: 'FiraSans-Regular',
+  fontFamily: fonts.regular,
   fontSize: 14,
   fontWeight: 'normal',
 }

@@ -19,6 +19,9 @@ import DropDownArrow from './assets/dropdown-arrow.svg'
 
 import { IconAvatar } from '../../components'
 
+const userLevel = require('./assets/user-level.png')
+const checkboxIcon = require('./assets/checkbox-icon.png')
+
 export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer((props) => {
   const rootStore = useStores()
 
@@ -44,7 +47,7 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer((
           <View style={styles.UserNickname}>
             <Text style={styles.UserLevelText}>{'username'}</Text>
             <View style={styles.UserLevelText}>
-              <Image style={styles.UserLevelIcon} source={require('./assets/user-level.png')}/>
+              <Image style={styles.UserLevelIcon} source={userLevel}/>
               <Text style={styles.UserLevelText}>{'userLevelDrawer'}</Text>
             </View>
           </View>
@@ -135,7 +138,7 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer((
                     <View style={styles.LeftRowContainer}>
                       <Image
                         style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-                        source={require('./assets/checkbox-icon.png')}
+                        source={checkboxIcon}
                       />
                     </View>
                   </TouchableOpacity>

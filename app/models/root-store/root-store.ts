@@ -20,7 +20,6 @@ export const getItemAsync = async (key: string, options?: SecureStore.SecureStor
  */
 
 const USER_SESSION_ID = 'USER_SESSION_ID'
-const AUTH_TOKEN = 'AUTH_TOKEN'
 const USER_ID = 'USER_ID'
 export const USER_NAME = 'USER_NAME'
 export const USER_PASSWORD = 'USER_PASSWORD'
@@ -95,7 +94,7 @@ export const RootStoreModel = types
             authToken,
           )
           if (loginSocketResponse.sessionId) {
-            SecureStore.setItemAsync(AUTH_TOKEN, authToken).catch(err => console.error(err))
+            self.UserInfoStore.setUserData(loginSocketResponse)
             SecureStore.setItemAsync(USER_ID, userId.toString()).catch(err => console.error(err))
             SecureStore.setItemAsync(USER_SESSION_ID, loginSocketResponse.sessionId.toString()).catch(err =>
               console.error(err),
@@ -132,7 +131,7 @@ export const RootStoreModel = types
           USER_ID: userId,
         })
 
-        const listener = data =>
+        const listener = () => {
           self.setData({
             sessionId,
             userId: +userId,
@@ -140,10 +139,17 @@ export const RootStoreModel = types
             loginError: '',
             isSessionVerified: true,
           })
+        }
 
         // eslint-disable-next-line handle-callback-err
         const errorListener = error => {
-          self.setSessionVerified(true)
+          self.setData({
+            sessionId: '',
+            userId: -1,
+            isLoggedIn: false,
+            loginError: '',
+            isSessionVerified: true,
+          })
           self.lobbyConnector.removeListener('connect_error', errorListener)
           self.lobbyConnector.removeListener('cashierDetails', listener)
         }
@@ -153,10 +159,7 @@ export const RootStoreModel = types
           self.lobbyConnector.on('connect_error', errorListener)
           yield lobbyConnector.getUserCashierDetails(1)
         } catch (err) {
-          console.error(err)
-          self.lobbyConnector.removeListener('connect_error', errorListener)
-          self.lobbyConnector.removeListener('cashierDetails', listener)
-          self.setSessionVerified(true)
+          errorListener(err)
         }
       } else {
         self.setSessionVerified(true)
@@ -168,7 +171,6 @@ export const RootStoreModel = types
         const result = yield self.environment.api.logout('')
         yield self.lobbyConnector.logout(1)
         if (result.kind === 'ok') {
-          SecureStore.deleteItemAsync(AUTH_TOKEN).catch(err => console.error(err))
           SecureStore.deleteItemAsync(USER_SESSION_ID).catch(err => console.error(err))
           SecureStore.deleteItemAsync(USER_ID).catch(err => console.error(err))
           self.setData({

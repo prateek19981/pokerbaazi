@@ -3,6 +3,7 @@ import { Text, View, FlatList } from 'react-native'
 import { styles } from './common.styles'
 import { useStores } from '../../../app/models'
 import { ListItem } from 'react-native-elements'
+
 const animationEvent = [
   'dealCards',
   'showSpinner',
@@ -25,13 +26,13 @@ const animationEvent = [
 ]
 
 interface ScreenProps {
-  tableId?: Array<number>,
+  tableId?: Array<number>
   route: any
 }
 export const Screen: React.FunctionComponent<ScreenProps> = ({ route }) => {
   const store = useStores()
   const { tableId } = route.params
-  const [logs, setLogs] = useState<{event: string, data: any}[]>([])
+  const [logs, setLogs] = useState<{ event: string; data: any }[]>([])
   const tableConnector = useRef(store.GameTables.get(tableId).tableConnector).current
 
   useEffect(() => {

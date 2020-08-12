@@ -11,6 +11,9 @@ import { TableModalOpponentProps } from './table-modal-opponent.props'
 import Preset from './table-modal-opponent.presets'
 import { colors } from '../../../app/theme'
 
+const colorTickGameTable = require('./assets/color-tick-game-table.png')
+const sunFlare = require('./assets/sun-flare.png')
+
 export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props => {
   const [headerActive, setHeaderActive] = useState('stats')
   const [colorActive, setColorActive] = useState(colors.palette.blueBF)
@@ -113,7 +116,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
         style={[styles.ColorTag, { backgroundColor: colors.palette.yellowE3 }]}
       >
         {colorActive === colors.palette.yellowE3 ? (
-          <Image source={require('./assets/color-tick-game-table.png')}/>
+          <Image source={colorTickGameTable}/>
         ) : null}
       </TouchableOpacity>
 
@@ -123,7 +126,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
         style={[styles.ColorTag, { backgroundColor: colors.palette.orange23 }]}
       >
         {colorActive === colors.palette.orange23 ? (
-          <Image source={require('./assets/color-tick-game-table.png')}/>
+          <Image source={colorTickGameTable}/>
         ) : null}
       </TouchableOpacity>
 
@@ -133,7 +136,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
         style={[styles.ColorTag, { backgroundColor: colors.palette.red45 }]}
       >
         {colorActive === colors.palette.red45 ? (
-          <Image source={require('./assets/color-tick-game-table.png')}/>
+          <Image source={colorTickGameTable}/>
         ) : null}
       </TouchableOpacity>
 
@@ -143,7 +146,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
         style={[styles.ColorTag, { backgroundColor: colors.palette.pink87 }]}
       >
         {colorActive === colors.palette.pink87 ? (
-          <Image source={require('./assets/color-tick-game-table.png')}/>
+          <Image source={colorTickGameTable}/>
         ) : null}
       </TouchableOpacity>
 
@@ -153,7 +156,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
         style={[styles.ColorTag, { backgroundColor: colors.palette.blueBF }]}
       >
         {colorActive === colors.palette.blueBF ? (
-          <Image source={require('./assets/color-tick-game-table.png')}/>
+          <Image source={colorTickGameTable}/>
         ) : null}
       </TouchableOpacity>
 
@@ -163,7 +166,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
         style={[styles.ColorTag, { backgroundColor: colors.palette.turquoiseBF }]}
       >
         {colorActive === colors.palette.turquoiseBF ? (
-          <Image source={require('./assets/color-tick-game-table.png')}/>
+          <Image source={colorTickGameTable}/>
         ) : null}
       </TouchableOpacity>
     </View>
@@ -284,7 +287,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
             <View style={styles.ImageContainer}>
               <View style={styles.BlackImageContainer}/>
               <PlayerIcon style={{ position: 'absolute', zIndex: 3 }}/>
-              <Image source={require('./assets/sun-flare.png')}/>
+              <Image source={sunFlare}/>
             </View>
             <View style={styles.UserDetailView}>
               <Text style={styles.UserDetailText}>

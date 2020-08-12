@@ -3,7 +3,7 @@ import { Animated, InteractionManager, StatusBar, View } from 'react-native'
 import Svg, { Ellipse } from 'react-native-svg'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 
-import { IconHeader, Carousel, Pagination, CardView } from '../../components'
+import { IconHeader, Carousel, Pagination, CardView, ScreenHeader } from '../../components'
 import { colors } from '../../theme'
 import { Device } from '../../utils'
 
@@ -11,7 +11,6 @@ import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { MainCard, TinyCard } from './components'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '../../models'
-import { ScreenHeader } from '../../components'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -26,12 +25,12 @@ const getMainCardInfo = () => {
   let showStats = false
   let showImage = false
 
-  if (Device.screenHeight >= 648 + 60) {
+  if (Device.screenHeight >= 678 + 60) {
     showStats = true
     showImage = true
-  } else if (Device.screenHeight >= 586 + 40) {
+  } else if (Device.screenHeight >= 616 + 40) {
     showImage = true
-  } else if (Device.screenHeight >= 446 + 50) {
+  } else if (Device.screenHeight >= 476 + 50) {
     showStats = true
   }
 
@@ -110,10 +109,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   )
 
   const getRightComponent = () => (
-    <View style={styles.HeaderRight}>
+    <>
       <IconHeader icon="wallet" style={styles.Icon} />
       <IconHeader icon="notification" style={styles.Icon} />
-    </View>
+    </>
   )
 
   return (
@@ -122,7 +121,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         <Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.palette.blue04} />
       </Svg>
       <ScreenHeader
-        containerStyle={styles.Header}
         rightComponent={getRightComponent()}
         showUserAvatar={true}
         avatarImage={rootStore.UserInfoStore.avatarImage}

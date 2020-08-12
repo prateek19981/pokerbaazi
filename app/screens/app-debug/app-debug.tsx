@@ -8,6 +8,10 @@ import { getVersion } from '../../utils'
 import { useStores } from '../../models'
 import { observer } from 'mobx-react-lite'
 
+const door = require('./assets/door.png')
+const bug = require('./assets/bug.png')
+
+const testID = 'StartScreen'
 export const AppDebug: React.FunctionComponent = observer(props => {
   const navigation = useNavigation()
   const rootStore = useStores()
@@ -23,21 +27,9 @@ export const AppDebug: React.FunctionComponent = observer(props => {
     {
       enabled: true,
       path: 'Storybook',
-      title: 'Component showcase and prototypes',
-      description: 'Develop and prototype new components',
+      title: 'Storybook prototypes',
+      description: 'Components playground',
     },
-    // {
-    //   enabled: true,
-    //   path: 'GuestSplash',
-    //   title: 'Guest',
-    //   description: 'Develop and prototype new components',
-    // },
-    // {
-    //   enabled: true,
-    //   path: 'CashierAddCash',
-    //   title: 'Cashier',
-    //   description: 'Develop and prototype new components',
-    // },
     {
       enabled: false,
       path: 'Tests',
@@ -45,15 +37,21 @@ export const AppDebug: React.FunctionComponent = observer(props => {
       description: 'Basic application components tests',
     },
   ]
+
   return (
-    <ScrollView contentContainerStyle={styles.Wrapper}>
+    <ScrollView
+      contentContainerStyle={styles.Wrapper}
+      accessible={true}
+      accessibilityLabel={testID}
+      testID={testID}
+    >
       <View style={styles.Header}>
         <View style={styles.Logo}>
           <Text style={styles.LogoText}>PokerBaazi.com</Text>
           <Text style={styles.LogoTextSuper}>TM</Text>
         </View>
         <View style={styles.Version}>
-          <Image style={styles.VersionBug} source={require('./assets/bug.png')} />
+          <Image style={styles.VersionBug} source={bug} />
           <Text style={styles.VersionLabel}>Debug Version</Text>
           <Text style={styles.VersionValue}>{version}</Text>
         </View>
@@ -67,7 +65,7 @@ export const AppDebug: React.FunctionComponent = observer(props => {
               style={styles.Card}
               onPress={() => navigation.navigate(item.path)}
             >
-              <Image style={styles.CardImage} source={require('./assets/door.png')} />
+              <Image style={styles.CardImage} source={door} />
               <View style={styles.CardContent}>
                 <Text style={styles.CardContentTitle}>{item.title}</Text>
                 <Text style={styles.CardContentDescription}>{item.description}</Text>

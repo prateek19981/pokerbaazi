@@ -15,6 +15,10 @@ import Modal from 'react-native-modal'
 import { colors } from '../../../app/theme'
 import { CardView } from '../../components'
 
+const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
+const chips = require('./assets/chips/chips.png')
+const checkboxIcon = require('./assets/checkbox-icon.png')
+
 interface TableModalTourneyRebuyProps {
   balance?: string
   title?: string
@@ -39,7 +43,7 @@ const minValue = 5000
 const minValueStr = '5000'
 const minBuyin = 200
 const maxBuyin = 400
-const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
+
 Image.resolveAssetSource(sliderThumb)
 export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = memo(({ balance = '24.52K', title = '(NLH)', ...props }) => {
   const [sliderContent, setSliderContent] = useState(minValueStr)
@@ -111,7 +115,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
         <View style={styles.Header}>
           <View style={styles.Nodge}/>
           <View style={styles.TitleContainer}>
-            <Image source={require('./assets/chips/Chips.png')}/>
+            <Image source={chips}/>
             <Text style={styles.Title}>
               {minBuyin}/{maxBuyin}
               {title}
@@ -194,7 +198,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                 >
                   <Image
                     style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-                    source={require('./assets/checkbox-icon.png')}
+                    source={checkboxIcon}
                   />
                   <Text style={styles.AutoButtonLabel}>{item.name}</Text>
                   <InfoIcon style={{ position: 'absolute', top: -22, right: -2 }}/>
