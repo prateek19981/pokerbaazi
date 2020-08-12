@@ -98,13 +98,9 @@ export const MainTourneyDetailsModel = types
   }))
   .actions(self => ({
     subscribe(tournamentId, serverId, gameType, serverURL) {
-      const tourneyConnector = self.lobbyConnector.getTourneyConnector(
-        tournamentId,
-        serverId,
-        serverURL,
-      )
-      const stakeDetailsListener = stakeDetails => {
-        self.setData({ stakeDetails })
+      const tourneyConnector = self.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverURL)
+      const stakeDetailsListener = data => {
+        self.setData(data)
       }
 
       const mainTourneyDetailsListener = data => {
