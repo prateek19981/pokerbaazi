@@ -9,7 +9,7 @@ storiesOf('Poker Story', module)
   .add('Display SVGs', () => (
     <Story>
       <UseCase text="SVG Test">
-        <SvgImage/>
+        <SvgImage height={100}/>
       </UseCase>
     </Story>
   ))

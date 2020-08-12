@@ -75,7 +75,6 @@ export const styles = StyleSheet.create({
   GoogleButtonContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
     width: '100%',
     height: '100%',
 
