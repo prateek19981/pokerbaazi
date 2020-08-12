@@ -20,14 +20,16 @@ getStorybookUI({
 const Stack = createStackNavigator()
 const storyBook = getStorybook()
 
-export const StorybookRoot: FunctionComponent = (props) => {
+export const StorybookRoot: FunctionComponent = props => {
   const navigation = useNavigation()
 
-  const headerLeft = () => <HeaderBackButton
-    tintColor={colors.palette.white}
-    style={{ labelStyle: { color: colors.palette.white } }}
-    onPress={() => navigation.goBack()}
-  />
+  const headerLeft = () => (
+    <HeaderBackButton
+      tintColor={colors.palette.white}
+      style={{ labelStyle: { color: colors.palette.white } }}
+      onPress={() => navigation.goBack()}
+    />
+  )
 
   // const backToStart = <HeaderBackButton
   //   tintColor={colors.palette.white}
@@ -56,14 +58,15 @@ export const StorybookRoot: FunctionComponent = (props) => {
 
   return (
     <>
-      <StatusBar animated={true} barStyle={'light-content'} translucent={true}/>
+      <StatusBar animated={true} barStyle={'light-content'} translucent={true} />
       <Stack.Navigator>
-        <Stack.Screen name={'Storybook'} component={Welcome} options={{ ...headerProps, headerLeft }}/>
-        {storyBook && storyBook.map(storyItem =>
-          storyItem.stories.map(story => (
-            <Stack.Screen key={story.name} name={story.name} component={story.render} options={headerProps}/>
-          )),
-        )}
+        <Stack.Screen name={'Storybook'} component={Welcome} options={{ ...headerProps, headerLeft }} />
+        {storyBook &&
+          storyBook.map(storyItem =>
+            storyItem.stories.map(story => (
+              <Stack.Screen key={story.name} name={story.name} component={story.render} options={headerProps} />
+            )),
+          )}
       </Stack.Navigator>
     </>
   )

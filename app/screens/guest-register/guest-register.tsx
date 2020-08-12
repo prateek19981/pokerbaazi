@@ -76,26 +76,24 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
             <CardView
               style={[styles.GoogleCardViewContainer, styles.CardPosition]}
             >
-              <CardView
+              <TouchableOpacity
                 style={styles.GoogleButtonContainer}
-                isTouchable={true}
                 onPress={() => {}}
               >
                 <Facebook width={16}/>
                 <Text style={styles.FacebookText}>Facebook</Text>
-              </CardView>
+              </TouchableOpacity>
             </CardView>
             <CardView
               style={styles.GoogleCardViewContainer}
             >
-              <CardView
+              <TouchableOpacity
                 style={styles.GoogleButtonContainer}
-                isTouchable={true}
                 onPress={() => {}}
               >
                 <Google width={16}/>
                 <Text style={styles.GoogleText}>Google</Text>
-              </CardView>
+              </TouchableOpacity>
             </CardView>
           </View>
           <Text style={styles.OptionDivider}>or</Text>

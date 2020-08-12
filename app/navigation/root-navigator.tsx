@@ -137,6 +137,7 @@ const RootStack = observer(() => {
     >
       {!rootStore.isLoggedIn ? (
         <>
+          <Stack.Screen name="AppDebug" component={AppDebug}/>
           <Stack.Screen name="GuestLoginPassword" component={GuestLoginPassword}/>
           <Stack.Screen name="GuestLoginUsername" component={GuestLoginUsername}/>
           <Stack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword}/>
@@ -178,7 +179,6 @@ const RootStack = observer(() => {
 
         </>
       )}
-      <Stack.Screen name="AppDebug" component={AppDebug}/>
 
       <Stack.Screen name="CashierMain" component={CashierMain}/>
       <Stack.Screen name="CashierAddCash" component={CashierAddCash}/>
