@@ -37,7 +37,8 @@ export const Screen: React.FunctionComponent<ScreenProps> = ({ route }) => {
   useEffect(() => {
     animationEvent.forEach(event => {
       tableConnector.on(event, data => {
-        setLogs(logs => [{ event, data: (data && JSON.stringify(data)) || '' }, ...logs])
+        const time = new Date().getTime()
+        setLogs(logs => [{ event, time, data: data && JSON.stringify(data) }, ...logs])
       })
     })
     return () => tableConnector.removeAllListeners()
@@ -46,9 +47,10 @@ export const Screen: React.FunctionComponent<ScreenProps> = ({ route }) => {
   const _renderListItem = ({ item }) => (
     <ListItem
       title={item.event}
+      titleStyle={styles.ListItemTitle}
       subtitle={item.data}
+      subtitleStyle={styles.ListItemSubtitle}
       bottomDivider
-      chevron
     />
   )
 
