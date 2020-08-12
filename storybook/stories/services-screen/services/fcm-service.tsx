@@ -1,20 +1,19 @@
-import React, {useEffect, useState, useRef} from "react"
-import {Alert, Clipboard, Switch, Text, TouchableOpacity} from "react-native"
-import {Box} from '../components/box'
-import {FCM} from '../../../services/fcm'
-import {Notification} from '../../../services/notification'
-import {color} from '../services-screen.styles'
+import React, { useEffect, useState, useRef } from 'react'
+import { Alert, Clipboard, Switch, Text, TouchableOpacity } from 'react-native'
+import { Box } from '../components/box'
+import { FCM } from '../../../../app/services/fcm'
+import { Notification } from '../../../../app/services/notification'
+import { color } from '../services-screen.styles'
 
-export interface FCMServiceProps {
-}
+export interface FCMServiceProps {}
 
 export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
-  const fcm =  useRef(new FCM()).current
+  const fcm = useRef(new FCM()).current
   const notify = useRef(new Notification()).current
   const [active, setActive] = useState<boolean>(false)
   const [subscription, setSubscription] = useState<string>(null)
 
-  const display = (notification) => {
+  const display = notification => {
     if (notification) {
       notify.display({
         title: notification.title,
@@ -25,13 +24,18 @@ export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
     }
   }
 
-  const showAlert = ({title, body}) => Alert.alert(title, body,
-    [{
-      text: 'OK', onPress: () => {
-      }
-    }],
-    {cancelable: false},
-  )
+  const showAlert = ({ title, body }) =>
+    Alert.alert(
+      title,
+      body,
+      [
+        {
+          text: 'OK',
+          onPress: () => {},
+        },
+      ],
+      { cancelable: false },
+    )
 
   const toggle = async () => {
     fcm.register()
@@ -79,29 +83,22 @@ export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
   }, [active])
 
   return (
-    <Box
-      title={'Push Notifications'}
-      headerRight={(
-        <Switch value={active} onValueChange={toggle}/>
-      )}
-    >
+    <Box title={'Push Notifications'} headerRight={<Switch value={active} onValueChange={toggle} />}>
       {active && (
         <>
-          <Text style={{marginBottom: 10}}>{subscription && subscription || 'no subscription'} </Text>
-          <TouchableOpacity
-            onPress={writeToClipboard}
-            delayPressIn={0}
-            activeOpacity={0.3}
-            accessibilityRole="button"
-          >
-            <Text style={{
-              textAlign: 'center',
-              color: color.GREY_AD,
-              fontSize: 14,
-              fontWeight: '100'
-            }}>(tap to copy)</Text>
+          <Text style={{ marginBottom: 10 }}>{(subscription && subscription) || 'no subscription'} </Text>
+          <TouchableOpacity onPress={writeToClipboard} delayPressIn={0} activeOpacity={0.3} accessibilityRole="button">
+            <Text
+              style={{
+                textAlign: 'center',
+                color: color.GREY_AD,
+                fontSize: 14,
+                fontWeight: '100',
+              }}
+            >
+              (tap to copy)
+            </Text>
           </TouchableOpacity>
-
         </>
       )}
     </Box>

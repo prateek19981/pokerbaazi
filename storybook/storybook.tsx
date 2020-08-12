@@ -4,7 +4,7 @@ import { createStackNavigator, HeaderBackButton } from '@react-navigation/stack'
 import { Welcome } from './views'
 import { useNavigation } from '@react-navigation/native'
 import { colors } from '../app/theme'
-import { StyleSheet, StatusBar } from 'react-native'
+import {StatusBar } from 'react-native'
 
 declare let module
 

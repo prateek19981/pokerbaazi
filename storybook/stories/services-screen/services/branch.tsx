@@ -8,7 +8,7 @@ export interface BranchServiceProps {
 
 
 export const BranchService: React.FunctionComponent<BranchServiceProps> =  () => {
- 
+
   useEffect(() => {
     branch.setIdentity("testID")
   }, [])
