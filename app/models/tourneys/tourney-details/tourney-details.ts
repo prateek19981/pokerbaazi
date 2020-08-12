@@ -30,7 +30,7 @@ export const defaultMainTourneyDetailsModelValues = {
   satelliteTourneyCount: 0,
   tourneyStartTime: '',
   isUserRegistered: false,
-  satelliteTournamentList: [],
+  satelliteTourneyList: [],
   parentTourneyDetails: [],
   lateRegEndLevel: 0,
   rebuyInCount: 0,
@@ -38,6 +38,7 @@ export const defaultMainTourneyDetailsModelValues = {
   addonAvailable: false,
   lateRegAvailable: false,
   nextLevelIn: 0,
+  tourneyStatus: 0,
 }
 
 export const MainTourneyDetailsModel = types
@@ -73,6 +74,7 @@ export const MainTourneyDetailsModel = types
     addonAvailable: types.boolean,
     lateRegAvailable: types.boolean,
     nextLevelIn: types.number,
+    tourneyStatus: types.number,
   })
   .views(self => ({
     get lobbyConnector() {

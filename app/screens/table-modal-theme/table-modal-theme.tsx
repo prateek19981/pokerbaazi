@@ -2,14 +2,14 @@ import React, { FunctionComponent as Component, memo, useState } from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-theme.styles'
 import Modal from 'react-native-modal'
-import { colors } from '../../../app/theme'
+import { colors } from '../../theme'
 
 const sheart13 = require('./assets/heart-13.png')
 const club4 = require('./assets/club-4.png')
 const diamond13 = require('./assets/diamond-13.png')
 const heart13 = require('./assets/heart-13.png')
 const smallTable = require('./assets/small-table.png')
-const smallTable1 = require('./assets/small-table_1.png')
+const smallTable1 = require('./assets/small-table-1.png')
 const spade14 = require('./assets/spade-14.png')
 const club4small = require('./assets/club-4-small.png')
 
@@ -93,10 +93,7 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
         <TouchableOpacity
           onPress={() => updateThemeActiveItems(index)}
           key={'tab' + index}
-          style={[
-            styles.Themes,
-            item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack,
-          ]}
+          style={[styles.Themes, item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
@@ -115,14 +112,11 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
         <TouchableOpacity
           onPress={() => updateCardActiveItems(index)}
           key={'tab' + index}
-          style={[
-            styles.Themes,
-            item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack,
-          ]}
+          style={[styles.Themes, item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <Image style={{ alignSelf: 'center' }} source={cardImageSources[index]}/>
+            <Image style={{ alignSelf: 'center' }} source={cardImageSources[index]} />
           </View>
           <View style={styles.ThemesItems}>
             <Text style={styles.ThemesLabel}>{item.name}</Text>
@@ -137,10 +131,7 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
         <TouchableOpacity
           onPress={() => updateCardBackActiveItems(index)}
           key={'tab' + index}
-          style={[
-            styles.Themes,
-            item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack,
-          ]}
+          style={[styles.Themes, item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
@@ -201,7 +192,7 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
     >
       <View style={styles.Wrapper}>
         <View style={styles.Header}>
-          <View style={styles.Nodge}/>
+          <View style={styles.Nodge} />
           <Text style={styles.Title}>Table Themes</Text>
         </View>
         <View style={styles.Container}>
@@ -224,13 +215,11 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
                 onPress={() => updateTabActiveItems(index)}
               >
                 <Text style={styles.TabItems}>{item.name}</Text>
-                {item.isActive ? <View style={styles.BlueBarView}/> : null}
+                {item.isActive ? <View style={styles.BlueBarView} /> : null}
               </TouchableOpacity>
             ))}
           </View>
-          <View style={styles.ThemesContainer}>
-            {tabItemsList.map((tabs) => tabs.isActive && tabs.callee())}
-          </View>
+          <View style={styles.ThemesContainer}>{tabItemsList.map(tabs => tabs.isActive && tabs.callee())}</View>
         </View>
         <View style={styles.Bottom}>{renderFooter()}</View>
       </View>

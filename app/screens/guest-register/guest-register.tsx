@@ -55,10 +55,17 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
     setErrorMsgForPassword('')
   }
 
-  const handleContactUsBtn = () => {
+  const handleContactUsButton = () => {
     navigation.navigate('WebView', {
       uri: 'https://www.pokerbaazi.com/support',
       title: 'Contact Us',
+    })
+  }
+
+  const handleTermsAndConditionsButton = () => {
+    navigation.navigate('WebView', {
+      uri: 'https://www.pokerbaazi.com/terms-and-conditions',
+      title: 'Terms and Conditions',
     })
   }
 
@@ -76,26 +83,24 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
             <CardView
               style={[styles.GoogleCardViewContainer, styles.CardPosition]}
             >
-              <CardView
+              <TouchableOpacity
                 style={styles.GoogleButtonContainer}
-                isTouchable={true}
                 onPress={() => {}}
               >
                 <Facebook width={16}/>
                 <Text style={styles.FacebookText}>Facebook</Text>
-              </CardView>
+              </TouchableOpacity>
             </CardView>
             <CardView
               style={styles.GoogleCardViewContainer}
             >
-              <CardView
+              <TouchableOpacity
                 style={styles.GoogleButtonContainer}
-                isTouchable={true}
                 onPress={() => {}}
               >
                 <Google width={16}/>
                 <Text style={styles.GoogleText}>Google</Text>
-              </CardView>
+              </TouchableOpacity>
             </CardView>
           </View>
           <Text style={styles.OptionDivider}>or</Text>
@@ -150,7 +155,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
             style={styles.TNCButton}
-            onPress={() => console.warn('handleTNCButton')}
+            onPress={handleTermsAndConditionsButton}
           >
             <Text style={styles.TermsTextOne}>
                 By registering, I agree to PokerBaazi's{' '}
@@ -161,7 +166,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
         <TouchableOpacity
           activeOpacity={buttonActiveOpacity}
           style={styles.ContactTextContainer}
-          onPress={handleContactUsBtn}
+          onPress={handleContactUsButton}
         >
           <Text style={styles.ContactTextOne}>Need Help?</Text>
           <Text style={styles.ContactTextTwo}>Contact Us</Text>

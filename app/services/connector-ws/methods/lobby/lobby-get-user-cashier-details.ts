@@ -40,8 +40,9 @@ function cashierDetailsResponseHandler(response) {
 }
 
 async function getUserCashierDetails(this: LobbyConnector, gameType) {
+  const socket = await this.getSocket()
   const session = this.getSession()
-  const socket = this.getSocket()
+
   const request = {
     type: 'BalanceRefreshRequest',
     classObj: {

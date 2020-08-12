@@ -19,9 +19,22 @@ export const styles = StyleSheet.create({
     color: colors.palette.blue,
   } as ViewStyle,
 
+  ListItemTitle: {
+    fontWeight: 'bold',
+    color: colors.palette.blue,
+  } as ViewStyle,
+
+  ListItemSubtitle: {
+    fontSize: 12
+  } as ViewStyle,
+
   Empty: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
+
+  disabled: {
+    opacity: 0.5
+  }
 })

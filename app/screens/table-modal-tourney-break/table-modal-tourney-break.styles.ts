@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
     marginLeft: 3,
   },
   TimerLabel: {
-    fontFamily: 'FireSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 29,
     textAlign: 'center',
     color: colors.palette.black,

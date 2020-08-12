@@ -52,7 +52,7 @@ export const styles = StyleSheet.create({
   },
   ListContainer: {
     height: '100%',
-    backgroundColor: colors.palette.black2f
+    backgroundColor: colors.palette.black2F
   },
   ListText: {
     fontSize: 12,

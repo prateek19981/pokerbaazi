@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
   } as TextStyle,
 })
 
-export const Welcome: React.FunctionComponent = props => {
+export const Welcome: React.FunctionComponent = () => {
   const navigation = useNavigation()
   const storyBook = getStorybook()
 
