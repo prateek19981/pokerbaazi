@@ -1,5 +1,5 @@
 import { NativeModules } from 'react-native'
-import * as RNFS from "react-native-fs"
+import * as RNFS from 'react-native-fs'
 import satisfies from 'semver/functions/satisfies'
 import { isTrueString } from './utils'
 
@@ -41,7 +41,7 @@ export class UpdaterApk {
 
   checkForUpdate = async (url): Promise<null|UpdateInfo> => {
     if (!url) {
-      // console.log("RNUpdateAPK::checkUpdate - url doesn't exist.")
+      // console.log('RNUpdateAPK::checkUpdate - url doesn't exist.')
       return null
     }
 
@@ -88,7 +88,7 @@ export class UpdaterApk {
 
     if (this.remotePackage.hash && this.remotePackage.hash !== hash) {
       console.log(
-        "The signature hash seem unequal. Download will fail"
+        'The signature hash seem unequal. Download will fail'
       )
     }
 
@@ -101,7 +101,7 @@ export class UpdaterApk {
     const res = await RNUpdateAPK.getApkInfo(this.localPackage.path)
     if (res.signatures[0].thumbprint !== RNUpdateAPK.signatures[0].thumbprint) {
       console.log(
-        "The signature thumbprints seem unequal. Install will fail"
+        'The signature thumbprints seem unequal. Install will fail'
       )
       return null
     }

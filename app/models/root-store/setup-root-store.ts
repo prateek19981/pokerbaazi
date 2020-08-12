@@ -1,5 +1,5 @@
 import { onSnapshot } from 'mobx-state-tree'
-import { RootStore, RootStoreModel } from './root-store'
+import { RootStoreSnapshot, RootStoreModel } from './root-store'
 import { Environment } from '../environment'
 import { Storage } from '../../utils'
 
@@ -25,7 +25,7 @@ export async function createEnvironment() {
  * Setup the root state.
  */
 export async function setupRootStore(callback = null) {
-  let rootStore: RootStore
+  let rootStore: RootStoreSnapshot
   const data = {
     isSessionVerified: false,
     isLoggedIn: false,
@@ -39,19 +39,21 @@ export async function setupRootStore(callback = null) {
   // prepare the environment that will be associated with the RootStore.
   const env = await createEnvironment()
   try {
-    // load data from storage
+    // Load data from storage.
     rootStore = RootStoreModel.create(data, env)
   } catch (e) {
-    // if there's any problems loading, then let's at least fallback to an empty state
-    // instead of crashing.
+    // If there's any problems loading, then let's at least fallback to
+    // an empty state instead of crashing.
     rootStore = RootStoreModel.create({}, env)
-    // but please inform us what happened
+
+    // But please inform us what happened.
     __DEV__ && console.tron.error(e.message, null)
   }
 
   if (__DEV__) {
     env.reactotron.setRootStore(rootStore, data)
   }
+
   // track changes & save to storage
   onSnapshot(rootStore, snapshot => Storage.save(ROOT_STATE_STORAGE_KEY, snapshot))
 

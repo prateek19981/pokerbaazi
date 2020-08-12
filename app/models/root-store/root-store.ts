@@ -209,8 +209,12 @@ export const RootStoreModel = types
     }),
   }))
 
-export interface RootStore extends Instance<typeof RootStoreModel> {
-  lobbyConnector: any
-}
+/**
+ * The RootStore instance.
+ */
+export interface RootStore extends Instance<typeof RootStoreModel> {}
 
+/**
+ * The data of a RootStore.
+ */
 export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {}

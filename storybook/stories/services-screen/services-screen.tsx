@@ -19,4 +19,4 @@ export const ServicesScreen: React.FunctionComponent = () => {
     </SafeAreaView>
   )
 }
- 
+

@@ -2,8 +2,8 @@ import React, { memo, useState } from "react"
 import { Text, TouchableOpacity, ActivityIndicator, View } from 'react-native'
 import { Box } from '../components/box'
 import { styles } from '../services-screen.styles'
-import { Updater } from '../../../services/updater'
-import env from '../../../config/env'
+import { Updater } from '../../../../app/services/updater'
+import env from '../../../../app/config/env'
 
 export interface UpdaterServiceProps {
 }
