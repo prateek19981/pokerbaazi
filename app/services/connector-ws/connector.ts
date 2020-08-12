@@ -133,9 +133,14 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       socket.on('response', data => this.handleAutoResponse(data))
       socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
         return new Promise((resolve, reject) => {
-          const timer = setTimeout(() => {
-            reject(new Error(`Response timed out: ${timeout}`))
-          }, timeout)
+          const timer = setTimeout(
+            () => {
+              if (socket.connected) reject(new Error(`Response timed out: ${timeout}`))
+              else this.emit('connect_error')
+            },
+            timeout,
+            11,
+          )
           socket.emit(eventName, request, (err, data) => {
             clearTimeout(timer)
             if (err) {
