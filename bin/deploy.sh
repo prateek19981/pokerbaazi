@@ -21,12 +21,14 @@ if [$IS_IOS] then
 else
     npx jetify
 fi
+
 function killMetro {
  lsof -n -i4TCP:$RCT_METRO_PORT | sed '1 d' | awk '{print $2}' | xargs kill -9
 }
 
-cd $FASTLANE_TOOLS_PATH
+
 # Install
+cd $FASTLANE_TOOLS_PATH
 bundle install
 bundle --version
 bundle exec fastlane --version
