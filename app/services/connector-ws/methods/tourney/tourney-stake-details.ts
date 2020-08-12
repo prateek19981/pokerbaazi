@@ -1,11 +1,12 @@
 const tournamentStakeResponseHandler = response => {
   const data = response.tournamentStakeLevel
+
   const res: any = {}
   data && (res.stakeDetails = Object.values(data))
-  res.rebuyInCount = data.rebuyCount
-  res.rebuyEndLevel = data.rebuyEndLevel
-  res.addonAvailable = !!data.addonAvailable
-  res.lateRegAvailable = !!data.lateRegAvailable
+  res.rebuyInCount = response.rebuyCount
+  res.rebuyEndLevel = response.rebuyEndLevel
+  res.addonAvailable = !!response.addonAvailable
+  res.lateRegAvailable = !!response.lateRegAvailable
 
   return res
 }
