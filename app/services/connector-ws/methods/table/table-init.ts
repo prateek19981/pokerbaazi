@@ -147,9 +147,10 @@ async function init(this: TableConnector, roomId, tournamentId, serverId, gameTy
       gameType: gameType,
     },
   }
-
+  console.log(request)
   try {
     const response = await socket.emitAsync('request', request)
+    console.log(response)
     extractData.call(this, response.classObj)
   } catch (err) {
     console.error('Error at init: ', err)
