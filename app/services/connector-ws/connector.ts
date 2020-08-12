@@ -76,6 +76,7 @@ import { hash } from '../../utils'
 import * as Device from 'expo-device'
 
 const DEFAULT_RESPONSE_TIMEOUT = 10000
+// const DEFAULT_RESPONSE_TIMEOUT = 1
 const MAX_TABLE_CONNECTIONS = 3
 const MAX_TOURNEY_CONNECTIONS = 3
 
@@ -133,9 +134,11 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       socket.on('response', data => this.handleAutoResponse(data))
       socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
         return new Promise((resolve, reject) => {
+          // const tempTimeout = request.type === 'TableRequest' ? 100 : DEFAULT_RESPONSE_TIMEOUT // for testing network error
+          // console.warn('>>>', request.type === 'TableRequest')
           const timer = setTimeout(() => {
             reject(new Error(`Response timed out: ${timeout}`))
-          }, timeout)
+          }, DEFAULT_RESPONSE_TIMEOUT)
           socket.emit(eventName, request, (err, data) => {
             clearTimeout(timer)
             if (err) {
