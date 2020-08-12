@@ -26,7 +26,7 @@ export const StorybookRoot: FunctionComponent = props => {
   const headerLeft = () => (
     <HeaderBackButton
       tintColor={colors.palette.white}
-      style={{ labelStyle: { color: colors.palette.white } }}
+      // style={{ labelStyle: { color: colors.palette.white } }}
       onPress={() => navigation.goBack()}
     />
   )
@@ -44,17 +44,6 @@ export const StorybookRoot: FunctionComponent = props => {
     headerStyle: { backgroundColor: colors.palette.blue04 },
     // headerLeft: (a, b, c) => console.log(a, b, c),
   }
-
-  useEffect(() => {
-    ;(async () => {
-      // @ts-ignore
-      if (typeof __TEST__ === 'undefined' || !__TEST__) {
-        const Reactotron = require('../app/services/reactotron')
-        const reactotron = new Reactotron.Reactotron()
-        await reactotron.setup()
-      }
-    })()
-  }, [])
 
   return (
     <>
