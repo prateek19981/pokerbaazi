@@ -16,7 +16,6 @@ nodeModules=(
     "react-native-push-notification:^5.0.1"
     "react-native-unimodules:^0.10.1"
     "rn-update-apk:^4.5.0"
-    "semver:^7.3.2"
     "react-test-renderer:^16.13.0"
     "@wdio/appium-service:^6.4.0"
     "webdriverio:^6.4.0"
