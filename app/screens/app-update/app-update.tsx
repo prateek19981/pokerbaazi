@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, Image, StatusBar, Text } from 'react-native'
+import { Animated, Image, Easing, Text } from 'react-native'
 import * as SplashScreen from 'expo-splash-screen'
 import { timing } from '../../theme'
 import { isFunction } from 'lodash'
@@ -8,11 +8,21 @@ import IntroScreenProps from './app-update.props'
 import { ProgressBar } from '../../components'
 import { Device } from '../../utils'
 
+import { Carousel } from './components/carousel/carousel'
+
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's utilized.
 
 const splash = require('./../../../assets/splash.png')
 const tourneyDetails = require('./assets/tourney-details.png')
+
+const data = [
+  'Ab India Khelega Poker 1',
+  'Ab India Khelega Poker 2',
+  'Ab India Khelega Poker 3',
+  'Ab India Khelega Poker 4',
+  'Ab India Khelega Poker 5',
+]
 
 export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const { canBeHidden } = props
@@ -107,10 +117,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
         <Text style={styles.LogoText}>PokerBaazi.com</Text>
         <Text style={styles.LogoTextSuper}>TM</Text>
       </Animated.View>
-      <Animated.Text style={[styles.FooterText, { opacity: textOpacity }]}>
-        "Ab India Khelega Poker"
-      </Animated.Text>
-
+      <Carousel style={{ opacity: textOpacity }} data={data}/>
       <Animated.View style={[styles.FooterContainer, { opacity: footerOpacity }]}>
         <Image style={styles.FooterImage} source={tourneyDetails} />
         <Animated.View style={[styles.ProgressBarContainer, { opacity: progressOpacity }]}>

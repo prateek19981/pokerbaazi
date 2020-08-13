@@ -34,7 +34,7 @@ export class UpdaterIpa {
 
   checkForUpdate = async (url) => {
     if (!url) {
-      console.log("AppStore::checkForUpdateAppStore - url doesn't exist.")
+      console.log('AppStore::checkForUpdateAppStore - url doesnt exist.')
       return null
     }
 

@@ -16,7 +16,19 @@
     "lib": [
       "esnext"
     ],
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@app/*": ["./app/*"],
+      "react-native-branch": ["./app/mocks/mock"],
+      "@react-native-community/push-notification-ios": ["./app/mocks/mock"],
+      "@react-native-firebase/app": ["./app/mocks/mock"],
+      "@react-native-firebase/messaging": ["./app/mocks/mock"],
+      "react-native-code-push": ["./app/mocks/mock"],
+      "react-native-fs": ["./app/mocks/mock"],
+      "react-native-push-notification": ["./app/mocks/mock"],
+      "rn-update-apk": ["./app/mocks/mock"],
+    }
   },
   "exclude": [
     "node_modules"
