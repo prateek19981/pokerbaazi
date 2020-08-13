@@ -4,7 +4,7 @@ import { createStackNavigator, HeaderBackButton } from '@react-navigation/stack'
 import { Welcome } from './views'
 import { useNavigation } from '@react-navigation/native'
 import { colors } from '../app/theme'
-import {StatusBar } from 'react-native'
+import { StatusBar } from 'react-native'
 
 declare let module
 
@@ -47,15 +47,15 @@ export const StorybookRoot: FunctionComponent = props => {
 
   return (
     <>
-      <StatusBar animated={true} barStyle={'light-content'} translucent={true} />
+      <StatusBar animated={true} barStyle={'light-content'} translucent={true}/>
       <Stack.Navigator>
-        <Stack.Screen name={'Storybook'} component={Welcome} options={{ ...headerProps, headerLeft }} />
+        <Stack.Screen name={'Storybook'} component={Welcome} options={{ ...headerProps, headerLeft }}/>
         {storyBook &&
-          storyBook.map(storyItem =>
-            storyItem.stories.map(story => (
-              <Stack.Screen key={story.name} name={story.name} component={story.render} options={headerProps} />
-            )),
-          )}
+        storyBook.map(storyItem =>
+          storyItem.stories.map(story => (
+            <Stack.Screen key={story.name} name={story.name} component={story.render} options={headerProps}/>
+          )),
+        )}
       </Stack.Navigator>
     </>
   )

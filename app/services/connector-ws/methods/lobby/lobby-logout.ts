@@ -2,7 +2,7 @@ import { LobbyConnector } from '../../connector'
 
 async function logout(this: LobbyConnector, gameType) {
   const session = this.getSession()
-   const socket = this.getSocket()
+  const socket = this.getSocket()
 
   const request = {
     type: 'LogoutRequest',
