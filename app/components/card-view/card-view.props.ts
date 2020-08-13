@@ -2,7 +2,7 @@ import React from 'react'
 import { ViewStyle } from 'react-native'
 
 export interface CardViewProps {
-  child: React.ReactNode,
+  children: React.ReactNode,
   style?: ViewStyle | ViewStyle[],
   disabled?: boolean,
   onPress?: () => void,
