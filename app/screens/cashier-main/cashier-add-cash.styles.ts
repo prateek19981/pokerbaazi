@@ -8,11 +8,11 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.regular,
     textAlign: 'justify',
-    marginRight: 6
+    marginRight: 6,
   },
 
   CardsContainer: {
-    marginTop: 30
+    marginTop: 30,
   },
 
   RightComponent: {
@@ -22,13 +22,13 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.white,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   },
 
   RightComponentText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.white
+    color: colors.palette.white,
   },
 
   VerifyButton: {
@@ -37,8 +37,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 2,
-    borderWidth:1,
-    borderColor: colors.palette.blue04
+    borderWidth: 1,
+    borderColor: colors.palette.blue04,
   },
 
   VerifyNowText: {
@@ -58,43 +58,43 @@ export const styles = StyleSheet.create({
     shadowOffset: {
       width: 0,
       height: 5,
-      elevation: 10
+      elevation: 10,
     },
     borderRadius: 6,
     backgroundColor: colors.palette.white,
-    marginHorizontal: 15
+    marginHorizontal: 15,
   },
 
   CardViewContentContainer: {
-    width: '100%'
+    width: '100%',
   },
 
   CardViewContent: {
     flexDirection: 'row',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
   },
 
   LeftColumn: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
   },
 
   BuyInIcon: {
     width: 16,
     height: 16,
-    marginRight: 9
+    marginRight: 9,
   },
 
   ChipIcon: {
     width: 24,
     height: 24,
-    marginRight: 9
+    marginRight: 9,
   },
 
   InfoIcon: {
     width: 14,
     height: 14,
-    marginRight: 11
+    marginRight: 11,
   },
 
   ScrollableContainer: {
@@ -105,10 +105,9 @@ export const styles = StyleSheet.create({
   Flex: {
     flex: 1,
   },
-  ContentContainer: {
-  } as ViewStyle,
+  ContentContainer: {} as ViewStyle,
   PaddingBottom: {
-    height: 20
+    height: 20,
   } as ViewStyle,
 
   Absolute: {
@@ -141,7 +140,7 @@ export const styles = StyleSheet.create({
     height: 22,
     marginTop: 24,
     marginBottom: 8,
-    marginHorizontal: 15
+    marginHorizontal: 15,
   } as ViewStyle,
 
   StaticText: {
@@ -150,7 +149,6 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     lineHeight: 19,
   } as TextStyle,
-
 
   MainCardView: {
     height: 273,
@@ -166,7 +164,7 @@ export const styles = StyleSheet.create({
   ArrowContainer: {
     width: 18,
     height: 24,
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
 
   Arrow: {
@@ -185,7 +183,7 @@ export const styles = StyleSheet.create({
     height: 66,
     paddingHorizontal: 10,
     paddingVertical: 20,
-    marginHorizontal: 15
+    marginHorizontal: 15,
   } as ViewStyle,
 
   ButtonIconPosition: {
@@ -236,20 +234,20 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FirstColumnCustom: {
-    marginBottom: 30
+    marginBottom: 30,
   },
 
   SecondColumnCustom: {
     paddingBottom: 16,
     borderBottomColor: colors.palette.greyF0,
-    borderBottomWidth: 1
+    borderBottomWidth: 1,
   },
 
   ButtonsContainer: {
     paddingVertical: 30,
     justifyContent: 'center',
     alignItems: 'center',
-    flexDirection: 'row'
+    flexDirection: 'row',
   },
 
   Button: {
@@ -257,40 +255,40 @@ export const styles = StyleSheet.create({
     height: 40,
     borderRadius: 4,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
 
   LeftButton: {
     backgroundColor: colors.palette.green22,
-    marginRight: 10
+    marginRight: 10,
   },
 
   RightButton: {
     backgroundColor: colors.palette.blue04,
-    marginLeft: 10
+    marginLeft: 10,
   },
 
   ButtonText: {
     color: colors.palette.white,
     fontSize: 14,
-    fontFamily: fonts.regular
+    fontFamily: fonts.regular,
   },
 
   VerifyTextContainer: {
     width: '100%',
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   },
 
   VerifyText: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.greyB3
+    color: colors.palette.greyB3,
   },
 
   CommissionBalanceButtons: {
     paddingTop: 30,
-    paddingBottom: 0
+    paddingBottom: 0,
   },
 
   AmountText: {

@@ -51,7 +51,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             </View>
           </View>
           <View style={styles.ArrowContainer}>
-            <View style={styles.Arrow} />
+            <View style={styles.Arrow}/>
           </View>
         </View>
       </CardView>
@@ -117,7 +117,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   return (
     <View style={styles.Wrapper}>
-      <ScreenHeader title={'Withdraw'} />
+      <ScreenHeader title={'Withdraw'}/>
       <ScrollView style={styles.Wrapper} keyboardShouldPersistTaps={'handled'}>
         <View style={styles.Container}>
           <View style={styles.WithdrawalAvailableBalance}>
@@ -142,7 +142,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
               }}
               ref={amountRef}
             />
-            <TouchableOpacity onPress={() => {}} style={styles.WithdrawalButton}>
+            <TouchableOpacity onPress={() => {
+            }} style={styles.WithdrawalButton}>
               <Text style={styles.WithdrawalButtonText}>WITHDRAW</Text>
             </TouchableOpacity>
           </View>
@@ -150,21 +151,21 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <View style={styles.BalanceDetails}>
               <View style={styles.TotalCashTextContainer}>
                 <Text style={styles.TotalCashText}>Total Cash Balance</Text>
-                <InfoIcon />
+                <InfoIcon/>
               </View>
               <Text style={styles.TotalCashBalanceText}>₹{totalCashBalance}</Text>
             </View>
             <View style={styles.BalanceDetails}>
               <View style={styles.TotalCashTextContainer}>
                 <Text style={styles.TotalCashText}>Withdrawable Balance</Text>
-                <InfoIcon style={styles.InfoIcon} />
+                <InfoIcon style={styles.InfoIcon}/>
               </View>
               <Text style={styles.TotalCashBalanceText}>₹{withDrawableAvailableBalance}</Text>
             </View>
             <View style={styles.BalanceDetails}>
               <View style={styles.TotalCashTextContainer}>
                 <Text style={styles.TotalCashText}>Locked Balance</Text>
-                <InfoIcon style={styles.InfoIcon} />
+                <InfoIcon style={styles.InfoIcon}/>
               </View>
               <Text style={styles.TotalCashBalanceText}>₹{lockedBalance}</Text>
             </View>

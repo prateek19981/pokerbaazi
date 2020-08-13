@@ -4,7 +4,9 @@ import { observer, useObserver } from 'mobx-react-lite'
 import { Animated, TouchableOpacity, View, Text } from 'react-native'
 import { styles } from './real-cash.styles'
 import RightIcon from './assets/right-icon.svg'
-import { CardView, FilterButtonsProps } from '../../../../components'
+import { CardView } from '../../../../components'
+import { colors } from '../../../../theme'
+import { FilterButtonsProps } from '../../../main-tourney-details/components/filter-buttons/filter-buttons.props'
 
 const ANIMATION_DURATION = 250
 
@@ -93,7 +95,7 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer((
     <View>
       <FilterButtons filters={['Deposits', 'Withdrawals', 'All Transactions']}/>
       <View style={styles.CardsContainer}>
-        <CardView style={styles.CardContainer} >
+        <CardView style={styles.CardContainer}>
           <View style={styles.textContainer}>
             <Text style={styles.leftText}>
               12113696100620111259
@@ -107,7 +109,7 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer((
               <Text style={styles.leftText}>
                 Deposit
               </Text>
-              <Text style={[styles.rightText, { color: '#22C347'}]}>Success</Text>
+              <Text style={[styles.rightText, { color: colors.palette.green22 }]}>Success</Text>
             </View>
             <View style={styles.CashBalanceValue}>
               <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
@@ -115,7 +117,7 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer((
           </View>
         </CardView>
 
-        <CardView style={styles.CardContainer} >
+        <CardView style={styles.CardContainer}>
           <View style={styles.textContainer}>
             <Text style={styles.leftText}>
               12113696100620111259
@@ -129,7 +131,7 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer((
               <Text style={styles.leftText}>
                 Deposit
               </Text>
-              <Text style={[styles.rightText, { color: '#E5C200'}]}>Pending</Text>
+              <Text style={[styles.rightText, { color: colors.palette.yellow00 }]}>Pending</Text>
             </View>
             <View style={styles.CashBalanceValue}>
               <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
@@ -137,7 +139,7 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer((
           </View>
         </CardView>
 
-        <CardView style={styles.CardContainer} >
+        <CardView style={styles.CardContainer}>
           <View style={styles.textContainer}>
             <Text style={styles.leftText}>
               12113696100620111259
@@ -151,7 +153,7 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer((
               <Text style={styles.leftText}>
                 Deposit
               </Text>
-              <Text style={[styles.rightText, { color: '#DE6473'}]}>Failed</Text>
+              <Text style={[styles.rightText, { color: colors.palette.brown73 }]}>Failed</Text>
             </View>
             <View style={styles.CashBalanceValue}>
               <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>

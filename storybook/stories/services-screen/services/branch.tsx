@@ -6,7 +6,6 @@ import { Box } from '../components/box'
 export interface BranchServiceProps {
 }
 
-
 export const BranchService: React.FunctionComponent<BranchServiceProps> =  () => {
 
   useEffect(() => {

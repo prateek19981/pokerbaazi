@@ -12,9 +12,8 @@ import {
 import { styles } from './guest-one-time-password.styles'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors } from '../../../app/theme'
-import { ScreenHeader } from '../../components'
+import { CardView, ScreenHeader } from '../../components'
 import { useStores } from '../../models'
-import { CardView } from '../../components'
 
 export interface LoginOneTimePasswordScreenProps {
   route: any

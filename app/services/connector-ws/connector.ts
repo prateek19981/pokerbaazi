@@ -137,8 +137,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
           // const tempTimeout = request.type === 'TableRequest' ? 100 : DEFAULT_RESPONSE_TIMEOUT // for testing network error
           const timer = setTimeout(
             () => {
-              if (socket.connected) reject(new Error(`Response timed out: ${timeout}`))
-              else this.emit('connect_error')
+              reject(new Error(`Response timed out: ${timeout}`))
             },
             timeout,
             11,

@@ -12,6 +12,7 @@ export const palette = {
   pink87: '#CB2B87',
   turquoiseBF: '#19C6BF',
   brownD4: '#D4604F',
+  brown73: '#DE6473',
   goldFB: '#FB7A19',
   purple7E: '#7E07AA',
   pinkE9: '#e91e63',
@@ -123,8 +124,8 @@ export const palette = {
   yellow42: '#EF9F42',
   yellowE3: '#E5ED17',
   yellow85: '#FDD885',
+  yellow00: '#E5C200',
 
   cyan2C: '#2C98FF',
   cyan37: '#3797F1',
-
 }

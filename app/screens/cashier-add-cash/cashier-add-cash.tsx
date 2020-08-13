@@ -1,6 +1,16 @@
 import * as React from 'react'
 import { useRef, useState } from 'react'
-import { Animated, Easing, InteractionManager, Keyboard, Text, TextInput, TouchableOpacity, View, ScrollView } from 'react-native'
+import {
+  Animated,
+  Easing,
+  InteractionManager,
+  Keyboard,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+  ScrollView,
+} from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
@@ -10,7 +20,8 @@ import { CardView, BetterInput } from '../../components'
 import { colors } from '../../../app/theme'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 
-export interface LobbyAddCashScreenProps {}
+export interface LobbyAddCashScreenProps {
+}
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 
@@ -56,7 +67,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           />
         </View>
 
-        <View style={styles.SeparatorView} />
+        <View style={styles.SeparatorView}/>
 
         <View style={styles.AddDefaultMoneyContainer}>
           <TouchableOpacity
@@ -125,7 +136,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             </View>
           </View>
           <View style={styles.ArrowContainer}>
-            <View style={styles.Arrow} />
+            <View style={styles.Arrow}/>
           </View>
         </View>
       </CardView>
@@ -144,7 +155,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             </View>
           </View>
           <View style={styles.ArrowContainer}>
-            <View style={styles.Arrow} />
+            <View style={styles.Arrow}/>
           </View>
         </View>
       </CardView>
@@ -153,7 +164,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   return (
     <View style={styles.Root}>
-      <ScreenHeader title={'Add Cash'} />
+      <ScreenHeader title={'Add Cash'}/>
       <ScrollView style={styles.ContentContainer}>
         <View style={styles.CashBalanceHeader}>
           <View style={styles.CashBalanceTitle}>

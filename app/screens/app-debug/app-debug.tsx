@@ -45,6 +45,7 @@ export const AppDebug: React.FunctionComponent = observer(props => {
       accessibilityLabel={testID}
       testID={testID}
     >
+      <StatusBar translucent={true} backgroundColor={'transparent'} />
       <View style={styles.Header}>
         <View style={styles.Logo}>
           <Text style={styles.LogoText}>PokerBaazi.com</Text>

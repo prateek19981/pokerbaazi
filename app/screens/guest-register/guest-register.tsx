@@ -70,7 +70,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
 
   return (
     <SafeAreaView style={styles.Wrapper} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Register'} />
+      <ScreenHeader title={'Register'}/>
       <ScrollView
         contentContainerStyle={styles.ScrollViewContentContainer}
         keyboardShouldPersistTaps={'handled'}
@@ -84,7 +84,8 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
             >
               <TouchableOpacity
                 style={styles.GoogleButtonContainer}
-                onPress={() => {}}
+                onPress={() => {
+                }}
               >
                 <Facebook width={16}/>
                 <Text style={styles.FacebookText}>Facebook</Text>
@@ -95,7 +96,8 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
             >
               <TouchableOpacity
                 style={styles.GoogleButtonContainer}
-                onPress={() => {}}
+                onPress={() => {
+                }}
               >
                 <Google width={16}/>
                 <Text style={styles.GoogleText}>Google</Text>
@@ -150,7 +152,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
             onPress={handleTermsAndConditionsButton}
           >
             <Text style={styles.TermsTextOne}>
-                By registering, I agree to PokerBaazi's{' '}
+              By registering, I agree to PokerBaazi's{' '}
               <Text style={styles.TermsTextTwo}>T&Cs</Text>
             </Text>
           </TouchableOpacity>

@@ -6,13 +6,11 @@ import NetInfo from '@react-native-community/netinfo'
 import { styles } from './list.styles'
 import { ListItem } from '../list-item/list-item'
 import { MainCashGamesItemInterface } from '../list-item/list-item.props'
-import { AnimatedList } from '../../../../components'
+import { AnimatedList, InternetError, LoadProgress } from '../../../../components'
 // import { Placeholder } from '../../../../components/placeholder/placeholder'
 import { Device } from '../../../../utils'
 import { CashGamesGroupList } from '../../../../models/cash-games/cash-games-group-list/list'
 import { observer } from 'mobx-react-lite'
-import { LoadProgress } from '../../../../components'
-import { InternetError } from '../../../../components'
 
 const width = Device.screenWidth
 const ITEM_HEIGHT = 108

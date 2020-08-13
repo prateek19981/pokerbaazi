@@ -31,7 +31,7 @@ const withdrawalCardView = () => {
           </View>
         </View>
         <View style={styles.ArrowContainer}>
-          <View style={styles.Arrow} />
+          <View style={styles.Arrow}/>
         </View>
       </View>
     </CardView>
@@ -59,12 +59,12 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
 
   return (
     <View style={styles.Wrapper}>
-      <ScreenHeader title={'Transfer'} />
+      <ScreenHeader title={'Transfer'}/>
       <View style={styles.Container}>
         <View style={styles.WithdrawalAvailableBalance}>
           <Text style={styles.WithdrawalAvailableBalanceText1}>Commission Balance</Text>
           <Text style={styles.WithdrawalAvailableBalanceText2}>
-                ₹{withDrawableAvailableBalance}
+            ₹{withDrawableAvailableBalance}
           </Text>
         </View>
         <View style={styles.WithdrawContainer}>
