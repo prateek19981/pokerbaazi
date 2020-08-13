@@ -24,6 +24,7 @@ export interface AnimatedButtonProps {
   numberOfFilters?: number
 }
 
+// noinspection DuplicatedCode
 export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) => {
   const { animatedValue, onPress, index, title, displayTitle, iconPosition = 'right', numberOfFilters = 0 } = props
 
