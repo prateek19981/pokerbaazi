@@ -1,7 +1,8 @@
-const path = require('path')
+
 module.exports = api => {
     const alias = {
         "@app": "./app",
+        "@config": "./app/config"
     }
 
     if (api.env('development')) {

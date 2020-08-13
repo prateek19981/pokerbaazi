@@ -23,6 +23,7 @@ import LeaderboardsIcon from './assets/leaderboards.svg'
 import HandHistoryIcon from './assets/hand-history.svg'
 import HelpDeskIcon from './assets/help-desk.svg'
 import ArrowIcon from './assets/arrow.svg'
+import env from '@config/env'
 
 import { IconAvatar } from '../../components'
 import { useEffect } from 'react'
@@ -82,7 +83,18 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
         <TouchableOpacity onPress={onPressLogout} style={styles.Button}><HandHistoryIcon/><Text style={styles.MenuItemText}>Logout</Text></TouchableOpacity>
 
         <Divider/>
-        {__DEV__ ? (
+        {env.IS_RELEASE ? (
+          <View style={styles.HelpContainer}>
+            <View style={styles.HelpIconText}>
+              <HelpDeskIcon/>
+              <Text style={styles.HelpText}>Helpdesk</Text>
+              <ArrowIcon style={styles.HelpArrow} width={10} height={10}/>
+            </View>
+            <Text style={styles.AppVersionText}>
+             App Version: {getVersion(true)}
+            </Text>
+          </View>
+        ) : (
           <TouchableOpacity style={[styles.HelpContainer, styles.HelpContainerDebag]} onPress={() => navigation.navigate('AppDebug')}>
             <View style={styles.HelpIconText}>
               <Image style={styles.BugIcon} source={require('./assets/bug.png')} />
@@ -96,17 +108,6 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
               Flags: {getVersionFlags()}
             </Text>
           </TouchableOpacity>
-        ) : (
-          <View style={styles.HelpContainer}>
-            <View style={styles.HelpIconText}>
-              <HelpDeskIcon/>
-              <Text style={styles.HelpText}>Helpdesk</Text>
-              <ArrowIcon style={styles.HelpArrow} width={10} height={10}/>
-            </View>
-            <Text style={styles.AppVersionText}>
-              App Version: {getVersion(true)}
-            </Text>
-          </View>
         )}
 
       </DrawerContentScrollView>
