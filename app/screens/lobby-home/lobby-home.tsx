@@ -46,7 +46,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const rootStore = useStores()
 
   const { showStats, showImage } = getMainCardInfo()
-  const jumpToCashier = TabActions.jumpTo('Cashier');
+  const jumpToCashier = TabActions.jumpTo('Cashier')
 
   const renderMainItem = useCallback(
     ({ item, animatedValue, index }) => {
