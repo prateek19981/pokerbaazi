@@ -22,8 +22,7 @@ const PieChartView: React.FunctionComponent<PieChartProps> = props => {
   const height = useRef((radius + strokeWidth) * 2).current
   const width = useRef((radius + strokeWidth) * 2).current
   const pointsToPercentRatio = useRef((radius * Math.PI * 2) / 100).current
-  if (segmentColors.length != segmentPercents.length)
-    console.warn(`Length of segmentColors(${segmentColors.length}) segmentPercents(${segmentPercents.length}) should be equal.`)
+  if (segmentColors.length !== segmentPercents.length) console.warn(`Length of segmentColors(${segmentColors.length}) segmentPercents(${segmentPercents.length}) should be equal.`)
   const offsetArray = [25]
   for (let i = 1; i < segmentPercents.length; i++) {
     offsetArray.push(offsetArray[i - 1] - segmentPercents[i - 1])

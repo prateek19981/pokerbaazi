@@ -9,12 +9,11 @@ const isIOS = Platform.OS === 'ios'
 const debag = (...args) => __DEV__ && console.log(...args)
 
 export class Notification {
-  constructor(onOpenNotification ?: any) {
+  constructor(onOpenNotification?: any) {
     this.configure(onOpenNotification)
   }
 
   configure(onOpenNotification) {
-
     PushNotification.configure({
       onRegister: function(token) {
         debag('[Notification Service] onRegister: ', token)
@@ -36,8 +35,8 @@ export class Notification {
         badge: true,
         sound: true,
       },
-      //should the initial notification be popped automaticaly
-      //default: true
+      // should the initial notification be popped automaticaly
+      // default: true
       popInitialNotification: true,
       /**
        * (optional) default: true
@@ -51,13 +50,13 @@ export class Notification {
   }
 
   checkPermissions() {
-    return new Promise<PushNotificationPermissions>((res, rej) => {
+    return new Promise<PushNotificationPermissions>((resolve, reject) => {
       try {
         PushNotification.checkPermissions(permissions => {
-          res(permissions)
+          resolve(permissions)
         })
       } catch (err) {
-        rej(err)
+        reject(err)
       }
     })
   }
@@ -91,5 +90,4 @@ export class Notification {
       PushNotification.cancelAllLocalNotifications()
     }
   }
-
 }
