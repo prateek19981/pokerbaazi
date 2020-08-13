@@ -41,11 +41,11 @@ export const Pan: React.FunctionComponent<PanScreenProps> = (props) => {
           placeholder={'PAN Number'}
           value={pan}
           returnKeyType={'next'}
-          customContainerStyle={styles.LoginInput}
+          containerStyle={styles.LoginInput}
           onChangeText={(text) => {
             setPan(text)
           }}
-          reference={panRef}
+          ref={panRef}
           descriptiveText={'10 characters PAN number'}
           descriptiveTextStyle={styles.LoginInputText}
           onSubmitEditing={() => Keyboard.dismiss()}

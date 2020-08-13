@@ -108,6 +108,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
           <BetterInput
             placeholder={'Mobile No.'}
             keyboardType={'number-pad'}
+            leftIcon="+91"
             maxLength={maxLengthMobNumber}
             returnKeyType={'done'}
             descriptiveText="You’ll receive an OTP for verification"
@@ -115,9 +116,6 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
             errorText={errorMsgForMobile}
             value={mobile}
             onChangeText={handleMobileTextChange}
-            reference={null}
-            onSubmitEditing={() => {
-            }}
           />
           <BetterInput
             placeholder={'Email'}
@@ -128,13 +126,9 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
             isError={errorMsgForEmail}
             errorText={errorMsgForEmail}
             onChangeText={handleEmailTextChanges}
-            reference={null}
-            onSubmitEditing={() => {
-            }}
           />
           <BetterInput
             placeholder={'Password'}
-            iconVisible={true}
             value={password}
             returnKeyType={'done'}
             secureTextEntry={true}
@@ -142,7 +136,6 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
             isError={errorMsgForPassword}
             errorText={errorMsgForPassword}
             onChangeText={handlePasswordChanges}
-            reference={null}
             onSubmitEditing={() => {
             }}
           />

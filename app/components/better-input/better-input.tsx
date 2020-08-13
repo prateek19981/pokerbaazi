@@ -1,168 +1,160 @@
 import * as React from 'react'
-import { forwardRef, useImperativeHandle, useState } from 'react'
-import { Animated, Easing, Text, TouchableOpacity, View } from 'react-native'
+import { forwardRef, useState, useRef } from 'react'
+import { Animated, Easing, TouchableOpacity, View, Text } from 'react-native'
 import { Input } from 'react-native-elements'
+import trim from 'lodash/trim'
+import isString from 'lodash/isString'
+
+import { colors } from '../../../app/theme'
 
 import PasswordVisibleIcon from './assets/password-visible-icon.svg'
 import PasswordInvisibleIcon from './assets/password-invisible-icon.svg'
 
 import { BetterInputProps } from './better-input.props'
 import { styles } from './better-input.styles'
-import { colors } from '../../../app/theme'
 
 export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef((props: BetterInputProps, ref) => {
-  let [isFieldActive, setIsFieldActive] = useState(false)
-  const titlePosition = new Animated.Value(isFieldActive ? 1 : 0)
+  const {
+    autoFocus,
+    secureTextEntry,
+    value,
+    placeholder,
+    isError,
+    isUnderline = true,
+    errorText,
+    descriptiveText,
+    style,
+    containerStyle,
+    placeholderStyle,
+    leftIcon,
+    rightIcon = null,
+    placeholderY = 15,
+    ...rest
+  } = props
 
-  let [isFieldColorActive, setIsFieldColorActive] = useState(false)
-  const [secureEntry, setSecureEntry] = useState(props.secureTextEntry)
+  const [isFocused, setFocused] = useState(!!autoFocus)
+  const [secureEntry, setSecureEntry] = useState(secureTextEntry)
 
-  const handleFocus = () => {
-    if (!isFieldActive) {
-      Animated.parallel([
-        Animated.timing(titlePosition, {
-          toValue: 1,
-          duration: 100,
-          easing: Easing.ease,
-          useNativeDriver: true,
-        }),
-      ]).start(() => {
-        setIsFieldColorActive((isFieldColorActive = true))
-        setIsFieldActive((isFieldActive = true))
+  const animatedValue = useRef(new Animated.Value(isFocused ? 1 : 0)).current
+
+  const onChangeFocus = (value, isAnimated) => {
+    if (isAnimated) {
+      Animated.timing(animatedValue, {
+        toValue: value ? 1 : 0,
+        duration: 100,
+        easing: Easing.ease,
+        useNativeDriver: true,
+      }).start(() => {
+        setFocused(value)
       })
     } else {
-      setIsFieldColorActive((isFieldColorActive = true))
+      setFocused(value)
     }
+  }
+
+  const handleFocus = () => {
+    onChangeFocus(true, !trim(value))
   }
 
   const handleBlur = () => {
-    if (!props.value.trim()) {
-      Animated.parallel([
-        Animated.timing(titlePosition, {
-          toValue: 0,
-          duration: 100,
-          easing: Easing.ease,
-          useNativeDriver: true,
-        }),
-      ]).start(() => {
-        setIsFieldActive((isFieldActive = false))
-        setIsFieldColorActive((isFieldColorActive = false))
-      })
-    } else {
-      setIsFieldColorActive((isFieldColorActive = false))
-    }
+    onChangeFocus(false, !trim(value))
   }
 
-  useImperativeHandle(ref, () => {
-    return { handleFocus, handleBlur }
+  const transformPlaceholderContainer = [
+    {
+      translateY: animatedValue.interpolate({
+        inputRange: [0, 1],
+        outputRange: [0, -placeholderY],
+      }),
+    },
+    {
+      scale: animatedValue.interpolate({
+        inputRange: [0, 1],
+        outputRange: [1, 0.7],
+      }),
+    },
+  ]
+
+  const titleOpacity = animatedValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1, 0],
   })
 
+  const color = isFocused ? colors.palette.blue4A : colors.palette.greyBF
+
   const renderRightIcon = () => {
-    if (props.iconVisible) {
+    if (secureTextEntry) {
       return (
         <TouchableOpacity hitSlop={styles.HitSlop} style={styles.EyeIcon} onPress={() => setSecureEntry(!secureEntry)}>
           {secureEntry ? <PasswordInvisibleIcon width={18} /> : <PasswordVisibleIcon width={18} />}
         </TouchableOpacity>
       )
     }
-    return null
+
+    return rightIcon
   }
 
   const renderLeftIcon = () => {
-    if (props.placeholder === 'Mobile No.' && isFieldActive) {
-      return <Text style={styles.PhoneCode}>+91</Text>
-    } else if (props.placeholder === 'Amount' && isFieldActive) {
-      return <Text style={styles.PhoneCode}>{'\u20B9'}</Text>
-    }
-    return null
+    return (
+      <Animated.View style={{ opacity: animatedValue }}>
+        {isString(leftIcon)
+          ? <Text style={styles.PhoneCode}>{leftIcon}</Text>
+          : leftIcon }
+      </Animated.View>
+    )
   }
 
   return (
-    <View>
-      <View
+    <View
+      style={[styles.Wrapper, containerStyle]}
+    >
+      <Animated.View
         style={[
-          styles.Wrapper,
-          props.customContainerStyle,
-          {
-            borderBottomColor: isFieldColorActive ? colors.palette.blue4A : colors.palette.greyBF,
-          },
+          styles.PlaceholderContainer,
+          { transform: transformPlaceholderContainer },
         ]}
       >
-        <View style={[styles.AnimatedView, props.customAnimatedViewStyle]}>
-          <Animated.View
-            style={[
-              styles.PlaceholderContainer,
-              {
-                transform: [
-                  {
-                    translateY: titlePosition.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [0, -15],
-                    }),
-                  },
-                  {
-                    scale: titlePosition.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [1, 0.7],
-                    }),
-                  },
-                  { perspective: 1000 },
-                ],
-              },
-            ]}
-          >
-            <Animated.Text
-              style={[
-                styles.InActiveTitleStyle,
-                {
-                  opacity: titlePosition.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [1, 0],
-                  }),
-                },
-              ]}
-            >
-              {props.placeholder}
-            </Animated.Text>
-            <Animated.Text
-              style={[
-                isFieldColorActive ? styles.ActiveTitleStyle : styles.InActiveTitleStyle,
-                {
-                  opacity: titlePosition.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [0, 1],
-                  }),
-                },
-              ]}
-            >
-              {props.placeholder}
-            </Animated.Text>
-          </Animated.View>
-          <View style={styles.RowContainer}>
-            <Input
-              containerStyle={[styles.TextInput, props.customTextInputStyle]}
-              inputContainerStyle={styles.TextInputContainer}
-              inputStyle={styles.InputStyle}
-              maxLength={props.maxLength}
-              ref={props.reference}
-              underlineColorAndroid={colors.palette.transparent}
-              onFocus={handleFocus}
-              onBlur={handleBlur}
-              value={props.value.replace(/\s/g, '')}
-              secureTextEntry={secureEntry}
-              returnKeyType={props.returnKeyType}
-              errorMessage={props.isError ? props.errorText : props.descriptiveText}
-              errorStyle={props.isError ? styles.ErrorText : styles.DescriptiveText}
-              onChangeText={props.onChangeText}
-              keyboardType={props.keyboardType}
-              onSubmitEditing={props.onSubmitEditing}
-              rightIcon={renderRightIcon()}
-              leftIcon={renderLeftIcon()}
-              autoFocus={props.autoFocus}
-            />
-          </View>
-        </View>
-      </View>
+        <Animated.Text
+          style={[
+            styles.InActiveTitleStyle,
+            { opacity: titleOpacity, color },
+            placeholderStyle,
+          ]}
+        >
+          {placeholder}
+        </Animated.Text>
+        <Animated.Text
+          style={[
+            styles.ActiveTitleStyle,
+            { opacity: animatedValue, color },
+            placeholderStyle,
+          ]}
+        >
+          {placeholder}
+        </Animated.Text>
+      </Animated.View>
+      <Input
+        {...rest}
+        autoFocus={autoFocus}
+        containerStyle={[
+          styles.Container,
+          isUnderline && styles.Underline,
+          isUnderline && { borderBottomColor: color },
+        ]}
+        inputStyle={[styles.Input, style]}
+        inputContainerStyle={styles.InputContainer}
+        ref={ref}
+        underlineColorAndroid={colors.palette.transparent}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        value={value.replace(/\s/g, '')}
+        secureTextEntry={secureEntry}
+        errorMessage={isError ? errorText : descriptiveText}
+        errorStyle={isError ? styles.ErrorText : styles.DescriptiveText}
+        rightIcon={renderRightIcon()}
+        leftIcon={renderLeftIcon()}
+        placeholder={null}
+      />
     </View>
   )
 })

@@ -21,11 +21,10 @@ import { useFocusEffect } from '@react-navigation/native'
 
 const withdrawalCardView = () => {
   return (
-    <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {
-    }}>
+    <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          <SummaryIcon style={styles.ButtonIconPosition}/>
+          <SummaryIcon style={styles.ButtonIconPosition} />
           <View style={styles.ButtonTextContainer}>
             <Text style={styles.OtherGreyStaticText}>Commission Summary</Text>
             <Text style={styles.OtherGreySubText}>View your commission transactions</Text>
@@ -76,7 +75,6 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
             returnKeyType={'done'}
             keyboardType={'number-pad'}
             value={withdrawalAmount}
-            iconVisible={false}
             onChangeText={text => {
               if (/^\d*$/.test(text)) {
                 setWithdrawalAmount(text)
@@ -85,7 +83,7 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
             onSubmitEditing={() => {
               Keyboard.dismiss()
             }}
-            reference={amountRef}
+            ref={amountRef}
           />
           <TouchableOpacity onPress={() => {
           }} style={styles.WithdrawalButton}>

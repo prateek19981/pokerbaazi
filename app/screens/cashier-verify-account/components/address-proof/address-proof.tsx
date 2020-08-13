@@ -56,7 +56,6 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
         returnKeyType={'done'}
         keyboardType={'number-pad'}
         value={documentNumber}
-        iconVisible={false}
         onChangeText={text => {
           if (/^\d*$/.test(text)) {
             setDocumentNumber(text)
@@ -65,7 +64,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
         onSubmitEditing={() => {
           Keyboard.dismiss()
         }}
-        reference={documentRef}
+        ref={documentRef}
       />
       <Text style={styles.DocumentNumberText}>Unique Document Number</Text>
       <View style={styles.UploadDocumentWrapper}>

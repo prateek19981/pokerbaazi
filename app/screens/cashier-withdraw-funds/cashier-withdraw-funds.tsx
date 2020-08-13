@@ -44,7 +44,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigation.navigate('CashierTransactions')}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <SummaryIcon style={styles.ButtonIconPosition}/>
+            <SummaryIcon style={styles.ButtonIconPosition} />
             <View style={styles.ButtonTextContainer}>
               <Text style={styles.OtherGreyStaticText}>My Transactions</Text>
               <Text style={styles.OtherGreySubText}>Deposits, Withdrawls, Tax Summaries</Text>
@@ -60,18 +60,17 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const accountCardView = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {
-      }}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <AccountIcon style={styles.ButtonIconPosition}/>
+            <AccountIcon style={styles.ButtonIconPosition} />
             <View style={styles.ButtonTextContainer}>
               <Text style={styles.OtherGreyStaticText}>{bankAccountDetails}</Text>
               <Text style={styles.OtherGreySubText}>Change Bank Account</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
-            <View style={styles.Arrow}/>
+            <View style={styles.Arrow} />
           </View>
         </View>
       </CardView>
@@ -80,18 +79,17 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const tdsCardView = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {
-      }}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <TDSIcon style={styles.ButtonIconPosition}/>
+            <TDSIcon style={styles.ButtonIconPosition} />
             <View style={styles.ButtonTextContainer}>
               <Text style={styles.OtherGreyStaticText}>TDS Policy</Text>
               <Text style={styles.OtherGreySubText}>Set your deposit limits</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
-            <View style={styles.Arrow}/>
+            <View style={styles.Arrow} />
           </View>
         </View>
       </CardView>
@@ -100,18 +98,17 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const balanceMechanicsCardView = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {
-      }}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <BalanceMechanics style={styles.ButtonIconPosition}/>
+            <BalanceMechanics style={styles.ButtonIconPosition} />
             <View style={styles.ButtonTextContainer}>
               <Text style={styles.OtherGreyStaticText}>Balance Mechanics</Text>
               <Text style={styles.OtherGreySubText}>Click to check how your balance is used</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
-            <View style={styles.Arrow}/>
+            <View style={styles.Arrow} />
           </View>
         </View>
       </CardView>
@@ -135,7 +132,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
               returnKeyType={'done'}
               keyboardType={'number-pad'}
               value={withdrawalAmount}
-              iconVisible={false}
               onChangeText={text => {
                 if (/^\d*$/.test(text)) {
                   setWithdrawalAmount(text)
@@ -144,7 +140,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
               onSubmitEditing={() => {
                 Keyboard.dismiss()
               }}
-              reference={amountRef}
+              ref={amountRef}
             />
             <TouchableOpacity onPress={() => {
             }} style={styles.WithdrawalButton}>
