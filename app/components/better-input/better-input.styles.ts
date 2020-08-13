@@ -1,31 +1,36 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '../../theme'
 
+const inputHeight = 25
+
 export const styles = StyleSheet.create({
   Wrapper: {
-    height: 50,
-    marginHorizontal: 10,
-    marginBottom: 10,
-    borderBottomWidth: 1,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    margin: 10,
+    marginTop: 15,
   } as ViewStyle,
 
-  TextInput: {
+  Underline: {
+    borderBottomWidth: 1,
+  } as ViewStyle,
+
+  Container: {
     borderBottomColor: colors.palette.transparent,
     paddingVertical: 0,
+    paddingHorizontal: 0,
+    height: inputHeight,
+  } as TextStyle,
+
+  Input: {
     fontSize: 14,
-    height: 25,
+    height: inputHeight,
     paddingHorizontal: 0,
     color: colors.palette.grey36,
   } as TextStyle,
 
-  InputStyle: {
-    fontSize: 14,
-    height: 25,
-    paddingHorizontal: 0,
-    color: colors.palette.grey36,
-  } as TextStyle,
+  InputContainer: {
+    height: inputHeight,
+    borderBottomColor: colors.palette.transparent,
+  } as ViewStyle,
 
   PhoneCode: {
     fontSize: 14,
@@ -33,15 +38,6 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 0,
     color: colors.palette.grey36,
   } as TextStyle,
-
-  RowContainer: {
-    flexDirection: 'row',
-  } as ViewStyle,
-
-  TextInputContainer: {
-    borderBottomColor: colors.palette.transparent,
-    marginTop: -10,
-  } as ViewStyle,
 
   PlaceholderContainer: {
     position: 'absolute'
@@ -73,8 +69,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   DescriptiveText: {
-    marginTop: -5,
-    marginLeft: 0,
+    marginTop: 2,
+    margin: 0,
     fontSize: 10,
     color: colors.palette.grey90,
   } as TextStyle,
@@ -87,7 +83,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ErrorText: {
-    marginTop: -5,
+    marginTop: 2,
     marginLeft: 0,
     fontSize: 10,
     color: colors.palette.redFF,

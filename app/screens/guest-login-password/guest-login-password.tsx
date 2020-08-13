@@ -81,7 +81,6 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
                 <Text style={styles.EmailText}>{userName}</Text>
                 <BetterInput
                   placeholder={'Enter Password'}
-                  iconVisible={true}
                   value={password}
                   returnKeyType={'done'}
                   secureTextEntry={true}
@@ -89,7 +88,6 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
                   isError={errorMsgForPassword || rootStore.loginError}
                   errorText={errorMsgForPassword || rootStore.loginError}
                   onChangeText={handleTextChange}
-                  reference={null}
                   onSubmitEditing={onSubmit}
                   autoFocus={true}
                 />

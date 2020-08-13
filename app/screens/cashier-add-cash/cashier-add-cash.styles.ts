@@ -270,8 +270,16 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.blue04,
     borderRadius: 6,
     borderWidth: 1,
+    marginRight: -5,
     alignItems: 'center',
     justifyContent: 'center',
+    alignSelf: 'flex-end',
+  } as ViewStyle,
+
+  BetterInputContainer: {
+    flex: 1,
+    marginHorizontal: 0,
+    marginBottom: 5
   } as ViewStyle,
 
   CouponCodeText: {
@@ -335,5 +343,6 @@ export const styles = StyleSheet.create({
   AnimatedView: {
     flex: 1,
     alignSelf: 'flex-end',
+    justifyContent: 'flex-end'
   } as ViewStyle,
 })

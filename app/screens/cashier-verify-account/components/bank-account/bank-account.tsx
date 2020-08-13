@@ -50,11 +50,11 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
           placeholder={'Account Number'}
           value={accountNumber}
           returnKeyType={'next'}
-          customContainerStyle={styles.LoginPosition}
+          containerStyle={styles.LoginPosition}
           onChangeText={text => {
             setAccountNumber(text)
           }}
-          reference={accountNumberRef}
+          ref={accountNumberRef}
           onSubmitEditing={() => ifscNumberRef.current.focus()}
         />
 
@@ -62,22 +62,22 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
           placeholder={'IFSC Number'}
           value={ifscNumber}
           returnKeyType={'next'}
-          customContainerStyle={styles.LoginPosition}
+          containerStyle={styles.LoginPosition}
           onChangeText={text => {
             setIfscNumber(text)
           }}
-          reference={ifscNumberRef}
+          ref={ifscNumberRef}
           onSubmitEditing={() => bankNameRef.current.focus()}
         />
         <BetterInput
           placeholder={'Bank Name'}
           value={bankName}
           returnKeyType={'next'}
-          customContainerStyle={styles.LoginPosition}
+          containerStyle={styles.LoginPosition}
           onChangeText={text => {
             setBankName(text)
           }}
-          reference={bankNameRef}
+          ref={bankNameRef}
           onSubmitEditing={() => Keyboard.dismiss()}
         />
       </View>

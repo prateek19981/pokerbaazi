@@ -117,7 +117,7 @@ export const Account: React.FunctionComponent<AccountScreenProps> = observer(pro
               isError={errorMsgForEmail}
               errorText={errorMsgForEmail}
               onChangeText={handleTextChange}
-              reference={emailRef}
+              ref={emailRef}
               onSubmitEditing={() => Keyboard.dismiss()}
             />
           </View>

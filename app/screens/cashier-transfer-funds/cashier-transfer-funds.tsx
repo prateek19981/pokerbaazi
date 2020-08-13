@@ -19,12 +19,11 @@ import { CashierTransferFundsProps } from './cashier-transfer-funds.props'
 import { CardView, BetterInput, ScreenHeader } from '../../components'
 import { useFocusEffect } from '@react-navigation/native'
 
-
 const withdrawalCardView = () => {
   return (
     <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
-      <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <SummaryIcon style={styles.ButtonIconPosition} />
           <View style={styles.ButtonTextContainer}>
             <Text style={styles.OtherGreyStaticText}>Commission Summary</Text>
@@ -47,7 +46,6 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
   } = props
 
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
-
 
   useFocusEffect(
     React.useCallback(() => {
@@ -77,7 +75,6 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
             returnKeyType={'done'}
             keyboardType={'number-pad'}
             value={withdrawalAmount}
-            iconVisible={false}
             onChangeText={text => {
               if (/^\d*$/.test(text)) {
                 setWithdrawalAmount(text)
@@ -86,14 +83,14 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
             onSubmitEditing={() => {
               Keyboard.dismiss()
             }}
-              reference={amountRef}
+            ref={amountRef}
           />
           <TouchableOpacity onPress={() => {
           }} style={styles.WithdrawalButton}>
             <Text style={styles.WithdrawalButtonText}>TRANSFER</Text>
           </TouchableOpacity>
         </View>
-        {/*{withdrawalCardView()}*/}
+        {/* {withdrawalCardView()} */}
       </View>
     </View>
   )
