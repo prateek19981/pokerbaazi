@@ -64,7 +64,7 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
         showUserAvatar={true}
         avatarImage={rootStore.UserInfoStore.avatarImage}
       />
-      <StatusBar barStyle="light-content" translucent={false} backgroundColor={colors.palette.blue04} />
+      <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.blue04} />
 
       {/* <StatusBar */}
       {/*  // animated={true} */}

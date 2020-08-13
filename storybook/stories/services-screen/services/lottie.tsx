@@ -9,21 +9,18 @@ const source = require("../assets/lottie-files/LineAnimation.json")
 export interface LottieServiceProps {
 }
 
-YellowBox.ignoreWarnings(["ReactNative.NativeModules.LottieAnimationView.pause", "ReactNative.NativeModules.LottieAnimationView.resume"]);
+YellowBox.ignoreWarnings(["ReactNative.NativeModules.LottieAnimationView.pause", "ReactNative.NativeModules.LottieAnimationView.resume"])
 export const LottieService: React.FunctionComponent<LottieServiceProps> = memo(() => {
-   
   return (
-    <Box
-      header={null}
-      >
-        <View style={styles.LottieWrapper}>
-            <LottieView
-                source={source}
-                autoPlay
-                loop
-            />
-        </View>
-    
+    <Box header={null} >
+      <View style={styles.LottieWrapper}>
+        <LottieView
+          source={source}
+          autoPlay
+          loop
+        />
+      </View>
+
     </Box>
   )
 })

@@ -59,3 +59,4 @@ then
 fi
 
 $IS_IOS && killMetro
+exit 0
