@@ -53,7 +53,6 @@ export const MainCashGames: FunctionComponent<MainCashGamesProps> = () => {
   const [isShowReconnectingLoader] = useState(false)
   const store = useStores()
 
-  const navigation = useNavigation()
   const { isTimeoutError } = store.CashGameStore.groups
 
   const renderPopover = () => (
@@ -68,7 +67,7 @@ export const MainCashGames: FunctionComponent<MainCashGamesProps> = () => {
   )
 
   const getRightComponent = () => (
-    <View style={styles.HeaderRight}>
+    <>
       <IconHeader icon="wallet" style={[styles.Icon, styles.IconWallet]} />
       <Tooltip
         containerStyle={styles.DropDownContainer}
@@ -80,28 +79,19 @@ export const MainCashGames: FunctionComponent<MainCashGamesProps> = () => {
       >
         <IconHeader icon="more" style={[styles.Icon, styles.IconMore]} />
       </Tooltip>
-    </View>
+    </>
   )
-
-  const getCenterComponent = () => (
-    <TouchableOpacity style={styles.BlurModalButton} onPress={() => navigation.navigate('MainNavigationModal')}>
-      <Text style={styles.TitleText}>{customProps.title}</Text>
-      <View style={styles.HeaderTextTriangle} />
-    </TouchableOpacity>
-  )
-
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader
-        containerStyle={styles.Header}
-        centerComponent={getCenterComponent()}
         rightComponent={getRightComponent()}
+        title={customProps.title}
       />
       <FilterButtons filterDetails={store.CashGameStore.groups.filterDetails} />
       <View style={styles.ListContainer}>
         {
           isTimeoutError
-          ? (<InternetError connectionStatus={() => {}} />)
+            ? (<InternetError connectionStatus={() => {}} />)
             : (<List connected={!isShowReconnectingLoader} groups={store.CashGameStore.groups} />)
         }
       </View>
