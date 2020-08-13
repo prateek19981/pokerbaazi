@@ -20,6 +20,7 @@
     "baseUrl": ".",
     "paths": {
       "@app/*": ["./app/*"],
+      "@config/*": ["./app/config/*"],
       "react-native-branch": ["./app/mocks/mock"],
       "@react-native-community/push-notification-ios": ["./app/mocks/mock"],
       "@react-native-firebase/app": ["./app/mocks/mock"],

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react"
+import React, { useEffect, useRef } from "react"
 import { TouchableOpacity, Text } from "react-native"
 import { Notification } from '../../../../app/services/notification'
 import { Box } from '../components/box'
@@ -7,9 +7,8 @@ const debag = (...args) => __DEV__ && console.log(...args)
 export interface NotificationsServiceProps {
 }
 
-const notify = new Notification(notification => debag(notification))
-
 export const NotificationsService: React.FunctionComponent<NotificationsServiceProps> = () => {
+  const notify = useRef(new Notification(notification => debag(notification))).current
   useEffect(() => {
     async function checkPushNotificationsPermissions() {
       notify.checkPermissions()
