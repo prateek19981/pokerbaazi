@@ -18,8 +18,7 @@ import { ScreenHeader } from '../../components/screen-header/screen-header'
 
 const buttonActiveOpacity = 0.6
 
-export interface MainCashGamesProps {
-}
+export interface MainCashGamesProps {}
 
 const customProps = {
   title: 'Cash Games',
@@ -54,14 +53,13 @@ export const MainCashGames: FunctionComponent<MainCashGamesProps> = () => {
   const [isShowReconnectingLoader] = useState(false)
   const store = useStores()
 
-  const navigation = useNavigation()
   const { isTimeoutError } = store.CashGameStore.groups
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ Icon, title }, index) => (
         <TouchableOpacity key={`-${index}`} activeOpacity={buttonActiveOpacity} style={styles.DropDownItem}>
-          <Icon/>
+          <Icon />
           <Text style={styles.DropDownText}>{title}</Text>
         </TouchableOpacity>
       ))}
@@ -69,8 +67,8 @@ export const MainCashGames: FunctionComponent<MainCashGamesProps> = () => {
   )
 
   const getRightComponent = () => (
-    <View style={styles.HeaderRight}>
-      <IconHeader icon="wallet" style={[styles.Icon, styles.IconWallet]}/>
+    <>
+      <IconHeader icon="wallet" style={[styles.Icon, styles.IconWallet]} />
       <Tooltip
         containerStyle={styles.DropDownContainer}
         backgroundColor={colors.palette.white}
@@ -79,35 +77,25 @@ export const MainCashGames: FunctionComponent<MainCashGamesProps> = () => {
         height={customProps.dropDownHeight}
         width={customProps.dropDownWidth}
       >
-        <IconHeader icon="more" style={[styles.Icon, styles.IconMore]}/>
+        <IconHeader icon="more" style={[styles.Icon, styles.IconMore]} />
       </Tooltip>
-    </View>
+    </>
   )
-
-  const getCenterComponent = () => (
-    <TouchableOpacity style={styles.BlurModalButton} onPress={() => navigation.navigate('MainNavigationModal')}>
-      <Text style={styles.TitleText}>{customProps.title}</Text>
-      <View style={styles.HeaderTextTriangle}/>
-    </TouchableOpacity>
-  )
-
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader
-        containerStyle={styles.Header}
-        centerComponent={getCenterComponent()}
         rightComponent={getRightComponent()}
+        title={customProps.title}
       />
-      <FilterButtons filterDetails={store.CashGameStore.groups.filterDetails}/>
+      <FilterButtons filterDetails={store.CashGameStore.groups.filterDetails} />
       <View style={styles.ListContainer}>
         {
           isTimeoutError
-            ? (<InternetError connectionStatus={() => {
-            }}/>)
-            : (<List connected={!isShowReconnectingLoader} groups={store.CashGameStore.groups}/>)
+            ? (<InternetError connectionStatus={() => {}} />)
+            : (<List connected={!isShowReconnectingLoader} groups={store.CashGameStore.groups} />)
         }
       </View>
-      {isShowReconnectingLoader && <LobbyReconnectingLoader visible={false}/>}
+      {isShowReconnectingLoader && <LobbyReconnectingLoader visible={false} />}
     </View>
   )
 }
