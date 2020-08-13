@@ -1,28 +1,15 @@
 import { flow, getEnv, Instance, SnapshotOut, SnapshotOrInstance, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
-import * as SecureStore from 'expo-secure-store'
+import { Storage, USER_DATA } from '../../utils/secure-storage'
 import { UserInformationModel, userInformationModelDefaultValue } from '../user-info'
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
-// import { getItemAsync } from '../../app'
 import { GameTable } from '../game-table'
 import { instance } from '../game-table/game-table-model-instance'
 
-export const getItemAsync = async (key: string, options?: SecureStore.SecureStoreOptions): Promise<string | null> => {
-  try {
-    return await SecureStore.getItemAsync(key, options)
-  } catch {
-    return null
-  }
-}
 /**
  * A RootStore model.
  */
-
-const USER_SESSION_ID = 'USER_SESSION_ID'
-const USER_ID = 'USER_ID'
-export const USER_NAME = 'USER_NAME'
-export const USER_PASSWORD = 'USER_PASSWORD'
 
 export const RootStoreModel = types
   .model('RootStore')
@@ -95,14 +82,13 @@ export const RootStoreModel = types
           )
           if (loginSocketResponse.sessionId) {
             self.UserInfoStore.setUserData(loginSocketResponse)
-            SecureStore.setItemAsync(USER_ID, userId.toString()).catch(err => console.error(err))
-            SecureStore.setItemAsync(USER_SESSION_ID, loginSocketResponse.sessionId.toString()).catch(err =>
-              console.error(err),
-            )
-            if (__DEV__) {
-              SecureStore.setItemAsync(USER_NAME, credentials.userName.toString()).catch(err => console.error(err))
-              SecureStore.setItemAsync(USER_PASSWORD, credentials.password.toString()).catch(err => console.error(err))
-            }
+            Storage.saveUserDataAsync(
+              USER_DATA,
+              userId.toString(),
+              loginSocketResponse.sessionId.toString(),
+              credentials.userName.toString(),
+              credentials.password.toString(),
+            ).catch(err => console.error(err))
             self.setData({
               sessionId: loginSocketResponse.sessionId,
               authToken,
@@ -113,7 +99,7 @@ export const RootStoreModel = types
             })
           }
         } else {
-          self.setLoginError(result.kind || result)
+          self.setLoginError('Login failed. Please try later')
           self.setIsLoading(false)
         }
       } catch (err) {
@@ -122,8 +108,9 @@ export const RootStoreModel = types
     }),
 
     validateSessionId: flow(function*() {
-      const sessionId = yield getItemAsync(USER_SESSION_ID)
-      const userId = yield getItemAsync(USER_ID)
+      const userData = yield Storage.getLastUserDataAsync(USER_DATA)
+      const sessionId = userData.userSession
+      const userId = userData.userId
       if (sessionId && userId) {
         const lobbyConnector = getEnv(self).getLobbyConnector({
           SESSION_ID: sessionId,
@@ -171,8 +158,7 @@ export const RootStoreModel = types
         const result = yield self.environment.api.logout('')
         yield self.lobbyConnector.logout(1)
         if (result.kind === 'ok') {
-          SecureStore.deleteItemAsync(USER_SESSION_ID).catch(err => console.error(err))
-          SecureStore.deleteItemAsync(USER_ID).catch(err => console.error(err))
+          // Storage.removeLastUserDataAsync(USER_DATA).catch(err => console.error(err))
           self.setData({
             sessionId: '',
             authToken: '',

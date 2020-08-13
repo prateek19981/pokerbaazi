@@ -5,12 +5,12 @@ import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native
 
 import { styles } from './guest-login-password.styles'
 import { validate } from '../../../app/utils/validate'
-import { USER_PASSWORD, useStores } from '../../../app/models'
+import { useStores } from '../../../app/models'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView } from '../../components'
 import { useNavigation } from '@react-navigation/native'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
-import * as SecureStore from 'expo-secure-store'
+import { Storage } from '../../utils/secure-storage'
 
 const passwordConstraints = {
   password: {
@@ -62,7 +62,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
   useEffect(() => {
     if (__DEV__) {
       ;(async () => {
-        const userPassword = await SecureStore.getItemAsync(USER_PASSWORD)
+        const userPassword = await Storage.getUserPasswordByUserName(userName)
         setPassword(userPassword || '')
         setErrorMsgForPassword('')
       })()

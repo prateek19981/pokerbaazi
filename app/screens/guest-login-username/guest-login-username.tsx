@@ -23,6 +23,7 @@ import { ScreenHeader } from '../../components/screen-header/screen-header'
 import * as SecureStore from 'expo-secure-store'
 import { USER_NAME } from '../../models'
 import { Device } from '../../utils'
+import { Storage, USER_DATA } from '../../utils/secure-storage'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 
@@ -59,8 +60,8 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   useEffect(() => {
     if (__DEV__) {
       ;(async () => {
-        const userName = await SecureStore.getItemAsync(USER_NAME)
-        setEmailMobileUsername(userName || '')
+        const userData = await Storage.getLastUserDataAsync(USER_DATA)
+        setEmailMobileUsername(userData.userName || '')
       })()
     }
     return () => {}

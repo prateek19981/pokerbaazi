@@ -8,7 +8,7 @@ import { styles } from './address-proof.styles'
 import Id from './assets/id-card.svg'
 import Checked from './assets/checked-mark.svg'
 import Plus from './assets/plus.svg'
-import { BetterInput } from '../../../../components'
+import { BetterInput, CardView } from '../../../../components'
 import { FilterButtons } from '../../../cashier-transactions/components'
 // import { LoginInput } from '../../../../components'
 
@@ -38,7 +38,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
   )
 
   return (
-    <View style={styles.SubWrapper}>
+    <CardView style={styles.SubWrapper}>
       <View style={styles.AddressProofWrapper}>
         <Id style={styles.AddressProofLogo} />
         <Text style={styles.AddressProofDescription}>Upload your address proof</Text>
@@ -115,6 +115,6 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
       <TouchableOpacity activeOpacity={0.6} onPress={() => {}} style={styles.VerificationButtonWrapper}>
         <Text style={styles.VerificationButtonTitle}>VERIFY</Text>
       </TouchableOpacity>
-    </View>
+    </CardView>
   )
 }

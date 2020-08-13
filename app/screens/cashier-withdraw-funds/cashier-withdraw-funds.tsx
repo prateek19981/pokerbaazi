@@ -124,7 +124,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <Text style={styles.WithdrawalAvailableBalanceText1}>Withdrawable Balance</Text>
             <Text style={styles.WithdrawalAvailableBalanceText2}>₹{withDrawableAvailableBalance}</Text>
           </View>
-          <View style={styles.WithdrawContainer}>
+          <CardView style={styles.WithdrawContainer}>
             <BetterInput
               placeholder={'Amount'}
               descriptiveText={' '}
@@ -146,8 +146,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             }} style={styles.WithdrawalButton}>
               <Text style={styles.WithdrawalButtonText}>WITHDRAW</Text>
             </TouchableOpacity>
-          </View>
-          <View style={[styles.WithdrawContainer, { marginBottom: 16 }]}>
+          </CardView>
+          <CardView style={[styles.WithdrawContainer, { marginBottom: 16 }]}>
             <View style={styles.BalanceDetails}>
               <View style={styles.TotalCashTextContainer}>
                 <Text style={styles.TotalCashText}>Total Cash Balance</Text>
@@ -175,7 +175,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
               </View>
               <Text style={[styles.TotalCashBalanceText, styles.KYCTextColor]}>{kycStatus}</Text>
             </View>
-          </View>
+          </CardView>
           {withdrawalCardView()}
         </View>
       </ScrollView>

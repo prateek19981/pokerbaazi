@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useCallback } from 'react'
-import { Animated, InteractionManager, StatusBar, View } from 'react-native'
+import { Animated, InteractionManager, StatusBar, View, TouchableOpacity } from 'react-native'
 import Svg, { Ellipse } from 'react-native-svg'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
+import { useIsFocused, useNavigation, TabActions } from '@react-navigation/native'
 
 import { IconHeader, Carousel, Pagination, CardView, ScreenHeader } from '../../components'
 import { colors } from '../../theme'
@@ -28,7 +28,7 @@ const getMainCardInfo = () => {
   if (Device.screenHeight >= 678 + 60) {
     showStats = true
     showImage = true
-  } else if (Device.screenHeight >= 616 + 40) {
+  } else if (Device.screenHeight >= 596 + 40) {
     showImage = true
   } else if (Device.screenHeight >= 476 + 50) {
     showStats = true
@@ -46,6 +46,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const rootStore = useStores()
 
   const { showStats, showImage } = getMainCardInfo()
+  const jumpToCashier = TabActions.jumpTo('Cashier')
 
   const renderMainItem = useCallback(
     ({ item, animatedValue, index }) => {
@@ -110,7 +111,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   const getRightComponent = () => (
     <>
-      <IconHeader icon="wallet" style={styles.Icon} />
+      <TouchableOpacity onPress={() => navigation.dispatch(jumpToCashier)}>
+        <IconHeader icon="wallet" style={styles.Icon} />
+      </TouchableOpacity>
       <IconHeader icon="notification" style={styles.Icon} />
     </>
   )

@@ -47,6 +47,7 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
 
     const animCurrentSection = useRef(new Animated.Value(0)).current
     const [form, setForm] = useState(cloneDeep(filter))
+    const sliderMinVal = filter.buyIn.minBuyIn
     const [currentSection, setCurrentSection] = useState(0)
 
     const onSubmit = () => {
@@ -246,8 +247,8 @@ export const MainTourneyFilterModal: FunctionComponent<MainTourneyFilterModalPro
               <RangeSlider
                 horizontal={false}
                 type={'range'}
-                sliderMin={minBuyIn}
-                sliderMax={maxBuyIn}
+                sliderMin={filter.buyIn.minBuyIn || DEFAULT_MIN_BUY_RANGE}
+                sliderMax={filter.buyIn.maxBuyIn || DEFAULT_MAX_BUY_RANGE}
                 step={1000}
                 valueMin={minBuyIn}
                 valueMax={maxBuyIn}

@@ -172,17 +172,7 @@ export const styles = StyleSheet.create({
 
   SubWrapper: {
     marginHorizontal: 17,
-    marginVertical: 17,
-    backgroundColor: colors.palette.white,
-    borderRadius: 8,
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 4.5,
+    marginVertical: 17
   } as ViewStyle,
 
   UploadDocumentButton: {
