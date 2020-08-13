@@ -1,7 +1,7 @@
 import React from 'react'
 import { Story, UseCase } from '../../views'
 import { storiesOf } from '@storybook/react-native'
-// import { ServicesScreen } from './services-screen'
+import { ServicesScreen } from './services-screen'
 declare const module
 
 if (!__DEV__) {
@@ -9,7 +9,7 @@ if (!__DEV__) {
     .add('Services', () => (
       <Story>
         <UseCase text="Services">
-          {/* {__DEV__ ? null: <ServicesScreen/>} */}
+          {__DEV__ ? null : <ServicesScreen/>}
         </UseCase>
       </Story>
     ))
