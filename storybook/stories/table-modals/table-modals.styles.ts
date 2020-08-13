@@ -1,4 +1,4 @@
-import { StyleSheet} from 'react-native'
+import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
   table: {
@@ -6,9 +6,9 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   MarkupContainer: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "space-evenly"
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-evenly',
   },
   MarkupButton: {
     width: 120,

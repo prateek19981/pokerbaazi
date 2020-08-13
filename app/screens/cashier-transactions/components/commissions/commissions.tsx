@@ -14,8 +14,8 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = () =
     <View>
       <FilterButtons filters={['Deposits', 'Withdrawals', 'All Transactions']}/>
       <ScrollView style={styles.CardsContainer}>
-        <View style={{ height: 10}} />
-        <CardView style={styles.CardContainer} >
+        <View style={{ height: 10 }}/>
+        <CardView style={styles.CardContainer}>
           <View style={styles.textContainer}>
             <Text style={styles.leftText}>
               12113696100620111259
@@ -32,13 +32,13 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = () =
               <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
             </View>
             <View style={styles.Content}>
-              <Text style={[styles.rightText, { color: colors.palette.blue04}]}>Success</Text>
-              <Text style={[styles.rightText]}>Closing Balance: ₹7,500</Text>
+              <Text style={[styles.rightText, { color: colors.palette.blue04 }]}>Success</Text>
+              <Text style={styles.rightText}>Closing Balance: ₹7,500</Text>
             </View>
           </View>
         </CardView>
 
-        <CardView style={styles.CardContainer} >
+        <CardView style={styles.CardContainer}>
           <View style={styles.textContainer}>
             <Text style={styles.leftText}>
               12113696100620111259
@@ -55,13 +55,13 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = () =
               <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
             </View>
             <View style={styles.Content}>
-              <Text style={[styles.rightText, { color: colors.palette.blue04}]}>Approved</Text>
-              <Text style={[styles.rightText]}>Closing Balance: ₹7,500</Text>
+              <Text style={[styles.rightText, { color: colors.palette.blue04 }]}>Approved</Text>
+              <Text style={styles.rightText}>Closing Balance: ₹7,500</Text>
             </View>
           </View>
         </CardView>
 
-        <CardView style={styles.CardContainer} >
+        <CardView style={styles.CardContainer}>
           <View style={styles.textContainer}>
             <Text style={styles.leftText}>
               12113696100620111259
@@ -78,12 +78,12 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = () =
               <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
             </View>
             <View style={styles.Content}>
-              <Text style={[styles.rightText, { color: colors.palette.blue04}]}>Approved</Text>
-              <Text style={[styles.rightText]}>Closing Balance: ₹7,500</Text>
+              <Text style={[styles.rightText, { color: colors.palette.blue04 }]}>Approved</Text>
+              <Text style={styles.rightText}>Closing Balance: ₹7,500</Text>
             </View>
           </View>
         </CardView>
-        <CardView style={styles.CardContainer} >
+        <CardView style={styles.CardContainer}>
           <View style={styles.textContainer}>
             <Text style={styles.leftText}>
               12113696100620111259
@@ -100,12 +100,12 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = () =
               <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
             </View>
             <View style={styles.Content}>
-              <Text style={[styles.rightText, { color: colors.palette.blue04}]}>Approved</Text>
-              <Text style={[styles.rightText]}>Closing Balance: ₹7,500</Text>
+              <Text style={[styles.rightText, { color: colors.palette.blue04 }]}>Approved</Text>
+              <Text style={styles.rightText}>Closing Balance: ₹7,500</Text>
             </View>
           </View>
         </CardView>
-        <CardView style={styles.CardContainer} >
+        <CardView style={styles.CardContainer}>
           <View style={styles.textContainer}>
             <Text style={styles.leftText}>
               12113696100620111259
@@ -122,12 +122,12 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = () =
               <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
             </View>
             <View style={styles.Content}>
-              <Text style={[styles.rightText, { color: colors.palette.blue04}]}>Success</Text>
-              <Text style={[styles.rightText]}>Closing Balance: ₹7,500</Text>
+              <Text style={[styles.rightText, { color: colors.palette.blue04 }]}>Success</Text>
+              <Text style={styles.rightText}>Closing Balance: ₹7,500</Text>
             </View>
           </View>
         </CardView>
-        <View style={{ height: 40}} />
+        <View style={{ height: 40 }}/>
       </ScrollView>
     </View>
   )

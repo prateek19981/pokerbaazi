@@ -14,8 +14,8 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = () => {
     <View>
       <FilterButtons filters={['Real Cash', 'Commission']}/>
       <ScrollView style={styles.CardsContainer}>
-        <View style={{ height: 10}} />
-        <CardView style={styles.CardContainer} >
+        <View style={{ height: 10 }}/>
+        <CardView style={styles.CardContainer}>
           <View style={styles.textContainer}>
             <Text style={styles.leftText}>
               12113696100620111259
@@ -32,13 +32,13 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = () => {
               <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
             </View>
             <View style={styles.Content}>
-              <Text style={[styles.rightText, { color: '#22C347'}]}>Approved</Text>
-              <Text style={[styles.rightText]}>Withdrawal Amount: ₹25,000</Text>
+              <Text style={[styles.rightText, { color: colors.palette.green22 }]}>Approved</Text>
+              <Text style={styles.rightText}>Withdrawal Amount: ₹25,000</Text>
             </View>
           </View>
         </CardView>
 
-        <CardView style={styles.CardContainer} >
+        <CardView style={styles.CardContainer}>
           <View style={styles.textContainer}>
             <Text style={styles.leftText}>
               12113696100620111259
@@ -55,12 +55,12 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = () => {
               <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
             </View>
             <View style={styles.Content}>
-              <Text style={[styles.rightText, { color: '#E5C200'}]}>Pending</Text>
-              <Text style={[styles.rightText]}>Withdrawal Amount: ₹25,000</Text>
+              <Text style={[styles.rightText, { color: colors.palette.yellow00 }]}>Pending</Text>
+              <Text style={styles.rightText}>Withdrawal Amount: ₹25,000</Text>
             </View>
           </View>
         </CardView>
-        <CardView style={styles.CardContainer} >
+        <CardView style={styles.CardContainer}>
           <View style={styles.textContainer}>
             <Text style={styles.leftText}>
               12113696100620111259
@@ -77,12 +77,12 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = () => {
               <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
             </View>
             <View style={styles.Content}>
-              <Text style={[styles.rightText, { color: '#DE6473'}]}>Rejected</Text>
-              <Text style={[styles.rightText]}>Withdrawal Amount: ₹25,000</Text>
+              <Text style={[styles.rightText, { color: colors.palette.brown73 }]}>Rejected</Text>
+              <Text style={styles.rightText}>Withdrawal Amount: ₹25,000</Text>
             </View>
           </View>
         </CardView>
-        <View style={{ height: 40}} />
+        <View style={{ height: 40 }}/>
       </ScrollView>
     </View>
   )

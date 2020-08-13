@@ -26,12 +26,12 @@ export const GuestSplash: React.FunctionComponent<SplashScreenProps> = () => {
     //   clearInterval(interval)
     // }, 2000)
     setTimeout(() => {
-     return navigation.navigate('GuestWelcome')
+      return navigation.navigate('GuestWelcome')
     }, 2000)
   }, [])
   return (
     <View style={styles.Wrapper}>
-      <ScreenHeader title={'Splash screen'} />
+      <ScreenHeader title={'Splash screen'}/>
       <View style={styles.LogoContainer}>
         <View>
           <Image style={styles.Logo} source={logo}/>

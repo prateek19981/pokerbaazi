@@ -19,12 +19,11 @@ import { CashierTransferFundsProps } from './cashier-transfer-funds.props'
 import { CardView, BetterInput, ScreenHeader } from '../../components'
 import { useFocusEffect } from '@react-navigation/native'
 
-
 const withdrawalCardView = () => {
   return (
     <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
-      <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <SummaryIcon style={styles.ButtonIconPosition} />
           <View style={styles.ButtonTextContainer}>
             <Text style={styles.OtherGreyStaticText}>Commission Summary</Text>
@@ -32,7 +31,7 @@ const withdrawalCardView = () => {
           </View>
         </View>
         <View style={styles.ArrowContainer}>
-          <View style={styles.Arrow} />
+          <View style={styles.Arrow}/>
         </View>
       </View>
     </CardView>
@@ -48,7 +47,6 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
 
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
 
-
   useFocusEffect(
     React.useCallback(() => {
       const task = InteractionManager.runAfterInteractions(() => {
@@ -61,12 +59,12 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
 
   return (
     <View style={styles.Wrapper}>
-      <ScreenHeader title={'Transfer'} />
+      <ScreenHeader title={'Transfer'}/>
       <View style={styles.Container}>
         <View style={styles.WithdrawalAvailableBalance}>
           <Text style={styles.WithdrawalAvailableBalanceText1}>Commission Balance</Text>
           <Text style={styles.WithdrawalAvailableBalanceText2}>
-                ₹{withDrawableAvailableBalance}
+            ₹{withDrawableAvailableBalance}
           </Text>
         </View>
         <View style={styles.WithdrawContainer}>
@@ -77,7 +75,6 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
             returnKeyType={'done'}
             keyboardType={'number-pad'}
             value={withdrawalAmount}
-            iconVisible={false}
             onChangeText={text => {
               if (/^\d*$/.test(text)) {
                 setWithdrawalAmount(text)
@@ -86,14 +83,14 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
             onSubmitEditing={() => {
               Keyboard.dismiss()
             }}
-              reference={amountRef}
+            ref={amountRef}
           />
           <TouchableOpacity onPress={() => {
           }} style={styles.WithdrawalButton}>
             <Text style={styles.WithdrawalButtonText}>TRANSFER</Text>
           </TouchableOpacity>
         </View>
-        {/*{withdrawalCardView()}*/}
+        {/* {withdrawalCardView()} */}
       </View>
     </View>
   )

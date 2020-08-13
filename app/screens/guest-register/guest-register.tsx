@@ -70,7 +70,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
 
   return (
     <SafeAreaView style={styles.Wrapper} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Register'} />
+      <ScreenHeader title={'Register'}/>
       <ScrollView
         contentContainerStyle={styles.ScrollViewContentContainer}
         keyboardShouldPersistTaps={'handled'}
@@ -84,7 +84,8 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
             >
               <TouchableOpacity
                 style={styles.GoogleButtonContainer}
-                onPress={() => {}}
+                onPress={() => {
+                }}
               >
                 <Facebook width={16}/>
                 <Text style={styles.FacebookText}>Facebook</Text>
@@ -95,7 +96,8 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
             >
               <TouchableOpacity
                 style={styles.GoogleButtonContainer}
-                onPress={() => {}}
+                onPress={() => {
+                }}
               >
                 <Google width={16}/>
                 <Text style={styles.GoogleText}>Google</Text>
@@ -106,6 +108,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
           <BetterInput
             placeholder={'Mobile No.'}
             keyboardType={'number-pad'}
+            leftIcon="+91"
             maxLength={maxLengthMobNumber}
             returnKeyType={'done'}
             descriptiveText="You’ll receive an OTP for verification"
@@ -113,9 +116,6 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
             errorText={errorMsgForMobile}
             value={mobile}
             onChangeText={handleMobileTextChange}
-            reference={null}
-            onSubmitEditing={() => {
-            }}
           />
           <BetterInput
             placeholder={'Email'}
@@ -126,13 +126,9 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
             isError={errorMsgForEmail}
             errorText={errorMsgForEmail}
             onChangeText={handleEmailTextChanges}
-            reference={null}
-            onSubmitEditing={() => {
-            }}
           />
           <BetterInput
             placeholder={'Password'}
-            iconVisible={true}
             value={password}
             returnKeyType={'done'}
             secureTextEntry={true}
@@ -140,14 +136,13 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
             isError={errorMsgForPassword}
             errorText={errorMsgForPassword}
             onChangeText={handlePasswordChanges}
-            reference={null}
             onSubmitEditing={() => {
             }}
           />
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
             style={styles.RegistrationButton}
-            onPress={() => navigation.navigate('GuestOneTimePassword', { userName: '', password: ''})}
+            onPress={() => navigation.navigate('GuestOneTimePassword', { userName: '', password: '' })}
           >
             <Text style={styles.RegisterButtonText}>REGISTER</Text>
           </TouchableOpacity>
@@ -157,7 +152,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
             onPress={handleTermsAndConditionsButton}
           >
             <Text style={styles.TermsTextOne}>
-                By registering, I agree to PokerBaazi's{' '}
+              By registering, I agree to PokerBaazi's{' '}
               <Text style={styles.TermsTextTwo}>T&Cs</Text>
             </Text>
           </TouchableOpacity>

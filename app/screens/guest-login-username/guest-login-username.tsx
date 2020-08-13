@@ -138,7 +138,6 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
               onChangeText={handleOnTextChange}
               onSubmitEditing={onSubmit}
               autoFocus={true}
-              reference={null}
             />
           </View>
           <View style={styles.LoginButtonWrapperContainer}>

@@ -65,13 +65,13 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
 
   return (
     <>
-      <ScreenHeader title={'Invite'} />
+      <ScreenHeader title={'Invite'}/>
       <View style={styles.RegistrationBonusContainer}>
         <WalletIcon/>
         <View style={styles.RegistrationBonusTextContainer}>
           <Text style={styles.RegistrationBonusTextOne}>₹100 just a step away</Text>
           <Text style={styles.RegistrationBonusTextTwo}>
-        Claim your bonus on registration
+            Claim your bonus on registration
           </Text>
         </View>
       </View>
@@ -87,12 +87,12 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
           isError={errorMsgForInviteCode}
           errorText={errorMsgForInviteCode}
           onChangeText={handleTextChange}
-          reference={null}
           onSubmitEditing={() => {
           }}
         />
         <BetterInput
           placeholder={'Mobile No.'}
+          leftIcon="+91"
           keyboardType={'number-pad'}
           maxLength={PHONE_LENGTH.max}
           returnKeyType={'done'}
@@ -101,7 +101,6 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
           errorText={errorMsgForMobile}
           value={mobile}
           onChangeText={handleMobileChange}
-          reference={null}
           onSubmitEditing={() => {
           }}
         />
@@ -114,13 +113,11 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
           isError={errorMsgForEmail}
           errorText={errorMsgForEmail}
           onChangeText={handleEmailTextChange}
-          reference={null}
           onSubmitEditing={() => {
           }}
         />
         <BetterInput
           placeholder={'Password'}
-          iconVisible={true}
           value={password}
           returnKeyType={'done'}
           secureTextEntry={true}
@@ -128,14 +125,13 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
           isError={errorMsgForPassword}
           errorText={errorMsgForPassword}
           onChangeText={handlePasswordChange}
-          reference={null}
           onSubmitEditing={() => {
           }}
         />
         <TouchableOpacity
           activeOpacity={BUTTON_ACTIVE_OPACITY}
           style={styles.RegistrationButton}
-          onPress={() => navigation.navigate('GuestOneTimePassword', { userName: '', password: ''})}
+          onPress={() => navigation.navigate('GuestOneTimePassword', { userName: '', password: '' })}
         >
           <Text style={styles.RegisterButtonText}>REGISTER</Text>
         </TouchableOpacity>
@@ -145,7 +141,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
           onPress={handleTNCBtn}
         >
           <Text style={styles.TermsTextOne}>
-        By registering, I agree to PokerBaazi's{' '}
+            By registering, I agree to PokerBaazi's{' '}
             <Text style={styles.TermsTextTwo}>T&Cs</Text>
           </Text>
         </TouchableOpacity>

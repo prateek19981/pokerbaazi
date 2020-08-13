@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ViewStyle } from 'react-native'
+import { View, ViewStyle } from 'react-native'
 import { Device } from '../../app/utils'
 
 const Root: ViewStyle = { backgroundColor: '#f0f0f0', flex: 1 }

@@ -9,19 +9,19 @@ export interface BetterInputProps {
   maxLength?: number
   secureTextEntry?: boolean
   returnKeyType?: ReturnKeyTypeOptions
-  iconVisible?: boolean
-  reference
-  onSubmitEditing
+  onSubmitEditing?
   descriptiveText?: string
   isError?: string
   errorText?: any
   errorTextStyle?: object
-  customContainerStyle?: object
+  containerStyle?: object
   descriptiveTextStyle?: object
-  customTextInputStyle?: object
-  placeholderInactiveFontSize?: number
-  customAnimatedViewStyle?: object
-  placeholderInactiveColor?: string
+  style?: object
   autoFocus?: boolean
   ref?: Ref<{ handleFocus: any; handleBlur: any }>
+  isUnderline?: boolean
+  placeholderStyle?: object,
+  leftIcon?: any
+  rightIcon?: any
+  placeholderY?: number
 }
