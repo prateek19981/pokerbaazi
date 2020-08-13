@@ -42,6 +42,7 @@ export const GuestVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
             <View style={styles.InputContainer}>
               <BetterInput
                 placeholder={'Mobile No.'}
+                leftIcon="+91"
                 keyboardType={'number-pad'}
                 maxLength={MAX_LENGTH}
                 returnKeyType={'done'}
@@ -50,7 +51,6 @@ export const GuestVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
                 errorText={errorMsgForMobile}
                 value={mobile}
                 onChangeText={handleTextChange}
-                reference={null}
                 onSubmitEditing={() => {
                 }}
               />
