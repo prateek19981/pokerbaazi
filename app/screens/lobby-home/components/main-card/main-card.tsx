@@ -1,7 +1,8 @@
 import React, { forwardRef, Ref, useImperativeHandle, useState, useCallback } from 'react'
-import { Image, View, Text } from 'react-native'
+import { Image, View, Text, TouchableOpacity } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
-import { TouchableOpacity } from 'react-native-gesture-handler'
+// import { TouchableOpacity } from 'react-native-gesture-handler'
+import { Button } from 'react-native-elements'
 
 import { CardView } from '../../../../components'
 import { formatDecimal } from '../../../../utils'
@@ -16,6 +17,7 @@ import OnlinePlayersCountDarkIcon from './assets/icons/online-players-count-dark
 import EyeIcon from './assets/icons/eye-blink-icon.svg'
 import ToolTipIcon from './assets/icons/tool-tip-icon.svg'
 import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
+import Facebook from '@app/screens/guest-login-username/assets/facebook-logo.svg'
 
 const activeOpacityBtn = 0.6
 
@@ -143,9 +145,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
               </TouchableOpacity>
             </View>
           )}
-          <TouchableOpacity
-            activeOpacity={activeOpacityBtn}
-            onPress={_onViewTapped}
+          <View
             style={[
               styles.QuickSeatButtonContainer,
               {
@@ -160,7 +160,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
                 {`${customProps.buttonText} `}
               </Text>
             </View>
-          </TouchableOpacity>
+          </View>
         </View>
       </CardView>
     ))
