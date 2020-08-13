@@ -325,9 +325,7 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
                     </Animated.Text>
 
                     <Animated.Text
-                      style={[
-                        styles.SelectedFilterValue,
-                      ]}
+                      style={ styles.SelectedFilterValue }
                     >
                       {index === 0 && form.sortBy}
                       {(index === 1 || index === 2) && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}

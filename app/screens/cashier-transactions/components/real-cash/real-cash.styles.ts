@@ -25,7 +25,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.transparent,
   } as ViewStyle,
 
-
   CardContainer: {
     paddingVertical: 12,
     marginBottom: 10

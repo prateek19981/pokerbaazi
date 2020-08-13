@@ -98,7 +98,7 @@ export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
       />)
   }
 
-  if (isTouchable) { return (renderCardViewWithTouchable(children, style, disabled, onPress))}
+  if (isTouchable) { return (renderCardViewWithTouchable(children, style, disabled, onPress)) }
 
   return (renderCardView(children, style))
 })

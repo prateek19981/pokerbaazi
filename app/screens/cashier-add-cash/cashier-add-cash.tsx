@@ -1,17 +1,27 @@
 import * as React from 'react'
 import { useRef, useState } from 'react'
-import { Animated, Easing, InteractionManager, Keyboard, Text, TextInput, TouchableOpacity, View, ScrollView } from 'react-native'
+import {
+  Animated,
+  Easing,
+  InteractionManager,
+  Keyboard,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+  ScrollView,
+} from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
 import CrossIcon from './assets/cross-icon.svg'
-import { useFocusEffect } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { CardView } from '../../components'
 import { colors } from '../../../app/theme'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
-import { useNavigation } from '@react-navigation/native'
 
-export interface LobbyAddCashScreenProps {}
+export interface LobbyAddCashScreenProps {
+}
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 
@@ -168,13 +178,13 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             <View style={styles.CouponView}>
               <Text style={styles.CouponCodeText}>WELCOME100</Text>
               <TouchableOpacity onPress={() => setCoupon(false)} style={styles.CrossButtonView}>
-                <CrossIcon style={{width: 12, height: 12}}/>
+                <CrossIcon style={{ width: 12, height: 12 }}/>
               </TouchableOpacity>
             </View>
           ) : null}
         </View>
 
-        <View style={styles.SeparatorView} />
+        <View style={styles.SeparatorView}/>
 
         <View style={styles.AddDefaultMoneyContainer}>
           <TouchableOpacity
@@ -234,20 +244,19 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     })
   }
 
-
   const offersAndPromotionsCard = () => {
     return (
       <CardView isTouchable={true} style={styles.SmallCardView} onPress={goToOffers}>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
-            <OfferIcon style={styles.ButtonIconPosition} />
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <OfferIcon style={styles.ButtonIconPosition}/>
             <View style={styles.ButtonTextContainer}>
               <Text style={styles.OtherGreyStaticText}>Offers & Promotions</Text>
               <Text style={styles.OtherGreySubText}>View latest offers and promotions</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
-            <View style={styles.Arrow} />
+            <View style={styles.Arrow}/>
           </View>
         </View>
       </CardView>
@@ -256,17 +265,18 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const responsibleGamingCard = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between'}}>
-            <LockIcon style={styles.CardIconOffset} />
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {
+      }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <LockIcon style={styles.CardIconOffset}/>
             <View style={styles.ButtonTextContainer}>
               <Text style={styles.OtherGreyStaticText}>Responsible Gaming</Text>
               <Text style={styles.OtherGreySubText}>Responsible Gaming</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
-            <View style={styles.Arrow} />
+            <View style={styles.Arrow}/>
           </View>
         </View>
       </CardView>
@@ -275,36 +285,36 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   return (
     <View style={styles.Root}>
-      <ScreenHeader title={'Add Cash'} />
+      <ScreenHeader title={'Add Cash'}/>
       <ScrollView style={styles.ContentContainer}>
-      <View style={styles.CashBalanceHeader}>
-        <View style={styles.CashBalanceTitle}>
-          <Text style={styles.StaticText}>Cash Balance</Text>
-        </View>
-        <View style={styles.CashBalanceValue}>
-          <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
-        </View>
-      </View>
-
-      {addCashCardView()}
-      <View style={[styles.MainCardView, { marginTop: 16, marginBottom: 16 }]}>
-        <View style={styles.FirstDetailView}>
-          <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
-          <Text style={styles.AmountText}>{'\u20B9'}25</Text>
+        <View style={styles.CashBalanceHeader}>
+          <View style={styles.CashBalanceTitle}>
+            <Text style={styles.StaticText}>Cash Balance</Text>
+          </View>
+          <View style={styles.CashBalanceValue}>
+            <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
+          </View>
         </View>
 
-        <View style={styles.SecondDetailView}>
-          <Text style={styles.OtherGreyStaticText}>Available Limit</Text>
-          <Text style={styles.AmountText}>{'\u20B9'}85,000</Text>
+        {addCashCardView()}
+        <View style={[styles.MainCardView, { marginTop: 16, marginBottom: 16 }]}>
+          <View style={styles.FirstDetailView}>
+            <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
+            <Text style={styles.AmountText}>{'\u20B9'}25</Text>
+          </View>
+
+          <View style={styles.SecondDetailView}>
+            <Text style={styles.OtherGreyStaticText}>Available Limit</Text>
+            <Text style={styles.AmountText}>{'\u20B9'}85,000</Text>
+          </View>
+          <View style={styles.ThirdDetailView}>
+            <Text style={styles.OtherGreyStaticText}>KYC Status</Text>
+            <Text style={styles.GreenText}>Approved</Text>
+          </View>
         </View>
-        <View style={styles.ThirdDetailView}>
-          <Text style={styles.OtherGreyStaticText}>KYC Status</Text>
-          <Text style={styles.GreenText}>Approved</Text>
-        </View>
-      </View>
-      {offersAndPromotionsCard()}
-      {/*{responsibleGamingCard()}*/}
-      <View style={styles.PaddingBottom} />
+        {offersAndPromotionsCard()}
+        {/* {responsibleGamingCard()} */}
+        <View style={styles.PaddingBottom}/>
       </ScrollView>
     </View>
   )

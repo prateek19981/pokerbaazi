@@ -20,10 +20,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   DocumentNumberText: {
-   fontSize: 10,
-   fontFamily: fonts.regular,
-   color: colors.palette.grey90,
-   marginLeft: 10
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey90,
+    marginLeft: 10,
   },
 
   BackSideButtonPosition: {
@@ -136,7 +136,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     flex: 1.2,
-    marginBottom: 17
+    marginBottom: 17,
   } as ViewStyle,
 
   ImageValidationNoteDescription: {

@@ -65,13 +65,13 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
 
   return (
     <>
-      <ScreenHeader title={'Invite'} />
+      <ScreenHeader title={'Invite'}/>
       <View style={styles.RegistrationBonusContainer}>
         <WalletIcon/>
         <View style={styles.RegistrationBonusTextContainer}>
           <Text style={styles.RegistrationBonusTextOne}>₹100 just a step away</Text>
           <Text style={styles.RegistrationBonusTextTwo}>
-        Claim your bonus on registration
+            Claim your bonus on registration
           </Text>
         </View>
       </View>
@@ -135,7 +135,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
         <TouchableOpacity
           activeOpacity={BUTTON_ACTIVE_OPACITY}
           style={styles.RegistrationButton}
-          onPress={() => navigation.navigate('GuestOneTimePassword', { userName: '', password: ''})}
+          onPress={() => navigation.navigate('GuestOneTimePassword', { userName: '', password: '' })}
         >
           <Text style={styles.RegisterButtonText}>REGISTER</Text>
         </TouchableOpacity>
@@ -145,7 +145,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
           onPress={handleTNCBtn}
         >
           <Text style={styles.TermsTextOne}>
-        By registering, I agree to PokerBaazi's{' '}
+            By registering, I agree to PokerBaazi's{' '}
             <Text style={styles.TermsTextTwo}>T&Cs</Text>
           </Text>
         </TouchableOpacity>

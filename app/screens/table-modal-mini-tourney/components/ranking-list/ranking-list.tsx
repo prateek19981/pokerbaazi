@@ -11,9 +11,8 @@ import { RankingListProps } from './ranking-list.props'
  */
 export const RankingList: Component<RankingListProps> = ({ bounty, ...props }) => {
   // bounty = props.route.params.bounty
-  let listData
 
-  listData = [
+  const listData = [
     {
       rank: 1,
       name: 'Baazigar21',
@@ -129,7 +128,7 @@ export const RankingList: Component<RankingListProps> = ({ bounty, ...props }) =
 
   return (
     <View>
-      {bounty != true
+      {bounty !== true
         ? <View style={styles.ListHeader}>
           <View style={styles.RankHeader}>
             <Text style={styles.HeaderText}>Rank</Text>
@@ -143,7 +142,7 @@ export const RankingList: Component<RankingListProps> = ({ bounty, ...props }) =
         </View>
         : headerBounty()
       }
-      {bounty != true
+      {bounty !== true
         ? <ScrollView contentContainerStyle={{ paddingBottom: 35 }} style={styles.ListContainer}>
           <TouchableOpacity activeOpacity={1}>{listData.map((item, index) => (
             <View key={index.toString()} style={styles.SubContainer}>

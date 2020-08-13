@@ -43,7 +43,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
         <Id style={styles.AddressProofLogo} />
         <Text style={styles.AddressProofDescription}>Upload your address proof</Text>
       </View>
-      <View style={[styles.SelectDocumentWrapper]}>
+      <View style={styles.SelectDocumentWrapper}>
         <Text style={styles.SelectDocumentDescription}>Select Document Type</Text>
         <View style={styles.DocumentTypeButtonWrapper}>
           <FilterButtons filters={['Aadhar', 'Others']}/>
