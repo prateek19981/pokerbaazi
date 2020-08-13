@@ -9,7 +9,7 @@ const MAX_ELEVATION = 20
 const DEFAULT_SPEED = 75
 
 export const RenderCardViewWithAnimation: React.FunctionComponent<CardViewProps> = memo(props => {
-  const { children, style, disabled, onPress, speed = DEFAULT_SPEED, shadowRatio = 1 } = props
+  const { child, style, disabled, onPress, speed = DEFAULT_SPEED, shadowRatio = 1 } = props
 
   const animated = useRef(new Animated.Value(1)).current
 
@@ -52,7 +52,7 @@ export const RenderCardViewWithAnimation: React.FunctionComponent<CardViewProps>
         onPressIn={shadowInActive}
         onPressOut={shadowActive}
       >
-        {children}
+        {child}
       </TouchableOpacity>
     </Animated.View>
   )
@@ -90,7 +90,7 @@ export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
   if (isShowAnimation) {
     return (
       <RenderCardViewWithAnimation
-        children={children}
+        child={children}
         style={style}
         disabled={disabled}
         onPress={onPress}
