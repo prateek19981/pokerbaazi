@@ -15,10 +15,20 @@ const buyInIcon = require('./assets/cash-games-buy-in-icon.png')
 
 const ListItemComponent: React.FunctionComponent<ListItemProps> = props => {
   const { item, onPress, isPlaceholder } = props
+  const {
+    id = 0,
+    gameId = 0,
+    coinType = 0,
+    bigBlind = 1,
+    smallBlind = 1,
+    playersCount = 0,
+    minBuyIn = 0,
+    gameVariant = '-'
+  } = item
 
   const getContentValue = (item) => {
     if (item) {
-      return (convertNumberToCommasKLC(item.smallBlind, true, false, false) / convertNumberToCommasKLC(item.bigBlind, true, false, false))
+      return (convertNumberToCommasKLC(smallBlind, true, false, false) / convertNumberToCommasKLC(bigBlind, true, false, false))
     } else {
       return 0
     }
@@ -51,8 +61,8 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = props => {
                     source={playersIcon}
                   />
                   <Text style={styles.ContentValue}>
-                    {item && item.playersCount}
-                    {item && item.playersCount > 0 && '+'}
+                    {item && playersCount}
+                    {item && playersCount > 0 && '+'}
                   </Text>
                   <Text style={styles.ContentText}>Playing</Text>
                 </View>
@@ -62,7 +72,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = props => {
                     source={buyInIcon}
                   />
                   <Text
-                    style={styles.ContentValue}>{item && convertNumberToCommasKLC(item.minBuyIn, true, false, false)}</Text>
+                    style={styles.ContentValue}>{item && convertNumberToCommasKLC(minBuyIn, true, false, false)}</Text>
                   <Text style={styles.ContentText}>Min Buy-in</Text>
                 </View>
               </>
@@ -71,8 +81,8 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = props => {
         </CardView>
       </CardView>
       {!isPlaceholder && (
-        <View style={[styles.GameTypeBadge, Presets[item.gameId]]}>
-          <Text style={styles.GameTypeBadgeText}>{item && getGameVariant(item.gameId).toUpperCase()}</Text>
+        <View style={[styles.GameTypeBadge, Presets[gameId]]}>
+          <Text style={styles.GameTypeBadgeText}>{item && getGameVariant(gameId).toUpperCase()}</Text>
         </View>
       )}
     </View>
