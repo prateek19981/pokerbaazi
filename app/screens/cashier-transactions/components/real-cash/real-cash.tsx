@@ -4,8 +4,9 @@ import { observer, useObserver } from 'mobx-react-lite'
 import { Animated, TouchableOpacity, View, Text } from 'react-native'
 import { styles } from './real-cash.styles'
 import RightIcon from './assets/right-icon.svg'
-import { CardView, FilterButtonsProps } from '../../../../components'
+import { CardView } from '../../../../components'
 import { colors } from '../../../../theme'
+import { FilterButtonsProps } from '../../../main-tourney-details/components/filter-buttons/filter-buttons.props'
 
 const ANIMATION_DURATION = 250
 
