@@ -30,20 +30,9 @@ export const styles = StyleSheet.create({
     fontSize: 18,
   } as TextStyle,
   WithdrawContainer: {
-    backgroundColor: colors.palette.white,
-    borderRadius: 8,
     padding: 14,
     paddingBottom: 26,
     marginBottom: 16,
-
-    shadowColor: colors.palette.shadowColor,
-    shadowOpacity: 0.34,
-    shadowRadius: 6.27,
-    shadowOffset: {
-      width: 0,
-      height: 5,
-      elevation: 10
-    },
     marginHorizontal: 15
   } as ViewStyle,
   ButtonIconPosition: {

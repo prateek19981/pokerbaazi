@@ -32,7 +32,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const addCashCardView = () => {
     return (
-      <View style={styles.MainCardView}>
+      <CardView style={styles.MainCardView}>
         <View style={styles.CouponContainer}>
           <BetterInput
             style={styles.TextInput}
@@ -113,7 +113,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           To play In PokerBaazi, you need to be 18 years or above, and not a resident of
           <Text style={styles.DescriptiveRedText}> Assam, Nagaland, Odisha, Sikkim or Telangana</Text>
         </Text>
-      </View>
+      </CardView>
     )
   }
 
@@ -176,7 +176,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
         </View>
 
         {addCashCardView()}
-        <View style={[styles.MainCardView, { marginTop: 16, marginBottom: 16 }]}>
+        <CardView style={[styles.MainCardView, { marginTop: 16, marginBottom: 16 }]}>
           <View style={styles.FirstDetailView}>
             <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
             <Text style={styles.AmountText}>{'\u20B9'}25</Text>
@@ -190,7 +190,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             <Text style={styles.OtherGreyStaticText}>KYC Status</Text>
             <Text style={styles.GreenText}>Approved</Text>
           </View>
-        </View>
+        </CardView>
         {offersAndPromotionsCard()}
         {/* {responsibleGamingCard()} */}
         <View style={styles.PaddingBottom} />

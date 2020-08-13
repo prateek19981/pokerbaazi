@@ -67,7 +67,7 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
             ₹{withDrawableAvailableBalance}
           </Text>
         </View>
-        <View style={styles.WithdrawContainer}>
+        <CardView style={styles.WithdrawContainer}>
           <BetterInput
             placeholder={'Commission'}
             descriptiveText={' '}
@@ -89,7 +89,7 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
           }} style={styles.WithdrawalButton}>
             <Text style={styles.WithdrawalButtonText}>TRANSFER</Text>
           </TouchableOpacity>
-        </View>
+        </CardView>
         {/* {withdrawalCardView()} */}
       </View>
     </View>

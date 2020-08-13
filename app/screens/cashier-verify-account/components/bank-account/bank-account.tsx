@@ -40,7 +40,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
   )
 
   let content = (
-    <View style={styles.Form}>
+    <CardView style={styles.Form}>
       <View style={styles.CardTextContainer}>
         <BankCard/>
         <Text style={styles.AccountDetails}>Enter your Bank Account Details</Text>
@@ -89,7 +89,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
       >
         <Text style={styles.SubmitText}>SUBMIT</Text>
       </TouchableOpacity>
-    </View>
+    </CardView>
   )
 
   if (bankAccount) {

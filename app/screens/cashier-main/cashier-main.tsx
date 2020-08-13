@@ -87,7 +87,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
             <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
           </View>
         </View>
-        <View style={styles.CardView}>
+        <CardView style={styles.CardView}>
           <View style={[styles.CardViewContentContainer, styles.FirstColumnCustom]}>
             <View style={styles.CardViewContent}>
               <View style={styles.LeftColumn}>
@@ -152,7 +152,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
           <View style={styles.VerifyTextContainer}>
             <Text style={styles.VerifyText}>Verify your account before making a withdrawal</Text>
           </View>
-        </View>
+        </CardView>
       </>
     )
   }
@@ -168,7 +168,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
             <Text style={styles.BalanceText}>{'\u20B9'}14,000</Text>
           </View>
         </View>
-        <View style={styles.CardView}>
+        <CardView style={styles.CardView}>
           <View style={[styles.CardViewContentContainer, styles.SecondColumnCustom]}>
             <View style={styles.CardViewContent}>
               <View style={styles.LeftColumn}>
@@ -198,7 +198,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
               <Text style={styles.ButtonText}>WITHDRAW</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </CardView>
       </>
     )
   }
@@ -211,7 +211,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
             <Text style={styles.StaticText}>Other Balances</Text>
           </View>
         </View>
-        <View style={styles.CardView}>
+        <CardView style={styles.CardView}>
           <View style={[styles.CardViewContentContainer, styles.FirstColumnCustom]}>
             <View style={styles.CardViewContent}>
               <View style={styles.LeftColumn}>
@@ -258,7 +258,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
               </View>
             </View>
           </View>
-        </View>
+        </CardView>
       </>
     )
   }
@@ -339,8 +339,8 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
   return (
     <View style={styles.Root}>
       <ScreenHeader
-        showUserAvatar={true}
-        avatarImage={rootStore.UserInfoStore.avatarImage}
+        showUserAvatar={rootStore.isLoggedIn}
+        avatarImage={rootStore.isLoggedIn && rootStore.UserInfoStore.avatarImage}
         rightComponent={renderRightHeaderComponent()}
         title={'Cashier'}
       />

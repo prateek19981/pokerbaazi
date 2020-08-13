@@ -113,7 +113,7 @@ export const RootStoreModel = types
             })
           }
         } else {
-          self.setLoginError(result.kind || result)
+          self.setLoginError('Login failed. Please try later')
           self.setIsLoading(false)
         }
       } catch (err) {

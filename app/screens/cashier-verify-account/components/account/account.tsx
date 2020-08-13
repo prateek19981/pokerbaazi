@@ -73,7 +73,7 @@ export const Account: React.FunctionComponent<AccountScreenProps> = observer(pro
           <VerificationMark style={styles.MobileVerificationVerificationLogo}/>
         </View>
       </View>
-      <View style={styles.VerifyEmailWrapper}>
+      <CardView style={styles.VerifyEmailWrapper}>
         <View style={styles.VerifyEmailEnvelopeLogoWrapper}>
           <View style={styles.VerifyEmailEnvelopeLogoContainer}>
             <Envelope/>
@@ -141,7 +141,7 @@ export const Account: React.FunctionComponent<AccountScreenProps> = observer(pro
         >
           <Text style={styles.VerifyButtonText}>Send OTP</Text>
         </TouchableOpacity>
-      </View>
+      </CardView>
     </ScrollView>
   )
 })
