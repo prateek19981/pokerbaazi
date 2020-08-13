@@ -1,34 +1,36 @@
 import * as React from 'react'
 import WebView from 'react-native-webview'
-import { useNavigation } from '@react-navigation/native'
+import { View, StatusBar } from 'react-native'
+
+import { ScreenHeader } from '../../components'
 import { colors } from '../../theme'
+import { styles } from './webview-screen.styles'
 
 interface WebViewScreenProps {
   route?: any
 }
 
-const headerShown = true
-
 export const WebViewScreen: React.FunctionComponent<WebViewScreenProps> = ({ route }) => {
-  const navigation = useNavigation()
-  const { uri, title } = route.params
-  React.useLayoutEffect(() => {
-    navigation.setOptions({
-      headerStyle: {
-        backgroundColor: colors.palette.blue04,
-        fontSize: 12,
-      },
-      headerTintColor: colors.palette.white,
-      headerShown,
-      headerTitle: title,
-    })
-  })
+  const { uri, title, showHeader = true } = route.params
+
   return (
-    <WebView
-      source={{ uri: uri }}
-      javaScriptEnabled={true}
-      domStorageEnabled={true}
-      startInLoadingState={true}
-    />
+    <View style={styles.Container}>
+      {!!showHeader && (
+        <ScreenHeader
+          title={title}
+        />
+      )}
+      <StatusBar
+        barStyle="light-content"
+        translucent={false}
+        backgroundColor={colors.palette.blue04}
+      />
+      <WebView
+        source={{ uri: uri }}
+        javaScriptEnabled={true}
+        domStorageEnabled={true}
+        startInLoadingState={true}
+      />
+    </View>
   )
 }
