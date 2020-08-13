@@ -1,11 +1,10 @@
 import * as React from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
-import { TouchableOpacity } from 'react-native'
 import { Button } from 'react-native-elements'
 
 import { InternetError, LobbyReconnectingLoader, InternetSlow } from '../../../app/components'
-import { StyleSheet, View, ViewStyle } from 'react-native'
+import { StyleSheet, View, ViewStyle, TouchableOpacity } from 'react-native'
 import { useState } from 'react'
 import { colors } from '../../../app/theme'
 
@@ -18,7 +17,7 @@ const styles = StyleSheet.create({
 
   DarkContainer: {
     flex: 1,
-    backgroundColor: colors.palette.black2F
+    backgroundColor: colors.palette.black2F,
   } as ViewStyle,
 })
 
@@ -36,7 +35,7 @@ export const InternetConnection: React.FunctionComponent = () => {
       case 1:
         return (
           <TouchableOpacity onPress={() => setIndexComponent(-1)} style={styles.DarkContainer}>
-            <LobbyReconnectingLoader visible={true} />
+            <LobbyReconnectingLoader visible={true}/>
           </TouchableOpacity>
         )
       case 2:
@@ -57,30 +56,29 @@ export const InternetConnection: React.FunctionComponent = () => {
   return (
     <>
       {
-        indexComponent !== -1 ?
-          (
-            renderComponent(indexComponent)
-          ) : (
-            <Story>
-              <UseCase text="Internet connection">
-                <Button
-                  title="Internet connection error"
-                  onPress={() => setIndexComponent(0)}
-                  containerStyle={{ margin: 10 }}
-                />
-                <Button
-                  title="Internet reconnecting"
-                  onPress={() => setIndexComponent(1)}
-                  containerStyle={{ margin: 10 }}
-                />
-                <Button
-                  title="Internet slow"
-                  onPress={() => setIndexComponent(2)}
-                  containerStyle={{ margin: 10 }}
-                />
-              </UseCase>
-            </Story>
-          )
+        indexComponent !== -1 ? (
+          renderComponent(indexComponent)
+        ) : (
+          <Story>
+            <UseCase text="Internet connection">
+              <Button
+                title="Internet connection error"
+                onPress={() => setIndexComponent(0)}
+                containerStyle={{ margin: 10 }}
+              />
+              <Button
+                title="Internet reconnecting"
+                onPress={() => setIndexComponent(1)}
+                containerStyle={{ margin: 10 }}
+              />
+              <Button
+                title="Internet slow"
+                onPress={() => setIndexComponent(2)}
+                containerStyle={{ margin: 10 }}
+              />
+            </UseCase>
+          </Story>
+        )
       }
     </>
   )
@@ -88,4 +86,3 @@ export const InternetConnection: React.FunctionComponent = () => {
 
 storiesOf('Poker Story', module)
   .add('Internet Connection', () => (<InternetConnection/>))
-
