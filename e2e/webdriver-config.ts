@@ -62,8 +62,8 @@ const webdriverConfig: any = {
   logLevel: 'error',
   coloredLogs: true,
   connectionRetryCount: 3,
-  waitforTimeout: 10000,
-  connectionRetryTimeout: 90000,
+  waitforTimeout: 360000,
+  connectionRetryTimeout: 360000,
   ...(process.env.BROWSERSTACK ? browserstackConfig : locallyConfig)
 }
 
