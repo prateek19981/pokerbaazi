@@ -296,7 +296,6 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
       const animationRangeMinValue =
         snapStep * Math.round((currentOffsetMin.current - maxAnimationValue.current) / snapStep) +
         minimumDifference.current
-      console.log('slider', animationRangeMinValue, animationRangeMinValue >= 0 ? -1 : animationRangeMinValue)
       setMaxRangeInterpolationConfig({
         inputRange: [animationRangeMinValue >= 0 ? -1 : animationRangeMinValue, 0],
         outputRange: [animationRangeMinValue >= 0 ? -1 : animationRangeMinValue, 0],
