@@ -1,5 +1,5 @@
 import { flow, getParent, types, Instance } from 'mobx-state-tree'
-import { CashGamesItemModel } from './item'
+import { CashGamesItemModel, CashGamesItemType } from './item'
 import { CashGamesGroupFilterModel, defaultFilterValues } from './filter'
 import { CashGames } from '../cash-games'
 import { lobbyType } from '../../constants'
@@ -10,7 +10,8 @@ import { lobbyType } from '../../constants'
 export const CashGamesGroupListModel = types
   .model('CashGamesGroupList')
   .props({
-    list: types.optional(types.array(CashGamesItemModel), []),
+    // list: types.optional(types.array(CashGamesItemModel), []),
+    list: types.array(CashGamesItemModel),
     filterDetails: types.optional(CashGamesGroupFilterModel, defaultFilterValues),
     isLoading: false,
     isTimeoutError: false,
@@ -18,12 +19,12 @@ export const CashGamesGroupListModel = types
   .views(self => ({
     get filteredList() {
       const filteredListData = self.list.filter(item => {
-        let isAllowed = true
-        isAllowed = self.filterDetails.getBlindsFilteredResult(item)
+        let isAllowed = self.filterDetails.getBlindsFilteredResult(item)
         if (isAllowed) isAllowed = self.filterDetails.getGameTypeFilteredResult(item)
         if (isAllowed) isAllowed = self.filterDetails.getBuyInRangeFilteredResult(item)
         return isAllowed
       })
+
       self.filterDetails.sortList(filteredListData)
       return filteredListData
     },
@@ -51,7 +52,7 @@ export const CashGamesGroupListModel = types
       self.isTimeoutError = false
       self.isLoading = true
 
-      const listener = data => {
+      const listener = (data) => {
         self.setList(data)
       }
 

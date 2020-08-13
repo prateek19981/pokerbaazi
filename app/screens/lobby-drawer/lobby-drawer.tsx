@@ -41,9 +41,9 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
     screen && navigation.navigate(screen, params)
   }
 
-  useEffect(() => {
-    console.log('rootStore', rootStore)
-  })
+  // useEffect(() => {
+  //   console.log('rootStore', rootStore)
+  // })
 
   return (
     <SafeAreaView

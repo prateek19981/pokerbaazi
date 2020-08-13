@@ -1,5 +1,5 @@
 import { onSnapshot } from 'mobx-state-tree'
-import { RootStoreSnapshot, RootStoreModel } from './root-store'
+import { RootStoreSnapshotOrInstance, RootStoreModel } from './root-store'
 import { Environment } from '../environment'
 import { Storage } from '../../utils'
 
@@ -25,7 +25,7 @@ export async function createEnvironment() {
  * Setup the root state.
  */
 export async function setupRootStore(callback = null) {
-  let rootStore: RootStoreSnapshot
+  let rootStore: RootStoreSnapshotOrInstance
   const data = {
     isSessionVerified: false,
     isLoggedIn: false,

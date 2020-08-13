@@ -1,4 +1,4 @@
-import { flow, getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
+import { flow, getEnv, Instance, SnapshotOut, SnapshotOrInstance, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
 import * as SecureStore from 'expo-secure-store'
 import { UserInformationModel, userInformationModelDefaultValue } from '../user-info'
@@ -218,3 +218,8 @@ export interface RootStore extends Instance<typeof RootStoreModel> {}
  * The data of a RootStore.
  */
 export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {}
+
+/**
+ * The data and snapshots of a RootStore.
+ */
+export interface RootStoreSnapshotOrInstance extends SnapshotOrInstance<typeof RootStoreModel> {}

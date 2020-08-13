@@ -25,6 +25,9 @@ import { AppUpdate } from './screens'
 import { AudioPlayer } from './utils/audio-player'
 import sounds from '../storybook/stories/audio-player/assets/sounds'
 
+// See: https://github.com/mobxjs/mobx-react-lite/#observer-batching
+import 'mobx-react-lite/batchingForReactNative'
+
 // This puts screens in a native ViewController or Activity. If you want fully native
 // stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
 // https://github.com/kmagiera/react-native-screens#using-native-stack-navigator
