@@ -36,9 +36,7 @@ export const TableList: Component<TableListProps> = ({
   // or
   // const { otherStore, userStore } = useStores()
 
-  let listData
-
-  listData = [
+  const listData = [
     {
       tableNo: tableNo,
       players: players,

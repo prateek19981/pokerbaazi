@@ -20,7 +20,8 @@ const gobletIcon = require('../../assets/goblet.png')
 const starIcon = require('../../assets/star.png')
 const userIcon = require('../../assets/user.png')
 
-export interface PrizeScreenProps {}
+export interface PrizeScreenProps {
+}
 
 const getItemData = (item, isWinnerList) => {
   const position = isWinnerList ? item.rank : item.label
@@ -51,17 +52,17 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
         <View style={styles.ItemContainer}>
           <CardView style={styles.CardContainer}>
             <View style={styles.FistItemRowContent}>
-              {(item.label === 1 && <Image source={gobletGold} style={styles.IconLarge} />) ||
-                (item.label === 2 && <Image source={gobletSilver} style={styles.IconLarge} />) ||
-                (item.label === 3 && <Image source={gobletBronze} style={styles.IconLarge} />) || (
-                  <Text style={styles.TextPrimary}>{position}</Text>
-                )}
+              {(item.label === 1 && <Image source={gobletGold} style={styles.IconLarge}/>) ||
+              (item.label === 2 && <Image source={gobletSilver} style={styles.IconLarge}/>) ||
+              (item.label === 3 && <Image source={gobletBronze} style={styles.IconLarge}/>) || (
+                <Text style={styles.TextPrimary}>{position}</Text>
+              )}
             </View>
             <View style={styles.SecondItemRowContent}>
               <Text style={styles.TextPrimary}>{title}</Text>
             </View>
             <View style={styles.ThirdItemRowContent}>
-              <Image source={moneyIcon} style={styles.MoneyIconStyle} />
+              <Image source={moneyIcon} style={styles.MoneyIconStyle}/>
               <Text style={styles.TextPrimaryBlack}>{`${getMoneyValue(+money)}  ${percents}`}</Text>
             </View>
           </CardView>
@@ -78,14 +79,14 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
           <View style={styles.RowContainer}>
             <View style={styles.ContainerCentered}>
               <View style={styles.RowContainerCentered}>
-                <Image source={gobletIcon} style={styles.IconHeaderStyle} />
+                <Image source={gobletIcon} style={styles.IconHeaderStyle}/>
                 <Text style={styles.TextHeadline}>{getMoneyValue(prizeAmount)}</Text>
-                {/*<Image source={starIcon} style={styles.IconHeaderStyle}/>*/}
+                {/* <Image source={starIcon} style={styles.IconHeaderStyle}/> */}
               </View>
             </View>
             <View style={styles.ContainerCentered}>
               <View style={styles.RowContainerCentered}>
-                <Image source={userIcon} style={styles.IconHeaderStyle} />
+                <Image source={userIcon} style={styles.IconHeaderStyle}/>
                 <Text style={styles.TextHeadline}>{list ? list.length : 0}</Text>
               </View>
             </View>
@@ -97,7 +98,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             <View style={styles.ContainerCentered}>
               <View style={styles.RowContainerCentered}>
                 <Text style={styles.TextMinion}>Places Paid</Text>
-                <HealpIcon style={styles.IconHeaderStyle} />
+                <HealpIcon style={styles.IconHeaderStyle}/>
               </View>
             </View>
           </View>
@@ -127,17 +128,17 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
         <Svg height={ITEM_HEIGHT} width={ITEM_WIDTH}>
           <Defs>
             <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-              <Stop offset="0" stopColor={colors.palette.blue01} stopOpacity="1" />
-              <Stop offset="1" stopColor={colors.palette.cyan37} stopOpacity="1" />
+              <Stop offset="0" stopColor={colors.palette.blue01} stopOpacity="1"/>
+              <Stop offset="1" stopColor={colors.palette.cyan37} stopOpacity="1"/>
             </LinearGradient>
           </Defs>
-          <Rect rx={5} ry={5} x="0" y="0" width="100%" height="100%" fill="url(#grad)" />
+          <Rect rx={5} ry={5} x="0" y="0" width="100%" height="100%" fill="url(#grad)"/>
         </Svg>
         <View style={styles.LinearGradientContainer}>
           <View style={styles.LinearGradientContentContainer}>
             <Text style={styles.LinearGradientId}>{position}</Text>
             <Text style={styles.QueensBoulevardText}>{title}</Text>
-            <Image source={moneyIcon} style={styles.MoneyIconStyle} />
+            <Image source={moneyIcon} style={styles.MoneyIconStyle}/>
             <Text style={styles.LinearGradientText}>
               {getMoneyValue(+money)} {percents}
             </Text>

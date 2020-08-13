@@ -139,7 +139,7 @@ export const styles = StyleSheet.create({
   LoginTextOne: {
     fontSize: 13,
     fontFamily: fonts.regular,
-    color: '#575757',
+    color: colors.palette.grey57,
   } as TextStyle,
 
   LoginTextTwo: {
