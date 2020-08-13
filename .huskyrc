@@ -1,5 +1,5 @@
 {
   "hooks": {
-    "pre-commit": "sh ./bin/pre-push-check.sh"
+    "pre-push": "sh ./bin/pre-push-check.sh"
   }
 }
