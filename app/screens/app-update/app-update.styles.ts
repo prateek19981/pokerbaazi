@@ -34,12 +34,14 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
   } as ViewStyle,
+
   LogoText: {
     color: colors.palette.black,
     fontFamily: fonts.medium,
     fontSize: 24,
     lineHeight: 32,
   } as TextStyle,
+
   LogoTextSuper: {
     color: colors.palette.black,
     fontFamily: fonts.medium,
@@ -52,18 +54,12 @@ export const styles = StyleSheet.create({
     height: FOOTER_CONTAINER_HEIGHT,
     overflow: 'hidden',
   } as ViewStyle,
+
   FooterImage: {
     resizeMode: 'contain',
     width: Device.windowWidth,
     height: 428 * (Device.windowWidth / 375),
   } as ImageStyle,
-  FooterText: {
-    color: colors.palette.grey,
-    fontFamily: fonts.regular,
-    fontSize: 16,
-    lineHeight: 19,
-    textAlign: 'center',
-  } as TextStyle,
 
   ProgressBarContainer: {
     position: 'absolute',
