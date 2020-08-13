@@ -1,2 +1,2 @@
-export * from './secure-storage'
+export * from './storage'
 export * from './constants'
