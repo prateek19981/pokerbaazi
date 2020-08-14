@@ -16,7 +16,7 @@ module.exports = api => {
         alias["rn-update-apk"] = "./app/mocks/mock"
         alias["react-native-push-notification"] =  "./app/mocks/mock"
     } else {
-      api.cache(true)
+      api.cache(false)
     }
 
     const plugins = [
