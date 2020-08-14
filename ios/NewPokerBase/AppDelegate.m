@@ -48,11 +48,10 @@ static void InitializeFlipper(UIApplication *application) {
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
   // Firebase
-  #ifndef DEBUG 
-    if ([FIRApp defaultApp] == nil) {
-      [FIRApp configure];
-    }
-  #endif
+
+  if ([FIRApp defaultApp] == nil) {
+    [FIRApp configure];
+  }
 
   #if DEBUG
     InitializeFlipper(application);
