@@ -4,7 +4,7 @@ import { Input } from 'react-native-elements'
 import trim from 'lodash/trim'
 import isString from 'lodash/isString'
 
-import { colors } from '../../../app/theme'
+import { colors } from '@app/theme'
 
 import PasswordVisibleIcon from './assets/password-visible-icon.svg'
 import PasswordInvisibleIcon from './assets/password-invisible-icon.svg'
@@ -111,39 +111,18 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   const renderLeftIcon = () => {
     return !!leftIcon && (
       <Animated.View style={{ opacity: animatedValue }}>
-        {isString(leftIcon)
-          ? <Text style={styles.PhoneCode}>{leftIcon}</Text>
-          : leftIcon }
+        {isString(leftIcon) ? <Text style={styles.PhoneCode}>{leftIcon}</Text> : leftIcon}
       </Animated.View>
     )
   }
 
   return (
-    <View
-      style={[styles.Wrapper, containerStyle]}
-    >
-      <Animated.View
-        style={[
-          styles.PlaceholderContainer,
-          { transform: transformPlaceholderContainer },
-        ]}
-      >
-        <Animated.Text
-          style={[
-            styles.InActiveTitleStyle,
-            { opacity: titleOpacity, color },
-            placeholderStyle,
-          ]}
-        >
+    <View style={[styles.Wrapper, containerStyle]}>
+      <Animated.View style={[styles.PlaceholderContainer, { transform: transformPlaceholderContainer }]}>
+        <Animated.Text style={[styles.InActiveTitleStyle, { opacity: titleOpacity, color }, placeholderStyle]}>
           {placeholder}
         </Animated.Text>
-        <Animated.Text
-          style={[
-            styles.ActiveTitleStyle,
-            { opacity: animatedValue, color },
-            placeholderStyle,
-          ]}
-        >
+        <Animated.Text style={[styles.ActiveTitleStyle, { opacity: animatedValue, color }, placeholderStyle]}>
           {placeholder}
         </Animated.Text>
       </Animated.View>

@@ -1,11 +1,11 @@
 import { types } from 'mobx-state-tree'
-import { Card } from './card'
-import { UserBestHand } from './user-best-hand'
+import { CardModel } from './card'
+import { UserBestHandModel } from './user-best-hand'
 
 /**
  * Details of winner.
  */
-export const WinnerDetails = types.model('WinnerDetailsModel', {
+export const WinnerDetailsModel = types.model('WinnerDetails', {
   /**
    * Pot id of winner.
    */
@@ -24,12 +24,12 @@ export const WinnerDetails = types.model('WinnerDetailsModel', {
   /**
    * Details of all winners.
    */
-  winnerList: types.optional(types.array(UserBestHand), []),
+  winnerList: types.optional(types.array(UserBestHandModel), []),
 
   /**
    * Kicker cards of winner.
    */
-  kickerCards: types.array(Card),
+  kickerCards: types.array(CardModel),
 
   /**
    * Details of winner hand.

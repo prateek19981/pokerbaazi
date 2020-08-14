@@ -1,5 +1,4 @@
-import { Instance, SnapshotOut, types } from 'mobx-state-tree'
-import { RootStoreModel } from '../root-store/root-store'
+import { types } from 'mobx-state-tree'
 
 export const userInformationModelDefaultValue = {
   userNickname: 'User Nick Name',
@@ -16,12 +15,12 @@ export const userInformationModelDefaultValue = {
 }
 
 export const UserInformationModel = types
-  .model('UserInformationModel', {
+  .model('UserInformation', {
     userNickname: '',
     userBalance: 0,
     avatarId: 0,
     userLevel: 'Bronze',
-    playersCount: types.model({
+    playersCount: types.model('PlayersCount', {
       'cash-games': 0,
       'tournaments': 0,
       'open-face': 0,
@@ -33,19 +32,19 @@ export const UserInformationModel = types
     userNickname: types.maybe(types.string),
     userBalance: types.maybeNull(types.number),
     avatarId: types.maybe(types.number),
-    userLevel: types.maybe(types.string)
+    userLevel: types.maybe(types.string),
   })
-  .views((self) => ({
-    get avatarImage () {
-      return 'avatar-' + self.avatarId % 8
-    }
+  .views(self => ({
+    get avatarImage() {
+      return 'avatar-' + (self.avatarId % 8)
+    },
   }))
-  .actions((self) => ({
+  .actions(self => ({
     setUserData(value) {
       self.userNickname = value.userName
       self.avatarId = value.avatarNumber
       self.userLevel = value.loyaltyLevelText
-    }
+    },
   })) // eslint-disable-line @typescript-eslint/no-unused-vars
 
 // export const UserInformationStore = types
@@ -73,7 +72,3 @@ export const UserInformationModel = types
 //   .create({
 //     UserInformationModel: [],
 //   })
-
-export interface UserInformationStore extends Instance<typeof UserInformationModel> {}
-
-export interface UserInformationStoreSnapshot extends SnapshotOut<typeof UserInformationModel> {}

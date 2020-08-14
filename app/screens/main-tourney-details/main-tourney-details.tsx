@@ -6,12 +6,12 @@ import { Tooltip } from 'react-native-elements'
 import { observer } from 'mobx-react-lite'
 
 import { Details, Entries, Prize, Tables } from './components'
-import { useStores } from '../../models'
+import { useStores } from '@app/models'
 
 import { styles } from './main-tourney-details.styles'
 import Presets from './main-tourney-details.presets'
 
-import { colors } from '../../theme'
+import { colors } from '@app/theme'
 import { CardView, IconHeader, ScreenHeader } from '../../components'
 
 import ArrowForwardIcon from './assets/icon/ios-arrow-forward.svg'

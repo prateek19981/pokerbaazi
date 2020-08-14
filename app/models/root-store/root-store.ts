@@ -4,8 +4,7 @@ import { Storage, USER_DATA } from '../../utils/secure-storage'
 import { UserInformationModel, userInformationModelDefaultValue } from '../user-info'
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
-import { GameTable } from '../game-table'
-import { instance } from '../game-table/game-table-model-instance'
+import { GameTableModel } from '../game-table'
 
 /**
  * A RootStore model.
@@ -28,7 +27,7 @@ export const RootStoreModel = types
     ),
     CashGameStore: types.optional(CashGamesModel, {}),
     TourneyStore: types.optional(TourneysModel, {}),
-    GameTables: types.map(GameTable),
+    GameTables: types.map(GameTableModel),
   })
   .actions(self => ({
     setSessionId(value: string) {
@@ -203,7 +202,6 @@ export const RootStoreModel = types
     createGameTableConnection: flow(function*(roomId, tournamentId, serverId, lobbyId) {
       const tableConnector = self.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
       self.GameTables.set(tableConnector.getId(), {
-        ...instance,
         roomId,
         tournamentId,
         serverId,

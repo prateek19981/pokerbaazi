@@ -3,7 +3,7 @@ import { types } from 'mobx-state-tree'
 /**
  * Theme configuration of the user.
  */
-export const ThemeEngineDetails = types.model('ThemeEngineDetailsModel', {
+export const ThemeEngineDetailsModel = types.model('ThemeEngineDetails', {
   /**
    * Sound configured by user.
    */

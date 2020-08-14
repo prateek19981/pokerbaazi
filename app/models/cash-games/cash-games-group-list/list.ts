@@ -1,5 +1,5 @@
 import { flow, getParent, types, Instance } from 'mobx-state-tree'
-import { CashGamesItemModel, CashGamesItemType } from './item'
+import { CashGamesItemModel } from './item'
 import { CashGamesGroupFilterModel, defaultFilterValues } from './filter'
 import { CashGames } from '../cash-games'
 import { lobbyType } from '../../constants'
@@ -10,7 +10,6 @@ import { lobbyType } from '../../constants'
 export const CashGamesGroupListModel = types
   .model('CashGamesGroupList')
   .props({
-    // list: types.optional(types.array(CashGamesItemModel), []),
     list: types.array(CashGamesItemModel),
     filterDetails: types.optional(CashGamesGroupFilterModel, defaultFilterValues),
     isLoading: false,
