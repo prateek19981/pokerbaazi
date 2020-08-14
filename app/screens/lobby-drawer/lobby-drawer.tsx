@@ -5,7 +5,7 @@ import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '../../models'
-import { Device, getVersion, getVersionFlags } from '../../utils'
+import { Device, getVersion } from '../../utils'
 import { Divider } from 'react-native-elements'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'

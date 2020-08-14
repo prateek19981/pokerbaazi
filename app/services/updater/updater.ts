@@ -1,7 +1,7 @@
 import { Platform } from 'react-native'
 import get from 'lodash/get'
 
-import * as storage from '../../utils/storage'
+import { Storage } from '../../utils/storage'
 
 import { UpdaterApk } from './update-apk'
 import { UpdaterIpa } from './update-ipa'
@@ -68,7 +68,7 @@ export class Updater {
   public async checkForUpdate() {
     const updatersKeys = this.getKeysUpdaters()
 
-    this.skippedVersions = (await storage.load(ROOT_STORAGE_KEY)) || {}
+    this.skippedVersions = (await Storage.load(ROOT_STORAGE_KEY)) || {}
 
     const res = await Promise.all(
       updatersKeys.map(key => {
@@ -102,7 +102,7 @@ export class Updater {
 
   public download(...params) {
     if (this.updater && this.type !== 'app-store') {
-      return this.updater.download(...params)
+      return (this.updater as any).download(...params)
     }
   }
 
@@ -131,7 +131,7 @@ export class Updater {
           this.skippedVersions[this.type] = []
         }
         this.skippedVersions[this.type].push(this.version)
-        await storage.save(ROOT_STORAGE_KEY, this.skippedVersions)
+        await Storage.save(ROOT_STORAGE_KEY, this.skippedVersions)
       } catch (err) {
         console.log('Updater skip:', err)
       }

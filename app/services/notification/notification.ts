@@ -1,4 +1,5 @@
 import PushNotification, {
+  PushNotificationObject,
   PushNotificationScheduleObject,
   PushNotificationPermissions,
 } from 'react-native-push-notification'
@@ -61,16 +62,7 @@ export class Notification {
     })
   }
 
-  add(notification: PushNotificationScheduleObject) {
-    const { date, ...localNotificationObject } = notification
-    if (date <= new Date()) {
-      PushNotification.localNotification(localNotificationObject)
-    } else {
-      PushNotification.localNotificationSchedule(notification)
-    }
-  }
-
-  display(notification: PushNotificationScheduleObject) {
+  display(notification: PushNotificationObject) {
     PushNotification.localNotification(notification)
   }
 
