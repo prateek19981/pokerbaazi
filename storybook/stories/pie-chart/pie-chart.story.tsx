@@ -1,15 +1,15 @@
 import * as React from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
-import { PieChart } from '../../../app/components/pie-chart/pie-chart'
+import { PieChart } from '@app/components/pie-chart/pie-chart'
 import { View } from 'react-native'
-import { colors } from '../../../app/theme'
+import { colors } from '@app/theme'
 
 declare const module
 
-storiesOf('Poker Story', module).add('Pie-chart', () => (
+storiesOf('Poker Story', module).add('Pie Chart', () => (
   <Story>
-    <UseCase text="Pie-chart">
+    <UseCase text="Pie Chart">
       <View style={{ backgroundColor: colors.palette.grey, alignItems: 'center' }}>
         <PieChart
           segmentPercents={[10, 20, 30, 40]}

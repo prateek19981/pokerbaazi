@@ -1,8 +1,5 @@
 import * as React from 'react'
-import { storiesOf } from '@storybook/react-native'
-import { Story, UseCase } from '../../views'
 import { Button } from 'react-native-elements'
-
 import { InternetError, LobbyReconnectingLoader, InternetSlow } from '../../../app/components'
 import { StyleSheet, View, ViewStyle, TouchableOpacity } from 'react-native'
 import { useState } from 'react'
@@ -80,17 +77,17 @@ export const InternetConnection: React.FunctionComponent = () => {
           <Story>
             <UseCase text="Internet connection">
               <Button
-                title="Internet connection error"
+                title="Internet Connection Error"
                 onPress={() => setIndexComponent(0)}
                 containerStyle={{ margin: 10 }}
               />
               <Button
-                title="Internet reconnecting"
+                title="Internet Reconnecting"
                 onPress={() => setIndexComponent(1)}
                 containerStyle={{ margin: 10 }}
               />
               <Button
-                title="Internet slow"
+                title="Internet Slow"
                 onPress={() => setIndexComponent(2)}
                 containerStyle={{ margin: 10 }}
               />

@@ -4,13 +4,13 @@ import { observer } from 'mobx-react-lite'
 import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
 import { styles } from './guest-login-password.styles'
-import { validate } from '../../../app/utils/validate'
-import { useStores } from '../../../app/models'
+import { validate } from '@app/utils'
+import { useStores } from '@app/models'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView } from '../../components'
 import { useNavigation } from '@react-navigation/native'
-import { ScreenHeader } from '../../components/screen-header/screen-header'
-import { Storage } from '../../utils/secure-storage'
+import { ScreenHeader } from '@app/components'
+import { Storage } from '@app/utils/secure-storage'
 
 const passwordConstraints = {
   password: {

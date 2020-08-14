@@ -72,7 +72,7 @@ import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import tourneyUserStatus from './methods/tourney/tourney-user-status'
-import { hash } from '../../utils'
+import { hash } from '@app/utils'
 import * as Device from 'expo-device'
 
 const DEFAULT_RESPONSE_TIMEOUT = 10000
@@ -432,7 +432,6 @@ export class TourneyConnector extends BaseConnector {
   }
 
   getSocket() {
-    const config = this.getConfig()
     const params = {
       ...SOCKET_PARAMS,
       query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID },

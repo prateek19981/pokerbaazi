@@ -1,6 +1,6 @@
 import { LoginConnector } from '../../connector'
 
-async function authenticate(this: LoginConnector, username, password, authToken) {
+async function authenticate(this: LoginConnector, username, password) {
   const request = {
     type: 'loginRequest',
     classObj: {
