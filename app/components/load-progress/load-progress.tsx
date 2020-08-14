@@ -3,13 +3,14 @@ import { ActivityIndicator, Text, View } from 'react-native'
 import { LoadProgressProps } from './load-progress.props'
 import { styles } from './load-progress.styles'
 import { colors } from '../../../app/theme'
+import { CardView } from '@app/components'
 
 export const LoadProgress: React.FunctionComponent<LoadProgressProps> = props => {
   const { visible } = props
 
   return (
     <View style={styles.Container}>
-      <View style={styles.AnimatedParentView}>
+      <CardView style={styles.AnimatedParentView}>
         <ActivityIndicator
           style={styles.ActivityIndicator}
           hidesWhenStopped={visible}
@@ -19,7 +20,7 @@ export const LoadProgress: React.FunctionComponent<LoadProgressProps> = props =>
         <View style={styles.LoadingTextContainer}>
           <Text style={styles.LoadingText}>Loading...</Text>
         </View>
-      </View>
+      </CardView>
     </View>
   )
 }

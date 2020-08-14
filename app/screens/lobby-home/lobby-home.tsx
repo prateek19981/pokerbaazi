@@ -1,7 +1,7 @@
-import React, { FunctionComponent, useCallback } from 'react'
+import React, { FunctionComponent, useCallback, useEffect } from 'react'
 import { Animated, InteractionManager, StatusBar, View, TouchableOpacity } from 'react-native'
 import Svg, { Ellipse } from 'react-native-svg'
-import { useIsFocused, useNavigation, TabActions } from '@react-navigation/native'
+import { useIsFocused, useNavigation, TabActions, DrawerActions } from '@react-navigation/native'
 
 import { IconHeader, Carousel, Pagination, CardView, ScreenHeader } from '../../components'
 import { colors } from '../../theme'
@@ -47,6 +47,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   const { showStats, showImage } = getMainCardInfo()
   const jumpToCashier = TabActions.jumpTo('Cashier')
+
+
+  useEffect(() => {
+    navigation.dispatch(DrawerActions.closeDrawer())
+  }, [])
+
 
   const renderMainItem = useCallback(
     ({ item, animatedValue, index }) => {

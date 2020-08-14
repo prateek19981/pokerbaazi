@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 7,
-    marginTop: 3,
+    marginTop: 8,
     justifyContent: 'center',
   },
   BreakLabel: {
@@ -36,11 +36,11 @@ export const styles = StyleSheet.create({
     marginLeft: 3,
   },
   BreakModal: {
-    height: 74,
+    height: 84,
     width: 219,
     alignItems: 'center',
     borderRadius: 4,
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.palette.transparent
   },
   SVGLabel: {
     marginLeft: 3,

@@ -4,6 +4,24 @@ import { colors, fonts } from '../../theme'
 export const MENU_ITEM_HEIGHT = 48
 
 export const styles = StyleSheet.create({
+  TitleText: {
+    fontSize: 16,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    paddingLeft: 4,
+  } as TextStyle,
+  ItemLeftHeaderContainer: {
+    height: 55,
+  } as ViewStyle,
+
+  ItemRightHeaderContainer: {
+    height: 40,
+  } as ViewStyle,
+
+  ItemCenterHeaderContainer: {
+    height: 45,
+  } as ViewStyle,
+
   EnableFilterButton: {
     borderRadius: 8,
     backgroundColor: colors.palette.greyF2,
@@ -58,7 +76,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ContentContainer: {
-    height: '80%',
+    height: '100%',
     backgroundColor: colors.palette.white,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
@@ -169,8 +187,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ApplyButton: {
-    flex: 1,
-    marginRight: 16,
+    flex: 0.45,
+    height: 45,
   } as ViewStyle,
 
   ApplyChangesButtonContainer: {
@@ -271,8 +289,8 @@ export const styles = StyleSheet.create({
 
   ClearAllButton: {
     fontFamily: fonts.regular,
-    color: colors.palette.blue04,
-    fontSize: 12,
+    color: colors.palette.white,
+    fontSize: 14,
   } as TextStyle,
 
   BuyInValuesContainer: {

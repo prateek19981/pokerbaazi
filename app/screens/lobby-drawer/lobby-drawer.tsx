@@ -35,7 +35,6 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
   const navigation = useNavigation()
 
   const onPressLogout = () => {
-    navigation.dispatch(DrawerActions.closeDrawer())
     rootStore.logout()
   }
 
