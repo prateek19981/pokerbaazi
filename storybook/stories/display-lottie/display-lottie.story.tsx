@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
 storiesOf('Poker Story', module)
   .add('Lottie Animation', () => (
     <Story>
-      <UseCase text="Display Lottie or Stub">
+      <UseCase>
         <LottieView
           style={styles.LottieStyle}
           source={WheelLottie}

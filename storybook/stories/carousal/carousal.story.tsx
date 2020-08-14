@@ -1,11 +1,11 @@
 import * as React from 'react'
+import { useCallback } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { Animated, StyleSheet, Text, View } from 'react-native'
 import { colors } from '@app/theme'
 import { Carousel, Pagination } from '@app/components'
 import { Device } from '@app/utils'
-import { useCallback } from 'react'
 
 declare const module
 
@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.palette.orange,
   },
 
-  MainCarousalItemStyle:{
+  MainCarousalItemStyle: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     width: mainCarousalConfig.width,
     height: 400,
     backgroundColor: colors.palette.grey,
-  }
+  },
 })
 
 storiesOf('Poker Story', module).add('Carousal', () => {
@@ -75,14 +75,14 @@ storiesOf('Poker Story', module).add('Carousal', () => {
 
     return (
       <Animated.View
-        style={[styles.MainCarousalItemStyle,{transform}]}
+        style={[styles.MainCarousalItemStyle, { transform }]}
       />
     )
   }, [])
 
   return (
     <Story>
-      <UseCase text="Tiny Carousal" style={{ paddingStart: 0 }}>
+      <UseCase text="Tiny Carousel" style={{ paddingStart: 0 }}>
         <Carousel
           width={Device.screenWidth}
           itemWidth={Device.screenWidth}
@@ -91,7 +91,7 @@ storiesOf('Poker Story', module).add('Carousal', () => {
           renderPagination={renderTinyPagination}
         />
       </UseCase>
-      <UseCase text="Main Carousal" style={{ paddingStart: 0 }}>
+      <UseCase text="Main Carousel" style={{ paddingStart: 0 }}>
         <Carousel
           width={Device.screenWidth}
           itemWidth={mainCarousalConfig.width}

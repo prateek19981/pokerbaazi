@@ -8,7 +8,7 @@ declare const module
 storiesOf('Poker Story', module)
   .add('Display SVGs', () => (
     <Story>
-      <UseCase text="SVG Test">
+      <UseCase>
         <SvgImage height={100}/>
       </UseCase>
     </Story>

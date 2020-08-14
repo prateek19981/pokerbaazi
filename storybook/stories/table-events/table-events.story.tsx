@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react'
 import { storiesOf } from '@storybook/react-native'
-import { Text, View, TouchableOpacity, Alert } from 'react-native'
+import { Alert, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '../../../app/models'
@@ -19,7 +19,7 @@ storiesOf('Poker Story', module).add('Table Events', () => {
   const navigation = useNavigation()
 
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       try {
         if (store.isLoggedIn) {
           const tableId = await store.createGameTableConnection(100406, 1, 1, 1)
@@ -32,7 +32,7 @@ storiesOf('Poker Story', module).add('Table Events', () => {
     })()
   }, [])
 
-  const joinSimilarDisabled = tableId.length >= 3
+  const joinSimilarDisabled = !store.isLoggedIn || tableId.length >= 3
   const joinSimilar = async () => {
     try {
       if (!joinSimilarDisabled) {
@@ -51,7 +51,7 @@ storiesOf('Poker Story', module).add('Table Events', () => {
     }
   }
 
-  const leaveTableDisabled = tableId.length <= 1
+  const leaveTableDisabled = !store.isLoggedIn || tableId.length <= 1
   const leaveTable = () => {
     const id = tableId[tableId.length - 1]
     try {

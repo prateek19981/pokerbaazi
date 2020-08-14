@@ -1,10 +1,10 @@
 import React, { FunctionComponent as Component, useEffect, useRef, useState } from 'react'
-import { View, Text, TouchableOpacity, Dimensions, Animated } from 'react-native'
+import { Animated, Text, TouchableOpacity, View } from 'react-native'
 import Modal from 'react-native-modal'
 import { styles } from './table-modal-tourney-break.styles'
 import { useObserver } from 'mobx-react-lite'
 import Break from './assets/break.svg'
-import { Svg, Rect, Defs, LinearGradient, Stop } from 'react-native-svg'
+import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
 import { colors } from '../../theme'
 
 export interface ModalTournamentBreakProps {
@@ -53,12 +53,12 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
             toValue: 0,
             delay: 800,
             duration: 200,
-            useNativeDriver: true
-          }
+            useNativeDriver: true,
+          },
         ),
       ]),
-      {}
-    ).start();
+      {},
+    ).start()
   }, [])
 
   useEffect(() => {

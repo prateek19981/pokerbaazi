@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
-import { Keyboard, ScrollView, Text, TouchableOpacity, View, StatusBar } from 'react-native'
+import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
@@ -8,7 +8,7 @@ import Google from './assets/google-logo.svg'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { styles } from './guest-login-username.styles'
-import { validate, Device } from '@app/utils'
+import { Device, validate } from '@app/utils'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView } from '../../components'
 import { ScreenHeader } from '@app/components'
@@ -48,7 +48,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   // )
   useEffect(() => {
     if (__DEV__) {
-      ;(async () => {
+      (async () => {
         const userData = await Storage.getLastUserDataAsync(USER_DATA)
         setEmailMobileUsername(userData.userName || '')
       })()

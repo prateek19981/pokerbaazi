@@ -1,16 +1,16 @@
 import * as React from 'react'
+import { useState } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { AnimatedList } from '@app/components'
 import { Text, View } from 'react-native'
 import { colors } from '@app/theme'
 import { Button } from 'react-native-elements'
-import { useState } from 'react'
 
 declare const module
 
 const ITEM_HEIGHT = 75
-let LIST_ITEMS = 10
+const LIST_ITEMS = 10
 
 const initialList = new Array(LIST_ITEMS).fill(0).map((item, index) => ({ id: index + '' }))
 storiesOf('Poker Story', module).add('Filter Animation', () => {
@@ -18,10 +18,10 @@ storiesOf('Poker Story', module).add('Filter Animation', () => {
 
   const filterEnabled = list.length < initialList.length
   const toggleFilter = () => {
-    if(filterEnabled){
+    if (filterEnabled) {
       setList(initialList)
-    }else{
-      setList(initialList.filter((item, index) => index % 2 == 0))
+    } else {
+      setList(initialList.filter((item, index) => index % 2 === 0))
     }
   }
 
@@ -42,7 +42,7 @@ storiesOf('Poker Story', module).add('Filter Animation', () => {
   }
   return (
     <Story>
-      <UseCase text="Filter Animation" style={{ paddingHorizontal: 0, height: '90%' }}>
+      <UseCase style={{ paddingHorizontal: 0, height: '90%' }}>
         <Button
           title={filterEnabled ? 'Remove Filter' : 'Apply Filter'}
           containerStyle={{ alignSelf: 'center', width: 200 }}

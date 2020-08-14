@@ -1,8 +1,10 @@
 import * as React from 'react'
-import { Button } from 'react-native-elements'
-import { InternetError, LobbyReconnectingLoader, InternetSlow } from '../../../app/components'
-import { StyleSheet, View, ViewStyle, TouchableOpacity } from 'react-native'
 import { useState } from 'react'
+import { storiesOf } from '@storybook/react-native'
+import { Story, UseCase } from '../../views'
+import { Button } from 'react-native-elements'
+import { InternetError, InternetSlow, LobbyReconnectingLoader } from '../../../app/components'
+import { StyleSheet, TouchableOpacity, View, ViewStyle } from 'react-native'
 import { colors } from '../../../app/theme'
 import { useNavigation } from '@react-navigation/native'
 import { HeaderBackButton } from '@react-navigation/stack'
@@ -75,7 +77,7 @@ export const InternetConnection: React.FunctionComponent = () => {
           renderComponent(indexComponent)
         ) : (
           <Story>
-            <UseCase text="Internet connection">
+            <UseCase>
               <Button
                 title="Internet Connection Error"
                 onPress={() => setIndexComponent(0)}

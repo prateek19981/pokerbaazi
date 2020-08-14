@@ -42,42 +42,42 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = props => {
         isTouchable={true} shadowRatio={0.1} onPress={() => onPress(item)}
         style={styles.CardView}
       >
-          <View style={styles.ContentContainer}>
-            {!isPlaceholder && (
-              <>
-                <View style={styles.TopContent}>
-                  <Image
-                    style={styles.ContentIcon}
-                    source={blindsIcon}
-                  />
-                  <Text style={styles.ContentValue}>
-                    {getContentValue(item)}
-                  </Text>
-                  <Text style={styles.ContentText}>Blinds</Text>
-                </View>
-                <View style={styles.MiddleContent}>
-                  <Image
-                    style={styles.ContentIcon}
-                    source={playersIcon}
-                  />
-                  <Text style={styles.ContentValue}>
-                    {item && playersCount}
-                    {item && playersCount > 0 && '+'}
-                  </Text>
-                  <Text style={styles.ContentText}>Playing</Text>
-                </View>
-                <View style={styles.BottomContent}>
-                  <Image
-                    style={styles.ContentIcon}
-                    source={buyInIcon}
-                  />
-                  <Text
-                    style={styles.ContentValue}>{item && convertNumberToCommasKLC(minBuyIn, true, false, false)}</Text>
-                  <Text style={styles.ContentText}>Min Buy-in</Text>
-                </View>
-              </>
-            )}
-          </View>
+        <View style={styles.ContentContainer}>
+          {!isPlaceholder && (
+            <>
+              <View style={styles.TopContent}>
+                <Image
+                  style={styles.ContentIcon}
+                  source={blindsIcon}
+                />
+                <Text style={styles.ContentValue}>
+                  {getContentValue(item)}
+                </Text>
+                <Text style={styles.ContentText}>Blinds</Text>
+              </View>
+              <View style={styles.MiddleContent}>
+                <Image
+                  style={styles.ContentIcon}
+                  source={playersIcon}
+                />
+                <Text style={styles.ContentValue}>
+                  {item && playersCount}
+                  {item && playersCount > 0 && '+'}
+                </Text>
+                <Text style={styles.ContentText}>Playing</Text>
+              </View>
+              <View style={styles.BottomContent}>
+                <Image
+                  style={styles.ContentIcon}
+                  source={buyInIcon}
+                />
+                <Text
+                  style={styles.ContentValue}>{item && convertNumberToCommasKLC(minBuyIn, true, false, false)}</Text>
+                <Text style={styles.ContentText}>Min Buy-in</Text>
+              </View>
+            </>
+          )}
+        </View>
       </CardView>
       {!isPlaceholder && (
         <View style={[styles.GameTypeBadge, Presets[gameId]]}>

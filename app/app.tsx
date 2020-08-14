@@ -17,7 +17,7 @@ import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-c
 import { ThemeProvider } from 'react-native-elements'
 import { initFonts, initIcons, initTheme } from './theme'
 import { canExit, RootNavigator } from './navigation'
-import { Storage, setRootNavigation, useBackButtonHandler, useNavigationPersistence } from './utils'
+import { setRootNavigation, Storage, useBackButtonHandler, useNavigationPersistence } from './utils'
 import { RootStore, RootStoreProvider, setupRootStore } from './models'
 import * as SplashScreen from 'expo-splash-screen'
 import { AppUpdate } from './screens'
@@ -76,7 +76,7 @@ const App: React.FunctionComponent = observer(() => {
 
   // First part of initialization:  async loading actions, like loading fonts and RootStore
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       SplashScreen.preventAutoHideAsync()
       await AudioPlayer.loadSounds(sounds)
       await initFonts()

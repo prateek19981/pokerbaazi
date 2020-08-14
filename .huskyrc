@@ -1,6 +1,6 @@
 {
   "hooks": {
-    "pre-push": "sh ./bin/linters.sh",
-    "pre-commit": "sh ./bin/linters.sh",
+    "pre-push": "npm run lint",
+    "pre-commit": "npm run lint",
   }
 }

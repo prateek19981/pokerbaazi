@@ -8,7 +8,7 @@ declare const module
 
 storiesOf('Poker Story', module).add('Player Animation', () => (
   <Story>
-    <UseCase text="Player Animation">
+    <UseCase>
       <View style={{ backgroundColor: colors.palette.grey, alignItems: 'center' }}>
       </View>
     </UseCase>

@@ -61,7 +61,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
 
   useEffect(() => {
     if (__DEV__) {
-      ;(async () => {
+      (async () => {
         const userPassword = await Storage.getUserPasswordByUserName(username)
         setPassword(userPassword || '')
         setErrorMsgForPassword('')

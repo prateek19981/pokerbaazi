@@ -9,7 +9,7 @@ declare const module
 
 storiesOf('Poker Story', module).add('Pie Chart', () => (
   <Story>
-    <UseCase text="Pie Chart">
+    <UseCase>
       <View style={{ backgroundColor: colors.palette.grey, alignItems: 'center' }}>
         <PieChart
           segmentPercents={[10, 20, 30, 40]}
