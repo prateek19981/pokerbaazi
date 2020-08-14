@@ -11,7 +11,7 @@ module.exports = api => {
         alias["react-native-branch"] = "./app/mocks/mock"
         alias["@react-native-community/push-notification-ios"] = "./app/mocks/mock"
         alias["@react-native-firebase/app"] = "./app/mocks/mock"
-        alias["@react-native-firebase/messaging"] = "./apåp/mocks/mock"
+        alias["@react-native-firebase/messaging"] = "./app/mocks/mock"
         alias["react-native-code-push"] = "./app/mocks/mock"
         alias["react-native-fs"] = "./app/mocks/mock"
         alias["rn-update-apk"] = "./app/mocks/mock"
