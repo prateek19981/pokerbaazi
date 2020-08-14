@@ -1,6 +1,5 @@
 import * as React from 'react'
 import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { DrawerContentScrollView } from '@react-navigation/drawer'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
@@ -28,6 +27,9 @@ import env from '@config/env'
 import { IconAvatar } from '../../components'
 import { useEffect } from 'react'
 
+const userLevel = require('./assets/user-level.png')
+const bug = require('./assets/bug.png')
+
 export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const rootStore = useStores()
   const navigation = useNavigation()
@@ -49,28 +51,26 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
   return (
     <SafeAreaView
       style={styles.Wrapper}
-      edges={Device.isIOS ? ['right', 'bottom', 'left'] : ['right', 'left']}
+      edges={Device.isIOS ? ['right', 'bottom', 'left', 'top'] : ['right', 'left', 'top']}
     >
-      <DrawerContentScrollView {...props}>
-
-        <TouchableOpacity style={styles.UserInfoContainer} onPress={() => {}}>
-          <IconAvatar style={styles.AvatarImage} icon={rootStore.UserInfoStore.avatarImage}/>
-          <View style={styles.UserDetails}>
-            <Text style={styles.UserNickname}>
-              {rootStore.UserInfoStore.userNickname}
-            </Text>
-            <View style={styles.UserLevel}>
-              <Image style={styles.UserLevelIcon} source={require('./assets/user-level.png')}/>
-              <Text style={styles.UserLevelText}>{rootStore.UserInfoStore.userLevel}</Text>
-            </View>
+      <TouchableOpacity style={styles.UserInfoContainer} onPress={() => {}}>
+        <IconAvatar style={styles.AvatarImage} icon={rootStore.UserInfoStore.avatarImage}/>
+        <View style={styles.UserDetails}>
+          <Text style={styles.UserNickname}>
+            {rootStore.UserInfoStore.userNickname}
+          </Text>
+          <View style={styles.UserLevel}>
+            <Image style={styles.UserLevelIcon} source={userLevel}/>
+            <Text style={styles.UserLevelText}>{rootStore.UserInfoStore.userLevel}</Text>
           </View>
-          <View style={styles.ProfileArrow}>
-            <ArrowIcon/>
-          </View>
-        </TouchableOpacity>
+        </View>
+        <View style={styles.ProfileArrow}>
+          <ArrowIcon/>
+        </View>
+      </TouchableOpacity>
 
-        <Divider/>
-
+      <Divider/>
+      <ScrollView {...props}>
         <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><MyProfileIcon/><Text style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><CashierIcon/><Text style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><PromotionsIcon/><Text style={styles.MenuItemText}>Promotions & Offers</Text></TouchableOpacity>
@@ -81,34 +81,31 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
         <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><LeaderboardsIcon/><Text style={styles.MenuItemText}>Leaderboards</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><HandHistoryIcon/><Text style={styles.MenuItemText}>Hand History</Text></TouchableOpacity>
         <TouchableOpacity onPress={onPressLogout} style={styles.Button}><HandHistoryIcon/><Text style={styles.MenuItemText}>Logout</Text></TouchableOpacity>
-
-        <Divider/>
-        {env.IS_RELEASE ? (
-          <View style={styles.HelpContainer}>
-            <View style={styles.HelpIconText}>
-              <HelpDeskIcon/>
-              <Text style={styles.HelpText}>Helpdesk</Text>
-              <ArrowIcon style={styles.HelpArrow} width={10} height={10}/>
-            </View>
-            <Text style={styles.AppVersionText}>
-             App Version: {getVersion(true)}
-            </Text>
+      </ScrollView>
+      <Divider/>
+      {env.IS_RELEASE ? (
+        <View style={styles.HelpContainer}>
+          <View style={styles.HelpIconText}>
+            <HelpDeskIcon/>
+            <Text style={styles.HelpText}>Helpdesk</Text>
+            <ArrowIcon style={styles.HelpArrow} width={10} height={10}/>
           </View>
-        ) : (
-          <TouchableOpacity style={styles.HelpContainer} onPress={() => navigation.navigate('AppDebug')}>
-            <View style={styles.HelpIconText}>
-              <Image style={styles.BugIcon} source={require('./assets/bug.png')} />
-              <Text style={styles.HelpText}>Debug screen </Text>
-              <ArrowIcon style={styles.HelpArrow} width={10} height={10}/>
-            </View>
-            <Text style={styles.AppVersionText}>
+          <Text style={styles.AppVersionText}>
+             App Version: {getVersion(true)}
+          </Text>
+        </View>
+      ) : (
+        <TouchableOpacity style={styles.HelpContainer} onPress={() => navigation.navigate('AppDebug')}>
+          <View style={styles.HelpIconText}>
+            <Image style={styles.BugIcon} source={bug} />
+            <Text style={styles.HelpText}>Debug screen </Text>
+            <ArrowIcon style={styles.HelpArrow} width={10} height={10}/>
+          </View>
+          <Text style={styles.AppVersionText}>
               Version: {getVersion()}
-            </Text>
-          </TouchableOpacity>
-        )}
-
-      </DrawerContentScrollView>
-
+          </Text>
+        </TouchableOpacity>
+      )}
     </SafeAreaView>
   )
 })

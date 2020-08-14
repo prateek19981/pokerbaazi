@@ -74,7 +74,7 @@ const App: React.FunctionComponent = observer(() => {
     NAVIGATION_PERSISTENCE_KEY,
   )
 
-  // Kick off initial async loading actions, like loading fonts and RootStore
+  // First part of initialization:  async loading actions, like loading fonts and RootStore
   useEffect(() => {
     ;(async () => {
       SplashScreen.preventAutoHideAsync()
@@ -82,10 +82,16 @@ const App: React.FunctionComponent = observer(() => {
       await initFonts()
       await initIcons()
       await initTheme(setRootTheme)
-      const store = await setupRootStore(setRootStore)
-      await store.checkSession()
+      await setupRootStore(setRootStore)
     })()
   }, [])
+
+  // Second part of initialization: run methods which is available after RootStore initialized
+  useEffect(() => {
+    if (rootStore) {
+      rootStore.checkSession()
+    }
+  }, [rootStore])
 
   const hideIntroScreen = !!rootStore && rootStore.isSessionVerified
 
