@@ -116,10 +116,10 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   return (
-    <View style={styles.Wrapper}>
+    <View style={styles.Container}>
       <ScreenHeader title={'Withdraw'}/>
-      <ScrollView style={styles.Wrapper} keyboardShouldPersistTaps={'handled'}>
-        <View style={styles.Container}>
+      <ScrollView style={styles.Container} keyboardShouldPersistTaps={'handled'}>
+        <View style={styles.ContentContainer}>
           <View style={styles.WithdrawalAvailableBalance}>
             <Text style={styles.WithdrawalAvailableBalanceText1}>Withdrawable Balance</Text>
             <Text style={styles.WithdrawalAvailableBalanceText2}>₹{withDrawableAvailableBalance}</Text>

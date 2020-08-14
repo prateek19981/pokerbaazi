@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     margin: 0,
   },
-  Wrapper: {
+  Container: {
     backgroundColor: colors.palette.black11,
     position: 'absolute',
     bottom: 0,

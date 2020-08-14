@@ -153,7 +153,7 @@ const PlaceholderView: React.FunctionComponent<PlaceholderProps> = props => {
     )
   }
   return (
-    <Animated.View pointerEvents={'none'} style={[styles.Wrapper, { opacity: fadeValue }, containerStyle]}>
+    <Animated.View pointerEvents={'none'} style={[styles.Container, { opacity: fadeValue }, containerStyle]}>
       {placeholders.map(renderPlaceholderItem)}
     </Animated.View>
   )

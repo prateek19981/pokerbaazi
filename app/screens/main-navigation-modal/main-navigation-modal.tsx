@@ -15,7 +15,7 @@ export const MainNavigationModal: React.FunctionComponent<ModalProps> = observer
   const navigation = useNavigation()
   const { activeRoute = 'GuestLoginPassword' } = props
   return (
-    <BlurView tint={'dark'} intensity={80} style={styles.BlurView}>
+    <BlurView tint={'dark'} intensity={80} style={styles.Container}>
       <View style={styles.ContentContainer}>
         <TouchableOpacity>
           <Text style={styles.Text}>Home</Text>

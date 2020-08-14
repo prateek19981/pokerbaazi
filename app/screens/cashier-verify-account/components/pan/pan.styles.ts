@@ -9,10 +9,10 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15,
     marginTop: 2,
   },
-  ScrollableContainer: {
+  ContentContainer: {
     flexGrow: 1,
   },
-  Root: {
+  Container: {
     backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
 

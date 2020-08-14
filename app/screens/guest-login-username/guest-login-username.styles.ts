@@ -219,7 +219,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 10,
   } as ViewStyle,
 
-  UserInfoContainer: {
+  Container: {
     backgroundColor: colors.palette.greyFA,
     flex: 1,
   } as ViewStyle,

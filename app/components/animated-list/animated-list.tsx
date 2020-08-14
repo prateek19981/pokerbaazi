@@ -74,7 +74,7 @@ export const AnimatedList = ({
   }
 
   return (
-    <View style={styles.Wrapper} onLayout={onLayout}>
+    <View style={styles.Container} onLayout={onLayout}>
       <FlatListRN
         // ref={ref}
         data={animatedData}

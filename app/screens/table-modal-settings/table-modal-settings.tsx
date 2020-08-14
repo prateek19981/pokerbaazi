@@ -87,7 +87,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
       }}
       style={styles.Modal}
     >
-      <View style={styles.Wrapper}>
+      <View style={styles.Container}>
         <View style={styles.HeaderContainer}>
           <View style={styles.Nodge} />
           <Text style={styles.HeaderText}>Table Settings</Text>

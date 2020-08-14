@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.white,
   },
-  Container: {
+  ContentContainer: {
     backgroundColor: colors.palette.white02,
     minHeight: 150,
     alignItems: 'center',
@@ -141,7 +141,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  Wrapper: {
+  Container: {
     backgroundColor: colors.palette.black18,
     borderTopLeftRadius: 40,
     borderTopRightRadius: 40,

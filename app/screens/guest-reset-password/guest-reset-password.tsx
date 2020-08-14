@@ -19,7 +19,7 @@ export const GuestResetPassword: React.FunctionComponent<LoginForgotPasswordScre
   const handleResendEmail = () => Alert.alert('Under Development')
 
   return (
-    <SafeAreaView style={styles.Root} edges={Device.isIOS ? ['bottom'] : []}>
+    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Reset password'} />
       <ResendMail style={styles.ResendMailIcon}/>
       <Text style={styles.ResendLinkText}>A link to reset password has been sent to</Text>

@@ -170,7 +170,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  SubWrapper: {
+  Container: {
     marginHorizontal: 17,
     marginVertical: 17
   } as ViewStyle,

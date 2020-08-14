@@ -2,7 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../../../theme'
 
 export const styles = StyleSheet.create({
-  MainContainer: {
+  Container: {
     flex: 1,
   } as ViewStyle,
 

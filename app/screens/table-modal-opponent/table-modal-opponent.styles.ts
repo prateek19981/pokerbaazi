@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     zIndex: 400
   } as ViewStyle,
 
-  PopupContainer: {
+  Container: {
     width: Dimensions.get("window").width,
     backgroundColor: colors.palette.black18,
     borderWidth: 2,

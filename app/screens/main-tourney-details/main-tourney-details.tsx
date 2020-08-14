@@ -163,7 +163,7 @@ export const MainTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   )
 
   return (
-    <View style={styles.MainContentContainer}>
+    <View style={styles.Container}>
       <ScreenHeader title={item.name} rightComponent={getRightComponent()} />
       <View style={styles.NavigatorContainer}>
         <Tab.Navigator

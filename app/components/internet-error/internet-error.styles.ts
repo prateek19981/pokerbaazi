@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   } as TextStyle,
 
-  Wrapper: {
+  Container: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',

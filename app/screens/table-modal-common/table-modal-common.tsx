@@ -31,7 +31,7 @@ export const TableModalCommon: Component<ModalCommonProps> = memo(({ showButtons
       }}
       style={styles.Modal}
     >
-      <View style={styles.PopupContainer}>
+      <View style={styles.Container}>
         <Text style={styles.HeaderText}>PopupHeader</Text>
         <Text style={styles.ContentText}>
           This is the body of the popup alert. This can stretch to 2 lines. Let’s make sure the
@@ -39,7 +39,7 @@ export const TableModalCommon: Component<ModalCommonProps> = memo(({ showButtons
           in this content.
         </Text>
         <View
-          style={styles.Container}
+          style={styles.ContentContainer}
         >
           {buttons
             .filter(button => showButtons.includes(button))

@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
     overflow: 'visible',
   } as TextStyle,
 
-  Wrapper: {
+  Container: {
     backgroundColor: colors.palette.white,
     flex: 1,
     justifyContent: 'center',

@@ -8,10 +8,10 @@ export const styles = StyleSheet.create({
   Flex: {
     flex: 1,
   },
-  Root: {
+  Container: {
     backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
-  ScrollableContainer: {
+  ContentContainer: {
     flexGrow: 1,
   },
   Form: {

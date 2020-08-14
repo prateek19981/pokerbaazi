@@ -58,9 +58,9 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
   )
 
   return (
-    <View style={styles.Wrapper}>
+    <View style={styles.Container}>
       <ScreenHeader title={'Transfer'}/>
-      <View style={styles.Container}>
+      <View style={styles.ContentContainer}>
         <View style={styles.WithdrawalAvailableBalance}>
           <Text style={styles.WithdrawalAvailableBalanceText1}>Commission Balance</Text>
           <Text style={styles.WithdrawalAvailableBalanceText2}>

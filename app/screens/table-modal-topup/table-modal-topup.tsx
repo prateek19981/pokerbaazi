@@ -67,7 +67,7 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24
       }}
       style={styles.Modal}
     >
-      <View style={styles.Wrapper}>
+      <View style={styles.Container}>
         <View style={styles.Header}>
           <View style={styles.Nodge} />
           <View style={styles.TitleContainer}>
@@ -78,7 +78,7 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24
             </Text>
           </View>
         </View>
-        <View style={styles.Container}>
+        <View style={styles.ContentContainer}>
           <View style={styles.AddCashBalanceContainer}>
             <View style={styles.BalanceContainer}>
               <Text style={styles.Balance}>Balance : </Text>

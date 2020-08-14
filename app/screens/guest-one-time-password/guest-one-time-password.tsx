@@ -147,9 +147,9 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
   }, [timerValue])
 
   return (
-    <View style={styles.Wrapper}>
+    <View style={styles.Container}>
       <ScreenHeader title={'One time password'} />
-      <ScrollView contentContainerStyle={styles.ScrollContainer}>
+      <ScrollView contentContainerStyle={styles.ContentContainer}>
         <View style={styles.OtpNumberView}>
           <Text>OTP sent to 9090909090</Text>
         </View>

@@ -181,7 +181,7 @@ export const styles = StyleSheet.create({
 
   TouchableText: {} as TextStyle,
 
-  Wrapper: {
+  Container: {
     backgroundColor: colors.palette.white,
     flex: 1,
   } as ViewStyle,
@@ -207,7 +207,7 @@ export const styles = StyleSheet.create({
     // elevation: 5,
   },
 
-  ScrollContainer: {
+  ContentContainer: {
     flexGrow: 1,
   },
 })

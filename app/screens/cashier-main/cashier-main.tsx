@@ -337,7 +337,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
   )
 
   return (
-    <View style={styles.Root}>
+    <View style={styles.Container}>
       <ScreenHeader
         showUserAvatar={rootStore.isLoggedIn}
         avatarImage={rootStore.isLoggedIn && rootStore.UserInfoStore.avatarImage}

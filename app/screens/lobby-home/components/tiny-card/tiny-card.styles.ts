@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  LottieWrapper: {
+  Container: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

@@ -17,7 +17,7 @@ import Presets from './list-item.presets'
 
 import TournamentCardIcon from './assets'
 import { colors } from '../../../../theme'
-import { getDate, getTime, addKLCToNumber } from '../../../../utils/format'
+import { getDate, getTime, convertNumberToCommasKLC, addKLCToNumber } from '../../../../utils/format'
 
 const cashGamesPlayersIcon = require('./assets/cash-games-players-icon.png')
 const cashGamesBuyInIcon = require('./assets/cash-games-buyIn-icon.png')
@@ -43,9 +43,9 @@ export const ListItem: React.FunctionComponent<ListItemProps> = (
 
   return useObserver(() => (
     <View
-      style={styles.Wrapper}
+      style={styles.Container}
     >
-      {featured && <CardView
+      {featured && <View
         style={styles.GameTypeBadge}
       >
         <View style={styles.RibbonLowerPaddings}>
@@ -53,82 +53,80 @@ export const ListItem: React.FunctionComponent<ListItemProps> = (
         </View>
         <RibbonUpper height={34} width={84}/>
         <Text style={[styles.Ribbon, styles.FeaturedText]}>FEATURED</Text>
-      </CardView>
+      </View>
       }
 
-      <CardView style={styles.ShadowWrapper}>
-        <CardView isTouchable={true} onPress={onPress}>
-          <View style={styles.UserInfoContainer}>
-            <View style={[styles.Content, styles.ContentPadding]}>
-              <TournamentCardUri style={styles.RibbonIcon}/>
-            </View>
-            <View style={[styles.ContentContainer, styles.Flex]}>
-              <View style={styles.MainContent}>
+      <CardView style={styles.ShadowWrapper} isTouchable={true} onPress={onPress}>
+        <View style={styles.UserInfoContainer}>
+          <View style={[styles.Content, styles.ContentPadding]}>
+            <TournamentCardUri style={styles.RibbonIcon}/>
+          </View>
+          <View style={[styles.ContentContainer, styles.Flex]}>
+            <View style={styles.MainContent}>
+              <View>
+                <Text numberOfLines={1} style={styles.ContentHeader}>{gameCardTitle}</Text>
+              </View>
+              <View style={styles.ContentContainer}>
                 <View>
-                  <Text numberOfLines={1} style={styles.ContentHeader}>{gameCardTitle}</Text>
+                  <SmallCupIcon style={styles.ContentIcon}/>
+                  <Text style={styles.ContentValue}>{convertNumberToCommasKLC(totalValue)}</Text>
                 </View>
-                <View style={styles.ContentContainer}>
-                  <View>
-                    <SmallCupIcon style={styles.ContentIcon}/>
-                    <Text style={styles.ContentValue}>{addKLCToNumber(totalValue)}</Text>
-                  </View>
-                  <View>
-                    <Image
-                      style={styles.ContentIcon}
-                      source={cashGamesPlayersIcon}
-                    />
-                    <Text style={styles.ContentValue}>{totalPlayersCount}</Text>
-                  </View>
-                </View>
-
-                <View style={styles.BuyInContainer}>
-                  <View style={styles.BuyIn}>
-                    <Text style={[styles.ContentText, styles.ContentLineHeight]}>Buy-in:</Text>
-                  </View>
-                  <View style={styles.BuyInWrapper}>
-                    <Image
-                      style={[styles.ContentIcon, styles.ContentIconPosition]}
-                      source={cashGamesBuyInIcon}
-                    />
-                    <Text style={[styles.ContentValue, styles.BuyInValue, styles.ContentLineHeight]}>
-                      {addKLCToNumber(minBuyInValue)}
-                    </Text>
-                  </View>
+                <View>
+                  <Image
+                    style={styles.ContentIcon}
+                    source={cashGamesPlayersIcon}
+                  />
+                  <Text style={styles.ContentValue}>{totalPlayersCount}</Text>
                 </View>
               </View>
-              <View style={[styles.Content, styles.ContentPosition]}>
-                <Text style={[styles.ContentText, styles.CurrentDate]}>{getDate(currentDate)}</Text>
-                <View style={[styles.ContentContainer, styles.IconPosition]}>
-                  <Svg style={styles.CurrentTimeGradient} height="20" width="45">
-                    <Defs>
-                      <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-                        <Stop offset="0" stopColor={colors.palette.grey8B} stopOpacity="0.3"/>
-                        <Stop offset="1" stopColor={colors.palette.greyE5} stopOpacity="0.7"/>
-                      </LinearGradient>
-                      <Text style={styles.CurrentTime}>{getTime(currentDate)}</Text>
-                    </Defs>
-                    <Rect rx={4} ry={4} height="20" width="45" stroke="none" fill="url(#grad)"/>
-                  </Svg>
+
+              <View style={styles.BuyInContainer}>
+                <View style={styles.BuyIn}>
+                  <Text style={[styles.ContentText, styles.ContentLineHeight]}>Buy-in:</Text>
+                </View>
+                <View style={styles.BuyInWrapper}>
+                  <Image
+                    style={[styles.ContentIcon, styles.ContentIconPosition]}
+                    source={cashGamesBuyInIcon}
+                  />
+                  <Text style={[styles.ContentValue, styles.BuyInValue, styles.ContentLineHeight]}>
+                    {convertNumberToCommasKLC(minBuyInValue)}
+                  </Text>
                 </View>
               </View>
             </View>
-            <View
-              style={[
-                styles.RegistrationTextContainer,
-                { backgroundColor: Presets[preset].backgroundColor },
-              ]}
-            >
-              <Text style={styles.RegistrationText}>{Presets[preset].registrationAvailability}</Text>
-              <View style={styles.ArrowWrapper}>
-                <View
-                  style={styles.Arrow}
-                  hitSlop={styles.ArrowPosition}
-                  onStartShouldSetResponder={onViewTapped}
-                />
+            <View style={[styles.Content, styles.ContentPosition]}>
+              <Text style={[styles.ContentText, styles.CurrentDate]}>{getDate(currentDate)}</Text>
+              <View style={[styles.ContentContainer, styles.IconPosition]}>
+                <Svg style={styles.CurrentTimeGradient} height="20" width="45">
+                  <Defs>
+                    <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+                      <Stop offset="0" stopColor={colors.palette.grey8B} stopOpacity="0.3"/>
+                      <Stop offset="1" stopColor={colors.palette.greyE5} stopOpacity="0.7"/>
+                    </LinearGradient>
+                    <Text style={styles.CurrentTime}>{getTime(currentDate)}</Text>
+                  </Defs>
+                  <Rect rx={4} ry={4} height="20" width="45" stroke="none" fill="url(#grad)"/>
+                </Svg>
               </View>
             </View>
           </View>
-        </CardView>
+          <View
+            style={[
+              styles.RegistrationTextContainer,
+              { backgroundColor: Presets[preset].backgroundColor },
+            ]}
+          >
+            <Text style={styles.RegistrationText}>{Presets[preset].registrationAvailability}</Text>
+            <View style={styles.ArrowWrapper}>
+              <View
+                style={styles.Arrow}
+                hitSlop={styles.ArrowPosition}
+                onStartShouldSetResponder={onViewTapped}
+              />
+            </View>
+          </View>
+        </View>
       </CardView>
     </View>
   ))

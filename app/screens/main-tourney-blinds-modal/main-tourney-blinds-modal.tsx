@@ -62,7 +62,7 @@ export const MainTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
     </View>
   )
   return (
-    <SafeAreaView style={styles.ModalStyle} edges={Device.isIOS ? ['bottom'] : []}>
+    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
         <View style={{ flex: 1 }} />
       </TouchableWithoutFeedback>

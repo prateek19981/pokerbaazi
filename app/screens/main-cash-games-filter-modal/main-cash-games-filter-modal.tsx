@@ -262,14 +262,14 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
       return (<View/>)
     }
     return (
-      <SafeAreaView style={styles.ModalStyle} edges={Device.isIOS ? ['bottom'] : []}>
+      <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
         <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
           <View style={{ flex: 1 }} />
         </TouchableWithoutFeedback>
         <View style={styles.CloseButtonContainer}>
           <View style={styles.CloseHandleContainer} />
         </View>
-        <View style={styles.ModalContainer}>
+        <View style={styles.ContentContainer}>
           <TouchableOpacity
             style={styles.SortAndFilter}
             onPress={() => navigation.goBack()}

@@ -82,7 +82,7 @@ export const MainCashGames: FunctionComponent<MainCashGamesProps> = () => {
     </>
   )
   return (
-    <View style={styles.MainContainer}>
+    <View style={styles.Container}>
       <ScreenHeader
         rightComponent={getRightComponent()}
         title={customProps.title}

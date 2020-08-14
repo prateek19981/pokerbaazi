@@ -101,7 +101,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
   } as TextStyle,
 
-  ScrollViewStyle: {
+  ContentContainer: {
     flexGrow: 1,
   } as ViewStyle,
 
@@ -121,7 +121,7 @@ export const styles = StyleSheet.create({
     // elevation: 5,
   } as ViewStyle,
 
-  Wrapper: {
+  Container: {
     backgroundColor: colors.palette.greyFA,
     flex: 1,
     justifyContent: 'center',

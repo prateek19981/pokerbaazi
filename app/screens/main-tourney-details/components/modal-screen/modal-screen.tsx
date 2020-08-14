@@ -38,7 +38,7 @@ export const MainTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
   }
 
   return (
-    <SafeAreaView style={styles.ModalStyle} edges={Device.isIOS ? ['bottom'] : []}>
+    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
         <View style={{ flex: 1 }} />
       </TouchableWithoutFeedback>
@@ -49,7 +49,7 @@ export const MainTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
         <View style={styles.TitleContainer}>
           <Text style={styles.TitleText}>{isBalance ? 'Are you sure you want to register?' : 'Insufficient balance'}</Text>
         </View>
-        <View style={styles.Container}>
+        <View style={styles.ContentContainer}>
           <View style={styles.BalanceView}>
             <View style={styles.BuyInContainer}>
               <View style={styles.BuyInRow}>

@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
   ContentIconPosition: {
     top: 0
   },
-  Wrapper: {
+  Container: {
     flex: 1,
   } as ViewStyle,
   UserInfoContainer: {

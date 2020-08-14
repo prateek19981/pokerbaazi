@@ -65,11 +65,11 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = ({
   // const { otherStore, userStore } = useStores()
 
   return useObserver(() => (
-    <View style={styles.Wrapper}>
+    <View style={styles.Container}>
       <View style={{ backgroundColor: colors.palette.black11 }}>
         <Text style={styles.TitleLabel}>{title}</Text>
       </View>
-      <View style={styles.Container}>
+      <View style={styles.ContentContainer}>
         <View
           style={{
             position: 'absolute',

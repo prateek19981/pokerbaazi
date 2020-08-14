@@ -5,11 +5,11 @@ export const styles = StyleSheet.create({
   Flex: {
     flex: 1,
   },
-  Wrapper: {
+  Container: {
     flex: 1,
     backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
-  Container: {
+  ContentContainer: {
     paddingTop: 25,
     paddingBottom: 62,
   } as ViewStyle,

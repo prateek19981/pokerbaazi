@@ -20,7 +20,7 @@ export const InternetError: React.FunctionComponent<InternetConnectionErrorState
   const { connectionStatus } = props
 
   return (
-    <View style={styles.Wrapper}>
+    <View style={styles.Container}>
       <Image
         style={styles.NoConnectionImage}
         source={noInternetConnection}

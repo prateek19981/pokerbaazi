@@ -1,7 +1,7 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
-  Wrapper: {
+  Container: {
     position: 'absolute',
     top: 0,
     bottom: 0,

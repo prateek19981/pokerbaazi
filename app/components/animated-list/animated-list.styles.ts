@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  Wrapper: {
+  Container: {
     flex: 1,
   } as ViewStyle,
 })

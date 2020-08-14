@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 21,
   },
-  Container: {
+  ContentContainer: {
     backgroundColor: colors.palette.white02,
   },
   Header: {
@@ -82,7 +82,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginVertical: 50,
   },
-  Wrapper: {
+  Container: {
     height: 333,
     backgroundColor: colors.palette.black18,
     borderTopLeftRadius: 40,

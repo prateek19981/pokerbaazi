@@ -30,7 +30,7 @@ export const TableModalAddon: Component<TableModalAddonProps> = memo(({ balance 
       }}
       style={styles.Modal}
     >
-      <View style={styles.Wrapper}>
+      <View style={styles.Container}>
         <View style={styles.Header}>
           <View style={styles.Nodge}/>
           <Text style={styles.Title}>Add-on</Text>

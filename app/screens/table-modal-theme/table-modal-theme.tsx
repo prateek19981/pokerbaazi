@@ -190,12 +190,12 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
       }}
       style={styles.Modal}
     >
-      <View style={styles.Wrapper}>
+      <View style={styles.Container}>
         <View style={styles.Header}>
           <View style={styles.Nodge} />
           <Text style={styles.Title}>Table Themes</Text>
         </View>
-        <View style={styles.Container}>
+        <View style={styles.ContentContainer}>
           <View style={styles.TableView}>
             <Image source={smallTable1}/>
             <View style={styles.CardView}>

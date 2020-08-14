@@ -3,7 +3,7 @@ import { colors } from '../../theme'
 
 export const styles = StyleSheet.create({
 
-  ParentView: {
+  Container: {
     top: '14%',
     flex: 1,
     position: 'absolute',

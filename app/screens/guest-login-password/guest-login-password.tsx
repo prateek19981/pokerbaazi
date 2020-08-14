@@ -71,9 +71,9 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
   }, [])
 
   return (
-    <View style={styles.Wrapper}>
+    <View style={styles.Container}>
       <ScreenHeader title={'Password'} />
-      <ScrollView contentContainerStyle={styles.ScrollViewStyle} keyboardShouldPersistTaps={'handled'}>
+      <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
         <View style={styles.CardViewParentView}>
           <CardView style={styles.TopContainer}>
             <View style={styles.FormContainer}>

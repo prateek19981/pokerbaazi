@@ -250,7 +250,7 @@ export const MainCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     }
 
     return (
-      <View style={styles.ModalStyle}>
+      <View style={styles.Container}>
         <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
           <View style={{ flex: 1 }} />
         </TouchableWithoutFeedback>
@@ -258,7 +258,7 @@ export const MainCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           style={styles.CloseButtonContainer}
           hitSlop={styles.HitSlop}
         />
-        <View style={styles.ModalContainer}>
+        <View style={styles.ContentContainer}>
           <View style={styles.ModalWrapper}>
             <View style={[styles.GameVariantBadge, badgeColors]}>
               <Text style={styles.GameVariantContent}>{item && getGameVariant(item.gameId).toUpperCase()}</Text>

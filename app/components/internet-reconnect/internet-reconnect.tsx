@@ -14,7 +14,7 @@ export const LobbyReconnectingLoader: React.FunctionComponent<LobbyReconnectingL
   const { visible } = props
 
   return (
-    <View style={styles.ParentView}>
+    <View style={styles.Container}>
       <View style={styles.RowContainer}>
         <Image style={styles.PokerBaaziImage} source={logoIcon}/>
         <Text style={styles.LogoText}>PokerBaazi.com</Text>

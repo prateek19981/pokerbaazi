@@ -196,7 +196,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
   } as ViewStyle,
 
-  Wrapper: {
+  Container: {
     flex: 1,
     backgroundColor: colors.palette.greyFA,
   } as ViewStyle,
@@ -208,7 +208,7 @@ export const styles = StyleSheet.create({
     top: 5,
   },
 
-  ScrollViewContentContainer: {
+  ContentContainer: {
     flexGrow: 1,
   },
 

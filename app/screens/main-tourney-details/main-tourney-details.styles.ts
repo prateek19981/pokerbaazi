@@ -142,7 +142,7 @@ export const styles = StyleSheet.create({
 
   // ----- main-content ------//
 
-  MainContentContainer: {
+  Container: {
     flex: 1,
     backgroundColor: colors.palette.greyF5,
   } as ViewStyle,

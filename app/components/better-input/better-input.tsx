@@ -117,7 +117,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   }
 
   return (
-    <View style={[styles.Wrapper, containerStyle]}>
+    <View style={[styles.Container, containerStyle]}>
       <Animated.View style={[styles.PlaceholderContainer, { transform: transformPlaceholderContainer }]}>
         <Animated.Text style={[styles.InActiveTitleStyle, { opacity: titleOpacity, color }, placeholderStyle]}>
           {placeholder}
@@ -130,7 +130,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
         {...rest}
         autoFocus={autoFocus}
         containerStyle={[
-          styles.Container,
+          styles.ContentContainer,
           isUnderline && styles.Underline,
           isUnderline && { borderBottomColor: color },
         ]}

@@ -70,7 +70,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer(() =>
   }
 
   return (
-    <View style={styles.MainContainer}>
+    <View style={styles.Container}>
       <FlatList
         data={tableList.slice()}
         ListHeaderComponent={renderHeader}

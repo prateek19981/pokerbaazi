@@ -51,7 +51,7 @@ export const styles = StyleSheet.create({
     width: 24,
     marginLeft: 24,
   },
-  Root: {
+  Container: {
     backgroundColor: colors.palette.greyF2,
     flex: 1,
   } as ViewStyle,

@@ -6,7 +6,7 @@ const viewportWidth = Device.screenWidth
 const viewportHeight = Device.screenHeight
 
 export const styles = StyleSheet.create({
-  MainContainer: {
+  Container: {
     backgroundColor: colors.palette.greyF2,
     flex: 1,
     height: '100%',

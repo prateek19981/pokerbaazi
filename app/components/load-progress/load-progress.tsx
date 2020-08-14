@@ -8,7 +8,7 @@ export const LoadProgress: React.FunctionComponent<LoadProgressProps> = props =>
   const { visible } = props
 
   return (
-    <View style={styles.ParentView}>
+    <View style={styles.Container}>
       <View style={styles.AnimatedParentView}>
         <ActivityIndicator
           style={styles.ActivityIndicator}

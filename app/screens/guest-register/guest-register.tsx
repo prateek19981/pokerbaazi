@@ -69,10 +69,10 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
   }
 
   return (
-    <SafeAreaView style={styles.Wrapper} edges={Device.isIOS ? ['bottom'] : []}>
+    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Register'}/>
       <ScrollView
-        contentContainerStyle={styles.ScrollViewContentContainer}
+        contentContainerStyle={styles.ContentContainer}
         keyboardShouldPersistTaps={'handled'}
       >
         <CardView

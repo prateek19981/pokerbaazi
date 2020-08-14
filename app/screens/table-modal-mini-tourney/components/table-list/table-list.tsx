@@ -150,7 +150,7 @@ export const TableList: Component<TableListProps> = ({
   }
 
   return useObserver(() => (
-    <View style={styles.MainContainer}>
+    <View style={styles.Container}>
       <View style={[styles.HeaderContainer, { height: 30 }]}>
         <View style={styles.TableDetailsContainer}>
           <Text style={styles.TableDetails}>Table</Text>
@@ -162,7 +162,7 @@ export const TableList: Component<TableListProps> = ({
           <Text style={styles.TableDetails}>Min/Max</Text>
         </View>
       </View>
-      <ScrollView contentContainerStyle={styles.Wrapper} >
+      <ScrollView contentContainerStyle={styles.ContentContainer} >
         <TouchableOpacity activeOpacity={1}>{renderItems()}</TouchableOpacity>
       </ScrollView>
     </View>

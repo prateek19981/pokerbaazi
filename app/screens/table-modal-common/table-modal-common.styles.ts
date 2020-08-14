@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
     height: '100%',
     justifyContent: 'center',
   },
-  PopupContainer: {
+  Container: {
     backgroundColor: colors.palette.black18,
     borderColor: colors.palette.black1A,
     height: 274,
@@ -51,7 +51,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginVertical: 10,
   },
-  Container: {
+  ContentContainer: {
     flexDirection: 'row',
     bottom: 24,
     height: 40,

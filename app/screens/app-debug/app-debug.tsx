@@ -41,7 +41,7 @@ export const AppDebug: React.FunctionComponent = observer(props => {
 
   return (
     <ScrollView
-      contentContainerStyle={styles.Wrapper}
+      contentContainerStyle={styles.Container}
       accessible={true}
       accessibilityLabel={testID}
       testID={testID}

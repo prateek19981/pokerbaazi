@@ -22,9 +22,9 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
   const navigation = useNavigation()
 
   return (
-    <SafeAreaView style={styles.Root} edges={Device.isIOS ? ['bottom'] : []}>
+    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Register'} />
-      <View style={styles.Root}>
+      <View style={styles.Container}>
         <View style={styles.UserInfoContainer}>
           <View style={styles.TopContainer}>
             <View style={styles.LogoContainer}>

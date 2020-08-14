@@ -16,7 +16,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
   const { item } = props
 
   return (
-    <View style={styles.Wrapper}>
+    <View style={styles.Container}>
       <CardView
         style={styles.CardView}
       >

@@ -18,7 +18,7 @@ export const CashierVerifyAccount: React.FunctionComponent<VerifyAccountProps> =
   const width = device.screenWidth
 
   return (
-    <View style={styles.Root}>
+    <View style={styles.Container}>
       <ScreenHeader title={'Verification'} />
       <View style={styles.NavigatorContainer}>
         <NavigationContainer independent={true}>

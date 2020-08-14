@@ -88,7 +88,7 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
   } as ViewStyle,
 
-  Root: {
+  Container: {
     flex: 1,
     backgroundColor: colors.palette.greyF5,
   } as ViewStyle,

@@ -137,7 +137,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.ScrollableContainer} style={styles.Root}>
+    <ScrollView contentContainerStyle={styles.ContentContainer} style={styles.Container}>
       {content}
     </ScrollView>
   )

@@ -2,7 +2,7 @@ import { StyleSheet, ViewStyle, TextStyle } from 'react-native'
 import { colors, fonts } from '../../../../theme'
 
 export const styles = StyleSheet.create({
-  TabsContainer: {
+  Container: {
     flexDirection: 'row',
     backgroundColor: colors.palette.white,
     borderRadius: 0,

@@ -4,7 +4,7 @@ import { colors } from '../../theme'
 const inputHeight = 25
 
 export const styles = StyleSheet.create({
-  Wrapper: {
+  Container: {
     margin: 10,
     marginTop: 15,
   } as ViewStyle,
@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
   } as ViewStyle,
 
-  Container: {
+  ContentContainer: {
     borderBottomColor: colors.palette.transparent,
     paddingVertical: 0,
     paddingHorizontal: 0,

@@ -50,7 +50,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
   }
 
   return (
-    <View style={styles.MainContainer}>
+    <View style={styles.Container}>
       <FlatList
         data={playerEntriesList.slice()}
         ListHeaderComponent={renderHeader}

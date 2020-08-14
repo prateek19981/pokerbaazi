@@ -28,7 +28,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = props => {
 
   const getContentValue = (item) => {
     if (item) {
-      return (convertNumberToCommasKLC(smallBlind, true, false, false) / convertNumberToCommasKLC(bigBlind, true, false, false))
+      return (`${convertNumberToCommasKLC(smallBlind, true, false, false)}/${convertNumberToCommasKLC(bigBlind, true, false, false)}`)
     } else {
       return 0
     }
@@ -36,7 +36,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = props => {
 
   return (
     <View
-      style={styles.Wrapper}
+      style={styles.Container}
     >
       <CardView
         style={styles.CardView}

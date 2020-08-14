@@ -111,7 +111,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
-  MainContainer: {
+  Container: {
     flex: 1,
   } as ViewStyle,
 

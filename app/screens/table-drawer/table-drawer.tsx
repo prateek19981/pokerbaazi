@@ -37,7 +37,7 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer((
 
   return (
     <SafeAreaView
-      style={styles.Wrapper}
+      style={styles.Container}
       edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
     >
       <View style={styles.UserInfoContainer}>

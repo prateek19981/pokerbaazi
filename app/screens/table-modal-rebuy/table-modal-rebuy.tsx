@@ -40,12 +40,12 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(({ routeKey
       hideModalContentWhileAnimating={true}
       style={styles.Modal}
     >
-      <View style={styles.Wrapper}>
+      <View style={styles.Container}>
         <View style={styles.Header}>
           <View style={styles.Nodge} />
           <Text style={styles.Title}>Re-buy</Text>
         </View>
-        <View style={styles.Container}>
+        <View style={styles.ContentContainer}>
           <View style={styles.BalanceContainer}>
             <View style={{ flexDirection: 'row' }}>
               <Text style={styles.Balance}>Balance : </Text>

@@ -5,12 +5,12 @@ import { Device } from '../../utils'
 const width = Device.screenWidth
 
 export const styles = StyleSheet.create({
-  MainContainer: {
+  Container: {
     backgroundColor: colors.palette.greyF2,
     flex: 1,
   } as ViewStyle,
 
-  WrapperNavigationContainer: {
+  NavigationContainer: {
     flex: 1,
     height: 43,
   } as ViewStyle,

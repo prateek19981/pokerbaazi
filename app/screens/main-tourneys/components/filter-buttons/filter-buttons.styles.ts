@@ -6,7 +6,7 @@ const viewportWidth = Device.screenWidth
 const viewportHeight = Device.screenHeight
 
 export const styles = StyleSheet.create({
-  Wrapper: {
+  ContentContainer: {
     backgroundColor: colors.palette.greyF2,
     paddingHorizontal: 16,
     paddingTop: 16,
@@ -93,7 +93,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 7,
   } as ViewStyle,
 
-  PanelContainer: {
+  Container: {
     paddingBottom: 10,
     zIndex: 1,
   } as ViewStyle,

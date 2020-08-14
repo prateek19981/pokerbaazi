@@ -2,7 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../../../theme'
 
 export const styles = StyleSheet.create({
-  Wrapper: {
+  Container: {
     flex: 1,
     borderRadius: 8,
   } as ViewStyle,

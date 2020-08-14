@@ -65,7 +65,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
         onBackdropPress={() => {
           props.toggleModal()
         }}
-        style={styles.Wrapper}
+        style={styles.Container}
       >
         <View style={styles.BgContainer}>
           <View>

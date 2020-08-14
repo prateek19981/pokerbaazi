@@ -3,7 +3,7 @@ import { colors } from '../../theme'
 
 export const styles = StyleSheet.create({
 
-  ParentView: {
+  Container: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',

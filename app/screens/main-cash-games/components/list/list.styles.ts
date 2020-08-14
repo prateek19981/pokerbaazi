@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginVertical: 12,
   } as ViewStyle,
-  Wrapper: {
+  Container: {
     flex: 1,
   } as ViewStyle,
   FlatListHeader: {

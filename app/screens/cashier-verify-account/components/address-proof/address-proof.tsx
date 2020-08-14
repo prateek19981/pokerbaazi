@@ -38,7 +38,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
   )
 
   return (
-    <CardView style={styles.SubWrapper}>
+    <CardView style={styles.Container}>
       <View style={styles.AddressProofWrapper}>
         <Id style={styles.AddressProofLogo} />
         <Text style={styles.AddressProofDescription}>Upload your address proof</Text>

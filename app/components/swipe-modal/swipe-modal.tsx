@@ -76,7 +76,7 @@ export const SwipeModal: FunctionComponent<ModalProps> = memo(({ title, children
   }, [isVisible])
 
   return (
-    <View style={styles.ModalStyle}>
+    <View style={styles.Container}>
       <TouchableWithoutFeedback onPress={close}>
         <View style={styles.ModalBackground} />
       </TouchableWithoutFeedback>

@@ -50,14 +50,14 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
-  ModalStyle: {
+  Container: {
     flex: 1,
     backgroundColor: colors.palette.transparent,
     justifyContent: 'flex-end',
     margin: 0,
   } as ViewStyle,
 
-  ModalContainer: {
+  ContentContainer: {
     height: '80%',
     backgroundColor: colors.palette.white,
     borderTopLeftRadius: 32,

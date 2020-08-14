@@ -3,7 +3,7 @@ import { colors, fonts } from '../../theme'
 
 export const styles = StyleSheet.create({
 
-  Wrapper: {
+  Container: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',

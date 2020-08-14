@@ -16,9 +16,9 @@ export interface CashierTransactionsProps {}
 
 export const CashierTransactions: React.FunctionComponent<CashierTransactionsProps> = () => {
   return (
-    <View style={styles.MainContainer}>
+    <View style={styles.Container}>
       <ScreenHeader title={'Transactions'} />
-      <View style={styles.WrapperNavigationContainer}>
+      <View style={styles.NavigationContainer}>
         <Tab.Navigator
           initialLayout={styles.InitialLayout}
           tabBarOptions={{

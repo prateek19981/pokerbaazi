@@ -119,7 +119,7 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
   }
   // TODO: fix conditions
   return (
-    <View style={styles.Wrapper}>
+    <View style={styles.Container}>
       {internetConnectionStatus ? (
         <InternetError connectionStatus={getConnectionStatus} />
       ) : isPlaceholderVisible ? (

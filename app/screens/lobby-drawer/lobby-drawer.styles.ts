@@ -4,7 +4,7 @@ import { Device } from '../../utils'
 
 export const styles = StyleSheet.create({
 
-  Wrapper: {
+  Container: {
     flex: 1,
     backgroundColor: colors.palette.greyFA,
   } as ViewStyle,

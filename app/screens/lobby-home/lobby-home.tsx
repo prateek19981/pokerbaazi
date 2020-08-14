@@ -119,7 +119,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   )
 
   return (
-    <View style={styles.Root}>
+    <View style={styles.Container}>
       <Svg height="160" width="100%" style={styles.BackgroundImage}>
         <Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.palette.blue04} />
       </Svg>

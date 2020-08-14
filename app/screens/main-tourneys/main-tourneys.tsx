@@ -100,7 +100,7 @@ export const MainTourneys: React.FunctionComponent<MainTourneyProps> = observer(
   // )
 
   return (
-    <View style={[styles.Root, styles.RootPosition]}>
+    <View style={styles.Container}>
       <ScreenHeader
         title={customProps.title}
         showTitleDropDown

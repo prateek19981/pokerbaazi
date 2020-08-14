@@ -4,7 +4,7 @@ import { colors, fonts } from '../../theme'
 const { width: viewportWidth, height: viewportHeight } = Dimensions.get('window')
 
 export const styles = StyleSheet.create({
-  MainContainer: {
+  Container: {
     backgroundColor: colors.palette.greyF2,
     flex: 1,
     height: '100%',

@@ -70,7 +70,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
     return useObserver(() => (
       <CardView
         shadowRatio={2}
-        style={[styles.Wrapper, { backgroundColor: customProps.backgroundColor }]}
+        style={[styles.Container, { backgroundColor: customProps.backgroundColor }]}
         onPress={_onViewTapped}
         isShowAnimation={true}
       >

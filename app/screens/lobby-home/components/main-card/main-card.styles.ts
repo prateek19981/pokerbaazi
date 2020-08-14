@@ -202,7 +202,7 @@ export const styles = StyleSheet.create({
     borderTopColor: colors.transparent,
   } as TextStyle,
 
-  Wrapper: {
+  Container: {
     justifyContent: 'flex-start',
     marginHorizontal: 25,
     borderRadius: 21,

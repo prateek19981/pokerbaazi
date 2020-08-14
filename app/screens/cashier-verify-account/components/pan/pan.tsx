@@ -105,5 +105,5 @@ export const Pan: React.FunctionComponent<PanScreenProps> = (props) => {
     )
   }
 
-  return <ScrollView contentContainerStyle={styles.ScrollableContainer} style={styles.Root}>{content}</ScrollView>
+  return <ScrollView contentContainerStyle={styles.ContentContainer} style={styles.Container}>{content}</ScrollView>
 }

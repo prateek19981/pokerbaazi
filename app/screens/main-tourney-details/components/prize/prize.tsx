@@ -149,7 +149,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   }
 
   return (
-    <View style={styles.MainContainer}>
+    <View style={styles.Container}>
       <FlatList
         data={!isAllItemsVisible ? list.slice(0, list.length - 1) : list.slice()}
         ListHeaderComponent={renderHeader}

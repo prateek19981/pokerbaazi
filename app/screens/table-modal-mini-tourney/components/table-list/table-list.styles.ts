@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     height: 40,
     backgroundColor: colors.palette.black46,
   },
-  Wrapper: {
+  ContentContainer: {
     flexGrow: 1,
     justifyContent: 'center',
     backgroundColor: colors.palette.black2D,
@@ -70,7 +70,7 @@ export const styles = StyleSheet.create({
     borderRightColor: colors.palette.white,
   },
 
-  MainContainer: {
+  Container: {
     backgroundColor: colors.palette.black2D
   }
 })

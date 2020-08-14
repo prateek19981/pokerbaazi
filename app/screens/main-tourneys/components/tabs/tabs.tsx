@@ -48,7 +48,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
 
   return (
     <View>
-      <CardView style={styles.TabsContainer}>
+      <CardView style={styles.Container}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key]
           const label =

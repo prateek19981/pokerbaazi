@@ -403,7 +403,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
   ).current
   return (
     <View
-      style={[styles.Wrapper, containerStyle, { flexDirection: horizontal ? 'row' : 'column' }]}
+      style={[styles.Container, containerStyle, { flexDirection: horizontal ? 'row' : 'column' }]}
       onLayout={onLayout}
     >
       <View

@@ -17,8 +17,8 @@ export const InternetSlow: React.FunctionComponent<InternetConnectionModalProps>
   const { onClose } = props
 
   return (
-    <View style={styles.ModalStyle}>
-      <View style={styles.Wrapper}>
+    <View style={styles.Container}>
+      <View style={styles.ContentContainer}>
         <Image
           style={styles.SlowConnectionImage}
           source={slowConnection}

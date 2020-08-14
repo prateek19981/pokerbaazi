@@ -76,7 +76,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
-  ModalStyle: {
+  Container: {
     flex: 1,
     backgroundColor: colors.palette.transparent,
     justifyContent: 'flex-end',

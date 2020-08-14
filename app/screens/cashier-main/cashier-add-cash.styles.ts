@@ -104,7 +104,7 @@ export const styles = StyleSheet.create({
   Absolute: {
     position: 'absolute',
   },
-  Root: {
+  Container: {
     flex: 1,
     backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
