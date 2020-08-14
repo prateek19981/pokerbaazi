@@ -142,7 +142,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
             style={styles.RegistrationButton}
-            onPress={() => navigation.navigate('GuestOneTimePassword', { userName: '', password: '' })}
+            onPress={() => navigation.navigate('GuestOneTimePassword', { username: '', password: '' })}
           >
             <Text style={styles.RegisterButtonText}>REGISTER</Text>
           </TouchableOpacity>
