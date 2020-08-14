@@ -1,5 +1,6 @@
 import { Ref } from 'react'
 import { KeyboardTypeOptions, ReturnKeyTypeOptions } from 'react-native'
+import { Input } from 'react-native-elements'
 
 export interface BetterInputProps {
   keyboardType?: KeyboardTypeOptions
@@ -18,7 +19,7 @@ export interface BetterInputProps {
   descriptiveTextStyle?: object
   style?: object
   autoFocus?: boolean
-  ref?: Ref<{ handleFocus: any; handleBlur: any }>
+  ref?: Ref<Input>
   isUnderline?: boolean
   placeholderStyle?: object,
   leftIcon?: any

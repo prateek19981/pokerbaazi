@@ -12,7 +12,7 @@ import PasswordInvisibleIcon from './assets/password-invisible-icon.svg'
 import { BetterInputProps } from './better-input.props'
 import { styles } from './better-input.styles'
 
-export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef((props: BetterInputProps, ref) => {
+export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef((props, ref) => {
   const {
     autoFocus,
     secureTextEntry,
