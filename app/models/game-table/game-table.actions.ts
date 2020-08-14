@@ -1,4 +1,4 @@
-import * as SFSMethods from '@app/services/connector-sfs/methods/sfs-connector-methods'
+import * as TABLE_METHODS from './table-methods'
 import * as TABLE_EVENTS from '@app/utils/animation-events'
 import {
   eventsWithAnimation,
@@ -19,13 +19,13 @@ export const tableActions = self => {
 
   const emitDataToAnimationApi = ({ uiEvent, dataHandler, updateModel }: any, data: any) => {
     switch (uiEvent) {
-      case SFSMethods.GAME_READY:
+      case TABLE_METHODS.GAME_READY:
         tableConnector.emit(TABLE_EVENTS.DEAL_CARDS, {
           seatIndices: data,
           numberOfCards: getNumberOfCards(self.gameType),
         })
         break
-      case SFSMethods.USER_TURN:
+      case TABLE_METHODS.USER_TURN:
         if (
           self.prvTimerName === data.timerName &&
           self.timeCounter > data.timeCounter &&
@@ -42,20 +42,20 @@ export const tableActions = self => {
         self.timeCounter = data.timeCounter
         self.prvWhoseTurn = data.whoseTurn
         break
-      case SFSMethods.DEALER_CARDS:
+      case TABLE_METHODS.DEALER_CARDS:
         tableConnector.emit(TABLE_EVENTS.REVEAL_CARDS, getDealerCards(data))
         tableConnector.emit(TABLE_EVENTS.POT_SPLIT_ANIMATION, {
           potList: self.potAmountList,
           potListRit: self.potAmountListRit,
         })
         break
-      case SFSMethods.WINNER_INFO:
+      case TABLE_METHODS.WINNER_INFO:
         tableConnector.emit(TABLE_EVENTS.SHOW_WINNING, {
           winnerInfo: getWinnerSeatIndices(data, self.seatInfoDataList),
         })
         tableConnector.emit(TABLE_EVENTS.COLLECT_CHIPS)
         break
-      case SFSMethods.SEAT: {
+      case TABLE_METHODS.SEAT: {
         const action = data.currentUserActionInfo.lastUserTurnAction
         if ([TABLE_EVENTS.CALL, TABLE_EVENTS.ALL_IN, TABLE_EVENTS.RAISE].includes(action)) {
           tableConnector.emit(TABLE_EVENTS.BET_CHIPS, {
@@ -150,17 +150,17 @@ export const tableActions = self => {
   }
 
   const responseHandler = flow(function*() {
-    tableConnector.on(SFSMethods.USER_STATE_CHANGE_RESPONSE, data => {
+    tableConnector.on(TABLE_METHODS.USER_STATE_CHANGE_RESPONSE, data => {
       self.setUserStatedBadge(data, 'connectionState')
     })
-    tableConnector.on(SFSMethods.BACK_ACTION, data => self.setUserStatedBadge(data, ''))
+    tableConnector.on(TABLE_METHODS.BACK_ACTION, data => self.setUserStatedBadge(data, ''))
 
-    tableConnector.on(SFSMethods.SITOUT, data => self.setUserStatedBadge(data, TABLE_EVENTS.SIT_OUT))
+    tableConnector.on(TABLE_METHODS.SITOUT, data => self.setUserStatedBadge(data, TABLE_EVENTS.SIT_OUT))
 
-    tableConnector.on(SFSMethods.WINNER_BALANCE, data => self.updateUserBalance(data))
-    tableConnector.on(SFSMethods.RESET_USER_BADGE, () => self.resetBadge())
+    tableConnector.on(TABLE_METHODS.WINNER_BALANCE, data => self.updateUserBalance(data))
+    tableConnector.on(TABLE_METHODS.RESET_USER_BADGE, () => self.resetBadge())
 
-    SFSMethods.events.map((event: string) => {
+    TABLE_METHODS.events.map((event: string) => {
       tableConnector.on(event, data => {
         try {
           self.populateFieldsFromResponse(event, data)
@@ -169,10 +169,10 @@ export const tableActions = self => {
         }
       })
     })
-    tableConnector.on(SFSMethods.USER_JOIN_ACTION_RESPONSE, data => {
+    tableConnector.on(TABLE_METHODS.USER_JOIN_ACTION_RESPONSE, data => {
       self.populateSeatInfo(data)
     })
-    tableConnector.on(SFSMethods.SEAT, data => {
+    tableConnector.on(TABLE_METHODS.SEAT, data => {
       const caption = data.currentUserActionInfo.lastUserTurnAction
       if (caption === 'Call' || caption === 'Raise' || caption === 'Allin') {
         self.updateUserChips(data)

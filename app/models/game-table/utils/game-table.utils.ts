@@ -1,4 +1,4 @@
-import * as SFSMethods from '../../../services/connector-sfs/methods/sfs-connector-methods'
+import * as TABLE_METHODS from '../table-methods'
 import * as TABLE_EVENTS from '../../../utils/animation-events'
 
 export const getNumberOfCards = (gameType: number) => {
@@ -45,36 +45,34 @@ export const getWinnerSeatIndices = (data, seatInfoDataList) => {
 
 export const getDealerCards = data => {
   const allCards: any = []
-  data.dealerCardsRit &&
-    Object.values(data.dealerCardsRit).forEach((cards: any[]) => allCards.push(...cards))
-  data.dealerCards &&
-    Object.values(data.dealerCards).forEach((cards: any[]) => allCards.push(...cards))
+  data.dealerCardsRit && Object.values(data.dealerCardsRit).forEach((cards: any[]) => allCards.push(...cards))
+  data.dealerCards && Object.values(data.dealerCards).forEach((cards: any[]) => allCards.push(...cards))
   return { cards: allCards }
 }
 
 export const eventsWithAnimation = {
-  [SFSMethods.GAME_READY]: { uiEvent: SFSMethods.GAME_READY },
-  [SFSMethods.USER_TURN]: { uiEvent: SFSMethods.USER_TURN },
-  [SFSMethods.SEAT]: { uiEvent: SFSMethods.SEAT },
-  [SFSMethods.WINNER_INFO]: { uiEvent: SFSMethods.WINNER_INFO },
-  [SFSMethods.DEALER_CARDS]: { uiEvent: SFSMethods.DEALER_CARDS },
-  [SFSMethods.INITIAL]: { uiEvent: TABLE_EVENTS.INITIAL_CAPTION },
-  [SFSMethods.STOP_SPINNER]: { uiEvent: TABLE_EVENTS.STOP_SHOW_SPINNER },
-  [SFSMethods.COLLECT_TABLE_CHIPS]: { uiEvent: TABLE_EVENTS.COLLECT_CHIPS },
-  [SFSMethods.AUTO_MUCK_CARDS]: { uiEvent: TABLE_EVENTS.SHOW_CARDS_ON_AVATAR },
-  [SFSMethods.TABLE_CHIPS]: {
+  [TABLE_METHODS.GAME_READY]: { uiEvent: TABLE_METHODS.GAME_READY },
+  [TABLE_METHODS.USER_TURN]: { uiEvent: TABLE_METHODS.USER_TURN },
+  [TABLE_METHODS.SEAT]: { uiEvent: TABLE_METHODS.SEAT },
+  [TABLE_METHODS.WINNER_INFO]: { uiEvent: TABLE_METHODS.WINNER_INFO },
+  [TABLE_METHODS.DEALER_CARDS]: { uiEvent: TABLE_METHODS.DEALER_CARDS },
+  [TABLE_METHODS.INITIAL]: { uiEvent: TABLE_EVENTS.INITIAL_CAPTION },
+  [TABLE_METHODS.STOP_SPINNER]: { uiEvent: TABLE_EVENTS.STOP_SHOW_SPINNER },
+  [TABLE_METHODS.COLLECT_TABLE_CHIPS]: { uiEvent: TABLE_EVENTS.COLLECT_CHIPS },
+  [TABLE_METHODS.AUTO_MUCK_CARDS]: { uiEvent: TABLE_EVENTS.SHOW_CARDS_ON_AVATAR },
+  [TABLE_METHODS.TABLE_CHIPS]: {
     uiEvent: TABLE_EVENTS.SHOW_STATIC_CHIPS,
     updateModel: true,
   },
-  [SFSMethods.SHOW_STATIC_BACK_CARDS]: {
+  [TABLE_METHODS.SHOW_STATIC_BACK_CARDS]: {
     uiEvent: TABLE_EVENTS.SHOW_BACK_CARDS,
     updateModel: true,
   },
-  [SFSMethods.RESET_USER_BADGE]: {
+  [TABLE_METHODS.RESET_USER_BADGE]: {
     uiEvent: TABLE_EVENTS.RESET_USER_ACTION_BADGE,
     updateModel: true,
   },
-  [SFSMethods.RESET_GAME_TABLE]: {
+  [TABLE_METHODS.RESET_GAME_TABLE]: {
     uiEvent: TABLE_EVENTS.RESET_GAME_TABLE_CONFIG,
     updateModel: true,
     dataHandler: () => ({
@@ -83,20 +81,20 @@ export const eventsWithAnimation = {
       prvWhoseTurn: '',
     }),
   },
-  [SFSMethods.STATIC_CARDS]: {
+  [TABLE_METHODS.STATIC_CARDS]: {
     uiEvent: TABLE_EVENTS.SHOW_STATIC_TABLE_CARDS,
     updateModel: true,
     dataHandler: getDealerCards,
   },
-  [SFSMethods.REMOVE_BACK_CARD]: {
+  [TABLE_METHODS.REMOVE_BACK_CARD]: {
     uiEvent: TABLE_EVENTS.REMOVE_BACK_CARDS,
     updateModel: true,
     dataHandler: data => ({ seatId: data.seatId }),
   },
-  [SFSMethods.ROUND_STOP_RESPONSE]: {
+  [TABLE_METHODS.ROUND_STOP_RESPONSE]: {
     uiEvent: TABLE_EVENTS.RESET_GAME_TABLE,
   },
-  [SFSMethods.ROOM_SPECS]: {
+  [TABLE_METHODS.ROOM_SPECS]: {
     uiEvent: TABLE_EVENTS.ROOM_CONFIG,
     updateModel: true,
     dataHandler: data => ({ alreadyOpen: true }),
