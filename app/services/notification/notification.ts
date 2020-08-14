@@ -22,7 +22,7 @@ export class Notification {
         if (!notification.data) {
           return
         }
-        onOpenNotification && onOpenNotification(isIOS ? notification.data.item : notification.data)
+        onOpenNotification && onOpenNotification(notification.data)
 
         // Only call callback if not from foreground
         if (isIOS) {
@@ -30,11 +30,11 @@ export class Notification {
         }
       },
       // IOS only(optional): default: all - Permissions to register.
-      permissions: {
-        alert: true,
-        badge: true,
-        sound: true,
-      },
+      // permissions: {
+      //   alert: true,
+      //   badge: true,
+      //   sound: true,
+      // },
       // should the initial notification be popped automaticaly
       // default: true
       popInitialNotification: true,

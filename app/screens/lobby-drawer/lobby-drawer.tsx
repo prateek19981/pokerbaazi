@@ -95,17 +95,14 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
             </Text>
           </View>
         ) : (
-          <TouchableOpacity style={[styles.HelpContainer, styles.HelpContainerDebag]} onPress={() => navigation.navigate('AppDebug')}>
+          <TouchableOpacity style={styles.HelpContainer} onPress={() => navigation.navigate('AppDebug')}>
             <View style={styles.HelpIconText}>
               <Image style={styles.BugIcon} source={require('./assets/bug.png')} />
               <Text style={styles.HelpText}>Debug screen </Text>
               <ArrowIcon style={styles.HelpArrow} width={10} height={10}/>
             </View>
             <Text style={styles.AppVersionText}>
-              Version: {getVersion(true)}
-            </Text>
-            <Text style={styles.AppVersionText}>
-              Flags: {getVersionFlags()}
+              Version: {getVersion()}
             </Text>
           </TouchableOpacity>
         )}

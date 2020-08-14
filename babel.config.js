@@ -8,14 +8,13 @@ module.exports = api => {
     }
   
     if (env.IS_DEV) {
-        alias["react-native-branch"] = "./app/mocks/mock"
-        alias["@react-native-community/push-notification-ios"] = "./app/mocks/mock"
-        alias["@react-native-firebase/app"] = "./app/mocks/mock"
-        alias["@react-native-firebase/messaging"] = "./app/mocks/mock"
-        alias["react-native-code-push"] = "./app/mocks/mock"
-        alias["react-native-fs"] = "./app/mocks/mock"
-        alias["rn-update-apk"] = "./app/mocks/mock"
-        alias["react-native-push-notification"] =  "./app/mocks/mock"
+        alias["react-native-branch"] = "./storybook/stories/services-screen/react-native-branch.d.ts"
+        alias["@react-native-community/push-notification-ios"] = "./app/services/notification/push-notification-ios.d.ts"
+        alias["react-native-push-notification"] =  "./app/services/notification/push-notification.d.ts"
+        alias["@react-native-firebase/messaging"] = "./app/services/fcm/firebase.d.ts"
+        alias["react-native-code-push"] = "./app/services/updater/react-native-code-push.d.ts"
+        alias["react-native-fs"] = "./app/services/updater/react-native-fs.d.ts"
+    
     } 
 
     const plugins = [

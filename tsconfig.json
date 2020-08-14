@@ -21,14 +21,12 @@
     "paths": {
       "@app/*": ["./app/*"],
       "@config/*": ["./app/config/*"],
-      "react-native-branch": ["./app/mocks/mock"],
-      "@react-native-community/push-notification-ios": ["./app/mocks/mock"],
-      "@react-native-firebase/app": ["./app/mocks/mock"],
-      "@react-native-firebase/messaging": ["./app/mocks/mock"],
-      "react-native-code-push": ["./app/mocks/mock"],
-      "react-native-fs": ["./app/mocks/mock"],
-      "react-native-push-notification": ["./app/mocks/mock"],
-      "rn-update-apk": ["./app/mocks/mock"],
+      "react-native-branch": ["./storybook/stories/services-screen/react-native-branch.d.ts"],
+      "@react-native-community/push-notification-ios": ["./app/services/notification/push-notification-ios.d.ts"],
+      "react-native-push-notification": ["./app/services/notification/push-notification.d.ts"],
+      "@react-native-firebase/messaging": ["./app/services/fcm/firebase.d.ts"],
+      "react-native-code-push": ["./app/services/updater/react-native-code-push.d.ts"],
+      "react-native-fs": ["./app/services/updater/react-native-fs.d.ts"],
     }
   },
   "exclude": [
