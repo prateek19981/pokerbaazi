@@ -1,26 +1,18 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
-import {
-  Clipboard,
-  InteractionManager,
-  ScrollView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { Clipboard, InteractionManager, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './guest-one-time-password.styles'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { colors } from '../../../app/theme'
+import { colors } from '@app/theme'
 import { CardView, ScreenHeader } from '../../components'
-import { useStores } from '../../models'
+import { useStores } from '@app/models'
 
 export interface LoginOneTimePasswordScreenProps {
   route: any
 }
 
 export const Otp = props => {
-  const { shouldAutoFocus = true, userName = '', password = '' } = props
+  const { shouldAutoFocus = true, username = '', password = '' } = props
   const rootStore = useStores()
   const autoFocus = React.useRef(null)
   const [flag, setFlag] = useState(false)
@@ -43,7 +35,7 @@ export const Otp = props => {
     if (/^\d*$/.test(value)) {
       setValue(value)
       setInput(value.split(''))
-      if (value.length === 6) rootStore.authenticateUser({ userName, password })
+      if (value.length === 6) rootStore.login(username, password)
     }
     setErrorMsg('')
   }
@@ -109,7 +101,7 @@ export const Otp = props => {
       {flag && (
         <TouchableOpacity onPress={copyClipboard} style={styles.ContextClickableView}>
           <Text style={styles.PasteText}>Paste</Text>
-          <View style={styles.ContextText}/>
+          <View style={styles.ContextText} />
         </TouchableOpacity>
       )}
       <View style={styles.EnterTextView}>
@@ -133,12 +125,12 @@ export const Otp = props => {
 
 export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordScreenProps> = ({ route }) => {
   const [timerValue, setTimerValue] = useState(25)
-  const { userName = '', password = '' } = route.params
+  const { username = '', password = '' } = route.params
   const navigation = useNavigation()
   const goToContactUs = () => {
     navigation.navigate('WebView', {
       uri: 'https://www.pokerbaazi.com/support',
-      title: 'Contact Us'
+      title: 'Contact Us',
     })
   }
 
@@ -162,7 +154,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
           <Text>OTP sent to 9090909090</Text>
         </View>
         <CardView style={styles.OtpContainer}>
-          <Otp userName={userName} password={password} />
+          <Otp username={username} password={password} />
         </CardView>
         <View style={styles.MiddleContainer}>
           <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
@@ -179,11 +171,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
             </TouchableOpacity>
           )}
         </View>
-        <TouchableOpacity
-          activeOpacity={0.6}
-          style={styles.BottomContainerView}
-          onPress={goToContactUs}
-        >
+        <TouchableOpacity activeOpacity={0.6} style={styles.BottomContainerView} onPress={goToContactUs}>
           <Text style={styles.NeedHelpText}>Need Help?</Text>
           <Text style={styles.ContactUsText}>Contact us</Text>
         </TouchableOpacity>

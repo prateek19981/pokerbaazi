@@ -1,10 +1,11 @@
-import { flow, getEnv, Instance, SnapshotOut, SnapshotOrInstance, types } from 'mobx-state-tree'
+import { flow, getEnv, Instance, types, IModelType } from 'mobx-state-tree'
 import { Environment } from '../environment'
 import { Storage, USER_DATA } from '../../utils/secure-storage'
 import { UserInformationModel, userInformationModelDefaultValue } from '../user-info'
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
 import { GameTableModel } from '../game-table'
+import { LobbyConnector } from '@app/services/connector-ws'
 
 /**
  * A RootStore model.
@@ -51,9 +52,10 @@ export const RootStoreModel = types
     setData(data: any) {
       Object.keys(data).forEach(key => (self[key] = data[key]))
     },
+  }))
+  .actions(self => ({
     setAutoLogout() {
       self.autoLogout = new Date().toISOString()
-      // @ts-ignore
       self.setData({
         sessionId: '',
         authToken: '',
@@ -221,14 +223,17 @@ export const RootStoreModel = types
 /**
  * The RootStore instance.
  */
-export interface RootStore extends Instance<typeof RootStoreModel> {}
+export interface RootStore extends Instance<typeof RootStoreModel> {
+  lobbyConnector: IModelType<any, LobbyConnector>
+  createGameTableConnection
+}
 
 /**
  * The data of a RootStore.
  */
-export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {}
+// export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {}
 
 /**
  * The data and snapshots of a RootStore.
  */
-export interface RootStoreSnapshotOrInstance extends SnapshotOrInstance<typeof RootStoreModel> {}
+// export interface RootStoreSnapshotOrInstance extends SnapshotOrInstance<typeof RootStoreModel> {}

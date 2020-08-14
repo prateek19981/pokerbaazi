@@ -44,32 +44,26 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
     screen && navigation.navigate(screen, params)
   }
 
-  // useEffect(() => {
-  //   console.log('rootStore', rootStore)
-  // })
-
   return (
     <SafeAreaView
       style={styles.Wrapper}
       edges={Device.isIOS ? ['right', 'bottom', 'left', 'top'] : ['right', 'left', 'top']}
     >
       <TouchableOpacity style={styles.UserInfoContainer} onPress={() => {}}>
-        <IconAvatar style={styles.AvatarImage} icon={rootStore.UserInfoStore.avatarImage}/>
+        <IconAvatar style={styles.AvatarImage} icon={rootStore.UserInfoStore.avatarImage} />
         <View style={styles.UserDetails}>
-          <Text style={styles.UserNickname}>
-            {rootStore.UserInfoStore.userNickname}
-          </Text>
+          <Text style={styles.UserNickname}>{rootStore.UserInfoStore.userNickname}</Text>
           <View style={styles.UserLevel}>
-            <Image style={styles.UserLevelIcon} source={userLevel}/>
+            <Image style={styles.UserLevelIcon} source={userLevel} />
             <Text style={styles.UserLevelText}>{rootStore.UserInfoStore.userLevel}</Text>
           </View>
         </View>
         <View style={styles.ProfileArrow}>
-          <ArrowIcon/>
+          <ArrowIcon />
         </View>
       </TouchableOpacity>
 
-      <Divider/>
+      <Divider />
       <ScrollView {...props}>
         <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><MyProfileIcon/><Text style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><CashierIcon/><Text style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
