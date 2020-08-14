@@ -1,1 +1,1 @@
-export * from './game-table-model'
+export * from './game-table'

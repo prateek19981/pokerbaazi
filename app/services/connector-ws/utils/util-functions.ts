@@ -1,12 +1,6 @@
 const numbers = ['', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN']
 
-export const sitOutParams = [
-  'sitOutAll',
-  'sitOutTourney',
-  'sitOutNextHand',
-  'sitOutNextBB',
-  'sitOutCash',
-]
+export const sitOutParams = ['sitOutAll', 'sitOutTourney', 'sitOutNextHand', 'sitOutNextBB', 'sitOutCash']
 
 export const chatParams = ['userName', 'message', 'chatBubble', 'avatarNumber']
 
@@ -165,10 +159,7 @@ export const getSeatInfo = res => {
       seatId: Number(res[value].tableIndex),
       betAmount: res[value].tempBetBalance,
       userName: res[value].userName,
-      caption:
-        res[value].userAction === null
-          ? getCaption(res[value], res[value].status)
-          : res[value].userAction,
+      caption: res[value].userAction === null ? getCaption(res[value], res[value].status) : res[value].userAction,
       avatarId: res[value].avatarNumber,
       playerId: res[value].userId,
     })
@@ -268,6 +259,7 @@ export function timeRemainResponseHandler(response) {
   } catch (e) {
     console.info('Error: ', e, ' at timeRemainResponseHandler')
   }
+
   return res
 }
 

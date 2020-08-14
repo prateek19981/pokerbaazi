@@ -1,14 +1,6 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
-import {
-  // InteractionManager,
-  Keyboard,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-  StatusBar,
-} from 'react-native'
+import { Keyboard, ScrollView, Text, TouchableOpacity, View, StatusBar } from 'react-native'
 
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
@@ -16,13 +8,11 @@ import Google from './assets/google-logo.svg'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { styles } from './guest-login-username.styles'
-import { validate } from '../../../app/utils/validate'
+import { validate } from '@app/utils'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView } from '../../components'
-import { ScreenHeader } from '../../components/screen-header/screen-header'
-import * as SecureStore from 'expo-secure-store'
-import { USER_NAME } from '../../models'
-import { Device } from '../../utils'
+import { ScreenHeader } from '@app/components'
+import { Device } from '@app/utils'
 import { Storage, USER_DATA } from '../../utils/secure-storage'
 
 const BUTTON_ACTIVE_OPACITY = 0.6

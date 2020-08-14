@@ -20,7 +20,7 @@ export const cardValues = [
 /**
  * Details of cards on the table
  */
-export const Card = types.model('CardModel', {
+export const CardModel = types.model('Card', {
   /**
    *  Suit of the card
    */

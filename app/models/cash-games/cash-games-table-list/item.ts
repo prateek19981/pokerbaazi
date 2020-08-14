@@ -1,4 +1,4 @@
-import { Instance, SnapshotOut, types } from 'mobx-state-tree'
+import { Instance, types } from 'mobx-state-tree'
 
 /**
  * Cash game table item model.
@@ -21,5 +21,3 @@ export const CashGamesTableItemModel = types.model('CashGamesTableItem').props({
 type CashGamesTableItemType = Instance<typeof CashGamesTableItemModel>
 
 export interface CashGamesTableItem extends CashGamesTableItemType {}
-
-type CashGamesTableItemSnapshotType = SnapshotOut<typeof CashGamesTableItemModel>

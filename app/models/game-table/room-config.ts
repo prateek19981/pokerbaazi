@@ -3,7 +3,7 @@ import { types } from 'mobx-state-tree'
 /**
  * heme configuration of the table.
  */
-export const RoomConfig = types.model('RoomConfigModel', {
+export const RoomConfigModel = types.model('RoomConfig', {
   /**
    * Ante of a table.
    */

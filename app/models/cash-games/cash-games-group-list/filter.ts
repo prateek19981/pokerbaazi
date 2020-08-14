@@ -1,4 +1,4 @@
-import { Instance, types } from 'mobx-state-tree'
+import { types } from 'mobx-state-tree'
 import merge from 'lodash/merge'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
@@ -29,18 +29,18 @@ export const defaultFilterValues = {
 export const CashGamesGroupFilterModel = types
   .model('CashGamesGroupFilter', {
     sortBy: types.enumeration<SortByEnum>(Object.values(SortByEnum)),
-    gameType: types.model('gameType', {
+    gameType: types.model('GameType', {
       texas: false,
       plo: false,
       counter: 0,
     }),
-    blinds: types.model('blinds', {
+    blinds: types.model('Blinds', {
       low: false,
       mid: false,
       high: false,
       counter: 0,
     }),
-    buyInRange: types.model('buyInRange', {
+    buyInRange: types.model('BuyInRange', {
       minBuyIn: 0,
       maxBuyIn: 300000,
     }),
@@ -159,5 +159,3 @@ export const CashGamesGroupFilterModel = types
 
     return { setFilter, resetFilter, applyFilter, setBuyInRange }
   })
-
-type CashGamesFilterModelType = Instance<typeof CashGamesGroupFilterModel>
