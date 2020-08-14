@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react'
 import { useStores } from '@app/models'
 import { Storage, USER_DATA } from '@app/utils/secure-storage'
 import { useObserver } from 'mobx-react-lite'
+import { colors } from '../../../app/theme'
 
 declare const module
 const username = 'Sourav24071998'

@@ -1,5 +1,4 @@
-import * as React from 'react'
-import { forwardRef, useState, useRef } from 'react'
+import React, { forwardRef, useState, useRef, useEffect } from 'react'
 import { Animated, Easing, TouchableOpacity, View, Text } from 'react-native'
 import { Input } from 'react-native-elements'
 import trim from 'lodash/trim'
@@ -32,18 +31,24 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     ...rest
   } = props
 
+  const isValue = !!trim(value)
+
   const [isFocused, setFocused] = useState(!!autoFocus)
   const [secureEntry, setSecureEntry] = useState(secureTextEntry)
 
   const animatedValue = useRef(new Animated.Value(isFocused ? 1 : 0)).current
 
-  const onChangeFocus = (value, isAnimated) => {
-    if (isAnimated) {
+  const animatedConfig = {
+    duration: 100,
+    easing: Easing.ease,
+    useNativeDriver: true,
+  }
+
+  const onChangeFocus = (value) => {
+    if (!isValue) {
       Animated.timing(animatedValue, {
         toValue: value ? 1 : 0,
-        duration: 100,
-        easing: Easing.ease,
-        useNativeDriver: true,
+        ...animatedConfig
       }).start(() => {
         setFocused(value)
       })
@@ -52,12 +57,21 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     }
   }
 
+  useEffect(() => {
+    if (isValue) {
+      Animated.timing(animatedValue, {
+        toValue: 1,
+        ...animatedConfig
+      }).start()
+    }
+  }, [isValue])
+
   const handleFocus = () => {
-    onChangeFocus(true, !trim(value))
+    onChangeFocus(true)
   }
 
   const handleBlur = () => {
-    onChangeFocus(false, !trim(value))
+    onChangeFocus(false)
   }
 
   const transformPlaceholderContainer = [
@@ -95,7 +109,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   }
 
   const renderLeftIcon = () => {
-    return (
+    return !!leftIcon && (
       <Animated.View style={{ opacity: animatedValue }}>
         {isString(leftIcon)
           ? <Text style={styles.PhoneCode}>{leftIcon}</Text>
