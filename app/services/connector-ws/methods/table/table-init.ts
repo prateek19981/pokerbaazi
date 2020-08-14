@@ -133,8 +133,6 @@ function extractData(this: TableConnector, response) {
 }
 
 async function init(this: TableConnector, roomId, tournamentId, serverId, gameType, lobbyId) {
-  const socket = await this.getSocket()
-
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -149,7 +147,7 @@ async function init(this: TableConnector, roomId, tournamentId, serverId, gameTy
   }
 
   try {
-    const response = await socket.emitAsync('request', request)
+    const response = await this._socket.emitAsync('request', request)
     extractData.call(this, response.classObj)
   } catch (err) {
     console.error('Error at init: ', err)

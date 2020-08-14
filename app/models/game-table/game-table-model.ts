@@ -695,6 +695,7 @@ export const GameTable = types
 
     const init = flow(function*() {
       try {
+        yield tableConnector.getSocket()
         tableConnector.init(self.roomId, self.tournamentId, self.serverId, self.gameType, self.lobbyId)
       } catch (err) {
         console.error('Could not init(): ', err)

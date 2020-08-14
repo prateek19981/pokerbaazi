@@ -72,7 +72,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
     if (error && error.emailMobileUsername) {
       setErrorMsgForEmailMobileUsername(error.emailMobileUsername[0])
     } else {
-      navigation.navigate('GuestLoginPassword', { userName: emailMobileUsername })
+      navigation.navigate('GuestLoginPassword', { username: emailMobileUsername })
     }
   }
 
@@ -91,7 +91,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   return (
     <SafeAreaView style={styles.UserInfoContainer} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Username'} />
-      <StatusBar animated={true} barStyle={'light-content'} translucent={true}/>
+      <StatusBar animated={true} barStyle={'light-content'} translucent={true} />
       <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
         <CardView style={styles.CardWrapper}>
           <View style={styles.LoginButtonContainer}>

@@ -2,7 +2,6 @@ import { LobbyConnector } from '../../connector'
 
 async function getUserOpenTableList(this: LobbyConnector, lobbyId, gameType, gameId) {
   const session = this.getSession()
-  const socket = this.getSocket()
 
   const request = {
     type: 'userPlayedTableRequest',
@@ -16,7 +15,7 @@ async function getUserOpenTableList(this: LobbyConnector, lobbyId, gameType, gam
   }
 
   try {
-    await socket.emitAsync('request', request)
+    await this._socket.emitAsync('request', request)
   } catch (err) {
     console.error('Error at getUserOpenTableList: ', err)
     return err

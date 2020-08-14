@@ -76,7 +76,6 @@ import { hash } from '../../utils'
 import * as Device from 'expo-device'
 
 const DEFAULT_RESPONSE_TIMEOUT = 10000
-// const DEFAULT_RESPONSE_TIMEOUT = 1
 const MAX_TABLE_CONNECTIONS = 3
 const MAX_TOURNEY_CONNECTIONS = 3
 
@@ -125,40 +124,44 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   openSocket(url, params): SocketClient {
-    if (!this._socket) {
-      const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
-      socket.on('connect_error', err => {
-        this.emit('connect_error', err)
-        console.error('Socket error: ', JSON.stringify(err))
-      })
-      socket.on('response', data => this.handleAutoResponse(data))
-      socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
-        return new Promise((resolve, reject) => {
-          // const tempTimeout = request.type === 'TableRequest' ? 100 : DEFAULT_RESPONSE_TIMEOUT // for testing network error
-          const timer = setTimeout(
-            () => {
-              reject(new Error(`Response timed out: ${timeout}`))
-            },
-            timeout,
-            11,
-          )
-          socket.emit(eventName, request, (err, data) => {
-            clearTimeout(timer)
-            if (err) {
-              reject(err)
-            } else {
-              try {
-                resolve(JSON.parse(data))
-              } catch (err) {
-                resolve(true)
-              }
-            }
-          })
+    return new Promise((resolve, reject) => {
+      if (!this._socket) {
+        const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
+        socket.on('error', err => {
+          reject(err)
         })
+        socket.on('connect', () => {
+          socket.on('response', data => this.handleAutoResponse(data))
+          socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
+            return new Promise((resolve, reject) => {
+              const timer = setTimeout(() => reject(new Error(`Response timed out: ${timeout}`)), timeout)
+              if (socket.connected) {
+                socket.emit(eventName, request, (err, data) => {
+                  clearTimeout(timer)
+                  if (err) reject(err)
+                  else {
+                    try {
+                      resolve(JSON.parse(data))
+                    } catch (err) {
+                      resolve(true)
+                    }
+                  }
+                })
+              } else {
+                clearTimeout(timer)
+                //  Maybe try reconnecting to socket here
+                reject(new Error('Socket is not connected'))
+              }
+            })
+          }
+
+          this._socket = socket
+          resolve(this._socket)
+        })
+      } else {
+        resolve(this._socket)
       }
-      this._socket = socket
-    }
-    return this._socket
+    })
   }
 
   closeSocket() {
@@ -219,7 +222,13 @@ export class LobbyConnector extends BaseConnector {
   }
 
   getAutoResponseModules() {
-    return [lobbyRefreshCashGameList, lobbyGetUserCashierDetails, lobbyUpdateGameSettings, lobbyTourneyRefreshList]
+    return [
+      lobbyRefreshCashGameList,
+      lobbyGetUserCashierDetails,
+      lobbyUpdateGameSettings,
+      lobbyTourneyRefreshList,
+      lobbyLogout,
+    ]
   }
 
   getSession(): SessionData {

@@ -19,6 +19,7 @@ export const RootStoreModel = types
     sessionId: types.maybe(types.string),
     isLoggedIn: types.boolean,
     isLoading: types.boolean,
+    autoLogout: types.string,
     userId: types.maybe(types.number),
     loginError: types.string,
     UserInfoStore: types.optional(
@@ -51,6 +52,18 @@ export const RootStoreModel = types
     setData(data: any) {
       Object.keys(data).forEach(key => (self[key] = data[key]))
     },
+    setAutoLogout() {
+      self.autoLogout = new Date().toISOString()
+      // @ts-ignore
+      self.setData({
+        sessionId: '',
+        authToken: '',
+        userId: -1,
+        isLoggedIn: false,
+        loginError: '',
+      })
+      getEnv(self).removeLobbyConnector()
+    },
   }))
   .views(self => ({
     get environment() {
@@ -68,26 +81,23 @@ export const RootStoreModel = types
     },
   }))
   .actions(self => ({
-    authenticateUser: flow(function*(credentials) {
+    login: flow(function*(username, password) {
       try {
         self.setIsLoading(true)
-        const result = yield self.environment.api.login(credentials)
+        const result = yield self.environment.api.login(username, password)
         if (result.kind === 'ok' && result.data) {
           const { authToken, userId } = result.data
-          self.loginConnector.getSocket(authToken)
-          const loginSocketResponse = yield self.loginConnector.authenticate(
-            credentials.userName,
-            credentials.password,
-            authToken,
-          )
+          yield self.loginConnector.getSocket(authToken)
+          const loginSocketResponse = yield self.loginConnector.authenticate(username, password, authToken)
+
           if (loginSocketResponse.sessionId) {
             self.UserInfoStore.setUserData(loginSocketResponse)
             Storage.saveUserDataAsync(
               USER_DATA,
               userId.toString(),
               loginSocketResponse.sessionId.toString(),
-              credentials.userName.toString(),
-              credentials.password.toString(),
+              username.toString(),
+              password.toString(),
             ).catch(err => console.error(err))
             self.setData({
               sessionId: loginSocketResponse.sessionId,
@@ -98,16 +108,29 @@ export const RootStoreModel = types
               loginError: '',
             })
           }
+
+          const lobbyConnector = getEnv(self).getLobbyConnector({
+            SESSION_ID: loginSocketResponse.sessionId,
+            USERNAME: '',
+            USER_ID: userId,
+          })
+
+          yield lobbyConnector.getSocket()
+          const logoutListener = () => {
+            self.setAutoLogout()
+            lobbyConnector.removeListener('logout', logoutListener)
+          }
+          lobbyConnector.on('logout', logoutListener)
         } else {
           self.setLoginError('Login failed. Please try later')
           self.setIsLoading(false)
         }
       } catch (err) {
-        console.error('Login error: ', err)
+        console.log('Login error: ', err)
       }
     }),
 
-    validateSessionId: flow(function*() {
+    checkSession: flow(function*() {
       const userData = yield Storage.getLastUserDataAsync(USER_DATA)
       const sessionId = userData.userSession
       const userId = userData.userId
@@ -126,10 +149,12 @@ export const RootStoreModel = types
             loginError: '',
             isSessionVerified: true,
           })
+          // lobbyConnector.closeSocket()
+          // getEnv(self).removeLobbyConnector()
         }
 
-        // eslint-disable-next-line handle-callback-err
-        const errorListener = error => {
+        const errorListener = () => {
+          Storage.removeLastUserDataAsync(USER_DATA).catch(err => console.error(err))
           self.setData({
             sessionId: '',
             userId: -1,
@@ -137,16 +162,15 @@ export const RootStoreModel = types
             loginError: '',
             isSessionVerified: true,
           })
-          self.lobbyConnector.removeListener('connect_error', errorListener)
-          self.lobbyConnector.removeListener('cashierDetails', listener)
+          lobbyConnector.closeSocket()
+          getEnv(self).removeLobbyConnector()
         }
-
         try {
-          self.lobbyConnector.on('cashierDetails', listener)
-          self.lobbyConnector.on('connect_error', errorListener)
-          yield lobbyConnector.getUserCashierDetails(1)
+          const socket = yield lobbyConnector.getSocket()
+          if (socket.connected) listener()
+          else errorListener()
         } catch (err) {
-          errorListener(err)
+          errorListener()
         }
       } else {
         self.setSessionVerified(true)
@@ -158,7 +182,7 @@ export const RootStoreModel = types
         const result = yield self.environment.api.logout('')
         yield self.lobbyConnector.logout(1)
         if (result.kind === 'ok') {
-          // Storage.removeLastUserDataAsync(USER_DATA).catch(err => console.error(err))
+          Storage.removeLastUserDataAsync(USER_DATA).catch(err => console.error(err))
           self.setData({
             sessionId: '',
             authToken: '',
@@ -166,6 +190,7 @@ export const RootStoreModel = types
             isLoggedIn: false,
             loginError: '',
           })
+          getEnv(self).removeLobbyConnector()
         } else {
           self.setLoginError('error')
         }

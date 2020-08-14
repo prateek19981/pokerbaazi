@@ -2,7 +2,6 @@ import { LobbyConnector } from '../../connector'
 
 async function logout(this: LobbyConnector, gameType) {
   const session = this.getSession()
-  const socket = this.getSocket()
 
   const request = {
     type: 'LogoutRequest',
@@ -14,8 +13,8 @@ async function logout(this: LobbyConnector, gameType) {
   }
 
   try {
-    // this._session = null
-    await socket.emitAsync('request', request)
+    await this._socket.emitAsync('request', request)
+    this.closeSocket()
   } catch (err) {
     console.error('Error at logout: ', err)
     return err
@@ -28,7 +27,7 @@ function logoutResponseHandler(data) {
 
 export default {
   requestMethod: logout,
-  triggerAction: 'logoutResponse',
+  triggerAction: 'LogoutResponse',
   responseHandlers: [
     {
       processMethod: logoutResponseHandler,

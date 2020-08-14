@@ -83,7 +83,7 @@ const App: React.FunctionComponent = observer(() => {
       await initIcons()
       await initTheme(setRootTheme)
       const store = await setupRootStore(setRootStore)
-      await store.validateSessionId()
+      await store.checkSession()
     })()
   }, [])
 
