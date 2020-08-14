@@ -31,7 +31,7 @@ const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps> = observer(({ route }) => {
   const rootStore = useStores()
-  const { userName } = route.params
+  const { username } = route.params
   const [password, setPassword] = useState('')
   const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
   const navigation = useNavigation()
@@ -42,7 +42,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
     if (error && error.password) {
       setErrorMsgForPassword(error.password[0])
     } else {
-      rootStore.authenticateUser({ userName, password })
+      rootStore.login(username, password)
     }
   }
 
@@ -62,7 +62,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
   useEffect(() => {
     if (__DEV__) {
       ;(async () => {
-        const userPassword = await Storage.getUserPasswordByUserName(userName)
+        const userPassword = await Storage.getUserPasswordByUserName(username)
         setPassword(userPassword || '')
         setErrorMsgForPassword('')
       })()
@@ -78,7 +78,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
           <CardView style={styles.TopContainer}>
             <View style={styles.FormContainer}>
               <View style={styles.InputContainer}>
-                <Text style={styles.EmailText}>{userName}</Text>
+                <Text style={styles.EmailText}>{username}</Text>
                 <BetterInput
                   placeholder={'Enter Password'}
                   value={password}

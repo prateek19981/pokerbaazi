@@ -34,6 +34,7 @@ export async function setupRootStore(callback = null) {
     sessionId: '',
     userId: -1,
     loginError: '',
+    autoLogout: '',
   }
 
   // prepare the environment that will be associated with the RootStore.

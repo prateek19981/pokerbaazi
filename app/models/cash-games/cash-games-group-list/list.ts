@@ -45,6 +45,7 @@ export const CashGamesGroupListModel = types
   })
   .actions(self => {
     const fetch = flow(function*() {
+      yield self.lobbyConnector.getSocket()
       yield self.lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
     })
 
