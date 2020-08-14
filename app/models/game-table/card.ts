@@ -18,16 +18,16 @@ export const cardValues = [
 ]
 
 /**
- * Details of cards on the table
+ * Details of cards on the table.
  */
 export const CardModel = types.model('Card', {
   /**
-   *  Suit of the card
+   *  Suit of the card.
    */
   suit: types.enumeration(cardSuits),
 
   /**
-   *  Value of the card
+   *  Value of the card.
    */
   value: types.enumeration(cardValues),
 })
