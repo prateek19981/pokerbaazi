@@ -32,6 +32,26 @@ const getUserPasswordByUserName = async (userName) => {
   }
 }
 
+const updateUserSessionAsync = async (key: string, userId: string, newUserSession: string, options?: SecureStore.SecureStoreOptions) => {
+  try {
+    const storageData = await SecureStore.getItemAsync(key, options)
+    const parseData = JSON.parse(storageData)
+    const updatedData = parseData.map((item) => {
+      if (item.userId === userId) {
+        return {
+          ...item,
+          userSession: newUserSession,
+        }
+      } else {
+        return item
+      }
+    })
+    return updatedData
+  } catch (err) {
+    console.error(err)
+  }
+}
+
 const saveUserDataAsync = async (
   key: string,
   userId: string,
@@ -41,10 +61,10 @@ const saveUserDataAsync = async (
 ) => {
   try {
     const userData = { userId, userSession, userName, userPassword }
-    const loadedUserData = await getAllUserDataAsync(USER_DATA)
-    // console.warn('loadedUserData', loadedUserData)
-    if (!getUserById(loadedUserData, userId)) { loadedUserData.push(userData) }
-    await SecureStore.setItemAsync(key, JSON.stringify(loadedUserData))
+    const updatedData = await updateUserSessionAsync(USER_DATA, userId, userSession)
+    // console.warn('updatedData', updatedData)
+    if (!getUserById(updatedData, userId)) { updatedData.push(userData) }
+    await SecureStore.setItemAsync(key, JSON.stringify(updatedData))
   } catch (err) {
     console.error(err)
   }
