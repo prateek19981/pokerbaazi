@@ -26,7 +26,7 @@
       "react-native-push-notification": ["./app/services/notification/push-notification.d.ts"],
       "@react-native-firebase/messaging": ["./app/services/fcm/firebase.d.ts"],
       "react-native-code-push": ["./app/services/updater/react-native-code-push.d.ts"],
-      "react-native-fs": ["./app/services/updater/react-native-fs.d.ts"],
+      "react-native-fs": ["./app/services/updater/react-native-fs.d.ts"]
     }
   },
   "exclude": [
