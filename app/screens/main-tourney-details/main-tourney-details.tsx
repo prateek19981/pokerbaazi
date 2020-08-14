@@ -66,8 +66,13 @@ export const MainTourneyDetails: React.FunctionComponent = observer((props: Cash
   const buttonDetails = Presets[status] ? Presets[status] : Presets[8]
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      unsubscribe.current = subscribe(item.tournamentId, getServerId(item.serverId), item.gameType, item.serverURL)
+    const task = InteractionManager.runAfterInteractions(async () => {
+      unsubscribe.current = await subscribe(
+        item.tournamentId,
+        getServerId(item.serverId),
+        item.gameType,
+        item.serverURL,
+      )
     })
 
     return () => {
@@ -159,10 +164,7 @@ export const MainTourneyDetails: React.FunctionComponent = observer((props: Cash
 
   return (
     <View style={styles.MainContentContainer}>
-      <ScreenHeader
-        title={item.name}
-        rightComponent={getRightComponent()}
-      />
+      <ScreenHeader title={item.name} rightComponent={getRightComponent()} />
       <View style={styles.NavigatorContainer}>
         <Tab.Navigator
           initialLayout={styles.InitialLayout}

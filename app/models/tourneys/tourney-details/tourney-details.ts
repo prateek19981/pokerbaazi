@@ -1,4 +1,4 @@
-import { getParent, Instance, types } from 'mobx-state-tree'
+import { flow, getParent, Instance, types } from 'mobx-state-tree'
 import { Tourneys } from '../tourneys'
 import { TourneyPlayerEntryModel } from './player-entry'
 import { TourneyPrizeModel } from './prize'
@@ -99,7 +99,7 @@ export const MainTourneyDetailsModel = types
     },
   }))
   .actions(self => ({
-    subscribe(tournamentId, serverId, gameType, serverURL) {
+    subscribe: flow(function*(tournamentId, serverId, gameType, serverURL) {
       const tourneyConnector = self.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverURL)
       const stakeDetailsListener = data => {
         self.setData(data)
@@ -119,7 +119,7 @@ export const MainTourneyDetailsModel = types
         self.isLoading = true
         tourneyConnector.on('tournamentStakeDetails', stakeDetailsListener)
         tourneyConnector.on('MainTourneyDetailsResponse', mainTourneyDetailsListener)
-        tourneyConnector.getSocket()
+        yield tourneyConnector.getSocket()
         tourneyConnector.getDetails(tournamentId, serverId, gameType)
       } catch (err) {
         console.error('Error at getMainTourneyDetails: ', err)
@@ -128,7 +128,7 @@ export const MainTourneyDetailsModel = types
       }
 
       return unsubscribe
-    },
+    }),
 
     setTourneyRegistration(action, tournamentId, serverId, gameType, serverURL) {
       const tourneyConnector = self.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverURL)
