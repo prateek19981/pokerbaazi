@@ -21,7 +21,7 @@ import { Button } from 'react-native-elements'
 import { BetterInput, CardView } from '../../components'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import * as SecureStore from 'expo-secure-store'
-import { USER_NAME } from '../../models'
+// import { USER_NAME } from '../../models'
 import { Device } from '../../utils'
 import { Storage, USER_DATA } from '../../utils/secure-storage'
 

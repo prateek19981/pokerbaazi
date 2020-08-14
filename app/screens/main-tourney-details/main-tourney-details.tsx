@@ -52,7 +52,7 @@ const getServerId = serverId => {
   return +first[first.length - 1]
 }
 
-export const MainTourneyDetails: React.FunctionComponent = observer((props: CashGamesModalProps) => {
+export const MainTourneyDetails: React.FunctionComponent<CashGamesModalProps> = observer((props) => {
   const { item } = props.route.params
 
   const navigation = useNavigation()
