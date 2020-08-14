@@ -144,6 +144,7 @@ export const RootStoreModel = types
         const listener = () => {
           self.setData({
             sessionId,
+            userNickname: userData.userName,
             userId: +userId,
             isLoggedIn: true,
             loginError: '',

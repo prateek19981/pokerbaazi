@@ -45,6 +45,7 @@ const tabBarOptions = {
   },
   tabStyle: {
     marginTop: 6,
+    height: 50,
   },
   labelStyle: {
     fontSize: 10,
