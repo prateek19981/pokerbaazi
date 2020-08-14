@@ -14,7 +14,6 @@ module.exports = api => {
         alias["@react-native-firebase/messaging"] = "./app/services/fcm/firebase.d.ts"
         alias["react-native-code-push"] = "./app/services/updater/react-native-code-push.d.ts"
         alias["react-native-fs"] = "./app/services/updater/react-native-fs.d.ts"
-    
     } 
 
     const plugins = [
