@@ -112,7 +112,7 @@ export const MainTourneyDetailsModel = types
       const unsubscribe = () => {
         tourneyConnector.removeListener('tournamentStakeDetails', stakeDetailsListener)
         tourneyConnector.removeListener('MainTourneyDetailsResponse', mainTourneyDetailsListener)
-        self.lobbyConnector.removeTourneyConnector(tourneyConnector)
+        self.lobbyConnector && self.lobbyConnector.removeTourneyConnector(tourneyConnector)
       }
 
       try {

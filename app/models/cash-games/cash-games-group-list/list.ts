@@ -53,13 +53,15 @@ export const CashGamesGroupListModel = types
       self.isTimeoutError = false
       self.isLoading = true
 
-      const listener = (data) => {
+      const listener = data => {
         self.setList(data)
       }
 
       const unsubscribe = () => {
-        self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
-        self.lobbyConnector.removeListener('refreshCashGameGroup', listener)
+        if (self.lobbyConnector) {
+          self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
+          self.lobbyConnector.removeListener('refreshCashGameGroup', listener)
+        }
       }
 
       try {
