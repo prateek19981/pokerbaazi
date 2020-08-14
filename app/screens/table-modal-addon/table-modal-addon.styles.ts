@@ -16,10 +16,6 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
   },
-  Container: {
-    backgroundColor: colors.palette.white02,
-    minHeight: 150,
-  },
   Header: {
     borderBottomColor: colors.palette.black15,
     borderBottomWidth: 1,

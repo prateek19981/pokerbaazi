@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useRef, useState } from 'react'
-import { Animated, Image, InteractionManager, Keyboard, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, Image, InteractionManager, Keyboard, Text, TouchableOpacity, View, Alert } from 'react-native'
 
 import { useFocusEffect } from '@react-navigation/native'
 import * as ImagePicker from 'expo-image-picker'
@@ -34,7 +34,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
     if (Constants.platform.ios) {
       const { status } = await Permissions.askAsync(Permissions.CAMERA_ROLL)
       if (status !== 'granted') {
-        alert('Sorry, we need camera roll permissions to make this work!')
+        Alert.alert('Sorry, we need camera roll permissions to make this work!')
       }
     }
   }
@@ -60,9 +60,9 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
       })
       if (!result.cancelled) {
         if (type === 'front') {
-          setFrontImageSource(result.uri)
+          // setFrontImageSource(result.uri)
         } else {
-          setBackImageSource(result.uri)
+          // setBackImageSource(result.uri)
         }
       }
     } catch (error) {

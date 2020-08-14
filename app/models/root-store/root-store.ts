@@ -160,8 +160,7 @@ export const RootStoreModel = types
           // getEnv(self).removeLobbyConnector()
         }
 
-        const errorListener = (err) => {
-          console.warn('checkSession error', err)
+        const errorListener = () => {
           Storage.removeLastUserDataAsync(USER_DATA).catch(err => console.error(err))
           self.setData({
             sessionId: '',
@@ -178,7 +177,7 @@ export const RootStoreModel = types
           if (socket.connected) listener()
           else errorListener()
         } catch (err) {
-          errorListener(err)
+          errorListener()
         }
       } else {
         self.setSessionVerified(true)
