@@ -143,6 +143,12 @@ export const RootStoreModel = types
         })
 
         const listener = () => {
+          const userInfo = {
+            userName: userData.userName,
+            avatarNumber: self.UserInfoStore.avatarId,
+            loyaltyLevelText: self.UserInfoStore.userLevel,
+          }
+          self.UserInfoStore.setUserData(userInfo)
           self.setData({
             sessionId,
             userId: +userId,
@@ -154,7 +160,8 @@ export const RootStoreModel = types
           // getEnv(self).removeLobbyConnector()
         }
 
-        const errorListener = () => {
+        const errorListener = (err) => {
+          console.warn('checkSession error', err)
           Storage.removeLastUserDataAsync(USER_DATA).catch(err => console.error(err))
           self.setData({
             sessionId: '',
@@ -171,7 +178,7 @@ export const RootStoreModel = types
           if (socket.connected) listener()
           else errorListener()
         } catch (err) {
-          errorListener()
+          errorListener(err)
         }
       } else {
         self.setSessionVerified(true)

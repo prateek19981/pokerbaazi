@@ -3,6 +3,9 @@ import { useRef, useState } from 'react'
 import { Animated, Image, InteractionManager, Keyboard, Text, TouchableOpacity, View } from 'react-native'
 
 import { useFocusEffect } from '@react-navigation/native'
+import * as ImagePicker from 'expo-image-picker'
+import Constants from 'expo-constants'
+import * as Permissions from 'expo-permissions'
 
 import { styles } from './address-proof.styles'
 import Id from './assets/id-card.svg'
@@ -27,15 +30,45 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
   }))
   const documentTypeRef = documentType.map(() => useRef(null))
 
+  const getPermissionAsync = async () => {
+    if (Constants.platform.ios) {
+      const { status } = await Permissions.askAsync(Permissions.CAMERA_ROLL)
+      if (status !== 'granted') {
+        alert('Sorry, we need camera roll permissions to make this work!')
+      }
+    }
+  }
+
   useFocusEffect(
     React.useCallback(() => {
       const task = InteractionManager.runAfterInteractions(() => {
         documentRef.current.focus()
+        getPermissionAsync().catch(err => console.warn(err))
       })
 
       return () => task.cancel()
     }, []),
   )
+
+  const pickImage = async (type) => {
+    try {
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.All,
+        allowsEditing: true,
+        aspect: [4, 3],
+        quality: 1,
+      })
+      if (!result.cancelled) {
+        if (type === 'front') {
+          setFrontImageSource(result.uri)
+        } else {
+          setBackImageSource(result.uri)
+        }
+      }
+    } catch (error) {
+      console.log(error)
+    }
+  }
 
   return (
     <CardView style={styles.Container}>
@@ -74,11 +107,11 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
             !frontImageSource && styles.UploadDocumentWrapperBorder,
             styles.PlusButtonPosition,
           ]}
-          onPress={() => {}}
+          onPress={() => pickImage('front')}
           activeOpacity={0.75}
         >
           {frontImageSource ? (
-            <Image source={frontImageSource} style={styles.UploadDocumentUploadedImage} />
+            <Image source={{ uri: frontImageSource }} style={styles.UploadDocumentUploadedImage} />
           ) : (
             <>
               <Plus />
@@ -92,11 +125,11 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
             !backImageSource && styles.UploadDocumentWrapperBorder,
             styles.BackSideButtonPosition,
           ]}
-          onPress={() => {}}
+          onPress={() => pickImage('back')}
           activeOpacity={0.75}
         >
           {backImageSource ? (
-            <Image source={backImageSource} style={styles.UploadDocumentUploadedImage} />
+            <Image source={{ uri: backImageSource }} style={styles.UploadDocumentUploadedImage} />
           ) : (
             <>
               <Plus />

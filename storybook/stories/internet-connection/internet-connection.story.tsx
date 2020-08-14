@@ -7,6 +7,8 @@ import { InternetError, LobbyReconnectingLoader, InternetSlow } from '../../../a
 import { StyleSheet, View, ViewStyle, TouchableOpacity } from 'react-native'
 import { useState } from 'react'
 import { colors } from '../../../app/theme'
+import { useNavigation } from '@react-navigation/native'
+import { HeaderBackButton } from '@react-navigation/stack'
 
 declare const module
 
@@ -23,6 +25,22 @@ const styles = StyleSheet.create({
 
 export const InternetConnection: React.FunctionComponent = () => {
   const [indexComponent, setIndexComponent] = useState(-1)
+
+  const navigation = useNavigation()
+  navigation.setOptions({
+    headerLeft: () => (
+      <HeaderBackButton
+        tintColor={colors.palette.white}
+        onPress={() => {
+          if (indexComponent !== -1) {
+            setIndexComponent(-1)
+          } else {
+            navigation.goBack()
+          }
+        }}
+      />
+    ),
+  })
 
   const renderComponent = (index) => {
     switch (index) {
