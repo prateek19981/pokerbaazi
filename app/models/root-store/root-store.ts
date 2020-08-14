@@ -54,6 +54,15 @@ export const RootStoreModel = types
     },
     setAutoLogout() {
       self.autoLogout = new Date().toISOString()
+      // @ts-ignore
+      self.setData({
+        sessionId: '',
+        authToken: '',
+        userId: -1,
+        isLoggedIn: false,
+        loginError: '',
+      })
+      getEnv(self).removeLobbyConnector()
     },
   }))
   .views(self => ({

@@ -128,7 +128,6 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       if (!this._socket) {
         const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
         socket.on('error', err => {
-          console.log('Error from openSocket', err)
           reject(err)
         })
         socket.on('connect', () => {
