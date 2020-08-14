@@ -42,4 +42,4 @@ export const GuestScreens: React.FunctionComponent = () => {
 }
 
 storiesOf('Poker Story', module)
-  .add('Guest', () => (<GuestScreens/>))
+  .add('Guest Screens', () => (<GuestScreens/>))

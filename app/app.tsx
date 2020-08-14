@@ -22,9 +22,6 @@ import { RootStore, RootStoreProvider, setupRootStore } from './models'
 import * as SplashScreen from 'expo-splash-screen'
 import { AppUpdate } from './screens'
 
-import { AudioPlayer } from '@app/utils'
-import sounds from '../storybook/stories/audio-player/assets/sounds'
-
 // See: https://github.com/mobxjs/mobx-react-lite/#observer-batching
 import 'mobx-react-lite/batchingForReactNative'
 
@@ -78,7 +75,6 @@ const App: React.FunctionComponent = observer(() => {
   useEffect(() => {
     (async () => {
       SplashScreen.preventAutoHideAsync()
-      await AudioPlayer.loadSounds(sounds)
       await initFonts()
       await initIcons()
       await initTheme(setRootTheme)

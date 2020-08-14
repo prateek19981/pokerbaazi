@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ViewStyle, StyleSheet, View } from 'react-native'
+import { ScrollView, StyleSheet, ViewStyle } from 'react-native'
 
 export interface StoryProps {
   children?: React.ReactNode
@@ -13,8 +13,8 @@ const styles = StyleSheet.create({
 
 export function Story(props: StoryProps) {
   return (
-    <View style={styles.Container}>
+    <ScrollView style={styles.Container}>
       {props.children}
-    </View>
+    </ScrollView>
   )
 }
