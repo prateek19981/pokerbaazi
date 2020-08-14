@@ -8,11 +8,5 @@ declare const module
 
 if (!env.IS_DEV) {
   storiesOf('Poker Story', module)
-    .add('Services', () => (
-      <Story>
-        <UseCase text="Services">
-          <ServicesScreen/>
-        </UseCase>
-      </Story>
-    ))
+    .add('Services', () => (<ServicesScreen/>))
 }

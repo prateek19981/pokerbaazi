@@ -10,7 +10,7 @@ export const ServicesScreen: React.FunctionComponent = () => {
   return (
     <SafeAreaView style={styles.conteiner}>
       <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'} />
-      <ScrollView >
+      <ScrollView>
         <BranchService/>
         <FCMService/>
         <NotificationsService/>
