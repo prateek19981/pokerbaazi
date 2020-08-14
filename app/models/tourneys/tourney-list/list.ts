@@ -92,8 +92,10 @@ export const TourneyListModel = types
       }
 
       const unsubscribe = () => {
-        self.lobbyConnector.removeListener('tourneyGroupListResponse', groupListListener)
-        self.lobbyConnector.removeListener('refreshTourneyList', refreshTourneyListListener)
+        if (self.lobbyConnector) {
+          self.lobbyConnector.removeListener('tourneyGroupListResponse', groupListListener)
+          self.lobbyConnector.removeListener('refreshTourneyList', refreshTourneyListListener)
+        }
       }
 
       try {

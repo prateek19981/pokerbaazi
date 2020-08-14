@@ -18,11 +18,7 @@ export const CashGamesTableListModel = types
       return getParent<CashGames>(self).lobbyConnector
     },
     get filteredList() {
-      if (
-        self.filterDetails.headsUp ||
-        self.filterDetails.hideFullTables ||
-        self.filterDetails.runItTwice
-      ) {
+      if (self.filterDetails.headsUp || self.filterDetails.hideFullTables || self.filterDetails.runItTwice) {
         return self.list.filter(item => {
           let isAllowed = true
 
@@ -50,17 +46,12 @@ export const CashGamesTableListModel = types
     return { setList }
   })
   .actions(self => {
-    const getCashGameTableList = flow(function*(
-      gameId: number,
-      gameType: number,
-      coinType: number,
-      bigBlind: number,
-    ) {
+    const getCashGameTableList = flow(function*(gameId: number, gameType: number, coinType: number, bigBlind: number) {
       self.isLoading = true
 
       const listener = data => {
         self.setList(data)
-        self.lobbyConnector.removeListener('cashGameTableListResponse', listener)
+        self.lobbyConnector && self.lobbyConnector.removeListener('cashGameTableListResponse', listener)
       }
       try {
         self.lobbyConnector.on('cashGameTableListResponse', listener)
