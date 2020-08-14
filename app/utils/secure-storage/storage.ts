@@ -65,7 +65,7 @@ const removeLastUserDataAsync = async (key: string, options?: SecureStore.Secure
   try {
     const storageData = await SecureStore.getItemAsync(key, options)
     const parseData = JSON.parse(storageData)
-    parseData.pop()
+    if (parseData.length > 2) { parseData.pop() }
     await SecureStore.setItemAsync(key, JSON.stringify(parseData))
   } catch (err) {
     console.error(err)
