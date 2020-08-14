@@ -28,8 +28,12 @@ export class Environment {
     return this.lobbyConnector
   }
 
+  removeLobbyConnector() {
+    this.lobbyConnector && (this.lobbyConnector = null)
+  }
+
   getLoginConnector() {
-    if (!this.lobbyConnector) {
+    if (!this.loginConnector) {
       this.loginConnector = new LoginConnector(config)
     }
     return this.loginConnector

@@ -40,7 +40,6 @@ function cashierDetailsResponseHandler(response) {
 }
 
 async function getUserCashierDetails(this: LobbyConnector, gameType) {
-  const socket = await this.getSocket()
   const session = this.getSession()
 
   const request = {
@@ -53,7 +52,7 @@ async function getUserCashierDetails(this: LobbyConnector, gameType) {
   }
 
   try {
-    await socket.emitAsync('request', request)
+    await this._socket.emitAsync('request', request)
   } catch (err) {
     throw new Error('Error at getUserCashierDetails: ' + err)
   }
