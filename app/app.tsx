@@ -74,7 +74,7 @@ const App: React.FunctionComponent = observer(() => {
   // First part of initialization:  async loading actions, like loading fonts and RootStore
   useEffect(() => {
     (async () => {
-      SplashScreen.preventAutoHideAsync()
+      await SplashScreen.preventAutoHideAsync()
       await initFonts()
       await initIcons()
       await initTheme(setRootTheme)
