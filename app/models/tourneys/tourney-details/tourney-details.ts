@@ -56,7 +56,7 @@ export const MainTourneyDetailsModel = types
             self[key] = data[key]
           })
       } catch (e) {
-        console.log('Error: ', data, e)
+        console.error('Error: ', data, e)
       }
       self.isLoading = false
     },

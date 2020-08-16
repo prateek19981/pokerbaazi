@@ -1,4 +1,4 @@
-import { flow, getEnv, IModelType, Instance, types } from 'mobx-state-tree'
+import { flow, getEnv, IModelType, Instance, SnapshotOut, SnapshotOrInstance, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
 import { SECURE_STORAGE_USER_DATA, SecureStorage } from '../../utils/secure-storage'
 import { UserInformationModel, userInformationModelDefaultValue } from '../user-info'
@@ -127,7 +127,7 @@ export const RootStoreModel = types
           self.setIsLoading(false)
         }
       } catch (err) {
-        console.log('Login error: ', err)
+        console.error('Login error: ', err)
       }
     }),
 
@@ -237,9 +237,9 @@ export interface RootStore extends Instance<typeof RootStoreModel> {
 /**
  * The data of a RootStore.
  */
-// export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {}
+export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {}
 
 /**
  * The data and snapshots of a RootStore.
  */
-// export interface RootStoreSnapshotOrInstance extends SnapshotOrInstance<typeof RootStoreModel> {}
+export interface RootStoreSnapshotOrInstance extends SnapshotOrInstance<typeof RootStoreModel> {}

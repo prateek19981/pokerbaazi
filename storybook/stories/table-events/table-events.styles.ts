@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  disabled: {
+  Disabled: {
     opacity: 0.5
-  }
+  },
 })

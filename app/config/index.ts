@@ -15,7 +15,7 @@ const MODE = {
   IS_RELEASE: mergedConfig.MODE === 'release',
 }
 
-module.exports = {
+export default {
   ...MODE,
   ...mergedConfig,
   // for dev

@@ -22,7 +22,7 @@ import LeaderboardsIcon from './assets/leaderboards.svg'
 import HandHistoryIcon from './assets/hand-history.svg'
 import HelpDeskIcon from './assets/help-desk.svg'
 import ArrowIcon from './assets/arrow.svg'
-import env from '@config/env'
+import config from '@config'
 
 import { IconAvatar } from '../../components'
 
@@ -75,7 +75,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
         <TouchableOpacity onPress={onPressLogout} style={styles.Button}><HandHistoryIcon/><Text style={styles.MenuItemText}>Logout</Text></TouchableOpacity>
       </ScrollView>
       <Divider/>
-      {env.IS_RELEASE ? (
+      {config.IS_RELEASE ? (
         <View style={styles.HelpContainer}>
           <View style={styles.HelpIconText}>
             <HelpDeskIcon/>

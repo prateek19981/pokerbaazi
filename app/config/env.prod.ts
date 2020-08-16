@@ -1,4 +1,4 @@
-module.exports = {
+export default {
   // Auth API
   API_URL: 'https://prodmain.pokerbaazi.com:80',
   API_TIMEOUT: 10000,

@@ -66,7 +66,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
         }
       }
     } catch (error) {
-      console.log(error)
+      console.error(error)
     }
   }
 

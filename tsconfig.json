@@ -75,7 +75,7 @@
     "./storybook",
     "./typings",
     "./index.js",
-    "./App.js",
+    "./App.tsx",
     "./jest.config.js",
     "./wdio.config.js"
   ]

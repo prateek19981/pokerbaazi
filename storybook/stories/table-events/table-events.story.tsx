@@ -7,7 +7,7 @@ import { useStores } from '../../../app/models'
 import { Screen } from './screen'
 import Plus from './assets/plus.svg'
 import Minus from './assets/minus.svg'
-import { styles } from './common.styles'
+import { styles } from './table-events.styles'
 
 declare const module
 
@@ -71,13 +71,13 @@ storiesOf('Poker Story', module).add('Table Events', () => {
           <TouchableOpacity
             onPress={joinSimilar}
             disabled={joinSimilarDisabled}
-            style={joinSimilarDisabled && styles.disabled}
+            style={joinSimilarDisabled && styles.Disabled}
           >
             <Plus fill={'white'} />
           </TouchableOpacity>
           <TouchableOpacity
             disabled={leaveTableDisabled}
-            style={leaveTableDisabled && styles.disabled}
+            style={leaveTableDisabled && styles.Disabled}
             onPress={leaveTable}
           >
             <Minus fill={'white'} />
@@ -101,7 +101,7 @@ storiesOf('Poker Story', module).add('Table Events', () => {
     </Tab.Navigator>
   ) : (
     <View style={styles.Empty}>
-      <Text> Please log in and try again</Text>
+      <Text>Please log in and try again</Text>
     </View>
   )
 })
