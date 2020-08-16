@@ -1,12 +1,12 @@
 import * as React from 'react'
 import { useNavigation } from '@react-navigation/native'
-import { Image, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { Image, ScrollView, StatusBar, Text, View } from 'react-native'
 import { styles } from './app-debug.styles'
 import ArrowIcon from './assets/arrow.svg'
 import { CardView } from '../../components'
-import { getVersion } from '../../utils'
-import { useStores } from '../../models'
-import { colors } from '../../theme'
+import { getVersion } from '@utils'
+import { useStores } from '@models'
+import { colors } from '@theme'
 import { observer } from 'mobx-react-lite'
 
 const door = require('./assets/door.png')

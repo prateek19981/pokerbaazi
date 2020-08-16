@@ -5,7 +5,7 @@ import debounce from 'lodash/debounce'
 import { PanGestureHandler, State, TapGestureHandler } from 'react-native-gesture-handler'
 import { RangeSliderProps } from './range-slider.props'
 import { styles } from './range-slider.styles'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 

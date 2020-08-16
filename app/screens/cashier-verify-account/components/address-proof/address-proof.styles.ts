@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../../../theme'
+import { colors, fonts } from '@theme'
 
 const FontSizeAndFamily = { fontSize: 12, fontFamily: fonts.regular }
 const SubFontSizeAndFamily = {

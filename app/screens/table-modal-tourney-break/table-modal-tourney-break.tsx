@@ -5,7 +5,7 @@ import { styles } from './table-modal-tourney-break.styles'
 import { useObserver } from 'mobx-react-lite'
 import Break from './assets/break.svg'
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 
 export interface ModalTournamentBreakProps {
   onClose?: () => void

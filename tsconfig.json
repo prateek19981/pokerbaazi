@@ -19,24 +19,64 @@
     "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@app/*": ["./app/*"],
-      "@config/*": ["./app/config/*"],
-      "react-native-branch": ["./storybook/stories/services-screen/react-native-branch.d.ts"],
-      "@react-native-community/push-notification-ios": ["./app/services/notification/push-notification-ios.d.ts"],
-      "react-native-push-notification": ["./app/services/notification/push-notification.d.ts"],
-      "@react-native-firebase/messaging": ["./app/services/fcm/firebase.d.ts"],
-      "react-native-code-push": ["./app/services/updater/react-native-code-push.d.ts"],
-      "react-native-fs": ["./app/services/updater/react-native-fs.d.ts"]
+      "@app": [
+        "./app"
+      ],
+      "@components": [
+        "./app/components"
+      ],
+      "@config": [
+        "./app/config"
+      ],
+      "@models": [
+        "./app/models"
+      ],
+      "@navigation": [
+        "./app/navigation"
+      ],
+      "@services": [
+        "./app/services"
+      ],
+      "@screens": [
+        "./app/screens"
+      ],
+      "@theme": [
+        "./app/theme"
+      ],
+      "@utils": [
+        "./app/utils"
+      ],
+      "react-native-branch": [
+        "./typings/react-native-branch.d.ts"
+      ],
+      "@react-native-community/push-notification-ios": [
+        "./typings/push-notification-ios.d.ts"
+      ],
+      "react-native-push-notification": [
+        "./typings/push-notification.d.ts"
+      ],
+      "@react-native-firebase/messaging": [
+        "./typings/firebase.d.ts"
+      ],
+      "react-native-code-push": [
+        "./typings/react-native-code-push.d.ts"
+      ],
+      "react-native-fs": [
+        "./typings/react-native-fs.d.ts"
+      ]
     }
   },
   "exclude": [
     "node_modules"
   ],
   "include": [
-    "app",
-    "templates",
-    "test",
-    "storybook",
-    "custom.d.ts"
+    "./app",
+    "./test",
+    "./storybook",
+    "./typings",
+    "./index.js",
+    "./App.js",
+    "./jest.config.js",
+    "./wdio.config.js"
   ]
 }

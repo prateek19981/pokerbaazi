@@ -1,17 +1,17 @@
-import React, { useMemo, useEffect, useRef } from 'react'
-import { Image, Text, TouchableOpacity, View, InteractionManager } from 'react-native'
+import React, { useEffect, useMemo, useRef } from 'react'
+import { Image, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useNavigation } from '@react-navigation/native'
 import { Tooltip } from 'react-native-elements'
 import { observer } from 'mobx-react-lite'
 
 import { Details, Entries, Prize, Tables } from './components'
-import { useStores } from '@app/models'
+import { useStores } from '@models'
 
 import { styles } from './main-tourney-details.styles'
 import Presets from './main-tourney-details.presets'
 
-import { colors } from '@app/theme'
+import { colors } from '@theme'
 import { CardView, IconHeader, ScreenHeader } from '../../components'
 
 import ArrowForwardIcon from './assets/icon/ios-arrow-forward.svg'

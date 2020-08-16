@@ -1,12 +1,12 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, Image, Easing, Text } from 'react-native'
+import { Animated, Image, Text } from 'react-native'
 import * as SplashScreen from 'expo-splash-screen'
-import { timing } from '../../theme'
+import { timing } from '@theme'
 import { isFunction } from 'lodash'
-import { styles, LOGO_TRANSLATE_Y } from './app-update.styles'
+import { LOGO_TRANSLATE_Y, styles } from './app-update.styles'
 import IntroScreenProps from './app-update.props'
 import { ProgressBar } from '../../components'
-import { Device } from '../../utils'
+import { Device } from '@utils'
 
 import { Carousel } from './components/carousel/carousel'
 

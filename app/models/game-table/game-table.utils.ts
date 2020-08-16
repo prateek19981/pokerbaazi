@@ -1,5 +1,5 @@
-import * as TABLE_METHODS from '../table-methods'
-import * as TABLE_EVENTS from '../../../utils/animation-events'
+import * as TABLE_METHODS from './table-methods'
+import * as TABLE_EVENTS from '../animation-events'
 
 export const getNumberOfCards = (gameType: number) => {
   switch (gameType) {

@@ -1,12 +1,12 @@
 import { Platform } from 'react-native'
 import get from 'lodash/get'
 
-import { Storage } from '../../utils/storage'
+import { AsyncStorage } from '@utils'
 
 import { UpdaterApk } from './update-apk'
 import { UpdaterIpa } from './update-ipa'
 import { UpdaterCodePush } from './update-code-push'
-import { isTrueString, isSkippedVersion } from './utils'
+import { isSkippedVersion, isTrueString } from './utils'
 
 const ROOT_STORAGE_KEY = 'UPDATE_VERSION_SKIP'
 
@@ -34,7 +34,7 @@ export class Updater {
   private readonly options: Options
   private updater: UpdaterApk | UpdaterIpa | UpdaterCodePush
   private skippedVersions: { [key: string]: string[] }
-  private updaters: {
+  private readonly updaters: {
     apk: UpdaterApk,
     ipa: UpdaterIpa,
     app: UpdaterCodePush,
@@ -68,7 +68,7 @@ export class Updater {
   public async checkForUpdate() {
     const updatersKeys = this.getKeysUpdaters()
 
-    this.skippedVersions = (await Storage.load(ROOT_STORAGE_KEY)) || {}
+    this.skippedVersions = (await AsyncStorage.load(ROOT_STORAGE_KEY)) || {}
 
     const res = await Promise.all(
       updatersKeys.map(key => {
@@ -131,7 +131,7 @@ export class Updater {
           this.skippedVersions[this.type] = []
         }
         this.skippedVersions[this.type].push(this.version)
-        await Storage.save(ROOT_STORAGE_KEY, this.skippedVersions)
+        await AsyncStorage.save(ROOT_STORAGE_KEY, this.skippedVersions)
       } catch (err) {
         console.log('Updater skip:', err)
       }

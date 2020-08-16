@@ -4,7 +4,7 @@ import { ScrollView, Text, View } from 'react-native'
 import { styles } from './bonuses.styles'
 import { FilterButtons } from '../real-cash/real-cash'
 import { CardView } from '../../../../components'
-import { colors } from '../../../../theme'
+import { colors } from '@theme'
 
 export interface BonusScreenProps {
 }

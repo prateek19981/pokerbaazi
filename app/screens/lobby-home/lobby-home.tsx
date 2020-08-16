@@ -4,13 +4,13 @@ import Svg, { Ellipse } from 'react-native-svg'
 import { DrawerActions, TabActions, useIsFocused, useNavigation } from '@react-navigation/native'
 
 import { CardView, Carousel, IconHeader, Pagination, ScreenHeader } from '../../components'
-import { colors } from '../../theme'
-import { Device } from '../../utils'
+import { colors } from '@theme'
+import { Device } from '@utils'
 
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { MainCard, TinyCard } from './components'
 import { observer } from 'mobx-react-lite'
-import { useStores } from '../../models'
+import { useStores } from '@models'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void

@@ -2,7 +2,7 @@ import React, { FunctionComponent as Component, memo, useState } from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-theme.styles'
 import Modal from 'react-native-modal'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 
 const sheart13 = require('./assets/heart-13.png')
 const club4 = require('./assets/club-4.png')

@@ -15,7 +15,7 @@ import { CardView } from '../../../../components'
 import Presets from './list-item.presets'
 
 import TournamentCardIcon from './assets'
-import { colors } from '../../../../theme'
+import { colors } from '@theme'
 import { addKLCToNumber, getDate, getTime } from '../../../../utils/format'
 
 const cashGamesPlayersIcon = require('./assets/cash-games-players-icon.png')

@@ -1,5 +1,5 @@
-import { TextStyle, ViewStyle, ImageStyle, StyleSheet } from 'react-native'
-import { colors, fonts } from '../../../../theme'
+import { StyleSheet, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   CardWrapper: {

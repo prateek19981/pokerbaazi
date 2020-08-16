@@ -1,5 +1,8 @@
-import * as SecureStore from 'expo-secure-store'
-import { USER_DATA } from './constants'
+import * as RealSecureStore from 'expo-secure-store'
+
+export const SECURE_STORAGE_USER_SESSION_ID = 'USER_SESSION_ID'
+export const SECURE_STORAGE_USER_ID = 'USER_ID'
+export const SECURE_STORAGE_USER_DATA = 'USER_DATA'
 
 interface InterfaceUserData {
   userId: string,
@@ -8,9 +11,9 @@ interface InterfaceUserData {
   userPassword: string,
 }
 
-const getAllUserDataAsync = async (key: string, options?: SecureStore.SecureStoreOptions): Promise<Array<InterfaceUserData>> => {
+const getAllUserDataAsync = async (key: string, options?: RealSecureStore.SecureStoreOptions): Promise<Array<InterfaceUserData>> => {
   try {
-    const storageData = await SecureStore.getItemAsync(key, options)
+    const storageData = await RealSecureStore.getItemAsync(key, options)
     const parsedAllUserData = JSON.parse(storageData)
     return parsedAllUserData || []
   } catch {
@@ -23,7 +26,7 @@ const getUserById = (loadedUserData, userId) => {
 }
 
 const getUserPasswordByUserName = async (userName) => {
-  const loadedUserData = await getAllUserDataAsync(USER_DATA)
+  const loadedUserData = await getAllUserDataAsync(SECURE_STORAGE_USER_DATA)
   const user = loadedUserData && loadedUserData.find(item => item.userName === userName)
   if (user) {
     return user.userPassword
@@ -32,9 +35,9 @@ const getUserPasswordByUserName = async (userName) => {
   }
 }
 
-const updateUserSessionAsync = async (key: string, userId: string, newUserSession: string, options?: SecureStore.SecureStoreOptions) => {
+const updateUserSessionAsync = async (key: string, userId: string, newUserSession: string, options?: RealSecureStore.SecureStoreOptions) => {
   try {
-    const storageData = await SecureStore.getItemAsync(key, options)
+    const storageData = await RealSecureStore.getItemAsync(key, options)
     const parseData = JSON.parse(storageData)
     return parseData && parseData.map((item) => {
       if (item.userId === userId) {
@@ -60,21 +63,21 @@ const saveUserDataAsync = async (
 ) => {
   try {
     const userData = { userId, userSession, userName, userPassword }
-    const updatedData = await updateUserSessionAsync(USER_DATA, userId, userSession)
+    const updatedData = await updateUserSessionAsync(SECURE_STORAGE_USER_DATA, userId, userSession)
     // console.warn('updatedData', updatedData)
     if (!getUserById(updatedData, userId)) {
       updatedData && updatedData.push(userData)
     }
-    await SecureStore.setItemAsync(key, JSON.stringify(updatedData))
+    await RealSecureStore.setItemAsync(key, JSON.stringify(updatedData))
   } catch (err) {
     console.error(err)
   }
 }
 
-const getLastUserDataAsync = async (key: string, options?: SecureStore.SecureStoreOptions): Promise<InterfaceUserData> => {
+const getLastUserDataAsync = async (key: string, options?: RealSecureStore.SecureStoreOptions): Promise<InterfaceUserData> => {
   const DEFAULT_DATA = { userId: null, userSession: null, userName: null, userPassword: null }
   try {
-    const storageData = await SecureStore.getItemAsync(key, options)
+    const storageData = await RealSecureStore.getItemAsync(key, options)
     const parseData = JSON.parse(storageData)
     return parseData ? parseData[parseData.length - 1] || DEFAULT_DATA : []
   } catch {
@@ -82,28 +85,28 @@ const getLastUserDataAsync = async (key: string, options?: SecureStore.SecureSto
   }
 }
 
-const removeLastUserDataAsync = async (key: string, options?: SecureStore.SecureStoreOptions) => {
+const removeLastUserDataAsync = async (key: string, options?: RealSecureStore.SecureStoreOptions) => {
   try {
-    const storageData = await SecureStore.getItemAsync(key, options)
+    const storageData = await RealSecureStore.getItemAsync(key, options)
     const parseData = JSON.parse(storageData)
     if (parseData && parseData.length > 2) {
       parseData.pop()
     }
-    await SecureStore.setItemAsync(key, JSON.stringify(parseData))
+    await RealSecureStore.setItemAsync(key, JSON.stringify(parseData))
   } catch (err) {
     console.error(err)
   }
 }
 
-const getItemAsync = async (key: string, options?: SecureStore.SecureStoreOptions): Promise<string | null> => {
+const getItemAsync = async (key: string, options?: RealSecureStore.SecureStoreOptions): Promise<string | null> => {
   try {
-    return await SecureStore.getItemAsync(key, options)
+    return await RealSecureStore.getItemAsync(key, options)
   } catch {
     return null
   }
 }
 
-export const Storage = {
+export const SecureStorage = {
   saveUserDataAsync,
   getLastUserDataAsync,
   getUserPasswordByUserName,

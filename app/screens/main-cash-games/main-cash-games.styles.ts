@@ -1,6 +1,6 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
-import { Device } from '../../utils'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 const viewportWidth = Device.screenWidth
 const viewportHeight = Device.screenHeight

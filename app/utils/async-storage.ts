@@ -1,4 +1,4 @@
-import AsyncStorage from '@react-native-community/async-storage'
+import RealAsyncStorage from '@react-native-community/async-storage'
 
 /**
  * Loads a string from storage.
@@ -7,7 +7,7 @@ import AsyncStorage from '@react-native-community/async-storage'
  */
 const loadString = async (key: string): Promise<string | null> => {
   try {
-    return await AsyncStorage.getItem(key)
+    return await RealAsyncStorage.getItem(key)
   } catch {
     // not sure why this would fail... even reading the RN docs I'm unclear
     return null
@@ -22,7 +22,7 @@ const loadString = async (key: string): Promise<string | null> => {
  */
 const saveString = async (key: string, value: string): Promise<boolean> => {
   try {
-    await AsyncStorage.setItem(key, value)
+    await RealAsyncStorage.setItem(key, value)
     return true
   } catch {
     return false
@@ -36,7 +36,7 @@ const saveString = async (key: string, value: string): Promise<boolean> => {
  */
 const load = async (key: string): Promise<any | null> => {
   try {
-    const almostThere = await AsyncStorage.getItem(key)
+    const almostThere = await RealAsyncStorage.getItem(key)
     return JSON.parse(almostThere)
   } catch {
     // console.error('error from load method of Async Storage in storage.ts')
@@ -52,7 +52,7 @@ const load = async (key: string): Promise<any | null> => {
  */
 const save = async (key: string, value: any): Promise<boolean> => {
   try {
-    await AsyncStorage.setItem(key, JSON.stringify(value))
+    await RealAsyncStorage.setItem(key, JSON.stringify(value))
     return true
   } catch {
     return false
@@ -66,7 +66,7 @@ const save = async (key: string, value: any): Promise<boolean> => {
  */
 const remove = async (key: string): Promise<void> => {
   try {
-    await AsyncStorage.removeItem(key)
+    await RealAsyncStorage.removeItem(key)
   } catch {
   }
 }
@@ -76,12 +76,12 @@ const remove = async (key: string): Promise<void> => {
  */
 const clear = async (): Promise<void> => {
   try {
-    await AsyncStorage.clear()
+    await RealAsyncStorage.clear()
   } catch {
   }
 }
 
-export const Storage = {
+export const AsyncStorage = {
   loadString,
   saveString,
   load,

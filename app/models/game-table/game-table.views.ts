@@ -1,5 +1,5 @@
 import { getParent } from 'mobx-state-tree'
-import { RootStore } from '@app/models'
+import { RootStore } from '@models'
 
 export const tableViews = self => ({
   get lobbyConnector() {

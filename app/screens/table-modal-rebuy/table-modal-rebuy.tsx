@@ -1,10 +1,10 @@
-import React, { FunctionComponent as Component, useEffect, useState, memo } from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
+import React, { FunctionComponent as Component, memo, useEffect, useState } from 'react'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-rebuy.styles'
 import { TableModalRebuyProps } from './table-modal-rebuy.props'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import Modal from 'react-native-modal'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 
 export const TableModalRebuy: Component<TableModalRebuyProps> = memo(({ routeKey, ...props }) => {
   const [progressPercents, setProgressPercents] = useState(0)

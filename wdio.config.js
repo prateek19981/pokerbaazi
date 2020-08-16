@@ -58,13 +58,13 @@ const locallyConfig = {
   }
 }
 
-const webdriverConfig: any = {
+const wdioConfig: any = {
   logLevel: 'error',
   coloredLogs: true,
   connectionRetryCount: 3,
   waitforTimeout: 360000,
   connectionRetryTimeout: 360000,
-  ...(process.env.BROWSERSTACK ? browserstackConfig : locallyConfig)
+  ...(process.env.BROWSERSTACK ? browserstackConfig : locallyConfig),
 }
 
-export default webdriverConfig
+export default wdioConfig

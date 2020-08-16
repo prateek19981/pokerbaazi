@@ -3,8 +3,8 @@ import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
-import { useStores } from '../../models'
-import { Device, getVersion } from '../../utils'
+import { useStores } from '@models'
+import { Device, getVersion } from '@utils'
 import { Divider } from 'react-native-elements'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
@@ -25,7 +25,6 @@ import ArrowIcon from './assets/arrow.svg'
 import env from '@config/env'
 
 import { IconAvatar } from '../../components'
-import { useEffect } from 'react'
 
 const userLevel = require('./assets/user-level.png')
 const bug = require('./assets/bug.png')

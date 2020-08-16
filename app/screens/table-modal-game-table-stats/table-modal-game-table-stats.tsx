@@ -1,10 +1,10 @@
 import React, { FunctionComponent as Component, memo } from 'react'
-import { View, Text, FlatList, Image } from 'react-native'
+import { FlatList, Image, Text, View } from 'react-native'
 import { styles } from './table-modal-game-table-stats.styles'
 import { observer, useObserver } from 'mobx-react-lite'
 import data from './data/data.json'
 import Modal from 'react-native-modal'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 import Svg, { Circle } from 'react-native-svg'
 
 const stats = require('./assets/stats.png')

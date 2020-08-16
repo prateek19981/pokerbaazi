@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { styles } from './tables.styles'
 
 import TableNumbericon from '../../assets/icon/table-number-icon.svg'
-import { useStores } from '../../../../models'
+import { useStores } from '@models'
 import { CardView } from '../../../../components'
 
 const userIcon = require('../../assets/user.png')

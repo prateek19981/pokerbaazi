@@ -1,24 +1,24 @@
-import React, { useState, FunctionComponent, useRef, useCallback } from 'react'
-import { Animated, Easing, Text, TouchableOpacity, View, TouchableWithoutFeedback } from 'react-native'
+import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
+import { Animated, Easing, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { CheckBox, Header } from 'react-native-elements'
+import { CheckBox } from 'react-native-elements'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
 import toLower from 'lodash/toLower'
 
 import { RangeSlider, ScreenHeader } from '../../components'
-import { colors } from '../../theme'
-import { useStores } from '../../models'
-import { Device, getMoneyValue } from "../../utils"
+import { colors } from '@theme'
+import { useStores } from '@models'
+import { Device, getMoneyValue } from '@utils'
 
-import { styles, MENU_ITEM_HEIGHT } from './main-tourney-filter-modal.styles'
+import { MENU_ITEM_HEIGHT, styles } from './main-tourney-filter-modal.styles'
 import { MainTourneyFilterModalProps } from './main-tourney-filter-modal.props'
 import {
-  _formatFilterValues,
-  _gameTypeFilterValues,
   _categoryFilterValues,
   _filterOptions,
+  _formatFilterValues,
+  _gameTypeFilterValues,
   _sortByValues,
 } from './main-tourney-filter-modal.presets'
 

@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { PieChartProps } from './pie-chart.props'
 import { styles } from './pie-chart.styles'
 import Svg, { Circle } from 'react-native-svg'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 
 const PieChartInternal: React.FunctionComponent<PieChartProps> = props => {
   const {

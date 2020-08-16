@@ -1,10 +1,8 @@
 import * as React from 'react'
-import { Alert, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-
-import { colors } from '../../../app/theme'
 import { styles } from './guest-reset-password.styles'
-import { Device } from '../../utils'
+import { Device } from '@utils'
 
 import ResendMail from './assets/resend-mail.svg'
 import MailBox from './assets/mail-box.svg'

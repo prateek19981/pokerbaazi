@@ -1,5 +1,5 @@
-import { StyleSheet, ViewStyle, ImageStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   AddCashProgressContainer: {

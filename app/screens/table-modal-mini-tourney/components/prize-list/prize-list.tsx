@@ -1,7 +1,7 @@
 import React, { FunctionComponent as Component } from 'react'
-import { View, Text, Image, ScrollView, TouchableOpacity } from 'react-native'
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 // import { observer } from 'mobx-react-lite'
-// import { useStores } from '../../models'
+// import { useStores } from '@models'
 import { styles } from './prize-list.styles'
 import { useObserver } from 'mobx-react-lite'
 

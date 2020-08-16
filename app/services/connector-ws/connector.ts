@@ -72,7 +72,7 @@ import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import tourneyUserStatus from './methods/tourney/tourney-user-status'
-import { hash } from '@app/utils'
+import { hash } from '@utils'
 import * as Device from 'expo-device'
 
 const DEFAULT_RESPONSE_TIMEOUT = 10000
@@ -143,6 +143,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
                     try {
                       resolve(JSON.parse(data))
                     } catch (err) {
+                      // FIXME: Resolve? Not reject?
                       resolve(true)
                     }
                   }

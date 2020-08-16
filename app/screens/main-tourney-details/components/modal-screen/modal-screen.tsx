@@ -1,11 +1,11 @@
 import * as React from 'react'
 import { FunctionComponent, useState } from 'react'
-import { View, Text, Image, TouchableOpacity, Alert, TouchableWithoutFeedback } from "react-native"
+import { Alert, Image, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { styles } from './modal-screen.styles'
 import { observer } from 'mobx-react-lite'
-import { useStores } from '../../../../models'
-import { Device } from "../../../../utils"
-import { SafeAreaView } from "react-native-safe-area-context"
+import { useStores } from '@models'
+import { Device } from '@utils'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 
 const buyInSource = require('./assets/buy-in/buy-in.png')

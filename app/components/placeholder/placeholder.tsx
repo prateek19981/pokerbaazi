@@ -2,9 +2,9 @@ import React, { memo, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import { PlaceholderProps } from './placeholder.props'
 import { styles } from './placeholder.styles'
-import { Device } from '../../utils'
+import { Device } from '@utils'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import { colors as appColors } from '../../theme'
+import { colors as appColors } from '@theme'
 
 const windowWidth = Device.screenWidth
 const windowHeight = Device.screenHeight

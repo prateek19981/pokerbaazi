@@ -8,13 +8,13 @@ import cloneDeep from 'lodash/cloneDeep'
 import toLower from 'lodash/toLower'
 
 import { RangeSlider, ScreenHeader } from '../../components'
-import { colors } from '../../theme'
-import { useStores } from '../../models'
+import { colors } from '@theme'
+import { useStores } from '@models'
 
 import { MENU_ITEM_HEIGHT, styles } from './main-cash-games-filter-modal.styles'
 import { MainCashGamesFilterModalProps } from './main-cash-games-filter-modal.props'
 import CheckboxFilled from './assets/checkbox-filled.svg'
-import { Device, getMoneyValue } from '../../utils'
+import { Device, getMoneyValue } from '@utils'
 import CrossIcon from '@app/screens/main-tourney-filter-modal/assets/cross-icon.svg'
 
 const _blindsFilterValues = ['Low', 'Mid', 'High']

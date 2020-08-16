@@ -1,10 +1,10 @@
 import React, { FunctionComponent as Component, memo, useCallback, useState } from 'react'
-import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native'
+import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import Modal from 'react-native-modal'
 import { styles } from './table-modal-topup.styles'
 import { RangeSlider } from '../../components'
 import { debounce } from 'lodash'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 const chips = require('./assets/chips/chips.png')
