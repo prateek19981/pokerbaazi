@@ -19,7 +19,7 @@ export const RootStoreModel = types
     sessionId: types.maybe(types.string),
     isLoggedIn: types.boolean,
     isLoading: types.boolean,
-    autoLogout: types.string,
+    autoLogout: types.number,
     userId: types.maybe(types.number),
     loginError: types.string,
     UserInfoStore: types.optional(
@@ -55,7 +55,7 @@ export const RootStoreModel = types
   }))
   .actions(self => ({
     setAutoLogout() {
-      self.autoLogout = new Date().toISOString()
+      self.autoLogout = new Date().getHours() + new Date().getMinutes()
       self.setData({
         sessionId: '',
         authToken: '',

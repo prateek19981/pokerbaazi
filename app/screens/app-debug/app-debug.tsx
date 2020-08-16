@@ -17,11 +17,12 @@ export const AppDebug: React.FunctionComponent = observer(props => {
   const navigation = useNavigation()
   const rootStore = useStores()
   const version = getVersion()
+  const autoLogout = (rootStore.autoLogout === new Date().getHours() + new Date().getMinutes())
 
   const startLinks = [
     {
       enabled: true,
-      path: rootStore.isLoggedIn ? 'LobbyNavigator' : 'GuestLoginUsername',
+      path: rootStore.isLoggedIn ? 'LobbyNavigator' : autoLogout ? 'AutoLogout' : 'GuestLoginUsername',
       title: 'Main Application',
       description: 'Open login screen or lobby',
     },
