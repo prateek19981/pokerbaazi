@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   // Auth API
   API_URL: 'https://qamain.alphabetabox.com:80',
   API_TIMEOUT: 10000,

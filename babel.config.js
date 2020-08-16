@@ -1,4 +1,4 @@
-const env = require('./app/config/env')
+const config = require('./app/config')
 module.exports = api => {
   api.cache(false)
 
@@ -14,7 +14,7 @@ module.exports = api => {
     '@utils': './app/utils',
   }
 
-  if (env.IS_DEV) {
+  if (config.IS_DEV) {
     aliases['react-native-branch'] = './typings/react-native-branch.d.ts'
     aliases['@react-native-community/push-notification-ios'] = './typings/push-notification-ios.d.ts'
     aliases['react-native-push-notification'] = './typings/push-notification.d.ts'
