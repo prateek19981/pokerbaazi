@@ -1,6 +1,6 @@
 # NewPokerBase
 
-![Build Status](http://cicd.alphabetabox.com/plugins/servlet/wittified/build-status/POKER-CICD)
+![Build Status](http://cicd.alphabetabox.com/plugins/servlet/wittified/build-status/POKER-CICD =80x8)
 
 ## The latest and greatest boilerplate for Infinite Red opinions
 
