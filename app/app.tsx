@@ -61,7 +61,6 @@ const App: React.FunctionComponent = observer(() => {
   const navigationRef = useRef<NavigationContainerRef>()
   const [rootStore, setRootStore] = useState<RootStore | undefined>(undefined)
   const [rootTheme, setRootTheme] = useState(null)
-  const [hideIntro, setHideIntro] = useState(false)
 
   setRootNavigation(navigationRef)
   useBackButtonHandler(navigationRef, canExit)
@@ -89,13 +88,11 @@ const App: React.FunctionComponent = observer(() => {
     }
   }, [rootStore])
 
-  const hideIntroScreen = !!rootStore && rootStore.isSessionVerified
-
   // Before we show the app, we have to wait for our state to be ready.
   // In the meantime, don't render anything. This will be the background
   // color set in native by rootView's background color. You can replace
   // with your own loading component if you wish.
-  if (!rootStore || !rootTheme) return null
+  if (!rootTheme || !rootStore || !rootStore.isSessionVerified) return null
 
   // Otherwise, we're ready to render the app
   // noinspection RequiredAttributes
@@ -103,14 +100,12 @@ const App: React.FunctionComponent = observer(() => {
     <ThemeProvider theme={rootTheme}>
       <RootStoreProvider value={rootStore}>
         <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
-          {rootStore.isSessionVerified ? (
-            <RootNavigator
-              ref={navigationRef}
-              initialState={initialNavigationState}
-              onStateChange={onNavigationStateChange}
-            />
-          ) : null}
-          {hideIntro || <AppUpdate canBeHidden={hideIntroScreen} onFinished={() => setHideIntro(true)} />}
+          <RootNavigator
+            ref={navigationRef}
+            initialState={initialNavigationState}
+            onStateChange={onNavigationStateChange}
+          />
+          <AppUpdate/>
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

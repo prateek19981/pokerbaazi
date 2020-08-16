@@ -10,9 +10,6 @@ import { Device } from '@utils'
 
 import { Carousel } from './components/carousel/carousel'
 
-// IMPORTANT: This screen is not a part of the navigation.
-// See app.tsx to understand how it's utilized.
-
 const splash = require('./../../../assets/splash.png')
 const tourneyDetails = require('./assets/tourney-details.png')
 
@@ -24,48 +21,21 @@ const data = [
   'Ab India Khelega Poker 5',
 ]
 
+// IMPORTANT: This screen is not a part of the navigation.
+// See app.tsx to understand how it's utilized.
+
 export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
-  const { canBeHidden } = props
   const fadeOutValue = useRef(new Animated.Value(1)).current
   const animatedValue = useRef(new Animated.Value(0)).current
 
+  const [loaded, setLoaded] = useState(false)
+  const [fading, setFading] = useState(false)
+  const [remove, setRemove] = useState(false)
+
   const [progress, setProgress] = useState(0)
-  const [isLoaded, setLoaded] = useState(false)
 
-  // useEffect(() => {
-  //   if (progress >= 100) {
-  //     const task = InteractionManager.runAfterInteractions(() => {
-  //       isFunction(props.onFinished) && props.onFinished()
-  //     })
-
-  //     return task.cancel()
-  //   }
   const startFadeOut = useCallback(async () => {
     await SplashScreen.hideAsync()
-
-    // Animated.sequence([
-    //   Animated.timing(animatedValue, {
-    //     toValue: 1,
-    //     duration: 750,
-    //     easing: Easing.inOut(Easing.ease),
-    //     useNativeDriver: true,
-    //   }),
-    //   Animated.timing(animatedValue, {
-    //     toValue: 2,
-    //     duration: 1750,
-    //     easing: Easing.inOut(Easing.ease),
-    //     useNativeDriver: true,
-    //   })
-    // ]).start(() => {
-    //   Animated.timing(animatedValue, {
-    //     toValue: 3,
-    //     duration: 1000,
-    //     easing: Easing.inOut(Easing.ease),
-    //     useNativeDriver: true,
-    //   }).start(() => {
-    //     setProgress(progress + 50)
-    //   })
-    // })
 
     Animated.timing(fadeOutValue, {
       toValue: 0,
@@ -73,6 +43,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
       useNativeDriver: true,
     }).start(() => {
       isFunction(props.onFinished) && props.onFinished()
+      setRemove(true)
     })
   }, [])
 
@@ -106,12 +77,15 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
     extrapolate: 'clamp',
   })
 
-  // }, [progress])
+  // Once logo image has loaded:
+  // 1. Hide native splash scren
+  // 2. Start fade-out animation
+  //
   useEffect(() => {
-    canBeHidden && isLoaded && startFadeOut()
-  }, [canBeHidden, isLoaded])
+    loaded && startFadeOut()
+  }, [loaded])
 
-  return (
+  return remove ? null : (
     <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
       <Animated.View style={[styles.LogoTextContainer, { opacity: logoTextOpacity }]}>
         <Text style={styles.LogoText}>PokerBaazi.com</Text>
@@ -119,9 +93,9 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
       </Animated.View>
       <Carousel style={{ opacity: textOpacity }} data={data}/>
       <Animated.View style={[styles.FooterContainer, { opacity: footerOpacity }]}>
-        <Image style={styles.FooterImage} source={tourneyDetails} />
+        <Image style={styles.FooterImage} source={tourneyDetails}/>
         <Animated.View style={[styles.ProgressBarContainer, { opacity: progressOpacity }]}>
-          <ProgressBar progress={progress} width={Device.windowWidth * 0.6} />
+          <ProgressBar progress={progress} width={Device.windowWidth * 0.6}/>
         </Animated.View>
       </Animated.View>
       <Animated.Image
