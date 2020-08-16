@@ -1,9 +1,5 @@
 # NewPokerBase
 
-![Build Status](http://cicd.alphabetabox.com/plugins/servlet/wittified/build-status/POKER-CICD | width=80)
-
-<img src="http://cicd.alphabetabox.com/plugins/servlet/wittified/build-status/POKER-CICD" width="80" height="8" alt="" />
-
 ## The latest and greatest boilerplate for Infinite Red opinions
 
 This is the boilerplate that [Infinite Red](https://infinite.red) uses as a way to test bleeding-edge changes to our React Native stack.
