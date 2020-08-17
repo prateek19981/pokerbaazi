@@ -35,8 +35,8 @@ export const MainTourneyDetailsModel = types
     tourneyStartTime: '',
     isUserRegistered: false,
     lateRegEndLevel: 0,
-    rebuyInCount: 0,
-    rebuyEndLevel: 0,
+    rebuyInCount: types.optional(types.maybeNull(types.number), 0),
+    rebuyEndLevel: types.optional(types.maybeNull(types.number), 0),
     addonAvailable: false,
     lateRegAvailable: false,
     nextLevelIn: 0,
@@ -55,6 +55,9 @@ export const MainTourneyDetailsModel = types
           Object.keys(data).forEach(key => {
             self[key] = data[key]
           })
+        if (self.isUserRegistered && self.tourneyStatus === 3) self.tourneyStatus = 10
+        else if (self.isUserRegistered && self.tourneyStatus === 8) self.tourneyStatus = 11
+        else if (self.isUserRegistered && self.tourneyStatus === 1) self.tourneyStatus = 12
       } catch (e) {
         console.error('Error: ', data, e)
       }

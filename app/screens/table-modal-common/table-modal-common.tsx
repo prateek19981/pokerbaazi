@@ -2,15 +2,11 @@ import React, { FunctionComponent as Component, memo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-common.styles'
 import Modal from 'react-native-modal'
-import { colors } from '../../../app/theme'
+import { colors } from '@theme'
+import { ModalCommonProps } from './table-modal-common.props'
 
-interface ModalCommonProps {
-  showButtons?: []
-  visible?: boolean
-  toggleModal?: () => void
-}
-
-export const TableModalCommon: Component<ModalCommonProps> = memo(({ showButtons = ['Okay', 'Cancel', 'Done'], ...props }) => {
+export const TableModalCommon: Component<ModalCommonProps> = memo(props => {
+  const { showButtons = ['Okay', 'Cancel', 'Done'] } = props
   const buttons = ['Okay', 'Cancel', 'Done']
   return (
     <Modal

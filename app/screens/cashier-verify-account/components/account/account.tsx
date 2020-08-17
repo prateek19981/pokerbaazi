@@ -28,17 +28,6 @@ export interface AccountScreenProps {
 export const Account: React.FunctionComponent<AccountScreenProps> = observer(props => {
   const [email, setEmail] = useState('')
   const [errorMsgForEmail, setErrorMsgForEmail] = useState('')
-  const emailRef = useRef(null)
-
-  useFocusEffect(
-    React.useCallback(() => {
-      const task = InteractionManager.runAfterInteractions(() => {
-        emailRef.current.focus()
-      })
-
-      return () => task.cancel()
-    }, []),
-  )
 
   const [form, setFormState] = useState({
     email: '',
@@ -113,11 +102,12 @@ export const Account: React.FunctionComponent<AccountScreenProps> = observer(pro
               placeholder={'Email'}
               value={email}
               returnKeyType={'done'}
+              keyboardType={'number-pad'}
               descriptiveText="No spam, we promise!"
               isError={errorMsgForEmail}
               errorText={errorMsgForEmail}
               onChangeText={handleTextChange}
-              ref={emailRef}
+              autoFocus
               onSubmitEditing={() => Keyboard.dismiss()}
             />
           </View>

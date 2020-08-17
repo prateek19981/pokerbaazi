@@ -5,10 +5,10 @@ import { TableModalTourneyProps } from './table-modal-tourney.props'
 import Modal from 'react-native-modal'
 import InfoIcon from './assets/info-icon.svg'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import { colors } from '../../../app/theme'
+import { colors } from '@theme'
 
 export const TableModalTourney: Component<TableModalTourneyProps> = memo(
-  ({ ...props }) => {
+  props => {
     let prizeDescriptionText
     let blindStructureValue
 
@@ -104,9 +104,9 @@ export const TableModalTourney: Component<TableModalTourneyProps> = memo(
               </View>
             ) : (
               <View style={styles.Container}>
-                <Text style={[styles.DescriptionText, { marginBottom: 36 }]}>BOUNTY Popup</Text>
+                <Text style={[styles.DescriptionText, styles.mrB36]}>BOUNTY Popup</Text>
                 <Text style={styles.DescriptionText}>Players Eliminated: 3</Text>
-                <Text style={[styles.DescriptionText, { marginTop: 16 }]}>Bounty Won: 4,000</Text>
+                <Text style={[styles.DescriptionText, styles.mrT16]}>Bounty Won: 4,000</Text>
               </View>
             )}
           </Svg>

@@ -4,8 +4,8 @@ import Modal from 'react-native-modal'
 import { TourneyHeader } from './components/tourney-header/tourney-header'
 import { styles } from './table-modal-mini-tourney.styles'
 
-import { colors } from '../../../app/theme'
-import { Device } from '../../../app/utils'
+import { colors } from '@theme'
+import { Device } from '@utils'
 
 import { PrizeList } from './components/prize-list/prize-list'
 import { RankingList } from './components/ranking-list/ranking-list'
@@ -16,7 +16,7 @@ import { TableModalMiniTourneyProps } from './table-modal-mini-tourney.props'
 
 const Tab = createMaterialTopTabNavigator()
 
-export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo(({ ...props }) => {
+export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo(props => {
   return (
     <Modal
       backdropColor={colors.palette.black90}
@@ -38,29 +38,21 @@ export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo
       }}
       style={styles.Modal}
     >
-      <View style={{ width: '80%', left: '20%' }}>
+      <View style={styles.Header}>
         <TourneyHeader/>
       </View>
-      <View style={{ flex: 1, width: '80%', left: '20%' }}>
+      <View style={styles.BottomContainer}>
         <Tab.Navigator
-          initialLayout={{ width: 300, height: 100 }}
+          initialLayout={styles.BottomNavigator}
           tabBarOptions={{
             activeTintColor: colors.palette.white,
             style: Device.isIOS
-              ? { backgroundColor: colors.palette.black }
-              : {
-                paddingBottom: 0,
-                height: Device.tabBarHeight,
-                backgroundColor: colors.palette.black,
-              },
-            indicatorStyle: {
-              height: 3,
-              borderRadius: 4,
-              backgroundColor: colors.palette.blue,
-            },
+              ? styles.TabBarIOS
+              : styles.TabBarAndroid,
+            indicatorStyle: styles.Indicator,
             inactiveTintColor: colors.palette.white,
-            labelStyle: { fontSize: 12, justifyContent: 'center', alignItems: 'center' },
-            pressColor: 'transparent',
+            labelStyle: styles.TabBarLabel,
+            pressColor: 'transparent'
           }}
         >
           <Tab.Screen name="Ranking" component={RankingList}/>

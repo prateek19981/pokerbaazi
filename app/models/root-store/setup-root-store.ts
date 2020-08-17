@@ -2,7 +2,7 @@ import { onSnapshot } from 'mobx-state-tree'
 import config from '@config'
 import { RootStoreSnapshotOrInstance, RootStoreModel } from './root-store'
 import { Environment } from '../environment'
-import { AsyncStorage } from '@utils'
+import { Storage } from '@utils'
 
 /**
  * The key we'll be saving our state as within async storage.
@@ -57,7 +57,7 @@ export async function setupRootStore(callback = null) {
   }
 
   // track changes & save to storage
-  onSnapshot(rootStore, snapshot => AsyncStorage.save(ROOT_STATE_STORAGE_KEY, snapshot))
+  onSnapshot(rootStore, snapshot => Storage.save(ROOT_STATE_STORAGE_KEY, snapshot))
 
   if (callback) {
     callback(rootStore)
