@@ -1,18 +1,27 @@
-import WebdriverIO from 'webdriverio'
+import WebdriverIO, { remote } from 'webdriverio'
+import webdriverConfig from '../wdio.config'
 
-let browser: WebdriverIO.BrowserObject
+let client: WebdriverIO.BrowserObject
 const isBrowserstack: boolean = String(process.env.BROWSERSTACK) === 'true'
-const sleep = async (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
 jest.setTimeout(isBrowserstack ? 120000 : 60000)
 
+beforeAll(async () => {
+  try {
+    client = await remote(webdriverConfig)
+    await client.pause(3000)
+  } catch (err) {
+    console.log('[wdio]', err)
+  }
+})
+
 afterAll(async () => {
-  browser && await browser.deleteSession()
+  client && await client.deleteSession()
 })
 
 describe('Create session (wdio)', () => {
   it('Should find logo on StartScreen', async (): Promise<void> => {
-    const logo = await browser.$('~StartScreen')
+    const logo = await client.$('~StartScreen')
     const logoExist = await logo.waitForExist({ timeout: 60000 })
     expect(logoExist).toBeTruthy()
   })
