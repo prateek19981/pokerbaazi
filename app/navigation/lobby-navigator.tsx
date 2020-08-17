@@ -37,13 +37,13 @@ const tabBarOptions = {
   },
   tabStyle: {
     marginTop: 6,
-    height: 70,
+    height: 60,
   },
   labelStyle: {
     fontSize: 10,
-    marginBottom: 20,
+    marginBottom: 15,
   },
-  style: { height: 80 },
+  style: { height: 70 },
 }
 
 const getTabOptions = (icon) => {
