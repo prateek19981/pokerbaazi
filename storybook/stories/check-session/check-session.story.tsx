@@ -44,7 +44,7 @@ storiesOf('Poker Story', module).add('Check Session', () =>
     const [badgeStatus, setBadgeStatus] = useState<string>('')
     const store = useStores()
     useEffect(() => {
-      ;(async () => {
+      (async () => {
         const userData = await SecureStorage.getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
         setSessionId(userData.userSession)
       })()
