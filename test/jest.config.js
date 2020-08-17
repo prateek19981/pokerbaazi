@@ -1,8 +1,0 @@
-module.exports = {
-  preset: 'react-native',
-  setupFiles: ['<rootDir>/node_modules/react-native/jest/setup.js'],
-  testPathIgnorePatterns: ['/node_modules/', '/e2e'],
-  transformIgnorePatterns: [
-    'node_modules/(?!(jest-)?react-native|react-native|react-navigation|@react-navigation|@storybook|@react-native-community)',
-  ],
-}

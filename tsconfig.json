@@ -19,26 +19,64 @@
     "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@app/*": ["./app/*"],
-      "@config/*": ["./app/config/*"],
-      "react-native-branch": ["./app/mocks/mock"],
-      "@react-native-community/push-notification-ios": ["./app/mocks/mock"],
-      "@react-native-firebase/app": ["./app/mocks/mock"],
-      "@react-native-firebase/messaging": ["./app/mocks/mock"],
-      "react-native-code-push": ["./app/mocks/mock"],
-      "react-native-fs": ["./app/mocks/mock"],
-      "react-native-push-notification": ["./app/mocks/mock"],
-      "rn-update-apk": ["./app/mocks/mock"],
+      "@app": [
+        "./app"
+      ],
+      "@components": [
+        "./app/components"
+      ],
+      "@config": [
+        "./app/config"
+      ],
+      "@models": [
+        "./app/models"
+      ],
+      "@navigation": [
+        "./app/navigation"
+      ],
+      "@services": [
+        "./app/services"
+      ],
+      "@screens": [
+        "./app/screens"
+      ],
+      "@theme": [
+        "./app/theme"
+      ],
+      "@utils": [
+        "./app/utils"
+      ],
+      "react-native-branch": [
+        "./typings/react-native-branch.d.ts"
+      ],
+      "@react-native-community/push-notification-ios": [
+        "./typings/push-notification-ios.d.ts"
+      ],
+      "react-native-push-notification": [
+        "./typings/push-notification.d.ts"
+      ],
+      "@react-native-firebase/messaging": [
+        "./typings/firebase.d.ts"
+      ],
+      "react-native-code-push": [
+        "./typings/react-native-code-push.d.ts"
+      ],
+      "react-native-fs": [
+        "./typings/react-native-fs.d.ts"
+      ]
     }
   },
   "exclude": [
     "node_modules"
   ],
   "include": [
-    "app",
-    "templates",
-    "test",
-    "storybook",
-    "custom.d.ts"
+    "./app",
+    "./test",
+    "./storybook",
+    "./typings",
+    "./index.js",
+    "./App.tsx",
+    "./jest.config.js",
+    "./wdio.config.js"
   ]
 }

@@ -1,15 +1,15 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
-  Wrapper: {
-    flexDirection: 'row',
-    backgroundColor: colors.palette.greyE5,
-  } as ViewStyle,
-
-  ModalStyle: {
+  Container: {
     justifyContent: 'flex-end',
     margin: 0,
+  } as ViewStyle,
+
+  ContentContainer: {
+    flexDirection: 'row',
+    backgroundColor: colors.palette.greyE5,
   } as ViewStyle,
 
   SlowConnectionImage: {

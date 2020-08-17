@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   ErrorText: {
@@ -95,7 +95,7 @@ export const styles = StyleSheet.create({
 
   } as TextStyle,
 
-  Wrapper: {
+  Container: {
     backgroundColor: colors.palette.white,
     flex: 1,
   } as ViewStyle,

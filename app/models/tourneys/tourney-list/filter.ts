@@ -88,16 +88,16 @@ export const TourneyFilterModel = types
   .model('TourneyFilter')
   .props({
     sortBy: types.enumeration<SortByEnum>(Object.values(SortByEnum)),
-    gameType: types.model('gameType', {
+    gameType: types.model('GameType', {
       texas: false,
       plo: false,
       counter: 0,
     }),
-    buyIn: types.model('buyIn', {
+    buyIn: types.model('BuyIn', {
       minBuyIn: 0,
       maxBuyIn: 300000,
     }),
-    format: types.model('format', {
+    format: types.model('Format', {
       all: false,
       freezeOut: false,
       reEntry: false,
@@ -116,7 +116,7 @@ export const TourneyFilterModel = types
     //     return acc
     //   }, {}),
     // ),
-    category: types.model('category', {
+    category: types.model('Category', {
       lateRegistration: false,
       upcoming: false,
       started: false,

@@ -1,12 +1,11 @@
 import React, { FunctionComponent as Component } from 'react'
-import { View, Text, Image, TouchableOpacity } from 'react-native'
+import { Image, Text, TouchableOpacity, View } from 'react-native'
 // import { observer } from 'mobx-react-lite'
-// import { useStores } from '../../models'
+// import { useStores } from '@models'
 import { styles } from './tourney-header.styles'
 import { useObserver } from 'mobx-react-lite'
 import Arrow from './assets/arrow.svg'
 import { colors } from '../../../../../app/theme'
-import { BlurView } from '@react-native-community/blur'
 
 const cup = require('./assets/cup.png')
 
@@ -65,11 +64,11 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = ({
   // const { otherStore, userStore } = useStores()
 
   return useObserver(() => (
-    <View style={styles.Wrapper}>
+    <View style={styles.Container}>
       <View style={{ backgroundColor: colors.palette.black11 }}>
         <Text style={styles.TitleLabel}>{title}</Text>
       </View>
-      <View style={styles.Container}>
+      <View style={styles.ContentContainer}>
         <View
           style={{
             position: 'absolute',

@@ -1,16 +1,16 @@
-import React, { FunctionComponent, useCallback } from 'react'
-import { Animated, InteractionManager, StatusBar, View, TouchableOpacity } from 'react-native'
+import React, { FunctionComponent, useCallback, useEffect } from 'react'
+import { Animated, InteractionManager, StatusBar, TouchableOpacity, View } from 'react-native'
 import Svg, { Ellipse } from 'react-native-svg'
-import { useIsFocused, useNavigation, TabActions } from '@react-navigation/native'
+import { DrawerActions, TabActions, useIsFocused, useNavigation } from '@react-navigation/native'
 
-import { IconHeader, Carousel, Pagination, CardView, ScreenHeader } from '../../components'
-import { colors } from '../../theme'
-import { Device } from '../../utils'
+import { CardView, Carousel, IconHeader, Pagination, ScreenHeader } from '../../components'
+import { colors } from '@theme'
+import { Device } from '@utils'
 
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { MainCard, TinyCard } from './components'
 import { observer } from 'mobx-react-lite'
-import { useStores } from '../../models'
+import { useStores } from '@models'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -47,6 +47,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   const { showStats, showImage } = getMainCardInfo()
   const jumpToCashier = TabActions.jumpTo('Cashier')
+
+  useEffect(() => {
+    navigation.dispatch(DrawerActions.closeDrawer())
+  }, [])
 
   const renderMainItem = useCallback(
     ({ item, animatedValue, index }) => {
@@ -119,7 +123,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   )
 
   return (
-    <View style={styles.Root}>
+    <View style={styles.Container}>
       <Svg height="160" width="100%" style={styles.BackgroundImage}>
         <Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.palette.blue04} />
       </Svg>

@@ -1,9 +1,9 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../../../theme'
-import { Device } from '../../../../utils'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
-  Wrapper: {
+  Container: {
     flex: 1,
     marginTop: 0,
   } as ViewStyle,
@@ -33,7 +33,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     width: Device.screenWidth,
-    height: Device.screenWidth,
     position: 'absolute'
   } as ViewStyle,
 

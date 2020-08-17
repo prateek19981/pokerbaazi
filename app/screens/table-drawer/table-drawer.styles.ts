@@ -1,8 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  Wrapper: {
+  Container: {
     flex: 1,
     backgroundColor: colors.palette.green29,
   } as ViewStyle,

@@ -1,8 +1,8 @@
-import { StyleSheet, TextStyle, ViewStyle } from "react-native"
-import { colors, fonts } from '../../theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  ModalStyle: {
+  Container: {
     flex: 1,
     backgroundColor: colors.palette.transparent,
     justifyContent: 'flex-end',

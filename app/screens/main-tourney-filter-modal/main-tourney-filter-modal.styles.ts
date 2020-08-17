@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 
 export const MENU_ITEM_HEIGHT = 48
 
@@ -59,7 +59,7 @@ export const styles = StyleSheet.create({
 
   TitleText: {
     fontSize: 16,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: colors.palette.white,
     paddingLeft: 4,
   } as TextStyle,
@@ -67,7 +67,7 @@ export const styles = StyleSheet.create({
   ClearAllButton: {
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    fontSize: 12,
+    fontSize: 14,
   } as TextStyle,
 
   SortAndFilterTitle: {
@@ -76,7 +76,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
-  ModalStyle: {
+  Container: {
     flex: 1,
     backgroundColor: colors.palette.transparent,
     justifyContent: 'flex-end',
@@ -84,7 +84,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ModalContainer: {
-    height: '95%',
+    height: '100%',
     backgroundColor: colors.palette.white,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,

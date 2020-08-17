@@ -1,6 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
-import { Device } from '../../utils'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 const width = Device.screenWidth
 
@@ -142,7 +142,7 @@ export const styles = StyleSheet.create({
 
   // ----- main-content ------//
 
-  MainContentContainer: {
+  Container: {
     flex: 1,
     backgroundColor: colors.palette.greyF5,
   } as ViewStyle,

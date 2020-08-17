@@ -1,6 +1,6 @@
-import React, { memo, useState, useRef, useCallback } from 'react'
-import { TouchableOpacity, FlatList, Switch, View, Text } from 'react-native'
-import { colors } from '../../theme'
+import React, { memo, useCallback, useRef, useState } from 'react'
+import { FlatList, Switch, Text, TouchableOpacity, View } from 'react-native'
+import { colors } from '@theme'
 import { RangeSlider } from '../../components'
 import { debounce } from 'lodash'
 import Modal from 'react-native-modal'
@@ -87,7 +87,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
       }}
       style={styles.Modal}
     >
-      <View style={styles.Wrapper}>
+      <View style={styles.Container}>
         <View style={styles.HeaderContainer}>
           <View style={styles.Nodge} />
           <Text style={styles.HeaderText}>Table Settings</Text>

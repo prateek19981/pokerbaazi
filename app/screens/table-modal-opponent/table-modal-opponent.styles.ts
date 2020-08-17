@@ -1,17 +1,17 @@
-import { Dimensions, TextStyle, ViewStyle, StyleSheet } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { Dimensions, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   Wrapper: {
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     backgroundColor: colors.palette.black90,
-    position: "absolute",
+    position: 'absolute',
     top: 0,
     bottom: 0,
     left: 0,
     right: 0,
-    zIndex: 400
+    zIndex: 400,
   } as ViewStyle,
 
   ModalStyle: {
@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     zIndex: 400
   } as ViewStyle,
 
-  PopupContainer: {
+  Container: {
     width: Dimensions.get("window").width,
     backgroundColor: colors.palette.black18,
     borderWidth: 2,

@@ -1,7 +1,7 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
-  Wrapper: {
+  Container: {
     justifyContent: 'space-between',
     alignItems: 'center',
     width: '100%',

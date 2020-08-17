@@ -1,18 +1,17 @@
 import React from 'react'
-import { View, TouchableOpacity } from 'react-native'
+import { TouchableOpacity, View } from 'react-native'
 import Animated from 'react-native-reanimated'
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
-import { Device } from '../../../../utils'
+import { Device } from '@utils'
 
 import AllActiveIcon from '../../assets/all-active-icon.svg'
 import SatellitesIcon from '../../assets/satellites-icon.svg'
 import NpsIcon from '../../assets/nps-icon.svg'
 import PplIcon from '../../assets/ppl-icon.svg'
-import { useStores } from '../../../../models'
+import { useStores } from '@models'
 import { TinyCarousel } from '../tiny-carousel/tiny-carousel'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
-import { ScreenHeader } from '../../../../components/screen-header/screen-header'
 import { CardView } from '../../../../components'
 
 const getIcon = index => {
@@ -48,7 +47,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
 
   return (
     <View>
-      <CardView style={styles.TabsContainer}>
+      <CardView style={styles.Container}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key]
           const label =

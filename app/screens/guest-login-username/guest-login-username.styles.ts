@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
 
@@ -219,7 +219,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 10,
   } as ViewStyle,
 
-  UserInfoContainer: {
+  Container: {
     backgroundColor: colors.palette.greyFA,
     flex: 1,
   } as ViewStyle,

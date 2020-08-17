@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../../../theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   IconPosition: {
@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
   ContentIconPosition: {
     top: 0
   },
-  Wrapper: {
+  Container: {
     flex: 1,
   } as ViewStyle,
   UserInfoContainer: {

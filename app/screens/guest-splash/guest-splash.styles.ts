@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   FooterContainer: {
@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
     overflow: 'visible',
   } as TextStyle,
 
-  Wrapper: {
+  Container: {
     backgroundColor: colors.palette.white,
     flex: 1,
     justifyContent: 'center',

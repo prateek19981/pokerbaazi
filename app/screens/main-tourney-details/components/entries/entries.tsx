@@ -3,7 +3,7 @@ import { FlatList, Image, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './entries.styles'
-import { useStores } from '../../../../models'
+import { useStores } from '@models'
 import { getMoneyValue } from '../../../../utils/currency'
 import { CardView } from '../../../../components'
 
@@ -50,7 +50,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
   }
 
   return (
-    <View style={styles.MainContainer}>
+    <View style={styles.Container}>
       <FlatList
         data={playerEntriesList.slice()}
         ListHeaderComponent={renderHeader}

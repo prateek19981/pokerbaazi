@@ -1,5 +1,5 @@
-import { ViewStyle, ImageStyle, TextStyle, StyleSheet, Dimensions } from 'react-native'
-import { colors } from '../../../../theme'
+import { Dimensions, ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
 
@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  LottieWrapper: {
+  Container: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

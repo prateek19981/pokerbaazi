@@ -1,22 +1,22 @@
 import { types } from 'mobx-state-tree'
-import { Card } from './card'
+import { CardModel } from './card'
 
 /**
- * Cards details of every round on table
+ * Cards details of every round on table.
  */
-export const CardType = types.model('CardTypeModel', {
+export const CardTypeModel = types.model('CardType', {
   /**
-   *  Flop round table card details
+   *  Flop round table card details.
    */
-  flop: types.optional(types.array(Card), []),
+  flop: types.optional(types.array(CardModel), []),
 
   /**
-   *  Turn round table card details
+   *  Turn round table card details.
    */
-  turn: types.optional(types.array(Card), []),
+  turn: types.optional(types.array(CardModel), []),
 
   /**
-   *  River round table card details
+   *  River round table card details.
    */
-  river: types.optional(types.array(Card), []),
+  river: types.optional(types.array(CardModel), []),
 })

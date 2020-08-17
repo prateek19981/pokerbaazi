@@ -1,6 +1,6 @@
-import React, { FunctionComponent, useMemo, useEffect, useRef } from 'react'
+import React, { FunctionComponent, useEffect, useMemo, useRef } from 'react'
 import { Animated, Easing } from 'react-native'
-import { Device } from '../../../../utils'
+import { Device } from '@utils'
 
 import { styles } from './carousel.styles'
 import CarouselProps from './carousel.props'

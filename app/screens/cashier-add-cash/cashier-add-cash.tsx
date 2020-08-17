@@ -163,7 +163,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   }
 
   return (
-    <View style={styles.Root}>
+    <View style={styles.Container}>
       <ScreenHeader title={'Add Cash'}/>
       <ScrollView style={styles.ContentContainer}>
         <View style={styles.CashBalanceHeader}>

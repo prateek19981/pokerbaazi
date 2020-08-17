@@ -1,11 +1,11 @@
-import { ViewStyle, StyleSheet } from 'react-native'
-import { colors } from '../../theme'
-import { Device } from '../../utils'
+import { StyleSheet, ViewStyle } from 'react-native'
+import { colors } from '@theme'
+import { Device } from '@utils'
 
 export const tinyCarousel = {
   width: Device.screenWidth - 40,
   height: 140,
-  marginTop: 10
+  marginTop: 10,
 }
 
 export const mainCarousel = {
@@ -51,7 +51,7 @@ export const styles = StyleSheet.create({
     width: 24,
     marginLeft: 24,
   },
-  Root: {
+  Container: {
     backgroundColor: colors.palette.greyF2,
     flex: 1,
   } as ViewStyle,

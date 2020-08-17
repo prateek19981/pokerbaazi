@@ -1,10 +1,10 @@
 import { Dimensions, StyleSheet, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 
 const screen = Dimensions.get('window')
 
 export const styles = StyleSheet.create({
-  Wrapper: {
+  Container: {
     justifyContent: 'flex-end',
     margin: 0,
   },

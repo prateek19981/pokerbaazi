@@ -111,7 +111,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
       }}
       style={styles.Modal}
     >
-      <View style={styles.Wrapper}>
+      <View style={styles.Container}>
         <View style={styles.Header}>
           <View style={styles.Nodge}/>
           <View style={styles.TitleContainer}>
@@ -122,7 +122,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
             </Text>
           </View>
         </View>
-        <View style={styles.Container}>
+        <View style={styles.ContentContainer}>
           <View style={styles.AddCashProgressContainer}>
             <View style={styles.AddCashBalanceContainer}>
               <View style={styles.BalanceContainer}>

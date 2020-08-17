@@ -281,7 +281,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
       }}
       style={styles.ModalStyle}
     >
-      <View style={styles.PopupContainer}>
+      <View style={styles.Container}>
         <View style={styles.UserDetailContainer}>
           <View style={styles.SubUserDetailContainer}>
             <View style={styles.ImageContainer}>

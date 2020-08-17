@@ -1,9 +1,9 @@
-import { Instance, SnapshotOut, SnapshotOrInstance, types } from 'mobx-state-tree'
+import { types } from 'mobx-state-tree'
 
 /**
  * Cash games list item model.
  */
-export const CashGamesItemModel = types.model({
+export const CashGamesItemModel = types.model('CashGamesItem', {
   id: types.identifier,
   gameId: 0,
   coinType: 0,
@@ -12,9 +12,3 @@ export const CashGamesItemModel = types.model({
   playersCount: 0,
   minBuyIn: 0,
 })
-
-export type CashGamesItemType = Instance<typeof CashGamesItemModel>
-
-export type CashGamesItemSnapshotType = SnapshotOut<typeof CashGamesItemModel>
-
-export type CashGamesItemSnapshotOrInstanceType = SnapshotOrInstance<typeof CashGamesItemModel>

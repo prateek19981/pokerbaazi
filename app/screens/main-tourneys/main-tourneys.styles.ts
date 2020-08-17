@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   TitleContainer: {
@@ -7,10 +7,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center'
   },
-  Root: {
+  Container: {
     backgroundColor: colors.palette.greyF2,
     flex: 1,
     height: '100%',
+    padding: 0,
   } as ViewStyle,
   ShadowWrapper: {
     // shadowColor: colors.palette.shadowColor,
@@ -33,9 +34,6 @@ export const styles = StyleSheet.create({
     top: 60,
     zIndex: 1000,
     justifyContent: 'flex-start',
-  } as ViewStyle,
-  RootPosition: {
-    padding: 0,
   } as ViewStyle,
   ContentContainer: {
     flex: 1,

@@ -3,7 +3,7 @@ import { types } from 'mobx-state-tree'
 /**
  * Details of each user profit along with username.
  */
-export const UserProfit = types.model('UserProfitModel', {
+export const UserProfitModel = types.model('UserProfit', {
   /**
    * Username of a user.
    */

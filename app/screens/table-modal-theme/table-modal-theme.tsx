@@ -2,7 +2,7 @@ import React, { FunctionComponent as Component, memo, useState } from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-theme.styles'
 import Modal from 'react-native-modal'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 
 const sheart13 = require('./assets/heart-13.png')
 const club4 = require('./assets/club-4.png')
@@ -190,12 +190,12 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
       }}
       style={styles.Modal}
     >
-      <View style={styles.Wrapper}>
+      <View style={styles.Container}>
         <View style={styles.Header}>
           <View style={styles.Nodge} />
           <Text style={styles.Title}>Table Themes</Text>
         </View>
-        <View style={styles.Container}>
+        <View style={styles.ContentContainer}>
           <View style={styles.TableView}>
             <Image source={smallTable1}/>
             <View style={styles.CardView}>

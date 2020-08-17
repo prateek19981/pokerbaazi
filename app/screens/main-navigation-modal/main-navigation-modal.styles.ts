@@ -1,8 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  BlurView: {
+  Container: {
     width: '100%',
     height: '100%',
     justifyContent: 'center',

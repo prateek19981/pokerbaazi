@@ -2,9 +2,9 @@ import React, { memo, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import { PlaceholderProps } from './placeholder.props'
 import { styles } from './placeholder.styles'
-import { Device } from '../../utils'
+import { Device } from '@utils'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import { colors as appColors } from '../../theme'
+import { colors as appColors } from '@theme'
 
 const windowWidth = Device.screenWidth
 const windowHeight = Device.screenHeight
@@ -153,7 +153,7 @@ const PlaceholderView: React.FunctionComponent<PlaceholderProps> = props => {
     )
   }
   return (
-    <Animated.View pointerEvents={'none'} style={[styles.Wrapper, { opacity: fadeValue }, containerStyle]}>
+    <Animated.View pointerEvents={'none'} style={[styles.Container, { opacity: fadeValue }, containerStyle]}>
       {placeholders.map(renderPlaceholderItem)}
     </Animated.View>
   )

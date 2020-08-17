@@ -1,5 +1,5 @@
-import React, { useState, FunctionComponent, useRef, useCallback } from 'react'
-import { Animated, Easing, Text, TouchableOpacity, View, TouchableWithoutFeedback } from 'react-native'
+import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
+import { Animated, Easing, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CheckBox } from 'react-native-elements'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -7,14 +7,15 @@ import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
 import toLower from 'lodash/toLower'
 
-import { RangeSlider } from '../../components'
-import { colors } from '../../theme'
-import { useStores } from '../../models'
+import { RangeSlider, ScreenHeader } from '../../components'
+import { colors } from '@theme'
+import { useStores } from '@models'
 
-import { styles, MENU_ITEM_HEIGHT } from './main-cash-games-filter-modal.styles'
+import { MENU_ITEM_HEIGHT, styles } from './main-cash-games-filter-modal.styles'
 import { MainCashGamesFilterModalProps } from './main-cash-games-filter-modal.props'
 import CheckboxFilled from './assets/checkbox-filled.svg'
-import { Device, getMoneyValue } from "../../utils"
+import { Device, getMoneyValue } from '@utils'
+import CrossIcon from '@app/screens/main-tourney-filter-modal/assets/cross-icon.svg'
 
 const _blindsFilterValues = ['Low', 'Mid', 'High']
 const _gameTypeFilterValues = ['Texas', 'PLO']
@@ -261,21 +262,45 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
 
       return (<View/>)
     }
+
+    const getLeftComponent = () => (
+      <TouchableOpacity
+        style={styles.ItemLeftHeaderContainer}
+        onPress={() => navigation.goBack()}
+      >
+        <CrossIcon />
+      </TouchableOpacity>
+    )
+
+    const getRightComponent = () => (
+      <TouchableOpacity
+        style={styles.ItemRightHeaderContainer}
+        onPress={onClear}
+      >
+        <Text style={styles.ClearAllButton}>Clear All</Text>
+      </TouchableOpacity>
+    )
+
+    const getCenterComponent = () => (
+      <View style={styles.ItemCenterHeaderContainer}>
+        <Text style={styles.TitleText}>Filters</Text>
+      </View>
+    )
+
     return (
-      <SafeAreaView style={styles.ModalStyle} edges={Device.isIOS ? ['bottom'] : []}>
+      <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
         <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
           <View style={{ flex: 1 }} />
         </TouchableWithoutFeedback>
         <View style={styles.CloseButtonContainer}>
           <View style={styles.CloseHandleContainer} />
         </View>
-        <View style={styles.ModalContainer}>
-          <TouchableOpacity
-            style={styles.SortAndFilter}
-            onPress={() => navigation.goBack()}
-          >
-            <Text style={styles.SortAndFilterTitle}>Sort and Filters</Text>
-          </TouchableOpacity>
+        <View style={styles.ContentContainer}>
+          <ScreenHeader
+            leftComponent={getLeftComponent()}
+            centerComponent={getCenterComponent()}
+            rightComponent={getRightComponent()}
+          />
 
           <View style={styles.FilterCategory}>
             <Animated.View style={styles.FilterOptions}>
@@ -338,13 +363,6 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
             <View style={styles.FilterOptionsTab}>{renderFilter()}</View>
           </View>
           <View style={styles.ModalButtonContainer}>
-            <View style={styles.FilterResetButton}>
-              <TouchableOpacity
-                onPress={onClear}
-              >
-                <Text style={styles.ClearAllButton}>Clear All</Text>
-              </TouchableOpacity>
-            </View>
             <View style={styles.ApplyButton}>
               <TouchableOpacity
                 style={styles.ApplyChangesButtonContainer}

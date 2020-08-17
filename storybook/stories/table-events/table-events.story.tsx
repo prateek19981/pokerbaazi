@@ -1,13 +1,13 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react'
 import { storiesOf } from '@storybook/react-native'
-import { Text, View, TouchableOpacity, Alert } from 'react-native'
+import { Alert, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '../../../app/models'
 import { Screen } from './screen'
 import Plus from './assets/plus.svg'
 import Minus from './assets/minus.svg'
-import { styles } from './common.styles'
+import { styles } from './table-events.styles'
 
 declare const module
 
@@ -19,7 +19,7 @@ storiesOf('Poker Story', module).add('Table Events', () => {
   const navigation = useNavigation()
 
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       try {
         if (store.isLoggedIn) {
           const tableId = await store.createGameTableConnection(100406, 1, 1, 1)
@@ -32,7 +32,7 @@ storiesOf('Poker Story', module).add('Table Events', () => {
     })()
   }, [])
 
-  const joinSimilarDisabled = tableId.length >= 3
+  const joinSimilarDisabled = !store.isLoggedIn || tableId.length >= 3
   const joinSimilar = async () => {
     try {
       if (!joinSimilarDisabled) {
@@ -51,7 +51,7 @@ storiesOf('Poker Story', module).add('Table Events', () => {
     }
   }
 
-  const leaveTableDisabled = tableId.length <= 1
+  const leaveTableDisabled = !store.isLoggedIn || tableId.length <= 1
   const leaveTable = () => {
     const id = tableId[tableId.length - 1]
     try {
@@ -71,13 +71,13 @@ storiesOf('Poker Story', module).add('Table Events', () => {
           <TouchableOpacity
             onPress={joinSimilar}
             disabled={joinSimilarDisabled}
-            style={joinSimilarDisabled && styles.disabled}
+            style={joinSimilarDisabled && styles.Disabled}
           >
             <Plus fill={'white'} />
           </TouchableOpacity>
           <TouchableOpacity
             disabled={leaveTableDisabled}
-            style={leaveTableDisabled && styles.disabled}
+            style={leaveTableDisabled && styles.Disabled}
             onPress={leaveTable}
           >
             <Minus fill={'white'} />
@@ -101,7 +101,7 @@ storiesOf('Poker Story', module).add('Table Events', () => {
     </Tab.Navigator>
   ) : (
     <View style={styles.Empty}>
-      <Text> Please log in and try again</Text>
+      <Text>Please log in and try again</Text>
     </View>
   )
 })

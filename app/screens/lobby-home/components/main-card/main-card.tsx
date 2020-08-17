@@ -1,12 +1,10 @@
-import React, { forwardRef, Ref, useImperativeHandle, useState, useCallback } from 'react'
-import { Image, View, Text, TouchableOpacity } from 'react-native'
+import React, { forwardRef, Ref, useCallback, useImperativeHandle, useState } from 'react'
+import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
 // import { TouchableOpacity } from 'react-native-gesture-handler'
-import { Button } from 'react-native-elements'
-
 import { CardView } from '../../../../components'
-import { formatDecimal } from '../../../../utils'
-import { colors } from '../../../../theme'
+import { formatDecimal } from '@utils'
+import { colors } from '@theme'
 
 import { styles } from './main-card.styles'
 import { MainCardProps } from './main-card.props'
@@ -17,7 +15,6 @@ import OnlinePlayersCountDarkIcon from './assets/icons/online-players-count-dark
 import EyeIcon from './assets/icons/eye-blink-icon.svg'
 import ToolTipIcon from './assets/icons/tool-tip-icon.svg'
 import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
-import Facebook from '@app/screens/guest-login-username/assets/facebook-logo.svg'
 
 const activeOpacityBtn = 0.6
 
@@ -70,7 +67,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
     return useObserver(() => (
       <CardView
         shadowRatio={2}
-        style={[styles.Wrapper, { backgroundColor: customProps.backgroundColor }]}
+        style={[styles.Container, { backgroundColor: customProps.backgroundColor }]}
         onPress={_onViewTapped}
         isShowAnimation={true}
       >

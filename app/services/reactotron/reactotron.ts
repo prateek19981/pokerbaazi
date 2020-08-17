@@ -1,10 +1,9 @@
 import Tron from 'reactotron-react-native'
-import { AsyncStorage } from 'react-native'
-import { RootStore } from '../../models'
+import { RootStore } from '@models'
 import { onSnapshot } from 'mobx-state-tree'
 import { DEFAULT_REACTOTRON_CONFIG, ReactotronConfig } from './reactotron-config'
 import { mst } from 'reactotron-mst'
-import { Storage, RootNavigation } from '../../utils'
+import { RootNavigation, SecureStorage } from '@utils'
 
 // Teach TypeScript about the bad things we want to do.
 declare global {
@@ -120,7 +119,7 @@ export class Reactotron {
 
       // hookup middleware
       if (this.config.useAsyncStorage) {
-        Tron.setAsyncStorageHandler(AsyncStorage)
+        Tron.setAsyncStorageHandler(SecureStorage)
       }
       Tron.useReactNative({
         asyncStorage: this.config.useAsyncStorage ? undefined : false,
@@ -146,7 +145,7 @@ export class Reactotron {
         command: 'resetStore',
         handler: () => {
           console.tron.log('resetting store')
-          Storage.clear()
+          SecureStorage.clear()
         },
       })
 

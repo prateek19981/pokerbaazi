@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../../../theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   LoginInput: {
@@ -9,10 +9,10 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15,
     marginTop: 2,
   },
-  ScrollableContainer: {
+  ContentContainer: {
     flexGrow: 1,
   },
-  Root: {
+  Container: {
     backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
 

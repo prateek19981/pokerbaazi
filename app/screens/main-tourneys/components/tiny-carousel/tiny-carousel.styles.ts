@@ -1,6 +1,6 @@
-import { Dimensions, StyleSheet, ViewStyle, ImageStyle } from 'react-native'
+import { Dimensions, ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 
-import { colors } from '../../../../theme'
+import { colors } from '@theme'
 
 const width = Dimensions.get('window').width
 

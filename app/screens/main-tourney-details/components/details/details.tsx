@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from 'react'
-import { Image, ScrollView, Text, TouchableOpacity, View, InteractionManager } from 'react-native'
+import React, { useEffect, useState } from 'react'
+import { Image, InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { CardView, LoadProgress } from '../../../../components'
 
-import { useStores } from '../../../../models'
+import { useStores } from '@models'
 import { getMoneyValue } from '../../../../utils/currency'
 import { getDateDiff } from '../../../../utils/date'
 
@@ -92,7 +92,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   )
 
   return (
-    <View style={styles.MainContainer}>
+    <View style={styles.Container}>
       {(isLoading || !isMount) && <LoadProgress />}
       {!isLoading && isMount && (
         <ScrollView>

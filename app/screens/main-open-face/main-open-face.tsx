@@ -216,7 +216,7 @@ export const MainOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
   )
 
   return (
-    <View style={styles.MainContainer}>
+    <View style={styles.Container}>
       <View
         style={styles.ModalContainer}
       >

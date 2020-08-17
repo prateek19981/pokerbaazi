@@ -1,7 +1,9 @@
 {
+  "root": true,
   "parser": "@typescript-eslint/parser",
   "extends": [
     "prettier",
+    "eslint:recommended",
     "plugin:@typescript-eslint/recommended",
     "plugin:react/recommended",
     "plugin:react-native/all",
@@ -41,7 +43,9 @@
     "comma-dangle": 0,
     "generator-star-spacing": 0,
     "no-undef": 0,
-    "no-unused-vars": "off",
+    "no-unused-vars": 0,
+    "no-empty": 0,
+    "require-yield": 0,
     "quotes": 0,
     "quote-props": 0,
     "react/no-unescaped-entities": 0,

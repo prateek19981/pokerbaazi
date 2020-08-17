@@ -1,9 +1,9 @@
-import { StyleSheet, ImageStyle, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '../../theme'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
 
-  ParentView: {
+  Container: {
     top: '14%',
     flex: 1,
     position: 'absolute',

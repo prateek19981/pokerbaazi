@@ -1,8 +1,5 @@
 import messaging from '@react-native-firebase/messaging'
 import AsyncStorage from '@react-native-community/async-storage'
-import { Platform } from 'react-native'
-
-const isIOS = Platform.OS === 'ios'
 
 export class FCM {
   /**

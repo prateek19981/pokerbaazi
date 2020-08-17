@@ -29,7 +29,7 @@ export const GuestVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
   }
 
   return (
-    <View style={styles.Wrapper}>
+    <View style={styles.Container}>
       <ScreenHeader title={'Verify mobile'} />
       <ScrollView
         contentContainerStyle={styles.ScrollContainer}

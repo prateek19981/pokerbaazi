@@ -1,11 +1,11 @@
-import { flow, getEnv, Instance, SnapshotOut, SnapshotOrInstance, types } from 'mobx-state-tree'
+import { flow, getEnv, IModelType, Instance, SnapshotOut, SnapshotOrInstance, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
-import { Storage, USER_DATA } from '../../utils/secure-storage'
+import { SECURE_STORAGE_USER_DATA, SecureStorage } from '../../utils/secure-storage'
 import { UserInformationModel, userInformationModelDefaultValue } from '../user-info'
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
-import { GameTable } from '../game-table'
-import { instance } from '../game-table/game-table-model-instance'
+import { GameTableModel } from '../game-table'
+import { LobbyConnector } from '@services'
 
 /**
  * A RootStore model.
@@ -19,7 +19,7 @@ export const RootStoreModel = types
     sessionId: types.maybe(types.string),
     isLoggedIn: types.boolean,
     isLoading: types.boolean,
-    autoLogout: types.string,
+    autoLogout: types.number,
     userId: types.maybe(types.number),
     loginError: types.string,
     UserInfoStore: types.optional(
@@ -28,7 +28,7 @@ export const RootStoreModel = types
     ),
     CashGameStore: types.optional(CashGamesModel, {}),
     TourneyStore: types.optional(TourneysModel, {}),
-    GameTables: types.map(GameTable),
+    GameTables: types.map(GameTableModel),
   })
   .actions(self => ({
     setSessionId(value: string) {
@@ -52,8 +52,18 @@ export const RootStoreModel = types
     setData(data: any) {
       Object.keys(data).forEach(key => (self[key] = data[key]))
     },
+  }))
+  .actions(self => ({
     setAutoLogout() {
-      self.autoLogout = new Date().toISOString()
+      self.autoLogout = new Date().getHours() + new Date().getMinutes()
+      self.setData({
+        sessionId: '',
+        authToken: '',
+        userId: -1,
+        isLoggedIn: false,
+        loginError: '',
+      })
+      getEnv(self).removeLobbyConnector()
     },
   }))
   .views(self => ({
@@ -83,8 +93,8 @@ export const RootStoreModel = types
 
           if (loginSocketResponse.sessionId) {
             self.UserInfoStore.setUserData(loginSocketResponse)
-            Storage.saveUserDataAsync(
-              USER_DATA,
+            SecureStorage.saveUserDataAsync(
+              SECURE_STORAGE_USER_DATA,
               userId.toString(),
               loginSocketResponse.sessionId.toString(),
               username.toString(),
@@ -117,12 +127,12 @@ export const RootStoreModel = types
           self.setIsLoading(false)
         }
       } catch (err) {
-        console.log('Login error: ', err)
+        console.error('Login error: ', err)
       }
     }),
 
     checkSession: flow(function*() {
-      const userData = yield Storage.getLastUserDataAsync(USER_DATA)
+      const userData = yield SecureStorage.getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
       const sessionId = userData.userSession
       const userId = userData.userId
       if (sessionId && userId) {
@@ -133,6 +143,12 @@ export const RootStoreModel = types
         })
 
         const listener = () => {
+          const userInfo = {
+            userName: userData.userName,
+            avatarNumber: self.UserInfoStore.avatarId,
+            loyaltyLevelText: self.UserInfoStore.userLevel,
+          }
+          self.UserInfoStore.setUserData(userInfo)
           self.setData({
             sessionId,
             userId: +userId,
@@ -145,7 +161,7 @@ export const RootStoreModel = types
         }
 
         const errorListener = () => {
-          Storage.removeLastUserDataAsync(USER_DATA).catch(err => console.error(err))
+          SecureStorage.removeLastUserDataAsync(SECURE_STORAGE_USER_DATA).catch(err => console.error(err))
           self.setData({
             sessionId: '',
             userId: -1,
@@ -173,7 +189,7 @@ export const RootStoreModel = types
         const result = yield self.environment.api.logout('')
         yield self.lobbyConnector.logout(1)
         if (result.kind === 'ok') {
-          Storage.removeLastUserDataAsync(USER_DATA).catch(err => console.error(err))
+          SecureStorage.removeLastUserDataAsync(SECURE_STORAGE_USER_DATA).catch(err => console.error(err))
           self.setData({
             sessionId: '',
             authToken: '',
@@ -194,7 +210,6 @@ export const RootStoreModel = types
     createGameTableConnection: flow(function*(roomId, tournamentId, serverId, lobbyId) {
       const tableConnector = self.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
       self.GameTables.set(tableConnector.getId(), {
-        ...instance,
         roomId,
         tournamentId,
         serverId,
@@ -214,7 +229,10 @@ export const RootStoreModel = types
 /**
  * The RootStore instance.
  */
-export interface RootStore extends Instance<typeof RootStoreModel> {}
+export interface RootStore extends Instance<typeof RootStoreModel> {
+  lobbyConnector: IModelType<any, LobbyConnector>
+  createGameTableConnection
+}
 
 /**
  * The data of a RootStore.

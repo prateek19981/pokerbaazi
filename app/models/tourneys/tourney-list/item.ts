@@ -1,7 +1,7 @@
 /**
  * Tourney list item model.
  */
-import { Instance, SnapshotOut, types } from 'mobx-state-tree'
+import { types } from 'mobx-state-tree'
 
 export const TourneyItemModel = types.model('TourneyListItem').props({
   id: types.identifier,
@@ -33,7 +33,3 @@ export const TourneyItemModel = types.model('TourneyListItem').props({
   tournamentId: 0,
   multiDay: 0,
 })
-
-type TourneyItemType = Instance<typeof TourneyItemModel>
-
-type TourneyItemSnapshotType = SnapshotOut<typeof TourneyItemModel>

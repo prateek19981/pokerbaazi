@@ -1,5 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../../../theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   Contents: {
@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     paddingTop: 9,
   },
-  Container: {
+  ContentContainer: {
     // marginVertical: 16,
     // backgroundColor: colors.palette.black11,
     // opacity: 0.8,
@@ -44,7 +44,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     textAlign: 'center',
   },
-  Wrapper: {
+  Container: {
     // flex: 1,
     // backgroundColor: colors.palette.black11,
     // opacity: 0.3,

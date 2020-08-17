@@ -4,13 +4,12 @@ import { observer } from 'mobx-react-lite'
 import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
 import { styles } from './guest-login-password.styles'
-import { validate } from '../../../app/utils/validate'
-import { useStores } from '../../../app/models'
+import { SecureStorage, validate } from '@utils'
+import { useStores } from '@models'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView } from '../../components'
 import { useNavigation } from '@react-navigation/native'
-import { ScreenHeader } from '../../components/screen-header/screen-header'
-import { Storage } from '../../utils/secure-storage'
+import { ScreenHeader } from '@components'
 
 const passwordConstraints = {
   password: {
@@ -61,8 +60,8 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
 
   useEffect(() => {
     if (__DEV__) {
-      ;(async () => {
-        const userPassword = await Storage.getUserPasswordByUserName(username)
+      (async () => {
+        const userPassword = await SecureStorage.getUserPasswordByUserName(username)
         setPassword(userPassword || '')
         setErrorMsgForPassword('')
       })()
@@ -71,9 +70,9 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
   }, [])
 
   return (
-    <View style={styles.Wrapper}>
+    <View style={styles.Container}>
       <ScreenHeader title={'Password'} />
-      <ScrollView contentContainerStyle={styles.ScrollViewStyle} keyboardShouldPersistTaps={'handled'}>
+      <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
         <View style={styles.CardViewParentView}>
           <CardView style={styles.TopContainer}>
             <View style={styles.FormContainer}>

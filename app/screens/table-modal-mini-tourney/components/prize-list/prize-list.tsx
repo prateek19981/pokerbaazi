@@ -1,7 +1,7 @@
 import React, { FunctionComponent as Component } from 'react'
-import { View, Text, Image, ScrollView, TouchableOpacity } from 'react-native'
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 // import { observer } from 'mobx-react-lite'
-// import { useStores } from '../../models'
+// import { useStores } from '@models'
 import { styles } from './prize-list.styles'
 import { useObserver } from 'mobx-react-lite'
 
@@ -98,7 +98,7 @@ export const PrizeList: Component<GameTablePrizeListProps> = ({
   }
 
   return useObserver(() => (
-    <View style={styles.MainContainer}>
+    <View style={styles.Container}>
       <View style={[styles.HeaderContainer, { height: 30 }]}>
         <View style={styles.TableDetailsContainer}>
           <Text style={styles.TableDetails}>Rank</Text>
@@ -107,7 +107,7 @@ export const PrizeList: Component<GameTablePrizeListProps> = ({
           <Text style={styles.TableDetails}>Prize</Text>
         </View>
       </View>
-      <ScrollView contentContainerStyle={styles.Wrapper}>
+      <ScrollView contentContainerStyle={styles.ContentContainer}>
         <TouchableOpacity activeOpacity={1}>{renderItems()}</TouchableOpacity>
       </ScrollView>
     </View>

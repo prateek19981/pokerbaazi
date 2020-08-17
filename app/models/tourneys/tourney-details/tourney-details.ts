@@ -1,4 +1,4 @@
-import { getParent, Instance, types } from 'mobx-state-tree'
+import { flow, getParent, Instance, types } from 'mobx-state-tree'
 import { Tourneys } from '../tourneys'
 import { TourneyPlayerEntryModel } from './player-entry'
 import { TourneyPrizeModel } from './prize'
@@ -7,74 +7,40 @@ import { StakeDetailsModel } from './stake-details'
 import { WinnerListModel } from './winner-list'
 import { ParentTourneyModel } from './parent-tourney'
 
-export const defaultMainTourneyDetailsModelValues = {
-  isLoading: true,
-  playerEntriesList: [],
-  tableList: [],
-  prizeList: [],
-  stakeDetails: [],
-  description: '',
-  prizeAmount: 0,
-  reEntries: 0,
-  status: 0,
-  buyIn: 0,
-  startingStake: 0,
-  averageStake: 0,
-  breakIn: 0,
-  currentLevel: '',
-  lateRegEndTime: 0,
-  isRegistered: false,
-  winnerList: null,
-  regStartTime: '',
-  regButtonType: 1,
-  satelliteTourneyCount: 0,
-  tourneyStartTime: '',
-  isUserRegistered: false,
-  satelliteTourneyList: [],
-  parentTourneyDetails: [],
-  lateRegEndLevel: 0,
-  rebuyInCount: 0,
-  rebuyEndLevel: 0,
-  addonAvailable: false,
-  lateRegAvailable: false,
-  nextLevelIn: 0,
-  tourneyStatus: 0,
-}
-
 export const MainTourneyDetailsModel = types
   .model('MainTourneyDetails')
   .props({
-    isLoading: types.boolean,
+    isLoading: false,
     playerEntriesList: types.optional(types.array(TourneyPlayerEntryModel), []),
     tableList: types.optional(types.array(TourneyTableModel), []),
     satelliteTourneyList: types.optional(types.array(ParentTourneyModel), []),
     prizeList: types.optional(types.array(TourneyPrizeModel), []),
     stakeDetails: types.optional(types.array(StakeDetailsModel), []),
     parentTourneyDetails: types.optional(types.array(ParentTourneyModel), []),
-    winnerList: types.maybeNull(types.array(WinnerListModel)),
-    description: types.string,
-    prizeAmount: types.number,
-    reEntries: types.number,
-    status: types.number,
-    buyIn: types.number,
-    startingStake: types.number,
-    averageStake: types.number,
-    breakIn: types.number,
-    currentLevel: types.string,
-    lateRegEndTime: types.number,
-    regStartTime: types.string,
-    regButtonType: types.number,
-    satelliteTourneyCount: types.number,
-    isRegistered: types.boolean,
-    tourneyStartTime: types.string,
-    isUserRegistered: types.boolean,
-    lateRegEndLevel: types.number,
-    rebuyInCount: types.number,
-    rebuyEndLevel: types.number,
-    addonAvailable: types.boolean,
-    lateRegAvailable: types.boolean,
-    nextLevelIn: types.number,
-    tourneyStatus: types.number,
+    winnerList: types.optional(types.maybeNull(types.array(WinnerListModel)), []),
+    description: '',
+    prizeAmount: 0,
+    reEntries: 0,
+    status: 0,
+    buyIn: 0,
+    startingStake: 0,
+    averageStake: 0,
+    breakIn: 0,
+    currentLevel: '',
+    lateRegEndTime: 0,
+    regStartTime: '',
+    regButtonType: 0,
+    satelliteTourneyCount: 0,
+    isRegistered: false,
+    tourneyStartTime: '',
+    isUserRegistered: false,
+    lateRegEndLevel: 0,
+    rebuyInCount: 0,
+    rebuyEndLevel: 0,
+    addonAvailable: false,
+    lateRegAvailable: false,
+    nextLevelIn: 0,
+    tourneyStatus: 0,
   })
   .views(self => ({
     get lobbyConnector() {
@@ -90,7 +56,7 @@ export const MainTourneyDetailsModel = types
             self[key] = data[key]
           })
       } catch (e) {
-        console.log('Error: ', data, e)
+        console.error('Error: ', data, e)
       }
       self.isLoading = false
     },
@@ -99,7 +65,7 @@ export const MainTourneyDetailsModel = types
     },
   }))
   .actions(self => ({
-    subscribe(tournamentId, serverId, gameType, serverURL) {
+    subscribe: flow(function*(tournamentId, serverId, gameType, serverURL) {
       const tourneyConnector = self.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverURL)
       const stakeDetailsListener = data => {
         self.setData(data)
@@ -112,14 +78,14 @@ export const MainTourneyDetailsModel = types
       const unsubscribe = () => {
         tourneyConnector.removeListener('tournamentStakeDetails', stakeDetailsListener)
         tourneyConnector.removeListener('MainTourneyDetailsResponse', mainTourneyDetailsListener)
-        self.lobbyConnector.removeTourneyConnector(tourneyConnector)
+        self.lobbyConnector && self.lobbyConnector.removeTourneyConnector(tourneyConnector)
       }
 
       try {
         self.isLoading = true
         tourneyConnector.on('tournamentStakeDetails', stakeDetailsListener)
         tourneyConnector.on('MainTourneyDetailsResponse', mainTourneyDetailsListener)
-        tourneyConnector.getSocket()
+        yield tourneyConnector.getSocket()
         tourneyConnector.getDetails(tournamentId, serverId, gameType)
       } catch (err) {
         console.error('Error at getMainTourneyDetails: ', err)
@@ -128,7 +94,7 @@ export const MainTourneyDetailsModel = types
       }
 
       return unsubscribe
-    },
+    }),
 
     setTourneyRegistration(action, tournamentId, serverId, gameType, serverURL) {
       const tourneyConnector = self.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverURL)

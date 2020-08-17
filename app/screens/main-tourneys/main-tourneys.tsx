@@ -6,7 +6,6 @@ import { observer } from 'mobx-react-lite'
 import { ScreenHeader } from '../../components'
 
 import { styles } from './main-tourneys.styles'
-import { colors, fonts } from '../../theme'
 
 import MyTickets from './assets/my-tickets.svg'
 import RegisteredTourneys from './assets/registered-tourneys.svg'
@@ -17,17 +16,10 @@ import Ellipsis from './assets/ellipsis.svg'
 import BackIcon from './assets/back-icon.svg'
 
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { Device } from '../../utils'
+import { Device } from '@utils'
 
-import { useStores } from '../../models'
-import {
-  FilterButtons,
-  Tabs,
-  TabAll,
-  TabNps,
-  TabSatellites,
-  TabPpl,
-} from './components'
+import { useStores } from '@models'
+import { TabAll, TabNps, TabPpl, Tabs, TabSatellites } from './components'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -100,7 +92,7 @@ export const MainTourneys: React.FunctionComponent<MainTourneyProps> = observer(
   // )
 
   return (
-    <View style={[styles.Root, styles.RootPosition]}>
+    <View style={styles.Container}>
       <ScreenHeader
         title={customProps.title}
         showTitleDropDown

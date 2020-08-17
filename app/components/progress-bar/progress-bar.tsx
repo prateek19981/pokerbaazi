@@ -38,7 +38,7 @@ export const ProgressBar: FunctionComponent<ProgressBarProps> = memo((props) => 
   }, [progress])
 
   return (
-    <View {...rest} style={[styles.Wrapper, style, { width }]}>
+    <View {...rest} style={[styles.Container, style, { width }]}>
       <Animated.View
         style={[
           styles.Progress,

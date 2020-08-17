@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   AlignSelf: {
@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.green22
   } as ViewStyle,
 
-  ModalStyle: {
+  Container: {
     flex: 1,
     justifyContent: 'flex-end',
     margin: 0,
@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     zIndex: 3,
   } as ViewStyle,
 
-  ModalContainer: {
+  ContentContainer: {
     height: '78%',
     backgroundColor: colors.palette.white,
     borderTopLeftRadius: 32,

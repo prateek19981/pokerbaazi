@@ -132,7 +132,7 @@ function extractData(this: TableConnector, response) {
   return true
 }
 
-async function init(this: TableConnector, roomId, tournamentId, serverId, gameType, lobbyId) {
+async function init(this: TableConnector, roomId, tournamentId, serverId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

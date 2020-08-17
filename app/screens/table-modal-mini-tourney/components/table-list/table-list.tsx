@@ -1,7 +1,7 @@
 import React, { FunctionComponent as Component } from 'react'
-import { View, Text, Image, ScrollView, TouchableOpacity } from 'react-native'
+import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 // import { observer } from 'mobx-react-lite'
-// import { useStores } from '../../models'
+// import { useStores } from '@models'
 import { styles } from './table-list.styles'
 import { useObserver } from 'mobx-react-lite'
 import PlayerIcon from './assets/playerIcon.svg'
@@ -150,7 +150,7 @@ export const TableList: Component<TableListProps> = ({
   }
 
   return useObserver(() => (
-    <View style={styles.MainContainer}>
+    <View style={styles.Container}>
       <View style={[styles.HeaderContainer, { height: 30 }]}>
         <View style={styles.TableDetailsContainer}>
           <Text style={styles.TableDetails}>Table</Text>
@@ -162,7 +162,7 @@ export const TableList: Component<TableListProps> = ({
           <Text style={styles.TableDetails}>Min/Max</Text>
         </View>
       </View>
-      <ScrollView contentContainerStyle={styles.Wrapper} >
+      <ScrollView contentContainerStyle={styles.ContentContainer} >
         <TouchableOpacity activeOpacity={1}>{renderItems()}</TouchableOpacity>
       </ScrollView>
     </View>

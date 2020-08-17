@@ -3,7 +3,7 @@ import { types } from 'mobx-state-tree'
 /**
  * Details of user performing actions.
  */
-export const UserAction = types.model('UserActionModel', {
+export const UserActionModel = types.model('UserAction', {
   /**
    * Amount user has placed on table.
    */

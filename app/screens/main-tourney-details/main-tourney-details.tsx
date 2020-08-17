@@ -1,17 +1,17 @@
-import React, { useMemo, useEffect, useRef } from 'react'
-import { Image, Text, TouchableOpacity, View, InteractionManager } from 'react-native'
+import React, { useEffect, useMemo, useRef } from 'react'
+import { Image, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useNavigation } from '@react-navigation/native'
 import { Tooltip } from 'react-native-elements'
 import { observer } from 'mobx-react-lite'
 
 import { Details, Entries, Prize, Tables } from './components'
-import { useStores } from '../../models'
+import { useStores } from '@models'
 
 import { styles } from './main-tourney-details.styles'
 import Presets from './main-tourney-details.presets'
 
-import { colors } from '../../theme'
+import { colors } from '@theme'
 import { CardView, IconHeader, ScreenHeader } from '../../components'
 
 import ArrowForwardIcon from './assets/icon/ios-arrow-forward.svg'
@@ -52,7 +52,7 @@ const getServerId = serverId => {
   return +first[first.length - 1]
 }
 
-export const MainTourneyDetails: React.FunctionComponent = observer((props: CashGamesModalProps) => {
+export const MainTourneyDetails: React.FunctionComponent<CashGamesModalProps> = observer((props) => {
   const { item } = props.route.params
 
   const navigation = useNavigation()
@@ -66,8 +66,13 @@ export const MainTourneyDetails: React.FunctionComponent = observer((props: Cash
   const buttonDetails = Presets[status] ? Presets[status] : Presets[8]
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      unsubscribe.current = subscribe(item.tournamentId, getServerId(item.serverId), item.gameType, item.serverURL)
+    const task = InteractionManager.runAfterInteractions(async () => {
+      unsubscribe.current = await subscribe(
+        item.tournamentId,
+        getServerId(item.serverId),
+        item.gameType,
+        item.serverURL,
+      )
     })
 
     return () => {
@@ -158,11 +163,8 @@ export const MainTourneyDetails: React.FunctionComponent = observer((props: Cash
   )
 
   return (
-    <View style={styles.MainContentContainer}>
-      <ScreenHeader
-        title={item.name}
-        rightComponent={getRightComponent()}
-      />
+    <View style={styles.Container}>
+      <ScreenHeader title={item.name} rightComponent={getRightComponent()} />
       <View style={styles.NavigatorContainer}>
         <Tab.Navigator
           initialLayout={styles.InitialLayout}

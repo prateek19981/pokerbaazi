@@ -23,7 +23,7 @@ export const LobbyOfcList: React.FunctionComponent<LobbyOfcListProps> = () => {
     )
   }
   return (
-    <View style={styles.Wrapper}>
+    <View style={styles.Container}>
       <FlatList
         contentContainerStyle={styles.ContentFlatList}
         data={data}

@@ -1,4 +1,4 @@
-import { Storage } from '../../../../utils'
+import { AsyncStorage } from '@utils'
 import { LobbyConnector } from '../../connector'
 
 const parseCashGameTableDetails = data => {
@@ -30,7 +30,8 @@ async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coin
 
   if (!session) {
     try {
-      const userInfo = await Storage.load('USER_SESSION_ID')
+      // FIXME: NEVER DO THIS!!!
+      const userInfo = await AsyncStorage.load('USER_SESSION_ID')
       if (userInfo) {
         request = {
           type: 'CashGameGroupTablesRequest',

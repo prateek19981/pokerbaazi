@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   ErrorDetail: {
@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   } as TextStyle,
 
-  Wrapper: {
+  Container: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',

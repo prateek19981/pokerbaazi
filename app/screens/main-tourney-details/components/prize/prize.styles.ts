@@ -1,6 +1,6 @@
 import { ImageStyle, PixelRatio, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../../../theme'
-import { Device } from '../../../../utils'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 const screenWidth = Device.screenWidth
 const screenHeight = Device.screenHeight
@@ -23,7 +23,7 @@ export const ITEM_WIDTH = screenWidth - 40
 export const ITEM_HEIGHT = heightPercentageToDP(9, 9)
 
 export const styles = StyleSheet.create({
-  MainContainer: {
+  Container: {
     flex: 1,
   } as ViewStyle,
 

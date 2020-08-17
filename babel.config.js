@@ -1,41 +1,40 @@
-const path = require('path')
+const config = require('./app/config')
 module.exports = api => {
-    const alias = {
-        "@app": "./app",
-        "@config": "./app/config"
-    }
+  api.cache(false)
 
-    if (api.env('development')) {
-        alias["react-native-branch"] = "./app/mocks/mock"
-        alias["@react-native-community/push-notification-ios"] = "./app/mocks/mock"
-        alias["@react-native-firebase/app"] = "./app/mocks/mock"
-        alias["@react-native-firebase/messaging"] = "./app/mocks/mock"
-        alias["react-native-code-push"] = "./app/mocks/mock"
-        alias["react-native-fs"] = "./app/mocks/mock"
-        alias["rn-update-apk"] = "./app/mocks/mock"
-       // alias["react-native-push-notification"] = path.join(__dirname,  "./app/mocks/mock")
-        alias["react-native-push-notification"] =  "./app/mocks/mock"
-        // transform[stderr]: Could not resolve "/Users/admin/Projects/new-poker-base/app/mocks/mock" in file /Users/admin/Projects/new-poker-base/app/services/notification/notification.ts.
-    }
-
-    const plugins = [
-      [
-        '@babel/plugin-proposal-decorators',
-        {
-          legacy: true,
-        },
-      ],
-      ['@babel/plugin-proposal-optional-catch-binding'],
-      ["module-resolver", { alias }]
-    ];
-  
-    return {
-      presets: ['module:metro-react-native-babel-preset'],
-      env: {
-        production: {},
-      },
-      plugins,
-    }
+  const aliases = {
+    '@app': './app',
+    '@components': './app/components',
+    '@config': './app/config',
+    '@models': './app/models',
+    '@navigation': './app/navigation',
+    '@services': './app/services',
+    '@screens': './app/screens',
+    '@theme': './app/theme',
+    '@utils': './app/utils',
   }
-  
-  
+
+  if (config.IS_DEV) {
+    aliases['react-native-branch'] = './typings/react-native-branch.d.ts'
+    aliases['@react-native-community/push-notification-ios'] = './typings/push-notification-ios.d.ts'
+    aliases['react-native-push-notification'] = './typings/push-notification.d.ts'
+    aliases['@react-native-firebase/messaging'] = './typings/firebase.d.ts'
+    aliases['react-native-code-push'] = './typings/react-native-code-push.d.ts'
+    aliases['react-native-fs'] = './typings/react-native-fs.d.ts'
+  }
+
+  const plugins = [
+    ['@babel/plugin-proposal-decorators', { legacy: true }],
+    ['@babel/plugin-proposal-optional-catch-binding'],
+    ['module-resolver', { alias: aliases }],
+  ]
+
+  return {
+    presets: ['module:metro-react-native-babel-preset'],
+    env: {
+      production: {},
+    },
+    plugins,
+  }
+}
+

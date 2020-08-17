@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Alert, Clipboard, Switch, Text, TouchableOpacity } from 'react-native'
 import { Box } from '../components/box'
 import { FCM } from '../../../../app/services/fcm'
@@ -67,7 +67,7 @@ export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
   }
 
   useEffect(() => {
-    toggle()
+    (async () => await toggle())()
   }, [])
 
   useEffect(() => {

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   BalanceContainer: {
@@ -15,10 +15,6 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: fonts.regular,
     fontSize: 14,
-  },
-  Container: {
-    backgroundColor: colors.palette.white02,
-    minHeight: 150,
   },
   Header: {
     borderBottomColor: colors.palette.black15,
@@ -75,7 +71,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginVertical: 50,
   },
-  Wrapper: {
+  Container: {
     height: 333,
     backgroundColor: colors.palette.black18,
     borderTopLeftRadius: 40,

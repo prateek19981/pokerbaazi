@@ -1,11 +1,11 @@
 import * as React from 'react'
-import { Image, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { useNavigation } from '@react-navigation/native'
 
 import { styles } from './guest-welcome.styles'
-import { Device } from '../../utils'
+import { Device } from '@utils'
 
 import PokerBaaziText from './assets/pokerbaazi-text.svg'
 import { ScreenHeader } from '../../components'
@@ -22,9 +22,9 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
   const navigation = useNavigation()
 
   return (
-    <SafeAreaView style={styles.Root} edges={Device.isIOS ? ['bottom'] : []}>
+    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Register'} />
-      <View style={styles.Root}>
+      <View style={styles.Container}>
         <View style={styles.UserInfoContainer}>
           <View style={styles.TopContainer}>
             <View style={styles.LogoContainer}>

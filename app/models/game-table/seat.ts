@@ -3,7 +3,7 @@ import { types } from 'mobx-state-tree'
 /**
  *Details of all players sitting on table.
  */
-export const Seat = types.model('SeatModel', {
+export const Seat = types.model('Seat', {
   /**
    * Remaining user chips.
    */

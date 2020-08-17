@@ -1,10 +1,10 @@
 import React, { FunctionComponent as Component, memo, useCallback, useState } from 'react'
-import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native'
+import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import Modal from 'react-native-modal'
 import { styles } from './table-modal-topup.styles'
 import { RangeSlider } from '../../components'
 import { debounce } from 'lodash'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 const chips = require('./assets/chips/chips.png')
@@ -67,7 +67,7 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24
       }}
       style={styles.Modal}
     >
-      <View style={styles.Wrapper}>
+      <View style={styles.Container}>
         <View style={styles.Header}>
           <View style={styles.Nodge} />
           <View style={styles.TitleContainer}>
@@ -78,7 +78,7 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24
             </Text>
           </View>
         </View>
-        <View style={styles.Container}>
+        <View style={styles.ContentContainer}>
           <View style={styles.AddCashBalanceContainer}>
             <View style={styles.BalanceContainer}>
               <Text style={styles.Balance}>Balance : </Text>

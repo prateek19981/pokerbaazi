@@ -3,9 +3,9 @@ import { FunctionComponent } from 'react'
 import { FlatList, Text, TouchableWithoutFeedback, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './main-tourney-blinds-modal.styles'
-import { Device, addKLCToNumber } from '../../utils'
+import { addKLCToNumber, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
-import { useStores } from '../../models'
+import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 
 export interface MainTourneyBlindsModalProps {
@@ -62,7 +62,7 @@ export const MainTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
     </View>
   )
   return (
-    <SafeAreaView style={styles.ModalStyle} edges={Device.isIOS ? ['bottom'] : []}>
+    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
         <View style={{ flex: 1 }} />
       </TouchableWithoutFeedback>

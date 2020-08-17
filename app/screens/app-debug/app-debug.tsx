@@ -1,12 +1,12 @@
 import * as React from 'react'
 import { useNavigation } from '@react-navigation/native'
-import { Image, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { Image, ScrollView, StatusBar, Text, View } from 'react-native'
 import { styles } from './app-debug.styles'
 import ArrowIcon from './assets/arrow.svg'
 import { CardView } from '../../components'
-import { getVersion } from '../../utils'
-import { useStores } from '../../models'
-import { colors } from '../../theme'
+import { getVersion } from '@utils'
+import { useStores } from '@models'
+import { colors } from '@theme'
 import { observer } from 'mobx-react-lite'
 
 const door = require('./assets/door.png')
@@ -17,11 +17,12 @@ export const AppDebug: React.FunctionComponent = observer(props => {
   const navigation = useNavigation()
   const rootStore = useStores()
   const version = getVersion()
+  const autoLogout = (rootStore.autoLogout === new Date().getHours() + new Date().getMinutes())
 
   const startLinks = [
     {
       enabled: true,
-      path: rootStore.isLoggedIn ? 'LobbyNavigator' : 'GuestLoginUsername',
+      path: rootStore.isLoggedIn ? 'LobbyNavigator' : autoLogout ? 'AutoLogout' : 'GuestLoginUsername',
       title: 'Main Application',
       description: 'Open login screen or lobby',
     },
@@ -41,7 +42,7 @@ export const AppDebug: React.FunctionComponent = observer(props => {
 
   return (
     <ScrollView
-      contentContainerStyle={styles.Wrapper}
+      contentContainerStyle={styles.Container}
       accessible={true}
       accessibilityLabel={testID}
       testID={testID}

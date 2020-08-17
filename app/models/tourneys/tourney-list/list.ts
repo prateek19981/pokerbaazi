@@ -92,8 +92,10 @@ export const TourneyListModel = types
       }
 
       const unsubscribe = () => {
-        self.lobbyConnector.removeListener('tourneyGroupListResponse', groupListListener)
-        self.lobbyConnector.removeListener('refreshTourneyList', refreshTourneyListListener)
+        if (self.lobbyConnector) {
+          self.lobbyConnector.removeListener('tourneyGroupListResponse', groupListListener)
+          self.lobbyConnector.removeListener('refreshTourneyList', refreshTourneyListListener)
+        }
       }
 
       try {
@@ -101,7 +103,7 @@ export const TourneyListModel = types
         self.lobbyConnector.on('refreshTourneyList', refreshTourneyListListener)
         yield fetch()
       } catch (err) {
-        console.warn('Error at getTourneyList: ', err)
+        console.error('Error at getTourneyList: ', err)
         self.isLoading = false
         self.isTimeoutError = true
         unsubscribe()

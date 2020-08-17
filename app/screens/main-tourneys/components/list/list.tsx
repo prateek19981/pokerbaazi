@@ -122,7 +122,7 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
   }
 
   return (
-    <View style={styles.Wrapper}>
+    <View style={styles.Container}>
       <SectionList
         sections={data}
         bounces={true}

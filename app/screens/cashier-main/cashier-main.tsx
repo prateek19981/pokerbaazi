@@ -1,24 +1,13 @@
 import * as React from 'react'
-import { useRef, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  InteractionManager,
-  Keyboard,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-  ScrollView,
-  Image,
-} from 'react-native'
+import { useState } from 'react'
+import { Animated, Easing, Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
 
 import { CardView } from '../../components'
 
-import { useStores } from '../../models'
+import { useStores } from '@models'
 
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { useNavigation } from '@react-navigation/native'
@@ -337,7 +326,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
   )
 
   return (
-    <View style={styles.Root}>
+    <View style={styles.Container}>
       <ScreenHeader
         showUserAvatar={rootStore.isLoggedIn}
         avatarImage={rootStore.isLoggedIn && rootStore.UserInfoStore.avatarImage}

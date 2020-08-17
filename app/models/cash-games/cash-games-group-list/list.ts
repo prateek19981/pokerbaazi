@@ -1,5 +1,5 @@
-import { flow, getParent, types, Instance } from 'mobx-state-tree'
-import { CashGamesItemModel, CashGamesItemType } from './item'
+import { flow, getParent, Instance, types } from 'mobx-state-tree'
+import { CashGamesItemModel } from './item'
 import { CashGamesGroupFilterModel, defaultFilterValues } from './filter'
 import { CashGames } from '../cash-games'
 import { lobbyType } from '../../constants'
@@ -10,7 +10,6 @@ import { lobbyType } from '../../constants'
 export const CashGamesGroupListModel = types
   .model('CashGamesGroupList')
   .props({
-    // list: types.optional(types.array(CashGamesItemModel), []),
     list: types.array(CashGamesItemModel),
     filterDetails: types.optional(CashGamesGroupFilterModel, defaultFilterValues),
     isLoading: false,
@@ -53,13 +52,15 @@ export const CashGamesGroupListModel = types
       self.isTimeoutError = false
       self.isLoading = true
 
-      const listener = (data) => {
+      const listener = data => {
         self.setList(data)
       }
 
       const unsubscribe = () => {
-        self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
-        self.lobbyConnector.removeListener('refreshCashGameGroup', listener)
+        if (self.lobbyConnector) {
+          self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
+          self.lobbyConnector.removeListener('refreshCashGameGroup', listener)
+        }
       }
 
       try {
@@ -67,7 +68,7 @@ export const CashGamesGroupListModel = types
         self.lobbyConnector.on('refreshCashGameGroup', listener)
         yield fetch()
       } catch (err) {
-        console.warn('Error at getCashGameGroupList: ', err)
+        console.error('Error at getCashGameGroupList: ', err)
         self.isTimeoutError = true
         self.isLoading = false
         unsubscribe()

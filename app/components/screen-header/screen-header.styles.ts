@@ -1,5 +1,5 @@
-import { StyleSheet, ViewStyle, TextStyle } from 'react-native'
-import { colors } from '../../theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ContainerRight: {
-    flexDirection: 'row'
+    flexDirection: 'row',
   } as ViewStyle,
 
   CenterContainer: {

@@ -1,4 +1,3 @@
 export default interface IntroScreen {
-  onFinished: () => void
-  canBeHidden: boolean
+  onFinished?: () => void
 }

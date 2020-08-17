@@ -1,4 +1,5 @@
 import PushNotification, {
+  PushNotificationObject,
   PushNotificationScheduleObject,
   PushNotificationPermissions,
 } from 'react-native-push-notification'
@@ -6,7 +7,6 @@ import PushNotificationIOS from '@react-native-community/push-notification-ios'
 import { Platform } from 'react-native'
 
 const isIOS = Platform.OS === 'ios'
-const debag = (...args) => __DEV__ && console.log(...args)
 
 export class Notification {
   constructor(onOpenNotification?: any) {
@@ -16,13 +16,13 @@ export class Notification {
   configure(onOpenNotification) {
     PushNotification.configure({
       onRegister: function(token) {
-        debag('[Notification Service] onRegister: ', token)
+        console.info('[Notification Service] onRegister: ', token)
       },
       onNotification(notification) {
         if (!notification.data) {
           return
         }
-        onOpenNotification && onOpenNotification(isIOS ? notification.data.item : notification.data)
+        onOpenNotification && onOpenNotification(notification.data)
 
         // Only call callback if not from foreground
         if (isIOS) {
@@ -30,11 +30,11 @@ export class Notification {
         }
       },
       // IOS only(optional): default: all - Permissions to register.
-      permissions: {
-        alert: true,
-        badge: true,
-        sound: true,
-      },
+      // permissions: {
+      //   alert: true,
+      //   badge: true,
+      //   sound: true,
+      // },
       // should the initial notification be popped automaticaly
       // default: true
       popInitialNotification: true,
@@ -61,16 +61,7 @@ export class Notification {
     })
   }
 
-  add(notification: PushNotificationScheduleObject) {
-    const { date, ...localNotificationObject } = notification
-    if (date <= new Date()) {
-      PushNotification.localNotification(localNotificationObject)
-    } else {
-      PushNotification.localNotificationSchedule(notification)
-    }
-  }
-
-  display(notification: PushNotificationScheduleObject) {
+  display(notification: PushNotificationObject) {
     PushNotification.localNotification(notification)
   }
 

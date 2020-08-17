@@ -1,9 +1,9 @@
 import React, { memo } from 'react'
-import { View, TouchableOpacity, Text } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { Header } from 'react-native-elements'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 
-import { commonStyles } from '../../theme'
+import { commonStyles } from '@theme'
 import { ScreenHeaderProps } from './screen-header.props'
 import { styles } from './screen-header.styles'
 import { IconAvatar } from '../icon-avatar/icon-avatar'

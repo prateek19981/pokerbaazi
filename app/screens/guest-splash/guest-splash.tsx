@@ -30,7 +30,7 @@ export const GuestSplash: React.FunctionComponent<SplashScreenProps> = () => {
     }, 2000)
   }, [])
   return (
-    <View style={styles.Wrapper}>
+    <View style={styles.Container}>
       <ScreenHeader title={'Splash screen'}/>
       <View style={styles.LogoContainer}>
         <View>

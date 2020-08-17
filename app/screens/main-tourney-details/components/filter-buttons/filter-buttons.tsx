@@ -40,7 +40,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = (
   // const _filterButton = gameTypeFilterValues.map(() => useRef(null))
 
   return useObserver(() => (
-    <View style={styles.Wrapper}>
+    <View style={styles.Container}>
       <ScrollView
         style={styles.TopRowContainer}
         contentContainerStyle={styles.ScrollContainerStyle}

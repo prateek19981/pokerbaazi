@@ -4,6 +4,7 @@ import { NavigationContainerRef, NavigationState, PartialState } from '@react-na
 
 export const RootNavigation = {
   navigate(name: string) {
+    // noinspection BadExpressionStatementJS
     name // eslint-disable-line no-unused-expressions
   },
   goBack() {},
@@ -118,7 +119,9 @@ export function useNavigationPersistence(storage: any, persistenceKey: string) {
   }
 
   useEffect(() => {
-    if (isRestoringNavigationState) restoreState()
+    if (isRestoringNavigationState) {
+      (async () => await restoreState())()
+    }
   }, [isRestoringNavigationState])
 
   return { onNavigationStateChange, restoreState, initialNavigationState }

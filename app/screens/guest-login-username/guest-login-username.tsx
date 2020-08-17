@@ -1,14 +1,6 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
-import {
-  // InteractionManager,
-  Keyboard,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-  StatusBar,
-} from 'react-native'
+import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
@@ -16,14 +8,9 @@ import Google from './assets/google-logo.svg'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { styles } from './guest-login-username.styles'
-import { validate } from '../../../app/utils/validate'
+import { Device, SECURE_STORAGE_USER_DATA, SecureStorage, validate } from '@utils'
 import { Button } from 'react-native-elements'
-import { BetterInput, CardView } from '../../components'
-import { ScreenHeader } from '../../components/screen-header/screen-header'
-import * as SecureStore from 'expo-secure-store'
-import { USER_NAME } from '../../models'
-import { Device } from '../../utils'
-import { Storage, USER_DATA } from '../../utils/secure-storage'
+import { BetterInput, CardView, ScreenHeader } from '@components'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 
@@ -59,8 +46,8 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   // )
   useEffect(() => {
     if (__DEV__) {
-      ;(async () => {
-        const userData = await Storage.getLastUserDataAsync(USER_DATA)
+      (async () => {
+        const userData = await SecureStorage.getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
         setEmailMobileUsername(userData.userName || '')
       })()
     }
@@ -89,7 +76,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   }
 
   return (
-    <SafeAreaView style={styles.UserInfoContainer} edges={Device.isIOS ? ['bottom'] : []}>
+    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Username'} />
       <StatusBar animated={true} barStyle={'light-content'} translucent={true} />
       <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>

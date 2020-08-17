@@ -4,9 +4,9 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { observer } from 'mobx-react-lite'
 import last from 'lodash/last'
 
-import { styles, ITEM_HEIGHT, ITEM_WIDTH } from './prize.styles'
+import { ITEM_HEIGHT, ITEM_WIDTH, styles } from './prize.styles'
 import { colors } from '../../../../../app/theme'
-import { useStores } from '../../../../models'
+import { useStores } from '@models'
 import { getMoneyValue } from '../../../../utils/currency'
 
 import HealpIcon from '../../assets/icon/healp.svg'
@@ -149,7 +149,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   }
 
   return (
-    <View style={styles.MainContainer}>
+    <View style={styles.Container}>
       <FlatList
         data={!isAllItemsVisible ? list.slice(0, list.length - 1) : list.slice()}
         ListHeaderComponent={renderHeader}

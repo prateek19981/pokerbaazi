@@ -1,11 +1,11 @@
-import React, { FunctionComponent as Component, useEffect, useState } from 'react'
-import { View, Text, TouchableOpacity, Dimensions } from 'react-native'
+import React, { FunctionComponent as Component, useEffect, useRef, useState } from 'react'
+import { Animated, Text, TouchableOpacity, View } from 'react-native'
 import Modal from 'react-native-modal'
 import { styles } from './table-modal-tourney-break.styles'
 import { useObserver } from 'mobx-react-lite'
 import Break from './assets/break.svg'
-import { Svg, Rect, Defs, LinearGradient, Stop } from 'react-native-svg'
-import { colors } from '../../theme'
+import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
+import { colors } from '@theme'
 
 export interface ModalTournamentBreakProps {
   onClose?: () => void
@@ -25,6 +25,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
   let timerInterval
 
   const [timerValues, setTimerValues] = useState(breakTime * 60)
+  const colonOpacity = useRef(new Animated.Value(0)).current
 
   const timerInMin =
     Math.floor(timerValues / 60).toString().length === 1
@@ -33,6 +34,32 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
 
   const timerInSec =
     (timerValues % 60).toString().length === 1 ? '0' + (timerValues % 60).toString() : (timerValues % 60).toString()
+
+  useEffect(() => {
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(
+          colonOpacity,
+          {
+            toValue: 1,
+            delay: 800,
+            duration: 200,
+            useNativeDriver: true
+          }
+        ),
+        Animated.timing(
+          colonOpacity,
+          {
+            toValue: 0,
+            delay: 800,
+            duration: 200,
+            useNativeDriver: true,
+          },
+        ),
+      ]),
+      {},
+    ).start()
+  }, [])
 
   useEffect(() => {
     if (timerValues > 0) {
@@ -71,7 +98,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
           },
         ]}
       >
-        <Svg width="219" height="74">
+        <Svg width="219" height="84">
           <Defs>
             <LinearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
               <Stop offset="0" stopColor={colors.palette.black46} stopOpacity="1" />
@@ -84,7 +111,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
             x="0"
             y="0"
             width="219"
-            height="74"
+            height="84"
             strokeWidth="0"
             stroke={colors.palette.black}
             fill="url(#grad)"
@@ -123,9 +150,9 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
                   <Text style={styles.TimerLabel}>{timerInMin[1]}</Text>
                 </View>
               </Svg>
-              <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+              <Animated.View style={{ alignItems: 'center', justifyContent: 'center', opacity: colonOpacity }}>
                 <Text style={styles.TimerColon}>:</Text>
-              </View>
+              </Animated.View>
               <Svg width="28" height="39" style={styles.SVGLabel}>
                 <Defs>
                   <LinearGradient id="grad3" x1="0" y1="0" x2="0" y2="1">

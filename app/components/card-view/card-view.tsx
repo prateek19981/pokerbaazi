@@ -32,7 +32,7 @@ export const RenderCardViewWithAnimation: React.FunctionComponent<CardViewProps>
   }
   const translateY = animated.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, -5],
+    outputRange: [0, -10],
   })
   return (
     <Animated.View style={[
@@ -95,6 +95,7 @@ export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
         disabled={disabled}
         onPress={onPress}
         speed={speed}
+        {...props}
       >
         {children}
       </RenderCardViewWithAnimation>)

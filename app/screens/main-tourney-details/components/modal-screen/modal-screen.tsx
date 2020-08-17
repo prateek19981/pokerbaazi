@@ -1,11 +1,11 @@
 import * as React from 'react'
 import { FunctionComponent, useState } from 'react'
-import { View, Text, Image, TouchableOpacity, Alert, TouchableWithoutFeedback } from "react-native"
+import { Alert, Image, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { styles } from './modal-screen.styles'
 import { observer } from 'mobx-react-lite'
-import { useStores } from '../../../../models'
-import { Device } from "../../../../utils"
-import { SafeAreaView } from "react-native-safe-area-context"
+import { useStores } from '@models'
+import { Device } from '@utils'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 
 const buyInSource = require('./assets/buy-in/buy-in.png')
@@ -38,7 +38,7 @@ export const MainTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
   }
 
   return (
-    <SafeAreaView style={styles.ModalStyle} edges={Device.isIOS ? ['bottom'] : []}>
+    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
         <View style={{ flex: 1 }} />
       </TouchableWithoutFeedback>
@@ -49,7 +49,7 @@ export const MainTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
         <View style={styles.TitleContainer}>
           <Text style={styles.TitleText}>{isBalance ? 'Are you sure you want to register?' : 'Insufficient balance'}</Text>
         </View>
-        <View style={styles.Container}>
+        <View style={styles.ContentContainer}>
           <View style={styles.BalanceView}>
             <View style={styles.BuyInContainer}>
               <View style={styles.BuyInRow}>

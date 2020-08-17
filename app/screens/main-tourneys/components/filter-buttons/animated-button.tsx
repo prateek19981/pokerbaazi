@@ -1,7 +1,7 @@
 import React, { FunctionComponent } from 'react'
 import { Animated, Text, TouchableOpacity } from 'react-native'
 import { styles } from './filter-buttons.styles'
-import { colors } from '../../../../theme'
+import { colors } from '@theme'
 
 import CrossIcon from './assets/cross-icon.svg'
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'

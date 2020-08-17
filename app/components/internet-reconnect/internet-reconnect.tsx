@@ -2,7 +2,7 @@ import * as React from 'react'
 import { ActivityIndicator, Image, Text, View } from 'react-native'
 
 import { styles } from './internet-reconnect.styles'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
@@ -14,7 +14,7 @@ export const LobbyReconnectingLoader: React.FunctionComponent<LobbyReconnectingL
   const { visible } = props
 
   return (
-    <View style={styles.ParentView}>
+    <View style={styles.Container}>
       <View style={styles.RowContainer}>
         <Image style={styles.PokerBaaziImage} source={logoIcon}/>
         <Text style={styles.LogoText}>PokerBaazi.com</Text>

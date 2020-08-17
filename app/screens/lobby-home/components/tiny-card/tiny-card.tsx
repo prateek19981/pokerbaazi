@@ -34,7 +34,7 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
     }, [])
 
     return (
-      <View style={styles.LottieWrapper}>
+      <View style={styles.Container}>
         {lotties.map((lottie, index) => {
           return (
             <View key={index} style={styles.LottieView}>
