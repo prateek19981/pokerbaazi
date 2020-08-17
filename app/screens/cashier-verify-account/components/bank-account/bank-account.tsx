@@ -1,18 +1,9 @@
 import * as React from 'react'
 import { useRef, useState } from 'react'
 
-import {
-  InteractionManager,
-  Keyboard,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
-import { useFocusEffect } from '@react-navigation/native'
-
-import { CardView, BetterInput } from '../../../../components'
+import { BetterInput, CardView } from '../../../../components'
 import { styles } from './bank-account.styles'
 import BankCard from './assets/bank-card.svg'
 import VerifiedSign from './assets/verified-sign.svg'

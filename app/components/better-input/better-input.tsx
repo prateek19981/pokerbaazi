@@ -1,5 +1,5 @@
-import React, { forwardRef, useState, useRef, useEffect } from 'react'
-import { Animated, Easing, TouchableOpacity, View, Text, InteractionManager } from 'react-native'
+import React, { forwardRef, useEffect, useRef, useState } from 'react'
+import { Animated, Easing, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { Input } from 'react-native-elements'
 import trim from 'lodash/trim'
 import isString from 'lodash/isString'

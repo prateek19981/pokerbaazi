@@ -1,14 +1,6 @@
 import * as React from 'react'
-import { useRef, useState } from 'react'
-import {
-  InteractionManager,
-  Keyboard,
-  ScrollView,
-  StatusBar,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { useState } from 'react'
+import { Keyboard, Text, TouchableOpacity, View } from 'react-native'
 
 import { observer } from 'mobx-react-lite'
 
@@ -16,8 +8,7 @@ import { styles } from './cashier-transfer-funds.styles'
 import SummaryIcon from './assets/summary-icon.svg'
 
 import { CashierTransferFundsProps } from './cashier-transfer-funds.props'
-import { CardView, BetterInput, ScreenHeader } from '../../components'
-import { useFocusEffect } from '@react-navigation/native'
+import { BetterInput, CardView, ScreenHeader } from '../../components'
 
 const withdrawalCardView = () => {
   return (
