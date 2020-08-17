@@ -58,8 +58,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     }
   }
 
-
-  useEffect (() => {
+  useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       if (autoFocus) {
         setTimeout(() => amountRef.current.focus(), 600)
@@ -77,15 +76,12 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     }
   }, [value])
 
-
   useEffect(() => {
     animatedValue.setValue(1)
     if (defaultValue) {
       setValue(defaultValue)
     }
   }, [defaultValue])
-
-
 
   const handleFocus = () => {
     onChangeFocus(true)
@@ -131,7 +127,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
 
   const renderLeftIcon = () => {
     return !!leftIcon && (
-      <Animated.View style={{ opacity: animatedValue, transform: [{scale: animatedValue}] }}>
+      <Animated.View style={{ opacity: animatedValue, transform: [{ scale: animatedValue }] }}>
         {isString(leftIcon) ? <Text style={styles.PhoneCode}>{leftIcon}</Text> : leftIcon}
       </Animated.View>
     )

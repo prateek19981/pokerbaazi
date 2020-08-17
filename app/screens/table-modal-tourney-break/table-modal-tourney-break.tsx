@@ -46,7 +46,6 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = (pro
   const timerInSec =
     (timerValues % 60).toString().length === 1 ? '0' + (timerValues % 60).toString() : (timerValues % 60).toString()
 
-
   useEffect(() => {
     if (timerValues > 0) {
       timerInterval = setTimeout(() => {
@@ -55,7 +54,6 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = (pro
     }
     return () => clearTimeout(timerInterval)
   }, [timerValues])
-
 
   return useObserver(() => (
     <Modal

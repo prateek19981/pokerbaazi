@@ -45,7 +45,6 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
 
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
 
-
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Transfer'}/>

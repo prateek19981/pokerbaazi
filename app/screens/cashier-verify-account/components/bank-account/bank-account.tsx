@@ -28,7 +28,6 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
   const bankNameRef = useRef(null)
   const [bankAccount, setBankAccount] = useState(false)
 
-
   let content = (
     <CardView style={styles.Form}>
       <View style={styles.CardTextContainer}>
