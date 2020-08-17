@@ -1,5 +1,5 @@
-import React, { forwardRef, useState, useRef, useEffect } from 'react'
-import { Animated, Easing, TouchableOpacity, View, Text, InteractionManager } from 'react-native'
+import React, { forwardRef, useEffect, useRef, useState } from 'react'
+import { Animated, Easing, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { Input } from 'react-native-elements'
 import trim from 'lodash/trim'
 import isString from 'lodash/isString'
@@ -58,8 +58,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     }
   }
 
-
-  useEffect (() => {
+  useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       if (autoFocus) {
         setTimeout(() => amountRef.current.focus(), 600)
@@ -77,15 +76,12 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     }
   }, [value])
 
-
   useEffect(() => {
     animatedValue.setValue(1)
     if (defaultValue) {
       setValue(defaultValue)
     }
   }, [defaultValue])
-
-
 
   const handleFocus = () => {
     onChangeFocus(true)
@@ -131,7 +127,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
 
   const renderLeftIcon = () => {
     return !!leftIcon && (
-      <Animated.View style={{ opacity: animatedValue, transform: [{scale: animatedValue}] }}>
+      <Animated.View style={{ opacity: animatedValue, transform: [{ scale: animatedValue }] }}>
         {isString(leftIcon) ? <Text style={styles.PhoneCode}>{leftIcon}</Text> : leftIcon}
       </Animated.View>
     )
