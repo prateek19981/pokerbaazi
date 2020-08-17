@@ -48,7 +48,8 @@ async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coin
         return new Error('getCashGameTableList error load user')
       }
     } catch (err) {
-      return new Error('getCashGameTableList err' + err)
+      console.error('Error at getCashGameTableList: ', err)
+      return err
     }
   } else {
     request = {

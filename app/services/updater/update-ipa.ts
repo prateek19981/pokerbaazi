@@ -1,4 +1,4 @@
-import { NativeModules, Linking } from 'react-native'
+import { Linking, NativeModules } from 'react-native'
 import satisfies from 'semver/functions/satisfies'
 
 import { UpdateInfo } from './types'
@@ -34,7 +34,7 @@ export class UpdaterIpa {
 
   checkForUpdate = async (url) => {
     if (!url) {
-      console.log('AppStore::checkForUpdateAppStore - url doesnt exist.')
+      console.error('AppStore::checkForUpdateAppStore - url doesnt exist.')
       return null
     }
 

@@ -45,7 +45,7 @@ function waitBBStateResponseHandler(response) {
     res.autoPostBB = response.status === 1
     res.showAutoPostBB = response.gameResponse
   } catch (err) {
-    console.error('Error at waitBBStateResponseHandler', err)
+    console.error('Error at waitBBStateResponseHandler: ', err)
     return err
   }
   return res
