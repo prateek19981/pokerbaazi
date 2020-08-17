@@ -1,12 +1,25 @@
 import RealAsyncStorage from '@react-native-community/async-storage'
+import * as RealSecureStore from 'expo-secure-store'
+
+// export const SECURE_STORAGE_USER_SESSION_ID = 'USER_SESSION_ID'
+// export const SECURE_STORAGE_USER_ID = 'USER_ID'
+// export const SECURE_STORAGE_USER_DATA = 'USER_DATA'
+
+interface InterfaceUserData {
+  userId: string,
+  userSession: string,
+  userName: string,
+  userPassword: string,
+}
 
 /**
  * Loads a string from storage.
  *
  * @param key The key to fetch.
  */
-const loadString = async (key: string): Promise<string | null> => {
+const loadString = async (key: string, securely: boolean, options?: RealSecureStore.SecureStoreOptions): Promise<string | null> => {
   try {
+    if (securely) { return await RealSecureStore.getItemAsync(key, options) }
     return await RealAsyncStorage.getItem(key)
   } catch {
     // not sure why this would fail... even reading the RN docs I'm unclear
@@ -20,9 +33,13 @@ const loadString = async (key: string): Promise<string | null> => {
  * @param key The key to fetch.
  * @param value The value to store.
  */
-const saveString = async (key: string, value: string): Promise<boolean> => {
+const saveString = async (key: string, value: string, securely: boolean, options?: RealSecureStore.SecureStoreOptions): Promise<boolean> => {
   try {
-    await RealAsyncStorage.setItem(key, value)
+    if (securely) {
+      await RealSecureStore.setItemAsync(key, value)
+    } else {
+      await RealAsyncStorage.setItem(key, value)
+    }
     return true
   } catch {
     return false
@@ -34,9 +51,14 @@ const saveString = async (key: string, value: string): Promise<boolean> => {
  *
  * @param key The key to fetch.
  */
-const load = async (key: string): Promise<any | null> => {
+const load = async (key: string, securely: boolean, options?: RealSecureStore.SecureStoreOptions): Promise<any | null> => {
   try {
-    const almostThere = await RealAsyncStorage.getItem(key)
+    let almostThere = null
+    if (securely) {
+      almostThere = await RealSecureStore.getItemAsync(key, options)
+    } else {
+      almostThere = await RealAsyncStorage.getItem(key)
+    }
     return JSON.parse(almostThere)
   } catch {
     // console.error('error from load method of Async Storage in storage.ts')
@@ -50,9 +72,13 @@ const load = async (key: string): Promise<any | null> => {
  * @param key The key to fetch.
  * @param value The value to store.
  */
-const save = async (key: string, value: any): Promise<boolean> => {
+const save = async (key: string, value: any, securely: boolean, options?: RealSecureStore.SecureStoreOptions): Promise<boolean> => {
   try {
-    await RealAsyncStorage.setItem(key, JSON.stringify(value))
+    if (securely) {
+      await RealSecureStore.setItemAsync(key, JSON.stringify(value))
+    } else {
+      await RealAsyncStorage.setItem(key, JSON.stringify(value))
+    }
     return true
   } catch {
     return false
@@ -64,9 +90,13 @@ const save = async (key: string, value: any): Promise<boolean> => {
  *
  * @param key The key to kill.
  */
-const remove = async (key: string): Promise<void> => {
+const remove = async (key: string, securely: boolean, options?: RealSecureStore.SecureStoreOptions): Promise<void> => {
   try {
-    await RealAsyncStorage.removeItem(key)
+    if (securely) {
+      await RealSecureStore.deleteItemAsync(key)
+    } else {
+      await RealAsyncStorage.removeItem(key)
+    }
   } catch {
   }
 }
