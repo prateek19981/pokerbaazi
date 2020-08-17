@@ -20,7 +20,7 @@ const MODE = {
 
 module.exports = {
   ...MODE,
-   ...(MODE.IS_DEV ? ENV_DEV : ENV_PROD),
+  ...(MODE.IS_DEV ? ENV_DEV : ENV_PROD),
   ...mergedConfig,
   // for dev
   CHECK_UPDATES_APK: !(MODE.IS_TESTING || MODE.IS_DEV),
