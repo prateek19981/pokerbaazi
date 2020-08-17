@@ -1,6 +1,6 @@
 import { flow, getEnv, IModelType, Instance, SnapshotOrInstance, SnapshotOut, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
-import { SECURE_STORAGE_USER_DATA, SecureStorage } from '../../utils/secure-storage'
+import { SECURE_STORAGE_USER_DATA, AsyncStorage } from '../../utils'
 import { UserInformationModel, userInformationModelDefaultValue } from '../user-info'
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
@@ -93,7 +93,7 @@ export const RootStoreModel = types
           const loginSocketResponse = yield self.loginConnector.authenticate(username, password)
           if (loginSocketResponse.sessionId) {
             self.UserInfoStore.setUserData(loginSocketResponse)
-            SecureStorage.saveUserDataAsync(
+            AsyncStorage.saveUserDataAsync(
               SECURE_STORAGE_USER_DATA,
               userId.toString(),
               loginSocketResponse.sessionId.toString(),
@@ -132,7 +132,7 @@ export const RootStoreModel = types
     }),
 
     checkSession: flow(function*() {
-      const userData = yield SecureStorage.getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
+      const userData = yield AsyncStorage.getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
       const sessionId = userData.userSession
       const userId = userData.userId
       if (sessionId && userId) {
@@ -161,7 +161,7 @@ export const RootStoreModel = types
         }
 
         const errorListener = () => {
-          SecureStorage.removeLastUserDataAsync(SECURE_STORAGE_USER_DATA).catch(err => console.error(err))
+          AsyncStorage.removeLastUserDataAsync(SECURE_STORAGE_USER_DATA).catch(err => console.error(err))
           self.setData({
             sessionId: '',
             userId: -1,
@@ -189,7 +189,7 @@ export const RootStoreModel = types
         const result = yield self.environment.api.logout('')
         yield self.lobbyConnector.logout(1)
         if (result.kind === 'ok') {
-          SecureStorage.removeLastUserDataAsync(SECURE_STORAGE_USER_DATA).catch(err => console.error(err))
+          AsyncStorage.removeLastUserDataAsync(SECURE_STORAGE_USER_DATA).catch(err => console.error(err))
           self.setData({
             sessionId: '',
             authToken: '',

@@ -75,7 +75,7 @@ function userJoinActionResponseHandler(data) {
     res.userName = data.userName
     res.playerId = data.userId
   } catch (err) {
-    console.error('Error at userJoinActionResponseHandler', err)
+    console.error('Error at userJoinActionResponseHandler: ', err)
     return err
   }
 

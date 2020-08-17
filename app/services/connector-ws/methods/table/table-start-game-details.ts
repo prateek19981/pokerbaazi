@@ -27,7 +27,7 @@ function startGameResponseHandler(response) {
       }
     }
   } catch (err) {
-    console.error('Error at startGameResponseHandler', err)
+    console.error('Error at startGameResponseHandler: ', err)
     return err
   }
   return res

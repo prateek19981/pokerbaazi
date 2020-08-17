@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
 import { styles } from './guest-login-password.styles'
-import { SecureStorage, validate } from '@utils'
+import { AsyncStorage, SECURE_STORAGE_USER_DATA, validate } from '@utils'
 import { useStores } from '@models'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView } from '../../components'
@@ -61,7 +61,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
   useEffect(() => {
     if (__DEV__) {
       (async () => {
-        const userPassword = await SecureStorage.getUserPasswordByUserName(username)
+        const userPassword = await AsyncStorage.getUserPasswordByUserName(SECURE_STORAGE_USER_DATA, username)
         setPassword(userPassword || '')
         setErrorMsgForPassword('')
       })()

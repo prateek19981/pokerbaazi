@@ -3,9 +3,9 @@ import { useCallback } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { Animated, StyleSheet, Text, View } from 'react-native'
-import { colors } from '@app/theme'
-import { Carousel, Pagination } from '@app/components'
-import { Device } from '@app/utils'
+import { colors } from '@theme'
+import { Carousel, Pagination } from '@components'
+import { Device } from '@utils'
 
 declare const module
 

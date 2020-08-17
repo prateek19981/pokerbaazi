@@ -40,7 +40,7 @@ function waitingListResponseHandler(response) {
     res.showJoinWaitListButton = response.joinWaitListButton
     res.waitListSize = Object.keys(response.waitListUsersPosition).length
   } catch (err) {
-    console.error('Error at waitingListResponseHandler', err)
+    console.error('Error at waitingListResponseHandler: ', err)
     return err
   }
   return res
