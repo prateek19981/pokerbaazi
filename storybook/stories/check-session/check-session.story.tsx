@@ -2,31 +2,56 @@ import * as React from 'react'
 import { useEffect, useState } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
-import { KeyboardAvoidingView, StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native'
+import {
+  Clipboard,
+  KeyboardAvoidingView,
+  StyleSheet,
+  Text,
+  TextStyle,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+} from 'react-native'
 import { Badge, Button, Input } from 'react-native-elements'
 import { useStores } from '@models'
-import { SECURE_STORAGE_USER_DATA, SecureStorage } from '@utils'
-import { useObserver } from 'mobx-react-lite'
+import { SECURE_STORAGE_USER_DATA, AsyncStorage, Device } from '@utils'
+import { observer, useObserver } from 'mobx-react-lite'
 import { colors, fonts } from '@theme'
+import { useNavigation } from '@react-navigation/native'
 
 declare const module
 const username = 'Sourav24071998'
 const password = 'Test@123456'
 
 const styles = StyleSheet.create({
-  Container: { height: 150, marginBottom: 60 } as ViewStyle,
-  Badge: { height: 20, justifyContent: 'flex-end', flexDirection: 'row' } as ViewStyle,
-  InputContainer: { alignItems: 'center', justifyContent: 'center', height: 100, margin: 20 } as ViewStyle,
-  Input: { fontFamily: fonts.regular, fontSize: 12 } as TextStyle,
+  Container: {
+    height: 150,
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    marginVertical: 20,
+  } as ViewStyle,
+  Badge: {
+    height: 20,
+    position: 'absolute',
+    top: -8,
+    right: -2,
+  } as ViewStyle,
+  sessionId: {
+    fontFamily: Device.isAndroid ? 'monospace' : 'Courier',
+    fontSize: 14,
+    marginVertical: 30,
+    paddingHorizontal: 8,
+  } as TextStyle,
   BadgeText: { fontFamily: fonts.regular, fontSize: 12 } as TextStyle,
-  AuthButton: { width: 100 } as ViewStyle,
+  AuthButton: { width: 150 } as ViewStyle,
+  LogoutButton: { backgroundColor: colors.error } as ViewStyle,
   ButtonTitle: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 21 } as TextStyle,
   InputContainerStyle: { borderColor: colors.error } as ViewStyle,
   StoryDescription: {
     flex: 1,
     lineHeight: 24,
     textAlign: 'center',
-    marginBottom: 50,
     fontFamily: fonts.regular,
   } as TextStyle,
   AuthButtonsContainer: {
@@ -36,84 +61,68 @@ const styles = StyleSheet.create({
     marginVertical: 20,
   },
 })
-storiesOf('Poker Story', module).add('Check Session', () =>
-  useObserver(() => {
-    const borderColor = 'red'
-    const [valid, setValid] = useState<string>('Invalid Session')
-    const [sessionId, setSessionId] = useState<string>('')
-    const [badgeStatus, setBadgeStatus] = useState<string>('')
-    const store = useStores()
-    useEffect(() => {
-      (async () => {
-        const userData = await SecureStorage.getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
-        setSessionId(userData.userSession)
-      })()
-      return () => store.isLoggedIn && store.logout()
-    }, [])
-    return (
-      <Story>
-        <UseCase>
-          <Text style={styles.StoryDescription}>
-            Check session story intends to test session validation mechanism.{'\n'} When we login, the input will
-            contain the sessionId and on pressing check session it will validate that sessionId whether it is valid or
-            not.
-          </Text>
-          <View style={styles.Container}>
-            <View style={styles.AuthButtonsContainer}>
-              <Button
-                disabled={store.isLoggedIn}
-                title="Login"
-                style={styles.AuthButton}
-                titleStyle={styles.ButtonTitle}
-                loading={store.isLoading}
-                onPress={async () => {
-                  await store.login(username, password)
-                  const userData = await SecureStorage.getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
-                  setSessionId(userData.userSession)
-                }}
-              />
-              <Button
-                disabled={!store.isLoggedIn}
-                title="Logout"
-                style={styles.AuthButton}
-                titleStyle={styles.ButtonTitle}
-                onPress={async () => {
-                  await store.logout()
-                  setSessionId('')
-                }}
-              />
-            </View>
-            <Button
-              title="Check Session"
-              style={{ width: 150 }}
-              containerStyle={{ alignItems: 'center' }}
-              titleStyle={styles.ButtonTitle}
-              onPress={async () => {
-                await store.checkSession()
-                store.isLoggedIn ? setValid('Valid Session') : setValid('Invalid Session')
-              }}
-            />
-          </View>
-          <View>
-            <Badge
-              status={valid === 'Valid Session' ? 'success' : 'error'}
-              textStyle={styles.BadgeText}
-              value={valid}
-              containerStyle={styles.Badge}
-            />
-          </View>
-          <Input
-            placeholder="Session Id"
-            value={sessionId}
-            multiline={true}
-            style={styles.Input}
-            containerStyle={styles.InputContainer}
-            selectTextOnFocus={true}
-            editable={false}
-            inputContainerStyle={[!store.isLoggedIn && styles.InputContainerStyle]}
+
+const CheckSession: React.FunctionComponent = observer(() => {
+  const borderColor = 'red'
+  const [valid, setValid] = useState<string>('Invalid Session')
+  const [sessionId, setSessionId] = useState<string>('')
+  const [badgeStatus, setBadgeStatus] = useState<string>('')
+  const store = useStores()
+  const navigation = useNavigation()
+
+  const authButtonHandler = async () => {
+    if (store.isLoggedIn) {
+      await store.logout()
+      setSessionId('')
+    } else navigation.navigate('Authentication')
+  }
+  useEffect(() => {
+    ;(async () => {
+      const userData = await AsyncStorage.getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
+      setSessionId(userData.userSession)
+    })()
+    return () => store.isLoggedIn && store.logout()
+  }, [])
+
+  return (
+    <Story>
+      <UseCase style={{ paddingHorizontal: 10 }}>
+        <Text style={styles.StoryDescription}>
+          This story will test username/password authentication and sessionId checking.
+        </Text>
+        <View style={styles.Container}>
+          <Button
+            title={store.isLoggedIn ? 'Logout' : 'Login'}
+            style={styles.AuthButton}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={store.isLoggedIn && styles.LogoutButton}
+            loading={store.isLoading}
+            onPress={authButtonHandler}
           />
-        </UseCase>
-      </Story>
-    )
-  }),
-)
+        </View>
+        <View style={{ borderWidth: 1, marginVertical: 15 }}>
+          <Badge
+            status={valid === 'Valid Session' ? 'success' : 'error'}
+            textStyle={styles.BadgeText}
+            value={valid}
+            containerStyle={styles.Badge}
+          />
+          <TouchableOpacity activeOpacity={0.6} onPress={() => Clipboard.setString(sessionId)}>
+            <Text style={styles.sessionId}>{sessionId}</Text>
+          </TouchableOpacity>
+        </View>
+        <Button
+          title="Check Session"
+          style={{ width: '100%' }}
+          containerStyle={{ alignItems: 'center' }}
+          titleStyle={styles.ButtonTitle}
+          onPress={async () => {
+            await store.checkSession()
+            store.isLoggedIn ? setValid('Valid Session') : setValid('Invalid Session')
+          }}
+        />
+      </UseCase>
+    </Story>
+  )
+})
+storiesOf('Poker Story', module).add('Check Session', () => <CheckSession />)

@@ -8,6 +8,7 @@ import { Button, ListItem } from 'react-native-elements'
 import { colors, fonts } from '@theme'
 import { useObserver } from 'mobx-react-lite'
 import Icon from 'react-native-vector-icons/FontAwesome'
+import { Device } from '@utils'
 
 declare const module
 
@@ -44,21 +45,23 @@ const styles = StyleSheet.create({
   HeaderRight: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', marginRight: 5 } as ViewStyle,
   ListHeader: { justifyContent: 'center', alignItems: 'center' } as ViewStyle,
   ListHeaderTitle: { fontSize: 14, padding: 15, color: colors.palette.blue, fontFamily: fonts.regular } as TextStyle,
-  ListItemTitle: { color: colors.palette.blue, fontSize: 12, marginBottom: 4, fontFamily: fonts.regular } as TextStyle,
-  ListItemSubtitle: { fontSize: 12, fontFamily: fonts.regular } as TextStyle,
-  Container: { flex: 1, alignItems: 'center', paddingHorizontal: 50, paddingVertical: 32 } as ViewStyle,
-  LoginContainer: { flex: 2, alignItems: 'center' } as ViewStyle,
+  ListItemTitle: {
+    color: colors.palette.blue,
+    fontSize: 12,
+    marginBottom: 4,
+    fontFamily: Device.isAndroid ? 'monospace' : 'Courier',
+  } as TextStyle,
+  ListItemSubtitle: { fontSize: 12, fontFamily: Device.isAndroid ? 'monospace' : 'Courier' } as TextStyle,
+  Container: { flex: 1, alignItems: 'center', justifyContent: 'center', marginHorizontal: 11 } as ViewStyle,
   DisabledButton: { opacity: 0.5 } as ViewStyle,
   HeaderButtons: { paddingHorizontal: 4 } as ViewStyle,
   StoryDescription: {
-    flex: 1,
     lineHeight: 24,
     textAlign: 'center',
     marginBottom: 24,
     fontFamily: fonts.regular,
   } as TextStyle,
-  LoginButton: { margin: 20, width: 100 } as ViewStyle,
-  LoginDescription: { fontFamily: fonts.regular, fontSize: 14 } as TextStyle,
+  LoginButton: { margin: 1, width: 100 } as ViewStyle,
   LoginTitle: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 21 } as TextStyle,
   LabelNavigator: { fontFamily: fonts.regular, fontSize: 14 } as TextStyle,
 })
@@ -173,18 +176,19 @@ storiesOf('Poker Story', module).add('Table Events', () =>
           ),
         })
     })
-
-    const loginHandler = async () => {
-      try {
-        await store.login(username, password)
-        const tableId = await store.createGameTableConnection(100406, 1, 1, 1)
-        await store.CashGameStore.groups.fetch()
-        setTableId(table => table.concat([tableId]))
-        setLoggedIn(true)
-      } catch (error) {
-        console.error('Error at login: ', error)
-      }
-    }
+    useEffect(() => {
+      ;(async () => {
+        if (isLoggedIn) {
+          try {
+            const tableId = await store.createGameTableConnection(100406, 1, 1, 1)
+            await store.CashGameStore.groups.fetch()
+            setTableId(table => table.concat([tableId]))
+          } catch (error) {
+            console.error('Error at login: ', error)
+          }
+        }
+      })()
+    }, [])
 
     if (isLoggedIn) {
       return (
@@ -208,19 +212,16 @@ storiesOf('Poker Story', module).add('Table Events', () =>
       return (
         <View style={styles.Container}>
           <Text style={styles.StoryDescription}>
-            Here we can join table as a spectator and can view table events.{'\n'} We can join maximum of 3 tables at a
-            time.
+            This story help you debug/view game table events in real time by joining a random table. Please login to
+            start.
           </Text>
-          <View style={styles.LoginContainer}>
-            <Text style={styles.LoginDescription}>Please login to view table events.</Text>
-            <Button
-              style={styles.LoginButton}
-              titleStyle={styles.LoginTitle}
-              title="Login"
-              loading={store.isLoading}
-              onPress={loginHandler}
-            />
-          </View>
+          <Button
+            style={styles.LoginButton}
+            titleStyle={styles.LoginTitle}
+            title="Login"
+            loading={store.isLoading}
+            onPress={() => navigation.navigate('Authentication')}
+          />
         </View>
       )
     }
