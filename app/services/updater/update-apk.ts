@@ -49,7 +49,7 @@ export class UpdaterApk {
 
     const remotePackage: UpdateAPKVersion = await response.json()
 
-    RNUpdateAPK.patchSSLProvider(false, false).catch(() => console.log('Possible SSL Problem'))
+    RNUpdateAPK.patchSSLProvider(false, false).catch(() => console.error('Possible SSL Problem'))
 
     if (
       !remotePackage ||
@@ -87,8 +87,8 @@ export class UpdaterApk {
     const hash = await RNFS.hash(downloadDestPath, 'md5')
 
     if (this.remotePackage.hash && this.remotePackage.hash !== hash) {
-      console.log(
-        'The signature hash seem unequal. Download will fail'
+      console.error(
+        'The signature hash seem unequal. Download will fail',
       )
     }
 
@@ -100,8 +100,8 @@ export class UpdaterApk {
   install = async () => {
     const res = await RNUpdateAPK.getApkInfo(this.localPackage.path)
     if (res.signatures[0].thumbprint !== RNUpdateAPK.signatures[0].thumbprint) {
-      console.log(
-        'The signature thumbprints seem unequal. Install will fail'
+      console.error(
+        'The signature thumbprints seem unequal. Install will fail',
       )
       return null
     }

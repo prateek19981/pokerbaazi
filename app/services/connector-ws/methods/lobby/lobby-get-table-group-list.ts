@@ -95,7 +95,8 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
     } else if (lobbyId === 10) this.emit('ofcGroupListResponse', response.classObj)
     else this.emit('freeTourneyGroupListResponse', response.classObj)
   } catch (err) {
-    throw new Error('Error at getTableGroupList: ' + err)
+    console.error('Error at getTableGroupList: ', err)
+    return err
   }
 }
 

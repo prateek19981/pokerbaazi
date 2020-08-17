@@ -61,7 +61,7 @@ export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
   const writeToClipboard = async () => {
     if (subscription) {
       await Clipboard.setString(subscription || '')
-      console.log('[fcmToken]', subscription)
+      console.info('[fcmToken]', subscription)
       Alert.alert('Copied to Clipboard!')
     }
   }

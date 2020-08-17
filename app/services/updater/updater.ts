@@ -80,7 +80,7 @@ export class Updater {
         return isTrueString(updaterOptions.enabled)
           ? updater.checkForUpdate(url)
             .catch((e) => {
-              console.log('ERROR:', e)
+              console.error('ERROR:', e)
               return null
             })
           : null
@@ -133,7 +133,7 @@ export class Updater {
         this.skippedVersions[this.type].push(this.version)
         await AsyncStorage.save(ROOT_STORAGE_KEY, this.skippedVersions)
       } catch (err) {
-        console.log('Updater skip:', err)
+        console.error('Updater skip: ', err)
       }
     }
   }

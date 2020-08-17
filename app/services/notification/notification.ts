@@ -1,7 +1,7 @@
 import PushNotification, {
   PushNotificationObject,
-  PushNotificationScheduleObject,
   PushNotificationPermissions,
+  PushNotificationScheduleObject,
 } from 'react-native-push-notification'
 import PushNotificationIOS from '@react-native-community/push-notification-ios'
 import { Platform } from 'react-native'
@@ -56,6 +56,7 @@ export class Notification {
           resolve(permissions)
         })
       } catch (err) {
+        console.error('Error at notification: ', err)
         reject(err)
       }
     })

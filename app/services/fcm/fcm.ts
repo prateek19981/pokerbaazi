@@ -79,7 +79,8 @@ export class FCM {
       try {
         await messaging().requestPermission()
         return true
-      } catch (error) {
+      } catch (err) {
+        console.error('Error at fcm: ', err)
         return false
       }
     }
