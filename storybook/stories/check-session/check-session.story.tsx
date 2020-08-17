@@ -4,10 +4,9 @@ import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { StyleSheet, View } from 'react-native'
 import { Badge, Button, Input } from 'react-native-elements'
-import { useStores } from '@app/models'
-import { Storage, USER_DATA } from '@app/utils/secure-storage'
+import { useStores } from '@models'
+import { SECURE_STORAGE_USER_DATA, SecureStorage } from '@utils'
 import { useObserver } from 'mobx-react-lite'
-// import { colors } from '../../../app/theme'
 
 declare const module
 const username = 'Sourav24071998'
@@ -26,6 +25,10 @@ storiesOf('Poker Story', module).add('Check Session', () =>
     const [sessionId, setSessionId] = useState<string>('')
     const store = useStores()
     useEffect(() => {
+      ;(async () => {
+        const userData = await SecureStorage.getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
+        setSessionId(userData.userSession)
+      })()
       return () => store.isLoggedIn && store.logout()
     }, [])
     return (
@@ -38,7 +41,7 @@ storiesOf('Poker Story', module).add('Check Session', () =>
               loading={store.isLoading}
               onPress={async () => {
                 await store.login(username, password)
-                const userData = await Storage.getLastUserDataAsync(USER_DATA)
+                const userData = await SecureStorage.getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
                 setSessionId(userData.userSession)
               }}
             />
@@ -47,13 +50,12 @@ storiesOf('Poker Story', module).add('Check Session', () =>
               title={'Logout'}
               onPress={async () => {
                 await store.logout()
+                setSessionId('')
               }}
             />
             <Button
               title={'Check Session'}
               onPress={async () => {
-                const userData = await Storage.getLastUserDataAsync(USER_DATA)
-                setSessionId(userData.userSession)
                 await store.checkSession()
                 store.isLoggedIn ? setValid('Valid') : setValid('Invalid')
               }}
