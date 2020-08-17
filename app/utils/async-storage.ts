@@ -1,9 +1,7 @@
 import RealAsyncStorage from '@react-native-community/async-storage'
 import * as RealSecureStore from 'expo-secure-store'
 
-// export const SECURE_STORAGE_USER_SESSION_ID = 'USER_SESSION_ID'
-// export const SECURE_STORAGE_USER_ID = 'USER_ID'
-// export const SECURE_STORAGE_USER_DATA = 'USER_DATA'
+export const SECURE_STORAGE_USER_DATA = 'USER_DATA'
 
 interface InterfaceUserData {
   userId: string,
@@ -111,6 +109,78 @@ const clear = async (): Promise<void> => {
   }
 }
 
+// ------------------------------ User Information ----------------------------- //
+
+const getUserById = (loadedUserData, userId) => {
+  return loadedUserData && loadedUserData.find(item => item.userId === userId)
+}
+
+const updateUserSessionAsync = async (key: string, userId: string, newUserSession: string) => {
+  try {
+    const userData = await load(key, true)
+    return userData && userData.map((item) => {
+      if (item.userId === userId) {
+        return { ...item, userSession: newUserSession }
+      } else { return item }
+    })
+  } catch (err) {
+    console.error(err)
+    return null
+  }
+}
+
+const saveUserDataAsync = async (
+  key: string,
+  userId: string,
+  userSession: string,
+  userName: string,
+  userPassword: string,
+) => {
+  try {
+    const userData = { userId, userSession, userName, userPassword }
+    const updatedData = await updateUserSessionAsync(key, userId, userSession) || []
+    if (!getUserById(updatedData, userId)) {
+      updatedData && updatedData.push(userData)
+    }
+    // console.warn('updatedData', updatedData)
+    await save(key, updatedData, true)
+  } catch (err) {
+    console.error(err)
+  }
+}
+
+const getUserPasswordByUserName = async (key: string, userName: string) => {
+  const loadedUserData = await load(key, true)
+  const user = loadedUserData && loadedUserData.find(item => item.userName === userName)
+  if (user) {
+    return user.userPassword
+  } else {
+    return ''
+  }
+}
+
+const getLastUserDataAsync = async (key: string): Promise<InterfaceUserData> => {
+  const DEFAULT_DATA = { userId: null, userSession: null, userName: null, userPassword: null }
+  try {
+    const loadedUserData = await load(key, true)
+    return loadedUserData ? loadedUserData[loadedUserData.length - 1] || DEFAULT_DATA : []
+  } catch {
+    return DEFAULT_DATA
+  }
+}
+
+const removeLastUserDataAsync = async (key: string) => {
+  try {
+    const loadedUserData = await load(key, true)
+    if (loadedUserData && loadedUserData.length >= 2) { loadedUserData.splice(0, 1) }
+    await save(key, loadedUserData, true)
+  } catch (err) {
+    console.error(err)
+  }
+}
+
+// ------------------------------ User Information ----------------------------- //
+
 export const AsyncStorage = {
   loadString,
   saveString,
@@ -118,4 +188,9 @@ export const AsyncStorage = {
   save,
   remove,
   clear,
+  // ---- User Information -- //
+  saveUserDataAsync,
+  getUserPasswordByUserName,
+  getLastUserDataAsync,
+  removeLastUserDataAsync,
 }
