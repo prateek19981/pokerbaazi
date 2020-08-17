@@ -1,18 +1,9 @@
 import * as React from 'react'
 import { useRef, useState } from 'react'
 
-import {
-  InteractionManager,
-  Keyboard,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
-import { useFocusEffect } from '@react-navigation/native'
-
-import { CardView, BetterInput } from '../../../../components'
+import { BetterInput, CardView } from '../../../../components'
 import { styles } from './bank-account.styles'
 import BankCard from './assets/bank-card.svg'
 import VerifiedSign from './assets/verified-sign.svg'
@@ -24,20 +15,9 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
   const [accountNumber, setAccountNumber] = useState('')
   const [ifscNumber, setIfscNumber] = useState('')
   const [bankName, setBankName] = useState('')
-  const accountNumberRef = useRef(null)
   const ifscNumberRef = useRef(null)
   const bankNameRef = useRef(null)
   const [bankAccount, setBankAccount] = useState(false)
-
-  useFocusEffect(
-    React.useCallback(() => {
-      const task = InteractionManager.runAfterInteractions(() => {
-        accountNumberRef.current && accountNumberRef.current.focus()
-      })
-
-      return () => task.cancel()
-    }, []),
-  )
 
   let content = (
     <CardView style={styles.Form}>
@@ -54,7 +34,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
           onChangeText={text => {
             setAccountNumber(text)
           }}
-          ref={accountNumberRef}
+          autoFocus
           onSubmitEditing={() => ifscNumberRef.current.focus()}
         />
 
@@ -77,8 +57,8 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
           onChangeText={text => {
             setBankName(text)
           }}
-          ref={bankNameRef}
           onSubmitEditing={() => Keyboard.dismiss()}
+          autoFocus
         />
       </View>
       <TouchableOpacity

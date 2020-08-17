@@ -5,16 +5,10 @@ import { styles } from './table-modal-topup.styles'
 import { RangeSlider } from '../../components'
 import { debounce } from 'lodash'
 import { colors } from '@theme'
+import { ModalTopUpProps } from './table-modal-topup.props'
 
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 const chips = require('./assets/chips/chips.png')
-
-interface ModalTopUpProps {
-  balance?: string
-  title?: string
-  visible: boolean
-  toggleModal: () => void
-}
 
 const maxValue = 40000
 const maxValueStr = '40000'
@@ -24,7 +18,8 @@ const minBuyin = 200
 const maxBuyin = 400
 Image.resolveAssetSource(sliderThumb)
 
-export const TableModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24.52K', title = '(NLH)', ...props }) => {
+export const TableModalTopup: Component<ModalTopUpProps> = memo(props => {
+  const { balance = '24.52K', title = '(NLH)' } = props
   const [sliderContent, setSliderContent] = useState(minValueStr)
 
   const sliderReset = () => {}
@@ -82,7 +77,7 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(({ balance = '24
           <View style={styles.AddCashBalanceContainer}>
             <View style={styles.BalanceContainer}>
               <Text style={styles.Balance}>Balance : </Text>
-              <Text style={[styles.Balance, { fontSize: 17 }]}>{balance}</Text>
+              <Text style={[styles.Balance, styles.fs17]}>{balance}</Text>
             </View>
             <View style={styles.AddCashContainer}>
               <TouchableOpacity activeOpacity={0.3} style={styles.AddCashButton}>

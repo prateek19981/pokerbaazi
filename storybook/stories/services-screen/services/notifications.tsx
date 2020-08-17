@@ -3,13 +3,11 @@ import { Text, TouchableOpacity } from 'react-native'
 import { Notification } from '../../../../app/services/notification'
 import { Box } from '../components/box'
 
-const debag = (...args) => __DEV__ && console.log(...args)
-
 export interface NotificationsServiceProps {
 }
 
 export const NotificationsService: React.FunctionComponent<NotificationsServiceProps> = () => {
-  const notify = useRef(new Notification(notification => debag(notification))).current
+  const notify = useRef(new Notification(notification => console.info(notification))).current
   useEffect(() => {
     (async () => await notify.checkPermissions())()
   })

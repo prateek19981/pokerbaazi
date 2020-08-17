@@ -3,7 +3,7 @@ import { ActivityIndicator, Text, View } from 'react-native'
 import { LoadProgressProps } from './load-progress.props'
 import { styles } from './load-progress.styles'
 import { colors } from '../../../app/theme'
-import { CardView } from '@app/components/card-view/card-view'
+import { CardView } from '@components/card-view/card-view'
 
 export const LoadProgress: React.FunctionComponent<LoadProgressProps> = props => {
   const { visible } = props

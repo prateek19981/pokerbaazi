@@ -8,11 +8,31 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     paddingTop: 9,
   },
+  ContentValue: {
+    fontSize: 24,
+    color: colors.palette.yellow42
+  },
   ContentContainer: {
     // marginVertical: 16,
     // backgroundColor: colors.palette.black11,
     // opacity: 0.8,
     // paddingBottom: 8
+  },
+  ContentHeader: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    opacity: 0.6,
+    backgroundColor: colors.palette.black11,
+  },
+  ContentFirstRowContainer: {
+    paddingBottom: 16
+  },
+  EntrantsContainer: {
+    alignItems: 'center',
+    flex: 1
   },
   InnerContainer: {
     paddingTop: 10,
@@ -20,6 +40,39 @@ export const styles = StyleSheet.create({
     // justifyContent: 'space-between',
     // backgroundColor: colors.palette.black11,
     // opacity: 0.5,
+  },
+  InnerLevel: {
+    paddingTop: 12
+  },
+  LateRegContainer: {
+    alignItems: 'center',
+    flex: 1.2
+  },
+  LevelContainer: {
+    alignItems: 'center',
+    flex: 1
+  },
+  BlindsContainer: {
+    alignItems: 'center',
+    flex: 1.2
+  },
+  BountyContainer: {
+    paddingBottom: 16,
+    backgroundColor: colors.palette.black11
+  },
+  BlindsUpContainer: { flexDirection: 'row', alignItems: 'center' },
+  BlindsUpText: { fontSize: 32, lineHeight: 30 },
+  NextLevelContainer: { alignItems: 'center', flex: 1 },
+  MiddleRowContainer: { paddingTop: 12 },
+  RankingContainer: { alignItems: 'center', flex: 1 },
+  PrizeAmtContainer: { alignItems: 'center', flex: 1.2 },
+  Separator: {
+    height: 8,
+    backgroundColor: colors.palette.black11
+  },
+  PD8: {
+    paddingTop: 8,
+    paddingBottom: 8
   },
   InnerHeader: {
     fontSize: 13,
@@ -43,6 +96,12 @@ export const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: fonts.regular,
     textAlign: 'center',
+  },
+  PD0: {
+    paddingTop: 0
+  },
+  FS11: {
+    fontSize: 11
   },
   Container: {
     // flex: 1,

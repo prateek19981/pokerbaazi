@@ -39,7 +39,7 @@ function chatMessageResponseHandler(response) {
       res[ele] = response[ele]
     })
   } catch (err) {
-    console.error('Error at chatMessageResponseHandler', err)
+    console.error('Error at chatMessageResponseHandler: ', err)
     return err
   }
   return res

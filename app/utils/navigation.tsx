@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { BackHandler } from 'react-native'
 import { NavigationContainerRef, NavigationState, PartialState } from '@react-navigation/native'
+import config from '@config'
 
 export const RootNavigation = {
   navigate(name: string) {
@@ -99,7 +100,7 @@ export function useNavigationPersistence(storage: any, persistenceKey: string) {
 
     if (previousRouteName !== currentRouteName) {
       // track screens.
-      __DEV__ && console.tron.log(currentRouteName)
+      config.IS_DEV && console.tron.log(currentRouteName)
     }
 
     // Save the current route name for later comparision

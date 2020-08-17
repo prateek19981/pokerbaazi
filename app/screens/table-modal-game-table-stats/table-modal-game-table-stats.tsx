@@ -6,13 +6,9 @@ import data from './data/data.json'
 import Modal from 'react-native-modal'
 import { colors } from '@theme'
 import Svg, { Circle } from 'react-native-svg'
+import { ModalGameTableStatsProps } from './table-modal-game-table-stats.props'
 
 const stats = require('./assets/stats.png')
-
-export interface ModalGameTableStatsProps {
-  visible: boolean
-  toggleModal: () => void
-}
 
 const circleRadius = 10
 const pointsToPercentRatio = 2 * Math.PI * circleRadius / 100
@@ -22,21 +18,21 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
     const _renderListItem = ({ item }) => {
       return (
         <View style={styles.ContentListItem}>
-          <View style={{ flex: 1, marginVertical: 5, width: '50%' }}>
+          <View style={styles.ContentItem}>
             {item.isMe ? (
               <Text style={[styles.ContentListItemText, styles.ContentTextForMe]}>{item.player}</Text>
             ) : (
               <Text style={styles.ContentListItemText}>{item.player}</Text>
             )}
           </View>
-          <View style={{ flex: 1, marginVertical: 5, width: '25%' }}>
+          <View style={styles.ContentBuyin}>
             {item.isMe ? (
               <Text style={[styles.ContentListCenterItemText, styles.ContentTextForMe]}>{item.buyIn}</Text>
             ) : (
               <Text style={styles.ContentListCenterItemText}>{item.buyIn}</Text>
             )}
           </View>
-          <View style={{ flex: 1, marginVertical: 5, width: '25%' }}>
+          <View style={styles.ContentBuyin}>
             {item.isMe ? (
               <Text style={[styles.ContentListRightItemText, styles.ContentTextForMe]}>{item.winnings}</Text>
             ) : (
@@ -78,25 +74,25 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
             </View>
             <View>
               <View style={styles.ListHeaderContainer}>
-                <View style={{ flex: 1, marginVertical: 5, width: '50%', justifyContent: 'flex-start' }}>
+                <View style={styles.ContentPlayer}>
                   <Text style={styles.ListHeaderTextLeft}>Player</Text>
                 </View>
-                <View style={{ flex: 1, marginVertical: 5, width: '20%' }}>
+                <View style={styles.PlayerBuyin}>
                   <Text style={styles.ListHeaderTextRight}>Buy-in</Text>
                 </View>
-                <View style={{ flex: 1, marginVertical: 5, width: '20%' }}>
+                <View style={styles.PlayerBuyin}>
                   <Text style={styles.ListHeaderTextRight}>Winning</Text>
                 </View>
               </View>
               <FlatList
-                style={{ height: 200, marginVertical: 10 }}
+                style={styles.FlatList}
                 data={data}
                 renderItem={_renderListItem}
                 overScrollMode={'never'}
                 bounces={false}
                 keyExtractor={item => item.id}
                 ItemSeparatorComponent={() => {
-                  return <View style={{ width: '100%', height: 1, backgroundColor: colors.palette.black45 }}/>
+                  return <View style={styles.FlatListSeparator}/>
                 }}
               />
             </View>
@@ -107,31 +103,26 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
             </View>
             <View>
               <View style={styles.ListHeaderContainer}>
-                <View style={{ flex: 1, marginVertical: 5 }}>
+                <View style={styles.ListHeader}>
                   <Text style={styles.HeaderText}>Flop Seen</Text>
                 </View>
-                <View style={{ flex: 1, marginVertical: 5 }}>
+                <View style={styles.ListHeader}>
                   <Text style={styles.HeaderText}>Hands Won</Text>
                 </View>
               </View>
             </View>
             <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                marginHorizontal: 10,
-                marginVertical: 5,
-              }}
+              style={styles.Session}
             >
-              <View style={{ height: 140, width: 140 }}>
+              <View style={styles.SVG}>
                 <Svg width="100%" height="100%" viewBox="0 0 42 20">
-                  <Circle cx="21" cy="10" r={`${circleRadius}`} strokeWidth="1.5" stroke="#E5164E"/>
+                  <Circle cx="21" cy="10" r={`${circleRadius}`} strokeWidth="1.5" stroke={colors.palette.red4E}/>
                   <Circle
                     cx="21"
                     cy="10"
                     r={`${circleRadius}`}
                     fill="transparent"
-                    stroke="#F29443"
+                    stroke={colors.palette.orange43}
                     strokeWidth="1.5"
                     strokeDasharray={`${20 * pointsToPercentRatio} ${80 * pointsToPercentRatio}`}
                     strokeDashoffset={`${25 * pointsToPercentRatio}`}
@@ -141,7 +132,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
                     cy="10"
                     r={`${circleRadius}`}
                     fill="transparent"
-                    stroke="#11B88B"
+                    stroke={colors.palette.green8B}
                     strokeWidth="1.5"
                     strokeDasharray={`${30 * pointsToPercentRatio} ${70 * pointsToPercentRatio}`}
                     strokeDashoffset={`${6 * pointsToPercentRatio}`}
@@ -152,14 +143,14 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
                   <Text style={styles.GaugeText}>60</Text>
                 </View>
               </View>
-              <View style={{ height: 140, width: 140 }}>
+              <View style={styles.SVG}>
                 <Svg width="100%" height="100%" viewBox="0 0 42 20">
                   <Circle
                     cx="21"
                     cy="10"
                     r={`${circleRadius}`}
                     fill="transparent"
-                    stroke="#F29443"
+                    stroke={colors.palette.orange43}
                     strokeWidth="1.5"
                   />
                   <Circle
@@ -167,7 +158,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
                     cy="10"
                     r={`${circleRadius}`}
                     fill="transparent"
-                    stroke="#11B88B"
+                    stroke={colors.palette.green8B}
                     strokeWidth="1.5"
                     strokeDasharray={`${30 * pointsToPercentRatio} ${70 * pointsToPercentRatio}`}
                     strokeDashoffset={`${25 * pointsToPercentRatio}`}
@@ -196,38 +187,34 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
               {/* </View> */}
             </View>
             <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                marginHorizontal: 40,
-              }}
+              style={styles.CheckBox}
             >
-              <View style={{ marginLeft: 10 }}>
-                <View style={{ flexDirection: 'row', marginVertical: 7 }}>
-                  <View style={{ width: 11, height: 11, backgroundColor: colors.palette.green8B, marginRight: 5 }}/>
+              <View style={styles.mr10}>
+                <View style={styles.SB}>
+                  <View style={styles.ContentSB}/>
                   <Text style={styles.PieChartDiscriptionText}>On SB : 1</Text>
                 </View>
-                <View style={{ flexDirection: 'row', marginVertical: 7 }}>
-                  <View style={{ width: 11, height: 11, backgroundColor: colors.palette.orange43, marginRight: 5 }}/>
+                <View style={styles.SB}>
+                  <View style={styles.ContentBB}/>
                   <Text style={styles.PieChartDiscriptionText}>On BB : 4</Text>
                 </View>
-                <View style={{ flexDirection: 'row', marginVertical: 7 }}>
-                  <View style={{ width: 11, height: 11, backgroundColor: colors.palette.red4E, marginRight: 5 }}/>
+                <View style={styles.SB}>
+                  <View style={styles.ContentOthers}/>
                   <Text style={styles.PieChartDiscriptionText}>Others : 5</Text>
                 </View>
               </View>
-              <View style={{ marginRight: -10 }}>
-                <View style={{ flexDirection: 'row', marginVertical: 7 }}>
-                  <View style={{ width: 11, height: 11, backgroundColor: colors.palette.green8B, marginRight: 5 }}/>
+              <View style={styles.mr10_}>
+                <View style={styles.SB}>
+                  <View style={styles.ContentSB}/>
                   <Text style={styles.PieChartDiscriptionText}>Showdown : 1</Text>
                 </View>
-                <View style={{ flexDirection: 'row', marginVertical: 7 }}>
-                  <View style={{ width: 11, height: 11, backgroundColor: colors.palette.orange43, marginRight: 5 }}/>
+                <View style={styles.SB}>
+                  <View style={styles.ContentBB}/>
                   <Text style={styles.PieChartDiscriptionText}>No Showdown : 1</Text>
                 </View>
               </View>
             </View>
-            <View style={{ marginBottom: 30, marginTop: 20, marginLeft: 40 }}>
+            <View style={styles.HandsPlayed}>
               <Text style={styles.HandsPlayedText}>Hands Played : 2</Text>
             </View>
           </View>

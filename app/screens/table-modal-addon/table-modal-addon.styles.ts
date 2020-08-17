@@ -16,6 +16,13 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
   },
+  BalanceValue: {
+    fontSize: 17,
+    paddingLeft: 5
+  },
+  BalanceChips: {
+    marginLeft: 15
+  },
   Header: {
     borderBottomColor: colors.palette.black15,
     borderBottomWidth: 1,

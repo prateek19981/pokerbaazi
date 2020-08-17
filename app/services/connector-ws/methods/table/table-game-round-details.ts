@@ -24,7 +24,7 @@ function autoPotInfoResponseHandler(response) {
     res.potAmountList = getPotAmountList(response, 'notRit')
     res.potAmountListRit = getPotAmountList(response, 'Rit')
   } catch (err) {
-    console.error('Error at AutoPotInfoResponseHandler', err)
+    console.error('Error at AutoPotInfoResponseHandler: ', err)
     return err
   }
   return res
@@ -58,7 +58,7 @@ function handStrengthResponseHandler(response) {
         }
       }
     } catch (err) {
-      console.error('Error at getUserCards', err)
+      console.error('Error at getUserCards: ', err)
       return err
     }
     return res
@@ -84,7 +84,7 @@ function handStrengthResponseHandler(response) {
         })
       })
   } catch (err) {
-    console.error('Error at handStrengthResponseHandler ', err)
+    console.error('Error at handStrengthResponseHandler: ', err)
     return err
   }
 
@@ -127,7 +127,7 @@ function dealerCardsInfoResponseHandler(response) {
       }
     })
   } catch (err) {
-    console.error('Error at dealerCardsInfoResponseHandler', err)
+    console.error('Error at dealerCardsInfoResponseHandler: ', err)
     return err
   }
   return {

@@ -35,7 +35,7 @@ function smileyResponseHandler(response) {
     res.smileyId = Number(response.smilyId)
     res.smileySeatId = response.tableIndex
   } catch (err) {
-    console.error('Error at smileyResponseHandler', err)
+    console.error('Error at smileyResponseHandler: ', err)
     return err
   }
   return res

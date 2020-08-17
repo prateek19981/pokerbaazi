@@ -1,14 +1,6 @@
 import * as React from 'react'
-import { useRef, useState } from 'react'
-import {
-  InteractionManager,
-  Keyboard,
-  ScrollView,
-  StatusBar,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { useState } from 'react'
+import { Keyboard, Text, TouchableOpacity, View } from 'react-native'
 
 import { observer } from 'mobx-react-lite'
 
@@ -16,8 +8,7 @@ import { styles } from './cashier-transfer-funds.styles'
 import SummaryIcon from './assets/summary-icon.svg'
 
 import { CashierTransferFundsProps } from './cashier-transfer-funds.props'
-import { CardView, BetterInput, ScreenHeader } from '../../components'
-import { useFocusEffect } from '@react-navigation/native'
+import { BetterInput, CardView, ScreenHeader } from '../../components'
 
 const withdrawalCardView = () => {
   return (
@@ -39,23 +30,11 @@ const withdrawalCardView = () => {
 }
 
 export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsProps> = observer(props => {
-  const amountRef = useRef(null)
-
   const {
     withDrawableAvailableBalance = '14,500',
   } = props
 
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
-
-  useFocusEffect(
-    React.useCallback(() => {
-      const task = InteractionManager.runAfterInteractions(() => {
-        amountRef.current.focus()
-      })
-
-      return () => task.cancel()
-    }, []),
-  )
 
   return (
     <View style={styles.Container}>
@@ -83,7 +62,7 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
             onSubmitEditing={() => {
               Keyboard.dismiss()
             }}
-            ref={amountRef}
+            autoFocus
           />
           <TouchableOpacity onPress={() => {
           }} style={styles.WithdrawalButton}>

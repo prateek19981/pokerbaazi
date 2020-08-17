@@ -1,14 +1,16 @@
 import * as React from 'react'
-import { StyleSheet, View, ViewStyle } from 'react-native'
+import { Image, StyleSheet, View, ViewStyle, ImageStyle } from 'react-native'
 import { Button } from 'react-native-elements'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
-import { colors } from '@app/theme'
-import { LottieView, PieChart, RangeSlider } from '@app/components'
-import { AudioPlayer } from '@app/utils'
+import { colors } from '@theme'
+import { CardView, LottieView, PieChart, RangeSlider } from '@components'
+import { AudioPlayer } from '@utils'
 
 import WheelLottie from './assets/lottie.json'
 import SvgImage from './assets/svg-image.svg'
+
+const cardImage = require('./assets/card.png')
 
 declare const module
 
@@ -51,6 +53,18 @@ const styles = StyleSheet.create({
     height: 155,
     alignSelf: 'center',
   } as ViewStyle,
+  CardView: {
+    alignSelf: 'center',
+    borderRadius: 10,
+    width: 1095 * 0.12,
+    height: 1607 * 0.12,
+  } as ViewStyle,
+  CardViewImage: {
+    borderRadius: 10,
+    overflow: 'hidden',
+    width: '100%',
+    height: '100%',
+  } as ImageStyle
 })
 
 storiesOf('Poker Story', module).add('All Components', () => (
@@ -137,9 +151,12 @@ storiesOf('Poker Story', module).add('All Components', () => (
       />
     </UseCase>
     <UseCase text="Should render SVG image">
-      <SvgImage
-        height={50}
-      />
+      <SvgImage height={50}/>
+    </UseCase>
+    <UseCase text="Should render tapable CardView">
+      <CardView isTouchable={true} shadowRatio={1.25} isShowAnimation={true} style={styles.CardView}>
+        <Image source={cardImage} style={styles.CardViewImage}/>
+      </CardView>
     </UseCase>
   </Story>
 ))

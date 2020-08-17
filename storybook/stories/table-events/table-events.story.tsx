@@ -26,8 +26,8 @@ storiesOf('Poker Story', module).add('Table Events', () => {
           await store.CashGameStore.groups.fetch()
           setTableId(table => table.concat([tableId]))
         }
-      } catch (error) {
-        console.log(error)
+      } catch (err) {
+        console.error(err)
       }
     })()
   }, [])
@@ -43,11 +43,11 @@ storiesOf('Poker Story', module).add('Table Events', () => {
           setTableId(table => [...table, tableID])
           navigation.navigate(`Table_${tableID}`)
         } else {
-          Alert.alert("Didn't find a similar table")
+          Alert.alert('Didn\'t find a similar table')
         }
       }
-    } catch (error) {
-      console.log(error)
+    } catch (err) {
+      console.error(err)
     }
   }
 
@@ -59,8 +59,8 @@ storiesOf('Poker Story', module).add('Table Events', () => {
         setTableId(table => table.filter(ele => ele !== id))
         store.removeGameTableConnection(id)
       }
-    } catch (error) {
-      console.log(error)
+    } catch (err) {
+      console.error(err)
     }
   }
 

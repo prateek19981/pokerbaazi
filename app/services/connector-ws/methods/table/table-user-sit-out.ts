@@ -42,7 +42,7 @@ function sitOutResponseHandler(response) {
       res[ele] = checkBox[ele]
     })
   } catch (err) {
-    console.error('Error at sitOutResponseHandler', err)
+    console.error('Error at sitOutResponseHandler: ', err)
     return err
   }
   return res

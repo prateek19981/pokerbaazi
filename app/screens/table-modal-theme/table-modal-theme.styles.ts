@@ -259,4 +259,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     position: 'absolute',
   },
+  SmallTableImg: {
+    alignSelf: 'center'
+  },
 })

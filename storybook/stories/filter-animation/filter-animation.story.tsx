@@ -2,9 +2,9 @@ import * as React from 'react'
 import { useState } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
-import { AnimatedList } from '@app/components'
+import { AnimatedList } from '@components'
 import { Text, View } from 'react-native'
-import { colors } from '@app/theme'
+import { colors } from '@theme'
 import { Button } from 'react-native-elements'
 
 declare const module
