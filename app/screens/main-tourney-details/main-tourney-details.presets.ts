@@ -13,4 +13,16 @@ export default {
     title: 'Late Reg',
     backgroundColor: colors.palette.green0F,
   },
+  10: {
+    title: 'Join My Table',
+    backgroundColor: colors.palette.redC5,
+  },
+  11: {
+    title: 'Join My Table',
+    backgroundColor: colors.palette.green0F,
+  },
+  12: {
+    title: 'Unregister',
+    backgroundColor: colors.palette.green0F,
+  },
 }

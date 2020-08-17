@@ -20,7 +20,7 @@ function MainTourneyDetailsResponseHandler(response) {
 
   res.description = MainTourneyDetails.tournmentDesc
   res.prizeAmount = MainTourneyDetails.tournmentPrize
-  res.reEntries = MainTourneyDetails.tournmentMaxEntries
+  res.reEntries = MainTourneyDetails.tournmentRebuyInCount
   res.status = MainTourneyDetails.tournmentStatus
   res.buyIn = +MainTourneyDetails.tournmentBuyIn
   res.startingStake = +MainTourneyDetails.startingStake

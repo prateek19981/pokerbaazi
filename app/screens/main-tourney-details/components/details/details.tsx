@@ -35,6 +35,10 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   const tourneyStartTime = store.TourneyStore.MainTourneyDetails.tourneyStartTime
   const [remainsDays, remainsHours, remainsMins] = getDateDiff(tourneyStartTime, Date.now())
 
+  const reBuyInCount = MainTourneyDetails.rebuyInCount === 9999 ? 'Unlimited' : MainTourneyDetails.rebuyInCount
+  const timeHeading = MainTourneyDetails.tourneyStatus === (0 || 1) ? 'Starting in' : 'Running since'
+  const lateRegEndTime = MainTourneyDetails.lateRegEndTime
+
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       setMount(true)
@@ -46,7 +50,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   const renderTime = () => (
     <CardView style={styles.TimeContainer}>
       <View style={styles.TimeContentContainer}>
-        <Text style={styles.TimeTitle}>Running since</Text>
+        <Text style={styles.TimeTitle}>{timeHeading}</Text>
         <View style={styles.RowContainer}>
           <View style={styles.TimeItem}>
             <Text style={styles.TimeDaysText}>{getInFormat(remainsDays)}</Text>
@@ -65,7 +69,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
           {MainTourneyDetails.lateRegAvailable && (
             <>
               <View style={styles.TimeCircleRed} />
-              <Text style={styles.TimeTitle}>Late reg ends in {MainTourneyDetails.lateRegEndTime} min</Text>
+              <Text style={styles.TimeTitle}>
+                {lateRegEndTime > 0 ? `Late reg ends in ${lateRegEndTime} min` : 'Late reg closed'}
+              </Text>
             </>
           )}
         </View>
@@ -168,7 +174,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
               <View style={styles.RowContainer}>
                 <View style={styles.ContainerItemsFlexEnd}>
                   <Text style={styles.TextParagraph}>
-                    {MainTourneyDetails.rebuyInCount} until level {MainTourneyDetails.rebuyEndLevel}
+                    {reBuyInCount} until level {MainTourneyDetails.rebuyEndLevel}
                   </Text>
                 </View>
                 <View style={styles.InsertView} />

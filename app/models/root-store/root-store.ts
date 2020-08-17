@@ -1,4 +1,4 @@
-import { flow, getEnv, IModelType, Instance, SnapshotOut, SnapshotOrInstance, types } from 'mobx-state-tree'
+import { flow, getEnv, IModelType, Instance, SnapshotOrInstance, SnapshotOut, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
 import { SECURE_STORAGE_USER_DATA, SecureStorage } from '../../utils/secure-storage'
 import { UserInformationModel, userInformationModelDefaultValue } from '../user-info'
@@ -6,6 +6,7 @@ import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
 import { GameTableModel } from '../game-table'
 import { LobbyConnector } from '@services'
+import { LoginConnector } from '../../services/connector-ws'
 
 /**
  * A RootStore model.
@@ -78,7 +79,7 @@ export const RootStoreModel = types
       })
     },
     get loginConnector() {
-      return getEnv(self).getLoginConnector()
+      return getEnv(self).getLoginConnector() as LoginConnector
     },
   }))
   .actions(self => ({
@@ -89,8 +90,7 @@ export const RootStoreModel = types
         if (result.kind === 'ok' && result.data) {
           const { authToken, userId } = result.data
           yield self.loginConnector.getSocket(authToken)
-          const loginSocketResponse = yield self.loginConnector.authenticate(username, password, authToken)
-
+          const loginSocketResponse = yield self.loginConnector.authenticate(username, password)
           if (loginSocketResponse.sessionId) {
             self.UserInfoStore.setUserData(loginSocketResponse)
             SecureStorage.saveUserDataAsync(
