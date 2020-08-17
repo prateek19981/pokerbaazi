@@ -39,23 +39,12 @@ const withdrawalCardView = () => {
 }
 
 export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsProps> = observer(props => {
-  const amountRef = useRef(null)
-
   const {
     withDrawableAvailableBalance = '14,500',
   } = props
 
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
 
-  useFocusEffect(
-    React.useCallback(() => {
-      const task = InteractionManager.runAfterInteractions(() => {
-        amountRef.current.focus()
-      })
-
-      return () => task.cancel()
-    }, []),
-  )
 
   return (
     <View style={styles.Container}>
@@ -83,7 +72,7 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
             onSubmitEditing={() => {
               Keyboard.dismiss()
             }}
-            ref={amountRef}
+            autoFocus
           />
           <TouchableOpacity onPress={() => {
           }} style={styles.WithdrawalButton}>

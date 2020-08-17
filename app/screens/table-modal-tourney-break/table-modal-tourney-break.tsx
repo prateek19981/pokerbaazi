@@ -14,6 +14,29 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = (pro
 
   const [timerValues, setTimerValues] = useState(breakTime * 60)
   const colonOpacity = useRef(new Animated.Value(0)).current
+  const anim = Animated.loop(
+    Animated.sequence([
+      Animated.timing(
+        colonOpacity,
+        {
+          toValue: 1,
+          delay: 800,
+          duration: 200,
+          useNativeDriver: true
+        }
+      ),
+      Animated.timing(
+        colonOpacity,
+        {
+          toValue: 0,
+          delay: 800,
+          duration: 200,
+          useNativeDriver: true
+        }
+      ),
+    ]),
+    {}
+  )
 
   const timerInMin =
     Math.floor(timerValues / 60).toString().length === 1
@@ -23,31 +46,6 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = (pro
   const timerInSec =
     (timerValues % 60).toString().length === 1 ? '0' + (timerValues % 60).toString() : (timerValues % 60).toString()
 
-  useEffect(() => {
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(
-          colonOpacity,
-          {
-            toValue: 1,
-            delay: 800,
-            duration: 200,
-            useNativeDriver: true,
-          },
-        ),
-        Animated.timing(
-          colonOpacity,
-          {
-            toValue: 0,
-            delay: 800,
-            duration: 200,
-            useNativeDriver: true,
-          },
-        ),
-      ]),
-      {},
-    ).start()
-  }, [])
 
   useEffect(() => {
     if (timerValues > 0) {
@@ -57,6 +55,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = (pro
     }
     return () => clearTimeout(timerInterval)
   }, [timerValues])
+
 
   return useObserver(() => (
     <Modal
@@ -69,7 +68,9 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = (pro
       scrollOffset={10}
       propagateSwipe={true}
       hideModalContentWhileAnimating={true}
+      onModalWillShow={() => anim.start()}
       onSwipeComplete={() => {
+        console.log('start')
         props.toggleModal()
       }}
       onBackdropPress={() => {
