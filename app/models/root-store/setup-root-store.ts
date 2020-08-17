@@ -1,4 +1,5 @@
 import { onSnapshot } from 'mobx-state-tree'
+import config from '@config'
 import { RootStoreSnapshotOrInstance, RootStoreModel } from './root-store'
 import { Environment } from '../environment'
 import { AsyncStorage } from '@utils'
@@ -48,10 +49,10 @@ export async function setupRootStore(callback = null) {
     rootStore = RootStoreModel.create({}, env)
 
     // But please inform us what happened.
-    __DEV__ && console.tron.error(e.message, null)
+    config.IS_DEV && console.tron.error(e.message, null)
   }
 
-  if (__DEV__) {
+  if (config.IS_DEV) {
     env.reactotron.setRootStore(rootStore, data)
   }
 

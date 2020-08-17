@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-
+import config from '@config'
 import { styles } from './guest-login-password.styles'
 import { SecureStorage, validate } from '@utils'
 import { useStores } from '@models'
@@ -59,7 +59,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
   }
 
   useEffect(() => {
-    if (__DEV__) {
+    if (config.IS_DEV) {
       (async () => {
         const userPassword = await SecureStorage.getUserPasswordByUserName(username)
         setPassword(userPassword || '')

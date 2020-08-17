@@ -1,3 +1,6 @@
+const ENV_PROD = require('./env.prod.js')
+const ENV_DEV = require('./env.dev.js')
+
 const defaultConfig = {
   MODE: 'dev',
   VERSION: require('./../../package.json').version,
@@ -5,7 +8,7 @@ const defaultConfig = {
 
 const mergedConfig = {
   ...defaultConfig,
-  ...require('./env.json')
+  ...require('./deploy.json')
 }
 
 const MODE = {
@@ -17,6 +20,7 @@ const MODE = {
 
 module.exports = {
   ...MODE,
+   ...(MODE.IS_DEV ? ENV_DEV : ENV_PROD),
   ...mergedConfig,
   // for dev
   CHECK_UPDATES_APK: !(MODE.IS_TESTING || MODE.IS_DEV),

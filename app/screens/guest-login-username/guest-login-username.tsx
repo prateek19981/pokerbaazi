@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
 import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
-
+import config from '@config'
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
 
@@ -45,7 +45,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   //   }, []),
   // )
   useEffect(() => {
-    if (__DEV__) {
+    if (config.IS_DEV) {
       (async () => {
         const userData = await SecureStorage.getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
         setEmailMobileUsername(userData.userName || '')
