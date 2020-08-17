@@ -2,7 +2,7 @@ import * as React from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { View } from 'react-native'
-import { colors } from '@app/theme'
+import { colors } from '@theme'
 
 declare const module
 
