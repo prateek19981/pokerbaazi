@@ -1,5 +1,5 @@
-import { ImageStyle, TextStyle, ViewStyle, StyleSheet } from 'react-native'
-import { colors, fonts } from '../../../../theme'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
 
 const cardViewParams = {
   cornerRadius: 20,

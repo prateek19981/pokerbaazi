@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "0.0.27+staging.hard.force",
+  "version": "0.0.28+staging.hard.force",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "expo start",
@@ -18,15 +18,13 @@
     "hack:types-react-navigation": "rimraf node_modules/@types/react-navigation/node_modules/@types",
     "hack:types-react-native": "rimraf node_modules/@types/react-native/node_modules/@types",
     "hack:types-react-test-renderer": "rimraf node_modules/@types/react-test-renderer/node_modules/@types",
-    "lint": "npm-run-all lint:*",
-    "lint:eslint": "eslint app storybook test --fix --ext .js,.ts,.tsx",
-    "lint:tsc": "tsc --noEmit -p .",
+    "lint": "eslint app storybook test --fix --ext .js,.ts,.tsx",
     "patch": "patch-package",
     "postinstall": "npm-run-all -s solidarity patch",
     "prepare": "npm-run-all patch hack:*",
     "solidarity": "solidarity",
     "storybook": "start-storybook -p 9001 -c ./storybook",
-    "test": "jest --config=./test/jest.config.js",
+    "test": "jest --config=./jest.config.js",
     "adb": "adb reverse tcp:9090 tcp:9090 && adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9001 tcp:9001 && adb reverse tcp:8081 tcp:8081",
     "reset": "git reset --hard HEAD && git checkout master && git pull && rm -rf node_modules && npm i && expo start -c"
   },
@@ -46,6 +44,7 @@
     "expo-blur": "^8.1.2",
     "expo-constants": "~9.1.1",
     "expo-device": "^2.2.1",
+    "expo-image-picker": "~8.3.0",
     "expo-localization": "~8.2.1",
     "expo-secure-store": "~9.0.1",
     "expo-splash-screen": "^0.3.1",
@@ -90,8 +89,7 @@
     "sfs2x-api": "^1.7.17-a",
     "socket.io-client": "^2.3.0",
     "validate.js": "0.13.1",
-    "victory-native": "^35.0.1",
-    "expo-image-picker": "~8.3.0"
+    "victory-native": "^35.0.1"
   },
   "devDependencies": {
     "@babel/core": "^7.8.6",
@@ -105,11 +103,11 @@
     "@types/react": "16.9.23",
     "@types/react-native": "0.61.23",
     "@types/react-test-renderer": "16.9.2",
-    "@typescript-eslint/eslint-plugin": "^2.24.0",
-    "@typescript-eslint/parser": "^2.24.0",
+    "@typescript-eslint/eslint-plugin": "^2.34.0",
+    "@typescript-eslint/parser": "^2.34.0",
     "babel-plugin-module-resolver": "^4.0.0",
     "babel-preset-expo": "~8.1.0",
-    "eslint": "^6.6.0",
+    "eslint": "^6.8.0",
     "eslint-config-prettier": "^6.0.0",
     "eslint-config-standard": "^14.1.0",
     "eslint-plugin-import": "^2.15.0",
@@ -123,6 +121,7 @@
     "jest": "25.5.4",
     "jest-expo": "^36.0.1",
     "jetifier": "^1.6.1",
+    "metro-config": "^0.62.0",
     "npm-run-all": "4.1.5",
     "patch-package": "6.2.1",
     "postinstall-prepare": "1.0.1",
@@ -132,6 +131,7 @@
     "react-powerplug": "1.0.0",
     "rimraf": "3.0.2",
     "solidarity": "^3.0.0",
-    "typescript": "3.9.3"
+    "typescript": "^3.9.3",
+    "webdriverio": "^6.4.0"
   }
 }

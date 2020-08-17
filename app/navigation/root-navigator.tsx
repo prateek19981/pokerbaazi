@@ -11,8 +11,8 @@ import { createNativeStackNavigator, NativeStackNavigationOptions } from 'react-
 import {
   AppDebug,
   AppUpdate,
-  CashierMain,
   CashierAddCash,
+  CashierMain,
   CashierTransactions,
   CashierTransferFunds,
   CashierVerifyAccount,
@@ -31,10 +31,11 @@ import {
   MainCashGamesItemModal,
   MainNavigationModal,
   MainOpenFace,
-  MainTourneyDetails,
-  MainTourneys,
   MainTourneyBlindsModal,
+  MainTourneyDetails,
+  MainTourneyDetailsModal,
   MainTourneyFilterModal,
+  MainTourneys,
   TableModalAddon,
   TableModalCommon,
   TableModalGameTableStats,
@@ -48,14 +49,14 @@ import {
   TableModalTourneyBreak,
   TableModalTourneyRebuy,
   WebViewScreen,
-  MainTourneyDetailsModal,
 } from '../screens'
 
 import { LobbyNavigator } from './lobby-navigator'
 
 import { StorybookRoot } from '../../storybook/storybook'
 import { observer } from 'mobx-react-lite'
-import { useStores } from '../models'
+import { useStores } from '@models'
+import { DeviceAuth } from '../components/device-auth/device-auth'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -70,6 +71,7 @@ import { useStores } from '../models'
 export type RootParamList = {
   AppDebug: undefined
   AppUpdate: undefined
+  AutoLogout: undefined
   Storybook: undefined
   CashierMain: undefined
   CashierAddCash: undefined
@@ -137,6 +139,7 @@ const RootStack = observer(() => {
     >
       {!rootStore.isLoggedIn ? (
         <>
+          <Stack.Screen name="AutoLogout" component={DeviceAuth}/>
           <Stack.Screen name="GuestLoginPassword" component={GuestLoginPassword}/>
           <Stack.Screen name="GuestLoginUsername" component={GuestLoginUsername}/>
           <Stack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword}/>

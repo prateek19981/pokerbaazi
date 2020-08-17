@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Alert, Clipboard, Switch, Text, TouchableOpacity } from 'react-native'
 import { Box } from '../components/box'
 import { FCM } from '../../../../app/services/fcm'
@@ -61,13 +61,13 @@ export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
   const writeToClipboard = async () => {
     if (subscription) {
       await Clipboard.setString(subscription || '')
-      console.log('[fcmToken]', subscription)
+      console.info('[fcmToken]', subscription)
       Alert.alert('Copied to Clipboard!')
     }
   }
 
   useEffect(() => {
-    toggle()
+    (async () => await toggle())()
   }, [])
 
   useEffect(() => {

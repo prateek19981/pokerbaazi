@@ -1,5 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   AddCashBalanceContainer: {
@@ -50,6 +50,9 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white02,
     minHeight: 150,
     alignItems: 'center',
+  },
+  fs17: {
+    fontSize: 17,
   },
   Header: {
     borderBottomColor: colors.palette.black15,

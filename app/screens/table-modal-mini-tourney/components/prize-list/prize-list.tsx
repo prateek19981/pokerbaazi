@@ -1,25 +1,21 @@
 import React, { FunctionComponent as Component } from 'react'
-import { View, Text, Image, ScrollView, TouchableOpacity } from 'react-native'
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 // import { observer } from 'mobx-react-lite'
-// import { useStores } from '../../models'
+// import { useStores } from '@models'
 import { styles } from './prize-list.styles'
 import { useObserver } from 'mobx-react-lite'
-
-export interface GameTablePrizeListProps {
-  prize?: string
-  rank?: number
-}
+import { GameTablePrizeListProps } from './prize-list.props'
 
 /**
  * This is a React functional component, ready to
  *
  * Component description here for TypeScript tips.
  */
-export const PrizeList: Component<GameTablePrizeListProps> = ({
-  prize = '10.42L (29.55%)',
-  rank = 1,
-  ...props
-}) => {
+export const PrizeList: Component<GameTablePrizeListProps> = (props) => {
+  const {
+    prize = '10.42L (29.55%)',
+    rank = 1
+  } = props
   // Note: if you want your componeobservernt to refresh when data is updated in the store,
   // wrap this component in `` like so:
   // `export const GameTableTablesList = observer(function GameTableTablesList { ... })`
@@ -99,7 +95,7 @@ export const PrizeList: Component<GameTablePrizeListProps> = ({
 
   return useObserver(() => (
     <View style={styles.Container}>
-      <View style={[styles.HeaderContainer, { height: 30 }]}>
+      <View style={[styles.HeaderContainer, styles.H30]}>
         <View style={styles.TableDetailsContainer}>
           <Text style={styles.TableDetails}>Rank</Text>
         </View>

@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="BranchesTreeState">
+    <expand>
+      <path>
+        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="LOCAL_ROOT" type="e8cecc67:BranchNodeDescriptor" />
+      </path>
+      <path>
+        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="REMOTE_ROOT" type="e8cecc67:BranchNodeDescriptor" />
+      </path>
+      <path>
+        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="REMOTE_ROOT" type="e8cecc67:BranchNodeDescriptor" />
+        <item name="GROUP_NODE:origin" type="e8cecc67:BranchNodeDescriptor" />
+      </path>
+    </expand>
+    <select />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="c8dc730a-d227-44f3-9176-12c3df0205a7" name="Default Changelist" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/device-auth/assets/device-auth.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/device-auth/assets/device-auth@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/device-auth/assets/device-auth@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/device-auth/assets/device-auth@4x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/device-auth/assets/reconnecting-loader.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/device-auth/device-auth.styles.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/device-auth/device-auth.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/screens/table-modal-addon/table-modal-addon.props.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/screens/table-modal-common/table-modal-common.props.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/screens/table-modal-game-table-stats/table-modal-game-table-stats.props.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/prize-list/prize-list.props.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/table-list/table-list.props.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/tourney-header/tourney-header.props.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/screens/table-modal-settings/table-modal-settings.props.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/screens/table-modal-theme/table-modal-theme.props.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/screens/table-modal-topup/table-modal-topup.props.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/screens/table-modal-tourney-break/table-modal-tourney-break.props.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/screens/table-modal-tourney-rebuy/table-modal-tourney-rebuy.props.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/services/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/jest.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/all-components/all-components.story.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/carousal/carousal.story.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/cashier-screens/cashier-screens.story.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/filter-animation/filter-animation.story.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/player-animation/player-animation.story.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/appium.test.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/typings/webdriverio.d.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.eslintrc" beforeDir="false" afterPath="$PROJECT_DIR$/.eslintrc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.huskyrc" beforeDir="false" afterPath="$PROJECT_DIR$/.huskyrc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/App.js" beforeDir="false" afterPath="$PROJECT_DIR$/App.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/android/app/src/main/res/xml/filepaths.xml" beforeDir="false" afterPath="$PROJECT_DIR$/android/app/src/main/res/xml/filepaths.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/app.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/app.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/animated-list/animated-list.props.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/animated-list/animated-list.props.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/animated-list/use-animated-list.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/animated-list/use-animated-list.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/better-input/better-input.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/better-input/better-input.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/better-input/better-input.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/better-input/better-input.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/card-view/card-view.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/card-view/card-view.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/internet-error/internet-error.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/internet-error/internet-error.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/internet-reconnect/internet-reconnect.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/internet-reconnect/internet-reconnect.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/internet-reconnect/internet-reconnect.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/internet-reconnect/internet-reconnect.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/internet-slow/internet-slow.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/internet-slow/internet-slow.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/load-progress/load-progress.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/load-progress/load-progress.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/load-progress/load-progress.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/load-progress/load-progress.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/lottie-view/lottie-view.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/lottie-view/lottie-view.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/pie-chart/pie-chart.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/pie-chart/pie-chart.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/pie-chart/pie-chart.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/pie-chart/pie-chart.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/placeholder/placeholder.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/placeholder/placeholder.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/progress-bar/progress-bar.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/progress-bar/progress-bar.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/range-slider/range-slider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/range-slider/range-slider.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/screen-header/screen-header.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/screen-header/screen-header.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/screen-header/screen-header.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/screen-header/screen-header.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/stub-template/stub-template.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/stub-template/stub-template.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/stub-template/stub-template.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/stub-template/stub-template.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/swipe-modal/swipe-modal.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/swipe-modal/swipe-modal.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/swipe-modal/swipe-modal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/swipe-modal/swipe-modal.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/config/env.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/config/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/cash-games/cash-games-group-list/list.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/cash-games/cash-games-group-list/list.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/game-table/game-table.actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/game-table/game-table.actions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/game-table/game-table.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/game-table/game-table.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/game-table/game-table.views.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/game-table/game-table.views.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/game-table/utils/game-table.utils.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/game-table/game-table.utils.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/root-store/root-store.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/root-store/root-store.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/root-store/setup-root-store.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/root-store/setup-root-store.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/tourneys/tourney-details/tourney-details.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/tourneys/tourney-details/tourney-details.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/tourneys/tourney-list/list.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/tourneys/tourney-list/list.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/navigation/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/navigation/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/navigation/lobby-navigator.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/navigation/lobby-navigator.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/navigation/root-navigator.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/navigation/root-navigator.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/app-debug/app-debug.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/app-debug/app-debug.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/app-debug/app-debug.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/app-debug/app-debug.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/app-update/app-update.props.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/app-update/app-update.props.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/app-update/app-update.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/app-update/app-update.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/app-update/app-update.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/app-update/app-update.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/app-update/components/carousel/carousel.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/app-update/components/carousel/carousel.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/app-update/components/carousel/carousel.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/app-update/components/carousel/carousel.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-add-cash/cashier-add-cash.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-add-cash/cashier-add-cash.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-main/cashier-add-cash.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-main/cashier-add-cash.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-main/cashier-main.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-main/cashier-main.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-transactions/cashier-transactions.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-transactions/cashier-transactions.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-transactions/components/bonuses/bonuses.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-transactions/components/bonuses/bonuses.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-transactions/components/bonuses/bonuses.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-transactions/components/bonuses/bonuses.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-transactions/components/commissions/commissions.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-transactions/components/commissions/commissions.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-transactions/components/commissions/commissions.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-transactions/components/commissions/commissions.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-transactions/components/real-cash/real-cash.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-transactions/components/real-cash/real-cash.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-transactions/components/real-cash/real-cash.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-transactions/components/real-cash/real-cash.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-transactions/components/rewards/rewards.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-transactions/components/rewards/rewards.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-transactions/components/rewards/rewards.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-transactions/components/rewards/rewards.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-transactions/components/tds/tds.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-transactions/components/tds/tds.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-transactions/components/tds/tds.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-transactions/components/tds/tds.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-transfer-funds/cashier-transfer-funds.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-transfer-funds/cashier-transfer-funds.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-verify-account/cashier-verify-account.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-verify-account/cashier-verify-account.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-verify-account/components/account/account.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-verify-account/components/account/account.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-verify-account/components/address-proof/address-proof.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-verify-account/components/address-proof/address-proof.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-verify-account/components/address-proof/address-proof.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-verify-account/components/address-proof/address-proof.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-verify-account/components/bank-account/bank-account.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-verify-account/components/bank-account/bank-account.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-verify-account/components/pan/pan.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-verify-account/components/pan/pan.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/cashier-withdraw-funds/cashier-withdraw-funds.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/cashier-withdraw-funds/cashier-withdraw-funds.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/guest-login-password/guest-login-password.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/guest-login-password/guest-login-password.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/guest-login-password/guest-login-password.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/guest-login-password/guest-login-password.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/guest-login-username/guest-login-username.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/guest-login-username/guest-login-username.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/guest-login-username/guest-login-username.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/guest-login-username/guest-login-username.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/guest-one-time-password/guest-one-time-password.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/guest-one-time-password/guest-one-time-password.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/guest-one-time-password/guest-one-time-password.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/guest-one-time-password/guest-one-time-password.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/guest-register-invite/guest-register-invite.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/guest-register-invite/guest-register-invite.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/guest-register/guest-register.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/guest-register/guest-register.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/guest-register/guest-register.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/guest-register/guest-register.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/guest-reset-password/guest-reset-password.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/guest-reset-password/guest-reset-password.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/guest-reset-password/guest-reset-password.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/guest-reset-password/guest-reset-password.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/guest-splash/guest-splash.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/guest-splash/guest-splash.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/guest-verify-mobile/guest-verify-mobile.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/guest-verify-mobile/guest-verify-mobile.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/guest-welcome/guest-welcome.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/guest-welcome/guest-welcome.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/guest-welcome/guest-welcome.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/guest-welcome/guest-welcome.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/lobby-drawer/lobby-drawer.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/lobby-drawer/lobby-drawer.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/lobby-drawer/lobby-drawer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/lobby-drawer/lobby-drawer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/lobby-home/components/main-card/main-card.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/lobby-home/components/main-card/main-card.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/lobby-home/components/main-card/main-card.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/lobby-home/components/main-card/main-card.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/lobby-home/components/tiny-card/tiny-card.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/lobby-home/components/tiny-card/tiny-card.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/lobby-home/lobby-home.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/lobby-home/lobby-home.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/lobby-home/lobby-home.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/lobby-home/lobby-home.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/lobby-offers/lobby-offers.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/lobby-offers/lobby-offers.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-cash-games-filter-modal/main-cash-games-filter-modal.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-cash-games-filter-modal/main-cash-games-filter-modal.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-cash-games-filter-modal/main-cash-games-filter-modal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-cash-games-filter-modal/main-cash-games-filter-modal.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-cash-games-item-modal/main-cash-games-item-modal.presets.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-cash-games-item-modal/main-cash-games-item-modal.presets.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-cash-games-item-modal/main-cash-games-item-modal.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-cash-games-item-modal/main-cash-games-item-modal.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-cash-games-item-modal/main-cash-games-item-modal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-cash-games-item-modal/main-cash-games-item-modal.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-cash-games/components/filter-buttons/animated-button.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-cash-games/components/filter-buttons/animated-button.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-cash-games/components/filter-buttons/filter-buttons.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-cash-games/components/filter-buttons/filter-buttons.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-cash-games/components/list-item/list-item.presets.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-cash-games/components/list-item/list-item.presets.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-cash-games/components/list-item/list-item.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-cash-games/components/list-item/list-item.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-cash-games/components/list-item/list-item.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-cash-games/components/list-item/list-item.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-cash-games/components/list/list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-cash-games/components/list/list.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-cash-games/main-cash-games.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-cash-games/main-cash-games.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-cash-games/main-cash-games.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-cash-games/main-cash-games.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-navigation-modal/main-navigation-modal.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-navigation-modal/main-navigation-modal.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-open-face/components/list-item/lobby-ofc-list-item.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-open-face/components/list-item/lobby-ofc-list-item.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-open-face/components/list/lobby-ofc-list.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-open-face/components/list/lobby-ofc-list.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-open-face/main-open-face.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-open-face/main-open-face.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-blinds-modal/main-tourney-blinds-modal.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-blinds-modal/main-tourney-blinds-modal.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-blinds-modal/main-tourney-blinds-modal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-blinds-modal/main-tourney-blinds-modal.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-details/components/details/details.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-details/components/details/details.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-details/components/details/details.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-details/components/details/details.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-details/components/entries/entries.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-details/components/entries/entries.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-details/components/entries/entries.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-details/components/entries/entries.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-details/components/filter-buttons/filter-buttons.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-details/components/filter-buttons/filter-buttons.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-details/components/modal-screen/modal-screen.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-details/components/modal-screen/modal-screen.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-details/components/modal-screen/modal-screen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-details/components/modal-screen/modal-screen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-details/components/prize/prize.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-details/components/prize/prize.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-details/components/prize/prize.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-details/components/prize/prize.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-details/components/tables/tables.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-details/components/tables/tables.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-details/components/tables/tables.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-details/components/tables/tables.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-details/main-tourney-details.presets.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-details/main-tourney-details.presets.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-details/main-tourney-details.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-details/main-tourney-details.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-details/main-tourney-details.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-details/main-tourney-details.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-filter-modal/main-tourney-filter-modal.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-filter-modal/main-tourney-filter-modal.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-filter-modal/main-tourney-filter-modal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-filter-modal/main-tourney-filter-modal.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourneys/components/filter-buttons/animated-button.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourneys/components/filter-buttons/animated-button.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourneys/components/filter-buttons/filter-buttons.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourneys/components/filter-buttons/filter-buttons.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourneys/components/list-item/list-item.presets.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourneys/components/list-item/list-item.presets.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourneys/components/list-item/list-item.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourneys/components/list-item/list-item.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourneys/components/list-item/list-item.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourneys/components/list-item/list-item.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourneys/components/list/list.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourneys/components/list/list.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourneys/components/tab-all/tab-all.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourneys/components/tab-all/tab-all.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourneys/components/tab-nps/tab-nps.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourneys/components/tab-nps/tab-nps.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourneys/components/tab-ppl/tab-ppl.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourneys/components/tab-ppl/tab-ppl.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourneys/components/tab-satellites/tab-satellites.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourneys/components/tab-satellites/tab-satellites.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourneys/components/tabs/tabs.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourneys/components/tabs/tabs.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourneys/components/tabs/tabs.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourneys/components/tabs/tabs.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourneys/components/tiny-carousel/tiny-carousel.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourneys/components/tiny-carousel/tiny-carousel.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourneys/main-tourneys.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourneys/main-tourneys.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourneys/main-tourneys.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourneys/main-tourneys.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-drawer/table-drawer.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-drawer/table-drawer.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-drawer/table-drawer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-drawer/table-drawer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-addon/table-modal-addon.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-addon/table-modal-addon.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-addon/table-modal-addon.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-addon/table-modal-addon.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-common/table-modal-common.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-common/table-modal-common.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-common/table-modal-common.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-common/table-modal-common.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-game-table-stats/table-modal-game-table-stats.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-game-table-stats/table-modal-game-table-stats.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-game-table-stats/table-modal-game-table-stats.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-game-table-stats/table-modal-game-table-stats.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/blind-list/blind-list.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/blind-list/blind-list.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/blind-list/blind-list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/blind-list/blind-list.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/prize-list/prize-list.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/prize-list/prize-list.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/prize-list/prize-list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/prize-list/prize-list.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/ranking-list/ranking-list.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/ranking-list/ranking-list.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/ranking-list/ranking-list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/ranking-list/ranking-list.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/table-list/table-list.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/table-list/table-list.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/table-list/table-list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/table-list/table-list.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/tourney-header/tourney-header.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/tourney-header/tourney-header.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/tourney-header/tourney-header.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/tourney-header/tourney-header.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/table-modal-mini-tourney.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/table-modal-mini-tourney.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/table-modal-mini-tourney.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/table-modal-mini-tourney.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-opponent/table-modal-opponent.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-opponent/table-modal-opponent.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-opponent/table-modal-opponent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-opponent/table-modal-opponent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-rebuy/table-modal-rebuy.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-rebuy/table-modal-rebuy.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-rebuy/table-modal-rebuy.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-rebuy/table-modal-rebuy.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-settings/table-modal-settings.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-settings/table-modal-settings.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-settings/table-modal-settings.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-settings/table-modal-settings.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-theme/table-modal-theme.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-theme/table-modal-theme.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-theme/table-modal-theme.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-theme/table-modal-theme.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-topup/table-modal-topup.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-topup/table-modal-topup.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-topup/table-modal-topup.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-topup/table-modal-topup.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-tourney-break/table-modal-tourney-break.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-tourney-break/table-modal-tourney-break.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-tourney-break/table-modal-tourney-break.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-tourney-break/table-modal-tourney-break.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-tourney-rebuy/table-modal-tourney-rebuy.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-tourney-rebuy/table-modal-tourney-rebuy.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-tourney-rebuy/table-modal-tourney-rebuy.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-tourney-rebuy/table-modal-tourney-rebuy.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-tourney/table-modal-tourney.props.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-tourney/table-modal-tourney.props.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-tourney/table-modal-tourney.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-tourney/table-modal-tourney.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-tourney/table-modal-tourney.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-tourney/table-modal-tourney.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/webview-screen/webview-screen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/webview-screen/webview-screen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-sfs/connector.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-sfs/connector.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/connector.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/connector.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/lobby/lobby-get-cash-table-list.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/lobby/lobby-get-cash-table-list.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/lobby/lobby-get-table-group-list.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/lobby/lobby-get-table-group-list.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/lobby/lobby-get-user-cashier-details.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/lobby/lobby-get-user-cashier-details.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/login/login-authenticate.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/login/login-authenticate.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-game-round-details.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-game-round-details.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-init.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-init.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-join-game.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-join-game.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-join-waiting-list.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-join-waiting-list.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-leave-seat.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-leave-seat.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-reserve-seat.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-reserve-seat.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-send-chat-message.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-send-chat-message.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-send-smiley.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-send-smiley.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-set-wait-for-big-blind-state.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-set-wait-for-big-blind-state.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-start-game-details.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-start-game-details.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-user-sit-out.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-user-sit-out.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/tourney/tourney-get-details.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/tourney/tourney-get-details.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/fcm/fcm.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/fcm/fcm.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/fcm/firebase.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/typings/firebase.d.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/fcm/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/fcm/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/notification/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/notification/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/notification/notification.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/notification/notification.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/notification/push-notification-ios.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/typings/push-notification-ios.d.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/notification/push-notification.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/typings/push-notification.d.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/reactotron/reactotron.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/reactotron/reactotron.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/updater/react-native-code-push.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/typings/react-native-code-push.d.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/updater/react-native-fs.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/typings/react-native-fs.d.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/updater/update-apk.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/updater/update-apk.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/updater/update-ipa.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/updater/update-ipa.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/updater/updater.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/updater/updater.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/theme/palette.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/theme/palette.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/utils/animation-events.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/animation-events.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/utils/navigation.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/utils/navigation.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/utils/secure-storage/constants.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/utils/secure-storage/index.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/utils/secure-storage/storage.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/utils/storage.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/utils/storage.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/utils/version.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/utils/version.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/fonts/custom-fonts.md" beforeDir="false" afterPath="$PROJECT_DIR$/assets/fonts/custom-fonts.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/babel.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/babel.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/linters.sh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/custom.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/typings/react-native-svg.d.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/e2e/appium.spec.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/e2e/jest.config.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/e2e/webdriver-config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/wdio.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ios/NewPokerBase/Info.plist" beforeDir="false" afterPath="$PROJECT_DIR$/ios/NewPokerBase/Info.plist" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/audio-player/assets/sound-flop.mp3" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/all-components/assets/sound-flop.mp3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/audio-player/assets/sound-river.mp3" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/all-components/assets/sound-river.mp3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/audio-player/assets/sound-turn.mp3" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/all-components/assets/sound-turn.mp3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/audio-player/assets/sound-win.mp3" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/all-components/assets/sound-win.mp3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/audio-player/assets/sounds.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/audio-player/audio-player.story.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/cashier-screen/cashier-screens.story.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/check-session/check-session.story.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/check-session/check-session.story.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/display-lottie/assets/lottie.json" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/all-components/assets/lottie.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/display-lottie/display-lottie.story.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/display-svgs/assets/svg-image.svg" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/all-components/assets/svg-image.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/display-svgs/display-svgs.story.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/guest-screens/guest-screens.story.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/guest-screens/guest-screens.story.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/internet-connection/internet-connection.story.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/internet-connection/internet-connection.story.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/pie-chart/pie-chart.story.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/range-slider/range-slider.story.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/services-screen/react-native-branch.d.ts" beforeDir="false" afterPath="$PROJECT_DIR$/typings/react-native-branch.d.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/services-screen/services-screen.story.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/services-screen/services-screen.story.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/services-screen/services/code-push.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/services-screen/services/code-push.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/services-screen/services/fcm-service.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/services-screen/services/fcm-service.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/services-screen/services/notifications.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/services-screen/services/notifications.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/table-events/assets/minus.svg" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/table-events/assets/minus.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/table-events/assets/plus.svg" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/table-events/assets/plus.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/table-events/common.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/table-events/table-events.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/table-events/screen.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/table-events/screen.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/table-events/table-events.story.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/table-events/table-events.story.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/table-modals/table-modals.story.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/table-modals/table-modals.story.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/storybook-registry.ts" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/storybook-registry.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/views/story.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/views/story.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/views/use-case.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/views/use-case.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/views/welcome.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/views/welcome.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/jest.config.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tsconfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/tsconfig.json" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectId" id="1gDjssi0gbK36iqxcUyvBoBr0qE" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/app/screens/table-modal-game-table-stats" />
+    <property name="node.js.detected.package.eslint" value="true" />
+    <property name="node.js.path.for.package.eslint" value="project" />
+    <property name="node.js.selected.package.eslint" value="(autodetect)" />
+    <property name="nodejs_package_manager_path" value="npm" />
+    <property name="prettierjs.PrettierConfiguration.Package" value="$PROJECT_DIR$/node_modules/prettier" />
+    <property name="ts.external.directory.path" value="$PROJECT_DIR$/node_modules/typescript/lib" />
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/app/screens/table-modal-game-table-stats" />
+      <recent name="$PROJECT_DIR$/app/screens/table-modal-common" />
+      <recent name="$PROJECT_DIR$/app/screens/table-modal-addon" />
+    </key>
+  </component>
+  <component name="SvnConfiguration">
+    <configuration />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="c8dc730a-d227-44f3-9176-12c3df0205a7" name="Default Changelist" comment="" />
+      <created>1597656266314</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1597656266314</updated>
+      <workItem from="1597656269136" duration="1312000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="2" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+    <option name="oldMeFiltersMigrated" value="true" />
+  </component>
+  <component name="WindowStateProjectService">
+    <state x="192" y="110" key="MergeDialog" timestamp="1597676688794">
+      <screen x="0" y="23" width="1920" height="986" />
+    </state>
+    <state x="192" y="110" key="MergeDialog/0.23.1920.986@0.23.1920.986" timestamp="1597676688794" />
+    <state x="601" y="283" key="MultipleFileMergeDialog" timestamp="1597676688803">
+      <screen x="0" y="23" width="1920" height="986" />
+    </state>
+    <state x="601" y="283" key="MultipleFileMergeDialog/0.23.1920.986@0.23.1920.986" timestamp="1597676688803" />
+  </component>
+</project>

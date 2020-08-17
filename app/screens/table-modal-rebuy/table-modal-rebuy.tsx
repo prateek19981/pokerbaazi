@@ -1,12 +1,12 @@
-import React, { FunctionComponent as Component, useEffect, useState, memo } from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
+import React, { FunctionComponent as Component, memo, useEffect, useState } from 'react'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-rebuy.styles'
 import { TableModalRebuyProps } from './table-modal-rebuy.props'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import Modal from 'react-native-modal'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 
-export const TableModalRebuy: Component<TableModalRebuyProps> = memo(({ routeKey, ...props }) => {
+export const TableModalRebuy: Component<TableModalRebuyProps> = memo(props => {
   const [progressPercents, setProgressPercents] = useState(0)
   useEffect(() => {
     let timeout
@@ -47,9 +47,9 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(({ routeKey
         </View>
         <View style={styles.ContentContainer}>
           <View style={styles.BalanceContainer}>
-            <View style={{ flexDirection: 'row' }}>
+            <View style={styles.BalanceView}>
               <Text style={styles.Balance}>Balance : </Text>
-              <Text style={[styles.Balance, { fontSize: 17, paddingLeft: 5 }]}>24.52K</Text>
+              <Text style={[styles.Balance, styles.BalanceAmt]}>24.52K</Text>
             </View>
             <View>
               <AnimatedCircularProgress
@@ -63,25 +63,25 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(({ routeKey
               <Text style={styles.ProgressNumber}>{progressPercents / 5}</Text>
             </View>
           </View>
-          {routeKey === 'Re-buy' ? (
+          {props.routeKey === 'Re-buy' ? (
             <View style={styles.TopUpContainer}>
               <Text style={styles.TopUpTitleText}>Re-buy Cost:</Text>
-              <Text style={[styles.TopUpText, { marginLeft: 20 }]}>2,500 (10K Chips)</Text>
+              <Text style={[styles.TopUpText, styles.TopUpAmt]}>2,500 (10K Chips)</Text>
             </View>
           ) : (
             <View>
               <View style={styles.TopUpDoubleContainer}>
                 <Text style={styles.TopUpTitleText}> Re-buy Cost:</Text>
-                <Text style={[styles.TopUpText, { marginLeft: 20 }]}>2,500 (10K Chips)</Text>
+                <Text style={[styles.TopUpText, styles.TopUpAmt]}>2,500 (10K Chips)</Text>
               </View>
-              <View style={[styles.TopUpDoubleContainer, { marginTop: 12 }]}>
+              <View style={[styles.TopUpDoubleContainer, styles.DoubleRebuyContainer]}>
                 <Text style={styles.TopUpTitleText}>Double Re-buy Cost:</Text>
-                <Text style={[styles.TopUpText, { marginLeft: 20 }]}>5,000 (20K Chips)</Text>
+                <Text style={[styles.TopUpText, styles.TopUpAmt]}>5,000 (20K Chips)</Text>
               </View>
             </View>
           )}
 
-          {routeKey === 'Re-buy' ? (
+          {props.routeKey === 'Re-buy' ? (
             <View style={styles.TopUpButtonContainer}>
               <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={() => {}}>
                 <Text style={styles.TopUpButtonText}>Rebuy</Text>

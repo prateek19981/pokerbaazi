@@ -4,7 +4,7 @@ import { Input } from 'react-native-elements'
 import trim from 'lodash/trim'
 import isString from 'lodash/isString'
 
-import { colors } from '@app/theme'
+import { colors } from '@theme'
 
 import PasswordVisibleIcon from './assets/password-visible-icon.svg'
 import PasswordInvisibleIcon from './assets/password-invisible-icon.svg'
@@ -139,7 +139,6 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
 
   return (
     <View style={[styles.Container, containerStyle]}>
-      {console.log('render')}
       <Animated.View style={[styles.PlaceholderContainer, { transform: transformPlaceholderContainer }]}>
         <Animated.Text style={[styles.InActiveTitleStyle, { opacity: titleOpacity, color }, placeholderStyle]}>
           {placeholder}

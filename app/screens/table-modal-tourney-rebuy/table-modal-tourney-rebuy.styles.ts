@@ -1,5 +1,5 @@
-import { StyleSheet, ViewStyle, ImageStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   AddCashProgressContainer: {
@@ -55,6 +55,18 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.white,
     marginLeft: 7,
+  },
+  BorderColorActive: {
+    borderColor: colors.palette.blue06
+  },
+  BorderColorInActive: {
+    borderColor: colors.palette.black24
+  },
+  BGActiveColor: {
+    backgroundColor: colors.palette.blue48
+  },
+  BGInActiveColor: {
+    backgroundColor: colors.palette.black24
   },
   BalanceContainer: {
     justifyContent: 'center',
@@ -204,4 +216,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     margin: 0,
   },
+  fs17: {
+    fontSize: 17
+  },
+  InfoIcon: {
+    position: 'absolute',
+    top: -22,
+    right: -2
+  }
 })

@@ -1,11 +1,20 @@
 import * as React from 'react'
-import { useState, useRef } from 'react'
-import { ActivityIndicator, Animated, FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View, InteractionManager } from 'react-native'
+import { useRef, useState } from 'react'
+import {
+  ActivityIndicator,
+  Animated,
+  FlatList,
+  InteractionManager,
+  Text,
+  TouchableOpacity,
+  TouchableWithoutFeedback,
+  View,
+} from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { useNavigation } from '@react-navigation/native'
 
-import { InternetError, CardView } from '../../components'
-import { useStores } from '../../models'
+import { CardView, InternetError } from '../../components'
+import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './main-cash-games-item-modal.styles'
@@ -21,8 +30,7 @@ import Anonymous from './assets/anonymous-available-icon.svg'
 import Features from './assets/features-icon.svg'
 import Rit from './assets/rit-icon.svg'
 
-import { colors } from '../../theme'
-import mockDataTables from './assets/data.json'
+import { colors } from '@theme'
 
 const arrFilters = [{
   title: 'Heads Up',

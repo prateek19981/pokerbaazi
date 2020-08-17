@@ -1,6 +1,6 @@
 import { ImageStyle, PixelRatio, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../../../theme'
-import { Device } from '../../../../utils'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 const screenWidth = Device.screenWidth
 const screenHeight = Device.screenHeight

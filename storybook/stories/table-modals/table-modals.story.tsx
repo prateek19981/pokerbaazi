@@ -12,8 +12,8 @@ storiesOf('Poker Story', module)
   // .addDecorator(fn => <StoryScreen>{fn()}</StoryScreen>)
   .add('Table Modals', () => (
     <Story>
-      <UseCase text="Modals">
-        <TableModals visible={true} toggleModal={() => console.log("click to close")}/>
+      <UseCase>
+        <TableModals visible={true} toggleModal={() => console.log('click to close')}/>
       </UseCase>
     </Story>
   ))

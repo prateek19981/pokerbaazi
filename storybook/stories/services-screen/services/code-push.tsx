@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Text, TouchableOpacity, ActivityIndicator } from 'react-native'
+import { ActivityIndicator, Text, TouchableOpacity } from 'react-native'
 import { Box } from '../components/box'
 import codePush from 'react-native-code-push'
 import { color } from '../services-screen.styles'
@@ -19,11 +19,13 @@ export const CodePushScreen: React.FunctionComponent = () => {
           setMetadata({
             version: `${update.appVersion}-${update.label}`,
             description: update.description,
-            deploymentKey: update.deploymentKey
+            deploymentKey: update.deploymentKey,
           })
         }
       }
-    } catch (e) {}
+    } catch (err) {
+      console.error(err)
+    }
     setLoading(false)
   }
   return (

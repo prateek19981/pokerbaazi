@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useRef, useState } from 'react'
-import { Animated, Image, InteractionManager, Keyboard, Text, TouchableOpacity, View, Alert } from 'react-native'
+import { Alert, Animated, Image, InteractionManager, Keyboard, Text, TouchableOpacity, View } from 'react-native'
 
 import { useFocusEffect } from '@react-navigation/native'
 import * as ImagePicker from 'expo-image-picker'
@@ -9,10 +9,10 @@ import * as Permissions from 'expo-permissions'
 
 import { styles } from './address-proof.styles'
 import Id from './assets/id-card.svg'
-import Checked from './assets/checked-mark.svg'
 import Plus from './assets/plus.svg'
 import { BetterInput, CardView } from '../../../../components'
 import { FilterButtons } from '../../../cashier-transactions/components'
+
 // import { LoginInput } from '../../../../components'
 
 export interface AddressProofScreenProps {}
@@ -65,8 +65,8 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
           // setBackImageSource(result.uri)
         }
       }
-    } catch (error) {
-      console.log(error)
+    } catch (err) {
+      console.error(err)
     }
   }
 

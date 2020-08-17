@@ -1,29 +1,27 @@
-import React, { memo, useState, useRef, useCallback } from 'react'
-import { TouchableOpacity, FlatList, Switch, View, Text } from 'react-native'
-import { colors } from '../../theme'
+import React, { memo, useCallback, useRef, useState } from 'react'
+import { FlatList, Switch, Text, TouchableOpacity, View } from 'react-native'
+import { colors } from '@theme'
 import { RangeSlider } from '../../components'
 import { debounce } from 'lodash'
 import Modal from 'react-native-modal'
 import { styles } from './table-modal-settings.styles'
+import { ModalTableSettingsProps } from './table-modal-settings.props'
 
-interface ModalTableSettingsProps {
-  onClose?: () => void
-  visible: boolean
-  toggleModal: () => void
-}
-
-export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps> = memo(({ toggleModal, visible }) => {
+export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps> = memo(props => {
+  const { toggleModal, visible } = props
   // eslint-disable-next-line no-unused-expressions
   useRef({
     preFlopSlider: null,
     postFlopSlider: null,
   }).current
-  const setPostFlopSliderValue = () => {}
+  const setPostFlopSliderValue = () => {
+  }
   useCallback(
     debounce(() => setPostFlopSliderValue(), 200),
     [],
   )
-  const setPreFlopSliderValue = () => {}
+  const setPreFlopSliderValue = () => {
+  }
   useCallback(
     debounce(() => setPreFlopSliderValue(), 200),
     [],
@@ -48,7 +46,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
     return (
       <View style={styles.ItemContainer}>
         <Text style={styles.ItemText}>{item}</Text>
-        <Switch value={buttons[index].value[0]} onValueChange={() => toggle(index)} />
+        <Switch value={buttons[index].value[0]} onValueChange={() => toggle(index)}/>
       </View>
     )
   }
@@ -70,7 +68,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
 
   return (
     <Modal
-      backdropColor={'rgba(0,0,0,0.6)'}
+      backdropColor={colors.palette.black6}
       useNativeDriver={false}
       isVisible={visible}
       backdropOpacity={1}
@@ -89,11 +87,11 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
     >
       <View style={styles.Container}>
         <View style={styles.HeaderContainer}>
-          <View style={styles.Nodge} />
+          <View style={styles.Nodge}/>
           <Text style={styles.HeaderText}>Table Settings</Text>
         </View>
         <View style={styles.ContentContainer}>
-          <FlatList data={data} renderItem={_renderListItem} keyExtractor={(item, index) => index.toString()} />
+          <FlatList data={data} renderItem={_renderListItem} keyExtractor={(item, index) => index.toString()}/>
 
           <Text style={styles.SepratorText}>Customised Raise Actions</Text>
         </View>
@@ -107,7 +105,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
                 key={key}
                 style={[
                   styles.ButtonContainer,
-                  { borderColor: item.value === preFlop ? colors.palette.blue : colors.palette.grey },
+                  item.value === preFlop ? styles.BorderActiveColor : styles.BorderInActiveColor,
                 ]}
               >
                 <TouchableOpacity onPress={() => item.value !== preFlop && setPreFlop(item.value)}>
@@ -138,7 +136,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
                 key={key}
                 style={[
                   styles.ButtonContainer,
-                  { borderColor: item.value === postFlop ? colors.palette.blue : colors.palette.grey },
+                  item.value === postFlop ? styles.BorderActiveColor : styles.BorderInActiveColor
                 ]}
               >
                 <TouchableOpacity onPress={() => item.value !== postFlop && setPostFlop(item.value)}>
@@ -148,7 +146,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
             ))}
           </View>
         </View>
-        <View style={[styles.SliderContainer, { marginBottom: 10 }]}>
+        <View style={[styles.SliderContainer, styles.SliderContainerBottom]}>
           <RangeSlider
             horizontal={true}
             type={'value'}

@@ -1,4 +1,4 @@
-import { flow, getParent, types, Instance } from 'mobx-state-tree'
+import { flow, getParent, Instance, types } from 'mobx-state-tree'
 import { CashGamesItemModel } from './item'
 import { CashGamesGroupFilterModel, defaultFilterValues } from './filter'
 import { CashGames } from '../cash-games'
@@ -68,7 +68,7 @@ export const CashGamesGroupListModel = types
         self.lobbyConnector.on('refreshCashGameGroup', listener)
         yield fetch()
       } catch (err) {
-        console.warn('Error at getCashGameGroupList: ', err)
+        console.error('Error at getCashGameGroupList: ', err)
         self.isTimeoutError = true
         self.isLoading = false
         unsubscribe()

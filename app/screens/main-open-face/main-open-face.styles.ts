@@ -1,5 +1,5 @@
 import { Dimensions, ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 
 const { width: viewportWidth, height: viewportHeight } = Dimensions.get('window')
 

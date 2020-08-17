@@ -1,11 +1,11 @@
 import React, { memo, useRef } from 'react'
-import { View, Text } from 'react-native'
+import { Text, View } from 'react-native'
 import { PieChartProps } from './pie-chart.props'
 import { styles } from './pie-chart.styles'
 import Svg, { Circle } from 'react-native-svg'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 
-const PieChartView: React.FunctionComponent<PieChartProps> = props => {
+const PieChartInternal: React.FunctionComponent<PieChartProps> = props => {
   const {
     radius = 70,
     strokeWidth = 10,
@@ -64,4 +64,4 @@ const PieChartView: React.FunctionComponent<PieChartProps> = props => {
   )
 }
 
-export const PieChart = memo(PieChartView)
+export const PieChart = memo(PieChartInternal)

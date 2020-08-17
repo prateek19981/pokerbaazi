@@ -1,9 +1,9 @@
 import * as React from 'react'
 import WebView from 'react-native-webview'
-import { View, StatusBar } from 'react-native'
+import { StatusBar, View } from 'react-native'
 
 import { ScreenHeader } from '../../components'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 import { styles } from './webview-screen.styles'
 
 interface WebViewScreenProps {

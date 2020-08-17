@@ -1,11 +1,11 @@
 import * as React from 'react'
-import { Image, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { useNavigation } from '@react-navigation/native'
 
 import { styles } from './guest-welcome.styles'
-import { Device } from '../../utils'
+import { Device } from '@utils'
 
 import PokerBaaziText from './assets/pokerbaazi-text.svg'
 import { ScreenHeader } from '../../components'

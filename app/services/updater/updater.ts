@@ -1,12 +1,12 @@
 import { Platform } from 'react-native'
 import get from 'lodash/get'
 
-import { Storage } from '../../utils/storage'
+import { Storage } from '@utils'
 
 import { UpdaterApk } from './update-apk'
 import { UpdaterIpa } from './update-ipa'
 import { UpdaterCodePush } from './update-code-push'
-import { isTrueString, isSkippedVersion } from './utils'
+import { isSkippedVersion, isTrueString } from './utils'
 
 const ROOT_STORAGE_KEY = 'UPDATE_VERSION_SKIP'
 
@@ -34,7 +34,7 @@ export class Updater {
   private readonly options: Options
   private updater: UpdaterApk | UpdaterIpa | UpdaterCodePush
   private skippedVersions: { [key: string]: string[] }
-  private updaters: {
+  private readonly updaters: {
     apk: UpdaterApk,
     ipa: UpdaterIpa,
     app: UpdaterCodePush,
@@ -80,7 +80,7 @@ export class Updater {
         return isTrueString(updaterOptions.enabled)
           ? updater.checkForUpdate(url)
             .catch((e) => {
-              console.log('ERROR:', e)
+              console.error('ERROR:', e)
               return null
             })
           : null
@@ -133,7 +133,7 @@ export class Updater {
         this.skippedVersions[this.type].push(this.version)
         await Storage.save(ROOT_STORAGE_KEY, this.skippedVersions)
       } catch (err) {
-        console.log('Updater skip:', err)
+        console.error('Updater skip: ', err)
       }
     }
   }

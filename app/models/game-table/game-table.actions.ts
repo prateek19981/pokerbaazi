@@ -1,14 +1,9 @@
 import * as TABLE_METHODS from './table-methods'
-import * as TABLE_EVENTS from '@app/utils/animation-events'
-import {
-  eventsWithAnimation,
-  getDealerCards,
-  getNumberOfCards,
-  getWinnerSeatIndices,
-} from '@app/models/game-table/utils/game-table.utils'
+import * as TABLE_EVENTS from './../animation-events'
+import { eventsWithAnimation, getDealerCards, getNumberOfCards, getWinnerSeatIndices } from './game-table.utils'
 import { flow, getParent } from 'mobx-state-tree'
-import { RootStore } from '@app/models'
-import { TableConnector } from '@app/services/connector-ws'
+import { RootStore } from '@models'
+import { TableConnector } from '@services'
 
 export const tableActions = self => {
   const tableConnector = self.tableConnector as TableConnector
@@ -475,7 +470,7 @@ export const tableActions = self => {
           res.lobbyId,
         )
       } else {
-        console.log('No similar table found')
+        console.error('No similar table found')
         return null
       }
     } catch (err) {

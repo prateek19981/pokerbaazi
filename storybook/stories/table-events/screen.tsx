@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Text, View, FlatList } from 'react-native'
-import { styles } from './common.styles'
+import { styles } from './table-events.styles'
 import { useStores } from '../../../app/models'
 import { ListItem } from 'react-native-elements'
 

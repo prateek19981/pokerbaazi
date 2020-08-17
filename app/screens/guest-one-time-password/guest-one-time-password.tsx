@@ -3,9 +3,9 @@ import { useEffect, useState } from 'react'
 import { Clipboard, InteractionManager, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './guest-one-time-password.styles'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { colors } from '@app/theme'
+import { colors } from '@theme'
 import { CardView, ScreenHeader } from '../../components'
-import { useStores } from '@app/models'
+import { useStores } from '@models'
 
 export interface LoginOneTimePasswordScreenProps {
   route: any

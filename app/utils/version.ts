@@ -1,7 +1,7 @@
 import { Platform } from 'react-native'
-import env from '@config/env'
+import config from '@config'
 import clean from 'semver/functions/clean'
 
-const VERSION = clean(env.VERSION)
+const VERSION = clean(config.VERSION)
 
-export const getVersion = (short = false) => `${Platform.OS.toLowerCase()}-${short ? VERSION : (`${VERSION}-${env.MODE}`)}`
+export const getVersion = (short = false) => `${Platform.OS.toLowerCase()}-${short ? VERSION : (`${VERSION}-${config.MODE}`)}`

@@ -1,4 +1,4 @@
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
@@ -97,6 +97,9 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: -10,
   },
+  SliderContainerBottom: {
+    marginBottom: 10
+  },
   ItemContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -108,5 +111,10 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
   },
-
+  BorderActiveColor: {
+    borderColor: colors.palette.blue
+  },
+  BorderInActiveColor: {
+    borderColor: colors.palette.grey
+  },
 })

@@ -1,9 +1,9 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Animated } from 'react-native'
 import get from 'lodash/get'
 import union from 'lodash/union'
 import isNumber from 'lodash/isNumber'
-import { Device } from '../../utils'
+import { Device } from '@utils'
 
 const width = Device.screenWidth
 

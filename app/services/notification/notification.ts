@@ -1,13 +1,12 @@
 import PushNotification, {
   PushNotificationObject,
-  PushNotificationScheduleObject,
   PushNotificationPermissions,
+  PushNotificationScheduleObject,
 } from 'react-native-push-notification'
 import PushNotificationIOS from '@react-native-community/push-notification-ios'
 import { Platform } from 'react-native'
 
 const isIOS = Platform.OS === 'ios'
-const debag = (...args) => __DEV__ && console.log(...args)
 
 export class Notification {
   constructor(onOpenNotification?: any) {
@@ -17,7 +16,7 @@ export class Notification {
   configure(onOpenNotification) {
     PushNotification.configure({
       onRegister: function(token) {
-        debag('[Notification Service] onRegister: ', token)
+        console.info('[Notification Service] onRegister: ', token)
       },
       onNotification(notification) {
         if (!notification.data) {
@@ -57,6 +56,7 @@ export class Notification {
           resolve(permissions)
         })
       } catch (err) {
+        console.error('Error at notification: ', err)
         reject(err)
       }
     })

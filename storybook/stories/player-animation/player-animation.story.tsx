@@ -1,0 +1,16 @@
+import * as React from 'react'
+import { storiesOf } from '@storybook/react-native'
+import { Story, UseCase } from '../../views'
+import { View } from 'react-native'
+import { colors } from '@theme'
+
+declare const module
+
+storiesOf('Poker Story', module).add('Player Animation', () => (
+  <Story>
+    <UseCase>
+      <View style={{ backgroundColor: colors.palette.grey, alignItems: 'center' }}>
+      </View>
+    </UseCase>
+  </Story>
+))

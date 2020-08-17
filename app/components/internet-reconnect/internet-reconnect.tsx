@@ -2,7 +2,7 @@ import * as React from 'react'
 import { ActivityIndicator, Image, Text, View } from 'react-native'
 
 import { styles } from './internet-reconnect.styles'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 

@@ -61,7 +61,7 @@ function autoPostBBResponseHandler(response) {
     res.autoPostBB = response.autoPostBB
     res.showAutoPostBB = response.autoPostBBButtonClicked
   } catch (err) {
-    console.error('Error at autoPostBBResponseHandler', err)
+    console.error('Error at autoPostBBResponseHandler: ', err)
     return err
   }
   return res

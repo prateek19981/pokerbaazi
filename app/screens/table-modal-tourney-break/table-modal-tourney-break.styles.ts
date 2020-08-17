@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   AddOnButton: {
@@ -14,6 +14,22 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 14,
     fontFamily: fonts.medium,
+  },
+  BreakFE: {
+    justifyContent: 'flex-end'
+  },
+  BreakCR: {
+    justifyContent: 'center'
+  },
+  Colon: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  MR120: {
+    marginBottom: 120
+  },
+  MR150: {
+    marginBottom: 150
   },
   BreakContainer: {
     flexDirection: 'row',
@@ -67,4 +83,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingBottom: 34,
   },
+  FlexRow: {
+    flexDirection: 'row',
+  }
 })

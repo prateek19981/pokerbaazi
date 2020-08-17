@@ -1,7 +1,5 @@
 # NewPokerBase
 
-![Build Status](http://cicd.alphabetabox.com/plugins/servlet/wittified/build-status/POKER-CICD)
-
 ## The latest and greatest boilerplate for Infinite Red opinions
 
 This is the boilerplate that [Infinite Red](https://infinite.red) uses as a way to test bleeding-edge changes to our React Native stack.
@@ -16,7 +14,7 @@ Currently includes:
 
 ## Quick Start
 
-The Ignite Bowser boilerplate project's structure will look similar to this:
+Ignite Bowser boilerplate project's structure will look similar to this:
 
 ```
 ignite-project
@@ -110,7 +108,7 @@ Here lives the theme for your application, including spacing, colors, and typogr
 **utils**
 This is a great place to put miscellaneous helpers and utilities. Things like date helpers, formatters, etc. are often found here. However, it should only be used for things that are truely shared across your application. If a helper or utility is only used by a specific component or model, consider co-locating your helper with that component or model.
 
-**app.tsx** This is the entry point to your app. This is where you will find the main App component which renders the rest of the application. This is also where you will specify whether you want to run the app in storybook mode.
+**app.tsx** This is the entry point to your app. This is where you will find the main App component which renders the rest of the application. This is also where you will specify whether you want to run the app in the storybook mode.
 
 ### ./ignite directory
 
@@ -140,4 +138,8 @@ For Visual Studio Code users, there is a handy extension that makes it easy to l
 
 ## Premium Support
 
-[Ignite CLI](https://infinite.red/ignite), [Ignite Andross](https://github.com/infinitered/ignite-andross), and [Ignite Bowser](https://github.com/infinitered/ignite-bowser), as open source projects, are free to use and always will be. [Infinite Red](https://infinite.red/) offers premium Ignite support and general mobile app design/development services. Email us at [hello@infinite.red](mailto:hello@infinite.red) to get in touch with us for more details.
+[Ignite CLI](https://infinite.red/ignite)
+[Ignite Andross](https://github.com/infinitered/ignite-andross)
+[Ignite Bowser](https://github.com/infinitered/ignite-bowser) as an open source projects, are free to use and always will be.
+[Infinite Red](https://infinite.red/) offers premium Ignite support and general mobile app design/development services.
+Email us at [hello@infinite.red](mailto:hello@infinite.red) to get in touch with us for more details.

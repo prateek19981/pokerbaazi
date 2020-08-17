@@ -10,7 +10,7 @@ import { MainTourneysList } from '../../components/list/list'
 
 import { useIsFocused } from '@react-navigation/native'
 import NetInfo from '@react-native-community/netinfo'
-import { useStores } from '../../../../models'
+import { useStores } from '@models'
 
 export interface TabPplProps {
   navigation: any

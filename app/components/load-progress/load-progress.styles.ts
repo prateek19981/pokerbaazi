@@ -1,5 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors } from '../../theme'
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
 

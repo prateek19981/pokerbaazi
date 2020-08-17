@@ -1,14 +1,13 @@
 import * as React from 'react'
 import { FunctionComponent, useState } from 'react'
-import { useNavigation } from '@react-navigation/native'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { Tooltip } from 'react-native-elements'
 
-import { LobbyReconnectingLoader, IconHeader, InternetError } from '../../components'
-import { colors } from '../../theme'
-import { useStores } from '../../models'
+import { IconHeader, InternetError, LobbyReconnectingLoader } from '../../components'
+import { colors } from '@theme'
+import { useStores } from '@models'
 
-import { List, FilterButtons } from './components'
+import { FilterButtons, List } from './components'
 import { styles } from './main-cash-games.styles'
 
 import MyTickets from './assets/my-tickets.svg'

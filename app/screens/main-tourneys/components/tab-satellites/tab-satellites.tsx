@@ -9,7 +9,7 @@ import { InternetError } from '../../../../components/internet-error/internet-er
 import { LoadProgress } from '../../../../components/load-progress/load-progress'
 import { useIsFocused } from '@react-navigation/native'
 import NetInfo from '@react-native-community/netinfo'
-import { useStores } from '../../../../models'
+import { useStores } from '@models'
 
 export interface TabSatellitesProps {
   navigation: any

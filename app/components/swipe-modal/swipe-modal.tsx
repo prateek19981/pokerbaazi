@@ -1,9 +1,9 @@
-import React, { FunctionComponent, memo, useLayoutEffect, useEffect, useRef } from 'react'
-import { View, Text, TouchableWithoutFeedback, TouchableOpacity, Animated } from 'react-native'
+import React, { FunctionComponent, memo, useEffect, useLayoutEffect, useRef } from 'react'
+import { Animated, Text, TouchableWithoutFeedback, View } from 'react-native'
 import { PanGestureHandler } from 'react-native-gesture-handler'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './swipe-modal.styles'
-import { Device } from '../../utils'
+import { Device } from '@utils'
 
 export interface ModalProps {
   title: string,

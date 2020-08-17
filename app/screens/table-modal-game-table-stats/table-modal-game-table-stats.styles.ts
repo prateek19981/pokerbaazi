@@ -1,5 +1,5 @@
 import { Dimensions, StyleSheet, ViewStyle } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 
 const screen = Dimensions.get('window')
 
@@ -67,6 +67,16 @@ export const styles = StyleSheet.create({
     marginHorizontal: 10,
     justifyContent: 'space-between',
   } as ViewStyle,
+  ContentItem: {
+    flex: 1,
+    marginVertical: 5,
+    width: '50%',
+  },
+  ContentBuyin: {
+    flex: 1,
+    marginVertical: 5,
+    width: '25%',
+  },
   ContentListItemText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
@@ -117,4 +127,76 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 19,
   },
+  ContentPlayer: {
+    flex: 1,
+    marginVertical: 5,
+    width: '50%',
+    justifyContent: 'flex-start',
+  },
+  PlayerBuyin: {
+    flex: 1,
+    marginVertical: 5,
+    width: '20%',
+  },
+  FlatList: {
+    height: 200,
+    marginVertical: 10,
+  },
+  FlatListSeparator: {
+    width: '100%',
+    height: 1,
+    backgroundColor: colors.palette.black45,
+  },
+  ListHeader: {
+    flex: 1,
+    marginVertical: 5,
+  },
+  Session: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginHorizontal: 10,
+    marginVertical: 5,
+  },
+  SVG: {
+    height: 140,
+    width: 140,
+  },
+  CheckBox: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginHorizontal: 40,
+  },
+  mr10: {
+    marginLeft: 10,
+  },
+  SB: {
+    flexDirection: 'row',
+    marginVertical: 7,
+  },
+  ContentSB: {
+    width: 11,
+    height: 11,
+    backgroundColor: colors.palette.green8B,
+    marginRight: 5,
+  },
+  ContentBB: {
+    width: 11,
+    height: 11,
+    backgroundColor: colors.palette.orange43,
+    marginRight: 5,
+  },
+  ContentOthers: {
+    width: 11,
+    height: 11,
+    backgroundColor: colors.palette.red4E,
+    marginRight: 5,
+  },
+  mr10_: {
+    marginRight: -10
+  },
+  HandsPlayed: {
+    marginBottom: 30,
+    marginTop: 20,
+    marginLeft: 40
+  }
 })

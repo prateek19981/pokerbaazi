@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
-import { Keyboard, ScrollView, Text, TouchableOpacity, View, StatusBar } from 'react-native'
+import { Keyboard, ScrollView, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
@@ -8,11 +8,10 @@ import Google from './assets/google-logo.svg'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { styles } from './guest-login-username.styles'
-import { validate, Device } from '@app/utils'
+import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA } from '../../models/root-store/root-store'
+import { Device, validate } from '@utils'
 import { Button } from 'react-native-elements'
-import { BetterInput, CardView } from '../../components'
-import { ScreenHeader } from '@app/components'
-import { Storage, USER_DATA } from '../../utils/secure-storage'
+import { BetterInput, CardView, ScreenHeader } from '@components'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 
@@ -48,9 +47,9 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   // )
   useEffect(() => {
     if (__DEV__) {
-      ;(async () => {
-        const userData = await Storage.getLastUserDataAsync(USER_DATA)
-        setEmailMobileUsername(userData.userName || '')
+      (async () => {
+        const userData = await getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
+        setEmailMobileUsername(userData.username || '')
       })()
     }
     return () => {}

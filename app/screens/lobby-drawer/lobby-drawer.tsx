@@ -3,8 +3,8 @@ import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
-import { useStores } from '../../models'
-import { Device, getVersion } from '../../utils'
+import { useStores } from '@models'
+import { Device, getVersion } from '@utils'
 import { Divider } from 'react-native-elements'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
@@ -22,10 +22,9 @@ import LeaderboardsIcon from './assets/leaderboards.svg'
 import HandHistoryIcon from './assets/hand-history.svg'
 import HelpDeskIcon from './assets/help-desk.svg'
 import ArrowIcon from './assets/arrow.svg'
-import env from '@config/env'
+import config from '@config'
 
 import { IconAvatar } from '../../components'
-import { useEffect } from 'react'
 
 const userLevel = require('./assets/user-level.png')
 const bug = require('./assets/bug.png')
@@ -49,22 +48,20 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       edges={Device.isIOS ? ['right', 'bottom', 'left', 'top'] : ['right', 'left', 'top']}
     >
       <TouchableOpacity style={styles.UserInfoContainer} onPress={() => {}}>
-        <IconAvatar style={styles.AvatarImage} icon={rootStore.UserInfoStore.avatarImage}/>
+        <IconAvatar style={styles.AvatarImage} icon={rootStore.UserInfoStore.avatarImage} />
         <View style={styles.UserDetails}>
-          <Text style={styles.UserNickname}>
-            {rootStore.UserInfoStore.userNickname}
-          </Text>
+          <Text style={styles.UserNickname}>{rootStore.UserInfoStore.userNickname}</Text>
           <View style={styles.UserLevel}>
-            <Image style={styles.UserLevelIcon} source={userLevel}/>
+            <Image style={styles.UserLevelIcon} source={userLevel} />
             <Text style={styles.UserLevelText}>{rootStore.UserInfoStore.userLevel}</Text>
           </View>
         </View>
         <View style={styles.ProfileArrow}>
-          <ArrowIcon/>
+          <ArrowIcon />
         </View>
       </TouchableOpacity>
 
-      <Divider/>
+      <Divider />
       <ScrollView {...props}>
         <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><MyProfileIcon/><Text style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><CashierIcon/><Text style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
@@ -78,7 +75,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
         <TouchableOpacity onPress={onPressLogout} style={styles.Button}><HandHistoryIcon/><Text style={styles.MenuItemText}>Logout</Text></TouchableOpacity>
       </ScrollView>
       <Divider/>
-      {env.IS_RELEASE ? (
+      {config.IS_RELEASE ? (
         <View style={styles.HelpContainer}>
           <View style={styles.HelpIconText}>
             <HelpDeskIcon/>

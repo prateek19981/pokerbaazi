@@ -2,7 +2,8 @@ import React, { FunctionComponent as Component, memo, useState } from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-theme.styles'
 import Modal from 'react-native-modal'
-import { colors } from '../../theme'
+import { colors } from '@theme'
+import { ModalThemeProps } from './table-modal-theme.props'
 
 const sheart13 = require('./assets/heart-13.png')
 const club4 = require('./assets/club-4.png')
@@ -12,11 +13,6 @@ const smallTable = require('./assets/small-table.png')
 const smallTable1 = require('./assets/small-table-1.png')
 const spade14 = require('./assets/spade-14.png')
 const club4small = require('./assets/club-4-small.png')
-
-interface ModalThemeProps {
-  visible?: boolean
-  toggleModal?: () => void
-}
 
 const cardImageSources = [
   sheart13,
@@ -97,7 +93,7 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <Image style={{ alignSelf: 'center' }} source={smallTable}/>
+            <Image style={styles.SmallTableImg} source={smallTable}/>
           </View>
           <View style={styles.ThemesItems}>
             <Text style={styles.ThemesLabel}>{item.name}</Text>
@@ -116,7 +112,7 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <Image style={{ alignSelf: 'center' }} source={cardImageSources[index]} />
+            <Image style={styles.SmallTableImg} source={cardImageSources[index]} />
           </View>
           <View style={styles.ThemesItems}>
             <Text style={styles.ThemesLabel}>{item.name}</Text>
@@ -135,7 +131,7 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <Image style={{ alignSelf: 'center' }} source={smallTable}/>
+            <Image style={styles.SmallTableImg} source={smallTable}/>
           </View>
           <View style={styles.ThemesItems}>
             <Text style={styles.ThemesLabel}>{item.name}</Text>

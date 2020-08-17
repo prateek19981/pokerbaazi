@@ -12,7 +12,7 @@ import { LoadProgress } from '../../../../components/load-progress/load-progress
 import NetInfo from '@react-native-community/netinfo'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { useStores } from '../../../../models'
+import { useStores } from '@models'
 
 export interface LobbyExploreScreenProps {
   navigation: any

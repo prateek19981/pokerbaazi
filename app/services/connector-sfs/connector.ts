@@ -3,7 +3,6 @@ import {
   advancePlayerActionRequest,
   autoPostBBRStateRequest,
   chatRequest,
-  // eventObj,
   joinGameRequest,
   joinGameRequestAfterSitOut,
   joinRoomRequest,
@@ -15,7 +14,6 @@ import {
   quitTableRequest,
   reserveSeatRequest,
   runItTwiceRequest,
-  // serverConfig,
   showCardsRequest,
   sitOutRequest,
   smileyRequest,
@@ -55,10 +53,6 @@ export class SfsConnector {
   joinGameRequestAfterSitOut = joinGameRequestAfterSitOut
   quitTableRequest = quitTableRequest
   lobbyDummyRequest = lobbyDummyRequest
-
-  constructor() {
-    this.initSFS()
-  }
 
   async initSFS() {
     // this.sfs = await new SFS2X.SmartFox(serverConfig)

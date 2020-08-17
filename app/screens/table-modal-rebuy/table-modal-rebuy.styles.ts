@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   BalanceContainer: {
@@ -18,6 +18,8 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 21,
   },
+  BalanceView: { flexDirection: 'row' },
+  BalanceAmt: { fontSize: 17, paddingLeft: 5 },
   ContentContainer: {
     backgroundColor: colors.palette.white02,
   },
@@ -114,4 +116,6 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     height: '100%',
   },
+  TopUpAmt: { marginLeft: 20 },
+  DoubleRebuyContainer: { marginTop: 12 }
 })

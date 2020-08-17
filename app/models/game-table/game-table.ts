@@ -8,8 +8,8 @@ import { UserProfitModel } from './user-profit'
 import { RoomConfigModel } from './room-config'
 import { UserActionModel } from './user-action'
 import { ThemeEngineDetailsModel } from './theme-engine'
-import { tableActions } from '@app/models/game-table/game-table.actions'
-import { tableViews } from '@app/models/game-table/game-table.views'
+import { tableActions } from './game-table.actions'
+import { tableViews } from './game-table.views'
 
 /**
  * All the states required for the game table.

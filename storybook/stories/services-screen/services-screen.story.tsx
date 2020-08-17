@@ -1,12 +1,11 @@
 import React from 'react'
-import { Story, UseCase } from '../../views'
 import { storiesOf } from '@storybook/react-native'
 import { ServicesScreen } from './services-screen'
-import env from '@config/env'
+import config from '@config'
 
 declare const module
 
-if (!env.IS_DEV) {
+if (!config.IS_DEV) {
   storiesOf('Poker Story', module)
     .add('Services', () => (<ServicesScreen/>))
 }

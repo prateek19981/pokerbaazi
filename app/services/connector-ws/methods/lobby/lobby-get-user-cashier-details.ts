@@ -54,7 +54,8 @@ async function getUserCashierDetails(this: LobbyConnector, gameType) {
   try {
     await this._socket.emitAsync('request', request)
   } catch (err) {
-    throw new Error('Error at getUserCashierDetails: ' + err)
+    console.error('Error at getUserCashierDetails: ', err)
+    return err
   }
 }
 

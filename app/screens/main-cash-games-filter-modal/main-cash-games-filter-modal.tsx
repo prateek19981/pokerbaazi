@@ -1,5 +1,5 @@
-import React, { useState, FunctionComponent, useRef, useCallback } from 'react'
-import { Animated, Easing, Text, TouchableOpacity, View, TouchableWithoutFeedback } from 'react-native'
+import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
+import { Animated, Easing, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CheckBox } from 'react-native-elements'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -8,14 +8,14 @@ import cloneDeep from 'lodash/cloneDeep'
 import toLower from 'lodash/toLower'
 
 import { RangeSlider, ScreenHeader } from '../../components'
-import { colors } from '../../theme'
-import { useStores } from '../../models'
+import { colors } from '@theme'
+import { useStores } from '@models'
 
-import { styles, MENU_ITEM_HEIGHT } from './main-cash-games-filter-modal.styles'
+import { MENU_ITEM_HEIGHT, styles } from './main-cash-games-filter-modal.styles'
 import { MainCashGamesFilterModalProps } from './main-cash-games-filter-modal.props'
 import CheckboxFilled from './assets/checkbox-filled.svg'
-import { Device, getMoneyValue } from "../../utils"
-import CrossIcon from '@app/screens/main-tourney-filter-modal/assets/cross-icon.svg'
+import { Device, getMoneyValue } from '@utils'
+import CrossIcon from '@screens/main-tourney-filter-modal/assets/cross-icon.svg'
 
 const _blindsFilterValues = ['Low', 'Mid', 'High']
 const _gameTypeFilterValues = ['Texas', 'PLO']
@@ -263,7 +263,6 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
       return (<View/>)
     }
 
-
     const getLeftComponent = () => (
       <TouchableOpacity
         style={styles.ItemLeftHeaderContainer}
@@ -287,7 +286,6 @@ export const MainCashGamesFilterModal: FunctionComponent<MainCashGamesFilterModa
         <Text style={styles.TitleText}>Filters</Text>
       </View>
     )
-
 
     return (
       <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>

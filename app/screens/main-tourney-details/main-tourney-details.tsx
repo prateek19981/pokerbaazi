@@ -1,17 +1,17 @@
-import React, { useMemo, useEffect, useRef } from 'react'
-import { Image, Text, TouchableOpacity, View, InteractionManager } from 'react-native'
+import React, { useEffect, useMemo, useRef } from 'react'
+import { Image, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useNavigation } from '@react-navigation/native'
 import { Tooltip } from 'react-native-elements'
 import { observer } from 'mobx-react-lite'
 
 import { Details, Entries, Prize, Tables } from './components'
-import { useStores } from '@app/models'
+import { useStores } from '@models'
 
 import { styles } from './main-tourney-details.styles'
 import Presets from './main-tourney-details.presets'
 
-import { colors } from '@app/theme'
+import { colors } from '@theme'
 import { CardView, IconHeader, ScreenHeader } from '../../components'
 
 import ArrowForwardIcon from './assets/icon/ios-arrow-forward.svg'
@@ -52,7 +52,7 @@ const getServerId = serverId => {
   return +first[first.length - 1]
 }
 
-export const MainTourneyDetails: React.FunctionComponent<CashGamesModalProps> = observer((props) => {
+export const MainTourneyDetails: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item } = props.route.params
 
   const navigation = useNavigation()
@@ -61,9 +61,9 @@ export const MainTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const MainTourneyDetails = store.TourneyStore.MainTourneyDetails
   const subscribe = MainTourneyDetails.subscribe
-  const status = MainTourneyDetails.tourneyDetails
+  const status = MainTourneyDetails.tourneyStatus
 
-  const buttonDetails = Presets[status] ? Presets[status] : Presets[8]
+  const buttonDetails = Presets[status] && Presets[status]
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
@@ -100,8 +100,8 @@ export const MainTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
               <Text style={styles.SatellitesText}>{MainTourneyDetails.satelliteCount} satellites</Text>
             </View>
           </TouchableOpacity>
-          <View style={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}>
-            {buttonDetails && (
+          {buttonDetails && (
+            <View style={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}>
               <TouchableOpacity
                 activeOpacity={buttonActiveOpacity}
                 style={styles.ButtonTriggerTable}
@@ -110,8 +110,8 @@ export const MainTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                 <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
                 <ArrowForwardIcon height={16} width={16} color={colors.palette.white} />
               </TouchableOpacity>
-            )}
-          </View>
+            </View>
+          )}
         </View>
       </CardView>
     )

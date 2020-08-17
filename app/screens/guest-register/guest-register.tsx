@@ -1,12 +1,5 @@
 import React, { useState } from 'react'
-import {
-  Keyboard,
-  ScrollView,
-  StatusBar,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { useNavigation } from '@react-navigation/native'
@@ -14,9 +7,8 @@ import { useNavigation } from '@react-navigation/native'
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
 import { styles } from './guest-register.styles'
-import { colors } from '../../../app/theme'
 import { BetterInput, CardView, ScreenHeader } from '../../components'
-import { Device } from '../../utils'
+import { Device } from '@utils'
 
 export interface GuestRegisterProps {
 }

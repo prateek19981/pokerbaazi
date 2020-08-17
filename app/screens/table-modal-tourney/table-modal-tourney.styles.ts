@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native'
-import { colors, fonts } from '../../theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   ModalStyle: {
@@ -41,5 +41,11 @@ export const styles = StyleSheet.create({
   },
   SvgContainer: {
     marginTop: -150,
+  },
+  mrB36: {
+    marginBottom: 33
+  },
+  mrT16: {
+    marginTop: 16
   },
 })

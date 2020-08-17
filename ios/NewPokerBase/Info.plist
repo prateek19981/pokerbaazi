@@ -47,7 +47,9 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>This app requires microphone access to run the function properly</string>
+	<string>This app requires microphone access to run and function properly</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>This app requires a photo-library access to run and function properly</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>

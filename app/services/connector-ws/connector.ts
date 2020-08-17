@@ -72,7 +72,7 @@ import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import tourneyUserStatus from './methods/tourney/tourney-user-status'
-import { hash } from '../../utils'
+import { hash } from '@utils'
 import * as Device from 'expo-device'
 
 const DEFAULT_RESPONSE_TIMEOUT = 10000
@@ -127,9 +127,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     return new Promise((resolve, reject) => {
       if (!this._socket) {
         const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
-        socket.on('error', err => {
-          reject(err)
-        })
+        socket.on('error', err => reject(err))
         socket.on('connect', () => {
           socket.on('response', data => this.handleAutoResponse(data))
           socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
@@ -143,6 +141,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
                     try {
                       resolve(JSON.parse(data))
                     } catch (err) {
+                      // FIXME: Resolve? Not reject?
                       resolve(true)
                     }
                   }
@@ -432,7 +431,6 @@ export class TourneyConnector extends BaseConnector {
   }
 
   getSocket() {
-    const config = this.getConfig()
     const params = {
       ...SOCKET_PARAMS,
       query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID },

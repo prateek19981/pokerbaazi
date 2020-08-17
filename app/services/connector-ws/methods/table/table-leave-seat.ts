@@ -40,7 +40,7 @@ export function userStandActionResponseHandler(response) {
     res.isSeatLeft = true
     res.caption = 'Seat Left'
   } catch (err) {
-    console.error('Error at userStandActionResponseHandler', err)
+    console.error('Error at userStandActionResponseHandler: ', err)
     return err
   }
   return res

@@ -1,5 +1,5 @@
-import { TextStyle, ViewStyle, ImageStyle, StyleSheet } from 'react-native'
-import { colors, fonts } from '../../../../theme'
+import { StyleSheet } from 'react-native'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   CardWrapper: {
@@ -34,30 +34,25 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-
   TableContentIcon: {
     flexDirection: 'row',
     alignItems: 'center',
   },
-
   TableDetailsContainer: {
     alignItems: 'center',
     justifyContent: 'center',
     flex: 0.3,
   },
-
   TableDetails: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.white,
   },
-
   TableDetailsValues: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.white,
   },
-
   Arrow: {
     color: colors.palette.white,
     borderTopWidth: 0,
@@ -69,8 +64,16 @@ export const styles = StyleSheet.create({
     borderBottomColor: colors.palette.white,
     borderRightColor: colors.palette.white,
   },
-
   Container: {
     backgroundColor: colors.palette.black2D
+  },
+  MR5: {
+    marginRight: 5
+  },
+  Flex01: {
+    flex: 0.1
+  },
+  H30: {
+    height: 30
   }
 })
