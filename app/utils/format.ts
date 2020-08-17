@@ -23,7 +23,7 @@ export const addKLCToNumber = (value: number) => {
   const len = value.toString().length
   if (len === 4 || len === 5) result = Math.round((Math.abs(Number(value)) / 1.0e3) * 100) / 100 + 'K'
   else if (len === 6 || len === 7) result = Math.round((Math.abs(Number(value)) / 1.0e5) * 100) / 100 + 'L'
-  else result = Math.round((Math.abs(Number(value)) / 1.0e7) * 100) / 100 + 'Cr'
+  // else result = Math.round((Math.abs(Number(value)) / 1.0e7) * 100) / 100 + 'Cr'
   if (result === '100K') result = '1L'
   else if (result === '100L') result = '1Cr'
   return result

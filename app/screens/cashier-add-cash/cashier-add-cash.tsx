@@ -27,6 +27,7 @@ const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = () => {
   const [value, onChangeText] = useState('')
+  const [defaultValue, pushDefaultValue] = useState('')
   const [couponApplied, setCoupon] = useState(true)
   const navigation = useNavigation()
 
@@ -55,6 +56,8 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                 onChangeText(text)
               }
             }}
+            setValue={onChangeText}
+            defaultValue={defaultValue}
             keyboardType={'number-pad'}
             rightIcon={couponApplied ? (
               <View style={styles.CouponView}>
@@ -73,7 +76,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           <TouchableOpacity
             activeOpacity={BUTTON_ACTIVE_OPACITY}
             onPress={() => {
-              setTimeout(() => onChangeText('1000'), 100)
+              setTimeout(() => pushDefaultValue('1000'), 100)
             }}
             style={styles.AddDefaultMoneyView}
           >
@@ -83,7 +86,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           <TouchableOpacity
             activeOpacity={BUTTON_ACTIVE_OPACITY}
             onPress={() => {
-              setTimeout(() => onChangeText('3000'), 100)
+              setTimeout(() => pushDefaultValue('3000'), 100)
             }}
             style={styles.AddDefaultMoneyView}
           >
@@ -93,7 +96,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           <TouchableOpacity
             activeOpacity={BUTTON_ACTIVE_OPACITY}
             onPress={() => {
-              setTimeout(() => onChangeText('5000'), 100)
+              setTimeout(() => pushDefaultValue('5000'), 100)
             }}
             style={styles.AddDefaultMoneyView}
           >

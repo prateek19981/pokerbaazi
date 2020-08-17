@@ -24,20 +24,10 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
   const [accountNumber, setAccountNumber] = useState('')
   const [ifscNumber, setIfscNumber] = useState('')
   const [bankName, setBankName] = useState('')
-  const accountNumberRef = useRef(null)
   const ifscNumberRef = useRef(null)
   const bankNameRef = useRef(null)
   const [bankAccount, setBankAccount] = useState(false)
 
-  useFocusEffect(
-    React.useCallback(() => {
-      const task = InteractionManager.runAfterInteractions(() => {
-        accountNumberRef.current && accountNumberRef.current.focus()
-      })
-
-      return () => task.cancel()
-    }, []),
-  )
 
   let content = (
     <CardView style={styles.Form}>
@@ -54,7 +44,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
           onChangeText={text => {
             setAccountNumber(text)
           }}
-          ref={accountNumberRef}
+          autoFocus
           onSubmitEditing={() => ifscNumberRef.current.focus()}
         />
 
@@ -77,8 +67,8 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
           onChangeText={text => {
             setBankName(text)
           }}
-          ref={bankNameRef}
           onSubmitEditing={() => Keyboard.dismiss()}
+          autoFocus
         />
       </View>
       <TouchableOpacity

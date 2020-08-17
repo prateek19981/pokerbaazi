@@ -97,7 +97,6 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
         onSubmitEditing={() => {
           Keyboard.dismiss()
         }}
-        ref={documentRef}
       />
       <Text style={styles.DocumentNumberText}>Unique Document Number</Text>
       <View style={styles.UploadDocumentWrapper}>
