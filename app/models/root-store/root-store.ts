@@ -12,21 +12,21 @@ export const SECURE_STORAGE_USER_DATA = 'USER_DATA'
 
 interface InterfaceUserData {
   userId: string,
-  userSession: string,
-  userName: string,
-  userPassword: string,
+  sessionId: string,
+  username: string,
+  password: string,
 }
 
 const getUserById = (loadedUserData, userId) => {
   return loadedUserData && loadedUserData.find(item => item.userId === userId)
 }
 
-const updateUserSessionAsync = async (key: string, userId: string, newUserSession: string) => {
+const updateUserSessionAsync = async (key: string, userId: string, newSessionId: string) => {
   try {
     const userData = await Storage.load(key, true)
     return userData && userData.map((item) => {
       if (item.userId === userId) {
-        return { ...item, userSession: newUserSession }
+        return { ...item, sessionId: newSessionId }
       } else { return item }
     })
   } catch (err) {
@@ -38,13 +38,13 @@ const updateUserSessionAsync = async (key: string, userId: string, newUserSessio
 const saveUserDataAsync = async (
   key: string,
   userId: string,
-  userSession: string,
-  userName: string,
-  userPassword: string,
+  sessionId: string,
+  username: string,
+  password: string,
 ) => {
   try {
-    const userData = { userId, userSession, userName, userPassword }
-    const updatedData = await updateUserSessionAsync(key, userId, userSession) || []
+    const userData = { userId, sessionId, username, password }
+    const updatedData = await updateUserSessionAsync(key, userId, sessionId) || []
     if (!getUserById(updatedData, userId)) {
       updatedData && updatedData.push(userData)
     }
@@ -55,18 +55,18 @@ const saveUserDataAsync = async (
   }
 }
 
-export const getUserPasswordByUserName = async (key: string, userName: string) => {
+export const getUserPasswordByUserName = async (key: string, username: string) => {
   const loadedUserData = await Storage.load(key, true)
-  const user = loadedUserData && loadedUserData.find(item => item.userName === userName)
+  const user = loadedUserData && loadedUserData.find(item => item.username === username)
   if (user) {
-    return user.userPassword
+    return user.password
   } else {
     return ''
   }
 }
 
 export const getLastUserDataAsync = async (key: string): Promise<InterfaceUserData> => {
-  const DEFAULT_DATA = { userId: null, userSession: null, userName: null, userPassword: null }
+  const DEFAULT_DATA = { userId: null, sessionId: null, username: null, password: null }
   try {
     const loadedUserData = await Storage.load(key, true)
     return loadedUserData ? loadedUserData[loadedUserData.length - 1] || DEFAULT_DATA : []
@@ -210,7 +210,7 @@ export const RootStoreModel = types
 
     checkSession: flow(function*() {
       const userData = yield getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
-      const sessionId = userData.userSession
+      const sessionId = userData.sessionId
       const userId = userData.userId
       if (sessionId && userId) {
         const lobbyConnector = getEnv(self).getLobbyConnector({
@@ -221,7 +221,7 @@ export const RootStoreModel = types
 
         const listener = () => {
           const userInfo = {
-            userName: userData.userName,
+            userName: userData.username,
             avatarNumber: self.UserInfoStore.avatarId,
             loyaltyLevelText: self.UserInfoStore.userLevel,
           }

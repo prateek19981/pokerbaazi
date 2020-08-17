@@ -49,7 +49,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
     if (__DEV__) {
       (async () => {
         const userData = await getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
-        setEmailMobileUsername(userData.userName || '')
+        setEmailMobileUsername(userData.username || '')
       })()
     }
     return () => {}
