@@ -5,23 +5,11 @@ import { styles } from './table-modal-tourney-break.styles'
 import { useObserver } from 'mobx-react-lite'
 import Break from './assets/break.svg'
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
+import { ModalTournamentBreakProps } from './table-modal-tourney-break.props'
 import { colors } from '@theme'
 
-export interface ModalTournamentBreakProps {
-  onClose?: () => void
-  breakTime?: number
-  addOnBreak?: boolean
-  route?: any
-  visible: boolean
-  toggleModal: () => void
-}
-
-export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
-  onClose,
-  breakTime = 5,
-  addOnBreak = true,
-  ...props
-}) => {
+export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = (props) => {
+  const { onClose, breakTime = 5, addOnBreak = true } = props
   let timerInterval
 
   const [timerValues, setTimerValues] = useState(breakTime * 60)
@@ -44,8 +32,8 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
             toValue: 1,
             delay: 800,
             duration: 200,
-            useNativeDriver: true
-          }
+            useNativeDriver: true,
+          },
         ),
         Animated.timing(
           colonOpacity,
@@ -92,17 +80,15 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
       <View
         style={[
           styles.TimerContainer,
-          {
-            justifyContent: addOnBreak ? 'flex-end' : 'center',
-            marginBottom: addOnBreak ? 120 : 150,
-          },
+          addOnBreak ? styles.BreakFE : styles.BreakCR,
+          addOnBreak ? styles.MR120 : styles.MR150,
         ]}
       >
         <Svg width="219" height="84">
           <Defs>
             <LinearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor={colors.palette.black46} stopOpacity="1" />
-              <Stop offset="1" stopColor={colors.palette.black22} stopOpacity="1" />
+              <Stop offset="0" stopColor={colors.palette.black46} stopOpacity="1"/>
+              <Stop offset="1" stopColor={colors.palette.black22} stopOpacity="1"/>
             </LinearGradient>
           </Defs>
           <Rect
@@ -118,22 +104,20 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
           />
           <View style={styles.BreakModal}>
             <View style={styles.BreakContainer}>
-              <Break />
+              <Break/>
               <Text style={styles.BreakLabel}>{addOnBreak ? 'ADD-ON BREAK' : 'BREAK'}</Text>
             </View>
             <View
-              style={{
-                flexDirection: 'row',
-              }}
+              style={styles.FlexRow}
             >
               <Svg width="28" height="39" style={styles.SVGLabel}>
                 <Defs>
                   <LinearGradient id="grad1" x1="0" y1="0" x2="0" y2="1">
-                    <Stop offset="0" stopColor={colors.palette.white} stopOpacity="1" />
-                    <Stop offset="1" stopColor={colors.palette.whiteA0} stopOpacity="1" />
+                    <Stop offset="0" stopColor={colors.palette.white} stopOpacity="1"/>
+                    <Stop offset="1" stopColor={colors.palette.whiteA0} stopOpacity="1"/>
                   </LinearGradient>
                 </Defs>
-                <Rect x="0" y="0" width="28" rx={'2'} ry={'2'} height="39" fill="url(#grad1)" />
+                <Rect x="0" y="0" width="28" rx={'2'} ry={'2'} height="39" fill="url(#grad1)"/>
                 <View>
                   <Text style={styles.TimerLabel}>{timerInMin[0]}</Text>
                 </View>
@@ -141,26 +125,26 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
               <Svg width="28" height="39" style={styles.SVGLabel}>
                 <Defs>
                   <LinearGradient id="grad2" x1="0" y1="0" x2="0" y2="1">
-                    <Stop offset="0" stopColor={colors.palette.white} stopOpacity="1" />
-                    <Stop offset="1" stopColor={colors.palette.whiteA0} stopOpacity="1" />
+                    <Stop offset="0" stopColor={colors.palette.white} stopOpacity="1"/>
+                    <Stop offset="1" stopColor={colors.palette.whiteA0} stopOpacity="1"/>
                   </LinearGradient>
                 </Defs>
-                <Rect x="0" y="0" width="28" rx={'2'} ry={'2'} height="39" fill="url(#grad2)" />
+                <Rect x="0" y="0" width="28" rx={'2'} ry={'2'} height="39" fill="url(#grad2)"/>
                 <View>
                   <Text style={styles.TimerLabel}>{timerInMin[1]}</Text>
                 </View>
               </Svg>
-              <Animated.View style={{ alignItems: 'center', justifyContent: 'center', opacity: colonOpacity }}>
+              <Animated.View style={[styles.Colon, { opacity: colonOpacity }]}>
                 <Text style={styles.TimerColon}>:</Text>
               </Animated.View>
               <Svg width="28" height="39" style={styles.SVGLabel}>
                 <Defs>
                   <LinearGradient id="grad3" x1="0" y1="0" x2="0" y2="1">
-                    <Stop offset="0" stopColor={colors.palette.white} stopOpacity="1" />
-                    <Stop offset="1" stopColor={colors.palette.whiteA0} stopOpacity="1" />
+                    <Stop offset="0" stopColor={colors.palette.white} stopOpacity="1"/>
+                    <Stop offset="1" stopColor={colors.palette.whiteA0} stopOpacity="1"/>
                   </LinearGradient>
                 </Defs>
-                <Rect x="0" y="0" width="28" height="39" rx={'2'} ry={'2'} fill="url(#grad3)" />
+                <Rect x="0" y="0" width="28" height="39" rx={'2'} ry={'2'} fill="url(#grad3)"/>
                 <View>
                   <Text style={styles.TimerLabel}>{timerInSec[0]}</Text>
                 </View>
@@ -168,11 +152,11 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = ({
               <Svg width="28" height="39" style={styles.SVGLabel}>
                 <Defs>
                   <LinearGradient id="grad4" x1="0" y1="0" x2="0" y2="1">
-                    <Stop offset="0" stopColor={colors.palette.white} stopOpacity="1" />
-                    <Stop offset="1" stopColor={colors.palette.whiteA0} stopOpacity="1" />
+                    <Stop offset="0" stopColor={colors.palette.white} stopOpacity="1"/>
+                    <Stop offset="1" stopColor={colors.palette.whiteA0} stopOpacity="1"/>
                   </LinearGradient>
                 </Defs>
-                <Rect x="0" y="0" width="28" height="39" rx={'2'} ry={'2'} fill="url(#grad4)" />
+                <Rect x="0" y="0" width="28" height="39" rx={'2'} ry={'2'} fill="url(#grad4)"/>
                 <View>
                   <Text style={styles.TimerLabel}>{timerInSec[1]}</Text>
                 </View>

@@ -65,5 +65,14 @@ export const styles = StyleSheet.create({
     height: 40,
     borderBottomWidth: 0.5,
     borderBottomColor: colors.palette.black45
+  },
+  TACenter: {
+    textAlign: 'center'
+  },
+  PL15: {
+    paddingLeft: 15
+  },
+  PB35: {
+    paddingBottom: 35
   }
 })

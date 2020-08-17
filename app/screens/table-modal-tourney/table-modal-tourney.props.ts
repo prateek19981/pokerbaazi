@@ -31,5 +31,8 @@ export interface TableModalTourneyProps {
    */
   visible: boolean
 
+  /**
+   * Function to toggle visible state of modal.
+   */
   toggleModal: () => void
 }

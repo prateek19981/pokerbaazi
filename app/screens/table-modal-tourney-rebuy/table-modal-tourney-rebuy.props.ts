@@ -1,0 +1,21 @@
+export interface TableModalTourneyRebuyProps {
+  /**
+   * User balance value
+   */
+  balance?: string
+
+  /**
+   * Modal title
+   */
+  title?: string
+
+  /**
+   * For showing modal
+   */
+  visible: boolean
+
+  /**
+   * Function to toggle visible state of modal.
+   */
+  toggleModal: () => void
+}

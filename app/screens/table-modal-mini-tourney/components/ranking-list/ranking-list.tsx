@@ -9,7 +9,8 @@ import { RankingListProps } from './ranking-list.props'
  *
  * Component description here for TypeScript tips.
  */
-export const RankingList: Component<RankingListProps> = ({ bounty, ...props }) => {
+export const RankingList: Component<RankingListProps> = (props) => {
+  const { bounty } = props
   // bounty = props.route.params.bounty
 
   const listData = [
@@ -109,16 +110,16 @@ export const RankingList: Component<RankingListProps> = ({ bounty, ...props }) =
       <TouchableOpacity activeOpacity={1}>{listData.map((item, index) => (
         <View key={index.toString()} style={styles.SubContainer}>
           <View style={styles.RankBountyHeader}>
-            <Text style={[styles.ListText, { textAlign: 'center' }]}>{item.rank}</Text>
+            <Text style={[styles.ListText, styles.TACenter]}>{item.rank}</Text>
           </View>
           <View style={styles.NameBountyHeader}>
             <Text style={styles.ListText} key={index.toString()}>{item.name}</Text>
           </View>
           <View style={styles.ChipBountyHeader}>
-            <Text style={[styles.ListText, { paddingLeft: 15 }]} key={index.toString()}>{item.chips}</Text>
+            <Text style={[styles.ListText, styles.PL15]} key={index.toString()}>{item.chips}</Text>
           </View>
           <View style={styles.BountyHeader}>
-            <Text style={[styles.ListText, { paddingLeft: 15 }]} key={index.toString()}>{item.bounty}</Text>
+            <Text style={[styles.ListText, styles.PL15]} key={index.toString()}>{item.bounty}</Text>
           </View>
         </View>
       ))}
@@ -143,17 +144,17 @@ export const RankingList: Component<RankingListProps> = ({ bounty, ...props }) =
         : headerBounty()
       }
       {bounty !== true
-        ? <ScrollView contentContainerStyle={{ paddingBottom: 35 }} style={styles.ListContainer}>
+        ? <ScrollView contentContainerStyle={styles.PB35} style={styles.ListContainer}>
           <TouchableOpacity activeOpacity={1}>{listData.map((item, index) => (
             <View key={index.toString()} style={styles.SubContainer}>
               <View style={styles.RankHeader}>
-                <Text style={[styles.ListText, { textAlign: 'center' }]}>{item.rank}</Text>
+                <Text style={[styles.ListText, styles.TACenter]}>{item.rank}</Text>
               </View>
               <View style={styles.NameHeader}>
                 <Text style={styles.ListText} key={index.toString()}>{item.name}</Text>
               </View>
               <View style={styles.ChipHeader}>
-                <Text style={[styles.ListText, { paddingLeft: 15 }]} key={index.toString()}>{item.chips}</Text>
+                <Text style={[styles.ListText, styles.PL15]} key={index.toString()}>{item.chips}</Text>
               </View>
             </View>
           ))}

@@ -51,6 +51,9 @@ export const styles = StyleSheet.create({
     minHeight: 150,
     alignItems: 'center',
   },
+  fs17: {
+    fontSize: 17,
+  },
   Header: {
     borderBottomColor: colors.palette.black15,
     borderBottomWidth: 1,

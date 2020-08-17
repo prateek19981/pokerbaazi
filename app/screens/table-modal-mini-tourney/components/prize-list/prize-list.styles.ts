@@ -22,25 +22,24 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black2D,
     paddingBottom: 35
   },
-
   TablesTextContainer: {
     justifyContent: 'center',
     alignItems: 'center',
   },
-
   TableDetailsContainer: {
     alignItems: 'center',
     justifyContent: 'center',
     flex: 0.5,
   },
-
   TableDetails: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.white,
   },
-
   Container: {
     backgroundColor: colors.palette.black2D
+  },
+  H30: {
+    height: 30
   }
 })
