@@ -21,7 +21,6 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
   const [inputPopup, setInputPopup] = useState(false)
   const store = useStores()
   const tableId = props.tableId
-  const tableConnector = tableId && useRef(store.GameTables.get(tableId).tableConnector).current
 
   const tourneyProgress = () => (
     <View style={styles.TourneyProgressView}>

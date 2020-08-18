@@ -7,11 +7,16 @@ import Break from './assets/break.svg'
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
 import { ModalTournamentBreakProps } from './table-modal-tourney-break.props'
 import { colors } from '@theme'
+import { useStores } from '@models'
 
 export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = (props) => {
   const { onClose, breakTime = 5, addOnBreak = true } = props
   let timerInterval
-
+  const store = useStores()
+  const tableId = props.tableId
+  const gameTable = tableId && (store.GameTables.get(tableId))
+  const minutes = gameTable && gameTable.tournamentMessageDetails.remainingMinutes
+  const seconds = gameTable && gameTable.tournamentMessageDetails.remainingSeconds
   const [timerValues, setTimerValues] = useState(breakTime * 60)
   const colonOpacity = useRef(new Animated.Value(0)).current
   const anim = Animated.loop(
@@ -20,31 +25,23 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = (pro
         colonOpacity,
         {
           toValue: 1,
-          delay: 800,
-          duration: 200,
-          useNativeDriver: true
-        }
+          delay: 250,
+          duration: 250,
+          useNativeDriver: true,
+        },
       ),
       Animated.timing(
         colonOpacity,
         {
           toValue: 0,
-          delay: 800,
-          duration: 200,
-          useNativeDriver: true
-        }
+          delay: 250,
+          duration: 250,
+          useNativeDriver: true,
+        },
       ),
     ]),
-    {}
+    {},
   )
-
-  const timerInMin =
-    Math.floor(timerValues / 60).toString().length === 1
-      ? '0' + Math.floor(timerValues / 60).toString()
-      : Math.floor(timerValues / 60).toString()
-
-  const timerInSec =
-    (timerValues % 60).toString().length === 1 ? '0' + (timerValues % 60).toString() : (timerValues % 60).toString()
 
   useEffect(() => {
     if (timerValues > 0) {
@@ -52,8 +49,16 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = (pro
         setTimerValues(prevState => prevState - 1)
       }, 1000)
     }
+    if (timerValues === 0) {
+      props.toggleModal()
+      setTimerValues(prevState => breakTime * 60)
+    }
     return () => clearTimeout(timerInterval)
   }, [timerValues])
+
+  const timeReset = () => {
+    setTimerValues(breakTime * 60)
+  }
 
   return useObserver(() => (
     <Modal
@@ -68,11 +73,12 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = (pro
       hideModalContentWhileAnimating={true}
       onModalWillShow={() => anim.start()}
       onSwipeComplete={() => {
-        console.log('start')
         props.toggleModal()
+        timeReset()
       }}
       onBackdropPress={() => {
         props.toggleModal()
+        timeReset()
       }}
       style={styles.Modal}
     >
@@ -91,8 +97,8 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = (pro
             </LinearGradient>
           </Defs>
           <Rect
-            rx={'4'}
-            ry={'4'}
+            rx={'0'}
+            ry={'0'}
             x="0"
             y="0"
             width="219"
@@ -118,7 +124,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = (pro
                 </Defs>
                 <Rect x="0" y="0" width="28" rx={'2'} ry={'2'} height="39" fill="url(#grad1)"/>
                 <View>
-                  <Text style={styles.TimerLabel}>{timerInMin[0]}</Text>
+                  <Text style={styles.TimerLabel}>{minutes[0]}</Text>
                 </View>
               </Svg>
               <Svg width="28" height="39" style={styles.SVGLabel}>
@@ -130,7 +136,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = (pro
                 </Defs>
                 <Rect x="0" y="0" width="28" rx={'2'} ry={'2'} height="39" fill="url(#grad2)"/>
                 <View>
-                  <Text style={styles.TimerLabel}>{timerInMin[1]}</Text>
+                  <Text style={styles.TimerLabel}>{minutes[1]}</Text>
                 </View>
               </Svg>
               <Animated.View style={[styles.Colon, { opacity: colonOpacity }]}>
@@ -145,7 +151,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = (pro
                 </Defs>
                 <Rect x="0" y="0" width="28" height="39" rx={'2'} ry={'2'} fill="url(#grad3)"/>
                 <View>
-                  <Text style={styles.TimerLabel}>{timerInSec[0]}</Text>
+                  <Text style={styles.TimerLabel}>{seconds[0]}</Text>
                 </View>
               </Svg>
               <Svg width="28" height="39" style={styles.SVGLabel}>
@@ -157,7 +163,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = (pro
                 </Defs>
                 <Rect x="0" y="0" width="28" height="39" rx={'2'} ry={'2'} fill="url(#grad4)"/>
                 <View>
-                  <Text style={styles.TimerLabel}>{timerInSec[1]}</Text>
+                  <Text style={styles.TimerLabel}>{seconds[1]}</Text>
                 </View>
               </Svg>
             </View>

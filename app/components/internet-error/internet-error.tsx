@@ -2,7 +2,7 @@ import * as React from 'react'
 import { Image, Text, View } from 'react-native'
 import { styles } from './internet-error.styles'
 
-const noInternetConnection = require('./assets/no-internet-connection.png')
+const noInternetConnection = require('./assets/no-internet-connection@2x.png')
 
 export interface InternetConnectionErrorStateProps {
   connectionStatus?: any,
