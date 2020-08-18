@@ -77,7 +77,7 @@ const CheckSession: React.FunctionComponent = observer(() => {
     } else navigation.navigate('Authentication')
   }
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       const userData = await AsyncStorage.getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
       setSessionId(userData.userSession)
     })()
