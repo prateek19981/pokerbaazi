@@ -130,4 +130,5 @@ export const palette = {
 
   cyan2C: '#2C98FF',
   cyan37: '#3797F1',
+  cyan01: '#0C7BE3',
 }

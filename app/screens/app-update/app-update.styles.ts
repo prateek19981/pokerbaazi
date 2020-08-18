@@ -68,4 +68,17 @@ export const styles = StyleSheet.create({
     right: 0,
     alignItems: 'center',
   } as TextStyle,
+
+  Confirm: {
+    zIndex: 2,
+    flexDirection: 'row',
+    position: 'absolute',
+    top: 50
+  } as ViewStyle,
+
+  Button: {
+    backgroundColor: colors.palette.cyan01,
+    marginRight: 5,
+    marginLeft: 5,
+  } as ViewStyle,
 })

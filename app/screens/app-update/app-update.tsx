@@ -8,18 +8,28 @@ import IntroScreenProps from './app-update.props'
 import { ProgressBar } from '../../components'
 import { Device } from '@utils'
 
+import config from '@config'
+import { Updater } from '@services'
+import { Button } from 'react-native-elements'
+
 import { Carousel } from './components/carousel/carousel'
 
 const splash = require('./../../../assets/splash.png')
 const tourneyDetails = require('./assets/tourney-details.png')
 
-const data = [
-  'Ab India Khelega Poker 1',
-  'Ab India Khelega Poker 2',
-  'Ab India Khelega Poker 3',
-  'Ab India Khelega Poker 4',
-  'Ab India Khelega Poker 5',
-]
+const update = new Updater({
+  apk: {
+    enabled: config.CHECK_UPDATES_APK,
+    url: `${config.UPDATE_APK_URL}?time=${new Date().getTime()}`,
+  },
+  ipa: {
+    enabled: config.CHECK_UPDATES_IPA,
+    url: `${config.UPDATE_IPA_URL}?time=${new Date().getTime()}`,
+  },
+  app: {
+    enabled: config.CHECK_UPDATES_APP,
+  },
+})
 
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's utilized.
@@ -29,14 +39,40 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const animatedValue = useRef(new Animated.Value(0)).current
 
   const [loaded, setLoaded] = useState(false)
-  const [fading, setFading] = useState(false)
   const [remove, setRemove] = useState(false)
+  const [info, setInfo] = useState<any>(null)
+  const [progress, setProgress] = useState<number>(0)
 
-  const [progress, setProgress] = useState(0)
+  const isUpdates = !!info
+  const isDownload = isUpdates && (progress <= 1 && info.type !== 'app-store')
+  const isForce = isUpdates && update.force
+
+  const onDownload = useCallback(async () => {
+    Animated.timing(animatedValue, {
+      toValue: 3,
+      duration: timing.quick,
+      useNativeDriver: true,
+    }).start(async () => {
+      await update.download((progress) => {
+        setProgress(Math.round(progress * 100))
+      })
+      Animated.timing(animatedValue, {
+        toValue: 4,
+        duration: timing.quick,
+        useNativeDriver: true,
+      }).start()
+    })
+  }, [])
+
+  const onInstall = useCallback(async () => {
+    await update.install()
+  }, [])
+
+  const onSkip = useCallback(async () => {
+    await update.skip()
+  }, [])
 
   const startFadeOut = useCallback(async () => {
-    await SplashScreen.hideAsync()
-
     Animated.timing(fadeOutValue, {
       toValue: 0,
       duration: timing.quick,
@@ -45,6 +81,14 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
       isFunction(props.onFinished) && props.onFinished()
       setRemove(true)
     })
+  }, [])
+
+  const startFadeIn = useCallback(async () => {
+    Animated.timing(animatedValue, {
+      toValue: 2,
+      duration: timing.quick,
+      useNativeDriver: true,
+    }).start()
   }, [])
 
   const logoTranslateY = animatedValue.interpolate({
@@ -72,37 +116,82 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   })
 
   const progressOpacity = animatedValue.interpolate({
-    inputRange: [2, 3],
-    outputRange: [0, 1],
+    inputRange: [2, 3, 4],
+    outputRange: [0, 1, 0],
     extrapolate: 'clamp',
   })
 
-  // Once logo image has loaded:
-  // 1. Hide native splash scren
-  // 2. Start fade-out animation
-  //
+  const confirmOpacity = animatedValue.interpolate({
+    inputRange: [1, 2, 3, 4],
+    outputRange: [0, 1, 0, 1],
+    extrapolate: 'clamp',
+  })
+
+  const checkForUpdate = useCallback(async () => {
+    try {
+      const info = await update.checkForUpdate()
+      await SplashScreen.hideAsync()
+      if (info) {
+        setInfo(info)
+        startFadeIn()
+      } else {
+        startFadeOut()
+      }
+      console.log('info', info)
+    } catch (err) {
+      // skip this screen if err ?
+      console.log('err', err)
+    }
+  }, [])
+
   useEffect(() => {
-    loaded && startFadeOut()
+    loaded && checkForUpdate()
   }, [loaded])
 
   return remove ? null : (
     <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
-      <Animated.View style={[styles.LogoTextContainer, { opacity: logoTextOpacity }]}>
-        <Text style={styles.LogoText}>PokerBaazi.com</Text>
-        <Text style={styles.LogoTextSuper}>TM</Text>
-      </Animated.View>
-      <Carousel style={{ opacity: textOpacity }} data={data}/>
-      <Animated.View style={[styles.FooterContainer, { opacity: footerOpacity }]}>
-        <Image style={styles.FooterImage} source={tourneyDetails}/>
-        <Animated.View style={[styles.ProgressBarContainer, { opacity: progressOpacity }]}>
-          <ProgressBar progress={progress} width={Device.windowWidth * 0.6}/>
-        </Animated.View>
-      </Animated.View>
       <Animated.Image
         style={[styles.Logo, { transform: [{ translateY: logoTranslateY }] }]}
         source={splash}
         onLoad={() => setLoaded(true)}
       />
+      <Animated.View style={[styles.LogoTextContainer, { opacity: logoTextOpacity }]}>
+        <Text style={styles.LogoText}>PokerBaazi.com</Text>
+        <Text style={styles.LogoTextSuper}>TM</Text>
+      </Animated.View>
+      {isUpdates && (<Carousel style={{ opacity: textOpacity }} data={info.promo}/>)}
+      <Animated.View style={[styles.FooterContainer, { opacity: footerOpacity }]}>
+        <Animated.View style={[styles.Confirm, { opacity: confirmOpacity }]}>
+          {
+            !isForce && (
+              <Button
+                title={"Skip"}
+                onPress={onSkip}
+                buttonStyle={styles.Button}
+              />
+            )
+          }
+          {
+            isDownload ? (
+              <Button
+                title={"Download"}
+                onPress={onDownload}
+                buttonStyle={styles.Button}
+              />
+            ) : (
+              <Button
+                title={"Install"}
+                onPress={onInstall}
+                buttonStyle={styles.Button}
+              />
+            )
+          }
+        </Animated.View>
+        <Animated.View style={[styles.ProgressBarContainer, { opacity: progressOpacity }]}>
+          <ProgressBar progress={progress} width={Device.windowWidth * 0.6}/>
+        </Animated.View>
+        <Image style={styles.FooterImage} source={tourneyDetails}/>
+      </Animated.View>
     </Animated.View>
   )
 }
