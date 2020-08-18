@@ -83,7 +83,7 @@ export const TableEvents: React.FunctionComponent = observer(() => {
 
   useFocusEffect(
     React.useCallback(() => {
-      ;(async () => {
+      (async () => {
         await store.checkSession()
         console.log(store.isLoggedIn)
         if (store.isLoggedIn) {
