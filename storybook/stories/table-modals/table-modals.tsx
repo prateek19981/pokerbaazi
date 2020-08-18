@@ -48,7 +48,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
   const [showTableSettingsPopup, setTableSettingsPopup] = useState(false)
   const [showGameStats, setGameStats] = useState(false)
   const [tableId, setTableId] = useState<string>('')
-
+  const [gameJoined, setGameJoined] = useState<boolean>(false)
   const store = useStores()
 
   const joinSpectatorHandler = async () => {
@@ -68,6 +68,15 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
       try {
         const tableConnectionId = await store.createGameTableConnection(roomId, serverId, tournamentId, gameType)
         await store.CashGameStore.groups.fetch()
+        const gameTable = store.GameTables.get(tableConnectionId.toString())
+        const tableConnector = gameTable.tableConnector
+        tableConnector.on('reserveSeat', async data => {
+          await gameTable.joinGame(0, 100, true)
+        })
+        tableConnector.on('userJoinGame', async data => {
+          setGameJoined(true)
+        })
+        await gameTable.reserveSeat(0, true)
         setTableId(tableConnectionId.toString())
       } catch (error) {
         console.error('Error at joinPlayerHandler: ', error)
@@ -307,21 +316,6 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
             setGameStats(true)
           }}
         />
-      </View>
-      <View style={{ justifyContent: 'space-evenly' }}>
-        <Text style={{ textAlign: 'center', paddingVertical: 15 }}>Join table as a Spectator/Player.</Text>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center' }}>
-          <Button
-            containerStyle={{ width: 120, marginVertical: 5, marginRight: 5 }}
-            title={'Spectator'}
-            onPress={joinSpectatorHandler}
-          />
-          <Button
-            containerStyle={{ width: 120, marginVertical: 5, marginLeft: 5 }}
-            title={'Player'}
-            onPress={joinPlayerHandler}
-          />
-        </View>
       </View>
     </View>
   )

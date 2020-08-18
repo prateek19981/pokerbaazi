@@ -1,10 +1,4 @@
-import React, {
-  FunctionComponent as Component,
-  useCallback,
-  useEffect,
-  useState,
-  memo,
-} from 'react'
+import React, { FunctionComponent as Component, useCallback, useEffect, useState, memo } from 'react'
 import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native'
 import { styles } from './table-modal-tourney-rebuy.styles'
 import { RangeSlider } from '../../../app/components/range-slider/range-slider'
@@ -15,6 +9,7 @@ import Modal from 'react-native-modal'
 import { colors } from '@theme'
 import { CardView } from '../../components'
 import { TableModalTourneyRebuyProps } from './table-modal-tourney-rebuy.props'
+import { useNavigation } from '@react-navigation/native'
 
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 const chips = require('./assets/chips/chips.png')
@@ -44,6 +39,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
   const [sliderContent, setSliderContent] = useState(minValueStr)
   const [progressPercents, setProgressPercents] = useState(0)
   const [itemsList, setActiveItems] = useState(items)
+  const navigation = useNavigation()
 
   useEffect(() => {
     let timeout
@@ -58,8 +54,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
     }
   }, [progressPercents])
 
-  const sliderReset = () => {
-  }
+  const sliderReset = () => {}
 
   const setSliderValue = (value: number) => {
     setSliderContent(value + '')
@@ -108,9 +103,9 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
     >
       <View style={styles.Container}>
         <View style={styles.Header}>
-          <View style={styles.Nodge}/>
+          <View style={styles.Nodge} />
           <View style={styles.TitleContainer}>
-            <Image source={chips}/>
+            <Image source={chips} />
             <Text style={styles.Title}>
               {minBuyin}/{maxBuyin}
               {title}
@@ -125,7 +120,14 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                 <Text style={[styles.Balance, styles.fs17]}>{balance}</Text>
               </View>
               <View style={styles.AddCashContainer}>
-                <TouchableOpacity activeOpacity={0.3} style={styles.AddCashButton}>
+                <TouchableOpacity
+                  activeOpacity={0.3}
+                  style={styles.AddCashButton}
+                  onPress={() => {
+                    props.toggleModal()
+                    navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
+                  }}
+                >
                   <Text style={styles.SmallText}>ADD CASH</Text>
                 </TouchableOpacity>
               </View>
@@ -194,17 +196,13 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                     source={checkboxIcon}
                   />
                   <Text style={styles.AutoButtonLabel}>{item.name}</Text>
-                  <InfoIcon style={styles.InfoIcon}/>
+                  <InfoIcon style={styles.InfoIcon} />
                 </CardView>
               )
             })}
           </View>
           <View style={styles.TopUpButtonContainer}>
-            <TouchableOpacity
-              activeOpacity={0.3}
-              style={styles.TopUpButton}
-              onPress={sliderReset}
-            >
+            <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={sliderReset}>
               <Text style={styles.TopUpButtonText}>Buy-in</Text>
             </TouchableOpacity>
           </View>
