@@ -16,7 +16,7 @@ const {
   block,
   call,
   eq,
-  and
+  and,
 } = Animated
 
 const MIN_ELEVATION = 1
@@ -56,6 +56,7 @@ export const RenderCardViewWithAnimation: React.FunctionComponent<CardViewProps>
     <TapGestureHandler
       {...gestureHandler}
       enabled={!disabled}
+      maxDurationMs={30000}
       minPointers={1}
     >
       <Animated.View style={[
