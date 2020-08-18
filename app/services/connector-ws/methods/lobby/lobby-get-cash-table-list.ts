@@ -1,4 +1,3 @@
-import { Storage } from '@utils'
 import { LobbyConnector } from '../../connector'
 
 const parseCashGameTableDetails = data => {
@@ -25,44 +24,18 @@ const parseCashGameTableDetails = data => {
 }
 
 async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coinType, bigBlind) {
-  let request = {}
   const session = this.getSession()
 
-  if (!session) {
-    try {
-      // FIXME: NEVER DO THIS!!!
-      const userInfo = await Storage.load('USER_SESSION_ID')
-      if (userInfo) {
-        request = {
-          type: 'CashGameGroupTablesRequest',
-          classObj: {
-            bigBlind: bigBlind,
-            gameId: gameId,
-            gameType: gameType,
-            coinType: coinType,
-            sessionId: userInfo.sessionId,
-            userId: userInfo.userId,
-          },
-        }
-      } else {
-        return new Error('getCashGameTableList error load user')
-      }
-    } catch (err) {
-      console.error('Error at getCashGameTableList: ', err)
-      return err
-    }
-  } else {
-    request = {
-      type: 'CashGameGroupTablesRequest',
-      classObj: {
-        bigBlind: bigBlind,
-        gameId: gameId,
-        gameType: gameType,
-        coinType: coinType,
-        sessionId: session.SESSION_ID,
-        userId: session.USER_ID,
-      },
-    }
+  const request = {
+    type: 'CashGameGroupTablesRequest',
+    classObj: {
+      bigBlind: bigBlind,
+      gameId: gameId,
+      gameType: gameType,
+      coinType: coinType,
+      sessionId: session.SESSION_ID,
+      userId: session.USER_ID,
+    },
   }
 
   try {

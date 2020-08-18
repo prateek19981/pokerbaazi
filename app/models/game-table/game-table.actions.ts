@@ -9,7 +9,7 @@ export const tableActions = self => {
   const tableConnector = self.tableConnector as TableConnector
 
   const resetBadge = () => {
-    self.currentUserActionInfo.lastUserTurnAction = null
+    self.currentUserActionInfo.lastUserTurnAction && (self.currentUserActionInfo.lastUserTurnAction = null)
   }
 
   const emitDataToAnimationApi = ({ uiEvent, dataHandler, updateModel }: any, data: any) => {
@@ -478,14 +478,15 @@ export const tableActions = self => {
     }
   })
 
-  const disconnectGameSocket = flow(function*() {
+  const disconnectGameSocket = () => {
     try {
-      yield self.lobbyConnector.removeTableConnector(tableConnector)
+      self.lobbyConnector.removeTableConnector(tableConnector)
       self.alreadyOpen = false
     } catch (err) {
       console.error('Error at disconnectGameSocket() in game-table-model ', err)
     }
-  })
+  }
+
   return {
     init,
     joinWaitingList,
