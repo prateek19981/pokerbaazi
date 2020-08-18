@@ -1,9 +1,9 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Alert, FlatList, StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { useStores } from '../../../app/models'
+import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA, useStores } from '../../../app/models'
 import { Button, ListItem } from 'react-native-elements'
 import { colors, fonts } from '@theme'
 import { observer, useObserver } from 'mobx-react-lite'
@@ -179,20 +179,23 @@ const TableEvents: React.FunctionComponent = observer(() => {
         ),
       })
   })
-  useEffect(() => {
-    ;(async () => {
-      if (store.isLoggedIn) {
-        try {
-          const tableId = await store.createGameTableConnection(roomId, serverId, tournamentId, gameType)
-          await store.CashGameStore.groups.fetch()
-          setTableId(table => table.concat([tableId]))
-          setLoggedIn(true)
-        } catch (error) {
-          console.error('Error at login: ', error)
+
+  useFocusEffect(
+    React.useCallback(() => {
+      (async () => {
+        if (store.isLoggedIn) {
+          try {
+            const tableId = await store.createGameTableConnection(roomId, serverId, tournamentId, gameType)
+            await store.CashGameStore.groups.fetch()
+            setTableId(table => table.concat([tableId]))
+            setLoggedIn(true)
+          } catch (error) {
+            console.error('Error at login: ', error)
+          }
         }
-      }
-    })()
-  }, [])
+      })()
+    }, []),
+  )
 
   if (isLoggedIn && tableId.length > 0) {
     return (

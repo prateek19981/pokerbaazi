@@ -86,7 +86,7 @@ const CheckSession: React.FunctionComponent = observer(() => {
 
   useFocusEffect(
     React.useCallback(() => {
-      ;(async () => {
+      (async () => {
         const userData = await getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
         setSessionId(userData.sessionId)
         return () => {
