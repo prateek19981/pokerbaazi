@@ -48,16 +48,17 @@ const styles = StyleSheet.create({
   LoginButton: { margin: 1, width: 100 } as ViewStyle,
   LoginTitle: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 21 } as TextStyle,
   LabelNavigator: { fontFamily: fonts.regular, fontSize: 14 } as TextStyle,
+  LoginButtonContainer: { width: 100 } as ViewStyle,
+  ListItemSubtitle: { fontSize: 12, fontFamily: Device.isAndroid ? 'monospace' : 'Courier' } as TextStyle,
+  Container: { flex: 1, alignItems: 'center', justifyContent: 'center', marginHorizontal: 11 } as ViewStyle,
+  DisabledButton: { opacity: 0.5 } as ViewStyle,
+  HeaderButtons: { paddingHorizontal: 4 } as ViewStyle,
   ListItemTitle: {
     color: colors.palette.blue,
     fontSize: 12,
     marginBottom: 4,
     fontFamily: Device.isAndroid ? 'monospace' : 'Courier',
   } as TextStyle,
-  ListItemSubtitle: { fontSize: 12, fontFamily: Device.isAndroid ? 'monospace' : 'Courier' } as TextStyle,
-  Container: { flex: 1, alignItems: 'center', justifyContent: 'center', marginHorizontal: 11 } as ViewStyle,
-  DisabledButton: { opacity: 0.5 } as ViewStyle,
-  HeaderButtons: { paddingHorizontal: 4 } as ViewStyle,
   StoryDescription: {
     lineHeight: 24,
     textAlign: 'center',
@@ -224,6 +225,7 @@ const TableEvents: React.FunctionComponent = observer(() => {
         <Button
           style={styles.LoginButton}
           titleStyle={styles.LoginTitle}
+          buttonStyle={styles.LoginButtonContainer}
           title="Login"
           loading={store.isLoading}
           onPress={() => navigation.navigate('Authentication')}

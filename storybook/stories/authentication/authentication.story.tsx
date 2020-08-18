@@ -9,7 +9,6 @@ import { BetterInput, CardView } from '@components'
 import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA, useStores } from '@models'
 import { validate } from '@utils'
 import { useNavigation } from '@react-navigation/native'
-
 import { observer } from 'mobx-react-lite'
 
 declare const module
@@ -38,15 +37,15 @@ const passwordConstraints = {
 
 const styles = StyleSheet.create({
   CardView: {
-    height: 250,
+    height: 220,
     justifyContent: 'space-between',
     borderRadius: 6,
     marginTop: 13,
     padding: 10,
     marginHorizontal: 20,
   } as ViewStyle,
-  CheckSessionButton: { marginBottom: 10 } as ViewStyle,
   StoryDescription: { margin: 15, textAlign: 'center', lineHeight: 24 } as ViewStyle,
+  StoryContainer: { height: 380 } as ViewStyle,
 })
 
 const Authentication: React.FunctionComponent = observer(() => {
@@ -62,6 +61,8 @@ const Authentication: React.FunctionComponent = observer(() => {
       const userData = await getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
       setEmailMobileUsername(userData.username || '')
       setPassword(userData.password || '')
+      setErrorMsgForEmailMobileUsername('')
+      setErrorMsgForPassword('')
     })()
   }, [])
 
@@ -76,7 +77,7 @@ const Authentication: React.FunctionComponent = observer(() => {
       } else {
         try {
           await store.login(emailMobileUsername, password)
-          navigation.goBack()
+          store.isLoggedIn && navigation.goBack()
         } catch (err) {
           console.error(err)
         }
@@ -97,7 +98,7 @@ const Authentication: React.FunctionComponent = observer(() => {
 
   return (
     <Story>
-      <View>
+      <View style={styles.StoryContainer}>
         <Text style={styles.StoryDescription}>This story will help you use authentication for testing purposes.</Text>
         <CardView style={styles.CardView}>
           <BetterInput
@@ -127,7 +128,7 @@ const Authentication: React.FunctionComponent = observer(() => {
             disabled={!password || !!store.loginError || !!errorMsgForPassword || store.isLoading}
             loading={store.isLoading}
             title={'Login'}
-            containerStyle={styles.CheckSessionButton}
+            titleStyle={{ lineHeight: 21 }}
             onPress={onSubmit}
           />
         </CardView>

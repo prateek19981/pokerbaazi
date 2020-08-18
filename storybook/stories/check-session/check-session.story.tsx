@@ -20,14 +20,12 @@ import { colors, fonts } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 
 declare const module
-const username = 'Sourav24071998'
-const password = 'Test@123456'
 
 const styles = StyleSheet.create({
   Container: {
     height: 150,
     flexDirection: 'row',
-    justifyContent: 'space-around',
+    justifyContent: 'center',
     alignItems: 'center',
     marginVertical: 20,
   } as ViewStyle,
@@ -44,10 +42,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   } as TextStyle,
   BadgeText: { fontFamily: fonts.regular, fontSize: 12 } as TextStyle,
-  AuthButton: { width: 150 } as ViewStyle,
   LogoutButton: { backgroundColor: colors.error } as ViewStyle,
   ButtonTitle: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 21 } as TextStyle,
   InputContainerStyle: { borderColor: colors.error } as ViewStyle,
+  UseCase: { paddingHorizontal: 10 } as ViewStyle,
+  CheckSession: { width: '100%' },
+  CheckSessionContainer: { alignItems: 'center' } as ViewStyle,
+  SessionIdContainer: { borderWidth: 1, marginVertical: 15 } as ViewStyle,
   StoryDescription: {
     flex: 1,
     lineHeight: 24,
@@ -60,10 +61,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginVertical: 20,
   },
-  UseCase: { paddingHorizontal: 10 } as ViewStyle,
-  CheckSession: { width: '100%' },
-  CheckSessionContainer: { alignItems: 'center' } as ViewStyle,
-  SessionIdContainer: { borderWidth: 1, marginVertical: 15 } as ViewStyle,
+  LoginContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 150,
+    marginVertical: 20,
+  } as ViewStyle,
 })
 
 const CheckSession: React.FunctionComponent = observer(() => {
@@ -94,16 +97,14 @@ const CheckSession: React.FunctionComponent = observer(() => {
         <Text style={styles.StoryDescription}>
           This story will test username/password authentication and sessionId checking.
         </Text>
-        <View style={styles.Container}>
-          <Button
-            title={store.isLoggedIn ? 'Logout' : 'Login'}
-            style={styles.AuthButton}
-            titleStyle={styles.ButtonTitle}
-            buttonStyle={store.isLoggedIn && styles.LogoutButton}
-            loading={store.isLoading}
-            onPress={authButtonHandler}
-          />
-        </View>
+        <Button
+          title={store.isLoggedIn ? 'Logout' : 'Login'}
+          titleStyle={styles.ButtonTitle}
+          containerStyle={styles.LoginContainer}
+          buttonStyle={[{ width: 100 }, store.isLoggedIn && styles.LogoutButton]} // Opened issue https://github.com/react-native-elements/react-native-elements/issues/2440
+          loading={store.isLoading}
+          onPress={authButtonHandler}
+        />
         <View style={styles.SessionIdContainer}>
           <Badge
             status={valid === 'Valid Session' ? 'success' : 'error'}
@@ -129,4 +130,5 @@ const CheckSession: React.FunctionComponent = observer(() => {
     </Story>
   )
 })
+
 storiesOf('Poker Story', module).add('Check Session', () => <CheckSession />)
