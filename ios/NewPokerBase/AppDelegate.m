@@ -57,15 +57,6 @@ static void InitializeFlipper(UIApplication *application) {
   #endif
   
   self.moduleRegistryAdapter = [[UMModuleRegistryAdapter alloc] initWithModuleRegistryProvider:[[UMModuleRegistryProvider alloc] init]];
-  // self.launchOptions = launchOptions;
-  // self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
-  // #ifdef DEBUG
-  //   [self initializeReactNativeApp];
-  // #else
-  //   EXUpdatesAppController *controller = [EXUpdatesAppController sharedInstance];
-  //   controller.delegate = self;
-  //   [controller startAndShowLaunchScreen:self.window];
-  // #endif
 
   RCTBridge *bridge = [[RCTBridge alloc] initWithDelegate:self launchOptions:launchOptions];
   RCTRootView *rootView = [[RCTRootView alloc] initWithBridge:bridge moduleName:@"main" initialProperties:nil];
@@ -76,9 +67,6 @@ static void InitializeFlipper(UIApplication *application) {
   rootViewController.view = rootView;
   self.window.rootViewController = rootViewController;
   [self.window makeKeyAndVisible];
-
-  // XSplashScreenService *splashScreenService = (EXSplashScreenService *)[UMModuleRegistryProvider getSingletonModuleForClass:[EXSplashScreenService class]];
-  // [splashScreenService showSplashScreenFor:self.window.rootViewController];
 
   // Define UNUserNotificationCenter
   UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
@@ -91,21 +79,6 @@ static void InitializeFlipper(UIApplication *application) {
 
   return YES;
 }
-
-// - (RCTBridge *)initializeReactNativeApp
-// {
-//   RCTBridge *bridge = [[RCTBridge alloc] initWithDelegate:self launchOptions:self.launchOptions];
-//   RCTRootView *rootView = [[RCTRootView alloc] initWithBridge:bridge moduleName:@"main" initialProperties:nil];
-//   rootView.backgroundColor = [[UIColor alloc] initWithRed:1.0f green:1.0f blue:1.0f alpha:1];
-
-//   self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
-//   UIViewController *rootViewController = [UIViewController new];
-//   rootViewController.view = rootView;
-//   self.window.rootViewController = rootViewController;
-//   [self.window makeKeyAndVisible];
-
-//   return bridge;
-//  }
 
 - (NSArray<id<RCTBridgeModule>> *)extraModulesForBridge:(RCTBridge *)bridge
 {
@@ -121,13 +94,6 @@ static void InitializeFlipper(UIApplication *application) {
     return [CodePush bundleURL];
  #endif
 }
-
-// - (void)appController:(EXUpdatesAppController *)appController didStartWithSuccess:(BOOL)success {
-//   appController.bridge = [self initializeReactNativeApp];
-
-//   EXSplashScreenService *splashScreenService = (EXSplashScreenService *)[UMModuleRegistryProvider getSingletonModuleForClass:[EXSplashScreenService class]];
-//   [splashScreenService showSplashScreenFor:self.window.rootViewController];
-// }
 
 -(BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity restorationHandler:(void (^)(NSArray *restorableObjects))restorationHandler {
   return [RNBranch continueUserActivity:userActivity];
