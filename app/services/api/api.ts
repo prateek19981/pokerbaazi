@@ -107,7 +107,6 @@ export class Api {
   async login(username, password): Promise<Types.UserAuthResult> {
     const requestData = { userName: username, password }
     const response: ApiResponse<any> = await this.apisauce.post(`/login`, requestData)
-
     if (!response.ok) {
       const problem = getGeneralApiProblem(response)
       if (problem) return problem
