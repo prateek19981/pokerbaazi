@@ -12,9 +12,6 @@ import { Device } from '@utils'
 
 declare const module
 
-const username = 'sourav24071998'
-const password = 'Test@123456'
-
 const animationEvent = [
   'dealCards',
   'showSpinner',
@@ -197,7 +194,7 @@ const TableEvents: React.FunctionComponent = observer(() => {
     })()
   }, [])
 
-  if (isLoggedIn) {
+  if (isLoggedIn && tableId.length > 0) {
     return (
       <Tab.Navigator
         tabBarOptions={{

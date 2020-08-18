@@ -17,7 +17,7 @@ import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA, useStores } from '@mode
 import { Device } from '@utils'
 import { observer, useObserver } from 'mobx-react-lite'
 import { colors, fonts } from '@theme'
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, useFocusEffect } from '@react-navigation/native'
 
 declare const module
 
@@ -83,14 +83,21 @@ const CheckSession: React.FunctionComponent = observer(() => {
       setSessionId('')
     } else navigation.navigate('Authentication')
   }
-  useEffect(() => {
-    ;(async () => {
-      const userData = await getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
-      setSessionId(userData.sessionId)
-    })()
-    return () => store.isLoggedIn && store.logout()
-  }, [])
 
+  useFocusEffect(
+    React.useCallback(() => {
+      ;(async () => {
+        const userData = await getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
+        setSessionId(userData.sessionId)
+        return () => {
+          if (store.isLoggedIn) {
+            store.logout()
+            setSessionId('')
+          }
+        }
+      })()
+    }, []),
+  )
   return (
     <Story>
       <UseCase style={styles.UseCase}>
