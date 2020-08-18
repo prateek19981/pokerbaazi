@@ -3,22 +3,22 @@ import { Text, TouchableOpacity, ActivityIndicator, View } from 'react-native'
 import { Box } from '../components/box'
 import { styles } from '../services-screen.styles'
 import { Updater } from '../../../../app/services/updater'
-import env from '../../../../app/config/env'
+import config from '@config'
 
 export interface UpdaterServiceProps {
 }
 
 const update = new Updater({
   apk: {
-    enabled: env.CHECK_UPDATES_APK,
-    url: `${env.UPDATE_APK_URL}?time=${new Date().getTime()}`,
+    enabled: config.CHECK_UPDATES_APK,
+    url: `${config.UPDATE_APK_URL}?time=${new Date().getTime()}`,
   },
   ipa: {
-    enabled: env.CHECK_UPDATES_IPA,
-    url: `${env.UPDATE_IPA_URL}?time=${new Date().getTime()}`,
+    enabled: config.CHECK_UPDATES_IPA,
+    url: `${config.UPDATE_IPA_URL}?time=${new Date().getTime()}`,
   },
   app: {
-    enabled: env.CHECK_UPDATES_APP,
+    enabled: config.CHECK_UPDATES_APP,
   },
 })
 

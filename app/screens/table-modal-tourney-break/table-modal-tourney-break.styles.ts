@@ -15,6 +15,22 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.medium,
   },
+  BreakFE: {
+    justifyContent: 'flex-end'
+  },
+  BreakCR: {
+    justifyContent: 'center'
+  },
+  Colon: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  MR120: {
+    marginBottom: 120
+  },
+  MR150: {
+    marginBottom: 150
+  },
   BreakContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -67,4 +83,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingBottom: 34,
   },
+  FlexRow: {
+    flexDirection: 'row',
+  }
 })

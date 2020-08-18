@@ -4,12 +4,12 @@ import PlayerIcon from './assets/player-icon.svg'
 import InfoIcon from './assets/info-icon.svg'
 import Emoji from './assets/emoji.svg'
 import * as Progress from 'react-native-progress'
-import { CardView } from '../../../app/components/card-view/card-view'
+import { CardView } from '@components'
 import Modal from 'react-native-modal'
 import { styles } from './table-modal-opponent.styles'
 import { TableModalOpponentProps } from './table-modal-opponent.props'
 import Preset from './table-modal-opponent.presets'
-import { colors } from '../../../app/theme'
+import { colors } from '@theme'
 
 const colorTickGameTable = require('./assets/color-tick-game-table.png')
 const sunFlare = require('./assets/sun-flare.png')
@@ -113,7 +113,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
       <TouchableOpacity
         onPress={() => setColorActive(colors.palette.yellowE3)}
         activeOpacity={1}
-        style={[styles.ColorTag, { backgroundColor: colors.palette.yellowE3 }]}
+        style={[styles.ColorTag, styles.YellowBg]}
       >
         {colorActive === colors.palette.yellowE3 ? (
           <Image source={colorTickGameTable}/>
@@ -123,7 +123,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
       <TouchableOpacity
         onPress={() => setColorActive(colors.palette.orange23)}
         activeOpacity={1}
-        style={[styles.ColorTag, { backgroundColor: colors.palette.orange23 }]}
+        style={[styles.ColorTag, styles.OrangeBg]}
       >
         {colorActive === colors.palette.orange23 ? (
           <Image source={colorTickGameTable}/>
@@ -133,7 +133,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
       <TouchableOpacity
         onPress={() => setColorActive(colors.palette.red45)}
         activeOpacity={1}
-        style={[styles.ColorTag, { backgroundColor: colors.palette.red45 }]}
+        style={[styles.ColorTag, styles.RedBg]}
       >
         {colorActive === colors.palette.red45 ? (
           <Image source={colorTickGameTable}/>
@@ -143,7 +143,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
       <TouchableOpacity
         onPress={() => setColorActive(colors.palette.pink87)}
         activeOpacity={1}
-        style={[styles.ColorTag, { backgroundColor: colors.palette.pink87 }]}
+        style={[styles.ColorTag, styles.PinkBg]}
       >
         {colorActive === colors.palette.pink87 ? (
           <Image source={colorTickGameTable}/>
@@ -153,7 +153,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
       <TouchableOpacity
         onPress={() => setColorActive(colors.palette.blueBF)}
         activeOpacity={1}
-        style={[styles.ColorTag, { backgroundColor: colors.palette.blueBF }]}
+        style={[styles.ColorTag, styles.BlueBg]}
       >
         {colorActive === colors.palette.blueBF ? (
           <Image source={colorTickGameTable}/>
@@ -163,7 +163,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
       <TouchableOpacity
         onPress={() => setColorActive(colors.palette.turquoiseBF)}
         activeOpacity={1}
-        style={[styles.ColorTag, { backgroundColor: colors.palette.turquoiseBF }]}
+        style={[styles.ColorTag, styles.TurquoiseBg]}
       >
         {colorActive === colors.palette.turquoiseBF ? (
           <Image source={colorTickGameTable}/>
@@ -189,7 +189,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
       onBackdropPress={() => {
         setInputPopup(false)
       }}
-      style={[styles.ModalStyle, { justifyContent: 'flex-start' }]}
+      style={[styles.ModalStyle, styles.NoteInputModal]}
     >
       <View style={styles.NotesInputContainer}>
         <View style={styles.NotesHeader}>
@@ -224,7 +224,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
             </CardView>
           </TouchableOpacity>
 
-          <TouchableOpacity activeOpacity={0.6} style={{ marginLeft: 23 }}>
+          <TouchableOpacity activeOpacity={0.6} style={styles.SaveContainer}>
             <CardView
               style={styles.SaveButton}
 
@@ -243,8 +243,8 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
   )
 
   const renderItem = () => (
-    <TouchableOpacity activeOpacity={1} style={{ alignItems: 'center', flex: 1 }}>
-      <View style={{ width: '25%', alignItems: 'center', padding: 10 }}>
+    <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer}>
+      <View style={styles.EmojiView}>
         <Emoji/>
 
       </View>
@@ -286,7 +286,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
           <View style={styles.SubUserDetailContainer}>
             <View style={styles.ImageContainer}>
               <View style={styles.BlackImageContainer}/>
-              <PlayerIcon style={{ position: 'absolute', zIndex: 3 }}/>
+              <PlayerIcon style={styles.PlayerIconStyle}/>
               <Image source={sunFlare}/>
             </View>
             <View style={styles.UserDetailView}>
@@ -307,11 +307,11 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
             onPress={() => setHeaderActive('stats')}
             style={styles.StatsFirstHeader}
           >
-            <View style={{ flexDirection: 'row' }}>
+            <View style={styles.RowContainer}>
               <Text style={styles.UserDetailText}>
                 {props.routeName === 'CashGame' ? 'Cash Game Stats' : 'Tournament Stats'}
               </Text>
-              <InfoIcon style={{ position: 'absolute', top: -10, right: -18 }}/>
+              <InfoIcon style={styles.InfoIconStyles}/>
             </View>
             {headerActive === 'stats' ? <View style={styles.BlueBarView}/> : null}
           </TouchableOpacity>

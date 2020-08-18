@@ -4,6 +4,7 @@ import { onSnapshot } from 'mobx-state-tree'
 import { DEFAULT_REACTOTRON_CONFIG, ReactotronConfig } from './reactotron-config'
 import { mst } from 'reactotron-mst'
 import { RootNavigation, SecureStorage } from '@utils'
+import config from '@config'
 
 // Teach TypeScript about the bad things we want to do.
 declare global {
@@ -19,7 +20,7 @@ declare global {
 const noop = () => undefined
 
 // in dev, we attach Reactotron, in prod we attach a interface-compatible mock.
-if (__DEV__) {
+if (config.IS_DEV) {
   console.tron = Tron // attach reactotron to `console.tron`
 } else {
   // attach a mock so if things sneaky by our __DEV__ guards, we won't crash.
@@ -82,7 +83,7 @@ export class Reactotron {
    * @param initialData Data to initially import into the store
    */
   setRootStore(rootStore: any, initialData: any) {
-    if (__DEV__) {
+    if (config.IS_DEV) {
       rootStore = rootStore as RootStore // typescript hack
       this.rootStore = rootStore
 
@@ -110,7 +111,7 @@ export class Reactotron {
    */
   async setup() {
     // only run this in dev... metro bundler will ignore this block: 🎉
-    if (__DEV__) {
+    if (config.IS_DEV) {
       // configure reactotron
       Tron.configure({
         name: this.config.name || require('../../../package.json').name,

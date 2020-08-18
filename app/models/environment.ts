@@ -1,11 +1,7 @@
 import { Api } from '../services/api'
 import { LobbyConnector, LoginConnector } from '../services/connector-ws'
-
+import config from '@config'
 const ReactotronDev = __DEV__ && require('../services/reactotron').Reactotron
-
-// const config = __DEV__ ? require('./../config/env.dev') : require('./../config/env.prod')
-
-const config = require('./../config/env.prod')
 
 export class Environment {
   reactotron: typeof ReactotronDev

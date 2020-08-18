@@ -2,15 +2,11 @@ import React, { FunctionComponent as Component, memo } from 'react'
 import { Text, View, TouchableOpacity } from 'react-native'
 import { styles } from './table-modal-addon.styles'
 import Modal from 'react-native-modal'
-import { colors } from '../../../app/theme'
+import { colors } from '@theme'
+import { TableModalAddonProps } from './table-modal-addon.props'
 
-interface TableModalAddonProps {
-  balance?: string
-  visible: boolean
-  toggleModal: () => void
-}
-
-export const TableModalAddon: Component<TableModalAddonProps> = memo(({ balance = '24.52K', ...props }) => {
+export const TableModalAddon: Component<TableModalAddonProps> = memo(props => {
+  const { balance = '24.52K' } = props
   return (
     <Modal
       backdropColor={colors.palette.black90}
@@ -38,11 +34,11 @@ export const TableModalAddon: Component<TableModalAddonProps> = memo(({ balance 
         <View style={styles.Container}>
           <View style={styles.BalanceContainer}>
             <Text style={styles.Balance}>Balance : </Text>
-            <Text style={[styles.Balance, { fontSize: 17, paddingLeft: 5 }]}>{balance}</Text>
+            <Text style={[styles.Balance, styles.BalanceValue]}>{balance}</Text>
           </View>
           <View style={styles.TopUpContainer}>
             <Text style={styles.TopUpText}>Add-on Cost:</Text>
-            <Text style={[styles.TopUpText, { marginLeft: 15 }]}>2,500 (10K Chips)</Text>
+            <Text style={[styles.TopUpText, styles.BalanceChips]}>2,500 (10K Chips)</Text>
           </View>
 
           <View style={styles.TopUpButtonContainer}>

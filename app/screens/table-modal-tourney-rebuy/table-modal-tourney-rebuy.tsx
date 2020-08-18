@@ -12,19 +12,13 @@ import { debounce } from 'lodash'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import InfoIcon from './assets/InfoIcon.svg'
 import Modal from 'react-native-modal'
-import { colors } from '../../../app/theme'
+import { colors } from '@theme'
 import { CardView } from '../../components'
+import { TableModalTourneyRebuyProps } from './table-modal-tourney-rebuy.props'
 
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 const chips = require('./assets/chips/chips.png')
 const checkboxIcon = require('./assets/checkbox-icon.png')
-
-interface TableModalTourneyRebuyProps {
-  balance?: string
-  title?: string
-  visible: boolean
-  toggleModal: () => void
-}
 
 const items = [
   {
@@ -45,7 +39,8 @@ const minBuyin = 200
 const maxBuyin = 400
 
 Image.resolveAssetSource(sliderThumb)
-export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = memo(({ balance = '24.52K', title = '(NLH)', ...props }) => {
+export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = memo(props => {
+  const { balance = '24.52K', title = '(NLH)' } = props
   const [sliderContent, setSliderContent] = useState(minValueStr)
   const [progressPercents, setProgressPercents] = useState(0)
   const [itemsList, setActiveItems] = useState(items)
@@ -127,7 +122,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
             <View style={styles.AddCashBalanceContainer}>
               <View style={styles.BalanceContainer}>
                 <Text style={styles.Balance}>Balance : </Text>
-                <Text style={[styles.Balance, { fontSize: 17 }]}>{balance}</Text>
+                <Text style={[styles.Balance, styles.fs17]}>{balance}</Text>
               </View>
               <View style={styles.AddCashContainer}>
                 <TouchableOpacity activeOpacity={0.3} style={styles.AddCashButton}>
@@ -190,10 +185,8 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                   style={[
                     styles.AutoButton,
                     item.isActive ? styles.AutoButtonShadow : null,
-                    {
-                      borderColor: item.isActive ? colors.palette.blue06 : colors.palette.black24,
-                      backgroundColor: item.isActive ? colors.palette.blue48 : colors.palette.black24,
-                    },
+                    item.isActive ? styles.BorderColorActive : styles.BorderColorInActive,
+                    item.isActive ? styles.BGActiveColor : styles.BGInActiveColor,
                   ]}
                 >
                   <Image
@@ -201,7 +194,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                     source={checkboxIcon}
                   />
                   <Text style={styles.AutoButtonLabel}>{item.name}</Text>
-                  <InfoIcon style={{ position: 'absolute', top: -22, right: -2 }}/>
+                  <InfoIcon style={styles.InfoIcon}/>
                 </CardView>
               )
             })}

@@ -24,5 +24,7 @@ export interface BetterInputProps {
   placeholderStyle?: object,
   leftIcon?: any
   rightIcon?: any
-  placeholderY?: number
+  placeholderY?: number,
+  setValue?: (defaultValue) => void,
+  defaultValue?: string
 }

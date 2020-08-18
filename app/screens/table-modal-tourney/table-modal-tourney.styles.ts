@@ -42,4 +42,10 @@ export const styles = StyleSheet.create({
   SvgContainer: {
     marginTop: -150,
   },
+  mrB36: {
+    marginBottom: 33
+  },
+  mrT16: {
+    marginTop: 16
+  },
 })

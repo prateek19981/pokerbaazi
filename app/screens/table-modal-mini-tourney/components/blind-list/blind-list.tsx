@@ -103,12 +103,12 @@ export const BlindList: Component<GameTableBlindListProps> = () => {
           <Text style={styles.HeaderText}>Mins</Text>
         </View>
       </View>
-      <ScrollView contentContainerStyle={{ paddingBottom: 35 }} style={styles.ListContainer}>
+      <ScrollView contentContainerStyle={styles.PB35} style={styles.ListContainer}>
         <TouchableOpacity activeOpacity={1}>
           {listData.map((item, index) => (
             <View key={index.toString()} style={styles.SubContainer}>
               <View style={styles.LevelHeader}>
-                <Text style={[styles.ListText, { textAlign: "center" }]}>{item.level}</Text>
+                <Text style={[styles.ListText, styles.TACenter]}>{item.level}</Text>
               </View>
               <View style={styles.BlindsHeader}>
                 <Text style={styles.ListText} key={index.toString()}>{item.blinds}</Text>
