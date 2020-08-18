@@ -99,4 +99,8 @@ export const eventsWithAnimation = {
     updateModel: true,
     dataHandler: data => ({ alreadyOpen: true }),
   },
+  [TABLE_METHODS.TOURNEY_MESSAGE]: {
+    uiEvent: TABLE_EVENTS.SHOW_TOURNEY_MESSAGE,
+    updateModel: true,
+  },
 }

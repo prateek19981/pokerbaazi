@@ -1,7 +1,7 @@
 import { types } from 'mobx-state-tree'
 
 /**
- * heme configuration of the table.
+ * Theme configuration of the table.
  */
 export const RoomConfigModel = types.model('RoomConfig', {
   /**

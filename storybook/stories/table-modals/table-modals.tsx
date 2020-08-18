@@ -1,5 +1,5 @@
 import React, { FunctionComponent as Component, memo, useState } from 'react'
-import { View } from 'react-native'
+import { Text, View } from 'react-native'
 import { styles } from './table-modals.styles'
 
 import { Button } from 'react-native-elements'
@@ -18,12 +18,17 @@ import {
   TableModalTourneyRebuy,
   TableModalTourney,
 } from '../../../app/screens'
+import { useStores } from '@models'
 
 interface TableModalsProps {
   visible: boolean
-
   toggleModal: () => void
 }
+
+const roomId = 100406
+const serverId = 1
+const tournamentId = 1
+const gameType = 1
 
 export const TableModals: Component<TableModalsProps> = memo(props => {
   const [showOpponentPopup, setOpponentPopup] = useState(false)
@@ -42,9 +47,36 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
   const [showMiniLobbyPopup, setMiniLobbyPopup] = useState(false)
   const [showTableSettingsPopup, setTableSettingsPopup] = useState(false)
   const [showGameStats, setGameStats] = useState(false)
+  const [tableId, setTableId] = useState<string>('')
+
+  const store = useStores()
+
+  const joinSpectatorHandler = async () => {
+    if (store.isLoggedIn) {
+      try {
+        const tableConnectionId = await store.createGameTableConnection(roomId, serverId, tournamentId, gameType)
+        await store.CashGameStore.groups.fetch()
+        setTableId(tableConnectionId.toString())
+      } catch (error) {
+        console.error('Error at joinSpectatorHandler: ', error)
+      }
+    }
+  }
+
+  const joinPlayerHandler = async () => {
+    if (store.isLoggedIn) {
+      try {
+        const tableConnectionId = await store.createGameTableConnection(roomId, serverId, tournamentId, gameType)
+        await store.CashGameStore.groups.fetch()
+        setTableId(tableConnectionId.toString())
+      } catch (error) {
+        console.error('Error at joinPlayerHandler: ', error)
+      }
+    }
+  }
 
   return (
-    <View style={styles.table}>
+    <View style={styles.Table}>
       <View style={{ opacity: showOpponentPopup ? 1 : 0 }}>
         <TableModalOpponent
           routeName={'Tourney'}
@@ -53,6 +85,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           toggleModal={() => {
             setOpponentPopup(!showOpponentPopup)
           }}
+          tableId={tableId}
         />
       </View>
       <View style={{ opacity: showSelfPopup ? 1 : 0 }}>
@@ -61,23 +94,37 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           keyName={'self'}
           visible={showSelfPopup}
           toggleModal={() => setSelfPopup(!showSelfPopup)}
+          tableId={tableId}
         />
       </View>
       <View style={{ opacity: showTopupPopup ? 1 : 0 }}>
-        <TableModalTopup visible={showTopupPopup} toggleModal={() => setTopupPopup(!showTopupPopup)} />
+        <TableModalTopup
+          visible={showTopupPopup}
+          toggleModal={() => setTopupPopup(!showTopupPopup)}
+          tableId={tableId}
+        />
       </View>
       <View style={{ opacity: showRebuyPopup ? 1 : 0 }}>
-        <TableModalTourneyRebuy visible={showRebuyPopup} toggleModal={() => setRebuyPopup(!showRebuyPopup)} />
+        <TableModalTourneyRebuy
+          visible={showRebuyPopup}
+          toggleModal={() => setRebuyPopup(!showRebuyPopup)}
+          tableId={tableId}
+        />
       </View>
       <View style={{ opacity: showBreakPopup ? 1 : 0 }}>
         <TableModalTourneyBreak
           addOnBreak={false}
           visible={showBreakPopup}
           toggleModal={() => setBreakPopup(!showBreakPopup)}
+          tableId={tableId}
         />
       </View>
       <View style={{ opacity: showAddonPopup ? 1 : 0 }}>
-        <TableModalAddon visible={showAddonPopup} toggleModal={() => setAddonPopup(!showAddonPopup)} />
+        <TableModalAddon
+          visible={showAddonPopup}
+          toggleModal={() => setAddonPopup(!showAddonPopup)}
+          tableId={tableId}
+        />
       </View>
       <View style={{ opacity: showBlindPopup ? 1 : 0 }}>
         <TableModalTourney
@@ -85,6 +132,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           blindStructure="Money"
           visible={showBlindPopup}
           toggleModal={() => setBlindPopup(!showBlindPopup)}
+          tableId={tableId}
         />
       </View>
       <View style={{ opacity: showItmPopup ? 1 : 0 }}>
@@ -93,6 +141,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           descriptiveText="LessThanEqualThree"
           visible={showItmPopup}
           toggleModal={() => setItmPopup(!showItmPopup)}
+          tableId={tableId}
         />
       </View>
       <View style={{ opacity: showBountyPopup ? 1 : 0 }}>
@@ -101,6 +150,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           tourneyBounty={true}
           visible={showBountyPopup}
           toggleModal={() => setBountyPopup(!showBountyPopup)}
+          tableId={tableId}
         />
       </View>
       <View style={{ opacity: showDoubleRebuyPopup ? 1 : 0 }}>
@@ -108,6 +158,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           routeKey="Double Re-buy"
           visible={showDoubleRebuyPopup}
           toggleModal={() => setDoubleRebuyPopup(!showDoubleRebuyPopup)}
+          tableId={tableId}
         />
       </View>
       <View style={{ opacity: showCommonPopup ? 1 : 0 }}>
@@ -129,7 +180,11 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
         />
       </View>
       <View style={{ opacity: showGameStats ? 1 : 0 }}>
-        <TableModalGameTableStats visible={showGameStats} toggleModal={() => setGameStats(!showGameStats)} />
+        <TableModalGameTableStats
+          visible={showGameStats}
+          toggleModal={() => setGameStats(!showGameStats)}
+          tableId={tableId}
+        />
       </View>
       <View style={styles.MarkupContainer}>
         <Button
@@ -252,6 +307,21 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
             setGameStats(true)
           }}
         />
+      </View>
+      <View style={{ justifyContent: 'space-evenly' }}>
+        <Text style={{ textAlign: 'center', paddingVertical: 15 }}>Join table as a Spectator/Player.</Text>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center' }}>
+          <Button
+            containerStyle={{ width: 120, marginVertical: 5, marginRight: 5 }}
+            title={'Spectator'}
+            onPress={joinSpectatorHandler}
+          />
+          <Button
+            containerStyle={{ width: 120, marginVertical: 5, marginLeft: 5 }}
+            title={'Player'}
+            onPress={joinPlayerHandler}
+          />
+        </View>
       </View>
     </View>
   )

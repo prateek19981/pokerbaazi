@@ -1,11 +1,11 @@
 export interface TableModalOpponentProps {
   /**
-   * route from which you are opening the popup ( routeName = CashGame for CASH_GAME_LIST ) ( routeName = Tournament for TOURNAMENT_LIST )
+   * Route from which you are opening the popup ( routeName = CashGame for CASH_GAME_LIST ) ( routeName = Tournament for TOURNAMENT_LIST ).
    */
   routeName: string
 
   /**
-  *  ( Key = self for SELF_POPUP ) (key = opponent for OPPONENT_POPUP)
+   *  ( Key = self for SELF_POPUP ) (key = opponent for OPPONENT_POPUP).
    */
   keyName: string
 
@@ -15,8 +15,12 @@ export interface TableModalOpponentProps {
   toggleModal?: (arg) => void
 
   /**
-   * Visibility of popup
+   * Visibility of popup.
    */
-
   visible: boolean
+
+  /**
+   * Table identifier to send request.
+   */
+  tableId: string
 }

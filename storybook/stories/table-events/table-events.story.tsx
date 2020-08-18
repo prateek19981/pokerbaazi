@@ -118,6 +118,7 @@ const Screen: React.FunctionComponent<ScreenProps> = ({ route }) => {
     />
   )
 }
+
 const TableEvents: React.FunctionComponent = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
@@ -182,7 +183,7 @@ const TableEvents: React.FunctionComponent = observer(() => {
 
   useFocusEffect(
     React.useCallback(() => {
-      (async () => {
+      ;(async () => {
         if (store.isLoggedIn) {
           try {
             const tableId = await store.createGameTableConnection(roomId, serverId, tournamentId, gameType)
