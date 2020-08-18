@@ -165,19 +165,27 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           }}
         />
         <Button
-          title="Break"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setBreakPopup(true)
-          }}
-        />
-        <Button
           title="Addon"
           containerStyle={styles.MarkupButton}
           onPress={() => {
             setModalLayer(false)
             setAddonPopup(true)
+          }}
+        />
+        <Button
+          title="Double Rebuy"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setDoubleRebuyPopup(true)
+          }}
+        />
+        <Button
+          title="Break"
+          containerStyle={styles.MarkupButton}
+          onPress={() => {
+            setModalLayer(false)
+            setBreakPopup(true)
           }}
         />
         <Button
@@ -202,14 +210,6 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           onPress={() => {
             setModalLayer(false)
             setBountyPopup(true)
-          }}
-        />
-        <Button
-          title="Double Rebuy"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setDoubleRebuyPopup(true)
           }}
         />
         <Button
