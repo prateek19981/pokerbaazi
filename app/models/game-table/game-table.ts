@@ -10,6 +10,7 @@ import { UserActionModel } from './user-action'
 import { ThemeEngineDetailsModel } from './theme-engine'
 import { tableActions } from './game-table.actions'
 import { tableViews } from './game-table.views'
+import { TournamentMessageDetailsModel } from './tournament-message-details'
 
 /**
  * All the states required for the game table.
@@ -516,6 +517,11 @@ export const GameTableModel = types
      * Name of the tournament.
      */
     tournamentName: '',
+
+    /**
+     * Messages details we get in between tournament games.
+     */
+    tournamentMessageDetails: types.optional(TournamentMessageDetailsModel, {}),
   })
   .views(tableViews)
   .actions(tableActions)

@@ -1,5 +1,4 @@
 export interface ModalTournamentBreakProps {
-
   /**
    * Function to close modal.
    */
@@ -29,4 +28,9 @@ export interface ModalTournamentBreakProps {
    * Function to toggle visible state of modal.
    */
   toggleModal: () => void
+
+  /**
+   * Table identifier to send request.
+   */
+  tableId: string
 }

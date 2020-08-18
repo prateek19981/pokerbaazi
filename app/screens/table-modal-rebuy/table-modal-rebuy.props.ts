@@ -15,4 +15,9 @@ export interface TableModalRebuyProps {
   visible: boolean
 
   toggleModal: () => void
+
+  /**
+   * Table identifier to send request.
+   */
+  tableId: string
 }

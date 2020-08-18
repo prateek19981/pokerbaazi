@@ -69,7 +69,7 @@ export const getLastUserDataAsync = async (key: string): Promise<InterfaceUserDa
   const DEFAULT_DATA = { userId: null, sessionId: null, username: null, password: null }
   try {
     const loadedUserData = await Storage.load(key, true)
-    return loadedUserData ? loadedUserData[loadedUserData.length - 1] || DEFAULT_DATA : []
+    return loadedUserData ? loadedUserData[loadedUserData.length - 1] : DEFAULT_DATA
   } catch {
     return DEFAULT_DATA
   }

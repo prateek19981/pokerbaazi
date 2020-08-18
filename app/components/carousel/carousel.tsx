@@ -231,8 +231,8 @@ export const Carousel = memo((props: CarouselProps) => {
   return (
     <View style={[{ width, overflow: 'hidden' }, style]}>
       <PanGestureHandler
-        // activeOffsetX={[-10, 10]}
-        // activeOffsetY={[-1000000, 1000000]} // Number.POSITIVE_INFINITY
+        activeOffsetX={[-10, 10]}
+        activeOffsetY={[-1000000, 1000000]} // Number.POSITIVE_INFINITY
         onGestureEvent={self.onGestureEvent}
         onHandlerStateChange={onHandlerStateChange}
         maxPointers={1}

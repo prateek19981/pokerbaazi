@@ -8,4 +8,9 @@ export interface ModalGameTableStatsProps {
    * Function to toggle visible state of modal.
    */
   toggleModal: () => void
+
+  /**
+   * Table identifier to send request.
+   */
+  tableId: string
 }

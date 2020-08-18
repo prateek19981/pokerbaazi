@@ -1,6 +1,4 @@
-
 export interface TableModalTourneyProps {
-
   /**
    * (titleKey = Blind for blind tourney markup) (titleKey = ITM for Itm/bounty tourney markup)
    */
@@ -35,4 +33,9 @@ export interface TableModalTourneyProps {
    * Function to toggle visible state of modal.
    */
   toggleModal: () => void
+
+  /**
+   * Table identifier to send request.
+   */
+  tableId: string
 }

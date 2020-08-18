@@ -6,6 +6,7 @@ import { RangeSlider } from '../../components'
 import { debounce } from 'lodash'
 import { colors } from '@theme'
 import { ModalTopUpProps } from './table-modal-topup.props'
+import { useNavigation } from '@react-navigation/native'
 
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 const chips = require('./assets/chips/chips.png')
@@ -21,7 +22,7 @@ Image.resolveAssetSource(sliderThumb)
 export const TableModalTopup: Component<ModalTopUpProps> = memo(props => {
   const { balance = '24.52K', title = '(NLH)' } = props
   const [sliderContent, setSliderContent] = useState(minValueStr)
-
+  const navigation = useNavigation()
   const sliderReset = () => {}
 
   const setSliderValue = (value: number) => {
@@ -66,7 +67,7 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(props => {
         <View style={styles.Header}>
           <View style={styles.Nodge} />
           <View style={styles.TitleContainer}>
-            <Image source={chips}/>
+            <Image source={chips} />
             <Text style={styles.Title}>
               {minBuyin}/{maxBuyin}
               {title}
@@ -80,7 +81,14 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(props => {
               <Text style={[styles.Balance, styles.fs17]}>{balance}</Text>
             </View>
             <View style={styles.AddCashContainer}>
-              <TouchableOpacity activeOpacity={0.3} style={styles.AddCashButton}>
+              <TouchableOpacity
+                activeOpacity={0.3}
+                style={styles.AddCashButton}
+                onPress={() => {
+                  props.toggleModal()
+                  navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
+                }}
+              >
                 <Text style={styles.SmallText}>ADD CASH</Text>
               </TouchableOpacity>
             </View>

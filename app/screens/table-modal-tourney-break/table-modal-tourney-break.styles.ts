@@ -70,6 +70,7 @@ export const styles = StyleSheet.create({
   },
   Modal: {
     justifyContent: 'center',
+    alignItems: 'center',
     margin: 0,
   },
   TimerContainer: {

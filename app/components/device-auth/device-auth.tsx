@@ -24,17 +24,21 @@ export const DeviceAuth: React.FunctionComponent<DeviceAuthProps> = () => {
         style={styles.DeviceAuthImage}
         source={deviceAuth}
       />
-      <Text style={styles.ErrorTitle}>Authentication Error</Text>
+      <Text style={styles.ErrorTitle}>Multiple Login Found</Text>
       <Text style={styles.ErrorDetail}>
-        Multiple Device Login Occurred Please{' '}
+        it seems you logged in multiple device's
+      </Text>
+      <Text style={styles.ErrorDetail}>
+        please{' '}
         <Text
           onPress={() => {
             navigation.navigate('GuestLoginUsername')
           }}
           style={styles.TryAgain}
         >
-          Login again.
+          login
         </Text>
+        {' '}here
       </Text>
     </View>
   )

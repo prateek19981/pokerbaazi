@@ -50,6 +50,7 @@ export const RESET_GAME_TABLE = 'resetGameTable'
 export const STATIC_CARDS = 'staticCards'
 export const REMOVE_BACK_CARD = 'removeBackCard'
 export const ROUND_STOP_RESPONSE = 'RoundStopResponse'
+export const TOURNEY_MESSAGE = 'tourneyMessage'
 
 export const events = [
   GAME_INIT,
@@ -104,4 +105,5 @@ export const events = [
   BACK_ACTION,
   WINNER_BALANCE,
   USER_JOIN_ACTION_RESPONSE,
+  TOURNEY_MESSAGE,
 ]
