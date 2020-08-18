@@ -57,7 +57,7 @@ const Authentication: React.FunctionComponent = observer(() => {
   const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
 
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       const userData = await getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
       setEmailMobileUsername(userData.username || '')
       setPassword(userData.password || '')
