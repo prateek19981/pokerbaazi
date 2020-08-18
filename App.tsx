@@ -9,11 +9,11 @@
 // It's easier just to leave it here.
 import * as React from 'react'
 import App from './app/app'
- 
+import config from '@config'
 
 let RootComponent = App
 
-if (!__DEV__) {
+if (config.CHECK_UPDATES_APP) {
   const codePush = require('react-native-code-push')
   RootComponent = codePush({
     checkFrequency: codePush.CheckFrequency.MANUAL,

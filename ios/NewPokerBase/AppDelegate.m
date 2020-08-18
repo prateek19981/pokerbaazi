@@ -48,7 +48,6 @@ static void InitializeFlipper(UIApplication *application) {
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
   // Firebase
-
   if ([FIRApp defaultApp] == nil) {
     [FIRApp configure];
   }
@@ -119,7 +118,6 @@ static void InitializeFlipper(UIApplication *application) {
  #ifdef DEBUG
   return [[RCTBundleURLProvider sharedSettings] jsBundleURLForBundleRoot:@"index" fallbackResource:nil];
  #else
-    // return [[EXUpdatesAppController sharedInstance] launchAssetUrl];
     return [CodePush bundleURL];
  #endif
 }
