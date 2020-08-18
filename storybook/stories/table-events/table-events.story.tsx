@@ -66,6 +66,13 @@ const styles = StyleSheet.create({
   } as TextStyle,
 })
 
+const iconSize = 20
+const white = colors.background
+const roomId = 100406
+const serverId = 1
+const tournamentId = 1
+const gameType = 1
+
 const Tab = createMaterialTopTabNavigator()
 
 const Screen: React.FunctionComponent<ScreenProps> = ({ route }) => {
@@ -161,14 +168,14 @@ const TableEvents: React.FunctionComponent = observer(() => {
               disabled={joinSimilarDisabled}
               style={[styles.HeaderButtons, joinSimilarDisabled && styles.DisabledButton]}
             >
-              <Icon name="plus" size={20} color={'#FFFFFF'} />
+              <Icon name="plus" size={iconSize} color={white} />
             </TouchableOpacity>
             <TouchableOpacity
               disabled={leaveTableDisabled}
               style={[styles.HeaderButtons, leaveTableDisabled && styles.DisabledButton]}
               onPress={leaveTable}
             >
-              <Icon name="minus" size={20} color={'#FFFFFF'} />
+              <Icon name="minus" size={iconSize} color={white} />
             </TouchableOpacity>
           </View>
         ),
@@ -178,9 +185,10 @@ const TableEvents: React.FunctionComponent = observer(() => {
     ;(async () => {
       if (store.isLoggedIn) {
         try {
-          const tableId = await store.createGameTableConnection(100406, 1, 1, 1)
+          const tableId = await store.createGameTableConnection(roomId, serverId, tournamentId, gameType)
           await store.CashGameStore.groups.fetch()
           setTableId(table => table.concat([tableId]))
+          setLoggedIn(true)
         } catch (error) {
           console.error('Error at login: ', error)
         }

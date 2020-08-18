@@ -13,8 +13,8 @@ import {
   ViewStyle,
 } from 'react-native'
 import { Badge, Button, Input } from 'react-native-elements'
-import { useStores } from '@models'
-import { SECURE_STORAGE_USER_DATA, AsyncStorage, Device } from '@utils'
+import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA, useStores } from '@models'
+import { Device } from '@utils'
 import { observer, useObserver } from 'mobx-react-lite'
 import { colors, fonts } from '@theme'
 import { useNavigation } from '@react-navigation/native'
@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
     top: -8,
     right: -2,
   } as ViewStyle,
-  sessionId: {
+  SessionId: {
     fontFamily: Device.isAndroid ? 'monospace' : 'Courier',
     fontSize: 14,
     marginVertical: 30,
@@ -60,6 +60,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginVertical: 20,
   },
+  UseCase: { paddingHorizontal: 10 } as ViewStyle,
+  CheckSession: { width: '100%' },
+  CheckSessionContainer: { alignItems: 'center' } as ViewStyle,
+  SessionIdContainer: { borderWidth: 1, marginVertical: 15 } as ViewStyle,
 })
 
 const CheckSession: React.FunctionComponent = observer(() => {
@@ -77,16 +81,16 @@ const CheckSession: React.FunctionComponent = observer(() => {
     } else navigation.navigate('Authentication')
   }
   useEffect(() => {
-    (async () => {
-      const userData = await AsyncStorage.getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
-      setSessionId(userData.userSession)
+    ;(async () => {
+      const userData = await getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
+      setSessionId(userData.sessionId)
     })()
     return () => store.isLoggedIn && store.logout()
   }, [])
 
   return (
     <Story>
-      <UseCase style={{ paddingHorizontal: 10 }}>
+      <UseCase style={styles.UseCase}>
         <Text style={styles.StoryDescription}>
           This story will test username/password authentication and sessionId checking.
         </Text>
@@ -100,7 +104,7 @@ const CheckSession: React.FunctionComponent = observer(() => {
             onPress={authButtonHandler}
           />
         </View>
-        <View style={{ borderWidth: 1, marginVertical: 15 }}>
+        <View style={styles.SessionIdContainer}>
           <Badge
             status={valid === 'Valid Session' ? 'success' : 'error'}
             textStyle={styles.BadgeText}
@@ -108,13 +112,13 @@ const CheckSession: React.FunctionComponent = observer(() => {
             containerStyle={styles.Badge}
           />
           <TouchableOpacity activeOpacity={0.6} onPress={() => Clipboard.setString(sessionId)}>
-            <Text style={styles.sessionId}>{sessionId}</Text>
+            <Text style={styles.SessionId}>{sessionId}</Text>
           </TouchableOpacity>
         </View>
         <Button
           title="Check Session"
-          style={{ width: '100%' }}
-          containerStyle={{ alignItems: 'center' }}
+          style={styles.CheckSession}
+          containerStyle={styles.CheckSessionContainer}
           titleStyle={styles.ButtonTitle}
           onPress={async () => {
             await store.checkSession()

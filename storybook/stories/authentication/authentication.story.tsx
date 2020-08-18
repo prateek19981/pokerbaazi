@@ -2,13 +2,14 @@ import * as React from 'react'
 import { useEffect, useState } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
-import { Keyboard, Text, View } from 'react-native'
+import { Keyboard, StyleSheet, Text, View, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView } from '@components'
-import { AsyncStorage, SECURE_STORAGE_USER_DATA, validate } from '@utils'
+import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA, useStores } from '@models'
+import { validate } from '@utils'
 import { useNavigation } from '@react-navigation/native'
-import { useStores } from '@models'
+
 import { observer } from 'mobx-react-lite'
 
 declare const module
@@ -35,6 +36,19 @@ const passwordConstraints = {
   },
 }
 
+const styles = StyleSheet.create({
+  CardView: {
+    height: 250,
+    justifyContent: 'space-between',
+    borderRadius: 6,
+    marginTop: 13,
+    padding: 10,
+    marginHorizontal: 20,
+  } as ViewStyle,
+  CheckSessionButton: { marginBottom: 10 } as ViewStyle,
+  StoryDescription: { margin: 15, textAlign: 'center', lineHeight: 24 } as ViewStyle,
+})
+
 const Authentication: React.FunctionComponent = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
@@ -44,38 +58,29 @@ const Authentication: React.FunctionComponent = observer(() => {
   const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
 
   useEffect(() => {
-    if (__DEV__) {
-      (async () => {
-        const userData = await AsyncStorage.getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
-        setEmailMobileUsername(userData.userName || '')
-        setPassword(userData.userPassword || '')
-      })()
-    }
-    return () => {}
+    ;(async () => {
+      const userData = await getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
+      setEmailMobileUsername(userData.username || '')
+      setPassword(userData.password || '')
+    })()
   }, [])
 
   const onSubmit = async () => {
-    Keyboard.dismiss()
     const usernameError = validate(usernameConstraints, { emailMobileUsername })
     if (usernameError && usernameError.emailMobileUsername) {
       setErrorMsgForEmailMobileUsername(usernameError.emailMobileUsername[0])
-    }
-    const passwordError = validate(passwordConstraints, { password })
-    if (passwordError && passwordError.password) {
-      setErrorMsgForPassword(passwordError.password[0])
     } else {
-      await store.login(emailMobileUsername, password)
-      navigation.goBack()
-    }
-  }
-
-  const onSubmitPassword = () => {
-    Keyboard.dismiss()
-    const passwordError = validate(passwordConstraints, { password })
-    if (passwordError && passwordError.password) {
-      setErrorMsgForPassword(passwordError.password[0])
-    } else {
-      store.login(emailMobileUsername, password)
+      const passwordError = validate(passwordConstraints, { password })
+      if (passwordError && passwordError.password) {
+        setErrorMsgForPassword(passwordError.password[0])
+      } else {
+        try {
+          await store.login(emailMobileUsername, password)
+          navigation.goBack()
+        } catch (err) {
+          console.error(err)
+        }
+      }
     }
   }
 
@@ -93,19 +98,8 @@ const Authentication: React.FunctionComponent = observer(() => {
   return (
     <Story>
       <View>
-        <Text style={{ margin: 15, textAlign: 'center', lineHeight: 24 }}>
-          This story will help you use authentication for testing purposes.
-        </Text>
-        <CardView
-          style={{
-            height: 250,
-            justifyContent: 'space-between',
-            borderRadius: 6,
-            marginTop: 13,
-            padding: 10,
-            marginHorizontal: 20,
-          }}
-        >
+        <Text style={styles.StoryDescription}>This story will help you use authentication for testing purposes.</Text>
+        <CardView style={styles.CardView}>
           <BetterInput
             placeholder={'Email/Mobile/Username'}
             keyboardType={'email-address'}
@@ -133,7 +127,7 @@ const Authentication: React.FunctionComponent = observer(() => {
             disabled={!password || !!store.loginError || !!errorMsgForPassword || store.isLoading}
             loading={store.isLoading}
             title={'Login'}
-            containerStyle={{ marginBottom: 10 }}
+            containerStyle={styles.CheckSessionButton}
             onPress={onSubmit}
           />
         </CardView>
