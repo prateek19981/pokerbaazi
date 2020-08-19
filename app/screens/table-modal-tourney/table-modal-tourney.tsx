@@ -7,33 +7,33 @@ import InfoIcon from './assets/info-icon.svg'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors } from '@theme'
 import { useStores } from '@models'
+import { BlindList } from '../table-modal-mini-tourney/components/blind-list/blind-list'
 
 export const TableModalTourney: Component<TableModalTourneyProps> = memo(
   props => {
     let prizeDescriptionText
     let blindStructureValue
     const store = useStores()
-    const tableId = props.tableId
-    const gameTable = tableId && (store.GameTables.get(tableId))
-    const message = tableId ? gameTable.tournamentMessageDetails.message : ''
-    // console.log(message)
-    // if (props.descriptiveText === 'NoPrize') {
-    //   prizeDescriptionText = 'No Prize'
-    // } else if (props.descriptiveText === 'GreaterThanEqualFour') {
-    //   prizeDescriptionText = 'Price (Rank >= 4)'
-    // } else if (props.descriptiveText === 'LessThanEqualThree') {
-    //   prizeDescriptionText = 'Price (Rank <= 3)'
-    // } else {
-    // }
-    //
-    // if (props.blindStructure === 'Hand') {
-    //   blindStructureValue = 'Hand for hand'
-    // } else if (props.blindStructure === 'CustomAmount') {
-    //   blindStructureValue = '500/1000, 60'
-    // } else if (props.blindStructure === 'Money') {
-    //   blindStructureValue = 'In the money'
-    // } else {
-    // }
+    // const tableId = props.tableId
+    // const gameTable = tableId && (store.GameTables.get(tableId))
+    // const message = tableId ? gameTable.tournamentMessageDetails.message : ''
+    if (props.descriptiveText === 'NoPrize') {
+      prizeDescriptionText = 'No Prize'
+    } else if (props.descriptiveText === 'GreaterThanEqualFour') {
+      prizeDescriptionText = 'Price (Rank >= 4)'
+    } else if (props.descriptiveText === 'LessThanEqualThree') {
+      prizeDescriptionText = 'Price (Rank <= 3)'
+    } else {
+    }
+
+    if (props.blindStructure === 'Hand') {
+      blindStructureValue = 'Hand for hand'
+    } else if (props.blindStructure === 'CustomAmount') {
+      blindStructureValue = '500/1000, 60'
+    } else if (props.blindStructure === 'Money') {
+      blindStructureValue = 'In the money'
+    } else {
+    }
 
     return (
       <Modal
@@ -79,7 +79,7 @@ export const TableModalTourney: Component<TableModalTourneyProps> = memo(
             </View>
             <View>
               <Text style={[styles.DescriptionText, styles.AdditionalTextStyling]}>
-                {message}
+                {blindStructureValue}
               </Text>
             </View>
           </Svg>
@@ -105,13 +105,13 @@ export const TableModalTourney: Component<TableModalTourneyProps> = memo(
             {props.tourneyBounty !== true ? (
               <View style={styles.Container}>
                 <Text style={styles.DescriptionText}>Tournament Bust</Text>
-                <Text style={styles.DescriptionText}>{message}</Text>
+                <Text style={styles.DescriptionText}>{prizeDescriptionText}</Text>
               </View>
             ) : (
               <View style={styles.Container}>
                 <Text style={[styles.DescriptionText, styles.mrB36]}>BOUNTY Popup</Text>
-                <Text style={styles.DescriptionText}>Players Eliminated: { message }</Text>
-                <Text style={[styles.DescriptionText, styles.mrT16]}>Bounty Won: { message }</Text>
+                <Text style={styles.DescriptionText}>Players Eliminated: 3</Text>
+                <Text style={[styles.DescriptionText, styles.mrT16]}>Bounty Won: 4000</Text>
               </View>
             )}
           </Svg>

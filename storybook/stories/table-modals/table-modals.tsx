@@ -54,10 +54,6 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
   const [playerButtonDisabled, setPlayerButtonDisabled] = useState<boolean>(false)
   const store = useStores()
 
-  useEffect(() => {
-    // return () => tableId && store.removeGameTableConnection(tableId)
-  }, [])
-
   const joinSpectatorHandler = async () => {
     if (store.isLoggedIn) {
       try {
@@ -98,17 +94,29 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
             setPlayerButtonDisabled(true)
           }
         }
-
-        // tableConnector.on('reserveSeat', async data => {
-        //   await gameTable.joinGame(0, 100, true)
-        // })
-        // tableConnector.on('userJoinGame', async data => {
-        //   setGameJoined(true)
-        // })
       } catch (error) {
         console.error('Error at joinPlayerHandler: ', error)
       }
     }
+  }
+  const toggalTourneyBreakModal = () => {
+    setModalLayer(false)
+    setBreakPopup(true)
+  }
+
+  const toggalTourneyBlindModal = () => {
+    setModalLayer(false)
+    setBlindPopup(true)
+  }
+
+  const toggalTourneyItmModal = () => {
+    setModalLayer(false)
+    setItmPopup(true)
+  }
+
+  const toggalTourneyBountyModal = () => {
+    setModalLayer(false)
+    setBountyPopup(true)
   }
 
   return (
@@ -162,7 +170,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           tableId={tableId}
         />
       </View>
-      <View style={{ opacity: showBlindPopup ? 1 : 0 }}>
+      <View>
         <TableModalTourney
           titleKey="Blind"
           blindStructure="Money"
@@ -171,7 +179,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           tableId={tableId}
         />
       </View>
-      <View style={{ opacity: showItmPopup ? 1 : 0 }}>
+      <View>
         <TableModalTourney
           titleKey="ITM"
           descriptiveText="LessThanEqualThree"
@@ -180,9 +188,9 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           tableId={tableId}
         />
       </View>
-      <View style={{ opacity: showBountyPopup ? 1 : 0 }}>
+      <View>
         <TableModalTourney
-          titleKey="ITM"
+          titleKey="Bounty"
           tourneyBounty={true}
           visible={showBountyPopup}
           toggleModal={() => setBountyPopup(!showBountyPopup)}
@@ -273,38 +281,10 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           }}
           disabled={spectatorModalsDisabled}
         />
-        <Button
-          title="Break"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setBreakPopup(true)
-          }}
-        />
-        <Button
-          title="Blind"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setBlindPopup(true)
-          }}
-        />
-        <Button
-          title="ITM"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setItmPopup(true)
-          }}
-        />
-        <Button
-          title="Bounty"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setBountyPopup(true)
-          }}
-        />
+        <Button title="Break" containerStyle={styles.MarkupButton} onPress={toggalTourneyBreakModal} />
+        <Button title="Blind" containerStyle={styles.MarkupButton} onPress={toggalTourneyBlindModal} />
+        <Button title="ITM" containerStyle={styles.MarkupButton} onPress={toggalTourneyItmModal} />
+        <Button title="Bounty" containerStyle={styles.MarkupButton} onPress={toggalTourneyBountyModal} />
         <Button
           title="Theme"
           containerStyle={styles.MarkupButton}
@@ -358,7 +338,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           <Button
             containerStyle={{ width: 120, marginVertical: 5, marginLeft: 5 }}
             title={'Player'}
-            onPress={joinPlayerHandler}
+            // onPress={joinPlayerHandler}
             disabled={playerButtonDisabled}
           />
         </View>
