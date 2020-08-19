@@ -1,19 +1,149 @@
-import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react'
-import { Animated, Easing, View } from 'react-native'
-import get from 'lodash/get'
+import React, { memo, useMemo, useEffect, useRef } from 'react'
+import { View } from 'react-native'
+import { string } from 'react-native-redash'
+import Animated from 'react-native-reanimated'
 import { PanGestureHandler, State } from 'react-native-gesture-handler'
-import { CarouselProps } from './carousel.props'
 
-const isMoveEnd = (state) => (
-  state !== State.ACTIVE && state !== State.BEGAN
-)
+import { isEventEnd, isMoveEnd } from '@utils'
+
+import { CarouselProps } from './carousel.props'
+import { timing } from './timing'
 
 const {
+  set,
+  cond,
+  eq,
+  and,
+  greaterOrEq,
+  lessOrEq,
+  block,
+  sub,
+  add,
   Value,
   event,
+  or,
+  onChange,
+  neq,
+  proc,
+  sqrt,
   multiply,
-  add,
+  divide,
+  call,
+  interpolate,
+  Extrapolate,
+  round,
 } = Animated
+
+const module = proc((value: Animated.Adaptable<number>) => sqrt(multiply(value, value)))
+
+const getNextIndex = proc((translationX, index) =>
+  cond(
+    lessOrEq(new Value(0), translationX),
+    sub(index, 1),
+    add(index, 1),
+  ),
+)
+
+const update = proc((nextTab, x, index) =>
+  block([set(x, 0), set(index, nextTab)]),
+)
+
+const checkCanChangeIndex = proc((transX, state, velocityX, width) =>
+  and(
+    isMoveEnd(state),
+    or(
+      lessOrEq(transX, multiply(width, -0.3)),
+      greaterOrEq(transX, multiply(width, 0.3)),
+      and(
+        greaterOrEq(module(velocityX), 300),
+        greaterOrEq(transX, multiply(width, 0.05)),
+      ),
+      and(
+        greaterOrEq(module(velocityX), 300),
+        lessOrEq(transX, multiply(width, -0.05)),
+      ),
+    ),
+  ),
+)
+
+const checkCanMove = proc((transX, index, lastIndex) => {
+  return and(
+    greaterOrEq(index, 0),
+    lessOrEq(index, lastIndex),
+    cond(eq(index, 0), lessOrEq(transX, 0), 1),
+    cond(eq(index, lastIndex), greaterOrEq(transX, 0), 1),
+  )
+})
+
+const ifLoop = proc((isLoop, index, dataLength) => {
+  return cond(
+    isLoop,
+    block([
+      cond(eq(index, 1), set(index, sub(dataLength, 3))),
+      cond(eq(index, sub(dataLength, 2)), set(index, 2))
+    ])
+  )
+})
+
+const getPointersEvent = proc((animatedIndex, itemIndex) => {
+  return cond(
+    eq(round(animatedIndex), itemIndex),
+    string`auto`,
+    string`none`
+  )
+})
+
+const createNativeEvent = proc(
+  (
+    prevX,
+    currentState,
+    index,
+    lastIndex,
+    currentX,
+    itemWidth,
+    translationX,
+    state,
+    velocityX,
+  ) =>
+    block([
+      cond(
+        checkCanMove(translationX, index, lastIndex),
+        set(prevX, translationX),
+        set(prevX, divide(translationX, 3))
+      ),
+      block([
+        cond(
+          neq(isMoveEnd(state), 1),
+          cond(
+            checkCanMove(translationX, index, lastIndex),
+            set(currentX, translationX),
+            set(currentX, divide(translationX, 3))
+          )
+        ),
+        onChange(state, [
+          set(currentState, state),
+          cond(
+            and(
+              checkCanMove(translationX, index, lastIndex),
+              checkCanChangeIndex(
+                translationX,
+                state,
+                velocityX,
+                itemWidth,
+              ),
+            ),
+            update(getNextIndex(translationX, index), currentX, index),
+            update(index, currentX, index),
+          ),
+        ]),
+      ]),
+    ]),
+)
+
+const Handle = {
+  OFF: 0,
+  ON: 1,
+}
 
 export const Carousel = memo((props: CarouselProps) => {
   const {
@@ -22,7 +152,6 @@ export const Carousel = memo((props: CarouselProps) => {
     loop = false,
     data = [],
     width = 0,
-    height,
     style,
     contentContainerStyle,
     renderItem,
@@ -47,194 +176,122 @@ export const Carousel = memo((props: CarouselProps) => {
     return newData
   }, [data, loop])
 
+  const info = useRef({
+    autoplay
+  }).current
+  info.autoplay = autoplay
+
   const self = useRef((() => {
-    const refs = []
-    const index = loop ? initialIndex + 2 : initialIndex
+    const dataLength = new Value(_data.length)
+    const isHandle = new Value<number>(Handle.OFF)
+    let index = loop ? initialIndex + 2 : initialIndex
 
-    const x = {
-      offset: new Value(0),
+    const current = {
+      x: new Value(0),
       index: new Value(index),
+      sum: null,
+      state: new Value(State.UNDETERMINED),
+    }
+    current.sum = add(multiply(current.index, -itemWidth), current.x)
+
+    const prev = {
+      x: new Value(0),
+      index: new Value(index),
+      sum: null
+    }
+    prev.sum = add(multiply(prev.index, -itemWidth), prev.x)
+
+    // timer
+    let timer = null
+
+    const stopAutoplay = () => {
+      clearTimeout(timer)
     }
 
-    return ({
-      refs,
-      isAnimationFinished: true,
-      isMoving: false,
-      index,
-      loopTimer: null,
-      autoPlayTimer: null,
-      x,
-      onGestureEvent: event(
-        [{ nativeEvent: { translationX: x.offset } }],
-        { useNativeDriver: true },
+    const startAutoplay = () => {
+      if (info.autoplay) {
+        timer = setTimeout(() => {
+          if (index < _data.length - 1) {
+            isHandle.setValue(1)
+            current.index.setValue(index + 1)
+          }
+        }, interval)
+      }
+    }
+
+    const translateX = block([
+      cond(
+        or(isEventEnd(current.state), isHandle),
+        timing({
+          duration: 150,
+          from: prev.sum,
+          to: current.sum,
+          onFinished: [
+            // run after animation is finished
+            ifLoop(loop ? 1 : 0, current.index, dataLength),
+            set(prev.index, current.index),
+            set(isHandle, Handle.OFF),
+            call([current.index], ([newIndex]) => {
+              index = newIndex
+              stopAutoplay()
+              startAutoplay()
+            })
+          ]
+        }),
+        current.sum,
+      )
+    ])
+
+    const onGestureEvent = event([{
+      nativeEvent: ({ translationX, state, velocityX }) => createNativeEvent(
+        prev.x,
+        current.state,
+        current.index,
+        sub(dataLength, 1),
+        current.x,
+        itemWidth,
+        translationX,
+        state,
+        velocityX,
       ),
-    })
-  })()).current
+    }])
 
-  const setPointerEvents = (index, isEnabled) => {
-    self.refs[index].setNativeProps({ pointerEvents: isEnabled ? 'auto' : 'none' })
-  }
-
-  const setRef = (ref, index) => {
-    self.refs[index] = ref
-    if (ref && index !== self.index) {
-      setPointerEvents(index, false)
-    }
-  }
-
-  const { animatedValue, translateX } = useMemo(() => {
-    const max = (_data.length - 1) * -itemWidth
-    const min = 0
-
-    const value = add(
-      multiply(self.x.index, -itemWidth),
-      self.x.offset,
-    )
-
-    const translateX = value.interpolate({
-      inputRange: [max - itemWidth, max, min, itemWidth],
-      outputRange: [max - itemWidth / 3, max, min, itemWidth / 3],
-      extrapolate: 'clamp',
+    const animatedIndex = interpolate(translateX, {
+      inputRange: [-itemWidth, 0],
+      outputRange: [1, 0],
     })
 
     return {
+      onGestureEvent,
+      dataLength,
       translateX,
-      animatedValue: translateX.interpolate({
-        inputRange: [-itemWidth, 0],
-        outputRange: [1, 0],
-      }),
+      animatedIndex,
+      stopAutoplay,
+      startAutoplay,
+      index,
+      currentIndex: current.index
     }
-  }, [_data.length])
-
-  const runLoop = useCallback(() => {
-    if (loop) {
-      const lastIndex = _data.length - 1
-      const diff = lastIndex - self.index
-
-      if (self.index <= 1 || diff <= 1) {
-        let nextIndex = -1
-
-        if (self.index <= 1) {
-          nextIndex = diff - 1
-        } else if (diff <= 1) {
-          nextIndex = diff + 1
-        }
-
-        if ((self.index <= 1 || diff <= 1) && nextIndex !== -1) {
-          // eslint-disable-next-line @typescript-eslint/no-use-before-define
-          setIndex({ index: nextIndex, animated: false, looped: true })
-        }
-      }
-    }
-  }, [loop, _data.length])
-
-  const runAnimation = useCallback(({
-    index, duration = 150, looped = true, shouldResetAutoplay = true,
-  }) => {
-    self.isAnimationFinished = false
-
-    if (shouldResetAutoplay) {
-      // eslint-disable-next-line @typescript-eslint/no-use-before-define
-      resetAutoPlay()
-    }
-
-    Animated.parallel([
-      Animated.timing(self.x.offset, {
-        toValue: 0,
-        duration,
-        easing: Easing.out(Easing.ease),
-        useNativeDriver: true,
-      }),
-      Animated.timing(self.x.index, {
-        toValue: index,
-        duration,
-        easing: Easing.out(Easing.ease),
-        useNativeDriver: true,
-      }),
-    ]).start(() => {
-      self.isAnimationFinished = true
-      if (looped) {
-        runLoop()
-      }
-    })
-  }, [runLoop])
-
-  const setIndex = useCallback(({ index, animated = true, ...rest }) => {
-    setPointerEvents(index, true)
-    setPointerEvents(self.index, false)
-
-    self.index = index
-    if (animated) {
-      runAnimation({ index, ...rest })
-    } else {
-      self.x.index.setValue(index)
-    }
-  }, [runAnimation])
-
-  const stopAutoPlay = useCallback(() => {
-    clearInterval(self.autoPlayTimer)
-    self.autoPlayTimer = null
-  }, [])
-
-  const runAutoPlay = useCallback(() => {
-    if (!self.autoPlayTimer && autoplay) {
-      self.autoPlayTimer = setInterval(() => {
-        const nextIndex = self.index + 1
-
-        if (self.isAnimationFinished && !self.isMoving) {
-          setIndex({ index: nextIndex, duration: 200, shouldResetAutoplay: false })
-        }
-      }, interval)
-    }
-  }, [autoplay, interval])
-
-  const resetAutoPlay = useCallback(() => {
-    stopAutoPlay()
-    runAutoPlay()
-  }, [])
+  })()).current
 
   useEffect(() => {
-    resetAutoPlay()
+    if (autoplay) {
+      self.startAutoplay()
+    } else {
+      self.stopAutoplay()
+    }
 
     return () => {
-      clearTimeout(self.loopTimer)
-      clearInterval(self.autoPlayTimer)
+      self.stopAutoplay()
     }
-  })
+  }, [autoplay])
 
-  const onHandlerStateChange = useCallback((e) => {
-    const velocityX = get(e, ['nativeEvent', 'velocityX'], 0)
-    const translationX = get(e, ['nativeEvent', 'translationX'], 0)
-    const state = get(e, ['nativeEvent', 'state'], State.UNDETERMINED)
-
-    self.isMoving = true
-    if (isMoveEnd(state)) {
-      self.isMoving = false
-
-      self.isMoving = false
-
-      const nextIndex = translationX > 0 ? self.index - 1 : self.index + 1
-
-      const canChangeIndex = nextIndex >= 0 && nextIndex <= _data.length - 1
-      const isXValueEnough = translationX > itemWidth / 2.5 || translationX < -itemWidth / 2.5
-      const isFastGesture = Math.abs(velocityX) > 300
-
-      resetAutoPlay()
-      if (canChangeIndex && (isXValueEnough || isFastGesture)) {
-        setIndex({ index: nextIndex })
-      } else {
-        runAnimation({ index: self.index })
-      }
-    }
-  }, [itemWidth, _data, setIndex, runAnimation])
-
-  return (
+  return useMemo(() => (
     <View style={[{ width, overflow: 'hidden' }, style]}>
       <PanGestureHandler
         activeOffsetX={[-10, 10]}
         activeOffsetY={[-1000000, 1000000]} // Number.POSITIVE_INFINITY
         onGestureEvent={self.onGestureEvent}
-        onHandlerStateChange={onHandlerStateChange}
+        onHandlerStateChange={self.onGestureEvent}
         maxPointers={1}
       >
         <Animated.View style={[
@@ -245,35 +302,35 @@ export const Carousel = memo((props: CarouselProps) => {
           contentContainerStyle,
           {
             transform: [
-              { translateX },
+              { translateX: self.translateX },
             ],
           }]}>
           {_data.map((item, index) => (
-            <View
-              ref={(ref) => setRef(ref, index)}
+            <Animated.View
+              pointerEvents={getPointersEvent(self.animatedIndex, new Value(index))}
               key={index}
               style={{ width: itemWidth }}>
               {renderItem({
                 item,
-                animatedValue,
+                animatedIndex: self.animatedIndex,
                 itemWidth,
                 index,
               })}
-            </View>
+            </Animated.View>
           ))}
         </Animated.View>
       </PanGestureHandler>
       {!!renderPagination && renderPagination({
         data: _data,
-        animatedValue: loop
-          ? animatedValue.interpolate({
-            inputRange: [2, _data.length + 2],
-            outputRange: [0, _data.length],
-            extrapolate: 'clamp',
+        animatedIndex: loop
+          ? interpolate(self.animatedIndex, {
+            inputRange: [2, _data.length - 2],
+            outputRange: [0, data.length],
+            extrapolate: Extrapolate.CLAMP,
           })
-          : animatedValue,
+          : self.animatedIndex,
         itemWidth,
       })}
     </View>
-  )
+  ), [_data, renderPagination, renderItem])
 })

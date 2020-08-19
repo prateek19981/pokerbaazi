@@ -33,9 +33,9 @@ export const TinyCarousel: React.FunctionComponent<TinyCarouselProps> = (
     </View>
   )
 
-  const renderTinyPagination = useCallback(({ data, animatedValue }) => (
+  const renderTinyPagination = useCallback(({ data, animatedIndex }) => (
     <View style={{ marginBottom: 2 }}>
-      <Pagination animatedValue={animatedValue} total={data.length}/>
+      <Pagination animatedIndex={animatedIndex} total={data.length}/>
     </View>
   ), [])
 

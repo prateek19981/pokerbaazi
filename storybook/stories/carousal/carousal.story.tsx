@@ -2,10 +2,16 @@ import * as React from 'react'
 import { useCallback } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
-import { Animated, StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
+import Animated from 'react-native-reanimated'
 import { colors } from '@theme'
 import { Carousel, Pagination } from '@components'
 import { Device } from '@utils'
+
+const {
+  interpolate,
+  Extrapolate
+} = Animated
 
 declare const module
 
@@ -43,7 +49,7 @@ const styles = StyleSheet.create({
 
 storiesOf('Poker Story', module).add('Carousal', () => {
   const renderTinyPagination = useCallback(
-    ({ data, animatedValue }) => <Pagination animatedValue={animatedValue} total={data.length} />,
+    ({ data, animatedIndex }) => <Pagination animatedIndex={animatedIndex} total={data.length} />,
     [],
   )
   const renderTinyItem = useCallback(
@@ -55,20 +61,20 @@ storiesOf('Poker Story', module).add('Carousal', () => {
     [],
   )
 
-  const renderMainItem = useCallback(({ animatedValue, index }) => {
+  const renderMainItem = useCallback(({ animatedIndex, index }) => {
     const transform = [
       {
-        scale: animatedValue.interpolate({
+        scale: interpolate(animatedIndex, {
           inputRange: [index - 1, index, index + 1],
           outputRange: [0.75, 1, 0.75],
-          extrapolate: 'clamp',
+          extrapolate: Extrapolate.CLAMP,
         }),
       },
       {
-        translateX: animatedValue.interpolate({
+        translateX: interpolate(animatedIndex, {
           inputRange: [index - 1, index, index + 1],
           outputRange: [-50, 0, 50],
-          extrapolate: 'clamp',
+          extrapolate: Extrapolate.CLAMP,
         }),
       },
     ]

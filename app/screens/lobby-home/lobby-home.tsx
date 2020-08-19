@@ -1,6 +1,7 @@
 import React, { FunctionComponent, useCallback, useEffect } from 'react'
-import { Animated, InteractionManager, StatusBar, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, StatusBar, TouchableOpacity, View } from 'react-native'
 import Svg, { Ellipse } from 'react-native-svg'
+import Animated from 'react-native-reanimated'
 import { DrawerActions, TabActions, useIsFocused, useNavigation } from '@react-navigation/native'
 
 import { CardView, Carousel, IconHeader, Pagination, ScreenHeader } from '../../components'
@@ -11,6 +12,11 @@ import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { MainCard, TinyCard } from './components'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
+
+const {
+  interpolate,
+  Extrapolate,
+} = Animated
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -53,20 +59,20 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   }, [])
 
   const renderMainItem = useCallback(
-    ({ item, animatedValue, index }) => {
+    ({ item, animatedIndex, index }) => {
       const transform = [
         {
-          scale: animatedValue.interpolate({
+          scale: interpolate(animatedIndex, {
             inputRange: [index - 1, index, index + 1],
             outputRange: [0.75, 1, 0.75],
-            extrapolate: 'clamp',
+            extrapolate: Extrapolate.CLAMP,
           }),
         },
         {
-          translateX: animatedValue.interpolate({
+          translateX: interpolate(animatedIndex, {
             inputRange: [index - 1, index, index + 1],
             outputRange: [-50, 0, 50],
-            extrapolate: 'clamp',
+            extrapolate: Extrapolate.CLAMP,
           }),
         },
       ]
@@ -109,7 +115,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const renderTinyItem = useCallback(({ item }) => <TinyCard preset={item} />, [])
 
   const renderTinyPagination = useCallback(
-    ({ data, animatedValue }) => <Pagination animatedValue={animatedValue} total={data.length} />,
+    ({ data, animatedIndex }) => <Pagination animatedIndex={animatedIndex} total={data.length} />,
     [],
   )
 

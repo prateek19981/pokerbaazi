@@ -1,12 +1,13 @@
 import React from 'react'
-import { Animated, ViewStyle } from 'react-native'
+import { ViewStyle } from 'react-native'
+import Animated from 'react-native-reanimated'
 
 export interface BaseParams {
   /**
    * Animated.Value which contains current index value
    * and should be used for animation of items.
    */
-  animatedValue: Animated.AnimatedInterpolation
+  animatedIndex: Animated.Node<number>
 
   /**
    * Width of carousel item.
