@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, memo, useState } from 'react'
+import React, { FunctionComponent as Component, memo, useEffect, useState } from 'react'
 import { Text, View } from 'react-native'
 import { styles } from './table-modals.styles'
 
@@ -49,14 +49,24 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
   const [showGameStats, setGameStats] = useState(false)
   const [tableId, setTableId] = useState<string>('')
   const [gameJoined, setGameJoined] = useState<boolean>(false)
+  const [spectatorModalsDisabled, setSpectatorModalsDisabled] = useState<boolean>(false)
+  const [spectatorButtonDisabled, setSpectatorButtonDisabled] = useState<boolean>(false)
+  const [playerButtonDisabled, setPlayerButtonDisabled] = useState<boolean>(false)
   const store = useStores()
+
+  useEffect(() => {
+    // return () => tableId && store.removeGameTableConnection(tableId)
+  }, [])
 
   const joinSpectatorHandler = async () => {
     if (store.isLoggedIn) {
       try {
         const tableConnectionId = await store.createGameTableConnection(roomId, serverId, tournamentId, gameType)
+
         await store.CashGameStore.groups.fetch()
         setTableId(tableConnectionId.toString())
+        setSpectatorModalsDisabled(true)
+        setSpectatorButtonDisabled(true)
       } catch (error) {
         console.error('Error at joinSpectatorHandler: ', error)
       }
@@ -66,18 +76,35 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
   const joinPlayerHandler = async () => {
     if (store.isLoggedIn) {
       try {
-        const tableConnectionId = await store.createGameTableConnection(roomId, serverId, tournamentId, gameType)
         await store.CashGameStore.groups.fetch()
-        const gameTable = store.GameTables.get(tableConnectionId.toString())
-        const tableConnector = gameTable.tableConnector
-        tableConnector.on('reserveSeat', async data => {
-          await gameTable.joinGame(0, 100, true)
-        })
-        tableConnector.on('userJoinGame', async data => {
-          setGameJoined(true)
-        })
-        await gameTable.reserveSeat(0, true)
-        setTableId(tableConnectionId.toString())
+        if (!store.CashGameStore.groups.isLoading) {
+          const group = store.CashGameStore.groups.list[0]
+          if (!store.CashGameStore.tables.isLoading) {
+            await store.CashGameStore.tables.getCashGameTableList(group.gameId, 1, group.coinType, group.bigBlind)
+
+            const table = store.CashGameStore.tables.list[0]
+
+            const tableConnectionId = await store.createGameTableConnection(
+              table.roomId,
+              table.serverId,
+              table.tournamentId,
+              table.gameType,
+            )
+            const gameTable = store.GameTables.get(tableConnectionId.toString())
+            const tableConnector = gameTable.tableConnector
+            await gameTable.reserveSeat(0, true)
+            setTableId(tableConnectionId.toString())
+            setSpectatorModalsDisabled(false)
+            setPlayerButtonDisabled(true)
+          }
+        }
+
+        // tableConnector.on('reserveSeat', async data => {
+        //   await gameTable.joinGame(0, 100, true)
+        // })
+        // tableConnector.on('userJoinGame', async data => {
+        //   setGameJoined(true)
+        // })
       } catch (error) {
         console.error('Error at joinPlayerHandler: ', error)
       }
@@ -235,6 +262,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
             setModalLayer(false)
             setAddonPopup(true)
           }}
+          disabled={spectatorModalsDisabled}
         />
         <Button
           title="Double Rebuy"
@@ -243,6 +271,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
             setModalLayer(false)
             setDoubleRebuyPopup(true)
           }}
+          disabled={spectatorModalsDisabled}
         />
         <Button
           title="Break"
@@ -316,6 +345,23 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
             setGameStats(true)
           }}
         />
+      </View>
+      <View style={{ justifyContent: 'space-evenly' }}>
+        <Text style={{ textAlign: 'center', paddingVertical: 15 }}>Join table as a Spectator/Player.</Text>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center' }}>
+          <Button
+            containerStyle={{ width: 120, marginVertical: 5, marginRight: 5 }}
+            title={'Spectator'}
+            onPress={joinSpectatorHandler}
+            disabled={spectatorButtonDisabled}
+          />
+          <Button
+            containerStyle={{ width: 120, marginVertical: 5, marginLeft: 5 }}
+            title={'Player'}
+            onPress={joinPlayerHandler}
+            disabled={playerButtonDisabled}
+          />
+        </View>
       </View>
     </View>
   )
