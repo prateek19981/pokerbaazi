@@ -15,6 +15,6 @@ export const styles = StyleSheet.create({
   },
   shadow: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: colors.palette.black,
+    backgroundColor: colors.palette.black25,
   },
 })

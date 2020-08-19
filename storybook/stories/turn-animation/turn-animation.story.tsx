@@ -6,7 +6,7 @@ import { Button } from 'react-native-elements'
 import Card from './components/card-turn'
 import { CardType } from './components/card.props'
 import { translateZ } from './components/animated'
-import { StyleSheet, Animated, TouchableOpacity, View, ViewStyle } from 'react-native'
+import { StyleSheet, Animated, TouchableOpacity, View, ViewStyle, Easing } from 'react-native'
 import { colors } from '../../../app/theme'
 
 declare const module
@@ -166,10 +166,25 @@ export const TurnAnimation: React.FunctionComponent = () => {
     }
   }
 
+  const runAnimation = (value) => {
+    Animated.timing(value, {
+      toValue: 1,
+      duration: 500,
+      easing: Easing.out(Easing.ease),
+      useNativeDriver: true,
+    }).start(() => {
+      Animated.timing(value, {
+        toValue: 2,
+        duration: 750,
+        useNativeDriver: true,
+      }).start()
+    })
+  }
+
   const renderCard = (card, index) => {
     const animatedValue = turnValue
     return (
-      <View style={{ flex: 1 }} key={`index-${index}`}>
+      <View key={`index-${index}`}>
         <Card
           {...size}
           scaleRatio={scaleRatio}
@@ -201,13 +216,13 @@ export const TurnAnimation: React.FunctionComponent = () => {
   return (
     <>
       {
-        renderCard({ value: 10, suit: 'clubs' }, 3)
+        renderCard({ value: 'ACE', suit: 'CLUBS' }, 3)
       }
       <Story>
         <UseCase>
           <Button
             title="Turn animation"
-            onPress={() => console.warn('click')}
+            onPress={() => runAnimation(turnValue)}
             containerStyle={{ margin: 10 }}
           />
         </UseCase>

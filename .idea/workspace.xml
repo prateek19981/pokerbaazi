@@ -20,80 +20,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c8dc730a-d227-44f3-9176-12c3df0205a7" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/back.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-10.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-2.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-3.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-4.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-5.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-6.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-7.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-8.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-9.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-ace.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-front.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-jack.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-king.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-queen.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-unknown.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-10.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-2.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-3.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-4.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-5.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-6.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-7.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-8.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-9.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-ace.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-front.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-jack.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-king.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-queen.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-unknown.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/front.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-10.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-2.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-3.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-4.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-5.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-6.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-7.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-8.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-9.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-ace.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-front.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-jack.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-king.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-queen.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-unknown.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/joker-black.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/joker-red.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-10.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-2.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-3.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-4.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-5.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-6.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-7.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-8.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-9.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-ace.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-front.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-jack.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-king.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-queen.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-unknown.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/animated.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/card-turn.styles.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/card-turn.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/card.props.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/create-card-view.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/image.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/map.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/turn-animation.story.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storybook/storybook-registry.ts" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/storybook-registry.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/theme/palette.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/theme/palette.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/turn-animation/components/card-turn.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/card-turn.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/turn-animation/components/card-turn.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/card-turn.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/turn-animation/turn-animation.story.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/turn-animation.story.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

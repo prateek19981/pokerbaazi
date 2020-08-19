@@ -1,5 +1,5 @@
 import React, { useRef, memo } from 'react'
-import { Animated } from 'react-native'
+import { Animated, Text } from 'react-native'
 
 import CardImage from './image'
 import { translateZ, getY, sin } from './animated'
@@ -67,8 +67,6 @@ function CardTurn({
 
   const opacity = sin(_animatedValue)
 
-  // return (<Animated.View />)
-
   return (
     <Animated.View style={[styles.card, size, style]}>
       <Animated.View style={[styles.back, { transform: faceTransform }]}>
@@ -80,10 +78,10 @@ function CardTurn({
       </Animated.View>
 
       <Animated.View style={[styles.face, { transform: backTransform }]}>
-        {/* <CardImage */}
-        {/*  size={size} */}
-        {/*  {...props} */}
-        {/* /> */}
+        <CardImage
+          size={size}
+          {...props}
+        />
         <Animated.View
           style={[styles.shadow, { opacity, borderRadius: size.radius }]}/>
       </Animated.View>
