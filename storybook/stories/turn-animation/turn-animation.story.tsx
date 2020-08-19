@@ -221,8 +221,13 @@ export const TurnAnimation: React.FunctionComponent = () => {
       <Story>
         <UseCase>
           <Button
-            title="Turn animation"
+            title="Run animation"
             onPress={() => runAnimation(turnValue)}
+            containerStyle={{ margin: 10 }}
+          />
+          <Button
+            title="Reset animation"
+            onPress={() => turnValue.setValue(0)}
             containerStyle={{ margin: 10 }}
           />
         </UseCase>
