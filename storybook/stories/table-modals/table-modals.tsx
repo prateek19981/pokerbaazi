@@ -1,5 +1,6 @@
 import React, { FunctionComponent as Component, memo, useEffect, useState } from 'react'
 import { ScrollView, Text, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 import { styles } from './table-modals.styles'
 import { hash } from '@utils'
 import { Button } from 'react-native-elements'
@@ -30,7 +31,7 @@ const serverId = 1
 const tournamentId = 1
 const gameType = 1
 
-export const TableModals: Component<TableModalsProps> = memo(props => {
+export const TableModals: Component<TableModalsProps> = memo(observer(props => {
   const [showOpponentPopup, setOpponentPopup] = useState(false)
   const [showSelfPopup, setSelfPopup] = useState(false)
   const [showModalLayer, setModalLayer] = useState(false)
@@ -54,6 +55,14 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
   const [playerButtonDisabled, setPlayerButtonDisabled] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(false)
   const store = useStores()
+  const gameTable = tableId && store.GameTables.get(tableId)
+  // @ts-ignore
+  const opponentIcon = () => {
+    if (gameTable && gameTable.seatInfoDataList.length) {
+      return 'avatar-' + (gameTable.seatInfoDataList[0].avatarId % 8)
+    }
+    return 'avatar-0'
+  }
 
   useEffect(() => {
     (async () => {
@@ -173,6 +182,9 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
             setOpponentPopup(!showOpponentPopup)
           }}
           tableId={tableId}
+          userNickName={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].userName}
+          userLevelText={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].level}
+          userAvatarIcon={opponentIcon()}
         />
       </View>
       <View style={{ opacity: showSelfPopup ? 1 : 0 }}>
@@ -182,6 +194,9 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           visible={showSelfPopup}
           toggleModal={() => setSelfPopup(!showSelfPopup)}
           tableId={tableId}
+          userNickName={store.UserInfoStore.userNickname}
+          userLevelText={store.UserInfoStore.userLevel}
+          userAvatarIcon={store.UserInfoStore.avatarImage}
         />
       </View>
       <View style={{ opacity: showTopupPopup ? 1 : 0 }}>
@@ -249,10 +264,10 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
         />
       </View>
       <View style={{ opacity: showCommonPopup ? 1 : 0 }}>
-        <TableModalCommon visible={showCommonPopup} toggleModal={() => setCommonPopup(!showCommonPopup)} />
+        <TableModalCommon visible={showCommonPopup} toggleModal={() => setCommonPopup(!showCommonPopup)}/>
       </View>
       <View style={{ opacity: showThemePopup ? 1 : 0 }}>
-        <TableModalTheme visible={showThemePopup} toggleModal={() => setThemePopup(!showThemePopup)} />
+        <TableModalTheme visible={showThemePopup} toggleModal={() => setThemePopup(!showThemePopup)}/>
       </View>
       <View style={{ opacity: showMiniLobbyPopup ? 1 : 0 }}>
         <TableModalMiniTourney
@@ -390,4 +405,4 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
       </View>
     </ScrollView>
   )
-})
+}))

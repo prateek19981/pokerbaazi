@@ -162,7 +162,7 @@ export const getSeatInfo = res => {
       caption: res[value].userAction === null ? getCaption(res[value], res[value].status) : res[value].userAction,
       avatarId: res[value].avatarNumber,
       playerId: res[value].userId,
-      level: res[value].tierLevelName,
+      level: res[value].tierLevelName
     })
   }
   return { seatInfoDataList: seatInfo.sort(compare) }

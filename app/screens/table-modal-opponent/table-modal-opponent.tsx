@@ -4,23 +4,61 @@ import PlayerIcon from './assets/player-icon.svg'
 import InfoIcon from './assets/info-icon.svg'
 import Emoji from './assets/emoji.svg'
 import * as Progress from 'react-native-progress'
-import { CardView } from '@components'
+import { CardView, IconAvatar, LottieView } from '@components'
 import Modal from 'react-native-modal'
 import { styles } from './table-modal-opponent.styles'
 import { TableModalOpponentProps } from './table-modal-opponent.props'
 import Preset from './table-modal-opponent.presets'
 import { colors } from '@theme'
 import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
 const colorTickGameTable = require('./assets/color-tick-game-table.png')
 const sunFlare = require('./assets/sun-flare.png')
 
-export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props => {
+export const TableModalOpponent: Component<TableModalOpponentProps> = memo(observer(props => {
   const [headerActive, setHeaderActive] = useState('stats')
   const [colorActive, setColorActive] = useState(colors.palette.blueBF)
   const [inputPopup, setInputPopup] = useState(false)
+  const [playerNotes, setPlayerNotes] = useState('')
   const store = useStores()
   const tableId = props.tableId
+  const gameTable = tableId && store.GameTables.get(tableId)
+  const { userAvatarIcon = 'avatar-0', userLevelText = '-', userNickName } = props
+
+  const colorLiterals = [
+    {
+      colorActive: styles.YellowBg,
+      colorId: 0
+    },
+    {
+      colorActive: styles.OrangeBg,
+      colorId: 1
+    },
+    {
+      colorActive: styles.RedBg,
+      colorId: 2
+    },
+    {
+      colorActive: styles.PinkBg,
+      colorId: 3
+    },
+    {
+      colorActive: styles.BlueBg,
+      colorId: 4
+    },
+    {
+      colorActive: styles.TurquoiseBg,
+      colorId: 5
+    },
+  ]
+
+  const playerNotesHandler = () => {
+    const color = colorLiterals.find(item => item.colorActive.backgroundColor === colorActive)
+    // @ts-ignore
+    gameTable && gameTable.updatePlayerNotes(userNickName, playerNotes, 'add', gameTable.roomId, color.colorId, 'ADD_PLAYER')
+    setInputPopup(false)
+  }
 
   const tourneyProgress = () => (
     <View style={styles.TourneyProgressView}>
@@ -63,19 +101,19 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
         <Text style={styles.PercentageText}>74%</Text>
         <Text style={styles.CategoryText}>VPIP</Text>
       </View>
-      <View style={styles.Separator} />
+      <View style={styles.Separator}/>
 
       <View style={styles.SeparateStatView}>
         <Text style={styles.PercentageText}>58%</Text>
         <Text style={styles.CategoryText}>PFR</Text>
       </View>
-      <View style={styles.Separator} />
+      <View style={styles.Separator}/>
 
       <View style={styles.SeparateStatView}>
         <Text style={styles.PercentageText}>46%</Text>
         <Text style={styles.CategoryText}>3-Bet</Text>
       </View>
-      <View style={styles.Separator} />
+      <View style={styles.Separator}/>
 
       <View style={styles.SeparateStatView}>
         <Text style={styles.PercentageText}>3%</Text>
@@ -90,19 +128,19 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
         <Text style={styles.PercentageText}>74%</Text>
         <Text style={styles.CategoryText}>C-Bet</Text>
       </View>
-      <View style={styles.Separator} />
+      <View style={styles.Separator}/>
 
       <View style={styles.SeparateStatView}>
         <Text style={styles.PercentageText}>58%</Text>
         <Text style={styles.CategoryText}>Fold to C-Bet</Text>
       </View>
-      <View style={styles.Separator} />
+      <View style={styles.Separator}/>
 
       <View style={styles.SeparateStatView}>
         <Text style={styles.PercentageText}>46%</Text>
         <Text style={styles.CategoryText}>Steal</Text>
       </View>
-      <View style={styles.Separator} />
+      <View style={styles.Separator}/>
 
       <View style={styles.SeparateStatView}>
         <Text style={styles.PercentageText}>3%</Text>
@@ -113,53 +151,12 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
 
   const colorTag = () => (
     <View style={styles.ColorContainer}>
-      <TouchableOpacity
-        onPress={() => setColorActive(colors.palette.yellowE3)}
-        activeOpacity={1}
-        style={[styles.ColorTag, styles.YellowBg]}
-      >
-        {colorActive === colors.palette.yellowE3 ? <Image source={colorTickGameTable} /> : null}
-      </TouchableOpacity>
-
-      <TouchableOpacity
-        onPress={() => setColorActive(colors.palette.orange23)}
-        activeOpacity={1}
-        style={[styles.ColorTag, styles.OrangeBg]}
-      >
-        {colorActive === colors.palette.orange23 ? <Image source={colorTickGameTable} /> : null}
-      </TouchableOpacity>
-
-      <TouchableOpacity
-        onPress={() => setColorActive(colors.palette.red45)}
-        activeOpacity={1}
-        style={[styles.ColorTag, styles.RedBg]}
-      >
-        {colorActive === colors.palette.red45 ? <Image source={colorTickGameTable} /> : null}
-      </TouchableOpacity>
-
-      <TouchableOpacity
-        onPress={() => setColorActive(colors.palette.pink87)}
-        activeOpacity={1}
-        style={[styles.ColorTag, styles.PinkBg]}
-      >
-        {colorActive === colors.palette.pink87 ? <Image source={colorTickGameTable} /> : null}
-      </TouchableOpacity>
-
-      <TouchableOpacity
-        onPress={() => setColorActive(colors.palette.blueBF)}
-        activeOpacity={1}
-        style={[styles.ColorTag, styles.BlueBg]}
-      >
-        {colorActive === colors.palette.blueBF ? <Image source={colorTickGameTable} /> : null}
-      </TouchableOpacity>
-
-      <TouchableOpacity
-        onPress={() => setColorActive(colors.palette.turquoiseBF)}
-        activeOpacity={1}
-        style={[styles.ColorTag, styles.TurquoiseBg]}
-      >
-        {colorActive === colors.palette.turquoiseBF ? <Image source={colorTickGameTable} /> : null}
-      </TouchableOpacity>
+      {colorLiterals.map((item, index) => {
+        return <TouchableOpacity key={item.colorId} onPress={() => setColorActive(item.colorActive.backgroundColor)} activeOpacity={1} style={[styles.ColorTag, item.colorActive]}>
+          {colorActive === item.colorActive.backgroundColor ? <Image source={colorTickGameTable}/> : null}
+        </TouchableOpacity>
+      },
+      )}
     </View>
   )
 
@@ -184,7 +181,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
     >
       <View style={styles.NotesInputContainer}>
         <View style={styles.NotesHeader}>
-          <Text style={styles.UserDetailText}>QueensBoulevard</Text>
+          <Text style={styles.UserDetailText}>{userNickName}</Text>
         </View>
         <TouchableOpacity activeOpacity={1} style={styles.NotesTextInput}>
           <TextInput
@@ -194,29 +191,25 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
             placeholder={'Type here for player notes'}
             style={[styles.Input, { color: colorActive }]}
             placeholderTextColor={colors.palette.grey83}
+            value={playerNotes}
+            onChangeText={(text) => setPlayerNotes(text)}
           />
         </TouchableOpacity>
         <Text style={styles.StaticNoteText}>Maximum characters allowed for notes is 250 characters</Text>
 
         <View style={styles.ButtonContainer}>
-          <TouchableOpacity activeOpacity={0.6}>
-            <CardView style={styles.CancelButton}>
-              cornerOverlap={true}
-              cornerRadius={4}
-              setClipChildren={true}
-              cardElevation={2}
-              cardMaxElevation={2}
+          <TouchableOpacity activeOpacity={0.6} onPress={() => setInputPopup(false)}>
+            <CardView
+              style={styles.CancelButton}
+            >
               <Text style={styles.ButtonText}>Cancel</Text>
             </CardView>
           </TouchableOpacity>
 
-          <TouchableOpacity activeOpacity={0.6} style={styles.SaveContainer}>
-            <CardView style={styles.SaveButton}>
-              cornerOverlap={true}
-              cornerRadius={4}
-              setClipChildren={true}
-              cardElevation={2}
-              cardMaxElevation={2}
+          <TouchableOpacity activeOpacity={0.6} style={styles.SaveContainer} onPress={playerNotesHandler}>
+            <CardView
+              style={styles.SaveButton}
+            >
               <Text style={styles.ButtonText}>Save</Text>
             </CardView>
           </TouchableOpacity>
@@ -225,19 +218,42 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
     </Modal>
   )
 
-  const renderItem = () => (
-    <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer}>
+  const lottiesRef = Preset.lottie.map(() => ({
+    ref: useRef(null),
+  }))
+
+  const smileyHandler = (smileyId, index) => {
+    lottiesRef[index].ref.current.play()
+    gameTable && gameTable.sendSmiley(smileyId)
+  }
+
+  const renderItem = ({ item, index }) => (
+    <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => smileyHandler(item.id, index)}>
       <View style={styles.EmojiView}>
-        <Emoji />
+        <LottieView
+          ref={lottiesRef[index].ref}
+          style={styles.LottieIcon}
+          source={item.source}
+          loop={false}
+        />
       </View>
     </TouchableOpacity>
   )
 
   const lottieContainer = () => (
     <View style={styles.LottieContainer}>
-      <FlatList data={Preset.lottie} numColumns={4} renderItem={renderItem} keyExtractor={item => item.id.toString()} />
+      <FlatList data={Preset.lottie} numColumns={4} renderItem={renderItem} keyExtractor={item => item.id.toString()}/>
     </View>
   )
+
+  const getUserAvatarComponent = () => (
+    <IconAvatar
+      activeOpacity={1}
+      icon={userAvatarIcon}
+      style={styles.PlayerIconStyle}
+    />
+  )
+
   return inputPopup !== true ? (
     <Modal
       backdropColor={colors.palette.black90}
@@ -261,13 +277,14 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
         <View style={styles.UserDetailContainer}>
           <View style={styles.SubUserDetailContainer}>
             <View style={styles.ImageContainer}>
-              <View style={styles.BlackImageContainer} />
-              <PlayerIcon style={styles.PlayerIconStyle} />
-              <Image source={sunFlare} />
+              <View style={styles.BlackImageContainer}/>
+              {/* <PlayerIcon style={styles.PlayerIconStyle} /> */}
+              {getUserAvatarComponent()}
+              <Image source={sunFlare}/>
             </View>
             <View style={styles.UserDetailView}>
               <Text style={styles.UserDetailText}>
-                Baazigar21 <Text style={styles.UserGroupText}>(Gold)</Text>
+                {userNickName} <Text style={styles.UserGroupText}>({userLevelText})</Text>
               </Text>
               <View style={styles.DeviceDetailContainer}>
                 <Text style={styles.UserDetailText}>New Delhi</Text>
@@ -277,33 +294,37 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
           </View>
         </View>
 
-        <View style={styles.StatisticHeader}>
-          <TouchableOpacity activeOpacity={1} onPress={() => setHeaderActive('stats')} style={styles.StatsFirstHeader}>
-            <View style={styles.RowContainer}>
-              <Text style={styles.UserDetailText}>
-                {props.routeName === 'CashGame' ? 'Cash Game Stats' : 'Tournament Stats'}
-              </Text>
-              <InfoIcon style={styles.InfoIconStyles} />
-            </View>
-            {headerActive === 'stats' ? <View style={styles.BlueBarView} /> : null}
-          </TouchableOpacity>
-          <TouchableOpacity
-            activeOpacity={1}
-            onPress={() => setHeaderActive('achievements')}
-            style={styles.StatsSecondHeader}
-          >
-            <Text style={styles.UserDetailText}>Achievements</Text>
-            {headerActive !== 'stats' ? <View style={styles.BlueBarView} /> : null}
-          </TouchableOpacity>
-        </View>
+        {/* <View style={styles.StatisticHeader}> */}
+        {/*  <TouchableOpacity */}
+        {/*    activeOpacity={1} */}
+        {/*    onPress={() => setHeaderActive('stats')} */}
+        {/*    style={styles.StatsFirstHeader} */}
+        {/*  > */}
+        {/*    <View style={styles.RowContainer}> */}
+        {/*      <Text style={styles.UserDetailText}> */}
+        {/*        {props.routeName === 'CashGame' ? 'Cash Game Stats' : 'Tournament Stats'} */}
+        {/*      </Text> */}
+        {/*      <InfoIcon style={styles.InfoIconStyles}/> */}
+        {/*    </View> */}
+        {/*    {headerActive === 'stats' ? <View style={styles.BlueBarView}/> : null} */}
+        {/*  </TouchableOpacity> */}
+        {/*  <TouchableOpacity */}
+        {/*    activeOpacity={1} */}
+        {/*    onPress={() => setHeaderActive('achievements')} */}
+        {/*    style={styles.StatsSecondHeader} */}
+        {/*  > */}
+        {/*    <Text style={styles.UserDetailText}>Achievements</Text> */}
+        {/*    {headerActive !== 'stats' ? <View style={styles.BlueBarView}/> : null} */}
+        {/*  </TouchableOpacity> */}
+        {/* </View> */}
 
-        <View style={styles.StatisticContainer}>
-          <View style={styles.SubStatContainer}>
-            {firstStatisticsRow()}
-            {secondStatisticRow()}
-          </View>
-          {props.routeName === 'CashGame' ? cashGameProgress() : tourneyProgress()}
-        </View>
+        {/* <View style={styles.StatisticContainer}> */}
+        {/*  <View style={styles.SubStatContainer}> */}
+        {/*    {firstStatisticsRow()} */}
+        {/*    {secondStatisticRow()} */}
+        {/*  </View> */}
+        {/*  {props.routeName === 'CashGame' ? cashGameProgress() : tourneyProgress()} */}
+        {/* </View> */}
 
         {props.keyName === 'opponent' ? (
           <View>
@@ -312,7 +333,8 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
             </View>
             <View style={styles.NotesContainer}>
               <TouchableOpacity onPress={() => setInputPopup(true)} activeOpacity={1} style={styles.NotesInput}>
-                <Text style={styles.NotesPlaceholder}>Type here for player notes</Text>
+                <Text
+                  style={styles.NotesPlaceholder}>{playerNotes.length > 0 ? playerNotes : 'Type here for player notes'}</Text>
               </TouchableOpacity>
               {colorTag()}
               <Text style={styles.StaticText}>You can color tag this player</Text>
@@ -326,4 +348,4 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(props
   ) : (
     notesInputContainer()
   )
-})
+}))

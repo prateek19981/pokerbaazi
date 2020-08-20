@@ -309,7 +309,7 @@ export const tableActions = self => {
     message: string,
     type: string,
     room: object,
-    session: string,
+    // session: string,
     color: string,
     clickAction: string,
   ) {

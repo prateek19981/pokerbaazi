@@ -5,6 +5,7 @@ import { IconAvatarProps } from './icon-avatar.props'
 import { styles } from './icon-avatar.styles'
 
 const icons = {
+  'avatar-0': require('./assets/avatar-0.png'),
   'avatar-1': require('./assets/avatar-1.png'),
   'avatar-2': require('./assets/avatar-2.png'),
   'avatar-3': require('./assets/avatar-3.png'),
