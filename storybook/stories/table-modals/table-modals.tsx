@@ -1,9 +1,10 @@
 import React, { FunctionComponent as Component, memo, useEffect, useState } from 'react'
 import { Text, View } from 'react-native'
 import { styles } from './table-modals.styles'
-
+import { hash } from '@utils'
 import { Button } from 'react-native-elements'
-
+import { useStores } from '@models'
+import { colors } from '@theme'
 import {
   TableModalAddon,
   TableModalCommon,
@@ -14,18 +15,17 @@ import {
   TableModalSettings,
   TableModalTheme,
   TableModalTopup,
+  TableModalTourney,
   TableModalTourneyBreak,
   TableModalTourneyRebuy,
-  TableModalTourney,
 } from '../../../app/screens'
-import { useStores } from '@models'
 
 interface TableModalsProps {
   visible: boolean
   toggleModal: () => void
 }
 
-const roomId = 100406
+const roomId = 103339
 const serverId = 1
 const tournamentId = 1
 const gameType = 1
@@ -52,51 +52,95 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
   const [spectatorModalsDisabled, setSpectatorModalsDisabled] = useState<boolean>(false)
   const [spectatorButtonDisabled, setSpectatorButtonDisabled] = useState<boolean>(false)
   const [playerButtonDisabled, setPlayerButtonDisabled] = useState<boolean>(false)
+  const [loading, setLoading] = useState<boolean>(false)
   const store = useStores()
 
-  const joinSpectatorHandler = async () => {
-    if (store.isLoggedIn) {
-      try {
-        const tableConnectionId = await store.createGameTableConnection(roomId, serverId, tournamentId, gameType)
+  useEffect(() => {
+    ;(async () => {
+      if (store.isLoggedIn) {
+        try {
+          const tableConnectionId = await store.createGameTableConnection(roomId, tournamentId, serverId, gameType)
+          setTableId(tableConnectionId.toString())
+        } catch (error) {
+          console.error('Error at joinSpectatorHandler: ', error)
+        }
+      }
+    })()
 
-        await store.CashGameStore.groups.fetch()
-        setTableId(tableConnectionId.toString())
-        setSpectatorModalsDisabled(true)
-        setSpectatorButtonDisabled(true)
-      } catch (error) {
-        console.error('Error at joinSpectatorHandler: ', error)
+    return () => {
+      const table = store.GameTables.get(tableId)
+
+      store.removeGameTableConnection(hash(`table-${roomId}-${tournamentId}-${serverId}-${gameType}`))
+    }
+  }, [])
+
+  // @ts-ignore
+  async function getTable(table) {
+    let found
+    for (let k = 0; k < table.length; k++) {
+      const ele = table[k]
+      if (ele.maxPlayersCount > ele.currentPlayersCount) {
+        const tableConnectionId = await store.createGameTableConnection(
+          ele.roomId,
+          ele.tournamentId,
+          +ele.serverId,
+          ele.gameType,
+        )
+        const gameTable = store.GameTables.get(tableConnectionId.toString())
+        for (let i = 0; i < ele.maxPlayersCount; i++) {
+          found = true
+          for (let j = 0; j < gameTable.seatInfoDataList.length; j++) {
+            if (i === gameTable.seatInfoDataList[j].seatId) {
+              found = false
+              break
+            }
+          }
+          if (found) {
+            store.removeGameTableConnection(
+              hash(`table-${ele.roomId}-${ele.tournamentId}-${Number(ele.serverId)}-${ele.gameType}`),
+            )
+            return { table: ele, seatIndex: i }
+          }
+        }
       }
     }
   }
 
   const joinPlayerHandler = async () => {
-    if (store.isLoggedIn) {
-      try {
-        await store.CashGameStore.groups.fetch()
-        if (!store.CashGameStore.groups.isLoading) {
-          const group = store.CashGameStore.groups.list[0]
-          if (!store.CashGameStore.tables.isLoading) {
-            await store.CashGameStore.tables.getCashGameTableList(group.gameId, 1, group.coinType, group.bigBlind)
-
-            const table = store.CashGameStore.tables.list[0]
-
-            const tableConnectionId = await store.createGameTableConnection(
-              table.roomId,
-              table.serverId,
-              table.tournamentId,
-              table.gameType,
-            )
-            const gameTable = store.GameTables.get(tableConnectionId.toString())
-            const tableConnector = gameTable.tableConnector
-            await gameTable.reserveSeat(0, true)
-            setTableId(tableConnectionId.toString())
-            setSpectatorModalsDisabled(false)
-            setPlayerButtonDisabled(true)
-          }
+    setLoading(true)
+    try {
+      await store.CashGameStore.groups.subscribe()
+      if (!store.CashGameStore.groups.isLoading) {
+        const group = store.CashGameStore.groups.filteredList[0]
+        if (!store.CashGameStore.tables.isLoading) {
+          await store.CashGameStore.tables.getCashGameTableList(group.gameId, 1, group.coinType, group.bigBlind)
+          const table = store.CashGameStore.tables.filteredList
+          const tableDetails: any = await getTable(table)
+          const tableConnectionId = await store.createGameTableConnection(
+            tableDetails.table.roomId,
+            tableDetails.table.tournamentId,
+            +tableDetails.table.serverId,
+            tableDetails.table.gameType,
+          )
+          const gameTable = store.GameTables.get(tableConnectionId.toString())
+          await gameTable.reserveSeat(tableDetails.seatIndex, true)
+          await gameTable.joinGame(tableDetails.seatIndex, 100, false)
+          setTableId(tableConnectionId.toString())
+          setSpectatorModalsDisabled(false)
+          setPlayerButtonDisabled(true)
         }
-      } catch (error) {
-        console.error('Error at joinPlayerHandler: ', error)
       }
+      setLoading(false)
+    } catch (error) {
+      setLoading(false)
+      console.error('Error at joinPlayerHandler: ', error)
+    }
+  }
+
+  const logoutHandler = async () => {
+    if (store.isLoggedIn) {
+      store.removeGameTableConnection(hash(`table-${roomId}-${tournamentId}-${serverId}-${gameType}`))
+      await store.logout()
     }
   }
   const toggalTourneyBreakModal = () => {
@@ -155,7 +199,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           tableId={tableId}
         />
       </View>
-      <View style={{ opacity: showBreakPopup ? 1 : 0 }}>
+      <View>
         <TableModalTourneyBreak
           addOnBreak={false}
           visible={showBreakPopup}
@@ -326,22 +370,24 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           }}
         />
       </View>
-      <View style={{ justifyContent: 'space-evenly' }}>
-        <Text style={{ textAlign: 'center', paddingVertical: 15 }}>Join table as a Spectator/Player.</Text>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center' }}>
+      <View style={styles.JoinTableContainer}>
+        <Text style={styles.JoinTableLabel}>Join table as a Player.</Text>
+        <View style={styles.PlayerButtonContainer}>
           <Button
-            containerStyle={{ width: 120, marginVertical: 5, marginRight: 5 }}
-            title={'Spectator'}
-            onPress={joinSpectatorHandler}
-            disabled={spectatorButtonDisabled}
-          />
-          <Button
-            containerStyle={{ width: 120, marginVertical: 5, marginLeft: 5 }}
-            title={'Player'}
-            // onPress={joinPlayerHandler}
+            containerStyle={styles.PlayerButton}
+            title="Player"
+            onPress={joinPlayerHandler}
+            loadingStyle={styles.PlayerLoader}
             disabled={playerButtonDisabled}
+            loading={loading}
           />
         </View>
+        <Button
+          containerStyle={styles.LogoutButtonContainer}
+          title="Logout"
+          buttonStyle={styles.LogoutButton}
+          onPress={logoutHandler}
+        />
       </View>
     </View>
   )

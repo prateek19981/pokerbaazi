@@ -14,6 +14,7 @@ function MainTourneyDetailsResponseHandler(response) {
     rank: ele.rank,
     walletAmount: ele.walletAmount,
     userName: ele.userName,
+    bountyAmount: ele.bountyAmount,
   }))
 
   const MainTourneyDetails: any = data.details
@@ -33,6 +34,11 @@ function MainTourneyDetailsResponseHandler(response) {
   res.tourneyStartTime = MainTourneyDetails.tournmentStartTime
   res.lateRegEndLevel = MainTourneyDetails.lateRegEndLevel
   res.tourneyStatus = MainTourneyDetails.tournmentStatus
+  res.smallestStake = +MainTourneyDetails.smallestStake
+  res.largestStake = +MainTourneyDetails.largestStake
+  res.nextLevel = MainTourneyDetails.nextLevel
+  res.entrants = MainTourneyDetails.tournmentRegPlayerCount
+  res.tourneyName = MainTourneyDetails.tournmentName
 
   MainTourneyDetails.nextLevelIn && (res.nextLevelIn = MainTourneyDetails.nextLevelIn)
 

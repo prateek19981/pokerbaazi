@@ -1,131 +1,49 @@
 import React, { FunctionComponent as Component } from 'react'
 import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-// import { observer } from 'mobx-react-lite'
-// import { useStores } from '@models'
 import { styles } from './table-list.styles'
 import { useObserver } from 'mobx-react-lite'
 import PlayerIcon from './assets/playerIcon.svg'
 import { TableListProps } from './table-list.props'
+import { useStores } from '@models'
+import { addKLCToNumber } from '@utils'
 
 const chips = require('./assets/chips.png')
 
-/**
- * This is a React functional component, ready to
- *
- * Component description here for TypeScript tips.
- */
-export const TableList: Component<TableListProps> = (props) => {
-  const {
-    players = 8,
-    min = 5.5,
-    max = 35.56,
-    tableNo = 1
-  } = props
-  // Note: if you want your componeobservernt to refresh when data is updated in the store,
-  // wrap this component in `` like so:
-  // `export const GameTableTablesList = observer(function GameTableTablesList { ... })`
+export const TableList: Component<TableListProps> = props => {
+  const store = useStores()
+  const tableList = store.TourneyStore.MainTourneyDetails.tableList
 
-  // Enable this line to retrieve data from the rootStore (or other store)
-  // const rootStore = useStores()
-  // or
-  // const { otherStore, userStore } = useStores()
-
-  const listData = [
-    {
-      tableNo: tableNo,
-      players: players,
-      min: min,
-      max: max,
-    },
-    {
-      tableNo: tableNo,
-      players: players,
-      min: min,
-      max: max,
-    },
-    {
-      tableNo: tableNo,
-      players: players,
-      min: min,
-      max: max,
-    },
-    {
-      tableNo: tableNo,
-      players: players,
-      min: min,
-      max: max,
-    },
-    {
-      tableNo: tableNo,
-      players: players,
-      min: min,
-      max: max,
-    },
-    {
-      tableNo: tableNo,
-      players: players,
-      min: min,
-      max: max,
-    },
-    {
-      tableNo: tableNo,
-      players: players,
-      min: min,
-      max: max,
-    },
-    {
-      tableNo: tableNo,
-      players: players,
-      min: min,
-      max: max,
-    },
-    {
-      tableNo: tableNo,
-      players: players,
-      min: min,
-      max: max,
-    },
-    {
-      tableNo: tableNo,
-      players: players,
-      min: min,
-      max: max,
-    },
-    {
-      tableNo: tableNo,
-      players: players,
-      min: min,
-      max: max,
-    },
-    {
-      tableNo: tableNo,
-      players: players,
-      min: min,
-      max: max,
-    },
-  ]
+  const addKLC = (value: number) => {
+    const result = value.toString()
+    const len = result.length
+    if (len > 4) {
+      return addKLCToNumber(value)
+    }
+    return result
+  }
 
   const renderItems = () => {
-    return listData.map((item, index) => {
+    return tableList.map((item, index) => {
+      const [skip, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]
       return (
         <View style={styles.CardWrapper} key={index}>
           <View style={styles.CardContainer}>
             <View style={styles.TableDetailsContainer}>
               <View style={styles.TableCircle}>
-                <Text style={styles.TableDetails}>{item.tableNo}</Text>
+                <Text style={styles.TableDetails}>{tableNumber}</Text>
               </View>
             </View>
             <View style={styles.TableDetailsContainer}>
               <View style={styles.TableContentIcon}>
                 <PlayerIcon style={styles.MR5} />
-                <Text style={styles.TableDetails}>{item.players}</Text>
+                <Text style={styles.TableDetails}>{item.playerCount}</Text>
               </View>
             </View>
             <View style={styles.TableDetailsContainer}>
               <View style={styles.TableContentIcon}>
                 <Image source={chips} style={styles.MR5} />
                 <Text style={styles.TableDetails}>
-                  {item.min}K/{item.max}K
+                  {addKLC(item.maxStake)}/{addKLC(item.minStake)}
                 </Text>
               </View>
             </View>
@@ -156,7 +74,7 @@ export const TableList: Component<TableListProps> = (props) => {
           <Text style={styles.TableDetails}>Min/Max</Text>
         </View>
       </View>
-      <ScrollView contentContainerStyle={styles.ContentContainer} >
+      <ScrollView contentContainerStyle={styles.ContentContainer}>
         <TouchableOpacity activeOpacity={1}>{renderItems()}</TouchableOpacity>
       </ScrollView>
     </View>

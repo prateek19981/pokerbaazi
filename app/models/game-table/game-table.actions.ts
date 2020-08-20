@@ -179,10 +179,14 @@ export const tableActions = self => {
     })
   })
 
+  const removeAllListeners = () => {
+    tableConnector.removeAllListeners()
+  }
+
   const init = flow(function*() {
     try {
       yield tableConnector.getSocket()
-      yield tableConnector.init(self.roomId, self.tournamentId, self.serverId, self.gameType, self.lobbyId)
+      yield tableConnector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
     } catch (err) {
       console.error('Could not init(): ', err)
     }
@@ -395,6 +399,7 @@ export const tableActions = self => {
       console.error('Error at reBuyAvailability() in game-table-model ', err)
     }
   })
+
   const setAutoAddOn = flow(function*(seatId) {
     try {
       yield tableConnector.setAutoAddOn(self.roomId, seatId, self.gameType)
@@ -524,6 +529,7 @@ export const tableActions = self => {
     getSimilarTable,
     disconnectGameSocket,
     responseHandler,
+    removeAllListeners,
     resetBadge,
     emitDataToAnimationApi,
     resetPotList,

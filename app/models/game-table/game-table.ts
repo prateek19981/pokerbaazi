@@ -11,6 +11,7 @@ import { ThemeEngineDetailsModel } from './theme-engine'
 import { tableActions } from './game-table.actions'
 import { tableViews } from './game-table.views'
 import { TournamentMessageDetailsModel } from './tournament-message-details'
+import { UserGameStatisticsDetailsModel } from './user-game-statistics'
 
 /**
  * All the states required for the game table.
@@ -177,36 +178,6 @@ export const GameTableModel = types
      * Cards of winner.
      */
     wonHands: types.optional(types.maybeNull(types.number), 0),
-
-    /**
-     * whether to show down or not.
-     */
-    showDown: types.optional(types.maybeNull(types.number), 0),
-
-    /**
-     * Whether to show down or not.
-     */
-    noShowDown: types.optional(types.maybeNull(types.number), 0),
-
-    /**
-     * Whether to se flop or not.
-     */
-    flopSeen: types.optional(types.maybeNull(types.number), 0),
-
-    /**
-     * Whether to se flop or not on small blind.
-     */
-    flopSeenOnSB: types.optional(types.maybeNull(types.number), 0),
-
-    /**
-     * Whether to se flop or not on big blind.
-     */
-    flopSeenOnBB: types.optional(types.maybeNull(types.number), 0),
-
-    /**
-     * Whether to se flop or not on other than big or small blind.
-     */
-    flopSeenOther: types.optional(types.maybeNull(types.number), 0),
 
     /**
      * Total buy in amount of user.
@@ -522,6 +493,11 @@ export const GameTableModel = types
      * Messages details we get in between tournament games.
      */
     tournamentMessageDetails: types.optional(TournamentMessageDetailsModel, {}),
+
+    /**
+     * User statistics of current playing games.
+     */
+    userGameStatisticsDetails: types.optional(UserGameStatisticsDetailsModel, {}),
   })
   .views(tableViews)
   .actions(tableActions)

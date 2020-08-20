@@ -25,6 +25,8 @@ export const MainTourneyDetailsModel = types
     buyIn: 0,
     startingStake: 0,
     averageStake: 0,
+    smallestStake: 0,
+    largestStake: 0,
     breakIn: 0,
     currentLevel: '',
     lateRegEndTime: 0,
@@ -41,6 +43,10 @@ export const MainTourneyDetailsModel = types
     lateRegAvailable: false,
     nextLevelIn: 0,
     tourneyStatus: 0,
+    tourneyName: '',
+    paidPlayers: 0,
+    nextLevel: '',
+    entrants: 0,
   })
   .views(self => ({
     get lobbyConnector() {

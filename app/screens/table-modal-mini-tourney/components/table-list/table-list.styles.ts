@@ -18,9 +18,9 @@ export const styles = StyleSheet.create({
   },
   ContentContainer: {
     flexGrow: 1,
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     backgroundColor: colors.palette.black2D,
-    paddingBottom: 35
+    paddingBottom: 35,
   },
   TableCircle: {
     backgroundColor: colors.palette.black2A,
@@ -65,15 +65,16 @@ export const styles = StyleSheet.create({
     borderRightColor: colors.palette.white,
   },
   Container: {
-    backgroundColor: colors.palette.black2D
+    flex: 1,
+    backgroundColor: colors.palette.black2D,
   },
   MR5: {
-    marginRight: 5
+    marginRight: 5,
   },
   Flex01: {
-    flex: 0.1
+    flex: 0.1,
   },
   H30: {
-    height: 30
-  }
+    height: 30,
+  },
 })

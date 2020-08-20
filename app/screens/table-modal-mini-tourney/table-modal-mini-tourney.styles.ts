@@ -18,10 +18,10 @@ export const styles = StyleSheet.create({
   },
   BottomNavigator: {
     width: 300,
-    height: 100
+    height: 100,
   },
   TabBarIOS: {
-    backgroundColor: colors.palette.black
+    backgroundColor: colors.palette.black,
   },
   TabBarAndroid: {
     paddingBottom: 0,
@@ -35,7 +35,8 @@ export const styles = StyleSheet.create({
   },
   TabBarLabel: {
     fontSize: 12,
+    margin: 0,
     justifyContent: 'center',
-    alignItems: 'center'
-  }
+    alignItems: 'center',
+  },
 })

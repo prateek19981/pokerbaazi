@@ -11,7 +11,8 @@ import { ModalGameTableStatsProps } from './table-modal-game-table-stats.props'
 const stats = require('./assets/stats.png')
 
 const circleRadius = 10
-const pointsToPercentRatio = 2 * Math.PI * circleRadius / 100
+const pointsToPercentRatio = (2 * Math.PI * circleRadius) / 100
+
 // @ts-ignore
 export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = memo(
   observer(props => {
@@ -66,7 +67,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
         <View style={styles.BgContainer}>
           <View>
             <View style={styles.HeaderContainer}>
-              <Image style={styles.TopButtonIcon} source={stats}/>
+              <Image style={styles.TopButtonIcon} source={stats} />
               <Text style={styles.HeaderText}>Game Results</Text>
             </View>
             <View style={styles.AntiBankingTimeContainer}>
@@ -92,7 +93,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
                 bounces={false}
                 keyExtractor={item => item.id}
                 ItemSeparatorComponent={() => {
-                  return <View style={styles.FlatListSeparator}/>
+                  return <View style={styles.FlatListSeparator} />
                 }}
               />
             </View>
@@ -111,12 +112,10 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
                 </View>
               </View>
             </View>
-            <View
-              style={styles.Session}
-            >
+            <View style={styles.Session}>
               <View style={styles.SVG}>
                 <Svg width="100%" height="100%" viewBox="0 0 42 20">
-                  <Circle cx="21" cy="10" r={`${circleRadius}`} strokeWidth="1.5" stroke={colors.palette.red4E}/>
+                  <Circle cx="21" cy="10" r={`${circleRadius}`} strokeWidth="1.5" stroke={colors.palette.red4E} />
                   <Circle
                     cx="21"
                     cy="10"
@@ -186,30 +185,28 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
               {/* </View> */}
               {/* </View> */}
             </View>
-            <View
-              style={styles.CheckBox}
-            >
+            <View style={styles.CheckBox}>
               <View style={styles.mr10}>
                 <View style={styles.SB}>
-                  <View style={styles.ContentSB}/>
+                  <View style={styles.ContentSB} />
                   <Text style={styles.PieChartDiscriptionText}>On SB : 1</Text>
                 </View>
                 <View style={styles.SB}>
-                  <View style={styles.ContentBB}/>
+                  <View style={styles.ContentBB} />
                   <Text style={styles.PieChartDiscriptionText}>On BB : 4</Text>
                 </View>
                 <View style={styles.SB}>
-                  <View style={styles.ContentOthers}/>
+                  <View style={styles.ContentOthers} />
                   <Text style={styles.PieChartDiscriptionText}>Others : 5</Text>
                 </View>
               </View>
               <View style={styles.mr10_}>
                 <View style={styles.SB}>
-                  <View style={styles.ContentSB}/>
+                  <View style={styles.ContentSB} />
                   <Text style={styles.PieChartDiscriptionText}>Showdown : 1</Text>
                 </View>
                 <View style={styles.SB}>
-                  <View style={styles.ContentBB}/>
+                  <View style={styles.ContentBB} />
                   <Text style={styles.PieChartDiscriptionText}>No Showdown : 1</Text>
                 </View>
               </View>

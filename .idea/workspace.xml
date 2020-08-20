@@ -25,9 +25,14 @@
     </select>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c8dc730a-d227-44f3-9176-12c3df0205a7" name="Default Changelist" comment="Add cash navigation. Allow user to join as a player.">
+    <list default="true" id="c8dc730a-d227-44f3-9176-12c3df0205a7" name="Default Changelist" comment="fix">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-tourney-break/table-modal-tourney-break.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-tourney-break/table-modal-tourney-break.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/game-table/game-table.actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/game-table/game-table.actions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/root-store/root-store.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/root-store/root-store.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/ranking-list/ranking-list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/ranking-list/ranking-list.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/connector.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/connector.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/table-events/component/table-events-navigator.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/table-events/component/table-events-navigator.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/table-modals/table-modals.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/table-modals/table-modals.styles.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/storybook/stories/table-modals/table-modals.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/table-modals/table-modals.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -93,7 +98,14 @@
       <option name="project" value="LOCAL" />
       <updated>1597835417504</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="fix">
+      <created>1597913258824</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1597913258824</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -114,13 +126,14 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Intermediate changes" />
-    <option name="LAST_COMMIT_MESSAGE" value="Intermediate changes" />
+    <MESSAGE value="fix" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix" />
   </component>
   <component name="WindowStateProjectService">
-    <state x="380" y="87" key="CommitChangelistDialog2" timestamp="1597835491042">
+    <state x="380" y="87" key="CommitChangelistDialog2" timestamp="1597916681378">
       <screen x="0" y="23" width="1920" height="975" />
     </state>
-    <state x="380" y="87" key="CommitChangelistDialog2/0.23.1920.975@0.23.1920.975" timestamp="1597835491042" />
+    <state x="380" y="87" key="CommitChangelistDialog2/0.23.1920.975@0.23.1920.975" timestamp="1597916681378" />
     <state x="100" y="123" width="1344" height="775" key="DiffContextDialog" timestamp="1597812074216">
       <screen x="0" y="23" width="1920" height="975" />
     </state>
@@ -137,17 +150,17 @@
       <screen x="0" y="23" width="1920" height="975" />
     </state>
     <state x="281" y="149" key="SettingsEditor/0.23.1920.975@0.23.1920.975" timestamp="1597812548845" />
-    <state x="372" y="250" key="Vcs.Push.Dialog.v2" timestamp="1597814128097">
+    <state x="372" y="250" key="Vcs.Push.Dialog.v2" timestamp="1597913281817">
       <screen x="0" y="23" width="1920" height="975" />
     </state>
-    <state x="372" y="250" key="Vcs.Push.Dialog.v2/0.23.1920.975@0.23.1920.975" timestamp="1597814128096" />
+    <state x="372" y="250" key="Vcs.Push.Dialog.v2/0.23.1920.975@0.23.1920.975" timestamp="1597913281817" />
     <state x="478" y="267" width="588" height="486" key="find.popup" timestamp="1597819101914">
       <screen x="0" y="23" width="1920" height="975" />
     </state>
     <state x="478" y="267" width="588" height="486" key="find.popup/0.23.1920.975@0.23.1920.975" timestamp="1597819101914" />
-    <state x="466" y="306" key="git4idea.merge.GitPullDialog" timestamp="1597814111263">
+    <state x="466" y="306" key="git4idea.merge.GitPullDialog" timestamp="1597913266844">
       <screen x="0" y="23" width="1920" height="975" />
     </state>
-    <state x="466" y="306" key="git4idea.merge.GitPullDialog/0.23.1920.975@0.23.1920.975" timestamp="1597814111263" />
+    <state x="466" y="306" key="git4idea.merge.GitPullDialog/0.23.1920.975@0.23.1920.975" timestamp="1597913266844" />
   </component>
 </project>

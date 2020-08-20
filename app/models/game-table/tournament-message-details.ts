@@ -10,6 +10,11 @@ export const TournamentMessageDetailsModel = types.model('TournamentMessageDetai
   modalType: types.optional(types.maybeNull(types.number), 0),
 
   /**
+   * Type of modal to open.
+   */
+  windowType: types.optional(types.maybeNull(types.number), 0),
+
+  /**
    * Remaining minutes of timer.
    */
   remainingMinutes: types.optional(types.maybeNull(types.number), 0),

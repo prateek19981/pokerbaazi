@@ -7,10 +7,11 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.white,
     paddingTop: 9,
+    textAlign: 'center',
   },
   ContentValue: {
     fontSize: 24,
-    color: colors.palette.yellow42
+    color: colors.palette.yellow42,
   },
   ContentContainer: {
     // marginVertical: 16,
@@ -28,37 +29,37 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black11,
   },
   ContentFirstRowContainer: {
-    paddingBottom: 16
+    paddingBottom: 16,
   },
   EntrantsContainer: {
     alignItems: 'center',
-    flex: 1
+    flex: 1,
   },
   InnerContainer: {
     paddingTop: 10,
     flexDirection: 'row',
-    // justifyContent: 'space-between',
+    // justifyContent: 'center',
     // backgroundColor: colors.palette.black11,
     // opacity: 0.5,
   },
   InnerLevel: {
-    paddingTop: 12
+    paddingTop: 12,
   },
   LateRegContainer: {
     alignItems: 'center',
-    flex: 1.2
+    flex: 1.2,
   },
   LevelContainer: {
     alignItems: 'center',
-    flex: 1
+    flex: 1,
   },
   BlindsContainer: {
     alignItems: 'center',
-    flex: 1.2
+    flex: 1.2,
   },
   BountyContainer: {
     paddingBottom: 16,
-    backgroundColor: colors.palette.black11
+    backgroundColor: colors.palette.black11,
   },
   BlindsUpContainer: { flexDirection: 'row', alignItems: 'center' },
   BlindsUpText: { fontSize: 32, lineHeight: 30 },
@@ -68,11 +69,11 @@ export const styles = StyleSheet.create({
   PrizeAmtContainer: { alignItems: 'center', flex: 1.2 },
   Separator: {
     height: 8,
-    backgroundColor: colors.palette.black11
+    backgroundColor: colors.palette.black11,
   },
   PD8: {
     paddingTop: 8,
-    paddingBottom: 8
+    paddingBottom: 8,
   },
   InnerHeader: {
     fontSize: 13,
@@ -86,7 +87,7 @@ export const styles = StyleSheet.create({
     height: 25,
     borderRadius: 4,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   TitleLabel: {
     marginTop: 40,
@@ -98,10 +99,10 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   },
   PD0: {
-    paddingTop: 0
+    paddingTop: 0,
   },
   FS11: {
-    fontSize: 11
+    fontSize: 11,
   },
   Container: {
     // flex: 1,
