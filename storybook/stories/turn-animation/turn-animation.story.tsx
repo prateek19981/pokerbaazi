@@ -3,7 +3,7 @@ import { useState, useRef } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { Button } from 'react-native-elements'
-import Card from './components/card-turn'
+import Card from './components/card'
 import { CardType } from './components/card.props'
 import { translateZ } from './components/animated'
 import { StyleSheet, Animated, TouchableOpacity, View, ViewStyle, Easing } from 'react-native'
@@ -217,7 +217,7 @@ export const CardsBet: React.FunctionComponent = () => {
   return (
     <>
       {
-        renderCard({ value: 'ACE', suit: 'CLUBS' }, 3)
+        renderCard({ value: 'ACE', suit: 'CLUBS' }, 4)
       }
       <Story>
         <UseCase>
