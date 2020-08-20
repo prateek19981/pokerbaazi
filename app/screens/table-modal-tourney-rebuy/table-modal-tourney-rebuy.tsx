@@ -1,5 +1,5 @@
-import React, { FunctionComponent as Component, useCallback, useEffect, useState, memo, useRef } from 'react'
-import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native'
+import React, { FunctionComponent as Component, memo, useCallback, useEffect, useRef, useState } from 'react'
+import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-tourney-rebuy.styles'
 import { RangeSlider } from '../../../app/components/range-slider/range-slider'
 import { debounce } from 'lodash'
@@ -105,7 +105,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
   }
 
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       try {
         await store.CashGameStore.groups.subscribe()
         if (!store.CashGameStore.groups.isLoading) {
