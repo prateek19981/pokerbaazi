@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useState, useRef, forwardRef, Ref, memo, useImperativeHandle } from 'react'
+import { useState, useRef, forwardRef, Ref, memo, useMemo, useImperativeHandle } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { Button } from 'react-native-elements'
@@ -33,7 +33,7 @@ interface Props {
   }>
 }
 
-export const CardsBet: React.FunctionComponent<Props> = forwardRef((props: Props, ref) => {
+export const CardsBet: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
   const [cards, setCards] = useState([
     { value: 'ACE', suit: 'CLUBS' },
     { value: 'ACE', suit: 'CLUBS' },
@@ -244,7 +244,7 @@ export const CardsBet: React.FunctionComponent<Props> = forwardRef((props: Props
     runAnimation(riverValue)
   }
 
-  const resetAnimation = (duration = 700) => {
+  const resetAnimationWithShowCards = (duration = 700) => {
     Animated.parallel(
       [flopValue, turnValue, riverValue].map(value =>
         Animated.timing(value, {
@@ -258,6 +258,12 @@ export const CardsBet: React.FunctionComponent<Props> = forwardRef((props: Props
       turnValue.setValue(0)
       flopValue.setValue(0)
     })
+  }
+
+  const resetAnimation = () => {
+    riverValue.setValue(0)
+    turnValue.setValue(0)
+    flopValue.setValue(0)
   }
 
   useImperativeHandle(ref, () => {
@@ -302,41 +308,49 @@ export const CardsBet: React.FunctionComponent<Props> = forwardRef((props: Props
     )
   }
 
+  // return useMemo(() => (<View style={{ flexDirection: 'row' }}>{cards.map(renderCard)}</View>), [])
   return <View style={{ flexDirection: 'row' }}>{cards.map(renderCard)}</View>
-})
+}))
 
 export const RederContent: React.FunctionComponent = () => {
   let cardsBetRef = useRef(null).current
+  console.warn('Main Container')
+  const [flag, setFlag] = useState(false)
 
   return (
     <>
       <CardsBet ref={ref => (cardsBetRef = ref)} />
-      <Story>
+      <>
         <UseCase>
           <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
             <Button
               title="Flop"
               onPress={() => cardsBetRef.flopRoundAnimation()}
-              containerStyle={{ margin: 10, width: 70 }}
+              containerStyle={{ margin: 5, width: 70 }}
             />
             <Button
               title="Turn"
               onPress={() => cardsBetRef.turnRoundAnimation()}
-              containerStyle={{ margin: 10, width: 70 }}
+              containerStyle={{ margin: 5, width: 70 }}
             />
             <Button
               title="River"
               onPress={() => cardsBetRef.riverRoundAnimation()}
-              containerStyle={{ margin: 10, width: 70 }}
+              containerStyle={{ margin: 5, width: 70 }}
             />
           </View>
           <Button
+            title="Test"
+            onPress={() => setFlag(!flag)}
+            containerStyle={{ marginHorizontal: 40, marginBottom: 5 }}
+          />
+          <Button
             title="Reset animation"
             onPress={() => cardsBetRef.resetAnimation()}
-            containerStyle={{ marginHorizontal: 30 }}
+            containerStyle={{ marginHorizontal: 40 }}
           />
         </UseCase>
-      </Story>
+      </>
 
     </>
   )
