@@ -34,7 +34,6 @@ function catch()
 
 function Install()
 {
-    KillMetro
     cd $FASTLANE_ROOT_PATH
     npm install --no-progress --cache "/Users/${USER}/Bamboo/temp/npm-cache"
     sh ./bin/eject.sh
