@@ -35,35 +35,19 @@ function catch()
 function Install()
 {
     cd $FASTLANE_ROOT_PATH
-    try
-    (
-        KillMetro
-        badge "Build" "Progress" "green" 
-        npm install --no-progress --cache "/Users/${USER}/Bamboo/temp/npm-cache"
-        sh ./bin/eject.sh
-        npx jetify
-        rm -rf ./ios/Pods
-        rm -rf .ios/Podfile.lock
-        pod install --repo-update --project-directory="./ios"
-        cd $FASTLANE_TOOLS_PATH
-        bundle install
-        bundle --version
-        bundle exec fastlane --version
-        mkdir -p ./secrets
-        security -v unlock-keychain -p "${KEYCHAIN_PASSWORD}" "${KEYCHAIN_PATH}"
-        bundle exec fastlane pull_vault
-    )
-    catch || {
-        BUILD_INSTALL_STATUS=false
-    }
-}
-function ArtefactCommon()
-{
-    common="export FASTLANE_TOOLS_PATH=${FASTLANE_TOOLS_PATH};\n"
-    common+="export FASTLANE_ROOT_PATH=${FASTLANE_ROOT_PATH};\n"
-    common+="export BUILD_INSTALL_STATUS=${BUILD_INSTALL_STATUS};\n"
-    common+="export RCT_METRO_PORT=${RCT_METRO_PORT};\n"
-    echo "${common}" > ".common"
+    npm install --no-progress --cache "/Users/${USER}/Bamboo/temp/npm-cache"
+    sh ./bin/eject.sh
+    npx jetify
+    rm -rf ./ios/Pods
+    rm -rf .ios/Podfile.lock
+    pod install --repo-update --project-directory="./ios"
+    cd $FASTLANE_TOOLS_PATH
+    bundle install
+    bundle --version
+    bundle exec fastlane --version
+    mkdir -p ./secrets
+    security -v unlock-keychain -p "${KEYCHAIN_PASSWORD}" "${KEYCHAIN_PATH}"
+    bundle exec fastlane pull_vault
 }
 
 function TestIOS()
