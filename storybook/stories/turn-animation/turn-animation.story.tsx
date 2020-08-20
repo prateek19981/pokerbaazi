@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useState, useRef } from 'react'
+import { useState, useRef, forwardRef, Ref, memo, useImperativeHandle } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { Button } from 'react-native-elements'
@@ -19,8 +19,33 @@ const {
   multiply,
 } = Animated
 
-export const CardsBet: React.FunctionComponent = () => {
+interface Card {
+  suit: string
+  value: string
+}
+
+interface Props {
+  ref: Ref<{
+    flopRoundAnimation: any
+    turnRoundAnimation: any
+    riverRoundAnimation: any
+    resetAnimation: any
+  }>
+}
+
+export const CardsBet: React.FunctionComponent<Props> = forwardRef((props: Props, ref) => {
+  const [cards, setCards] = useState([
+    { value: 'ACE', suit: 'CLUBS' },
+    { value: 'ACE', suit: 'CLUBS' },
+    { value: 'ACE', suit: 'CLUBS' },
+    { value: 'ACE', suit: 'CLUBS' },
+    { value: 'ACE', suit: 'CLUBS' },
+  ])
+
+  const flopValue = useRef(new Animated.Value(0)).current
   const turnValue = useRef(new Animated.Value(0)).current
+  const riverValue = useRef(new Animated.Value(0)).current
+
   const scaleRatio = 1
   const scale = 1 // ratio
   const size = {
@@ -45,8 +70,19 @@ export const CardsBet: React.FunctionComponent = () => {
     return types[index] ? types[index] : types[0]
   }
 
+  const getAnimatedValue = index => {
+    switch (index) {
+      case 4:
+        return riverValue
+      case 3:
+        return turnValue
+      default:
+        return flopValue
+    }
+  }
+
   const getOpacity = index => {
-    const animatedValue = turnValue
+    const animatedValue = getAnimatedValue(index)
 
     switch (index) {
       case 4:
@@ -70,7 +106,7 @@ export const CardsBet: React.FunctionComponent = () => {
   }
 
   const getScale = index => {
-    const animatedValue = turnValue
+    const animatedValue = getAnimatedValue(index)
     let inputRange = []
 
     switch (index) {
@@ -105,7 +141,7 @@ export const CardsBet: React.FunctionComponent = () => {
   }
 
   const getTranslateX = index => {
-    const animatedValue = turnValue
+    const animatedValue = getAnimatedValue(index)
 
     switch (index) {
       case 4:
@@ -148,7 +184,7 @@ export const CardsBet: React.FunctionComponent = () => {
   }
 
   const getTranslateY = index => {
-    const animatedValue = turnValue
+    const animatedValue = getAnimatedValue(index)
 
     switch (index) {
       case 4:
@@ -182,8 +218,60 @@ export const CardsBet: React.FunctionComponent = () => {
     })
   }
 
+  const revealCards = (cards) => {
+    if (cards.length >= 3) {
+      flopValue.setValue(2)
+    }
+
+    if (cards.length >= 4) {
+      turnValue.setValue(2)
+    }
+
+    if (cards.length === 5) {
+      riverValue.setValue(2)
+    }
+  }
+
+  const flopRoundAnimation = () => {
+    runAnimation(flopValue)
+  }
+
+  const turnRoundAnimation = () => {
+    runAnimation(turnValue)
+  }
+
+  const riverRoundAnimation = () => {
+    runAnimation(riverValue)
+  }
+
+  const resetAnimation = (duration = 700) => {
+    Animated.parallel(
+      [flopValue, turnValue, riverValue].map(value =>
+        Animated.timing(value, {
+          toValue: 3,
+          duration,
+          useNativeDriver: true,
+        }),
+      ),
+    ).start(() => {
+      riverValue.setValue(0)
+      turnValue.setValue(0)
+      flopValue.setValue(0)
+    })
+  }
+
+  useImperativeHandle(ref, () => {
+    return {
+      revealCards,
+      flopRoundAnimation,
+      turnRoundAnimation,
+      riverRoundAnimation,
+      resetAnimation,
+    }
+  })
+
   const renderCard = (card, index) => {
-    const animatedValue = turnValue
+    const animatedValue = getAnimatedValue(index)
     return (
       <View key={`index-${index}`}>
         <Card
@@ -214,22 +302,38 @@ export const CardsBet: React.FunctionComponent = () => {
     )
   }
 
+  return <View style={{ flexDirection: 'row' }}>{cards.map(renderCard)}</View>
+})
+
+export const RederContent: React.FunctionComponent = () => {
+  let cardsBetRef = useRef(null).current
+
   return (
     <>
-      {
-        renderCard({ value: 'ACE', suit: 'CLUBS' }, 4)
-      }
+      <CardsBet ref={ref => (cardsBetRef = ref)} />
       <Story>
         <UseCase>
-          <Button
-            title="Run animation"
-            onPress={() => runAnimation(turnValue)}
-            containerStyle={{ margin: 10 }}
-          />
+          <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
+            <Button
+              title="Flop"
+              onPress={() => cardsBetRef.flopRoundAnimation()}
+              containerStyle={{ margin: 10, width: 70 }}
+            />
+            <Button
+              title="Turn"
+              onPress={() => cardsBetRef.turnRoundAnimation()}
+              containerStyle={{ margin: 10, width: 70 }}
+            />
+            <Button
+              title="River"
+              onPress={() => cardsBetRef.riverRoundAnimation()}
+              containerStyle={{ margin: 10, width: 70 }}
+            />
+          </View>
           <Button
             title="Reset animation"
-            onPress={() => turnValue.setValue(0)}
-            containerStyle={{ margin: 10 }}
+            onPress={() => cardsBetRef.resetAnimation()}
+            containerStyle={{ marginHorizontal: 30 }}
           />
         </UseCase>
       </Story>
@@ -238,5 +342,5 @@ export const CardsBet: React.FunctionComponent = () => {
   )
 }
 
-storiesOf('Turn Animation', module)
-  .add('Turn Animation', () => (<CardsBet/>))
+storiesOf('Cards bet Animations', module)
+  .add('Cards bet Animations', () => (<RederContent/>))
