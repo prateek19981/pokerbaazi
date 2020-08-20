@@ -10,7 +10,7 @@ function KillMetro()
 
 function badge() {
     sed -i "" "s#(.*img.shields.io.*)#(https://img.shields.io/badge/$1-$2-$3)#g"  README.md
-    git remote add central https://${BITBUCKET_USERNAME}:${BITBUCKET_PASSWORD}@bitbucket.org/newpoker/new-poker-base.git
+    git remote add central "https://${BITBUCKET_USERNAME}:${BITBUCKET_PASSWORD}@bitbucket.org/newpoker/new-poker-base.git"
     git config --global user.name ${BITBUCKET_USERNAME}
     git config --global user.email ${BITBUCKET_EMAIL}
     git add README.md
