@@ -49,11 +49,6 @@ function Install()
     mkdir -p ./secrets
     security -v unlock-keychain -p "${KEYCHAIN_PASSWORD}" "${KEYCHAIN_PATH}"
     bundle exec fastlane pull_vault
-
-    cd ..
-    common="export FASTLANE_TOOLS_PATH=${FASTLANE_TOOLS_PATH};\n"
-    common+="export FASTLANE_ROOT_PATH=${FASTLANE_ROOT_PATH};\n"
-    echo "${common}" > ".common"
 }
 
 function TestIOS()
