@@ -10,9 +10,12 @@ function KillMetro()
 
 function badge() {
     sed -i "" "s#(.*img.shields.io.*)#(https://img.shields.io/badge/$1-$2-$3)#g"  README.md
+    git remote add central https://${BITBUCKET_USERNAME}:${BITBUCKET_PASSWORD}@bitbucket.org/path/to/reponame.git
+    git config --global user.name ${BITBUCKET_USERNAME}
+    git config --global user.email ${BITBUCKET_EMAIL}
     git add README.md
-    git commit -m "Update Badge #1:#2"
-    git push
+    git commit -m "Update Badge ${1}:${2}"
+    git push central master
 }
 
 function try()
@@ -33,17 +36,12 @@ function Install()
 {
     KillMetro
     cd $FASTLANE_ROOT_PATH
-    echo -e "Install \e[92mNPM"
     npm install --no-progress --cache "/Users/${USER}/Bamboo/temp/npm-cache"
     sh ./bin/eject.sh
-    echo -e "Install \e[92mJetify"
     npx jetify
-    echo -e "Install \e[92mPods"
     rm -rf ./ios/Pods
     rm -rf .ios/Podfile.lock
     pod install --repo-update --project-directory="./ios"
-
-    echo -e "Install \e[92mFastlane"
     cd $FASTLANE_TOOLS_PATH
     bundle install
     bundle --version
