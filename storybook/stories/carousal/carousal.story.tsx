@@ -2,16 +2,10 @@ import * as React from 'react'
 import { useCallback } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
-import { StyleSheet, Text, View } from 'react-native'
-import Animated from 'react-native-reanimated'
+import { StyleSheet, Text, View, Animated } from 'react-native'
 import { colors } from '@theme'
 import { Carousel, Pagination } from '@components'
 import { Device } from '@utils'
-
-const {
-  interpolate,
-  Extrapolate
-} = Animated
 
 declare const module
 
@@ -64,17 +58,17 @@ storiesOf('Poker Story', module).add('Carousal', () => {
   const renderMainItem = useCallback(({ animatedIndex, index }) => {
     const transform = [
       {
-        scale: interpolate(animatedIndex, {
+        scale: animatedIndex.interpolate({
           inputRange: [index - 1, index, index + 1],
           outputRange: [0.75, 1, 0.75],
-          extrapolate: Extrapolate.CLAMP,
+          extrapolate: 'clamp',
         }),
       },
       {
-        translateX: interpolate(animatedIndex, {
+        translateX: animatedIndex.interpolate({
           inputRange: [index - 1, index, index + 1],
           outputRange: [-50, 0, 50],
-          extrapolate: Extrapolate.CLAMP,
+          extrapolate: 'clamp',
         }),
       },
     ]

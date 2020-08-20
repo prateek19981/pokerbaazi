@@ -1,7 +1,6 @@
 import React, { FunctionComponent, useCallback, useEffect } from 'react'
-import { InteractionManager, StatusBar, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, StatusBar, TouchableOpacity, View, Animated } from 'react-native'
 import Svg, { Ellipse } from 'react-native-svg'
-import Animated from 'react-native-reanimated'
 import { DrawerActions, TabActions, useIsFocused, useNavigation } from '@react-navigation/native'
 
 import { CardView, Carousel, IconHeader, Pagination, ScreenHeader } from '../../components'
@@ -12,11 +11,6 @@ import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { MainCard, TinyCard } from './components'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-
-const {
-  interpolate,
-  Extrapolate,
-} = Animated
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -62,17 +56,17 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     ({ item, animatedIndex, index }) => {
       const transform = [
         {
-          scale: interpolate(animatedIndex, {
+          scale: animatedIndex.interpolate({
             inputRange: [index - 1, index, index + 1],
             outputRange: [0.75, 1, 0.75],
-            extrapolate: Extrapolate.CLAMP,
+            extrapolate: 'clamp',
           }),
         },
         {
-          translateX: interpolate(animatedIndex, {
+          translateX: animatedIndex.interpolate({
             inputRange: [index - 1, index, index + 1],
             outputRange: [-50, 0, 50],
-            extrapolate: Extrapolate.CLAMP,
+            extrapolate: 'clamp',
           }),
         },
       ]

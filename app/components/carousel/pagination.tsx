@@ -1,14 +1,8 @@
 import React, { memo, useMemo } from 'react'
-import { View } from 'react-native'
-import Animated from 'react-native-reanimated'
+import { View, Animated } from 'react-native'
 
 import { PaginationProps } from './pagination.props'
 import { styles } from './pagination.styles'
-
-const {
-  interpolate,
-  Extrapolate,
-} = Animated
 
 export const Pagination = memo((props: PaginationProps) => {
   const {
@@ -20,10 +14,10 @@ export const Pagination = memo((props: PaginationProps) => {
   const dots = useMemo(() => {
     const Dots = []
     for (let i = 0; i < total; i += 1) {
-      const opacity = interpolate(animatedIndex, {
+      const opacity = animatedIndex.interpolate({
         inputRange: [i - 1, i, i + 1],
         outputRange: [0.2, 0.4, 0.2],
-        extrapolate: Extrapolate.CLAMP,
+        extrapolate: 'clamp',
       })
 
       const additionalStyle = {

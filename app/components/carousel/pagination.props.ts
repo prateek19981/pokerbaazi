@@ -1,4 +1,4 @@
-import Animated from 'react-native-reanimated'
+import { Animated } from 'react-native'
 
 export interface PaginationProps {
 
@@ -11,7 +11,7 @@ export interface PaginationProps {
    * Animated.Value which contains current index value
    * and should be used for animation.
    */
-  animatedIndex: Animated.Node<number>
+  animatedIndex: Animated.AnimatedInterpolation
 
   /**
    * Theme of color dots
