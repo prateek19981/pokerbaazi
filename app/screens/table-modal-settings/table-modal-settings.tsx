@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useRef, useState } from 'react'
+import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { FlatList, Switch, Text, TouchableOpacity, View } from 'react-native'
 import { colors } from '@theme'
 import { RangeSlider } from '../../components'
@@ -6,6 +6,29 @@ import { debounce } from 'lodash'
 import Modal from 'react-native-modal'
 import { styles } from './table-modal-settings.styles'
 import { ModalTableSettingsProps } from './table-modal-settings.props'
+import { getTableSettingsAsync, saveTableSettingsAsync } from '@models'
+
+const ASYNC_STORAGE_TABLE_SETTINGS = 'TABLE_SETTINGS'
+const data = [
+  'Show Hand Strength',
+  'Show Stack in BB',
+  'Show Rounded Chip Stack',
+  'Auto Table Switching',
+  'Muck Hand',
+  'Sounds',
+  'Vibration',
+]
+const preFlops = [
+  { label: '2BB', value: 2 },
+  { label: '3BB', value: 3 },
+  { label: '6BB', value: 6 },
+]
+
+const postFlops = [
+  { label: '2BB', value: 2 },
+  { label: '3BB', value: 3 },
+  { label: '6BB', value: 6 },
+]
 
 export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps> = memo(props => {
   const { toggleModal, visible } = props
@@ -14,57 +37,61 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
     preFlopSlider: null,
     postFlopSlider: null,
   }).current
-  const setPostFlopSliderValue = () => {
-  }
+  const setPostFlopSliderValue = () => {}
   useCallback(
     debounce(() => setPostFlopSliderValue(), 200),
     [],
   )
-  const setPreFlopSliderValue = () => {
-  }
+  const setPreFlopSliderValue = () => {}
   useCallback(
     debounce(() => setPreFlopSliderValue(), 200),
     [],
   )
-  const data = [
-    'Show Hand Strength',
-    'Show Stack in BB',
-    'Show Rounded Chip Stack',
-    'Auto Table Switching',
-    'Muck Hand',
-    'Sounds',
-    'Vibration',
-  ]
-  const buttons = data.map(() => ({
-    value: useState(false),
-  }))
-  const toggle = id => {
-    buttons[id].value[1](!buttons[id].value[0])
-  }
 
-  const _renderListItem = ({ item, index }) => {
-    return (
-      <View style={styles.ItemContainer}>
-        <Text style={styles.ItemText}>{item}</Text>
-        <Switch value={buttons[index].value[0]} onValueChange={() => toggle(index)}/>
-      </View>
-    )
-  }
-
-  const preFlops = [
-    { label: '2BB', value: 2 },
-    { label: '3BB', value: 3 },
-    { label: '6BB', value: 6 },
-  ]
+  const buttons: any = {}
+  data.forEach(value => {
+    buttons[value] = useState(false)
+  })
 
   const [preFlop, setPreFlop] = useState(3)
 
-  const postFlops = [
-    { label: '2BB', value: 2 },
-    { label: '3BB', value: 3 },
-    { label: '6BB', value: 6 },
-  ]
   const [postFlop, setPostFlop] = useState(3)
+
+  useEffect(() => {
+    (async () => {
+      const tableSettings = await getTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS)
+
+      if (tableSettings) {
+        data.forEach(value => {
+          buttons[value] && buttons[value][1](tableSettings[value])
+        })
+        setPostFlop(tableSettings.preFlop)
+        setPreFlop(tableSettings.postFlop)
+      }
+    })()
+  }, [])
+
+  const toggle = item => {
+    buttons[item][1](!buttons[item][0])
+  }
+
+  const _renderListItem = ({ item }) => {
+    return (
+      <View style={styles.ItemContainer}>
+        <Text style={styles.ItemText}>{item}</Text>
+        <Switch value={buttons[item][0]} onValueChange={() => toggle(item)} />
+      </View>
+    )
+  }
+  const storeTableSettingsHandler = async () => {
+    const tableSettings: any = {}
+    data.forEach(value => {
+      tableSettings[value] = buttons[value][0]
+    })
+    tableSettings.preFlop = preFlop
+    tableSettings.postFlop = postFlop
+    await saveTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS, JSON.stringify(tableSettings))
+  }
 
   return (
     <Modal
@@ -77,6 +104,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
       scrollOffset={10}
       propagateSwipe={true}
       hideModalContentWhileAnimating={true}
+      onModalHide={storeTableSettingsHandler}
       onSwipeComplete={() => {
         toggleModal()
       }}
@@ -87,11 +115,11 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
     >
       <View style={styles.Container}>
         <View style={styles.HeaderContainer}>
-          <View style={styles.Nodge}/>
+          <View style={styles.Nodge} />
           <Text style={styles.HeaderText}>Table Settings</Text>
         </View>
         <View style={styles.ContentContainer}>
-          <FlatList data={data} renderItem={_renderListItem} keyExtractor={(item, index) => index.toString()}/>
+          <FlatList data={data} renderItem={_renderListItem} keyExtractor={(item, index) => index.toString()} />
 
           <Text style={styles.SepratorText}>Customised Raise Actions</Text>
         </View>
@@ -136,7 +164,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
                 key={key}
                 style={[
                   styles.ButtonContainer,
-                  item.value === postFlop ? styles.BorderActiveColor : styles.BorderInActiveColor
+                  item.value === postFlop ? styles.BorderActiveColor : styles.BorderInActiveColor,
                 ]}
               >
                 <TouchableOpacity onPress={() => item.value !== postFlop && setPostFlop(item.value)}>

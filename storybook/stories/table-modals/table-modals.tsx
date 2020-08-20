@@ -1,5 +1,5 @@
 import React, { FunctionComponent as Component, memo, useEffect, useState } from 'react'
-import { Text, View } from 'react-native'
+import { ScrollView, Text, View } from 'react-native'
 import { styles } from './table-modals.styles'
 import { hash } from '@utils'
 import { Button } from 'react-native-elements'
@@ -25,7 +25,7 @@ interface TableModalsProps {
   toggleModal: () => void
 }
 
-const roomId = 103339
+const roomId = 103329
 const serverId = 1
 const tournamentId = 1
 const gameType = 1
@@ -69,7 +69,6 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
 
     return () => {
       const table = store.GameTables.get(tableId)
-
       store.removeGameTableConnection(hash(`table-${roomId}-${tournamentId}-${serverId}-${gameType}`))
     }
   }, [])
@@ -124,7 +123,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           )
           const gameTable = store.GameTables.get(tableConnectionId.toString())
           await gameTable.reserveSeat(tableDetails.seatIndex, true)
-          await gameTable.joinGame(tableDetails.seatIndex, 100, false)
+          await gameTable.joinGame(tableDetails.seatIndex, 50, false)
           setTableId(tableConnectionId.toString())
           setSpectatorModalsDisabled(false)
           setPlayerButtonDisabled(true)
@@ -164,7 +163,7 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
   }
 
   return (
-    <View style={styles.Table}>
+    <ScrollView contentContainerStyle={styles.Table}>
       <View style={{ opacity: showOpponentPopup ? 1 : 0 }}>
         <TableModalOpponent
           routeName={'Tourney'}
@@ -389,6 +388,6 @@ export const TableModals: Component<TableModalsProps> = memo(props => {
           onPress={logoutHandler}
         />
       </View>
-    </View>
+    </ScrollView>
   )
 })
