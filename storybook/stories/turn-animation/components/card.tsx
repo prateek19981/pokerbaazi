@@ -13,7 +13,6 @@ const componentsCards = {
 }
 
 function Card({ type = 'flop' as CardType, ...props }: CardProps) {
-  console.warn('card render')
   const Component = componentsCards[type]
 
   return <Component {...props}/>

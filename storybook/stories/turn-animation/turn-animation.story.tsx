@@ -30,17 +30,20 @@ interface Props {
     turnRoundAnimation: any
     riverRoundAnimation: any
     resetAnimation: any
+    setArrOfCards: any
   }>
 }
 
-export const CardsBet: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
-  const [cards, setCards] = useState([
-    { value: 'ACE', suit: 'CLUBS' },
-    { value: 'ACE', suit: 'CLUBS' },
-    { value: 'ACE', suit: 'CLUBS' },
-    { value: 'ACE', suit: 'CLUBS' },
-    { value: 'ACE', suit: 'CLUBS' },
-  ])
+const cardsArr = [
+  { value: 'ACE', suit: 'CLUBS' },
+  { value: 'ACE', suit: 'CLUBS' },
+  { value: 'ACE', suit: 'CLUBS' },
+  { value: 'ACE', suit: 'CLUBS' },
+  { value: 'ACE', suit: 'CLUBS' },
+]
+
+export const CardsBet: React.FunctionComponent<Props> = forwardRef((props: Props, ref) => {
+  const [cards, setCards] = useState([])
 
   const flopValue = useRef(new Animated.Value(0)).current
   const turnValue = useRef(new Animated.Value(0)).current
@@ -204,18 +207,22 @@ export const CardsBet: React.FunctionComponent<Props> = memo(forwardRef((props: 
   }
 
   const runAnimation = (value) => {
-    Animated.timing(value, {
-      toValue: 1,
-      duration: 500,
-      easing: Easing.out(Easing.ease),
-      useNativeDriver: true,
-    }).start(() => {
+    if (cards.length > 0) {
       Animated.timing(value, {
-        toValue: 2,
-        duration: 750,
+        toValue: 1,
+        duration: 500,
+        easing: Easing.out(Easing.ease),
         useNativeDriver: true,
-      }).start()
-    })
+      }).start(() => {
+        Animated.timing(value, {
+          toValue: 2,
+          duration: 750,
+          useNativeDriver: true,
+        }).start()
+      })
+    } else {
+      console.warn('array cards is empty!')
+    }
   }
 
   const revealCards = (cards) => {
@@ -266,6 +273,10 @@ export const CardsBet: React.FunctionComponent<Props> = memo(forwardRef((props: 
     flopValue.setValue(0)
   }
 
+  const setArrOfCards = (cards) => {
+    setCards(cards)
+  }
+
   useImperativeHandle(ref, () => {
     return {
       revealCards,
@@ -273,6 +284,7 @@ export const CardsBet: React.FunctionComponent<Props> = memo(forwardRef((props: 
       turnRoundAnimation,
       riverRoundAnimation,
       resetAnimation,
+      setArrOfCards,
     }
   })
 
@@ -308,14 +320,11 @@ export const CardsBet: React.FunctionComponent<Props> = memo(forwardRef((props: 
     )
   }
 
-  // return useMemo(() => (<View style={{ flexDirection: 'row' }}>{cards.map(renderCard)}</View>), [])
-  return <View style={{ flexDirection: 'row' }}>{cards.map(renderCard)}</View>
-}))
+  return useMemo(() => (<View style={{ flexDirection: 'row' }}>{cards.map(renderCard)}</View>), [cards])
+})
 
 export const RederContent: React.FunctionComponent = () => {
   let cardsBetRef = useRef(null).current
-  console.warn('Main Container')
-  const [flag, setFlag] = useState(false)
 
   return (
     <>
@@ -340,8 +349,8 @@ export const RederContent: React.FunctionComponent = () => {
             />
           </View>
           <Button
-            title="Test"
-            onPress={() => setFlag(!flag)}
+            title="Set Cards"
+            onPress={() => cardsBetRef.setArrOfCards(cardsArr)}
             containerStyle={{ marginHorizontal: 40, marginBottom: 5 }}
           />
           <Button
