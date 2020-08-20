@@ -27,13 +27,7 @@
   <component name="ChangeListManager">
     <list default="true" id="c8dc730a-d227-44f3-9176-12c3df0205a7" name="Default Changelist" comment="fix">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/models/game-table/game-table.actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/game-table/game-table.actions.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/models/root-store/root-store.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/root-store/root-store.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/ranking-list/ranking-list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/ranking-list/ranking-list.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/connector.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/connector.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storybook/stories/table-events/component/table-events-navigator.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/table-events/component/table-events-navigator.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storybook/stories/table-modals/table-modals.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/table-modals/table-modals.styles.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storybook/stories/table-modals/table-modals.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/table-modals/table-modals.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-tourney-rebuy/table-modal-tourney-rebuy.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-tourney-rebuy/table-modal-tourney-rebuy.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

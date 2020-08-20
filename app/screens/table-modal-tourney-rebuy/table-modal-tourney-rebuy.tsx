@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, useCallback, useEffect, useState, memo } from 'react'
+import React, { FunctionComponent as Component, useCallback, useEffect, useState, memo, useRef } from 'react'
 import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native'
 import { styles } from './table-modal-tourney-rebuy.styles'
 import { RangeSlider } from '../../../app/components/range-slider/range-slider'
@@ -9,9 +9,11 @@ import Modal from 'react-native-modal'
 import { colors } from '@theme'
 import { CardView } from '../../components'
 import { TableModalTourneyRebuyProps } from './table-modal-tourney-rebuy.props'
+import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
+import { hash } from '@utils'
 
-const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
+// const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 const chips = require('./assets/chips/chips.png')
 const checkboxIcon = require('./assets/checkbox-icon.png')
 
@@ -30,16 +32,29 @@ const maxValue = 50000
 const maxValueStr = '50000'
 const minValue = 5000
 const minValueStr = '5000'
-const minBuyin = 200
-const maxBuyin = 400
+const minBuyin = 100
+const maxBuyin = 200
 
-Image.resolveAssetSource(sliderThumb)
+// Image.resolveAssetSource(sliderThumb)
 export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = memo(props => {
   const { balance = '24.52K', title = '(NLH)' } = props
   const [sliderContent, setSliderContent] = useState(minValueStr)
   const [progressPercents, setProgressPercents] = useState(0)
   const [itemsList, setActiveItems] = useState(items)
+  const [isAutoTopup, setAutoTopup] = useState(false)
+  const [isAutoReBuy, setAutoReBuy] = useState(false)
+  const [tableId, setTableId] = useState<number>(0)
+
+  const store = useStores()
   const navigation = useNavigation()
+  const gameTable = useRef(null)
+
+  const resetTimer = () => {
+    setProgressPercents(0)
+  }
+
+  // const tableId = props.tableId
+  // const table = store.GameTables.get(tableId)
 
   useEffect(() => {
     let timeout
@@ -47,6 +62,9 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
       timeout = setTimeout(function() {
         setProgressPercents(prevState => prevState + 5)
       }, 1000)
+    } else {
+      setProgressPercents(0)
+      props.visible && props.toggleModal()
     }
 
     return () => {
@@ -54,7 +72,95 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
     }
   }, [progressPercents])
 
-  const sliderReset = () => {}
+  // @ts-ignore
+  async function getTable(table) {
+    let found
+    for (let k = 0; k < table.length; k++) {
+      const ele = table[k]
+      if (ele.maxPlayersCount > ele.currentPlayersCount) {
+        const tableConnectionId = await store.createGameTableConnection(
+          ele.roomId,
+          ele.tournamentId,
+          +ele.serverId,
+          ele.gameType,
+        )
+        const gameTable = store.GameTables.get(tableConnectionId.toString())
+        for (let i = 0; i < ele.maxPlayersCount; i++) {
+          found = true
+          for (let j = 0; j < gameTable.seatInfoDataList.length; j++) {
+            if (i === gameTable.seatInfoDataList[j].seatId) {
+              found = false
+              break
+            }
+          }
+          if (found) {
+            store.removeGameTableConnection(
+              hash(`table-${ele.roomId}-${ele.tournamentId}-${Number(ele.serverId)}-${ele.gameType}`),
+            )
+            return { table: ele, seatIndex: i }
+          }
+        }
+      }
+    }
+  }
+
+  useEffect(() => {
+    ;(async () => {
+      try {
+        await store.CashGameStore.groups.subscribe()
+        if (!store.CashGameStore.groups.isLoading) {
+          const group = store.CashGameStore.groups.filteredList[0]
+          if (!store.CashGameStore.tables.isLoading) {
+            await store.CashGameStore.tables.getCashGameTableList(group.gameId, 1, group.coinType, group.bigBlind)
+            const table = store.CashGameStore.tables.filteredList
+            const tableDetails: any = await getTable(table)
+            setTableId(tableDetails.seatIndex)
+            console.log('tableDetails', tableDetails)
+            const tableConnectionId = await store.createGameTableConnection(
+              tableDetails.table.roomId,
+              tableDetails.table.tournamentId,
+              +tableDetails.table.serverId,
+              tableDetails.table.gameType,
+            )
+
+            gameTable.current = store.GameTables.get(tableConnectionId.toString())
+            await gameTable.current.reserveSeat(tableDetails.seatIndex, true)
+          }
+        }
+      } catch (error) {
+        console.error('Error at joinPlayerHandler: ', error)
+      }
+    })()
+  }, [])
+
+  const sliderReset = async () => {
+    // console.log(table.balance)
+    // console.log(itemsList[0].isActive, sliderContent)
+    try {
+      // await store.CashGameStore.groups.subscribe()
+      // if (!store.CashGameStore.groups.isLoading) {
+      //   const group = store.CashGameStore.groups.filteredList[0]
+      //   if (!store.CashGameStore.tables.isLoading) {
+      //     await store.CashGameStore.tables.getCashGameTableList(group.gameId, 1, group.coinType, group.bigBlind)
+      //     const table = store.CashGameStore.tables.filteredList
+      //     const tableDetails: any = await getTable(table)
+      //     const tableConnectionId = await store.createGameTableConnection(
+      //       tableDetails.table.roomId,
+      //       tableDetails.table.tournamentId,
+      //       +tableDetails.table.serverId,
+      //       tableDetails.table.gameType,
+      //     )
+      //     const gameTable = store.GameTables.get(tableConnectionId.toString())
+      //     await gameTable.reserveSeat(tableDetails.seatIndex, true)
+      //
+      //   }
+      // }
+
+      await gameTable.current.joinGame(tableId, Number(sliderContent), itemsList[0].isActive)
+    } catch (error) {
+      console.error('Error at joinPlayerHandler: ', error)
+    }
+  }
 
   const setSliderValue = (value: number) => {
     setSliderContent(value + '')
@@ -67,6 +173,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
 
   const updateActiveItems = index => {
     const copyList = [...itemsList]
+    // console.log(index, itemsList[index].isActive)
     copyList[index].isActive = !itemsList[index].isActive
     setActiveItems(copyList)
   }

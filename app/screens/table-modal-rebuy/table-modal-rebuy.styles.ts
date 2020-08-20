@@ -101,6 +101,12 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 18,
     lineHeight: 22,
+    textAlign: 'center',
+    position: 'absolute',
+    left: 10,
+    top: 9,
+    right: 10,
+    bottom: 10
   },
 
   TopUpDoubleContainer: {
