@@ -26,6 +26,83 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c8dc730a-d227-44f3-9176-12c3df0205a7" name="Default Changelist" comment="fix">
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/animations-demonstration-screen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/avatars/avatar1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/avatars/avatar2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/avatars/avatar3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/avatars/avatar4.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/avatars/avatar5.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/avatars/avatar6.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/avatars/avatar7.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/avatars/avatar8.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/bottom-buttons/hand-history.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/bottom-buttons/hand-history@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/bottom-buttons/hand-history@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/bottom-buttons/player-chat.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/bottom-buttons/player-chat@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/bottom-buttons/player-chat@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/disconnected-state.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/avatar.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/chip.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/dealer-button.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/dealer-button@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/dealer-button@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/deck.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/decknew.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/divider.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/star.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/warning.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/minus-icon.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/plus-icon.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/progress/progress-inner-glow.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/progress/progress-outer-glow.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/progress/progress-outer-glow_old.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/progress/progress.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/progress/progress_old.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/progress/shadow-numbers.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/progress/sun-flare.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/seat.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/seat@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/seat@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/sit-out-state.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/thumb-slilder-gameplay.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/thumb-slilder-gameplay@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/thumb-slilder-gameplay@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/menu.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/menu@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/menu@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/plus.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/stats.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/stats@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/stats@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/table-switch-glow.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/table-switch-glow@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/table-switch-glow@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/table-switch-no-glow.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/table-switch-no-glow@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/table-switch-no-glow@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/cloud-blob-1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/cloud-blob-2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/cloud-blob-3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/star-1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/star-2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/star-3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/star-4.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/star-5.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/star-6.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/streaks-bottom.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/streaks-top.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/winner-bottom-glow.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/winner-mid-glow.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/winner-top-glow.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/components/spinner/spinner-animation.styles.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/components/spinner/spinner.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/components/winner-animation/adjuster.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/components/winner-animation/common.styles.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/components/winner-animation/winner-animation.styles.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/components/winner-animation/winner-animation.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/storybook/storybook-registry.ts" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/storybook-registry.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -168,6 +245,14 @@
       <screen x="0" y="23" width="1920" height="975" />
     </state>
     <state x="372" y="250" key="Vcs.Push.Dialog.v2/0.23.1920.975@0.23.1920.975" timestamp="1597913281817" />
+    <state x="100" y="100" width="1720" height="880" key="com.intellij.history.integration.ui.views.DirectoryHistoryDialog" timestamp="1597943450568">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state x="100" y="100" width="1720" height="880" key="com.intellij.history.integration.ui.views.DirectoryHistoryDialog/0.0.1920.1080@0.0.1920.1080" timestamp="1597943450568" />
+    <state x="100" y="100" width="1720" height="880" key="com.intellij.history.integration.ui.views.FileHistoryDialog" timestamp="1597943792295">
+      <screen x="0" y="0" width="1920" height="1080" />
+    </state>
+    <state x="100" y="100" width="1720" height="880" key="com.intellij.history.integration.ui.views.FileHistoryDialog/0.0.1920.1080@0.0.1920.1080" timestamp="1597943792295" />
     <state x="478" y="267" width="588" height="486" key="find.popup" timestamp="1597819101914">
       <screen x="0" y="23" width="1920" height="975" />
     </state>

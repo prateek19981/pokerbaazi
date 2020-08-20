@@ -2,6 +2,7 @@ import React, { useRef, memo, forwardRef, useImperativeHandle, useState, useEffe
 import { Animated, Easing, Text, TouchableOpacity, View } from 'react-native'
 import { Winner } from './components/winner-animation/winner-animation'
 import { Spinner } from './components/spinner/spinner'
+import { colors } from '@theme'
 
 import { storiesOf } from '@storybook/react-native'
 declare const module
@@ -39,12 +40,12 @@ export const AnimationsDemonstration: React.FunctionComponent = props => {
             marginHorizontal: 5,
             paddingHorizontal: 5,
             paddingVertical: 5,
-            backgroundColor: 'blue',
+            backgroundColor: colors.palette.blue04,
             borderRadius: 8,
             marginTop: 300,
           }}
         >
-          <Text>Start Winner</Text>
+          <Text style={{ color: colors.palette.white }}>Start Winner</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => spinner(12)}
@@ -52,12 +53,12 @@ export const AnimationsDemonstration: React.FunctionComponent = props => {
             marginHorizontal: 5,
             paddingHorizontal: 5,
             paddingVertical: 5,
-            backgroundColor: 'blue',
+            backgroundColor: colors.palette.blue04,
             borderRadius: 8,
             marginTop: 300,
           }}
         >
-          <Text>Start Spinner</Text>
+          <Text style={{ color: colors.palette.white }}>Start Spinner</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => spinnerAbort()}
@@ -65,12 +66,12 @@ export const AnimationsDemonstration: React.FunctionComponent = props => {
             marginHorizontal: 5,
             paddingHorizontal: 5,
             paddingVertical: 5,
-            backgroundColor: 'blue',
+            backgroundColor: colors.palette.blue04,
             borderRadius: 8,
             marginTop: 300,
           }}
         >
-          <Text>Stop Spinner</Text>
+          <Text style={{ color: colors.palette.white }}>Stop Spinner</Text>
         </TouchableOpacity>
       </View>
     </View>
