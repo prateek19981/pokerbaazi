@@ -5,7 +5,7 @@ THIS_DIR=$(cd -P "$(dirname "$(readlink "${BASH_SOURCE[0]}" || echo "${BASH_SOUR
 
 function KillMetro()
 {
-     lsof -n -i4TCP:8081 | sed '1 d' | awk '{print $2}' | xargs kill -9
+    lsof -n -i4TCP:$RCT_METRO_PORT | sed '1 d' | awk '{print $2}' | xargs kill -9
 }
 
 function badge() {
