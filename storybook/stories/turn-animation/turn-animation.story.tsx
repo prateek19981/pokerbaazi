@@ -19,23 +19,24 @@ const {
   multiply,
 } = Animated
 
-export const TurnAnimation: React.FunctionComponent = () => {
+export const CardsBet: React.FunctionComponent = () => {
   const turnValue = useRef(new Animated.Value(0)).current
   const scaleRatio = 1
+  const scale = 1 // ratio
   const size = {
-    width: 42,
-    height: 62,
+    width: 42 * scale,
+    height: 62 * scale,
   }
   const perspective = 1000
   const distanceToTable = size.width * 4
-  const marginX = 2
+  const marginX = 2 * scale
   const x = {
     initial: size.width / 2,
     firstCard: (size.width * 2.5 + marginX * 4),
   }
   const y = {
-    initial: 280,
-    opened: 200,
+    initial: 280 * scale,
+    opened: 200 * scale,
   }
 
   const getType = (index: number) => {
@@ -238,4 +239,4 @@ export const TurnAnimation: React.FunctionComponent = () => {
 }
 
 storiesOf('Turn Animation', module)
-  .add('Turn Animation', () => (<TurnAnimation/>))
+  .add('Turn Animation', () => (<CardsBet/>))
