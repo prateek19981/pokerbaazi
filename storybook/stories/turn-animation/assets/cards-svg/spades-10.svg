@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 62" width="42" height="62">
+	<style>
+		tspan { white-space:pre }
+		.shp0 { fill: #ffffff;stroke: #000000;stroke-linejoin:round } 
+		.txt1 { font-size: 28px;fill: #000000;font-family: "' Verdana";font-weight: bold } 
+		.shp2 { fill: #000000;stroke: #000000;stroke-width: 0.06 } 
+	</style>
+	<g id="Layer">
+		<g id="Layer">
+			<g id="g7671">
+				<path id="rect3050-0-22-6" fill-rule="evenodd" class="shp0" d="M41 11C41 5.48 36.52 1 31 1L11 1C5.48 1 1 5.48 1 11L1 51C1 56.52 5.48 61 11 61L31 61C36.52 61 41 56.52 41 51L41 11Z" />
+				<g id="Layer">
+					<g id="text3021-9">
+						<text id="1" style="transform: matrix(1,0,0,1,2.071,26.051)" >
+							<tspan x="0" y="0" class="txt1">1</tspan>
+						</text>
+					</g>
+				</g>
+				<g id="Layer">
+					<g id="text4158-0">
+						<text id="0" style="transform: matrix(1,0,0,1,18.857,25.627)" >
+							<tspan x="0" y="0" class="txt1">0</tspan>
+						</text>
+					</g>
+				</g>
+				<path id="path2076-5-46" fill-rule="evenodd" class="shp2" d="M13.4 38.72C4.38 47.97 13.23 54.68 20.36 50.26C19.02 55.08 18.28 55.46 17.46 56.73L25.16 56.73C24.17 55.45 23.14 55.08 22.08 50.29C29.37 54.49 37.05 47.17 28.97 38.72C23.68 34.08 21.62 29.85 21.18 29.25C20.76 29.75 18.28 34.17 13.4 38.72Z" />
+			</g>
+		</g>
+	</g>
+</svg>
