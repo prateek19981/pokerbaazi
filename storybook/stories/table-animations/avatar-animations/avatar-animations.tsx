@@ -37,22 +37,22 @@ export const AnimationsDemonstration: React.FunctionComponent = props => {
 
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      {/*{[1, 2, 3].map((el, index) => <Winner key={`index${index}`} ref={winnerRef}/>)}*/}
+      {/* {[1, 2, 3].map((el, index) => <Winner key={`index${index}`} ref={winnerRef}/>)} */}
       <Spinner ref={spinnerRef}/>
       <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'center' }}>
-        {/*<TouchableOpacity*/}
-        {/*  onPress={() => winner(getRandomInit(0, 300), 1, winnerAnimationStartCallBack, winnerAnimationEndCallback, 1, generetedAnimation, winnerPosition)}*/}
-        {/*  style={{*/}
-        {/*    marginHorizontal: 5,*/}
-        {/*    paddingHorizontal: 5,*/}
-        {/*    paddingVertical: 5,*/}
-        {/*    backgroundColor: colors.palette.blue04,*/}
-        {/*    borderRadius: 8,*/}
-        {/*    marginTop: 300,*/}
-        {/*  }}*/}
-        {/*>*/}
-        {/*  <Text style={{ color: colors.palette.white }}>Start Winner</Text>*/}
-        {/*</TouchableOpacity>*/}
+        {/* <TouchableOpacity */}
+        {/*  onPress={() => winner(getRandomInit(0, 300), 1, winnerAnimationStartCallBack, winnerAnimationEndCallback, 1, generetedAnimation, winnerPosition)} */}
+        {/*  style={{ */}
+        {/*    marginHorizontal: 5, */}
+        {/*    paddingHorizontal: 5, */}
+        {/*    paddingVertical: 5, */}
+        {/*    backgroundColor: colors.palette.blue04, */}
+        {/*    borderRadius: 8, */}
+        {/*    marginTop: 300, */}
+        {/*  }} */}
+        {/* > */}
+        {/*  <Text style={{ color: colors.palette.white }}>Start Winner</Text> */}
+        {/* </TouchableOpacity> */}
         <TouchableOpacity
           onPress={() => spinner(12, spinnerPosition, spinnerAnimationStartCallBack, spinnerAnimationEndCallback)}
           style={{
