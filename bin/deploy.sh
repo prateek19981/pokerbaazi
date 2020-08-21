@@ -11,9 +11,9 @@ function KillMetro()
 function Metro()
 {
     cd $FASTLANE_ROOT_PATH
-    ./node_modules/react-native/scripts/launchPackager.command --port $RCT_METRO_PORT >/dev/null 2>&1 &
+    ./node_modules/react-native/scripts/launchPackager.command --port 8008 >/dev/null 2>&1 &
 }
- 
+Metro
 function badge() {
     cd $FASTLANE_ROOT_PATH
     sed -i "" "s#(.*img.shields.io/badge/$1-.*)#(https://img.shields.io/badge/$1-$2-$3)#g"  README.md
