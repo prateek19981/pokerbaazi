@@ -76,4 +76,15 @@ function DeployAndroid()
     bundle exec fastlane android deploy
 }
 
+function GetPort() {
+    while
+        port=$(( ( RANDOM % 60000 )  + 1025 ))
+        netstat -atun | grep -q "$port"
+    do
+        continue
+    done
 
+    echo "$port"
+}
+
+echo $(GetPort)
