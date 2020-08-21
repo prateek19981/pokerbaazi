@@ -31,7 +31,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const [defaultValue, pushDefaultValue] = useState('')
   const [couponApplied, setCoupon] = useState(true)
   const navigation = useNavigation()
-  const goBackRoute = route.params.goBackRoute
+  const goBackRoute = route.params?.goBackRoute
 
   const addCashCardView = () => {
     return (
@@ -109,7 +109,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           style={styles.AddCashButton}
           onPress={() => {
             Keyboard.dismiss()
-            navigation.navigate(goBackRoute)
+            goBackRoute === 'CashierMain' ? navigation.goBack() : navigation.navigate(goBackRoute)
           }}
         >
           <Text style={styles.AddCashText}>ADD CASH</Text>

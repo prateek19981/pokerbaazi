@@ -127,8 +127,8 @@ const transparentModalOptions: NativeStackNavigationOptions = {
 }
 
 const regularModalOptions: NativeStackNavigationOptions = {
-  stackPresentation: 'formSheet',
-  contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0)' },
+  stackPresentation: 'transparentModal',
+  contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
 }
 
 const RootStack = observer(() => {
