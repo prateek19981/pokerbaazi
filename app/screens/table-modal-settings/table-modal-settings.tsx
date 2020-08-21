@@ -58,7 +58,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
   const [postFlop, setPostFlop] = useState(3)
 
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       const tableSettings = await getTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS)
       if (tableSettings) {
         data.forEach(value => {
