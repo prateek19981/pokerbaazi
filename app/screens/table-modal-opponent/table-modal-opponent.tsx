@@ -176,10 +176,10 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(obser
   const colorTag = () => (
     <View style={styles.ColorContainer}>
       {colorLiterals.map((item, index) => {
-          return <TouchableOpacity key={item.colorId} onPress={() => setColorActive(item.colorId)} activeOpacity={1} style={[styles.ColorTag, item.colorActive]}>
-            {colorActive === item.colorId ? <Image source={colorTickGameTable}/> : null}
-          </TouchableOpacity>
-        },
+        return <TouchableOpacity key={item.colorId} onPress={() => setColorActive(item.colorId)} activeOpacity={1} style={[styles.ColorTag, item.colorActive]}>
+          {colorActive === item.colorId ? <Image source={colorTickGameTable}/> : null}
+        </TouchableOpacity>
+      },
       )}
     </View>
   )
