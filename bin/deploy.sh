@@ -86,3 +86,7 @@ function GetPort() {
 
     echo "$port"
 }
+
+function GetBranch() {
+    echo $(git branch | sed -n -e 's/^\* \(.*\)/\1/p')
+}
