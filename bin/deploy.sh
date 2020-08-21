@@ -16,13 +16,18 @@ function Metro()
  
 function badge() {
     sed -i "" "s#(.*img.shields.io/badge/$1-.*)#(https://img.shields.io/badge/$1-$2-$3)#g"  README.md
+}
+
+function push()
+{
     git remote add central "https://${BITBUCKET_USERNAME}:${BITBUCKET_PASSWORD}@bitbucket.org/newpoker/new-poker-base.git"
     git config --global user.name ${BITBUCKET_USERNAME}
     git config --global user.email ${BITBUCKET_EMAIL}
-    git add README.md
-    git commit -m "Update Badge ${1}:${2}"
+    git add "${1}"
+    git commit -m "${2}"
     git push central master
 }
+
 
 function try()
 {
