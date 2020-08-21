@@ -148,6 +148,8 @@ export const RootStoreModel = types
         isLoggedIn: false,
         loginError: '',
       })
+
+      removeLastUserDataAsync(SECURE_STORAGE_USER_DATA).catch(err => console.error(err))
       getEnv(self).removeLobbyConnector()
     },
   }))

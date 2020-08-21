@@ -95,7 +95,7 @@ export const MainTourneyDetailsModel = types
         tourneyConnector.on('tournamentStakeDetails', stakeDetailsListener)
         tourneyConnector.on('MainTourneyDetailsResponse', mainTourneyDetailsListener)
         yield tourneyConnector.getSocket()
-        tourneyConnector.getDetails(tournamentId, serverId, gameType)
+        yield tourneyConnector.getDetails(tournamentId, serverId, gameType)
       } catch (err) {
         console.error('Error at getMainTourneyDetails: ', err)
         self.isLoading = false

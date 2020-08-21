@@ -85,4 +85,10 @@ export const styles = StyleSheet.create({
   PlayerLoader: {
     height: 16,
   } as ViewStyle,
+
+  ActivityIndicatorContainer: {
+    height: 400,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
 })

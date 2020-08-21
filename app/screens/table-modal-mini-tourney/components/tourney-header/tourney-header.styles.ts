@@ -90,8 +90,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   TitleLabel: {
-    marginTop: 40,
-    // marginBottom: 10,
+    marginTop: 10,
     paddingBottom: 10,
     color: colors.palette.white,
     fontSize: 13,

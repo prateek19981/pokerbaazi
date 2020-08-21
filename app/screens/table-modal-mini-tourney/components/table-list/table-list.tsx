@@ -1,5 +1,5 @@
 import React, { FunctionComponent as Component } from 'react'
-import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-list.styles'
 import { useObserver } from 'mobx-react-lite'
 import PlayerIcon from './assets/playerIcon.svg'
@@ -22,47 +22,39 @@ export const TableList: Component<TableListProps> = props => {
     return result
   }
 
-  const renderItems = () => {
-    return tableList.map((item, index) => {
-      const [skip, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]
-      return (
-        <View style={styles.CardWrapper} key={index}>
-          <View style={styles.CardContainer}>
-            <View style={styles.TableDetailsContainer}>
-              <View style={styles.TableCircle}>
-                <Text style={styles.TableDetails}>{tableNumber}</Text>
-              </View>
-            </View>
-            <View style={styles.TableDetailsContainer}>
-              <View style={styles.TableContentIcon}>
-                <PlayerIcon style={styles.MR5} />
-                <Text style={styles.TableDetails}>{item.playerCount}</Text>
-              </View>
-            </View>
-            <View style={styles.TableDetailsContainer}>
-              <View style={styles.TableContentIcon}>
-                <Image source={chips} style={styles.MR5} />
-                <Text style={styles.TableDetails}>
-                  {addKLC(item.maxStake)}/{addKLC(item.minStake)}
-                </Text>
-              </View>
-            </View>
-            <View style={[styles.TableDetailsContainer, styles.Flex01]}>
-              <View
-                style={styles.Arrow}
-                onStartShouldSetResponder={() => {
-                  return true
-                }}
-              />
+  const renderItems = ({ item }) => {
+    const [skip, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]
+    return (
+      <TouchableOpacity activeOpacity={0.6} style={styles.CardWrapper}>
+        <View style={styles.CardContainer}>
+          <View style={styles.TableDetailsContainer}>
+            <View style={styles.TableCircle}>
+              <Text style={styles.TableDetails}>{tableNumber}</Text>
             </View>
           </View>
+          <View style={styles.TableDetailsContainer}>
+            <View style={styles.TableContentIcon}>
+              <PlayerIcon style={styles.MR5} />
+              <Text style={styles.TableDetails}>{item.playerCount}</Text>
+            </View>
+          </View>
+          <View style={styles.TableDetailsContainer}>
+            <View style={styles.TableContentIcon}>
+              <Image source={chips} style={styles.MR5} />
+              <Text style={styles.TableDetails}>
+                {addKLC(item.maxStake)}/{addKLC(item.minStake)}
+              </Text>
+            </View>
+          </View>
+          <View style={[styles.TableDetailsContainer, styles.Flex01]}>
+            <View style={styles.Arrow} />
+          </View>
         </View>
-      )
-    })
+      </TouchableOpacity>
+    )
   }
-
-  return useObserver(() => (
-    <View style={styles.Container}>
+  const ListHeader = () => {
+    return (
       <View style={[styles.HeaderContainer, styles.H30]}>
         <View style={styles.TableDetailsContainer}>
           <Text style={styles.TableDetails}>Table</Text>
@@ -74,9 +66,17 @@ export const TableList: Component<TableListProps> = props => {
           <Text style={styles.TableDetails}>Min/Max</Text>
         </View>
       </View>
-      <ScrollView contentContainerStyle={styles.ContentContainer}>
-        <TouchableOpacity activeOpacity={1}>{renderItems()}</TouchableOpacity>
-      </ScrollView>
-    </View>
+    )
+  }
+
+  return useObserver(() => (
+    <FlatList
+      data={tableList}
+      renderItem={renderItems}
+      ListHeaderComponent={() => <ListHeader />}
+      keyExtractor={item => item.tableId.toString()}
+      contentContainerStyle={styles.Container}
+      ListEmptyComponent={() => <Text>No records available!</Text>}
+    />
   ))
 }

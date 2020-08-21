@@ -8,9 +8,7 @@ import { TableConnector } from '@services'
 export const tableActions = self => {
   const tableConnector = self.tableConnector as TableConnector
 
-  const resetBadge = () => {
-    self.currentUserActionInfo.lastUserTurnAction && (self.currentUserActionInfo.lastUserTurnAction = null)
-  }
+  const resetBadge = () => self.currentUserActionInfo && (self.currentUserActionInfo.lastUserTurnAction = null)
 
   const emitDataToAnimationApi = ({ uiEvent, dataHandler, updateModel }: any, data: any) => {
     switch (uiEvent) {

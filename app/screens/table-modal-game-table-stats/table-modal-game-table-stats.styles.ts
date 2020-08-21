@@ -62,6 +62,13 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginLeft: 5,
   },
+  EmptyGameResultLabel: {
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    marginVertical: 20,
+  },
   ContentListItem: {
     flexDirection: 'row',
     marginHorizontal: 10,

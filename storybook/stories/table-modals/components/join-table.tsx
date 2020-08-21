@@ -13,9 +13,11 @@ export const JoinTable: React.FunctionComponent = observer(() => {
 
   if (store.isLoggedIn) {
     return (
-      <UseCase>
-        <TableModals visible={true} toggleModal={() => console.log('click to close')} />
-      </UseCase>
+      <Story>
+        <UseCase>
+          <TableModals visible={true} toggleModal={() => console.log('click to close')} />
+        </UseCase>
+      </Story>
     )
   }
 

@@ -4,10 +4,11 @@ import { Storage } from '@utils'
 export const saveTableSettingsAsync = async (key: string, tableSettings: any) => {
   try {
     const updatedData = await Storage.load(key, false)
-    if (updatedData) {
-      tableSettings = JSON.stringify(Object.assign(JSON.parse(updatedData), tableSettings))
+    const isTableSettingsSame = JSON.stringify(updatedData) === JSON.stringify(tableSettings)
+    if (!isTableSettingsSame) {
+      updatedData && (tableSettings = Object.assign(updatedData, tableSettings))
+      await Storage.save(key, tableSettings, false)
     }
-    await Storage.save(key, tableSettings, false)
   } catch (err) {
     console.error(err)
   }
@@ -15,8 +16,8 @@ export const saveTableSettingsAsync = async (key: string, tableSettings: any) =>
 
 export const getTableSettingsAsync = async (key: string) => {
   try {
-    const loadedTableSetingsData = await Storage.load(key, false)
-    return loadedTableSetingsData ? JSON.parse(loadedTableSetingsData) : null
+    const loadedTableSettingsData = await Storage.load(key, false)
+    return loadedTableSettingsData || null
   } catch {
     return null
   }
