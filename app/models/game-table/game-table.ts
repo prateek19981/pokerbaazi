@@ -90,6 +90,16 @@ export const GameTableModel = types
     maxBuyIn: types.optional(types.maybeNull(types.number), 0),
 
     /**
+     * Small Blind value of a table.
+     */
+    smallBlind: types.optional(types.maybeNull(types.number), 0),
+
+    /**
+     * Big Blind value of a table.
+     */
+    bigBlind: types.optional(types.maybeNull(types.number), 0),
+
+    /**
      * The amount user is having when he sits on game table.
      */
     buyInAmount: types.optional(types.maybeNull(types.number), 0),

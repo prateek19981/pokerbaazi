@@ -42,8 +42,9 @@ function reserveSeatResponseHandler(response) {
   res.message = response.message
   res.balance = response.balance
   res.reserveTimer = response.reservedTimer
-  res.minBuyIn = response.minBuyin
-  res.maxBuyIn = response.maxBuyin
+  res.minBuyIn = response.minBuyIn
+  res.maxBuyIn = response.maxBuyIn
+
   return res
 }
 

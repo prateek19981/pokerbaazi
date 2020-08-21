@@ -5,8 +5,7 @@ import { UserInformationModel, userInformationModelDefaultValue } from '../user-
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
 import { GameTableModel } from '../game-table'
-import { LobbyConnector , LoginConnector } from '@services'
-
+import { LobbyConnector, LoginConnector } from '@services'
 
 export const SECURE_STORAGE_USER_DATA = 'USER_DATA'
 

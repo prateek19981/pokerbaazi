@@ -67,6 +67,7 @@ export const UserInformationModel = types
       self.userNickname = value.userName
       self.avatarId = value.avatarNumber
       self.userLevel = value.loyaltyLevelText
+      self.userBalance = value.realTotalBalance
     },
   })) // eslint-disable-line @typescript-eslint/no-unused-vars
 

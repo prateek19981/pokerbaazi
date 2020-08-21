@@ -12,6 +12,7 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(props => {
   const store = useStores()
   const tableId = props.tableId
   const table = store.GameTables.get(tableId)
+  const userInfo = store.UserInfoStore
   const sendRebuyReq = async () => {
     await table.reBuyChips()
     props.toggleModal()
@@ -64,7 +65,7 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(props => {
           <View style={styles.BalanceContainer}>
             <View style={styles.BalanceView}>
               <Text style={styles.Balance}>Balance : </Text>
-              <Text style={[styles.Balance, styles.BalanceAmt]}>24.52K</Text>
+              <Text style={[styles.Balance, styles.BalanceAmt]}>{userInfo.userBalance}</Text>
             </View>
             <View>
               <AnimatedCircularProgress

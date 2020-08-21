@@ -18,6 +18,8 @@ const parseCashGameTableDetails = data => {
         isAnonymous: ele.anonymousTable !== 0,
         straddle: ele.straddle !== 0,
         tournamentName: ele.tournamentName,
+        smallBlind: data.classObj.smallBlind,
+        bigBlind: data.classObj.bigBlind,
       })
   })
   return result

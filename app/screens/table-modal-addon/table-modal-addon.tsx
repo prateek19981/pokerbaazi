@@ -11,6 +11,7 @@ export const TableModalAddon: Component<TableModalAddonProps> = memo(props => {
   const store = useStores()
   const tableId = props.tableId
   const table = store.GameTables.get(tableId)
+  const userInfo = store.UserInfoStore
   const sendAddOnReq = async () => {
     await table.addOnUserChips()
     props.toggleModal()
@@ -42,7 +43,7 @@ export const TableModalAddon: Component<TableModalAddonProps> = memo(props => {
         <View style={styles.Container}>
           <View style={styles.BalanceContainer}>
             <Text style={styles.Balance}>Balance : </Text>
-            <Text style={[styles.Balance, styles.BalanceValue]}>{balance}</Text>
+            <Text style={[styles.Balance, styles.BalanceValue]}>{userInfo.userBalance}</Text>
           </View>
           <View style={styles.TopUpContainer}>
             <Text style={styles.TopUpText}>Add-on Cost:</Text>

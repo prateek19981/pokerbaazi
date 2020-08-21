@@ -27,6 +27,7 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(props => {
   const store = useStores()
   const tableId = props.tableId
   const table = store.GameTables.get(tableId)
+  const userInfo = store.UserInfoStore
   const sliderReset = async () => {
     await table.topUpUserChips(Number(sliderContent))
     props.toggleModal()
@@ -85,7 +86,7 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(props => {
           <View style={styles.AddCashBalanceContainer}>
             <View style={styles.BalanceContainer}>
               <Text style={styles.Balance}>Balance : </Text>
-              <Text style={[styles.Balance, styles.fs17]}>{balance}</Text>
+              <Text style={[styles.Balance, styles.fs17]}>{userInfo.userBalance}</Text>
             </View>
             <View style={styles.AddCashContainer}>
               <TouchableOpacity

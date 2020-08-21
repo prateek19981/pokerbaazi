@@ -1,5 +1,5 @@
 import React, { FunctionComponent as Component, memo, useCallback, useEffect, useRef, useState } from 'react'
-import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-tourney-rebuy.styles'
 import { RangeSlider } from '../../../app/components/range-slider/range-slider'
 import { debounce } from 'lodash'
@@ -12,8 +12,8 @@ import { TableModalTourneyRebuyProps } from './table-modal-tourney-rebuy.props'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { hash } from '@utils'
+import { observer } from 'mobx-react-lite'
 
-// const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 const chips = require('./assets/chips/chips.png')
 const checkboxIcon = require('./assets/checkbox-icon.png')
 
@@ -28,33 +28,29 @@ const items = [
   },
 ]
 
-const maxValue = 50000
-const maxValueStr = '50000'
-const minValue = 5000
-const minValueStr = '5000'
-const minBuyin = 100
-const maxBuyin = 200
-
-// Image.resolveAssetSource(sliderThumb)
-export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = memo(props => {
+export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = memo(observer((props) => {
   const { balance = '24.52K', title = '(NLH)' } = props
-  const [sliderContent, setSliderContent] = useState(minValueStr)
+  const [sliderContent, setSliderContent] = useState('0')
   const [progressPercents, setProgressPercents] = useState(0)
   const [itemsList, setActiveItems] = useState(items)
   const [isAutoTopup, setAutoTopup] = useState(false)
   const [isAutoReBuy, setAutoReBuy] = useState(false)
   const [tableId, setTableId] = useState<number>(0)
+  const [smallBlinds, setSmallBlinds] = useState<number>(0)
+  const [bigBlinds, setBigBlinds] = useState<number>(0)
+  const [isLoaded, setIsLoaded] = useState<boolean>(true)
+  const minBuyIn = useRef(0)
+  const maxBuyIn = useRef(0)
+  const reserveTimer = useRef(15)
 
   const store = useStores()
   const navigation = useNavigation()
   const gameTable = useRef(null)
+  const userInfo = store.UserInfoStore
 
   const resetTimer = () => {
     setProgressPercents(0)
   }
-
-  // const tableId = props.tableId
-  // const table = store.GameTables.get(tableId)
 
   useEffect(() => {
     let timeout
@@ -66,7 +62,6 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
       setProgressPercents(0)
       props.visible && props.toggleModal()
     }
-
     return () => {
       clearTimeout(timeout)
     }
@@ -106,56 +101,45 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
 
   useEffect(() => {
     (async () => {
-      try {
-        await store.CashGameStore.groups.subscribe()
-        if (!store.CashGameStore.groups.isLoading) {
-          const group = store.CashGameStore.groups.filteredList[0]
-          if (!store.CashGameStore.tables.isLoading) {
-            await store.CashGameStore.tables.getCashGameTableList(group.gameId, 1, group.coinType, group.bigBlind)
-            const table = store.CashGameStore.tables.filteredList
-            const tableDetails: any = await getTable(table)
-            setTableId(tableDetails.seatIndex)
-            const tableConnectionId = await store.createGameTableConnection(
-              tableDetails.table.roomId,
-              tableDetails.table.tournamentId,
-              +tableDetails.table.serverId,
-              tableDetails.table.gameType,
-            )
+      if (props.visible) {
+        try {
+          await store.CashGameStore.groups.subscribe()
+          if (!store.CashGameStore.groups.isLoading) {
+            const group = store.CashGameStore.groups.filteredList[0]
+            if (!store.CashGameStore.tables.isLoading) {
+              await store.CashGameStore.tables.getCashGameTableList(group.gameId, 1, group.coinType, group.bigBlind)
+              const table = store.CashGameStore.tables.filteredList
+              const tableDetails: any = await getTable(table)
+              setTableId(tableDetails.seatIndex)
+              setBigBlinds(tableDetails.table.bigBlind)
+              setSmallBlinds(tableDetails.table.smallBlind)
+              const tableConnectionId = await store.createGameTableConnection(
+                tableDetails.table.roomId,
+                tableDetails.table.tournamentId,
+                +tableDetails.table.serverId,
+                tableDetails.table.gameType,
+              )
+              gameTable.current = store.GameTables.get(tableConnectionId.toString())
+              await gameTable.current.reserveSeat(tableDetails.seatIndex, true)
 
-            gameTable.current = store.GameTables.get(tableConnectionId.toString())
-            await gameTable.current.reserveSeat(tableDetails.seatIndex, true)
+              // setSliderContent(smallBlinds + "")
+              minBuyIn.current = gameTable.current.minBuyIn
+              maxBuyIn.current = gameTable.current.maxBuyIn
+              reserveTimer.current = gameTable.current.reserveTimer
+              console.log(minBuyIn.current, maxBuyIn.current, reserveTimer.current)
+              setIsLoaded(false)
+            }
           }
+        } catch (error) {
+          console.error('Error at joinPlayerHandler: ', error)
         }
-      } catch (error) {
-        console.error('Error at joinPlayerHandler: ', error)
       }
     })()
-  }, [])
+  }, [props.visible])
 
   const sliderReset = async () => {
-    // console.log(table.balance)
-    // console.log(itemsList[0].isActive, sliderContent)
     try {
-      // await store.CashGameStore.groups.subscribe()
-      // if (!store.CashGameStore.groups.isLoading) {
-      //   const group = store.CashGameStore.groups.filteredList[0]
-      //   if (!store.CashGameStore.tables.isLoading) {
-      //     await store.CashGameStore.tables.getCashGameTableList(group.gameId, 1, group.coinType, group.bigBlind)
-      //     const table = store.CashGameStore.tables.filteredList
-      //     const tableDetails: any = await getTable(table)
-      //     const tableConnectionId = await store.createGameTableConnection(
-      //       tableDetails.table.roomId,
-      //       tableDetails.table.tournamentId,
-      //       +tableDetails.table.serverId,
-      //       tableDetails.table.gameType,
-      //     )
-      //     const gameTable = store.GameTables.get(tableConnectionId.toString())
-      //     await gameTable.reserveSeat(tableDetails.seatIndex, true)
-      //
-      //   }
-      // }
-
-      await gameTable.current.joinGame(tableId, Number(sliderContent), itemsList[0].isActive)
+      await gameTable.current.joinGame(tableId, +sliderContent, itemsList[1].isActive)
     } catch (error) {
       console.error('Error at joinPlayerHandler: ', error)
     }
@@ -179,8 +163,8 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
 
   const changeText = (value: string | any | ((prevState: string) => string)) => {
     if (value.length < sliderContent.length || /^\d*$/.test(value)) {
-      if (value >= maxValueStr) {
-        setSliderContent(maxValueStr)
+      if (value >= gameTable.current.maxBuyIn + '') {
+        setSliderContent(gameTable.current.maxBuyIn + '')
       } else {
         setSliderContent(value)
       }
@@ -188,7 +172,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
   }
 
   // @ts-ignore
-  return (
+  return !isLoaded ? (
     <Modal
       backdropColor={colors.palette.black90}
       useNativeDriver={false}
@@ -199,21 +183,26 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
       scrollOffset={10}
       propagateSwipe={true}
       hideModalContentWhileAnimating={true}
+      onModalShow = {() => {
+        setProgressPercents(0)
+      }}
       onSwipeComplete={() => {
+        setProgressPercents(0)
         props.toggleModal()
       }}
       onBackdropPress={() => {
+        setProgressPercents(0)
         props.toggleModal()
       }}
       style={styles.Modal}
     >
       <View style={styles.Container}>
         <View style={styles.Header}>
-          <View style={styles.Nodge} />
+          <View style={styles.Nodge}/>
           <View style={styles.TitleContainer}>
-            <Image source={chips} />
+            <Image source={chips}/>
             <Text style={styles.Title}>
-              {minBuyin}/{maxBuyin}
+              {smallBlinds}/{bigBlinds}
               {title}
             </Text>
           </View>
@@ -223,7 +212,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
             <View style={styles.AddCashBalanceContainer}>
               <View style={styles.BalanceContainer}>
                 <Text style={styles.Balance}>Balance : </Text>
-                <Text style={[styles.Balance, styles.fs17]}>{balance}</Text>
+                <Text style={[styles.Balance, styles.fs17]}>{userInfo.userBalance}</Text>
               </View>
               <View style={styles.AddCashContainer}>
                 <TouchableOpacity
@@ -265,9 +254,9 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
             <RangeSlider
               horizontal={true}
               type={'value'}
-              sliderMin={minValue}
-              sliderMax={maxValue}
-              step={maxBuyin}
+              sliderMin={minBuyIn.current}
+              sliderMax={maxBuyIn.current}
+              step={bigBlinds}
               handleSize={20}
               barWidth={10}
               snapping={true}
@@ -279,8 +268,8 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
               }}
             />
             <View style={styles.BuyInLabelContainer}>
-              <Text style={styles.BuyInLabel}>{minValue}</Text>
-              <Text style={styles.BuyInLabel}>{maxValue}</Text>
+              <Text style={styles.BuyInLabel}>{minBuyIn.current}</Text>
+              <Text style={styles.BuyInLabel}>{maxBuyIn.current}</Text>
             </View>
           </View>
           <View style={styles.AutoButtonContainer}>
@@ -302,7 +291,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                     source={checkboxIcon}
                   />
                   <Text style={styles.AutoButtonLabel}>{item.name}</Text>
-                  <InfoIcon style={styles.InfoIcon} />
+                  <InfoIcon style={styles.InfoIcon}/>
                 </CardView>
               )
             })}
@@ -315,5 +304,27 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
         </View>
       </View>
     </Modal>
-  )
-})
+  ) : (
+    <Modal
+      backdropColor={colors.palette.black90}
+      useNativeDriver={false}
+      isVisible={props.visible}
+      backdropOpacity={1}
+      backdropTransitionOutTiming={0}
+      swipeDirection={['down']}
+      scrollOffset={10}
+      propagateSwipe={true}
+      hideModalContentWhileAnimating={true}
+      onSwipeComplete={() => {
+        props.toggleModal()
+      }}
+      onBackdropPress={() => {
+        props.toggleModal()
+      }}
+      style={styles.Modal}
+    >
+      <View style={[styles.Container, styles.LoaderContainer]}>
+        <ActivityIndicator size='large'/>
+      </View>
+    </Modal>)
+}))
