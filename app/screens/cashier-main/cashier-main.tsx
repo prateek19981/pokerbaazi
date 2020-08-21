@@ -318,7 +318,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
 
   const renderRightHeaderComponent = () => (
     <TouchableOpacity
-      onPress={() => navigation.navigate('CashierAddCash')}
+      onPress={() => navigation.navigate('CashierAddCash', { goBackRoute: 'CashierMain' })}
       style={styles.RightComponent}
     >
       <Text style={styles.RightComponentText}>ADD CASH</Text>
