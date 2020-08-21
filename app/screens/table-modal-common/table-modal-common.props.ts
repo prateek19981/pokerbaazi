@@ -10,7 +10,7 @@ export interface ModalCommonProps {
   visible: boolean
 
   /**
-   * Function to toggle visible state of modal.
+   * Function for text and button handler with label
    */
-  toggleModal: () => void
+  showCommonPopup: { buttons: { label: string; handler: () => void }[]; text?: string }
 }

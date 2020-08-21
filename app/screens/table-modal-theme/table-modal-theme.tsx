@@ -1,9 +1,10 @@
-import React, { FunctionComponent as Component, memo, useState } from 'react'
+import React, { FunctionComponent as Component, useEffect, useState } from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-theme.styles'
 import Modal from 'react-native-modal'
 import { colors } from '@theme'
 import { ModalThemeProps } from './table-modal-theme.props'
+import { Storage } from '@utils'
 
 const sheart13 = require('./assets/heart-13.png')
 const club4 = require('./assets/club-4.png')
@@ -14,12 +15,7 @@ const smallTable1 = require('./assets/small-table-1.png')
 const spade14 = require('./assets/spade-14.png')
 const club4small = require('./assets/club-4-small.png')
 
-const cardImageSources = [
-  sheart13,
-  club4,
-  diamond13,
-  heart13,
-]
+const cardImageSources = [sheart13, club4, diamond13, heart13]
 
 const themeTabItems = [
   { name: 'Classic', isActive: false },
@@ -42,10 +38,46 @@ const cardBackTabItems = [
   { name: 'Retro', isActive: false },
 ]
 
-export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
-  const [themeItemsList, setThemeActiveItems] = useState(themeTabItems)
-  const [cardsItemsList, setCardsActiveItems] = useState(cardsTabItems)
-  const [cardBackItemsList, setCardBackActiveItems] = useState(cardBackTabItems)
+export const TableModalTheme: Component<ModalThemeProps> = props => {
+  const [themeItemsList, setThemeItemsList] = useState(themeTabItems)
+  const [cardsItemsList, setCardsItemsList] = useState(cardsTabItems)
+  const [cardBackItemsList, setCardBackItemsList] = useState(cardBackTabItems)
+
+  const getValue = async () => {
+    const resultTheme = await Storage.load('themeItemsList', true)
+    if (resultTheme) {
+      setThemeItemsList([...resultTheme])
+    }
+    const resultCard = await Storage.load('cardsItemsList', true)
+    if (resultCard) {
+      setCardsItemsList([...resultCard])
+    }
+    const resultCardBack = await Storage.load('cardBackItemsList', true)
+    if (resultCardBack) {
+      setCardBackItemsList([...resultCardBack])
+    }
+  }
+
+  const applyTheme = async () => {
+    await Storage.save('themeItemsList', themeItemsList, true)
+    await Storage.save('cardsItemsList', cardsItemsList, true)
+    await Storage.save('cardBackItemsList', cardBackItemsList, true)
+    props.toggleModal()
+  }
+
+  const resetThemes = async () => {
+    await Storage.remove('themeItemsList', true)
+    await Storage.remove('cardsItemsList', true)
+    await Storage.remove('cardBackItemsList', true)
+
+    setThemeItemsList(themeTabItems)
+    setCardsItemsList(cardsTabItems)
+    setCardBackItemsList(cardBackTabItems)
+  }
+
+  useEffect(() => {
+    getValue()
+  }, [])
 
   const updateThemeActiveItems = currIndex => {
     const copyList = [...themeItemsList]
@@ -56,7 +88,7 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
         copyList[index].isActive = false
       }
     }
-    setThemeActiveItems(copyList)
+    setThemeItemsList(copyList)
   }
 
   const updateCardActiveItems = currIndex => {
@@ -68,7 +100,7 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
         copyList[index].isActive = false
       }
     }
-    setCardsActiveItems(copyList)
+    setCardsItemsList(copyList)
   }
 
   const updateCardBackActiveItems = currIndex => {
@@ -80,11 +112,11 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
         copyList[index].isActive = false
       }
     }
-    setCardBackActiveItems(copyList)
+    setCardBackItemsList(copyList)
   }
 
-  const renderTheme = () =>
-    themeTabItems.map((item, index) => {
+  const renderTheme = () => {
+    return themeItemsList.map((item, index) => {
       return (
         <TouchableOpacity
           onPress={() => updateThemeActiveItems(index)}
@@ -101,18 +133,19 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
         </TouchableOpacity>
       )
     })
+  }
 
-  const renderCards = () =>
-    cardsTabItems.map((item, index) => {
+  const renderCards = () => {
+    return cardsItemsList.map((item, index) => {
       return (
         <TouchableOpacity
           onPress={() => updateCardActiveItems(index)}
-          key={'tab' + index}
+          key={'tab' + item.name}
           style={[styles.Themes, item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <Image style={styles.SmallTableImg} source={cardImageSources[index]} />
+            <Image style={styles.SmallTableImg} source={cardImageSources[index]}/>
           </View>
           <View style={styles.ThemesItems}>
             <Text style={styles.ThemesLabel}>{item.name}</Text>
@@ -120,9 +153,10 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
         </TouchableOpacity>
       )
     })
+  }
 
-  const renderCardBack = () =>
-    cardBackTabItems.map((item, index) => {
+  const renderCardBack = () => {
+    return cardBackItemsList.map((item, index) => {
       return (
         <TouchableOpacity
           onPress={() => updateCardBackActiveItems(index)}
@@ -139,26 +173,25 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
         </TouchableOpacity>
       )
     })
+  }
 
   const renderFooter = () => (
     <View style={styles.Footer}>
-      <TouchableOpacity style={[styles.ButtonContainer, styles.ButtonOrange]}>
+      <TouchableOpacity style={[styles.ButtonContainer, styles.ButtonOrange]} onPress={resetThemes}>
         <Text style={styles.ButtonText}>Reset</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={[styles.ButtonContainer, styles.ButtonGreen]}>
+      <TouchableOpacity style={[styles.ButtonContainer, styles.ButtonGreen]} onPress={applyTheme}>
         <Text style={styles.ButtonText}>Apply</Text>
       </TouchableOpacity>
     </View>
   )
 
-  const tabItems = [
-    { name: 'Themes', isActive: true, callee: renderTheme },
-    { name: 'Cards', isActive: false, callee: renderCards },
-    { name: 'Card Back', isActive: false, callee: renderCardBack },
-  ]
-
-  const [tabItemsList, setTabActiveItems] = useState(tabItems)
-
+  const [tabItemsList, setTabActiveItems] = useState([
+    { name: 'Themes', isActive: true },
+    { name: 'Cards', isActive: false },
+    { name: 'Card Back', isActive: false },
+  ])
+  const [selectedTabIndex, setSelectedTabIndex] = useState(0)
   const updateTabActiveItems = currIndex => {
     const copyList = [...tabItemsList]
     for (let index = 0; index < copyList.length; index++) {
@@ -167,6 +200,19 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
     setTabActiveItems(copyList)
   }
 
+  const renderTabsData = () => {
+    const selectedTabIndex = tabItemsList.findIndex(item => item.isActive)
+    switch (selectedTabIndex) {
+      case 0:
+        return renderTheme()
+      case 1:
+        return renderCards()
+      case 2:
+        return renderCardBack()
+      default:
+        return null
+    }
+  }
   return (
     <Modal
       backdropColor={colors.palette.black90}
@@ -188,7 +234,7 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
     >
       <View style={styles.Container}>
         <View style={styles.Header}>
-          <View style={styles.Nodge} />
+          <View style={styles.Nodge}/>
           <Text style={styles.Title}>Table Themes</Text>
         </View>
         <View style={styles.ContentContainer}>
@@ -211,14 +257,14 @@ export const TableModalTheme: Component<ModalThemeProps> = memo(props => {
                 onPress={() => updateTabActiveItems(index)}
               >
                 <Text style={styles.TabItems}>{item.name}</Text>
-                {item.isActive ? <View style={styles.BlueBarView} /> : null}
+                {item.isActive ? <View style={styles.BlueBarView}/> : null}
               </TouchableOpacity>
             ))}
           </View>
-          <View style={styles.ThemesContainer}>{tabItemsList.map(tabs => tabs.isActive && tabs.callee())}</View>
+          <View style={styles.ThemesContainer}>{renderTabsData()}</View>
         </View>
         <View style={styles.Bottom}>{renderFooter()}</View>
       </View>
     </Modal>
   )
-})
+}

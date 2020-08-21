@@ -327,7 +327,33 @@ export const TableModals: Component<TableModalsProps> = memo(
           />
         </View>
         <View style={{ opacity: showCommonPopup ? 1 : 0 }}>
-          <TableModalCommon visible={showCommonPopup} toggleModal={() => setCommonPopup(!showCommonPopup)} />
+          <TableModalCommon
+            visible={showCommonPopup}
+            showCommonPopup={{
+              buttons: [
+                {
+                  label: 'Okay',
+                  handler: () => {
+                    setCommonPopup(!showCommonPopup)
+                  },
+                },
+                {
+                  label: 'Cancel',
+                  handler: () => {
+                    setCommonPopup(!showCommonPopup)
+                  },
+                },
+                {
+                  label: 'Done',
+                  handler: () => {
+                    setCommonPopup(!showCommonPopup)
+                  },
+                },
+              ],
+              text:
+                'This is the body of the popup alert. This can stretch to 2 lines. Let’s make sure the content doesn’t go abov 3 lines maximum. Adding some extra text to accommodate 4 lines in this content.',
+            }}
+          />
         </View>
         <View style={{ opacity: showThemePopup ? 1 : 0 }}>
           <TableModalTheme visible={showThemePopup} toggleModal={() => setThemePopup(!showThemePopup)} />
