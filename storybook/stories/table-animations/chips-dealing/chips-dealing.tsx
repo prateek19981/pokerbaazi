@@ -4,7 +4,7 @@ import { _bankPosition, styles } from './chip.style'
 import { colors } from '../../../../app/theme'
 import { convertNumberToCommasKLC } from '../../../../app/utils/format'
 
-const chipIcon = require('./images/chip.png')
+const chipIcon = require('./assets/chip.png')
 
 const COLLECTION_ANIMATION_DURATION = 500
 const COLLECTION_ANIMATION_DELAY = 200

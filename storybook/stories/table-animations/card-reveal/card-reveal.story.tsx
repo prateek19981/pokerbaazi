@@ -12,17 +12,8 @@ import { StyleSheet, TouchableOpacity, View, ViewStyle } from 'react-native'
 declare const module
 
 const styles = StyleSheet.create({
-  rowContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-  } as ViewStyle,
-
-  animationsButton: {
+  button: {
     margin: 5,
-  } as ViewStyle,
-
-  resetButton: {
-    marginHorizontal: 40,
   } as ViewStyle,
 })
 
@@ -45,32 +36,15 @@ export const RederContent: React.FunctionComponent = () => {
         ref={ref => (cardsBetRef = ref)} />
       <>
         <UseCase>
-          <View style={styles.rowContainer}>
-            <Button
-              title="Reveal cards"
-              onPress={() => cardsBetRef.revealCards(cardsArr)}
-              containerStyle={styles.animationsButton}
-            />
-            {/* <Button */}
-            {/*  title="Turn" */}
-            {/*  onPress={() => cardsBetRef.turnRoundAnimation()} */}
-            {/*  containerStyle={styles.animationsButton} */}
-            {/* /> */}
-            {/* <Button */}
-            {/*  title="River" */}
-            {/*  onPress={() => cardsBetRef.riverRoundAnimation()} */}
-            {/*  containerStyle={styles.animationsButton} */}
-            {/* /> */}
-          </View>
-          {/* <Button */}
-          {/*  title="Set Cards" */}
-          {/*  onPress={() => cardsBetRef.setArrOfCards(cardsArr)} */}
-          {/*  containerStyle={{ marginHorizontal: 40, marginBottom: 5 }} */}
-          {/* /> */}
+          <Button
+            title="Reveal cards"
+            onPress={() => cardsBetRef.revealCards(cardsArr)}
+            containerStyle={styles.button}
+          />
           <Button
             title="Reset animation"
             onPress={() => cardsBetRef.reset()}
-            containerStyle={styles.resetButton}
+            containerStyle={styles.button}
           />
         </UseCase>
       </>

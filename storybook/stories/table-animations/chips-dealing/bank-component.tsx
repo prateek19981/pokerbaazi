@@ -5,7 +5,7 @@ import { colors } from '../../../../app/theme'
 import { convertNumberToCommasKLC } from '../../../../app/utils/format'
 
 const ANIMATION_DURATION = 50
-const chipIcon = require('./images/chip.png')
+const chipIcon = require('./assets/chip.png')
 
 interface Props {
   ref?: Ref<{ startBankBumpAnimation: any }>
