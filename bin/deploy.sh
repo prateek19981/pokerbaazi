@@ -19,12 +19,12 @@ function Metro()
     open "${REACT_NATIVE}/launchPackager.command"
 }
 
-function badge() {
+function Badge() {
     cd $FASTLANE_ROOT_PATH
-    sed -i "" "s#(.*img.shields.io/badge/$1-.*)#(https://img.shields.io/badge/$1-$2-$3)#g"  README.md
+    sed -i "" "s#\[$1_$2\]\(.*img.shields.io.*\)#[$1_$2](https://img.shields.io/badge/$2-$3-$4)#g"  README.md
 }
 
-function push()
+function Push()
 {
     cd $FASTLANE_ROOT_PATH
     git remote add central "https://${BITBUCKET_USERNAME}:${BITBUCKET_PASSWORD}@bitbucket.org/newpoker/new-poker-base.git"
@@ -36,13 +36,13 @@ function push()
 }
 
 
-function try()
+function Try()
 {
     [[ $- = *e* ]]; __EXCEPTION__=$?
     set +e
 }
 
-function catch()
+function Catch()
 {
     export __EXCEPTION__CODE__=$?
     (( $__EXCEPTION__ )) && set +e
