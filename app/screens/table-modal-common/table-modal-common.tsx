@@ -7,7 +7,11 @@ import { ModalCommonProps } from './table-modal-common.props'
 
 export const TableModalCommon: Component<ModalCommonProps> = memo(props => {
   const { showButtons = ['Okay', 'Cancel', 'Done'] } = props
-  const buttons = ['Okay', 'Cancel', 'Done']
+  const showCommonPopup = {
+    buttons: ['Okay', 'Cancel', 'Done'],
+    text:
+      'This is the body of the popup alert. This can stretch to 2 lines. Let’s make sure the content doesn’t go abov 3 lines maximum. Adding some extra text to accommodate 4 lines in this content.',
+  }
   return (
     <Modal
       backdropColor={colors.palette.black90}
@@ -29,21 +33,12 @@ export const TableModalCommon: Component<ModalCommonProps> = memo(props => {
     >
       <View style={styles.Container}>
         <Text style={styles.HeaderText}>PopupHeader</Text>
-        <Text style={styles.ContentText}>
-          This is the body of the popup alert. This can stretch to 2 lines. Let’s make sure the
-          content doesn’t go above 3 lines maximum. Adding some extra text to accommodate 4 lines
-          in this content.
-        </Text>
-        <View
-          style={styles.ContentContainer}
-        >
-          {buttons
+        <Text style={styles.ContentText}>{showCommonPopup.text}</Text>
+        <View style={styles.ContentContainer}>
+          {showCommonPopup.buttons
             .filter(button => showButtons.includes(button))
             .map((item, index) => (
-              <TouchableOpacity
-                key={index}
-                style={styles.OkButtonContainer}
-              >
+              <TouchableOpacity key={index} style={styles.OkButtonContainer} onPress={() => props.toggleModal()}>
                 <Text style={styles.ButtonText}>{item}</Text>
               </TouchableOpacity>
             ))}
