@@ -5,7 +5,6 @@ import { useObserver } from 'mobx-react-lite'
 import Arrow from './assets/arrow.svg'
 import { colors } from '@theme'
 import { GameTableTournamentHeaderProps } from './tourney-header.props'
-import symbolicateStackTrace from 'react-native/Libraries/Core/Devtools/symbolicateStackTrace'
 import { useStores } from '@models'
 import { getMoneyValue } from '@utils'
 

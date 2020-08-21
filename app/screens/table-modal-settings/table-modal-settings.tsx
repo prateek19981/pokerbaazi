@@ -18,16 +18,17 @@ const data = [
   'Sounds',
   'Vibration',
 ]
+
 const preFlops = [
-  { label: '2BB', value: 2 },
+  { label: '2BB', value: 2.2 },
   { label: '3BB', value: 3 },
-  { label: '6BB', value: 6 },
+  { label: '6BB', value: 4 },
 ]
 
 const postFlops = [
-  { label: '2BB', value: 2 },
-  { label: '3BB', value: 3 },
-  { label: '6BB', value: 6 },
+  { label: '20%', value: 30 },
+  { label: '50%', value: 50 },
+  { label: '75%', value: 75 },
 ]
 
 export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps> = memo(props => {
@@ -53,12 +54,12 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
     buttons[value] = useState(false)
   })
 
-  const [preFlop, setPreFlop] = useState(3)
+  const [preFlop, setPreFlop] = useState(6)
 
-  const [postFlop, setPostFlop] = useState(3)
+  const [postFlop, setPostFlop] = useState(100)
 
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       const tableSettings = await getTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS)
       if (tableSettings) {
         data.forEach(value => {
@@ -129,17 +130,17 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
 
           <View style={styles.SliderButtonsContainer}>
             {preFlops.map((item, key) => (
-              <View
+              <TouchableOpacity
+                activeOpacity={0.6}
                 key={key}
                 style={[
                   styles.ButtonContainer,
                   item.value === preFlop ? styles.BorderActiveColor : styles.BorderInActiveColor,
                 ]}
+                onPress={() => item.value !== preFlop && setPreFlop(item.value)}
               >
-                <TouchableOpacity onPress={() => item.value !== preFlop && setPreFlop(item.value)}>
-                  <Text style={styles.ButtonText}>{item.label}</Text>
-                </TouchableOpacity>
-              </View>
+                <Text style={styles.ButtonText}>{item.label}</Text>
+              </TouchableOpacity>
             ))}
           </View>
         </View>
@@ -147,12 +148,16 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
           <RangeSlider
             horizontal={true}
             type={'value'}
-            sliderMin={0}
-            sliderMax={5}
-            step={1}
+            sliderMin={2}
+            sliderMax={6}
+            step={0.2}
             handleSize={20}
             barWidth={10}
             snapping={true}
+            value={preFlop}
+            onValueChange={value => {
+              setPreFlop(value)
+            }}
           />
         </View>
         <View style={styles.FooterContainer}>
@@ -160,17 +165,20 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
 
           <View style={styles.SliderButtonsContainer}>
             {postFlops.map((item, key) => (
-              <View
+              <TouchableOpacity
+                activeOpacity={0.6}
                 key={key}
                 style={[
                   styles.ButtonContainer,
                   item.value === postFlop ? styles.BorderActiveColor : styles.BorderInActiveColor,
                 ]}
+                onPress={() => {
+                  console.log(item.value)
+                  item.value !== postFlop && setPostFlop(item.value)
+                }}
               >
-                <TouchableOpacity onPress={() => item.value !== postFlop && setPostFlop(item.value)}>
-                  <Text style={styles.ButtonText}>{item.label}</Text>
-                </TouchableOpacity>
-              </View>
+                <Text style={styles.ButtonText}>{item.label}</Text>
+              </TouchableOpacity>
             ))}
           </View>
         </View>
@@ -178,12 +186,16 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
           <RangeSlider
             horizontal={true}
             type={'value'}
-            sliderMin={0}
-            sliderMax={5}
-            step={1}
+            sliderMin={20}
+            sliderMax={100}
+            value={postFlop}
+            step={5}
             handleSize={20}
             barWidth={10}
             snapping={true}
+            onValueChange={value => {
+              setPostFlop(value)
+            }}
           />
         </View>
       </View>

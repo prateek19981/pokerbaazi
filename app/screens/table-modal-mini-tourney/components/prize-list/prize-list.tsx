@@ -60,6 +60,7 @@ export const PrizeList: Component<GameTablePrizeListProps> = props => {
       keyExtractor={item => item.playerName}
       contentContainerStyle={styles.Container}
       ListEmptyComponent={() => <Text>No records available!</Text>}
+      initialNumToRender={8}
     />
   ))
 }
