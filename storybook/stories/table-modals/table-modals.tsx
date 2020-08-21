@@ -71,7 +71,7 @@ export const TableModals: Component<TableModalsProps> = memo(
     }
 
     useEffect(() => {
-      ;(async () => {
+      (async () => {
         if (store.isLoggedIn) {
           try {
             const tableConnectionId = await store.createGameTableConnection(roomId, tournamentId, serverId, gameType)
