@@ -11,6 +11,7 @@ function KillMetro()
 function Metro()
 {
     cd $FASTLANE_ROOT_PATH
+    echo "Metro $RCT_METRO_PORT"
     ./node_modules/react-native/scripts/launchPackager.command --port $RCT_METRO_PORT >/dev/null 2>&1 &
 }
 
