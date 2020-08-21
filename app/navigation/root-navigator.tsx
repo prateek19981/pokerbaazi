@@ -52,6 +52,7 @@ import {
 } from '../screens'
 
 import { LobbyNavigator } from './lobby-navigator'
+import { TableNavigator } from './table-navigator'
 
 import { StorybookRoot } from '../../storybook/storybook'
 import { observer } from 'mobx-react-lite'
@@ -101,6 +102,7 @@ export type RootParamList = {
   MainTourneyBlindsModal: undefined
   MainTourneyFilterModal: undefined
   MainTourneyDetailsModal: undefined
+  TableNavigator: undefined
   TableModalAddon: undefined
   TableModalCommon: undefined
   TableModalGameTableStats: undefined
@@ -160,6 +162,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="MainTourneys" component={MainTourneys}/>
           <Stack.Screen name="MainNavigationModal" component={MainNavigationModal} options={transparentModalOptions}/>
 
+          <Stack.Screen name="TableNavigator" component={TableNavigator}/>
           <Stack.Screen name="TableModalAddon" component={TableModalAddon}/>
           <Stack.Screen name="TableModalCommon" component={TableModalCommon}/>
           <Stack.Screen name="TableModalGameTableStats" component={TableModalGameTableStats}/>
