@@ -1,4 +1,4 @@
-import { Dimensions, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { Dimensions, ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -328,7 +328,7 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
     justifyContent: 'center',
     alignItems: 'center',
-  } as ViewStyle,
+  },
 
   StaticText: {
     color: colors.palette.grey9A,
@@ -427,4 +427,9 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: 2,
   } as ViewStyle,
+
+  LottieIcon: {
+    height: 72,
+    width: 72,
+  } as ImageStyle,
 })

@@ -127,6 +127,12 @@ export const styles = StyleSheet.create({
   ProgressNumber: {
     color: colors.palette.white,
     fontSize: 20,
+    textAlign: 'center',
+    position: 'absolute',
+    left: 10,
+    top: 9,
+    right: 10,
+    bottom: 10
   },
   Ranges: {
     flexDirection: 'row',

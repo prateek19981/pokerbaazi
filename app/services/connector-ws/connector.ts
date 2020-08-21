@@ -293,6 +293,13 @@ export class LobbyConnector extends BaseConnector {
     }
     return false
   }
+
+  // removeAllTounreyConnector() {}
+  // removeAllTableConnector() {}
+  // removeAllTounreyConnector() {
+  //   removeAllTounreyConnector()
+  //   removeAllTableConnector()
+  // }
 }
 
 export class TableConnector extends BaseConnector {

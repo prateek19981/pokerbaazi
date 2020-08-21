@@ -5,15 +5,30 @@ import { TableModalRebuyProps } from './table-modal-rebuy.props'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import Modal from 'react-native-modal'
 import { colors } from '@theme'
+import { useStores } from '@models'
 
 export const TableModalRebuy: Component<TableModalRebuyProps> = memo(props => {
   const [progressPercents, setProgressPercents] = useState(0)
+  const store = useStores()
+  const tableId = props.tableId
+  const table = store.GameTables.get(tableId)
+  const sendRebuyReq = async () => {
+    await table.reBuyChips()
+    props.toggleModal()
+  }
+  const sendDoubleRebuyReq = async () => {
+    // await table.autoReBuyUserChips()
+    props.toggleModal()
+  }
   useEffect(() => {
     let timeout
     if (progressPercents / 5 < 20) {
       timeout = setTimeout(function() {
         setProgressPercents(prevState => prevState + 5)
       }, 1000)
+    } else {
+      props.visible && setProgressPercents(0)
+      props.visible && props.toggleModal()
     }
 
     return () => {
@@ -89,7 +104,7 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(props => {
             </View>
           ) : (
             <View style={styles.TopUpDoubleButtonContainer}>
-              <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={() => {}}>
+              <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={sendRebuyReq}>
                 <Text style={styles.TopUpButtonText}>Rebuy</Text>
               </TouchableOpacity>
               <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={() => {}}>

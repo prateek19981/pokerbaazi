@@ -9,7 +9,7 @@ const extractInfo = response => {
       ritCheckBox: null,
     }
   }
-
+  console.log("response: ", response)
   const res: any = {}
   res.seatId = response.tableIndex
   res.buyInAmount = response.tempBetBalance
@@ -45,9 +45,7 @@ async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoB
   }
 
   try {
-    const response = await this._socket.emitAsync('request', request)
-    this.emit('takeSeat', extractInfo(response.classObj))
-    this.emit('userJoinActionResponse', getSeatInfo(response.classObj))
+    await this._socket.emitAsync('request', request)
   } catch (err) {
     console.error('Error at joinGame: ', err)
     return err

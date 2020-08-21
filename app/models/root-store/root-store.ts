@@ -11,10 +11,10 @@ import { LoginConnector } from '../../services/connector-ws'
 export const SECURE_STORAGE_USER_DATA = 'USER_DATA'
 
 interface InterfaceUserData {
-  userId: string,
-  sessionId: string,
-  username: string,
-  password: string,
+  userId: string
+  sessionId: string
+  username: string
+  password: string
 }
 
 const getUserById = (loadedUserData, userId) => {
@@ -24,11 +24,16 @@ const getUserById = (loadedUserData, userId) => {
 const updateUserSessionAsync = async (key: string, userId: string, newSessionId: string) => {
   try {
     const userData = await Storage.load(key, true)
-    return userData && userData.map((item) => {
-      if (item.userId === userId) {
-        return { ...item, sessionId: newSessionId }
-      } else { return item }
-    })
+    return (
+      userData &&
+      userData.map(item => {
+        if (item.userId === userId) {
+          return { ...item, sessionId: newSessionId }
+        } else {
+          return item
+        }
+      })
+    )
   } catch (err) {
     console.error(err)
     return null
@@ -44,7 +49,7 @@ const saveUserDataAsync = async (
 ) => {
   try {
     const userData = { userId, sessionId, username, password }
-    const updatedData = await updateUserSessionAsync(key, userId, sessionId) || []
+    const updatedData = (await updateUserSessionAsync(key, userId, sessionId)) || []
     if (!getUserById(updatedData, userId)) {
       updatedData && updatedData.push(userData)
     }
@@ -78,7 +83,9 @@ export const getLastUserDataAsync = async (key: string): Promise<InterfaceUserDa
 const removeLastUserDataAsync = async (key: string) => {
   try {
     const loadedUserData = await Storage.load(key, true)
-    if (loadedUserData && loadedUserData.length >= 2) { loadedUserData.splice(0, 1) }
+    if (loadedUserData && loadedUserData.length >= 2) {
+      loadedUserData.splice(0, 1)
+    }
     await Storage.save(key, loadedUserData, true)
   } catch (err) {
     console.error(err)
@@ -293,14 +300,20 @@ export const RootStoreModel = types
         lobbyId,
       })
       self.GameTables.get(tableConnector.getId()).responseHandler()
-      self.GameTables.get(tableConnector.getId()).init()
+      yield self.GameTables.get(tableConnector.getId()).init()
       return tableConnector.getId()
     }),
-    removeGameTableConnection: flow(function*(tableKeyHash) {
-      const tableConnector = self.lobbyConnector.getTableConnectorById(tableKeyHash)
-      self.lobbyConnector.removeTableConnector(tableConnector)
-      self.GameTables.delete(tableKeyHash)
-    }),
+    removeGameTableConnection: function(tableKeyHash) {
+      if (self.lobbyConnector) {
+        const tableConnector = self.lobbyConnector.getTableConnectorById(tableKeyHash)
+        if (tableConnector) {
+          tableConnector.removeAllListeners()
+          self.GameTables.get(tableKeyHash).removeAllListeners()
+          self.lobbyConnector.removeTableConnector(tableConnector)
+          self.GameTables.delete(tableKeyHash)
+        }
+      }
+    },
   }))
 
 /**

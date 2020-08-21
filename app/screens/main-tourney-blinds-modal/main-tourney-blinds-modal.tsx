@@ -14,7 +14,6 @@ export interface MainTourneyBlindsModalProps {
 
 export const MainTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalProps> = observer(() => {
   const store = useStores()
-
   const stakeDetails = store.TourneyStore.MainTourneyDetails.stakeDetails
   const navigation = useNavigation()
 
@@ -33,7 +32,9 @@ export const MainTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
         <Text style={styles.Paragraph}> {addKLC(item.level)}</Text>
       </View>
       <View style={styles.Column}>
-        <Text style={styles.Paragraph}> {addKLC(item.smallBlind)} /  {addKLC(item.bigBlind)} </Text>
+        <Text style={styles.Paragraph}>
+          {addKLC(item.smallBlind)} / {addKLC(item.bigBlind)}
+        </Text>
       </View>
       <View style={styles.Column}>
         <Text style={styles.Paragraph}> {addKLC(item.ante)}</Text>

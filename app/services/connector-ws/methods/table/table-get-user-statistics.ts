@@ -3,7 +3,7 @@ import { TableConnector } from '../../connector'
 const extractInfo = response => {
   if (!response) {
     return {
-      userStats: {
+      userGameStatisticsDetails: {
         playedHands: -1,
         wonHands: -1,
         profit: -1,
@@ -19,9 +19,9 @@ const extractInfo = response => {
   }
 
   const res: any = {}
-  res.playedHands = response.playedHands
+  res.numberOfPlayedHands = response.playedHands
   res.wonHands = response.wonHands
-  res.profit = response.profit
+  res.profit = +response.profit
   res.showDown = response.showDown
   res.noShowDown = response.noShowDown
   res.flopSeen = response.flopSeen
@@ -30,7 +30,7 @@ const extractInfo = response => {
   res.flopSeenOther = response.flopSeenOther
   res.totalBuyin = response.totalBuyin
 
-  return { userStats: res }
+  return { userGameStatisticsDetails: res }
 }
 
 async function getUserStatistics(this: TableConnector, roomId, gameType) {

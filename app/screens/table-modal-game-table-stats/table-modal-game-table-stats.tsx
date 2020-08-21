@@ -1,5 +1,5 @@
-import React, { FunctionComponent as Component, memo } from 'react'
-import { FlatList, Image, Text, View } from 'react-native'
+import React, { FunctionComponent as Component, memo, useEffect } from 'react'
+import { FlatList, Image, SafeAreaView, ScrollView, Text, View } from 'react-native'
 import { styles } from './table-modal-game-table-stats.styles'
 import { observer, useObserver } from 'mobx-react-lite'
 import data from './data/data.json'
@@ -7,42 +7,68 @@ import Modal from 'react-native-modal'
 import { colors } from '@theme'
 import Svg, { Circle } from 'react-native-svg'
 import { ModalGameTableStatsProps } from './table-modal-game-table-stats.props'
+import { useStores } from '@models'
 
 const stats = require('./assets/stats.png')
 
 const circleRadius = 10
-const pointsToPercentRatio = 2 * Math.PI * circleRadius / 100
-// @ts-ignore
+const pointsToPercentRatio = (2 * Math.PI * circleRadius) / 100
+
 export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = memo(
   observer(props => {
+    const store = useStores()
+    const userName = store.UserInfoStore.userNickname
+    const table = store.GameTables.get(props.tableId)
+    const userStats = table && table.userGameStatisticsDetails
+    const profitLossdata = table && table.userProfitList
+
+    useEffect(() => {
+      (async () => {
+        if (table) {
+          await table.getProfitLossDetails()
+          await table.getUserStatistics()
+        }
+      })()
+    }, [table])
+
+    const flopSB = userStats && userStats.flopSeenOnSB
+    const flopBB = userStats && userStats.flopSeenOnBB
+    const othersFlop = userStats && userStats.flopSeenOther
+    const totalFlop = flopSB + flopBB + othersFlop || 0
+    const showDown = userStats && userStats.showDown
+    const noShowDown = userStats && userStats.noShowDown
+    const handsPlayed = userStats && userStats.numberOfPlayedHands
+    const totalShowDown = showDown + noShowDown || 0
+
     const _renderListItem = ({ item }) => {
       return (
         <View style={styles.ContentListItem}>
           <View style={styles.ContentItem}>
-            {item.isMe ? (
-              <Text style={[styles.ContentListItemText, styles.ContentTextForMe]}>{item.player}</Text>
+            {item.userName === userName ? (
+              <Text style={[styles.ContentListItemText, styles.ContentTextForMe]}>{item.userName}</Text>
             ) : (
-              <Text style={styles.ContentListItemText}>{item.player}</Text>
+              <Text style={styles.ContentListItemText}>{item.userName}</Text>
             )}
           </View>
           <View style={styles.ContentBuyin}>
-            {item.isMe ? (
+            {item.userName === userName ? (
               <Text style={[styles.ContentListCenterItemText, styles.ContentTextForMe]}>{item.buyIn}</Text>
             ) : (
               <Text style={styles.ContentListCenterItemText}>{item.buyIn}</Text>
             )}
           </View>
           <View style={styles.ContentBuyin}>
-            {item.isMe ? (
-              <Text style={[styles.ContentListRightItemText, styles.ContentTextForMe]}>{item.winnings}</Text>
+            {item.userName === userName ? (
+              <Text style={[styles.ContentListRightItemText, styles.ContentTextForMe]}>{item.profit}</Text>
             ) : (
-              <Text style={styles.ContentListRightItemText}>{item.winnings}</Text>
+              <Text style={styles.ContentListRightItemText}>{item.profit}</Text>
             )}
           </View>
         </View>
       )
     }
-    return useObserver(() => (
+
+    return (
       <Modal
         backdropColor={colors.palette.black99}
         useNativeDriver={false}
@@ -51,7 +77,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
         backdropTransitionOutTiming={0}
         swipeDirection={['right']}
         scrollOffset={10}
-        propagateSwipe={true}
+        propagateSwipe
         hideModalContentWhileAnimating={true}
         onSwipeComplete={() => {
           props.toggleModal()
@@ -63,10 +89,10 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
         }}
         style={styles.Container}
       >
-        <View style={styles.BgContainer}>
+        <SafeAreaView style={styles.BgContainer}>
           <View>
             <View style={styles.HeaderContainer}>
-              <Image style={styles.TopButtonIcon} source={stats}/>
+              <Image style={styles.TopButtonIcon} source={stats} />
               <Text style={styles.HeaderText}>Game Results</Text>
             </View>
             <View style={styles.AntiBankingTimeContainer}>
@@ -86,13 +112,14 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
               </View>
               <FlatList
                 style={styles.FlatList}
-                data={data}
+                data={profitLossdata}
                 renderItem={_renderListItem}
                 overScrollMode={'never'}
                 bounces={false}
-                keyExtractor={item => item.id}
+                keyExtractor={item => item.userName}
+                ListEmptyComponent={() => <Text> No user profit listing available.</Text>}
                 ItemSeparatorComponent={() => {
-                  return <View style={styles.FlatListSeparator}/>
+                  return <View style={styles.FlatListSeparator} />
                 }}
               />
             </View>
@@ -111,18 +138,22 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
                 </View>
               </View>
             </View>
-            <View
-              style={styles.Session}
-            >
+            <View style={styles.Session}>
               <View style={styles.SVG}>
                 <Svg width="100%" height="100%" viewBox="0 0 42 20">
-                  <Circle cx="21" cy="10" r={`${circleRadius}`} strokeWidth="1.5" stroke={colors.palette.red4E}/>
+                  <Circle
+                    cx="21"
+                    cy="10"
+                    r={`${circleRadius}`}
+                    strokeWidth="1.5"
+                    stroke={totalFlop > 0 ? colors.palette.red4E : colors.palette.black46}
+                  />
                   <Circle
                     cx="21"
                     cy="10"
                     r={`${circleRadius}`}
                     fill="transparent"
-                    stroke={colors.palette.orange43}
+                    stroke={totalFlop > 0 ? colors.palette.orange43 : colors.palette.black46}
                     strokeWidth="1.5"
                     strokeDasharray={`${20 * pointsToPercentRatio} ${80 * pointsToPercentRatio}`}
                     strokeDashoffset={`${25 * pointsToPercentRatio}`}
@@ -132,7 +163,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
                     cy="10"
                     r={`${circleRadius}`}
                     fill="transparent"
-                    stroke={colors.palette.green8B}
+                    stroke={totalFlop > 0 ? colors.palette.green8B : colors.palette.black46}
                     strokeWidth="1.5"
                     strokeDasharray={`${30 * pointsToPercentRatio} ${70 * pointsToPercentRatio}`}
                     strokeDashoffset={`${6 * pointsToPercentRatio}`}
@@ -140,7 +171,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
                 </Svg>
 
                 <View style={styles.Gauge}>
-                  <Text style={styles.GaugeText}>60</Text>
+                  <Text style={styles.GaugeText}>{totalFlop || '-'}</Text>
                 </View>
               </View>
               <View style={styles.SVG}>
@@ -150,7 +181,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
                     cy="10"
                     r={`${circleRadius}`}
                     fill="transparent"
-                    stroke={colors.palette.orange43}
+                    stroke={totalShowDown > 0 ? colors.palette.orange43 : colors.palette.black46}
                     strokeWidth="1.5"
                   />
                   <Circle
@@ -158,7 +189,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
                     cy="10"
                     r={`${circleRadius}`}
                     fill="transparent"
-                    stroke={colors.palette.green8B}
+                    stroke={totalShowDown > 0 ? colors.palette.green8B : colors.palette.black46}
                     strokeWidth="1.5"
                     strokeDasharray={`${30 * pointsToPercentRatio} ${70 * pointsToPercentRatio}`}
                     strokeDashoffset={`${25 * pointsToPercentRatio}`}
@@ -166,60 +197,43 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
                 </Svg>
 
                 <View style={styles.Gauge}>
-                  <Text style={styles.GaugeText}>30</Text>
+                  <Text style={styles.GaugeText}>{totalShowDown || '-'}</Text>
                 </View>
               </View>
-
-              {/* <View> */}
-              {/* <VictoryPie */}
-              {/* data={[ */}
-              {/* { x: 1, y: '50%', label: '' }, */}
-              {/* { x: 2, y: '50%', label: '' }, */}
-              {/* ]} */}
-              {/* colorScale={[colors.palette.green8B, colors.palette.orange43]} */}
-              {/* width={68 * 2} */}
-              {/* height={68 * 2} */}
-              {/* innerRadius={30} */}
-              {/* /> */}
-              {/* <View style={styles.Gauge}> */}
-              {/* <Text style={styles.GaugeText}>30</Text> */}
-              {/* </View> */}
-              {/* </View> */}
             </View>
-            <View
-              style={styles.CheckBox}
-            >
+
+            <View style={styles.CheckBox}>
               <View style={styles.mr10}>
                 <View style={styles.SB}>
-                  <View style={styles.ContentSB}/>
-                  <Text style={styles.PieChartDiscriptionText}>On SB : 1</Text>
+                  <View style={styles.ContentSB} />
+                  <Text style={styles.PieChartDiscriptionText}>On SB : {flopSB || '-'}</Text>
                 </View>
                 <View style={styles.SB}>
-                  <View style={styles.ContentBB}/>
-                  <Text style={styles.PieChartDiscriptionText}>On BB : 4</Text>
+                  <View style={styles.ContentBB} />
+                  <Text style={styles.PieChartDiscriptionText}>On BB : {flopBB || '-'}</Text>
                 </View>
                 <View style={styles.SB}>
-                  <View style={styles.ContentOthers}/>
-                  <Text style={styles.PieChartDiscriptionText}>Others : 5</Text>
+                  <View style={styles.ContentOthers} />
+                  <Text style={styles.PieChartDiscriptionText}>Others : {othersFlop || '-'}</Text>
                 </View>
               </View>
               <View style={styles.mr10_}>
                 <View style={styles.SB}>
-                  <View style={styles.ContentSB}/>
-                  <Text style={styles.PieChartDiscriptionText}>Showdown : 1</Text>
+                  <View style={styles.ContentSB} />
+                  <Text style={styles.PieChartDiscriptionText}>Showdown : {showDown || '-'}</Text>
                 </View>
                 <View style={styles.SB}>
-                  <View style={styles.ContentBB}/>
-                  <Text style={styles.PieChartDiscriptionText}>No Showdown : 1</Text>
+                  <View style={styles.ContentBB} />
+                  <Text style={styles.PieChartDiscriptionText}>No Showdown : {noShowDown || '-'}</Text>
                 </View>
               </View>
             </View>
             <View style={styles.HandsPlayed}>
-              <Text style={styles.HandsPlayedText}>Hands Played : 2</Text>
+              <Text style={styles.HandsPlayedText}>Hands Played : {handsPlayed || '-'}</Text>
             </View>
           </View>
-        </View>
+        </SafeAreaView>
       </Modal>
-    ))
+    )
   }),
 )

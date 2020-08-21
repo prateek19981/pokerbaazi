@@ -85,7 +85,6 @@ export const TableEvents: React.FunctionComponent = observer(() => {
     React.useCallback(() => {
       (async () => {
         await store.checkSession()
-        console.log(store.isLoggedIn)
         if (store.isLoggedIn) {
           try {
             const tableId = await store.createGameTableConnection(roomId, serverId, tournamentId, gameType)

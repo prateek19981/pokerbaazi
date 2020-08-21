@@ -1,4 +1,26 @@
 import { types } from 'mobx-state-tree'
+import { Storage } from '@utils'
+
+export const saveTableSettingsAsync = async (key: string, tableSettings: any) => {
+  try {
+    const updatedData = await Storage.load(key, false)
+    if (updatedData) {
+      tableSettings = JSON.stringify(Object.assign(JSON.parse(updatedData), tableSettings))
+    }
+    await Storage.save(key, tableSettings, false)
+  } catch (err) {
+    console.error(err)
+  }
+}
+
+export const getTableSettingsAsync = async (key: string) => {
+  try {
+    const loadedTableSetingsData = await Storage.load(key, false)
+    return loadedTableSetingsData ? JSON.parse(loadedTableSetingsData) : null
+  } catch {
+    return null
+  }
+}
 
 export const userInformationModelDefaultValue = {
   userNickname: 'User Nick Name',

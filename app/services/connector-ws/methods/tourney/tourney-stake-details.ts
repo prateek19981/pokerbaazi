@@ -7,7 +7,7 @@ const tournamentStakeResponseHandler = response => {
   res.rebuyEndLevel = response.rebuyEndLevel
   res.addonAvailable = !!response.addonAvailable
   res.lateRegAvailable = !!response.lateRegAvailable
-
+  res.paidPlayers = response.playersPerTable
   return res
 }
 

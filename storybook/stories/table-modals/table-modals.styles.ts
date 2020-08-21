@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   Table: {
@@ -45,5 +45,44 @@ export const styles = StyleSheet.create({
 
   LoginButtonContainer: {
     width: 100,
+  } as ViewStyle,
+
+  JoinTableContainer: {
+    justifyContent: 'space-evenly',
+    alignItems: 'center',
+    marginTop: 40,
+  } as ViewStyle,
+
+  JoinTableLabel: {
+    textAlign: 'center',
+    paddingVertical: 15,
+  } as TextStyle,
+
+  PlayerButtonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  PlayerButton: {
+    width: 120,
+    marginVertical: 5,
+    marginLeft: 5,
+  } as ViewStyle,
+
+  LogoutButtonContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginVertical: 5,
+    marginLeft: 5,
+  } as ViewStyle,
+
+  LogoutButton: {
+    width: 120,
+    backgroundColor: colors.error,
+  } as ViewStyle,
+
+  PlayerLoader: {
+    height: 16,
   } as ViewStyle,
 })

@@ -1,16 +1,26 @@
 import { types } from 'mobx-state-tree'
 
 /**
- * Details of each user profit along with username.
+ * Details of each user profit on the table.
  */
 export const UserProfitModel = types.model('UserProfit', {
   /**
    * Username of a user.
    */
-  userName: types.number,
+  userName: types.string,
 
   /**
    * Profit of a user.
    */
   profit: types.number,
+
+  /**
+   * User id of a user.
+   */
+  userId: types.number,
+
+  /**
+   * BuyIn of the table.
+   */
+  buyIn: types.number,
 })

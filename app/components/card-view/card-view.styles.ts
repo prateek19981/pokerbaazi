@@ -1,11 +1,6 @@
-import { StyleSheet } from 'react-native'
-import Animated from 'react-native-reanimated'
+import { StyleSheet, Animated } from 'react-native'
 
 import { colors } from '@theme'
-
-const {
-  interpolate
-} = Animated
 
 export const styles = StyleSheet.create({
   Container: {
@@ -36,27 +31,23 @@ export const styles = StyleSheet.create({
 // ANIMATION
 export const shadow = animatedValue => ({
   shadowColor: colors.palette.shadowColor,
-  shadowOpacity: interpolate(animatedValue, {
+  shadowOpacity: animatedValue.interpolate({
     inputRange: [0, 1],
     outputRange: [0.25, 0.34],
   }),
-  shadowRadius: interpolate(animatedValue, {
+  shadowRadius: animatedValue.interpolate({
     inputRange: [0, 1],
     outputRange: [3.84, 6.27],
   }),
   shadowOffset: {
     width: 0,
-    height: 5,
+    height: animatedValue.interpolate({
+      inputRange: [0, 1],
+      outputRange: [2, 5],
+    }),
   },
-  // shadowOffset: {
-  //   width: 0,
-  //   height: interpolate(animatedValue, {
-  //     inputRange: [0, 1],
-  //     outputRange: [2, 5],
-  //   }),
-  // },
 
-  elevation: interpolate(animatedValue, {
+  elevation: animatedValue.interpolate({
     inputRange: [0, 1],
     outputRange: [3, 10],
   }),

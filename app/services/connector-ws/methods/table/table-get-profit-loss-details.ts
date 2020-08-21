@@ -1,20 +1,9 @@
 import { TableConnector } from '../../connector'
 
 const extractInfo = response => {
-  if (!response.usersProfitLossList) {
-    return {
-      userProfitList: {
-        userName: -1,
-        profit: -1,
-      },
-    }
-  }
+  if (!response.usersProfitLossList) return { userProfitList: {} }
 
-  const res = []
-  response.usersProfitLossList.map(ele => {
-    res.push({ userName: ele.userId, profit: ele.profit })
-  })
-  return { userProfitList: res }
+  return { userProfitList: response.usersProfitLossList }
 }
 
 async function getProfitLossDetails(this: TableConnector, roomId, gameType) {

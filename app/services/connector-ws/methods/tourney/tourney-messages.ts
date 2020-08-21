@@ -5,7 +5,8 @@ const tourneyMessageHandler = data => {
       remainingSeconds: data.remainingSeconds,
       playerInGame: data.playerInGame,
       message: data.message,
-      modalType: data.windowType,
+      windowType: data.windowType,
+      modalType: data.messageId,
     },
   }
 }

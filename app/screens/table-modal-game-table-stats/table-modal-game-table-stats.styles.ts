@@ -9,9 +9,9 @@ export const styles = StyleSheet.create({
     margin: 0,
   },
   BgContainer: {
+    flex: 1,
     backgroundColor: colors.palette.blue112,
     borderColor: colors.palette.black13,
-    height: screen.height,
     width: '80%',
     left: '20%',
     justifyContent: 'space-between',
@@ -123,6 +123,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   GaugeText: {
+    textAlign: 'center',
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 19,
@@ -192,11 +193,11 @@ export const styles = StyleSheet.create({
     marginRight: 5,
   },
   mr10_: {
-    marginRight: -10
+    marginRight: -10,
   },
   HandsPlayed: {
     marginBottom: 30,
     marginTop: 20,
-    marginLeft: 40
-  }
+    marginLeft: 40,
+  },
 })

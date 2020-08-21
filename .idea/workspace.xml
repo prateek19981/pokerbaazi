@@ -16,18 +16,229 @@
         <item name="GROUP_NODE:origin" type="e8cecc67:BranchNodeDescriptor" />
       </path>
     </expand>
-    <select>
-      <path>
-        <item name="ROOT" type="e8cecc67:BranchNodeDescriptor" />
-        <item name="LOCAL_ROOT" type="e8cecc67:BranchNodeDescriptor" />
-        <item name="BRANCH:master" type="e8cecc67:BranchNodeDescriptor" />
-      </path>
-    </select>
+    <select />
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c8dc730a-d227-44f3-9176-12c3df0205a7" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/storybook/stories/turn-animation/components/card.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/card.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/storybook/stories/turn-animation/turn-animation.story.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/turn-animation.story.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/card-view/card-view-animated.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/card-view/card-view-reanimated.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/carousel/carousel-reanimated.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/components/icon-avatar/assets/avatar-0.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/models/game-table/user-game-statistics.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/animations-demonstration-screen.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/avatars/avatar1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/avatars/avatar2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/avatars/avatar3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/avatars/avatar4.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/avatars/avatar5.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/avatars/avatar6.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/avatars/avatar7.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/avatars/avatar8.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/bottom-buttons/hand-history.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/bottom-buttons/hand-history@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/bottom-buttons/hand-history@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/bottom-buttons/player-chat.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/bottom-buttons/player-chat@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/bottom-buttons/player-chat@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/disconnected-state.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/avatar.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/chip.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/dealer-button.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/dealer-button@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/dealer-button@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/deck.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/decknew.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/divider.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/star.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/images/warning.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/minus-icon.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/plus-icon.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/progress/progress-inner-glow.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/progress/progress-outer-glow.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/progress/progress-outer-glow_old.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/progress/progress.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/progress/progress_old.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/progress/shadow-numbers.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/progress/sun-flare.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/seat.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/seat@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/seat@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/sit-out-state.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/thumb-slilder-gameplay.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/thumb-slilder-gameplay@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/thumb-slilder-gameplay@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/menu.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/menu@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/menu@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/plus.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/stats.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/stats@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/stats@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/table-switch-glow.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/table-switch-glow@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/table-switch-glow@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/table-switch-no-glow.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/table-switch-no-glow@2x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/top-buttons/table-switch-no-glow@3x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/cloud-blob-1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/cloud-blob-2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/cloud-blob-3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/star-1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/star-2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/star-3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/star-4.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/star-5.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/star-6.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/streaks-bottom.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/streaks-top.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/winner-bottom-glow.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/winner-mid-glow.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/assets/winner/winner-top-glow.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/components/spinner/spinner-animation.styles.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/components/spinner/spinner.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/components/winner-animation/adjuster.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/components/winner-animation/common.styles.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/components/winner-animation/winner-animation.styles.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/animations-demonstration-screen/components/winner-animation/winner-animation.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/back.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-10.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-2.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-3.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-4.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-5.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-6.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-7.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-8.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-9.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-ace.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-front.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-jack.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-king.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-queen.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/clubs-unknown.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-10.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-2.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-3.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-4.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-5.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-6.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-7.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-8.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-9.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-ace.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-front.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-jack.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-king.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-queen.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/diamonds-unknown.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/front.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-10.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-2.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-3.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-4.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-5.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-6.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-7.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-8.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-9.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-ace.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-front.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-jack.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-king.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-queen.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/hearts-unknown.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/joker-black.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/joker-red.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-10.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-2.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-3.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-4.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-5.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-6.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-7.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-8.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-9.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-ace.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-front.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-jack.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-king.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-queen.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/assets/cards-svg/spades-unknown.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/animated.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/card-flop.styles.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/card-flop.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/card-river.styles.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/card-river.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/card-turn.styles.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/card-turn.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/card.props.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/create-card-view.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/image.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/map.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/storybook/stories/turn-animation/components/shadow-inside.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/card-view/card-view.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/card-view/card-view.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/card-view/card-view.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/card-view/card-view.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/carousel/carousel copy.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/carousel/carousel.props.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/carousel/carousel.props.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/carousel/carousel.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/carousel/carousel.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/carousel/pagination.props.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/carousel/pagination.props.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/carousel/pagination.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/carousel/pagination.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/components/icon-avatar/icon-avatar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/icon-avatar/icon-avatar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/game-table/game-table.actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/game-table/game-table.actions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/game-table/game-table.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/game-table/game-table.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/game-table/seat.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/game-table/seat.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/game-table/table-methods.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/game-table/table-methods.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/game-table/tournament-message-details.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/game-table/tournament-message-details.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/game-table/user-profit.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/game-table/user-profit.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/root-store/root-store.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/root-store/root-store.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/tourneys/tourney-details/player-entry.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/tourneys/tourney-details/player-entry.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/tourneys/tourney-details/tourney-details.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/tourneys/tourney-details/tourney-details.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/models/user-info/user-info.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/models/user-info/user-info.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/lobby-home/lobby-home.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/lobby-home/lobby-home.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-blinds-modal/main-tourney-blinds-modal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-blinds-modal/main-tourney-blinds-modal.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/main-tourney-details/components/prize/prize.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/main-tourney-details/components/prize/prize.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-addon/table-modal-addon.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-addon/table-modal-addon.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-game-table-stats/table-modal-game-table-stats.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-game-table-stats/table-modal-game-table-stats.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-game-table-stats/table-modal-game-table-stats.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-game-table-stats/table-modal-game-table-stats.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/blind-list/blind-list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/blind-list/blind-list.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/prize-list/prize-list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/prize-list/prize-list.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/ranking-list/ranking-list.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/ranking-list/ranking-list.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/ranking-list/ranking-list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/ranking-list/ranking-list.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/table-list/table-list.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/table-list/table-list.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/table-list/table-list.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/table-list/table-list.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/tourney-header/tourney-header.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/tourney-header/tourney-header.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/tourney-header/tourney-header.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/components/tourney-header/tourney-header.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/table-modal-mini-tourney.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/table-modal-mini-tourney.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/table-modal-mini-tourney.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-mini-tourney/table-modal-mini-tourney.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-opponent/table-modal-opponent.props.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-opponent/table-modal-opponent.props.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-opponent/table-modal-opponent.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-opponent/table-modal-opponent.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-opponent/table-modal-opponent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-opponent/table-modal-opponent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-rebuy/table-modal-rebuy.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-rebuy/table-modal-rebuy.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-rebuy/table-modal-rebuy.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-rebuy/table-modal-rebuy.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-settings/table-modal-settings.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-settings/table-modal-settings.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-topup/table-modal-topup.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-topup/table-modal-topup.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-tourney-rebuy/table-modal-tourney-rebuy.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-tourney-rebuy/table-modal-tourney-rebuy.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/table-modal-tourney-rebuy/table-modal-tourney-rebuy.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/table-modal-tourney-rebuy/table-modal-tourney-rebuy.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/connector.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/connector.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-get-profit-loss-details.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-get-profit-loss-details.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-get-user-statistics.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-get-user-statistics.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-join-game.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/table/table-join-game.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/tourney/tourney-get-details.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/tourney/tourney-get-details.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/tourney/tourney-messages.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/tourney/tourney-messages.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/methods/tourney/tourney-stake-details.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/methods/tourney/tourney-stake-details.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/services/connector-ws/utils/util-functions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/services/connector-ws/utils/util-functions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/theme/palette.ts" beforeDir="false" afterPath="$PROJECT_DIR$/app/theme/palette.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/deploy.sh" beforeDir="false" afterPath="$PROJECT_DIR$/bin/deploy.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/carousal/carousal.story.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/carousal/carousal.story.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/table-events/component/table-events-navigator.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/table-events/component/table-events-navigator.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/table-modals/table-modals.styles.ts" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/table-modals/table-modals.styles.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/stories/table-modals/table-modals.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/stories/table-modals/table-modals.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/storybook/storybook-registry.ts" beforeDir="false" afterPath="$PROJECT_DIR$/storybook/storybook-registry.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,20 +268,22 @@
     <property name="node.js.detected.package.standard" value="true" />
     <property name="node.js.path.for.package.eslint" value="project" />
     <property name="node.js.path.for.package.standard" value="project" />
+    <property name="node.js.path.for.package.tslint" value="project" />
     <property name="node.js.selected.package.eslint" value="(autodetect)" />
     <property name="node.js.selected.package.standard" value="" />
+    <property name="node.js.selected.package.tslint" value="(autodetect)" />
     <property name="nodejs_package_manager_path" value="npm" />
     <property name="prettierjs.PrettierConfiguration.Package" value="$PROJECT_DIR$/node_modules/prettier" />
     <property name="ts.external.directory.path" value="$PROJECT_DIR$/node_modules/typescript/lib" />
   </component>
   <component name="RecentsManager">
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/app/components/swipe-modal/swipe-modal-reanimated" />
-    </key>
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/storybook/stories/turn-animation/components" />
       <recent name="$PROJECT_DIR$/app/screens/table-modal-game-table-stats" />
       <recent name="$PROJECT_DIR$/app/screens/table-modal-common" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/app/components/swipe-modal/swipe-modal-reanimated" />
     </key>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
@@ -86,6 +299,14 @@
       <updated>1597656266314</updated>
       <workItem from="1597656269136" duration="1312000" />
     </task>
+    <task id="LOCAL-00001" summary="merge master.">
+      <created>1597987507109</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1597987507109</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -107,6 +328,10 @@
       </map>
     </option>
     <option name="oldMeFiltersMigrated" value="true" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="merge master." />
+    <option name="LAST_COMMIT_MESSAGE" value="merge master." />
   </component>
   <component name="WindowStateProjectService">
     <state x="743" y="424" key="#ESLint" timestamp="1597762277845">
