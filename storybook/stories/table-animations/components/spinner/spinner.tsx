@@ -2,21 +2,30 @@ import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, 
 import { Animated, Easing, Image, Text, View } from 'react-native'
 import images from '../../assets'
 import { styles } from './spinner-animation.styles'
+import { TimerText } from './component/timer-text'
 
 interface Props {
-  ref?: Ref<{ startAnimation: any }>
+  ref?: Ref<{ startTimerAnimation: any }>
   onAnimationEnd?: () => void
 }
 
 export const Spinner: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
   const { onAnimationEnd } = props
   const fadeOutDuration = 250
-
+  const position = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
   const { current: spinner } = useRef<Animated.Value>(new Animated.Value(0))
   const { current: spinnerAcc } = useRef<Animated.Value>(new Animated.Value(0))
   const { current: fadeAnim } = useRef<Animated.Value>(new Animated.Value(0))
   const { current: opacity } = useRef<Animated.Value>(new Animated.Value(1))
   const timerID = useRef<number>(null)
+  const [spinnerOptions, setSpinnerOptions] = useState({
+    time: 0,
+    onAnimationEnd: null,
+    onAnimationStart: null,
+    spinnerPosition: null
+  })
+
+  const loaded = useRef(false)
 
   const rotate = Animated.add(spinner, spinnerAcc).interpolate({
     inputRange: [0, 1],
@@ -31,6 +40,7 @@ export const Spinner: React.FunctionComponent<Props> = memo(forwardRef((props: P
   const progress = images.progress
 
   const spin = (duration, toValue) => {
+    spinnerOptions.onAnimationStart && spinnerOptions.onAnimationStart()
     Animated.parallel([
       Animated.timing(fadeAnim, {
         toValue: 1,
@@ -67,17 +77,19 @@ export const Spinner: React.FunctionComponent<Props> = memo(forwardRef((props: P
       ]),
     ]).start((state) => {
       if (state.finished) {
+        spinnerOptions.onAnimationEnd && spinnerOptions.onAnimationEnd()
         setSpinner(false)
       }
     })
   }
 
-  useEffect(() => {
-    if (timerValue > 0) {
-      const timer = setInterval(() => setTimerValue(timerValue - 1), 1000)
-      return () => clearInterval(timer)
-    }
-  }, [timerValue])
+  // useEffect(() => {
+  //   if (timerValue > 0) {
+  //     const timer = setInterval(() => setTimerValue(timerValue - 1), 1000)
+  //     return () => clearInterval(timer)
+  //   }
+  //   return undefined
+  // }, [timerValue])
 
   const abort = useMemo(() => (callback) => {
     Animated.timing(opacity, {
@@ -98,23 +110,38 @@ export const Spinner: React.FunctionComponent<Props> = memo(forwardRef((props: P
     })
   }, [])
 
-  const startAnimation = (time) => {
+  const startAnimation = () => {
     setSpinner(true)
-    const duration = time * 1000
-    const toValue = time
+    const duration = spinnerOptions.time * 1000
+    const toValue = spinnerOptions.time
     setTimerValue(toValue)
     spin(duration, toValue)
   }
 
   useImperativeHandle(ref, () => ({
     abort,
-    startAnimation(time) {
-      startAnimation(time)
+    startTimerAnimation(time, spinnerPosition, onAnimationStart, onAnimationEnd) {
+      position.setValue(spinnerPosition)
+      setSpinnerOptions({
+        time,
+        spinnerPosition,
+        onAnimationStart,
+        onAnimationEnd
+      })
     },
   }))
 
+  useEffect(() => {
+    if (loaded.current) {
+      startAnimation()
+    } else {
+      loaded.current = true
+    }
+  }, [spinnerOptions])
+
   const spinnerComponent = useMemo(() => (
     <Animated.View style={[styles.progress, { opacity: fadeAnim, transform: [{ rotate: rotate }] }]}>
+      {console.warn('spinner re-render')}
       <Image source={progress} style={styles.progressImage} resizeMode={'contain'}/>
       <Image source={progressOuter} style={styles.progressImage} resizeMode={'contain'}/>
     </Animated.View>
@@ -122,12 +149,18 @@ export const Spinner: React.FunctionComponent<Props> = memo(forwardRef((props: P
 
   return (
     <>
-      <Animated.View style={[styles.spinnerContainer, { opacity: fadeAnim }]}>
-        {console.log('render')}
+      <Animated.View style={[styles.spinnerContainer, {
+        opacity: fadeAnim,
+        transform: [
+          { translateX: position.x },
+          { translateY: position.y }
+        ],
+      }]}>
+        {console.warn('timer re-render')}
         <View style={styles.avatarFilter}/>
-        <Text style={styles.progressNumber}>{timerValue}</Text>
+        <TimerText timer={spinnerOptions.time} />
         {spinnerComponent}
       </Animated.View>
     </>
   )
-}))
+}), (prevProps, nextProps) => true)
