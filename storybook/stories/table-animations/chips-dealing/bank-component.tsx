@@ -1,5 +1,5 @@
-import React, { useRef, Ref, forwardRef, useImperativeHandle, memo, useState } from 'react'
-import { Animated, Text, Image } from 'react-native'
+import React, { useRef, Ref, forwardRef, useImperativeHandle, memo, useState, useMemo } from 'react'
+import { Animated, Text, Image, View } from 'react-native'
 import { styles, bankPosition } from './chip.style'
 import { colors } from '../../../../app/theme'
 import { convertNumberToCommasKLC } from '../../../../app/utils/format'
@@ -9,15 +9,21 @@ const chipIcon = require('./assets/chip.png')
 
 interface Props {
   ref?: Ref<{ startBankBumpAnimation: any }>
+  onAnimationStart?: () => void
+  onAnimationEnd?: () => void
 }
 export const BankComponent: React.FunctionComponent<Props> = memo(
   forwardRef((props: Props, ref) => {
+    const { onAnimationStart = () => {}, onAnimationEnd = () => {} } = props
+
     const [bankAmount, setBankAmount] = useState<number>(0)
     const { current: bankAnimate } = useRef<Animated.Value>(new Animated.Value(1))
 
     const scale = 1
 
-    const startBankBumpAnimation = () => {
+    const startBankBumpAnimation = (bankAmount) => {
+      setBankAmount(bankAmount)
+      onAnimationStart()
       Animated.timing(bankAnimate, {
         toValue: 1.15,
         duration: ANIMATION_DURATION,
@@ -28,7 +34,9 @@ export const BankComponent: React.FunctionComponent<Props> = memo(
             toValue: 1,
             duration: ANIMATION_DURATION,
             useNativeDriver: true,
-          }).start()
+          }).start(endState => {
+            endState.finished && onAnimationEnd()
+          })
         }
       })
     }
@@ -37,7 +45,7 @@ export const BankComponent: React.FunctionComponent<Props> = memo(
       return { startBankBumpAnimation }
     })
 
-    return (
+    return useMemo(() => (
       <Animated.View
         style={[
           styles.chipDealingStart,
@@ -47,7 +55,6 @@ export const BankComponent: React.FunctionComponent<Props> = memo(
             alignSelf: 'center',
             minWidth: bankPosition.minWidth,
             transform: [...bankPosition.transform, { scale: bankAnimate }],
-            left: (40 * scale) / 2, // 40 - with without image
           },
         ]}
       >
@@ -64,6 +71,6 @@ export const BankComponent: React.FunctionComponent<Props> = memo(
           ]}
         >{`${convertNumberToCommasKLC(bankAmount, false, false, false)}  `}</Text>
       </Animated.View>
-    )
+    ), [bankAmount])
   }),
 )

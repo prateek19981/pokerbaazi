@@ -5,8 +5,8 @@ import { Device } from '../../../../app/utils'
 const scale = 1
 
 export const _bankPosition = {
-  x: 6 * scale,
-  y: -100 * scale,
+  x: scale,
+  y: scale,
 }
 
 export const bankPosition = {

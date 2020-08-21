@@ -26,18 +26,18 @@ const styles = StyleSheet.create({
 })
 
 export const RederContent: React.FunctionComponent = () => {
-  let cardsBetRef = useRef(null).current
+  let bankRef = useRef(null).current
 
   return (
     <>
       <BankComponent
-        ref={ref => (cardsBetRef = ref)} />
+        ref={ref => (bankRef = ref)} />
       <>
         <UseCase>
           <View style={styles.rowContainer}>
             <Button
-              title="Reveal cards"
-              // onPress={() => cardsBetRef.revealCards(cardsArr)}
+              title="Bunk bump"
+              onPress={() => bankRef.startBankBumpAnimation(100)}
               containerStyle={styles.animationsButton}
             />
           </View>
