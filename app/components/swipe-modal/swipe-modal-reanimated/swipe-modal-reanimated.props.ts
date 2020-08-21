@@ -1,0 +1,51 @@
+export interface SwipeModalReanimatedProps {
+  /**
+   * Header title of modal.
+   */
+  title: string
+
+  /**
+   * Set modal visibility
+   */
+  isVisible?: boolean
+
+  /**
+   * Set modal gesture direction as horizontal.
+   */
+  horizontal?: boolean
+
+  /**
+   * Set modal header visibility
+   */
+  showHeader?: boolean
+
+  /**
+   * Set modal visibility animation offset
+   */
+  animationOffset?: number
+
+  /**
+   * Set open/close animation duration
+   */
+  animationDuration?: number
+
+  /**
+   * Set gesture threshold for closing modal.
+   */
+  modalCloseGestureThreshhold?: number
+
+  /**
+   * Set backdrop color.
+   */
+  backdropColor?: string
+
+  /**
+   * Callback on backdrop press.
+   */
+  onBackdropPress?: () => void
+
+  /**
+   * Callback on modal hide.
+   */
+  onModalHide?: () => void
+}
