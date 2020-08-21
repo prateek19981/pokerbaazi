@@ -11,7 +11,7 @@ function KillMetro()
 function Metro()
 {
     cd $FASTLANE_ROOT_PATH
-    ./node_modules/react-native/scripts/launchPackager.command --port $RCT_METRO_PORT >/dev/null &
+    ./node_modules/react-native/scripts/launchPackager.command --port $RCT_METRO_PORT >/dev/null 2>&1 &
 }
  
 function badge() {
