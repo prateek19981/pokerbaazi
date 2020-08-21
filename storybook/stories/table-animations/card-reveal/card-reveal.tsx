@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState, useEffect } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import Card from './components/card'
 import { translateZ } from './components/animated'
@@ -17,16 +17,16 @@ interface Card {
 
 interface Props {
   ref: Ref<{
-    flopRoundAnimation: any
-    turnRoundAnimation: any
-    riverRoundAnimation: any
-    resetAnimation: any
-    setArrOfCards: any
+    revealCards: any
+    reset: any
   }>
+  onAnimationStart?: () => void
+  onAnimationEnd?: () => void // problem - call three times
 }
 
 export const CardReveal: React.FunctionComponent<Props> = forwardRef((props: Props, ref) => {
   const [cards, setCards] = useState([])
+  const { onAnimationStart = () => {}, onAnimationEnd = () => {} } = props
 
   const flopValue = useRef(new Animated.Value(0)).current
   const turnValue = useRef(new Animated.Value(0)).current
@@ -189,50 +189,47 @@ export const CardReveal: React.FunctionComponent<Props> = forwardRef((props: Pro
     }
   }
 
-  const runAnimation = (value) => {
-    if (cards.length > 0) {
+  const reset = () => {
+    riverValue.setValue(0)
+    turnValue.setValue(0)
+    flopValue.setValue(0)
+    setCards([])
+  }
+
+  const runAnimation = (value, delay) => {
+    Animated.timing(value, {
+      toValue: 1,
+      duration: 500,
+      delay,
+      easing: Easing.out(Easing.ease),
+      useNativeDriver: true,
+    }).start(() => {
       Animated.timing(value, {
-        toValue: 1,
-        duration: 500,
-        easing: Easing.out(Easing.ease),
+        toValue: 2,
+        duration: 750,
         useNativeDriver: true,
-      }).start(() => {
-        Animated.timing(value, {
-          toValue: 2,
-          duration: 750,
-          useNativeDriver: true,
-        }).start()
+      }).start(endState => {
+        endState.finished && onAnimationEnd()
       })
-    } else {
-      console.warn('array cards is empty!')
-    }
+    })
   }
 
   const revealCards = (cards) => {
-    if (cards.length >= 3) {
-      flopValue.setValue(2)
-    }
+    onAnimationStart()
+    setCards(cards)
+  }
 
+  useEffect(() => {
+    if (cards.length === 1 || cards.length === 2 || cards.length >= 3) {
+      runAnimation(flopValue, 0)
+    }
     if (cards.length >= 4) {
-      turnValue.setValue(2)
+      runAnimation(turnValue, 1000)
     }
-
     if (cards.length === 5) {
-      riverValue.setValue(2)
+      runAnimation(riverValue, 2000)
     }
-  }
-
-  const flopRoundAnimation = () => {
-    runAnimation(flopValue)
-  }
-
-  const turnRoundAnimation = () => {
-    runAnimation(turnValue)
-  }
-
-  const riverRoundAnimation = () => {
-    runAnimation(riverValue)
-  }
+  }, [cards])
 
   const resetAnimationWithShowCards = (duration = 700) => {
     Animated.parallel(
@@ -250,29 +247,16 @@ export const CardReveal: React.FunctionComponent<Props> = forwardRef((props: Pro
     })
   }
 
-  const resetAnimation = () => {
-    riverValue.setValue(0)
-    turnValue.setValue(0)
-    flopValue.setValue(0)
-  }
-
-  const setArrOfCards = (cards) => {
-    setCards(cards)
-  }
-
   useImperativeHandle(ref, () => {
     return {
       revealCards,
-      flopRoundAnimation,
-      turnRoundAnimation,
-      riverRoundAnimation,
-      resetAnimation,
-      setArrOfCards,
+      reset,
     }
   })
 
   const renderCard = (card, index) => {
     const animatedValue = getAnimatedValue(index)
+    if (!card) return null
     return (
       <View key={`index-${index}`}>
         <Card
