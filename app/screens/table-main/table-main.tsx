@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { StatusBar, Alert } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs"
@@ -11,11 +11,6 @@ import { styles } from './table-main.styles'
 import { TabBar, Table } from './components'
 
 const Tab = createMaterialTopTabNavigator()
-
-// const roomId = 103339
-// const serverId = 1
-// const tournamentId = 1
-// const gameType = 1
 
 const getTableName = (id) => `Table-${id}`
 
@@ -37,10 +32,29 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
   const navigation = useNavigation()
   const [tablesIds, setTablesIds] = useState([])
 
-  useEffect(() => () => {
-    store.removeGameTableConnection(
-      hash(`table-${roomId}-${tournamentId}-${serverId}-${gameType}`)
-    )
+  const self = useRef({
+    timer: null,
+    tablesIds: []
+  }).current
+
+  self.tablesIds = tablesIds
+
+  useEffect(() => {
+    const cleanup = () => {
+      if (self.timer) {
+        clearTimeout(self.timer)
+      }
+
+      self.tablesIds.map(tablesId => {
+        const table = store.GameTables.get(tablesId)
+
+        store.removeGameTableConnection(
+          hash(`table-${table.roomId}-${table.tournamentId}-${table.serverId}-${table.gameType}`)
+        )
+      })
+    }
+
+    return cleanup
   }, [])
 
   useEffect(() => {
@@ -66,12 +80,14 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
       if (!joinSimilarDisabled) {
         const currentTableId = String(last(tablesIds))
 
-        const table = await store.GameTables.get(currentTableId)
+        const table = store.GameTables.get(currentTableId)
         const similarTableId = await table.getSimilarTable()
 
         if (similarTableId) {
           setTablesIds(prev => [...prev, String(similarTableId)])
-          navigation.navigate(getTableName(similarTableId))
+          self.timer = setTimeout(() => {
+            navigation.navigate(getTableName(similarTableId))
+          }, 200)
         } else {
           Alert.alert("Didn't find a similar table")
         }
