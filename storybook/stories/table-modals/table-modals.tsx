@@ -53,6 +53,7 @@ export const TableModals: Component<TableModalsProps> = memo(
     const [playerButtonDisabled, setPlayerButtonDisabled] = useState<boolean>(false)
     const [loading, setLoading] = useState<boolean>(false)
     const [tableLoaded, setTableLoaded] = useState<boolean>(false)
+    const [statsDisabled, setStatsDisabled] = useState<boolean>(true)
 
     const store = useStores()
     const gameTable = tableId && store.GameTables.get(tableId)
@@ -70,7 +71,7 @@ export const TableModals: Component<TableModalsProps> = memo(
     }
 
     useEffect(() => {
-      (async () => {
+      ;(async () => {
         if (store.isLoggedIn) {
           try {
             const tableConnectionId = await store.createGameTableConnection(roomId, tournamentId, serverId, gameType)
@@ -144,6 +145,7 @@ export const TableModals: Component<TableModalsProps> = memo(
           }
         }
         setLoading(false)
+        setStatsDisabled(false)
       } catch (error) {
         setLoading(false)
         console.error('Error at joinPlayerHandler: ', error)
@@ -384,6 +386,7 @@ export const TableModals: Component<TableModalsProps> = memo(
               setModalLayer(false)
               setGameStats(true)
             }}
+            disabled={statsDisabled}
           />
         </View>
         <View style={styles.JoinTableContainer}>

@@ -1,6 +1,6 @@
 import { flow, getEnv, IModelType, Instance, SnapshotOrInstance, SnapshotOut, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
-import { Storage } from '../../utils'
+import { hash, Storage } from '../../utils'
 import { UserInformationModel, userInformationModelDefaultValue } from '../user-info'
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
@@ -295,6 +295,7 @@ export const RootStoreModel = types
   .actions(self => ({
     createGameTableConnection: flow(function*(roomId, tournamentId, serverId, lobbyId) {
       const tableConnector = self.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
+      // if(tableConnector.getId() !==hash(`table-${roomId}-${tournamentId}-${serverId}-${lobbyId}`)) {
       self.GameTables.set(tableConnector.getId(), {
         roomId,
         tournamentId,
@@ -304,6 +305,7 @@ export const RootStoreModel = types
       self.GameTables.get(tableConnector.getId()).responseHandler()
       yield self.GameTables.get(tableConnector.getId()).init()
       return tableConnector.getId()
+      // }
     }),
     removeGameTableConnection: function(tableKeyHash) {
       if (self.lobbyConnector) {
