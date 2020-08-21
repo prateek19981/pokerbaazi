@@ -16,15 +16,15 @@ interface Props {
     chipBettingAnimation: any
     chipCollectionAnimation: any
   }>
-  point?: { x: Animated.Value; y: Animated.Value }
-  onAnimationEnd?: (value: number) => void
+  onChipsCollectStart?: () => void
+  onChipsCollectEnd?: (value: number) => void
 }
 
 export const ChipDealing: React.FunctionComponent<Props> = memo(
   forwardRef((props: Props, ref) => {
     const {
-      point: { x, y },
-      onAnimationEnd,
+      onChipsCollectStart = () => {},
+      onChipsCollectEnd = () => {},
     } = props
 
     const scale = 1
@@ -35,25 +35,27 @@ export const ChipDealing: React.FunctionComponent<Props> = memo(
     const [amount, setAmount] = useState<number>(0)
 
     const { current: chipBetProgress } = useRef<Animated.Value>(new Animated.Value(0))
+    const { current: x } = useRef<Animated.Value>(new Animated.Value(0))
+    const { current: y } = useRef<Animated.Value>(new Animated.Value(0))
     const { current: chipCollectionProgress } = useRef<Animated.Value>(new Animated.Value(0))
 
     const resetAnimation = () => {
-      onAnimationEnd(amount)
+      onChipsCollectEnd(amount)
       chipBetProgress.setValue(0)
       chipCollectionProgress.setValue(0)
     }
 
-    const chipBettingAnimation = amount => {
+    const chipBettingAnimation = (amount, position) => {
       setAmount(amount)
+      x.setValue(position.x)
+      y.setValue(position.y)
       Animated.parallel([
         Animated.timing(chipBetProgress, {
           toValue: 1,
           duration: 150,
           useNativeDriver: true,
         }),
-      ]).start(endState => {
-        endState.finished && console.warn('betting end')
-      })
+      ]).start()
     }
 
     const showChip = amount => {

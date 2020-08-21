@@ -27,11 +27,17 @@ const styles = StyleSheet.create({
 
 export const RederContent: React.FunctionComponent = () => {
   let bankRef = useRef(null).current
+  let chipRef = useRef(null).current
 
   return (
     <>
       <BankComponent
-        ref={ref => (bankRef = ref)} />
+        ref={ref => (bankRef = ref)}
+      />
+      <ChipDealing
+        ref={ref => (chipRef = ref)}
+        onChipsCollectEnd={(amount) => bankRef.startBankBumpAnimation(amount)}
+      />
       <>
         <UseCase>
           <View style={styles.rowContainer}>
@@ -40,12 +46,22 @@ export const RederContent: React.FunctionComponent = () => {
               onPress={() => bankRef.startBankBumpAnimation(100)}
               containerStyle={styles.animationsButton}
             />
+            <Button
+              title="Chip betting"
+              onPress={() => chipRef.chipBettingAnimation(100, { x: 100, y: 200 })}
+              containerStyle={styles.animationsButton}
+            />
+            <Button
+              title="Chip collection"
+              onPress={() => chipRef.chipCollectionAnimation()}
+              containerStyle={styles.animationsButton}
+            />
           </View>
-          <Button
-            title="Reset animation"
-            // onPress={() => cardsBetRef.reset()}
-            containerStyle={styles.resetButton}
-          />
+          {/*<Button*/}
+          {/*  title="Reset animation"*/}
+          {/*  // onPress={() => cardsBetRef.reset()}*/}
+          {/*  containerStyle={styles.resetButton}*/}
+          {/*/>*/}
         </UseCase>
       </>
 
