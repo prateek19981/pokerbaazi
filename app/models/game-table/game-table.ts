@@ -498,6 +498,11 @@ export const GameTableModel = types
      * User statistics of current playing games.
      */
     userGameStatisticsDetails: types.optional(UserGameStatisticsDetailsModel, {}),
+
+    /**
+     * Player notes for self player.
+     */
+    playerNotes: types.frozen(),
   })
   .views(tableViews)
   .actions(tableActions)

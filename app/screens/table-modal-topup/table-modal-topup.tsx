@@ -7,6 +7,7 @@ import { debounce } from 'lodash'
 import { colors } from '@theme'
 import { ModalTopUpProps } from './table-modal-topup.props'
 import { useNavigation } from '@react-navigation/native'
+import { useStores } from '@models'
 
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 const chips = require('./assets/chips/chips.png')
@@ -23,7 +24,13 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(props => {
   const { balance = '24.52K', title = '(NLH)' } = props
   const [sliderContent, setSliderContent] = useState(minValueStr)
   const navigation = useNavigation()
-  const sliderReset = () => {}
+  const store = useStores()
+  const tableId = props.tableId
+  const table = store.GameTables.get(tableId)
+  const sliderReset = async () => {
+    await table.topUpUserChips(Number(sliderContent))
+    props.toggleModal()
+  }
 
   const setSliderValue = (value: number) => {
     setSliderContent(value + '')
@@ -65,9 +72,9 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(props => {
     >
       <View style={styles.Container}>
         <View style={styles.Header}>
-          <View style={styles.Nodge} />
+          <View style={styles.Nodge}/>
           <View style={styles.TitleContainer}>
-            <Image source={chips} />
+            <Image source={chips}/>
             <Text style={styles.Title}>
               {minBuyin}/{maxBuyin}
               {title}

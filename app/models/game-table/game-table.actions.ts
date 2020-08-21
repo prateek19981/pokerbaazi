@@ -309,7 +309,7 @@ export const tableActions = self => {
     message: string,
     type: string,
     room: object,
-    session: string,
+    // session: string,
     color: string,
     clickAction: string,
   ) {
@@ -383,7 +383,7 @@ export const tableActions = self => {
       console.error('Error at gameFoldAction() in game-table-model ', err)
     }
   })
-
+  // addon
   const addOnUserChips = flow(function*() {
     try {
       yield tableConnector.addOnUserChips(self.roomId, self.gameType)

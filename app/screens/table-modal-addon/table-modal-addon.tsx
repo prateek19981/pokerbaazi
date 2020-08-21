@@ -4,9 +4,17 @@ import { styles } from './table-modal-addon.styles'
 import Modal from 'react-native-modal'
 import { colors } from '@theme'
 import { TableModalAddonProps } from './table-modal-addon.props'
+import { useStores } from '@models'
 
 export const TableModalAddon: Component<TableModalAddonProps> = memo(props => {
   const { balance = '24.52K' } = props
+  const store = useStores()
+  const tableId = props.tableId
+  const table = store.GameTables.get(tableId)
+  const sendAddOnReq = async () => {
+    await table.addOnUserChips()
+    props.toggleModal()
+  }
   return (
     <Modal
       backdropColor={colors.palette.black90}
@@ -42,8 +50,7 @@ export const TableModalAddon: Component<TableModalAddonProps> = memo(props => {
           </View>
 
           <View style={styles.TopUpButtonContainer}>
-            <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={() => {
-            }}>
+            <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={sendAddOnReq}>
               <Text style={styles.TopUpButtonText}>Rebuy</Text>
             </TouchableOpacity>
           </View>

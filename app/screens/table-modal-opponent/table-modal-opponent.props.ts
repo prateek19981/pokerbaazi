@@ -23,4 +23,24 @@ export interface TableModalOpponentProps {
    * Table identifier to send request.
    */
   tableId: string
+
+  /**
+   * User nick name
+   */
+  userNickName?: string
+
+  /**
+   * User level text
+   */
+  userLevelText?: string
+
+  /**
+   * Avatar image
+   */
+  userAvatarIcon?: string
+
+  /**
+   * Opponent
+   */
+  opponent?: boolean
 }
