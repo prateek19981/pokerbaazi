@@ -2,18 +2,23 @@
 
 clear
 THIS_DIR=$(cd -P "$(dirname "$(readlink "${BASH_SOURCE[0]}" || echo "${BASH_SOURCE[0]}")")" && pwd)
+REACT_NATIVE="$FASTLANE_ROOT_PATH/node_modules/react-native/scripts"
 
 function KillMetro()
 {
+    source "${REACT_NATIVE}/.packager.env"
     lsof -n -i4TCP:$RCT_METRO_PORT | sed '1 d' | awk '{print $2}' | xargs kill -9
 }
 
 function Metro()
 {
     cd $FASTLANE_ROOT_PATH
-    ./node_modules/react-native/scripts/launchPackager.command --port $RCT_METRO_PORT >/dev/null &
+    echo "export RCT_METRO_PORT=${RCT_METRO_PORT}" > "${THIS_DIR}/.packager.env"
+    echo "source ${REACT_NATIVE}/.packager.env\n . ${REACT_NATIVE}/packager.sh"> "${REACT_NATIVE}/launchPackager.command"
+    echo "Metro $RCT_METRO_PORT"
+    open "${REACT_NATIVE}/launchPackager.command"
 }
- 
+
 function badge() {
     cd $FASTLANE_ROOT_PATH
     sed -i "" "s#(.*img.shields.io/badge/$1-.*)#(https://img.shields.io/badge/$1-$2-$3)#g"  README.md
