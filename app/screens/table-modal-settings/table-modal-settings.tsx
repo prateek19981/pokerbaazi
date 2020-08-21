@@ -1,7 +1,7 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { FlatList, Switch, Text, TouchableOpacity, View } from 'react-native'
 import { colors } from '@theme'
-import { RangeSlider } from '../../components'
+import { RangeSlider } from '@components'
 import { debounce } from 'lodash'
 import Modal from 'react-native-modal'
 import { styles } from './table-modal-settings.styles'
@@ -58,9 +58,8 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
   const [postFlop, setPostFlop] = useState(3)
 
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       const tableSettings = await getTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS)
-
       if (tableSettings) {
         data.forEach(value => {
           buttons[value] && buttons[value][1](tableSettings[value])
@@ -83,6 +82,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
       </View>
     )
   }
+
   const storeTableSettingsHandler = async () => {
     const tableSettings: any = {}
     data.forEach(value => {
@@ -90,7 +90,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
     })
     tableSettings.preFlop = preFlop
     tableSettings.postFlop = postFlop
-    await saveTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS, JSON.stringify(tableSettings))
+    await saveTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS, tableSettings)
   }
 
   return (

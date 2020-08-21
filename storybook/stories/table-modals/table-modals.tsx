@@ -1,11 +1,10 @@
-import React, { FunctionComponent as Component, memo, useEffect, useState } from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import React, { FunctionComponent as Component, memo, useEffect, useRef, useState } from 'react'
+import { ActivityIndicator, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { styles } from './table-modals.styles'
 import { hash } from '@utils'
 import { Button } from 'react-native-elements'
 import { useStores } from '@models'
-import { colors } from '@theme'
 import {
   TableModalAddon,
   TableModalCommon,
@@ -19,7 +18,7 @@ import {
   TableModalTourney,
   TableModalTourneyBreak,
   TableModalTourneyRebuy,
-} from '../../../app/screens'
+} from '@screens'
 
 interface TableModalsProps {
   visible: boolean
@@ -31,379 +30,386 @@ const serverId = 1
 const tournamentId = 1
 const gameType = 1
 
-export const TableModals: Component<TableModalsProps> = memo(observer(props => {
-  const [showOpponentPopup, setOpponentPopup] = useState(false)
-  const [showSelfPopup, setSelfPopup] = useState(false)
-  const [showModalLayer, setModalLayer] = useState(false)
-  const [showTopupPopup, setTopupPopup] = useState(false)
-  const [showRebuyPopup, setRebuyPopup] = useState(false)
-  const [showBreakPopup, setBreakPopup] = useState(false)
-  const [showAddonPopup, setAddonPopup] = useState(false)
-  const [showBlindPopup, setBlindPopup] = useState(false)
-  const [showItmPopup, setItmPopup] = useState(false)
-  const [showBountyPopup, setBountyPopup] = useState(false)
-  const [showDoubleRebuyPopup, setDoubleRebuyPopup] = useState(false)
-  const [showThemePopup, setThemePopup] = useState(false)
-  const [showCommonPopup, setCommonPopup] = useState(false)
-  const [showMiniLobbyPopup, setMiniLobbyPopup] = useState(false)
-  const [showTableSettingsPopup, setTableSettingsPopup] = useState(false)
-  const [showGameStats, setGameStats] = useState(false)
-  const [tableId, setTableId] = useState<string>('')
-  const [gameJoined, setGameJoined] = useState<boolean>(false)
-  const [spectatorModalsDisabled, setSpectatorModalsDisabled] = useState<boolean>(false)
-  const [spectatorButtonDisabled, setSpectatorButtonDisabled] = useState<boolean>(false)
-  const [playerButtonDisabled, setPlayerButtonDisabled] = useState<boolean>(false)
-  const [loading, setLoading] = useState<boolean>(false)
-  const store = useStores()
-  const gameTable = tableId && store.GameTables.get(tableId)
-  // @ts-ignore
-  const opponentIcon = () => {
-    if (gameTable && gameTable.seatInfoDataList.length) {
-      return 'avatar-' + (gameTable.seatInfoDataList[0].avatarId % 8)
-    }
-    return 'avatar-0'
-  }
+export const TableModals: Component<TableModalsProps> = memo(
+  observer(props => {
+    const [showOpponentPopup, setOpponentPopup] = useState(false)
+    const [showSelfPopup, setSelfPopup] = useState(false)
+    const [showModalLayer, setModalLayer] = useState(false)
+    const [showTopupPopup, setTopupPopup] = useState(false)
+    const [showRebuyPopup, setRebuyPopup] = useState(false)
+    const [showBreakPopup, setBreakPopup] = useState(false)
+    const [showAddonPopup, setAddonPopup] = useState(false)
+    const [showBlindPopup, setBlindPopup] = useState(false)
+    const [showItmPopup, setItmPopup] = useState(false)
+    const [showBountyPopup, setBountyPopup] = useState(false)
+    const [showDoubleRebuyPopup, setDoubleRebuyPopup] = useState(false)
+    const [showThemePopup, setThemePopup] = useState(false)
+    const [showCommonPopup, setCommonPopup] = useState(false)
+    const [showMiniLobbyPopup, setMiniLobbyPopup] = useState(false)
+    const [showTableSettingsPopup, setTableSettingsPopup] = useState(false)
+    const [showGameStats, setGameStats] = useState(false)
+    const [tableId, setTableId] = useState<string>('')
+    const [spectatorModalsDisabled, setSpectatorModalsDisabled] = useState<boolean>(false)
+    const [playerButtonDisabled, setPlayerButtonDisabled] = useState<boolean>(false)
+    const [loading, setLoading] = useState<boolean>(false)
+    const [tableLoaded, setTableLoaded] = useState<boolean>(false)
 
-  useEffect(() => {
-    (async () => {
-      if (store.isLoggedIn) {
-        try {
-          const tableConnectionId = await store.createGameTableConnection(roomId, tournamentId, serverId, gameType)
-          setTableId(tableConnectionId.toString())
-        } catch (error) {
-          console.error('Error at joinSpectatorHandler: ', error)
-        }
+    const store = useStores()
+    const gameTable = tableId && store.GameTables.get(tableId)
+
+    const toggleGameStats = useRef(value => {
+      setGameStats(value)
+    }).current
+
+    // @ts-ignore
+    const opponentIcon = () => {
+      if (gameTable && gameTable.seatInfoDataList.length) {
+        return 'avatar-' + (gameTable.seatInfoDataList[0].avatarId % 8)
       }
-    })()
-
-    return () => {
-      const table = store.GameTables.get(tableId)
-      store.removeGameTableConnection(hash(`table-${roomId}-${tournamentId}-${serverId}-${gameType}`))
+      return 'avatar-0'
     }
-  }, [])
 
-  // @ts-ignore
-  async function getTable(table) {
-    let found
-    for (let k = 0; k < table.length; k++) {
-      const ele = table[k]
-      if (ele.maxPlayersCount > ele.currentPlayersCount) {
-        const tableConnectionId = await store.createGameTableConnection(
-          ele.roomId,
-          ele.tournamentId,
-          +ele.serverId,
-          ele.gameType,
-        )
-        const gameTable = store.GameTables.get(tableConnectionId.toString())
-        for (let i = 0; i < ele.maxPlayersCount; i++) {
-          found = true
-          for (let j = 0; j < gameTable.seatInfoDataList.length; j++) {
-            if (i === gameTable.seatInfoDataList[j].seatId) {
-              found = false
-              break
-            }
-          }
-          if (found) {
-            store.removeGameTableConnection(
-              hash(`table-${ele.roomId}-${ele.tournamentId}-${Number(ele.serverId)}-${ele.gameType}`),
-            )
-            return { table: ele, seatIndex: i }
+    useEffect(() => {
+      ;(async () => {
+        if (store.isLoggedIn) {
+          try {
+            const tableConnectionId = await store.createGameTableConnection(roomId, tournamentId, serverId, gameType)
+            setTableId(tableConnectionId.toString())
+            setTableLoaded(true)
+          } catch (error) {
+            console.error('Error at joinSpectatorHandler: ', error)
           }
         }
-      }
-    }
-  }
+      })()
 
-  const joinPlayerHandler = async () => {
-    setLoading(true)
-    try {
-      await store.CashGameStore.groups.subscribe()
-      if (!store.CashGameStore.groups.isLoading) {
-        const group = store.CashGameStore.groups.filteredList[0]
-        if (!store.CashGameStore.tables.isLoading) {
-          await store.CashGameStore.tables.getCashGameTableList(group.gameId, 1, group.coinType, group.bigBlind)
-          const table = store.CashGameStore.tables.filteredList
-          const tableDetails: any = await getTable(table)
+      return () => {
+        store.removeGameTableConnection(hash(`table-${roomId}-${tournamentId}-${serverId}-${gameType}`))
+      }
+    }, [])
+
+    // @ts-ignore
+    async function getTable(table) {
+      let found
+      for (let k = 0; k < table.length; k++) {
+        const ele = table[k]
+        if (ele.maxPlayersCount > ele.currentPlayersCount) {
           const tableConnectionId = await store.createGameTableConnection(
-            tableDetails.table.roomId,
-            tableDetails.table.tournamentId,
-            +tableDetails.table.serverId,
-            tableDetails.table.gameType,
+            ele.roomId,
+            ele.tournamentId,
+            +ele.serverId,
+            ele.gameType,
           )
           const gameTable = store.GameTables.get(tableConnectionId.toString())
-          await gameTable.reserveSeat(tableDetails.seatIndex, true)
-          await gameTable.joinGame(tableDetails.seatIndex, 50, false)
-          setTableId(tableConnectionId.toString())
-          setSpectatorModalsDisabled(false)
-          setPlayerButtonDisabled(true)
+          for (let i = 0; i < ele.maxPlayersCount; i++) {
+            found = true
+            for (let j = 0; j < gameTable.seatInfoDataList.length; j++) {
+              if (i === gameTable.seatInfoDataList[j].seatId) {
+                found = false
+                break
+              }
+            }
+            if (found) {
+              store.removeGameTableConnection(
+                hash(`table-${ele.roomId}-${ele.tournamentId}-${Number(ele.serverId)}-${ele.gameType}`),
+              )
+              return { table: ele, seatIndex: i }
+            }
+          }
         }
       }
-      setLoading(false)
-    } catch (error) {
-      setLoading(false)
-      console.error('Error at joinPlayerHandler: ', error)
     }
-  }
 
-  const logoutHandler = async () => {
-    if (store.isLoggedIn) {
-      store.removeGameTableConnection(hash(`table-${roomId}-${tournamentId}-${serverId}-${gameType}`))
-      await store.logout()
+    const joinPlayerHandler = async () => {
+      setLoading(true)
+      try {
+        await store.CashGameStore.groups.subscribe()
+        if (!store.CashGameStore.groups.isLoading) {
+          const group = store.CashGameStore.groups.filteredList[0]
+          if (!store.CashGameStore.tables.isLoading) {
+            await store.CashGameStore.tables.getCashGameTableList(group.gameId, 1, group.coinType, group.bigBlind)
+            const table = store.CashGameStore.tables.filteredList
+            const tableDetails: any = await getTable(table)
+            const tableConnectionId = await store.createGameTableConnection(
+              tableDetails.table.roomId,
+              tableDetails.table.tournamentId,
+              +tableDetails.table.serverId,
+              tableDetails.table.gameType,
+            )
+            const gameTable = store.GameTables.get(tableConnectionId.toString())
+            await gameTable.reserveSeat(tableDetails.seatIndex, true)
+            await gameTable.joinGame(tableDetails.seatIndex, 50, false)
+            setTableId(tableConnectionId.toString())
+            setSpectatorModalsDisabled(false)
+            setPlayerButtonDisabled(true)
+          }
+        }
+        setLoading(false)
+      } catch (error) {
+        setLoading(false)
+        console.error('Error at joinPlayerHandler: ', error)
+      }
     }
-  }
-  const toggalTourneyBreakModal = () => {
-    setModalLayer(false)
-    setBreakPopup(true)
-  }
 
-  const toggalTourneyBlindModal = () => {
-    setModalLayer(false)
-    setBlindPopup(true)
-  }
+    const logoutHandler = async () => {
+      if (store.isLoggedIn) {
+        store.removeGameTableConnection(hash(`table-${roomId}-${tournamentId}-${serverId}-${gameType}`))
+        await store.logout()
+      }
+    }
+    const toggleTourneyBreakModal = () => {
+      setModalLayer(false)
+      setBreakPopup(true)
+    }
 
-  const toggalTourneyItmModal = () => {
-    setModalLayer(false)
-    setItmPopup(true)
-  }
+    const toggleTourneyBlindModal = () => {
+      setModalLayer(false)
+      setBlindPopup(true)
+    }
 
-  const toggalTourneyBountyModal = () => {
-    setModalLayer(false)
-    setBountyPopup(true)
-  }
+    const toggleTourneyItmModal = () => {
+      setModalLayer(false)
+      setItmPopup(true)
+    }
 
-  return (
-    <ScrollView contentContainerStyle={styles.Table}>
-      <View style={{ opacity: showOpponentPopup ? 1 : 0 }}>
-        <TableModalOpponent
-          routeName={'Tourney'}
-          keyName={'opponent'}
-          visible={showOpponentPopup}
-          toggleModal={() => {
-            setOpponentPopup(!showOpponentPopup)
-          }}
-          tableId={tableId}
-          userNickName={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].userName}
-          userLevelText={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].level}
-          userAvatarIcon={opponentIcon()}
-          opponent={showOpponentPopup}
-        />
-      </View>
-      <View style={{ opacity: showSelfPopup ? 1 : 0 }}>
-        <TableModalOpponent
-          routeName={'CashGame'}
-          keyName={'self'}
-          visible={showSelfPopup}
-          toggleModal={() => setSelfPopup(!showSelfPopup)}
-          tableId={tableId}
-          userNickName={store.UserInfoStore.userNickname}
-          userLevelText={store.UserInfoStore.userLevel}
-          userAvatarIcon={store.UserInfoStore.avatarImage}
-        />
-      </View>
-      <View style={{ opacity: showTopupPopup ? 1 : 0 }}>
-        <TableModalTopup
-          visible={showTopupPopup}
-          toggleModal={() => setTopupPopup(!showTopupPopup)}
-          tableId={tableId}
-        />
-      </View>
-      <View style={{ opacity: showRebuyPopup ? 1 : 0 }}>
-        <TableModalTourneyRebuy
-          visible={showRebuyPopup}
-          toggleModal={() => setRebuyPopup(!showRebuyPopup)}
-          tableId={tableId}
-        />
-      </View>
-      <View>
-        <TableModalTourneyBreak
-          addOnBreak={false}
-          visible={showBreakPopup}
-          toggleModal={() => setBreakPopup(!showBreakPopup)}
-          tableId={tableId}
-        />
-      </View>
-      <View style={{ opacity: showAddonPopup ? 1 : 0 }}>
-        <TableModalAddon
-          visible={showAddonPopup}
-          toggleModal={() => setAddonPopup(!showAddonPopup)}
-          tableId={tableId}
-        />
-      </View>
-      <View>
-        <TableModalTourney
-          titleKey="Blind"
-          blindStructure="Money"
-          visible={showBlindPopup}
-          toggleModal={() => setBlindPopup(!showBlindPopup)}
-          tableId={tableId}
-        />
-      </View>
-      <View>
-        <TableModalTourney
-          titleKey="ITM"
-          descriptiveText="LessThanEqualThree"
-          visible={showItmPopup}
-          toggleModal={() => setItmPopup(!showItmPopup)}
-          tableId={tableId}
-        />
-      </View>
-      <View>
-        <TableModalTourney
-          titleKey="Bounty"
-          tourneyBounty={true}
-          visible={showBountyPopup}
-          toggleModal={() => setBountyPopup(!showBountyPopup)}
-          tableId={tableId}
-        />
-      </View>
-      <View style={{ opacity: showDoubleRebuyPopup ? 1 : 0 }}>
-        <TableModalRebuy
-          routeKey="Double Re-buy"
-          visible={showDoubleRebuyPopup}
-          toggleModal={() => setDoubleRebuyPopup(!showDoubleRebuyPopup)}
-          tableId={tableId}
-        />
-      </View>
-      <View style={{ opacity: showCommonPopup ? 1 : 0 }}>
-        <TableModalCommon visible={showCommonPopup} toggleModal={() => setCommonPopup(!showCommonPopup)}/>
-      </View>
-      <View style={{ opacity: showThemePopup ? 1 : 0 }}>
-        <TableModalTheme visible={showThemePopup} toggleModal={() => setThemePopup(!showThemePopup)}/>
-      </View>
-      <View style={{ opacity: showMiniLobbyPopup ? 1 : 0 }}>
-        <TableModalMiniTourney
-          visible={showMiniLobbyPopup}
-          toggleModal={() => setMiniLobbyPopup(!showMiniLobbyPopup)}
-        />
-      </View>
-      <View style={{ opacity: showTableSettingsPopup ? 1 : 0 }}>
-        <TableModalSettings
-          visible={showTableSettingsPopup}
-          toggleModal={() => setTableSettingsPopup(!showTableSettingsPopup)}
-        />
-      </View>
-      <View style={{ opacity: showGameStats ? 1 : 0 }}>
-        <TableModalGameTableStats
-          visible={showGameStats}
-          toggleModal={() => setGameStats(!showGameStats)}
-          tableId={tableId}
-        />
-      </View>
-      <View style={styles.MarkupContainer}>
-        <Button
-          title="Opponent"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setOpponentPopup(true)
-          }}
-        />
-        <Button
-          title="Self"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setSelfPopup(true)
-          }}
-        />
-        <Button
-          title="Topup"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setTopupPopup(true)
-          }}
-        />
-        <Button
-          title="Normal Rebuy"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setRebuyPopup(true)
-          }}
-        />
-        <Button
-          title="Addon"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setAddonPopup(true)
-          }}
-          disabled={spectatorModalsDisabled}
-        />
-        <Button
-          title="Double Rebuy"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setDoubleRebuyPopup(true)
-          }}
-          disabled={spectatorModalsDisabled}
-        />
-        <Button title="Break" containerStyle={styles.MarkupButton} onPress={toggalTourneyBreakModal} />
-        <Button title="Blind" containerStyle={styles.MarkupButton} onPress={toggalTourneyBlindModal} />
-        <Button title="ITM" containerStyle={styles.MarkupButton} onPress={toggalTourneyItmModal} />
-        <Button title="Bounty" containerStyle={styles.MarkupButton} onPress={toggalTourneyBountyModal} />
-        <Button
-          title="Theme"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setThemePopup(true)
-          }}
-        />
-        <Button
-          title="Common Popup"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setCommonPopup(true)
-          }}
-        />
-        <Button
-          title="Mini Lobby"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setMiniLobbyPopup(true)
-          }}
-        />
-        <Button
-          title="Settings"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setTableSettingsPopup(true)
-          }}
-        />
-        <Button
-          title="Game Stats"
-          containerStyle={styles.MarkupButton}
-          onPress={() => {
-            setModalLayer(false)
-            setGameStats(true)
-          }}
-        />
-      </View>
-      <View style={styles.JoinTableContainer}>
-        <Text style={styles.JoinTableLabel}>Join table as a Player.</Text>
-        <View style={styles.PlayerButtonContainer}>
-          <Button
-            containerStyle={styles.PlayerButton}
-            title="Player"
-            onPress={joinPlayerHandler}
-            loadingStyle={styles.PlayerLoader}
-            disabled={playerButtonDisabled}
-            loading={loading}
+    const toggleTourneyBountyModal = () => {
+      setModalLayer(false)
+      setBountyPopup(true)
+    }
+
+    return tableLoaded ? (
+      <View style={styles.Table}>
+        <View style={{ opacity: showOpponentPopup ? 1 : 0 }}>
+          <TableModalOpponent
+            routeName={'Tourney'}
+            keyName={'opponent'}
+            visible={showOpponentPopup}
+            toggleModal={() => {
+              setOpponentPopup(!showOpponentPopup)
+            }}
+            tableId={tableId}
+            userNickName={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].userName}
+            userLevelText={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].level}
+            userAvatarIcon={opponentIcon()}
+            opponent={showOpponentPopup}
           />
         </View>
-        <Button
-          containerStyle={styles.LogoutButtonContainer}
-          title="Logout"
-          buttonStyle={styles.LogoutButton}
-          onPress={logoutHandler}
-        />
+        <View style={{ opacity: showSelfPopup ? 1 : 0 }}>
+          <TableModalOpponent
+            routeName={'CashGame'}
+            keyName={'self'}
+            visible={showSelfPopup}
+            toggleModal={() => setSelfPopup(!showSelfPopup)}
+            tableId={tableId}
+            userNickName={store.UserInfoStore.userNickname}
+            userLevelText={store.UserInfoStore.userLevel}
+            userAvatarIcon={store.UserInfoStore.avatarImage}
+          />
+        </View>
+        <View style={{ opacity: showTopupPopup ? 1 : 0 }}>
+          <TableModalTopup
+            visible={showTopupPopup}
+            toggleModal={() => setTopupPopup(!showTopupPopup)}
+            tableId={tableId}
+          />
+        </View>
+        <View style={{ opacity: showRebuyPopup ? 1 : 0 }}>
+          <TableModalTourneyRebuy
+            visible={showRebuyPopup}
+            toggleModal={() => setRebuyPopup(!showRebuyPopup)}
+            tableId={tableId}
+          />
+        </View>
+        <View>
+          <TableModalTourneyBreak
+            addOnBreak={false}
+            visible={showBreakPopup}
+            toggleModal={() => setBreakPopup(!showBreakPopup)}
+            tableId={tableId}
+          />
+        </View>
+        <View style={{ opacity: showAddonPopup ? 1 : 0 }}>
+          <TableModalAddon
+            visible={showAddonPopup}
+            toggleModal={() => setAddonPopup(!showAddonPopup)}
+            tableId={tableId}
+          />
+        </View>
+        <View>
+          <TableModalTourney
+            titleKey="Blind"
+            blindStructure="Money"
+            visible={showBlindPopup}
+            toggleModal={() => setBlindPopup(!showBlindPopup)}
+            tableId={tableId}
+          />
+        </View>
+        <View>
+          <TableModalTourney
+            titleKey="ITM"
+            descriptiveText="LessThanEqualThree"
+            visible={showItmPopup}
+            toggleModal={() => setItmPopup(!showItmPopup)}
+            tableId={tableId}
+          />
+        </View>
+        <View>
+          <TableModalTourney
+            titleKey="Bounty"
+            tourneyBounty={true}
+            visible={showBountyPopup}
+            toggleModal={() => setBountyPopup(!showBountyPopup)}
+            tableId={tableId}
+          />
+        </View>
+        <View style={{ opacity: showDoubleRebuyPopup ? 1 : 0 }}>
+          <TableModalRebuy
+            routeKey="Double Re-buy"
+            visible={showDoubleRebuyPopup}
+            toggleModal={() => setDoubleRebuyPopup(!showDoubleRebuyPopup)}
+            tableId={tableId}
+          />
+        </View>
+        <View style={{ opacity: showCommonPopup ? 1 : 0 }}>
+          <TableModalCommon visible={showCommonPopup} toggleModal={() => setCommonPopup(!showCommonPopup)} />
+        </View>
+        <View style={{ opacity: showThemePopup ? 1 : 0 }}>
+          <TableModalTheme visible={showThemePopup} toggleModal={() => setThemePopup(!showThemePopup)} />
+        </View>
+        <View style={{ opacity: showMiniLobbyPopup ? 1 : 0 }}>
+          <TableModalMiniTourney
+            visible={showMiniLobbyPopup}
+            toggleModal={() => setMiniLobbyPopup(!showMiniLobbyPopup)}
+          />
+        </View>
+        <View style={{ opacity: showTableSettingsPopup ? 1 : 0 }}>
+          <TableModalSettings
+            visible={showTableSettingsPopup}
+            toggleModal={() => setTableSettingsPopup(!showTableSettingsPopup)}
+          />
+        </View>
+        <View style={{ opacity: showGameStats ? 1 : 0 }}>
+          <TableModalGameTableStats visible={showGameStats} toggleModal={toggleGameStats} tableId={tableId} />
+        </View>
+        <View style={styles.MarkupContainer}>
+          <Button
+            title="Opponent"
+            containerStyle={styles.MarkupButton}
+            onPress={() => {
+              setModalLayer(false)
+              setOpponentPopup(true)
+            }}
+          />
+          <Button
+            title="Self"
+            containerStyle={styles.MarkupButton}
+            onPress={() => {
+              setModalLayer(false)
+              setSelfPopup(true)
+            }}
+          />
+          <Button
+            title="Topup"
+            containerStyle={styles.MarkupButton}
+            onPress={() => {
+              setModalLayer(false)
+              setTopupPopup(true)
+            }}
+          />
+          <Button
+            title="Normal Rebuy"
+            containerStyle={styles.MarkupButton}
+            onPress={() => {
+              setModalLayer(false)
+              setRebuyPopup(true)
+            }}
+          />
+          <Button
+            title="Addon"
+            containerStyle={styles.MarkupButton}
+            onPress={() => {
+              setModalLayer(false)
+              setAddonPopup(true)
+            }}
+            disabled={spectatorModalsDisabled}
+          />
+          <Button
+            title="Double Rebuy"
+            containerStyle={styles.MarkupButton}
+            onPress={() => {
+              setModalLayer(false)
+              setDoubleRebuyPopup(true)
+            }}
+            disabled={spectatorModalsDisabled}
+          />
+          <Button title="Break" containerStyle={styles.MarkupButton} onPress={toggleTourneyBreakModal} />
+          <Button title="Blind" containerStyle={styles.MarkupButton} onPress={toggleTourneyBlindModal} />
+          <Button title="ITM" containerStyle={styles.MarkupButton} onPress={toggleTourneyItmModal} />
+          <Button title="Bounty" containerStyle={styles.MarkupButton} onPress={toggleTourneyBountyModal} />
+          <Button
+            title="Theme"
+            containerStyle={styles.MarkupButton}
+            onPress={() => {
+              setModalLayer(false)
+              setThemePopup(true)
+            }}
+          />
+          <Button
+            title="Common Popup"
+            containerStyle={styles.MarkupButton}
+            onPress={() => {
+              setModalLayer(false)
+              setCommonPopup(true)
+            }}
+          />
+          <Button
+            title="Mini Lobby"
+            containerStyle={styles.MarkupButton}
+            onPress={() => {
+              setModalLayer(false)
+              setMiniLobbyPopup(true)
+            }}
+          />
+          <Button
+            title="Settings"
+            containerStyle={styles.MarkupButton}
+            onPress={() => {
+              setModalLayer(false)
+              setTableSettingsPopup(true)
+            }}
+          />
+          <Button
+            title="Game Stats"
+            containerStyle={styles.MarkupButton}
+            onPress={() => {
+              setModalLayer(false)
+              setGameStats(true)
+            }}
+          />
+        </View>
+        <View style={styles.JoinTableContainer}>
+          <Text style={styles.JoinTableLabel}>Join table as a Player.</Text>
+          <View style={styles.PlayerButtonContainer}>
+            <Button
+              containerStyle={styles.PlayerButton}
+              title="Player"
+              onPress={joinPlayerHandler}
+              loadingStyle={styles.PlayerLoader}
+              disabled={playerButtonDisabled}
+              loading={loading}
+            />
+          </View>
+          <Button
+            containerStyle={styles.LogoutButtonContainer}
+            title="Logout"
+            buttonStyle={styles.LogoutButton}
+            onPress={logoutHandler}
+          />
+        </View>
       </View>
-    </ScrollView>
-  )
-}))
+    ) : (
+      <View style={styles.ActivityIndicatorContainer}>
+        <ActivityIndicator size="large" />
+      </View>
+    )
+  }),
+)

@@ -3,9 +3,9 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   ListHeader: {
+    flexDirection: 'row',
     height: 30,
     backgroundColor: colors.palette.black46,
-    flexDirection: 'row',
   },
   RankHeader: {
     flex: 0.2,
@@ -45,13 +45,13 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   BountyHeader: {
-    flex: 0.15,
+    flex: 0.2,
     justifyContent: 'center',
     alignItems: 'center',
     paddingRight: 10,
   },
   ListContainer: {
-    height: '100%',
+    flex: 1,
     backgroundColor: colors.palette.black2F,
   },
   ListText: {
@@ -65,6 +65,7 @@ export const styles = StyleSheet.create({
     height: 40,
     borderBottomWidth: 0.5,
     borderBottomColor: colors.palette.black45,
+    backgroundColor: colors.palette.black2F,
   },
   TACenter: {
     textAlign: 'center',

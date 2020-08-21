@@ -15,12 +15,9 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props =>
   const store = useStores()
 
   const MainTourneyDetails = store.TourneyStore.MainTourneyDetails
-  const status = MainTourneyDetails.tourneyStatus
-  const tourneyStartTime = store.TourneyStore.MainTourneyDetails.tourneyStartTime
-  const reBuyInCount = MainTourneyDetails.rebuyInCount === 9999 ? 'Unlimited' : MainTourneyDetails.rebuyInCount
   const lateRegEndTime = MainTourneyDetails.lateRegEndTime
 
-  const { ranking = '-', paid = 7, level = 9, playersEliminated = 5, bountyCollected = 0 } = props
+  const { ranking = '-', level = 9, playersEliminated = 5, bountyCollected = 0 } = props
 
   return useObserver(() => (
     <View style={styles.Container}>

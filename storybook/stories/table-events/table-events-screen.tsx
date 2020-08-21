@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useStores } from '@models'
 import { ListItem } from 'react-native-elements'
 import { FlatList, Text, View } from 'react-native'
-import { colors } from '@theme'
 import { styles } from './table-events.styles'
 
 const animationEvent = [

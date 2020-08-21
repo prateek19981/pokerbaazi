@@ -1,4 +1,4 @@
-import { TableConnector } from '../../connector'
+import { TableConnector } from '@services'
 
 const extractInfo = response => {
   if (!response) {
@@ -48,6 +48,7 @@ async function getUserStatistics(this: TableConnector, roomId, gameType) {
 
   try {
     const response = await this._socket.emitAsync('request', request)
+
     this.emit('userStatistics', extractInfo(response.classObj))
   } catch (err) {
     console.error('Error at getUserStatistics: ', err)

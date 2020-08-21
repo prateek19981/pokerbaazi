@@ -1,8 +1,7 @@
 import React, { FunctionComponent as Component, memo, useEffect } from 'react'
-import { FlatList, Image, SafeAreaView, ScrollView, Text, View } from 'react-native'
+import { FlatList, Image, SafeAreaView, Text, View } from 'react-native'
 import { styles } from './table-modal-game-table-stats.styles'
-import { observer, useObserver } from 'mobx-react-lite'
-import data from './data/data.json'
+import { observer } from 'mobx-react-lite'
 import Modal from 'react-native-modal'
 import { colors } from '@theme'
 import Svg, { Circle } from 'react-native-svg'
@@ -20,16 +19,16 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
     const userName = store.UserInfoStore.userNickname
     const table = store.GameTables.get(props.tableId)
     const userStats = table && table.userGameStatisticsDetails
-    const profitLossdata = table && table.userProfitList
+    const profitLossData = table && table.userProfitList
 
     useEffect(() => {
-      (async () => {
-        if (table) {
+      ;(async () => {
+        if (table && props.visible) {
           await table.getProfitLossDetails()
           await table.getUserStatistics()
         }
       })()
-    }, [table])
+    }, [props.visible])
 
     const flopSB = userStats && userStats.flopSeenOnSB
     const flopBB = userStats && userStats.flopSeenOnBB
@@ -80,12 +79,12 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
         propagateSwipe
         hideModalContentWhileAnimating={true}
         onSwipeComplete={() => {
-          props.toggleModal()
+          props.toggleModal(false)
         }}
         animationIn={'slideInRight'}
         animationOut={'slideOutRight'}
         onBackdropPress={() => {
-          props.toggleModal()
+          props.toggleModal(false)
         }}
         style={styles.Container}
       >
@@ -112,12 +111,14 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
               </View>
               <FlatList
                 style={styles.FlatList}
-                data={profitLossdata}
+                data={profitLossData}
                 renderItem={_renderListItem}
                 overScrollMode={'never'}
                 bounces={false}
                 keyExtractor={item => item.userName}
-                ListEmptyComponent={() => <Text> No user profit listing available.</Text>}
+                ListEmptyComponent={() => (
+                  <Text style={styles.EmptyGameResultLabel}> No user profit listing available.</Text>
+                )}
                 ItemSeparatorComponent={() => {
                   return <View style={styles.FlatListSeparator} />
                 }}

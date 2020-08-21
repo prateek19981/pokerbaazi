@@ -105,7 +105,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
   }
 
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       try {
         await store.CashGameStore.groups.subscribe()
         if (!store.CashGameStore.groups.isLoading) {
@@ -115,7 +115,6 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
             const table = store.CashGameStore.tables.filteredList
             const tableDetails: any = await getTable(table)
             setTableId(tableDetails.seatIndex)
-            console.log('tableDetails', tableDetails)
             const tableConnectionId = await store.createGameTableConnection(
               tableDetails.table.roomId,
               tableDetails.table.tournamentId,
