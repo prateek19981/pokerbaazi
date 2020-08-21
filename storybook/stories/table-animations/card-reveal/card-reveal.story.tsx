@@ -19,7 +19,6 @@ const styles = StyleSheet.create({
 
   animationsButton: {
     margin: 5,
-    width: 70,
   } as ViewStyle,
 
   resetButton: {
@@ -31,6 +30,8 @@ const cardsArr = [
   { value: 'ACE', suit: 'CLUBS' },
   { value: 'ACE', suit: 'CLUBS' },
   { value: 'ACE', suit: 'CLUBS' },
+  // null,
+  // null,
   { value: 'ACE', suit: 'CLUBS' },
   { value: 'ACE', suit: 'CLUBS' },
 ]
@@ -40,34 +41,35 @@ export const RederContent: React.FunctionComponent = () => {
 
   return (
     <>
-      <CardReveal ref={ref => (cardsBetRef = ref)} />
+      <CardReveal
+        ref={ref => (cardsBetRef = ref)} />
       <>
         <UseCase>
           <View style={styles.rowContainer}>
             <Button
-              title="Flop"
-              onPress={() => cardsBetRef.flopRoundAnimation()}
+              title="Reveal cards"
+              onPress={() => cardsBetRef.revealCards(cardsArr)}
               containerStyle={styles.animationsButton}
             />
-            <Button
-              title="Turn"
-              onPress={() => cardsBetRef.turnRoundAnimation()}
-              containerStyle={styles.animationsButton}
-            />
-            <Button
-              title="River"
-              onPress={() => cardsBetRef.riverRoundAnimation()}
-              containerStyle={styles.animationsButton}
-            />
+            {/*<Button*/}
+            {/*  title="Turn"*/}
+            {/*  onPress={() => cardsBetRef.turnRoundAnimation()}*/}
+            {/*  containerStyle={styles.animationsButton}*/}
+            {/*/>*/}
+            {/*<Button*/}
+            {/*  title="River"*/}
+            {/*  onPress={() => cardsBetRef.riverRoundAnimation()}*/}
+            {/*  containerStyle={styles.animationsButton}*/}
+            {/*/>*/}
           </View>
-          <Button
-            title="Set Cards"
-            onPress={() => cardsBetRef.setArrOfCards(cardsArr)}
-            containerStyle={{ marginHorizontal: 40, marginBottom: 5 }}
-          />
+          {/*<Button*/}
+          {/*  title="Set Cards"*/}
+          {/*  onPress={() => cardsBetRef.setArrOfCards(cardsArr)}*/}
+          {/*  containerStyle={{ marginHorizontal: 40, marginBottom: 5 }}*/}
+          {/*/>*/}
           <Button
             title="Reset animation"
-            onPress={() => cardsBetRef.resetAnimation()}
+            onPress={() => cardsBetRef.reset()}
             containerStyle={styles.resetButton}
           />
         </UseCase>
