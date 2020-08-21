@@ -86,5 +86,3 @@ function GetPort() {
 
     echo "$port"
 }
-
-echo $(GetPort)
