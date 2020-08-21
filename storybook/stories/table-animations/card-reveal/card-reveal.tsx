@@ -1,18 +1,9 @@
 import * as React from 'react'
-import { useState, useRef, forwardRef, Ref, memo, useMemo, useImperativeHandle } from 'react'
-import { storiesOf } from '@storybook/react-native'
-import { Story, UseCase } from '../../views'
-import { Button } from 'react-native-elements'
+import { forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { Animated, Easing, View } from 'react-native'
 import Card from './components/card'
-import { CardType } from './components/card.props'
 import { translateZ } from './components/animated'
-import { StyleSheet, Animated, TouchableOpacity, View, ViewStyle, Easing } from 'react-native'
-import { colors } from '../../../app/theme'
-
-declare const module
-
-const styles = StyleSheet.create({
-})
+import { CardType } from './components/card.props'
 
 const {
   divide,
@@ -34,15 +25,7 @@ interface Props {
   }>
 }
 
-const cardsArr = [
-  { value: 'ACE', suit: 'CLUBS' },
-  { value: 'ACE', suit: 'CLUBS' },
-  { value: 'ACE', suit: 'CLUBS' },
-  { value: 'ACE', suit: 'CLUBS' },
-  { value: 'ACE', suit: 'CLUBS' },
-]
-
-export const CardsBet: React.FunctionComponent<Props> = forwardRef((props: Props, ref) => {
+export const CardReveal: React.FunctionComponent<Props> = forwardRef((props: Props, ref) => {
   const [cards, setCards] = useState([])
 
   const flopValue = useRef(new Animated.Value(0)).current
@@ -322,48 +305,3 @@ export const CardsBet: React.FunctionComponent<Props> = forwardRef((props: Props
 
   return useMemo(() => (<View style={{ flexDirection: 'row' }}>{cards.map(renderCard)}</View>), [cards])
 })
-
-export const RederContent: React.FunctionComponent = () => {
-  let cardsBetRef = useRef(null).current
-
-  return (
-    <>
-      <CardsBet ref={ref => (cardsBetRef = ref)} />
-      <>
-        <UseCase>
-          <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
-            <Button
-              title="Flop"
-              onPress={() => cardsBetRef.flopRoundAnimation()}
-              containerStyle={{ margin: 5, width: 70 }}
-            />
-            <Button
-              title="Turn"
-              onPress={() => cardsBetRef.turnRoundAnimation()}
-              containerStyle={{ margin: 5, width: 70 }}
-            />
-            <Button
-              title="River"
-              onPress={() => cardsBetRef.riverRoundAnimation()}
-              containerStyle={{ margin: 5, width: 70 }}
-            />
-          </View>
-          <Button
-            title="Set Cards"
-            onPress={() => cardsBetRef.setArrOfCards(cardsArr)}
-            containerStyle={{ marginHorizontal: 40, marginBottom: 5 }}
-          />
-          <Button
-            title="Reset animation"
-            onPress={() => cardsBetRef.resetAnimation()}
-            containerStyle={{ marginHorizontal: 40 }}
-          />
-        </UseCase>
-      </>
-
-    </>
-  )
-}
-
-storiesOf('Cards bet Animations', module)
-  .add('Cards bet Animations', () => (<RederContent/>))
