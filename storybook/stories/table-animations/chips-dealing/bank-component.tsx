@@ -10,7 +10,7 @@ const chipIcon = require('./assets/chip.png')
 interface Props {
   ref?: Ref<{ startBankBumpAnimation: any }>
   onAnimationStart?: () => void
-  onAnimationEnd?: () => void
+  onAnimationEnd?: (bankAmount: number) => number
 }
 export const BankComponent: React.FunctionComponent<Props> = memo(
   forwardRef((props: Props, ref) => {
@@ -21,8 +21,8 @@ export const BankComponent: React.FunctionComponent<Props> = memo(
 
     const scale = 1
 
-    const startBankBumpAnimation = (bankAmount) => {
-      setBankAmount(bankAmount)
+    const startBankBumpAnimation = (amount) => {
+      setBankAmount(amount + bankAmount)
       onAnimationStart()
       Animated.timing(bankAnimate, {
         toValue: 1.15,
@@ -35,7 +35,7 @@ export const BankComponent: React.FunctionComponent<Props> = memo(
             duration: ANIMATION_DURATION,
             useNativeDriver: true,
           }).start(endState => {
-            endState.finished && onAnimationEnd()
+            endState.finished && onAnimationEnd(bankAmount)
           })
         }
       })
