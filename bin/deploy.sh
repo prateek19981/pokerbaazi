@@ -2,20 +2,21 @@
 
 clear
 THIS_DIR=$(cd -P "$(dirname "$(readlink "${BASH_SOURCE[0]}" || echo "${BASH_SOURCE[0]}")")" && pwd)
+REACT_NATIVE="$FASTLANE_ROOT_PATH/node_modules/react-native/scripts"
 
 function KillMetro()
 {
+    source "${REACT_NATIVE}/.packager.env"
     lsof -n -i4TCP:$RCT_METRO_PORT | sed '1 d' | awk '{print $2}' | xargs kill -9
 }
 
 function Metro()
 {
     cd $FASTLANE_ROOT_PATH
-    THIS_DIR="$FASTLANE_ROOT_PATH/node_modules/react-native/scripts"
     echo "export RCT_METRO_PORT=${RCT_METRO_PORT}" > "${THIS_DIR}/.packager.env"
-    echo "source ${THIS_DIR}/.packager.env\n . ${THIS_DIR}/packager.sh"> "${THIS_DIR}/launchPackager.command"
+    echo "source ${REACT_NATIVE}/.packager.env\n . ${REACT_NATIVE}/packager.sh"> "${REACT_NATIVE}/launchPackager.command"
     echo "Metro $RCT_METRO_PORT"
-    open "${THIS_DIR}/launchPackager.command"
+    open "${REACT_NATIVE}/launchPackager.command"
 }
 
 function badge() {
