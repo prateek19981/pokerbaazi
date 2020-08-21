@@ -57,11 +57,11 @@ export const RederContent: React.FunctionComponent = () => {
               containerStyle={styles.animationsButton}
             />
           </View>
-          {/*<Button*/}
-          {/*  title="Reset animation"*/}
-          {/*  // onPress={() => cardsBetRef.reset()}*/}
-          {/*  containerStyle={styles.resetButton}*/}
-          {/*/>*/}
+          {/* <Button */}
+          {/*  title="Reset animation" */}
+          {/*  // onPress={() => cardsBetRef.reset()} */}
+          {/*  containerStyle={styles.resetButton} */}
+          {/* /> */}
         </UseCase>
       </>
 

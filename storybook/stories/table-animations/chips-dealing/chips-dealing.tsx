@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated } from 'react-native'
 import { _bankPosition, styles } from './chip.style'
 import { colors } from '../../../../app/theme'
@@ -85,7 +85,7 @@ export const ChipDealing: React.FunctionComponent<Props> = memo(
       }
     })
 
-    return (
+    return useMemo(() => (
       <Animated.View
         style={[
           styles.chipDealingStart,
@@ -177,6 +177,6 @@ export const ChipDealing: React.FunctionComponent<Props> = memo(
           ]}
         />
       </Animated.View>
-    )
+    ), [amount])
   }),
 )
