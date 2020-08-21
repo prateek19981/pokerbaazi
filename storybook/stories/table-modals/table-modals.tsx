@@ -185,6 +185,7 @@ export const TableModals: Component<TableModalsProps> = memo(observer(props => {
           userNickName={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].userName}
           userLevelText={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].level}
           userAvatarIcon={opponentIcon()}
+          opponent={showOpponentPopup}
         />
       </View>
       <View style={{ opacity: showSelfPopup ? 1 : 0 }}>

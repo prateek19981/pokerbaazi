@@ -26,23 +26,24 @@ const getPotInfo = res => {
 
 const gameInitData = response => {
   if (!response) {
-    return [
-      {
-        dealerSeatId: -1,
-        whoseTurnSeatId: -1,
-        dealerCards: null,
-        dealerCardsRit: null,
-        smallBlindSeatId: -1,
-        bigBlindSeatId: -1,
-      },
-    ]
+    return {
+      dealerSeatId: -1,
+      whoseTurnSeatId: -1,
+      dealerCards: null,
+      dealerCardsRit: null,
+      smallBlindSeatId: -1,
+      bigBlindSeatId: -1,
+      playerNotes: null,
+    }
   }
+
   const res: any = {}
   res.tableId = response.roomId
   res.dealerSeatId = util.getDealer(response.spectators.details)
   res.gameId = response.tournamentId
   res.dealerCards = util.getUserCards(response.spectators.dealerCards)
   res.dealerCardsRit = util.getUserCards(response.spectators.dealerCardsRit)
+  res.playerNotes = response.players
 
   if (response.spectators.details) {
     for (const values in Object.values(response.spectators.details)) {

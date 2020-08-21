@@ -38,4 +38,9 @@ export interface TableModalOpponentProps {
    * Avatar image
    */
   userAvatarIcon?: string
+
+  /**
+   * Opponent
+   */
+  opponent?: boolean
 }

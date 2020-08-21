@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, useState, memo, useRef } from 'react'
+import React, { FunctionComponent as Component, useState, memo, useRef, useEffect } from 'react'
 import { View, Text, TouchableOpacity, TextInput, Image, FlatList } from 'react-native'
 import PlayerIcon from './assets/player-icon.svg'
 import InfoIcon from './assets/info-icon.svg'
@@ -18,7 +18,7 @@ const sunFlare = require('./assets/sun-flare.png')
 
 export const TableModalOpponent: Component<TableModalOpponentProps> = memo(observer(props => {
   const [headerActive, setHeaderActive] = useState('stats')
-  const [colorActive, setColorActive] = useState(colors.palette.blueBF)
+  const [colorActive, setColorActive] = useState('0')
   const [inputPopup, setInputPopup] = useState(false)
   const [playerNotes, setPlayerNotes] = useState('')
   const store = useStores()
@@ -26,35 +26,59 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(obser
   const gameTable = tableId && store.GameTables.get(tableId)
   const { userAvatarIcon = 'avatar-0', userLevelText = '-', userNickName } = props
 
+  const playerNote = gameTable && gameTable.playerNotes
+  // console.log('PlayerNotes', playerNote, userNickName)
+
+  const opponentHandler = () => {
+    // console.log('UserName', playerNote, userNickName)
+    if (playerNote[userNickName]) {
+      setPlayerNotes(playerNote[userNickName].message)
+      setColorActive(playerNote[userNickName].color)
+    }
+  }
+
+  useEffect(() => {
+    const playerNote = gameTable && gameTable.playerNotes
+    props.opponent && opponentHandler()
+  }, [gameTable, props.opponent])
+
   const colorLiterals = [
     {
       colorActive: styles.YellowBg,
-      colorId: 0
+      colorId: '0'
     },
     {
       colorActive: styles.OrangeBg,
-      colorId: 1
+      colorId: '1'
     },
     {
       colorActive: styles.RedBg,
-      colorId: 2
+      colorId: '2'
     },
     {
       colorActive: styles.PinkBg,
-      colorId: 3
+      colorId: '3'
     },
     {
       colorActive: styles.BlueBg,
-      colorId: 4
+      colorId: '4'
     },
     {
       colorActive: styles.TurquoiseBg,
-      colorId: 5
+      colorId: '5'
     },
   ]
 
+  const colorActiveHandler = () => {
+    const color = colorLiterals.find(item => item.colorId === colorActive)
+    console.log("Color chosen", color.colorId)
+    // @ts-ignore
+    gameTable && gameTable.updatePlayerNotes(userNickName, playerNotes, 'add', gameTable.roomId, color.colorId, 'ADD_PLAYER')
+    return color.colorActive.backgroundColor
+  }
+
   const playerNotesHandler = () => {
-    const color = colorLiterals.find(item => item.colorActive.backgroundColor === colorActive)
+    const color = colorLiterals.find(item => item.colorId === colorActive)
     // @ts-ignore
     gameTable && gameTable.updatePlayerNotes(userNickName, playerNotes, 'add', gameTable.roomId, color.colorId, 'ADD_PLAYER')
     setInputPopup(false)
@@ -152,10 +176,10 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(obser
   const colorTag = () => (
     <View style={styles.ColorContainer}>
       {colorLiterals.map((item, index) => {
-        return <TouchableOpacity key={item.colorId} onPress={() => setColorActive(item.colorActive.backgroundColor)} activeOpacity={1} style={[styles.ColorTag, item.colorActive]}>
-          {colorActive === item.colorActive.backgroundColor ? <Image source={colorTickGameTable}/> : null}
-        </TouchableOpacity>
-      },
+          return <TouchableOpacity key={item.colorId} onPress={() => setColorActive(item.colorId)} activeOpacity={1} style={[styles.ColorTag, item.colorActive]}>
+            {colorActive === item.colorId ? <Image source={colorTickGameTable}/> : null}
+          </TouchableOpacity>
+        },
       )}
     </View>
   )
@@ -189,7 +213,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(obser
             autoFocus={true}
             maxLength={250}
             placeholder={'Type here for player notes'}
-            style={[styles.Input, { color: colorActive }]}
+            style={[styles.Input, { color: colorActiveHandler() }]}
             placeholderTextColor={colors.palette.grey83}
             value={playerNotes}
             onChangeText={(text) => setPlayerNotes(text)}
