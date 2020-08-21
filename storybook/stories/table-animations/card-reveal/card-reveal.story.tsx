@@ -51,22 +51,22 @@ export const RederContent: React.FunctionComponent = () => {
               onPress={() => cardsBetRef.revealCards(cardsArr)}
               containerStyle={styles.animationsButton}
             />
-            {/*<Button*/}
-            {/*  title="Turn"*/}
-            {/*  onPress={() => cardsBetRef.turnRoundAnimation()}*/}
-            {/*  containerStyle={styles.animationsButton}*/}
-            {/*/>*/}
-            {/*<Button*/}
-            {/*  title="River"*/}
-            {/*  onPress={() => cardsBetRef.riverRoundAnimation()}*/}
-            {/*  containerStyle={styles.animationsButton}*/}
-            {/*/>*/}
+            {/* <Button */}
+            {/*  title="Turn" */}
+            {/*  onPress={() => cardsBetRef.turnRoundAnimation()} */}
+            {/*  containerStyle={styles.animationsButton} */}
+            {/* /> */}
+            {/* <Button */}
+            {/*  title="River" */}
+            {/*  onPress={() => cardsBetRef.riverRoundAnimation()} */}
+            {/*  containerStyle={styles.animationsButton} */}
+            {/* /> */}
           </View>
-          {/*<Button*/}
-          {/*  title="Set Cards"*/}
-          {/*  onPress={() => cardsBetRef.setArrOfCards(cardsArr)}*/}
-          {/*  containerStyle={{ marginHorizontal: 40, marginBottom: 5 }}*/}
-          {/*/>*/}
+          {/* <Button */}
+          {/*  title="Set Cards" */}
+          {/*  onPress={() => cardsBetRef.setArrOfCards(cardsArr)} */}
+          {/*  containerStyle={{ marginHorizontal: 40, marginBottom: 5 }} */}
+          {/* /> */}
           <Button
             title="Reset animation"
             onPress={() => cardsBetRef.reset()}
