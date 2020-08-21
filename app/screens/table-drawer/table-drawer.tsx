@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { Device } from '@utils'
+import { useNavigation } from '@react-navigation/native'
 
 import { TableDrawerProps } from './table-drawer.props'
 import { styles } from './table-drawer.styles'
@@ -23,6 +24,7 @@ const checkboxIcon = require('./assets/checkbox-icon.png')
 
 export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer((props) => {
   const rootStore = useStores()
+  const navigation = useNavigation()
 
   const [isShowDropDown, triggerDropDown] = useState(false)
   const [itemsList, setActiveItems] = useState(Presets.type7.item6.items)
@@ -58,7 +60,10 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer((
         <View>
           {
             contentData.item1 &&
-              <TouchableOpacity style={styles.FirstDrawerIconTextContainer}>
+              <TouchableOpacity
+                style={styles.FirstDrawerIconTextContainer}
+                onPress={() => navigation.goBack()}
+              >
                 <contentData.item1.icon/>
                 <Text style={styles.MenuItemText}>{contentData.item1.name}</Text>
               </TouchableOpacity>

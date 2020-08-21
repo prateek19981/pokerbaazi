@@ -98,7 +98,17 @@ export const MainCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       return (
         <CardView
           isTouchable={true}
-          onPress={async () => {}}
+          onPress={async () => {
+            navigation.goBack()
+            setTimeout(() => {
+              navigation.navigate('TableNavigator', {
+                roomId: item.roomId,
+                serverId: item.serverId,
+                tournamentId: item.tournamentId,
+                gameType: item.gameType,
+              })
+            }, 0)
+          }}
           style={styles.CardContainerWrapper}
         >
           <View style={styles.CardContainer}>
