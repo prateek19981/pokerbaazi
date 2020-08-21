@@ -8,6 +8,12 @@ function KillMetro()
     lsof -n -i4TCP:$RCT_METRO_PORT | sed '1 d' | awk '{print $2}' | xargs kill -9
 }
 
+function metro()
+{
+    cd $FASTLANE_ROOT_PATH
+    ./node_modules/react-native/scripts/launchPackager.command --port $RCT_METRO_PORT >/dev/null &
+}
+ 
 function badge() {
     sed -i "" "s#(.*img.shields.io.*)#(https://img.shields.io/badge/$1-$2-$3)#g"  README.md
     git remote add central "https://${BITBUCKET_USERNAME}:${BITBUCKET_PASSWORD}@bitbucket.org/newpoker/new-poker-base.git"
