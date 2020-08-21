@@ -18,6 +18,7 @@ export const styles = StyleSheet.create({
     left: 0,
     top: 0,
     width: 10,
+    zIndex: 300
   },
 
   winner: {
