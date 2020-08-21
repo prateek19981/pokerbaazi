@@ -1,5 +1,9 @@
 # NewPokerBase
-![Badge](https://img.shields.io/badge/Build-Progress-orange)
+![Badge](https://img.shields.io/badge/Build-progress-orange)
+![Badge](https://img.shields.io/badge/IOS_Deploy-progress-orange)
+![Badge](https://img.shields.io/badge/IOS_Test-progress-orange)
+![Badge](https://img.shields.io/badge/Android_Deploy-progress-orange)
+![Badge](https://img.shields.io/badge/Android_Test-progress-orange)
 ## The latest and greatest boilerplate for Infinite Red opinions
 
 This is the boilerplate that [Infinite Red](https://infinite.red) uses as a way to test bleeding-edge changes to our React Native stack.
