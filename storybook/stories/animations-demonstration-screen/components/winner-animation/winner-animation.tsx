@@ -20,7 +20,6 @@ export const Winner: React.FunctionComponent<Props> = memo(
       index: 0,
       translateY: 0,
     })
-    // const [amount, setAmount] = useState(0)
 
     const getRandomArbitrary = (min, max) => {
       return Math.random() * (max - min) + min
@@ -35,10 +34,10 @@ export const Winner: React.FunctionComponent<Props> = memo(
     const { current: animatedValuesArray } = useRef([])
     const { current: loop } = useRef([])
     const { current: streaksAnimation } = useRef<Animated.Value>(new Animated.Value(0))
-    const [animationOptions, setParticlesArr] = useState({
+    const animationOptions = useRef({
       particlesArr: [],
       animations: [],
-    })
+    }).current
 
     const { current: topGlowAnimationValue } = useRef<Animated.Value>(new Animated.Value(0))
     const { current: midGlowOpacity } = useRef<Animated.Value>(new Animated.Value(0))
@@ -98,6 +97,7 @@ export const Winner: React.FunctionComponent<Props> = memo(
     }
 
     const animationsGenerator = () => {
+      console.log('animationOptions', animationOptions)
       if (animationOptions.animations.length === particles && animationOptions.particlesArr.length === particles) {
         return null
       }
@@ -168,11 +168,9 @@ export const Winner: React.FunctionComponent<Props> = memo(
             ]}
           />,
         )
-        setParticlesArr({
-          particlesArr: newArr,
-          animations: newAnimations,
-        })
       }
+      animationOptions.animations = newAnimations
+      animationOptions.particlesArr = newArr
     }
 
     useEffect(() => {
@@ -315,20 +313,6 @@ export const Winner: React.FunctionComponent<Props> = memo(
         return amountTranslateY
       }
     }
-
-    // const imagesComponent = useMemo(() => (
-    //   <Animated.View
-    //     style={styles.winner}
-    //   >
-    //     {console.log('render')}
-    //     {animationOptions.particlesArr}
-    //     <Animated.Image source={bottomLayerGlow} style={[styles.winnerImage, { opacity: bottomGlowOpacity }, { transform: [{ scaleX: bottomGlowOpacity }, { scaleY: bottomGlowOpacity }] }]} resizeMode={"contain"} />
-    //     <Animated.Image source={midLayerGlow} style={[styles.winnerImage, { opacity: midGlowOpacity }, { transform: [{ scaleX: midGlowOpacity }, { scaleY: midGlowOpacity }] }]} resizeMode={"contain"} />
-    //     <Animated.Image source={topLayerGlow} style={[styles.winnerImage, { opacity: topGlowAnimationValue }, { transform: [{ scaleX: topGlowAnimationValue }, { scaleY: topGlowAnimationValue }] }]} resizeMode={"contain"} />
-    //     <Animated.Image source={bottomLayerStreaks} style={[styles.winnerImage, { opacity: bottomStreaksOpacity }, { transform: [{ rotate: bottomStreaksRotate }, { scaleX: bottomStreaksOpacity }, { scaleY: bottomStreaksOpacity }] }]} resizeMode={"contain"} />
-    //     <Animated.Image source={topLayerStreaks} style={[styles.winnerImage, { opacity: topStreaksOpacity }, { transform: [{ rotate: topStreaksRotate }, { scaleX: topStreaksOpacity }, { scaleY: topStreaksOpacity }] }]} resizeMode={"contain"} />
-    //   </Animated.View>
-    // ), [])
 
     return (
       <>
