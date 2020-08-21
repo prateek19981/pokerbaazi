@@ -77,5 +77,5 @@ export const RederContent: React.FunctionComponent = () => {
   )
 }
 
-storiesOf('Cards bet Animations', module)
-  .add('Cards bet Animations', () => (<RederContent/>))
+storiesOf('Cards reveal Animations', module)
+  .add('Cards reveal Animations', () => (<RederContent/>))

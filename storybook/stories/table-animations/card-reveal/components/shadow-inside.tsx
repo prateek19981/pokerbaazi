@@ -1,6 +1,6 @@
 import React, { memo } from 'react'
 import { Animated } from 'react-native'
-import { colors } from '../../../../app/theme'
+import { colors } from '../../../../../app/theme'
 
 const ShadowInside = ({ opacity, height, width, position = 'left', scaleRatio }) => {
   const shadowStyle = {
