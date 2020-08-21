@@ -8,7 +8,7 @@ function KillMetro()
     lsof -n -i4TCP:$RCT_METRO_PORT | sed '1 d' | awk '{print $2}' | xargs kill -9
 }
 
-function metro()
+function Metro()
 {
     cd $FASTLANE_ROOT_PATH
     ./node_modules/react-native/scripts/launchPackager.command --port $RCT_METRO_PORT >/dev/null &
