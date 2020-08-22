@@ -1,52 +1,27 @@
-const numbers = ['', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN']
-
 export const sitOutParams = ['sitOutAll', 'sitOutTourney', 'sitOutNextHand', 'sitOutNextBB', 'sitOutCash']
 
 export const chatParams = ['userName', 'message', 'chatBubble', 'avatarNumber']
 
 /**
- * Function to convert number to suite value of card
+ * Function to convert number to suite rank of card
  * @param num
  */
-export const inSuites = num => {
-  if (num === '11') return 'JACK'
-  else if (num === '12') return 'QUEEN'
-  else if (num === '13') return 'KING'
-  else return 'ACE'
+export const inRank = (num: string) => {
+  if (num === '11') return 'J'
+  else if (num === '12') return 'Q'
+  else if (num === '13') return 'K'
+  else return 'A'
 }
 
 /**
- * Function to convert number to words
- * @param num
+ * Function to convert rank to identifier
+ * @param suite
  */
-export function inWords(num) {
-  if ((num = num.toString()).length > 9) return 'overflow'
-  const n = ('000000000' + num).substr(-9).match(/^(\d{2})(\d{2})(\d{2})(\d)(\d{2})$/)
-  if (!n) {
-    // @ts-ignore
-    return
-  }
-  let str = ''
-  try {
-    // @ts-ignore
-    // eslint-disable-next-line eqeqeq
-    str += n[1] != 0 ? numbers[Number(n[1])] : ''
-    // @ts-ignore
-    // eslint-disable-next-line eqeqeq
-    str += n[2] != 0 ? numbers[Number(n[2])] : ''
-    // @ts-ignore
-    // eslint-disable-next-line eqeqeq
-    str += n[3] != 0 ? numbers[Number(n[3])] : ''
-    // @ts-ignore
-    // eslint-disable-next-line eqeqeq
-    str += n[4] != 0 ? numbers[Number(n[4])] : ''
-    // @ts-ignore
-    // eslint-disable-next-line eqeqeq
-    str += n[5] != 0 ? (str != '' ? 'and ' : '') + numbers[Number(n[5])] : ''
-  } catch (e) {
-    console.error('Error at inWords', e)
-  }
-  return str
+function getSuite(suite: string) {
+  if (suite === 'heart') return 'H'
+  else if (suite === 'spade') return 'S'
+  else if (suite === 'club') return 'C'
+  else return 'D'
 }
 
 export function splitCardsUtil(splitCards) {
@@ -55,16 +30,12 @@ export function splitCardsUtil(splitCards) {
   splitCards.map(ele => {
     if (ele === 'card_back') {
       const cards = ele.split('_')
-      res.push({
-        suit: cards[0],
-        value: cards[1],
-      })
+      res.push('CB')
     } else {
       const cards = ele.split('_')
-      res.push({
-        suit: cards[0].toUpperCase() + 'S',
-        value: Number(cards[1]) > 10 ? inSuites(cards[1]) : inWords(cards[1]),
-      })
+      const suite = getSuite(cards[0])
+      const rank = Number(cards[1]) > 10 ? inRank(cards[1]) : cards[1]
+      res.push(rank + suite)
     }
   })
   return res
@@ -79,16 +50,12 @@ export const getUserCards = data => {
     splitCards.map((ele, index) => {
       if (ele === 'card_back') {
         const cards = ele.split('_')
-        resp.push({
-          suit: cards[0],
-          value: cards[1],
-        })
+        resp.push('CB') // CB = Card_BACK
       } else {
         const cards = ele.split('_')
-        resp.push({
-          suit: cards[0].toUpperCase() + 'S',
-          value: Number(cards[1]) > 10 ? inSuites(cards[1]) : inWords(cards[1]),
-        })
+        const suite = getSuite(cards[0])
+        const rank = Number(cards[1]) > 10 ? inRank(cards[1]) : cards[1]
+        resp.push(rank + suite)
         if (index === 2) {
           res.flop = resp
           resp = []
@@ -105,6 +72,7 @@ export const getUserCards = data => {
   } catch (e) {
     console.error(e)
   }
+
   return { dealerCards: res }
 }
 
@@ -155,6 +123,7 @@ export const getSeatInfo = res => {
   }
 
   for (const value in Object.values(res)) {
+    const cards = res[value].playersCards && res[value].playersCards.split(',')
     seatInfo.push({
       seatId: Number(res[value].tableIndex),
       betAmount: res[value].tempBetBalance,
@@ -162,9 +131,11 @@ export const getSeatInfo = res => {
       caption: res[value].userAction === null ? getCaption(res[value], res[value].status) : res[value].userAction,
       avatarId: res[value].avatarNumber,
       playerId: res[value].userId,
-      level: res[value].tierLevelName
+      level: res[value].tierLevelName,
+      cards: splitCardsUtil(cards),
     })
   }
+
   return { seatInfoDataList: seatInfo.sort(compare) }
 }
 
@@ -271,7 +242,8 @@ export const getBestHandOrTableCards = (identifier, response) => {
       identifier === 'bestHandCards'
         ? response.dealerWinCards && response.dealerWinCards.split(',')
         : response.dealerCards && response.dealerCards.split(',')
-    res = res.concat(splitCardsUtil(splitCards))
+    const cards = splitCardsUtil(splitCards)
+    res = cards ? res.concat(cards) : null
   } catch (e) {
     console.error('Error at getBestHandOrTableCards for', identifier, ':', e)
   }

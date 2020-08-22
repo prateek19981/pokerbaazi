@@ -47,5 +47,10 @@ export const Seat = types.model('Seat', {
   /**
    * Player level text.
    */
-  level: types.maybeNull(types.string)
+  level: types.maybeNull(types.string),
+
+  /**
+   * Player cards.
+   */
+  cards: types.maybeNull(types.array(types.string)),
 })

@@ -41,7 +41,7 @@ export const Table: React.FunctionComponent<TableProps> = ({ route }) => {
   useEffect(() => {
     animationEvent.forEach(event => {
       tableConnector.on(event, data => {
-        console.log('event', JSON.stringify(data))
+        console.log('Event: ', JSON.stringify(data))
       })
     })
     return () => {
@@ -51,7 +51,5 @@ export const Table: React.FunctionComponent<TableProps> = ({ route }) => {
     }
   }, [])
 
-  return (
-    <View style={styles.Container}/>
-  )
+  return <View style={styles.Container} />
 }
