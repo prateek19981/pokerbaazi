@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Image, TouchableOpacity } from 'react-native'
+import { Image, View } from 'react-native'
 
 import { IconAvatarProps } from './icon-avatar.props'
 import { styles } from './icon-avatar.styles'
@@ -17,11 +17,11 @@ const icons = {
 }
 
 export const IconAvatar: React.FunctionComponent<IconAvatarProps> = (props) => {
-  const { icon, style, activeOpacity = 0.6 } = props
+  const { icon, style } = props
   const Icon = icons[icon.toLowerCase()]
   return (
-    <TouchableOpacity {...props} style={[styles.Container, style]} activeOpacity={activeOpacity}>
+    <View {...props} style={[styles.Container, style]}>
       {Icon ? <Image style={styles.Avatar} source={Icon}/> : null}
-    </TouchableOpacity>
+    </View>
   )
 }

@@ -16,6 +16,7 @@ export const palette = {
   goldFB: '#FB7A19',
   purple7E: '#7E07AA',
   pinkE9: '#e91e63',
+  greyDivider: '#144354',
 
   whiteFF: '#FFFAFA',
 
@@ -50,6 +51,7 @@ export const palette = {
   white: '#ffffff',
   whiteO1: 'rgba(255, 255, 255, 0.1)',
   white02: 'rgba(255, 255, 255, 0.02)',
+  white20: '#FFFFFF31',
   whiteA0: '#A3A0A0',
   whiteAD: '#ADADAD',
   white86: '#868686',

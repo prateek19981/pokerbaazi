@@ -1,3 +1,5 @@
+import Animated from 'react-native-reanimated'
+
 interface Navigation {
   dispatch?: (arg) => void;
   navigate?: (arg) => void;
@@ -13,7 +15,7 @@ export interface TabBarProps {
   state?: State;
   descriptors?: object;
   navigation?: Navigation;
-  position?: number;
+  position?: Animated.Node<number>;
   tables?: Array<string>;
   onCreateTable?: () => void
 }

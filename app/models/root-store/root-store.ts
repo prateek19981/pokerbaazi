@@ -296,12 +296,7 @@ export const RootStoreModel = types
       const tableConnector = self.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
       const tableConnectorId = tableConnector.getId()
       if (!self.GameTables.has(tableConnectorId)) {
-        self.GameTables.set(tableConnectorId, {
-          roomId,
-          tournamentId,
-          serverId,
-          lobbyId,
-        })
+        self.GameTables.set(tableConnectorId, { roomId, tournamentId, serverId, lobbyId })
         self.GameTables.get(tableConnectorId).responseHandler()
         yield self.GameTables.get(tableConnectorId).init()
       }

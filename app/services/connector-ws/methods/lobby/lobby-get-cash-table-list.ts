@@ -13,7 +13,7 @@ const parseCashGameTableDetails = data => {
         maxPlayersCount: ele.maxPlayers,
         roomId: ele.id,
         tournamentId: ele.tournamentId,
-        serverId: ele.serverId,
+        serverId: parseInt(ele.serverId),
         gameType: data.classObj.gameId,
         isAnonymous: ele.anonymousTable !== 0,
         straddle: ele.straddle !== 0,

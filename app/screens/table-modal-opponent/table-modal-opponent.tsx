@@ -1,8 +1,5 @@
-import React, { FunctionComponent as Component, useState, memo, useRef, useEffect } from 'react'
-import { View, Text, TouchableOpacity, TextInput, Image, FlatList } from 'react-native'
-import PlayerIcon from './assets/player-icon.svg'
-import InfoIcon from './assets/info-icon.svg'
-import Emoji from './assets/emoji.svg'
+import React, { FunctionComponent as Component, memo, useEffect, useRef, useState } from 'react'
+import { FlatList, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import * as Progress from 'react-native-progress'
 import { CardView, IconAvatar, LottieView } from '@components'
 import Modal from 'react-native-modal'
@@ -12,6 +9,7 @@ import Preset from './table-modal-opponent.presets'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+import { DrawerActions } from '@react-navigation/native'
 
 const colorTickGameTable = require('./assets/color-tick-game-table.png')
 const sunFlare = require('./assets/sun-flare.png')
@@ -271,11 +269,12 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(obser
   )
 
   const getUserAvatarComponent = () => (
-    <IconAvatar
-      activeOpacity={1}
-      icon={userAvatarIcon}
-      style={styles.PlayerIconStyle}
-    />
+    <TouchableOpacity
+      activeOpacity={0.6}
+      onPress={onUserAvatarPress || (() => navigation.dispatch(DrawerActions.toggleDrawer()))}
+    >
+      <IconAvatar icon={userAvatarIcon} style={styles.PlayerIconStyle}/>
+    </TouchableOpacity>
   )
 
   return inputPopup !== true ? (

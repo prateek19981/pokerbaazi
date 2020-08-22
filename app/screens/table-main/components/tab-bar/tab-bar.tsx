@@ -1,10 +1,5 @@
 import React, { useState } from 'react'
-import {
-  View,
-  TouchableOpacity,
-  Image,
-  Text,
-} from 'react-native'
+import { Image, Text, TouchableOpacity, View } from 'react-native'
 import Animated from 'react-native-reanimated'
 import { DrawerActions } from '@react-navigation/native'
 
@@ -33,10 +28,6 @@ export const TabBar: React.FunctionComponent<TabBarProps> = ({ state, navigation
 
   const onOpenDrawer = () => {
     navigation.dispatch(DrawerActions.toggleDrawer())
-  }
-
-  const onOpenTableStats = () => {
-    navigation.navigate('TableModalGameTableStats')
   }
 
   const onPressButton = (route) => {
@@ -105,11 +96,9 @@ export const TabBar: React.FunctionComponent<TabBarProps> = ({ state, navigation
           </TouchableOpacity>
         )}
       </View>
-      <TouchableOpacity onPress={onOpenTableStats} >
-        <Image
-          style={styles.Icon}
-          source={stats}
-        />
+      <TouchableOpacity onPress={() => {
+      }}>
+        <Image style={styles.Icon} source={stats}/>
       </TouchableOpacity>
     </View>
   )
