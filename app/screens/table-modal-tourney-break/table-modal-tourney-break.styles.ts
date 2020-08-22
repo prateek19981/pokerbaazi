@@ -16,20 +16,20 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   },
   BreakFE: {
-    justifyContent: 'flex-end'
+    justifyContent: 'flex-end',
   },
   BreakCR: {
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   Colon: {
     alignItems: 'center',
     justifyContent: 'center',
   },
   MR120: {
-    marginBottom: 120
+    marginBottom: 120,
   },
   MR150: {
-    marginBottom: 150
+    marginBottom: 150,
   },
   BreakContainer: {
     flexDirection: 'row',
@@ -56,7 +56,7 @@ export const styles = StyleSheet.create({
     width: 219,
     alignItems: 'center',
     borderRadius: 4,
-    backgroundColor: colors.palette.transparent
+    backgroundColor: colors.palette.transparent,
   },
   SVGLabel: {
     marginLeft: 3,
@@ -67,11 +67,6 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     color: colors.palette.black,
     lineHeight: 39,
-  },
-  Modal: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    margin: 0,
   },
   TimerContainer: {
     alignItems: 'center',
@@ -86,5 +81,5 @@ export const styles = StyleSheet.create({
   },
   FlexRow: {
     flexDirection: 'row',
-  }
+  },
 })

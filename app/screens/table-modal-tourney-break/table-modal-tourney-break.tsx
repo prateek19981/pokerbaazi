@@ -7,6 +7,7 @@ import Break from './assets/break.svg'
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
 import { ModalTournamentBreakProps } from './table-modal-tourney-break.props'
 import { colors } from '@theme'
+import { SwipeModal } from '@components'
 
 export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = props => {
   const { onClose, breakTime = 5, addOnBreak = true } = props
@@ -51,7 +52,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = prop
     if (value > 0) {
       timerInterval.current = setInterval(() => {
         if (value === 0) {
-          props.toggleModal()
+          props.toggleModal(false)
           clearInterval(timerInterval.current)
         } else {
           value--
@@ -67,29 +68,21 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = prop
   }
 
   return useObserver(() => (
-    <Modal
-      backdropColor={colors.palette.black99}
-      useNativeDriver={false}
+    <SwipeModal
       isVisible={props.visible}
-      backdropOpacity={1}
-      backdropTransitionOutTiming={0}
-      swipeDirection={['down']}
-      scrollOffset={10}
-      propagateSwipe={true}
-      hideModalContentWhileAnimating={true}
-      onModalWillShow={() => {
+      onBackdropPress={() => {
+        props.toggleModal(false)
+        timeReset()
+      }}
+      onModalHide={() => {
+        props.toggleModal(false)
+        timeReset()
+      }}
+      showHeader={false}
+      onModalOpening={() => {
         anim.start()
         changeTimerValue()
       }}
-      onSwipeComplete={() => {
-        timeReset()
-        props.toggleModal()
-      }}
-      onBackdropPress={() => {
-        timeReset()
-        props.toggleModal()
-      }}
-      style={styles.Modal}
     >
       <View
         style={[
@@ -184,6 +177,6 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = prop
           </TouchableOpacity>
         </View>
       ) : null}
-    </Modal>
+    </SwipeModal>
   ))
 }

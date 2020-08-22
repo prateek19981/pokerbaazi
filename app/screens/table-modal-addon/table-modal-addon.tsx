@@ -5,6 +5,7 @@ import Modal from 'react-native-modal'
 import { colors } from '@theme'
 import { TableModalAddonProps } from './table-modal-addon.props'
 import { useStores } from '@models'
+import { SwipeModal } from '@components'
 
 export const TableModalAddon: Component<TableModalAddonProps> = memo(props => {
   const { balance = '24.52K' } = props
@@ -14,30 +15,19 @@ export const TableModalAddon: Component<TableModalAddonProps> = memo(props => {
   const userInfo = store.UserInfoStore
   const sendAddOnReq = async () => {
     await table.addOnUserChips()
-    props.toggleModal()
+    props.toggleModal(false)
   }
   return (
-    <Modal
-      backdropColor={colors.palette.black90}
-      useNativeDriver={false}
+    <SwipeModal
       isVisible={props.visible}
-      backdropOpacity={1}
-      backdropTransitionOutTiming={0}
-      swipeDirection={['down']}
-      scrollOffset={10}
-      propagateSwipe={true}
-      hideModalContentWhileAnimating={true}
-      onSwipeComplete={() => {
-        props.toggleModal()
-      }}
-      onBackdropPress={() => {
-        props.toggleModal()
-      }}
-      style={styles.Modal}
+      onBackdropPress={() => props.toggleModal(false)}
+      onModalHide={() => props.toggleModal(false)}
+      showHeader={false}
+      containerStyle={styles.Modal}
     >
       <View style={styles.Container}>
         <View style={styles.Header}>
-          <View style={styles.Nodge}/>
+          <View style={styles.Nodge} />
           <Text style={styles.Title}>Add-on</Text>
         </View>
         <View style={styles.Container}>
@@ -57,6 +47,6 @@ export const TableModalAddon: Component<TableModalAddonProps> = memo(props => {
           </View>
         </View>
       </View>
-    </Modal>
+    </SwipeModal>
   )
 })

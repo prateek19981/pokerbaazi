@@ -235,62 +235,42 @@ export const TableModals: Component<TableModalsProps> = memo(
 
     return tableLoaded ? (
       <View style={styles.Table}>
-        <View style={{ opacity: showOpponentPopup ? 1 : 0 }}>
-          <TableModalOpponent
-            routeName={'Tourney'}
-            keyName={'opponent'}
-            visible={showOpponentPopup}
-            toggleModal={() => {
-              setOpponentPopup(!showOpponentPopup)
-            }}
-            tableId={tableId}
-            userNickName={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].userName}
-            userLevelText={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].level}
-            userAvatarIcon={opponentIcon()}
-            opponent={showOpponentPopup}
-          />
-        </View>
-        <View style={{ opacity: showSelfPopup ? 1 : 0 }}>
-          <TableModalOpponent
-            routeName={'CashGame'}
-            keyName={'self'}
-            visible={showSelfPopup}
-            toggleModal={() => setSelfPopup(!showSelfPopup)}
-            tableId={tableId}
-            userNickName={store.UserInfoStore.userNickname}
-            userLevelText={store.UserInfoStore.userLevel}
-            userAvatarIcon={store.UserInfoStore.avatarImage}
-          />
-        </View>
-        <View style={{ opacity: showTopupPopup ? 1 : 0 }}>
-          <TableModalTopup
-            visible={showTopupPopup}
-            toggleModal={() => setTopupPopup(!showTopupPopup)}
-            tableId={tableId}
-          />
-        </View>
-        <View style={{ opacity: showRebuyPopup ? 1 : 0 }}>
-          <TableModalTourneyRebuy
-            visible={showRebuyPopup}
-            toggleModal={() => setRebuyPopup(!showRebuyPopup)}
-            tableId={tableId}
-          />
-        </View>
-        <View>
-          <TableModalTourneyBreak
-            addOnBreak={false}
-            visible={showBreakPopup}
-            toggleModal={() => setBreakPopup(!showBreakPopup)}
-            tableId={tableId}
-          />
-        </View>
-        <View style={{ opacity: showAddonPopup ? 1 : 0 }}>
-          <TableModalAddon
-            visible={showAddonPopup}
-            toggleModal={() => setAddonPopup(!showAddonPopup)}
-            tableId={tableId}
-          />
-        </View>
+        <TableModalOpponent
+          routeName={'Tourney'}
+          keyName={'opponent'}
+          visible={showOpponentPopup}
+          toggleModal={value => setOpponentPopup(value)}
+          tableId={tableId}
+          userNickName={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].userName}
+          userLevelText={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].level}
+          userAvatarIcon={opponentIcon()}
+          opponent={showOpponentPopup}
+        />
+        <TableModalOpponent
+          routeName={'CashGame'}
+          keyName={'self'}
+          visible={showSelfPopup}
+          toggleModal={value => setSelfPopup(value)}
+          tableId={tableId}
+          userNickName={store.UserInfoStore.userNickname}
+          userLevelText={store.UserInfoStore.userLevel}
+          userAvatarIcon={store.UserInfoStore.avatarImage}
+        />
+        <TableModalTopup visible={showTopupPopup} toggleModal={value => setTopupPopup(value)} tableId={tableId} />
+
+        <TableModalTourneyRebuy
+          visible={showRebuyPopup}
+          toggleModal={value => setRebuyPopup(value)}
+          tableId={tableId}
+        />
+        <TableModalAddon visible={showAddonPopup} toggleModal={value => setAddonPopup(value)} tableId={tableId} />
+
+        <TableModalTourneyBreak
+          addOnBreak={false}
+          visible={showBreakPopup}
+          toggleModal={value => setBreakPopup(value)}
+          tableId={tableId}
+        />
         <View>
           <TableModalTourney
             titleKey="Blind"
@@ -374,26 +354,10 @@ export const TableModals: Component<TableModalsProps> = memo(
           <TableModalGameTableStats visible={showGameStats} toggleModal={toggleGameStats} tableId={tableId} />
         </View>
         <View style={styles.MarkupContainer}>
-          <Button
-            title="Opponent"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerOpponentModal}
-          />
-          <Button
-            title="Self"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerSelfModal}
-          />
-          <Button
-            title="Topup"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerTopupModal}
-          />
-          <Button
-            title="Buy-in"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerBuyInModal}
-          />
+          <Button title="Opponent" containerStyle={styles.MarkupButton} onPress={triggerOpponentModal} />
+          <Button title="Self" containerStyle={styles.MarkupButton} onPress={triggerSelfModal} />
+          <Button title="Topup" containerStyle={styles.MarkupButton} onPress={triggerTopupModal} />
+          <Button title="Buy-in" containerStyle={styles.MarkupButton} onPress={triggerBuyInModal} />
           <Button
             title="Addon"
             containerStyle={styles.MarkupButton}
@@ -410,26 +374,10 @@ export const TableModals: Component<TableModalsProps> = memo(
           <Button title="Blind" containerStyle={styles.MarkupButton} onPress={toggleTourneyBlindModal} />
           <Button title="ITM" containerStyle={styles.MarkupButton} onPress={toggleTourneyItmModal} />
           <Button title="Bounty" containerStyle={styles.MarkupButton} onPress={toggleTourneyBountyModal} />
-          <Button
-            title="Theme"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerThemeModal}
-          />
-          <Button
-            title="Common Popup"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerCommonPopup}
-          />
-          <Button
-            title="Mini Lobby"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerMiniLobbyModal}
-          />
-          <Button
-            title="Settings"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerSettingsModal}
-          />
+          <Button title="Theme" containerStyle={styles.MarkupButton} onPress={triggerThemeModal} />
+          <Button title="Common Popup" containerStyle={styles.MarkupButton} onPress={triggerCommonPopup} />
+          <Button title="Mini Lobby" containerStyle={styles.MarkupButton} onPress={triggerMiniLobbyModal} />
+          <Button title="Settings" containerStyle={styles.MarkupButton} onPress={triggerSettingsModal} />
           <Button
             title="Game Stats"
             containerStyle={styles.MarkupButton}

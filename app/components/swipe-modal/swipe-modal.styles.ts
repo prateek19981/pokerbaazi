@@ -1,27 +1,19 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle, Modal } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    justifyContent: 'flex-end',
-    margin: 0,
-    backgroundColor: colors.palette.transparent,
-    zIndex: 3,
   } as ViewStyle,
   ModalBackground: {
-    flex: 1,
     position: 'absolute',
     top: 0,
     bottom: 0,
     left: 0,
-    right: 0
+    right: 0,
   },
-  ModalContainer: {
-    backgroundColor: colors.palette.white,
-    borderTopLeftRadius: 32,
-    borderTopRightRadius: 32,
-  } as ViewStyle,
+  ModalContainer: {} as ViewStyle,
   ModalWrapper: {
     flex: 1,
   } as ViewStyle,
@@ -33,6 +25,7 @@ export const styles = StyleSheet.create({
     margin: 6,
     alignSelf: 'center',
   } as ViewStyle,
+
   HitSlop: {
     top: 20,
     bottom: 20,
@@ -40,11 +33,11 @@ export const styles = StyleSheet.create({
     right: 50,
   },
   ModalHeaderContainer: {
-    height: 31,
     justifyContent: 'center',
     alignItems: 'center',
-    marginVertical: 10,
-    marginHorizontal: 20,
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    backgroundColor: colors.palette.white,
   } as ViewStyle,
 
   ModalHeaderTitle: {
@@ -52,5 +45,4 @@ export const styles = StyleSheet.create({
     color: colors.palette.black24,
     fontFamily: fonts.medium,
   } as TextStyle,
-
 })

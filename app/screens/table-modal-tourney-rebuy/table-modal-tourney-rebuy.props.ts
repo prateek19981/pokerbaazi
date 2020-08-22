@@ -17,7 +17,7 @@ export interface TableModalTourneyRebuyProps {
   /**
    * Function to toggle visible state of modal.
    */
-  toggleModal: () => void
+  toggleModal: (value) => void
 
   /**
    * Table identifier to send request.

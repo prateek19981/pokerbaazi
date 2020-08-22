@@ -4,7 +4,7 @@ import { Button } from 'react-native-elements'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { colors } from '@theme'
-import { CardView, LottieView, PieChart, RangeSlider } from '@components'
+import { CardView, LottieView, PieChart, RangeSliderReanimated } from '@components'
 import { AudioPlayer } from '@utils'
 
 import WheelLottie from './assets/lottie.json'
@@ -28,9 +28,9 @@ const preloadSounds = async () => {
 // production. Should reimplement sound preload mechanics
 // and preload sounds before they are expected to be used.
 
-preloadSounds().then(() => {
-}).catch(() => {
-})
+preloadSounds()
+  .then(() => {})
+  .catch(() => {})
 
 const styles = StyleSheet.create({
   AudioButtonsContainer: {
@@ -64,21 +64,21 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     width: '100%',
     height: '100%',
-  } as ImageStyle
+  } as ImageStyle,
 })
 
 storiesOf('Poker Story', module).add('All Components', () => (
   <Story>
     <UseCase text="Should play audio clips">
       <View style={styles.AudioButtonsContainer}>
-        <Button title="Flop" onPress={() => AudioPlayer.playSound('flop')} containerStyle={styles.AudioButton}/>
-        <Button title="Turn" onPress={() => AudioPlayer.playSound('turn')} containerStyle={styles.AudioButton}/>
-        <Button title="River" onPress={() => AudioPlayer.playSound('river')} containerStyle={styles.AudioButton}/>
-        <Button title="Win" onPress={() => AudioPlayer.playSound('win')} containerStyle={styles.AudioButton}/>
+        <Button title="Flop" onPress={() => AudioPlayer.playSound('flop')} containerStyle={styles.AudioButton} />
+        <Button title="Turn" onPress={() => AudioPlayer.playSound('turn')} containerStyle={styles.AudioButton} />
+        <Button title="River" onPress={() => AudioPlayer.playSound('river')} containerStyle={styles.AudioButton} />
+        <Button title="Win" onPress={() => AudioPlayer.playSound('win')} containerStyle={styles.AudioButton} />
       </View>
     </UseCase>
     <UseCase text="Should support horizontal sliders" style={styles.HorizontalSliders}>
-      <RangeSlider
+      <RangeSliderReanimated
         activeColor={colors.palette.blue}
         inActiveColor={colors.palette.greyE2}
         horizontal={true}
@@ -91,7 +91,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
         snapping={true}
         containerStyle={{ height: 50 }}
       />
-      <RangeSlider
+      <RangeSliderReanimated
         activeColor={colors.palette.blue}
         inActiveColor={colors.palette.greyE2}
         horizontal={true}
@@ -106,7 +106,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
       />
     </UseCase>
     <UseCase text="Should support vertical sliders" style={styles.VerticalSliders}>
-      <RangeSlider
+      <RangeSliderReanimated
         activeColor={colors.palette.blue}
         inActiveColor={colors.palette.greyE2}
         horizontal={false}
@@ -119,7 +119,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
         snapping={true}
         containerStyle={{ width: 50, height: 200 }}
       />
-      <RangeSlider
+      <RangeSliderReanimated
         activeColor={colors.palette.blue}
         inActiveColor={colors.palette.greyE2}
         horizontal={false}
@@ -143,19 +143,14 @@ storiesOf('Poker Story', module).add('All Components', () => (
       />
     </UseCase>
     <UseCase text="Should render lottie or stub">
-      <LottieView
-        style={styles.LottieStyle}
-        source={WheelLottie}
-        autoPlay
-        loop
-      />
+      <LottieView style={styles.LottieStyle} source={WheelLottie} autoPlay loop />
     </UseCase>
     <UseCase text="Should render SVG image">
-      <SvgImage height={50}/>
+      <SvgImage height={50} />
     </UseCase>
     <UseCase text="Should render tapable CardView">
       <CardView isTouchable={true} shadowRatio={1.25} isShowAnimation={true} style={styles.CardView}>
-        <Image source={cardImage} style={styles.CardViewImage}/>
+        <Image source={cardImage} style={styles.CardViewImage} />
       </CardView>
     </UseCase>
   </Story>

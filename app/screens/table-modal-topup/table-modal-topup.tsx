@@ -2,7 +2,7 @@ import React, { FunctionComponent as Component, memo, useCallback, useState } fr
 import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import Modal from 'react-native-modal'
 import { styles } from './table-modal-topup.styles'
-import { RangeSlider } from '../../components'
+import { RangeSlider, SwipeModal } from '../../components'
 import { debounce } from 'lodash'
 import { colors } from '@theme'
 import { ModalTopUpProps } from './table-modal-topup.props'
@@ -30,7 +30,7 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(props => {
   const userInfo = store.UserInfoStore
   const sliderReset = async () => {
     await table.topUpUserChips(Number(sliderContent))
-    props.toggleModal()
+    props.toggleModal(false)
   }
 
   const setSliderValue = (value: number) => {
@@ -53,29 +53,18 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(props => {
   }
 
   return (
-    <Modal
-      backdropColor={colors.palette.black90}
-      useNativeDriver={false}
+    <SwipeModal
       isVisible={props.visible}
-      backdropOpacity={1}
-      backdropTransitionOutTiming={0}
-      swipeDirection={['down']}
-      scrollOffset={10}
-      propagateSwipe={true}
-      hideModalContentWhileAnimating={true}
-      onSwipeComplete={() => {
-        props.toggleModal()
-      }}
-      onBackdropPress={() => {
-        props.toggleModal()
-      }}
-      style={styles.Modal}
+      onBackdropPress={() => props.toggleModal(false)}
+      onModalHide={() => props.toggleModal(false)}
+      showHeader={false}
+      containerStyle={{ justifyContent: 'flex-end' }}
     >
       <View style={styles.Container}>
         <View style={styles.Header}>
-          <View style={styles.Nodge}/>
+          <View style={styles.Nodge} />
           <View style={styles.TitleContainer}>
-            <Image source={chips}/>
+            <Image source={chips} />
             <Text style={styles.Title}>
               {minBuyin}/{maxBuyin}
               {title}
@@ -93,7 +82,7 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(props => {
                 activeOpacity={0.3}
                 style={styles.AddCashButton}
                 onPress={() => {
-                  props.toggleModal()
+                  props.toggleModal(false)
                   navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
                 }}
               >
@@ -142,6 +131,6 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(props => {
           </View>
         </View>
       </View>
-    </Modal>
+    </SwipeModal>
   )
 })

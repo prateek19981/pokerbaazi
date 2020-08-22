@@ -1,8 +1,15 @@
-export interface SwipeModalReanimatedProps {
+import { ViewStyle } from 'react-native'
+
+export interface SwipeModalProps {
+  /**
+   * Enable/disable swipe of modal.
+   */
+  enableSwipe?: boolean
+
   /**
    * Header title of modal.
    */
-  title: string
+  title?: string
 
   /**
    * Set modal visibility
@@ -38,6 +45,10 @@ export interface SwipeModalReanimatedProps {
    * Set backdrop color.
    */
   backdropColor?: string
+  /**
+   * Set container style.
+   */
+  containerStyle?: ViewStyle
 
   /**
    * Callback on backdrop press.
@@ -48,4 +59,9 @@ export interface SwipeModalReanimatedProps {
    * Callback on modal hide.
    */
   onModalHide?: () => void
+
+  /**
+   * Callback on modal show start.
+   */
+  onModalOpening?: () => void
 }
