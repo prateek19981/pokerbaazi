@@ -1,5 +1,5 @@
 import React, { FunctionComponent as Component } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './ranking-list.styles'
 import { RankingListProps } from './ranking-list.props'
 import { useStores } from '@models'
@@ -32,22 +32,12 @@ export const RankingList: Component<RankingListProps> = props => {
 
   const renderItems = ({ item }) => {
     return (
-      <View style={styles.SubContainer}>
-        <View style={styles.RankHeader}>
-          <Text style={[styles.ListText, styles.TACenter]}>{item.rank || '-'}</Text>
-        </View>
-        <View style={styles.NameHeader}>
-          <Text style={styles.ListText}>{item.userName || '-'}</Text>
-        </View>
-        <View style={styles.ChipHeader}>
-          <Text style={[styles.ListText, styles.PL15]}>{item.walletAmount || '-'}</Text>
-        </View>
-        {bounty && (
-          <View style={styles.BountyHeader}>
-            <Text style={[styles.ListText, styles.PL15]}>{item.bountyAmount}</Text>
-          </View>
-        )}
-      </View>
+      <TouchableOpacity activeOpacity={1} style={styles.SubContainer}>
+        <Text style={[styles.RankLabel, styles.TACenter]}>{item.rank || '-'}</Text>
+        <Text style={styles.UsernameLabel}>{item.userName || '-'}</Text>
+        <Text style={[styles.WalletLabel, styles.PL15]}>{item.walletAmount || '-'}</Text>
+        {bounty && <Text style={[styles.RankLabel, styles.PL15]}>{item.bountyAmount}</Text>}
+      </TouchableOpacity>
     )
   }
 
@@ -57,9 +47,9 @@ export const RankingList: Component<RankingListProps> = props => {
       keyExtractor={item => item.userName}
       renderItem={renderItems}
       ListHeaderComponent={() => <ListHeader />}
-      ListEmptyComponent={() => <Text>No records available!</Text>}
+      ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
       initialNumToRender={8}
-      bounces={true}
+      style={styles.ListContainer}
     />
   )
 }

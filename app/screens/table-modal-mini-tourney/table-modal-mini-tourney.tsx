@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, memo, useEffect, useRef } from 'react'
+import React, { FunctionComponent as Component, memo, useRef } from 'react'
 import { InteractionManager, SafeAreaView, View } from 'react-native'
 import Modal from 'react-native-modal'
 import { TourneyHeader } from './components/tourney-header/tourney-header'

@@ -6,7 +6,6 @@ import PlayerIcon from './assets/playerIcon.svg'
 import { TableListProps } from './table-list.props'
 import { useStores } from '@models'
 import { addKLCToNumber } from '@utils'
-import { colors } from '@theme'
 
 const chips = require('./assets/chips.png')
 
@@ -71,15 +70,14 @@ export const TableList: Component<TableListProps> = props => {
   }
 
   return useObserver(() => (
-    <View style={{ flex: 1, backgroundColor: colors.palette.black2D }}>
-      <FlatList
-        data={tableList}
-        renderItem={renderItems}
-        ListHeaderComponent={() => <ListHeader />}
-        keyExtractor={item => item.tableId.toString()}
-        ListEmptyComponent={() => <Text>No records available!</Text>}
-        initialNumToRender={8}
-      />
-    </View>
+    <FlatList
+      data={tableList}
+      renderItem={renderItems}
+      ListHeaderComponent={() => <ListHeader />}
+      keyExtractor={item => item.tableId.toString()}
+      ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
+      initialNumToRender={8}
+      style={styles.ListContainer}
+    />
   ))
 }

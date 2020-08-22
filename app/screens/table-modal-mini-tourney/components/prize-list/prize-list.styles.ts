@@ -1,45 +1,46 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   CardWrapper: {
     borderBottomWidth: 0.5,
     borderColor: colors.palette.black45,
-  },
-  CardContainer: {
     flexDirection: 'row',
     height: 40,
     backgroundColor: colors.palette.black2D,
+    justifyContent: 'center',
+    alignItems: 'center',
   } as ViewStyle,
+
   HeaderContainer: {
     flexDirection: 'row',
     height: 40,
     backgroundColor: colors.palette.black46,
-  },
-  ContentContainer: {
-    flexGrow: 1,
-    justifyContent: 'center',
-    backgroundColor: colors.palette.black2D,
-    paddingBottom: 35
-  },
-  TablesTextContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  TableDetailsContainer: {
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 0.5,
-  },
+  } as ViewStyle,
+
   TableDetails: {
+    flex: 1,
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-  },
-  Container: {
-    backgroundColor: colors.palette.black2D
-  },
+    textAlign: 'center',
+  } as TextStyle,
+
   H30: {
-    height: 30
-  }
+    height: 30,
+  } as ViewStyle,
+
+  EmptyList: {
+    textAlign: 'center',
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    color: colors.palette.white,
+    marginVertical: 30,
+  } as TextStyle,
+
+  ListContainer: {
+    backgroundColor: colors.palette.black2F,
+  } as ViewStyle,
 })

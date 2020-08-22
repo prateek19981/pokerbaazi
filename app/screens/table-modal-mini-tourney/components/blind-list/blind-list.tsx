@@ -1,5 +1,5 @@
 import React, { FunctionComponent as Component } from 'react'
-import { View, Text, FlatList } from 'react-native'
+import { View, Text, FlatList, TouchableOpacity } from 'react-native'
 import { styles } from './blind-list.styles'
 import { useStores } from '@models'
 import { addKLCToNumber } from '@utils'
@@ -21,54 +21,36 @@ export const BlindList: Component<GameTableBlindListProps> = () => {
   const ListHeader = () => {
     return (
       <View style={styles.ListHeader}>
-        <View style={styles.LevelHeader}>
-          <Text style={styles.HeaderText}>Level</Text>
-        </View>
-        <View style={styles.BlindsHeader}>
-          <Text style={styles.HeaderText}>Blinds</Text>
-        </View>
-        <View style={styles.AnteHeader}>
-          <Text style={styles.HeaderText}>Ante</Text>
-        </View>
-        <View style={styles.MinsHeader}>
-          <Text style={styles.HeaderText}>Mins</Text>
-        </View>
+        <Text style={[styles.LevelHeader, styles.HeaderText]}>Level</Text>
+        <Text style={[styles.BlindsHeader, styles.HeaderText]}>Blinds</Text>
+        <Text style={[styles.AnteHeader, styles.HeaderText]}>Ante</Text>
+        <Text style={[styles.MinsHeader, styles.HeaderText]}>Mins</Text>
       </View>
     )
   }
 
   const renderItems = ({ item }) => {
     return (
-      <View style={styles.SubContainer}>
-        <View style={styles.LevelHeader}>
-          <Text style={[styles.ListText, styles.TACenter]}>{addKLC(item.level)}</Text>
-        </View>
-        <View style={styles.BlindsHeader}>
-          <Text style={styles.ListText}>
-            {addKLC(item.smallBlind)} / {addKLC(item.bigBlind)}
-          </Text>
-        </View>
-        <View style={styles.AnteHeader}>
-          <Text style={styles.ListText}>{addKLC(item.ante)}</Text>
-        </View>
-        <View style={styles.MinsHeader}>
-          <Text style={styles.ListText}>{addKLC(item.levelPeriod)}</Text>
-        </View>
-      </View>
+      <TouchableOpacity activeOpacity={1} style={styles.SubContainer}>
+        <Text style={[styles.LevelLabel, styles.TACenter]}>{addKLC(item.level)}</Text>
+        <Text style={styles.SmallBlindLabel}>
+          {addKLC(item.smallBlind)} / {addKLC(item.bigBlind)}
+        </Text>
+        <Text style={styles.AnteLabel}>{addKLC(item.ante)}</Text>
+        <Text style={styles.PeriodLabel}>{addKLC(item.levelPeriod)}</Text>
+      </TouchableOpacity>
     )
   }
 
   return (
-    <View>
-      <FlatList
-        data={stakeDetails}
-        renderItem={renderItems}
-        ListHeaderComponent={() => <ListHeader />}
-        keyExtractor={item => item.level.toString()}
-        contentContainerStyle={styles.ListContainer}
-        ListEmptyComponent={() => <Text>No records available!</Text>}
-        initialNumToRender={8}
-      />
-    </View>
+    <FlatList
+      data={stakeDetails}
+      renderItem={renderItems}
+      ListHeaderComponent={() => <ListHeader />}
+      keyExtractor={item => item.level.toString()}
+      ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
+      initialNumToRender={8}
+      style={styles.ListContainer}
+    />
   )
 }
