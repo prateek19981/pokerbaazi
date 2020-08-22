@@ -116,7 +116,7 @@ export interface CardMap {
   [key: string]: any
 }
 
-export const cardBack: CardMap = { back: back }
+export const cardBack: CardMap = { back }
 
 export const solidArtIcons: CardMap = {
   '2C': solidArt2C,
