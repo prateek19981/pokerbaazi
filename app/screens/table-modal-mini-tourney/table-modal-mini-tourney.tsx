@@ -1,5 +1,6 @@
 import React, { FunctionComponent as Component, memo, useRef } from 'react'
-import { InteractionManager, SafeAreaView, View } from 'react-native'
+import { InteractionManager, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import Modal from 'react-native-modal'
 import { TourneyHeader } from './components/tourney-header/tourney-header'
 import { styles } from './table-modal-mini-tourney.styles'
@@ -61,7 +62,7 @@ export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo
       }}
       style={styles.Modal}
     >
-      <SafeAreaView style={styles.MiniTourneyContainer}>
+      <SafeAreaView style={styles.MiniTourneyContainer} edges={Device.isIOS ? ['top'] : []}>
         <TourneyHeader />
         <View style={styles.BottomContainer}>
           <Tab.Navigator

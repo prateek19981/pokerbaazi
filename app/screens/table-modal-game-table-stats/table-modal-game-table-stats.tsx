@@ -1,5 +1,6 @@
 import React, { FunctionComponent as Component, memo, useEffect } from 'react'
-import { FlatList, Image, SafeAreaView, Text, View } from 'react-native'
+import { FlatList, Image, Text, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './table-modal-game-table-stats.styles'
 import { observer } from 'mobx-react-lite'
 import Modal from 'react-native-modal'
@@ -7,6 +8,7 @@ import { colors } from '@theme'
 import Svg, { Circle } from 'react-native-svg'
 import { ModalGameTableStatsProps } from './table-modal-game-table-stats.props'
 import { useStores } from '@models'
+import { Device } from '@utils'
 
 const stats = require('./assets/stats.png')
 
@@ -22,7 +24,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
     const profitLossData = table && table.userProfitList
 
     useEffect(() => {
-      (async () => {
+      ;(async () => {
         if (table && props.visible) {
           await table.getProfitLossDetails()
           await table.getUserStatistics()
@@ -88,7 +90,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
         }}
         style={styles.Container}
       >
-        <SafeAreaView style={styles.BgContainer}>
+        <SafeAreaView style={styles.BgContainer} edges={Device.isIOS ? ['top'] : []}>
           <View>
             <View style={styles.HeaderContainer}>
               <Image style={styles.TopButtonIcon} source={stats} />
