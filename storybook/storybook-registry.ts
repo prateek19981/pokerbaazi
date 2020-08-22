@@ -1,6 +1,6 @@
 require('./stories/services-screen/services-screen.story')
 require('./stories/check-session/check-session.story')
-require('./stories/cards/cards.story')
+require('./stories/card-icon-decks/card-icon-decks.story')
 require('./stories/table-events/table-events.story')
 require('./stories/table-modals/table-modals.story')
 require('./stories/all-components/all-components.story')
