@@ -1,30 +1,56 @@
 import * as SFS2X from 'sfs2x-api'
-import {
-  advancePlayerActionRequest,
-  autoPostBBRStateRequest,
-  chatRequest,
-  joinGameRequest,
-  joinGameRequestAfterSitOut,
-  joinRoomRequest,
-  leaveSeatRequest,
-  lobbyDummyRequest,
-  loginRequest,
-  makeConnectionRequest,
-  playerNotesRequest,
-  quitTableRequest,
-  reserveSeatRequest,
-  runItTwiceRequest,
-  showCardsRequest,
-  sitOutRequest,
-  smileyRequest,
-  straddleRequest,
-  topUpLoadRequest,
-  topUpRequest,
-  userActionRequest,
-  userProfitLossRequest,
-  userStatisticsRequest,
-  waitingListRequest,
-} from './index'
+
+import makeConnectionRequest from './methods/make-connection/make-connection-request'
+import loginRequest from './methods/login/login'
+import joinRoomRequest from './methods/game-table/join-room-request'
+import reserveSeatRequest from './methods/game-table/reserve-seat-request'
+import joinGameRequest from './methods/game-table/join-game-request'
+import leaveSeatRequest from './methods/game-table/leave-seat-request'
+import topUpLoadRequest from './methods/game-table/topUp-load-request'
+import topUpRequest from './methods/game-table/topUp-request'
+import chatRequest from './methods/game-table/chat-request'
+import smileyRequest from './methods/game-table/smiley-request'
+import userProfitLossRequest from './methods/game-table/user-profit-loss-request'
+import userStatisticsRequest from './methods/game-table/user-statistics-request'
+import sitOutRequest from './methods/game-table/sitout-request'
+import waitingListRequest from './methods/game-table/waiting-list-request'
+import showCardsRequest from './methods/game-table/show-cards-request'
+import autoPostBBRStateRequest from './methods/game-table/auto-post-bbr-state-request'
+import userActionRequest from './methods/game-table/user-action-request'
+import runItTwiceRequest from './methods/game-table/run-it-twice-request'
+import playerNotesRequest from './methods/game-table/player-notes-request'
+import straddleRequest from './methods/game-table/straddle-request'
+import advancePlayerActionRequest from './methods/game-table/advance-player-action-request'
+import joinGameRequestAfterSitOut from './methods/game-table/join-game-request-after-sitout'
+import quitTableRequest from './methods/game-table/quit-table-request'
+import lobbyDummyRequest from './methods/game-table/lobby-dummy-request'
+
+// import {
+//   advancePlayerActionRequest,
+//   autoPostBBRStateRequest,
+//   chatRequest,
+//   joinGameRequest,
+//   joinGameRequestAfterSitOut,
+//   joinRoomRequest,
+//   leaveSeatRequest,
+//   lobbyDummyRequest,
+//   loginRequest,
+//   makeConnectionRequest,
+//   playerNotesRequest,
+//   quitTableRequest,
+//   reserveSeatRequest,
+//   runItTwiceRequest,
+//   showCardsRequest,
+//   sitOutRequest,
+//   smileyRequest,
+//   straddleRequest,
+//   topUpLoadRequest,
+//   topUpRequest,
+//   userActionRequest,
+//   userProfitLossRequest,
+//   userStatisticsRequest,
+//   waitingListRequest,
+// } from './index'
 import * as CONSTANTS from './methods/sfs-connector-methods'
 
 export class SfsConnector {

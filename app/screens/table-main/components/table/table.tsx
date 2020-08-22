@@ -1,7 +1,5 @@
-import React, { useRef, useEffect } from 'react'
-import {
-  View,
-} from 'react-native'
+import React, { useEffect, useRef } from 'react'
+import { View } from 'react-native'
 import { useStores } from '@models'
 
 import { styles } from './table.styles'
