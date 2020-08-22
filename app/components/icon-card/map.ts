@@ -1,247 +1,231 @@
 import back from './assets/back.svg'
 
-import lineArtClub2 from './assets/lineart/club/2.svg'
-import lineArtClub3 from './assets/lineart/club/3.svg'
-import lineArtClub4 from './assets/lineart/club/4.svg'
-import lineArtClub5 from './assets/lineart/club/5.svg'
-import lineArtClub6 from './assets/lineart/club/6.svg'
-import lineArtClub7 from './assets/lineart/club/7.svg'
-import lineArtClub8 from './assets/lineart/club/8.svg'
-import lineArtClub9 from './assets/lineart/club/9.svg'
-import lineArtClub10 from './assets/lineart/club/10.svg'
-import lineArtClubA from './assets/lineart/club/a.svg'
-import lineArtClubJ from './assets/lineart/club/j.svg'
-import lineArtClubK from './assets/lineart/club/k.svg'
-import lineArtClubQ from './assets/lineart/club/q.svg'
+import lineArt2C from './assets/lineart/2C.svg'
+import lineArt3C from './assets/lineart/3C.svg'
+import lineArt4C from './assets/lineart/4C.svg'
+import lineArt5C from './assets/lineart/5C.svg'
+import lineArt6C from './assets/lineart/6C.svg'
+import lineArt7C from './assets/lineart/7C.svg'
+import lineArt8C from './assets/lineart/8C.svg'
+import lineArt9C from './assets/lineart/9C.svg'
+import lineArt10C from './assets/lineart/10C.svg'
+import lineArtAC from './assets/lineart/AC.svg'
+import lineArtJC from './assets/lineart/JC.svg'
+import lineArtKC from './assets/lineart/KC.svg'
+import lineArtQC from './assets/lineart/QC.svg'
 
-import lineArtDiamond2 from './assets/lineart/diamond/2.svg'
-import lineArtDiamond3 from './assets/lineart/diamond/3.svg'
-import lineArtDiamond4 from './assets/lineart/diamond/4.svg'
-import lineArtDiamond5 from './assets/lineart/diamond/5.svg'
-import lineArtDiamond6 from './assets/lineart/diamond/6.svg'
-import lineArtDiamond7 from './assets/lineart/diamond/7.svg'
-import lineArtDiamond8 from './assets/lineart/diamond/8.svg'
-import lineArtDiamond9 from './assets/lineart/diamond/9.svg'
-import lineArtDiamond10 from './assets/lineart/diamond/10.svg'
-import lineArtDiamondA from './assets/lineart/diamond/a.svg'
-import lineArtDiamondJ from './assets/lineart/diamond/j.svg'
-import lineArtDiamondK from './assets/lineart/diamond/k.svg'
-import lineArtDiamondQ from './assets/lineart/diamond/q.svg'
+import lineArt2D from './assets/lineart/2D.svg'
+import lineArt3D from './assets/lineart/3D.svg'
+import lineArt4D from './assets/lineart/4D.svg'
+import lineArt5D from './assets/lineart/5D.svg'
+import lineArt6D from './assets/lineart/6D.svg'
+import lineArt7D from './assets/lineart/7D.svg'
+import lineArt8D from './assets/lineart/8D.svg'
+import lineArt9D from './assets/lineart/9D.svg'
+import lineArt10D from './assets/lineart/10D.svg'
+import lineArtAD from './assets/lineart/AD.svg'
+import lineArtJD from './assets/lineart/JD.svg'
+import lineArtKD from './assets/lineart/KD.svg'
+import lineArtQD from './assets/lineart/QD.svg'
 
-import lineArtHeart2 from './assets/lineart/heart/2.svg'
-import lineArtHeart3 from './assets/lineart/heart/3.svg'
-import lineArtHeart4 from './assets/lineart/heart/4.svg'
-import lineArtHeart5 from './assets/lineart/heart/5.svg'
-import lineArtHeart6 from './assets/lineart/heart/6.svg'
-import lineArtHeart7 from './assets/lineart/heart/7.svg'
-import lineArtHeart8 from './assets/lineart/heart/8.svg'
-import lineArtHeart9 from './assets/lineart/heart/9.svg'
-import lineArtHeart10 from './assets/lineart/heart/10.svg'
-import lineArtHeartA from './assets/lineart/heart/a.svg'
-import lineArtHeartJ from './assets/lineart/heart/j.svg'
-import lineArtHeartK from './assets/lineart/heart/k.svg'
-import lineArtHeartQ from './assets/lineart/heart/q.svg'
+import lineArt2H from './assets/lineart/2H.svg'
+import lineArt3H from './assets/lineart/3H.svg'
+import lineArt4H from './assets/lineart/4H.svg'
+import lineArt5H from './assets/lineart/5H.svg'
+import lineArt6H from './assets/lineart/6H.svg'
+import lineArt7H from './assets/lineart/7H.svg'
+import lineArt8H from './assets/lineart/8H.svg'
+import lineArt9H from './assets/lineart/9H.svg'
+import lineArt10H from './assets/lineart/10H.svg'
+import lineArtAH from './assets/lineart/AH.svg'
+import lineArtJH from './assets/lineart/JH.svg'
+import lineArtKH from './assets/lineart/KH.svg'
+import lineArtQH from './assets/lineart/QH.svg'
 
-import lineArtSpade2 from './assets/lineart/spade/2.svg'
-import lineArtSpade3 from './assets/lineart/spade/3.svg'
-import lineArtSpade4 from './assets/lineart/spade/4.svg'
-import lineArtSpade5 from './assets/lineart/spade/5.svg'
-import lineArtSpade6 from './assets/lineart/spade/6.svg'
-import lineArtSpade7 from './assets/lineart/spade/7.svg'
-import lineArtSpade8 from './assets/lineart/spade/8.svg'
-import lineArtSpade9 from './assets/lineart/spade/9.svg'
-import lineArtSpade10 from './assets/lineart/spade/10.svg'
-import lineArtSpadeA from './assets/lineart/spade/a.svg'
-import lineArtSpadeJ from './assets/lineart/spade/j.svg'
-import lineArtSpadeK from './assets/lineart/spade/k.svg'
-import lineArtSpadeQ from './assets/lineart/spade/q.svg'
+import lineArt2S from './assets/lineart/2S.svg'
+import lineArt3S from './assets/lineart/3S.svg'
+import lineArt4S from './assets/lineart/4S.svg'
+import lineArt5S from './assets/lineart/5S.svg'
+import lineArt6S from './assets/lineart/6S.svg'
+import lineArt7S from './assets/lineart/7S.svg'
+import lineArt8S from './assets/lineart/8S.svg'
+import lineArt9S from './assets/lineart/9S.svg'
+import lineArt10S from './assets/lineart/10S.svg'
+import lineArtAS from './assets/lineart/AS.svg'
+import lineArtJS from './assets/lineart/JS.svg'
+import lineArtKS from './assets/lineart/KS.svg'
+import lineArtQS from './assets/lineart/QS.svg'
 
-import solidArtClub2 from './assets/solid/club/2.svg'
-import solidArtClub3 from './assets/solid/club/3.svg'
-import solidArtClub4 from './assets/solid/club/4.svg'
-import solidArtClub5 from './assets/solid/club/5.svg'
-import solidArtClub6 from './assets/solid/club/6.svg'
-import solidArtClub7 from './assets/solid/club/7.svg'
-import solidArtClub8 from './assets/solid/club/8.svg'
-import solidArtClub9 from './assets/solid/club/9.svg'
-import solidArtClub10 from './assets/solid/club/10.svg'
-import solidArtClubA from './assets/solid/club/a.svg'
-import solidArtClubJ from './assets/solid/club/j.svg'
-import solidArtClubK from './assets/solid/club/k.svg'
-import solidArtClubQ from './assets/solid/club/q.svg'
+import solidArt2C from './assets/solid/2C.svg'
+import solidArt3C from './assets/solid/3C.svg'
+import solidArt4C from './assets/solid/4C.svg'
+import solidArt5C from './assets/solid/5C.svg'
+import solidArt6C from './assets/solid/6C.svg'
+import solidArt7C from './assets/solid/7C.svg'
+import solidArt8C from './assets/solid/8C.svg'
+import solidArt9C from './assets/solid/9C.svg'
+import solidArt10C from './assets/solid/10C.svg'
+import solidArtAC from './assets/solid/AC.svg'
+import solidArtJC from './assets/solid/JC.svg'
+import solidArtKC from './assets/solid/KC.svg'
+import solidArtQC from './assets/solid/QC.svg'
 
-import solidArtDiamond2 from './assets/solid/diamond/2.svg'
-import solidArtDiamond3 from './assets/solid/diamond/3.svg'
-import solidArtDiamond4 from './assets/solid/diamond/4.svg'
-import solidArtDiamond5 from './assets/solid/diamond/5.svg'
-import solidArtDiamond6 from './assets/solid/diamond/6.svg'
-import solidArtDiamond7 from './assets/solid/diamond/7.svg'
-import solidArtDiamond8 from './assets/solid/diamond/8.svg'
-import solidArtDiamond9 from './assets/solid/diamond/9.svg'
-import solidArtDiamond10 from './assets/solid/diamond/10.svg'
-import solidArtDiamondA from './assets/solid/diamond/a.svg'
-import solidArtDiamondJ from './assets/solid/diamond/j.svg'
-import solidArtDiamondK from './assets/solid/diamond/k.svg'
-import solidArtDiamondQ from './assets/solid/diamond/q.svg'
+import solidArt2D from './assets/solid/2D.svg'
+import solidArt3D from './assets/solid/3D.svg'
+import solidArt4D from './assets/solid/4D.svg'
+import solidArt5D from './assets/solid/5D.svg'
+import solidArt6D from './assets/solid/6D.svg'
+import solidArt7D from './assets/solid/7D.svg'
+import solidArt8D from './assets/solid/8D.svg'
+import solidArt9D from './assets/solid/9D.svg'
+import solidArt10D from './assets/solid/10D.svg'
+import solidArtAD from './assets/solid/AD.svg'
+import solidArtJD from './assets/solid/JD.svg'
+import solidArtKD from './assets/solid/KD.svg'
+import solidArtQD from './assets/solid/QD.svg'
 
-import solidArtHeart2 from './assets/solid/heart/2.svg'
-import solidArtHeart3 from './assets/solid/heart/3.svg'
-import solidArtHeart4 from './assets/solid/heart/4.svg'
-import solidArtHeart5 from './assets/solid/heart/5.svg'
-import solidArtHeart6 from './assets/solid/heart/6.svg'
-import solidArtHeart7 from './assets/solid/heart/7.svg'
-import solidArtHeart8 from './assets/solid/heart/8.svg'
-import solidArtHeart9 from './assets/solid/heart/9.svg'
-import solidArtHeart10 from './assets/solid/heart/10.svg'
-import solidArtHeartA from './assets/solid/heart/a.svg'
-import solidArtHeartJ from './assets/solid/heart/j.svg'
-import solidArtHeartK from './assets/solid/heart/k.svg'
-import solidArtHeartQ from './assets/solid/heart/q.svg'
+import solidArt2H from './assets/solid/2H.svg'
+import solidArt3H from './assets/solid/3H.svg'
+import solidArt4H from './assets/solid/4H.svg'
+import solidArt5H from './assets/solid/5H.svg'
+import solidArt6H from './assets/solid/6H.svg'
+import solidArt7H from './assets/solid/7H.svg'
+import solidArt8H from './assets/solid/8H.svg'
+import solidArt9H from './assets/solid/9H.svg'
+import solidArt10H from './assets/solid/10H.svg'
+import solidArtAH from './assets/solid/AH.svg'
+import solidArtJH from './assets/solid/JH.svg'
+import solidArtKH from './assets/solid/KH.svg'
+import solidArtQH from './assets/solid/QH.svg'
 
-import solidArtSpade2 from './assets/solid/spade/2.svg'
-import solidArtSpade3 from './assets/solid/spade/3.svg'
-import solidArtSpade4 from './assets/solid/spade/4.svg'
-import solidArtSpade5 from './assets/solid/spade/5.svg'
-import solidArtSpade6 from './assets/solid/spade/6.svg'
-import solidArtSpade7 from './assets/solid/spade/7.svg'
-import solidArtSpade8 from './assets/solid/spade/8.svg'
-import solidArtSpade9 from './assets/solid/spade/9.svg'
-import solidArtSpade10 from './assets/solid/spade/10.svg'
-import solidArtSpadeA from './assets/solid/spade/a.svg'
-import solidArtSpadeJ from './assets/solid/spade/j.svg'
-import solidArtSpadeK from './assets/solid/spade/k.svg'
-import solidArtSpadeQ from './assets/solid/spade/q.svg'
+import solidArt2S from './assets/solid/2S.svg'
+import solidArt3S from './assets/solid/3S.svg'
+import solidArt4S from './assets/solid/4S.svg'
+import solidArt5S from './assets/solid/5S.svg'
+import solidArt6S from './assets/solid/6S.svg'
+import solidArt7S from './assets/solid/7S.svg'
+import solidArt8S from './assets/solid/8S.svg'
+import solidArt9S from './assets/solid/9S.svg'
+import solidArt10S from './assets/solid/10S.svg'
+import solidArtAS from './assets/solid/AS.svg'
+import solidArtJS from './assets/solid/JS.svg'
+import solidArtKS from './assets/solid/KS.svg'
+import solidArtQS from './assets/solid/QS.svg'
 
 export interface CardMap {
   [key: string]: any
 }
 
-export const icons: CardMap = {
-  back: back,
-  lineart: {
-    club: {
-      two: lineArtClub2,
-      three: lineArtClub3,
-      four: lineArtClub4,
-      five: lineArtClub5,
-      six: lineArtClub6,
-      seven: lineArtClub7,
-      eight: lineArtClub8,
-      nine: lineArtClub9,
-      ten: lineArtClub10,
-      ace: lineArtClubA,
-      jack: lineArtClubJ,
-      king: lineArtClubK,
-      queen: lineArtClubQ,
-    },
-    diamond: {
-      two: lineArtDiamond2,
-      three: lineArtDiamond3,
-      four: lineArtDiamond4,
-      five: lineArtDiamond5,
-      six: lineArtDiamond6,
-      seven: lineArtDiamond7,
-      eight: lineArtDiamond8,
-      nine: lineArtDiamond9,
-      ten: lineArtDiamond10,
-      ace: lineArtDiamondA,
-      jack: lineArtDiamondJ,
-      king: lineArtDiamondK,
-      queen: lineArtDiamondQ,
-    },
-    heart: {
-      two: lineArtHeart2,
-      three: lineArtHeart3,
-      four: lineArtHeart4,
-      five: lineArtHeart5,
-      six: lineArtHeart6,
-      seven: lineArtHeart7,
-      eight: lineArtHeart8,
-      nine: lineArtHeart9,
-      ten: lineArtHeart10,
-      ace: lineArtHeartA,
-      jack: lineArtHeartJ,
-      king: lineArtHeartK,
-      queen: lineArtHeartQ,
-    },
-    spade: {
-      two: lineArtSpade2,
-      three: lineArtSpade3,
-      four: lineArtSpade4,
-      five: lineArtSpade5,
-      six: lineArtSpade6,
-      seven: lineArtSpade7,
-      eight: lineArtSpade8,
-      nine: lineArtSpade9,
-      ten: lineArtSpade10,
-      ace: lineArtSpadeA,
-      jack: lineArtSpadeJ,
-      king: lineArtSpadeK,
-      queen: lineArtSpadeQ,
-    }
-  },
-  solid: {
-    club: {
-      two: solidArtClub2,
-      three: solidArtClub3,
-      four: solidArtClub4,
-      five: solidArtClub5,
-      six: solidArtClub6,
-      seven: solidArtClub7,
-      eight: solidArtClub8,
-      nine: solidArtClub9,
-      ten: solidArtClub10,
-      ace: solidArtClubA,
-      jack: solidArtClubJ,
-      king: solidArtClubK,
-      queen: solidArtClubQ,
-    },
-    diamond: {
-      two: solidArtDiamond2,
-      three: solidArtDiamond3,
-      four: solidArtDiamond4,
-      five: solidArtDiamond5,
-      six: solidArtDiamond6,
-      seven: solidArtDiamond7,
-      eight: solidArtDiamond8,
-      nine: solidArtDiamond9,
-      ten: solidArtDiamond10,
-      ace: solidArtDiamondA,
-      jack: solidArtDiamondJ,
-      king: solidArtDiamondK,
-      queen: solidArtDiamondQ,
-    },
-    heart: {
-      two: solidArtHeart2,
-      three: solidArtHeart3,
-      four: solidArtHeart4,
-      five: solidArtHeart5,
-      six: solidArtHeart6,
-      seven: solidArtHeart7,
-      eight: solidArtHeart8,
-      nine: solidArtHeart9,
-      ten: solidArtHeart10,
-      ace: solidArtHeartA,
-      jack: solidArtHeartJ,
-      king: solidArtHeartK,
-      queen: solidArtHeartQ,
-    },
-    spade: {
-      two: solidArtSpade2,
-      three: solidArtSpade3,
-      four: solidArtSpade4,
-      five: solidArtSpade5,
-      six: solidArtSpade6,
-      seven: solidArtSpade7,
-      eight: solidArtSpade8,
-      nine: solidArtSpade9,
-      ten: solidArtSpade10,
-      ace: solidArtSpadeA,
-      jack: solidArtSpadeJ,
-      king: solidArtSpadeK,
-      queen: solidArtSpadeQ,
-    }
-  }
+export const cardBack: CardMap = { back }
+
+export const solidArtIcons: CardMap = {
+  '2C': solidArt2C,
+  '3C': solidArt3C,
+  '4C': solidArt4C,
+  '5C': solidArt5C,
+  '6C': solidArt6C,
+  '7C': solidArt7C,
+  '8C': solidArt8C,
+  '9C': solidArt9C,
+  '10C': solidArt10C,
+  'AC': solidArtAC,
+  'JC': solidArtJC,
+  'KC': solidArtKC,
+  'QC': solidArtQC,
+  '2D': solidArt2D,
+  '3D': solidArt3D,
+  '4D': solidArt4D,
+  '5D': solidArt5D,
+  '6D': solidArt6D,
+  '7D': solidArt7D,
+  '8D': solidArt8D,
+  '9D': solidArt9D,
+  '10D': solidArt10D,
+  'AD': solidArtAD,
+  'JD': solidArtJD,
+  'KD': solidArtKD,
+  'QD': solidArtQD,
+  '2H': solidArt2H,
+  '3H': solidArt3H,
+  '4H': solidArt4H,
+  '5H': solidArt5H,
+  '6H': solidArt6H,
+  '7H': solidArt7H,
+  '8H': solidArt8H,
+  '9H': solidArt9H,
+  '10H': solidArt10H,
+  'AH': solidArtAH,
+  'JH': solidArtJH,
+  'KH': solidArtKH,
+  'QH': solidArtQH,
+  '2S': solidArt2S,
+  '3S': solidArt3S,
+  '4S': solidArt4S,
+  '5S': solidArt5S,
+  '6S': solidArt6S,
+  '7S': solidArt7S,
+  '8S': solidArt8S,
+  '9S': solidArt9S,
+  '10S': solidArt10S,
+  'AS': solidArtAS,
+  'JS': solidArtJS,
+  'KS': solidArtKS,
+  'QS': solidArtQS,
+}
+
+export const lineartIcons: CardMap = {
+  '2C': lineArt2C,
+  '3C': lineArt3C,
+  '4C': lineArt4C,
+  '5C': lineArt5C,
+  '6C': lineArt6C,
+  '7C': lineArt7C,
+  '8C': lineArt8C,
+  '9C': lineArt9C,
+  '10C': lineArt10C,
+  'AC': lineArtAC,
+  'JC': lineArtJC,
+  'KC': lineArtKC,
+  'QC': lineArtQC,
+  '2D': lineArt2D,
+  '3D': lineArt3D,
+  '4D': lineArt4D,
+  '5D': lineArt5D,
+  '6D': lineArt6D,
+  '7D': lineArt7D,
+  '8D': lineArt8D,
+  '9D': lineArt9D,
+  '10D': lineArt10D,
+  'AD': lineArtAD,
+  'JD': lineArtJD,
+  'KD': lineArtKD,
+  'QD': lineArtQD,
+  '2H': lineArt2H,
+  '3H': lineArt3H,
+  '4H': lineArt4H,
+  '5H': lineArt5H,
+  '6H': lineArt6H,
+  '7H': lineArt7H,
+  '8H': lineArt8H,
+  '9H': lineArt9H,
+  '10H': lineArt10H,
+  'AH': lineArtAH,
+  'JH': lineArtJH,
+  'KH': lineArtKH,
+  'QH': lineArtQH,
+  '2S': lineArt2S,
+  '3S': lineArt3S,
+  '4S': lineArt4S,
+  '5S': lineArt5S,
+  '6S': lineArt6S,
+  '7S': lineArt7S,
+  '8S': lineArt8S,
+  '9S': lineArt9S,
+  '10S': lineArt10S,
+  'AS': lineArtAS,
+  'JS': lineArtJS,
+  'KS': lineArtKS,
+  'QS': lineArtQS,
 }
 
 export default Map
