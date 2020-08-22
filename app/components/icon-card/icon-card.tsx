@@ -5,13 +5,12 @@ import get from 'lodash/get'
 
 import { IconCardProps } from './icon-card.props'
 import { styles } from './icon-card.styles'
-import { icons } from './map'
+import { solidArtIcons, lineartIcons, cardBack } from './map'
 
-const getIcon = ({ deck, suit, rank }) =>
-  get(
-    icons,
-    [deck, suit, rank].map(el => lowerCase(el)),
-  ) || icons.back
+const getIcon = ({ deck, suit, rank }) => {
+  const icons = deck === 'lineart' ? lineartIcons : solidArtIcons
+  return get(icons, [rank + suit]) || cardBack.back
+}
 
 export const IconCard: React.FunctionComponent<IconCardProps> = props => {
   const { deck = 'lineart', suit, rank, style } = props

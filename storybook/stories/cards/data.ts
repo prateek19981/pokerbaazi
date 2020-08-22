@@ -1,9 +1,9 @@
 import upperCase from 'lodash/upperCase'
 import flatten from 'lodash/flatten'
 
-const suits = ['club', 'diamond', 'heart', 'spade']
+const suits = ['C', 'D', 'H', 'S']
 
-const values = ['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'ace', 'jack', 'king', 'queen']
+const values = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'A', 'J', 'K', 'Q']
 
 const createDesk = deck =>
   flatten(
