@@ -140,7 +140,6 @@ export const RootStoreModel = types
   }))
   .actions(self => ({
     setAutoLogout() {
-      console.log('Calling setAutoLogout')
 
       // self.autoLogout = new Date().getHours() + new Date().getMinutes()
       self.setData({

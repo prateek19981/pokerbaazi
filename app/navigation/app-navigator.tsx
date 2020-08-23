@@ -5,8 +5,9 @@
  * will use once logged in.
  */
 import React, { useEffect } from 'react'
-import { NavigationContainer, NavigationContainerRef, useNavigation } from '@react-navigation/native'
+import { NavigationContainer, NavigationContainerRef, useNavigation, useFocusEffect } from '@react-navigation/native'
 import { createNativeStackNavigator, NativeStackNavigationOptions } from 'react-native-screens/native-stack'
+
 
 import {
   AppDebug,
@@ -131,9 +132,7 @@ const fadeModalConfig: NativeStackNavigationOptions = {
 const RedirectRoute = observer(() => {
   const rootStore = useStores()
   const navigation = useNavigation()
-  useEffect(() => {
-    navigation.navigate(rootStore.redirectRoute)
-  }, [])
+  useFocusEffect(() => navigation.navigate(rootStore.redirectRoute))
   return null
 })
 

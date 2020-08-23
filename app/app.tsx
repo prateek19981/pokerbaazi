@@ -115,7 +115,7 @@ const App: React.FunctionComponent = observer(() => {
       <View style={{ width: '100%', height: '100%', backgroundColor: red, alignItems: 'center', justifyContent: 'center' }}>
         <TextInput
           style={{ width: '100%', height: '100%', fontSize: 32, color: white }}
-          value={(rootTheme ? 'Y' : 'N')+(rootStore ? 'Y' : 'N')+(rootStore.isSessionVerified ? 'Y' : 'N')+(preventAutoHideResult)}
+          value={(rootTheme ? 'Y' : 'N') + (rootStore ? 'Y' : 'N') + (rootStore && rootStore.isSessionVerified ? 'Y' : 'N') + (preventAutoHideResult)}
         />
       </View>
     )
