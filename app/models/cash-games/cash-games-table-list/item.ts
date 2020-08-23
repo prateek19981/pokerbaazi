@@ -11,13 +11,13 @@ export const CashGamesTableItemModel = types.model('CashGamesTableItem').props({
   maxPlayersCount: 0,
   roomId: 0,
   tournamentId: 0,
-  serverId: '0',
+  serverId: 0,
   gameType: 1,
   isAnonymous: false,
   straddle: false,
   tournamentName: '',
   smallBlind: 0,
-  bigBlind: 0
+  bigBlind: 0,
 })
 
 type CashGamesTableItemType = Instance<typeof CashGamesTableItemModel>

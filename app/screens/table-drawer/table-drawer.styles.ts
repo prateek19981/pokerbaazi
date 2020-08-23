@@ -2,44 +2,62 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
+
   Container: {
     flex: 1,
     backgroundColor: colors.palette.green29,
   } as ViewStyle,
 
+  Divider: {
+    backgroundColor: colors.palette.greyDivider,
+  } as ViewStyle,
+
   UserInfoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    paddingTop: 24,
+    paddingBottom: 24,
   } as ViewStyle,
 
   AvatarImage: {
-    marginLeft: 21,
+    width: 48,
+    height: 48,
+    marginLeft: 16,
+    marginRight: 8,
+    // borderWidth: 1,
+    // borderColor: colors.palette.white20,
   } as ImageStyle,
 
-  UserLevelText: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginLeft: 5,
+  UserDetails: {
+    flexDirection: 'column',
+  } as ViewStyle,
+
+  UserNickname: {
+    marginLeft: 8,
     color: colors.palette.white,
   } as ViewStyle,
 
-  UserAvatar: {
-    marginLeft: 5,
-    height: 50,
-    width: 50,
-  } as ImageStyle,
-
-  UserNickname: {
-    marginLeft: 12,
+  UserLevel: {
+    flexDirection: 'row',
+    alignItems: 'center',
   } as ViewStyle,
 
-  Separator: {
-    width: '100%',
-    marginTop: 18,
-    height: 1,
-    backgroundColor: colors.palette.white,
-    opacity: 0.1,
+  UserLevelIcon: {
+    width: 34,
+    height: 26,
+    marginLeft: 2,
   } as ImageStyle,
+
+  UserLevelText: {
+    marginLeft: 0,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  ProfileArrow: {
+    flex: 1,
+    alignItems: 'flex-end',
+    marginRight: 24,
+  } as ViewStyle,
 
   ContentContainer: {
     flex: 1,
@@ -57,22 +75,11 @@ export const styles = StyleSheet.create({
     width: 20,
   } as ImageStyle,
 
-  UserLevelIcon: {
-    marginLeft: 5,
-    height: 30,
-    width: 30,
-  } as ImageStyle,
-
-  ProfileArrow: {
-    flex: 1,
-    alignItems: 'flex-end',
-    marginRight: 18,
-  } as ViewStyle,
-
   Button: {
     flexDirection: 'row',
-    marginLeft: 22,
-    marginTop: 18,
+    marginLeft: 24,
+    marginTop: 16,
+    marginBottom: 16,
   } as ViewStyle,
 
   FirstDrawerIconTextContainer: {
@@ -164,4 +171,5 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.palette.black,
   },
+
 })

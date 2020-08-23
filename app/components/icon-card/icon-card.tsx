@@ -1,30 +1,23 @@
 import * as React from 'react'
 import { View } from 'react-native'
-import lowerCase from 'lodash/lowerCase'
-import get from 'lodash/get'
 
 import { IconCardProps } from './icon-card.props'
 import { styles } from './icon-card.styles'
-import { icons } from './map'
+import { cardBack, cardDecks } from './assets/index'
 
-const getIcon = ({ deck, suit, value }) => (
-  get(icons, [deck, suit, value].map(el => lowerCase(el))) ||
-  icons.back
-)
+const getIcon = (deck, card) => {
+  const iconDeck = cardDecks[deck]
+  return iconDeck[card] || cardBack.back
+}
 
-export const IconCard: React.FunctionComponent<IconCardProps> = (props) => {
-  const { deck = 'lineart', suit, value, style } = props
+export const IconCard: React.FunctionComponent<IconCardProps> = props => {
+  const { deck = 'line', card = 'AH', style } = props
 
-  const Icon = getIcon({ deck, suit, value })
+  const Icon = getIcon(deck, card)
 
   return (
-    <View
-      {...props}
-      style={[styles.Container, style]}
-    >
-      {Icon ? (
-        <Icon fill="black" />
-      ) : null}
+    <View {...props} style={[styles.Container, style]}>
+      {Icon ? <Icon fill="black"/> : null}
     </View>
   )
 }

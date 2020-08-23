@@ -296,12 +296,24 @@ export class LobbyConnector extends BaseConnector {
     return false
   }
 
-  // removeAllTounreyConnector() {}
-  // removeAllTableConnector() {}
-  // removeAllTounreyConnector() {
-  //   removeAllTounreyConnector()
-  //   removeAllTableConnector()
-  // }
+  removeAllTourneyConnectors() {
+    for (const connector of this._tourneyConnectors.values()) {
+      connector.closeSocket()
+    }
+    this._tourneyConnectors.clear()
+  }
+
+  removeAllTableConnectors() {
+    for (const connector of this._tableConnectors.values()) {
+      connector.closeSocket()
+    }
+    this._tableConnectors.clear()
+  }
+
+  removeAllConnectors() {
+    this.removeAllTourneyConnectors()
+    this.removeAllTableConnectors()
+  }
 }
 
 export class TableConnector extends BaseConnector {
