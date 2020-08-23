@@ -9,6 +9,8 @@ import Svg, { Circle } from 'react-native-svg'
 import { ModalGameTableStatsProps } from './table-modal-game-table-stats.props'
 import { useStores } from '@models'
 import { Device } from '@utils'
+import { prop } from 'ramda'
+import { SwipeModal } from '@components'
 
 const stats = require('./assets/stats.png')
 
@@ -17,20 +19,21 @@ const pointsToPercentRatio = (2 * Math.PI * circleRadius) / 100
 
 export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = memo(
   observer(props => {
+    const { visible, tableId, onCloseModal } = props
     const store = useStores()
     const userName = store.UserInfoStore.userNickname
-    const table = store.GameTables.get(props.tableId)
+    const table = store.GameTables.get(tableId)
     const userStats = table && table.userGameStatisticsDetails
     const profitLossData = table && table.userProfitList
 
     useEffect(() => {
       (async () => {
-        if (table && props.visible) {
+        if (table && visible) {
           await table.getProfitLossDetails()
           await table.getUserStatistics()
         }
       })()
-    }, [props.visible])
+    }, [visible])
 
     const flopSB = userStats && userStats.flopSeenOnSB
     const flopBB = userStats && userStats.flopSeenOnBB
@@ -70,25 +73,13 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
     }
 
     return (
-      <Modal
-        backdropColor={colors.palette.black99}
-        useNativeDriver={false}
-        isVisible={props.visible}
-        backdropOpacity={1}
-        backdropTransitionOutTiming={0}
-        swipeDirection={['right']}
-        scrollOffset={10}
-        propagateSwipe
-        hideModalContentWhileAnimating={true}
-        onSwipeComplete={() => {
-          props.toggleModal(false)
-        }}
-        animationIn={'slideInRight'}
-        animationOut={'slideOutRight'}
-        onBackdropPress={() => {
-          props.toggleModal(false)
-        }}
-        style={styles.Container}
+      <SwipeModal
+        isVisible={visible}
+        onBackdropPress={onCloseModal}
+        onModalHide={onCloseModal}
+        showHeader={false}
+        horizontal={true}
+        contentContainerStyle={styles.Container}
       >
         <SafeAreaView style={styles.BgContainer} edges={Device.isIOS ? ['top'] : []}>
           <View>
@@ -236,7 +227,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
             </View>
           </View>
         </SafeAreaView>
-      </Modal>
+      </SwipeModal>
     )
   }),
 )

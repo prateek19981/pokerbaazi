@@ -93,9 +93,7 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.black1A,
   },
   Modal: {
-    flex: 1,
     justifyContent: 'flex-end',
-    margin: 0,
   },
   ProgressNumber: {
     color: colors.palette.white,
@@ -106,7 +104,7 @@ export const styles = StyleSheet.create({
     left: 10,
     top: 9,
     right: 10,
-    bottom: 10
+    bottom: 10,
   },
 
   TopUpDoubleContainer: {
@@ -123,5 +121,5 @@ export const styles = StyleSheet.create({
     height: '100%',
   },
   TopUpAmt: { marginLeft: 20 },
-  DoubleRebuyContainer: { marginTop: 12 }
+  DoubleRebuyContainer: { marginTop: 12 },
 })

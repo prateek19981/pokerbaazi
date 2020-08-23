@@ -2,13 +2,13 @@ import React, { FunctionComponent, memo, useEffect, useRef } from 'react'
 import { Text, TouchableWithoutFeedback, View } from 'react-native'
 import { PanGestureHandler, State } from 'react-native-gesture-handler'
 import { useNavigation } from '@react-navigation/native'
-import { styles } from './swipe-modal-reanimated.styles'
+import { styles } from './swipe-modal.styles'
 import { Device } from '@utils'
 import Animated, { block, cond, Easing, eq, event, Extrapolate, set, timing } from 'react-native-reanimated'
-import { SwipeModalReanimatedProps } from './swipe-modal-reanimated.props'
+import { SwipeModalProps } from './swipe-modal.props'
 import { colors } from '@theme'
 
-export const SwipeModalReanimated: FunctionComponent<SwipeModalReanimatedProps> = memo(props => {
+export const SwipeModalReanimated: FunctionComponent<SwipeModalProps> = memo(props => {
   const {
     title,
     children,

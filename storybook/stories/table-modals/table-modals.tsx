@@ -235,165 +235,98 @@ export const TableModals: Component<TableModalsProps> = memo(
 
     return tableLoaded ? (
       <View style={styles.Table}>
-        <View style={{ opacity: showOpponentPopup ? 1 : 0 }}>
-          <TableModalOpponent
-            routeName={'Tourney'}
-            keyName={'opponent'}
-            visible={showOpponentPopup}
-            toggleModal={() => {
-              setOpponentPopup(!showOpponentPopup)
-            }}
-            tableId={tableId}
-            userNickName={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].userName}
-            userLevelText={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].level}
-            userAvatarIcon={opponentIcon()}
-            opponent={showOpponentPopup}
-          />
-        </View>
-        <View style={{ opacity: showSelfPopup ? 1 : 0 }}>
-          <TableModalOpponent
-            routeName={'CashGame'}
-            keyName={'self'}
-            visible={showSelfPopup}
-            toggleModal={() => setSelfPopup(!showSelfPopup)}
-            tableId={tableId}
-            userNickName={store.UserInfoStore.userNickname}
-            userLevelText={store.UserInfoStore.userLevel}
-            userAvatarIcon={store.UserInfoStore.avatarImage}
-          />
-        </View>
-        <View style={{ opacity: showTopupPopup ? 1 : 0 }}>
-          <TableModalTopup
-            visible={showTopupPopup}
-            toggleModal={() => setTopupPopup(!showTopupPopup)}
-            tableId={tableId}
-          />
-        </View>
-        <View style={{ opacity: showRebuyPopup ? 1 : 0 }}>
-          <TableModalTourneyRebuy
-            visible={showRebuyPopup}
-            toggleModal={() => setRebuyPopup(!showRebuyPopup)}
-            tableId={tableId}
-          />
-        </View>
-        <View>
-          <TableModalTourneyBreak
-            addOnBreak={false}
-            visible={showBreakPopup}
-            toggleModal={() => setBreakPopup(!showBreakPopup)}
-            tableId={tableId}
-          />
-        </View>
-        <View style={{ opacity: showAddonPopup ? 1 : 0 }}>
-          <TableModalAddon
-            visible={showAddonPopup}
-            toggleModal={() => setAddonPopup(!showAddonPopup)}
-            tableId={tableId}
-          />
-        </View>
-        <View>
-          <TableModalTourney
-            titleKey="Blind"
-            blindStructure="Money"
-            visible={showBlindPopup}
-            toggleModal={() => setBlindPopup(!showBlindPopup)}
-            tableId={tableId}
-          />
-        </View>
-        <View>
-          <TableModalTourney
-            titleKey="ITM"
-            descriptiveText="LessThanEqualThree"
-            visible={showItmPopup}
-            toggleModal={() => setItmPopup(!showItmPopup)}
-            tableId={tableId}
-          />
-        </View>
-        <View>
-          <TableModalTourney
-            titleKey="Bounty"
-            tourneyBounty={true}
-            visible={showBountyPopup}
-            toggleModal={() => setBountyPopup(!showBountyPopup)}
-            tableId={tableId}
-          />
-        </View>
-        <View style={{ opacity: showDoubleRebuyPopup ? 1 : 0 }}>
-          <TableModalRebuy
-            routeKey="Double Re-buy"
-            visible={showDoubleRebuyPopup}
-            toggleModal={() => setDoubleRebuyPopup(!showDoubleRebuyPopup)}
-            tableId={tableId}
-          />
-        </View>
-        <View style={{ opacity: showCommonPopup ? 1 : 0 }}>
-          <TableModalCommon
-            visible={showCommonPopup}
-            showCommonPopup={{
-              buttons: [
-                {
-                  label: 'Okay',
-                  handler: () => {
-                    setCommonPopup(!showCommonPopup)
-                  },
-                },
-                {
-                  label: 'Cancel',
-                  handler: () => {
-                    setCommonPopup(!showCommonPopup)
-                  },
-                },
-                {
-                  label: 'Done',
-                  handler: () => {
-                    setCommonPopup(!showCommonPopup)
-                  },
-                },
-              ],
-              text:
-                'This is the body of the popup alert. This can stretch to 2 lines. Let’s make sure the content doesn’t go abov 3 lines maximum. Adding some extra text to accommodate 4 lines in this content.',
-            }}
-          />
-        </View>
-        <View style={{ opacity: showThemePopup ? 1 : 0 }}>
-          <TableModalTheme visible={showThemePopup} toggleModal={() => setThemePopup(!showThemePopup)} />
-        </View>
-        <View style={{ opacity: showMiniLobbyPopup ? 1 : 0 }}>
-          <TableModalMiniTourney
-            visible={showMiniLobbyPopup}
-            toggleModal={() => setMiniLobbyPopup(!showMiniLobbyPopup)}
-          />
-        </View>
-        <View style={{ opacity: showTableSettingsPopup ? 1 : 0 }}>
-          <TableModalSettings
-            visible={showTableSettingsPopup}
-            toggleModal={() => setTableSettingsPopup(!showTableSettingsPopup)}
-          />
-        </View>
-        <View style={{ opacity: showGameStats ? 1 : 0 }}>
-          <TableModalGameTableStats visible={showGameStats} toggleModal={toggleGameStats} tableId={tableId} />
-        </View>
+        <TableModalOpponent
+          routeName={'Tourney'}
+          keyName={'opponent'}
+          visible={showOpponentPopup}
+          onCloseModal={() => setOpponentPopup(false)}
+          tableId={tableId}
+          userNickName={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].userName}
+          userLevelText={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].level}
+          userAvatarIcon={opponentIcon()}
+          opponent={showOpponentPopup}
+        />
+        <TableModalOpponent
+          routeName={'CashGame'}
+          keyName={'self'}
+          visible={showSelfPopup}
+          onCloseModal={() => setSelfPopup(false)}
+          tableId={tableId}
+          userNickName={store.UserInfoStore.userNickname}
+          userLevelText={store.UserInfoStore.userLevel}
+          userAvatarIcon={store.UserInfoStore.avatarImage}
+        />
+        <TableModalTopup visible={showTopupPopup} onCloseModal={() => setTopupPopup(false)} tableId={tableId} />
+
+        <TableModalTourneyRebuy visible={showRebuyPopup} onCloseModal={() => setRebuyPopup(false)} tableId={tableId} />
+        <TableModalAddon visible={showAddonPopup} onCloseModal={() => setAddonPopup(false)} tableId={tableId} />
+        <TableModalRebuy
+          routeKey="Double Re-buy"
+          visible={showDoubleRebuyPopup}
+          onCloseModal={() => setDoubleRebuyPopup(false)}
+          tableId={tableId}
+        />
+        <TableModalTourneyBreak
+          addOnBreak={false}
+          visible={showBreakPopup}
+          onCloseModal={() => setBreakPopup(false)}
+          tableId={tableId}
+        />
+        <TableModalTourney
+          titleKey="Blind"
+          blindStructure="Money"
+          visible={showBlindPopup}
+          onCloseModal={() => setBlindPopup(false)}
+          tableId={tableId}
+        />
+        <TableModalTourney
+          titleKey="ITM"
+          descriptiveText="LessThanEqualThree"
+          visible={showItmPopup}
+          onCloseModal={() => setItmPopup(false)}
+          tableId={tableId}
+        />
+        <TableModalTourney
+          titleKey="Bounty"
+          tourneyBounty={true}
+          visible={showBountyPopup}
+          onCloseModal={() => setBountyPopup(false)}
+          tableId={tableId}
+        />
+
+        <TableModalTheme visible={showThemePopup} onCloseModal={() => setThemePopup(false)} />
+
+        <TableModalCommon
+          onCloseModal={() => setCommonPopup(false)}
+          visible={showCommonPopup}
+          showCommonPopup={{
+            buttons: [
+              {
+                label: 'Okay',
+                handler: () => setCommonPopup(false),
+              },
+              {
+                label: 'Cancel',
+                handler: () => setCommonPopup(false),
+              },
+              {
+                label: 'Done',
+                handler: () => setCommonPopup(false),
+              },
+            ],
+            text:
+              'This is the body of the popup alert. This can stretch to 2 lines. Let’s make sure the content doesn’t go abov 3 lines maximum. Adding some extra text to accommodate 4 lines in this content.',
+          }}
+        />
+        <TableModalMiniTourney visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)} />
+        <TableModalSettings visible={showTableSettingsPopup} onCloseModal={() => setTableSettingsPopup(false)} />
+        <TableModalGameTableStats visible={showGameStats} onCloseModal={() => setGameStats(false)} tableId={tableId} />
+
         <View style={styles.MarkupContainer}>
-          <Button
-            title="Opponent"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerOpponentModal}
-          />
-          <Button
-            title="Self"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerSelfModal}
-          />
-          <Button
-            title="Topup"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerTopupModal}
-          />
-          <Button
-            title="Buy-in"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerBuyInModal}
-          />
+          <Button title="Opponent" containerStyle={styles.MarkupButton} onPress={triggerOpponentModal} />
+          <Button title="Self" containerStyle={styles.MarkupButton} onPress={triggerSelfModal} />
+          <Button title="Topup" containerStyle={styles.MarkupButton} onPress={triggerTopupModal} />
+          <Button title="Buy-in" containerStyle={styles.MarkupButton} onPress={triggerBuyInModal} />
           <Button
             title="Addon"
             containerStyle={styles.MarkupButton}
@@ -410,26 +343,10 @@ export const TableModals: Component<TableModalsProps> = memo(
           <Button title="Blind" containerStyle={styles.MarkupButton} onPress={toggleTourneyBlindModal} />
           <Button title="ITM" containerStyle={styles.MarkupButton} onPress={toggleTourneyItmModal} />
           <Button title="Bounty" containerStyle={styles.MarkupButton} onPress={toggleTourneyBountyModal} />
-          <Button
-            title="Theme"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerThemeModal}
-          />
-          <Button
-            title="Common Popup"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerCommonPopup}
-          />
-          <Button
-            title="Mini Lobby"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerMiniLobbyModal}
-          />
-          <Button
-            title="Settings"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerSettingsModal}
-          />
+          <Button title="Theme" containerStyle={styles.MarkupButton} onPress={triggerThemeModal} />
+          <Button title="Common Popup" containerStyle={styles.MarkupButton} onPress={triggerCommonPopup} />
+          <Button title="Mini Lobby" containerStyle={styles.MarkupButton} onPress={triggerMiniLobbyModal} />
+          <Button title="Settings" containerStyle={styles.MarkupButton} onPress={triggerSettingsModal} />
           <Button
             title="Game Stats"
             containerStyle={styles.MarkupButton}

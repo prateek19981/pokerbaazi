@@ -1,4 +1,4 @@
 export interface ModalThemeProps {
   visible?: boolean
-  toggleModal?: () => void
+  onCloseModal?: () => void
 }

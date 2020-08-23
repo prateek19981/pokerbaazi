@@ -1,7 +1,7 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { FlatList, Switch, Text, TouchableOpacity, View } from 'react-native'
 import { colors } from '@theme'
-import { RangeSlider } from '@components'
+import { RangeSlider, SwipeModal } from '@components'
 import { debounce } from 'lodash'
 import Modal from 'react-native-modal'
 import { styles } from './table-modal-settings.styles'
@@ -32,7 +32,7 @@ const postFlops = [
 ]
 
 export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps> = memo(props => {
-  const { toggleModal, visible } = props
+  const { onCloseModal, visible } = props
   // eslint-disable-next-line no-unused-expressions
   useRef({
     preFlopSlider: null,
@@ -95,24 +95,12 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
   }
 
   return (
-    <Modal
-      backdropColor={colors.palette.black6}
-      useNativeDriver={false}
+    <SwipeModal
       isVisible={visible}
-      backdropOpacity={1}
-      backdropTransitionOutTiming={0}
-      swipeDirection={['down']}
-      scrollOffset={10}
-      propagateSwipe={true}
-      hideModalContentWhileAnimating={true}
-      onModalHide={storeTableSettingsHandler}
-      onSwipeComplete={() => {
-        toggleModal()
-      }}
-      onBackdropPress={() => {
-        toggleModal()
-      }}
-      style={styles.Modal}
+      onBackdropPress={onCloseModal}
+      onModalHide={onCloseModal}
+      showHeader={false}
+      containerStyle={styles.Modal}
     >
       <View style={styles.Container}>
         <View style={styles.HeaderContainer}>
@@ -199,6 +187,6 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
           />
         </View>
       </View>
-    </Modal>
+    </SwipeModal>
   )
 })

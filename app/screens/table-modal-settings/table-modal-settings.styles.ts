@@ -3,17 +3,10 @@ import { StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
   Modal: {
-    backgroundColor: colors.palette.transparent,
-    flex: 1,
     justifyContent: 'flex-end',
-    margin: 0,
   },
   Container: {
     backgroundColor: colors.palette.black11,
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    width: '100%',
     borderTopLeftRadius: 40,
     borderTopRightRadius: 40,
     borderWidth: 1,
@@ -98,7 +91,7 @@ export const styles = StyleSheet.create({
     marginTop: -10,
   },
   SliderContainerBottom: {
-    marginBottom: 10
+    marginBottom: 10,
   },
   ItemContainer: {
     flexDirection: 'row',
@@ -112,9 +105,9 @@ export const styles = StyleSheet.create({
     fontSize: 14,
   },
   BorderActiveColor: {
-    borderColor: colors.palette.blue
+    borderColor: colors.palette.blue,
   },
   BorderInActiveColor: {
-    borderColor: colors.palette.grey
+    borderColor: colors.palette.grey,
   },
 })
