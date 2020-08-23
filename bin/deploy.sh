@@ -28,8 +28,8 @@ function Badge() {
 function Push()
 {
     cd $FASTLANE_ROOT_PATH
-    git add "${1}"
-    git commit -m "${2}"
+    git add "${2}"
+    git commit -m "${1}"
     git push central master
 }
 
