@@ -6,7 +6,7 @@ import { styles } from './real-cash.styles'
 import RightIcon from './assets/right-icon.svg'
 import { CardView } from '../../../../components'
 import { colors } from '@theme'
-import { FilterButtonsProps } from '../../../main-tourney-details/components/filter-buttons/filter-buttons.props'
+import { FilterButtonsProps } from '../../../home-tourney-details/components/filter-buttons/filter-buttons.props'
 
 const ANIMATION_DURATION = 250
 
