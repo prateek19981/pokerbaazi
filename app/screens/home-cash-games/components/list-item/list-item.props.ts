@@ -1,4 +1,4 @@
-export interface MainCashGamesItemInterface {
+export interface HomeCashGamesItemInterface {
   id?: number,
   gameId?: number,
   coinType?: number,
@@ -11,7 +11,7 @@ export interface MainCashGamesItemInterface {
 
 export interface ListItemProps {
   onPress?: (item: object) => void
-  item?: MainCashGamesItemInterface
+  item?: HomeCashGamesItemInterface
   isLoading?: boolean
   index?: number
   isPlaceholder: boolean

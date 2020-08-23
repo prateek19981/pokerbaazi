@@ -20,7 +20,7 @@ getStorybookUI({
 const Stack = createStackNavigator()
 const storyBook = getStorybook()
 
-export const StorybookRoot: FunctionComponent = props => {
+export const Storybook: FunctionComponent = props => {
   const navigation = useNavigation()
 
   const headerLeft = () => (

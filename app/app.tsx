@@ -16,8 +16,8 @@ import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
 import { initFonts, initIcons, initTheme } from '@theme'
-import { canExit, RootNavigator } from '@navigation'
-import { Storage, setRootNavigation, useBackButtonHandler, useNavigationPersistence } from '@utils'
+import { AppNavigator, canExit } from '@navigation'
+import { setRootNavigation, Storage, useBackButtonHandler, useNavigationPersistence } from '@utils'
 import { RootStore, RootStoreProvider, setupRootStore } from '@models'
 import * as SplashScreen from 'expo-splash-screen'
 import { AppUpdate } from '@screens'
@@ -100,7 +100,7 @@ const App: React.FunctionComponent = observer(() => {
     <ThemeProvider theme={rootTheme}>
       <RootStoreProvider value={rootStore}>
         <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
-          <RootNavigator
+          <AppNavigator
             ref={navigationRef}
             initialState={initialNavigationState}
             onStateChange={onNavigationStateChange}

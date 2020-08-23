@@ -84,15 +84,15 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
         currentDate={item.startTime}
         preset={item.status}
         onPress={() => {
-          navigation.navigate('MainTourneyDetails', {
+          navigation.navigate('HomeTourneyDetails', {
             item: {
               status: item.status,
               tournamentId: item.tournamentId,
               serverId: item.serverId,
               gameType: item.gameType,
               serverURL: item.serverURL,
-              name: item.name
-            }
+              name: item.name,
+            },
           })
         }}
         showTicket={true}
