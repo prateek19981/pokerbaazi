@@ -7,6 +7,7 @@ REACT_NATIVE="$FASTLANE_ROOT_PATH/node_modules/react-native/scripts"
 function KillMetro()
 {
     source "${REACT_NATIVE}/.packager.env"
+    echo "Kill Metro $RCT_METRO_PORT"
     lsof -n -i4TCP:$RCT_METRO_PORT | sed '1 d' | awk '{print $2}' | xargs kill -9
 }
 
