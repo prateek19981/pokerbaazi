@@ -26,16 +26,15 @@ import {
   GuestSplash,
   GuestVerifyMobile,
   GuestWelcome,
-  MainCashGames,
-  MainCashGamesFilterModal,
-  MainCashGamesItemModal,
-  MainNavigationModal,
-  MainOpenFace,
-  MainTourneyBlindsModal,
-  MainTourneyDetails,
-  MainTourneyDetailsModal,
-  MainTourneyFilterModal,
-  MainTourneys,
+  HomeCashGames,
+  HomeCashGamesFilterModal,
+  HomeCashGamesItemModal,
+  HomeNavigationModal,
+  HomeOpenFace,
+  HomeTourneyBlindsModal,
+  HomeTourneyDetails,
+  HomeTourneyFilterModal,
+  HomeTourneys,
   TableModalAddon,
   TableModalCommon,
   TableModalGameTableStats,
@@ -48,7 +47,7 @@ import {
   TableModalTourney,
   TableModalTourneyBreak,
   TableModalTourneyRebuy,
-  WebViewScreen,
+  WebView,
 } from '../screens'
 
 import { LobbyNavigator } from './lobby-navigator'
@@ -92,16 +91,15 @@ export type RootParamList = {
   LobbyNavigator: undefined
   LobbyHome: undefined
   LobbyOffers: undefined
-  MainCashGames: undefined
-  MainCashGamesFilterModal: undefined
-  MainCashGamesItemModal: undefined
-  MainNavigationModal: undefined
-  MainOpenFace: undefined
-  MainTourneyDetails: undefined
-  MainTourneys: undefined
-  MainTourneyBlindsModal: undefined
-  MainTourneyFilterModal: undefined
-  MainTourneyDetailsModal: undefined
+  HomeCashGames: undefined
+  HomeCashGamesFilterModal: undefined
+  HomeCashGamesItemModal: undefined
+  HomeNavigationModal: undefined
+  HomeOpenFace: undefined
+  HomeTourneyDetails: undefined
+  HomeTourneys: undefined
+  HomeTourneyBlindsModal: undefined
+  HomeTourneyFilterModal: undefined
   TableNavigator: undefined
   TableModalAddon: undefined
   TableModalCommon: undefined
@@ -139,6 +137,11 @@ const RootStack = observer(() => {
       initialRouteName={rootStore.isLoggedIn ? 'LobbyNavigator' : 'AppDebug'}
       screenOptions={{ headerShown: false }}
     >
+      <Stack.Screen name="AppDebug" component={AppDebug}/>
+      <Stack.Screen name="AppUpdate" component={AppUpdate}/>
+      <Stack.Screen name="Storybook" component={StorybookRoot}/>
+      <Stack.Screen name="WebView" component={WebView}/>
+
       {!rootStore.isLoggedIn ? (
         <>
           <Stack.Screen name="AutoLogout" component={DeviceAuth}/>
@@ -156,11 +159,24 @@ const RootStack = observer(() => {
         <>
           <Stack.Screen name="LobbyNavigator" component={LobbyNavigator}/>
 
-          <Stack.Screen name="MainCashGames" component={MainCashGames}/>
-          <Stack.Screen name="MainOpenFace" component={MainOpenFace}/>
-          <Stack.Screen name="MainTourneyDetails" component={MainTourneyDetails}/>
-          <Stack.Screen name="MainTourneys" component={MainTourneys}/>
-          <Stack.Screen name="MainNavigationModal" component={MainNavigationModal} options={transparentModalOptions}/>
+          <Stack.Screen name="HomeCashGames" component={HomeCashGames}/>
+          <Stack.Screen name="HomeCashGamesFilterModal"
+            component={HomeCashGamesFilterModal}
+            options={regularModalOptions}/>
+          <Stack.Screen name="HomeCashGamesItemModal" component={HomeCashGamesItemModal} options={regularModalOptions}/>
+          <Stack.Screen name="HomeTourneys" component={HomeTourneys}/>
+          <Stack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={regularModalOptions}/>
+          <Stack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={regularModalOptions}/>
+          <Stack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails}/>
+          <Stack.Screen name="HomeOpenFace" component={HomeOpenFace}/>
+          <Stack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={transparentModalOptions}/>
+
+          <Stack.Screen name="CashierMain" component={CashierMain}/>
+          <Stack.Screen name="CashierAddCash" component={CashierAddCash}/>
+          <Stack.Screen name="CashierTransactions" component={CashierTransactions}/>
+          <Stack.Screen name="CashierTransferFunds" component={CashierTransferFunds}/>
+          <Stack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount}/>
+          <Stack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds}/>
 
           <Stack.Screen name="TableNavigator" component={TableNavigator}/>
           <Stack.Screen name="TableModalAddon" component={TableModalAddon}/>
@@ -175,42 +191,20 @@ const RootStack = observer(() => {
           <Stack.Screen name="TableModalTourney" component={TableModalTourney}/>
           <Stack.Screen name="TableModalTourneyBreak" component={TableModalTourneyBreak}/>
           <Stack.Screen name="TableModalTourneyRebuy" component={TableModalTourneyRebuy}/>
-
-          <Stack.Screen name="MainCashGamesFilterModal" component={MainCashGamesFilterModal} options={regularModalOptions}/>
-          <Stack.Screen name="MainCashGamesItemModal" component={MainCashGamesItemModal} options={regularModalOptions}/>
-          <Stack.Screen name="MainTourneyBlindsModal" component={MainTourneyBlindsModal} options={regularModalOptions}/>
-          <Stack.Screen name="MainTourneyFilterModal" component={MainTourneyFilterModal} options={regularModalOptions}/>
-          <Stack.Screen name="MainTourneyDetailsModal" component={MainTourneyDetailsModal} options={regularModalOptions}/>
-
         </>
       )}
-
-      <Stack.Screen name="CashierMain" component={CashierMain}/>
-      <Stack.Screen name="CashierAddCash" component={CashierAddCash}/>
-      <Stack.Screen name="CashierTransactions" component={CashierTransactions}/>
-      <Stack.Screen name="CashierTransferFunds" component={CashierTransferFunds}/>
-      <Stack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount}/>
-      <Stack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds}/>
-
-      <Stack.Screen name="AppDebug" component={AppDebug}/>
-      <Stack.Screen name="AppUpdate" component={AppUpdate}/>
-      <Stack.Screen name="Storybook" component={StorybookRoot}/>
-      <Stack.Screen name="WebView" component={WebViewScreen}/>
-
-      {/* <Stack.Screen name="ContactUs" component={ContactUs}/> */}
 
     </Stack.Navigator>
   )
 })
 
-export const RootNavigator = React.forwardRef<NavigationContainerRef,
-  Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
-    return (
-      <NavigationContainer {...props} ref={ref}>
-        <RootStack/>
-      </NavigationContainer>
-    )
-  })
+export const RootNavigator = React.forwardRef<NavigationContainerRef, Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
+  return (
+    <NavigationContainer {...props} ref={ref}>
+      <RootStack/>
+    </NavigationContainer>
+  )
+})
 
 RootNavigator.displayName = 'RootNavigator'
 

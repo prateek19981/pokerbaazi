@@ -1,0 +1,196 @@
+import React, { useEffect, useMemo, useRef } from 'react'
+import { Image, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { useNavigation } from '@react-navigation/native'
+import { Tooltip } from 'react-native-elements'
+import { observer } from 'mobx-react-lite'
+
+import { Details, Entries, Prize, Tables } from './components'
+import { useStores } from '@models'
+
+import { styles } from './home-tourney-details.styles'
+import Presets from './home-tourney-details.presets'
+
+import { colors } from '@theme'
+import { CardView, IconHeader, ScreenHeader } from '../../components'
+
+import ArrowForwardIcon from './assets/icon/ios-arrow-forward.svg'
+
+const satellitesIcon = require('./assets/satellites.png')
+const gameCardsIcon = require('./assets/game-cards.png')
+const userIcon = require('./assets/user.png')
+const gobletIcon = require('./assets/goblet.png')
+const tablesIcon = require('./assets/tables.png')
+
+const Tab = createMaterialTopTabNavigator()
+
+const customProps = {
+  dropDownHeight: 112,
+  dropDownWidth: 226,
+}
+
+const buttonActiveOpacity = 0.6
+
+export interface CashGamesModalProps {
+  route: {
+    params: {
+      item: {
+        status: number
+        tournamentId: number
+        serverId: string
+        gameType: number
+        serverURL: string
+        name: string
+      }
+    }
+  }
+}
+
+const getServerId = serverId => {
+  const [first] = serverId.split('.')
+
+  return +first[first.length - 1]
+}
+
+export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = observer(props => {
+  const { item } = props.route.params
+
+  const navigation = useNavigation()
+  const store = useStores()
+  const unsubscribe = useRef(null)
+
+  const MainTourneyDetails = store.TourneyStore.MainTourneyDetails
+  const subscribe = MainTourneyDetails.subscribe
+  const status = MainTourneyDetails.tourneyStatus
+
+  const buttonDetails = Presets[status] && Presets[status]
+
+  useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(async () => {
+      unsubscribe.current = await subscribe(
+        item.tournamentId,
+        getServerId(item.serverId),
+        item.gameType,
+        item.serverURL,
+      )
+    })
+
+    return () => {
+      task.cancel()
+      if (unsubscribe.current) {
+        unsubscribe.current()
+      }
+    }
+  }, [])
+
+  const renderIcon = source => <Image source={source} style={styles.LargeIcon} />
+
+  const renderFooter = () => {
+    return (
+      <CardView style={styles.Footer}>
+        <View style={styles.FooterContentContainer}>
+          <TouchableOpacity
+            activeOpacity={buttonActiveOpacity}
+            style={styles.SatellitesButton}
+            disabled={!MainTourneyDetails.satelliteCount}
+            onPress={() => console.warn('navigation to Satellites')}
+          >
+            <View style={styles.SatellitesContainer}>
+              <Image source={satellitesIcon} style={styles.SatellitesIconStyle} />
+              <Text style={styles.SatellitesText}>{MainTourneyDetails.satelliteCount} satellites</Text>
+            </View>
+          </TouchableOpacity>
+          {buttonDetails && (
+            <View style={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}>
+              <TouchableOpacity
+                activeOpacity={buttonActiveOpacity}
+                style={styles.ButtonTriggerTable}
+                onPress={() => navigation.navigate('MainTourneyDetailsModal')}
+              >
+                <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
+                <ArrowForwardIcon height={16} width={16} color={colors.palette.white} />
+              </TouchableOpacity>
+            </View>
+          )}
+        </View>
+      </CardView>
+    )
+  }
+
+  const renderPopover = () => (
+    <View style={styles.DropDownContentContainer}>
+      <Text style={styles.TourneyDetailText}>{MainTourneyDetails.description}</Text>
+    </View>
+  )
+
+  const getRightComponent = () => (
+    <Tooltip
+      containerStyle={styles.DropDownContainer}
+      backgroundColor={colors.palette.white}
+      overlayColor={colors.palette.transparent}
+      popover={renderPopover()}
+      height={customProps.dropDownHeight}
+      width={customProps.dropDownWidth}
+    >
+      <IconHeader icon="question" style={[styles.Icon, styles.IconQuestion]} />
+    </Tooltip>
+  )
+
+  const tabs = useMemo(
+    () => [
+      {
+        name: 'Details',
+        icon: gameCardsIcon,
+        component: Details,
+      },
+      {
+        name: 'Entries',
+        icon: userIcon,
+        component: Entries,
+      },
+      {
+        name: 'Prize',
+        icon: gobletIcon,
+        component: Prize,
+      },
+      {
+        name: 'Tables',
+        icon: tablesIcon,
+        component: Tables,
+      },
+    ],
+    [],
+  )
+
+  return (
+    <View style={styles.Container}>
+      <ScreenHeader title={item.name} rightComponent={getRightComponent()} />
+      <View style={styles.NavigatorContainer}>
+        <Tab.Navigator
+          initialLayout={styles.InitialLayout}
+          tabBarOptions={{
+            style: styles.TabBarStyle,
+            indicatorStyle: styles.IndicatorStyle,
+            showIcon: true,
+            activeTintColor: colors.palette.blue04,
+            inactiveTintColor: colors.palette.grey71,
+            labelStyle: styles.LabelStyle,
+            iconStyle: styles.NavigatorIconStyle,
+            pressColor: colors.palette.transparent,
+          }}
+        >
+          {tabs.map(({ icon, ...el }) => (
+            <Tab.Screen
+              key={el.name}
+              options={{
+                tabBarIcon: () => renderIcon(icon),
+              }}
+              {...el}
+            />
+          ))}
+        </Tab.Navigator>
+      </View>
+      {renderFooter()}
+    </View>
+  )
+})
