@@ -140,7 +140,6 @@ export const RootStoreModel = types
   }))
   .actions(self => ({
     setAutoLogout() {
-
       // self.autoLogout = new Date().getHours() + new Date().getMinutes()
       self.setData({
         sessionId: '',
@@ -171,8 +170,8 @@ export const RootStoreModel = types
     },
     get redirectRoute() {
       if (self.isLoggedIn) return 'LobbyNavigator'
-      if (config.IS_RELEASE) return 'GuestLoginUsername'
-      return 'AppDebug'
+      if (self.autoLogout) return 'GuestAutoLogout'
+      return config.IS_RELEASE ? 'GuestLoginUsername' : 'AppDebug'
     }
   }))
   .actions(self => ({
@@ -211,7 +210,6 @@ export const RootStoreModel = types
           })
 
           yield lobbyConnector.getSocket()
-
           lobbyConnector.once('logout', () => self.setAutoLogout())
         } else {
           self.setLoginError('Login failed. Please try later')

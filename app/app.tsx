@@ -34,21 +34,23 @@ import { observer } from 'mobx-react-lite'
 
 enableScreens()
 
-let preventAutoHideResult = ''
+;(async () => await SplashScreen.preventAutoHideAsync())()
 
-;(async () => {
-  preventAutoHideResult += 'B'
-  const result = await SplashScreen.preventAutoHideAsync()
-  preventAutoHideResult += 'E' + (result ? '1' : '0')
-})()
-
-try {
-  SplashScreen.preventAutoHideAsync()
-    .then((arg) => { preventAutoHideResult += 'THEN: ' + JSON.stringify(arg) })
-    .catch((err) => { preventAutoHideResult += 'CATCH: ' + JSON.stringify(err) })
-} catch (err) {
-  preventAutoHideResult += 'ERROR: ' + JSON.stringify(err)
-}
+// let preventAutoHideResult = ''
+//
+// ;(async () => {
+//   preventAutoHideResult += 'B'
+//   const result = await SplashScreen.preventAutoHideAsync()
+//   preventAutoHideResult += 'E' + (result ? '1' : '0')
+// })()
+//
+// try {
+//   SplashScreen.preventAutoHideAsync()
+//     .then((arg) => { preventAutoHideResult += 'THEN: ' + JSON.stringify(arg) })
+//     .catch((err) => { preventAutoHideResult += 'CATCH: ' + JSON.stringify(err) })
+// } catch (err) {
+//   preventAutoHideResult += 'ERROR: ' + JSON.stringify(err)
+// }
 
 YellowBox.ignoreWarnings([
   'componentWillMount is deprecated',
@@ -89,7 +91,6 @@ const App: React.FunctionComponent = observer(() => {
   // Init #1: fonts, icons, theme and the root store
   useEffect(() => {
     (async () => {
-      // SplashScreen.preventAutoHideAsync()
       await initFonts()
       await initIcons()
       await initTheme(setRootTheme)
@@ -108,18 +109,20 @@ const App: React.FunctionComponent = observer(() => {
   // In the meantime, don't render anything. This will be the background
   // color set in native by rootView's background color. You can replace
   // with your own loading component if you wish.
-  if (!rootTheme || !rootStore || !rootStore.isSessionVerified) {
-    const red = '#FF0000'
-    const white = '#FFFFFF'
-    return (
-      <View style={{ width: '100%', height: '100%', backgroundColor: red, alignItems: 'center', justifyContent: 'center' }}>
-        <TextInput
-          style={{ width: '100%', height: '100%', fontSize: 32, color: white }}
-          value={(rootTheme ? 'Y' : 'N') + (rootStore ? 'Y' : 'N') + (rootStore && rootStore.isSessionVerified ? 'Y' : 'N') + (preventAutoHideResult)}
-        />
-      </View>
-    )
-  }
+  if (!rootTheme || !rootStore || !rootStore.isSessionVerified) return null
+
+  // if (!rootTheme || !rootStore || !rootStore.isSessionVerified) {
+  //   const red = '#FF0000'
+  //   const white = '#FFFFFF'
+  //   return (
+  //     <View style={{ width: '100%', height: '100%', backgroundColor: red, alignItems: 'center', justifyContent: 'center' }}>
+  //       <TextInput
+  //         style={{ width: '100%', height: '100%', fontSize: 32, color: white }}
+  //         value={(rootTheme ? 'Y' : 'N') + (rootStore ? 'Y' : 'N') + (rootStore && rootStore.isSessionVerified ? 'Y' : 'N') + (preventAutoHideResult)}
+  //       />
+  //     </View>
+  //   )
+  // }
 
   // On Android we use immersive mode, where action bar won't show. Veriable
   // initialWindowMetrics knows nothing about immersive mode and still thinks

@@ -11,9 +11,9 @@ interface WebViewScreenProps {
 }
 
 export const WebView: React.FunctionComponent<WebViewScreenProps> = ({ route }) => {
-  const { uri, title, showHeader = true } = route.params
+  const { uri, title, showHeader = true } = route.params || {}
 
-  return (
+  return uri ? (
     <View style={styles.Container}>
       {!!showHeader && (
         <ScreenHeader
@@ -26,11 +26,11 @@ export const WebView: React.FunctionComponent<WebViewScreenProps> = ({ route }) 
         backgroundColor={colors.palette.blue04}
       />
       <RealWebView
-        source={{ uri: uri }}
+        source={{ uri }}
         javaScriptEnabled={true}
         domStorageEnabled={true}
         startInLoadingState={true}
       />
     </View>
-  )
+  ) : null
 }

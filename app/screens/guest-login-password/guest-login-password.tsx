@@ -5,7 +5,7 @@ import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native
 import config from '@config'
 import { styles } from './guest-login-password.styles'
 import { getUserPasswordByUserName, SECURE_STORAGE_USER_DATA } from '../../models/root-store/root-store'
-import { validate } from '@utils'
+import { RootNavigation, validate } from '@utils'
 import { useStores } from '@models'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView } from '../../components'
@@ -42,7 +42,8 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
     if (error && error.password) {
       setErrorMsgForPassword(error.password[0])
     } else {
-      rootStore.login(username, password)
+      await rootStore.login(username, password)
+      // RootNavigation.navigate('RedirectRoute')
     }
   }
 

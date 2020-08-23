@@ -8,7 +8,6 @@ import React, { useEffect } from 'react'
 import { NavigationContainer, NavigationContainerRef, useNavigation, useFocusEffect } from '@react-navigation/native'
 import { createNativeStackNavigator, NativeStackNavigationOptions } from 'react-native-screens/native-stack'
 
-
 import {
   AppDebug,
   CashierAddCash,
@@ -17,6 +16,7 @@ import {
   CashierTransferFunds,
   CashierVerifyAccount,
   CashierWithdrawFunds,
+  GuestAutoLogout,
   GuestLoginPassword,
   GuestLoginUsername,
   GuestOneTimePassword,
@@ -56,7 +56,10 @@ import { Storybook } from '../../storybook'
 
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
+import { RootNavigation } from '@utils'
 import config from '@config'
+
+import { View, Text } from 'react-native'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -69,7 +72,7 @@ import config from '@config'
  *   https://reactnavigation.org/docs/typescript#type-checking-the-navigator
  */
 export type RootParamList = {
-  RedirectRoute: undefined
+  Coordinator: undefined
   AppDebug: undefined
   Storybook: undefined
   CashierMain: undefined
@@ -129,23 +132,33 @@ const fadeModalConfig: NativeStackNavigationOptions = {
   contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
 }
 
-const RedirectRoute = observer(() => {
-  const rootStore = useStores()
-  const navigation = useNavigation()
-  useFocusEffect(() => navigation.navigate(rootStore.redirectRoute))
-  return null
-})
+// const Coordinator = observer(() => {
+//   const navigation = useNavigation()
+//   const rootStore = useStores()
+//   navigation.navigate(rootStore.redirectRoute)
+//   return null
+// })
 
 const RootStack = observer(() => {
   const rootStore = useStores()
 
-  return (
-    <Stack.Navigator initialRouteName={rootStore.redirectRoute} screenOptions={{ headerShown: false }}>
+  // console.log('Rerendering RootStack: ', rootStore.redirectRoute, rootStore.autoLogout)
 
-      <Stack.Screen name="RedirectRoute" component={RedirectRoute}/>
+  return (
+    <Stack.Navigator initialRouteName={'Coordinator'} screenOptions={{ headerShown: false }}>
+
+      {/* <Stack.Screen name="Coordinator" component={Coordinator}/> */}
+
+      {!config.IS_RELEASE && (
+        <>
+          <Stack.Screen name="AppDebug" component={AppDebug}/>
+          <Stack.Screen name="Storybook" component={Storybook}/>
+        </>
+      )}
 
       {!rootStore.isLoggedIn ? (
         <>
+          <Stack.Screen name="GuestAutoLogout" component={GuestAutoLogout}/>
           <Stack.Screen name="GuestLoginUsername" component={GuestLoginUsername}/>
           <Stack.Screen name="GuestLoginPassword" component={GuestLoginPassword}/>
           <Stack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword}/>
@@ -155,11 +168,11 @@ const RootStack = observer(() => {
           <Stack.Screen name="GuestSplash" component={GuestSplash}/>
           <Stack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile}/>
           <Stack.Screen name="GuestWelcome" component={GuestWelcome} options={{ stackAnimation: 'fade' }}/>
+          <Stack.Screen name="WebView" component={WebView}/>
         </>
       ) : (
         <>
           <Stack.Screen name="LobbyNavigator" component={LobbyNavigator}/>
-
           <Stack.Screen name="HomeCashGames" component={HomeCashGames}/>
           <Stack.Screen name="HomeCashGamesFilterModal" component={HomeCashGamesFilterModal} options={baseModalConfig}/>
           <Stack.Screen name="HomeCashGamesItemModal" component={HomeCashGamesItemModal} options={baseModalConfig}/>
@@ -169,14 +182,12 @@ const RootStack = observer(() => {
           <Stack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails}/>
           <Stack.Screen name="HomeOpenFace" component={HomeOpenFace}/>
           <Stack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={fadeModalConfig}/>
-
           <Stack.Screen name="CashierMain" component={CashierMain}/>
           <Stack.Screen name="CashierAddCash" component={CashierAddCash}/>
           <Stack.Screen name="CashierTransactions" component={CashierTransactions}/>
           <Stack.Screen name="CashierTransferFunds" component={CashierTransferFunds}/>
           <Stack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount}/>
           <Stack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds}/>
-
           <Stack.Screen name="TableNavigator" component={TableNavigator}/>
           <Stack.Screen name="TableModalAddon" component={TableModalAddon}/>
           <Stack.Screen name="TableModalCommon" component={TableModalCommon}/>
@@ -190,17 +201,9 @@ const RootStack = observer(() => {
           <Stack.Screen name="TableModalTourney" component={TableModalTourney}/>
           <Stack.Screen name="TableModalTourneyBreak" component={TableModalTourneyBreak}/>
           <Stack.Screen name="TableModalTourneyRebuy" component={TableModalTourneyRebuy}/>
+          <Stack.Screen name="WebView" component={WebView}/>
         </>
       )}
-
-      {!config.IS_RELEASE && (
-        <>
-          <Stack.Screen name="AppDebug" component={AppDebug}/>
-          <Stack.Screen name="Storybook" component={Storybook}/>
-        </>
-      )}
-
-      <Stack.Screen name="WebView" component={WebView}/>
 
     </Stack.Navigator>
   )
