@@ -42,9 +42,13 @@ let preventAutoHideResult = ''
   preventAutoHideResult += 'E'
 })()
 
-SplashScreen.preventAutoHideAsync()
-  .then((arg) => { preventAutoHideResult += 'THEN: ' + JSON.stringify(arg) })
-  .catch((err) => { preventAutoHideResult += 'CATCH: ' + JSON.stringify(err) })
+try {
+  SplashScreen.preventAutoHideAsync()
+    .then((arg) => { preventAutoHideResult += 'THEN: ' + JSON.stringify(arg) })
+    .catch((err) => { preventAutoHideResult += 'CATCH: ' + JSON.stringify(err) })
+} catch (err) {
+  preventAutoHideResult += 'ERROR: ' + JSON.stringify(err)
+}
 
 YellowBox.ignoreWarnings([
   'componentWillMount is deprecated',

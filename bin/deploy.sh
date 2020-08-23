@@ -7,6 +7,7 @@ REACT_NATIVE="$FASTLANE_ROOT_PATH/node_modules/react-native/scripts"
 function KillMetro()
 {
     source "${REACT_NATIVE}/.packager.env"
+    echo "Kill Metro $RCT_METRO_PORT"
     lsof -n -i4TCP:$RCT_METRO_PORT | sed '1 d' | awk '{print $2}' | xargs kill -9
 }
 
@@ -27,9 +28,6 @@ function Badge() {
 function Push()
 {
     cd $FASTLANE_ROOT_PATH
-    git remote add central "https://${BITBUCKET_USERNAME}:${BITBUCKET_PASSWORD}@bitbucket.org/newpoker/new-poker-base.git"
-    git config --global user.name ${BITBUCKET_USERNAME}
-    git config --global user.email ${BITBUCKET_EMAIL}
     git add "${1}"
     git commit -m "${2}"
     git push central master
@@ -53,6 +51,9 @@ function Catch()
 function Install()
 {
     cd $FASTLANE_ROOT_PATH
+    git remote add central "https://${BITBUCKET_USERNAME}:${BITBUCKET_PASSWORD}@bitbucket.org/newpoker/new-poker-base.git"
+    git config --global user.name ${BITBUCKET_USERNAME}
+    git config --global user.email ${BITBUCKET_EMAIL}
     npm install --no-progress --cache "/Users/${USER}/Bamboo/temp/npm-cache"
     sh ./bin/eject.sh
     npx jetify
