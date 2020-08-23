@@ -4,7 +4,7 @@ import { Button } from 'react-native-elements'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { colors } from '@theme'
-import { CardView, LottieView, PieChart, RangeSliderReanimated } from '@components'
+import { CardView, LottieView, PieChart, RangeSlider } from '@components'
 import { AudioPlayer } from '@utils'
 
 import WheelLottie from './assets/lottie.json'
@@ -78,7 +78,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
       </View>
     </UseCase>
     <UseCase text="Should support horizontal sliders" style={styles.HorizontalSliders}>
-      <RangeSliderReanimated
+      <RangeSlider
         activeColor={colors.palette.blue}
         inActiveColor={colors.palette.greyE2}
         horizontal={true}
@@ -91,7 +91,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
         snapping={true}
         containerStyle={{ height: 50 }}
       />
-      <RangeSliderReanimated
+      <RangeSlider
         activeColor={colors.palette.blue}
         inActiveColor={colors.palette.greyE2}
         horizontal={true}
@@ -106,7 +106,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
       />
     </UseCase>
     <UseCase text="Should support vertical sliders" style={styles.VerticalSliders}>
-      <RangeSliderReanimated
+      <RangeSlider
         activeColor={colors.palette.blue}
         inActiveColor={colors.palette.greyE2}
         horizontal={false}
@@ -119,7 +119,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
         snapping={true}
         containerStyle={{ width: 50, height: 200 }}
       />
-      <RangeSliderReanimated
+      <RangeSlider
         activeColor={colors.palette.blue}
         inActiveColor={colors.palette.greyE2}
         horizontal={false}
