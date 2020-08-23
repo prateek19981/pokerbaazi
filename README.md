@@ -1,5 +1,5 @@
 # NewPokerBase
-![progress_build](https://img.shields.io/badge/build-progress-orange)\
+![progress_build](https://img.shields.io/badge/build-progress-orange)
 IOS: 
 ![ios_deploy](https://img.shields.io/badge/deploy-progress-orange)
 ![ios_test](https://img.shields.io/badge/test-progress-orange)\
