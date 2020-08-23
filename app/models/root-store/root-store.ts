@@ -6,6 +6,7 @@ import { TourneysModel } from '../tourneys'
 import { GameTableModel } from '../game-table'
 import { LobbyConnector, LoginConnector } from '@services'
 import { Storage } from '@utils'
+import config from '@config'
 
 export const SECURE_STORAGE_USER_DATA = 'USER_DATA'
 
@@ -169,6 +170,11 @@ export const RootStoreModel = types
     get loginConnector() {
       return getEnv(self).getLoginConnector() as LoginConnector
     },
+    get redirectRoute() {
+      if (self.isLoggedIn) return 'LobbyNavigator'
+      if (config.IS_RELEASE) return 'GuestLoginUsername'
+      return 'AppDebug'
+    }
   }))
   .actions(self => ({
     login: flow(function*(username, password) {

@@ -4,20 +4,18 @@
  * and a "main" flow (which is contained in your PrimaryNavigator) which the user
  * will use once logged in.
  */
-import React from 'react'
-import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
+import React, { useEffect } from 'react'
+import { NavigationContainer, NavigationContainerRef, useNavigation } from '@react-navigation/native'
 import { createNativeStackNavigator, NativeStackNavigationOptions } from 'react-native-screens/native-stack'
 
 import {
   AppDebug,
-  WebView,
   CashierAddCash,
   CashierMain,
   CashierTransactions,
   CashierTransferFunds,
   CashierVerifyAccount,
   CashierWithdrawFunds,
-  GuestAutoLogout,
   GuestLoginPassword,
   GuestLoginUsername,
   GuestOneTimePassword,
@@ -30,12 +28,12 @@ import {
   HomeCashGames,
   HomeCashGamesFilterModal,
   HomeCashGamesItemModal,
-  HomeTourneys,
+  HomeNavigationModal,
+  HomeOpenFace,
   HomeTourneyBlindsModal,
   HomeTourneyDetails,
   HomeTourneyFilterModal,
-  HomeOpenFace,
-  HomeNavigationModal,
+  HomeTourneys,
   TableModalAddon,
   TableModalCommon,
   TableModalGameTableStats,
@@ -48,6 +46,7 @@ import {
   TableModalTourney,
   TableModalTourneyBreak,
   TableModalTourneyRebuy,
+  WebView,
 } from '../screens'
 
 import { LobbyNavigator } from './lobby-navigator'
@@ -69,6 +68,7 @@ import config from '@config'
  *   https://reactnavigation.org/docs/typescript#type-checking-the-navigator
  */
 export type RootParamList = {
+  RedirectRoute: undefined
   AppDebug: undefined
   Storybook: undefined
   CashierMain: undefined
@@ -117,46 +117,33 @@ export type RootParamList = {
 
 const Stack = createNativeStackNavigator<RootParamList>()
 
-const baseModalOptions: NativeStackNavigationOptions = {
+const baseModalConfig: NativeStackNavigationOptions = {
   stackPresentation: 'transparentModal',
   contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
 }
 
-const fadeModalOptions: NativeStackNavigationOptions = {
+const fadeModalConfig: NativeStackNavigationOptions = {
   stackAnimation: 'fade',
   stackPresentation: 'transparentModal',
   contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
 }
 
+const RedirectRoute = observer(() => {
+  const rootStore = useStores()
+  const navigation = useNavigation()
+  useEffect(() => {
+    navigation.navigate(rootStore.redirectRoute)
+  }, [])
+  return null
+})
+
 const RootStack = observer(() => {
   const rootStore = useStores()
 
-  // let initialRouteName1 = rootStore.isLoggedIn ? 'LobbyNavigator' : 'AppDebug'
-  // if (!rootStore.isLoggedIn && rootStore.autoLogout) initialRouteName1 = 'GuestAutoLogout'
-
   return (
-    <Stack.Navigator
-      // initialRouteName={initialRouteName1}
-      // initialRouteName={rootStore.autoLogout ? 'GuestAutoLogout' : (rootStore.isLoggedIn ? 'LobbyNavigator' : 'AppDebug')}
-      screenOptions={{ headerShown: false }}
-    >
-      {!rootStore.isLoggedIn && rootStore.autoLogout && (
-        <>
-          {console.log('Rendering auto-logout screen')}
-          <Stack.Screen name="GuestAutoLogout" component={GuestAutoLogout}/>
-        </>
-      )}
+    <Stack.Navigator initialRouteName={rootStore.redirectRoute} screenOptions={{ headerShown: false }}>
 
-      {rootStore.isLoggedIn && (
-        <Stack.Screen name="LobbyNavigator" component={LobbyNavigator}/>
-      )}
-
-      {!config.IS_RELEASE && (
-        <>
-          <Stack.Screen name="AppDebug" component={AppDebug}/>
-          <Stack.Screen name="Storybook" component={Storybook}/>
-        </>
-      )}
+      <Stack.Screen name="RedirectRoute" component={RedirectRoute}/>
 
       {!rootStore.isLoggedIn ? (
         <>
@@ -172,15 +159,17 @@ const RootStack = observer(() => {
         </>
       ) : (
         <>
+          <Stack.Screen name="LobbyNavigator" component={LobbyNavigator}/>
+
           <Stack.Screen name="HomeCashGames" component={HomeCashGames}/>
-          <Stack.Screen name="HomeCashGamesFilterModal" component={HomeCashGamesFilterModal} options={baseModalOptions}/>
-          <Stack.Screen name="HomeCashGamesItemModal" component={HomeCashGamesItemModal} options={baseModalOptions}/>
+          <Stack.Screen name="HomeCashGamesFilterModal" component={HomeCashGamesFilterModal} options={baseModalConfig}/>
+          <Stack.Screen name="HomeCashGamesItemModal" component={HomeCashGamesItemModal} options={baseModalConfig}/>
           <Stack.Screen name="HomeTourneys" component={HomeTourneys}/>
-          <Stack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={baseModalOptions}/>
-          <Stack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={baseModalOptions}/>
+          <Stack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={baseModalConfig}/>
+          <Stack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={baseModalConfig}/>
           <Stack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails}/>
           <Stack.Screen name="HomeOpenFace" component={HomeOpenFace}/>
-          <Stack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={fadeModalOptions}/>
+          <Stack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={fadeModalConfig}/>
 
           <Stack.Screen name="CashierMain" component={CashierMain}/>
           <Stack.Screen name="CashierAddCash" component={CashierAddCash}/>
@@ -202,6 +191,13 @@ const RootStack = observer(() => {
           <Stack.Screen name="TableModalTourney" component={TableModalTourney}/>
           <Stack.Screen name="TableModalTourneyBreak" component={TableModalTourneyBreak}/>
           <Stack.Screen name="TableModalTourneyRebuy" component={TableModalTourneyRebuy}/>
+        </>
+      )}
+
+      {!config.IS_RELEASE && (
+        <>
+          <Stack.Screen name="AppDebug" component={AppDebug}/>
+          <Stack.Screen name="Storybook" component={Storybook}/>
         </>
       )}
 

@@ -11,7 +11,7 @@
  */
 import './i18n'
 import React, { useEffect, useRef, useState } from 'react'
-import { YellowBox, View, Text } from 'react-native'
+import { YellowBox, View, TextInput } from 'react-native'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
@@ -38,8 +38,8 @@ let preventAutoHideResult = ''
 
 ;(async () => {
   preventAutoHideResult += 'B'
-  await SplashScreen.preventAutoHideAsync()
-  preventAutoHideResult += 'E'
+  const result = await SplashScreen.preventAutoHideAsync()
+  preventAutoHideResult += 'E' + (result ? '1' : '0')
 })()
 
 try {
@@ -112,10 +112,11 @@ const App: React.FunctionComponent = observer(() => {
     const red = '#FF0000'
     const white = '#FFFFFF'
     return (
-      <View style={{ width: 500, height: 500, backgroundColor: red, alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ fontSize: 32, color: white }}>
-          {rootTheme ? 'Y' : 'N'}{rootStore ? 'Y' : 'N'}{rootStore && rootStore.isSessionVerified ? 'Y' : 'N'}{'-'}{preventAutoHideResult}
-        </Text>
+      <View style={{ width: '100%', height: '100%', backgroundColor: red, alignItems: 'center', justifyContent: 'center' }}>
+        <TextInput
+          style={{ width: '100%', height: '100%', fontSize: 32, color: white }}
+          value={(rootTheme ? 'Y' : 'N')+(rootStore ? 'Y' : 'N')+(rootStore.isSessionVerified ? 'Y' : 'N')+(preventAutoHideResult)}
+        />
       </View>
     )
   }
