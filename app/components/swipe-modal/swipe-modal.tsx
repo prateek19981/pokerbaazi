@@ -1,11 +1,12 @@
 import React, { FunctionComponent, memo, useEffect, useRef, useState } from 'react'
-import { Animated, Easing, Modal, Text, TouchableWithoutFeedback, View } from 'react-native'
+import { Animated, Easing, Text, TouchableWithoutFeedback, View } from 'react-native'
 import { PanGestureHandler, State } from 'react-native-gesture-handler'
 import { styles } from './swipe-modal.styles'
 import { Device } from '@utils'
 import { colors } from '@theme'
 import { SwipeModalProps } from './swipe-modal.props'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import Modal from 'react-native-modal'
 
 export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   const {
@@ -28,6 +29,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   const maxGestureAnimationValue = (horizontal ? Device.screenWidth : Device.screenHeight) - animationOffset
   const gestureX = useRef(new Animated.Value(maxGestureAnimationValue)).current
   const gestureY = useRef(new Animated.Value(maxGestureAnimationValue)).current
+  const scale = useRef(new Animated.Value(1)).current
   const [showModal, setShowModal] = useState(isVisible)
   const translateInterpolationConfig = useRef({
     inputRange: [0, maxGestureAnimationValue],
@@ -52,6 +54,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   ).current
 
   const open = () => {
+    scale.setValue(1)
     setShowModal(true)
     Animated.timing(horizontal ? gestureX : gestureY, {
       toValue: 0,
@@ -68,6 +71,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
       easing: Easing.inOut(Easing.ease),
       useNativeDriver: true,
     }).start(() => {
+      scale.setValue(0)
       setShowModal(false)
       onModalHide && onModalHide()
     })
@@ -96,45 +100,39 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   }, [isVisible])
 
   return (
-    <Modal visible={showModal} transparent={true}>
-      <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['top', 'bottom'] : []}>
-        <Animated.View
-          style={[{ flex: 1, justifyContent: 'center', opacity, backgroundColor: backdropColor }, containerStyle]}
+    <Animated.View style={[styles.Container, { opacity, transform: [{ scale }], backgroundColor: backdropColor }]}>
+      <SafeAreaView style={[styles.SubContainer, containerStyle]} edges={Device.isIOS ? ['top', 'bottom'] : []}>
+        <TouchableWithoutFeedback onPress={onBackdropPress}>
+          <View style={styles.ModalBackground} />
+        </TouchableWithoutFeedback>
+        <PanGestureHandler
+          onGestureEvent={enableSwipe ? handleGestureEvent : null}
+          onHandlerStateChange={enableSwipe ? handleGestureStateChange : null}
         >
-          <TouchableWithoutFeedback onPress={onBackdropPress}>
-            <View style={styles.ModalBackground} />
-          </TouchableWithoutFeedback>
-          <PanGestureHandler
-            onGestureEvent={enableSwipe ? handleGestureEvent : null}
-            onHandlerStateChange={enableSwipe ? handleGestureStateChange : null}
-          >
-            <Animated.View
-              style={[{ transform: [horizontal ? { translateX } : { translateY }] }, contentContainerStyle]}
+          <Animated.View style={[{ transform: [horizontal ? { translateX } : { translateY }] }, contentContainerStyle]}>
+            {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
+            <View
+              style={[
+                {
+                  borderTopLeftRadius: showHeader ? 20 : 0,
+                  borderTopRightRadius: showHeader ? 20 : 0,
+                  overflow: 'hidden',
+                },
+                contentContainerStyle,
+              ]}
             >
-              {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
-              <View
-                style={[
-                  {
-                    borderTopLeftRadius: showHeader ? 20 : 0,
-                    borderTopRightRadius: showHeader ? 20 : 0,
-                    overflow: 'hidden',
-                  },
-                  contentContainerStyle,
-                ]}
-              >
-                {showHeader ? (
-                  <TouchableWithoutFeedback onPress={close}>
-                    <View style={styles.ModalHeaderContainer}>
-                      <Text style={styles.ModalHeaderTitle}> {title} </Text>
-                    </View>
-                  </TouchableWithoutFeedback>
-                ) : null}
-                {children}
-              </View>
-            </Animated.View>
-          </PanGestureHandler>
-        </Animated.View>
+              {showHeader ? (
+                <TouchableWithoutFeedback onPress={close}>
+                  <View style={styles.ModalHeaderContainer}>
+                    <Text style={styles.ModalHeaderTitle}> {title} </Text>
+                  </View>
+                </TouchableWithoutFeedback>
+              ) : null}
+              {children}
+            </View>
+          </Animated.View>
+        </PanGestureHandler>
       </SafeAreaView>
-    </Modal>
+    </Animated.View>
   )
 })

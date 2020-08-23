@@ -5,8 +5,13 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
+    position: 'absolute',
+    zIndex: 10,
+    height: Device.windowHeight,
+    width: Device.windowWidth,
   } as ViewStyle,
 
+  SubContainer: { flex: 1, justifyContent: 'center' },
   ModalBackground: {
     position: 'absolute',
     top: 0,

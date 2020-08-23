@@ -27,7 +27,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
     const profitLossData = table && table.userProfitList
 
     useEffect(() => {
-      ;(async () => {
+      (async () => {
         if (table && visible) {
           await table.getProfitLossDetails()
           await table.getUserStatistics()
