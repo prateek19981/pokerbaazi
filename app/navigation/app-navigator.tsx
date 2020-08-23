@@ -56,6 +56,7 @@ import { Storybook } from '../../storybook'
 
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
+import config from '@config'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -136,12 +137,18 @@ const RootStack = observer(() => {
       initialRouteName={rootStore.isLoggedIn ? 'LobbyNavigator' : 'AppDebug'}
       screenOptions={{ headerShown: false }}
     >
-      {!rootStore.isLoggedIn ? (
+      {!config.IS_RELEASE && (
         <>
           <Stack.Screen name="AppDebug" component={AppDebug}/>
           <Stack.Screen name="Storybook" component={Storybook}/>
-          <Stack.Screen name="WebView" component={WebView}/>
-          <Stack.Screen name="GuestAutoLogout" component={GuestAutoLogout}/>
+        </>
+      )}
+
+      {!rootStore.isLoggedIn ? (
+        <>
+          {!rootStore.autoLogout && (
+            <Stack.Screen name="GuestAutoLogout" component={GuestAutoLogout}/>
+          )}
 
           <Stack.Screen name="GuestLoginUsername" component={GuestLoginUsername}/>
           <Stack.Screen name="GuestLoginPassword" component={GuestLoginPassword}/>
@@ -189,6 +196,8 @@ const RootStack = observer(() => {
           <Stack.Screen name="TableModalTourneyRebuy" component={TableModalTourneyRebuy}/>
         </>
       )}
+
+      <Stack.Screen name="WebView" component={WebView}/>
 
     </Stack.Navigator>
   )
