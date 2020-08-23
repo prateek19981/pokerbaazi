@@ -4,10 +4,7 @@ import { colors, fonts } from '@theme'
 const screen = Dimensions.get('window')
 
 export const styles = StyleSheet.create({
-  Container: {
-    justifyContent: 'flex-end',
-    margin: 0,
-  },
+  Container: { flex: 1, width: 400, alignSelf: 'flex-end' },
   BgContainer: {
     flex: 1,
     backgroundColor: colors.palette.blue112,

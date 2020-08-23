@@ -4,6 +4,7 @@ export const styles = StyleSheet.create({
   Container: {
     width: 32,
     height: 32,
+    borderRadius: 32,
   } as ViewStyle,
   Avatar: {
     width: '100%',

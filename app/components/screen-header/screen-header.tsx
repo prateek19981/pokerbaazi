@@ -34,11 +34,12 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = props => {
   )
 
   const getUserAvatarComponent = () => (
-    <IconAvatar
-      icon={avatarImage}
-      style={styles.IconAvatar}
+    <TouchableOpacity
+      activeOpacity={0.6}
       onPress={onUserAvatarPress || (() => navigation.dispatch(DrawerActions.toggleDrawer()))}
-    />
+    >
+      <IconAvatar icon={avatarImage} style={styles.IconAvatar}/>
+    </TouchableOpacity>
   )
 
   const getTitleComponent = () => ({

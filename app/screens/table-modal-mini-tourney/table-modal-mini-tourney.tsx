@@ -46,8 +46,8 @@ export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo
   return (
     <SwipeModal
       isVisible={visible}
-      onBackdropPress={() => onCloseModal && onCloseModal()}
-      onModalHide={() => onCloseModal && onCloseModal()}
+      onBackdropPress={onCloseModal}
+      onModalHide={onCloseModal}
       showHeader={false}
       horizontal={true}
       contentContainerStyle={{ flex: 1, width: 300, alignSelf: 'flex-end' }}

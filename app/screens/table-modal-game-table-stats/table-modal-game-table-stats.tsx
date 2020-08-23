@@ -10,6 +10,7 @@ import { ModalGameTableStatsProps } from './table-modal-game-table-stats.props'
 import { useStores } from '@models'
 import { Device } from '@utils'
 import { prop } from 'ramda'
+import { SwipeModal } from '@components'
 
 const stats = require('./assets/stats.png')
 
@@ -26,7 +27,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
     const profitLossData = table && table.userProfitList
 
     useEffect(() => {
-      (async () => {
+      ;(async () => {
         if (table && visible) {
           await table.getProfitLossDetails()
           await table.getUserStatistics()
@@ -72,21 +73,13 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
     }
 
     return (
-      <Modal
-        backdropColor={colors.palette.black99}
-        useNativeDriver={false}
+      <SwipeModal
         isVisible={visible}
-        backdropOpacity={1}
-        backdropTransitionOutTiming={0}
-        swipeDirection={['right']}
-        scrollOffset={10}
-        propagateSwipe
-        hideModalContentWhileAnimating={true}
-        onSwipeComplete={onCloseModal}
-        animationIn={'slideInRight'}
-        animationOut={'slideOutRight'}
         onBackdropPress={onCloseModal}
-        style={styles.Container}
+        onModalHide={onCloseModal}
+        showHeader={false}
+        horizontal={true}
+        contentContainerStyle={styles.Container}
       >
         <SafeAreaView style={styles.BgContainer} edges={Device.isIOS ? ['top'] : []}>
           <View>
@@ -234,7 +227,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
             </View>
           </View>
         </SafeAreaView>
-      </Modal>
+      </SwipeModal>
     )
   }),
 )

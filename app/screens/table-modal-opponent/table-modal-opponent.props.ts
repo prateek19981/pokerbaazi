@@ -15,6 +15,11 @@ export interface TableModalOpponentProps {
   onCloseModal?: () => void
 
   /**
+   * User avatar press callback.
+   */
+  onUserAvatarPress?: () => void
+
+  /**
    * Visibility of popup.
    */
   visible: boolean

@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react'
-import { StatusBar, Alert } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import { Alert, StatusBar } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs"
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { Device, hash } from '@utils'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
@@ -30,17 +30,26 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
 
   const store = useStores()
   const navigation = useNavigation()
+
   const [tablesIds, setTablesIds] = useState([])
 
   const self = useRef({
     timer: null,
-    tablesIds: []
+    tablesIds: [],
   }).current
 
   self.tablesIds = tablesIds
 
   useEffect(() => {
-    const cleanup = () => {
+    (async () => {
+      try {
+        const tableId = await store.createGameTableConnection(roomId, tournamentId, serverId, gameType)
+        setTablesIds([String(tableId)])
+      } catch (error) {
+        console.error('Error at createGameTableConnection: ', error)
+      }
+    })()
+    return () => {
       if (self.timer) {
         clearTimeout(self.timer)
       }
@@ -49,28 +58,10 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
         const table = store.GameTables.get(tablesId)
 
         store.removeGameTableConnection(
-          hash(`table-${table.roomId}-${table.tournamentId}-${table.serverId}-${table.gameType}`)
+          hash(`table-${table.roomId}-${table.tournamentId}-${table.serverId}-${table.gameType}`),
         )
       })
     }
-
-    return cleanup
-  }, [])
-
-  useEffect(() => {
-    (async () => {
-      try {
-        const tableId = await store.createGameTableConnection(
-          +roomId,
-          +tournamentId,
-          +serverId,
-          +gameType
-        )
-        setTablesIds([String(tableId)])
-      } catch (error) {
-        console.error('Error at joinSpectatorHandler: ', error)
-      }
-    })()
   }, [])
 
   const onCreateSimilarTable = async () => {
@@ -89,7 +80,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
             navigation.navigate(getTableName(similarTableId))
           }, 200)
         } else {
-          Alert.alert("Didn't find a similar table")
+          Alert.alert('Didn\'t find a similar table')
         }
       }
     } catch (error) {
@@ -98,25 +89,25 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
   }
 
   return (
-    <SafeAreaView
-      style={styles.Container}
-      edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
-    >
-      <StatusBar hidden={true} />
-      {!!tablesIds.length && (
-        <Tab.Navigator
-          tabBar={props => <TabBar {...props} onCreateTable={onCreateSimilarTable} />}
-        >
-          {tablesIds.map((tableId, index) => (
-            <Tab.Screen
-              key={`table-${index}`}
-              name={getTableName(tableId)}
-              initialParams={{ tableId }}
-              component={Table}
-            />
-          ))}
-        </Tab.Navigator>
-      )}
-    </SafeAreaView>
+    <>
+      <StatusBar hidden={true} animated={true}/>
+      <SafeAreaView
+        style={styles.Container}
+        edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
+      >
+        {!!tablesIds.length && (
+          <Tab.Navigator tabBar={props => <TabBar {...props} onCreateTable={onCreateSimilarTable}/>}>
+            {tablesIds.map((tableId, index) => (
+              <Tab.Screen
+                key={`table-${index}`}
+                name={getTableName(tableId)}
+                initialParams={{ tableId }}
+                component={Table}
+              />
+            ))}
+          </Tab.Navigator>
+        )}
+      </SafeAreaView>
+    </>
   )
 }

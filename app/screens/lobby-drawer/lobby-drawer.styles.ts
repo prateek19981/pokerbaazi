@@ -5,13 +5,20 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.greyFA,
+    backgroundColor: colors.palette.white, // Should match the color of StausBar icons
+  } as ViewStyle,
+
+  Divider: {
+    // height: 5,
+    // backgroundColor: '#144354',
+    // backgroundColor: 'red',
   } as ViewStyle,
 
   UserInfoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingBottom: 24
+    paddingTop: 24,
+    paddingBottom: 24,
   } as ViewStyle,
 
   AvatarImage: {
