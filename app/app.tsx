@@ -34,7 +34,17 @@ import { observer } from 'mobx-react-lite'
 
 enableScreens()
 
-SplashScreen.preventAutoHideAsync().then().catch()
+let preventAutoHideResult = ''
+
+;(async () => {
+  preventAutoHideResult += 'B'
+  await SplashScreen.preventAutoHideAsync()
+  preventAutoHideResult += 'E'
+})()
+
+SplashScreen.preventAutoHideAsync()
+  .then((arg) => { preventAutoHideResult += 'THEN: ' + JSON.stringify(arg) })
+  .catch((err) => { preventAutoHideResult += 'CATCH: ' + JSON.stringify(err) })
 
 YellowBox.ignoreWarnings([
   'componentWillMount is deprecated',
@@ -75,7 +85,7 @@ const App: React.FunctionComponent = observer(() => {
   // Init #1: fonts, icons, theme and the root store
   useEffect(() => {
     (async () => {
-      SplashScreen.preventAutoHideAsync()
+      // SplashScreen.preventAutoHideAsync()
       await initFonts()
       await initIcons()
       await initTheme(setRootTheme)
@@ -100,7 +110,7 @@ const App: React.FunctionComponent = observer(() => {
     return (
       <View style={{ width: 500, height: 500, backgroundColor: red, alignItems: 'center', justifyContent: 'center' }}>
         <Text style={{ fontSize: 32, color: white }}>
-          {rootTheme ? 'Y' : 'N'}{rootStore ? 'Y' : 'N'}{rootStore && rootStore.isSessionVerified ? 'Y' : 'N'}
+          {rootTheme ? 'Y' : 'N'}{rootStore ? 'Y' : 'N'}{rootStore && rootStore.isSessionVerified ? 'Y' : 'N'}{'-'}{preventAutoHideResult}
         </Text>
       </View>
     )

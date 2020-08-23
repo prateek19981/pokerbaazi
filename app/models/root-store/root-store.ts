@@ -1,11 +1,11 @@
 import { flow, getEnv, IModelType, Instance, SnapshotOrInstance, SnapshotOut, types } from 'mobx-state-tree'
 import { Environment } from '../environment'
-import { Storage } from '@utils'
 import { UserInformationModel, userInformationModelDefaultValue } from '../user-info'
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
 import { GameTableModel } from '../game-table'
 import { LobbyConnector, LoginConnector } from '@services'
+import { Storage } from '@utils'
 
 export const SECURE_STORAGE_USER_DATA = 'USER_DATA'
 
@@ -103,7 +103,7 @@ export const RootStoreModel = types
     sessionId: types.maybe(types.string),
     isLoggedIn: types.boolean,
     isLoading: types.boolean,
-    autoLogout: types.number,
+    autoLogout: types.boolean,
     userId: types.maybe(types.number),
     loginError: types.string,
     UserInfoStore: types.optional(
@@ -139,13 +139,16 @@ export const RootStoreModel = types
   }))
   .actions(self => ({
     setAutoLogout() {
-      self.autoLogout = new Date().getHours() + new Date().getMinutes()
+      console.log('Calling setAutoLogout')
+
+      // self.autoLogout = new Date().getHours() + new Date().getMinutes()
       self.setData({
         sessionId: '',
         authToken: '',
         userId: -1,
-        isLoggedIn: false,
         loginError: '',
+        isLoggedIn: false,
+        autoLogout: true,
       })
 
       removeLastUserDataAsync(SECURE_STORAGE_USER_DATA).catch(err => console.error(err))
@@ -189,9 +192,10 @@ export const RootStoreModel = types
               sessionId: loginSocketResponse.sessionId,
               authToken,
               userId,
-              isLoggedIn: true,
-              isLoading: false,
               loginError: '',
+              isLoggedIn: true,
+              autoLogout: false,
+              isLoading: false,
             })
           }
 
@@ -202,11 +206,8 @@ export const RootStoreModel = types
           })
 
           yield lobbyConnector.getSocket()
-          const logoutListener = () => {
-            self.setAutoLogout()
-            lobbyConnector.removeListener('logout', logoutListener)
-          }
-          lobbyConnector.on('logout', logoutListener)
+
+          lobbyConnector.once('logout', () => self.setAutoLogout())
         } else {
           self.setLoginError('Login failed. Please try later')
           self.setIsLoading(false)
@@ -220,6 +221,7 @@ export const RootStoreModel = types
       const userData = yield getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
       const sessionId = userData.sessionId
       const userId = userData.userId
+
       if (sessionId && userId) {
         const lobbyConnector = getEnv(self).getLobbyConnector({
           SESSION_ID: sessionId,
@@ -237,8 +239,9 @@ export const RootStoreModel = types
           self.setData({
             sessionId,
             userId: +userId,
-            isLoggedIn: true,
             loginError: '',
+            isLoggedIn: true,
+            autoLogout: false,
             isSessionVerified: true,
           })
           // lobbyConnector.closeSocket()
@@ -250,8 +253,9 @@ export const RootStoreModel = types
           self.setData({
             sessionId: '',
             userId: -1,
-            isLoggedIn: false,
             loginError: '',
+            isLoggedIn: false,
+            autoLogout: false,
             isSessionVerified: true,
           })
           lobbyConnector.closeSocket()
@@ -259,6 +263,7 @@ export const RootStoreModel = types
         }
         try {
           const socket = yield lobbyConnector.getSocket()
+          lobbyConnector.once('logout', () => self.setAutoLogout())
           if (socket.connected) listener()
           else errorListener()
         } catch (err) {
@@ -279,8 +284,10 @@ export const RootStoreModel = types
             sessionId: '',
             authToken: '',
             userId: -1,
-            isLoggedIn: false,
             loginError: '',
+            isLoggedIn: false,
+            autoLogout: false,
+            isSessionVerified: true,
           })
           getEnv(self).removeLobbyConnector()
         } else {
