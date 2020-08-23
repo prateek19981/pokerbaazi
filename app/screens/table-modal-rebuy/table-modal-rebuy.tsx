@@ -6,20 +6,21 @@ import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import Modal from 'react-native-modal'
 import { colors } from '@theme'
 import { useStores } from '@models'
+import { SwipeModal } from '@components'
 
 export const TableModalRebuy: Component<TableModalRebuyProps> = memo(props => {
+  const { visible, onCloseModal, routeKey, tableId } = props
   const [progressPercents, setProgressPercents] = useState(0)
   const store = useStores()
-  const tableId = props.tableId
   const table = store.GameTables.get(tableId)
   const userInfo = store.UserInfoStore
   const sendRebuyReq = async () => {
     await table.reBuyChips()
-    props.toggleModal()
+    onCloseModal && onCloseModal()
   }
   const sendDoubleRebuyReq = async () => {
     // await table.autoReBuyUserChips()
-    props.toggleModal()
+    onCloseModal && onCloseModal()
   }
   useEffect(() => {
     let timeout
@@ -28,8 +29,8 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(props => {
         setProgressPercents(prevState => prevState + 5)
       }, 1000)
     } else {
-      props.visible && setProgressPercents(0)
-      props.visible && props.toggleModal()
+      visible && setProgressPercents(0)
+      onCloseModal && onCloseModal()
     }
 
     return () => {
@@ -38,23 +39,12 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(props => {
   }, [progressPercents])
 
   return (
-    <Modal
-      backdropColor={colors.palette.black90}
-      useNativeDriver={false}
-      isVisible={props.visible}
-      onBackdropPress={() => {
-        props.toggleModal()
-      }}
-      onSwipeComplete={() => {
-        props.toggleModal()
-      }}
-      backdropOpacity={1}
-      backdropTransitionOutTiming={0}
-      swipeDirection={['down']}
-      scrollOffset={10}
-      propagateSwipe={true}
-      hideModalContentWhileAnimating={true}
-      style={styles.Modal}
+    <SwipeModal
+      isVisible={visible}
+      onBackdropPress={onCloseModal}
+      onModalHide={onCloseModal}
+      showHeader={false}
+      containerStyle={styles.Modal}
     >
       <View style={styles.Container}>
         <View style={styles.Header}>
@@ -79,7 +69,7 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(props => {
               <Text style={styles.ProgressNumber}>{progressPercents / 5}</Text>
             </View>
           </View>
-          {props.routeKey === 'Re-buy' ? (
+          {routeKey === 'Re-buy' ? (
             <View style={styles.TopUpContainer}>
               <Text style={styles.TopUpTitleText}>Re-buy Cost:</Text>
               <Text style={[styles.TopUpText, styles.TopUpAmt]}>2,500 (10K Chips)</Text>
@@ -97,7 +87,7 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(props => {
             </View>
           )}
 
-          {props.routeKey === 'Re-buy' ? (
+          {routeKey === 'Re-buy' ? (
             <View style={styles.TopUpButtonContainer}>
               <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={() => {}}>
                 <Text style={styles.TopUpButtonText}>Rebuy</Text>
@@ -115,6 +105,6 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(props => {
           )}
         </View>
       </View>
-    </Modal>
+    </SwipeModal>
   )
 })

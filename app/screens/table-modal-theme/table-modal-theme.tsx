@@ -5,6 +5,7 @@ import Modal from 'react-native-modal'
 import { colors } from '@theme'
 import { ModalThemeProps } from './table-modal-theme.props'
 import { Storage } from '@utils'
+import { SwipeModal } from '@components'
 
 const sheart13 = require('./assets/heart-13.png')
 const club4 = require('./assets/club-4.png')
@@ -39,6 +40,7 @@ const cardBackTabItems = [
 ]
 
 export const TableModalTheme: Component<ModalThemeProps> = props => {
+  const { visible, onCloseModal } = props
   const [themeItemsList, setThemeItemsList] = useState(themeTabItems)
   const [cardsItemsList, setCardsItemsList] = useState(cardsTabItems)
   const [cardBackItemsList, setCardBackItemsList] = useState(cardBackTabItems)
@@ -62,7 +64,7 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
     await Storage.save('themeItemsList', themeItemsList, true)
     await Storage.save('cardsItemsList', cardsItemsList, true)
     await Storage.save('cardBackItemsList', cardBackItemsList, true)
-    props.toggleModal()
+    onCloseModal && onCloseModal()
   }
 
   const resetThemes = async () => {
@@ -125,7 +127,7 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <Image style={styles.SmallTableImg} source={smallTable}/>
+            <Image style={styles.SmallTableImg} source={smallTable} />
           </View>
           <View style={styles.ThemesItems}>
             <Text style={styles.ThemesLabel}>{item.name}</Text>
@@ -145,7 +147,7 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <Image style={styles.SmallTableImg} source={cardImageSources[index]}/>
+            <Image style={styles.SmallTableImg} source={cardImageSources[index]} />
           </View>
           <View style={styles.ThemesItems}>
             <Text style={styles.ThemesLabel}>{item.name}</Text>
@@ -165,7 +167,7 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <Image style={styles.SmallTableImg} source={smallTable}/>
+            <Image style={styles.SmallTableImg} source={smallTable} />
           </View>
           <View style={styles.ThemesItems}>
             <Text style={styles.ThemesLabel}>{item.name}</Text>
@@ -214,38 +216,27 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
     }
   }
   return (
-    <Modal
-      backdropColor={colors.palette.black90}
-      useNativeDriver={false}
-      isVisible={props.visible}
-      backdropOpacity={1}
-      backdropTransitionOutTiming={0}
-      swipeDirection={['down']}
-      scrollOffset={10}
-      propagateSwipe={true}
-      hideModalContentWhileAnimating={true}
-      onSwipeComplete={() => {
-        props.toggleModal()
-      }}
-      onBackdropPress={() => {
-        props.toggleModal()
-      }}
-      style={styles.Modal}
+    <SwipeModal
+      isVisible={visible}
+      onBackdropPress={onCloseModal}
+      onModalHide={onCloseModal}
+      showHeader={false}
+      containerStyle={styles.Modal}
     >
       <View style={styles.Container}>
         <View style={styles.Header}>
-          <View style={styles.Nodge}/>
+          <View style={styles.Nodge} />
           <Text style={styles.Title}>Table Themes</Text>
         </View>
         <View style={styles.ContentContainer}>
           <View style={styles.TableView}>
-            <Image source={smallTable1}/>
+            <Image source={smallTable1} />
             <View style={styles.CardView}>
-              <Image source={spade14}/>
-              <Image source={club4small}/>
-              <Image source={spade14}/>
-              <Image source={club4small}/>
-              <Image source={spade14}/>
+              <Image source={spade14} />
+              <Image source={club4small} />
+              <Image source={spade14} />
+              <Image source={club4small} />
+              <Image source={spade14} />
             </View>
           </View>
           <View style={styles.TabContainer}>
@@ -257,7 +248,7 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
                 onPress={() => updateTabActiveItems(index)}
               >
                 <Text style={styles.TabItems}>{item.name}</Text>
-                {item.isActive ? <View style={styles.BlueBarView}/> : null}
+                {item.isActive ? <View style={styles.BlueBarView} /> : null}
               </TouchableOpacity>
             ))}
           </View>
@@ -265,6 +256,6 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
         </View>
         <View style={styles.Bottom}>{renderFooter()}</View>
       </View>
-    </Modal>
+    </SwipeModal>
   )
 }

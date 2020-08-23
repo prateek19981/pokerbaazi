@@ -1,10 +1,5 @@
 export interface ModalTournamentBreakProps {
   /**
-   * Function to close modal.
-   */
-  onClose?: () => void
-
-  /**
    * Value of break time
    */
   breakTime?: number
@@ -27,7 +22,7 @@ export interface ModalTournamentBreakProps {
   /**
    * Function to toggle visible state of modal.
    */
-  toggleModal: () => void
+  onCloseModal: () => void
 
   /**
    * Table identifier to send request.

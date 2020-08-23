@@ -18,10 +18,10 @@ export const styles = StyleSheet.create({
   },
   BalanceValue: {
     fontSize: 17,
-    paddingLeft: 5
+    paddingLeft: 5,
   },
   BalanceChips: {
-    marginLeft: 15
+    marginLeft: 15,
   },
   Header: {
     borderBottomColor: colors.palette.black15,
@@ -85,9 +85,6 @@ export const styles = StyleSheet.create({
     borderTopRightRadius: 40,
   },
   Modal: {
-    backgroundColor: colors.palette.transparent,
-    flex: 1,
     justifyContent: 'flex-end',
-    margin: 0,
   },
 })

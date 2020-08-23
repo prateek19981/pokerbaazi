@@ -3,6 +3,7 @@ import { Device } from '@utils'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { IconFooter } from '../components'
+import { Text } from 'react-native'
 
 import { CashierMain, LobbyDrawer, LobbyExploreStub, LobbyHome, LobbyMoreStub, LobbyRewardsStub } from '../screens'
 
@@ -27,28 +28,34 @@ const tabBarOptions = {
   activeTintColor: '#041B67',
   inactiveTintColor: 'gray',
   allowFontScaling: false,
+  showLabel: false,
   adaptive: false,
   // We hide action bar on Android, but our bottom tabs is thinking that
   // action bar is still there, so we need to suppress notches on Android.
   // We can also use <SafeAreaView> wrapper around <LobbyTabs.Navigator>,
   // as recommended here:
-  safeAreaInsets: {
-    bottom: Device.isIOS ? null : 0,
-  },
+  // safeAreaInsets: {
+  //   bottom: Device.isIOS ? null : 0,
+  // },
   tabStyle: {
-    marginTop: 6,
-    height: 60,
+    height: 55,
   },
+  iconStyle: {},
   labelStyle: {
     fontSize: 10,
-    marginBottom: 15,
+    lineHeight: 20,
   },
-  style: { height: 70 },
+  style: {
+    justifyContent: 'flex-start',
+  },
 }
 
-const getTabOptions = (icon) => {
+const getTabOptions = (icon, label) => {
   return {
-    tabBarIcon: ({ focused }) => <IconFooter icon={icon} active={focused}/>,
+    tabBarIcon: ({ focused }) => <>
+      <IconFooter style={tabBarOptions.iconStyle} icon={icon} active={focused}/>
+      <Text style={[tabBarOptions.labelStyle, { color: focused ? tabBarOptions.activeTintColor : tabBarOptions.inactiveTintColor }]}>{label}</Text>
+    </>,
   }
 }
 
@@ -58,11 +65,11 @@ const Drawer = createDrawerNavigator()
 const LobbyTabsNavigator = () => {
   return (
     <LobbyTabs.Navigator tabBarOptions={tabBarOptions}>
-      <LobbyTabs.Screen name="Home" component={LobbyHome} options={getTabOptions('home')}/>
-      <LobbyTabs.Screen name="Rewards" component={LobbyRewardsStub} options={getTabOptions('rewards')}/>
-      <LobbyTabs.Screen name="Explore" component={LobbyExploreStub} options={getTabOptions('explore')}/>
-      <LobbyTabs.Screen name="Cashier" component={CashierMain} options={getTabOptions('cashier')}/>
-      <LobbyTabs.Screen name="More" component={LobbyMoreStub} options={getTabOptions('more')}/>
+      <LobbyTabs.Screen name="Home" component={LobbyHome} options={getTabOptions('home', 'Home')}/>
+      <LobbyTabs.Screen name="Rewards" component={LobbyRewardsStub} options={getTabOptions('rewards', 'Rewards')}/>
+      <LobbyTabs.Screen name="Explore" component={LobbyExploreStub} options={getTabOptions('explore', 'Explore')}/>
+      <LobbyTabs.Screen name="Cashier" component={CashierMain} options={getTabOptions('cashier', 'Cashier')}/>
+      <LobbyTabs.Screen name="More" component={LobbyMoreStub} options={getTabOptions('more', 'More')}/>
     </LobbyTabs.Navigator>
   )
 }

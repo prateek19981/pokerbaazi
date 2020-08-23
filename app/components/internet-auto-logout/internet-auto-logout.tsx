@@ -1,20 +1,15 @@
 import * as React from 'react'
 import { Image, Text, View, StatusBar } from 'react-native'
-import { styles } from './device-auth.styles'
+import { styles } from './internet-auto-logout.styles'
 import { useNavigation } from '@react-navigation/native'
 
-const deviceAuth = require('./assets/device-auth.png')
+const internetAutoLogout = require('./assets/device-auth.png')
 
-export interface DeviceAuthProps {
+export interface InternetAutoLogoutProps {
 
 }
 
-/**
- * React.FunctionComponent for your hook(s) needs
- *
- * Component description here for TypeScript tips.
- */
-export const DeviceAuth: React.FunctionComponent<DeviceAuthProps> = () => {
+export const InternetAutoLogout: React.FunctionComponent<InternetAutoLogoutProps> = () => {
   // const { connectionStatus } = props
   const navigation = useNavigation()
   return (
@@ -22,7 +17,7 @@ export const DeviceAuth: React.FunctionComponent<DeviceAuthProps> = () => {
       <StatusBar hidden={true}/>
       <Image
         style={styles.DeviceAuthImage}
-        source={deviceAuth}
+        source={internetAutoLogout}
       />
       <Text style={styles.ErrorTitle}>Multiple Login Found</Text>
       <Text style={styles.ErrorDetail}>
@@ -30,14 +25,7 @@ export const DeviceAuth: React.FunctionComponent<DeviceAuthProps> = () => {
       </Text>
       <Text style={styles.ErrorDetail}>
         please{' '}
-        <Text
-          onPress={() => {
-            navigation.navigate('GuestLoginUsername')
-          }}
-          style={styles.TryAgain}
-        >
-          login
-        </Text>
+        <Text onPress={() => { navigation.navigate('GuestLoginUsername') }} style={styles.TryAgain}>login</Text>
         {' '}here
       </Text>
     </View>

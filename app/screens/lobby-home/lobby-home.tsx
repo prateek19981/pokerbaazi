@@ -75,10 +75,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         InteractionManager.runAfterInteractions(() => {
           switch (preset) {
             case 'cash-games':
-              navigation.navigate('MainCashGames')
+              navigation.navigate('HomeCashGames')
               break
             case 'tournaments':
-              navigation.navigate('MainTourneys')
+              navigation.navigate('HomeTourneys')
               break
             default:
               break

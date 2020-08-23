@@ -14,6 +14,7 @@ import { BlindList } from './components/blind-list/blind-list'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { TableModalMiniTourneyProps } from './table-modal-mini-tourney.props'
 import { useFocusEffect } from '@react-navigation/native'
+import { SwipeModal } from '@components'
 
 const tournamentId = 411626
 const serverId = 2
@@ -23,6 +24,7 @@ const serverURL = 'prodtour2.pokerbaazi.com:80'
 const Tab = createMaterialTopTabNavigator()
 
 export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo(props => {
+  const { visible, onCloseModal } = props
   const store = useStores()
   const unsubscribe = useRef(null)
   const MainTourneyDetails = store.TourneyStore.MainTourneyDetails
@@ -42,47 +44,33 @@ export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo
   })
 
   return (
-    <Modal
-      backdropColor={colors.palette.black90}
-      useNativeDriver={false}
-      isVisible={props.visible}
-      backdropOpacity={1}
-      backdropTransitionOutTiming={0}
-      swipeDirection={['right']}
-      scrollOffset={10}
-      propagateSwipe={true}
-      hideModalContentWhileAnimating={true}
-      onSwipeComplete={() => {
-        props.toggleModal()
-      }}
-      animationIn={'slideInRight'}
-      animationOut={'slideOutRight'}
-      onBackdropPress={() => {
-        props.toggleModal()
-      }}
-      style={styles.Modal}
+    <SwipeModal
+      isVisible={visible}
+      onBackdropPress={onCloseModal}
+      onModalHide={onCloseModal}
+      showHeader={false}
+      horizontal={true}
+      contentContainerStyle={{ flex: 1, width: 300, alignSelf: 'flex-end' }}
     >
-      <SafeAreaView style={styles.MiniTourneyContainer} edges={Device.isIOS ? ['top'] : []}>
-        <TourneyHeader />
-        <View style={styles.BottomContainer}>
-          <Tab.Navigator
-            initialLayout={styles.BottomNavigator}
-            tabBarOptions={{
-              activeTintColor: colors.palette.white,
-              style: Device.isIOS ? styles.TabBarIOS : styles.TabBarAndroid,
-              indicatorStyle: styles.Indicator,
-              inactiveTintColor: colors.palette.white,
-              labelStyle: styles.TabBarLabel,
-              pressColor: 'transparent',
-            }}
-          >
-            <Tab.Screen name="Ranking" component={RankingList} />
-            <Tab.Screen name="Prize" component={PrizeList} />
-            <Tab.Screen name="Tables" component={TableList} />
-            <Tab.Screen name="Blinds" component={BlindList} />
-          </Tab.Navigator>
-        </View>
-      </SafeAreaView>
-    </Modal>
+      <TourneyHeader />
+      <View style={styles.BottomContainer}>
+        <Tab.Navigator
+          initialLayout={styles.BottomNavigator}
+          tabBarOptions={{
+            activeTintColor: colors.palette.white,
+            style: Device.isIOS ? styles.TabBarIOS : styles.TabBarAndroid,
+            indicatorStyle: styles.Indicator,
+            inactiveTintColor: colors.palette.white,
+            labelStyle: styles.TabBarLabel,
+            pressColor: 'transparent',
+          }}
+        >
+          <Tab.Screen name="Ranking" component={RankingList} />
+          <Tab.Screen name="Prize" component={PrizeList} />
+          <Tab.Screen name="Tables" component={TableList} />
+          <Tab.Screen name="Blinds" component={BlindList} />
+        </Tab.Navigator>
+      </View>
+    </SwipeModal>
   )
 })

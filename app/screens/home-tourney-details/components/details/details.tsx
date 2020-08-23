@@ -196,7 +196,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
 
             <TouchableOpacity
               activeOpacity={buttonActiveOpacity}
-              onPress={() => navigation.navigate('MainTourneyBlindsModal')}
+              onPress={() => navigation.navigate('HomeTourneyBlindsModal')}
             >
               <View style={styles.SecondBottomButtonContentContainer}>
                 <Text style={styles.LinkText}> Blind Structure </Text>

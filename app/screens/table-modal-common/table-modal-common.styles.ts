@@ -2,12 +2,6 @@ import { StyleSheet } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  Modal: {
-    backgroundColor: colors.palette.transparent,
-    flex: 1,
-    justifyContent: 'center',
-    margin: 0,
-  },
   Wrapper: {
     backgroundColor: colors.palette.black67,
     height: '100%',

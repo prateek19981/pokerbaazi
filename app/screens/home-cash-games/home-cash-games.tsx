@@ -17,7 +17,8 @@ import { ScreenHeader } from '../../components/screen-header/screen-header'
 
 const buttonActiveOpacity = 0.6
 
-export interface MainCashGamesProps {}
+export interface HomeCashGamesProps {
+}
 
 const customProps = {
   title: 'Cash Games',
@@ -48,7 +49,7 @@ const dropDownData = [
   },
 ]
 
-export const HomeCashGames: FunctionComponent<MainCashGamesProps> = () => {
+export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
   const [isShowReconnectingLoader] = useState(false)
   const store = useStores()
 

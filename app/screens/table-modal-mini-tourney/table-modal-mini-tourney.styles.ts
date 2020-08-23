@@ -3,12 +3,6 @@ import { Device } from '@utils'
 import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
-  Modal: {
-    justifyContent: 'flex-end',
-    margin: 0,
-    flex: 1,
-  } as ViewStyle,
-
   BottomContainer: {
     flex: 1,
   } as ViewStyle,
