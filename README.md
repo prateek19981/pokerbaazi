@@ -1,7 +1,7 @@
 # NewPokerBase
 ![progress_build](https://img.shields.io/badge/build-progress-orange)
 IOS: 
-![ios_deploy](https://img.shields.io/badge/deploy-success-green)
+![ios_deploy](https://img.shields.io/badge/deploy-failed-red)
 ![ios_test](https://img.shields.io/badge/test-success-green)
 ANDROID: 
 ![android_deploy](https://img.shields.io/badge/deploy-success-green)
