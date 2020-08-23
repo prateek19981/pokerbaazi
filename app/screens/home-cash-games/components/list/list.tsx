@@ -5,7 +5,7 @@ import NetInfo from '@react-native-community/netinfo'
 
 import { styles } from './list.styles'
 import { ListItem } from '../list-item/list-item'
-import { MainCashGamesItemInterface } from '../list-item/list-item.props'
+import { HomeCashGamesItemInterface } from '../list-item/list-item.props'
 import { AnimatedList, InternetError, LoadProgress } from '../../../../components'
 // import { Placeholder } from '../../../../components/placeholder/placeholder'
 import { Device } from '@utils'
@@ -34,12 +34,12 @@ const placeholderData = new Array(numberOfPlaceholders)
   .fill({ isPlaceholder: true })
   .map((el, index) => ({ id: `${index}`, ...el }))
 
-export interface MainCashGamesListProps {
+export interface HomeCashGamesListProps {
   connected: boolean
   groups: CashGamesGroupList
 }
 
-const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => {
+const ListComponent: React.FunctionComponent<HomeCashGamesListProps> = props => {
   const { connected, groups = {} } = props
   const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
   const navigation = useNavigation()
@@ -62,11 +62,11 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
   self.isRefreshing = isRefreshing
   self.connected = connected
 
-  const onPress = useCallback((item: MainCashGamesItemInterface) => {
+  const onPress = useCallback((item: HomeCashGamesItemInterface) => {
     const { isLoading, isRefreshing } = self
 
     if (!isLoading || !isRefreshing) {
-      navigation.navigate('MainCashGamesItemModal', { item })
+      navigation.navigate('HomeCashGamesItemModal', { item })
     }
   }, [])
 
@@ -163,4 +163,4 @@ const ListComponent: React.FunctionComponent<MainCashGamesListProps> = props => 
   )
 }
 
-export const List: React.FunctionComponent<MainCashGamesListProps> = observer(ListComponent)
+export const List: React.FunctionComponent<HomeCashGamesListProps> = observer(ListComponent)

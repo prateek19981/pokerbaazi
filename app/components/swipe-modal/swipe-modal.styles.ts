@@ -12,6 +12,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SubContainer: { flex: 1, justifyContent: 'center' },
+
+  ModalContainer: {},
+
   ModalBackground: {
     position: 'absolute',
     top: 0,

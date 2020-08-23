@@ -105,7 +105,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
               <TouchableOpacity
                 activeOpacity={buttonActiveOpacity}
                 style={styles.ButtonTriggerTable}
-                onPress={() => navigation.navigate('MainTourneyDetailsModal')}
+                onPress={() => navigation.navigate('HomeTourneyDetailsModal')}
               >
                 <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
                 <ArrowForwardIcon height={16} width={16} color={colors.palette.white} />

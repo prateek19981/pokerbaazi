@@ -16,8 +16,8 @@ import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
 import { initFonts, initIcons, initTheme } from '@theme'
-import { canExit, RootNavigator } from '@navigation'
-import { Storage, setRootNavigation, useBackButtonHandler, useNavigationPersistence } from '@utils'
+import { AppNavigator, canExit } from '@navigation'
+import { setRootNavigation, Storage, Device, useBackButtonHandler, useNavigationPersistence } from '@utils'
 import { RootStore, RootStoreProvider, setupRootStore } from '@models'
 import * as SplashScreen from 'expo-splash-screen'
 import { AppUpdate } from '@screens'
@@ -33,6 +33,8 @@ import * as SecureStore from 'expo-secure-store'
 import { observer } from 'mobx-react-lite'
 
 enableScreens()
+
+SplashScreen.preventAutoHideAsync().then()
 
 YellowBox.ignoreWarnings([
   'componentWillMount is deprecated',
@@ -73,7 +75,7 @@ const App: React.FunctionComponent = observer(() => {
   // Init #1: fonts, icons, theme and the root store
   useEffect(() => {
     (async () => {
-      SplashScreen.preventAutoHideAsync()
+      // SplashScreen.preventAutoHideAsync()
       await initFonts()
       await initIcons()
       await initTheme(setRootTheme)
@@ -94,13 +96,18 @@ const App: React.FunctionComponent = observer(() => {
   // with your own loading component if you wish.
   if (!rootTheme || !rootStore || !rootStore.isSessionVerified) return null
 
+  // On Android we use immersive mode, where action bar won't show. Veriable
+  // initialWindowMetrics knows nothing about immersive mode and still thinks
+  // action bar is there. So, we help it improve.
+  if (Device.isAndroid) initialWindowMetrics.insets.bottom = 0
+
   // Otherwise, we're ready to render the app
   // noinspection RequiredAttributes
   return (
     <ThemeProvider theme={rootTheme}>
       <RootStoreProvider value={rootStore}>
         <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
-          <RootNavigator
+          <AppNavigator
             ref={navigationRef}
             initialState={initialNavigationState}
             onStateChange={onNavigationStateChange}

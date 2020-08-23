@@ -10,13 +10,14 @@ import { createNativeStackNavigator, NativeStackNavigationOptions } from 'react-
 
 import {
   AppDebug,
-  AppUpdate,
+  WebView,
   CashierAddCash,
   CashierMain,
   CashierTransactions,
   CashierTransferFunds,
   CashierVerifyAccount,
   CashierWithdrawFunds,
+  GuestAutoLogout,
   GuestLoginPassword,
   GuestLoginUsername,
   GuestOneTimePassword,
@@ -29,12 +30,12 @@ import {
   HomeCashGames,
   HomeCashGamesFilterModal,
   HomeCashGamesItemModal,
-  HomeNavigationModal,
-  HomeOpenFace,
+  HomeTourneys,
   HomeTourneyBlindsModal,
   HomeTourneyDetails,
   HomeTourneyFilterModal,
-  HomeTourneys,
+  HomeOpenFace,
+  HomeNavigationModal,
   TableModalAddon,
   TableModalCommon,
   TableModalGameTableStats,
@@ -47,16 +48,15 @@ import {
   TableModalTourney,
   TableModalTourneyBreak,
   TableModalTourneyRebuy,
-  WebView,
 } from '../screens'
 
 import { LobbyNavigator } from './lobby-navigator'
 import { TableNavigator } from './table-navigator'
+import { Storybook } from '../../storybook'
 
-import { StorybookRoot } from '../../storybook/storybook'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { DeviceAuth } from '../components/device-auth/device-auth'
+import config from '@config'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -70,7 +70,6 @@ import { DeviceAuth } from '../components/device-auth/device-auth'
  */
 export type RootParamList = {
   AppDebug: undefined
-  AppUpdate: undefined
   AutoLogout: undefined
   Storybook: undefined
   CashierMain: undefined
@@ -79,8 +78,9 @@ export type RootParamList = {
   CashierTransferFunds: undefined
   CashierVerifyAccount: undefined
   CashierWithdrawFunds: undefined
-  GuestLoginPassword: undefined
+  GuestAutoLogout
   GuestLoginUsername: undefined
+  GuestLoginPassword: undefined
   GuestOneTimePassword: undefined
   GuestRegister: undefined
   GuestRegisterInvite: undefined
@@ -118,13 +118,13 @@ export type RootParamList = {
 
 const Stack = createNativeStackNavigator<RootParamList>()
 
-const transparentModalOptions: NativeStackNavigationOptions = {
-  stackAnimation: 'fade',
+const baseModalOptions: NativeStackNavigationOptions = {
   stackPresentation: 'transparentModal',
   contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
 }
 
-const regularModalOptions: NativeStackNavigationOptions = {
+const fadeModalOptions: NativeStackNavigationOptions = {
+  stackAnimation: 'fade',
   stackPresentation: 'transparentModal',
   contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
 }
@@ -137,16 +137,21 @@ const RootStack = observer(() => {
       initialRouteName={rootStore.isLoggedIn ? 'LobbyNavigator' : 'AppDebug'}
       screenOptions={{ headerShown: false }}
     >
-      <Stack.Screen name="AppDebug" component={AppDebug}/>
-      <Stack.Screen name="AppUpdate" component={AppUpdate}/>
-      <Stack.Screen name="Storybook" component={StorybookRoot}/>
-      <Stack.Screen name="WebView" component={WebView}/>
+      {!config.IS_RELEASE && (
+        <>
+          <Stack.Screen name="AppDebug" component={AppDebug}/>
+          <Stack.Screen name="Storybook" component={Storybook}/>
+        </>
+      )}
 
       {!rootStore.isLoggedIn ? (
         <>
-          <Stack.Screen name="AutoLogout" component={DeviceAuth}/>
-          <Stack.Screen name="GuestLoginPassword" component={GuestLoginPassword}/>
+          {!rootStore.autoLogout && (
+            <Stack.Screen name="GuestAutoLogout" component={GuestAutoLogout}/>
+          )}
+
           <Stack.Screen name="GuestLoginUsername" component={GuestLoginUsername}/>
+          <Stack.Screen name="GuestLoginPassword" component={GuestLoginPassword}/>
           <Stack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword}/>
           <Stack.Screen name="GuestRegister" component={GuestRegister}/>
           <Stack.Screen name="GuestRegisterInvite" component={GuestRegisterInvite}/>
@@ -160,16 +165,14 @@ const RootStack = observer(() => {
           <Stack.Screen name="LobbyNavigator" component={LobbyNavigator}/>
 
           <Stack.Screen name="HomeCashGames" component={HomeCashGames}/>
-          <Stack.Screen name="HomeCashGamesFilterModal"
-            component={HomeCashGamesFilterModal}
-            options={regularModalOptions}/>
-          <Stack.Screen name="HomeCashGamesItemModal" component={HomeCashGamesItemModal} options={regularModalOptions}/>
+          <Stack.Screen name="HomeCashGamesFilterModal" component={HomeCashGamesFilterModal} options={baseModalOptions}/>
+          <Stack.Screen name="HomeCashGamesItemModal" component={HomeCashGamesItemModal} options={baseModalOptions}/>
           <Stack.Screen name="HomeTourneys" component={HomeTourneys}/>
-          <Stack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={regularModalOptions}/>
-          <Stack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={regularModalOptions}/>
+          <Stack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={baseModalOptions}/>
+          <Stack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={baseModalOptions}/>
           <Stack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails}/>
           <Stack.Screen name="HomeOpenFace" component={HomeOpenFace}/>
-          <Stack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={transparentModalOptions}/>
+          <Stack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={fadeModalOptions}/>
 
           <Stack.Screen name="CashierMain" component={CashierMain}/>
           <Stack.Screen name="CashierAddCash" component={CashierAddCash}/>
@@ -194,11 +197,13 @@ const RootStack = observer(() => {
         </>
       )}
 
+      <Stack.Screen name="WebView" component={WebView}/>
+
     </Stack.Navigator>
   )
 })
 
-export const RootNavigator = React.forwardRef<NavigationContainerRef, Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
+export const AppNavigator = React.forwardRef<NavigationContainerRef, Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
   return (
     <NavigationContainer {...props} ref={ref}>
       <RootStack/>
@@ -206,7 +211,7 @@ export const RootNavigator = React.forwardRef<NavigationContainerRef, Partial<Re
   )
 })
 
-RootNavigator.displayName = 'RootNavigator'
+AppNavigator.displayName = 'RootNavigator'
 
 /**
  * A list of routes from which we're allowed to leave the app when

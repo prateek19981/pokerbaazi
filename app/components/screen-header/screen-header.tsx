@@ -54,9 +54,9 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = props => {
   )
 
   const getCenterComponent = () => (
-    <TouchableOpacity style={styles.CenterContainer} onPress={() => navigation.navigate('MainNavigationModal')}>
+    <TouchableOpacity style={styles.CenterContainer} onPress={() => navigation.navigate('HomeNavigationModal')}>
       <Text style={commonStyles.HeaderTitle}>{title}</Text>
-      <View style={styles.Triangle} />
+      <View style={styles.Triangle}/>
     </TouchableOpacity>
   )
 

@@ -51,7 +51,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = (
       >
         <TouchableOpacity
           style={styles.OverlayFilterButtonContainer}
-          onPress={() => navigation.navigate('MainTourneyFilterModal')}
+          onPress={() => navigation.navigate('HomeTourneyFilterModal')}
           activeOpacity={0.75}
         >
           <View style={styles.FilterOverlayIconContainer}>
