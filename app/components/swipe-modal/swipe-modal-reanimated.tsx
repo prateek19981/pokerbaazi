@@ -109,9 +109,7 @@ export const SwipeModalReanimated: FunctionComponent<SwipeModalProps> = memo(pro
               </View>
             </TouchableWithoutFeedback>
           ) : null}
-          <View style={styles.ModalContainer}>
-            <View>{children}</View>
-          </View>
+          <View>{children}</View>
         </Animated.View>
       </PanGestureHandler>
     </Animated.View>
