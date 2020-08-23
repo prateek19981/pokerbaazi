@@ -11,7 +11,7 @@
  */
 import './i18n'
 import React, { useEffect, useRef, useState } from 'react'
-import { YellowBox } from 'react-native'
+import { YellowBox, View, Text } from 'react-native'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
@@ -34,7 +34,7 @@ import { observer } from 'mobx-react-lite'
 
 enableScreens()
 
-SplashScreen.preventAutoHideAsync().then()
+SplashScreen.preventAutoHideAsync().then().catch()
 
 YellowBox.ignoreWarnings([
   'componentWillMount is deprecated',
@@ -75,7 +75,7 @@ const App: React.FunctionComponent = observer(() => {
   // Init #1: fonts, icons, theme and the root store
   useEffect(() => {
     (async () => {
-      // SplashScreen.preventAutoHideAsync()
+      SplashScreen.preventAutoHideAsync()
       await initFonts()
       await initIcons()
       await initTheme(setRootTheme)
@@ -94,7 +94,17 @@ const App: React.FunctionComponent = observer(() => {
   // In the meantime, don't render anything. This will be the background
   // color set in native by rootView's background color. You can replace
   // with your own loading component if you wish.
-  if (!rootTheme || !rootStore || !rootStore.isSessionVerified) return null
+  if (!rootTheme || !rootStore || !rootStore.isSessionVerified) {
+    const red = '#FF0000'
+    const white = '#FFFFFF'
+    return (
+      <View style={{ width: 500, height: 500, backgroundColor: red, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 32, color: white }}>
+          {rootTheme ? 'Y' : 'N'}{rootStore ? 'Y' : 'N'}{rootStore && rootStore.isSessionVerified ? 'Y' : 'N'}
+        </Text>
+      </View>
+    )
+  }
 
   // On Android we use immersive mode, where action bar won't show. Veriable
   // initialWindowMetrics knows nothing about immersive mode and still thinks
