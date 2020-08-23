@@ -25,8 +25,6 @@ function Badge() {
     sed -i "" "s#\[$1_$2\]\(.*img.shields.io.*\)#[$1_$2](https://img.shields.io/badge/$2-$3-$4)#g"  README.md
 }
 
-Badge "ios" "deploy" "failed" "red"
-
 function Push()
 {
     cd $FASTLANE_ROOT_PATH
