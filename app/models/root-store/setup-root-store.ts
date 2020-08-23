@@ -35,7 +35,7 @@ export async function setupRootStore(callback = null) {
     sessionId: '',
     userId: -1,
     loginError: '',
-    autoLogout: 0,
+    autoLogout: false,
   }
 
   // prepare the environment that will be associated with the RootStore.
@@ -57,7 +57,7 @@ export async function setupRootStore(callback = null) {
   }
 
   // track changes & save to storage
-  onSnapshot(rootStore, snapshot => Storage.save(ROOT_STATE_STORAGE_KEY, snapshot))
+  onSnapshot(rootStore, snapshot => Storage.save(ROOT_STATE_STORAGE_KEY, snapshot, false))
 
   if (callback) {
     callback(rootStore)

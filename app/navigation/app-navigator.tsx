@@ -70,7 +70,6 @@ import config from '@config'
  */
 export type RootParamList = {
   AppDebug: undefined
-  AutoLogout: undefined
   Storybook: undefined
   CashierMain: undefined
   CashierAddCash: undefined
@@ -78,7 +77,7 @@ export type RootParamList = {
   CashierTransferFunds: undefined
   CashierVerifyAccount: undefined
   CashierWithdrawFunds: undefined
-  GuestAutoLogout
+  GuestAutoLogout: undefined
   GuestLoginUsername: undefined
   GuestLoginPassword: undefined
   GuestOneTimePassword: undefined
@@ -132,11 +131,26 @@ const fadeModalOptions: NativeStackNavigationOptions = {
 const RootStack = observer(() => {
   const rootStore = useStores()
 
+  // let initialRouteName1 = rootStore.isLoggedIn ? 'LobbyNavigator' : 'AppDebug'
+  // if (!rootStore.isLoggedIn && rootStore.autoLogout) initialRouteName1 = 'GuestAutoLogout'
+
   return (
     <Stack.Navigator
-      initialRouteName={rootStore.isLoggedIn ? 'LobbyNavigator' : 'AppDebug'}
+      // initialRouteName={initialRouteName1}
+      // initialRouteName={rootStore.autoLogout ? 'GuestAutoLogout' : (rootStore.isLoggedIn ? 'LobbyNavigator' : 'AppDebug')}
       screenOptions={{ headerShown: false }}
     >
+      {!rootStore.isLoggedIn && rootStore.autoLogout && (
+        <>
+          {console.log('Rendering auto-logout screen')}
+          <Stack.Screen name="GuestAutoLogout" component={GuestAutoLogout}/>
+        </>
+      )}
+
+      {rootStore.isLoggedIn && (
+        <Stack.Screen name="LobbyNavigator" component={LobbyNavigator}/>
+      )}
+
       {!config.IS_RELEASE && (
         <>
           <Stack.Screen name="AppDebug" component={AppDebug}/>
@@ -146,10 +160,6 @@ const RootStack = observer(() => {
 
       {!rootStore.isLoggedIn ? (
         <>
-          {!rootStore.autoLogout && (
-            <Stack.Screen name="GuestAutoLogout" component={GuestAutoLogout}/>
-          )}
-
           <Stack.Screen name="GuestLoginUsername" component={GuestLoginUsername}/>
           <Stack.Screen name="GuestLoginPassword" component={GuestLoginPassword}/>
           <Stack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword}/>
@@ -162,8 +172,6 @@ const RootStack = observer(() => {
         </>
       ) : (
         <>
-          <Stack.Screen name="LobbyNavigator" component={LobbyNavigator}/>
-
           <Stack.Screen name="HomeCashGames" component={HomeCashGames}/>
           <Stack.Screen name="HomeCashGamesFilterModal" component={HomeCashGamesFilterModal} options={baseModalOptions}/>
           <Stack.Screen name="HomeCashGamesItemModal" component={HomeCashGamesItemModal} options={baseModalOptions}/>
