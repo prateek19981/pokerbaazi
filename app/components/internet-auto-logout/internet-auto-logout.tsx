@@ -25,7 +25,7 @@ export const InternetAutoLogout: React.FunctionComponent<InternetAutoLogoutProps
       </Text>
       <Text style={styles.ErrorDetail}>
         please{' '}
-        <Text onPress={() => {navigation.navigate('GuestLoginUsername')}} style={styles.TryAgain}>login</Text>
+        <Text onPress={() => { navigation.navigate('GuestLoginUsername') }} style={styles.TryAgain}>login</Text>
         {' '}here
       </Text>
     </View>

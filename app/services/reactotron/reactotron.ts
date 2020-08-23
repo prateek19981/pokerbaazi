@@ -179,7 +179,6 @@ export class Reactotron {
       if (this.config.clearOnLoad) {
         Tron.clear()
       }
-
     }
   }
 }
