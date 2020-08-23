@@ -12,7 +12,7 @@ export interface TableModalAddonProps {
   /**
    * Function to toggle visible state of modal.
    */
-  toggleModal: (value) => void
+  onCloseModal: () => void
 
   /**
    * Table identifier to send request.

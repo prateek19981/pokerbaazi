@@ -10,7 +10,7 @@ import { colors } from '@theme'
 import { SwipeModal } from '@components'
 
 export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = props => {
-  const { onClose, breakTime = 5, addOnBreak = true } = props
+  const { visible, onCloseModal, breakTime = 5, addOnBreak = true } = props
 
   const [timerValues, setTimerValues] = useState(breakTime * 60)
   const colonOpacity = useRef(new Animated.Value(0)).current
@@ -52,7 +52,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = prop
     if (value > 0) {
       timerInterval.current = setInterval(() => {
         if (value === 0) {
-          props.toggleModal(false)
+          onCloseModal && onCloseModal()
           clearInterval(timerInterval.current)
         } else {
           value--
@@ -71,11 +71,11 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = prop
     <SwipeModal
       isVisible={props.visible}
       onBackdropPress={() => {
-        props.toggleModal(false)
+        onCloseModal && onCloseModal()
         timeReset()
       }}
       onModalHide={() => {
-        props.toggleModal(false)
+        onCloseModal && onCloseModal()
         timeReset()
       }}
       showHeader={false}

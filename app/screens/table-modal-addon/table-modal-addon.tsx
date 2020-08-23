@@ -8,20 +8,19 @@ import { useStores } from '@models'
 import { SwipeModal } from '@components'
 
 export const TableModalAddon: Component<TableModalAddonProps> = memo(props => {
-  const { balance = '24.52K' } = props
+  const { visible, onCloseModal, balance = '24.52K', tableId } = props
   const store = useStores()
-  const tableId = props.tableId
   const table = store.GameTables.get(tableId)
   const userInfo = store.UserInfoStore
   const sendAddOnReq = async () => {
     await table.addOnUserChips()
-    props.toggleModal(false)
+    onCloseModal && onCloseModal()
   }
   return (
     <SwipeModal
-      isVisible={props.visible}
-      onBackdropPress={() => props.toggleModal(false)}
-      onModalHide={() => props.toggleModal(false)}
+      isVisible={visible}
+      onBackdropPress={onCloseModal}
+      onModalHide={onCloseModal}
       showHeader={false}
       containerStyle={styles.Modal}
     >

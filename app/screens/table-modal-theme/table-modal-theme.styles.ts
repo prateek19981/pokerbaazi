@@ -242,10 +242,7 @@ export const styles = StyleSheet.create({
     borderTopRightRadius: 40,
   },
   Modal: {
-    backgroundColor: colors.palette.transparent,
-    flex: 1,
     justifyContent: 'flex-end',
-    margin: 0,
   },
   BlueBarView: {
     backgroundColor: colors.palette.blueE7,
@@ -260,6 +257,6 @@ export const styles = StyleSheet.create({
     position: 'absolute',
   },
   SmallTableImg: {
-    alignSelf: 'center'
+    alignSelf: 'center',
   },
 })

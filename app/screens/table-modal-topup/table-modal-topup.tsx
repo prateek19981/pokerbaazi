@@ -21,16 +21,15 @@ const maxBuyin = 400
 Image.resolveAssetSource(sliderThumb)
 
 export const TableModalTopup: Component<ModalTopUpProps> = memo(props => {
-  const { balance = '24.52K', title = '(NLH)' } = props
+  const { visible, onCloseModal, tableId, balance = '24.52K', title = '(NLH)' } = props
   const [sliderContent, setSliderContent] = useState(minValueStr)
   const navigation = useNavigation()
   const store = useStores()
-  const tableId = props.tableId
   const table = store.GameTables.get(tableId)
   const userInfo = store.UserInfoStore
   const sliderReset = async () => {
     await table.topUpUserChips(Number(sliderContent))
-    props.toggleModal(false)
+    onCloseModal && onCloseModal()
   }
 
   const setSliderValue = (value: number) => {
@@ -54,9 +53,9 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(props => {
 
   return (
     <SwipeModal
-      isVisible={props.visible}
-      onBackdropPress={() => props.toggleModal(false)}
-      onModalHide={() => props.toggleModal(false)}
+      isVisible={visible}
+      onBackdropPress={onCloseModal}
+      onModalHide={onCloseModal}
       showHeader={false}
       containerStyle={{ justifyContent: 'flex-end' }}
     >
@@ -82,7 +81,7 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(props => {
                 activeOpacity={0.3}
                 style={styles.AddCashButton}
                 onPress={() => {
-                  props.toggleModal(false)
+                  onCloseModal && onCloseModal()
                   navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
                 }}
               >

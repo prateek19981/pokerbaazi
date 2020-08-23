@@ -13,4 +13,9 @@ export interface ModalCommonProps {
    * Function for text and button handler with label
    */
   showCommonPopup: { buttons: { label: string; handler: () => void }[]; text?: string }
+
+  /**
+   * Close modal callback
+   */
+  onCloseModal: () => void
 }

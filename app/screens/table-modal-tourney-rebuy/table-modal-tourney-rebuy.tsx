@@ -30,7 +30,7 @@ const items = [
 
 export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = memo(
   observer(props => {
-    const { balance = '24.52K', title = '(NLH)' } = props
+    const { visible, onCloseModal, balance = '24.52K', title = '(NLH)' } = props
     const [sliderContent, setSliderContent] = useState('0')
     const [progressPercents, setProgressPercents] = useState(0)
     const [itemsList, setActiveItems] = useState(items)
@@ -61,7 +61,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
         }, 1000)
       } else {
         setProgressPercents(0)
-        props.visible && props.toggleModal(false)
+        onCloseModal && onCloseModal()
       }
       return () => {
         clearTimeout(timeout)
@@ -102,7 +102,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
 
     useEffect(() => {
       (async () => {
-        if (props.visible) {
+        if (visible) {
           try {
             await store.CashGameStore.groups.subscribe()
             if (!store.CashGameStore.groups.isLoading) {
@@ -136,7 +136,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
           }
         }
       })()
-    }, [props.visible])
+    }, [visible])
 
     const sliderReset = async () => {
       try {
@@ -174,9 +174,9 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
 
     return (
       <SwipeModal
-        isVisible={props.visible}
-        onBackdropPress={() => props.toggleModal(false)}
-        onModalHide={() => props.toggleModal(false)}
+        isVisible={visible}
+        onBackdropPress={onCloseModal}
+        onModalHide={onCloseModal}
         showHeader={false}
         containerStyle={{ justifyContent: 'flex-end' }}
       >
@@ -204,7 +204,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                       activeOpacity={0.3}
                       style={styles.AddCashButton}
                       onPress={() => {
-                        props.toggleModal(false)
+                        onCloseModal && onCloseModal()
                         navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
                       }}
                     >

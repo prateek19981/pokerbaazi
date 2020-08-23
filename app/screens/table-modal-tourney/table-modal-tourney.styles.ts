@@ -3,7 +3,6 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   ModalStyle: {
-    margin: 0,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -39,13 +38,10 @@ export const styles = StyleSheet.create({
     height: '100%',
     width: '100%',
   },
-  SvgContainer: {
-    marginTop: -150,
-  },
   mrB36: {
-    marginBottom: 33
+    marginBottom: 33,
   },
   mrT16: {
-    marginTop: 16
+    marginTop: 16,
   },
 })

@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
   } as ViewStyle,
+
   ModalBackground: {
     position: 'absolute',
     top: 0,
@@ -13,10 +14,7 @@ export const styles = StyleSheet.create({
     left: 0,
     right: 0,
   },
-  ModalContainer: {} as ViewStyle,
-  ModalWrapper: {
-    flex: 1,
-  } as ViewStyle,
+
   CloseButtonContainer: {
     backgroundColor: colors.palette.grey9D,
     height: 4,
@@ -26,12 +24,6 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
   } as ViewStyle,
 
-  HitSlop: {
-    top: 20,
-    bottom: 20,
-    left: 50,
-    right: 50,
-  },
   ModalHeaderContainer: {
     justifyContent: 'center',
     alignItems: 'center',

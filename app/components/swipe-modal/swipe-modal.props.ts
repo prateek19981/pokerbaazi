@@ -45,10 +45,16 @@ export interface SwipeModalProps {
    * Set backdrop color.
    */
   backdropColor?: string
+
   /**
    * Set container style.
    */
   containerStyle?: ViewStyle
+
+  /**
+   * Set content container style.
+   */
+  contentContainerStyle?: ViewStyle
 
   /**
    * Callback on backdrop press.

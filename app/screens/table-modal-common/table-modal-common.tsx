@@ -4,21 +4,16 @@ import { styles } from './table-modal-common.styles'
 import Modal from 'react-native-modal'
 import { colors } from '@theme'
 import { ModalCommonProps } from './table-modal-common.props'
+import { SwipeModal } from '@components'
 
 export const TableModalCommon: Component<ModalCommonProps> = memo(props => {
-  const { showCommonPopup } = props
+  const { visible, showCommonPopup, onCloseModal } = props
   return (
-    <Modal
-      backdropColor={colors.palette.black90}
-      useNativeDriver={false}
-      isVisible={props.visible}
-      backdropOpacity={1}
-      backdropTransitionOutTiming={0}
-      swipeDirection={['down']}
-      scrollOffset={10}
-      propagateSwipe={true}
-      hideModalContentWhileAnimating={true}
-      style={styles.Modal}
+    <SwipeModal
+      isVisible={visible}
+      onBackdropPress={() => onCloseModal && onCloseModal()}
+      onModalHide={() => onCloseModal && onCloseModal()}
+      showHeader={false}
     >
       <View style={styles.Container}>
         <Text style={styles.HeaderText}>PopupHeader</Text>
@@ -31,6 +26,6 @@ export const TableModalCommon: Component<ModalCommonProps> = memo(props => {
           ))}
         </View>
       </View>
-    </Modal>
+    </SwipeModal>
   )
 })

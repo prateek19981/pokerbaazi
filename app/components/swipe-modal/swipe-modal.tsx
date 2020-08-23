@@ -22,12 +22,12 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     backdropColor = colors.palette.black90,
     modalCloseGestureThreshhold = 150,
     containerStyle,
+    contentContainerStyle,
     onModalOpening,
   } = props
   const maxGestureAnimationValue = (horizontal ? Device.screenWidth : Device.screenHeight) - animationOffset
   const gestureX = useRef(new Animated.Value(maxGestureAnimationValue)).current
   const gestureY = useRef(new Animated.Value(maxGestureAnimationValue)).current
-  const scale = useRef(new Animated.Value(1)).current
   const [showModal, setShowModal] = useState(isVisible)
   const translateInterpolationConfig = useRef({
     inputRange: [0, maxGestureAnimationValue],
@@ -53,7 +53,6 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
 
   const open = () => {
     setShowModal(true)
-    scale.setValue(1)
     Animated.timing(horizontal ? gestureX : gestureY, {
       toValue: 0,
       duration: animationDuration,
@@ -69,7 +68,6 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
       easing: Easing.inOut(Easing.ease),
       useNativeDriver: true,
     }).start(() => {
-      scale.setValue(0)
       setShowModal(false)
       onModalHide && onModalHide()
     })
@@ -99,7 +97,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
 
   return (
     <Modal visible={showModal} transparent={true}>
-      <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+      <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['top', 'bottom'] : []}>
         <Animated.View
           style={[{ flex: 1, justifyContent: 'center', opacity, backgroundColor: backdropColor }, containerStyle]}
         >
@@ -110,14 +108,19 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
             onGestureEvent={enableSwipe ? handleGestureEvent : null}
             onHandlerStateChange={enableSwipe ? handleGestureStateChange : null}
           >
-            <Animated.View style={{ transform: [horizontal ? { translateX } : { translateY }] }}>
+            <Animated.View
+              style={[{ transform: [horizontal ? { translateX } : { translateY }] }, contentContainerStyle]}
+            >
               {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
               <View
-                style={{
-                  borderTopLeftRadius: showHeader ? 20 : 0,
-                  borderTopRightRadius: showHeader ? 20 : 0,
-                  overflow: 'hidden',
-                }}
+                style={[
+                  {
+                    borderTopLeftRadius: showHeader ? 20 : 0,
+                    borderTopRightRadius: showHeader ? 20 : 0,
+                    overflow: 'hidden',
+                  },
+                  contentContainerStyle,
+                ]}
               >
                 {showHeader ? (
                   <TouchableWithoutFeedback onPress={close}>
@@ -126,9 +129,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
                     </View>
                   </TouchableWithoutFeedback>
                 ) : null}
-                <View style={styles.ModalContainer}>
-                  <View>{children}</View>
-                </View>
+                {children}
               </View>
             </Animated.View>
           </PanGestureHandler>

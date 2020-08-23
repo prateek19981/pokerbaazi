@@ -10,9 +10,9 @@ export interface TableModalOpponentProps {
   keyName: string
 
   /**
-   * Function to toggle visible state of modal.
+   * Function to hide modal.
    */
-  toggleModal?: (arg) => void
+  onCloseModal?: () => void
 
   /**
    * Visibility of popup.

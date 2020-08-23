@@ -17,7 +17,7 @@ export interface ModalTopUpProps {
   /**
    * Function to toggle visible state of modal.
    */
-  toggleModal: (value: boolean) => void
+  onCloseModal: () => void
 
   /**
    * Table identifier to send request.

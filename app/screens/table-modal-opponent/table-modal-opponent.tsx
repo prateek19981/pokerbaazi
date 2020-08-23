@@ -18,14 +18,24 @@ const sunFlare = require('./assets/sun-flare.png')
 
 export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
   observer(props => {
+    const {
+      visible,
+      onCloseModal,
+      tableId,
+      routeName,
+      opponent,
+      keyName,
+      userAvatarIcon = 'avatar-0',
+      userLevelText = '-',
+      userNickName,
+    } = props
+
     const [headerActive, setHeaderActive] = useState('stats')
     const [colorActive, setColorActive] = useState('0')
     const [inputPopup, setInputPopup] = useState(false)
     const [playerNotes, setPlayerNotes] = useState('')
     const store = useStores()
-    const tableId = props.tableId
     const gameTable = tableId && store.GameTables.get(tableId)
-    const { userAvatarIcon = 'avatar-0', userLevelText = '-', userNickName } = props
 
     const playerNote = gameTable && gameTable.playerNotes
 
@@ -38,8 +48,8 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
 
     useEffect(() => {
       const playerNote = gameTable && gameTable.playerNotes
-      props.opponent && opponentHandler()
-    }, [gameTable, props.opponent])
+      opponent && opponentHandler()
+    }, [gameTable, opponent])
 
     const colorLiterals = [
       {
@@ -265,12 +275,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
       <IconAvatar activeOpacity={1} icon={userAvatarIcon} style={styles.PlayerIconStyle} />
     )
     return inputPopup !== true ? (
-      <SwipeModal
-        isVisible={props.visible}
-        onBackdropPress={() => props.toggleModal(false)}
-        onModalHide={() => props.toggleModal(false)}
-        showHeader={false}
-      >
+      <SwipeModal isVisible={visible} onBackdropPress={onCloseModal} onModalHide={onCloseModal} showHeader={false}>
         <View style={styles.Container}>
           <View style={styles.UserDetailContainer}>
             <View style={styles.SubUserDetailContainer}>
@@ -300,7 +305,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
           {/*  > */}
           {/*    <View style={styles.RowContainer}> */}
           {/*      <Text style={styles.UserDetailText}> */}
-          {/*        {props.routeName === 'CashGame' ? 'Cash Game Stats' : 'Tournament Stats'} */}
+          {/*        {routeName === 'CashGame' ? 'Cash Game Stats' : 'Tournament Stats'} */}
           {/*      </Text> */}
           {/*      <InfoIcon style={styles.InfoIconStyles}/> */}
           {/*    </View> */}
@@ -321,10 +326,10 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
           {/*    {firstStatisticsRow()} */}
           {/*    {secondStatisticRow()} */}
           {/*  </View> */}
-          {/*  {props.routeName === 'CashGame' ? cashGameProgress() : tourneyProgress()} */}
+          {/*  {routeName === 'CashGame' ? cashGameProgress() : tourneyProgress()} */}
           {/* </View> */}
 
-          {props.keyName === 'opponent' ? (
+          {keyName === 'opponent' ? (
             <View>
               <View style={styles.NotesHeader}>
                 <Text style={styles.UserDetailText}>Player Notes</Text>
