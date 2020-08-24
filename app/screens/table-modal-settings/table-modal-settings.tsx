@@ -58,7 +58,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
   const [postFlop, setPostFlop] = useState(100)
 
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       const tableSettings = await getTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS)
       if (tableSettings) {
         data.forEach(value => {
@@ -97,7 +97,10 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
     <SwipeModal
       isVisible={visible}
       onBackdropPress={onCloseModal}
-      onModalHide={onCloseModal}
+      onModalHide={async () => {
+        storeTableSettingsHandler()
+        onCloseModal()
+      }}
       showHeader={false}
       containerStyle={styles.Modal}
     >
@@ -160,7 +163,6 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
                   item.value === postFlop ? styles.BorderActiveColor : styles.BorderInActiveColor,
                 ]}
                 onPress={() => {
-                  console.log(item.value)
                   item.value !== postFlop && setPostFlop(item.value)
                 }}
               >

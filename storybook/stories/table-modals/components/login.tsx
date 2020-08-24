@@ -18,7 +18,6 @@ export const Login: React.FunctionComponent = observer(() => {
         titleStyle={styles.LoginTitle}
         buttonStyle={styles.LoginButtonContainer}
         title="Login"
-        loading={store.isLoading}
         onPress={() => navigation.navigate('Authentication')}
       />
     </View>

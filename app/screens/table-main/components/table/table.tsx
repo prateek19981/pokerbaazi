@@ -45,9 +45,11 @@ export const Table: React.FunctionComponent<TableProps> = ({ route }) => {
       })
     })
     return () => {
-      tableConnector.removeAllListeners()
-      const table = store.GameTables.get(tableId)
-      table && table.disconnectGameSocket()
+      if (store.isLoggedIn) {
+        tableConnector.removeAllListeners()
+        const table = store.GameTables.get(tableId)
+        table && table.disconnectGameSocket()
+      }
     }
   }, [])
 

@@ -15,29 +15,29 @@ export interface TinyCarouselProps {
 
 const ENTRIES = ['banner-1', 'banner-2', 'banner-3']
 
-export const TinyCarousel: React.FunctionComponent<TinyCarouselProps> = (
-  props,
-) => {
+export const TinyCarousel: React.FunctionComponent<TinyCarouselProps> = props => {
   const width = Dimensions.get('window').width
 
   const renderTinyItem = () => (
-
     <View style={styles.CardViewContainer}>
       <CardView style={styles.CardView}>
         <LinearGradient
           colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.47)', 'rgba(0, 0, 0, 1)']}
           style={[styles.CardViewImage, styles.Gradient]}
         />
-        <Image source={banner} style={styles.CardViewImage}/>
+        <Image source={banner} style={styles.CardViewImage} />
       </CardView>
     </View>
   )
 
-  const renderTinyPagination = useCallback(({ data, animatedIndex }) => (
-    <View style={{ marginBottom: 2 }}>
-      <Pagination animatedIndex={animatedIndex} total={data.length}/>
-    </View>
-  ), [])
+  const renderTinyPagination = useCallback(
+    ({ data, animatedIndex }) => (
+      <View style={styles.PaginationContainer}>
+        <Pagination animatedIndex={animatedIndex} total={data.length} />
+      </View>
+    ),
+    [],
+  )
 
   return useObserver(() => (
     <Carousel

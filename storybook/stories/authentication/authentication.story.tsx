@@ -6,7 +6,8 @@ import { Keyboard, StyleSheet, Text, View, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView } from '@components'
-import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA, useStores } from '@models'
+import { useStores } from '@models'
+import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA } from '../../../app/utils/store-user-data'
 import { validate } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -55,9 +56,10 @@ const Authentication: React.FunctionComponent = observer(() => {
   const [password, setPassword] = useState('')
   const [errorMsgForEmailMobileUsername, setErrorMsgForEmailMobileUsername] = useState('')
   const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
+  const [isLoading, setIsloading] = useState<boolean>(false)
 
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       const userData = await getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
       setEmailMobileUsername(userData.username || '')
       setPassword(userData.password || '')
@@ -67,6 +69,7 @@ const Authentication: React.FunctionComponent = observer(() => {
   }, [])
 
   const onSubmit = async () => {
+    setIsloading(true)
     const usernameError = validate(usernameConstraints, { emailMobileUsername })
     if (usernameError && usernameError.emailMobileUsername) {
       setErrorMsgForEmailMobileUsername(usernameError.emailMobileUsername[0])
@@ -78,6 +81,7 @@ const Authentication: React.FunctionComponent = observer(() => {
         try {
           await store.login(emailMobileUsername, password)
           store.isLoggedIn && navigation.goBack()
+          setIsloading(false)
         } catch (err) {
           console.error(err)
         }
@@ -125,8 +129,8 @@ const Authentication: React.FunctionComponent = observer(() => {
             onSubmitEditing={onSubmit}
           />
           <Button
-            disabled={!password || !!store.loginError || !!errorMsgForPassword || store.isLoading}
-            loading={store.isLoading}
+            disabled={!password || !!store.loginError || !!errorMsgForPassword || isLoading}
+            loading={isLoading}
             title={'Login'}
             titleStyle={{ lineHeight: 21 }}
             onPress={onSubmit}

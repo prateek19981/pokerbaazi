@@ -1,7 +1,8 @@
 import * as React from 'react'
 import { observer } from 'mobx-react-lite'
 import { useState } from 'react'
-import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA, useStores } from '@models'
+import { useStores } from '@models'
+import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA } from '../../../app/utils/store-user-data'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { Story, UseCase } from '../../views'
 import { Clipboard, Text, TouchableOpacity, View } from 'react-native'
@@ -25,7 +26,7 @@ export const CheckSession: React.FunctionComponent = observer(() => {
 
   useFocusEffect(
     React.useCallback(() => {
-      (async () => {
+      ;(async () => {
         const userData = await getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
         setSessionId(userData.sessionId)
         return () => {
@@ -48,7 +49,6 @@ export const CheckSession: React.FunctionComponent = observer(() => {
           titleStyle={styles.ButtonTitle}
           containerStyle={styles.LoginContainer}
           buttonStyle={[{ width: 100 }, store.isLoggedIn && styles.LogoutButton]} // Opened issue https://github.com/react-native-elements/react-native-elements/issues/2440
-          loading={store.isLoading}
           onPress={authButtonHandler}
         />
         <View style={styles.SessionIdContainer}>
