@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+     viewBox="0 0 20 20">
+  <defs>
+    <style>.a{fill:#bcdeff;}.b{clip-path:url(#a);}.c{fill:#000;}</style>
+    <clipPath id="a">
+      <rect class="a" width="20" height="20" rx="2" transform="translate(17 165)"/>
+    </clipPath>
+  </defs>
+  <g class="b" transform="translate(-17 -165)">
+    <path class="c"
+          d="M6,2A2,2,0,0,0,4,4V20a2,2,0,0,0,2,2H18a2,2,0,0,0,2-2V15.25l-2,1.5V20H6V4H18V7.25l2,1.5V4a2,2,0,0,0-2-2ZM16,8.25V11H11v2h5v2.75L21,12Z"
+          transform="translate(39.5 187) rotate(180)"/>
+  </g>
+</svg>
