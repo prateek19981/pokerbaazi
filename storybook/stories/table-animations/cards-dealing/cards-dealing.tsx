@@ -30,7 +30,7 @@ export const CardsDealing: React.FunctionComponent<CardsDealingProps> = memo(
         transform: [{ translateX: cardPositionX }, { translateY: cardPositionY }],
       }
 
-      return (<Animated.View style={[styles.cardDealingAvatar, transform]} />)
+      return (<Animated.View style={[styles.CardDealingAvatar, transform]} />)
     }, [])
 
     useImperativeHandle(ref, () => ({
@@ -44,6 +44,9 @@ export const CardsDealing: React.FunctionComponent<CardsDealingProps> = memo(
           // animation.setValue(0)
         })
       },
+      resetCardsDealing() {
+        animation.setValue(0)
+      }
     }))
 
     return (

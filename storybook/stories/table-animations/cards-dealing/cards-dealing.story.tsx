@@ -5,7 +5,7 @@ import { Story, UseCase } from '../../../views'
 import { useNavigation } from '@react-navigation/native'
 import { Animated } from 'react-native'
 import { CardsDealing } from './cards-dealing'
-import { userCoordenates } from './cards-dealing.styles'
+import { styles, userCoordenates } from './cards-dealing.styles'
 import { colors } from '@theme'
 import { Button } from 'react-native-elements'
 import { Device } from '@utils'
@@ -39,11 +39,18 @@ export const CardsDealingStory: React.FunctionComponent = () => {
     })
   }
 
+  const resetAnimations = () => {
+    refs.forEach((item) => {
+      if (item) item.resetCardsDealing()
+    })
+  }
+
   return (
     <Story>
-      <UseCase style={{ height: Device.windowHeight, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.palette.black }}>
+      <Button title={'Start'} onPress={() => startAnimations()}/>
+      <Button buttonStyle={styles.buttonStyle} title={'Reset'} onPress={() => resetAnimations()}/>
+      <UseCase style={{ height: Device.windowHeight - 150, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.palette.black }}>
         {animations}
-        <Button onPress={() => startAnimations()}>Start</Button>
       </UseCase>
     </Story>
   )
