@@ -45,9 +45,9 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
   if (type === 'range' && valueMin >= valueMax) {
     throw Error(`Maximum range value (${valueMax}) should be greater than minimum range value (${valueMin})`)
   }
-  if ((sliderMax - sliderMin) % step !== 0) {
+  if (((sliderMax - sliderMin) * 100) % (step * 100) !== 0) {
     console.warn(
-      'Slider length should be divisible by step value (i.e. sliderMax - sliderMin) should be divisible by step)',
+      `Slider length should be divisible by step value (i.e. sliderMax (${sliderMax}) - sliderMin(${sliderMin}) should be divisible by step(${step})`,
     )
   }
 
@@ -271,18 +271,22 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
   }
 
   useEffect(() => {
-    currentOffsetMax.current =
-      Math.round((currentMaxValue.current - sliderMin) * pointToValueRatio.current) - maxAnimationValue.current
-    horizontal
-      ? animatedRangeMaxX.setOffset(currentOffsetMax.current)
-      : animatedRangeMaxY.setOffset(currentOffsetMax.current)
+    if (type === 'range') {
+      currentOffsetMax.current =
+        Math.round((currentMaxValue.current - sliderMin) * pointToValueRatio.current) - maxAnimationValue.current
+      horizontal
+        ? animatedRangeMaxX.setOffset(currentOffsetMax.current)
+        : animatedRangeMaxY.setOffset(currentOffsetMax.current)
+    }
   }, [maxSliderMinOffset])
 
   useEffect(() => {
-    currentOffsetMin.current = Math.round((currentMinValue.current - sliderMin) * pointToValueRatio.current)
-    horizontal
-      ? animatedRangeMinX.setOffset(currentOffsetMin.current)
-      : animatedRangeMinY.setOffset(currentOffsetMin.current)
+    if (type === 'range') {
+      currentOffsetMin.current = Math.round((currentMinValue.current - sliderMin) * pointToValueRatio.current)
+      horizontal
+        ? animatedRangeMinX.setOffset(currentOffsetMin.current)
+        : animatedRangeMinY.setOffset(currentOffsetMin.current)
+    }
   }, [minSliderMaxOffset])
 
   useEffect(() => {
@@ -308,9 +312,13 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
   useEffect(() => {
     if (!isGestureActive.current) {
       const updatedValue = normalizeValue(value)
-      currentOffsetMin.current = (updatedValue - sliderMin) * (maxAnimationValue.current / (sliderMax - sliderMin))
-      animatedRangeMaxX.setValue(currentOffsetMin.current)
-      animatedRangeMinY.setValue(currentOffsetMin.current)
+      if (horizontal) {
+        currentOffsetMin.current = (updatedValue - sliderMin) * pointToValueRatio.current
+        animatedRangeMaxX.setOffset(currentOffsetMin.current)
+      } else {
+        currentOffsetMin.current = maxAnimationValue.current - (updatedValue - sliderMin) * pointToValueRatio.current
+        animatedRangeMinY.setOffset(currentOffsetMin.current)
+      }
     }
   }, [value])
 
@@ -340,6 +348,14 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
         setMaxSliderMinOffset(animationRangeMinValue)
       } else {
         setMinSliderMaxOffset(maxAnimationValue.current)
+        const updatedValue = normalizeValue(value)
+        if (horizontal) {
+          currentOffsetMin.current = (updatedValue - sliderMin) * pointToValueRatio.current
+          animatedRangeMaxX.setOffset(currentOffsetMin.current)
+        } else {
+          currentOffsetMin.current = maxAnimationValue.current - (updatedValue - sliderMin) * pointToValueRatio.current
+          animatedRangeMinY.setOffset(currentOffsetMin.current)
+        }
       }
     },
   ).current
@@ -377,7 +393,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
             marginVertical: horizontal ? 0 : handleSize,
           }}
         >
-          <TapGestureHandler onHandlerStateChange={type === 'range' ? onTapGestureEvent : null}>
+          <TapGestureHandler onHandlerStateChange={type === 'value' ? onTapGestureEvent : null}>
             <Animated.View style={{ flex: 1 }}>
               <Animated.View
                 style={{
