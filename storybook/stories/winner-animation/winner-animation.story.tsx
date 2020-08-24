@@ -18,7 +18,6 @@ declare const module
 // TODO: Add particle scale animation
 
 export const WinnerAnimationStory: React.FunctionComponent = () => {
-
   const ANIMATION_COUNT = 10
   const navigation = useNavigation()
   const position = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
@@ -34,7 +33,6 @@ export const WinnerAnimationStory: React.FunctionComponent = () => {
 
   const startAllAnimations = () => {
     refs.forEach((item) => {
-
       // console.log('Item: ', item)
 
       // 1. Start-to-end animation
