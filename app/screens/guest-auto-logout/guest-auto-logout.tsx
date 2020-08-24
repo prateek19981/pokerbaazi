@@ -9,7 +9,6 @@ import { InternetAutoLogout } from '@components'
 export interface GuestAutoLogoutProps {}
 
 export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = () => {
-
   // const navigation = useNavigation()
   // const rootStore = useStores()
   //
