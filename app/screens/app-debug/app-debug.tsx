@@ -9,6 +9,7 @@ import { getVersion } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { observer } from 'mobx-react-lite'
+import config from '@config'
 
 const door = require('./assets/door.png')
 const bug = require('./assets/bug.png')
@@ -18,6 +19,11 @@ export const AppDebug: React.FunctionComponent = observer(props => {
   const navigation = useNavigation()
   const rootStore = useStores()
   const version = getVersion()
+
+  if (rootStore.redirectRoute !== 'AppDebug') {
+    navigation.navigate(rootStore.redirectRoute)
+    return null
+  }
 
   const startLinks = [
     {
