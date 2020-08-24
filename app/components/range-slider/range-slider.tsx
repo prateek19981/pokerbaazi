@@ -183,14 +183,12 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
           newMinValue = sliderMax - getValueFromCoordinate(currentOffsetMin.current)
           newValue = newMinValue
           setMaxSliderMinOffset(animationRangeMinValue)
-          console.log('1==>', animationRangeMinValue, currentOffsetMin.current, currentOffsetMax.current)
         } else {
           currentOffsetMax.current = snapCoordinateValue(y - maxAnimationValue.current)
           animatedRangeMaxY.setOffset(currentOffsetMax.current)
           const animationRangeMaxValue =
             maxAnimationValue.current + currentOffsetMax.current - minimumDifference.current
           newMaxValue = sliderMax - getValueFromCoordinate(currentOffsetMax.current)
-          console.log('2==>', animationRangeMaxValue, currentOffsetMin.current, currentOffsetMax.current)
           setMinSliderMaxOffset(animationRangeMaxValue)
         }
       }
@@ -242,13 +240,6 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
       isGestureActive.current = true
     }
   }
-  console.log(
-    'minSliderMaxOffset',
-    minSliderMaxOffset,
-    'maxSliderMinOffset',
-    maxSliderMinOffset,
-    minimumDifference.current,
-  )
 
   const onMinRangeGestureStateChange = ({ nativeEvent: { oldState, translationX, translationY } }) => {
     if (oldState === State.ACTIVE) {

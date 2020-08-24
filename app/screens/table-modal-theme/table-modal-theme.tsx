@@ -1,7 +1,6 @@
 import React, { FunctionComponent as Component, useEffect, useState } from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-theme.styles'
-import Modal from 'react-native-modal'
 import { colors } from '@theme'
 import { ModalThemeProps } from './table-modal-theme.props'
 import { Storage } from '@utils'

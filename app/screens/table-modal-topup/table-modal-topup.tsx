@@ -1,6 +1,5 @@
 import React, { FunctionComponent as Component, memo, useCallback, useState } from 'react'
 import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import Modal from 'react-native-modal'
 import { styles } from './table-modal-topup.styles'
 import { RangeSlider, SwipeModal } from '../../components'
 import { debounce } from 'lodash'

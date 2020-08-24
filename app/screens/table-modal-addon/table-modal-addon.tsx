@@ -1,7 +1,6 @@
 import React, { FunctionComponent as Component, memo } from 'react'
 import { Text, View, TouchableOpacity } from 'react-native'
 import { styles } from './table-modal-addon.styles'
-import Modal from 'react-native-modal'
 import { colors } from '@theme'
 import { TableModalAddonProps } from './table-modal-addon.props'
 import { useStores } from '@models'
