@@ -63,6 +63,7 @@ export const userCoordenates = (seatIndex) => {
 
 export const styles = StyleSheet.create({
   cardDealingAvatar: {
+    position: 'absolute',
     backgroundColor: colors.palette.redAE,
     borderColor: colors.palette.white,
     borderRadius: 2 * scale,

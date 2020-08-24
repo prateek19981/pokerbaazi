@@ -8,6 +8,7 @@ import { CardsDealing } from './cards-dealing'
 import { userCoordenates } from './cards-dealing.styles'
 import { colors } from '@theme'
 import { Button } from 'react-native-elements'
+import { Device } from '@utils'
 
 declare const module
 
@@ -32,23 +33,17 @@ export const CardsDealingStory: React.FunctionComponent = () => {
     return result
   }, [])
 
-  const startAllAnimations = () => {
+  const startAnimations = () => {
     refs.forEach((item) => {
-      // console.log('Item: ', item)
-
-      // 1. Start-to-end animation
-      // 2. Mid-to-end animation
-      // 3. Immediate update
-
-      if (item) item.startWinnerAnimation(100, 5)
+      if (item) item.startCardsDealing(100, 5)
     })
   }
 
   return (
     <Story>
-      <UseCase style={{ flex: 1, alignItems: 'center', backgroundColor: colors.palette.black }}>
+      <UseCase style={{ height: Device.windowHeight, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.palette.black }}>
         {animations}
-        <Button onPress={() => startAllAnimations()}>Start</Button>
+        <Button onPress={() => startAnimations()}>Start</Button>
       </UseCase>
     </Story>
   )

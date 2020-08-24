@@ -34,10 +34,10 @@ export const CardsDealing: React.FunctionComponent<CardsDealingProps> = memo(
     }, [])
 
     useImperativeHandle(ref, () => ({
-      startWinnerAnimation(amount, index) {
+      startCardsDealing(amount, index) {
         Animated.timing(animation, {
           toValue: 1,
-          duration: 2000,
+          duration: 800,
           delay,
           useNativeDriver: true,
         }).start(({ finished }) => {
