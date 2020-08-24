@@ -53,7 +53,7 @@ const saveUserDataAsync = async (
     if (!getUserById(updatedData, userId)) {
       updatedData && updatedData.push(userData)
     }
-    // console.warn('updatedData', updatedData)
+
     await Storage.save(key, updatedData, true)
   } catch (err) {
     console.error(err)
@@ -172,7 +172,7 @@ export const RootStoreModel = types
       if (self.isLoggedIn) return 'LobbyNavigator'
       if (self.autoLogout) return 'GuestAutoLogout'
       return config.IS_RELEASE ? 'GuestLoginUsername' : 'AppDebug'
-    }
+    },
   }))
   .actions(self => ({
     login: flow(function*(username, password) {
