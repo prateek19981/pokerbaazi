@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import config from '@config'
 import { styles } from './guest-login-password.styles'
-import { getUserPasswordByUserName, SECURE_STORAGE_USER_DATA } from '../../models/root-store/root-store'
+import { getUserPasswordByUserName, SECURE_STORAGE_USER_DATA } from '../../utils/store-user-data'
 import { RootNavigation, validate } from '@utils'
 import { useStores } from '@models'
 import { Button } from 'react-native-elements'
@@ -35,17 +35,24 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
   const [password, setPassword] = useState('')
   const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
   const navigation = useNavigation()
+  const [isLoading, setIsloading] = useState<boolean>(false)
 
   const onSubmit = async () => {
+    setIsloading(true)
     Keyboard.dismiss()
     const error = validate(passwordConstraints, { password })
     if (error && error.password) {
       setErrorMsgForPassword(error.password[0])
+      setIsloading(false)
     } else {
       await rootStore.login(username, password)
       // RootNavigation.navigate('RedirectRoute')
     }
   }
+
+  useEffect(() => {
+    return () => setIsloading(false)
+  }, [])
 
   const handleTextChange = text => {
     setPassword(text)
@@ -62,7 +69,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
 
   useEffect(() => {
     if (config.IS_DEV) {
-      (async () => {
+      ;(async () => {
         const userPassword = await getUserPasswordByUserName(SECURE_STORAGE_USER_DATA, username)
         setPassword(userPassword || '')
         setErrorMsgForPassword('')
@@ -98,11 +105,11 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
                   title="LOGIN"
                   type="solid"
                   raised={true}
-                  disabled={!password || !!rootStore.loginError || !!errorMsgForPassword || rootStore.isLoading}
+                  disabled={!password || !!rootStore.loginError || !!errorMsgForPassword || isLoading}
                   buttonStyle={styles.NextButtonContainer}
                   titleStyle={styles.NextText}
-                  onPress={() => onSubmit()}
-                  loading={rootStore.isLoading}
+                  onPress={onSubmit}
+                  loading={isLoading}
                 />
               </View>
             </View>
