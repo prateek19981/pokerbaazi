@@ -16,11 +16,14 @@ export const withFunction = (callback) => {
   return { inputRange, outputRange }
 }
 
+const sinInterpolations = withFunction((value) => Math.sin(Math.PI * value))
+const cosInterpolations = withFunction((value) => Math.cos(Math.PI * value))
+
 export const sin = (animatedValue) =>
-  animatedValue.interpolate(withFunction((value) => Math.sin(Math.PI * value)))
+  animatedValue.interpolate(sinInterpolations)
 
 export const cos = (animatedValue) =>
-  animatedValue.interpolate(withFunction((value) => Math.cos(Math.PI * value)))
+  animatedValue.interpolate(cosInterpolations)
 
 export const getY = (H, value) => multiply(H, sin(value))
 export const getX = (H, value) => multiply(H, cos(value))

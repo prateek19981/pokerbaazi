@@ -1,291 +1,157 @@
-import * as React from 'react'
-import { forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState, useEffect } from 'react'
-import { Animated, Easing, View } from 'react-native'
-import Card from './components/card'
-import { translateZ } from './components/animated'
-import { CardType } from './components/card.props'
+import React, { forwardRef, Ref, useImperativeHandle, memo, useRef, useState, useEffect, useCallback } from 'react'
 
-const {
-  divide,
-  multiply,
-} = Animated
+import { Animated, Easing } from 'react-native'
+import get from 'lodash/get'
+
+import Card from './components/card'
+import { size, scaleRatio, distanceToTable, perspective, steps } from './card-reveal.styles'
+import { usePositionStyles } from './use-position-styles'
+import { useAnimatedValues } from './use-animated-values'
 
 interface Card {
-  suit: string
-  value: string
+  card: string
 }
 
 interface Props {
   ref: Ref<{
-    revealCards: any
-    reset: any
+    reveal: (cards: Card, isAnimated?: boolean) => void
+    reset: (isAnimated?: boolean) => void
   }>
   onAnimationStart?: () => void
-  onAnimationEnd?: () => void // problem - call three times
+  onAnimationEnd?: () => void
 }
 
-export const CardReveal: React.FunctionComponent<Props> = forwardRef((props: Props, ref) => {
-  const [cards, setCards] = useState([])
+export const CardReveal: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
   const { onAnimationStart = () => {}, onAnimationEnd = () => {} } = props
 
-  const flopValue = useRef(new Animated.Value(0)).current
-  const turnValue = useRef(new Animated.Value(0)).current
-  const riverValue = useRef(new Animated.Value(0)).current
+  const [cardsTemplate] = useState(['flop', 'flop', 'flop', 'turn', 'river'])
+  const [cards, setCards] = useState([])
 
-  const scaleRatio = 1
-  const scale = 1 // ratio
-  const size = {
-    width: 42 * scale,
-    height: 62 * scale,
-  }
-  const perspective = 1000
-  const distanceToTable = size.width * 4
-  const marginX = 2 * scale
-  const x = {
-    initial: size.width / 2,
-    firstCard: (size.width * 2.5 + marginX * 4),
-  }
-  const y = {
-    initial: 280 * scale,
-    opened: 200 * scale,
-  }
+  const animatedValue = useRef(new Animated.Value(steps.START)).current
+  const animatedValues = useAnimatedValues(cardsTemplate, animatedValue)
 
-  const getType = (index: number) => {
-    const types = ['flop', 'flop', 'flop', 'turn', 'river']
+  const self = useRef({
+    prevCardsLength: 0,
+    isAnimated: true,
+    animation: null
+  }).current
 
-    return types[index] ? types[index] : types[0]
-  }
+  const reset = (isAnimated = false) => {
+    const cleanup = () => {
+      animatedValue.setValue(0)
+      self.prevCardsLength = 0
+      setCards([])
+    }
 
-  const getAnimatedValue = index => {
-    switch (index) {
-      case 4:
-        return riverValue
-      case 3:
-        return turnValue
-      default:
-        return flopValue
+    if (isAnimated) {
+      Animated.timing(animatedValue, {
+        toValue: steps.RIVER,
+        duration: 700,
+        useNativeDriver: true,
+      }).start(cleanup)
+    } else {
+      cleanup()
     }
   }
 
-  const getOpacity = index => {
-    const animatedValue = getAnimatedValue(index)
-
-    switch (index) {
-      case 4:
-      case 3:
-        return animatedValue.interpolate({
-          inputRange: [0, 0.4, 2, 3],
-          outputRange: [0, 1, 1, 0],
-        })
-      case 1:
-      case 0:
-        return animatedValue.interpolate({
-          inputRange: [0, 0.99, 1, 2, 3],
-          outputRange: [0, 0, 1, 1, 0],
-        })
-      default:
-        return animatedValue.interpolate({
-          inputRange: [0, 0.4, 2, 3],
-          outputRange: [0, 1, 1, 0],
-        })
-    }
+  const reveal = (newCards, isAnimated = true) => {
+    self.prevCardsLength = cards.length
+    self.isAnimated = isAnimated
+    setCards(newCards)
   }
 
-  const getScale = index => {
-    const animatedValue = getAnimatedValue(index)
-    let inputRange = []
-
-    switch (index) {
-      case 4:
-        inputRange = [0, 0.75, 1]
-        break
-      case 3:
-        inputRange = [0, 0.75, 1]
-        break
-      case 2:
-        inputRange = [0, 1.65, 2]
-        break
-      case 1:
-        inputRange = [0, 1.325, 1.65]
-        break
-      default:
-        inputRange = [0, 1, 1.325]
-        break
-    }
-
-    return translateZ(
-      perspective,
-      multiply(
-        distanceToTable,
-        animatedValue.interpolate({
-          inputRange,
-          outputRange: [1, 1, 0],
-          extrapolate: 'clamp',
-        }),
-      ),
-    )
-  }
-
-  const getTranslateX = index => {
-    const animatedValue = getAnimatedValue(index)
-
-    switch (index) {
-      case 4:
-      case 3:
-        return animatedValue.interpolate({
-          inputRange: [0, 0.65],
-          outputRange: [x.initial, x.firstCard + (size.width + marginX) * index],
-          extrapolate: 'clamp',
-        })
-      case 2:
-        return animatedValue.interpolate({
-          inputRange: [0, 0.65, 1, 1.325, 1.65],
-          outputRange: [
-            x.initial,
-            x.firstCard,
-            x.firstCard,
-            x.firstCard + (size.width + marginX),
-            x.firstCard + (size.width + marginX) * index,
-          ],
-          extrapolate: 'clamp',
-        })
-      case 1:
-        return animatedValue.interpolate({
-          inputRange: [0, 0.65, 1, 1.325],
-          outputRange: [
-            x.initial,
-            x.firstCard,
-            x.firstCard,
-            x.firstCard + (size.width + marginX) * index,
-          ],
-          extrapolate: 'clamp',
-        })
-      default:
-        return animatedValue.interpolate({
-          inputRange: [0, 0.65],
-          outputRange: [x.initial, x.firstCard],
-          extrapolate: 'clamp',
-        })
-    }
-  }
-
-  const getTranslateY = index => {
-    const animatedValue = getAnimatedValue(index)
-
-    switch (index) {
-      case 4:
-      case 3:
-        return animatedValue.interpolate({
-          inputRange: [0, 0.65],
-          outputRange: [y.initial, y.opened],
-          extrapolate: 'clamp',
-        })
-      default:
-        return animatedValue.interpolate({
-          inputRange: [0, 0.65],
-          outputRange: [y.initial, y.opened],
-          extrapolate: 'clamp',
-        })
-    }
-  }
-
-  const reset = () => {
-    riverValue.setValue(0)
-    turnValue.setValue(0)
-    flopValue.setValue(0)
-    setCards([])
-  }
-
-  const runAnimation = (value, delay) => {
-    Animated.timing(value, {
-      toValue: 1,
-      duration: 500,
-      delay,
-      easing: Easing.out(Easing.ease),
-      useNativeDriver: true,
-    }).start(() => {
-      Animated.timing(value, {
-        toValue: 2,
+  const getAnimationStep = useCallback(([firstValue, secondValue]) => (
+    Animated.sequence([
+      Animated.timing(animatedValue, {
+        toValue: firstValue,
+        duration: 500,
+        easing: Easing.out(Easing.ease),
+        useNativeDriver: true,
+      }),
+      Animated.timing(animatedValue, {
+        toValue: secondValue,
         duration: 750,
         useNativeDriver: true,
-      }).start(endState => {
-        endState.finished && onAnimationEnd()
       })
-    })
-  }
-
-  const revealCards = (cards) => {
-    onAnimationStart()
-    setCards(cards)
-  }
+    ])
+  ), [])
 
   useEffect(() => {
-    if (cards.length === 1 || cards.length === 2 || cards.length >= 3) {
-      runAnimation(flopValue, 0)
+    if (self.isAnimated) {
+      if (self.animation) {
+        self.animation.stop()
+      }
+
+      const animations = []
+
+      if (cards.length && self.prevCardsLength === 0) {
+        animations.push(getAnimationStep([
+          steps.FLOP_POSITION,
+          steps.FLOP,
+        ]))
+      }
+
+      if (cards.length >= 4 && self.prevCardsLength < 4) {
+        animations.push(getAnimationStep([
+          steps.TURN_POSITION,
+          steps.TURN,
+        ]))
+      }
+
+      if (cards.length === 5) {
+        animations.push(getAnimationStep([
+          steps.RIVER_POSITION,
+          steps.RIVER,
+        ]))
+      }
+
+      if (animations.length) {
+        !!onAnimationStart && onAnimationStart()
+
+        Animated.sequence(animations).start(() => {
+          !!onAnimationEnd && onAnimationEnd()
+        })
+      }
+    } else {
+      if (cards.length === 5) {
+        animatedValue.setValue(steps.RIVER)
+      } else if (cards.length === 4) {
+        animatedValue.setValue(steps.TURN)
+      } else if (cards.length <= 3) {
+        animatedValue.setValue(steps.FLOP)
+      }
     }
-    if (cards.length >= 4) {
-      runAnimation(turnValue, 1000)
-    }
-    if (cards.length === 5) {
-      runAnimation(riverValue, 2000)
-    }
+
+    self.animation = null
+    self.isAnimated = true
   }, [cards])
 
-  const resetAnimationWithShowCards = (duration = 700) => {
-    Animated.parallel(
-      [flopValue, turnValue, riverValue].map(value =>
-        Animated.timing(value, {
-          toValue: 3,
-          duration,
-          useNativeDriver: true,
-        }),
-      ),
-    ).start(() => {
-      riverValue.setValue(0)
-      turnValue.setValue(0)
-      flopValue.setValue(0)
-    })
-  }
+  useImperativeHandle(ref, () => ({
+    reveal,
+    reset,
+  }))
 
-  useImperativeHandle(ref, () => {
-    return {
-      revealCards,
-      reset,
-    }
-  })
+  const positionStyles = usePositionStyles(cardsTemplate, animatedValue)
 
-  const renderCard = (card, index) => {
-    const animatedValue = getAnimatedValue(index)
-    if (!card) return null
+  const renderCardTemplate = (template, index) => {
+    const style = get(positionStyles, index)
+    const animatedValue = get(animatedValues, index)
+    const card = get(cards, index, {})
+
     return (
-      <View key={`index-${index}`}>
-        <Card
-          {...size}
-          scaleRatio={scaleRatio}
-          type={getType(index) as CardType}
-          rank={card.value}
-          suit={card.suit}
-          perspective={perspective}
-          translateZValue={distanceToTable}
-          animatedValue={
-            animatedValue.interpolate({
-              inputRange: [1, 2],
-              outputRange: [0, 1],
-              extrapolate: 'clamp',
-            }) as Animated.Value
-          }
-          style={{
-            opacity: getOpacity(index),
-            transform: [
-              { translateX: getTranslateX(index) },
-              { translateY: getTranslateY(index) },
-              { scale: getScale(index) },
-            ],
-          }}
-        />
-      </View>
+      <Card
+        key={`index-${index}`}
+        type={template}
+        {...card}
+        {...size}
+        scaleRatio={scaleRatio}
+        perspective={perspective}
+        translateZValue={distanceToTable}
+        animatedValue={animatedValue}
+        style={style}
+      />
     )
   }
 
-  return useMemo(() => (<View style={{ flexDirection: 'row' }}>{cards.map(renderCard)}</View>), [cards])
-})
+  return cardsTemplate.map(renderCardTemplate)
+}), () => true)

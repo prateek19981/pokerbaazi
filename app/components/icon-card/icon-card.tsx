@@ -11,7 +11,7 @@ const getIcon = (deck, card) => {
 }
 
 export const IconCard: React.FunctionComponent<IconCardProps> = props => {
-  const { deck = 'line', card = 'AH', style } = props
+  const { deck = 'line', card, style } = props
 
   const Icon = getIcon(deck, card)
 

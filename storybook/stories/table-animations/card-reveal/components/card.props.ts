@@ -1,23 +1,7 @@
 import { ViewStyle, Animated } from 'react-native'
 
-enum CardSide {
-  front,
-  back,
-}
-
 export interface CardViewProps {
-  size?: number |{
-    width: number,
-    height: number
-  },
-  name?: string
-  value?: string
-  suit?: string
-  back?: boolean
-  zoom?: number
-  side?: CardSide
-  flipped?: boolean
-  rank?: string
+  card?: string
 }
 
 export type CardType = "flop" | "turn" | "river";
