@@ -5,13 +5,14 @@ import { Story, UseCase } from '../../../views'
 import { useNavigation } from '@react-navigation/native'
 import { Animated } from 'react-native'
 import { CardsDealing } from './cards-dealing'
+import { userCoordenates } from './cards-dealing.styles'
 import { colors } from '@theme'
 import { Button } from 'react-native-elements'
 
 declare const module
 
 export const CardsDealingStory: React.FunctionComponent = () => {
-  const ANIMATION_COUNT = 10
+  const ANIMATION_COUNT = 16
   const navigation = useNavigation()
   const position = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
 
@@ -19,7 +20,13 @@ export const CardsDealingStory: React.FunctionComponent = () => {
   const animations = useMemo(() => {
     const result = []
     for (let i = 0; i < ANIMATION_COUNT; i++) {
-      result.push(<CardsDealing key={`animation-${i}`} ref={ref => refs.push(ref)} position={position}/>)
+      result.push(
+        <CardsDealing
+          key={`animation-${i}`}
+          ref={ref => refs.push(ref)}
+          position={position}
+          userPosition={userCoordenates(i)}
+        />)
     }
     return result
   }, [])
@@ -38,7 +45,7 @@ export const CardsDealingStory: React.FunctionComponent = () => {
 
   return (
     <Story>
-      <UseCase style={{ flexWrap: 'wrap', flexDirection: 'row', backgroundColor: colors.palette.black }}>
+      <UseCase style={{ flex: 1, alignItems: 'center', backgroundColor: colors.palette.black }}>
         {animations}
         <Button onPress={() => startAllAnimations()}>Start</Button>
       </UseCase>
