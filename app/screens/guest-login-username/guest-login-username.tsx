@@ -48,7 +48,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
 
   useEffect(() => {
     if (config.IS_DEV) {
-      ;(async () => {
+      (async () => {
         const userData = await getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
         setEmailMobileUsername(userData.username || '')
       })()

@@ -72,13 +72,6 @@ export const rootStoreActions = self => {
       })
 
       const listener = () => {
-        const userInfo = {
-          username: userData.username,
-          avatarNumber: self.UserInfoStore.avatarId,
-          loyaltyLevelText: self.UserInfoStore.userLevel,
-        }
-
-        self.UserInfoStore.setUserData(userInfo)
         self.setData({
           sessionId,
           userId: +userId,

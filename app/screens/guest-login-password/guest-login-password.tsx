@@ -46,10 +46,13 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
       setIsloading(false)
     } else {
       await rootStore.login(username, password)
-      setIsloading(false)
       // RootNavigation.navigate('RedirectRoute')
     }
   }
+
+  useEffect(() => {
+    return () => setIsloading(false)
+  }, [])
 
   const handleTextChange = text => {
     setPassword(text)
