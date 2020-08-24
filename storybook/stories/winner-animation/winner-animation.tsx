@@ -3,7 +3,7 @@ import { forwardRef, memo, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated } from 'react-native'
 import WinnerAnimationProps from './winner-animation.props'
 import { styles } from './winner-animation.styles'
-import {hash } from '@utils'
+import { hash } from '@utils'
 
 // Images
 const cloudBlob1 = require('./assets/cloud-blob-1.png')
