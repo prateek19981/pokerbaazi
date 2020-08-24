@@ -45,6 +45,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   //     return () => task.cancel()
   //   }, []),
   // )
+
   useEffect(() => {
     if (config.IS_DEV) {
       (async () => {
@@ -54,6 +55,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
     }
     return () => {}
   }, [])
+
   const onSubmit = () => {
     Keyboard.dismiss()
     const error = validate(userNameConstraints, { emailMobileUsername })
@@ -78,7 +80,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
 
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Username'} />
+      <ScreenHeader title={'Username'} showBackButton={!config.IS_RELEASE} />
       <StatusBar animated={true} barStyle={'light-content'} translucent={true} />
       <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
         <CardView style={styles.CardWrapper}>

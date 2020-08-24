@@ -132,26 +132,16 @@ const fadeModalConfig: NativeStackNavigationOptions = {
   contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
 }
 
-// const Coordinator = observer(() => {
-//   const navigation = useNavigation()
-//   const rootStore = useStores()
-//   navigation.navigate(rootStore.redirectRoute)
-//   return null
-// })
-
 const RootStack = observer(() => {
   const rootStore = useStores()
 
-  // console.log('Rerendering RootStack: ', rootStore.redirectRoute, rootStore.autoLogout)
-
   return (
-    <Stack.Navigator initialRouteName={'Coordinator'} screenOptions={{ headerShown: false }}>
+    <Stack.Navigator initialRouteName={rootStore.redirectRoute} screenOptions={{ headerShown: false }}>
 
-      {/* <Stack.Screen name="Coordinator" component={Coordinator}/> */}
+      <Stack.Screen name="AppDebug" component={AppDebug}/>
 
       {!config.IS_RELEASE && (
         <>
-          <Stack.Screen name="AppDebug" component={AppDebug}/>
           <Stack.Screen name="Storybook" component={Storybook}/>
         </>
       )}
