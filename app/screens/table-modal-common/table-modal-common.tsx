@@ -1,7 +1,6 @@
 import React, { FunctionComponent as Component, memo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-common.styles'
-import Modal from 'react-native-modal'
 import { colors } from '@theme'
 import { ModalCommonProps } from './table-modal-common.props'
 import { SwipeModal } from '@components'

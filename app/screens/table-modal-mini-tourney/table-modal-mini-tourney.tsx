@@ -1,7 +1,6 @@
 import React, { FunctionComponent as Component, memo, useRef } from 'react'
 import { InteractionManager, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import Modal from 'react-native-modal'
 import { TourneyHeader } from './components/tourney-header/tourney-header'
 import { styles } from './table-modal-mini-tourney.styles'
 import { colors } from '@theme'
@@ -16,10 +15,10 @@ import { TableModalMiniTourneyProps } from './table-modal-mini-tourney.props'
 import { useFocusEffect } from '@react-navigation/native'
 import { SwipeModal } from '@components'
 
-const tournamentId = 411626
-const serverId = 2
+const tournamentId = 411670
+const serverId = 3
 const gameType = 2
-const serverURL = 'prodtour2.pokerbaazi.com:80'
+const serverURL = 'prodtour3.pokerbaazi.com:80'
 
 const Tab = createMaterialTopTabNavigator()
 

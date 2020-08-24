@@ -1,6 +1,5 @@
 import React, { FunctionComponent as Component, useEffect, useRef, useState } from 'react'
 import { Animated, Text, TouchableOpacity, View } from 'react-native'
-import Modal from 'react-native-modal'
 import { styles } from './table-modal-tourney-break.styles'
 import { useObserver } from 'mobx-react-lite'
 import Break from './assets/break.svg'

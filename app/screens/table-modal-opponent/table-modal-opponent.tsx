@@ -25,7 +25,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
       userAvatarIcon = 'avatar-0',
       userLevelText = '-',
       userNickName,
-      onUserAvatarPress
+      onUserAvatarPress,
     } = props
     const navigation = useNavigation()
 
@@ -354,7 +354,6 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
         </View>
       </SwipeModal>
     ) : (
-      // </Modal>
       notesInputContainer()
     )
   }),
