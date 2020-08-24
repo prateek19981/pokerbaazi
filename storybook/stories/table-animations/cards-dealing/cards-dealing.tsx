@@ -12,7 +12,6 @@ export const CardsDealing: React.FunctionComponent<CardsDealingProps> = memo(
     const animation = useRef(new Animated.Value(0)).current
 
     const renderCard = useMemo(() => {
-      const cardAngle = Math.random() * Math.PI * 2
       const startX = 0
       const startY = 0
       const endX = userPosition.x
