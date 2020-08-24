@@ -13,15 +13,15 @@ declare const module
 // TODO: Fix typings for startWinnerAnimation
 // TODO: Reduce particle image size (currently 120x120)
 
-// TODO: Fix particle movement speed (check interval formula)
-// TODO: Add particle scale animation
-// TODO: Add particle scale animation
+// TODO: Fix particle movement speed (check interval formula) +-
+// TODO: Add particle scale animation +
+// TODO: Add particle scale animation +
 
 export const WinnerAnimationStory: React.FunctionComponent = () => {
-  const ANIMATION_COUNT = 10
+  const ANIMATION_COUNT = 1
   const navigation = useNavigation()
   const position = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
-
+  const winnerTimestamp = 0
   const refs = useRef([]).current
   const animations = useMemo(() => {
     const result = []
@@ -32,6 +32,7 @@ export const WinnerAnimationStory: React.FunctionComponent = () => {
   }, [])
 
   const startAllAnimations = () => {
+    const duration = 5000 - winnerTimestamp
     refs.forEach((item) => {
       // console.log('Item: ', item)
 
@@ -39,13 +40,13 @@ export const WinnerAnimationStory: React.FunctionComponent = () => {
       // 2. Mid-to-end animation
       // 3. Immediate update
 
-      if (item) item.startWinnerAnimation(100, 5)
+      if (item) item.startWinnerAnimation(100, 5, winnerTimestamp)
     })
   }
 
   return (
     <Story>
-      <UseCase style={{ flexWrap: 'wrap', flexDirection: 'row', backgroundColor: colors.palette.black }}>
+      <UseCase style={{ flexWrap: 'wrap', flexDirection: 'row'}}>
         {animations}
         <Button onPress={() => startAllAnimations()}>Start</Button>
       </UseCase>
