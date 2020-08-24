@@ -5,40 +5,29 @@ import CardsDealingProps from './cards-dealing.props'
 import { styles } from './cards-dealing.styles'
 import { hash } from '@utils'
 
-const MIN_RANGE = 0
-const MAX_RANGE = 1
-
-const DEFAULT_PARTICLE_COUNT = 1
-
 export const CardsDealing: React.FunctionComponent<CardsDealingProps> = memo(
   forwardRef((props, ref) => {
-    const { position, userPosition, cardsCount = DEFAULT_PARTICLE_COUNT } = props
+    const { position, userPosition, delay } = props
 
-    const animation = useRef(new Animated.Value(MIN_RANGE)).current
+    const animation = useRef(new Animated.Value(0)).current
 
     const renderCard = useMemo(() => {
-      const particleDelay = 1
-      const particleInterval = 1
-      const particleAngle = Math.random() * Math.PI * 2
+      const cardAngle = Math.random() * Math.PI * 2
       const startX = 0
       const startY = 0
       const endX = userPosition.x
       const endY = userPosition.y
 
-      const particlePosition = Animated.modulo(
-        Animated.diffClamp(Animated.subtract(animation, particleDelay), MIN_RANGE, MAX_RANGE),
-        particleInterval,
-      )
-      const particlePositionX = particlePosition.interpolate({
-        inputRange: [0, particleInterval],
+      const cardPositionX = animation.interpolate({
+        inputRange: [0, 1],
         outputRange: [startX, endX],
       })
-      const particlePositionY = particlePosition.interpolate({
-        inputRange: [0, particleInterval],
+      const cardPositionY = animation.interpolate({
+        inputRange: [0, 1],
         outputRange: [startY, endY],
       })
       const transform = {
-        transform: [{ translateX: particlePositionX }, { translateY: particlePositionY }],
+        transform: [{ translateX: cardPositionX }, { translateY: cardPositionY }],
       }
 
       return (<Animated.View style={[styles.cardDealingAvatar, transform]} />)
@@ -46,14 +35,13 @@ export const CardsDealing: React.FunctionComponent<CardsDealingProps> = memo(
 
     useImperativeHandle(ref, () => ({
       startWinnerAnimation(amount, index) {
-        // console.log('Calling startWinnerAnimation: ', amount, index)
         Animated.timing(animation, {
-          toValue: MAX_RANGE,
+          toValue: 1,
           duration: 2000,
+          delay,
           useNativeDriver: true,
         }).start(({ finished }) => {
-          animation.setValue(0)
-          // console.log('Finished animation? ', finished)
+          // animation.setValue(0)
         })
       },
     }))

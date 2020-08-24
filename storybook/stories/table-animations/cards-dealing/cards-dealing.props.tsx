@@ -6,4 +6,5 @@ export default interface CardsDealingProps {
   position: Animated.ValueXY
   cardsCount?: number
   userPosition?: { x: number, y: number }
+  delay?: number
 }

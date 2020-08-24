@@ -26,6 +26,7 @@ export const CardsDealingStory: React.FunctionComponent = () => {
           ref={ref => refs.push(ref)}
           position={position}
           userPosition={userCoordenates(i)}
+          delay={300 * i}
         />)
     }
     return result
