@@ -15,10 +15,10 @@ import { TableModalMiniTourneyProps } from './table-modal-mini-tourney.props'
 import { useFocusEffect } from '@react-navigation/native'
 import { SwipeModal } from '@components'
 
-const tournamentId = 411626
-const serverId = 2
+const tournamentId = 411670
+const serverId = 3
 const gameType = 2
-const serverURL = 'prodtour2.pokerbaazi.com:80'
+const serverURL = 'prodtour3.pokerbaazi.com:80'
 
 const Tab = createMaterialTopTabNavigator()
 

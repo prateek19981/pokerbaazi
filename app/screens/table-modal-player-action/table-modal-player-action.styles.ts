@@ -29,6 +29,15 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 10,
     borderBottomWidth: 0,
   },
+  SliderTextContainer: {
+    backgroundColor: colors.palette.black1AD8,
+    borderColor: colors.palette.grey4F,
+    borderRadius: 8,
+    borderWidth: 2,
+    paddingHorizontal: 10,
+    width: '60%',
+    marginBottom: 5,
+  },
   Slider: {
     alignSelf: 'flex-end',
     height: 260,
@@ -65,5 +74,19 @@ export const styles = StyleSheet.create({
   SliderButtonText: {
     fontSize: 30,
     fontFamily: fonts.bold,
+  },
+  InputContainer: {
+    borderBottomWidth: 0,
+    paddingHorizontal: 0,
+    height: 40,
+  },
+  InputUnderline: {
+    borderBottomWidth: 0,
+  },
+  InputText: {
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    color: colors.palette.yellow0B,
+    textAlign: 'center',
   },
 })
