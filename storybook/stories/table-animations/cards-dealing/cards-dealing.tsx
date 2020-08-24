@@ -26,8 +26,13 @@ export const CardsDealing: React.FunctionComponent<CardsDealingProps> = memo(
         inputRange: [0, 1],
         outputRange: [startY, endY],
       })
+      const angle = animation.interpolate({
+        inputRange: [0, 0.5, 1],
+        outputRange: ['0deg', '-7.5deg', '0deg']
+      })
+
       const transform = {
-        transform: [{ translateX: cardPositionX }, { translateY: cardPositionY }],
+        transform: [{ translateX: cardPositionX }, { translateY: cardPositionY }, { rotate: angle }],
       }
 
       return (<Animated.View style={[styles.CardDealingAvatar, transform]} />)
