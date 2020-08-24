@@ -47,7 +47,7 @@ export const UserInformationModel = types
   }))
   .actions(self => ({
     setUserData(value) {
-      self.userNickname = value.username
+      self.userNickname = value.userName
       self.avatarId = value.avatarNumber
       self.userLevel = value.loyaltyLevelText
       self.userBalance = value.realTotalBalance
