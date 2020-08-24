@@ -30,7 +30,6 @@ export const styles = StyleSheet.create({
   LoginTitle: {
     fontFamily: fonts.regular,
     fontSize: 14,
-    lineHeight: 21,
   } as TextStyle,
 
   LabelNavigator: {
@@ -51,7 +50,6 @@ export const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    marginHorizontal: 11,
   } as ViewStyle,
 
   DisabledButton: {
@@ -72,7 +70,7 @@ export const styles = StyleSheet.create({
   StoryDescription: {
     lineHeight: 24,
     textAlign: 'center',
-    marginBottom: 24,
+    marginBottom: 30,
     fontFamily: fonts.regular,
   } as TextStyle,
 })

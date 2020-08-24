@@ -8,6 +8,7 @@ import { useStores } from '@models'
 import { Text, View } from 'react-native'
 import { colors } from '@theme'
 import { observer } from 'mobx-react-lite'
+import { styles } from './cashier-screens.styles'
 
 declare const module
 
@@ -25,47 +26,55 @@ export const CashierScreen: React.FunctionComponent = observer(() => {
     return (
       <Story>
         <UseCase>
-          <Button title="Main" onPress={() => navigation.navigate('CashierMain')} containerStyle={{ margin: 10 }} />
+          <Button
+            title="Main"
+            onPress={() => navigation.navigate('CashierMain')}
+            containerStyle={styles.CashierScreenNavigator}
+          />
           <Button
             title="Add Cash"
             onPress={() => navigation.navigate('CashierAddCash')}
-            containerStyle={{ margin: 10 }}
+            containerStyle={styles.CashierScreenNavigator}
           />
           <Button
             title="Transactions"
             onPress={() => navigation.navigate('CashierTransactions')}
-            containerStyle={{ margin: 10 }}
+            containerStyle={styles.CashierScreenNavigator}
           />
           <Button
             title="Transfer Funds"
             onPress={() => navigation.navigate('CashierTransferFunds')}
-            containerStyle={{ margin: 10 }}
+            containerStyle={styles.CashierScreenNavigator}
           />
           <Button
             title="Verify Account"
             onPress={() => navigation.navigate('CashierVerifyAccount')}
-            containerStyle={{ margin: 10 }}
+            containerStyle={styles.CashierScreenNavigator}
           />
           <Button
             title="Withdraw Funds"
             onPress={() => navigation.navigate('CashierWithdrawFunds')}
-            containerStyle={{ margin: 10 }}
-          />
-          <Button
-            title="Logout"
-            onPress={authButtonHandler}
-            containerStyle={{ margin: 10 }}
-            buttonStyle={{ backgroundColor: colors.error }}
+            containerStyle={styles.CashierScreenNavigator}
           />
         </UseCase>
       </Story>
     )
   } else {
     return (
-      <View style={{ justifyContent: 'center', alignItems: 'center' }}>
-        <Text>Please login to continue!</Text>
-        <Button title="Login" onPress={authButtonHandler} containerStyle={{ margin: 10 }} />
-      </View>
+      <Story>
+        <UseCase style={styles.Container}>
+          <Text style={styles.StoryDescription}>
+            This story will help you view/debug cashier screens. Please login to start.
+          </Text>
+          <Button
+            title="Login"
+            onPress={authButtonHandler}
+            titleStyle={styles.LoginTitle}
+            buttonStyle={styles.LoginButton}
+            containerStyle={styles.LoginButtonContainer}
+          />
+        </UseCase>
+      </Story>
     )
   }
 })
