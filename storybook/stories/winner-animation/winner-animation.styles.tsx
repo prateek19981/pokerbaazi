@@ -2,9 +2,9 @@ import { StyleSheet, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
   Container: {
-    width: 120,
-    height: 120,
-    alignSelf: 'center'
+    width: 80,
+    height: 80,
+    // alignSelf: 'center'
   } as ViewStyle,
   CloudBlob: {
     ...StyleSheet.absoluteFillObject,

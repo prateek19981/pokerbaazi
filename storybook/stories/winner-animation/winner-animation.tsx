@@ -3,6 +3,7 @@ import { forwardRef, memo, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated } from 'react-native'
 import WinnerAnimationProps from './winner-animation.props'
 import { styles } from './winner-animation.styles'
+import {hash } from '@utils'
 
 // Images
 const cloudBlob1 = require('./assets/cloud-blob-1.png')
@@ -15,12 +16,12 @@ const winnerMidGlow = require('./assets/winner-mid-glow.png')
 const winnerTopGlow = require('./assets/winner-top-glow.png')
 
 const stars = [
-  require('./assets/star-1.png'),
-  require('./assets/star-2.png'),
-  require('./assets/star-3.png'),
-  require('./assets/star-4.png'),
-  require('./assets/star-5.png'),
-  require('./assets/star-6.png'),
+  require('./assets/star-1-40.png'),
+  require('./assets/star-2-40.png'),
+  require('./assets/star-3-40.png'),
+  require('./assets/star-4-40.png'),
+  require('./assets/star-5-40.png'),
+  require('./assets/star-6-40.png'),
 ]
 
 const MIN_RANGE = 0
@@ -29,7 +30,6 @@ const MAX_RANGE = 1
 const DEFAULT_PARTICLE_COUNT = 20
 
 export const WinnerAnimation: React.FunctionComponent<WinnerAnimationProps> = memo(forwardRef((props, ref) => {
-
   const { position, particleCount = DEFAULT_PARTICLE_COUNT } = props
 
   const animation = useRef(new Animated.Value(MIN_RANGE)).current
@@ -64,7 +64,15 @@ export const WinnerAnimation: React.FunctionComponent<WinnerAnimationProps> = me
         ],
       }
 
-      result.push(<Animated.Image style={[styles.Particle, transform]} source={particleImage}/>)
+      const key = hash(
+        particleDelay + '-' +
+        particleInterval + '-' +
+        particleAngle + '-' +
+        particleMinRadius + '-' +
+        particleMaxRadius
+      )
+
+      result.push(<Animated.Image key={key} style={[styles.Particle, transform]} source={particleImage}/>)
     }
     return result
   }, [])
@@ -92,5 +100,3 @@ export const WinnerAnimation: React.FunctionComponent<WinnerAnimationProps> = me
     </Animated.View>
   )
 }))
-
-export type WinnerAnimationRef = typeof WinnerAnimation
