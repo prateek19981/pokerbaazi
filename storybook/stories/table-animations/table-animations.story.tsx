@@ -1,160 +1,219 @@
 import React, { useRef, useMemo } from 'react'
+import { Animated, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
-import { colors } from '@theme'
 import { Button } from 'react-native-elements'
-import { CardsDealing } from '../../../app/screens/table-main/components/animation-cards-dealing/cards-dealing'
 import { userCoordenates } from '../../../app/screens/table-main/components/animation-cards-dealing/cards-dealing.styles'
 import { BankComponent } from '../../../app/screens/table-main/components/animation-chips-dealing/bank-component'
-import { MoveChips } from '../../../app/screens/table-main/components/animation-chips-dealing/move-chips'
-import { OpenCards } from '../../../app/screens/table-main/components'
 import { userPositions, chipPositions, _bankPosition } from '../../../app/screens/table-main/components/animation-chips-dealing/chip.style'
+import { Spinner, OpenCards, MoveChips, CardsDealing, WinnerAnimation } from '../../../app/screens/table-main/components'
+import { styles } from "./table-animations.styles"
 
-import { StyleSheet, Animated, Text, View } from 'react-native'
-
-const GardCount = 16
-const CardsArr = [
+const gardCount = 16
+const cardsArr = [
   { card: '3S' },
   { card: '4S' },
   { card: 'QH' },
   { card: 'AH' },
   { card: '8H' },
 ]
-
-const styles = StyleSheet.create({
-  Container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.palette.black
-  },
-  row: {
-    flexDirection: 'row',
-  },
-  button: {
-    margin: 5,
-  },
-  buttonTitle: {
-    fontSize: 12,
-  }
-})
+const winnerCount = 1
+const winnerTimestamp = 0
+const winnersPositions = [
+  { x: 0, y: 0 },
+  { x: 10, y: 40 },
+  { x: 20, y: 20 },
+  { x: 10, y: 25 },
+  { x: 20, y: 40 },
+  { x: 30, y: 30 },
+  { x: 40, y: 20 },
+  { x: 30, y: 0 }
+]
+const spinnerPosition = { x: 0, y: 0 }
 
 storiesOf('Poker Story', module).add('Table Animations', () => {
-  let BankRef = useRef(null).current
-  let ChipRef = useRef(null).current
-  const CardsBetRef = useRef(null)
-  const CardsDealPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
-  const CardsDealtRefs = useRef([]).current
-  const CardsDealt = useMemo(() => {
+  let bankRef = useRef(null).current
+  let chipRef = useRef(null).current
+  const spinnerRef = useRef(null)
+
+  const cardsBetRef = useRef(null)
+  const cardsDealPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
+  const cardsDealtRefs = useRef([]).current
+  const cardsDealt = useMemo(() => {
     const result = []
-    for (let i = 0; i < GardCount; i++) {
+    for (let i = 0; i < gardCount; i++) {
       result.push(
         <CardsDealing
           key={`animation-${i}`}
-          ref={ref => CardsDealtRefs.push(ref)}
-          position={CardsDealPosition}
+          ref={ref => cardsDealtRefs.push(ref)}
           userPosition={userCoordenates(i)}
           delay={300 * i}
         />)
     }
     return result
   }, [])
+  const winnerRefs = useRef([]).current
+  const winnerAnimationStarted = () => console.log('winner started')
+  const winnerAnimationFinished = () => console.log('winner finished')
+  const startAllAnimations = () => {
+    winnerRefs.forEach((item) => {
+      if (item) item.startWinnerAnimation(winnerTimestamp, 0, 100)
+    })
+  }
+  const winners = useMemo(() => {
+    const result = []
+    for (let i = 0; i < winnerCount; i++) {
+      result.push(<WinnerAnimation
+        key={`animation-${i}`}
+        ref={ref => winnerRefs.push(ref)}
+        userPositions={winnersPositions}
+        onAnimationStart={winnerAnimationStarted}
+        onAnimationEnd={winnerAnimationFinished}
+      />)
+    }
+    return result
+  }, [])
 
   const startCardsDealing = () => {
-    CardsDealtRefs.forEach((item) => {
+    cardsDealtRefs.forEach((item) => {
       if (item) item.startCardsDealing(100, 5)
     })
   }
-
   const resetCardsDealing = () => {
-    CardsDealtRefs.forEach((item) => {
+    cardsDealtRefs.forEach((item) => {
       if (item) item.resetCardsDealing()
     })
   }
+  const spinner = (time, position, onAnimationStart, onAnimationEnd) => {
+    spinnerRef.current && spinnerRef.current.startTimerAnimation(time, position, onAnimationStart, onAnimationEnd)
+  }
+
+  const spinnerAbort = () => {
+    spinnerRef.current && spinnerRef.current.abort()
+  }
+
+  const spinnerAnimationStartCallBack = () => console.log('spinner start')
+  const spinnerAnimationEndCallback = () => console.log('spinner end')
 
   return (
     <View style={styles.Container}>
-      <View style={{ position: 'absolute', top: 20, left: 10 }}>
-        <View style={styles.row}>
+      <View style={styles.Buttons}>
+        <View style={styles.Row}>
           <Button
             title={'Cards Dealt'}
-            titleStyle={styles.buttonTitle}
+            titleStyle={styles.ButtonTitle}
             onPress={() => startCardsDealing()}
-            containerStyle={styles.button}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
           />
           <Button
             title={'Cards Dealt Reset'}
-            titleStyle={styles.buttonTitle}
+            titleStyle={styles.ButtonTitle}
             onPress={() => resetCardsDealing()}
-            containerStyle={styles.button}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
           />
         </View>
-        <View style={styles.row}>
+        <View style={styles.Row}>
           <Button
             title="Bunk bump"
-            titleStyle={styles.buttonTitle}
-            onPress={() => BankRef.startBankBumpAnimation(100)}
-            containerStyle={styles.button}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => bankRef.startBankBumpAnimation(100)}
+            containerStyle={styles.ButtonContainer}
           />
           <Button
             title="Chip betting"
-            titleStyle={styles.buttonTitle}
-            onPress={() => ChipRef.betChips(0, 0, 100)}
-            containerStyle={styles.button}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => chipRef.betChips(0, 0, 100)}
+            containerStyle={styles.ButtonContainer}
           />
           <Button
             title="Chip collection"
-            titleStyle={styles.buttonTitle}
-            onPress={() => ChipRef.collectChips(0)}
-            containerStyle={styles.button}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => chipRef.collectChips(0)}
+            containerStyle={styles.ButtonContainer}
           />
         </View>
-        <View style={styles.row}>
+        <View style={styles.Row}>
           <Button
             title="Flop"
-            titleStyle={styles.buttonTitle}
-            onPress={() => CardsBetRef.current.openCards(0, CardsArr.slice(0, 3))}
-            containerStyle={styles.button}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => cardsBetRef.current.openCards(0, cardsArr.slice(0, 3))}
+            containerStyle={styles.ButtonContainer}
           />
           <Button
             title="Turn"
-            titleStyle={styles.buttonTitle}
-            onPress={() => CardsBetRef.current.openCards(0, CardsArr.slice(0, 4))}
-            containerStyle={styles.button}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => cardsBetRef.current.openCards(0, cardsArr.slice(0, 4))}
+            containerStyle={styles.ButtonContainer}
           />
           <Button
             title="River"
-            titleStyle={styles.buttonTitle}
-            onPress={() => CardsBetRef.current.openCards(0, CardsArr)}
-            containerStyle={styles.button}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => cardsBetRef.current.openCards(0, cardsArr)}
+            containerStyle={styles.ButtonContainer}
           />
           <Button
             title="Highlight"
-            titleStyle={styles.buttonTitle}
-            onPress={() => CardsBetRef.current.highlightCards(0, CardsArr.slice(1, 3))}
-            containerStyle={styles.button}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => cardsBetRef.current.highlightCards(0, cardsArr.slice(1, 3))}
+            containerStyle={styles.ButtonContainer}
           />
           <Button
             title="Reset"
-            titleStyle={styles.buttonTitle}
-            onPress={() => CardsBetRef.current.reset()}
-            containerStyle={styles.button}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => cardsBetRef.current.reset()}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Row}>
+          <Button
+            title="Start Winner"
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => startAllAnimations()}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Row}>
+          <Button
+            title="Start Spinner"
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => spinner(12, spinnerPosition, spinnerAnimationStartCallBack, spinnerAnimationEndCallback)}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Stop Spinner"
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => spinnerAbort()}
+            containerStyle={styles.ButtonContainer}
           />
         </View>
       </View>
 
-      {CardsDealt}
+      {cardsDealt}
+      {winners}
       <BankComponent
-        ref={ref => (BankRef = ref)}
+        ref={ref => (bankRef = ref)}
       />
       <MoveChips
-        ref={ref => (ChipRef = ref)}
+        ref={ref => (chipRef = ref)}
         userPositions={userPositions}
         chipPositions={chipPositions}
         bankPosition={_bankPosition}
-        onCollectChipsFinished={(amount) => BankRef.startBankBumpAnimation(amount)}
+        onCollectChipsFinished={(amount) => bankRef.startBankBumpAnimation(amount)}
       />
-      <OpenCards ref={CardsBetRef} />
-
+      <OpenCards ref={cardsBetRef} />
+      <Spinner ref={spinnerRef}/>
     </View>
   )
 })
