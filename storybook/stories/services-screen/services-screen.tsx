@@ -8,7 +8,7 @@ import { styles } from './services-screen.styles'
 
 export const ServicesScreen: React.FunctionComponent = () => {
   return (
-    <SafeAreaView style={styles.conteiner}>
+    <SafeAreaView style={styles.Conteiner}>
       <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'} />
       <ScrollView>
         <BranchService/>
