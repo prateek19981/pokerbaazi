@@ -4,33 +4,79 @@ import { Story, UseCase } from '../../views'
 import { Button } from 'react-native-elements'
 
 import { useNavigation } from '@react-navigation/native'
+import { useStores } from '@models'
+import { Text, View } from 'react-native'
+import { colors } from '@theme'
+import { observer } from 'mobx-react-lite'
+import { styles } from './cashier-screens.styles'
 
 declare const module
 
-export const CashierScreen: React.FunctionComponent = () => {
+export const CashierScreen: React.FunctionComponent = observer(() => {
   const navigation = useNavigation()
+  const store = useStores()
 
-  return (
-    <Story>
-      <UseCase>
-        <Button title="Main" onPress={() => navigation.navigate('CashierMain')} containerStyle={{ margin: 10 }}/>
-        <Button title="Add Cash" onPress={() => navigation.navigate('CashierAddCash')} containerStyle={{ margin: 10 }}/>
-        <Button title="Transactions"
-          onPress={() => navigation.navigate('CashierTransactions')}
-          containerStyle={{ margin: 10 }}/>
-        <Button title="Transfer Funds"
-          onPress={() => navigation.navigate('CashierTransferFunds')}
-          containerStyle={{ margin: 10 }}/>
-        <Button title="Verify Account"
-          onPress={() => navigation.navigate('CashierVerifyAccount')}
-          containerStyle={{ margin: 10 }}/>
-        <Button title="Withdraw Funds"
-          onPress={() => navigation.navigate('CashierWithdrawFunds')}
-          containerStyle={{ margin: 10 }}/>
-      </UseCase>
-    </Story>
-  )
-}
+  const authButtonHandler = async () => {
+    if (store.isLoggedIn) {
+      await store.logout()
+    } else navigation.navigate('Authentication')
+  }
 
-storiesOf('Poker Story', module)
-  .add('Cashier Screens', () => (<CashierScreen/>))
+  if (store.isLoggedIn) {
+    return (
+      <Story>
+        <UseCase>
+          <Button
+            title="Main"
+            onPress={() => navigation.navigate('CashierMain')}
+            containerStyle={styles.CashierScreenNavigator}
+          />
+          <Button
+            title="Add Cash"
+            onPress={() => navigation.navigate('CashierAddCash')}
+            containerStyle={styles.CashierScreenNavigator}
+          />
+          <Button
+            title="Transactions"
+            onPress={() => navigation.navigate('CashierTransactions')}
+            containerStyle={styles.CashierScreenNavigator}
+          />
+          <Button
+            title="Transfer Funds"
+            onPress={() => navigation.navigate('CashierTransferFunds')}
+            containerStyle={styles.CashierScreenNavigator}
+          />
+          <Button
+            title="Verify Account"
+            onPress={() => navigation.navigate('CashierVerifyAccount')}
+            containerStyle={styles.CashierScreenNavigator}
+          />
+          <Button
+            title="Withdraw Funds"
+            onPress={() => navigation.navigate('CashierWithdrawFunds')}
+            containerStyle={styles.CashierScreenNavigator}
+          />
+        </UseCase>
+      </Story>
+    )
+  } else {
+    return (
+      <Story>
+        <UseCase style={styles.Container}>
+          <Text style={styles.StoryDescription}>
+            This story will help you view/debug cashier screens. Please login to start.
+          </Text>
+          <Button
+            title="Login"
+            onPress={authButtonHandler}
+            titleStyle={styles.LoginTitle}
+            buttonStyle={styles.LoginButton}
+            containerStyle={styles.LoginButtonContainer}
+          />
+        </UseCase>
+      </Story>
+    )
+  }
+})
+
+storiesOf('Poker Story', module).add('Cashier Screens', () => <CashierScreen />)

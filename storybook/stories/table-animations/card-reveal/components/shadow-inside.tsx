@@ -5,13 +5,13 @@ import { colors } from '../../../../../app/theme'
 const ShadowInside = ({ opacity, height, width, position = 'left', scaleRatio }) => {
   const shadowStyle = {
     left: {
-      borderTopLeftRadius: 12 * scaleRatio,
-      borderBottomLeftRadius: 12 * scaleRatio,
+      borderTopLeftRadius: 5,
+      borderBottomLeftRadius: 5,
       marginLeft: scaleRatio,
     },
     right: {
-      borderTopRightRadius: 12 * scaleRatio,
-      borderBottomRightRadius: 12 * scaleRatio,
+      borderTopRightRadius: 5,
+      borderBottomRightRadius: 5,
       marginRight: scaleRatio,
     }
   }[position]

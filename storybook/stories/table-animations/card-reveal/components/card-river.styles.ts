@@ -23,10 +23,10 @@ export const styles = StyleSheet.create({
   },
   side: {
     backfaceVisibility: 'hidden',
+    top: 0,
     bottom: 0,
     flexDirection: 'row',
     overflow: 'hidden',
     position: 'absolute',
-    top: 0,
   },
 })

@@ -9,6 +9,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { styles } from '../table-events.styles'
 import { Screen } from '../table-events-screen'
 import { colors } from '@theme'
+import { Story, UseCase } from '../../../views'
 
 const white = colors.background
 const iconSize = 20
@@ -118,20 +119,21 @@ export const TableEvents: React.FunctionComponent = observer(() => {
     )
   } else {
     return (
-      <View style={styles.Container}>
-        <Text style={styles.StoryDescription}>
-          This story help you debug/view game table events in real time by joining a random table. Please login to
-          start.
-        </Text>
-        <Button
-          style={styles.LoginButton}
-          titleStyle={styles.LoginTitle}
-          buttonStyle={styles.LoginButtonContainer}
-          title="Login"
-          loading={store.isLoading}
-          onPress={() => navigation.navigate('Authentication')}
-        />
-      </View>
+      <Story>
+        <UseCase style={styles.Container}>
+          <Text style={styles.StoryDescription}>
+            This story help you debug/view game table events in real time by joining a random table. Please login to
+            start.
+          </Text>
+          <Button
+            style={styles.LoginButton}
+            titleStyle={styles.LoginTitle}
+            buttonStyle={styles.LoginButtonContainer}
+            title="Login"
+            onPress={() => navigation.navigate('Authentication')}
+          />
+        </UseCase>
+      </Story>
     )
   }
 })

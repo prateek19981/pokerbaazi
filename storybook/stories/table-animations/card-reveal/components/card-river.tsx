@@ -1,9 +1,10 @@
-import React, { useRef, useMemo, memo } from 'react'
+import React, { useRef, useMemo } from 'react'
 import { Animated } from 'react-native'
 
 import { translateZ, getTransXValue, getY } from './animated'
 
-import CardImage from './image'
+import { IconCard } from '@components'
+
 import ShadowInside from './shadow-inside'
 import { styles } from './card-river.styles'
 
@@ -229,8 +230,8 @@ function CardRiver({
           { width: sideWidth.small * 3 },
           { transform: backLargeTransform },
         ]}>
-        <CardImage
-          size={size}
+        <IconCard
+          style={size}
         />
         <ShadowInside
           {...size}
@@ -247,8 +248,8 @@ function CardRiver({
           { width: sideWidth.small * 3 },
           { transform: faceLargeTransform },
         ]}>
-        <CardImage
-          size={size}
+        <IconCard
+          style={size}
           {...props}
         />
         <ShadowInside
@@ -266,7 +267,7 @@ function CardRiver({
           { ...size, width: sideWidth.small },
           { transform: backSmallTransform },
         ]}>
-        <CardImage size={size} />
+        <IconCard style={size} />
         <ShadowInside
           {...size}
           width={sideWidth.small * 2}
@@ -282,8 +283,8 @@ function CardRiver({
           { width: sideWidth.small },
           { transform: faceSmallTransform },
         ]}>
-        <CardImage
-          size={size}
+        <IconCard
+          style={size}
           {...props}
         />
         <ShadowInside
@@ -298,4 +299,4 @@ function CardRiver({
   )
 }
 
-export default memo(CardRiver)
+export default CardRiver

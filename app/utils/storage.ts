@@ -6,9 +6,15 @@ import * as RealSecureStore from 'expo-secure-store'
  *
  * @param key The key to fetch.
  */
-const loadString = async (key: string, securely: boolean, options?: RealSecureStore.SecureStoreOptions): Promise<string | null> => {
+const loadString = async (
+  key: string,
+  securely: boolean,
+  options?: RealSecureStore.SecureStoreOptions,
+): Promise<string | null> => {
   try {
-    if (securely) { return await RealSecureStore.getItemAsync(key, options) }
+    if (securely) {
+      return await RealSecureStore.getItemAsync(key, options)
+    }
     return await RealAsyncStorage.getItem(key)
   } catch {
     // not sure why this would fail... even reading the RN docs I'm unclear
@@ -22,7 +28,12 @@ const loadString = async (key: string, securely: boolean, options?: RealSecureSt
  * @param key The key to fetch.
  * @param value The value to store.
  */
-const saveString = async (key: string, value: string, securely: boolean, options?: RealSecureStore.SecureStoreOptions): Promise<boolean> => {
+const saveString = async (
+  key: string,
+  value: string,
+  securely: boolean,
+  options?: RealSecureStore.SecureStoreOptions,
+): Promise<boolean> => {
   try {
     if (securely) {
       await RealSecureStore.setItemAsync(key, value)
@@ -40,7 +51,11 @@ const saveString = async (key: string, value: string, securely: boolean, options
  *
  * @param key The key to fetch.
  */
-const load = async (key: string, securely: boolean, options?: RealSecureStore.SecureStoreOptions): Promise<any | null> => {
+const load = async (
+  key: string,
+  securely: boolean,
+  options?: RealSecureStore.SecureStoreOptions,
+): Promise<any | null> => {
   try {
     let almostThere = null
     if (securely) {
@@ -49,8 +64,8 @@ const load = async (key: string, securely: boolean, options?: RealSecureStore.Se
       almostThere = await RealAsyncStorage.getItem(key)
     }
     return JSON.parse(almostThere)
-  } catch {
-    // console.error('error from load method of Async Storage in storage.ts')
+  } catch (err) {
+    console.error('Error from load method of Storage: ', err)
     return null
   }
 }
@@ -61,7 +76,12 @@ const load = async (key: string, securely: boolean, options?: RealSecureStore.Se
  * @param key The key to fetch.
  * @param value The value to store.
  */
-const save = async (key: string, value: any, securely: boolean, options?: RealSecureStore.SecureStoreOptions): Promise<boolean> => {
+const save = async (
+  key: string,
+  value: any,
+  securely: boolean,
+  options?: RealSecureStore.SecureStoreOptions,
+): Promise<boolean> => {
   try {
     if (securely) {
       await RealSecureStore.setItemAsync(key, JSON.stringify(value))
@@ -69,7 +89,8 @@ const save = async (key: string, value: any, securely: boolean, options?: RealSe
       await RealAsyncStorage.setItem(key, JSON.stringify(value))
     }
     return true
-  } catch {
+  } catch (err) {
+    console.error('Error from save method of Storage: ', err)
     return false
   }
 }
@@ -86,8 +107,7 @@ const remove = async (key: string, securely: boolean, options?: RealSecureStore.
     } else {
       await RealAsyncStorage.removeItem(key)
     }
-  } catch {
-  }
+  } catch {}
 }
 
 /**
@@ -96,8 +116,7 @@ const remove = async (key: string, securely: boolean, options?: RealSecureStore.
 const clear = async (): Promise<void> => {
   try {
     await RealAsyncStorage.clear()
-  } catch {
-  }
+  } catch {}
 }
 
 export const Storage = {

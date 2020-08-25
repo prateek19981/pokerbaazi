@@ -11,5 +11,8 @@ export const initIcons = async () => {
   await Promise.all([
     Font.loadAsync(FontAwesome.font),
     Font.loadAsync(MaterialIcons.font),
+    Font.loadAsync({
+      'custom-icons-fonts': require('./fonts/icomoon.ttf')
+    }),
   ])
 }

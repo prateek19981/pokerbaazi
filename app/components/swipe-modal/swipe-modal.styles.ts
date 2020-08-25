@@ -4,16 +4,18 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1,
     position: 'absolute',
-    zIndex: 10,
+    paddingTop: Device.isIOS ? Device.tabBarHeight + Device.statusBarHeight : 15,
+    zIndex: 20,
     height: Device.windowHeight,
     width: Device.windowWidth,
+    elevation: 5,
   } as ViewStyle,
 
-  SubContainer: { flex: 1, justifyContent: 'center' },
-
-  ModalContainer: {},
+  SubContainer: {
+    flex: 1,
+    justifyContent: 'center',
+  },
 
   ModalBackground: {
     position: 'absolute',

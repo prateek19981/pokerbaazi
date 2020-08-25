@@ -22,45 +22,48 @@ export async function createEnvironment() {
   return env
 }
 
+let rootStore: RootStoreSnapshotOrInstance
+
 /**
  * Setup the root state.
  */
 export async function setupRootStore(callback = null) {
-  let rootStore: RootStoreSnapshotOrInstance
-  const data = {
-    isSessionVerified: false,
-    isLoggedIn: false,
-    isLoading: false,
-    authToken: '',
-    sessionId: '',
-    userId: -1,
-    loginError: '',
-    autoLogout: false,
-  }
+  if (!rootStore) {
+    const data = {
+      isSessionVerified: false,
+      isLoggedIn: false,
+      isLoading: false,
+      authToken: '',
+      sessionId: '',
+      userId: -1,
+      loginError: '',
+      autoLogout: false,
+    }
 
-  // prepare the environment that will be associated with the RootStore.
-  const env = await createEnvironment()
-  try {
-    // Load data from storage.
-    rootStore = RootStoreModel.create(data, env)
-  } catch (e) {
-    // If there's any problems loading, then let's at least fallback to
-    // an empty state instead of crashing.
-    rootStore = RootStoreModel.create({}, env)
+    // prepare the environment that will be associated with the RootStore.
+    const env = await createEnvironment()
+    try {
+      // Load data from storage.
+      rootStore = RootStoreModel.create(data, env)
+    } catch (e) {
+      // If there's any problems loading, then let's at least fallback to
+      // an empty state instead of crashing.
+      rootStore = RootStoreModel.create({}, env)
 
-    // But please inform us what happened.
-    config.IS_DEV && console.tron.error(e.message, null)
-  }
+      // But please inform us what happened.
+      config.IS_DEV && console.tron.error(e.message, null)
+    }
 
-  if (config.IS_DEV) {
-    env.reactotron.setRootStore(rootStore, data)
-  }
+    if (config.IS_DEV) {
+      env.reactotron.setRootStore(rootStore, data)
+    }
 
-  // track changes & save to storage
-  onSnapshot(rootStore, snapshot => Storage.save(ROOT_STATE_STORAGE_KEY, snapshot, false))
+    // track changes & save to storage
+    onSnapshot(rootStore, snapshot => Storage.save(ROOT_STATE_STORAGE_KEY, snapshot, false))
 
-  if (callback) {
-    callback(rootStore)
+    if (callback) {
+      callback(rootStore)
+    }
   }
 
   return rootStore
