@@ -69,7 +69,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           onPress={() => ChipRef.chipCollectionAnimation()}
         />
       </View>
-  
+
       {CardsDealt}
       <BankComponent
         ref={ref => (BankRef = ref)}
@@ -78,7 +78,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         ref={ref => (ChipRef = ref)}
         onChipsCollectEnd={(amount) => BankRef.startBankBumpAnimation(amount)}
       />
-      
+
     </View>
   )
 })
