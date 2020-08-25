@@ -17,10 +17,10 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     horizontal,
     onModalHide,
     animationOffset = 0,
-    animationDuration = 500,
+    animationDuration = 100,
     showHeader = true,
     backdropColor = colors.palette.black90,
-    modalCloseGestureThreshhold = 150,
+    modalCloseGestureThreshhold = 0,
     containerStyle,
     contentContainerStyle,
     onModalOpening,
@@ -100,7 +100,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
 
   return (
     <Animated.View style={[styles.Container, { opacity, transform: [{ scale }], backgroundColor: backdropColor }]}>
-      <View style={[styles.SubContainer, containerStyle]}>
+      <SafeAreaView style={[styles.SubContainer, containerStyle]} edges={Device.isIOS ? ['top'] : []}>
         <TouchableWithoutFeedback onPress={onBackdropPress}>
           <View style={styles.ModalBackground} />
         </TouchableWithoutFeedback>
@@ -131,7 +131,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
             </View>
           </Animated.View>
         </PanGestureHandler>
-      </View>
+      </SafeAreaView>
     </Animated.View>
   )
 })
