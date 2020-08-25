@@ -33,6 +33,7 @@ import {
   HomeOpenFace,
   HomeTourneyBlindsModal,
   HomeTourneyDetails,
+  HomeTourneyDetailsModal,
   HomeTourneyFilterModal,
   HomeTourneys,
   TableModalAddon,
@@ -103,6 +104,7 @@ export type RootParamList = {
   HomeTourneys: undefined
   HomeTourneyBlindsModal: undefined
   HomeTourneyFilterModal: undefined
+  HomeTourneyDetailsModal: undefined
   TableNavigator: undefined
   TableModalAddon: undefined
   TableModalCommon: undefined
@@ -173,6 +175,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={baseModalConfig} />
           <Stack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={baseModalConfig} />
           <Stack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails} />
+          <Stack.Screen name="HomeTourneyDetailsModal" component={HomeTourneyDetailsModal} />
           <Stack.Screen name="HomeOpenFace" component={HomeOpenFace} />
           <Stack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={fadeModalConfig} />
           <Stack.Screen name="CashierMain" component={CashierMain} />

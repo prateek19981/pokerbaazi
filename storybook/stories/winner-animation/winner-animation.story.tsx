@@ -46,7 +46,7 @@ export const WinnerAnimationStory: React.FunctionComponent = () => {
 
   return (
     <Story>
-      <UseCase style={{ flexWrap: 'wrap', flexDirection: 'row'}}>
+      <UseCase style={{ flexWrap: 'wrap', flexDirection: 'row' }}>
         {animations}
         <Button onPress={() => startAllAnimations()}>Start</Button>
       </UseCase>
