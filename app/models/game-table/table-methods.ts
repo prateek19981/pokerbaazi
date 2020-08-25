@@ -52,6 +52,9 @@ export const REMOVE_BACK_CARD = 'removeBackCard'
 export const ROUND_STOP_RESPONSE = 'RoundStopResponse'
 export const TOURNEY_MESSAGE = 'tourneyMessage'
 export const LEAVE_SEAT = 'leaveSeat'
+export const USER_TURN_REMAINING_TIME = 'userTurnRemainingTime'
+export const USER_JOIN_GAME = 'userJoinGame'
+export const JOINED_TABLE_INFO = 'joinedTableInfo'
 
 export const events = [
   GAME_INIT,
@@ -104,4 +107,7 @@ export const events = [
   WINNER_BALANCE,
   USER_JOIN_ACTION_RESPONSE,
   TOURNEY_MESSAGE,
+  USER_TURN_REMAINING_TIME,
+  USER_JOIN_GAME,
+  JOINED_TABLE_INFO,
 ]

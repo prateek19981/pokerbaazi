@@ -1,119 +1,214 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
-import { FlatList, Switch, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
+import { Animated, FlatList, Switch, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { colors, fonts } from '@theme'
 import { RangeSlider, SwipeModal } from '@components'
 import { debounce } from 'lodash'
 import { styles } from './table-modal-player-action.styles'
-import { ModalTableSettingsProps } from './table-modal-player-action.props'
-import { getTableSettingsAsync, saveTableSettingsAsync } from '@models'
+import { ModalTablePlayerActionProps } from './table-modal-player-action.props'
+import { getTableSettingsAsync, saveTableSettingsAsync, useStores } from '@models'
 import { Button, Input } from 'react-native-elements'
 import { UseCase } from '../../../storybook/views'
+import { observer } from 'mobx-react-lite'
 
-export const TableModalPlayerAction: React.FunctionComponent<ModalTableSettingsProps> = memo(props => {
-  const { onCloseModal, visible } = props
-  const [sliderVisible, setSliderVisible] = useState(false)
-  const [sliderValue, setSliderValue] = useState(3)
-  const callValue = 150
-  const onFoldPress = () => {}
-  const onCallPress = () => {}
-  const onRaisePress = () => {}
-  const maxValue = 10
-  const minValue = 0
-  const onSliderIncreasePress = () => {
-    if (sliderValue < maxValue) {
-      setSliderValue(sliderValue + 1)
+export const TableModalPlayerAction: React.FunctionComponent<ModalTablePlayerActionProps> = memo(
+  observer(props => {
+    const { onCloseModal, visible, tableId } = props
+    const store = useStores()
+    const gameTable = tableId && store.GameTables.get(tableId)
+    const { callAmount, check, fold, raised } = gameTable && gameTable.userTurnOptions
+    const maxValue = raised && raised.max
+    const minValue = raised && raised.min
+    const raiseStep = gameTable ? gameTable.bigBlind || 1 : 1
+    const [sliderVisible, setSliderVisible] = useState(false)
+    const [raiseValue, setRaiseValue] = useState(minValue)
+    const [editEnabled, setEditEnabled] = useState(false)
+    useEffect(() => {
+      visible && !sliderVisible && setRaiseValue(minValue)
+      !visible && sliderVisible && setSliderVisible(false)
+    }, [gameTable.userTurnOptions])
+
+    const onFoldPress = () => {
+      gameTable.gameFoldAction()
     }
-  }
-  const onSliderDecreasePress = () => {
-    if (sliderValue > minValue) {
-      setSliderValue(sliderValue - 1)
+    const onCallPress = () => {
+      gameTable.gameCallAction()
     }
-  }
-  const onChangeText = text => {
-    const value = +text
-    if (value >= minValue && value <= maxValue) {
-      setSliderValue(+text)
+    const onCheckPress = () => {
+      gameTable.gameCheckAction()
     }
-  }
-  return (
-    <SwipeModal
-      isVisible={visible}
-      onBackdropPress={onCloseModal}
-      onModalHide={onCloseModal}
-      showHeader={false}
-      containerStyle={styles.Modal}
-      animationDuration={0}
-    >
-      <TouchableWithoutFeedback onPress={onCloseModal}>
-        <View>
-          <View style={styles.ButtonContainer}>
-            <Button
-              title="Fold"
-              containerStyle={styles.ButtonCommon}
-              buttonStyle={styles.ButtonFold}
-              titleStyle={styles.ButtonTitle}
-              onPress={onFoldPress}
-            />
-            <Button
-              title={`Call ${callValue}`}
-              containerStyle={styles.ButtonCommon}
-              buttonStyle={styles.ButtonCall}
-              titleStyle={styles.ButtonTitle}
-              onPress={onCallPress}
-            />
-            <View style={styles.RaiseContainer}>
-              <View style={styles.SliderTextContainer}>
-                <Input
-                  inputContainerStyle={styles.InputUnderline}
-                  containerStyle={styles.InputContainer}
-                  value={`${sliderValue === maxValue ? 'All In' : sliderValue}`}
-                  inputStyle={styles.InputText}
-                  onChangeText={onChangeText}
-                />
-              </View>
-              <View style={styles.SliderContainer}>
-                <RangeSlider
-                  activeColor={colors.palette.blue}
-                  inActiveColor={colors.palette.grey36}
-                  horizontal={false}
-                  sliderMin={minValue}
-                  sliderMax={maxValue}
-                  step={1}
-                  handleSize={25}
-                  barWidth={6}
-                  snapping={true}
-                  value={sliderValue}
-                  containerStyle={styles.Slider}
-                  onValueChange={setSliderValue}
-                />
-                <View style={styles.SliderButtonContainer}>
+    const onRaiseRequest = () => {
+      gameTable.gameRaiseAction(raiseValue)
+    }
+    const onRaisePress = () => {
+      setSliderVisible(true)
+    }
+
+    const onSliderIncreasePress = () => {
+      if (raiseValue + raiseStep <= maxValue) {
+        setRaiseValue(raiseValue + raiseStep)
+      }
+    }
+    const onSliderDecreasePress = () => {
+      if (raiseValue - raiseStep >= minValue) {
+        setRaiseValue(raiseValue - raiseStep)
+      }
+    }
+    const onAllInPress = () => {
+      setRaiseValue(maxValue)
+    }
+    const onDoublePress = () => {
+      setRaiseValue(minValue * 2)
+    }
+    const onTwoAndHalfPress = () => {
+      setRaiseValue(minValue * 2.5)
+    }
+    const onTriplePress = () => {
+      setRaiseValue(minValue * 3)
+    }
+
+    const onChangeText = text => {
+      const value = +text
+      if (value >= minValue && value <= maxValue) {
+        setRaiseValue(+text)
+      }
+    }
+
+    return (
+      <SwipeModal
+        enableSwipe={false}
+        isVisible={visible}
+        onBackdropPress={onCloseModal}
+        onModalHide={onCloseModal}
+        showHeader={false}
+        containerStyle={styles.Modal}
+        animationDuration={0}
+      >
+        <TouchableWithoutFeedback onPress={onCloseModal}>
+          <Animated.View>
+            {sliderVisible && maxValue && minValue ? (
+              <Animated.View style={styles.ButtonContainer}>
+                <View style={{ flex: 2, flexDirection: 'row' }}>
                   <Button
-                    title="+"
-                    containerStyle={{ borderRadius: 0 }}
-                    buttonStyle={styles.SliderButton}
-                    titleStyle={styles.SliderButtonText}
-                    onPress={onSliderIncreasePress}
+                    title="2x"
+                    containerStyle={styles.ButtonCommon}
+                    buttonStyle={styles.ButtonRaiseCommon}
+                    titleStyle={styles.ButtonTitle}
+                    onPress={onDoublePress}
                   />
                   <Button
-                    title="-"
-                    containerStyle={{ borderRadius: 0 }}
-                    buttonStyle={styles.SliderButton}
-                    titleStyle={styles.SliderButtonText}
-                    onPress={onSliderDecreasePress}
+                    title={`2.5x`}
+                    containerStyle={styles.ButtonCommon}
+                    buttonStyle={styles.ButtonRaiseCommon}
+                    titleStyle={styles.ButtonTitle}
+                    onPress={onTwoAndHalfPress}
+                  />
+                  <Button
+                    title={`3x`}
+                    containerStyle={styles.ButtonCommon}
+                    buttonStyle={styles.ButtonRaiseCommon}
+                    titleStyle={styles.ButtonTitle}
+                    onPress={onTriplePress}
                   />
                 </View>
+                <View style={styles.RaiseContainer}>
+                  <View style={styles.SliderTextContainer}>
+                    <Input
+                      inputContainerStyle={styles.InputUnderline}
+                      containerStyle={styles.InputContainer}
+                      value={`${!editEnabled && raiseValue === maxValue ? 'All In' : raiseValue}`}
+                      inputStyle={styles.InputText}
+                      onChangeText={onChangeText}
+                      onFocus={() => setEditEnabled(true)}
+                      onBlur={() => setEditEnabled(false)}
+                    />
+                  </View>
+                  <View style={styles.SliderContainer}>
+                    <RangeSlider
+                      activeColor={colors.palette.blue}
+                      inActiveColor={colors.palette.grey36}
+                      horizontal={false}
+                      sliderMin={minValue}
+                      sliderMax={maxValue}
+                      step={raiseStep}
+                      handleSize={25}
+                      barWidth={6}
+                      snapping={true}
+                      value={raiseValue}
+                      containerStyle={styles.Slider}
+                      onValueChange={setRaiseValue}
+                    />
+                    <View style={styles.SliderButtonContainer}>
+                      <Button
+                        title="+"
+                        containerStyle={{ borderRadius: 0 }}
+                        buttonStyle={styles.SliderButton}
+                        titleStyle={styles.SliderButtonText}
+                        onPress={onSliderIncreasePress}
+                      />
+                      <View style={styles.DividerContainer} />
+                      <Button
+                        title="-"
+                        containerStyle={{ borderRadius: 0 }}
+                        buttonStyle={styles.SliderButton}
+                        titleStyle={styles.SliderButtonText}
+                        onPress={onSliderDecreasePress}
+                      />
+                    </View>
+                  </View>
+                  <Button
+                    title="Raise"
+                    containerStyle={{ width: '100%' }}
+                    buttonStyle={styles.ButtonRaise}
+                    titleStyle={styles.ButtonTitle}
+                    onPress={onRaiseRequest}
+                  />
+                </View>
+              </Animated.View>
+            ) : (
+              <View style={styles.ButtonContainer}>
+                <View style={{ flex: 2, flexDirection: 'row' }}>
+                  {fold ? (
+                    <Button
+                      title="Fold"
+                      containerStyle={styles.ButtonCommon}
+                      buttonStyle={styles.ButtonFold}
+                      titleStyle={styles.ButtonTitle}
+                      onPress={onFoldPress}
+                    />
+                  ) : null}
+                  {callAmount ? (
+                    <Button
+                      title={`Call ${callAmount}`}
+                      containerStyle={styles.ButtonCommon}
+                      buttonStyle={styles.ButtonCall}
+                      titleStyle={styles.ButtonTitle}
+                      onPress={onCallPress}
+                    />
+                  ) : null}
+                  {check ? (
+                    <Button
+                      title={`Check`}
+                      containerStyle={styles.ButtonCommon}
+                      buttonStyle={styles.ButtonCall}
+                      titleStyle={styles.ButtonTitle}
+                      onPress={onCheckPress}
+                    />
+                  ) : null}
+                </View>
+                {raised ? (
+                  <Button
+                    title="Raise"
+                    containerStyle={styles.ButtonCommon}
+                    buttonStyle={styles.ButtonRaise}
+                    titleStyle={styles.ButtonTitle}
+                    onPress={onRaisePress}
+                  />
+                ) : null}
               </View>
-              <Button
-                title="Raise"
-                containerStyle={{ width: '100%' }}
-                buttonStyle={styles.ButtonRaise}
-                titleStyle={styles.ButtonTitle}
-                onPress={onRaisePress}
-              />
-            </View>
-          </View>
-        </View>
-      </TouchableWithoutFeedback>
-    </SwipeModal>
-  )
-})
+            )}
+          </Animated.View>
+        </TouchableWithoutFeedback>
+      </SwipeModal>
+    )
+  }),
+)
