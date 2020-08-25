@@ -14,10 +14,9 @@ import {
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
-import CrossIcon from './assets/cross-icon.svg'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { CardView, BetterInput } from '../../components'
-import { colors } from '../../../app/theme'
+import { colors, Icon } from '@theme'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 
 export interface LobbyAddCashScreenProps {
@@ -62,7 +61,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                 <View style={styles.CouponView}>
                   <Text style={styles.CouponCodeText}>WELCOME100</Text>
                   <TouchableOpacity onPress={() => setCoupon(false)} style={styles.CrossButtonView}>
-                    <CrossIcon style={{ width: 12, height: 12 }} />
+                    <Icon name={'header-cross-filled'} size={14} color={colors.palette.blue04}/>
                   </TouchableOpacity>
                 </View>
               ) : null

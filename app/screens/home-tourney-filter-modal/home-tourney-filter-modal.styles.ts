@@ -238,7 +238,7 @@ export const styles = StyleSheet.create({
   FormatSelectionContainer: {
     flexDirection: 'row',
     paddingLeft: 16,
-    height: 40,
+    height: 50,
     alignItems: 'center',
   } as ViewStyle,
 

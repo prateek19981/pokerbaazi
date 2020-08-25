@@ -26,7 +26,7 @@ function smileyResponseHandler(response) {
   if (!response) {
     return {
       smileyId: -1,
-      seatId: -1,
+      smileySeatId: -1,
     }
   }
 

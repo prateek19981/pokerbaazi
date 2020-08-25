@@ -1,7 +1,10 @@
-import React, { useState } from 'react'
-import { Image, Text, TouchableOpacity, View } from 'react-native'
+import React, { useState, useEffect, useRef } from 'react'
+import { Image, Text, TouchableOpacity, View, StyleSheet } from 'react-native'
+import { Badge } from 'react-native-elements'
 import Animated from 'react-native-reanimated'
 import { DrawerActions } from '@react-navigation/native'
+import { IconCard } from '@components'
+import { cardDecks } from '../../../../components/icon-card/assets/index'
 
 import { colors } from '@theme'
 
@@ -9,6 +12,7 @@ import { tableDimensions } from '../../adjuster'
 
 import { TabBarProps } from './tab-bar.props'
 import { styles } from './tab-bar.styles'
+import { lineIcons } from '../../../../components/icon-card/assets'
 
 const menu = require('./assets/menu.png')
 const tableSwitchGlow = require('./assets/table-switch-glow.png')
@@ -25,7 +29,8 @@ const {
 
 export const TabBar: React.FunctionComponent<TabBarProps> = ({ state, navigation, position, onCreateTable }) => {
   const [isCrossFadeAnim, triggerCrossFadeAnim] = useState<boolean>(true)
-
+  const [timerValues, setTimerValues] = useState(15)
+  let timerInterval = null
   const onOpenDrawer = () => {
     navigation.dispatch(DrawerActions.toggleDrawer())
   }
@@ -36,11 +41,25 @@ export const TabBar: React.FunctionComponent<TabBarProps> = ({ state, navigation
       target: route.key,
       canPreventDefault: true,
     })
-
+    setTimerValues(15)
     if (!event.defaultPrevented) {
       navigation.navigate(route.name)
     }
   }
+
+  const addTable = () => {
+    onCreateTable()
+  }
+
+  useEffect(() => {
+    if (timerValues > 0) {
+      timerInterval = setTimeout(() => {
+        setTimerValues(prevState => prevState - 1)
+      }, 1000)
+    }
+    return () => clearTimeout(timerInterval)
+  }, [timerValues],
+  )
 
   const translateX = isCrossFadeAnim
     ? multiply(position, tabWidth)
@@ -48,7 +67,7 @@ export const TabBar: React.FunctionComponent<TabBarProps> = ({ state, navigation
 
   return (
     <View style={styles.Container}>
-      <TouchableOpacity onPress={onOpenDrawer} >
+      <TouchableOpacity onPress={onOpenDrawer}>
         <Image
           style={styles.Icon}
           source={menu}
@@ -70,26 +89,35 @@ export const TabBar: React.FunctionComponent<TabBarProps> = ({ state, navigation
             outputRange: [0.5, 1, 0.5],
             extrapolate: Extrapolate.CLAMP,
           })
-
           return (
-            <TouchableOpacity
-              key={`tab-${index}`}
-              activeOpacity={1}
-              disabled={isFocused}
-              onPress={() => onPressButton(route)}
-              style={styles.ButtonTab}
-            >
-              {/* {index === 1 && (<Image style={styles.IconWarning} source={images.warning} />)} */}
-              <Animated.Text style={{ opacity, color: colors.palette.white }}>
-                 Table {index + 1}
-              </Animated.Text>
-            </TouchableOpacity>
+            <View key={`tab-${index}`}>
+              <TouchableOpacity
+                activeOpacity={1}
+                disabled={isFocused}
+                onPress={() => onPressButton(route)}
+                style={styles.ButtonTab}
+              >
+                {/* {index === 1 && (<Image style={styles.IconWarning} source={images.warning} />)} */}
+                <Animated.Text style={{ opacity, color: colors.palette.white }}>
+                  {isFocused ? <><IconCard deck='solid' card='2C' style={styles.TabCard}/> <IconCard deck='solid'
+                    card='2C' style={styles.TabCard}/></> : `Table ${index + 1}`}
+                </Animated.Text>
+
+              </TouchableOpacity>
+              {!isFocused
+                ? <Badge value={timerValues}
+                  textStyle={styles.badgeText}
+                  badgeStyle={styles.badge}
+                  containerStyle={[styles.badgeContainer]}/> : null}
+            </View>
+
           )
         })}
+
         {state.routes.length < 3 && (
           <TouchableOpacity
             style={styles.ButtonTab}
-            onPress={onCreateTable}
+            onPress={addTable}
           >
             <Image style={styles.IconPlus} source={plus}/>
             <Text style={styles.ButtonTitle}>Join Similar</Text>

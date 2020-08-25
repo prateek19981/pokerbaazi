@@ -3,8 +3,8 @@ export const USER_TURN = 'lastUserTurnDetails'
 export const DEALER_CARDS = 'dealerCards'
 export const WINNER_INFO = 'winnerInfo'
 export const SEAT = 'seat'
-export const USER_STATE_CHANGE_RESPONSE = 'userStateChangeResponse'
-export const BACK_ACTION = 'backAction'
+export const PLAYER_STATE_CHANGE = 'playerStateChange'
+export const PLAYER_REJOIN_ACTION = 'playerRejoinAction'
 export const SITOUT = 'sitOutDetails'
 export const WINNER_BALANCE = 'winnerBalance'
 export const RESET_USER_BADGE = 'resetUserBadge'
@@ -51,6 +51,7 @@ export const STATIC_CARDS = 'staticCards'
 export const REMOVE_BACK_CARD = 'removeBackCard'
 export const ROUND_STOP_RESPONSE = 'RoundStopResponse'
 export const TOURNEY_MESSAGE = 'tourneyMessage'
+export const LEAVE_SEAT = 'leaveSeat'
 
 export const events = [
   GAME_INIT,
@@ -77,7 +78,6 @@ export const events = [
   SMILY,
   USER_PROFIT_LOSS,
   USER_STATISTICS,
-  SITOUT,
   SHOW_CARDS,
   AUTO_POST_BB,
   RIT,
@@ -101,8 +101,6 @@ export const events = [
   STATIC_CARDS,
   REMOVE_BACK_CARD,
   ROUND_STOP_RESPONSE,
-  USER_STATE_CHANGE_RESPONSE,
-  BACK_ACTION,
   WINNER_BALANCE,
   USER_JOIN_ACTION_RESPONSE,
   TOURNEY_MESSAGE,

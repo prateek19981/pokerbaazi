@@ -2,11 +2,11 @@ import { StyleSheet } from 'react-native'
 import { color } from '../services-screen.styles'
 
 export default StyleSheet.create({
-  body: {
+  Body: {
     marginTop: 10,
     paddingTop: 10,
   },
-  container: {
+  Container: {
     backgroundColor: color.WHITE,
     borderRadius: 10,
     margin: 5,
@@ -15,33 +15,33 @@ export default StyleSheet.create({
     padding: 20,
     zIndex: 4,
   },
-  header: {
+  Header: {
     alignItems: "center",
     flexDirection: 'row',
     justifyContent: "center",
   },
-  hr: {
+  HR: {
     borderTopColor: color.BLACK,
     borderTopWidth: 0.5,
   },
-  headerLeft: {
+  HeaderLeft: {
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'flex-start',
     textAlign: 'left',
   },
-  headerRight: {
+  HeaderRight: {
     alignItems: "flex-end",
     flex: 1,
     justifyContent: 'flex-end',
     textAlign: 'right',
   },
-  subTitle: {
+  SubTitle: {
     color: color.GREY_AD,
     marginLeft: 10,
     marginRight: 10,
   },
-  title: {
+  Title: {
     fontSize: 16,
   }
 })

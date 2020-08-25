@@ -22,7 +22,6 @@ import { CashGamesModalProps } from './home-cash-games-item-modal.props'
 import Presets from './home-cash-games-item-modal.presets'
 import { getGameVariant } from '../../utils/game'
 
-import CrossIcon from './assets/cross-icon.svg'
 import BlindsIcon from './assets/blinds-icon.svg'
 import PlayerLogo from './assets/player-logo-icon.svg'
 import StakesIcon from './assets/stakes-icon.svg'
@@ -30,7 +29,7 @@ import Anonymous from './assets/anonymous-available-icon.svg'
 import Features from './assets/features-icon.svg'
 import Rit from './assets/rit-icon.svg'
 
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 
 const arrFilters = [{
   title: 'Heads Up',
@@ -247,7 +246,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
                         {title}
                       </Animated.Text>
                       <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
-                        <CrossIcon height={12} width={12} style={styles.Icon}/>
+                        <Icon name={'header-cross-filled'} style={styles.Icon} color={colors.palette.blue04} size={14}/>
                       </Animated.View>
                     </Animated.View>
                   </Animated.View>

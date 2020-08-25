@@ -25,20 +25,19 @@ async function leaveSeat(this: TableConnector, roomId, seatId, isButtonTriggered
 
 export function userStandActionResponseHandler(response) {
   if (!response) {
-    return [
-      {
-        seatId: -1,
-        isSeatLeft: null,
-        caption: null,
-      },
-    ]
+    return {
+      seatId: -1,
+      isSeatLeft: null,
+      caption: null,
+    }
   }
 
   const res: any = {}
   try {
-    res.seatId = response.tableIndex
-    res.isSeatLeft = true
-    res.caption = 'Seat Left'
+    res.seatId = -1
+    res.isSeated = false
+    // res.isSeatLeft = true
+    // res.caption = 'Seat Left'
   } catch (err) {
     console.error('Error at userStandActionResponseHandler: ', err)
     return err

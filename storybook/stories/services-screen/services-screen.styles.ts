@@ -8,7 +8,7 @@ export const color = {
 }
 
 export const styles = StyleSheet.create({
-  conteiner: {
+  Conteiner: {
     flex: 1,
     backgroundColor: color.PURPLE_F0,
     paddingTop: Platform.OS === "android" ? StatusBar.currentHeight : 0
@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     height: 200
   },
-  subTitle: {
+  SubTitle: {
     fontSize: 14,
     marginLeft: 10,
     marginRight: 10,

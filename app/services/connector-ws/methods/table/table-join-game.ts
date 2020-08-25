@@ -9,7 +9,6 @@ const extractInfo = response => {
       ritCheckBox: null,
     }
   }
-  console.log("response: ", response)
   const res: any = {}
   res.seatId = response.tableIndex
   res.buyInAmount = response.tempBetBalance
