@@ -251,7 +251,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CrossButtonView: {
-    marginLeft: 7,
+    marginLeft: 6
   } as ViewStyle,
 
   CouponView: {

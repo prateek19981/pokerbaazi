@@ -20,9 +20,40 @@ function Metro()
     open "${REACT_NATIVE}/launchPackager.command"
 }
 
-function Badge() {
+function Shields () {
+    echo "![$1](https://img.shields.io/badge/$2-$3-$4)"
+}
+
+function BooleanString () {
+  if ($1)
+  then
+    echo $2
+  else 
+    echo $3
+  fi
+}
+
+function Badge () {
     cd $FASTLANE_ROOT_PATH
-    sed -i "" "s#\[$1_$2\]\(.*img.shields.io.*\)#[$1_$2](https://img.shields.io/badge/$2-$3-$4)#g"  README.md
+    [[ $(uname) -eq "Darwin" ]] && NL=$'\\\n' || NL="\n"
+    if [ "$1" == 'Progress' ]
+    then
+        sed  -i "" '2,9d' README.md 
+        sed  -i "" '2a\
+        []: # (BADGE PROGRESS)\
+        []: # (BADGE IPA)\
+        []: # (BADGE APK)\
+        \
+        ' README.md
+        body="$(Shields 'BADGE_PROGRESS' 'build' 'progress' 'orange')"
+        sed -i "" "s#\[.*(BADGE PROGRESS)#${body}#g"  README.md
+    else
+        sed  -i "" '/\[BADGE_PROGRESS\]/d' README.md 
+        deploy=$(Shields 'BADGE_IPA' 'deploy' "$(BooleanString $2 'success' 'failed')" "$(BooleanString $2 'green' 'red')")
+        test=$(Shields 'BADGE_IPA' 'test' "$(BooleanString $3 'success' 'failed')" "$(BooleanString $3 'green' 'red')")
+        body="$1:${NL}$deploy${NL}$test${NL}"
+        sed -i "" "s#\[.*(BADGE $1)#${body}#g"  README.md
+    fi
 }
 
 function Push()
@@ -47,13 +78,16 @@ function Catch()
     return $__EXCEPTION__CODE__
 }
 # ===========================
+function PreConfig () {
+    cd $FASTLANE_ROOT_PATH
+    git remote add central "https://${BITBUCKET_USERNAME}:${BITBUCKET_PASSWORD}@bitbucket.org/newpoker/new-poker-base.git"
+    git config --global user.name ${BITBUCKET_USERNAME}
+    git config --global user.email ${BITBUCKET_EMAIL} 
+}
 
 function Install()
 {
     cd $FASTLANE_ROOT_PATH
-    git remote add central "https://${BITBUCKET_USERNAME}:${BITBUCKET_PASSWORD}@bitbucket.org/newpoker/new-poker-base.git"
-    git config --global user.name ${BITBUCKET_USERNAME}
-    git config --global user.email ${BITBUCKET_EMAIL}
     npm install --no-progress --cache "/Users/${USER}/Bamboo/temp/npm-cache"
     sh ./bin/eject.sh
     npx jetify

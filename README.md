@@ -1,13 +1,13 @@
 # NewPokerBase
-![progress_build](https://img.shields.io/badge/build-finish-green)
 
-IOS: 
-![ios_deploy](https://img.shields.io/badge/deploy-failed-red)
-![ios_test](https://img.shields.io/badge/test-success-green)
+IPA:
+![BADGE_IPA](https://img.shields.io/badge/deploy-failed-red)
+![BADGE_IPA](https://img.shields.io/badge/test-success-green)
 
-ANDROID: 
-![android_deploy](https://img.shields.io/badge/deploy-success-green)
-![android_test](https://img.shields.io/badge/test-success-green)
+APK:
+![BADGE_IPA](https://img.shields.io/badge/deploy-failed-red)
+![BADGE_IPA](https://img.shields.io/badge/test-failed-red)
+
 
 ## The latest and greatest boilerplate for Infinite Red opinions
 

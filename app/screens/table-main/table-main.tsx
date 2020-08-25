@@ -9,7 +9,7 @@ import last from 'lodash/last'
 
 import { styles } from './table-main.styles'
 import { TabBar, Table } from './components'
-
+import ProgressCircle from './components/progress-circle/progress-circle'
 const Tab = createMaterialTopTabNavigator()
 
 const getTableName = (id) => `Table-${id}`
@@ -107,6 +107,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
             ))}
           </Tab.Navigator>
         )}
+        <ProgressCircle progressPercents={75} />
       </SafeAreaView>
     </>
   )
