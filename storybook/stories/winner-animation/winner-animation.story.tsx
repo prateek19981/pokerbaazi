@@ -3,19 +3,23 @@ import { useMemo, useRef } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { useNavigation } from '@react-navigation/native'
-import { Animated } from 'react-native'
+import { Animated, Text, TouchableOpacity, View } from 'react-native'
 import { WinnerAnimation } from './winner-animation'
 import { colors } from '@theme'
 import { Button } from 'react-native-elements'
 
 declare const module
 
-// TODO: Fix typings for startWinnerAnimation
-// TODO: Reduce particle image size (currently 120x120)
-
-// TODO: Fix particle movement speed (check interval formula) +-
-// TODO: Add particle scale animation +
-// TODO: Add particle scale animation +
+const positionsArray = [
+  { x: 0, y: 0 },
+  { x: 10, y: 40 },
+  { x: 20, y: 20 },
+  { x: 10, y: 25 },
+  { x: 20, y: 40 },
+  { x: 30, y: 30 },
+  { x: 40, y: 20 },
+  { x: 30, y: 0 }
+]
 
 export const WinnerAnimationStory: React.FunctionComponent = () => {
   const ANIMATION_COUNT = 1
@@ -23,34 +27,46 @@ export const WinnerAnimationStory: React.FunctionComponent = () => {
   const position = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
   const winnerTimestamp = 0
   const refs = useRef([]).current
+
+  const winnerAnimationStarted = () => console.log('winner started')
+  const winnerAnimationFinished = () => console.log('winner finished')
+
   const animations = useMemo(() => {
     const result = []
     for (let i = 0; i < ANIMATION_COUNT; i++) {
-      result.push(<WinnerAnimation key={`animation-${i}`} ref={ref => refs.push(ref)} position={position}/>)
+      result.push(<WinnerAnimation
+        key={`animation-${i}`}
+        ref={ref => refs.push(ref)} userPositions={positionsArray}
+        onAnimationStart={winnerAnimationStarted}
+        onAnimationEnd={winnerAnimationFinished}
+      />)
     }
     return result
   }, [])
 
   const startAllAnimations = () => {
-    const duration = 5000 - winnerTimestamp
     refs.forEach((item) => {
-      // console.log('Item: ', item)
-
-      // 1. Start-to-end animation
-      // 2. Mid-to-end animation
-      // 3. Immediate update
-
-      if (item) item.startWinnerAnimation(100, 5, winnerTimestamp)
+      if (item) item.startWinnerAnimation(winnerTimestamp, 0, 100)
     })
   }
 
   return (
-    <Story>
-      <UseCase style={{ flexWrap: 'wrap', flexDirection: 'row' }}>
-        {animations}
-        <Button onPress={() => startAllAnimations()}>Start</Button>
-      </UseCase>
-    </Story>
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      {animations}
+      <TouchableOpacity
+        onPress={() => startAllAnimations()}
+        style={{
+          marginHorizontal: 5,
+          paddingHorizontal: 5,
+          paddingVertical: 5,
+          backgroundColor: colors.palette.blue04,
+          borderRadius: 8,
+          marginTop: 50,
+        }}
+      >
+        <Text style={{ color: colors.palette.white }}>Start Winner</Text>
+      </TouchableOpacity>
+    </View>
   )
 }
 
