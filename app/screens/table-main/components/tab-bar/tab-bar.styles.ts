@@ -1,5 +1,5 @@
-import { StyleSheet } from 'react-native'
-import { colors } from '@theme'
+import { StyleSheet, ViewStyle } from 'react-native'
+import { cardAspectRatio, colors } from '@theme'
 import { Device } from '@utils'
 import { tableDimensions } from '../../adjuster'
 
@@ -15,11 +15,11 @@ export const styles = StyleSheet.create({
   },
   Icon: {
     height: 40 * tableDimensions.ratio,
-    width: 40 * tableDimensions.ratio
+    width: 40 * tableDimensions.ratio,
   },
   ButtonsContainer: {
     flexDirection: 'row',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   ButtonTab: {
     alignItems: 'center',
@@ -57,6 +57,29 @@ export const styles = StyleSheet.create({
     top: -7,
     width: 15 * tableDimensions.ratio,
     zIndex: 100,
+  },
+  TabCard: {
+    width: 15,
+    borderWidth: 1,
+    alignSelf: 'center',
+    borderRadius: 5,
+    aspectRatio: cardAspectRatio,
+    backgroundColor: colors.palette.white,
+  } as ViewStyle,
+  badge: {
+    borderRadius: 9,
+    height: 15,
+    minWidth: 0,
+    width: 15,
+  },
+  badgeContainer: {
+    position: 'absolute',
+    top: -3,
+    right: 2,
+  },
+  badgeText: {
+    fontSize: 10,
+    paddingHorizontal: 0,
   },
 
 })
