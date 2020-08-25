@@ -51,7 +51,7 @@ function Badge () {
         sed  -i "" '/\[BADGE_PROGRESS\]/d' README.md 
         deploy=$(Shields 'BADGE_IPA' 'deploy' "$(BooleanString $2 'success' 'failed')" "$(BooleanString $2 'green' 'red')")
         test=$(Shields 'BADGE_IPA' 'test' "$(BooleanString $3 'success' 'failed')" "$(BooleanString $3 'green' 'red')")
-        body="$1:${NL}$deploy${NL}$test"
+        body="$1:${NL}$deploy${NL}$test${NL}"
         sed -i "" "s#\[.*(BADGE $1)#${body}#g"  README.md
     fi
 }
