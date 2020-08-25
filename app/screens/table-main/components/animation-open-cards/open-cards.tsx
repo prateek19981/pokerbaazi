@@ -5,7 +5,7 @@ import get from 'lodash/get'
 import isNumber from 'lodash/isNumber'
 
 import Card from './components/card'
-import { size, scaleRatio, distanceToTable, perspective, steps, styles } from './card-reveal.styles'
+import { size, scaleRatio, distanceToTable, perspective, steps, styles } from './open-cards.styles'
 import { usePositionStyles } from './use-position-styles'
 import { useAnimatedValues } from './use-animated-values'
 
@@ -13,14 +13,14 @@ interface Card {
   card: string
 }
 
-interface CardRevealRef{
+interface OpenCardsRef{
   openCards: (time: number, cards: Card[]) => void
   highlightCards: (time: number, cards: Card[]) => void
   reset: (time?: number) => void
 }
 
 interface Props {
-  ref: Ref<CardRevealRef>
+  ref: Ref<OpenCardsRef>
   onAnimationStart?: () => void
   onAnimationEnd?: () => void
 }
@@ -43,7 +43,7 @@ const getValue = (cardsLength) => {
   return value
 }
 
-export const CardReveal: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<CardRevealRef>) => {
+export const OpenCards: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<OpenCardsRef>) => {
   const { onAnimationStart = () => {}, onAnimationEnd = () => {} } = props
 
   const [cardsTemplate] = useState(['flop', 'flop', 'flop', 'turn', 'river'])

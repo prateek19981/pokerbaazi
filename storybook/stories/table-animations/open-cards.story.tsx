@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useRef } from 'react'
 import { StyleSheet, View, ViewStyle } from 'react-native'
 import { Button } from 'react-native-elements'
-import { CardReveal } from '../../../app/screens/table-main/components/animation-card-reveal/card-reveal'
+import { OpenCards } from '../../../app/screens/table-main/components'
 import { UseCase } from '../../views'
 import { Device } from '@utils'
 
@@ -22,7 +22,7 @@ const cardsArr = [
   { card: '8H' },
 ]
 
-export const CardRevealStory: React.FunctionComponent = () => {
+export const OpenCardsStory: React.FunctionComponent = () => {
   const cardsBetRef = useRef(null)
 
   return (
@@ -56,7 +56,7 @@ export const CardRevealStory: React.FunctionComponent = () => {
 
       </UseCase>
       <View style={{ width: '100%', height: Device.screenHeight }}>
-        <CardReveal ref={cardsBetRef} />
+        <OpenCards ref={cardsBetRef} />
       </View>
     </>
   )

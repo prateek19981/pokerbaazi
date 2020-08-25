@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { steps } from './card-reveal.styles'
+import { steps } from './open-cards.styles'
 
 export const useAnimatedValues = (cards, animatedValue) => {
   const animatedValues = useMemo(() => cards.map((el, index) => {
