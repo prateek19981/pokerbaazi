@@ -34,6 +34,7 @@ function BooleanString () {
 }
 
 function Badge () {
+    cd $FASTLANE_ROOT_PATH
     [[ $(uname) -eq "Darwin" ]] && NL=$'\\\n' || NL="\n"
     if [ "$1" == 'Progress' ]
     then
