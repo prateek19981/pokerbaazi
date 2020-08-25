@@ -31,10 +31,10 @@ const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps> = observer(({ route }) => {
   const rootStore = useStores()
+  const navigation = useNavigation()
   const { username } = route.params
   const [password, setPassword] = useState('')
   const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
-  const navigation = useNavigation()
   const [isLoading, setIsloading] = useState<boolean>(false)
 
   const onSubmit = async () => {
@@ -50,6 +50,17 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
       // RootNavigation.navigate('RedirectRoute')
     }
   }
+
+  useEffect(() => {
+    // @ts-ignore
+    const unsubscribe = navigation.addListener('appear', e => {
+      navigation.setOptions({ stackAnimation: 'fade' })
+    })
+    return () => {
+      unsubscribe()
+      setIsloading(false)
+    }
+  }, [])
 
   const handleTextChange = text => {
     setPassword(text)

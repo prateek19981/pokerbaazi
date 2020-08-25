@@ -21,17 +21,17 @@ export const BoxHeader = ({
   headerRight
 }: BoxProps) => {
   return (
-    <View style={styles.header}>
+    <View style={styles.Header}>
       {
         headerLeft || (
-          <View style={styles.headerLeft}>
-            { isElement(title) ? title : (<Text style={styles.title}>{title}</Text>)}
-            { isElement(subTitle) ? subTitle : (<Text style={styles.subTitle}>{subTitle}</Text>)}
+          <View style={styles.HeaderLeft}>
+            { isElement(title) ? title : (<Text style={styles.Title}>{title}</Text>)}
+            { isElement(subTitle) ? subTitle : (<Text style={styles.SubTitle}>{subTitle}</Text>)}
           </View>
         )}
       {
         headerRight && (
-          <View style={styles.headerRight}>
+          <View style={styles.HeaderRight}>
             {headerRight}
           </View>
         )}
@@ -41,7 +41,7 @@ export const BoxHeader = ({
 export const BoxBody = ({ header, children }: BoxProps) => {
   return (
     <View style={[
-      styles.body, header !== null && styles.hr
+      styles.Body, header !== null && styles.HR
     ]}>
       { children }
     </View>
@@ -50,7 +50,7 @@ export const BoxBody = ({ header, children }: BoxProps) => {
 
 export const Box = (props: BoxProps) => {
   return (
-    <View style={styles.container}>
+    <View style={styles.Container}>
       {/* eslint-disable-next-line no-mixed-operators */}
       { props.header && isElement(props.header) || props.header !== null && (<BoxHeader {...props} />) }
       { props.children && (<BoxBody {...props}/>) }

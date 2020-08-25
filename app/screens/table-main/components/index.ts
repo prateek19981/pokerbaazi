@@ -1,2 +1,7 @@
 export * from './tab-bar/tab-bar'
 export * from './table/table'
+export * from './animation-card-reveal/card-reveal'
+export * from './animation-cards-dealing/cards-dealing'
+export * from './animation-chips-dealing/chips-dealing'
+export * from './animation-spinner/spinner'
+export * from './animation-winner/winner-animation'
