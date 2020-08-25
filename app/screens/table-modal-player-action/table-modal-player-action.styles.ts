@@ -11,12 +11,12 @@ export const styles = StyleSheet.create({
   },
   ButtonCommon: {
     flex: 1,
-    marginHorizontal: 5,
+    paddingHorizontal: 5,
     marginBottom: 20,
   },
   RaiseContainer: {
     flex: 1,
-    marginHorizontal: 5,
+    paddingHorizontal: 5,
     marginBottom: 20,
     alignItems: 'center',
   },
@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
     borderTopStartRadius: 8,
     borderTopEndRadius: 8,
     borderWidth: 2,
-    paddingHorizontal: 10,
+    width: 80,
     borderBottomWidth: 0,
   },
   SliderTextContainer: {
@@ -35,7 +35,7 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 2,
     paddingHorizontal: 10,
-    width: '60%',
+    width: 80,
     marginBottom: 5,
   },
   Slider: {
@@ -51,6 +51,9 @@ export const styles = StyleSheet.create({
   ButtonRaise: {
     backgroundColor: colors.palette.orange15,
   },
+  ButtonRaiseCommon: {
+    backgroundColor: colors.palette.green4E,
+  },
   ButtonTitle: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
@@ -59,7 +62,7 @@ export const styles = StyleSheet.create({
   SliderButtonContainer: {
     position: 'absolute',
     top: '20%',
-    left: '-56%',
+    left: -62,
     borderColor: colors.palette.grey4F,
     borderTopStartRadius: 8,
     borderBottomStartRadius: 8,
@@ -68,7 +71,7 @@ export const styles = StyleSheet.create({
   },
   SliderButton: {
     backgroundColor: colors.palette.black1AD8,
-    paddingHorizontal: 20,
+    width: 60,
     borderRadius: 0,
   },
   SliderButtonText: {
@@ -88,5 +91,9 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.yellow0B,
     textAlign: 'center',
+  },
+  DividerContainer: {
+    height: 1,
+    backgroundColor: colors.palette.grey4F,
   },
 })

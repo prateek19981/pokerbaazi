@@ -239,7 +239,7 @@ export const TableModals: Component<TableModalsProps> = memo(
       setModalLayer(false)
       setGameStats(true)
     }
-
+    console.log(gameTable.isSeated, +gameTable.whoseTurn, gameTable.seatId)
     return tableLoaded ? (
       <View style={styles.Table}>
         <TableModalOpponent
@@ -328,7 +328,7 @@ export const TableModals: Component<TableModalsProps> = memo(
         <TableModalMiniTourney visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)} />
         <TableModalSettings visible={showTableSettingsPopup} onCloseModal={() => setTableSettingsPopup(false)} />
         <TableModalPlayerAction
-          visible={playerActionsModal}
+          visible={gameTable && gameTable.isSeated && +gameTable.whoseTurn === gameTable.seatId}
           tableId={tableId}
           onCloseModal={() => setPlayerActionsModal(false)}
         />
