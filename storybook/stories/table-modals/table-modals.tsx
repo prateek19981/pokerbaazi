@@ -327,7 +327,11 @@ export const TableModals: Component<TableModalsProps> = memo(
         />
         <TableModalMiniTourney visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)} />
         <TableModalSettings visible={showTableSettingsPopup} onCloseModal={() => setTableSettingsPopup(false)} />
-        <TableModalPlayerAction visible={playerActionsModal} onCloseModal={() => setPlayerActionsModal(false)} />
+        <TableModalPlayerAction
+          visible={playerActionsModal}
+          tableId={tableId}
+          onCloseModal={() => setPlayerActionsModal(false)}
+        />
         <TableModalGameTableStats visible={showGameStats} onCloseModal={() => setGameStats(false)} tableId={tableId} />
 
         <View style={styles.MarkupContainer}>
