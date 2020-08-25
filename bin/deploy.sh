@@ -77,13 +77,16 @@ function Catch()
     return $__EXCEPTION__CODE__
 }
 # ===========================
+function preconfig () {
+    cd $FASTLANE_ROOT_PATH
+    git remote add central "https://${BITBUCKET_USERNAME}:${BITBUCKET_PASSWORD}@bitbucket.org/newpoker/new-poker-base.git"
+    git config --global user.name ${BITBUCKET_USERNAME}
+    git config --global user.email ${BITBUCKET_EMAIL} 
+}
 
 function Install()
 {
     cd $FASTLANE_ROOT_PATH
-    git remote add central "https://${BITBUCKET_USERNAME}:${BITBUCKET_PASSWORD}@bitbucket.org/newpoker/new-poker-base.git"
-    git config --global user.name ${BITBUCKET_USERNAME}
-    git config --global user.email ${BITBUCKET_EMAIL}
     npm install --no-progress --cache "/Users/${USER}/Bamboo/temp/npm-cache"
     sh ./bin/eject.sh
     npx jetify
