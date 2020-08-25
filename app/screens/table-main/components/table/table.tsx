@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react'
 import { View } from 'react-native'
 import { useStores } from '@models'
-
+import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { styles } from './table.styles'
 
 export interface TableProps {

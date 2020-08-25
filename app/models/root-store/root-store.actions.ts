@@ -51,9 +51,8 @@ export const rootStoreActions = self => {
           USER_ID: userId,
         })
         yield lobbyConnector.getSocket()
-
-        lobbyConnector.once('logout', () => self.setAutoLogout())
-      } else self.setLoginError('Login failed. Please try later')
+        lobbyConnector.listenerCount('logout') === 0 && lobbyConnector.once('logout', () => self.setAutoLogout())
+      } else self.setLoginError('Login failed! Please try later.')
     } catch (err) {
       console.error('Login error: ', err)
     }
@@ -100,7 +99,8 @@ export const rootStoreActions = self => {
 
       try {
         const socket = yield lobbyConnector.getSocket()
-        lobbyConnector.once('logout', () => self.setAutoLogout())
+
+        lobbyConnector.listenerCount('logout') === 0 && lobbyConnector.once('logout', () => self.setAutoLogout())
 
         if (socket.connected) listener()
         else yield errorListener()

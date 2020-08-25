@@ -13,8 +13,8 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: 10,
     height: 10,
-    left: '50%',
-    top: '50%',
+    left: 30,
+    top: 30,
     marginLeft: -10,
     marginTop: -10,
     zIndex: 200
@@ -31,9 +31,8 @@ export const styles = StyleSheet.create({
   AmountTextContainer: {
     width: 60,
     height: 60,
-    position: 'absolute',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   AmountText: {

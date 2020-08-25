@@ -46,6 +46,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
       setIsloading(false)
     } else {
       await rootStore.login(username, password)
+      !rootStore.isLoggedIn && setIsloading(false)
       // RootNavigation.navigate('RedirectRoute')
     }
   }
@@ -82,7 +83,11 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
         setErrorMsgForPassword('')
       })()
     }
-    return () => {}
+
+    return () => {
+      setIsloading(false)
+      rootStore.loginError.length && rootStore.setLoginError('')
+    }
   }, [])
 
   return (

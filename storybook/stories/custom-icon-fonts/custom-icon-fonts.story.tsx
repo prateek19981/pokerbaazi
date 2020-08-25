@@ -2,8 +2,8 @@ import * as React from 'react'
 import { StyleSheet, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
-import MyIcon from '../../../app/theme/custom-icon-font'
-import IconObject from '../../../app/theme/custom-icon-fonts.json'
+import { Icon } from '@theme'
+import IconObject from '../../../app/theme/fonts/IcoMoon.json'
 
 declare const module
 
@@ -21,7 +21,7 @@ storiesOf('Custom Icon Fonts Story', module).add('Custom Icon Fonts', () => (
   <Story>
     <UseCase text="Should Render Custom Icon Font">
       <View style={styles.container}>
-        {IconObject.icons.map(icon => <MyIcon name={icon.icon.tags[0]} key={icon.icon.tags[0]} size={23} style={styles.icons}/>)}
+        {IconObject.icons.map(icon => <Icon name={icon.icon.tags[0]} key={icon.icon.tags[0]} size={20} style={styles.icons}/>)}
       </View>
     </UseCase>
   </Story>

@@ -24,66 +24,71 @@ const stars = [
 ]
 
 const MIN_RANGE = 0
-const MAX_RANGE = 1
+const MAX_RANGE = 5000
+const DURATION = 5000
 
 const DEFAULT_PARTICLE_COUNT = 30
 
 export const WinnerAnimation: React.FunctionComponent<WinnerAnimationProps> = memo(
   forwardRef((props, ref) => {
-    const { position, particleCount = DEFAULT_PARTICLE_COUNT } = props
+    const { particleCount = DEFAULT_PARTICLE_COUNT, userPositions, onAnimationStart = null, onAnimationEnd = null } = props
     const [winnerOptions, setWinnerOptions] = useState({
       amount: 0,
-      index: 0,
-      duration: 0
+      userPositionId: 0,
+      time: 0,
+      startAnimationFrom: 0
     })
     const loaded = useRef(false)
 
-    const animation = useRef(new Animated.Value(MIN_RANGE)).current
+    const animation = useRef(new Animated.Value(winnerOptions.startAnimationFrom)).current
 
     const streaksTopRotate = animation.interpolate({
-      inputRange: [0, 1],
+      inputRange: [MIN_RANGE, MAX_RANGE],
       outputRange: ['0deg', '80deg'],
     })
     const streaksBottomRotate = animation.interpolate({
-      inputRange: [0, 1],
+      inputRange: [MIN_RANGE, MAX_RANGE],
       outputRange: ['0deg', '-50deg'],
     })
 
     const streaksTopScale = animation.interpolate({
-      inputRange: [0, 0.2, 0.4, 0.6, 0.9, 1],
+      inputRange: [MIN_RANGE, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [1, 0.9, 1, 0.9, 1.15, 0],
     })
     const streaksBottomScale = animation.interpolate({
-      inputRange: [0, 0.2, 0.4, 0.6, 0.9, 1],
+      inputRange: [MIN_RANGE, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [1, 0.9, 1.15, 1.1, 0.9, 0],
     })
 
     const fadeIn = animation.interpolate({
-      inputRange: [0, 0.1, 0.95, 1],
+      inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [0.7, 1, 1, 0.7]
     })
 
     const scale = animation.interpolate({
-      inputRange: [0, 0.1, 0.95, 1],
+      inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [0.7, 1, 1, 0.7]
     })
 
-    const amountTranslateY = animation.interpolate({
-      inputRange: [0, 0.1, 0.9, 1],
-      outputRange: [0, -50, -50, 0],
-    })
+    const amountTranslateY = () => {
+      const amountTextPosition = winnerOptions.userPositionId ? -50 : 50
+      return animation.interpolate({
+        inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
+        outputRange: [0, amountTextPosition, amountTextPosition, 0],
+      })
+    }
 
     const particles = useMemo(() => {
       const result = []
       for (let i = 0; i < particleCount; i++) {
         const particleImage = stars[Math.floor(Math.random() * stars.length)]
-        const particleDelay = Math.random() * 0.2
-        const particleInterval = (Math.random() * 0.8)
+        const particleDelay = Math.random() * MAX_RANGE * 0.2
+        const particleInterval = (Math.random() * MAX_RANGE * 0.8)
         const particleAngle = Math.random() * Math.PI * 2
         const particleMinRadius = Math.random() * 25
-        const particleMaxRadius = Math.random() * 50
-        const startX = Math.cos(particleAngle) * particleMinRadius
-        const startY = Math.sin(particleAngle) * particleMinRadius
+        const particleMaxRadius = Math.random() * 80
+        const startX = 5
+        const startY = 5
         const deviationValues = [-35, 35]
         const randomDeviation = deviationValues[Math.floor(Math.random() * (deviationValues.length))]
         const endX = Math.cos(particleAngle) * particleMaxRadius + randomDeviation
@@ -128,22 +133,25 @@ export const WinnerAnimation: React.FunctionComponent<WinnerAnimationProps> = me
     }, [])
 
     useImperativeHandle(ref, () => ({
-      startWinnerAnimation(amount, index, duration) {
+      startWinnerAnimation(time, userPositionId, amount) {
         setWinnerOptions({
           amount,
-          index,
-          duration
+          userPositionId,
+          time,
+          startAnimationFrom: time
         })
       },
     }))
 
     const winnerAnimation = () => {
+      onAnimationStart && onAnimationStart()
       Animated.timing(animation, {
         toValue: MAX_RANGE,
-        duration: winnerOptions.duration,
+        duration: Math.max(DURATION - winnerOptions.time, 0),
         useNativeDriver: true,
       }).start(({ finished }) => {
         animation.setValue(0)
+        onAnimationEnd && onAnimationEnd()
       })
     }
 
@@ -156,16 +164,16 @@ export const WinnerAnimation: React.FunctionComponent<WinnerAnimationProps> = me
     }, [winnerOptions])
 
     return (
-      <View>
-        <Animated.View style={[styles.Container,
-          {
-            opacity: fadeIn,
-            transform: [
-              { scale: scale },
-              { translateX: position.x },
-              { translateY: position.y }
-            ]
-          }]}>
+      <Animated.View style={[styles.Container,
+        {
+          opacity: fadeIn,
+          transform: [
+            { scale: scale },
+            { translateX: userPositions[winnerOptions.userPositionId].x },
+            { translateY: userPositions[winnerOptions.userPositionId].y }
+          ]
+        }]}>
+        <View>
           <Animated.Image source={winnerBottomGlow} style={styles.WinnerImage} resizeMode={'contain'}
           />
           <Animated.Image source={winnerMidGlow} style={styles.WinnerImage} resizeMode={'contain'}
@@ -180,19 +188,20 @@ export const WinnerAnimation: React.FunctionComponent<WinnerAnimationProps> = me
             resizeMode={'contain'}
           />
           {particles}
-        </Animated.View>
+        </View>
         <View style={styles.AmountTextContainer}>
           <Animated.Text
             style={[
               styles.AmountText,
               { opacity: fadeIn },
               {
-                transform: [{ scale: scale }, { translateY: amountTranslateY }],
+                transform: [{ scale: scale }, { translateY: amountTranslateY() }],
               },
             ]}
-          ></Animated.Text>
+          >{winnerOptions.amount}</Animated.Text>
         </View>
-      </View>
+      </Animated.View>
+
     )
   })
 )
