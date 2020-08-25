@@ -29,8 +29,6 @@ const winnersPositions = [
 ]
 const spinnerPosition = { x: 0, y: 0 }
 
-
-
 storiesOf('Poker Story', module).add('Table Animations', () => {
   let bankRef = useRef(null).current
   let chipRef = useRef(null).current
