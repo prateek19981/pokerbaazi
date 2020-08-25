@@ -1,16 +1,16 @@
 import { useMemo } from 'react'
 import { Animated } from 'react-native'
 import { translateZ } from './components/animated'
-import { size, scaleRatio, distanceToTable, perspective, steps } from './card-reveal.styles'
+import { tableDimensions } from '../../adjuster'
+import { size, scaleRatio, distanceToTable, perspective, steps, marginX } from './card-reveal.styles'
 
 const {
   multiply,
 } = Animated
 
-const marginX = 2 * scaleRatio
 const x = {
-  initial: size.width / 2,
-  firstCard: (size.width * 2.5 + marginX * 4),
+  initial: tableDimensions.width / 2 + size.width / 2,
+  firstCard: tableDimensions.width / 2 - (size.width * 2.5 + marginX * 4),
 }
 const y = {
   initial: 280 * scaleRatio,

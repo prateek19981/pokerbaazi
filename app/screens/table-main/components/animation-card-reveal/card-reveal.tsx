@@ -2,9 +2,10 @@ import React, { forwardRef, Ref, useImperativeHandle, memo, useRef, useState, us
 
 import { Animated, Easing } from 'react-native'
 import get from 'lodash/get'
+import isNumber from 'lodash/isNumber'
 
 import Card from './components/card'
-import { size, scaleRatio, distanceToTable, perspective, steps } from './card-reveal.styles'
+import { size, scaleRatio, distanceToTable, perspective, steps, styles } from './card-reveal.styles'
 import { usePositionStyles } from './use-position-styles'
 import { useAnimatedValues } from './use-animated-values'
 
@@ -12,41 +13,70 @@ interface Card {
   card: string
 }
 
+interface CardRevealRef{
+  openCards: (time: number, cards: Card[]) => void
+  highlightCards: (time: number, cards: Card[]) => void
+  reset: (time?: number) => void
+}
+
 interface Props {
-  ref: Ref<{
-    reveal: (cards: Card, isAnimated?: boolean) => void
-    reset: (isAnimated?: boolean) => void
-  }>
+  ref: Ref<CardRevealRef>
   onAnimationStart?: () => void
   onAnimationEnd?: () => void
 }
 
-export const CardReveal: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
+const getValue = (cardsLength) => {
+  let value = 0
+
+  if (cardsLength) {
+    value = steps.FLOP
+  }
+
+  if (cardsLength >= 4) {
+    value = steps.TURN
+  }
+
+  if (cardsLength === 5) {
+    value = steps.RIVER
+  }
+
+  return value
+}
+
+export const CardReveal: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<CardRevealRef>) => {
   const { onAnimationStart = () => {}, onAnimationEnd = () => {} } = props
 
   const [cardsTemplate] = useState(['flop', 'flop', 'flop', 'turn', 'river'])
   const [cards, setCards] = useState([])
+  const [highlighted, setHighlighted] = useState([])
+
+  const animatedOpacity = useRef(new Animated.Value(0)).current
 
   const animatedValue = useRef(new Animated.Value(steps.START)).current
   const animatedValues = useAnimatedValues(cardsTemplate, animatedValue)
 
   const self = useRef({
     prevCardsLength: 0,
-    isAnimated: true,
-    animation: null
+    time: 0,
+    timeHighlighted: 0,
+    animation: null,
+    animationHighlighted: null
   }).current
 
-  const reset = (isAnimated = false) => {
+  const reset = (time = 0) => {
     const cleanup = () => {
-      animatedValue.setValue(0)
+      animatedValue.setValue(steps.START)
+      animatedOpacity.setValue(0)
+
       self.prevCardsLength = 0
       setCards([])
+      setHighlighted([])
     }
 
-    if (isAnimated) {
+    if (time !== 0) {
       Animated.timing(animatedValue, {
         toValue: steps.RIVER,
-        duration: 700,
+        duration: 700 - time,
         useNativeDriver: true,
       }).start(cleanup)
     } else {
@@ -54,80 +84,83 @@ export const CardReveal: React.FunctionComponent<Props> = memo(forwardRef((props
     }
   }
 
-  const reveal = (newCards, isAnimated = true) => {
+  const openCards = (time, newCards) => {
     self.prevCardsLength = cards.length
-    self.isAnimated = isAnimated
+    self.time = time
     setCards(newCards)
   }
 
-  const getAnimationStep = useCallback(([firstValue, secondValue]) => (
-    Animated.sequence([
-      Animated.timing(animatedValue, {
-        toValue: firstValue,
-        duration: 500,
-        easing: Easing.out(Easing.ease),
-        useNativeDriver: true,
-      }),
-      Animated.timing(animatedValue, {
-        toValue: secondValue,
-        duration: 750,
-        useNativeDriver: true,
-      })
-    ])
-  ), [])
+  const highlightCards = (time, cards) => {
+    const indexes = []
+
+    cards.forEach(el => {
+      const index = cards.findIndex((item) => item.card === el.card)
+      if (index !== -1) {
+        indexes.push(index)
+      }
+    })
+
+    self.timeHighlighted = time
+    setHighlighted(indexes)
+  }
 
   useEffect(() => {
-    if (self.isAnimated) {
+    if (isNumber(self.time)) {
+      const fromValue = getValue(self.prevCardsLength) + self.time
+      const toValue = getValue(cards.length)
+
       if (self.animation) {
         self.animation.stop()
+        self.animation = null
+      } else if (self.time) {
+        animatedValue.setValue(fromValue)
       }
 
-      const animations = []
+      !!onAnimationStart && onAnimationStart()
 
-      if (cards.length && self.prevCardsLength === 0) {
-        animations.push(getAnimationStep([
-          steps.FLOP_POSITION,
-          steps.FLOP,
-        ]))
-      }
-
-      if (cards.length >= 4 && self.prevCardsLength < 4) {
-        animations.push(getAnimationStep([
-          steps.TURN_POSITION,
-          steps.TURN,
-        ]))
-      }
-
-      if (cards.length === 5) {
-        animations.push(getAnimationStep([
-          steps.RIVER_POSITION,
-          steps.RIVER,
-        ]))
-      }
-
-      if (animations.length) {
-        !!onAnimationStart && onAnimationStart()
-
-        Animated.sequence(animations).start(() => {
-          !!onAnimationEnd && onAnimationEnd()
-        })
-      }
+      self.animation = Animated.timing(animatedValue, {
+        toValue: toValue,
+        duration: toValue - fromValue,
+        useNativeDriver: true,
+        easing: Easing.linear
+      }).start(() => {
+        self.animation = null
+        !!onAnimationEnd && onAnimationEnd()
+      })
     } else {
       if (cards.length === 5) {
         animatedValue.setValue(steps.RIVER)
       } else if (cards.length === 4) {
         animatedValue.setValue(steps.TURN)
-      } else if (cards.length <= 3) {
+      } else if (cards.length && cards.length <= 3) {
         animatedValue.setValue(steps.FLOP)
       }
     }
-
-    self.animation = null
-    self.isAnimated = true
+    self.time = 0
   }, [cards])
 
+  useEffect(() => {
+    const duration = 100
+
+    if (isNumber(self.timeHighlighted) && self.timeHighlighted < duration) {
+      self.animationHighlighted = Animated.timing(animatedOpacity, {
+        toValue: 1,
+        duration: duration - self.timeHighlighted,
+        useNativeDriver: true,
+        easing: Easing.linear
+      }).start(() => {
+        self.animationHighlighted = null
+      })
+    } else {
+      animatedOpacity.setValue(1)
+    }
+
+    self.timeHighlighted = 0
+  }, [highlighted])
+
   useImperativeHandle(ref, () => ({
-    reveal,
+    openCards,
+    highlightCards,
     reset,
   }))
 
@@ -140,7 +173,7 @@ export const CardReveal: React.FunctionComponent<Props> = memo(forwardRef((props
 
     return (
       <Card
-        key={`index-${index}`}
+        key={`card-${index}`}
         type={template}
         {...card}
         {...size}
@@ -153,5 +186,21 @@ export const CardReveal: React.FunctionComponent<Props> = memo(forwardRef((props
     )
   }
 
-  return cardsTemplate.map(renderCardTemplate)
+  const renderHighlightedItem = useCallback((index) => {
+    const positionStyle = get(positionStyles, index)
+
+    return (
+      <Animated.View
+        key={`highlight-${index}`}
+        style={[positionStyle, styles.Highlight, { opacity: animatedOpacity }]}
+      />
+    )
+  }, [])
+
+  return (
+    <>
+      {highlighted.map(renderHighlightedItem)}
+      {cardsTemplate.map(renderCardTemplate)}
+    </>
+  )
 }), () => true)

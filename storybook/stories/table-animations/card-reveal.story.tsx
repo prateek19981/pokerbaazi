@@ -23,38 +23,41 @@ const cardsArr = [
 ]
 
 export const CardRevealStory: React.FunctionComponent = () => {
-  let cardsBetRef = useRef(null).current
+  const cardsBetRef = useRef(null)
 
   return (
     <>
-      <UseCase text="Card Reveal">
-        <View style={{ height: 250, alignItems: 'center', justifyContent: 'center' }}>
-          <CardReveal ref={ref => (cardsBetRef = ref)} />
-          <View style={{ position: 'absolute', top: 0 }}>
-            <Button
-              title="Flop"
-              onPress={() => cardsBetRef.reveal(cardsArr.slice(0, 3))}
-              containerStyle={styles.button}
-            />
-            <Button
-              title="Turn"
-              onPress={() => cardsBetRef.reveal(cardsArr.slice(0, 4))}
-              containerStyle={styles.button}
-            />
-            <Button
-              title="River"
-              onPress={() => cardsBetRef.reveal(cardsArr)}
-              containerStyle={styles.button}
-            />
-            <Button
-              title="Reset animation"
-              onPress={() => cardsBetRef.reset()}
-              containerStyle={styles.button}
-            />
-          </View>
-        </View>
-      </UseCase>
+      <UseCase>
+        <Button
+          title="Flop"
+          onPress={() => cardsBetRef.current.openCards(0, cardsArr.slice(0, 3))}
+          containerStyle={styles.button}
+        />
+        <Button
+          title="Turn"
+          onPress={() => cardsBetRef.current.openCards(0, cardsArr.slice(0, 4))}
+          containerStyle={styles.button}
+        />
+        <Button
+          title="River"
+          onPress={() => cardsBetRef.current.openCards(0, cardsArr)}
+          containerStyle={styles.button}
+        />
+        <Button
+          title="Highlight animation"
+          onPress={() => cardsBetRef.current.highlightCards(0, cardsArr.slice(1, 3))}
+          containerStyle={styles.button}
+        />
+        <Button
+          title="Reset animation"
+          onPress={() => cardsBetRef.current.reset()}
+          containerStyle={styles.button}
+        />
 
+      </UseCase>
+      <View style={{ width: '100%', height: Device.screenHeight }}>
+        <CardReveal ref={cardsBetRef} />
+      </View>
     </>
   )
 }
