@@ -1,9 +1,8 @@
 import React, { FunctionComponent } from 'react'
 import { Animated, Text, TouchableOpacity } from 'react-native'
 import { styles } from './filter-buttons.styles'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 
-import CrossIcon from './assets/cross-icon.svg'
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
 
 const buttonActiveOpacity = 0.6
@@ -121,7 +120,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
             <Animated.View
               style={[styles.IconContainer, iconContainerStyle]}
             >
-              <CrossIcon height={12} width={12} style={styles.Icon}/>
+              <Icon name={'header-cross-filled'} style={styles.Icon} color={colors.palette.blue04} size={14}/>
             </Animated.View>
           )}
         </Animated.View>

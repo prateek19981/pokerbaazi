@@ -6,6 +6,7 @@ import { useNavigation } from '@react-navigation/native'
 import { styles } from './home-navigation-modal.styles'
 import CrossIcon from './assets/cross-icon.svg'
 import { BlurView } from 'expo-blur'
+import { colors, Icon } from '@theme'
 
 export interface ModalProps {
   activeRoute: string

@@ -81,7 +81,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Icon: {
-    marginLeft: 8,
+    marginLeft: 3,
   },
 
   ButtonBorder: {
