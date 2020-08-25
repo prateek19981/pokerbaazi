@@ -4,10 +4,11 @@ import { View, Animated, Text } from 'react-native'
 import WinnerAnimationProps from './winner-animation.props'
 import { styles } from './winner-animation.styles'
 import { hash } from '@utils'
+import images from './assets'
 
-// const cloudBlob1 = require('./assets/cloud-blob-1.png')
-// const cloudBlob2 = require('./assets/cloud-blob-2.png')
-// const cloudBlob3 = require('./assets/cloud-blob-3.png')
+const cloudBlob1 = require('./assets/cloud-blob-1.png')
+const cloudBlob2 = require('./assets/cloud-blob-2.png')
+const cloudBlob3 = require('./assets/cloud-blob-3.png')
 const streaksBottom = require('./assets/streaks-bottom.png')
 const streaksTop = require('./assets/streaks-top.png')
 const winnerBottomGlow = require('./assets/winner-bottom-glow.png')
