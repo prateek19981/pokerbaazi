@@ -1,6 +1,6 @@
 import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing, Image, Text, View } from 'react-native'
-import { styles } from '../spinner-animation.styles'
+import { styles } from '../animation-timing.styles'
 
 interface Props {
   timer: number,

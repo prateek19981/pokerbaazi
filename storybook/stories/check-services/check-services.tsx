@@ -4,9 +4,9 @@ import { BranchService } from './services/branch'
 import { NotificationsService } from './services/notifications'
 import { FCMService } from './services/fcm-service'
 import { UpdaterService } from './services/updater'
-import { styles } from './services-screen.styles'
+import { styles } from './check-services.styles'
 
-export const ServicesScreen: React.FunctionComponent = () => {
+export const CheckServices: React.FunctionComponent = () => {
   return (
     <SafeAreaView style={styles.Conteiner}>
       <StatusBar barStyle="dark-content" translucent={true} backgroundColor={'transparent'} />

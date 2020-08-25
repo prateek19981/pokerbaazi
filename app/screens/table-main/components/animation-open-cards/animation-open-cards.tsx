@@ -5,7 +5,7 @@ import get from 'lodash/get'
 import isNumber from 'lodash/isNumber'
 
 import Card from './components/card'
-import { size, scaleRatio, distanceToTable, perspective, steps, styles } from './open-cards.styles'
+import { size, scaleRatio, distanceToTable, perspective, steps, styles } from './animation-open-cards.styles'
 import { usePositionStyles } from './use-position-styles'
 import { useAnimatedValues } from './use-animated-values'
 
@@ -43,7 +43,7 @@ const getValue = (cardsLength) => {
   return value
 }
 
-export const OpenCards: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<OpenCardsRef>) => {
+export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<OpenCardsRef>) => {
   const { onAnimationStart = () => {}, onAnimationEnd = () => {} } = props
 
   const [cardsTemplate] = useState(['flop', 'flop', 'flop', 'turn', 'river'])

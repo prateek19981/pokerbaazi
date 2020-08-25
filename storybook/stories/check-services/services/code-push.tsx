@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { ActivityIndicator, Text, TouchableOpacity } from 'react-native'
 import { Box } from '../components/box'
 import codePush from 'react-native-code-push'
-import { color } from '../services-screen.styles'
+import { color } from '../check-services.styles'
 
 export const CodePushScreen: React.FunctionComponent = () => {
   const [hasLoading, setLoading] = useState<boolean>(false)

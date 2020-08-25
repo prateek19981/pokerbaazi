@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing, Image, Text, View } from 'react-native'
 import images from './assets'
-import { styles } from './spinner-animation.styles'
+import { styles } from './animation-timing.styles'
 import { TimerText } from './component/timer-text'
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
   onAnimationEnd?: () => void
 }
 
-export const Spinner: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
+export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
   const { onAnimationEnd } = props
   const fadeOutDuration = 250
   const position = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current

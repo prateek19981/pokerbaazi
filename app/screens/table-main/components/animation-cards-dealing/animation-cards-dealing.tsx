@@ -1,11 +1,11 @@
 import * as React from 'react'
 import { forwardRef, memo, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated } from 'react-native'
-import CardsDealingProps from './cards-dealing.props'
-import { styles } from './cards-dealing.styles'
+import CardsDealingProps from './animation-cards-dealing.props'
+import { styles } from './animation-cards-dealing.styles'
 import { hash } from '@utils'
 
-export const CardsDealing: React.FunctionComponent<CardsDealingProps> = memo(
+export const AnimationCardsDealing: React.FunctionComponent<CardsDealingProps> = memo(
   forwardRef((props, ref) => {
     const { position, userPosition, delay } = props
 

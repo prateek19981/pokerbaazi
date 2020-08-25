@@ -6,7 +6,7 @@ export interface UserPosition {
   y: number
 }
 
-export default interface WinnerAnimationProps {
+export default interface AnimationWinnerProps {
   ref?: Ref<{ startWinnerAnimation: any }>
   particleCount?: number,
   userPositions: UserPosition[],

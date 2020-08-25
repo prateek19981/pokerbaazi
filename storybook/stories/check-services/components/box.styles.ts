@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native'
-import { color } from '../services-screen.styles'
+import { color } from '../check-services.styles'
 
 export default StyleSheet.create({
   Body: {

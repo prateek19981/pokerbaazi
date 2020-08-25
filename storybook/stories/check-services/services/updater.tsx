@@ -1,7 +1,7 @@
 import React, { memo, useState } from "react"
 import { Text, TouchableOpacity, ActivityIndicator, View } from 'react-native'
 import { Box } from '../components/box'
-import { styles } from '../services-screen.styles'
+import { styles } from '../check-services.styles'
 import { Updater } from '../../../../app/services/updater'
 import config from '@config'
 

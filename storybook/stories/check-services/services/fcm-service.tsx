@@ -3,7 +3,7 @@ import { Alert, Clipboard, Switch, Text, TouchableOpacity } from 'react-native'
 import { Box } from '../components/box'
 import { FCM } from '../../../../app/services/fcm'
 import { Notification } from '../../../../app/services/notification'
-import { color } from '../services-screen.styles'
+import { color } from '../check-services.styles'
 
 export interface FCMServiceProps {}
 

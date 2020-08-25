@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { forwardRef, memo, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { View, Animated, Text } from 'react-native'
-import WinnerAnimationProps from './winner-animation.props'
-import { styles } from './winner-animation.styles'
+import AnimationWinnerProps from './animation-winner.props'
+import { styles } from './animation-winner.styles'
 import { hash } from '@utils'
 import images from './assets'
 
@@ -30,7 +30,7 @@ const DURATION = 5000
 
 const DEFAULT_PARTICLE_COUNT = 30
 
-export const WinnerAnimation: React.FunctionComponent<WinnerAnimationProps> = memo(
+export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = memo(
   forwardRef((props, ref) => {
     const { particleCount = DEFAULT_PARTICLE_COUNT, userPositions, onAnimationStart = null, onAnimationEnd = null } = props
     const [winnerOptions, setWinnerOptions] = useState({

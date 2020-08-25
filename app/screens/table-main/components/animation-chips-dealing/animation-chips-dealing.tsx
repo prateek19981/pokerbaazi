@@ -20,7 +20,7 @@ interface Props {
   onChipsCollectEnd?: (value: number) => void
 }
 
-export const ChipDealing: React.FunctionComponent<Props> = memo(
+export const AnimationChipsDealing: React.FunctionComponent<Props> = memo(
   forwardRef((props: Props, ref) => {
     const {
       onChipsCollectStart = () => {},

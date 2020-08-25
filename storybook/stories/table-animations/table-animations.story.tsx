@@ -2,9 +2,9 @@ import React, { useRef, useMemo } from 'react'
 import { Animated, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Button } from 'react-native-elements'
-import { userCoordenates } from '../../../app/screens/table-main/components/animation-cards-dealing/cards-dealing.styles'
+import { userCoordenates } from '../../../app/screens/table-main/components/animation-cards-dealing/animation-cards-dealing.styles'
 import { BankComponent } from '../../../app/screens/table-main/components/animation-chips-dealing/bank-component'
-import { Spinner, OpenCards, ChipDealing, CardsDealing, WinnerAnimation } from '../../../app/screens/table-main/components'
+import { AnimationTiming, AnimationOpenCards, AnimationChipsDealing, AnimationCardsDealing, AnimationWinner } from '../../../app/screens/table-main/components'
 import { styles } from "./table-animations.styles"
 
 const gardCount = 16
@@ -41,7 +41,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     const result = []
     for (let i = 0; i < gardCount; i++) {
       result.push(
-        <CardsDealing
+        <AnimationCardsDealing
           key={`animation-${i}`}
           ref={ref => cardsDealtRefs.push(ref)}
           position={cardsDealPosition}
@@ -62,7 +62,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const winners = useMemo(() => {
     const result = []
     for (let i = 0; i < winnerCount; i++) {
-      result.push(<WinnerAnimation
+      result.push(<AnimationWinner
         key={`animation-${i}`}
         ref={ref => winnerRefs.push(ref)}
         userPositions={winnersPositions}
@@ -95,7 +95,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const spinnerAnimationEndCallback = () => console.log('spinner end')
 
   return (
-    <View style={styles.Container}>
+    <View style={styles.Conteiner}>
       <View style={styles.Buttons}>
         <View style={styles.Row}>
           <Button
@@ -184,14 +184,14 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         </View>
         <View style={styles.Row}>
           <Button
-            title="Start Spinner"
+            title="Start AnimationTiming"
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => spinner(12, spinnerPosition, spinnerAnimationStartCallBack, spinnerAnimationEndCallback)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="Stop Spinner"
+            title="Stop AnimationTiming"
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => spinnerAbort()}
@@ -205,12 +205,12 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       <BankComponent
         ref={ref => (bankRef = ref)}
       />
-      <ChipDealing
+      <AnimationChipsDealing
         ref={ref => (chipRef = ref)}
         onChipsCollectEnd={(amount) => bankRef.startBankBumpAnimation(amount)}
       />
-      <OpenCards ref={cardsBetRef} />
-      <Spinner ref={spinnerRef}/>
+      <AnimationOpenCards ref={cardsBetRef} />
+      <AnimationTiming ref={spinnerRef}/>
     </View>
   )
 })
