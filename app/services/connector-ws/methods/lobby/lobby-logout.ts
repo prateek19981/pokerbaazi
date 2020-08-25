@@ -1,6 +1,6 @@
 import { LobbyConnector } from '../../connector'
 
-async function logout(this: LobbyConnector, gameType) {
+async function logout(this: LobbyConnector) {
   const session = this.getSession()
 
   const request = {
@@ -8,7 +8,7 @@ async function logout(this: LobbyConnector, gameType) {
     classObj: {
       userId: session.USER_ID,
       sessionId: session.SESSION_ID,
-      gameType: gameType,
+      gameType: 1,
     },
   }
 

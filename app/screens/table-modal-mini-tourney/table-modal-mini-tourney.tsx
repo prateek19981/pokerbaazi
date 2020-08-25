@@ -29,15 +29,18 @@ export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo
   const MainTourneyDetails = store.TourneyStore.MainTourneyDetails
   const subscribe = MainTourneyDetails.subscribe
 
+  // @ts-ignore
   useFocusEffect(() => {
-    const task = InteractionManager.runAfterInteractions(async () => {
-      unsubscribe.current = await subscribe(tournamentId, serverId, gameType, serverURL)
-    })
+    if (props.visible) {
+      const task = InteractionManager.runAfterInteractions(async () => {
+        unsubscribe.current = await subscribe(tournamentId, serverId, gameType, serverURL)
+      })
 
-    return () => {
-      task.cancel()
-      if (unsubscribe.current) {
-        unsubscribe.current()
+      return () => {
+        task.cancel()
+        if (unsubscribe.current) {
+          unsubscribe.current()
+        }
       }
     }
   })

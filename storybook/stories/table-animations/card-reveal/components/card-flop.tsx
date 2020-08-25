@@ -1,6 +1,8 @@
-import React, { memo } from 'react'
+import React from 'react'
 import { Animated } from 'react-native'
-import CardImage from './image'
+
+import { IconCard } from '@components'
+
 import { styles } from './card-flop.styles'
 
 function CardFlop({ height, width, scaleRatio = 1, style, ...props }) {
@@ -14,12 +16,12 @@ function CardFlop({ height, width, scaleRatio = 1, style, ...props }) {
         style
       ]}
     >
-      <CardImage
-        size={size}
+      <IconCard
+        style={size}
         {...props}
       />
     </Animated.View>
   )
 }
 
-export default memo(CardFlop)
+export default CardFlop

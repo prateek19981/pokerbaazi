@@ -1,10 +1,12 @@
 import { StyleSheet, ViewStyle } from 'react-native'
+import { colors, cardAspectRatio } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
     width: 40,
     borderWidth: 1,
     borderRadius: 5,
-    aspectRatio: 1642 / 2222,
+    aspectRatio: cardAspectRatio,
+    backgroundColor: colors.palette.white,
   } as ViewStyle,
 })

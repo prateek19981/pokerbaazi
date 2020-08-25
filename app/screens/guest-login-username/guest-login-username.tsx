@@ -8,7 +8,7 @@ import Google from './assets/google-logo.svg'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { styles } from './guest-login-username.styles'
-import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA } from '../../models/root-store/root-store'
+import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA } from '../../utils/store-user-data'
 import { Device, validate } from '@utils'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView, ScreenHeader } from '@components'
@@ -45,6 +45,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   //     return () => task.cancel()
   //   }, []),
   // )
+
   useEffect(() => {
     if (config.IS_DEV) {
       (async () => {
@@ -54,6 +55,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
     }
     return () => {}
   }, [])
+
   const onSubmit = () => {
     Keyboard.dismiss()
     const error = validate(userNameConstraints, { emailMobileUsername })
@@ -78,7 +80,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
 
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Username'} />
+      <ScreenHeader title={'Username'} showBackButton={!config.IS_RELEASE} />
       <StatusBar animated={true} barStyle={'light-content'} translucent={true} />
       <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
         <CardView style={styles.CardWrapper}>

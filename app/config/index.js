@@ -26,5 +26,7 @@ module.exports = {
   CHECK_UPDATES_APK: !(MODE.IS_TESTING || MODE.IS_DEV),
   CHECK_UPDATES_IPA: !(MODE.IS_TESTING || MODE.IS_DEV),
   CHECK_UPDATES_APP: !(MODE.IS_TESTING || MODE.IS_DEV),
+
+  // NOTE: If you need to simulate release mode - uncomment following line.
   // ...{ IS_RELEASE: true }
 }
