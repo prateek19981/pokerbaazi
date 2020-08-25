@@ -46,13 +46,10 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
       setIsloading(false)
     } else {
       await rootStore.login(username, password)
+      !rootStore.isLoggedIn && setIsloading(false)
       // RootNavigation.navigate('RedirectRoute')
     }
   }
-
-  useEffect(() => {
-    return () => setIsloading(false)
-  }, [])
 
   const handleTextChange = text => {
     setPassword(text)
@@ -69,13 +66,17 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
 
   useEffect(() => {
     if (config.IS_DEV) {
-      (async () => {
+      ;(async () => {
         const userPassword = await getUserPasswordByUserName(SECURE_STORAGE_USER_DATA, username)
         setPassword(userPassword || '')
         setErrorMsgForPassword('')
       })()
     }
-    return () => {}
+
+    return () => {
+      setIsloading(false)
+      rootStore.loginError.length && rootStore.setLoginError('')
+    }
   }, [])
 
   return (

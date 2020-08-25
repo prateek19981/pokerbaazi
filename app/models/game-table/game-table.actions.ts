@@ -146,7 +146,7 @@ export const tableActions = self => {
     tableConnector.on(TABLE_METHODS.USER_STATE_CHANGE_RESPONSE, data => {
       self.setUserStatedBadge(data, 'connectionState')
     })
-    tableConnector.on(TABLE_METHODS.BACK_ACTION, data => self.setUserStatedBadge(data, ''))
+    tableConnector.on(TABLE_METHODS.PLAYER_REJOIN_ACTION, data => self.setUserStatedBadge(data, ''))
 
     tableConnector.on(TABLE_METHODS.SITOUT, data => self.setUserStatedBadge(data, TABLE_EVENTS.SIT_OUT))
 
@@ -381,7 +381,7 @@ export const tableActions = self => {
       console.error('Error at gameFoldAction() in game-table-model ', err)
     }
   })
-  // addon
+
   const addOnUserChips = flow(function*() {
     try {
       yield tableConnector.addOnUserChips(self.roomId, self.gameType)

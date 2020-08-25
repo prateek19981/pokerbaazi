@@ -59,13 +59,18 @@ const Authentication: React.FunctionComponent = observer(() => {
   const [isLoading, setIsloading] = useState<boolean>(false)
 
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       const userData = await getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
       setEmailMobileUsername(userData.username || '')
       setPassword(userData.password || '')
       setErrorMsgForEmailMobileUsername('')
       setErrorMsgForPassword('')
     })()
+
+    return () => {
+      setIsloading(false)
+      store.loginError.length && store.setLoginError('')
+    }
   }, [])
 
   const onSubmit = async () => {
@@ -77,11 +82,11 @@ const Authentication: React.FunctionComponent = observer(() => {
       const passwordError = validate(passwordConstraints, { password })
       if (passwordError && passwordError.password) {
         setErrorMsgForPassword(passwordError.password[0])
+        setIsloading(false)
       } else {
         try {
           await store.login(emailMobileUsername, password)
-          store.isLoggedIn && navigation.goBack()
-          setIsloading(false)
+          store.isLoggedIn ? navigation.goBack() : setIsloading(false)
         } catch (err) {
           console.error(err)
         }
