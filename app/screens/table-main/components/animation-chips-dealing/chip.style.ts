@@ -14,6 +14,28 @@ export const bankPosition = {
   transform: [{ translateX: _bankPosition.x }, { translateY: _bankPosition.y }],
 }
 
+export const userPositions = [
+  { x: 122, y: 135 },
+  { x: -27, y: 210 },
+  { x: -118, y: 135 },
+  { x: -118, y: 10 },
+  { x: -118, y: -148 },
+  { x: 30, y: -253 },
+  { x: 122, y: -148 },
+  { x: 122, y: 10 },
+]
+
+export const chipPositions = [
+  { x: 122, y: 135 },
+  { x: -27, y: 210 },
+  { x: -118, y: 135 },
+  { x: -118, y: 10 },
+  { x: -118, y: -148 },
+  { x: 30, y: -253 },
+  { x: 122, y: -148 },
+  { x: 122, y: 10 },
+]
+
 export const styles = StyleSheet.create({
   chipDealingStart: {
     left: Device.windowWidth / 2 - (64 / 2) * scale,
