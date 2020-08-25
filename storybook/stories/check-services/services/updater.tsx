@@ -66,7 +66,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
       title={'Updater'}
       subTitle={
         !isLoading
-          ? (<Text style={styles.subTitle} >{ info && `(${info.version})`}</Text>)
+          ? (<Text style={styles.SubTitle} >{ info && `(${info.version})`}</Text>)
           : (<ActivityIndicator animating size="small" style={{ marginLeft: 10, marginRight: 10 }}/>)
       }
       headerRight={(
