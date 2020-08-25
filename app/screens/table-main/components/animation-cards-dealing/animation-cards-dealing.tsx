@@ -7,7 +7,7 @@ import { hash } from '@utils'
 
 export const AnimationCardsDealing: React.FunctionComponent<CardsDealingProps> = memo(
   forwardRef((props, ref) => {
-    const { position, userPosition, delay } = props
+    const { userPosition, delay } = props
 
     const animation = useRef(new Animated.Value(0)).current
 
@@ -53,10 +53,6 @@ export const AnimationCardsDealing: React.FunctionComponent<CardsDealingProps> =
       }
     }))
 
-    return (
-      <Animated.View style={{ transform: position.getTranslateTransform() }}>
-        {renderCard}
-      </Animated.View>
-    )
+    return (renderCard)
   }),
 )

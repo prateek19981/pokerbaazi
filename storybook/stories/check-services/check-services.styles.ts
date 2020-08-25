@@ -1,16 +1,9 @@
 import { StyleSheet, Platform, StatusBar } from 'react-native'
-
-export const color = {
-  PURPLE_F0: '#F0EFF4',
-  GREY_AD: '#ADADAD',
-  WHITE: '#ffffff',
-  BLACK: '#000000',
-}
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   Conteiner: {
     flex: 1,
-    backgroundColor: color.PURPLE_F0,
     paddingTop: Platform.OS === "android" ? StatusBar.currentHeight : 0
   },
   LottieWrapper: {
@@ -23,6 +16,6 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     marginLeft: 10,
     marginRight: 10,
-    color: color.GREY_AD,
+    color: colors.palette.whiteAD,
   },
 })

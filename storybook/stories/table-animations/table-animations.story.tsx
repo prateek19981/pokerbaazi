@@ -4,7 +4,9 @@ import { storiesOf } from '@storybook/react-native'
 import { Button } from 'react-native-elements'
 import { userCoordenates } from '../../../app/screens/table-main/components/animation-cards-dealing/animation-cards-dealing.styles'
 import { BankComponent } from '../../../app/screens/table-main/components/animation-chips-dealing/bank-component'
-import { AnimationTiming, AnimationOpenCards, AnimationChipsDealing, AnimationCardsDealing, AnimationWinner } from '../../../app/screens/table-main/components'
+import { AnimationTiming, AnimationOpenCards, AnimationMoveChips, AnimationCardsDealing, AnimationWinner } from '../../../app/screens/table-main/components'
+import { userPositions, chipPositions, _bankPosition } from '../../../app/screens/table-main/components/animation-chips-dealing/chip.style'
+
 import { styles } from "./table-animations.styles"
 
 const gardCount = 16
@@ -44,7 +46,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <AnimationCardsDealing
           key={`animation-${i}`}
           ref={ref => cardsDealtRefs.push(ref)}
-          position={cardsDealPosition}
           userPosition={userCoordenates(i)}
           delay={300 * i}
         />)
@@ -125,14 +126,14 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             title="Chip betting"
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
-            onPress={() => chipRef.chipBettingAnimation(100, { x: 100, y: 200 })}
+            onPress={() => chipRef.betChips(0, 0, 100)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
             title="Chip collection"
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
-            onPress={() => chipRef.chipCollectionAnimation()}
+            onPress={() => chipRef.collectChips(0)}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -205,9 +206,12 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       <BankComponent
         ref={ref => (bankRef = ref)}
       />
-      <AnimationChipsDealing
+      <AnimationMoveChips
         ref={ref => (chipRef = ref)}
-        onChipsCollectEnd={(amount) => bankRef.startBankBumpAnimation(amount)}
+        userPositions={userPositions}
+        chipPositions={chipPositions}
+        bankPosition={_bankPosition}
+        onCollectChipsFinished={(amount) => bankRef.startBankBumpAnimation(amount)}
       />
       <AnimationOpenCards ref={cardsBetRef} />
       <AnimationTiming ref={spinnerRef}/>

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native'
-import { color } from '../check-services.styles'
+import { colors } from '@theme'
 
 export default StyleSheet.create({
   Body: {
@@ -7,7 +7,7 @@ export default StyleSheet.create({
     paddingTop: 10,
   },
   Container: {
-    backgroundColor: color.WHITE,
+    backgroundColor: colors.palette.white,
     borderRadius: 10,
     margin: 5,
     marginLeft: 10,
@@ -21,7 +21,7 @@ export default StyleSheet.create({
     justifyContent: "center",
   },
   HR: {
-    borderTopColor: color.BLACK,
+    borderTopColor: colors.palette.black,
     borderTopWidth: 0.5,
   },
   HeaderLeft: {
@@ -37,7 +37,7 @@ export default StyleSheet.create({
     textAlign: 'right',
   },
   SubTitle: {
-    color: color.GREY_AD,
+    color: colors.palette.whiteAD,
     marginLeft: 10,
     marginRight: 10,
   },
