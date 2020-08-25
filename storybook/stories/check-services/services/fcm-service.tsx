@@ -3,7 +3,7 @@ import { Alert, Clipboard, Switch, Text, TouchableOpacity } from 'react-native'
 import { Box } from '../components/box'
 import { FCM } from '../../../../app/services/fcm'
 import { Notification } from '../../../../app/services/notification'
-import { color } from '../check-services.styles'
+import { styles } from '../check-services.styles'
 
 export interface FCMServiceProps {}
 
@@ -88,14 +88,7 @@ export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
         <>
           <Text style={{ marginBottom: 10 }}>{(subscription && subscription) || 'no subscription'} </Text>
           <TouchableOpacity onPress={writeToClipboard} delayPressIn={0} activeOpacity={0.3} accessibilityRole="button">
-            <Text
-              style={{
-                textAlign: 'center',
-                color: color.GREY_AD,
-                fontSize: 14,
-                fontWeight: '100',
-              }}
-            >
+            <Text style={styles.ButtonText}>
               (tap to copy)
             </Text>
           </TouchableOpacity>

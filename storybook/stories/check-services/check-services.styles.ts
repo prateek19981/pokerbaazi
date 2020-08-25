@@ -18,4 +18,10 @@ export const styles = StyleSheet.create({
     marginRight: 10,
     color: colors.palette.whiteAD,
   },
+  ButtonText: {
+    textAlign: 'center',
+    color: colors.palette.whiteAD,
+    fontSize: 14,
+    fontWeight: '100',
+  }
 })
