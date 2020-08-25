@@ -59,7 +59,7 @@ const Authentication: React.FunctionComponent = observer(() => {
   const [isLoading, setIsloading] = useState<boolean>(false)
 
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       const userData = await getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
       setEmailMobileUsername(userData.username || '')
       setPassword(userData.password || '')

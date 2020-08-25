@@ -3,7 +3,7 @@ export const USER_TURN = 'lastUserTurnDetails'
 export const DEALER_CARDS = 'dealerCards'
 export const WINNER_INFO = 'winnerInfo'
 export const SEAT = 'seat'
-export const USER_STATE_CHANGE_RESPONSE = 'userStateChangeResponse'
+export const PLAYER_STATE_CHANGE = 'playerStateChange'
 export const PLAYER_REJOIN_ACTION = 'playerRejoinAction'
 export const SITOUT = 'sitOutDetails'
 export const WINNER_BALANCE = 'winnerBalance'
@@ -101,8 +101,6 @@ export const events = [
   STATIC_CARDS,
   REMOVE_BACK_CARD,
   ROUND_STOP_RESPONSE,
-  USER_STATE_CHANGE_RESPONSE,
-  PLAYER_REJOIN_ACTION,
   WINNER_BALANCE,
   USER_JOIN_ACTION_RESPONSE,
   TOURNEY_MESSAGE,

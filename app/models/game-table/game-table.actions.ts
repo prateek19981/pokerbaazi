@@ -143,7 +143,7 @@ export const tableActions = self => {
   }
 
   const responseHandler = flow(function*() {
-    tableConnector.on(TABLE_METHODS.USER_STATE_CHANGE_RESPONSE, data => {
+    tableConnector.on(TABLE_METHODS.PLAYER_STATE_CHANGE, data => {
       self.setUserStatedBadge(data, 'connectionState')
     })
     tableConnector.on(TABLE_METHODS.PLAYER_REJOIN_ACTION, data => self.setUserStatedBadge(data, ''))
