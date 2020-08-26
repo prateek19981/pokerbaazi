@@ -10,12 +10,13 @@ export const styles = StyleSheet.create({
     top: 0,
     justifyContent: 'flex-end',
   },
-  Modal: {
-    justifyContent: 'flex-end',
-  },
   ButtonContainer: {
     flexDirection: 'row',
     alignItems: 'flex-end',
+  },
+  ButtonSubContainer: {
+    flex: 2,
+    flexDirection: 'row',
   },
   ButtonCommon: {
     flex: 1,
@@ -85,6 +86,12 @@ export const styles = StyleSheet.create({
   SliderButtonText: {
     fontSize: 30,
     fontFamily: fonts.bold,
+  },
+  Modal: {
+    justifyContent: 'flex-end',
+  },
+  ModalContentContainer: {
+    bottom: -17,
   },
   InputContainer: {
     borderBottomWidth: 0,

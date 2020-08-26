@@ -77,7 +77,7 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
   }
 
   useEffect(() => {
-    getValue()
+    getValue().catch(error => console.error(error))
   }, [])
 
   const updateThemeActiveItems = currIndex => {

@@ -1,4 +1,11 @@
 export interface ModalThemeProps {
-  visible?: boolean
-  onCloseModal?: () => void
+  /**
+   * Set modal visibility
+   */
+  visible: boolean
+
+  /**
+   * Modal close callback
+   */
+  onCloseModal: () => void
 }

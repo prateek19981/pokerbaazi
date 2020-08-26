@@ -4,7 +4,7 @@ import { styles } from './table-modal-tourney-rebuy.styles'
 import { RangeSlider, SwipeModal } from '@components'
 import { debounce } from 'lodash'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
-import InfoIcon from './assets/InfoIcon.svg'
+import InfoIcon from './assets/info-icon.svg'
 import { colors } from '@theme'
 import { CardView } from '../../components'
 import { TableModalTourneyRebuyProps } from './table-modal-tourney-rebuy.props'
@@ -13,7 +13,7 @@ import { useNavigation } from '@react-navigation/native'
 import { hash } from '@utils'
 import { observer } from 'mobx-react-lite'
 
-const chips = require('./assets/chips/chips.png')
+const chips = require('./assets/chips.png')
 const checkboxIcon = require('./assets/checkbox-icon.png')
 
 const items = [
@@ -122,11 +122,9 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                 gameTable.current = store.GameTables.get(tableConnectionId.toString())
                 await gameTable.current.reserveSeat(tableDetails.seatIndex, true)
 
-                // setSliderContent(smallBlinds + "")
                 minBuyIn.current = gameTable.current.minBuyIn
                 maxBuyIn.current = gameTable.current.maxBuyIn
                 reserveTimer.current = gameTable.current.reserveTimer
-                console.log(minBuyIn.current, maxBuyIn.current, reserveTimer.current)
                 setIsLoaded(false)
               }
             }
@@ -156,7 +154,6 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
 
     const updateActiveItems = index => {
       const copyList = [...itemsList]
-      // console.log(index, itemsList[index].isActive)
       copyList[index].isActive = !itemsList[index].isActive
       setActiveItems(copyList)
     }
@@ -265,7 +262,6 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                       key={`item-${index}`}
                       style={[
                         styles.AutoButton,
-                        item.isActive ? styles.AutoButtonShadow : null,
                         item.isActive ? styles.BorderColorActive : styles.BorderColorInActive,
                         item.isActive ? styles.BGActiveColor : styles.BGInActiveColor,
                       ]}

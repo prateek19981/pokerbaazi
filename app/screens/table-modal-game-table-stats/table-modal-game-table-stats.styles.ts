@@ -171,7 +171,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginHorizontal: 40,
   },
-  mr10: {
+  FlopSeenInfoContainer: {
     marginLeft: 10,
   },
   SB: {
@@ -196,7 +196,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.red4E,
     marginRight: 5,
   },
-  mr10_: {
+  HandsWonInfoContainer: {
     marginRight: -10,
   },
   HandsPlayed: {

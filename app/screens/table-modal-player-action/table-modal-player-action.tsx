@@ -101,7 +101,7 @@ export const TableModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
     return (
       <View style={[styles.Container, !visible && { display: 'none' }]} pointerEvents={'box-none'}>
         <View style={[styles.ButtonContainer, {}]}>
-          <Animated.View style={{ flex: 2, flexDirection: 'row', opacity: fadeValue }}>
+          <Animated.View style={[styles.ButtonSubContainer, { opacity: fadeValue }]}>
             {fold ? (
               <Button
                 title="Fold"
@@ -153,7 +153,7 @@ export const TableModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
           backdropColor={colors.transparent}
           onModalClosing={() => showHideMainActionButtons(true)}
           onModalOpening={() => showHideMainActionButtons(false)}
-          contentContainerStyle={Device.isIOS && { bottom: -17 }}
+          contentContainerStyle={Device.isIOS && styles.ModalContentContainer}
         >
           <TouchableWithoutFeedback onPress={() => setSliderVisible(false)}>
             <Animated.View>

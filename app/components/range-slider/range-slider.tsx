@@ -127,7 +127,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
         if (newValue !== currentValue.current) {
           currentValue.current = step * Math.round(newValue / step)
           _onValueChange &&
-            _onValueChange(sliderMin + (horizontal ? sliderMax - currentValue.current : currentValue.current))
+            _onValueChange(horizontal ? sliderMax - currentValue.current : sliderMin + currentValue.current)
         }
       }
     }

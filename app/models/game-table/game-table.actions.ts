@@ -306,8 +306,6 @@ export const tableActions = self => {
     userName: string,
     message: string,
     type: string,
-    room: object,
-    // session: string,
     color: string,
     clickAction: string,
   ) {

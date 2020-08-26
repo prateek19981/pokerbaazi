@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent as Component, memo, useEffect, useRef, useState } from 'react'
 import { Animated, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-tourney-break.styles'
 import { useObserver } from 'mobx-react-lite'
@@ -8,7 +8,7 @@ import { ModalTournamentBreakProps } from './table-modal-tourney-break.props'
 import { colors } from '@theme'
 import { SwipeModal } from '@components'
 
-export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = props => {
+export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = memo(props => {
   const { visible, onCloseModal, breakTime = 5, addOnBreak = true } = props
 
   const [timerValues, setTimerValues] = useState(breakTime * 60)
@@ -178,4 +178,4 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = prop
       ) : null}
     </SwipeModal>
   ))
-}
+})
