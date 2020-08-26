@@ -3,9 +3,8 @@ import { useRef, useState } from 'react'
 import { observer, useObserver } from 'mobx-react-lite'
 import { Animated, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './real-cash.styles'
-import RightIcon from './assets/right-icon.svg'
 import { CardView } from '../../../../components'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { FilterButtonsProps } from '../../../home-tourney-details/components/filter-buttons/filter-buttons.props'
 
 const ANIMATION_DURATION = 250
@@ -75,7 +74,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = (props
             <Animated.View style={styles.ButtonBackground}>
               <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
                 <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
-                  <RightIcon height={12} width={12} style={styles.Icon}/>
+                  <Icon name={'tick-icon'} size={14} style={styles.Icon} color={colors.palette.blue04}/>
                 </Animated.View>
                 <Animated.Text style={[styles.ButtonTitle, { color: titleColor }]}>
                   {title}

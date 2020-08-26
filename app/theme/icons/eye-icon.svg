@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
      viewBox="0 0 16 16">
   <defs>
-    <style>.a{fill:none;stroke:#aeb2b5;stroke-width:0.5px;}.b{clip-path:url(#a);}.c{fill:#7b7b7b;}</style>
+    <style>.a{fill:none;stroke:#aeb2b5;stroke-width:0.5px;}.b{clip-path:url(#a);}</style>
     <clipPath id="a">
       <rect class="a" width="16" height="16" rx="6" transform="translate(292 196)"/>
     </clipPath>

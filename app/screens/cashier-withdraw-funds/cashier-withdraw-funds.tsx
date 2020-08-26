@@ -5,7 +5,6 @@ import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View 
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './cashier-withdraw-funds.styles'
-import InfoIcon from './assets/tool-tip-icon.svg'
 import SummaryIcon from './assets/summary-icon.svg'
 import AccountIcon from './assets/account-icon.svg'
 import TDSIcon from './assets/tds-icon.svg'
@@ -15,6 +14,7 @@ import { CashierWithdrawFundsProps } from './cashier-withdraw-funds.props'
 import { CardView, BetterInput } from '../../components'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { Icon, colors } from '@theme'
 
 export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsProps> = observer(props => {
   const {
@@ -140,21 +140,21 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <View style={styles.BalanceDetails}>
               <View style={styles.TotalCashTextContainer}>
                 <Text style={styles.TotalCashText}>Total Cash Balance</Text>
-                <InfoIcon/>
+                <Icon name={'info-icon-cashier'} color={colors.palette.greyA2} size={14}/>
               </View>
               <Text style={styles.TotalCashBalanceText}>₹{totalCashBalance}</Text>
             </View>
             <View style={styles.BalanceDetails}>
               <View style={styles.TotalCashTextContainer}>
                 <Text style={styles.TotalCashText}>Withdrawable Balance</Text>
-                <InfoIcon style={styles.InfoIcon}/>
+                <Icon name={'info-icon-cashier'} color={colors.palette.greyA2} size={14}/>
               </View>
               <Text style={styles.TotalCashBalanceText}>₹{withDrawableAvailableBalance}</Text>
             </View>
             <View style={styles.BalanceDetails}>
               <View style={styles.TotalCashTextContainer}>
                 <Text style={styles.TotalCashText}>Locked Balance</Text>
-                <InfoIcon style={styles.InfoIcon}/>
+                <Icon name={'info-icon-cashier'} color={colors.palette.greyA2} size={14}/>
               </View>
               <Text style={styles.TotalCashBalanceText}>₹{lockedBalance}</Text>
             </View>
