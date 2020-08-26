@@ -6,13 +6,15 @@ import { Device, hash } from '@utils'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import last from 'lodash/last'
-
+import { LobbyReconnectingLoader } from '@components'
 import { styles } from './table-main.styles'
 import { TabBar, Table } from './components'
 import ProgressCircle from './components/progress-circle/progress-circle'
+import NetInfo from '@react-native-community/netinfo'
+
 const Tab = createMaterialTopTabNavigator()
 
-const getTableName = (id) => `Table-${id}`
+const getTableName = id => `Table-${id}`
 
 export interface TableMainProps {
   route: {
@@ -32,6 +34,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
   const navigation = useNavigation()
 
   const [tablesIds, setTablesIds] = useState([])
+  const [isInternetConnection, setInternetConnection] = useState(true)
 
   const self = useRef({
     timer: null,
@@ -48,6 +51,9 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
       } catch (error) {
         console.error('Error at createGameTableConnection: ', error)
       }
+      NetInfo.addEventListener(networkInfo => {
+        setInternetConnection(networkInfo.isConnected && networkInfo.isInternetReachable)
+      })
     })()
     return () => {
       if (self.timer) {
@@ -80,7 +86,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
             navigation.navigate(getTableName(similarTableId))
           }, 200)
         } else {
-          Alert.alert('Didn\'t find a similar table')
+          Alert.alert("Didn't find a similar table")
         }
       }
     } catch (error) {
@@ -90,13 +96,13 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
 
   return (
     <>
-      <StatusBar hidden={true} animated={true}/>
+      <StatusBar hidden={true} animated={true} />
       <SafeAreaView
         style={styles.Container}
         edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
       >
         {!!tablesIds.length && (
-          <Tab.Navigator tabBar={props => <TabBar {...props} onCreateTable={onCreateSimilarTable}/>}>
+          <Tab.Navigator tabBar={props => <TabBar {...props} onCreateTable={onCreateSimilarTable} />}>
             {tablesIds.map((tableId, index) => (
               <Tab.Screen
                 key={`table-${index}`}
@@ -108,6 +114,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
           </Tab.Navigator>
         )}
         <ProgressCircle progressPercents={75} />
+        {isInternetConnection && <LobbyReconnectingLoader />}
       </SafeAreaView>
     </>
   )
