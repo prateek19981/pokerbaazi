@@ -4,14 +4,14 @@ import { Device } from '@utils'
 
 const scale = 1
 
-export const _bankPosition = {
+export const BankCoordinates = {
   x: scale,
   y: scale,
 }
 
-export const bankPosition = {
+export const BankPosition = {
   minWidth: 64 * scale,
-  transform: [{ translateX: _bankPosition.x }, { translateY: _bankPosition.y }],
+  transform: [{ translateX: BankCoordinates.x }, { translateY: BankCoordinates.y }],
 }
 
 export const userPositions = [
@@ -37,26 +37,26 @@ export const chipPositions = [
 ]
 
 export const styles = StyleSheet.create({
-  chipDealingStart: {
+  ChipDealingStart: {
     left: Device.windowWidth / 2 - (64 / 2) * scale,
     position: 'absolute',
     top: Device.windowHeight / 2 - (16 + 50) * scale,
   },
 
-  chip: {
+  Chip: {
     backgroundColor: colors.palette.black25,
     borderRadius: 32 * scale,
     flexDirection: 'row',
     height: 20 * scale,
   },
 
-  chipsText: {
+  ChipsText: {
     color: colors.palette.white,
     fontSize: 12 * scale,
     lineHeight: 19 * scale,
   },
 
-  chipsImage: {
+  ChipsImage: {
     left: 2,
     top: 2,
     width: 16 * scale,
