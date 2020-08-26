@@ -97,10 +97,10 @@ export const TableModals: Component<TableModalsProps> = memo(
         }
       }
     }
-
+    let fetchTableGroup = useRef(null).current
     const joinPlayerHandler = async () => {
       try {
-        await store.CashGameStore.groups.subscribe()
+        fetchTableGroup = await store.CashGameStore.groups.subscribe()
         if (!store.CashGameStore.groups.isLoading) {
           const group = store.CashGameStore.groups.filteredList[0]
           if (!store.CashGameStore.tables.isLoading) {
@@ -143,17 +143,18 @@ export const TableModals: Component<TableModalsProps> = memo(
       }
     }
     useEffect(() => {
-      (async () => {
-        if (store.isLoggedIn) {
-          try {
+      if (store.isLoggedIn) {
+        try {
+          setTimeout(async () => {
             await joinPlayerHandler()
-          } catch (error) {
-            console.error('Error at joinPlayerHandler: ', error)
-          }
+          }, 800)
+        } catch (error) {
+          console.error('Error at joinPlayerHandler: ', error)
         }
-      })()
+      }
 
       return async () => {
+        fetchTableGroup()
         if (tableId) {
           const gameTable = store.GameTables.get(tableId)
           // await gameTable.quit()
