@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated } from 'react-native'
+import { Animated, View } from 'react-native'
 import { CardDeal } from './components/card'
 import CardsDealingProps from './animation-cards-dealing.props'
 import { styles, userCoordenates } from './animation-cards-dealing.styles'
@@ -8,7 +8,7 @@ import { hash } from '@utils'
 
 const cardCount = 16
 
-export const AnimationCardsDealing: React.FunctionComponent<CardsDealingProps> = memo(
+export const AnimationCardsDealing: React.FunctionComponent<any> = memo(
   forwardRef((props, ref) => {
     const cardsDealtRefs = useRef([]).current
 
@@ -45,6 +45,10 @@ export const AnimationCardsDealing: React.FunctionComponent<CardsDealingProps> =
       }
     })
 
-    return (cardsArray)
+    return (
+      <>
+        {cardsArray}
+      </>
+    )
   }),
 )
