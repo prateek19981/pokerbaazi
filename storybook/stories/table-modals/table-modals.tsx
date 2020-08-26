@@ -143,7 +143,7 @@ export const TableModals: Component<TableModalsProps> = memo(
       }
     }
     useEffect(() => {
-      ;(async () => {
+      (async () => {
         if (store.isLoggedIn) {
           try {
             await joinPlayerHandler()
