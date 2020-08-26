@@ -1,14 +1,6 @@
 # NewPokerBase
-
-IPA:
-![BADGE_IPA](https://img.shields.io/badge/deploy-failed-red)
-![BADGE_IPA](https://img.shields.io/badge/test-success-green)
-
-APK:
-![BADGE_IPA](https://img.shields.io/badge/deploy-failed-red)
-![BADGE_IPA](https://img.shields.io/badge/test-failed-red)
-
-
+[]: # (BADGE START)
+[]: # (BADGE END)
 ## The latest and greatest boilerplate for Infinite Red opinions
 
 This is the boilerplate that [Infinite Red](https://infinite.red) uses as a way to test bleeding-edge changes to our React Native stack.
