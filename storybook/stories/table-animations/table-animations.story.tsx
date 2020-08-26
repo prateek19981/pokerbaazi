@@ -49,21 +49,8 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const playerImageRef = useRef(null)
   const playerBadgeRef = useRef(null)
   const cardsBetRef = useRef(null)
+  let dealCardsRef = useRef(null).current
   const cardsDealPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
-  const cardsDealtRefs = useRef([]).current
-  const cardsDealt = useMemo(() => {
-    const result = []
-    for (let i = 0; i < gardCount; i++) {
-      result.push(
-        <AnimationCardsDealing
-          key={`animation-${i}`}
-          ref={ref => cardsDealtRefs.push(ref)}
-          userPosition={userCoordenates(i)}
-          delay={300 * i}
-        />)
-    }
-    return result
-  }, [])
   const winnerRefs = useRef([]).current
   const winnerAnimationStarted = () => console.log('winner started')
   const winnerAnimationFinished = () => console.log('winner finished')
@@ -86,16 +73,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     return result
   }, [])
 
-  const startCardsDealing = () => {
-    cardsDealtRefs.forEach((item) => {
-      if (item) item.startCardsDealing(100, 5)
-    })
-  }
-  const resetCardsDealing = () => {
-    cardsDealtRefs.forEach((item) => {
-      if (item) item.resetCardsDealing()
-    })
-  }
   const spinner = (time, position, onAnimationStart, onAnimationEnd) => {
     spinnerRef.current && spinnerRef.current.startTimerAnimation(time, position, onAnimationStart, onAnimationEnd)
   }
@@ -136,14 +113,22 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           <Button
             title={'Cards Dealt'}
             titleStyle={styles.ButtonTitle}
-            onPress={() => startCardsDealing()}
+            // onPress={() => dealCardsRef.dealCards(0, { userPositionId: 2, cards: ['3S', '4S', '5S'] })}
+            onPress={() => dealCardsRef.dealCards(0, { userPositionId: 2, cards: ['BK', 'BK', 'BK'] })}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title={'Open cards'}
+            titleStyle={styles.ButtonTitle}
+            onPress={() => dealCardsRef.openCards(0, 2, ['3S', '4S', '5S'])}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
             title={'Cards Dealt Reset'}
             titleStyle={styles.ButtonTitle}
-            onPress={() => resetCardsDealing()}
+            onPress={() => dealCardsRef.resetCards()}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
@@ -302,7 +287,11 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         </View>
       </View>
       <View style={styles.Content}>
-        {cardsDealt}
+        <View style={{position: 'absolute', left: 200}}>
+          <AnimationCardsDealing
+            ref={ref => (dealCardsRef = ref)}
+          />
+        </View>
         {winners}
         <AnimationMoveChips
           ref={ref => (bankRef = ref)}
