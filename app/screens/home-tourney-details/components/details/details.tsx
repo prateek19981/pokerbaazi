@@ -9,9 +9,7 @@ import { getMoneyValue } from '../../../../utils/currency'
 import { getDateDiff } from '../../../../utils/date'
 
 import { styles } from './details.styles'
-
-import ArrowForwardIcon from '../../assets/icon/ios-arrow-forward.svg'
-import HealpIcon from '../../assets/icon/healp.svg'
+import { Icon, colors } from '@theme'
 
 const moneyIcon = require('../../assets/money.png')
 const gobletIcon = require('../../assets/goblet.png')
@@ -189,7 +187,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
                   <Text style={styles.LinkText}>
                     Satellite to {MainTourneyDetails.parentTourneyDetails[0].tourneyName}
                   </Text>
-                  <ArrowForwardIcon style={styles.ArrowForwardIconStyle} />
+                  <Icon name={'ios-arrow-forward'} style={styles.ArrowForwardIconStyle} />
                 </View>
               </TouchableOpacity>
             )}
@@ -200,7 +198,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
             >
               <View style={styles.SecondBottomButtonContentContainer}>
                 <Text style={styles.LinkText}> Blind Structure </Text>
-                <HealpIcon style={styles.LargeIcon} />
+                <Icon name={'healp'} size={19} color={colors.palette.lightblue}/>
               </View>
             </TouchableOpacity>
           </View>

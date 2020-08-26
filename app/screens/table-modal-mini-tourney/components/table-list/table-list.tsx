@@ -2,10 +2,10 @@ import React, { FunctionComponent as Component } from 'react'
 import { FlatList, Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-list.styles'
 import { useObserver } from 'mobx-react-lite'
-import PlayerIcon from './assets/player-icon.svg'
 import { TableListProps } from './table-list.props'
 import { useStores } from '@models'
 import { addKLCToNumber } from '@utils'
+import { colors, Icon } from '@theme'
 
 const chips = require('./assets/chips.png')
 
@@ -34,7 +34,7 @@ export const TableList: Component<TableListProps> = props => {
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              <PlayerIcon style={styles.MR5} />
+              <Icon name={'player-icon'} color={colors.palette.white} size={10} style={styles.MR5}/>
               <Text style={styles.TableDetails}>{item.playerCount}</Text>
             </View>
           </View>

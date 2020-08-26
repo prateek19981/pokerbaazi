@@ -2,9 +2,8 @@ import React, { FunctionComponent as Component, memo } from 'react'
 import { View, Text } from 'react-native'
 import { styles } from './table-modal-tourney.styles'
 import { TableModalTourneyProps } from './table-modal-tourney.props'
-import InfoIcon from './assets/info-icon.svg'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { BlindList } from '../table-modal-mini-tourney/components/blind-list/blind-list'
 import { SwipeModal } from '@components'
@@ -69,7 +68,7 @@ export const TableModalTourney: Component<TableModalTourneyProps> = memo(
               fill="url(#grad)"
             />
             <View style={styles.BlindUpTitleView}>
-              <InfoIcon style={styles.InfoIcon} />
+              <Icon name={'info-icon-cashier'} color={colors.palette.white} size={15} style={styles.InfoIcon}/>
               <Text style={styles.BlindUpTitleText}>Blinds up</Text>
             </View>
             <View>

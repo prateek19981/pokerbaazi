@@ -5,11 +5,10 @@ import { observer } from 'mobx-react-lite'
 import last from 'lodash/last'
 
 import { ITEM_HEIGHT, ITEM_WIDTH, styles } from './prize.styles'
-import { colors } from '../../../../../app/theme'
+import { colors, Icon } from '../../../../../app/theme'
 import { useStores } from '@models'
 import { getMoneyValue } from '../../../../utils/currency'
 
-import HealpIcon from '../../assets/icon/healp.svg'
 import { CardView } from '../../../../components'
 
 const gobletGold = require('../../assets/goblet-gold.png')
@@ -97,7 +96,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             <View style={styles.ContainerCentered}>
               <View style={styles.RowContainerCentered}>
                 <Text style={styles.TextMinion}>Places Paid</Text>
-                <HealpIcon style={styles.IconHeaderStyle} />
+                <Icon name={'healp'} size={19} color={colors.palette.lightblue} style={styles.IconHeaderStyle}/>
               </View>
             </View>
           </View>

@@ -4,8 +4,7 @@ import { styles } from './table-modal-tourney-rebuy.styles'
 import { RangeSlider, SwipeModal } from '@components'
 import { debounce } from 'lodash'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
-import InfoIcon from './assets/info-icon.svg'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { CardView } from '../../components'
 import { TableModalTourneyRebuyProps } from './table-modal-tourney-rebuy.props'
 import { useStores } from '@models'
@@ -271,7 +270,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                         source={checkboxIcon}
                       />
                       <Text style={styles.AutoButtonLabel}>{item.name}</Text>
-                      <InfoIcon style={styles.InfoIcon} />
+                      <Icon name={'info-icon-big'} color={colors.palette.white} size={20} style={styles.InfoIcon}/>
                     </CardView>
                   )
                 })}
