@@ -2,17 +2,21 @@ import * as React from 'react'
 import { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated } from 'react-native'
 import { styles } from './card.styles'
+import { IconCard } from '@components'
 import { userCoordenates } from '../animation-cards-dealing.styles'
 
 interface CardDealProps {
   ref?: Ref<{ startCardsDealing: any, resetCardsDealing: any }>
   userPosition?: { x: number, y: number }
   delay?: number
+  cardShift?: number
+  isCurrentPlayer?: boolean
+  cardFace?: string
 }
 
 export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
   forwardRef((props, ref) => {
-    const { userPosition, delay } = props
+    const { userPosition, cardFace, isCurrentPlayer, cardShift, delay } = props
     const animation = useRef(new Animated.Value(0)).current
 
     const renderCard = useMemo(() => {
@@ -23,7 +27,11 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
 
       const cardPositionX = animation.interpolate({
         inputRange: [0, 1],
-        outputRange: [startX, endX],
+        outputRange: [startX, endX + cardShift],
+      })
+      const scalePlayerCard = animation.interpolate({
+        inputRange: [0, 1],
+        outputRange: [1, 2],
       })
       const cardPositionY = animation.interpolate({
         inputRange: [0, 1],
@@ -35,9 +43,21 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
       })
 
       const transform = {
-        transform: [{ translateX: cardPositionX }, { translateY: cardPositionY }, { rotate: angle }],
+        transform: [
+          { translateX: cardPositionX },
+          { translateY: cardPositionY },
+          { rotate: angle },
+          { scale: isCurrentPlayer ? scalePlayerCard : 1 },
+        ],
       }
 
+      if (isCurrentPlayer) {
+        return (
+          <Animated.View style={transform}>
+            <IconCard style={{ height: 20, width: 15, position: 'absolute' }} card={cardFace}/>
+          </Animated.View>
+        )
+      }
       return (<Animated.View style={[styles.CardDealingAvatar, transform]} />)
     }, [])
 
