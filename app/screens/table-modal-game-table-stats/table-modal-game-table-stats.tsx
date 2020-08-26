@@ -196,7 +196,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
             </View>
 
             <View style={styles.CheckBox}>
-              <View style={styles.mr10}>
+              <View style={styles.FlopSeenInfoContainer}>
                 <View style={styles.SB}>
                   <View style={styles.ContentSB} />
                   <Text style={styles.PieChartDiscriptionText}>On SB : {flopSB || '-'}</Text>
@@ -210,7 +210,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
                   <Text style={styles.PieChartDiscriptionText}>Others : {othersFlop || '-'}</Text>
                 </View>
               </View>
-              <View style={styles.mr10_}>
+              <View style={styles.HandsWonInfoContainer}>
                 <View style={styles.SB}>
                   <View style={styles.ContentSB} />
                   <Text style={styles.PieChartDiscriptionText}>Showdown : {showDown || '-'}</Text>

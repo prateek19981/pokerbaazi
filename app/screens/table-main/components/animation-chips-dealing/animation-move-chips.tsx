@@ -1,6 +1,6 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated } from 'react-native'
-import { styles, _bankPosition } from './chip.style'
+import { Animated, Image, Text } from 'react-native'
+import { styles, BankPosition } from './chip.style'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
 
@@ -9,14 +9,18 @@ const chipIcon = require('./assets/chip.png')
 const BET_DURATION = 150
 const COLLECTION_DURATION = 500
 const COLLECTION_DELAY = 200
+const BANK_ANIMATION_DURATION = 50
 
 interface Props {
   ref?: Ref<{ betChips: any, collectChips: any }>
   userPositions?: Array<{ x: any, y: any }>
   chipPositions?: Array<{ x: any, y: any }>
-  bankPosition?: { x: any, y: any }
+  bankCoordinates?: { x: any, y: any }
   onChipsCollectStart?: () => void
   onCollectChipsFinished?: (value: number) => void
+  onBankAnimationStart?: () => void
+  onBankAnimationEnd?: (bankAmount: number) => number
+  isBankComponent?: boolean
 }
 
 export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
@@ -24,7 +28,10 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
     const {
       userPositions = [],
       chipPositions = [],
-      bankPosition = { x: 100, y: 100 },
+      isBankComponent = false,
+      bankCoordinates,
+      onBankAnimationStart = () => {},
+      onBankAnimationEnd = () => {},
       onChipsCollectStart = () => {},
       onCollectChipsFinished = () => {},
     } = props
@@ -40,6 +47,9 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
     const { current: x } = useRef<Animated.Value>(new Animated.Value(0))
     const { current: y } = useRef<Animated.Value>(new Animated.Value(0))
     const { current: chipCollectionProgress } = useRef<Animated.Value>(new Animated.Value(0))
+
+    const [bankAmount, setBankAmount] = useState<number>(0)
+    const { current: bankAnimate } = useRef<Animated.Value>(new Animated.Value(1))
 
     const resetAnimation = () => {
       onCollectChipsFinished(amount)
@@ -73,17 +83,68 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
       })
     }
 
+    const startBankBumpAnimation = (amount) => {
+      setBankAmount(amount + bankAmount)
+      onBankAnimationStart()
+      Animated.timing(bankAnimate, {
+        toValue: 1.15,
+        duration: BANK_ANIMATION_DURATION,
+        useNativeDriver: true,
+      }).start(endState => {
+        if (endState.finished) {
+          Animated.timing(bankAnimate, {
+            toValue: 1,
+            duration: BANK_ANIMATION_DURATION,
+            useNativeDriver: true,
+          }).start(endState => {
+            endState.finished && onBankAnimationEnd(bankAmount)
+          })
+        }
+      })
+    }
+
     useImperativeHandle(ref, () => {
       return {
         betChips,
         collectChips,
+        startBankBumpAnimation,
       }
     })
+
+    if (isBankComponent) {
+      return useMemo(() => (
+        <Animated.View
+          style={[
+            styles.ChipDealingStart,
+            styles.Chip,
+            {
+              backgroundColor: colors.palette.black25,
+              alignSelf: 'center',
+              minWidth: BankPosition.minWidth,
+              transform: [...BankPosition.transform, { scale: bankAnimate }],
+            },
+          ]}
+        >
+          <Image source={chipIcon} style={styles.ChipsImage} />
+          <Text
+            style={[
+              styles.ChipsText,
+              {
+                position: 'absolute',
+                left: (64 * scale - styles.ChipsImage.width) / 2,
+              },
+              { width: (64 * scale) / 2 },
+              { textAlign: 'center' },
+            ]}
+          >{`${convertNumberToCommasKLC(bankAmount, false, false, false)}  `}</Text>
+        </Animated.View>
+      ), [bankAmount])
+    }
 
     return useMemo(() => (
       <Animated.View
         style={[
-          styles.chipDealingStart,
+          styles.ChipDealingStart,
           {
             opacity: chipCollectionProgress.interpolate({
               inputRange: [0, (COLLECTION_DURATION / 2), COLLECTION_DURATION],
@@ -96,13 +157,13 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
               {
                 translateX: chipCollectionProgress.interpolate({
                   inputRange: [0, COLLECTION_DURATION],
-                  outputRange: [(x as any).__getValue(), bankPosition.x],
+                  outputRange: [(x as any).__getValue(), bankCoordinates.x],
                 })
               },
               {
                 translateY: chipCollectionProgress.interpolate({
                   inputRange: [0, COLLECTION_DURATION],
-                  outputRange: [(y as any).__getValue(), bankPosition.y],
+                  outputRange: [(y as any).__getValue(), bankCoordinates.y],
                 }),
               },
             ],
@@ -112,7 +173,7 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
         {/* BACKGROUND */}
         <Animated.View
           style={[
-            styles.chip,
+            styles.Chip,
             {
               position: 'absolute',
               width: chipWidth,
@@ -123,10 +184,10 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
         />
         <Animated.Text
           style={{
-            ...styles.chipsText,
+            ...styles.ChipsText,
             width: MAX_SHIFT,
             position: 'absolute',
-            left: styles.chipsImage.width / 2,
+            left: styles.ChipsImage.width / 2,
             textAlign: 'center',
             backgroundColor: colors.palette.transparent,
             borderRadius: chipWidth / 2,
@@ -151,14 +212,14 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
         <Animated.Image
           source={chipIcon}
           style={[
-            styles.chipsImage,
+            styles.ChipsImage,
             { opacity: chipBetProgress.interpolate({ inputRange: [0, BET_DURATION], outputRange: [0, 1] }) },
             {
               transform: [
                 {
                   translateX: chipBetProgress.interpolate({
                     inputRange: [0, BET_DURATION],
-                    outputRange: [chipWidth - styles.chipsImage.width, 0],
+                    outputRange: [chipWidth - styles.ChipsImage.width, 0],
                   }),
                 },
                 {

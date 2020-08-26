@@ -18,7 +18,7 @@ export const tableActions = self => {
           numberOfCards: getNumberOfCards(self.gameType),
         })
         break
-      case TABLE_METHODS.USER_TURN:
+      case TABLE_METHODS.USER_TURN_REMAINING_TIME:
         if (
           self.prvTimerName === data.timerName &&
           self.timeCounter > data.timeCounter &&
@@ -48,7 +48,7 @@ export const tableActions = self => {
         })
         tableConnector.emit(TABLE_EVENTS.COLLECT_CHIPS)
         break
-      case TABLE_METHODS.SEAT: {
+      case TABLE_METHODS.USER_TURN: {
         const action = data.currentUserActionInfo.lastUserTurnAction
         if ([TABLE_EVENTS.CALL, TABLE_EVENTS.ALL_IN, TABLE_EVENTS.RAISE].includes(action)) {
           tableConnector.emit(TABLE_EVENTS.BET_CHIPS, {
@@ -306,8 +306,6 @@ export const tableActions = self => {
     userName: string,
     message: string,
     type: string,
-    room: object,
-    // session: string,
     color: string,
     clickAction: string,
   ) {

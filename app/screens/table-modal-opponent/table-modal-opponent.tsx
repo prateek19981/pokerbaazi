@@ -79,17 +79,13 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
 
     const colorActiveHandler = () => {
       const color = colorLiterals.find(item => item.colorId === colorActive)
-      // @ts-ignore
-      gameTable &&
-        gameTable.updatePlayerNotes(userNickName, playerNotes, 'add', gameTable.roomId, color.colorId, 'ADD_PLAYER')
+      gameTable && gameTable.updatePlayerNotes(userNickName, playerNotes, 'add', color.colorId, 'ADD_PLAYER')
       return color.colorActive.backgroundColor
     }
 
     const playerNotesHandler = () => {
       const color = colorLiterals.find(item => item.colorId === colorActive)
-      // @ts-ignore
-      gameTable &&
-        gameTable.updatePlayerNotes(userNickName, playerNotes, 'add', gameTable.roomId, color.colorId, 'ADD_PLAYER')
+      gameTable && gameTable.updatePlayerNotes(userNickName, playerNotes, 'add', color.colorId, 'ADD_PLAYER')
       setInputPopup(false)
     }
 

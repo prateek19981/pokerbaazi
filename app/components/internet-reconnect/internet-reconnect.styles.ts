@@ -2,13 +2,15 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
-
   Container: {
-    top: '14%',
-    flex: 1,
     position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    paddingTop: '40%',
     alignItems: 'center',
-    alignSelf: 'center',
+    backgroundColor: colors.palette.black15,
   } as ViewStyle,
 
   RowContainer: {

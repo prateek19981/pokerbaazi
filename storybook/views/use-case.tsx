@@ -53,7 +53,6 @@ const Header: ViewStyle = {
 
 const Component: ViewStyle = {
   backgroundColor: '#fff',
-  paddingVertical: 32,
 }
 
 export interface UseCaseProps {
@@ -74,21 +73,24 @@ export function UseCase(props: UseCaseProps) {
   const style = {
     ...Component,
     ...{ padding: props.noPad ? 0 : 10 },
-    ...{ paddingHorizontal: 50 },
+    ...{ paddingHorizontal: props.noPad ? 0 : 50 },
+    ...{ paddingVertical: props.noPad ? 0 : 32 },
     ...{ backgroundColor: props.noBackground ? 'rgba(0,0,0,0)' : Component.backgroundColor },
     ...props.style,
   }
   return (
     <View style={Root}>
-      {props.text ? (<View style={Header}>
-        <View style={UseCaseWrapper}>
-          <Text style={UseCaseText}>Use Case</Text>
+      {props.text ? (
+        <View style={Header}>
+          <View style={UseCaseWrapper}>
+            <Text style={UseCaseText}>Use Case</Text>
+          </View>
+          <View style={TitleWrapper}>
+            <Text style={Title}>{props.text}</Text>
+          </View>
+          {props.usage ? <Text style={Usage}>{props.usage}</Text> : null}
         </View>
-        <View style={TitleWrapper}>
-          <Text style={Title}>{props.text}</Text>
-        </View>
-        {props.usage ? <Text style={Usage}>{props.usage}</Text> : null}
-      </View>) : null}
+      ) : null}
       <View style={style}>{props.children}</View>
     </View>
   )

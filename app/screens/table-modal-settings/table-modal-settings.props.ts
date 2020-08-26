@@ -1,5 +1,11 @@
 export interface ModalTableSettingsProps {
-  onClose?: () => void
+  /**
+   * Set modal visibility
+   */
   visible: boolean
+
+  /**
+   * Modal close callback
+   */
   onCloseModal: () => void
 }

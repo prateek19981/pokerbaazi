@@ -34,6 +34,8 @@ const gameInitData = response => {
       smallBlindSeatId: -1,
       bigBlindSeatId: -1,
       playerNotes: null,
+      bigBlind: 0,
+      smallBlind: 0,
     }
   }
 
@@ -44,6 +46,8 @@ const gameInitData = response => {
   res.dealerCards = util.getUserCards(response.spectators.dealerCards)
   res.dealerCardsRit = util.getUserCards(response.spectators.dealerCardsRit)
   res.playerNotes = response.players
+  res.bigBlind = response.bigBlind
+  res.smallBlind = response.smallBlind
 
   if (response.spectators.details) {
     for (const values in Object.values(response.spectators.details)) {

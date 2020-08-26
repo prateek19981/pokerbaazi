@@ -3,9 +3,8 @@ import { Animated, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Button } from 'react-native-elements'
 import { userCoordenates } from '../../../app/screens/table-main/components/animation-cards-dealing/animation-cards-dealing.styles'
-import { BankComponent } from '../../../app/screens/table-main/components/animation-chips-dealing/bank-component'
 import { AnimationTiming, AnimationOpenCards, AnimationMoveChips, AnimationCardsDealing, AnimationWinner } from '../../../app/screens/table-main/components'
-import { userPositions, chipPositions, _bankPosition } from '../../../app/screens/table-main/components/animation-chips-dealing/chip.style'
+import { userPositions, chipPositions, BankCoordinates } from '../../../app/screens/table-main/components/animation-chips-dealing/chip.style'
 
 import { styles } from "./table-animations.styles"
 
@@ -203,14 +202,16 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
       {cardsDealt}
       {winners}
-      <BankComponent
+      <AnimationMoveChips
         ref={ref => (bankRef = ref)}
+        bankCoordinates={BankCoordinates}
+        isBankComponent={true}
       />
       <AnimationMoveChips
         ref={ref => (chipRef = ref)}
         userPositions={userPositions}
         chipPositions={chipPositions}
-        bankPosition={_bankPosition}
+        bankCoordinates={BankCoordinates}
         onCollectChipsFinished={(amount) => bankRef.startBankBumpAnimation(amount)}
       />
       <AnimationOpenCards ref={cardsBetRef} />

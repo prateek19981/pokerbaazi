@@ -39,17 +39,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
   },
-  AutoButtonShadow: {
-    // shadowColor: colors.palette.blue06,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 0,
-    // },
-    // shadowOpacity: 0.55,
-    // shadowRadius: 14.78,
-    //
-    // elevation: 22,
-  },
   AutoButtonLabel: {
     fontSize: 13,
     fontFamily: fonts.regular,
@@ -57,16 +46,16 @@ export const styles = StyleSheet.create({
     marginLeft: 7,
   },
   BorderColorActive: {
-    borderColor: colors.palette.blue06
+    borderColor: colors.palette.blue06,
   },
   BorderColorInActive: {
-    borderColor: colors.palette.black24
+    borderColor: colors.palette.black24,
   },
   BGActiveColor: {
-    backgroundColor: colors.palette.blue48
+    backgroundColor: colors.palette.blue48,
   },
   BGInActiveColor: {
-    backgroundColor: colors.palette.black24
+    backgroundColor: colors.palette.black24,
   },
   BalanceContainer: {
     justifyContent: 'center',
@@ -132,7 +121,7 @@ export const styles = StyleSheet.create({
     left: 10,
     top: 9,
     right: 10,
-    bottom: 10
+    bottom: 10,
   },
   Ranges: {
     flexDirection: 'row',
@@ -223,15 +212,15 @@ export const styles = StyleSheet.create({
     margin: 0,
   },
   fs17: {
-    fontSize: 17
+    fontSize: 17,
   },
   InfoIcon: {
     position: 'absolute',
     top: -22,
-    right: -2
+    right: -2,
   },
   LoaderContainer: {
     height: '55%',
-    justifyContent: 'center'
-  }
+    justifyContent: 'center',
+  },
 })

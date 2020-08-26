@@ -14,7 +14,7 @@ export interface ModalScreenProps {
   route: any
 }
 
-export const MainTourneyDetailsModal: FunctionComponent<ModalScreenProps> = observer(({ route }) => {
+export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = observer(({ route }) => {
   const store = useStores()
   const navigation = useNavigation()
   const [isModalVisible, setModalVisible] = useState(true)
@@ -28,10 +28,10 @@ export const MainTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
   }
   const register = async () => {
     const { tournamentId, serverId, gameType, serverURL } = route.params
-    const action = isRegistered ? "REGISTER" : 'UNREGISTER'
+    const action = isRegistered ? 'REGISTER' : 'UNREGISTER'
     await setTourneyRegistration(action, tournamentId, serverId, gameType, serverURL)
     if (!store.TourneyStore.MainTourneyDetails.isRegistered) {
-      Alert.alert("Registration failed")
+      Alert.alert('Registration failed')
     } else {
       close()
     }
@@ -47,13 +47,15 @@ export const MainTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
       </View>
       <View style={styles.ModalContainer}>
         <View style={styles.TitleContainer}>
-          <Text style={styles.TitleText}>{isBalance ? 'Are you sure you want to register?' : 'Insufficient balance'}</Text>
+          <Text style={styles.TitleText}>
+            {isBalance ? 'Are you sure you want to register?' : 'Insufficient balance'}
+          </Text>
         </View>
         <View style={styles.ContentContainer}>
           <View style={styles.BalanceView}>
             <View style={styles.BuyInContainer}>
               <View style={styles.BuyInRow}>
-                <Image style={styles.Icon} source={buyInSource}/>
+                <Image style={styles.Icon} source={buyInSource} />
                 <Text style={styles.AmountText}>{buyIn}K</Text>
               </View>
               <Text style={[styles.StaticText, { marginLeft: 11 }]}>Buy in</Text>
@@ -61,16 +63,13 @@ export const MainTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
 
             <View style={styles.BalanceContainer}>
               <View style={styles.BalanceRow}>
-                <Image style={styles.Icon} source={buyInSource}/>
+                <Image style={styles.Icon} source={buyInSource} />
                 <Text style={styles.AmountText}>{balance}K</Text>
               </View>
               <Text style={[styles.StaticText, { marginRight: 11 }]}>Balance</Text>
             </View>
           </View>
-          <TouchableOpacity
-            onPress={isBalance ? register : close }
-            style={styles.Button}
-          >
+          <TouchableOpacity onPress={isBalance ? register : close} style={styles.Button}>
             <Text style={styles.ButtonText}> {isBalance ? 'REGISTER' : 'ADD CASH'} </Text>
           </TouchableOpacity>
         </View>

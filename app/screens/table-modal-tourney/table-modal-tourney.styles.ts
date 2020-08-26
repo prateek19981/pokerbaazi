@@ -38,10 +38,10 @@ export const styles = StyleSheet.create({
     height: '100%',
     width: '100%',
   },
-  mrB36: {
+  Header: {
     marginBottom: 33,
   },
-  mrT16: {
+  Footer: {
     marginTop: 16,
   },
 })

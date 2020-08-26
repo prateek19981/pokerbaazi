@@ -32,11 +32,10 @@ const postFlops = [
 
 export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps> = memo(props => {
   const { onCloseModal, visible } = props
-  // eslint-disable-next-line no-unused-expressions
-  useRef({
-    preFlopSlider: null,
-    postFlopSlider: null,
-  }).current
+  // useRef({
+  //   preFlopSlider: null,
+  //   postFlopSlider: null,
+  // }).current
   const setPostFlopSliderValue = () => {}
   useCallback(
     debounce(() => setPostFlopSliderValue(), 200),

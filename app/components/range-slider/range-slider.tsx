@@ -31,7 +31,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
     step,
     onValueChange,
     onSelectedRangeChange,
-    isDebounce = false,
+    isDebounce = true,
   } = props
 
   const _onSelectedRangeChange =
@@ -80,7 +80,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
     return value < 0 ? 0 : value > maxAnimationValue.current ? maxAnimationValue.current : value
   }
   const getValueFromCoordinate = (coordinate: number) => {
-    return sliderMin + Math.round(normalizeCoordinate(coordinate) / pointToValueRatio.current)
+    return sliderMin + normalizeCoordinate(coordinate) / pointToValueRatio.current
   }
   const snapCoordinateValue = (coordinate: number) => {
     return snapStep * Math.round(coordinate / snapStep)
@@ -126,7 +126,8 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
           normalizeValue(getValueFromCoordinate(currentOffsetMin.current + (horizontal ? translationX : translationY)))
         if (newValue !== currentValue.current) {
           currentValue.current = step * Math.round(newValue / step)
-          _onValueChange && _onValueChange(horizontal ? sliderMax - currentValue.current : currentValue.current)
+          _onValueChange &&
+            _onValueChange(horizontal ? sliderMax - currentValue.current : sliderMin + currentValue.current)
         }
       }
     }
