@@ -84,6 +84,13 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             containerStyle={styles.ButtonContainer}
           />
           <Button
+            title={'Open cards'}
+            titleStyle={styles.ButtonTitle}
+            onPress={() => dealCardsRef.openCards(0, 2, ['3S', '4S', '5S'])}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
             title={'Cards Dealt Reset'}
             titleStyle={styles.ButtonTitle}
             onPress={() => dealCardsRef.resetCards()}

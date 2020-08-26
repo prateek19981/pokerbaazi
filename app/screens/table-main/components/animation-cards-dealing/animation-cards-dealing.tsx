@@ -13,6 +13,7 @@ export const AnimationCardsDealing: React.FunctionComponent<any> = memo(
     const cardsDealtRefs = useRef([]).current
     const [userPositionId, setUserPositionId] = useState(0)
     const [userCards, setUserCards] = useState([])
+    const [userOpenedCards, setOpenedUserCards] = useState([])
 
     const cardsArray = useMemo(() => {
       const result = []
@@ -27,18 +28,27 @@ export const AnimationCardsDealing: React.FunctionComponent<any> = memo(
             userPosition={userCoordenates(userPositionId)}
             cardShift={cardShift}
             cardFace={userCards[i]}
+            userOpenedCards={userOpenedCards}
             isCurrentPlayer={isCurrentPlayer}
             delay={300 * i}
           />)
       }
       return result
-    }, [userPositionId, userCards])
+    }, [userPositionId, userCards, userOpenedCards])
 
     const dealCards = (time, cards) => {
       setUserCards(cards.cards)
       setUserPositionId(cards.userPositionId)
       cardsDealtRefs.forEach((item) => {
         if (item) item.startCardsDealing(100, 5)
+      })
+    }
+
+    const openCards = (time, userPositionId, cards) => {
+      console.warn(cards)
+      setOpenedUserCards(cards)
+      cardsDealtRefs.forEach((item) => {
+        if (item) item.startOpenCards(time, cards)
       })
     }
 
@@ -51,6 +61,7 @@ export const AnimationCardsDealing: React.FunctionComponent<any> = memo(
     useImperativeHandle(ref, () => {
       return {
         dealCards,
+        openCards,
         resetCards,
       }
     })
