@@ -42,11 +42,11 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     useNativeDriver: true,
   }
 
-  const onChangeFocus = (value) => {
+  const onChangeFocus = value => {
     if (!isValue) {
       Animated.timing(animatedValue, {
         toValue: value ? 1 : 0,
-        ...animatedConfig
+        ...animatedConfig,
       }).start(() => {
         setFocused(value)
       })
@@ -58,7 +58,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       if (autoFocus) {
-        setTimeout(() => amountRef.current.focus(), 600)
+        setTimeout(() => amountRef.current && amountRef.current.focus(), 600)
       }
     })
     return () => task.cancel()
@@ -68,7 +68,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     if (isValue) {
       Animated.timing(animatedValue, {
         toValue: 1,
-        ...animatedConfig
+        ...animatedConfig,
       }).start()
     }
   }, [value])
@@ -124,10 +124,12 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   }
 
   const renderLeftIcon = () => {
-    return !!leftIcon && (
-      <Animated.View style={{ opacity: animatedValue, transform: [{ scale: animatedValue }] }}>
-        {isString(leftIcon) ? <Text style={styles.PhoneCode}>{leftIcon}</Text> : leftIcon}
-      </Animated.View>
+    return (
+      !!leftIcon && (
+        <Animated.View style={{ opacity: animatedValue, transform: [{ scale: animatedValue }] }}>
+          {isString(leftIcon) ? <Text style={styles.PhoneCode}>{leftIcon}</Text> : leftIcon}
+        </Animated.View>
+      )
     )
   }
 
