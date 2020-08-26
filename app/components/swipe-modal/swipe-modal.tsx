@@ -10,12 +10,11 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   const {
     enableSwipe = true,
+    inOutAnimation = 'slide',
     title,
     children,
     isVisible,
-    onBackdropPress,
     horizontal,
-    onModalHide,
     animationOffset = 0,
     animationDuration = 100,
     showHeader = true,
@@ -24,6 +23,9 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     containerStyle,
     contentContainerStyle,
     onModalOpening,
+    onModalClosing,
+    onModalHide,
+    onBackdropPress,
   } = props
   const maxGestureAnimationValue = (horizontal ? Device.screenWidth : Device.screenHeight) - animationOffset
   const gestureX = useRef(new Animated.Value(maxGestureAnimationValue)).current
@@ -94,43 +96,51 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
       onModalOpening && onModalOpening()
       open()
     } else {
+      onModalClosing && onModalClosing()
       close()
     }
   }, [isVisible])
 
   return (
-    <Animated.View style={[styles.Container, { opacity, transform: [{ scale }], backgroundColor: backdropColor }]}>
-      <SafeAreaView style={[styles.SubContainer, containerStyle]} edges={Device.isIOS ? ['top'] : []}>
+    <Animated.View style={[styles.Container, { opacity, transform: [{ scale }] }]}>
+      <SafeAreaView style={styles.SubContainer} edges={Device.isIOS ? ['bottom'] : []}>
         <TouchableWithoutFeedback onPress={onBackdropPress}>
-          <View style={styles.ModalBackground} />
+          <View style={[styles.ModalBackground, { backgroundColor: backdropColor }]} />
         </TouchableWithoutFeedback>
-        <PanGestureHandler
-          onGestureEvent={enableSwipe ? handleGestureEvent : null}
-          onHandlerStateChange={enableSwipe ? handleGestureStateChange : null}
-        >
-          <Animated.View style={[{ transform: [horizontal ? { translateX } : { translateY }] }, contentContainerStyle]}>
-            {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
-            <View
+        <View style={[styles.SubContainer, containerStyle]} pointerEvents={'box-none'}>
+          <PanGestureHandler
+            onGestureEvent={enableSwipe ? handleGestureEvent : null}
+            onHandlerStateChange={enableSwipe ? handleGestureStateChange : null}
+          >
+            <Animated.View
               style={[
-                {
-                  borderTopLeftRadius: showHeader ? 20 : 0,
-                  borderTopRightRadius: showHeader ? 20 : 0,
-                  overflow: 'hidden',
-                },
+                inOutAnimation === 'slide' && { transform: [horizontal ? { translateX } : { translateY }] },
                 contentContainerStyle,
               ]}
             >
-              {showHeader ? (
-                <TouchableWithoutFeedback onPress={close}>
-                  <View style={styles.ModalHeaderContainer}>
-                    <Text style={styles.ModalHeaderTitle}> {title} </Text>
-                  </View>
-                </TouchableWithoutFeedback>
-              ) : null}
-              {children}
-            </View>
-          </Animated.View>
-        </PanGestureHandler>
+              {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
+              <View
+                style={[
+                  {
+                    borderTopLeftRadius: showHeader ? 20 : 0,
+                    borderTopRightRadius: showHeader ? 20 : 0,
+                    overflow: 'hidden',
+                  },
+                  contentContainerStyle,
+                ]}
+              >
+                {showHeader ? (
+                  <TouchableWithoutFeedback onPress={close}>
+                    <View style={styles.ModalHeaderContainer}>
+                      <Text style={styles.ModalHeaderTitle}> {title} </Text>
+                    </View>
+                  </TouchableWithoutFeedback>
+                ) : null}
+                {children}
+              </View>
+            </Animated.View>
+          </PanGestureHandler>
+        </View>
       </SafeAreaView>
     </Animated.View>
   )

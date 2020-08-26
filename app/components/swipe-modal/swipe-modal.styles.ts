@@ -5,11 +5,11 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
-    paddingTop: Device.isIOS ? Device.tabBarHeight + Device.statusBarHeight : 15,
     zIndex: 20,
-    height: Device.windowHeight,
+    height: Device.windowHeight - (Device.tabBarHeight + Device.statusBarHeight),
     width: Device.windowWidth,
     elevation: 5,
+    overflow: 'hidden',
   } as ViewStyle,
 
   SubContainer: {
@@ -20,9 +20,9 @@ export const styles = StyleSheet.create({
   ModalBackground: {
     position: 'absolute',
     top: 0,
-    bottom: 0,
     left: 0,
-    right: 0,
+    height: '100%',
+    width: '100%',
   },
 
   CloseButtonContainer: {

@@ -1,7 +1,15 @@
 import { colors, fonts } from '@theme'
 import { StyleSheet } from 'react-native'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
+  Container: {
+    width: Device.screenWidth,
+    position: 'absolute',
+    bottom: 100,
+    top: 0,
+    justifyContent: 'flex-end',
+  },
   Modal: {
     justifyContent: 'flex-end',
   },
