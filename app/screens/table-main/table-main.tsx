@@ -45,7 +45,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
   self.tablesIds = tablesIds
 
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       try {
         await store.createGameTableConnection(roomId, tournamentId, serverId, gameType)
       } catch (error) {
@@ -113,6 +113,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
             />
           ))}
         </Tab.Navigator>
+
         <ProgressCircle progressPercents={75} />
         {isInternetConnection && <LobbyReconnectingLoader />}
       </SafeAreaView>
