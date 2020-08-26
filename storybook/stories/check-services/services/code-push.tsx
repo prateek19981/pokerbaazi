@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { ActivityIndicator, Text, TouchableOpacity } from 'react-native'
 import { Box } from '../components/box'
 import codePush from 'react-native-code-push'
-import { color } from '../check-services.styles'
+import { styles } from '../check-services.styles'
 
 export const CodePushScreen: React.FunctionComponent = () => {
   const [hasLoading, setLoading] = useState<boolean>(false)
@@ -33,12 +33,7 @@ export const CodePushScreen: React.FunctionComponent = () => {
       title={'CodePush'}
       subTitle={
         !hasLoading
-          ? (<Text style={{
-            fontSize: 14,
-            marginLeft: 10,
-            marginRight: 10,
-            color: color.GREY_AD,
-          }} >{ metadata && `(${metadata.version})`}</Text>)
+          ? (<Text style={styles.version} >{ metadata && `(${metadata.version})`}</Text>)
           : (<ActivityIndicator animating size="small" style={{ marginLeft: 10, marginRight: 10 }}/>)
       }
       headerRight={(

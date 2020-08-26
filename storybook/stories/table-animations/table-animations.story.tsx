@@ -95,7 +95,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const spinnerAnimationEndCallback = () => console.log('spinner end')
 
   return (
-    <View style={styles.Conteiner}>
+    <View style={styles.Container}>
       <View style={styles.Buttons}>
         <View style={styles.Row}>
           <Button
