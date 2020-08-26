@@ -7,6 +7,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.palette.black
   },
+  Content: {
+    width: '100%',
+    height: 300,
+    marginTop: 300,
+  },
   Row: {
     flexDirection: 'row',
   },

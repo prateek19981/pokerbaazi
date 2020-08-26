@@ -3,10 +3,11 @@ import { Animated, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Button } from 'react-native-elements'
 import { userCoordenates } from '../../../app/screens/table-main/components/animation-cards-dealing/animation-cards-dealing.styles'
-import { AnimationTiming, AnimationOpenCards, AnimationMoveChips, AnimationCardsDealing, AnimationWinner } from '../../../app/screens/table-main/components'
+import { AnimationTiming, AnimationOpenCards, AnimationMoveChips, AnimationCardsDealing, AnimationWinner, AnimatedPlayerImage, AnimatedPlayerBadge } from '../../../app/screens/table-main/components'
 import { userPositions, chipPositions, BankCoordinates } from '../../../app/screens/table-main/components/animation-chips-dealing/chip.style'
 
 import { styles } from "./table-animations.styles"
+import { Device } from '@utils'
 
 const gardCount = 16
 const cardsArr = [
@@ -29,12 +30,24 @@ const winnersPositions = [
   { x: 30, y: 0 }
 ]
 const spinnerPosition = { x: 0, y: 0 }
-
+const userInfo = {
+  seatId: 1,
+  userName: 'User',
+  avatarId: 1325235,
+  avatarImage: null,
+  caption: 'call',
+  betAmount: 299
+}
+const position = {
+  x: new Animated.Value(Device.screenWidth / 2),
+  y: new Animated.Value(Device.screenHeight / 4),
+}
 storiesOf('Poker Story', module).add('Table Animations', () => {
   let bankRef = useRef(null).current
   let chipRef = useRef(null).current
   const spinnerRef = useRef(null)
-
+  const playerImageRef = useRef(null)
+  const playerBadgeRef = useRef(null)
   const cardsBetRef = useRef(null)
   const cardsDealPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
   const cardsDealtRefs = useRef([]).current
@@ -93,6 +106,28 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
   const spinnerAnimationStartCallBack = () => console.log('spinner start')
   const spinnerAnimationEndCallback = () => console.log('spinner end')
+
+  const onChangeUser = (time, user) => {
+    playerImageRef.current.setUser(time, user)
+    playerBadgeRef.current.setUser(time, user)
+  }
+
+  const onChangeStatus = (time, status) => {
+    playerImageRef.current.setStatus(time, status)
+    playerBadgeRef.current.setStatus(time, status)
+
+    const turn = status === 'fold' ? 'fold' : 'none'
+    playerBadgeRef.current.setTurn(time, turn)
+  }
+
+  const onChangeTurn = (time, turn) => {
+    playerBadgeRef.current.setTurn(time, turn)
+
+    const status = turn === 'fold' ? 'fold' : 'none'
+
+    playerImageRef.current.setStatus(time, status)
+    playerBadgeRef.current.setStatus(time, status)
+  }
 
   return (
     <View style={styles.Container}>
@@ -198,24 +233,101 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             containerStyle={styles.ButtonContainer}
           />
         </View>
+        <View style={styles.Row}>
+          <Button
+            title="SitOut"
+            onPress={() => onChangeStatus(0, 'sitOut')}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Disconnected"
+            onPress={() => onChangeStatus(0, 'disconnected')}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="WaitForBB"
+            onPress={() => onChangeStatus(0, 'WaitForBB')}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Clear user"
+            onPress={() => onChangeUser(0, null)}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="clear"
+            onPress={() => onChangeTurn(0, 'none')}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Row}>
+          <Button
+            title="call"
+            onPress={() => onChangeTurn(0, 'call')}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="fold"
+            onPress={() => onChangeTurn(0, 'fold')}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="raise"
+            onPress={() => onChangeTurn(0, 'raise')}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="allin"
+            onPress={() => onChangeTurn(0, 'allin')}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
       </View>
-
-      {cardsDealt}
-      {winners}
-      <AnimationMoveChips
-        ref={ref => (bankRef = ref)}
-        bankCoordinates={BankCoordinates}
-        isBankComponent={true}
-      />
-      <AnimationMoveChips
-        ref={ref => (chipRef = ref)}
-        userPositions={userPositions}
-        chipPositions={chipPositions}
-        bankCoordinates={BankCoordinates}
-        onCollectChipsFinished={(amount) => bankRef.startBankBumpAnimation(amount)}
-      />
-      <AnimationOpenCards ref={cardsBetRef} />
-      <AnimationTiming ref={spinnerRef}/>
+      <View style={styles.Content}>
+        {cardsDealt}
+        {winners}
+        <AnimationMoveChips
+          ref={ref => (bankRef = ref)}
+          bankCoordinates={BankCoordinates}
+          isBankComponent={true}
+        />
+        <AnimationMoveChips
+          ref={ref => (chipRef = ref)}
+          userPositions={userPositions}
+          chipPositions={chipPositions}
+          bankCoordinates={BankCoordinates}
+          onCollectChipsFinished={(amount) => bankRef.startBankBumpAnimation(amount)}
+        />
+        <AnimationOpenCards ref={cardsBetRef} />
+        <AnimationTiming ref={spinnerRef}/>
+        <AnimatedPlayerImage
+          ref={playerImageRef}
+          position={position}
+          onPress={() => onChangeUser(0, userInfo)}
+        />
+        <AnimatedPlayerBadge
+          ref={playerBadgeRef}
+          position={position}
+        />
+      </View>
     </View>
   )
 })
