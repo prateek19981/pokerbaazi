@@ -287,7 +287,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         </View>
       </View>
       <View style={styles.Content}>
-        <View style={{position: 'absolute', left: 200}}>
+        <View style={{ position: 'absolute', left: 200 }}>
           <AnimationCardsDealing
             ref={ref => (dealCardsRef = ref)}
           />
