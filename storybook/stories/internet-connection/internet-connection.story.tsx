@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { Button } from 'react-native-elements'
-import { InternetError, InternetSlow, LobbyReconnectingLoader } from '../../../app/components'
+import { InternetError, InternetSlow, LobbyReconnectingLoader } from '@components'
 import { StyleSheet, TouchableOpacity, View, ViewStyle } from 'react-native'
 import { colors } from '../../../app/theme'
 import { useNavigation } from '@react-navigation/native'
@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
 
   DarkContainer: {
     flex: 1,
-    backgroundColor: colors.palette.black2F,
+    backgroundColor: colors.palette.black15,
   } as ViewStyle,
 })
 
@@ -41,30 +41,30 @@ export const InternetConnection: React.FunctionComponent = () => {
     ),
   })
 
-  const renderComponent = (index) => {
+  const renderComponent = index => {
     switch (index) {
       case 0:
         return (
           <View style={styles.WhiteContainer}>
-            <InternetError connectionStatus={() => setIndexComponent(-1)}/>
+            <InternetError connectionStatus={() => setIndexComponent(-1)} />
           </View>
         )
       case 1:
         return (
           <TouchableOpacity onPress={() => setIndexComponent(-1)} style={styles.DarkContainer}>
-            <LobbyReconnectingLoader visible={true}/>
+            <LobbyReconnectingLoader visible={true} />
           </TouchableOpacity>
         )
       case 2:
         return (
           <View style={styles.WhiteContainer}>
-            <InternetSlow onClose={() => setIndexComponent(-1)}/>
+            <InternetSlow onClose={() => setIndexComponent(-1)} />
           </View>
         )
       default:
         return (
           <View style={styles.WhiteContainer}>
-            <InternetError connectionStatus={() => setIndexComponent(-1)}/>
+            <InternetError connectionStatus={() => setIndexComponent(-1)} />
           </View>
         )
     }
@@ -72,34 +72,27 @@ export const InternetConnection: React.FunctionComponent = () => {
 
   return (
     <>
-      {
-        indexComponent !== -1 ? (
-          renderComponent(indexComponent)
-        ) : (
-          <Story>
-            <UseCase>
-              <Button
-                title="Internet Connection Error"
-                onPress={() => setIndexComponent(0)}
-                containerStyle={{ margin: 10 }}
-              />
-              <Button
-                title="Internet Reconnecting"
-                onPress={() => setIndexComponent(1)}
-                containerStyle={{ margin: 10 }}
-              />
-              <Button
-                title="Internet Slow"
-                onPress={() => setIndexComponent(2)}
-                containerStyle={{ margin: 10 }}
-              />
-            </UseCase>
-          </Story>
-        )
-      }
+      {indexComponent !== -1 ? (
+        renderComponent(indexComponent)
+      ) : (
+        <Story>
+          <UseCase>
+            <Button
+              title="Internet Connection Error"
+              onPress={() => setIndexComponent(0)}
+              containerStyle={{ margin: 10 }}
+            />
+            <Button
+              title="Internet Reconnecting"
+              onPress={() => setIndexComponent(1)}
+              containerStyle={{ margin: 10 }}
+            />
+            <Button title="Internet Slow" onPress={() => setIndexComponent(2)} containerStyle={{ margin: 10 }} />
+          </UseCase>
+        </Story>
+      )}
     </>
   )
 }
 
-storiesOf('Poker Story', module)
-  .add('Internet Connection', () => (<InternetConnection/>))
+storiesOf('Poker Story', module).add('Internet Connection', () => <InternetConnection />)
