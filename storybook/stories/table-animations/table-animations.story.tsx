@@ -79,6 +79,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             title={'Cards Dealt'}
             titleStyle={styles.ButtonTitle}
             onPress={() => dealCardsRef.dealCards(0, { userPositionId: 2, cards: ['3S', '4S', '5S'] })}
+            // onPress={() => dealCardsRef.dealCards(0, { userPositionId: 2, cards: ['BK', 'BK', 'BK'] })}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />

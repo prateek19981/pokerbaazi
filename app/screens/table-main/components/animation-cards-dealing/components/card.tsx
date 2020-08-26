@@ -17,7 +17,7 @@ interface CardDealProps {
 export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
   forwardRef((props, ref) => {
     const { userPosition, cardFace, isCurrentPlayer, cardShift, delay } = props
-    const animation = useRef(new Animated.Value(0)).current
+    const animationDeal = useRef(new Animated.Value(0)).current
 
     const renderCard = useMemo(() => {
       const startX = 0
@@ -25,19 +25,19 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
       const endX = userPosition.x
       const endY = userPosition.y
 
-      const cardPositionX = animation.interpolate({
+      const cardPositionX = animationDeal.interpolate({
         inputRange: [0, 1],
         outputRange: [startX, endX + cardShift],
       })
-      const scalePlayerCard = animation.interpolate({
+      const scalePlayerCard = animationDeal.interpolate({
         inputRange: [0, 1],
         outputRange: [1, 2],
       })
-      const cardPositionY = animation.interpolate({
+      const cardPositionY = animationDeal.interpolate({
         inputRange: [0, 1],
         outputRange: [startY, endY],
       })
-      const angle = animation.interpolate({
+      const angle = animationDeal.interpolate({
         inputRange: [0, 0.5, 1],
         outputRange: ['0deg', '-7.5deg', '0deg']
       })
@@ -51,29 +51,24 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
         ],
       }
 
-      if (isCurrentPlayer) {
-        return (
-          <Animated.View style={transform}>
-            <IconCard style={{ height: 20, width: 15, position: 'absolute' }} card={cardFace}/>
-          </Animated.View>
-        )
-      }
-      return (<Animated.View style={[styles.CardDealingAvatar, transform]} />)
+      return (
+        <Animated.View style={transform}>
+          <IconCard style={{ height: 20, width: 15, position: 'absolute' }} card={cardFace}/>
+        </Animated.View>
+      )
     }, [])
 
     useImperativeHandle(ref, () => ({
-      startCardsDealing(amount, index) {
-        Animated.timing(animation, {
+      startCardsDealing() {
+        Animated.timing(animationDeal, {
           toValue: 1,
           duration: 800,
           delay,
           useNativeDriver: true,
-        }).start(({ finished }) => {
-          // animation.setValue(0)
-        })
+        }).start()
       },
       resetCardsDealing() {
-        animation.setValue(0)
+        animationDeal.setValue(0)
       }
     }))
     return (renderCard)

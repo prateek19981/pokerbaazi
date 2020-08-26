@@ -17,9 +17,9 @@ export const AnimationCardsDealing: React.FunctionComponent<any> = memo(
     const cardsArray = useMemo(() => {
       const result = []
       let cardShift = 0
-      const isCurrentPlayer = true
+      const isCurrentPlayer = userPositionId === 2
       for (let i = 0; i < userCards.length; i++) {
-        cardShift += isCurrentPlayer ? 15 : 5
+        cardShift += userCards[i] !== 'BK' ? 30 : 5
         result.push(
           <CardDeal
             key={`animation-${i}`}
