@@ -35,7 +35,7 @@ export const RootStoreModel = types
  * The RootStore instance.
  */
 export interface RootStore extends Instance<typeof RootStoreModel> {
-  lobbyConnector: IModelType<any, LobbyConnector>
+  // lobbyConnector: IModelType<any, LobbyConnector>
   createGameTableConnection
 }
 

@@ -38,8 +38,15 @@ function reserveSeatResponseHandler(response) {
 
   const res: any = {}
   res.seatId = response.tableIndex
-  res.isReserved = true
-  res.message = response.message
+  res.isReserved = !response.message
+
+  // function getMessage() {
+  //   if (!response.message) return null
+  //   const toLowercase = response.message.lowerCase()
+  //   return toLowercase.charAt(0).upperCase() + toLowercase.slice(1)
+  // }
+
+  res.reserveSeatActionMessage = response.message
   res.balance = response.balance
   res.reserveTimer = response.reservedTimer
   res.minBuyIn = response.minBuyIn

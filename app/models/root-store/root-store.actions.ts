@@ -138,17 +138,22 @@ export const rootStoreActions = self => {
     }
   })
 
-  const createGameTableConnection = flow(function*(roomId, tournamentId, serverId, lobbyId) {
+  const getTableConnectorId = (roomId, tournamentId, serverId, lobbyId) => {
     const tableConnector = self.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
-    const tableConnectorId = tableConnector.getId()
+    return tableConnector.getId()
+  }
 
+  const initializeGameTable = flow(function*(tableConnectorId, roomId, tournamentId, serverId, lobbyId) {
     if (!self.GameTables.has(tableConnectorId)) {
       self.GameTables.set(tableConnectorId, { roomId, tournamentId, serverId, lobbyId })
       self.GameTables.get(tableConnectorId).responseHandler()
-
       yield self.GameTables.get(tableConnectorId).init()
     }
+  })
 
+  const createGameTableConnection = flow(function*(roomId, tournamentId, serverId, lobbyId) {
+    const tableConnectorId = getTableConnectorId(roomId, tournamentId, serverId, lobbyId)
+    yield initializeGameTable(tableConnectorId, roomId, tournamentId, serverId, lobbyId)
     return tableConnectorId
   })
 
@@ -185,8 +190,10 @@ export const rootStoreActions = self => {
     logout,
     setAutoLogout,
     createGameTableConnection,
+    initializeGameTable,
     setData,
     setLoginError,
     removeGameTableConnection,
+    getTableConnectorId,
   }
 }

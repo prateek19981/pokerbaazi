@@ -3,6 +3,7 @@ import { View } from 'react-native'
 import { useStores } from '@models'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { styles } from './table.styles'
+import { observer } from 'mobx-react-lite'
 
 export interface TableProps {
   route: {
@@ -37,25 +38,32 @@ const animationEvent = [
   'showDealerCards',
 ]
 
-export const Table: React.FunctionComponent<TableProps> = ({ route }) => {
+export const Table: React.FunctionComponent<TableProps> = observer(({ route }) => {
   const store = useStores()
   const { tableId } = route.params
-  const tableConnector = useRef(store.GameTables.get(tableId).tableConnector).current
+  const table = store.GameTables.get(tableId)
+  const tableConnector = useRef(null)
 
   useEffect(() => {
-    animationEvent.forEach(event => {
-      tableConnector.on(event, data => {
-        console.log('Event: ', JSON.stringify(data))
-      })
-    })
     return () => {
       if (store.isLoggedIn) {
-        tableConnector.removeAllListeners()
+        tableConnector.current.removeAllListeners()
         const table = store.GameTables.get(tableId)
         table && table.disconnectGameSocket()
       }
     }
   }, [])
 
+  useEffect(() => {
+    if (table) {
+      tableConnector.current = store.GameTables.get(tableId).tableConnector
+      animationEvent.forEach(event => {
+        tableConnector.current.on(event, data => {
+          console.log('Event:', event, JSON.stringify(data))
+        })
+      })
+    }
+  }, [table])
+
   return <View style={styles.Container} />
-}
+})
