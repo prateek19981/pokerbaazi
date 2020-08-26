@@ -45,7 +45,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
   self.tablesIds = tablesIds
 
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       try {
         await store.createGameTableConnection(roomId, tournamentId, serverId, gameType)
       } catch (error) {
