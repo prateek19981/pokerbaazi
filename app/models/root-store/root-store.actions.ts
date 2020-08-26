@@ -172,7 +172,7 @@ export const rootStoreActions = self => {
 
       if (tableConnector) {
         tableConnector.removeAllListeners()
-        self.GameTables.get(tableKeyHash).removeAllListeners()
+        // self.GameTables.get(tableKeyHash).removeAllListeners()
         self.lobbyConnector.removeTableConnector(tableConnector)
         self.GameTables.delete(tableKeyHash)
       }

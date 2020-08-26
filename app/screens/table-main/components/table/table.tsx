@@ -18,7 +18,6 @@ const animationEvent = [
   'stopShowSpinner',
   'revealCards',
   'showWinning',
-  'stopShowSpinner',
   'collectChips',
   'betChips',
   'showStaticChips',
@@ -31,6 +30,11 @@ const animationEvent = [
   'showBackCards',
   'resetUserActionBadge',
   'removeBackCards',
+  'potSplitAnimation',
+  'showTourneyMessage',
+  'showAddOnModal',
+  'showReBuyModal',
+  'showDealerCards',
 ]
 
 export const Table: React.FunctionComponent<TableProps> = ({ route }) => {
@@ -41,7 +45,7 @@ export const Table: React.FunctionComponent<TableProps> = ({ route }) => {
   useEffect(() => {
     animationEvent.forEach(event => {
       tableConnector.on(event, data => {
-        console.log('Event: ', JSON.stringify(data))
+        console.log('Event: ', event, JSON.stringify(data))
       })
     })
     return () => {
