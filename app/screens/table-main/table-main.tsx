@@ -9,7 +9,7 @@ import last from 'lodash/last'
 import { LobbyReconnectingLoader } from '@components'
 import { styles } from './table-main.styles'
 import { TabBar, Table } from './components'
-import ProgressCircle from './components/progress-circle/progress-circle'
+import Honors from './components/honors/honors'
 import NetInfo from '@react-native-community/netinfo'
 
 const Tab = createMaterialTopTabNavigator()
@@ -114,7 +114,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
           ))}
         </Tab.Navigator>
 
-        <ProgressCircle progressPercents={75} />
+        <Honors progressPercents={75} />
         {!isInternetConnection && <LobbyReconnectingLoader />}
       </SafeAreaView>
     </>
