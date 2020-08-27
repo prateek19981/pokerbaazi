@@ -18,6 +18,7 @@ export const CashGamesTableItemModel = types.model('CashGamesTableItem').props({
   tournamentName: '',
   smallBlind: 0,
   bigBlind: 0,
+  lobbyId: 1,
 })
 
 type CashGamesTableItemType = Instance<typeof CashGamesTableItemModel>

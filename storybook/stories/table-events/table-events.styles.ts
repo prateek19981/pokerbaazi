@@ -2,6 +2,8 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
+const dividerColor = StyleSheet.hairlineWidth < 1 ? colors.palette.greyC1 : 'rgba(0, 0, 0, 0.12)'
+
 export const styles = StyleSheet.create({
   HeaderRight: {
     flexDirection: 'row',
@@ -73,4 +75,49 @@ export const styles = StyleSheet.create({
     marginBottom: 30,
     fontFamily: fonts.regular,
   } as TextStyle,
+
+  TabContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    height: 35,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    // borderWidth: 2,
+    borderRightWidth: StyleSheet.hairlineWidth,
+    borderColor: dividerColor,
+  } as ViewStyle,
+
+  TabBarContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    // paddingRight: !joinSimilarDisabled ? 10 : 0,
+    alignItems: 'center',
+    height: 35,
+    backgroundColor: colors.palette.white,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: dividerColor,
+  } as ViewStyle,
+
+  TabLabel: {
+    fontSize: 12,
+    lineHeight: 21,
+    flex: 1,
+    // borderWidth: 2,
+    textAlign: 'center',
+  } as TextStyle,
+
+  CrossTabContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: 25,
+    height: 35,
+    // borderWidth: 2,
+  } as ViewStyle,
+
+  TabPlusContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: 25,
+  } as ViewStyle,
 })

@@ -13,8 +13,6 @@ import NetInfo from '@react-native-community/netinfo'
 
 const Tab = createMaterialTopTabNavigator()
 
-const getTableName = id => `Table-${id}`
-
 export interface TableMainProps {
   route: {
     params: {
@@ -27,14 +25,17 @@ export interface TableMainProps {
   }
 }
 
+const getTableName = id => `Table-${id}`
+
 export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) => {
   const { roomId, serverId, tournamentId, gameType, lobbyId } = route.params
 
   const store = useStores()
   const navigation = useNavigation()
 
-  const [tablesIds, setTablesIds] = useState([store.getTableConnectorId(roomId, tournamentId, serverId, lobbyId)])
+  const [tablesIds, setTablesIds] = useState([])
   const [isInternetConnection, setInternetConnection] = useState(true)
+  const [tableIdNavigator, setTableIdNavigator] = useState([1])
 
   const self = useRef({
     timer: null,
@@ -43,56 +44,35 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
 
   self.tablesIds = tablesIds
 
-  useEffect(() => {
-    (async () => {
-      try {
-        await store.createGameTableConnection(roomId, tournamentId, serverId, gameType)
-      } catch (error) {
-        console.error('Error at createGameTableConnection: ', error)
-      }
-    })()
+  const joinSimilarDisabled = !store.isLoggedIn || tableIdNavigator.length >= 3
+  const leaveTableDisabled = !store.isLoggedIn || tableIdNavigator.length <= 1
 
+  useEffect(() => {
+    if (tableIdNavigator.length > 1) navigation.navigate(`Table-${tableIdNavigator.length - 1}`)
+  }, [tableIdNavigator])
+
+  useEffect(() => {
     NetInfo.addEventListener(networkInfo => {
       setInternetConnection(networkInfo.isConnected && networkInfo.isInternetReachable)
     })
 
     return () => {
-      if (self.timer) {
-        clearTimeout(self.timer)
-      }
-
-      self.tablesIds.map(tablesId => {
-        const table = store.GameTables.get(tablesId)
-
-        store.removeGameTableConnection(
-          hash(`table-${table.roomId}-${table.tournamentId}-${table.serverId}-${table.gameType}`),
-        )
-      })
+      store.resetGameTables()
     }
   }, [])
 
-  const onCreateSimilarTable = async () => {
-    const joinSimilarDisabled = tablesIds.length >= 3
-
+  const leaveTable = index => {
     try {
-      if (!joinSimilarDisabled) {
-        const currentTableId = String(last(tablesIds))
-
-        const table = store.GameTables.get(currentTableId)
-        const similarTableId = await table.getSimilarTable()
-
-        if (similarTableId) {
-          setTablesIds(prev => [...prev, String(similarTableId)])
-          self.timer = setTimeout(() => {
-            navigation.navigate(getTableName(similarTableId))
-          }, 200)
-        } else {
-          Alert.alert("Didn't find a similar table")
-        }
+      if (!leaveTableDisabled) {
+        setTableIdNavigator(table => table.filter((ele, idx) => idx !== index))
       }
     } catch (error) {
-      console.warn(error)
+      console.error('Error from leaveTable: ', error)
     }
+  }
+
+  const onCreateSimilarTable = () => {
+    setTableIdNavigator(prv => [...prv, prv[prv.length - 1] * 2])
   }
 
   return (
@@ -103,11 +83,11 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
         edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
       >
         <Tab.Navigator tabBar={props => <TabBar {...props} onCreateTable={onCreateSimilarTable} />}>
-          {tablesIds.map((tableId, index) => (
+          {tableIdNavigator.map((tableId, index) => (
             <Tab.Screen
               key={`table-${index}`}
-              name={getTableName(tableId)}
-              initialParams={{ tableId }}
+              name={getTableName(index)}
+              initialParams={{ index, roomId, serverId, tournamentId, gameType, lobbyId }}
               component={GameTable}
             />
           ))}

@@ -20,6 +20,7 @@ const parseCashGameTableDetails = data => {
         tournamentName: ele.tournamentName,
         smallBlind: data.classObj.smallBlind,
         bigBlind: data.classObj.bigBlind,
+        lobbyId: data.classObj.lobbyId,
       })
   })
   return result
