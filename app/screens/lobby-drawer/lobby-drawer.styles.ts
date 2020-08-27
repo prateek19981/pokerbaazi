@@ -88,10 +88,6 @@ export const styles = StyleSheet.create({
     height: 75,
   } as ViewStyle,
 
-  HelpContainerDebag: {
-    height: 100,
-  } as ViewStyle,
-
   HelpIconText: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 
-const extractInfo = response => {
+const getTableJoinInfo = response => {
   if (!response) {
     return {
       seatId: -1,
@@ -12,19 +12,26 @@ const extractInfo = response => {
   const res: any = {}
   res.seatId = response.tableIndex
   res.buyInAmount = response.tempBetBalance
-  res.isSeated = false
+  res.isSeated = true
   res.ritCheckBox = response.ritCheckBox
   return res
 }
 
 const getSeatInfo = response => {
-  const res: any = {}
-  res.seatId = response.tableIndex
-  res.caption = 'BB'
-  res.userChips = response.balance
-  res.betAmount = response.tempBetBalance
-  res.userName = response.userName
-  return res
+  if (response) {
+    return {
+      seatId: response.tableIndex,
+      caption: '',
+      userChips: response.balance,
+      betAmount: response.tempBetBalance,
+      userName: response.userName,
+      avatarId: response.avatarNumber,
+      playerId: response.userId,
+      level: response.tierLevelName,
+      cards: null,
+    }
+  }
+  return {}
 }
 
 async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoBuyIn, gameType) {
@@ -44,7 +51,9 @@ async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoB
   }
 
   try {
-    await this._socket.emitAsync('request', request)
+    const response = await this._socket.emitAsync('request', request)
+    this.emit('seatInfo', getSeatInfo(response.classObj))
+    this.emit('joinedTableInfo', getTableJoinInfo(response.classObj))
   } catch (err) {
     console.error('Error at joinGame: ', err)
     return err

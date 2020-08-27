@@ -11,14 +11,7 @@ import { styles } from './table-drawer.styles'
 // import Presets from './table-drawer.presets'
 import { IconAvatar } from '../../components'
 import { Divider } from 'react-native-elements'
-import { colors } from '@theme'
-
-import IconArrow from './assets/arrow.svg'
-import IconBackToLobby from './assets/back-to-lobby.svg'
-import IconTableSettings from './assets/table-settings.svg'
-import IconTableThemes from './assets/table-themes.svg'
-import IconReBuy from './assets/re-buy.svg'
-import IconExit from './assets/exit.svg'
+import { colors, Icon } from '@theme'
 
 const userLevel = require('./assets/user-level.png')
 const checkboxIcon = require('./assets/checkbox.png')
@@ -48,7 +41,7 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer((
           </View>
         </View>
         <View style={styles.ProfileArrow}>
-          <IconArrow fill={colors.palette.white}/>
+          <Icon name={'lobby-drawer-arrow'} color={colors.palette.white} size={16}/>
         </View>
       </TouchableOpacity>
 
@@ -60,7 +53,7 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer((
           onPress={() => onPressNavigateToScreen('LobbyNavigator')}
           style={styles.Button}
         >
-          <IconBackToLobby/>
+          <Icon name={'table-drawer-back-to-lobby'} color={colors.palette.white} size={20}/>
           <Text style={styles.MenuItemText}>Back to Lobby</Text>
         </TouchableOpacity>
 
@@ -68,7 +61,7 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer((
           onPress={() => onPressNavigateToScreen()}
           style={styles.Button}
         >
-          <IconTableSettings/>
+          <Icon name={'table-drawer-table-settings'} color={colors.palette.white} size={20}/>
           <Text style={styles.MenuItemText}>Table Settings</Text>
         </TouchableOpacity>
 
@@ -76,7 +69,7 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer((
           onPress={() => onPressNavigateToScreen()}
           style={styles.Button}
         >
-          <IconTableThemes/>
+          <Icon name={'table-drawer-table-themes'} color={colors.palette.white} size={20}/>
           <Text style={styles.MenuItemText}>Table Themes</Text>
         </TouchableOpacity>
 
@@ -84,14 +77,16 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer((
           onPress={() => onPressNavigateToScreen()}
           style={styles.Button}
         >
-          <IconReBuy/>
+          <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20}/>
           <Text style={styles.MenuItemText}>Re-Buy</Text>
         </TouchableOpacity>
 
         <Divider style={styles.Divider}/>
 
-        <TouchableOpacity onPress={() => rootStore.logout()} style={styles.Button}><IconExit/><Text
-          style={styles.MenuItemText}>Exit</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => rootStore.logout()} style={styles.Button}>
+          <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20}/>
+          <Text
+            style={styles.MenuItemText}>Exit</Text></TouchableOpacity>
 
         {/* { */}
         {/*   contentData.item1 && */}

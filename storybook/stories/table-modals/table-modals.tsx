@@ -20,16 +20,12 @@ import {
   TableModalTourneyBreak,
   TableModalTourneyRebuy,
 } from '@screens'
+import { Story, UseCase } from '../../views'
 
 interface TableModalsProps {
   visible: boolean
   toggleModal: () => void
 }
-
-const roomId = 103329
-const serverId = 1
-const tournamentId = 1
-const gameType = 1
 
 export const TableModals: Component<TableModalsProps> = memo(
   observer(props => {
@@ -48,14 +44,13 @@ export const TableModals: Component<TableModalsProps> = memo(
     const [showCommonPopup, setCommonPopup] = useState(false)
     const [showMiniLobbyPopup, setMiniLobbyPopup] = useState(false)
     const [showTableSettingsPopup, setTableSettingsPopup] = useState(false)
-    const [playerActionsModal, setPlayerActionsModal] = useState(false)
     const [showGameStats, setGameStats] = useState(false)
     const [tableId, setTableId] = useState<string>('')
     const [spectatorModalsDisabled, setSpectatorModalsDisabled] = useState<boolean>(false)
     const [playerButtonDisabled, setPlayerButtonDisabled] = useState<boolean>(false)
-    const [loading, setLoading] = useState<boolean>(false)
     const [tableLoaded, setTableLoaded] = useState<boolean>(false)
     const [statsDisabled, setStatsDisabled] = useState<boolean>(true)
+    const [errMsg, setErrMsg] = useState<string>('')
 
     const store = useStores()
     const gameTable = tableId && store.GameTables.get(tableId)
@@ -71,25 +66,6 @@ export const TableModals: Component<TableModalsProps> = memo(
       }
       return 'avatar-0'
     }
-
-    useEffect(() => {
-      (async () => {
-        if (store.isLoggedIn) {
-          try {
-            const tableConnectionId = await store.createGameTableConnection(roomId, tournamentId, serverId, gameType)
-            setTableId(tableConnectionId.toString())
-            setTableLoaded(true)
-          } catch (error) {
-            console.error('Error at joinSpectatorHandler: ', error)
-          }
-        }
-      })()
-
-      return () => {
-        store.removeGameTableConnection(hash(`table-${roomId}-${tournamentId}-${serverId}-${gameType}`))
-      }
-    }, [])
-
     // @ts-ignore
     async function getTable(table) {
       let found
@@ -121,11 +97,10 @@ export const TableModals: Component<TableModalsProps> = memo(
         }
       }
     }
-
+    let fetchTableGroup = useRef(null).current
     const joinPlayerHandler = async () => {
-      setLoading(true)
       try {
-        await store.CashGameStore.groups.subscribe()
+        fetchTableGroup = await store.CashGameStore.groups.subscribe()
         if (!store.CashGameStore.groups.isLoading) {
           const group = store.CashGameStore.groups.filteredList[0]
           if (!store.CashGameStore.tables.isLoading) {
@@ -140,23 +115,62 @@ export const TableModals: Component<TableModalsProps> = memo(
             )
             const gameTable = store.GameTables.get(tableConnectionId.toString())
             await gameTable.reserveSeat(tableDetails.seatIndex, true)
-            await gameTable.joinGame(tableDetails.seatIndex, 50, false)
-            setTableId(tableConnectionId.toString())
-            setSpectatorModalsDisabled(false)
-            setPlayerButtonDisabled(true)
+
+            if (gameTable.isReserved) {
+              await gameTable.joinGame(tableDetails.seatIndex, gameTable.minBuyIn, false)
+              if (gameTable.isSeated) {
+                setTableId(tableConnectionId.toString())
+                setSpectatorModalsDisabled(false)
+                setPlayerButtonDisabled(true)
+              }
+            } else {
+              const errorMsg = gameTable.reserveSeatActionMessage
+              if (errorMsg === 'Seat already reserved') {
+                setErrMsg(`${errorMsg}. Please join another seat. This seat is reserved`)
+              } else {
+                setErrMsg(
+                  `${errorMsg}. Use one of the following credentials: \n Username: YuriPoker/StasPoker \n Password: Test@1234`,
+                )
+              }
+            }
           }
         }
-        setLoading(false)
+        setTableLoaded(true)
         setStatsDisabled(false)
       } catch (error) {
-        setLoading(false)
+        setTableLoaded(false)
         console.error('Error at joinPlayerHandler: ', error)
       }
     }
+    useEffect(() => {
+      if (store.isLoggedIn) {
+        try {
+          setTimeout(async () => {
+            await joinPlayerHandler()
+          }, 800)
+        } catch (error) {
+          console.error('Error at joinPlayerHandler: ', error)
+        }
+      }
+
+      return async () => {
+        fetchTableGroup()
+        if (tableId) {
+          const gameTable = store.GameTables.get(tableId)
+          // await gameTable.quit()
+          store.removeGameTableConnection(
+            hash(`table-${gameTable.roomId}-${gameTable.tournamentId}-${gameTable.serverId}-${gameTable.gameType}`),
+          )
+        }
+      }
+    }, [])
 
     const logoutHandler = async () => {
       if (store.isLoggedIn) {
-        store.removeGameTableConnection(hash(`table-${roomId}-${tournamentId}-${serverId}-${gameType}`))
+        gameTable &&
+          store.removeGameTableConnection(
+            hash(`table-${gameTable.roomId}-${gameTable.tournamentId}-${gameTable.serverId}-${gameTable.gameType}`),
+          )
         await store.logout()
       }
     }
@@ -230,14 +244,25 @@ export const TableModals: Component<TableModalsProps> = memo(
       setTableSettingsPopup(true)
     }
 
-    const triggerPlayerActionsModal = () => {
-      setModalLayer(false)
-      setPlayerActionsModal(true)
-    }
-
     const triggerGameStatsModal = () => {
       setModalLayer(false)
       setGameStats(true)
+    }
+
+    if (errMsg) {
+      return (
+        <Story>
+          <UseCase>
+            <Text style={styles.StoryDescription}>{errMsg}</Text>
+            <Button
+              containerStyle={styles.LogoutButtonContainer}
+              title="Logout"
+              buttonStyle={styles.LogoutButton}
+              onPress={logoutHandler}
+            />
+          </UseCase>
+        </Story>
+      )
     }
 
     return tableLoaded ? (
@@ -327,7 +352,6 @@ export const TableModals: Component<TableModalsProps> = memo(
         />
         <TableModalMiniTourney visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)} />
         <TableModalSettings visible={showTableSettingsPopup} onCloseModal={() => setTableSettingsPopup(false)} />
-        <TableModalPlayerAction visible={playerActionsModal} onCloseModal={() => setPlayerActionsModal(false)} />
         <TableModalGameTableStats visible={showGameStats} onCloseModal={() => setGameStats(false)} tableId={tableId} />
 
         <View style={styles.MarkupContainer}>
@@ -355,7 +379,6 @@ export const TableModals: Component<TableModalsProps> = memo(
           <Button title="Common Popup" containerStyle={styles.MarkupButton} onPress={triggerCommonPopup} />
           <Button title="Mini Lobby" containerStyle={styles.MarkupButton} onPress={triggerMiniLobbyModal} />
           <Button title="Settings" containerStyle={styles.MarkupButton} onPress={triggerSettingsModal} />
-          <Button title="Player Actions" containerStyle={styles.MarkupButton} onPress={triggerPlayerActionsModal} />
           <Button
             title="Game Stats"
             containerStyle={styles.MarkupButton}
@@ -364,17 +387,6 @@ export const TableModals: Component<TableModalsProps> = memo(
           />
         </View>
         <View style={styles.JoinTableContainer}>
-          <Text style={styles.JoinTableLabel}>Join table as a Player.</Text>
-          <View style={styles.PlayerButtonContainer}>
-            <Button
-              containerStyle={styles.PlayerButton}
-              title="Player"
-              onPress={joinPlayerHandler}
-              loadingStyle={styles.PlayerLoader}
-              disabled={playerButtonDisabled}
-              loading={loading}
-            />
-          </View>
           <Button
             containerStyle={styles.LogoutButtonContainer}
             title="Logout"
@@ -382,6 +394,7 @@ export const TableModals: Component<TableModalsProps> = memo(
             onPress={logoutHandler}
           />
         </View>
+        <TableModalPlayerAction tableId={tableId} />
       </View>
     ) : (
       <View style={styles.ActivityIndicatorContainer}>

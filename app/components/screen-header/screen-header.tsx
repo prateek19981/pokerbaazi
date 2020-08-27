@@ -3,7 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { Header } from 'react-native-elements'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 
-import { commonStyles } from '@theme'
+import { colors, commonStyles } from '@theme'
 import { ScreenHeaderProps } from './screen-header.props'
 import { styles } from './screen-header.styles'
 import { IconAvatar } from '../icon-avatar/icon-avatar'
@@ -28,7 +28,9 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = props => {
   const getBackButtonComponent = () => (
     <IconHeader
       onPress={onBackButtonPress || (() => navigation && navigation.goBack())}
-      icon="back"
+      icon="header-back"
+      size={34}
+      color={colors.palette.white}
       style={styles.IconBack}
     />
   )

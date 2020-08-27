@@ -10,10 +10,8 @@ import { Badge, Button } from 'react-native-elements'
 import { styles } from './check-session.styles'
 
 export const CheckSession: React.FunctionComponent = observer(() => {
-  const borderColor = 'red'
   const [valid, setValid] = useState<string>('Invalid Session')
   const [sessionId, setSessionId] = useState<string>('')
-  const [badgeStatus, setBadgeStatus] = useState<string>('')
   const store = useStores()
   const navigation = useNavigation()
 

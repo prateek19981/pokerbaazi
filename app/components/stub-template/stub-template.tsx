@@ -49,6 +49,8 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
             style={styles.HeaderRightIcon}
             key={link.name}
             icon={link.icon}
+            size={24}
+            color={colors.palette.white}
             onPress={() => navigation.navigate({ name: link.name, key: link.key || null, params: link.params || {} })}
           />
         ))}

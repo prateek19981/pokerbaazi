@@ -125,8 +125,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   IconHeaderStyle: {
-    width: 16,
-    height: 16,
     marginLeft: 5,
   },
 

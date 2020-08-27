@@ -47,7 +47,7 @@ export const GameTableModel = types
     /**
      * Seat id of user.
      */
-    seatId: types.optional(types.maybeNull(types.number), 0),
+    seatId: types.optional(types.maybeNull(types.number), -1),
 
     /**
      * A param which on true, will pick any seatId on table.

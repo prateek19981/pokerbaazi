@@ -5,6 +5,10 @@ export interface SwipeModalProps {
    * Enable/disable swipe of modal.
    */
   enableSwipe?: boolean
+  /**
+   * In out animation of modal.
+   */
+  inOutAnimation?: 'slide' | 'fade'
 
   /**
    * Header title of modal.
@@ -70,4 +74,9 @@ export interface SwipeModalProps {
    * Callback on modal show start.
    */
   onModalOpening?: () => void
+
+  /**
+   * Callback on modal close start.
+   */
+  onModalClosing?: () => void
 }

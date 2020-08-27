@@ -2,10 +2,10 @@ import React, { FunctionComponent as Component } from 'react'
 import { FlatList, Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-list.styles'
 import { useObserver } from 'mobx-react-lite'
-import PlayerIcon from './assets/playerIcon.svg'
 import { TableListProps } from './table-list.props'
 import { useStores } from '@models'
 import { addKLCToNumber } from '@utils'
+import { colors, Icon } from '@theme'
 
 const chips = require('./assets/chips.png')
 
@@ -34,20 +34,20 @@ export const TableList: Component<TableListProps> = props => {
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              <PlayerIcon style={styles.MR5} />
+              <Icon name={'player-icon'} color={colors.palette.white} size={10} style={styles.MR5}/>
               <Text style={styles.TableDetails}>{item.playerCount}</Text>
             </View>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              <Image source={chips} style={styles.MR5} />
+              <Image source={chips} style={styles.MR5}/>
               <Text style={styles.TableDetails}>
                 {addKLC(item.maxStake)}/{addKLC(item.minStake)}
               </Text>
             </View>
           </View>
           <View style={[styles.TableDetailsContainer, styles.Flex01]}>
-            <View style={styles.Arrow} />
+            <View style={styles.Arrow}/>
           </View>
         </View>
       </TouchableOpacity>
@@ -73,8 +73,10 @@ export const TableList: Component<TableListProps> = props => {
     <FlatList
       data={tableList}
       renderItem={renderItems}
-      ListHeaderComponent={() => <ListHeader />}
-      keyExtractor={item => item.tableId.toString()}
+      ListHeaderComponent={() => <ListHeader/>}
+      keyExtractor={(item, index) => {
+        return item.tableId.toString() + index
+      }}
       ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
       initialNumToRender={8}
       style={styles.ListContainer}

@@ -39,17 +39,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
   },
-  AutoButtonShadow: {
-    // shadowColor: colors.palette.blue06,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 0,
-    // },
-    // shadowOpacity: 0.55,
-    // shadowRadius: 14.78,
-    //
-    // elevation: 22,
-  },
   AutoButtonLabel: {
     fontSize: 13,
     fontFamily: fonts.regular,
@@ -57,16 +46,16 @@ export const styles = StyleSheet.create({
     marginLeft: 7,
   },
   BorderColorActive: {
-    borderColor: colors.palette.blue06
+    borderColor: colors.palette.blue06,
   },
   BorderColorInActive: {
-    borderColor: colors.palette.black24
+    borderColor: colors.palette.black24,
   },
   BGActiveColor: {
-    backgroundColor: colors.palette.blue48
+    backgroundColor: colors.palette.blue48,
   },
   BGInActiveColor: {
-    backgroundColor: colors.palette.black24
+    backgroundColor: colors.palette.black24,
   },
   BalanceContainer: {
     justifyContent: 'center',
@@ -114,8 +103,8 @@ export const styles = StyleSheet.create({
     paddingBottom: 11,
     paddingTop: 8,
     backgroundColor: colors.palette.black11,
-    borderTopLeftRadius: 40,
-    borderTopRightRadius: 40,
+    borderTopLeftRadius: 50,
+    borderTopRightRadius: 50,
   },
   Nodge: {
     alignSelf: 'center',
@@ -132,7 +121,7 @@ export const styles = StyleSheet.create({
     left: 10,
     top: 9,
     right: 10,
-    bottom: 10
+    bottom: 10,
   },
   Ranges: {
     flexDirection: 'row',
@@ -213,8 +202,8 @@ export const styles = StyleSheet.create({
   },
   Container: {
     backgroundColor: colors.palette.black18,
-    borderTopLeftRadius: 40,
-    borderTopRightRadius: 40,
+    borderTopLeftRadius: 50,
+    borderTopRightRadius: 50,
   },
   Modal: {
     backgroundColor: colors.palette.transparent,
@@ -223,15 +212,20 @@ export const styles = StyleSheet.create({
     margin: 0,
   },
   fs17: {
-    fontSize: 17
+    fontSize: 17,
   },
   InfoIcon: {
     position: 'absolute',
     top: -22,
-    right: -2
+    right: -2,
   },
   LoaderContainer: {
-    height: '55%',
-    justifyContent: 'center'
-  }
+    justifyContent: 'center',
+    position: 'absolute',
+    alignItems: 'center',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+  },
 })

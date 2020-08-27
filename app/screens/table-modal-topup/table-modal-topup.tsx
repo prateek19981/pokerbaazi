@@ -9,7 +9,7 @@ import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
-const chips = require('./assets/chips/chips.png')
+const chips = require('./assets/chips.png')
 
 const maxValue = 40000
 const maxValueStr = '40000'

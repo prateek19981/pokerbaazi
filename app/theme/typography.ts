@@ -6,7 +6,7 @@ import { fonts } from './fonts'
  * https://github.com/react-native-training/react-native-fonts
  *
  * If you're interested in adding a custom font to your project,
- * check out the readme file in ./assets/fonts/ then come back here
+ * check out the readme file in ./index.ts/fonts/ then come back here
  * and enter your new font name. Remember the Android font name
  * is probably different than iOS.
  * More on that here:

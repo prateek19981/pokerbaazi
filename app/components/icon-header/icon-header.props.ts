@@ -5,4 +5,6 @@ export interface IconHeaderProps {
   style?: StyleProp<ViewStyle>
   disabled?: boolean
   onPress?(): void
+  color?: string
+  size?: number
 }

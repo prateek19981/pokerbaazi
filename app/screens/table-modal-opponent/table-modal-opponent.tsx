@@ -5,7 +5,7 @@ import { CardView, IconAvatar, LottieView, SwipeModal } from '@components'
 import { styles } from './table-modal-opponent.styles'
 import { TableModalOpponentProps } from './table-modal-opponent.props'
 import Preset from './table-modal-opponent.presets'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
@@ -79,17 +79,13 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
 
     const colorActiveHandler = () => {
       const color = colorLiterals.find(item => item.colorId === colorActive)
-      // @ts-ignore
-      gameTable &&
-        gameTable.updatePlayerNotes(userNickName, playerNotes, 'add', gameTable.roomId, color.colorId, 'ADD_PLAYER')
+      gameTable && gameTable.updatePlayerNotes(userNickName, playerNotes, 'add', color.colorId, 'ADD_PLAYER')
       return color.colorActive.backgroundColor
     }
 
     const playerNotesHandler = () => {
       const color = colorLiterals.find(item => item.colorId === colorActive)
-      // @ts-ignore
-      gameTable &&
-        gameTable.updatePlayerNotes(userNickName, playerNotes, 'add', gameTable.roomId, color.colorId, 'ADD_PLAYER')
+      gameTable && gameTable.updatePlayerNotes(userNickName, playerNotes, 'add', color.colorId, 'ADD_PLAYER')
       setInputPopup(false)
     }
 
@@ -134,19 +130,19 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
           <Text style={styles.PercentageText}>74%</Text>
           <Text style={styles.CategoryText}>VPIP</Text>
         </View>
-        <View style={styles.Separator} />
+        <View style={styles.Separator}/>
 
         <View style={styles.SeparateStatView}>
           <Text style={styles.PercentageText}>58%</Text>
           <Text style={styles.CategoryText}>PFR</Text>
         </View>
-        <View style={styles.Separator} />
+        <View style={styles.Separator}/>
 
         <View style={styles.SeparateStatView}>
           <Text style={styles.PercentageText}>46%</Text>
           <Text style={styles.CategoryText}>3-Bet</Text>
         </View>
-        <View style={styles.Separator} />
+        <View style={styles.Separator}/>
 
         <View style={styles.SeparateStatView}>
           <Text style={styles.PercentageText}>3%</Text>
@@ -161,19 +157,19 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
           <Text style={styles.PercentageText}>74%</Text>
           <Text style={styles.CategoryText}>C-Bet</Text>
         </View>
-        <View style={styles.Separator} />
+        <View style={styles.Separator}/>
 
         <View style={styles.SeparateStatView}>
           <Text style={styles.PercentageText}>58%</Text>
           <Text style={styles.CategoryText}>Fold to C-Bet</Text>
         </View>
-        <View style={styles.Separator} />
+        <View style={styles.Separator}/>
 
         <View style={styles.SeparateStatView}>
           <Text style={styles.PercentageText}>46%</Text>
           <Text style={styles.CategoryText}>Steal</Text>
         </View>
-        <View style={styles.Separator} />
+        <View style={styles.Separator}/>
 
         <View style={styles.SeparateStatView}>
           <Text style={styles.PercentageText}>3%</Text>
@@ -192,7 +188,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
               activeOpacity={1}
               style={[styles.ColorTag, item.colorActive]}
             >
-              {colorActive === item.colorId ? <Image source={colorTickGameTable} /> : null}
+              {colorActive === item.colorId ? <Image source={colorTickGameTable}/> : null}
             </TouchableOpacity>
           )
         })}
@@ -254,7 +250,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
     const renderItem = ({ item, index }) => (
       <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => smileyHandler(item.id, index)}>
         <View style={styles.EmojiView}>
-          <LottieView ref={lottiesRef[index].ref} style={styles.LottieIcon} source={item.source} loop={false} />
+          <LottieView ref={lottiesRef[index].ref} style={styles.LottieIcon} source={item.source} loop={false}/>
         </View>
       </TouchableOpacity>
     )
@@ -271,12 +267,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
     )
 
     const getUserAvatarComponent = () => (
-      <TouchableOpacity
-        activeOpacity={0.6}
-        onPress={onUserAvatarPress || (() => navigation.dispatch(DrawerActions.toggleDrawer()))}
-      >
-        <IconAvatar icon={userAvatarIcon} style={styles.PlayerIconStyle} />
-      </TouchableOpacity>
+      <IconAvatar icon={userAvatarIcon} style={styles.PlayerIconStyle}/>
     )
     return inputPopup !== true ? (
       <SwipeModal isVisible={visible} onBackdropPress={onCloseModal} onModalHide={onCloseModal} showHeader={false}>
@@ -284,10 +275,10 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
           <View style={styles.UserDetailContainer}>
             <View style={styles.SubUserDetailContainer}>
               <View style={styles.ImageContainer}>
-                <View style={styles.BlackImageContainer} />
+                <View style={styles.BlackImageContainer}/>
                 {/* <PlayerIcon style={styles.PlayerIconStyle} /> */}
                 {getUserAvatarComponent()}
-                <Image source={sunFlare} />
+                <Image source={sunFlare}/>
               </View>
               <View style={styles.UserDetailView}>
                 <Text style={styles.UserDetailText}>
@@ -311,7 +302,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
           {/*      <Text style={styles.UserDetailText}> */}
           {/*        {routeName === 'CashGame' ? 'Cash Game Stats' : 'Tournament Stats'} */}
           {/*      </Text> */}
-          {/*      <InfoIcon style={styles.InfoIconStyles}/> */}
+          {/*      <Icon name={'info-icon-small'} color={colors.palette.white} size={20} style={styles.InfoIconStyles}/> */}
           {/*    </View> */}
           {/*    {headerActive === 'stats' ? <View style={styles.BlueBarView}/> : null} */}
           {/*  </TouchableOpacity> */}

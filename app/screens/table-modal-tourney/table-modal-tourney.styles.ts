@@ -11,6 +11,7 @@ export const styles = StyleSheet.create({
     marginTop: 5,
     alignSelf: 'center',
     backgroundColor: colors.palette.transparent,
+    alignItems: 'center'
   },
   BlindUpTitleText: {
     fontSize: 10,
@@ -19,7 +20,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   },
   InfoIcon: {
-    marginRight: 9,
+    marginRight: 5,
   },
   DescriptionText: {
     fontSize: 20,
@@ -38,10 +39,10 @@ export const styles = StyleSheet.create({
     height: '100%',
     width: '100%',
   },
-  mrB36: {
+  Header: {
     marginBottom: 33,
   },
-  mrT16: {
+  Footer: {
     marginTop: 16,
   },
 })

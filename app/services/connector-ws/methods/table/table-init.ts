@@ -34,6 +34,8 @@ const gameInitData = response => {
       smallBlindSeatId: -1,
       bigBlindSeatId: -1,
       playerNotes: null,
+      bigBlind: 0,
+      smallBlind: 0,
     }
   }
 
@@ -44,6 +46,8 @@ const gameInitData = response => {
   res.dealerCards = util.getUserCards(response.spectators.dealerCards)
   res.dealerCardsRit = util.getUserCards(response.spectators.dealerCardsRit)
   res.playerNotes = response.players
+  res.bigBlind = response.bigBlind
+  res.smallBlind = response.smallBlind
 
   if (response.spectators.details) {
     for (const values in Object.values(response.spectators.details)) {
@@ -129,7 +133,7 @@ function extractData(this: TableConnector, response) {
   this.emit('gameInit', gameInitResponse)
   this.emit('seatInfo', seatInfo)
   this.emit('potInfo', potInfo)
-  this.emit('userTurn', util.timeRemainResponseHandler(response.timerResponse))
+  this.emit('userTurnRemainingTime', util.timeRemainResponseHandler(response.timerResponse))
   return true
 }
 

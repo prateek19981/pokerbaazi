@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent as Component, memo, useEffect, useRef, useState } from 'react'
 import { Animated, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-tourney-break.styles'
 import { useObserver } from 'mobx-react-lite'
@@ -8,30 +8,12 @@ import { ModalTournamentBreakProps } from './table-modal-tourney-break.props'
 import { colors } from '@theme'
 import { SwipeModal } from '@components'
 
-export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = props => {
+export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = memo(props => {
   const { visible, onCloseModal, breakTime = 5, addOnBreak = true } = props
 
   const [timerValues, setTimerValues] = useState(breakTime * 60)
   const colonOpacity = useRef(new Animated.Value(0)).current
   const timerInterval = useRef(null)
-
-  const anim = Animated.loop(
-    Animated.sequence([
-      Animated.timing(colonOpacity, {
-        toValue: 0,
-        delay: 400,
-        duration: 100,
-        useNativeDriver: true,
-      }),
-      Animated.timing(colonOpacity, {
-        toValue: 1,
-        delay: 400,
-        duration: 100,
-        useNativeDriver: true,
-      }),
-    ]),
-    {},
-  )
 
   const timerInMin =
     Math.floor(timerValues / 60).toString().length === 1
@@ -42,12 +24,20 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = prop
     (timerValues % 60).toString().length === 1 ? '0' + (timerValues % 60).toString() : (timerValues % 60).toString()
 
   useEffect(() => {
-    setTimerValues(breakTime * 60)
-    return () => clearInterval(timerInterval.current)
-  }, [])
-
+    if (visible) {
+      setTimerValues(breakTime * 60)
+    } else {
+      clearInterval(timerInterval.current)
+    }
+  }, [visible])
+  useEffect(() => {
+    return () => {
+      clearInterval(timerInterval.current)
+    }
+  })
   const changeTimerValue = () => {
-    let value = breakTime * 60
+    let value = breakTime * 60 * 2
+    let hideColon = false
     if (value > 0) {
       timerInterval.current = setInterval(() => {
         if (value === 0) {
@@ -55,9 +45,15 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = prop
           clearInterval(timerInterval.current)
         } else {
           value--
-          setTimerValues(value)
+          if (hideColon) {
+            colonOpacity.setValue(0)
+            setTimerValues(value / 2)
+          } else {
+            colonOpacity.setValue(1)
+          }
+          hideColon = !hideColon
         }
-      }, 1000)
+      }, 500)
     }
   }
 
@@ -79,9 +75,9 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = prop
       }}
       showHeader={false}
       onModalOpening={() => {
-        anim.start()
         changeTimerValue()
       }}
+      containerStyle={styles.Modal}
     >
       <View
         style={[
@@ -178,4 +174,4 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = prop
       ) : null}
     </SwipeModal>
   ))
-}
+})

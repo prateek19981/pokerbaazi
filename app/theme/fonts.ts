@@ -21,6 +21,6 @@ const defaultFontPaths = {
 export const fonts = defaultFontNames
 
 export const initFonts = async () => {
-  // Refer to ./assets/fonts/custom-fonts.md for instructions
+  // Refer to ./index.ts/fonts/custom-fonts.md for instructions
   await Font.loadAsync(defaultFontPaths)
 }

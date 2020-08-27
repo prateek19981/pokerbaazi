@@ -82,4 +82,8 @@ export const styles = StyleSheet.create({
   FlexRow: {
     flexDirection: 'row',
   },
+  Modal: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 })

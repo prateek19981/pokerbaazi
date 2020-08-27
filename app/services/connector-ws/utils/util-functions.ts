@@ -205,15 +205,14 @@ export function timeRemainResponseHandler(response) {
 
   function getUserTurnOptions() {
     const actionList = response.showList
-    const showList = {}
-    if (actionList.call) showList['4'] = response.callAmount
-    else showList['4'] = null
-    if (actionList.fold) showList['7'] = true
+    const showList: any = {}
+    showList.callAmount = response.callAmount
+    showList.fold = actionList.fold
+    showList.check = actionList.check
     if (actionList.raised) {
-      showList['5'] = [actionList.scrollMinVal + '', actionList.scrollMaxVal + '']
-    } else showList['5'] = null
-    if (actionList.check) showList['3'] = true
-    return actionList
+      showList.raised = { min: actionList.scrollMinVal, max: actionList.scrollMaxVal }
+    } else showList.raised = null
+    return showList
   }
 
   function getTimerName() {

@@ -20,16 +20,14 @@ const serverId = 3
 const gameType = 2
 const serverURL = 'prodtour3.pokerbaazi.com:80'
 
-const Tab = createMaterialTopTabNavigator()
-
 export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo(props => {
   const { visible, onCloseModal } = props
   const store = useStores()
   const unsubscribe = useRef(null)
   const MainTourneyDetails = store.TourneyStore.MainTourneyDetails
   const subscribe = MainTourneyDetails.subscribe
+  const Tab = useRef(createMaterialTopTabNavigator()).current
 
-  // @ts-ignore
   useFocusEffect(() => {
     if (props.visible) {
       const task = InteractionManager.runAfterInteractions(async () => {
@@ -43,6 +41,7 @@ export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo
         }
       }
     }
+    return undefined
   })
 
   return (
@@ -64,7 +63,7 @@ export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo
             indicatorStyle: styles.Indicator,
             inactiveTintColor: colors.palette.white,
             labelStyle: styles.TabBarLabel,
-            pressColor: 'transparent',
+            pressColor: colors.transparent,
           }}
         >
           <Tab.Screen name="Ranking" component={RankingList} />

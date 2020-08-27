@@ -2,8 +2,7 @@ import React, { FunctionComponent as Component, useEffect, useRef } from 'react'
 import { Image, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './tourney-header.styles'
 import { useObserver } from 'mobx-react-lite'
-import Arrow from './assets/arrow.svg'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { GameTableTournamentHeaderProps } from './tourney-header.props'
 import { useStores } from '@models'
 import { getMoneyValue } from '@utils'
@@ -37,7 +36,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props =>
                 <View style={styles.BlindsUpContainer}>
                   <Text style={[styles.Contents, styles.BlindsUpText]}>{MainTourneyDetails.nextLevelIn || '-'}</Text>
                   <Text style={[styles.Contents, styles.BlindsUpText]}>m</Text>
-                  <Arrow style={styles.Contents} />
+                  <Icon name={'arrow-up'} style={styles.Arrow} size={26}/>
                 </View>
               </View>
               <View style={styles.NextLevelContainer}>

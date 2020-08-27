@@ -4,8 +4,7 @@ import { styles } from './table-modal-tourney-rebuy.styles'
 import { RangeSlider, SwipeModal } from '@components'
 import { debounce } from 'lodash'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
-import InfoIcon from './assets/InfoIcon.svg'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { CardView } from '../../components'
 import { TableModalTourneyRebuyProps } from './table-modal-tourney-rebuy.props'
 import { useStores } from '@models'
@@ -13,7 +12,7 @@ import { useNavigation } from '@react-navigation/native'
 import { hash } from '@utils'
 import { observer } from 'mobx-react-lite'
 
-const chips = require('./assets/chips/chips.png')
+const chips = require('./assets/chips.png')
 const checkboxIcon = require('./assets/checkbox-icon.png')
 
 const items = [
@@ -38,7 +37,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
     const [tableId, setTableId] = useState<number>(0)
     const [smallBlinds, setSmallBlinds] = useState<number>(0)
     const [bigBlinds, setBigBlinds] = useState<number>(0)
-    const [isLoaded, setIsLoaded] = useState<boolean>(true)
+    const [isLoading, setIsLoading] = useState<boolean>(true)
     const minBuyIn = useRef(0)
     const maxBuyIn = useRef(1)
     const reserveTimer = useRef(15)
@@ -122,12 +121,10 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                 gameTable.current = store.GameTables.get(tableConnectionId.toString())
                 await gameTable.current.reserveSeat(tableDetails.seatIndex, true)
 
-                // setSliderContent(smallBlinds + "")
                 minBuyIn.current = gameTable.current.minBuyIn
                 maxBuyIn.current = gameTable.current.maxBuyIn
                 reserveTimer.current = gameTable.current.reserveTimer
-                console.log(minBuyIn.current, maxBuyIn.current, reserveTimer.current)
-                setIsLoaded(false)
+                setIsLoading(false)
               }
             }
           } catch (error) {
@@ -156,7 +153,6 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
 
     const updateActiveItems = index => {
       const copyList = [...itemsList]
-      // console.log(index, itemsList[index].isActive)
       copyList[index].isActive = !itemsList[index].isActive
       setActiveItems(copyList)
     }
@@ -170,7 +166,6 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
         }
       }
     }
-
     return (
       <SwipeModal
         isVisible={visible}
@@ -179,119 +174,117 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
         showHeader={false}
         containerStyle={{ justifyContent: 'flex-end' }}
       >
-        {!isLoaded ? (
-          <View style={styles.Container}>
-            <View style={styles.Header}>
-              <View style={styles.Nodge} />
-              <View style={styles.TitleContainer}>
-                <Image source={chips} />
-                <Text style={styles.Title}>
-                  {smallBlinds}/{bigBlinds}
-                  {title}
-                </Text>
-              </View>
-            </View>
-            <View style={styles.ContentContainer}>
-              <View style={styles.AddCashProgressContainer}>
-                <View style={styles.AddCashBalanceContainer}>
-                  <View style={styles.BalanceContainer}>
-                    <Text style={styles.Balance}>Balance : </Text>
-                    <Text style={[styles.Balance, styles.fs17]}>{userInfo.userBalance}</Text>
-                  </View>
-                  <View style={styles.AddCashContainer}>
-                    <TouchableOpacity
-                      activeOpacity={0.3}
-                      style={styles.AddCashButton}
-                      onPress={() => {
-                        onCloseModal && onCloseModal()
-                        navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
-                      }}
-                    >
-                      <Text style={styles.SmallText}>ADD CASH</Text>
-                    </TouchableOpacity>
-                  </View>
-                </View>
-                <View>
-                  <AnimatedCircularProgress
-                    rotation={0}
-                    size={40}
-                    width={2}
-                    fill={progressPercents}
-                    tintColor={colors.palette.blue06}
-                    backgroundColor={colors.palette.black}
-                  />
-                  <Text style={styles.ProgressNumber}>{progressPercents / 5}</Text>
-                </View>
-              </View>
-              <View style={styles.TopUpContainer}>
-                <Text style={styles.TopUpText}>Buy-in</Text>
-                <TextInput
-                  style={styles.TopUpInput}
-                  onChangeText={text => changeText(text)}
-                  keyboardType="number-pad"
-                  maxLength={5}
-                  returnKeyType={'done'}
-                  value={sliderContent}
-                />
-              </View>
-              <View style={styles.SliderContainer}>
-                <RangeSlider
-                  horizontal={true}
-                  type={'value'}
-                  sliderMin={minBuyIn.current}
-                  sliderMax={maxBuyIn.current}
-                  step={bigBlinds}
-                  handleSize={20}
-                  barWidth={10}
-                  snapping={true}
-                  activeColor={colors.palette.black27}
-                  inActiveColor={colors.palette.yellow42}
-                  value={+sliderContent}
-                  onValueChange={(value: any) => {
-                    sliderValueHandler(value)
-                  }}
-                />
-                <View style={styles.BuyInLabelContainer}>
-                  <Text style={styles.BuyInLabel}>{minBuyIn.current}</Text>
-                  <Text style={styles.BuyInLabel}>{maxBuyIn.current}</Text>
-                </View>
-              </View>
-              <View style={styles.AutoButtonContainer}>
-                {itemsList.map((item, index) => {
-                  return (
-                    <CardView
-                      isTouchable={true}
-                      onPress={() => updateActiveItems(index)}
-                      key={`item-${index}`}
-                      style={[
-                        styles.AutoButton,
-                        item.isActive ? styles.AutoButtonShadow : null,
-                        item.isActive ? styles.BorderColorActive : styles.BorderColorInActive,
-                        item.isActive ? styles.BGActiveColor : styles.BGInActiveColor,
-                      ]}
-                    >
-                      <Image
-                        style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-                        source={checkboxIcon}
-                      />
-                      <Text style={styles.AutoButtonLabel}>{item.name}</Text>
-                      <InfoIcon style={styles.InfoIcon} />
-                    </CardView>
-                  )
-                })}
-              </View>
-              <View style={styles.TopUpButtonContainer}>
-                <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={sliderReset}>
-                  <Text style={styles.TopUpButtonText}>Buy-in</Text>
-                </TouchableOpacity>
-              </View>
+        <View style={styles.Container}>
+          <View style={styles.Header}>
+            <View style={styles.Nodge} />
+            <View style={styles.TitleContainer}>
+              <Image source={chips} />
+              <Text style={styles.Title}>
+                {smallBlinds}/{bigBlinds}
+                {title}
+              </Text>
             </View>
           </View>
-        ) : (
-          <View style={[styles.Container, styles.LoaderContainer]}>
-            <ActivityIndicator size="large" />
+          <View style={styles.ContentContainer}>
+            <View style={styles.AddCashProgressContainer}>
+              <View style={styles.AddCashBalanceContainer}>
+                <View style={styles.BalanceContainer}>
+                  <Text style={styles.Balance}>Balance : </Text>
+                  <Text style={[styles.Balance, styles.fs17]}>{userInfo.userBalance}</Text>
+                </View>
+                <View style={styles.AddCashContainer}>
+                  <TouchableOpacity
+                    activeOpacity={0.3}
+                    style={styles.AddCashButton}
+                    onPress={() => {
+                      onCloseModal && onCloseModal()
+                      navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
+                    }}
+                  >
+                    <Text style={styles.SmallText}>ADD CASH</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+              <View>
+                <AnimatedCircularProgress
+                  rotation={0}
+                  size={40}
+                  width={2}
+                  fill={progressPercents}
+                  tintColor={colors.palette.blue06}
+                  backgroundColor={colors.palette.black}
+                />
+                <Text style={styles.ProgressNumber}>{progressPercents / 5}</Text>
+              </View>
+            </View>
+            <View style={styles.TopUpContainer}>
+              <Text style={styles.TopUpText}>Buy-in</Text>
+              <TextInput
+                style={styles.TopUpInput}
+                onChangeText={text => changeText(text)}
+                keyboardType="number-pad"
+                maxLength={5}
+                returnKeyType={'done'}
+                value={sliderContent}
+              />
+            </View>
+            <View style={styles.SliderContainer}>
+              <RangeSlider
+                horizontal={true}
+                type={'value'}
+                sliderMin={minBuyIn.current}
+                sliderMax={maxBuyIn.current}
+                step={bigBlinds}
+                handleSize={20}
+                barWidth={10}
+                snapping={true}
+                activeColor={colors.palette.black27}
+                inActiveColor={colors.palette.yellow42}
+                value={+sliderContent}
+                onValueChange={(value: any) => {
+                  sliderValueHandler(value)
+                }}
+              />
+              <View style={styles.BuyInLabelContainer}>
+                <Text style={styles.BuyInLabel}>{minBuyIn.current}</Text>
+                <Text style={styles.BuyInLabel}>{maxBuyIn.current}</Text>
+              </View>
+            </View>
+            <View style={styles.AutoButtonContainer}>
+              {itemsList.map((item, index) => {
+                return (
+                  <CardView
+                    isTouchable={true}
+                    onPress={() => updateActiveItems(index)}
+                    key={`item-${index}`}
+                    style={[
+                      styles.AutoButton,
+                      item.isActive ? styles.BorderColorActive : styles.BorderColorInActive,
+                      item.isActive ? styles.BGActiveColor : styles.BGInActiveColor,
+                    ]}
+                  >
+                    <Image
+                      style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                      source={checkboxIcon}
+                    />
+                    <Text style={styles.AutoButtonLabel}>{item.name}</Text>
+                    <Icon name={'info-icon-big'} color={colors.palette.white} size={20} style={styles.InfoIcon} />
+                  </CardView>
+                )
+              })}
+            </View>
+            <View style={styles.TopUpButtonContainer}>
+              <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={sliderReset}>
+                <Text style={styles.TopUpButtonText}>Buy-in</Text>
+              </TouchableOpacity>
+            </View>
+            {isLoading ? (
+              <View style={[styles.Container, styles.LoaderContainer]}>
+                <ActivityIndicator size="large" />
+              </View>
+            ) : null}
           </View>
-        )}
+        </View>
       </SwipeModal>
     )
   }),
