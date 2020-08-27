@@ -33,7 +33,7 @@ export const DealerStory: FunctionComponent = props => {
 
   return (
     <UseCase text="Dealer">
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
         <Dealer
           ref={dealerRef}
           dealPositions={positionsArray}

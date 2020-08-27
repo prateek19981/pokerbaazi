@@ -97,7 +97,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const spinnerAnimationStartCallBack = () => console.log('spinner start')
   const spinnerAnimationEndCallback = () => console.log('spinner end')
 
-
   const onChangeUser = (time, user) => {
     playerImageRef.current.setUser(time, user)
     playerBadgeRef.current.setUser(time, user)
