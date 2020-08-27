@@ -28,7 +28,7 @@ export const TableModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
     const { tableId } = props
     const store = useStores()
     const gameTable = tableId && store.GameTables.get(tableId)
-    const { callAmount, check, fold, raised } = gameTable && gameTable.userTurnOptions
+    const { callAmount = 0, check = false, fold = false, raised = null } = gameTable ? gameTable.userTurnOptions : {}
     const maxValue = raised && raised.max
     const minValue = raised && raised.min
     const raiseStep = gameTable ? gameTable.bigBlind || 1 : 1
@@ -41,7 +41,7 @@ export const TableModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
     useEffect(() => {
       visible && !sliderVisible && setRaiseValue(minValue)
       !visible && sliderVisible && setSliderVisible(false)
-    }, [gameTable.userTurnOptions])
+    }, [gameTable && gameTable.userTurnOptions])
 
     const onFoldPress = () => {
       gameTable.gameFoldAction()

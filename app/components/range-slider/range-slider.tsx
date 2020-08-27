@@ -34,6 +34,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
     isDebounce = true,
   } = props
 
+  if (!sliderMin && !sliderMax) return null
   const _onSelectedRangeChange =
     isDebounce && !!onSelectedRangeChange ? debounce(onSelectedRangeChange, 150) : onSelectedRangeChange
 

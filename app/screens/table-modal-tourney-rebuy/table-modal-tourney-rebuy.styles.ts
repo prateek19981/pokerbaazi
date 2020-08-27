@@ -220,7 +220,12 @@ export const styles = StyleSheet.create({
     right: -2,
   },
   LoaderContainer: {
-    height: '55%',
     justifyContent: 'center',
+    position: 'absolute',
+    alignItems: 'center',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
   },
 })
