@@ -87,6 +87,7 @@ function Install()
     rm -rf ./ios/Pods
     rm -rf .ios/Podfile.lock
     pod install --repo-update --project-directory="./ios"
+    npm i expo-splash-screen@0.3.1
     cd $FASTLANE_TOOLS_PATH
     bundle install
     bundle --version
