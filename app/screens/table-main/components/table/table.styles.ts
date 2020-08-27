@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     zIndex: 1,
   },
 
-  bottomButton: {
+  BottomButton: {
     height: 40 * scale,
     width: 40 * scale,
   },

@@ -68,16 +68,14 @@ export const Table: React.FunctionComponent<TableProps> = observer(({ route }) =
 
   return (
     <View style={styles.Container} >
-      {/*<View style={styles.BottomContainer}>*/}
-        <View style={styles.BottomMenu}>
-          <TouchableOpacity onPress={() => {}}>
-            <Image style={styles.BottomButton} source={assets.handHistory} />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => {}}>
-            <Image style={styles.BottomButton} source={assets.playerChat} />
-          </TouchableOpacity>
-        </View>
-      {/*</View>*/}
+      <View style={styles.BottomMenu}>
+        <TouchableOpacity onPress={() => {}}>
+          <Image style={styles.BottomButton} source={assets.handHistory} />
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => {}}>
+          <Image style={styles.BottomButton} source={assets.playerChat} />
+        </TouchableOpacity>
+      </View>
     </View>
   )
 })
