@@ -28,4 +28,3 @@ export const ProgressCircle: React.FunctionComponent<Props> = memo(forwardRef((p
     </View>
   )
 }))
-
