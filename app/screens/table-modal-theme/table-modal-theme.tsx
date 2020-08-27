@@ -220,7 +220,7 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
       onBackdropPress={onCloseModal}
       onModalHide={onCloseModal}
       showHeader={false}
-      containerStyle={styles.Modal}
+      contentContainerStyle={styles.Modal}
     >
       <View style={styles.Container}>
         <View style={styles.Header}>
@@ -228,8 +228,8 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
           <Text style={styles.Title}>Table Themes</Text>
         </View>
         <View style={styles.ContentContainer}>
-          <View style={Device.windowHeight === 667 ? styles.TableViewSE : styles.TableView}>
-            <Image source={smallTable1} style={Device.windowHeight === 667 ? styles.TableImageSE : null}/>
+          <View style={styles.TableView}>
+            <Image source={smallTable1} style={styles.TableImageSE}/>
             <View style={styles.CardView}>
               <Image source={spade14} style={styles.TableCard}/>
               <Image source={club4small} style={styles.TableCard}/>
