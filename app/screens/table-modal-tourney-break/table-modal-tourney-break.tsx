@@ -77,6 +77,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = memo
       onModalOpening={() => {
         changeTimerValue()
       }}
+      containerStyle={styles.Modal}
     >
       <View
         style={[
