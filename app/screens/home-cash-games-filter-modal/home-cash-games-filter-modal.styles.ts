@@ -222,7 +222,7 @@ export const styles = StyleSheet.create({
   SelectionContainer: {
     flexDirection: 'row',
     paddingLeft: 16,
-    paddingVertical: 14,
+    height: 50,
     alignItems: 'center',
   } as ViewStyle,
 

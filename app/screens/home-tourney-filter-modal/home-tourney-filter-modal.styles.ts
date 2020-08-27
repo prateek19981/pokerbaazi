@@ -233,13 +233,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  FormatSelectionContainer: {
-    flexDirection: 'row',
-    paddingLeft: 16,
-    height: 50,
-    alignItems: 'center',
-  } as ViewStyle,
-
   UncheckedIcon: {
     height: 16,
     width: 16,
