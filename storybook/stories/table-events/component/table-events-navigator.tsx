@@ -3,12 +3,11 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { Alert, Text, TouchableOpacity, View } from 'react-native'
-import Icon from 'react-native-vector-icons/FontAwesome'
 import { Button } from 'react-native-elements'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { styles } from '../table-events.styles'
 import { Screen } from '../table-events-screen'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { Story, UseCase } from '../../../views'
 
 const white = colors.background
@@ -68,14 +67,14 @@ export const TableEvents: React.FunctionComponent = observer(() => {
               disabled={joinSimilarDisabled}
               style={[styles.HeaderButtons, joinSimilarDisabled && styles.DisabledButton]}
             >
-              <Icon name="plus" size={iconSize} color={white} />
+              <Icon name={'addition'} color={colors.palette.white} size={iconSize}/>
             </TouchableOpacity>
             <TouchableOpacity
               disabled={leaveTableDisabled}
               style={[styles.HeaderButtons, leaveTableDisabled && styles.DisabledButton]}
               onPress={leaveTable}
             >
-              <Icon name="minus" size={iconSize} color={white} />
+              <Icon name={'subtraction'} color={colors.palette.white} size={iconSize}/>
             </TouchableOpacity>
           </View>
         ),

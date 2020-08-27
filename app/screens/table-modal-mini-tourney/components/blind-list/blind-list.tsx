@@ -4,7 +4,8 @@ import { styles } from './blind-list.styles'
 import { useStores } from '@models'
 import { addKLCToNumber } from '@utils'
 
-export interface GameTableBlindListProps {}
+export interface GameTableBlindListProps {
+}
 
 export const BlindList: Component<GameTableBlindListProps> = () => {
   const store = useStores()
@@ -46,8 +47,10 @@ export const BlindList: Component<GameTableBlindListProps> = () => {
     <FlatList
       data={stakeDetails}
       renderItem={renderItems}
-      ListHeaderComponent={() => <ListHeader />}
-      keyExtractor={item => item.level.toString()}
+      ListHeaderComponent={() => <ListHeader/>}
+      keyExtractor={(item, index) => {
+        return item.level.toString() + index
+      }}
       ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
       initialNumToRender={8}
       style={styles.ListContainer}
