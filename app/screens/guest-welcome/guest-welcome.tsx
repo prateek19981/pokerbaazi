@@ -7,8 +7,8 @@ import { useNavigation } from '@react-navigation/native'
 import { styles } from './guest-welcome.styles'
 import { Device } from '@utils'
 
-import PokerBaaziText from './assets/pokerbaazi-text.svg'
 import { ScreenHeader } from '../../components'
+import { colors, Icon } from '@theme'
 
 const playerIcon = require('./assets/player-icon.png')
 const pokerBaaziLogo = require('./assets/pokerbaazi-logo.png')
@@ -29,7 +29,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
           <View style={styles.TopContainer}>
             <View style={styles.LogoContainer}>
               <Image style={styles.PokerBaaziImage} source={pokerBaaziLogo}/>
-              <PokerBaaziText/>
+              <Icon name={'pokerbaazi-text'} size={18} color={colors.palette.grey47} />
             </View>
             <Text style={styles.IndiaKhelgaText}>"Ab India Khelega Poker"</Text>
           </View>

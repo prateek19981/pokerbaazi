@@ -44,9 +44,7 @@ export const RankingList: Component<RankingListProps> = props => {
   return (
     <FlatList
       data={playerEntriesList}
-      keyExtractor={(item, index) => {
-        return item.userName + index
-      }}
+      keyExtractor={item => item.userName}
       renderItem={renderItems}
       ListHeaderComponent={() => <ListHeader/>}
       ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}

@@ -7,10 +7,10 @@ import { useNavigation } from '@react-navigation/native'
 
 import { styles } from './filter-buttons.styles'
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
-import CrossIcon from './assets/cross-icon.svg'
 
 // import { FilterModal } from '../../screens/home-cash-games/components'
 import { FilterButtonsProps } from './filter-buttons.props'
+import { colors, Icon } from '@theme'
 
 const blindsFilterValues = ['Low', 'Mid', 'High']
 const buyInFilterValues = ['Low', 'Mid', 'High']
@@ -116,7 +116,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = (
                       {title}
                     </Animated.Text>
                     <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
-                      <CrossIcon height={12} width={12} style={styles.Icon}/>
+                      <Icon name={'header-cross-filled'} size={12} color={colors.palette.blue04} style={styles.Icon}/>
                     </Animated.View>
                   </Animated.View>
                 </Animated.View>

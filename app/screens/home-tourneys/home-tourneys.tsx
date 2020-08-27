@@ -7,14 +7,6 @@ import { ScreenHeader } from '../../components'
 
 import { styles } from './home-tourneys.styles'
 
-import MyTickets from './assets/my-tickets.svg'
-import RegisteredTourneys from './assets/registered-tourneys.svg'
-import LeaderBoards from './assets/leader-boards.svg'
-import QuestionIcon from './assets/question-icon.svg'
-import WalletIcon from './assets/wallet-icon.svg'
-import Ellipsis from './assets/ellipsis.svg'
-import BackIcon from './assets/back-icon.svg'
-
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { Device } from '@utils'
 
@@ -29,15 +21,15 @@ export interface MainTourneyProps {
 
 const customProps = {
   title: 'Tournaments',
-  arrowImg: BackIcon,
-  headerIcon1: QuestionIcon,
-  headerIcon2: WalletIcon,
-  headerIcon3: Ellipsis,
-  dropDownIcon1: MyTickets,
-  dropDownIcon2: RegisteredTourneys,
-  dropDownIcon3: LeaderBoards,
-  dropDownIcon4: LeaderBoards,
-  dropDownIcon5: LeaderBoards,
+  arrowImg: 'header-back',
+  headerIcon1: 'header-question',
+  headerIcon2: 'header-wallet',
+  headerIcon3: 'header-more',
+  dropDownIcon1: 'my-tickets',
+  dropDownIcon2: 'registered-tourneys',
+  dropDownIcon3: 'leader-boards',
+  dropDownIcon4: 'leader-boards',
+  dropDownIcon5: 'leader-boards',
   dropDownText1: 'My Tickets',
   dropDownText2: 'Registered Tourneys',
   dropDownText3: 'Leaderboards',

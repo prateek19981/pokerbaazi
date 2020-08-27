@@ -7,7 +7,7 @@ import {
   Animated,
 } from 'react-native'
 
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 import { IconAvatar } from '@components'
 
@@ -120,13 +120,14 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
         { opacity: statuses.sitOut }
       ]}>
         <UserSitOut style={styles.UserSitOut} />
+        <Icon name={'table-sit-out-state'} size={22} color={colors.palette.white} style={styles.UserSitOut}/>
         <Text style={styles.Caption}>Sitting Out</Text>
       </Animated.View>
       <Animated.View style={[
         styles.StatusContainer,
         { opacity: statuses.disconnected }
       ]}>
-        <UserDisconnected style={styles.UserSitOut} />
+        <Icon name={'table-disconnected-state'} size={22} color={colors.palette.white} style={styles.UserSitOut}/>
         <Text style={styles.Caption}>Disconnect</Text>
       </Animated.View>
       <Animated.Text style={[
