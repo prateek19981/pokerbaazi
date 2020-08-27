@@ -1,7 +1,7 @@
 const assets = {
-  progressInnerGlow: require('./progress/progress-inner-glow.png'),
-  progressOuterGlow: require('./progress/progress-outer-glow.png'),
-  progress: require('./progress/progress.png'),
+  progressInnerGlow: require('./assets/progress-inner-glow.png'),
+  progressOuterGlow: require('./assets/progress-outer-glow.png'),
+  progress: require('./assets/progress.png'),
 }
 
 export default assets
