@@ -5,17 +5,18 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
   Table: {
     alignItems: 'center',
-    height: Device.screenHeight,
+    height: Device.screenHeight - Device.tabBarHeight - Device.statusBarHeight,
   },
 
   MarkupContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-evenly',
+    paddingHorizontal: 10,
   },
 
   MarkupButton: {
-    width: 120,
+    width: 150,
     marginVertical: 5,
   },
 
@@ -92,4 +93,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
+  PlayerActionButtonContainer: {
+    position: 'absolute',
+    top: 0,
+    height: Device.windowHeight - Device.tabBarHeight - Device.statusBarHeight,
+    left: 0,
+    right: 0,
+  },
 })

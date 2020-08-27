@@ -12,6 +12,7 @@ import {
   TableModalMiniTourney,
   TableModalOpponent,
   TableModalPlayerAction,
+  TableModalPlayerRaiseAction,
   TableModalRebuy,
   TableModalSettings,
   TableModalTheme,
@@ -21,6 +22,8 @@ import {
   TableModalTourneyRebuy,
 } from '@screens'
 import { Story, UseCase } from '../../views'
+import { InternetError, InternetSlow } from '@components'
+import { InternetConnection } from '../internet-connection/internet-connection.story'
 
 interface TableModalsProps {
   visible: boolean
@@ -50,6 +53,8 @@ export const TableModals: Component<TableModalsProps> = memo(
     const [playerButtonDisabled, setPlayerButtonDisabled] = useState<boolean>(false)
     const [tableLoaded, setTableLoaded] = useState<boolean>(false)
     const [statsDisabled, setStatsDisabled] = useState<boolean>(true)
+    const [showPlayerMainAction, setPlayerMainAction] = useState<boolean>(false)
+    const [showPlayerRaiseAction, setPlayerRaiseAction] = useState<boolean>(false)
     const [errMsg, setErrMsg] = useState<string>('')
 
     const store = useStores()
@@ -249,21 +254,25 @@ export const TableModals: Component<TableModalsProps> = memo(
       setGameStats(true)
     }
 
-    if (errMsg) {
-      return (
-        <Story>
-          <UseCase>
-            <Text style={styles.StoryDescription}>{errMsg}</Text>
-            <Button
-              containerStyle={styles.LogoutButtonContainer}
-              title="Logout"
-              buttonStyle={styles.LogoutButton}
-              onPress={logoutHandler}
-            />
-          </UseCase>
-        </Story>
-      )
+    const togglePlayerActionModal = () => {
+      setPlayerMainAction(!showPlayerMainAction)
     }
+
+    // if (errMsg) {
+    //   return (
+    //     <Story>
+    //       <UseCase>
+    //         <Text style={styles.StoryDescription}>{errMsg}</Text>
+    //         <Button
+    //           containerStyle={styles.LogoutButtonContainer}
+    //           title="Logout"
+    //           buttonStyle={styles.LogoutButton}
+    //           onPress={logoutHandler}
+    //         />
+    //       </UseCase>
+    //     </Story>
+    //   )
+    // }
 
     return tableLoaded ? (
       <View style={styles.Table}>
@@ -353,7 +362,34 @@ export const TableModals: Component<TableModalsProps> = memo(
         <TableModalMiniTourney visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)} />
         <TableModalSettings visible={showTableSettingsPopup} onCloseModal={() => setTableSettingsPopup(false)} />
         <TableModalGameTableStats visible={showGameStats} onCloseModal={() => setGameStats(false)} tableId={tableId} />
-
+        <TableModalPlayerAction
+          visible={showPlayerMainAction}
+          callAmount={250}
+          check={false}
+          fold={true}
+          raised={true}
+          tableId={tableId}
+          duration={100}
+          onRaisePress={() => {
+            setPlayerRaiseAction(true)
+            setPlayerMainAction(false)
+          }}
+          onCloseModal={() => setPlayerMainAction(false)}
+        />
+        <TableModalPlayerRaiseAction
+          visible={showPlayerRaiseAction}
+          duration={100}
+          tableId={tableId}
+          maxValue={250}
+          minValue={50}
+          onRaisePress={() => {
+            setPlayerRaiseAction(false)
+          }}
+          onCloseModal={() => {
+            setPlayerRaiseAction(false)
+            setPlayerMainAction(true)
+          }}
+        />
         <View style={styles.MarkupContainer}>
           <Button title="Opponent" containerStyle={styles.MarkupButton} onPress={triggerOpponentModal} />
           <Button title="Self" containerStyle={styles.MarkupButton} onPress={triggerSelfModal} />
@@ -379,6 +415,7 @@ export const TableModals: Component<TableModalsProps> = memo(
           <Button title="Common Popup" containerStyle={styles.MarkupButton} onPress={triggerCommonPopup} />
           <Button title="Mini Lobby" containerStyle={styles.MarkupButton} onPress={triggerMiniLobbyModal} />
           <Button title="Settings" containerStyle={styles.MarkupButton} onPress={triggerSettingsModal} />
+          <Button title="Player Actions" containerStyle={styles.MarkupButton} onPress={togglePlayerActionModal} />
           <Button
             title="Game Stats"
             containerStyle={styles.MarkupButton}
@@ -394,7 +431,6 @@ export const TableModals: Component<TableModalsProps> = memo(
             onPress={logoutHandler}
           />
         </View>
-        <TableModalPlayerAction tableId={tableId} />
       </View>
     ) : (
       <View style={styles.ActivityIndicatorContainer}>
