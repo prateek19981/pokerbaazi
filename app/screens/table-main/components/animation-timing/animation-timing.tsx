@@ -1,6 +1,6 @@
 import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing, Image, Text, View } from 'react-native'
-import images from './assets'
+import images from './animation-timing.images'
 import { styles } from './animation-timing.styles'
 import { TimerText } from './component/timer-text'
 
