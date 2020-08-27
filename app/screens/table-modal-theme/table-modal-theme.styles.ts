@@ -1,6 +1,7 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+
 export const styles = StyleSheet.create({
   AddCashBalanceContainer: {
     borderBottomColor: colors.palette.whiteO1,
@@ -34,14 +35,15 @@ export const styles = StyleSheet.create({
     fontSize: 14,
   },
   Bottom: {
-    bottom: 8,
-    height: 50,
-    position: 'absolute',
+    // bottom: 8,
+    marginVertical: 10,
+    height: Device.screenHeight * 0.05,
+    // position: 'absolute',
     width: '100%',
   },
   ButtonContainer: {
-    width: 115,
-    height: 35,
+    width: Device.screenHeight * 0.15,
+    height: Device.screenHeight * 0.05,
     alignItems: 'center',
     borderRadius: 4,
     justifyContent: 'center',
@@ -76,7 +78,7 @@ export const styles = StyleSheet.create({
   },
   ContentContainer: {
     backgroundColor: colors.palette.white02,
-    minHeight: 517,
+    // minHeight: 667,
     alignItems: 'center',
   },
   Footer: {
@@ -89,8 +91,7 @@ export const styles = StyleSheet.create({
     borderBottomColor: colors.palette.black15,
     borderBottomWidth: 1,
     justifyContent: 'center',
-    paddingBottom: 11,
-    paddingTop: 8,
+    height: Device.screenHeight * 0.1,
     backgroundColor: colors.palette.black11,
     borderTopLeftRadius: 100,
     borderTopRightRadius: 100,
@@ -127,31 +128,31 @@ export const styles = StyleSheet.create({
     paddingVertical: 0,
   },
   TableView: {
-    height: 304,
-    width: 180,
+    height: Device.screenHeight * 0.36,
+    // width: Device.screenHeight * 0.24,
     marginBottom: 8,
     marginTop: 5,
     backgroundColor: colors.palette.black38,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  TableViewSE: {
-    height: Device.screenHeight * 0.33,
-    width: Device.screenWidth * 0.4,
-    marginBottom: 8,
-    marginTop: 5,
-    backgroundColor: colors.palette.black38,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
+  // TableViewSE: {
+  //   height: Device.screenHeight * 0.33,
+  //   width: Device.screenWidth * 0.4,
+  //   marginBottom: 8,
+  //   marginTop: 5,
+  //   backgroundColor: colors.palette.black38,
+  //   justifyContent: 'center',
+  //   alignItems: 'center',
+  // },
   TableImageSE: {
-    height: '100%',
-    width: '100%',
-
+    height: Device.screenHeight * 0.36,
+    width: Device.screenHeight * 0.24,
+    resizeMode: 'contain'
   },
   TabContainer: {
     flexDirection: 'row',
-    height: 43,
+    height: Device.screenHeight * 0.06,
     backgroundColor: colors.palette.black1C,
   },
   Tabs: {
@@ -160,14 +161,15 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   TabItems: {
-    fontSize: 12,
+    fontSize: Device.screenHeight * 0.02,
     fontFamily: fonts.regular,
     color: colors.palette.white,
   },
   Themes: {
     marginHorizontal: 10,
     borderRadius: 2,
-    width: 65,
+    // height: Device.screenHeight * 0.15,
+    width: Device.screenWidth * 0.17,
   },
   ThemeBorderBlue: {
     borderWidth: 1.5,
@@ -178,7 +180,7 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.black38,
   },
   ThemesContainer: {
-    height: 177,
+    // height: Device.screenHeight*0.04,
     flexDirection: 'row',
     marginTop: 8,
     alignItems: 'flex-start',
@@ -187,16 +189,16 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.palette.black,
-    paddingHorizontal: 9,
+    paddingHorizontal: 8,
   },
   ThemesLabel: {
     fontFamily: fonts.regular,
-    fontSize: 10,
+    fontSize: Device.screenHeight * 0.012,
     color: colors.palette.white,
   },
   ThemesSmallImageContainer: {
     backgroundColor: colors.palette.black38,
-    height: 80,
+    height: Device.screenHeight * 0.11,
     justifyContent: 'center',
   },
   Title: {
@@ -252,12 +254,13 @@ export const styles = StyleSheet.create({
   },
   Container: {
     backgroundColor: colors.palette.black18,
-    height: Device.windowHeight * 0.75,
+    // height: Device.screenHeight * 0.8,
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
   },
 
   Modal: {
+    flex: 1,
     justifyContent: 'flex-end',
   },
   BlueBarView: {
@@ -269,16 +272,27 @@ export const styles = StyleSheet.create({
   },
 
   CardView: {
-    paddingLeft: 12,
+    flex: 1,
+    // height: Device.screenHeight * 0.36,
+    width: Device.screenHeight * 0.24,
+    // resizeMode: 'center',
+    paddingHorizontal: 20,
+    justifyContent: 'center',
+    // paddingLeft: 12,
     flexDirection: 'row',
     position: 'absolute',
   },
   TableCard: {
     resizeMode: 'contain',
-    width: '18%',
+    // flex: 1,
+    height: Device.screenHeight * 0.048,
+    width: Device.screenHeight * 0.036
+
     // height: '100%',
   },
   SmallTableImg: {
     alignSelf: 'center',
+    height: Device.screenHeight * 0.1,
+    resizeMode: 'contain',
   },
 })
