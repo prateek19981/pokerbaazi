@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
@@ -13,12 +13,37 @@ import { IconAvatar } from '../../components'
 import { Divider } from 'react-native-elements'
 import { colors, Icon } from '@theme'
 
+import ReBuyIcon from './assets/rebuy.svg'
+import StepAwayIcon from './assets/step-away.svg'
+import ArrowDownIcon from './assets/arrow-down.svg'
+import TopUpIcon from './assets/top-up.svg'
+import LeaveSeatIcon from './assets/leave-seat.svg'
+
 const userLevel = require('./assets/user-level.png')
 const checkboxIcon = require('./assets/checkbox.png')
+
+const itemsForCheckboxList = [
+  { name: 'Auto Re-buy', isActive: false },
+  { name: 'Auto 2x Re-buy', isActive: false },
+  { name: 'Auto Add-on', isActive: false },
+  { name: 'Straddle', isActive: false },
+  { name: 'Run it Twice', isActive: false },
+  { name: 'Exit Next Hard', isActive: false },
+  { name: 'Auto Ready', isActive: false },
+]
 
 export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer((props) => {
   const rootStore = useStores()
   const navigation = useNavigation()
+
+  const [isShowDropDown, triggerDropDown] = useState(false)
+  const [itemsList, setActiveItems] = useState(itemsForCheckboxList)
+
+  const updateActiveItems = index => {
+    const copyList = [...itemsList]
+    copyList[index].isActive = !itemsList[index].isActive
+    setActiveItems(copyList)
+  }
 
   const onPressNavigateToScreen = (screen = null, params = {}) => {
     navigation.dispatch(DrawerActions.closeDrawer())
@@ -61,6 +86,57 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer((
           onPress={() => onPressNavigateToScreen()}
           style={styles.Button}
         >
+          <LeaveSeatIcon color={colors.palette.white} height={20} />
+          <Text style={styles.MenuItemText}>Leave Seat</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => onPressNavigateToScreen()}
+          style={styles.Button}
+        >
+          <TopUpIcon color={colors.palette.white} height={20} />
+          <Text style={styles.MenuItemText}>Top up</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => onPressNavigateToScreen()}
+          style={styles.Button}
+        >
+          <ReBuyIcon color={colors.palette.white} height={20} />
+          <Text style={styles.MenuItemText}>Rebuy</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => triggerDropDown(!isShowDropDown)}
+          style={styles.DrawerRowContainer}
+        >
+          <View style={styles.RightRowContainer}>
+            <StepAwayIcon color={colors.palette.white} height={20}/>
+            <Text style={styles.MenuItemText}>Sit Out</Text>
+          </View>
+          <View style={styles.LeftRowContainer}>
+            <ArrowDownIcon style={isShowDropDown ? styles.DropDownOpenIcon : styles.DropDownCloseIcon}/>
+          </View>
+        </TouchableOpacity>
+        {
+          isShowDropDown &&
+          <View style={styles.DropDownContainer}>
+            {
+              [1, 2, 3].map((value, index) => {
+                return (
+                  <TouchableOpacity key={`item-${index}`} style={styles.Button}>
+                    <Text style={styles.MenuItemText}>- Item {index + 1}</Text>
+                  </TouchableOpacity>
+                )
+              })
+            }
+          </View>
+        }
+
+        <TouchableOpacity
+          onPress={() => onPressNavigateToScreen()}
+          style={styles.Button}
+        >
           <Icon name={'table-drawer-table-settings'} color={colors.palette.white} size={20}/>
           <Text style={styles.MenuItemText}>Table Settings</Text>
         </TouchableOpacity>
@@ -73,121 +149,38 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer((
           <Text style={styles.MenuItemText}>Table Themes</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity
-          onPress={() => onPressNavigateToScreen()}
-          style={styles.Button}
-        >
-          <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20}/>
-          <Text style={styles.MenuItemText}>Re-Buy</Text>
-        </TouchableOpacity>
-
         <Divider style={styles.Divider}/>
 
-        <TouchableOpacity onPress={() => rootStore.logout()} style={styles.Button}>
-          <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20}/>
-          <Text
-            style={styles.MenuItemText}>Exit</Text></TouchableOpacity>
-
-        {/* { */}
-        {/*   contentData.item1 && */}
-        {/*   <TouchableOpacity */}
-        {/*     style={styles.FirstDrawerIconTextContainer} */}
-        {/*     onPress={() => navigation.goBack()} */}
-        {/*   > */}
-        {/*     <contentData.item1.icon/> */}
-        {/*     <Text style={styles.MenuItemText}>{contentData.item1.name}</Text> */}
-        {/*   </TouchableOpacity> */}
-        {/* } */}
-        {/* { */}
-        {/*   contentData.item2 && */}
-        {/*   <TouchableOpacity style={styles.FirstDrawerIconTextContainer}> */}
-        {/*     <contentData.item2.icon/> */}
-        {/*     <Text style={styles.MenuItemText}>{contentData.item2.name}</Text> */}
-        {/*   </TouchableOpacity> */}
-        {/* } */}
-        {/* { */}
-        {/*   contentData.item2a && */}
-        {/*   <TouchableOpacity style={styles.FirstDrawerIconTextContainer}> */}
-        {/*     <contentData.item2a.icon/> */}
-        {/*     <Text style={styles.MenuItemText}>{contentData.item2a.name}</Text> */}
-        {/*   </TouchableOpacity> */}
-        {/* } */}
-        {/* { */}
-        {/*   contentData.item3 && */}
-        {/*   <TouchableOpacity */}
-        {/*     onPress={() => triggerDropDown(!isShowDropDown)} */}
-        {/*     style={styles.DrawerRowContainer} */}
-        {/*   > */}
-        {/*     <View style={styles.RightRowContainer}> */}
-        {/*       <contentData.item3.icon/> */}
-        {/*       <Text style={styles.MenuItemText}>{contentData.item3.name}</Text> */}
-        {/*     </View> */}
-        {/*     <View style={styles.LeftRowContainer}> */}
-        {/*       <DropDownArrow style={isShowDropDown ? styles.DropDownOpenIcon : styles.DropDownCloseIcon}/> */}
-        {/*     </View> */}
-        {/*   </TouchableOpacity> */}
-        {/* } */}
-        {/* { */}
-        {/*   isShowDropDown && */}
-        {/*   <View style={styles.DropDownContainer}> */}
-        {/*     { */}
-        {/*       [1, 2, 3].map((value, index) => { */}
-        {/*         return ( */}
-        {/*           <TouchableOpacity key={`item-${index}`} style={styles.Button}> */}
-        {/*             <Text style={styles.MenuItemText}>- Item {index + 1}</Text> */}
-        {/*           </TouchableOpacity> */}
-        {/*         ) */}
-        {/*       }) */}
-        {/*     } */}
-        {/*   </View> */}
-        {/* } */}
-        {/* { */}
-        {/*   contentData.item3 && */}
-        {/*   <TouchableOpacity style={styles.Button}> */}
-        {/*     <contentData.item4.icon/> */}
-        {/*     <Text style={styles.MenuItemText}>{contentData.item4.name}</Text> */}
-        {/*   </TouchableOpacity> */}
-        {/* } */}
-        {/* { */}
-        {/*   contentData.item3 && */}
-        {/*   <TouchableOpacity style={styles.Button}> */}
-        {/*     <contentData.item5.icon/> */}
-        {/*     <Text style={styles.MenuItemText}>{contentData.item4.name}</Text> */}
-        {/*   </TouchableOpacity> */}
-        {/* } */}
-
-        {/* <Divider/> */}
-
-        {/* { */}
-        {/*   itemsList.map((item, index) => { */}
-        {/*     return ( */}
-        {/*       <TouchableOpacity */}
-        {/*         onPress={() => updateActiveItems(index)} */}
-        {/*         key={`item-${index}`} */}
-        {/*         style={styles.DrawerRowContainer} */}
-        {/*       > */}
-        {/*         <View style={styles.RightRowContainer}> */}
-        {/*           <ReBuyIcon/> */}
-        {/*           <Text style={styles.MenuItemText}>{item.name}</Text> */}
-        {/*         </View> */}
-        {/*         <View style={styles.LeftRowContainer}> */}
-        {/*           <Image */}
-        {/*             style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage} */}
-        {/*             source={checkboxIcon} */}
-        {/*           /> */}
-        {/*         </View> */}
-        {/*       </TouchableOpacity> */}
-        {/*     ) */}
-        {/*   }) */}
-        {/* } */}
-        {/* <Divider/> */}
-        {/* <TouchableOpacity style={styles.LastDrawerIconTextContainer} onPress={() => rootStore.logout()}> */}
-        {/*   <ExitIcon/> */}
-        {/*   <Text style={styles.MenuItemText}>Exit</Text> */}
-        {/* </TouchableOpacity> */}
+        {
+          itemsList.map((item, index) => {
+            return (
+              <TouchableOpacity
+                onPress={() => updateActiveItems(index)}
+                key={`item-${index}`}
+                style={styles.DrawerRowContainer}
+              >
+                <View style={styles.RightRowContainer}>
+                  <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20}/>
+                  <Text style={styles.MenuItemText}>{item.name}</Text>
+                </View>
+                <View style={styles.LeftRowContainer}>
+                  <Image
+                    style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                    source={checkboxIcon}
+                  />
+                </View>
+              </TouchableOpacity>
+            )
+          })
+        }
 
       </ScrollView>
-
+      <Divider style={styles.Divider}/>
+      <TouchableOpacity onPress={() => rootStore.logout()} style={styles.Button}>
+        <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20}/>
+        <Text
+          style={styles.MenuItemText}>Exit</Text>
+      </TouchableOpacity>
     </SafeAreaView>
   )
 })
