@@ -267,12 +267,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
     )
 
     const getUserAvatarComponent = () => (
-      <TouchableOpacity
-        activeOpacity={0.6}
-        onPress={onUserAvatarPress || (() => navigation.dispatch(DrawerActions.toggleDrawer()))}
-      >
-        <IconAvatar icon={userAvatarIcon} style={styles.PlayerIconStyle}/>
-      </TouchableOpacity>
+      <IconAvatar icon={userAvatarIcon} style={styles.PlayerIconStyle}/>
     )
     return inputPopup !== true ? (
       <SwipeModal isVisible={visible} onBackdropPress={onCloseModal} onModalHide={onCloseModal} showHeader={false}>

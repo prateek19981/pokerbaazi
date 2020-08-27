@@ -115,7 +115,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
         </Tab.Navigator>
 
         <ProgressCircle progressPercents={75} />
-        {isInternetConnection && <LobbyReconnectingLoader />}
+        {!isInternetConnection && <LobbyReconnectingLoader />}
       </SafeAreaView>
     </>
   )

@@ -103,8 +103,8 @@ export const styles = StyleSheet.create({
     paddingBottom: 11,
     paddingTop: 8,
     backgroundColor: colors.palette.black11,
-    borderTopLeftRadius: 40,
-    borderTopRightRadius: 40,
+    borderTopLeftRadius: 50,
+    borderTopRightRadius: 50,
   },
   Nodge: {
     alignSelf: 'center',
@@ -202,8 +202,8 @@ export const styles = StyleSheet.create({
   },
   Container: {
     backgroundColor: colors.palette.black18,
-    borderTopLeftRadius: 40,
-    borderTopRightRadius: 40,
+    borderTopLeftRadius: 50,
+    borderTopRightRadius: 50,
   },
   Modal: {
     backgroundColor: colors.palette.transparent,
@@ -220,7 +220,12 @@ export const styles = StyleSheet.create({
     right: -2,
   },
   LoaderContainer: {
-    height: '55%',
     justifyContent: 'center',
+    position: 'absolute',
+    alignItems: 'center',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
   },
 })

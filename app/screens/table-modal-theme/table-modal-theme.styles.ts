@@ -1,6 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-
+import { Device } from '@utils'
 export const styles = StyleSheet.create({
   AddCashBalanceContainer: {
     borderBottomColor: colors.palette.whiteO1,
@@ -92,8 +92,8 @@ export const styles = StyleSheet.create({
     paddingBottom: 11,
     paddingTop: 8,
     backgroundColor: colors.palette.black11,
-    borderTopLeftRadius: 40,
-    borderTopRightRadius: 40,
+    borderTopLeftRadius: 100,
+    borderTopRightRadius: 100,
   },
   Nodge: {
     alignSelf: 'center',
@@ -134,6 +134,20 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black38,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  TableViewSE: {
+    height: Device.screenHeight * 0.33,
+    width: Device.screenWidth * 0.4,
+    marginBottom: 8,
+    marginTop: 5,
+    backgroundColor: colors.palette.black38,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  TableImageSE: {
+    height: '100%',
+    width: '100%',
+
   },
   TabContainer: {
     flexDirection: 'row',
@@ -238,9 +252,11 @@ export const styles = StyleSheet.create({
   },
   Container: {
     backgroundColor: colors.palette.black18,
-    borderTopLeftRadius: 40,
-    borderTopRightRadius: 40,
+    height: Device.windowHeight * 0.75,
+    borderTopLeftRadius: 50,
+    borderTopRightRadius: 50,
   },
+
   Modal: {
     justifyContent: 'flex-end',
   },
@@ -253,8 +269,14 @@ export const styles = StyleSheet.create({
   },
 
   CardView: {
+    paddingLeft: 12,
     flexDirection: 'row',
     position: 'absolute',
+  },
+  TableCard: {
+    resizeMode: 'contain',
+    width: '18%',
+    // height: '100%',
   },
   SmallTableImg: {
     alignSelf: 'center',
