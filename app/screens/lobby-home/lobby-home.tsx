@@ -116,9 +116,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const getRightComponent = () => (
     <>
       <TouchableOpacity onPress={() => navigation.dispatch(jumpToCashier)}>
-        <IconHeader icon="wallet" style={styles.Icon} />
+        <IconHeader icon="header-wallet" color={colors.palette.white} size={24} style={styles.Icon} />
       </TouchableOpacity>
-      <IconHeader icon="notification" style={styles.Icon} />
+      <IconHeader icon="header-notification" color={colors.palette.white} size={24} style={styles.Icon} />
     </>
   )
 

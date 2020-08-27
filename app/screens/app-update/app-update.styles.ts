@@ -13,8 +13,7 @@ export const styles = StyleSheet.create({
 
   Container: {
     ...StyleSheet.absoluteFillObject,
-    // backgroundColor: colors.palette.white,
-    backgroundColor: colors.palette.blue,
+    backgroundColor: colors.palette.white,
     justifyContent: 'flex-end',
     alignItems: 'center',
   } as ViewStyle,

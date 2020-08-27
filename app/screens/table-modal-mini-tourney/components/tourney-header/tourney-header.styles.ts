@@ -2,6 +2,12 @@ import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
+  Arrow: {
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    // paddingTop: 9,
+    textAlign: 'center',
+  },
   Contents: {
     fontSize: 14,
     fontFamily: fonts.regular,

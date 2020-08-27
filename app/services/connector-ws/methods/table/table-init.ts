@@ -133,7 +133,7 @@ function extractData(this: TableConnector, response) {
   this.emit('gameInit', gameInitResponse)
   this.emit('seatInfo', seatInfo)
   this.emit('potInfo', potInfo)
-  this.emit('userTurn', util.timeRemainResponseHandler(response.timerResponse))
+  this.emit('userTurnRemainingTime', util.timeRemainResponseHandler(response.timerResponse))
   return true
 }
 

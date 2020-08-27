@@ -21,6 +21,7 @@ import Google from './assets/google-logo.svg'
 
 import { BetterInput, CardView } from '../../../../components'
 import { Otp } from '../../../guest-one-time-password/guest-one-time-password'
+import { colors, Icon } from '@theme'
 
 export interface AccountScreenProps {
 }

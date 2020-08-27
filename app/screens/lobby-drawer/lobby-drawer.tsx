@@ -11,20 +11,11 @@ import { LobbyDrawerProps } from './lobby-drawer.props'
 import { styles } from './lobby-drawer.styles'
 
 // TODO: Render all these icons using custom font
-import MyProfileIcon from './assets/my-profile.svg'
-import CashierIcon from './assets/cashier.svg'
-import PromotionsIcon from './assets/promotions.svg'
-import RewardsIcon from './assets/rewards.svg'
-import MyCareerIcon from './assets/my-career.svg'
-import MyTransactionsIcon from './assets/my-transactions.svg'
-import MyTicketsIcon from './assets/my-tickets.svg'
-import LeaderboardsIcon from './assets/leaderboards.svg'
 import HandHistoryIcon from './assets/hand-history.svg'
-import HelpDeskIcon from './assets/help-desk.svg'
-import ArrowIcon from './assets/arrow.svg'
 import config from '@config'
 
 import { IconAvatar } from '../../components'
+import { Icon } from '@theme'
 
 const userLevel = require('./assets/user-level.png')
 const bug = require('./assets/bug.png')
@@ -57,28 +48,28 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
           </View>
         </View>
         <View style={styles.ProfileArrow}>
-          <ArrowIcon/>
+          <Icon name={'lobby-drawer-arrow'} size={16}/>
         </View>
       </TouchableOpacity>
 
       <Divider style={styles.Divider}/>
 
       <ScrollView {...props}>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><MyProfileIcon/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-my-profile'} size={20}/><Text
           style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><CashierIcon/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-cashier'} size={20}/><Text
           style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><PromotionsIcon/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-promotion'} size={20}/><Text
           style={styles.MenuItemText}>Promotions & Offers</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><RewardsIcon/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-rewards'} size={20}/><Text
           style={styles.MenuItemText}>Rewards</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><MyCareerIcon/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-my-career'} size={20}/><Text
           style={styles.MenuItemText}>My Career</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><MyTransactionsIcon/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-my-transactions'} size={20}/><Text
           style={styles.MenuItemText}>My Transactions</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><MyTicketsIcon/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-my-tickets'} size={20}/><Text
           style={styles.MenuItemText}>My Tickets</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><LeaderboardsIcon/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-leaderboard'} size={20}/><Text
           style={styles.MenuItemText}>Leaderboards</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><HandHistoryIcon/><Text
           style={styles.MenuItemText}>Hand History</Text></TouchableOpacity>
@@ -91,9 +82,9 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       {config.IS_RELEASE ? (
         <View style={styles.HelpContainer}>
           <View style={styles.HelpIconText}>
-            <HelpDeskIcon/>
+            <Icon name={'lobby-drawer-help-desk'} size={20}/>
             <Text style={styles.HelpText}>Helpdesk</Text>
-            <ArrowIcon style={styles.HelpArrow} width={10} height={10}/>
+            <Icon style={styles.HelpArrow} name={'lobby-drawer-arrow'} size={10}/>
           </View>
           <Text style={styles.AppVersionText}>
             App Version: {getVersion(true)}
@@ -104,7 +95,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
           <View style={styles.HelpIconText}>
             <Image style={styles.BugIcon} source={bug} />
             <Text style={styles.HelpText}>Debug screen </Text>
-            <ArrowIcon style={styles.HelpArrow} width={10} height={10}/>
+            <Icon style={styles.HelpArrow} name={'lobby-drawer-arrow'} size={10}/>
           </View>
           <Text style={styles.AppVersionText}>
               Version: {getVersion()}

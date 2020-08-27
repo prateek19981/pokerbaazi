@@ -11,10 +11,8 @@ import { useStores } from '@models'
 import { styles } from './home-tourney-details.styles'
 import Presets from './home-tourney-details.presets'
 
-import { colors } from '@theme'
-import { CardView, IconHeader, ScreenHeader } from '../../components'
-
-import ArrowForwardIcon from './assets/icon/ios-arrow-forward.svg'
+import { colors, Icon } from '@theme'
+import { CardView, IconCard, IconHeader, ScreenHeader } from '../../components'
 
 const satellitesIcon = require('./assets/satellites.png')
 const gameCardsIcon = require('./assets/game-cards.png')
@@ -108,7 +106,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                 onPress={() => navigation.navigate('HomeTourneyDetailsModal')}
               >
                 <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
-                <ArrowForwardIcon height={16} width={16} color={colors.palette.white} />
+                <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white}/>
               </TouchableOpacity>
             </View>
           )}
@@ -132,7 +130,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       height={customProps.dropDownHeight}
       width={customProps.dropDownWidth}
     >
-      <IconHeader icon="question" style={[styles.Icon, styles.IconQuestion]} />
+      <IconHeader icon="header-question" color={colors.palette.white} size={24} style={[styles.Icon, styles.IconQuestion]} />
     </Tooltip>
   )
 

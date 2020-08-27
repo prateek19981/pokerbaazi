@@ -10,30 +10,32 @@ export const tableActions = self => {
 
   const resetBadge = () => self.currentUserActionInfo && (self.currentUserActionInfo.lastUserTurnAction = null)
 
-  const emitDataToAnimationApi = ({ uiEvent, dataHandler, updateModel }: any, data: any) => {
-    switch (uiEvent) {
+  const emitDataToAnimationApi = (tableMethod, { uiEvent, dataHandler, updateModel }: any, data: any) => {
+    switch (tableMethod) {
       case TABLE_METHODS.GAME_READY:
         tableConnector.emit(TABLE_EVENTS.DEAL_CARDS, {
           seatIndices: data,
           numberOfCards: getNumberOfCards(self.gameType),
         })
         break
-      case TABLE_METHODS.USER_TURN:
-        if (
-          self.prvTimerName === data.timerName &&
-          self.timeCounter > data.timeCounter &&
-          self.prvWhoseTurn === data.whoseTurn
-        ) {
-          break
+      case TABLE_METHODS.USER_TURN_REMAINING_TIME:
+        if (data) {
+          if (
+            self.prvTimerName === data.timerName &&
+            self.timeCounter > data.timeCounter &&
+            self.prvWhoseTurn === data.whoseTurn
+          ) {
+            break
+          }
+          tableConnector.emit(TABLE_EVENTS.SHOW_SPINNER, {
+            seatId: data.whoseTurn,
+            timerName: data.timerName,
+            time: data.timeCounter,
+          })
+          self.prvTimerName = data.timerName
+          self.timeCounter = data.timeCounter
+          self.prvWhoseTurn = data.whoseTurn
         }
-        tableConnector.emit(TABLE_EVENTS.SHOW_SPINNER, {
-          seatId: data.whoseTurn,
-          timerName: data.timerName,
-          time: data.timeCounter,
-        })
-        self.prvTimerName = data.timerName
-        self.timeCounter = data.timeCounter
-        self.prvWhoseTurn = data.whoseTurn
         break
       case TABLE_METHODS.DEALER_CARDS:
         tableConnector.emit(TABLE_EVENTS.REVEAL_CARDS, getDealerCards(data))
@@ -48,7 +50,7 @@ export const tableActions = self => {
         })
         tableConnector.emit(TABLE_EVENTS.COLLECT_CHIPS)
         break
-      case TABLE_METHODS.SEAT: {
+      case TABLE_METHODS.USER_TURN: {
         const action = data.currentUserActionInfo.lastUserTurnAction
         if ([TABLE_EVENTS.CALL, TABLE_EVENTS.ALL_IN, TABLE_EVENTS.RAISE].includes(action)) {
           tableConnector.emit(TABLE_EVENTS.BET_CHIPS, {
@@ -74,7 +76,7 @@ export const tableActions = self => {
 
   const populateFieldsFromResponse = (identifier: string, data: any) => {
     if (!data) return
-    eventsWithAnimation[identifier] && self.emitDataToAnimationApi(eventsWithAnimation[identifier], data)
+    // eventsWithAnimation[identifier] && self.emitDataToAnimationApi(eventsWithAnimation[identifier], data)
     try {
       for (const [key, value] of Object.entries(data)) {
         if (key === 'totalPotAmount' && value === null) continue
@@ -172,8 +174,8 @@ export const tableActions = self => {
       }
     })
 
-    Object.keys(eventsWithAnimation).forEach(eventKey => {
-      tableConnector.on(eventKey, data => self.emitDataToAnimationApi(eventsWithAnimation[eventKey], data))
+    Object.entries(eventsWithAnimation).forEach(entry => {
+      tableConnector.on(entry[0], data => self.emitDataToAnimationApi(entry[0], entry[1], data))
     })
   })
 

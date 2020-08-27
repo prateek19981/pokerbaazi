@@ -6,7 +6,7 @@ export const CashGamesListStub: React.FunctionComponent = props => {
 
   const screenTitle = 'Cash Games'
 
-  const headerLinks = [{ icon: 'question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } }]
+  const headerLinks = [{ icon: 'header-question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } }]
 
   const screenLinks = [
     { title: 'Open Filters Modal', name: 'FilterModal' },

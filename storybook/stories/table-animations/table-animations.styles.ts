@@ -1,11 +1,16 @@
 import { StyleSheet } from 'react-native'
 import { colors } from '@theme'
 export const styles = StyleSheet.create({
-  Conteiner: {
+  Container: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.palette.black
+  },
+  Content: {
+    width: '100%',
+    height: 300,
+    marginTop: 300,
   },
   Row: {
     flexDirection: 'row',

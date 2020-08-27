@@ -38,22 +38,15 @@ function Badge () {
     [[ $(uname) -eq "Darwin" ]] && NL=$'\\\n' || NL="\n"
     if [ "$1" == 'Progress' ]
     then
-        sed  -i "" '2,9d' README.md 
-        sed  -i "" '2a\
-        []: # (BADGE PROGRESS)\
-        []: # (BADGE IPA)\
-        []: # (BADGE APK)\
-        \
-        ' README.md
-        body="$(Shields 'BADGE_PROGRESS' 'build' 'progress' 'orange')"
-        sed -i "" "s#\[.*(BADGE PROGRESS)#${body}#g"  README.md
+        sed  -i "" -e "/\[.*(BADGE START)/,/\[.*(BADGE END)/{//!d;};" README.md
+        body="$(Shields 'BADGE_PROGRESS' 'build'  "$(BooleanString $2 'progress' 'failed')" "$(BooleanString $2 'orange' 'red')")" 
     else
-        sed  -i "" '/\[BADGE_PROGRESS\]/d' README.md 
+        sed  -i "" '/\[BADGE_PROGRESS\]/d' README.md
         deploy=$(Shields 'BADGE_IPA' 'deploy' "$(BooleanString $2 'success' 'failed')" "$(BooleanString $2 'green' 'red')")
         test=$(Shields 'BADGE_IPA' 'test' "$(BooleanString $3 'success' 'failed')" "$(BooleanString $3 'green' 'red')")
-        body="$1:${NL}$deploy${NL}$test${NL}"
-        sed -i "" "s#\[.*(BADGE $1)#${body}#g"  README.md
+        body="$1:${NL}$deploy${NL}$test"
     fi
+    sed  -i "" "/\[.*(BADGE START)/a${NL}${body}${NL}${NL}" README.md
 }
 
 function Push()

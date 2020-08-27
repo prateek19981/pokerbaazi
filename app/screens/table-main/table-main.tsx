@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { Device, hash } from '@utils'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import last from 'lodash/last'
 import { LobbyReconnectingLoader } from '@components'
 import { styles } from './table-main.styles'
@@ -23,17 +23,18 @@ export interface TableMainProps {
       serverId: number
       tournamentId: number
       gameType: number
+      lobbyId: number
     }
   }
 }
 
 export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) => {
-  const { roomId, serverId, tournamentId, gameType } = route.params
+  const { roomId, serverId, tournamentId, gameType, lobbyId } = route.params
 
   const store = useStores()
   const navigation = useNavigation()
 
-  const [tablesIds, setTablesIds] = useState([])
+  const [tablesIds, setTablesIds] = useState([store.getTableConnectorId(roomId, tournamentId, serverId, lobbyId)])
   const [isInternetConnection, setInternetConnection] = useState(true)
 
   const self = useRef({
@@ -46,15 +47,16 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
   useEffect(() => {
     (async () => {
       try {
-        const tableId = await store.createGameTableConnection(roomId, tournamentId, serverId, gameType)
-        setTablesIds([String(tableId)])
+        await store.createGameTableConnection(roomId, tournamentId, serverId, gameType)
       } catch (error) {
         console.error('Error at createGameTableConnection: ', error)
       }
-      NetInfo.addEventListener(networkInfo => {
-        setInternetConnection(networkInfo.isConnected && networkInfo.isInternetReachable)
-      })
     })()
+
+    NetInfo.addEventListener(networkInfo => {
+      setInternetConnection(networkInfo.isConnected && networkInfo.isInternetReachable)
+    })
+
     return () => {
       if (self.timer) {
         clearTimeout(self.timer)
@@ -101,18 +103,17 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
         style={styles.Container}
         edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
       >
-        {!!tablesIds.length && (
-          <Tab.Navigator tabBar={props => <TabBar {...props} onCreateTable={onCreateSimilarTable} />}>
-            {tablesIds.map((tableId, index) => (
-              <Tab.Screen
-                key={`table-${index}`}
-                name={getTableName(tableId)}
-                initialParams={{ tableId }}
-                component={Table}
-              />
-            ))}
-          </Tab.Navigator>
-        )}
+        <Tab.Navigator tabBar={props => <TabBar {...props} onCreateTable={onCreateSimilarTable} />}>
+          {tablesIds.map((tableId, index) => (
+            <Tab.Screen
+              key={`table-${index}`}
+              name={getTableName(tableId)}
+              initialParams={{ tableId }}
+              component={Table}
+            />
+          ))}
+        </Tab.Navigator>
+
         <ProgressCircle progressPercents={75} />
         {!isInternetConnection && <LobbyReconnectingLoader />}
       </SafeAreaView>

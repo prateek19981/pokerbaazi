@@ -65,11 +65,11 @@ const Drawer = createDrawerNavigator()
 const LobbyTabsNavigator = () => {
   return (
     <LobbyTabs.Navigator tabBarOptions={tabBarOptions}>
-      <LobbyTabs.Screen name="Home" component={LobbyHome} options={getTabOptions('home', 'Home')}/>
-      <LobbyTabs.Screen name="Rewards" component={LobbyRewardsStub} options={getTabOptions('rewards', 'Rewards')}/>
-      <LobbyTabs.Screen name="Explore" component={LobbyExploreStub} options={getTabOptions('explore', 'Explore')}/>
-      <LobbyTabs.Screen name="Cashier" component={CashierMain} options={getTabOptions('cashier', 'Cashier')}/>
-      <LobbyTabs.Screen name="More" component={LobbyMoreStub} options={getTabOptions('more', 'More')}/>
+      <LobbyTabs.Screen name="Home" component={LobbyHome} options={getTabOptions('footer-home', 'Home')}/>
+      <LobbyTabs.Screen name="Rewards" component={LobbyRewardsStub} options={getTabOptions('footer-rewards', 'Rewards')}/>
+      <LobbyTabs.Screen name="Explore" component={LobbyExploreStub} options={getTabOptions('footer-explore', 'Explore')}/>
+      <LobbyTabs.Screen name="Cashier" component={CashierMain} options={getTabOptions('footer-cashier', 'Cashier')}/>
+      <LobbyTabs.Screen name="More" component={LobbyMoreStub} options={getTabOptions('footer-more', 'More')}/>
     </LobbyTabs.Navigator>
   )
 }

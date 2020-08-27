@@ -4,10 +4,7 @@ import { Input } from 'react-native-elements'
 import trim from 'lodash/trim'
 import isString from 'lodash/isString'
 
-import { colors } from '@theme'
-
-import PasswordVisibleIcon from './assets/password-visible-icon.svg'
-import PasswordInvisibleIcon from './assets/password-invisible-icon.svg'
+import { colors, Icon } from '@theme'
 
 import { BetterInputProps } from './better-input.props'
 import { styles } from './better-input.styles'
@@ -45,11 +42,11 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     useNativeDriver: true,
   }
 
-  const onChangeFocus = (value) => {
+  const onChangeFocus = value => {
     if (!isValue) {
       Animated.timing(animatedValue, {
         toValue: value ? 1 : 0,
-        ...animatedConfig
+        ...animatedConfig,
       }).start(() => {
         setFocused(value)
       })
@@ -61,7 +58,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       if (autoFocus) {
-        setTimeout(() => amountRef.current.focus(), 600)
+        setTimeout(() => amountRef.current && amountRef.current.focus(), 600)
       }
     })
     return () => task.cancel()
@@ -71,7 +68,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     if (isValue) {
       Animated.timing(animatedValue, {
         toValue: 1,
-        ...animatedConfig
+        ...animatedConfig,
       }).start()
     }
   }, [value])
@@ -79,6 +76,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   useEffect(() => {
     animatedValue.setValue(1)
     if (defaultValue) {
+      // @ts-ignore
       setValue(defaultValue)
     }
   }, [defaultValue])
@@ -117,7 +115,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     if (secureTextEntry) {
       return (
         <TouchableOpacity hitSlop={styles.HitSlop} style={styles.EyeIcon} onPress={() => setSecureEntry(!secureEntry)}>
-          {secureEntry ? <PasswordInvisibleIcon width={18} /> : <PasswordVisibleIcon width={18} />}
+          {secureEntry ? <Icon name={'password-invisible-icon'} size={18} color={colors.palette.grey7b}/> : <Icon name={'password-visible-icon'} size={18} color={colors.palette.grey7b}/>}
         </TouchableOpacity>
       )
     }
@@ -126,10 +124,12 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   }
 
   const renderLeftIcon = () => {
-    return !!leftIcon && (
-      <Animated.View style={{ opacity: animatedValue, transform: [{ scale: animatedValue }] }}>
-        {isString(leftIcon) ? <Text style={styles.PhoneCode}>{leftIcon}</Text> : leftIcon}
-      </Animated.View>
+    return (
+      !!leftIcon && (
+        <Animated.View style={{ opacity: animatedValue, transform: [{ scale: animatedValue }] }}>
+          {isString(leftIcon) ? <Text style={styles.PhoneCode}>{leftIcon}</Text> : leftIcon}
+        </Animated.View>
+      )
     )
   }
 

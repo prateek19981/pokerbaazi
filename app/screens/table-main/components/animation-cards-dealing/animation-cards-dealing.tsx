@@ -1,58 +1,74 @@
 import * as React from 'react'
-import { forwardRef, memo, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated } from 'react-native'
+import { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { Animated, View } from 'react-native'
+import { CardDeal } from './components/card'
 import CardsDealingProps from './animation-cards-dealing.props'
-import { styles } from './animation-cards-dealing.styles'
+import { styles, userCoordenates } from './animation-cards-dealing.styles'
 import { hash } from '@utils'
 
-export const AnimationCardsDealing: React.FunctionComponent<CardsDealingProps> = memo(
+const cardCount = 4
+
+export const AnimationCardsDealing: React.FunctionComponent<any> = memo(
   forwardRef((props, ref) => {
-    const { userPosition, delay } = props
+    const cardsDealtRefs = useRef([]).current
+    const [userPositionId, setUserPositionId] = useState(0)
+    const [userCards, setUserCards] = useState([])
+    const [userOpenedCards, setOpenedUserCards] = useState([])
 
-    const animation = useRef(new Animated.Value(0)).current
-
-    const renderCard = useMemo(() => {
-      const startX = 0
-      const startY = 0
-      const endX = userPosition.x
-      const endY = userPosition.y
-
-      const cardPositionX = animation.interpolate({
-        inputRange: [0, 1],
-        outputRange: [startX, endX],
-      })
-      const cardPositionY = animation.interpolate({
-        inputRange: [0, 1],
-        outputRange: [startY, endY],
-      })
-      const angle = animation.interpolate({
-        inputRange: [0, 0.5, 1],
-        outputRange: ['0deg', '-7.5deg', '0deg']
-      })
-
-      const transform = {
-        transform: [{ translateX: cardPositionX }, { translateY: cardPositionY }, { rotate: angle }],
+    const cardsArray = useMemo(() => {
+      const result = []
+      let cardShift = 0
+      const isCurrentPlayer = userPositionId === 3
+      for (let i = 0; i < userCards.length; i++) {
+        cardShift += userCards[i] !== 'BK' ? 30 : 7
+        result.push(
+          <CardDeal
+            key={`animation-${i}`}
+            ref={ref => cardsDealtRefs.push(ref)}
+            userPosition={userCoordenates(userPositionId)}
+            cardShift={cardShift}
+            cardFace={userCards[i]}
+            userOpenedCards={userOpenedCards}
+            isCurrentPlayer={isCurrentPlayer}
+            delay={300 * i}
+          />)
       }
+      return result
+    }, [userPositionId, userCards, userOpenedCards])
 
-      return (<Animated.View style={[styles.CardDealingAvatar, transform]} />)
-    }, [])
+    const dealCards = (time, cards) => {
+      setUserCards(cards.cards)
+      setUserPositionId(cards.userPositionId)
+      cardsDealtRefs.forEach((item) => {
+        if (item) item.startCardsDealing(100, 5)
+      })
+    }
 
-    useImperativeHandle(ref, () => ({
-      startCardsDealing(amount, index) {
-        Animated.timing(animation, {
-          toValue: 1,
-          duration: 800,
-          delay,
-          useNativeDriver: true,
-        }).start(({ finished }) => {
-          // animation.setValue(0)
-        })
-      },
-      resetCardsDealing() {
-        animation.setValue(0)
+    const openCards = (time, userPositionId, cards) => {
+      setOpenedUserCards(cards)
+      cardsDealtRefs.forEach((item) => {
+        if (item) item.startOpenCards(time, cards)
+      })
+    }
+
+    const resetCards = () => {
+      cardsDealtRefs.forEach((item) => {
+        if (item) item.resetCardsDealing()
+      })
+    }
+
+    useImperativeHandle(ref, () => {
+      return {
+        dealCards,
+        openCards,
+        resetCards,
       }
-    }))
+    })
 
-    return (renderCard)
+    return (
+      <>
+        {cardsArray}
+      </>
+    )
   }),
 )
