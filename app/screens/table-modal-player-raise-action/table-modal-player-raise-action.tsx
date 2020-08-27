@@ -11,7 +11,7 @@ import {
 } from 'react-native'
 import { colors, fonts } from '@theme'
 import { RangeSlider, SwipeModal } from '@components'
-import { styles } from './table-modal-player-action.styles'
+import { styles } from './table-modal-player-raise-action.styles'
 import { TableModalPlayerRaiseActionProps } from './table-modal-player-raise-action.props'
 import { getTableSettingsAsync, saveTableSettingsAsync, useStores } from '@models'
 import { Button, Input } from 'react-native-elements'
