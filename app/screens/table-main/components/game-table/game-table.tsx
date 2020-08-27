@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react'
 import { View } from 'react-native'
 import { useStores } from '@models'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
-import { styles } from './table.styles'
+import { styles } from './game-table.styles'
 import { observer } from 'mobx-react-lite'
 
 export interface TableProps {
@@ -38,7 +38,7 @@ const animationEvent = [
   'showDealerCards',
 ]
 
-export const Table: React.FunctionComponent<TableProps> = observer(({ route }) => {
+export const GameTable: React.FunctionComponent<TableProps> = observer(({ route }) => {
   const store = useStores()
   const { tableId } = route.params
   const table = store.GameTables.get(tableId)

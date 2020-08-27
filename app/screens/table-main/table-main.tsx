@@ -8,8 +8,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import last from 'lodash/last'
 import { LobbyReconnectingLoader } from '@components'
 import { styles } from './table-main.styles'
-import { TabBar, Table } from './components'
-import ProgressCircle from './components/progress-circle/progress-circle'
+import { TabBar, GameTable, ProgressCircle } from './components'
 import NetInfo from '@react-native-community/netinfo'
 
 const Tab = createMaterialTopTabNavigator()
@@ -109,7 +108,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
               key={`table-${index}`}
               name={getTableName(tableId)}
               initialParams={{ tableId }}
-              component={Table}
+              component={GameTable}
             />
           ))}
         </Tab.Navigator>

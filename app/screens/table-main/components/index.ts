@@ -1,5 +1,3 @@
-export * from './tab-bar/tab-bar'
-export * from './table/table'
 export * from './animation-open-cards/animation-open-cards'
 export * from './animation-player-image/animation-player-image'
 export * from './animation-player-badge/animation-player-badge'
@@ -8,3 +6,7 @@ export * from './animation-cards-dealing/animation-cards-dealing'
 export * from './animation-timing/animation-timing'
 export * from './animation-winner/animation-winner'
 export * from './animation-dealer/dealer'
+
+export * from './progress-circle/progress-circle'
+export * from './tab-bar/tab-bar'
+export * from './game-table/game-table'

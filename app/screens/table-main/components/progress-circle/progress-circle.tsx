@@ -6,9 +6,10 @@ import images from './assets'
 import { colors } from '@theme'
 
 interface Props {
-    progressPercents: number
+  progressPercents: number
 }
-const ProgressCircle: React.FunctionComponent<Props> = forwardRef((props: Props, ref) => {
+
+export const ProgressCircle: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
   const {
     progressPercents
   } = props
@@ -26,6 +27,5 @@ const ProgressCircle: React.FunctionComponent<Props> = forwardRef((props: Props,
       </AnimatedCircularProgress>
     </View>
   )
-})
+}))
 
-export default memo(ProgressCircle)
