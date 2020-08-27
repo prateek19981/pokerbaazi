@@ -1,4 +1,4 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, ViewStyle, ImageStyle } from 'react-native'
 import { colors } from '@theme'
 
 const scale = 1
@@ -13,7 +13,9 @@ export const styles = StyleSheet.create({
     height: 20 * scale,
     width: 14 * scale,
   },
-  buttonStyle: {
-    marginTop: 5,
-  }
+  IconCard: {
+    height: 20,
+    width: 15,
+    position: 'absolute'
+  } as ImageStyle
 })

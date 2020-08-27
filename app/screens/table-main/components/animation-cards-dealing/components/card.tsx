@@ -3,13 +3,13 @@ import { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } from 'rea
 import { Animated } from 'react-native'
 import { styles } from './card.styles'
 import { IconCard } from '@components'
-import { userCoordenates } from '../animation-cards-dealing.styles'
 
 interface CardDealProps {
   ref?: Ref<{ startCardsDealing: any, startOpenCards: any, resetCardsDealing: any }>
   userPosition?: { x: number, y: number }
   delay?: number
   cardShift?: number
+  cardScale?: number
   isCurrentPlayer?: boolean
   cardFace?: string
   userOpenedCards?: Array<string>
@@ -17,7 +17,7 @@ interface CardDealProps {
 
 export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
   forwardRef((props, ref) => {
-    const { userPosition, cardFace, isCurrentPlayer, cardShift, delay, userOpenedCards } = props
+    const { userPosition, cardFace, isCurrentPlayer, cardShift, cardScale, delay, userOpenedCards } = props
     const animationDeal = useRef(new Animated.Value(0)).current
     const animationOpen = useRef(new Animated.Value(0)).current
 
@@ -49,6 +49,11 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
         outputRange: [1, 0],
       })
 
+      const opacityBKCards = animationOpen.interpolate({
+        inputRange: [0, 1],
+        outputRange: [1, 0]
+      })
+
       const scaleOpenCards = animationOpen.interpolate({
         inputRange: [0, 1],
         outputRange: [0, 2],
@@ -61,6 +66,7 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
           { rotate: angle },
           { scale: isCurrentPlayer ? scalePlayerCard : scaleBKCards },
         ],
+        opacity: opacityBKCards
       }
 
       const transformOpenCards = {
@@ -70,16 +76,17 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
           { rotate: angle },
           { scale: scaleOpenCards },
         ],
+        opacity: animationOpen
       }
 
       return (
         <>
           <Animated.View style={transform}>
-            <IconCard style={{ height: 20, width: 15, position: 'absolute' }} card={cardFace}/>
+            <IconCard style={styles.IconCard} card={cardFace}/>
           </Animated.View>
           <Animated.View style={transformOpenCards}>
             {
-              userOpenedCards.map((face) => (<IconCard key={`icon-${face}`} style={{ height: 20, width: 15, position: 'absolute' }} card={face}/>))
+              userOpenedCards.map((face) => (<IconCard key={`icon-${face}`} style={styles.IconCard} card={face}/>))
             }
           </Animated.View>
         </>
