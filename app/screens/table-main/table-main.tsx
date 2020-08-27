@@ -57,7 +57,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
     })
 
     return () => {
-      store.resetGameTables()
+      // store.resetGameTables()
     }
   }, [])
 

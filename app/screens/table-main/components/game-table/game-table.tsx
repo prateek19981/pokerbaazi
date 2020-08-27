@@ -89,7 +89,7 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
   }
 
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       similarTableFound &&
         (timer = setTimeout(async () => {
           if (index === 0) await joinTableHandler()
