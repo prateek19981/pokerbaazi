@@ -4,12 +4,23 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { colors } from '@theme'
 import { UseCase } from '../../views'
 
+const positionsArray = [
+  { x: 0, y: 0 },
+  { x: 10, y: 40 },
+  { x: 20, y: 20 },
+  { x: 10, y: 25 },
+  { x: 20, y: 40 },
+  { x: 30, y: 30 },
+  { x: 40, y: 20 },
+  { x: 30, y: 0 }
+]
+
 export const SpinnerStory: FunctionComponent = props => {
   const spinnerRef = useRef(null)
-  const spinnerPosition = { x: 0, y: 0 }
+  const timestamp = 3000
 
-  const spinner = (time, position, onAnimationStart, onAnimationEnd) => {
-    spinnerRef.current && spinnerRef.current.startTimerAnimation(time, position, onAnimationStart, onAnimationEnd)
+  const spinner = (time, userPositionId, seconds) => {
+    spinnerRef.current && spinnerRef.current.showTiming(time, userPositionId, seconds)
   }
 
   const spinnerAbort = () => {
@@ -22,10 +33,15 @@ export const SpinnerStory: FunctionComponent = props => {
   return (
     <UseCase text="Spinner">
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <Spinner ref={spinnerRef}/>
+        <Spinner
+          ref={spinnerRef}
+          userPositions={positionsArray}
+          onAnimationStart={spinnerAnimationStartCallBack}
+          onAnimationEnd={spinnerAnimationEndCallback}
+        />
         <View style={{ width: '100%', flexDirection: 'row', justifyContent: 'center' }}>
           <TouchableOpacity
-            onPress={() => spinner(12, spinnerPosition, spinnerAnimationStartCallBack, spinnerAnimationEndCallback)}
+            onPress={() => spinner(timestamp, 0, 12)}
             style={{
               marginHorizontal: 5,
               paddingHorizontal: 5,
