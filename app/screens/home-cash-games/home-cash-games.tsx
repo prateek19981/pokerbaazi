@@ -86,6 +86,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
       <ScreenHeader
         rightComponent={getRightComponent()}
         title={customProps.title}
+        showTitleDropDown
       />
       <FilterButtons filterDetails={store.CashGameStore.groups.filterDetails} />
       <View style={styles.ListContainer}>

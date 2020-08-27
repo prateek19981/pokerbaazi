@@ -25,8 +25,8 @@ const drawerContentOptions = {
 }
 
 const tabBarOptions = {
-  activeTintColor: '#041B67',
-  inactiveTintColor: 'gray',
+  activeTintColor: colors.palette.blue04,
+  inactiveTintColor: colors.palette.gray,
   allowFontScaling: false,
   showLabel: false,
   adaptive: false,
@@ -53,7 +53,7 @@ const tabBarOptions = {
 const getTabOptions = (icon, label) => {
   return {
     tabBarIcon: ({ focused }) => <>
-      <IconFooter style={tabBarOptions.iconStyle} icon={icon} active={focused}/>
+      <IconFooter style={tabBarOptions.iconStyle} icon={icon} active={focused} />
       <Text style={[tabBarOptions.labelStyle, { color: focused ? tabBarOptions.activeTintColor : tabBarOptions.inactiveTintColor }]}>{label}</Text>
     </>,
   }

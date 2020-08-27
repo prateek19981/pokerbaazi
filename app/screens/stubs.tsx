@@ -55,7 +55,7 @@ export const CashGamesListItemModalStub: React.FunctionComponent = props => {
 
   const screenTitle = 'Cash Game Details'
 
-  const headerLinks = [{ icon: 'question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } }]
+  const headerLinks = [{ icon: 'header-question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } }]
 
   const screenLinks = [
     { title: 'Open Satellites', name: 'TourneysSatellitesScreen' },
@@ -79,7 +79,7 @@ export const CashierAddCashStub: React.FunctionComponent = props => {
 
   const screenTitle = 'Add Cash'
 
-  const headerLinks = [{ icon: 'question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } }]
+  const headerLinks = [{ icon: 'header-question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } }]
 
   const screenLinks = [{ title: 'Go Back to Lobby', name: 'LobbyNavigator' }]
 
@@ -101,7 +101,7 @@ export const CashierVerificationStub: React.FunctionComponent = props => {
   const screenTitle = 'Verification'
 
   const headerLinks = [
-    { icon: 'question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
+    { icon: 'header-question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
   ]
 
   const screenLinks = [{ title: 'Go Back to Lobby', name: 'LobbyNavigator' }]
@@ -123,7 +123,7 @@ export const CashierTransactionsStub: React.FunctionComponent = props => {
   const screenTitle = 'My Transactions'
 
   const headerLinks = [
-    { icon: 'question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
+    { icon: 'header-question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
   ]
 
   const screenLinks = [{ title: 'Go Back to Lobby', name: 'LobbyNavigator' }]
@@ -146,7 +146,7 @@ export const CashierWithdrawStub: React.FunctionComponent = props => {
   const screenTitle = 'Withdraw'
 
   const headerLinks = [
-    { icon: 'question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
+    { icon: 'header-question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
   ]
 
   const screenLinks = [{ title: 'Go Back to Lobby', name: 'LobbyNavigator' }]
@@ -264,7 +264,7 @@ export const LobbyCashierStub: React.FunctionComponent = props => {
   const screenTitle = 'Lobby Cashier'
 
   const headerLinks = [
-    { icon: 'question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
+    { icon: 'header-question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
   ]
 
   const screenLinks = [
@@ -290,7 +290,7 @@ export const LobbyExploreStub: React.FunctionComponent = props => {
   const screenTitle = 'Lobby Explore'
 
   const headerLinks = [
-    { icon: 'question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
+    { icon: 'header-question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
   ]
 
   const screenLinks = []
@@ -311,7 +311,7 @@ export const LobbyMoreStub: React.FunctionComponent = props => {
   const screenTitle = 'Lobby More'
 
   const headerLinks = [
-    { icon: 'question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
+    { icon: 'header-question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
   ]
 
   const screenLinks = []
@@ -332,7 +332,7 @@ export const LobbyRewardsStub: React.FunctionComponent = props => {
   const screenTitle = 'Lobby Rewards'
 
   const headerLinks = [
-    { icon: 'question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
+    { icon: 'header-question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
   ]
 
   const screenLinks = []
@@ -353,7 +353,7 @@ export const TourneysListStub: React.FunctionComponent = props => {
   const screenTitle = 'Tournament Details'
 
   const headerLinks = [
-    { icon: 'question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
+    { icon: 'header-question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
   ]
 
   const screenLinks = [
@@ -377,7 +377,7 @@ export const TourneysListItemModalStub: React.FunctionComponent = props => {
 
   const screenTitle = 'Tournament Details'
 
-  const headerLinks = [{ icon: 'question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } }]
+  const headerLinks = [{ icon: 'header-question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } }]
 
   const screenLinks = [
     { title: 'Open Satellites', name: 'TourneysSatellitesScreen' },
@@ -402,7 +402,7 @@ export const TourneysListSatelliteModalStub: React.FunctionComponent = props => 
   const screenTitle = 'Lobby Rewards'
 
   const headerLinks = [
-    { icon: 'question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
+    { icon: 'header-question', name: 'WebView', params: { title: 'Contact Us', uri: 'https://www.pokerbaazi.com/support' } },
   ]
 
   const screenLinks = []

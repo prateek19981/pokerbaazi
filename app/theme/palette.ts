@@ -18,6 +18,7 @@ export const palette = {
   greyDivider: '#144354',
   grey7b: '#7b7b7b',
   lightblue: '#208ef7',
+  gray: '#808080',
 
   whiteFF: '#FFFAFA',
 

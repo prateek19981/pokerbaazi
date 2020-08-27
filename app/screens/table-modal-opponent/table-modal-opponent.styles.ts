@@ -35,7 +35,9 @@ export const styles = StyleSheet.create({
   },
   PlayerIconStyle: {
     position: 'absolute',
-    zIndex: 3
+    zIndex: 3,
+    width: 52,
+    height: 52
   },
   InfoIconStyles: {
     position: 'absolute',

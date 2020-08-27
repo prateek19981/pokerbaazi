@@ -12,7 +12,7 @@ export const IconFooter: React.FunctionComponent<IconFooterProps> = (props) => {
 
   return (
     <View {...props} style={style}>
-      {IconName ? <Icon name={IconName} size={20} color={colors.palette.blue04}/> : null}
+      {IconName ? <Icon name={IconName} size={20} color={active ? colors.palette.blue04 : colors.palette.gray}/> : null}
     </View>
   )
 }

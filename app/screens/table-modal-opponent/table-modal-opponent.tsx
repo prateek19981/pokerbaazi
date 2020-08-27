@@ -291,7 +291,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
               </View>
             </View>
           </View>
-
+          {/* TODO: Need to uncomment once we have data from server */}
           {/* <View style={styles.StatisticHeader}> */}
           {/*  <TouchableOpacity */}
           {/*    activeOpacity={1} */}
