@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, View } from 'react-native'
+import { ActivityIndicator, Alert, View, TouchableOpacity, Image } from 'react-native'
 import { useStores } from '@models'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { styles } from './game-table.styles'
+import assets from './assets/table.images'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
@@ -119,6 +120,18 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
     }
   }, [table])
 
-  if (!loading) return <View style={styles.Container} />
-  else return <ActivityIndicator style={styles.Container} size="large" />
+  if (!loading) {
+    return (
+      <View style={styles.Container} >
+        <View style={styles.BottomMenu}>
+          <TouchableOpacity onPress={() => {}}>
+            <Image style={styles.BottomButton} source={assets.handHistory} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => {}}>
+            <Image style={styles.BottomButton} source={assets.playerChat} />
+          </TouchableOpacity>
+        </View>
+      </View>
+    )
+  } else return <ActivityIndicator style={styles.Container} size="large" />
 })

@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     backgroundColor: colors.transparent,
     height: 50,
-    paddingHorizontal: 5,
+    paddingHorizontal: 12,
     width: Device.windowWidth,
   },
   Icon: {

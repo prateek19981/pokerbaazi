@@ -1,15 +1,14 @@
 import React, { forwardRef, memo } from 'react'
 import { View, Image } from 'react-native'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
-import { styles } from './progress-circle.styles'
-import images from './assets'
+import { styles } from './honors.styles'
+import images from './assets/honors.images'
 import { colors } from '@theme'
 
 interface Props {
   progressPercents: number
 }
-
-export const ProgressCircle: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
+const Honors: React.FunctionComponent<Props> = forwardRef((props: Props, ref) => {
   const {
     progressPercents
   } = props
@@ -23,8 +22,10 @@ export const ProgressCircle: React.FunctionComponent<Props> = memo(forwardRef((p
         tintColor={colors.palette.yellowPC}
         backgroundColor={colors.palette.black1A}
       >
-        { () => <Image resizeMode={'contain'} style={styles.starImage} source={images.star} />}
+        { () => <images.star style={styles.starImage} />}
       </AnimatedCircularProgress>
     </View>
   )
-}))
+})
+
+export default memo(Honors)

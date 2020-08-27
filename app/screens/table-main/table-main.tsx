@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Alert, StatusBar } from 'react-native'
+import { Alert, StatusBar, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { Device, hash } from '@utils'
@@ -8,7 +8,8 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import last from 'lodash/last'
 import { LobbyReconnectingLoader } from '@components'
 import { styles } from './table-main.styles'
-import { TabBar, GameTable, ProgressCircle } from './components'
+import { TabBar, GameTable } from './components'
+import Honors from './components/honors/honors'
 import NetInfo from '@react-native-community/netinfo'
 
 const Tab = createMaterialTopTabNavigator()
@@ -93,7 +94,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
           ))}
         </Tab.Navigator>
 
-        <ProgressCircle progressPercents={75} />
+        <Honors progressPercents={75} />
         {!isInternetConnection && <LobbyReconnectingLoader />}
       </SafeAreaView>
     </>
