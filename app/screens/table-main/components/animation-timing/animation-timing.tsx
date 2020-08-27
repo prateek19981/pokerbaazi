@@ -2,131 +2,100 @@ import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, 
 import { Animated, Easing, Image, Text, View } from 'react-native'
 import images from './animation-timing.images'
 import { styles } from './animation-timing.styles'
-import { TimerText } from './component/timer-text'
+
+interface UserPosition {
+  x: number,
+  y: number
+}
 
 interface Props {
-  ref?: Ref<{ startTimerAnimation: any }>
-  onAnimationEnd?: () => void
+  ref?: Ref<{ showTiming: any }>,
+  onAnimationStart?: () => void
+  onAnimationEnd?: () => void,
+  userPositions: UserPosition[]
 }
 
 export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
-  const { onAnimationEnd } = props
-  const fadeOutDuration = 250
-  const position = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
-  const { current: spinner } = useRef<Animated.Value>(new Animated.Value(0))
-  const { current: spinnerAcc } = useRef<Animated.Value>(new Animated.Value(0))
-  const { current: fadeAnim } = useRef<Animated.Value>(new Animated.Value(0))
-  const { current: opacity } = useRef<Animated.Value>(new Animated.Value(1))
-  const timerID = useRef<number>(null)
+  const { onAnimationStart, onAnimationEnd, userPositions } = props
   const [spinnerOptions, setSpinnerOptions] = useState({
     time: 0,
-    onAnimationEnd: null,
-    onAnimationStart: null,
-    spinnerPosition: null
+    startAnimationFrom: 0,
+    seconds: 0,
+    userPositionId: 0,
+    maxValue: 0
   })
-
+  const fadeIn = 50
+  const fadeOut = 500
+  const { current: spinner } = useRef<Animated.Value>(new Animated.Value(spinnerOptions.startAnimationFrom))
+  const timerID = useRef<number>(null)
+  let timer
   const loaded = useRef(false)
-
-  const rotate = Animated.add(spinner, spinnerAcc).interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0deg', '360deg'],
-  })
-
+  const inputArray = []
+  const outputArray = []
   const [timerValue, setTimerValue] = useState(0)
-  const [isSpinnerShown, setSpinner] = useState(false)
 
   const progressInner = images.progressInnerGlow
   const progressOuter = images.progressOuterGlow
   const progress = images.progress
 
-  const spin = (duration, toValue) => {
-    spinnerOptions.onAnimationStart && spinnerOptions.onAnimationStart()
-    Animated.parallel([
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: 100,
-        useNativeDriver: true,
-      }),
-      Animated.sequence([
-        Animated.timing(spinner, {
-          easing: Easing.linear,
-          toValue: toValue - 8,
-          duration: duration - 8000 + fadeOutDuration,
-          useNativeDriver: true,
-        }),
-        Animated.parallel([
-          Animated.timing(spinnerAcc, {
-            easing: Easing.linear,
-            toValue: 8,
-            duration: 8000 + fadeOutDuration,
-            useNativeDriver: true,
-          }),
-          Animated.timing(spinner, {
-            easing: Easing.quad,
-            toValue: toValue,
-            duration: 8000 + fadeOutDuration,
-            useNativeDriver: true,
-          }),
-          Animated.timing(fadeAnim, {
-            toValue: 0,
-            delay: 7750,
-            duration: fadeOutDuration,
-            useNativeDriver: true,
-          }),
-        ]),
-      ]),
-    ]).start((state) => {
-      if (state.finished) {
-        spinnerOptions.onAnimationEnd && spinnerOptions.onAnimationEnd()
-        setSpinner(false)
+  const abort = useMemo(() => (callback) => {
+    clearInterval(timer)
+    spinner.setValue(0)
+    callback && callback()
+  }, [])
+
+  const spin = (toValue, duration) => {
+    Animated.timing(spinner, {
+      toValue: toValue,
+      duration: duration,
+      useNativeDriver: true,
+      easing: Easing.quad,
+    }).start(() => abort(null))
+  }
+
+  const fadeAnimation = () => {
+    if (loaded.current) {
+      return spinner.interpolate({
+        inputRange: [0, fadeIn, spinnerOptions.maxValue - fadeOut, spinnerOptions.maxValue],
+        outputRange: [0, 1, 1, 0]
+      })
+    }
+    return 0
+  }
+
+  const rotate = () => {
+    const toValue = spinnerOptions.maxValue / 1000
+    for (let i = 0; i < toValue; i++) {
+      inputArray.push(i * 1000)
+      if (toValue - i < 8) {
+        outputArray.push(`${360 * i + (10 * Math.pow(i - toValue + 8, 2)) / 2}deg`)
+      } else {
+        outputArray.push(`${360 * i}deg`)
       }
+    }
+    return spinner.interpolate({
+      inputRange: inputArray,
+      outputRange: outputArray,
     })
   }
 
-  // useEffect(() => {
-  //   if (timerValue > 0) {
-  //     const timer = setInterval(() => setTimerValue(timerValue - 1), 1000)
-  //     return () => clearInterval(timer)
-  //   }
-  //   return undefined
-  // }, [timerValue])
-
-  const abort = useMemo(() => (callback) => {
-    Animated.timing(opacity, {
-      toValue: 0,
-      duration: 500,
-      useNativeDriver: true,
-    }).start((state) => {
-      if (state.finished) {
-        setSpinner(false)
-        clearInterval(timerID.current)
-        spinner.setValue(0)
-        spinnerAcc.setValue(0)
-        fadeAnim.setValue(0)
-        setTimerValue(0)
-        opacity.setValue(1)
-        callback && callback()
-      }
-    })
-  }, [])
-
   const startAnimation = () => {
-    setSpinner(true)
-    const duration = spinnerOptions.time * 1000
-    const toValue = spinnerOptions.time
-    setTimerValue(toValue)
-    spin(duration, toValue)
+    const duration = Math.max((spinnerOptions.seconds * 1000 + fadeIn + fadeOut) - spinnerOptions.time, 0)
+    const toValue = spinnerOptions.maxValue
+    const timeLeft = spinnerOptions.seconds - (spinnerOptions.startAnimationFrom / 1000)
+    spin(toValue, duration)
+    setTimerValue(timeLeft)
   }
 
   useImperativeHandle(ref, () => ({
     abort,
-    startTimerAnimation(time, spinnerPosition, onAnimationStart, onAnimationEnd) {
-      position.setValue(spinnerPosition)
+    showTiming(time, userPositionId, seconds) {
       setSpinnerOptions({
         time,
-        spinnerPosition,
-        onAnimationStart,
-        onAnimationEnd
+        startAnimationFrom: time,
+        userPositionId,
+        seconds,
+        maxValue: seconds * 1000
       })
     },
   }))
@@ -139,27 +108,29 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
     }
   }, [spinnerOptions])
 
-  const spinnerComponent = useMemo(() => (
-    <Animated.View style={[styles.progress, { opacity: fadeAnim, transform: [{ rotate: rotate }] }]}>
-      {console.warn('spinner re-render')}
-      <Image source={progress} style={styles.progressImage} resizeMode={'contain'}/>
-      <Image source={progressOuter} style={styles.progressImage} resizeMode={'contain'}/>
-    </Animated.View>
-  ), [])
+  useEffect(() => {
+    if (timerValue > 0) {
+      timer = setInterval(() => setTimerValue(timerValue - 1), 1000)
+      return () => clearInterval(timer)
+    }
+    return undefined
+  }, [timerValue])
 
   return (
     <>
-      <Animated.View style={[styles.spinnerContainer, {
-        opacity: fadeAnim,
+      <Animated.View style={[styles.SpinnerContainer, {
+        opacity: fadeAnimation(),
         transform: [
-          { translateX: position.x },
-          { translateY: position.y }
-        ],
+          { translateX: userPositions[spinnerOptions.userPositionId].x },
+          { translateY: userPositions[spinnerOptions.userPositionId].y }
+        ]
       }]}>
-        {console.warn('timer re-render')}
-        <View style={styles.avatarFilter}/>
-        <TimerText timer={spinnerOptions.time} />
-        {spinnerComponent}
+        <View style={styles.AvatarFilter}/>
+        <Text style={styles.ProgressNumber}>{timerValue}</Text>
+        <Animated.View style={[styles.Progress, { opacity: fadeAnimation(), transform: [{ rotate: loaded.current && rotate() }] }]}>
+          <Image source={progress} style={styles.ProgressImage} resizeMode={'contain'}/>
+          <Image source={progressOuter} style={styles.ProgressImage} resizeMode={'contain'}/>
+        </Animated.View>
       </Animated.View>
     </>
   )

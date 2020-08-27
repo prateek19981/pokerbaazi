@@ -3,7 +3,7 @@ import { Animated, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Button } from 'react-native-elements'
 import { userCoordenates } from '../../../app/screens/table-main/components/animation-cards-dealing/animation-cards-dealing.styles'
-import { AnimationTiming, AnimationOpenCards, AnimationMoveChips, AnimationCardsDealing, AnimationWinner, AnimatedPlayerImage, AnimatedPlayerBadge } from '../../../app/screens/table-main/components'
+import { AnimationTiming, AnimationOpenCards, AnimationMoveChips, AnimationCardsDealing, AnimationWinner, AnimatedPlayerImage, AnimatedPlayerBadge, Dealer } from '../../../app/screens/table-main/components'
 import { userPositions, chipPositions, BankCoordinates } from '../../../app/screens/table-main/components/animation-chips-dealing/chip.style'
 
 import { styles } from "./table-animations.styles"
@@ -19,7 +19,7 @@ const cardsArr = [
 ]
 const winnerCount = 1
 const winnerTimestamp = 0
-const winnersPositions = [
+const usersPositions = [
   { x: 0, y: 0 },
   { x: 10, y: 40 },
   { x: 20, y: 20 },
@@ -49,6 +49,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const playerImageRef = useRef(null)
   const playerBadgeRef = useRef(null)
   const cardsBetRef = useRef(null)
+  const dealerRef = useRef(null)
   let dealCardsRef = useRef(null).current
   const cardsDealPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
   const winnerRefs = useRef([]).current
@@ -65,7 +66,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       result.push(<AnimationWinner
         key={`animation-${i}`}
         ref={ref => winnerRefs.push(ref)}
-        userPositions={winnersPositions}
+        userPositions={usersPositions}
         onAnimationStart={winnerAnimationStarted}
         onAnimationEnd={winnerAnimationFinished}
       />)
@@ -73,16 +74,29 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     return result
   }, [])
 
-  const spinner = (time, position, onAnimationStart, onAnimationEnd) => {
-    spinnerRef.current && spinnerRef.current.startTimerAnimation(time, position, onAnimationStart, onAnimationEnd)
+  const spinner = (time, userPositionId, seconds) => {
+    spinnerRef.current && spinnerRef.current.showTiming(time, userPositionId, seconds)
   }
 
   const spinnerAbort = () => {
     spinnerRef.current && spinnerRef.current.abort()
   }
 
+  const dealerShow = (time, dealPositionId) => {
+    dealerRef.current && dealerRef.current.show(time, dealPositionId)
+  }
+
+  const dealerHide = (time) => {
+    dealerRef.current && dealerRef.current.hide(time)
+  }
+
+  const dealerMove = (time, dealPositionId) => {
+    dealerRef.current && dealerRef.current.move(time, dealPositionId)
+  }
+
   const spinnerAnimationStartCallBack = () => console.log('spinner start')
   const spinnerAnimationEndCallback = () => console.log('spinner end')
+
 
   const onChangeUser = (time, user) => {
     playerImageRef.current.setUser(time, user)
@@ -207,7 +221,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             title="Start AnimationTiming"
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
-            onPress={() => spinner(12, spinnerPosition, spinnerAnimationStartCallBack, spinnerAnimationEndCallback)}
+            onPress={() => spinner(3000, 0, 12)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
@@ -284,6 +298,27 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
+          <Button
+            title="Dealer show"
+            onPress={() => dealerShow(0, 0)}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Dealer hide"
+            onPress={() => dealerHide(0)}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Dealer move"
+            onPress={() => dealerMove(0, 3)}
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
         </View>
       </View>
       <View style={styles.Content}>
@@ -306,7 +341,12 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           onCollectChipsFinished={(amount) => bankRef.startBankBumpAnimation(amount)}
         />
         <AnimationOpenCards ref={cardsBetRef} />
-        <AnimationTiming ref={spinnerRef}/>
+        <AnimationTiming
+          ref={spinnerRef}
+          userPositions={usersPositions}
+          onAnimationStart={spinnerAnimationStartCallBack}
+          onAnimationEnd={spinnerAnimationEndCallback}
+        />
         <AnimatedPlayerImage
           ref={playerImageRef}
           position={position}
@@ -315,6 +355,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <AnimatedPlayerBadge
           ref={playerBadgeRef}
           position={position}
+        />
+        <Dealer
+          ref={dealerRef}
+          dealPositions={usersPositions}
         />
       </View>
     </View>
