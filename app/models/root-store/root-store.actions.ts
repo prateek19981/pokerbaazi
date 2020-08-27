@@ -113,22 +113,21 @@ export const rootStoreActions = self => {
   })
 
   const logout = flow(function*() {
+    self.setData({
+      sessionId: '',
+      authToken: '',
+      userId: -1,
+      loginError: '',
+      isLoggedIn: false,
+      autoLogout: false,
+      isSessionVerified: true,
+    })
+
     try {
       const result = yield self.environment.api.logout('')
       yield self.lobbyConnector.logout()
-
       if (result.kind === 'ok') {
         yield removeLastUserDataAsync(SECURE_STORAGE_USER_DATA)
-
-        self.setData({
-          sessionId: '',
-          authToken: '',
-          userId: -1,
-          loginError: '',
-          isLoggedIn: false,
-          autoLogout: false,
-          isSessionVerified: true,
-        })
         getEnv(self).removeLobbyConnector()
       } else {
         self.setLoginError('error')

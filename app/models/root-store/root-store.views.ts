@@ -21,7 +21,7 @@ export const rootStoreViews = self => ({
   },
 
   get redirectRoute() {
-    if (self.isLoggedIn) return config.IS_RELEASE ? 'LobbyNavigator' : 'AppDebug'
+    if (self.isLoggedIn) return 'LobbyNavigator'
     if (self.autoLogout) return 'GuestAutoLogout'
     return config.IS_RELEASE ? 'GuestLoginUsername' : 'AppDebug'
   },
