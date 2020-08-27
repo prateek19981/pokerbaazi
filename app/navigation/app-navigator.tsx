@@ -58,6 +58,7 @@ import { Storybook } from '../../storybook'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import config from '@config'
+import { Device } from '@utils'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -121,8 +122,7 @@ export type RootParamList = {
 const Stack = createNativeStackNavigator<RootParamList>()
 
 const baseModalConfig: NativeStackNavigationOptions = {
-  stackPresentation: 'transparentModal',
-  contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
+  stackPresentation: Device.isIOS ? 'modal' : 'transparentModal'
 }
 
 const fadeModalConfig: NativeStackNavigationOptions = {

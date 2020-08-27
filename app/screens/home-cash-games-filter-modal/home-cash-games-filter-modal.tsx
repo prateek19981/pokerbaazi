@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
-import { Animated, Easing, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
+import { Animated, Easing, Text, TouchableOpacity, TouchableWithoutFeedback, StyleSheet, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CheckBox } from 'react-native-elements'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -114,6 +114,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
             <View key={i} style={styles.SelectionContainer}>
               <CheckBox
                 title={el.label}
+                textStyle={styles.SelectionTitle}
                 checkedIcon={<Icon name={'radio-checked'} size={20} color={colors.palette.blue04}/>}
                 uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.blue04}/>}
                 checkedColor={colors.palette.blue04}
@@ -135,7 +136,10 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
         {blindsFilterValues.map((title, index) => {
           const key = toLower(title)
           const isSelected = form.blinds[key]
-
+          const textStyle = StyleSheet.flatten([
+            styles.SelectionTitle,
+            !isSelected && styles.RadioButtonTitleSelected
+          ])
           return (
             <TouchableOpacity
               key={title}
@@ -148,13 +152,10 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
                 uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
                 checked={isSelected}
                 onPress={() => updateValue('blinds', !isSelected, key)}
+                containerStyle={styles.CheckBoxContainerStyle}
+                title={title}
+                textStyle={textStyle}
               />
-              <Text
-                suppressHighlighting={true}
-                style={[styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected]}
-              >
-                {title}
-              </Text>
             </TouchableOpacity>
           )
         })}
@@ -168,7 +169,10 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
         {gameTypeFilterValues.map((title, index) => {
           const key = toLower(title)
           const isSelected = form.gameType[key]
-
+          const textStyle = StyleSheet.flatten([
+            styles.SelectionTitle,
+            !isSelected && styles.RadioButtonTitleSelected
+          ])
           return (
             <TouchableOpacity
               key={index}
@@ -181,13 +185,10 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
                 uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
                 checked={isSelected}
                 onPress={() => updateValue('gameType', !isSelected, key)}
+                containerStyle={styles.CheckBoxContainerStyle}
+                title={title}
+                textStyle={textStyle}
               />
-              <Text
-                suppressHighlighting={true}
-                style={[styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected]}
-              >
-                {title}
-              </Text>
             </TouchableOpacity>
           )
         })}

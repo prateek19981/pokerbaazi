@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
-import { Animated, Easing, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
+import { Animated, Easing, Text, TouchableOpacity, TouchableWithoutFeedback, StyleSheet, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CheckBox } from 'react-native-elements'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -132,12 +132,13 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
 
   const renderFirstFilterSection = () => {
     return (
-      <View style={styles.RadioGroupContainer}>
+      <View style={styles.CheckboxFilterContainer}>
         {sortByValues.map((el, i) => {
           return (
             <View key={i} style={styles.SelectionContainer}>
               <CheckBox
                 title={el.label}
+                textStyle={styles.SelectionTitle}
                 checkedIcon={<Icon name={'radio-checked'} size={20} color={colors.palette.blue04}/>}
                 uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.blue04}/>}
                 checkedColor={colors.palette.blue04}
@@ -163,7 +164,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
             <TouchableOpacity
               key={item.key}
               activeOpacity={1}
-              style={styles.FormatSelectionContainer}
+              style={styles.SelectionContainer}
               onPress={() => updateValue('format', !isSelected, item.key)}
             >
               <CheckBox
@@ -171,13 +172,15 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
                 uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
                 checked={isSelected}
                 onPress={() => updateValue('format', !isSelected, item.key)}
+                containerStyle={styles.CheckBoxContainerStyle}
+                title={item.title}
+                textStyle={
+                  StyleSheet.flatten([
+                    styles.SelectionTitle,
+                    !isSelected && styles.RadioButtonTitleSelected
+                  ])
+                }
               />
-              <Text
-                suppressHighlighting={true}
-                style={[styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected]}
-              >
-                {item.title}
-              </Text>
             </TouchableOpacity>
           )
         })}
@@ -204,13 +207,15 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
                 uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
                 checked={isSelected}
                 onPress={() => updateValue('gameType', !isSelected, key)}
+                containerStyle={styles.CheckBoxContainerStyle}
+                title={title}
+                textStyle={
+                  StyleSheet.flatten([
+                    styles.SelectionTitle,
+                    !isSelected && styles.RadioButtonTitleSelected
+                  ])
+                }
               />
-              <Text
-                suppressHighlighting={true}
-                style={[styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected]}
-              >
-                {title}
-              </Text>
             </TouchableOpacity>
           )
         })}
@@ -290,13 +295,15 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
                 uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
                 checked={isSelected}
                 onPress={() => updateValue('category', !isSelected, item.key)}
+                containerStyle={styles.CheckBoxContainerStyle}
+                title={item.title}
+                textStyle={
+                  StyleSheet.flatten([
+                    styles.SelectionTitle,
+                    !isSelected && styles.RadioButtonTitleSelected
+                  ])
+                }
               />
-              <Text
-                suppressHighlighting={true}
-                style={[styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected]}
-              >
-                {item.title}
-              </Text>
             </TouchableOpacity>
           )
         })}
