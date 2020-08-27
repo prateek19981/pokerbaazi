@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
   },
   progressContainer: {
     position: 'absolute',
-    right: 5,
+    right: 15,
     top: 130,
   },
 })
