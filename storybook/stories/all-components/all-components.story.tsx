@@ -149,7 +149,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
       <SvgImage height={50} />
     </UseCase>
     <UseCase text="Should render tapable CardView">
-      <CardView isTouchable={true} shadowRatio={1.25} isShowAnimation={true} style={styles.CardView}>
+      <CardView isTouchable={true} shadowRatio={1.25} isShowAnimation={true} style={styles.CardView} onPress={() => {}}>
         <Image source={cardImage} style={styles.CardViewImage} />
       </CardView>
     </UseCase>
