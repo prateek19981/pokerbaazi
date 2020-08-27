@@ -34,9 +34,9 @@ const tabBarOptions = {
   // action bar is still there, so we need to suppress notches on Android.
   // We can also use <SafeAreaView> wrapper around <LobbyTabs.Navigator>,
   // as recommended here:
-  // safeAreaInsets: {
-  //   bottom: Device.isIOS ? null : 0,
-  // },
+  safeAreaInsets: {
+    bottom: Device.isIOS ? null : 0,
+  },
   tabStyle: {
     height: 55,
   },
