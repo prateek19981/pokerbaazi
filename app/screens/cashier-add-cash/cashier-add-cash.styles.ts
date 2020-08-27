@@ -24,6 +24,10 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
 
+  KeyboardView: {
+    flex: 1
+  } as ViewStyle,
+
   CashBalanceTitle: {
     flex: 0.5,
     alignItems: 'flex-start',

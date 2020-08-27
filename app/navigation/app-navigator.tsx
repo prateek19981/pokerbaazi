@@ -199,12 +199,12 @@ const RootStack = observer(() => {
 
 export const AppNavigator = React.forwardRef<NavigationContainerRef,
   Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
-  return (
-    <NavigationContainer {...props} ref={ref}>
-      <RootStack/>
-    </NavigationContainer>
-  )
-})
+    return (
+      <NavigationContainer {...props} ref={ref}>
+        <RootStack/>
+      </NavigationContainer>
+    )
+  })
 
 AppNavigator.displayName = 'RootNavigator'
 

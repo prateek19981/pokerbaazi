@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import config from '@config'
 import { styles } from './guest-login-password.styles'
 import { getUserPasswordByUserName, SECURE_STORAGE_USER_DATA } from '../../utils/store-user-data'
@@ -92,66 +92,72 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Password'} />
-      <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
-        <View style={styles.CardViewParentView}>
-          <CardView style={styles.TopContainer}>
-            <View style={styles.FormContainer}>
-              <View style={styles.InputContainer}>
-                <Text style={styles.EmailText}>{username}</Text>
-                <BetterInput
-                  placeholder={'Enter Password'}
-                  value={password}
-                  returnKeyType={'done'}
-                  secureTextEntry={true}
-                  descriptiveText="Must be 8 to 16 characters with 1 number, 1 alphabet & 1 symbol"
-                  isError={errorMsgForPassword || rootStore.loginError}
-                  errorText={errorMsgForPassword || rootStore.loginError}
-                  onChangeText={handleTextChange}
-                  onSubmitEditing={onSubmit}
-                  autoFocus={true}
-                />
+      <ScreenHeader title={'Password'}/>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : null}
+        // keyboardVerticalOffset={64}
+        style={styles.KeyboardView}
+      >
+        <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
+          <View style={styles.CardViewParentView}>
+            <CardView style={styles.TopContainer}>
+              <View style={styles.FormContainer}>
+                <View style={styles.InputContainer}>
+                  <Text style={styles.EmailText}>{username}</Text>
+                  <BetterInput
+                    placeholder={'Enter Password'}
+                    value={password}
+                    returnKeyType={'done'}
+                    secureTextEntry={true}
+                    descriptiveText="Must be 8 to 16 characters with 1 number, 1 alphabet & 1 symbol"
+                    isError={errorMsgForPassword || rootStore.loginError}
+                    errorText={errorMsgForPassword || rootStore.loginError}
+                    onChangeText={handleTextChange}
+                    onSubmitEditing={onSubmit}
+                    autoFocus={true}
+                  />
+                </View>
+                <View style={styles.LoginView}>
+                  <Button
+                    title="LOGIN"
+                    type="solid"
+                    raised={true}
+                    disabled={!password || !!rootStore.loginError || !!errorMsgForPassword || isLoading}
+                    buttonStyle={styles.NextButtonContainer}
+                    titleStyle={styles.NextText}
+                    onPress={onSubmit}
+                    loading={isLoading}
+                  />
+                </View>
               </View>
-              <View style={styles.LoginView}>
-                <Button
-                  title="LOGIN"
-                  type="solid"
-                  raised={true}
-                  disabled={!password || !!rootStore.loginError || !!errorMsgForPassword || isLoading}
-                  buttonStyle={styles.NextButtonContainer}
-                  titleStyle={styles.NextText}
-                  onPress={onSubmit}
-                  loading={isLoading}
-                />
-              </View>
-            </View>
-          </CardView>
-        </View>
-        <View style={styles.MiddleContainer}>
-          <TouchableOpacity
-            activeOpacity={BUTTON_ACTIVE_OPACITY}
-            style={styles.ForgotPasswordView}
-            onPress={() => navigation.navigate('GuestResetPassword')}
-          >
-            <Text style={styles.ForgetPasswordText}>Forgot Password?</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            activeOpacity={BUTTON_ACTIVE_OPACITY}
-            style={styles.LoginWithPhoneView}
-            onPress={() => navigation.navigate('GuestVerifyMobile')}
-          >
-            <Text style={styles.LoginText}>Login using phone number</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            activeOpacity={BUTTON_ACTIVE_OPACITY}
-            style={styles.HelpContactUsView}
-            onPress={goToContactUs}
-          >
-            <Text style={styles.HelpText}>Need Help?</Text>
-            <Text style={styles.ContactText}> Contact Us</Text>
-          </TouchableOpacity>
-        </View>
-      </ScrollView>
+            </CardView>
+          </View>
+          <View style={styles.MiddleContainer}>
+            <TouchableOpacity
+              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              style={styles.ForgotPasswordView}
+              onPress={() => navigation.navigate('GuestResetPassword')}
+            >
+              <Text style={styles.ForgetPasswordText}>Forgot Password?</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              style={styles.LoginWithPhoneView}
+              onPress={() => navigation.navigate('GuestVerifyMobile')}
+            >
+              <Text style={styles.LoginText}>Login using phone number</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              style={styles.HelpContactUsView}
+              onPress={goToContactUs}
+            >
+              <Text style={styles.HelpText}>Need Help?</Text>
+              <Text style={styles.ContactText}> Contact Us</Text>
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </View>
   )
 })

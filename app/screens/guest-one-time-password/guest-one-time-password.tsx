@@ -1,6 +1,15 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
-import { Clipboard, InteractionManager, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import {
+  Clipboard,
+  InteractionManager, KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import { styles } from './guest-one-time-password.styles'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors } from '@theme'
@@ -101,7 +110,7 @@ export const Otp = props => {
       {flag && (
         <TouchableOpacity onPress={copyClipboard} style={styles.ContextClickableView}>
           <Text style={styles.PasteText}>Paste</Text>
-          <View style={styles.ContextText} />
+          <View style={styles.ContextText}/>
         </TouchableOpacity>
       )}
       <View style={styles.EnterTextView}>
@@ -148,34 +157,40 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'One time password'} />
-      <ScrollView contentContainerStyle={styles.ContentContainer}>
-        <View style={styles.OtpNumberView}>
-          <Text>OTP sent to 9090909090</Text>
-        </View>
-        <CardView style={styles.OtpContainer}>
-          <Otp username={username} password={password} />
-        </CardView>
-        <View style={styles.MiddleContainer}>
-          <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
-          {timerValue > 0 ? (
-            <>
-              <Text style={styles.NoOtpText}>Request for a new one in </Text>
-              <View style={styles.TimerView}>
-                <Text style={styles.TimerText}>{timerValue} Seconds.</Text>
-              </View>
-            </>
-          ) : (
-            <TouchableOpacity activeOpacity={0.6}>
-              <Text style={styles.ResendOtpText}>Resend OTP</Text>
-            </TouchableOpacity>
-          )}
-        </View>
-        <TouchableOpacity activeOpacity={0.6} style={styles.BottomContainerView} onPress={goToContactUs}>
-          <Text style={styles.NeedHelpText}>Need Help?</Text>
-          <Text style={styles.ContactUsText}>Contact us</Text>
-        </TouchableOpacity>
-      </ScrollView>
+      <ScreenHeader title={'One time password'}/>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : null}
+        // keyboardVerticalOffset={64}
+        style={styles.KeyboardView}
+      >
+        <ScrollView contentContainerStyle={styles.ContentContainer}>
+          <View style={styles.OtpNumberView}>
+            <Text>OTP sent to 9090909090</Text>
+          </View>
+          <CardView style={styles.OtpContainer}>
+            <Otp username={username} password={password}/>
+          </CardView>
+          <View style={styles.MiddleContainer}>
+            <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
+            {timerValue > 0 ? (
+              <>
+                <Text style={styles.NoOtpText}>Request for a new one in </Text>
+                <View style={styles.TimerView}>
+                  <Text style={styles.TimerText}>{timerValue} Seconds.</Text>
+                </View>
+              </>
+            ) : (
+              <TouchableOpacity activeOpacity={0.6}>
+                <Text style={styles.ResendOtpText}>Resend OTP</Text>
+              </TouchableOpacity>
+            )}
+          </View>
+          <TouchableOpacity activeOpacity={0.6} style={styles.BottomContainerView} onPress={goToContactUs}>
+            <Text style={styles.NeedHelpText}>Need Help?</Text>
+            <Text style={styles.ContactUsText}>Contact us</Text>
+          </TouchableOpacity>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </View>
   )
 }

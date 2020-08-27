@@ -225,4 +225,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.transparent,
     fontSize: 14,
   },
+  KeyboardView: {
+    flex: 1
+  },
 })

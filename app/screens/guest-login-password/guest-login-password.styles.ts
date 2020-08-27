@@ -127,6 +127,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   } as ViewStyle,
 
+  KeyboardView: {
+    flex: 1
+  },
+
   ErrorText: {
     marginTop: 5,
     fontSize: 10,

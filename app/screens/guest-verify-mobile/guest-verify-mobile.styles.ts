@@ -103,6 +103,9 @@ export const styles = StyleSheet.create({
   ScrollContainer: {
     flexGrow: 1,
   },
+  KeyboardView: {
+    flex: 1
+  },
 
   ErrorTextForTextInput: {
     marginHorizontal: 10,

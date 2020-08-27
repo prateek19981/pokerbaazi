@@ -205,8 +205,8 @@ export const styles = StyleSheet.create({
     height: 35,
   } as TextStyle,
 
-  Fill: {
-    flex: 1,
+  KeyboardView: {
+    flex: 1
   },
 
   LoginButtonWrapperContainer: {

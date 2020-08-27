@@ -116,8 +116,12 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyFA,
   } as ViewStyle,
 
-  Fill: {
-    flex: 1,
+  KeyboardView: {
+    flex: 1
+  },
+
+  ContentContainer: {
+    flexGrow: 1,
   },
 
   HitSlop: {

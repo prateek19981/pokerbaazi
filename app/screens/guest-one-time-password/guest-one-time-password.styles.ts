@@ -210,4 +210,7 @@ export const styles = StyleSheet.create({
   ContentContainer: {
     flexGrow: 1,
   },
+  KeyboardView: {
+    flex: 1
+  },
 })
