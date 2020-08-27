@@ -1,16 +1,11 @@
 import * as React from 'react'
 import { useEffect } from 'react'
 import { Image, Text, View } from 'react-native'
-
-import CertifiedRNGIcon from './assets/certified_rng.svg'
-import FastWithdrawalIcon from './assets/fast_withdrawals.svg'
-import CleanGamePlayIcon from './assets/clean_gameplay.svg'
-import SecureAppIcon from './assets/secure_app.svg'
-
 import { useNavigation } from '@react-navigation/native'
 
 import { styles } from './guest-splash.styles'
 import { ScreenHeader } from '../../components'
+import { colors, Icon } from '@theme'
 
 const logo = require('./assets/logo.png')
 const bgImage = require('./assets/bg.png')
@@ -58,7 +53,7 @@ export const GuestSplash: React.FunctionComponent<SplashScreenProps> = () => {
           style={styles.CertifiedLogoContainer}>
           <View
             style={styles.CertifiedLogoChildContainer}>
-            <CertifiedRNGIcon/>
+            <Icon name={'certified-rng'} size={24} color={colors.palette.grey47}/>
           </View>
           <View style={styles.CertifiedTextContainer}>
             <Text style={styles.FooterText}>Certified RNG</Text>
@@ -68,7 +63,7 @@ export const GuestSplash: React.FunctionComponent<SplashScreenProps> = () => {
           style={styles.FastWithdrawelIconContainer}>
           <View
             style={styles.FastWithdrawelIconChildContainer}>
-            <FastWithdrawalIcon/>
+            <Icon name={'fast-withdrawals'} size={24} color={colors.palette.grey47}/>
           </View>
           <View style={styles.FastWithdrawelTextContainer}>
             <Text style={styles.FooterText}>Fast Withdrawals</Text>
@@ -77,7 +72,7 @@ export const GuestSplash: React.FunctionComponent<SplashScreenProps> = () => {
         <View style={styles.SecureAppIconContainer}>
           <View
             style={styles.SecureAppIconChildContainer}>
-            <SecureAppIcon/>
+            <Icon name={'secure-app'} size={24} color={colors.palette.grey47}/>
           </View>
           <View style={styles.SecureAppTextContainer}>
             <Text style={styles.FooterText}>Secure App</Text>
@@ -86,7 +81,7 @@ export const GuestSplash: React.FunctionComponent<SplashScreenProps> = () => {
         <View style={styles.CleanGameplayIconContainer}>
           <View
             style={styles.CleanGameplayIconChildContainer}>
-            <CleanGamePlayIcon/>
+            <Icon name={'clean-gameplay'} size={24} color={colors.palette.grey47}/>
           </View>
           <View style={styles.CleanGameplayTextContainer}>
             <Text style={styles.FooterText}>Clean Gameplay</Text>

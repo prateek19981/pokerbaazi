@@ -78,11 +78,13 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
 
   const _renderListItem = ({ item }) => {
     return (
-      <View style={Device.windowHeight === 667 ? styles.ItemContainerSE : styles.ItemContainer}>
+
+      <View style={ styles.ItemContainer}>
         <Text style={styles.ItemText}>{item}</Text>
         <Switch value={buttons[item][0]}
           onValueChange={() => toggle(item)}
-          style={Device.windowHeight === 667 ? { transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] } : { transform: [{ scaleX: 1 }, { scaleY: 1 }] }}/>
+        />
+
       </View>
     )
   }
@@ -108,12 +110,12 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
       showHeader={false}
       containerStyle={styles.Modal}
     >
-      <View style={Device.windowHeight === 667 ? styles.ContainerSE : styles.Container}>
-        <View style={Device.windowHeight === 667 ? styles.HeaderContainerSE : styles.HeaderContainer}>
+      <View style={styles.Container}>
+        <View style={styles.HeaderContainer}>
           <View style={styles.Nodge}/>
-          <Text style={Device.windowHeight === 667 ? styles.HeaderTextSE : styles.HeaderText }>Table Settings</Text>
+          <Text style={ styles.HeaderText }>Table Settings</Text>
         </View>
-        <View style={Device.windowHeight === 667 ? styles.ContentContainerSE : styles.ContentContainer}>
+        <View style={ styles.ContentContainer}>
           <FlatList data={data} renderItem={_renderListItem} keyExtractor={(item, index) => index.toString()}/>
 
           <Text style={styles.SepratorText}>Customised Raise Actions</Text>

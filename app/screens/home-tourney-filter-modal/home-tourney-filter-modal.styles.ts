@@ -224,18 +224,9 @@ export const styles = StyleSheet.create({
   SelectionTitle: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    lineHeight: 16,
-    paddingLeft: 16,
-    flex: 1,
   } as TextStyle,
 
   SelectionContainer: {
-    flexDirection: 'row',
-    paddingLeft: 16,
-    alignItems: 'center',
-  } as ViewStyle,
-
-  FormatSelectionContainer: {
     flexDirection: 'row',
     paddingLeft: 16,
     height: 50,
@@ -258,10 +249,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.black27,
     fontSize: 14,
   } as TextStyle,
-
-  RadioGroupContainer: {
-    marginTop: 14,
-  } as ViewStyle,
 
   RadioButtonTitleSelected: {
     color: colors.palette.grey70,

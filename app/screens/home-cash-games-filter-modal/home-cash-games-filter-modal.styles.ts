@@ -217,14 +217,12 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.regular,
     lineHeight: 16,
-    paddingLeft: 16,
-    flex: 1,
   } as TextStyle,
 
   SelectionContainer: {
     flexDirection: 'row',
     paddingLeft: 16,
-    paddingVertical: 14,
+    height: 50,
     alignItems: 'center',
   } as ViewStyle,
 

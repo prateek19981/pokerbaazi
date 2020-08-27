@@ -51,9 +51,9 @@ export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo
       onModalHide={onCloseModal}
       showHeader={false}
       horizontal={true}
-      contentContainerStyle={{ flex: 1, width: 300, alignSelf: 'flex-end' }}
+      contentContainerStyle={{ flex: 1, width: Device.screenWidth * 0.75, alignSelf: 'flex-end' }}
     >
-      <TourneyHeader />
+      <TourneyHeader/>
       <View style={styles.BottomContainer}>
         <Tab.Navigator
           initialLayout={styles.BottomNavigator}
@@ -66,10 +66,10 @@ export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo
             pressColor: colors.transparent,
           }}
         >
-          <Tab.Screen name="Ranking" component={RankingList} />
-          <Tab.Screen name="Prize" component={PrizeList} />
-          <Tab.Screen name="Tables" component={TableList} />
-          <Tab.Screen name="Blinds" component={BlindList} />
+          <Tab.Screen name="Ranking" component={RankingList}/>
+          <Tab.Screen name="Prize" component={PrizeList}/>
+          <Tab.Screen name="Tables" component={TableList}/>
+          <Tab.Screen name="Blinds" component={BlindList}/>
         </Tab.Navigator>
       </View>
     </SwipeModal>

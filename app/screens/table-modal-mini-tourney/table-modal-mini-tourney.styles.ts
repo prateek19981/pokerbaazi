@@ -2,71 +2,31 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors } from '@theme'
 
-export const styles = StyleSheet.create(Device.screenHeight === 667 ? {
+export const styles = StyleSheet.create({
   BottomContainer: {
     flex: 1,
-    justifyContent: 'center'
+    height: Device.screenHeight * 0.6,
   } as ViewStyle,
 
   BottomNavigator: {
-    width: 300,
-    height: 100,
+    width: Device.screenWidth * 0.3,
+    height: Device.screenHeight * 0.05,
   },
 
   TabBarIOS: {
-    backgroundColor: colors.palette.black,
-    height: Device.screenHeight * 0.045,
+    height: Device.screenHeight * 0.06,
     justifyContent: 'center',
-    alignContent: 'center',
-    marginBottom: -5
-  } as ViewStyle,
-
-  TabBarAndroid: {
-    paddingBottom: 0,
-    height: Device.tabBarHeight,
-    backgroundColor: colors.palette.black,
-  } as ViewStyle,
-
-  Indicator: {
-    height: 2,
-    borderRadius: 3,
-    backgroundColor: colors.palette.blue,
-  } as ViewStyle,
-
-  TabBarLabel: {
-    fontSize: 10,
-    paddingBottom: 30,
-    // justifyContent: 'center',
-    alignItems: 'center',
-  } as TextStyle,
-
-  MiniTourneyContainer: {
-    flex: 1,
-    left: '20%',
-    width: '80%',
-  } as ViewStyle,
-} : {
-  BottomContainer: {
-    flex: 1,
-  } as ViewStyle,
-
-  BottomNavigator: {
-    width: 300,
-    height: 100,
-  },
-
-  TabBarIOS: {
     backgroundColor: colors.palette.black,
   } as ViewStyle,
 
   TabBarAndroid: {
+    height: Device.screenHeight * 0.06,
     paddingBottom: 0,
-    height: Device.tabBarHeight,
     backgroundColor: colors.palette.black,
   } as ViewStyle,
 
   Indicator: {
-    height: 3,
+    height: Device.screenHeight * 0.003,
     borderRadius: 4,
     backgroundColor: colors.palette.blue,
   } as ViewStyle,

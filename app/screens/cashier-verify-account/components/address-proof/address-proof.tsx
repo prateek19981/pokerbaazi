@@ -9,9 +9,9 @@ import * as Permissions from 'expo-permissions'
 
 import { styles } from './address-proof.styles'
 import Id from './assets/id-card.svg'
-import Plus from './assets/plus.svg'
 import { BetterInput, CardView } from '../../../../components'
 import { FilterButtons } from '../../../cashier-transactions/components'
+import { colors, Icon } from '@theme'
 
 // import { LoginInput } from '../../../../components'
 
@@ -42,7 +42,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
   useFocusEffect(
     React.useCallback(() => {
       const task = InteractionManager.runAfterInteractions(() => {
-        documentRef.current.focus()
+        // documentRef.current.focus()
         getPermissionAsync().catch(err => console.warn(err))
       })
 
@@ -113,7 +113,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
             <Image source={{ uri: frontImageSource }} style={styles.UploadDocumentUploadedImage} />
           ) : (
             <>
-              <Plus />
+              <Icon name={'addition-rounded'} size={24} color={colors.palette.blue04}/>
               <Text style={styles.UploadDocumentButtonTitle}>Front Side</Text>
             </>
           )}
@@ -131,7 +131,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
             <Image source={{ uri: backImageSource }} style={styles.UploadDocumentUploadedImage} />
           ) : (
             <>
-              <Plus />
+              <Icon name={'addition-rounded'} size={24} color={colors.palette.blue04}/>
               <Text style={styles.UploadDocumentButtonTitle}>Back Side</Text>
             </>
           )}
