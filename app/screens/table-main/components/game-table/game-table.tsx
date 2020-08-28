@@ -54,7 +54,7 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
   const [loading, setLoading] = useState<boolean>(true)
   const [similarTableFound, setSimilarTableFound] = useState(true)
   const tableConnector = useRef(null)
-  let timer = useRef(null).current
+  const timer = useRef(null).current
   let table = store.GameTables.get(tableId)
 
   const joinTableHandler = async () => {
@@ -91,17 +91,12 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
 
   useEffect(() => {
     (async () => {
-      similarTableFound &&
-        (timer = setTimeout(async () => {
-          if (index === 0) await joinTableHandler()
-          else await joinSimilarTableHandler()
-        }, 600))
+      if (index === 0) await joinTableHandler()
+      else await joinSimilarTableHandler()
     })()
     return () => {
-      if (store.isLoggedIn && tableConnector.current) {
-        tableConnector.current.removeAllListeners()
-        const table = store.GameTables.get(tableId.toString())
-        table && table.disconnectGameSocket()
+      if (store.isLoggedIn && table) {
+        store.removeGameTableConnection(table.identifier)
       }
       if (timer) {
         clearTimeout(timer)
@@ -122,7 +117,7 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
 
   if (!loading) {
     return (
-      <View style={styles.Container} >
+      <View style={styles.Container}>
         <View style={styles.BottomMenu}>
           <TouchableOpacity onPress={() => {}}>
             <Image style={styles.BottomButton} source={assets.handHistory} />

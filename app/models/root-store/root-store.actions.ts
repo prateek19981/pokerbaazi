@@ -7,6 +7,8 @@ import {
 } from '../../utils/store-user-data'
 import { Storage } from '@utils'
 
+const MAX_GAME_TABLE_MODEL = 3
+
 export const rootStoreActions = self => {
   const setData = (data: any) => {
     Object.keys(data).forEach(key => (self[key] = data[key]))
@@ -38,6 +40,14 @@ export const rootStoreActions = self => {
             loginSocketResponse.realTotalBalance,
           )
 
+          const lobbyConnector = getEnv(self).getLobbyConnector({
+            SESSION_ID: loginSocketResponse.sessionId,
+            USERNAME: '',
+            USER_ID: userId,
+          })
+          yield lobbyConnector.getSocket()
+          lobbyConnector.listenerCount('logout') === 0 && lobbyConnector.once('logout', () => self.setAutoLogout())
+
           self.setData({
             sessionId: loginSocketResponse.sessionId,
             authToken,
@@ -47,14 +57,6 @@ export const rootStoreActions = self => {
             autoLogout: false,
           })
         }
-
-        const lobbyConnector = getEnv(self).getLobbyConnector({
-          SESSION_ID: loginSocketResponse.sessionId,
-          USERNAME: '',
-          USER_ID: userId,
-        })
-        yield lobbyConnector.getSocket()
-        lobbyConnector.listenerCount('logout') === 0 && lobbyConnector.once('logout', () => self.setAutoLogout())
       } else self.setLoginError('Login failed! Please try later.')
     } catch (err) {
       console.error('Login error: ', err)
@@ -132,6 +134,7 @@ export const rootStoreActions = self => {
       yield self.lobbyConnector.logout()
       if (result.kind === 'ok') {
         yield removeLastUserDataAsync(SECURE_STORAGE_USER_DATA)
+        self.resetGameTables()
         getEnv(self).removeLobbyConnector()
       } else {
         self.setLoginError('error')
@@ -148,16 +151,21 @@ export const rootStoreActions = self => {
 
   const initializeGameTable = flow(function*(tableConnectorId, roomId, tournamentId, serverId, lobbyId) {
     if (!self.GameTables.has(tableConnectorId)) {
-      self.GameTables.set(tableConnectorId, { roomId, tournamentId, serverId, lobbyId })
+      self.GameTables.set(tableConnectorId, { roomId, tournamentId, serverId, lobbyId, identifier: tableConnectorId })
       self.GameTables.get(tableConnectorId).responseHandler()
       yield self.GameTables.get(tableConnectorId).init()
     }
   })
 
   const createGameTableConnection = flow(function*(roomId, tournamentId, serverId, lobbyId) {
-    const tableConnectorId = getTableConnectorId(roomId, tournamentId, serverId, lobbyId)
-    yield initializeGameTable(tableConnectorId, roomId, tournamentId, serverId, lobbyId)
-    return tableConnectorId
+    if (self.GameTables.size <= MAX_GAME_TABLE_MODEL) {
+      const tableConnectorId = getTableConnectorId(roomId, tournamentId, serverId, lobbyId)
+      yield initializeGameTable(tableConnectorId, roomId, tournamentId, serverId, lobbyId)
+      return tableConnectorId
+    } else {
+      console.warn('Already created 3 game table model !')
+      return null
+    }
   })
 
   const setAutoLogout = flow(function*() {
@@ -170,8 +178,8 @@ export const rootStoreActions = self => {
       autoLogout: true,
     })
 
-    self.GameTables.clear()
     yield removeLastUserDataAsync(SECURE_STORAGE_USER_DATA)
+    self.resetGameTables()
     getEnv(self).removeLobbyConnector()
   })
 
@@ -182,7 +190,6 @@ export const rootStoreActions = self => {
       if (tableConnector) {
         tableConnector.removeAllListeners()
         // self.GameTables.get(tableKeyHash).removeAllListeners()
-
         self.lobbyConnector.removeTableConnector(tableConnector)
         self.GameTables.delete(tableKeyHash)
       }
@@ -190,6 +197,7 @@ export const rootStoreActions = self => {
   }
 
   const resetGameTables = () => {
+    self.GameTables.forEach(model => model.tableConnector && model.tableConnector.removeAllListeners())
     self.GameTables.clear()
   }
 

@@ -91,17 +91,12 @@ export const Screen: React.FunctionComponent<ScreenProps> = memo(
 
     useEffect(() => {
       (async () => {
-        setTimeout(async () => {
-          await joinTableHandler()
-        }, 600)
+        await joinTableHandler()
       })()
 
       return () => {
         if (store.isLoggedIn && gameTable) {
-          tableConnector.current.removeAllListeners()
-          // store.removeGameTableConnection(
-          //   hash(`table-${gameTable.roomId}-${gameTable.tournamentId}-${gameTable.serverId}-${gameTable.gameType}`),
-          // )
+          store.removeGameTableConnection(gameTable.identifier)
         }
       }
     }, [])

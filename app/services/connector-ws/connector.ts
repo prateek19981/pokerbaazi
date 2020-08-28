@@ -374,7 +374,7 @@ export class TableConnector extends BaseConnector {
       tableFlipCardAction,
       tableGamePlayerRejoinAction,
       tableGameRoundDetails,
-      tableNextRoundAction,
+      // tableNextRoundAction,
       tablePlayerStateChange,
       tableReserveSeatCancellation,
       tableReserveSeatTimerAction,
