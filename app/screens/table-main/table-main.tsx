@@ -76,12 +76,14 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
     setTableIdNavigator(prv => [...prv, prv[prv.length - 1] * 2])
   }
 
+  const iPhoneAdges = Device.isIphoneX ? ['top', 'right', 'bottom', 'left'] : ['right', 'bottom', 'left']
+
   return (
     <>
-      <StatusBar hidden={true} animated={true} />
+      <StatusBar hidden={true} />
       <SafeAreaView
         style={styles.Container}
-        edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
+        edges={Device.isIOS ? iPhoneAdges : ['top', 'right', 'left']}
       >
         <Tab.Navigator tabBar={props => <TabBar {...props} onCreateTable={onCreateSimilarTable} />}>
           {tableIdNavigator.map((tableId, index) => (
