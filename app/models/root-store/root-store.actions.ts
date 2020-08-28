@@ -129,6 +129,7 @@ export const rootStoreActions = self => {
       if (result.kind === 'ok') {
         yield removeLastUserDataAsync(SECURE_STORAGE_USER_DATA)
         getEnv(self).removeLobbyConnector()
+        self.resetGameTables()
       } else {
         self.setLoginError('error')
       }
