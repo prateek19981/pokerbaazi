@@ -38,6 +38,7 @@ export const styles = StyleSheet.create({
 
   VictoryImage: {
     position: 'absolute',
+    height: '70%',
     top: '-30%',
   } as ImageStyle,
 
