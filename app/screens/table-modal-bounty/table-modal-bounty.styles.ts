@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
   PopupContainer: {
     height: '40%',
     width: '90%',
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     alignItems: 'center',
     backgroundColor: colors.palette.black57,
     borderRadius: 15,
@@ -45,10 +45,27 @@ export const styles = StyleSheet.create({
     marginTop: 20,
   } as ImageStyle,
 
-  Header: {
-    marginBottom: 33,
+  CrossIconStyle: {
+
   },
-  Footer: {
-    marginTop: 16,
-  },
+
+  AmountContainer: {
+    shadowColor: colors.palette.yellow255,
+    shadowOffset: {
+      width: 0,
+      height: 6,
+    },
+    shadowOpacity: 0.37,
+    shadowRadius: 7.49,
+
+    elevation: 12,
+
+    height: '35%',
+    width: '90%',
+    marginBottom: '5%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.palette.yellow255,
+    borderRadius: 15,
+  } as ViewStyle,
 })

@@ -1,5 +1,5 @@
 import React, { FunctionComponent as Component, memo } from 'react'
-import { View, Text, Image } from 'react-native'
+import { View, Text, Image, TouchableOpacity } from 'react-native'
 import { styles } from './table-modal-bounty.styles'
 import { TableModalBountyProps } from './table-modal-bounty.props'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
@@ -48,8 +48,20 @@ export const TableModalBounty: Component<TableModalBountyProps> = memo(
             <Image style={styles.BlastRaysImage} source={blastRaysImage} />
             <View style={styles.PopupContainer}>
               <Image style={styles.VictoryImage} source={victoryImage} />
+              <View style={styles.AmountContainer}>
+              </View>
             </View>
             <Image style={styles.CongratulationsImage} source={congratulationsImage} />
+            <TouchableOpacity
+              onPress={() => console.warn('click')}
+              style={styles.CrossIconStyle}
+            >
+              <Icon name={'header-cross-filled-sharp'}
+                size={48}
+                color={colors.palette.white}
+                style={styles.CrossIconStyle}
+              />
+            </TouchableOpacity>
           </View>
         </Svg>
       </SwipeModal>

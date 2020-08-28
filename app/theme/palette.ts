@@ -150,6 +150,7 @@ export const palette = {
   yellow0B: '#FFF60B',
   yellow8D: '#FFFB8D',
   yellowPC: '#FFDC64',
+  yellow255: 'rgba(250, 251, 141, 1)',
 
   cyan2C: '#2C98FF',
   cyan37: '#3797F1',
