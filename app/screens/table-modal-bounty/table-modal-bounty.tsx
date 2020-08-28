@@ -53,7 +53,7 @@ export const TableModalBounty: Component<TableModalBountyProps> = memo(
                 <View style={styles.DecorationLine} />
                 <View style={styles.MiddleContainer}>
                   <View style={styles.AmountValue}>
-                    <Text style={styles.TextAmount}>1,00,000</Text>
+                    <Text style={styles.TextAmount}>{'\u20B9'} 1,00,000</Text>
                   </View>
                 </View>
                 <View style={styles.RowContainer} >
