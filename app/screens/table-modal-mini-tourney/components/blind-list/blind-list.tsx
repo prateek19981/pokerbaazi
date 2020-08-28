@@ -48,7 +48,9 @@ export const BlindList: Component<GameTableBlindListProps> = () => {
       data={stakeDetails}
       renderItem={renderItems}
       ListHeaderComponent={() => <ListHeader/>}
-      keyExtractor={item => item.level.toString()}
+      keyExtractor={(item, index) => {
+        return item.level.toString() + index
+      }}
       ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
       initialNumToRender={8}
       style={styles.ListContainer}

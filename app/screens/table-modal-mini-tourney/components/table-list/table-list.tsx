@@ -40,14 +40,14 @@ export const TableList: Component<TableListProps> = props => {
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              <Image source={chips} style={styles.MR5}/>
+              <Image source={chips} style={styles.MR5} />
               <Text style={styles.TableDetails}>
                 {addKLC(item.maxStake)}/{addKLC(item.minStake)}
               </Text>
             </View>
           </View>
           <View style={[styles.TableDetailsContainer, styles.Flex01]}>
-            <View style={styles.Arrow}/>
+            <View style={styles.Arrow} />
           </View>
         </View>
       </TouchableOpacity>
@@ -73,7 +73,7 @@ export const TableList: Component<TableListProps> = props => {
     <FlatList
       data={tableList}
       renderItem={renderItems}
-      ListHeaderComponent={() => <ListHeader/>}
+      ListHeaderComponent={() => <ListHeader />}
       keyExtractor={item => item.tableId.toString()}
       ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
       initialNumToRender={8}

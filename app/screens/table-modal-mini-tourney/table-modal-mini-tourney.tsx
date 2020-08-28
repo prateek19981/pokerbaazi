@@ -54,7 +54,7 @@ export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo
       animatedContainerStyle={styles.Modal}
       contentContainerStyle={styles.Modal}
     >
-      <TourneyHeader />
+      <TourneyHeader/>
       <View style={styles.BottomContainer}>
         <Tab.Navigator
           initialLayout={styles.BottomNavigator}
@@ -67,10 +67,10 @@ export const TableModalMiniTourney: Component<TableModalMiniTourneyProps> = memo
             pressColor: colors.transparent,
           }}
         >
-          <Tab.Screen name="Ranking" component={RankingList} />
-          <Tab.Screen name="Prize" component={PrizeList} />
-          <Tab.Screen name="Tables" component={TableList} />
-          <Tab.Screen name="Blinds" component={BlindList} />
+          <Tab.Screen name="Ranking" component={RankingList}/>
+          <Tab.Screen name="Prize" component={PrizeList}/>
+          <Tab.Screen name="Tables" component={TableList}/>
+          <Tab.Screen name="Blinds" component={BlindList}/>
         </Tab.Navigator>
       </View>
     </SwipeModal>
