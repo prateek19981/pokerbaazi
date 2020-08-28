@@ -23,7 +23,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props =>
         <Text style={styles.TitleLabel}>{MainTourneyDetails.tourneyName}</Text>
       </View>
       <View style={styles.ContentContainer}>
-        <View style={styles.ContentHeader}/>
+        <View style={styles.ContentHeader} />
         <View>
           <View style={styles.ContentFirstRowContainer}>
             <View style={[styles.InnerContainer, styles.InnerLevel]}>
@@ -36,7 +36,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props =>
                 <View style={styles.BlindsUpContainer}>
                   <Text style={[styles.Contents, styles.BlindsUpText]}>{MainTourneyDetails.nextLevelIn || '-'}</Text>
                   <Text style={[styles.Contents, styles.BlindsUpText]}>m</Text>
-                  <Icon name={'arrow-up'} style={styles.Arrow} size={Device.screenHeight * 0.026}/>
+                  <Icon name={'arrow-up'} style={styles.Arrow} size={Device.screenHeight * 0.026} />
                 </View>
               </View>
               <View style={styles.NextLevelContainer}>
@@ -50,7 +50,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props =>
                 <Text style={styles.Contents}>{ranking}</Text>
               </View>
               <View style={styles.PrizeAmtContainer}>
-                <Image source={cup}/>
+                <Image source={cup} />
                 <Text style={[styles.Contents, styles.ContentValue]}>
                   {getMoneyValue(MainTourneyDetails.prizeAmount)}
                 </Text>
@@ -85,7 +85,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props =>
               </View>
             </View>
           </View>
-          <View style={styles.Separator}/>
+          <View style={styles.Separator} />
           <View style={[styles.InnerContainer, styles.PD8]}>
             <View style={styles.EntrantsContainer}>
               <Text style={styles.InnerHeader}>Largest</Text>
@@ -101,19 +101,19 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props =>
             </View>
           </View>
         </View>
-        {bountyCollected > 0 && (
+        {MainTourneyDetails.isBounty && (
           <View style={[styles.InnerContainer, styles.BountyContainer]}>
             <View style={styles.EntrantsContainer}>
               <Text style={styles.InnerHeader}>Players Eliminated</Text>
-              <Text style={styles.Contents}>{playersEliminated}</Text>
+              <Text style={styles.Contents}>{MainTourneyDetails.playersEliminated}</Text>
             </View>
             <View style={styles.EntrantsContainer}>
               <Text style={styles.InnerHeader}>Bounty Collected</Text>
-              <Text style={styles.Contents}>{bountyCollected}</Text>
+              <Text style={styles.Contents}>{MainTourneyDetails.bountyCollected}</Text>
             </View>
           </View>
         )}
-        <View style={styles.Separator}/>
+        <View style={styles.Separator} />
       </View>
     </View>
   ))
