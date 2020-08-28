@@ -5,11 +5,11 @@ import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View 
 import { styles } from './pan.styles'
 import PanCard from './assets/pan-card.svg'
 import UnderProcess from './assets/under-process.svg'
-import VerifiedPan from './assets/verified-pan.svg'
 
 import { useFocusEffect } from '@react-navigation/native'
 
 import { BetterInput, CardView } from '../../../../components'
+import { colors, Icon } from '@theme'
 
 export interface PanScreenProps {
 }
@@ -99,7 +99,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = (props) => {
               <Text style={styles.PanTextTwo}>ANGPT7643R</Text>
             </View>
           </View>
-          <VerifiedPan/>
+          <Icon name={'checkbox-checked'} size={30} color={colors.palette.green22}/>
         </View>
       </CardView>
     )
