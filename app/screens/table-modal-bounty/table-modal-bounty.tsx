@@ -1,6 +1,6 @@
 import React, { FunctionComponent as Component, memo } from 'react'
 import { View, Text, Image, TouchableOpacity } from 'react-native'
-import { styles } from './table-modal-bounty.styles'
+import { styles, crossIconWidth } from './table-modal-bounty.styles'
 import { TableModalBountyProps } from './table-modal-bounty.props'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors, Icon } from '@theme'
@@ -11,11 +11,22 @@ import { observer } from 'mobx-react-lite'
 
 const blastRaysImage = require('./assets/blast-rays.png')
 const congratulationsImage = require('./assets/congratulations.png')
-const victoryImage = require('./assets/victory.png')
+const winner1 = require('./assets/winner1.png')
+const winner2 = require('./assets/winner2.png')
+const winner3 = require('./assets/winner3.png')
+
+const getUserWinnerImage = (place) => {
+  switch (place) {
+    case 1: return winner1
+    case 2: return winner2
+    case 3: return winner3
+    default: return winner1
+  }
+}
 
 export const TableModalBounty: Component<TableModalBountyProps> = memo(
   observer(props => {
-    const { visible, onCloseModal, titleKey, tourneyBounty, blindStructure, descriptiveText } = props
+    const { visible, onCloseModal, place, titleKey, tourneyBounty, blindStructure, descriptiveText } = props
     const store = useStores()
 
     return (
@@ -47,7 +58,7 @@ export const TableModalBounty: Component<TableModalBountyProps> = memo(
           <View style={styles.Container}>
             <Image style={styles.BlastRaysImage} source={blastRaysImage} />
             <View style={styles.PopupContainer}>
-              <Image resizeMode="contain" style={styles.VictoryImage} source={victoryImage} />
+              <Image resizeMode="contain" style={styles.VictoryImage} source={getUserWinnerImage(place)} />
               <View style={styles.AmountContainer}>
                 <View style={styles.TopLine} />
                 <View style={styles.DecorationLine} />
@@ -64,18 +75,17 @@ export const TableModalBounty: Component<TableModalBountyProps> = memo(
               </View>
             </View>
             <Image style={styles.CongratulationsImage} source={congratulationsImage} />
-            <TouchableOpacity
-              onPress={() => console.warn('click')}
-              style={styles.CrossIconStyle}
-            >
-              <Icon name={'header-cross-filled-sharp'}
-                size={48}
-                color={colors.palette.white}
-                style={styles.CrossIconStyle}
-              />
-            </TouchableOpacity>
           </View>
         </Svg>
+        <TouchableOpacity
+          onPress={onCloseModal}
+          style={styles.CrossIconContainer}
+        >
+          <Icon name={'header-cross-filled-sharp'}
+            size={crossIconWidth}
+            color={colors.palette.white}
+          />
+        </TouchableOpacity>
       </SwipeModal>
     )
   }),

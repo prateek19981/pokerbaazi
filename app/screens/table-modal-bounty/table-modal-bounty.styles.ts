@@ -2,8 +2,11 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
+export const crossIconWidth = 48
+
 export const styles = StyleSheet.create({
   ModalStyle: {
+    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -46,9 +49,12 @@ export const styles = StyleSheet.create({
     marginTop: 20,
   } as ImageStyle,
 
-  CrossIconStyle: {
-    marginBottom: '-20%',
-  },
+  CrossIconContainer: {
+    position: 'absolute',
+    bottom: '10%',
+    left: (Device.windowWidth / 2) - (crossIconWidth / 2),
+    zIndex: 10000,
+  } as ViewStyle,
 
   AmountContainer: {
     shadowColor: colors.palette.yellow255,
