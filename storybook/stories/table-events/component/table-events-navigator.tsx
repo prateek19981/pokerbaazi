@@ -26,15 +26,8 @@ export const TableEvents: React.FunctionComponent = observer(() => {
   useFocusEffect(
     useCallback(() => {
       setTableIdNavigator([1])
-      store.resetGameTables()
     }, []),
   )
-
-  useEffect(() => {
-    return () => {
-      store.resetGameTables()
-    }
-  }, [])
 
   useEffect(() => {
     if (tableIdNavigator.length > 1) navigation.navigate(`Table-${tableIdNavigator.length}`)
