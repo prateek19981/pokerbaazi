@@ -26,13 +26,16 @@ export const rootStoreActions = self => {
 
         if (loginSocketResponse.sessionId) {
           self.UserInfoStore.setUserData(loginSocketResponse)
-
           yield saveUserDataAsync(
             SECURE_STORAGE_USER_DATA,
             userId.toString(),
             loginSocketResponse.sessionId.toString(),
             username.toString(),
             password.toString(),
+            loginSocketResponse.userName.toString(),
+            loginSocketResponse.avatarNumber,
+            loginSocketResponse.loyaltyLevelText.toString(),
+            loginSocketResponse.realTotalBalance,
           )
 
           self.setData({
@@ -71,6 +74,7 @@ export const rootStoreActions = self => {
       })
 
       const listener = () => {
+        self.UserInfoStore.setUserData(userData)
         self.setData({
           sessionId,
           userId: +userId,

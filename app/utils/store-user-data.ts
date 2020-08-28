@@ -7,6 +7,10 @@ interface InterfaceUserData {
   sessionId: string
   username: string
   password: string
+  userName: string
+  avatarNumber: number
+  loyaltyLevelText: string
+  realTotalBalance: number
 }
 
 const getUserById = (loadedUserData, userId) => loadedUserData && loadedUserData.find(item => item.userId === userId)
@@ -22,8 +26,12 @@ export const saveUserDataAsync = async (
   sessionId: string,
   username: string,
   password: string,
+  userName: string,
+  avatarNumber: number,
+  loyaltyLevelText: string,
+  realTotalBalance: number
 ) => {
-  const userData = { userId, sessionId, username, password }
+  const userData = { userId, sessionId, username, password, userName, avatarNumber, loyaltyLevelText, realTotalBalance }
   const updatedData = (await updateUserSessionAsync(key, userId, sessionId)) || []
 
   if (!getUserById(updatedData, userId)) updatedData && updatedData.push(userData)
@@ -47,7 +55,7 @@ export const getUserPasswordByUserName = async (key: string, username: string) =
 }
 
 export const getLastUserDataAsync = async (key: string): Promise<InterfaceUserData> => {
-  const DEFAULT_DATA = { userId: null, sessionId: null, username: null, password: null }
+  const DEFAULT_DATA = { userId: null, sessionId: null, password: null, username: null, userName: null, avatarNumber: null, loyaltyLevelText: null, realTotalBalance: null }
   const loadedUserData = await Storage.load(key, true)
 
   return loadedUserData ? loadedUserData[loadedUserData.length - 1] : DEFAULT_DATA
