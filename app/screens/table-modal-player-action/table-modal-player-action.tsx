@@ -24,7 +24,7 @@ export const TableModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
     const { tableId, visible, callAmount, check, fold, duration, raised, onCloseModal, onRaisePress } = props
     const store = useStores()
     const gameTable = tableId && store.GameTables.get(tableId)
-    const opacity = useRef(new Animated.Value(1)).current
+    const opacity = useRef(new Animated.Value(0)).current
     const [isHidden, setIsHidden] = useState(false)
 
     const showHideMainActionButtons = (show: boolean) => {
