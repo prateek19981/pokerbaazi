@@ -33,7 +33,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = memo
     return () => {
       clearInterval(timerInterval.current)
     }
-  })
+  }, [])
   const changeTimerValue = () => {
     let value = breakTime * 60 * 2
     let hideColon = false
@@ -73,9 +73,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = memo
         timeReset()
       }}
       showHeader={false}
-      onModalOpening={() => {
-        changeTimerValue()
-      }}
+      onModalOpening={changeTimerValue}
       containerStyle={styles.Modal}
     >
       <View
