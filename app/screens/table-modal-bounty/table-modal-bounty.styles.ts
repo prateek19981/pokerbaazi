@@ -1,4 +1,4 @@
-import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   PopupContainer: {
-    height: '40%',
+    height: '45%',
     width: '90%',
     justifyContent: 'flex-end',
     alignItems: 'center',
@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   CrossIconStyle: {
-
+    marginBottom: '-20%',
   },
 
   AmountContainer: {
@@ -60,12 +60,63 @@ export const styles = StyleSheet.create({
 
     elevation: 12,
 
-    height: '35%',
+    height: '40%',
     width: '90%',
     marginBottom: '5%',
+    justifyContent: 'space-between',
+    backgroundColor: colors.palette.yellow250,
+    borderRadius: 15,
+  } as ViewStyle,
+
+  TopLine: {
+    width: '100%',
+    height: '20%',
+    borderTopStartRadius: 15,
+    borderTopEndRadius: 15,
+    backgroundColor: colors.palette.yellow255,
+  } as ViewStyle,
+
+  Bottomline: {
+    width: '100%',
+    height: '15%',
+    borderBottomStartRadius: 15,
+    borderBottomEndRadius: 15,
+    backgroundColor: colors.palette.yellow255,
+  } as ViewStyle,
+
+  MiddleContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  RowContainer: {
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  DecorationLine: {
+    height: 6,
+    width: 50,
+    marginLeft: '15%',
+    marginVertical: 5,
+    backgroundColor: colors.palette.yellow255,
+  } as ViewStyle,
+
+  AmountValue: {
+    width: '70%',
+    height: 40,
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: colors.palette.yellow255,
-    borderRadius: 15,
+    borderRadius: 5,
   } as ViewStyle,
+
+  TextAmount: {
+    fontSize: 26,
+    fontFamily: fonts.medium,
+    color: colors.palette.grey98,
+    textShadowColor: colors.palette.white,
+    textShadowOffset: { width: 2, height: 1 },
+    textShadowRadius: 2,
+  } as TextStyle,
 })

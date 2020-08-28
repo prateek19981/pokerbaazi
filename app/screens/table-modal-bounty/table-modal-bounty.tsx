@@ -49,6 +49,18 @@ export const TableModalBounty: Component<TableModalBountyProps> = memo(
             <View style={styles.PopupContainer}>
               <Image style={styles.VictoryImage} source={victoryImage} />
               <View style={styles.AmountContainer}>
+                <View style={styles.TopLine} />
+                <View style={styles.DecorationLine} />
+                <View style={styles.MiddleContainer}>
+                  <View style={styles.AmountValue}>
+                    <Text style={styles.TextAmount}>1,00,000</Text>
+                  </View>
+                </View>
+                <View style={styles.RowContainer} >
+                  <View style={styles.DecorationLine} />
+                  <View style={styles.DecorationLine} />
+                </View>
+                <View style={styles.Bottomline} />
               </View>
             </View>
             <Image style={styles.CongratulationsImage} source={congratulationsImage} />
