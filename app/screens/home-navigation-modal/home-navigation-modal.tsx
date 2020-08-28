@@ -8,23 +8,31 @@ import { BlurView } from 'expo-blur'
 import { colors, Icon } from '@theme'
 
 export interface ModalProps {
-  activeRoute: string
+  activeRoute?: string
+  route?: any
 }
 
 export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer(props => {
-  const navigation = useNavigation()
-  const { activeRoute = 'GuestLoginPassword' } = props
+  const navigation: any = useNavigation()
+  const { activeRoute = 'GuestLoginPassword' } = props.route?.params
+
   return (
     <BlurView tint={'dark'} intensity={80} style={styles.Container}>
       <View style={styles.ContentContainer}>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => navigation.navigate('LobbyNavigator')}>
           <Text style={styles.Text}>Home</Text>
         </TouchableOpacity>
-        <TouchableOpacity>
-          <Text style={[styles.Text, activeRoute === 'GuestLoginPassword' && styles.ActiveText]}>Cash Games</Text>
+        <TouchableOpacity onPress={() => {
+          navigation.goBack()
+          activeRoute === 'Cash Games' ? navigation.navigate('HomeCashGames') : navigation.replace('HomeCashGames')
+        }}>
+          <Text style={[styles.Text, activeRoute === 'Cash Games' && styles.ActiveText]}>Cash Games</Text>
         </TouchableOpacity>
-        <TouchableOpacity>
-          <Text style={styles.Text}>Tournaments</Text>
+        <TouchableOpacity onPress={() => {
+          navigation.goBack()
+          activeRoute === 'Tournaments' ? navigation.navigate('HomeTourneys') : navigation.replace('HomeTourneys')
+        }}>
+          <Text style = {[styles.Text, activeRoute === 'Tournaments' && styles.ActiveText]} >Tournaments</Text>
         </TouchableOpacity>
         <TouchableOpacity>
           <Text style={styles.Text}>OFC</Text>
