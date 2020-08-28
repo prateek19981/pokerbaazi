@@ -10,16 +10,20 @@ import { colors, Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
 import config from '@config'
 
+interface AppDebugProps {
+  route: any
+}
+
 const door = require('./assets/door.png')
 const bug = require('./assets/bug.png')
 
 const testID = 'StartScreen'
-export const AppDebug: React.FunctionComponent = observer(props => {
+export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props => {
   const navigation = useNavigation()
   const rootStore = useStores()
   const version = getVersion()
-
-  if (rootStore.redirectRoute !== 'AppDebug') {
+  const { disableRedirect } = props.route.params
+  if (!disableRedirect && rootStore.redirectRoute !== 'AppDebug') {
     navigation.navigate(rootStore.redirectRoute)
     return null
   }
