@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
 
   ActiveText: {
     fontSize: 20,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   CrossIconStyle: {
