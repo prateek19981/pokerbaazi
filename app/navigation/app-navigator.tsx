@@ -139,7 +139,7 @@ const InitialRoute: React.FunctionComponent<{navigation: any}> = observer(({ nav
   const begin = config.IS_RELEASE ? 'GuestLoginUsername' : 'AppDebug';
 
   [
-    (rootStore.isLoggedIn && route.name === begin && 'LobbyNavigator') ||
+    (rootStore.isLoggedIn && (route.name === begin || route.name === 'InitialRoute') && 'LobbyNavigator') ||
     (rootStore.autoLogout && 'GuestAutoLogout') ||
     (route.name === 'InitialRoute' && begin)
   ].forEach(redirect => redirect && navigation.navigate(redirect))
