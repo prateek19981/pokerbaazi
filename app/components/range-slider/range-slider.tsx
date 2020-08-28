@@ -81,24 +81,13 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
   const onLayoutCalled = useRef(false)
   const isGestureActive = useRef(false)
 
-  console.log(sliderMax, sliderMin)
   const normalizeValue = (value: number) => {
-    console.log('normalizeValue=====>', value, sliderMin, _sliderMin.current, sliderMax, _sliderMax.current)
     return value < _sliderMin.current ? _sliderMin.current : value > _sliderMax.current ? _sliderMax.current : value
   }
   const normalizeCoordinate = (value: number) => {
-    console.log('normalizeCoordinate=====>', value, maxAnimationValue.current)
     return value < 0 ? 0 : value > maxAnimationValue.current ? maxAnimationValue.current : value
   }
   const getValueFromCoordinate = (coordinate: number) => {
-    console.log(
-      'getValueFromCoordinate=====>',
-      coordinate,
-      sliderMin,
-      _sliderMin.current,
-      sliderMax,
-      _sliderMax.current,
-    )
     return _sliderMin.current + normalizeCoordinate(coordinate) / pointToValueRatio.current
   }
   const snapCoordinateValue = (coordinate: number) => {
@@ -146,7 +135,6 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
             normalizeValue(
               getValueFromCoordinate(currentOffsetMin.current + (horizontal ? translationX : translationY)),
             )
-          console.log(currentValue.current, currentOffsetMin.current, pointToValueRatio.current, sliderMax, sliderMin)
           if (newValue !== currentValue.current) {
             currentValue.current = _step.current * Math.round(newValue / _step.current)
             _onValueChange &&
@@ -192,7 +180,6 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
           const animationRangeMinValue =
             -maxAnimationValue.current + currentOffsetMin.current + minimumDifference.current
           newMinValue = _sliderMax.current - getValueFromCoordinate(currentOffsetMin.current)
-          console.log(newMinValue)
           newValue = newMinValue
           setMaxSliderMinOffset(animationRangeMinValue)
         } else {

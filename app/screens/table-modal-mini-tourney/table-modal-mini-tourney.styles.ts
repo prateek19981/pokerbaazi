@@ -3,6 +3,11 @@ import { Device } from '@utils'
 import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
+  Modal: {
+    flex: 1,
+    width: Device.screenWidth * 0.75,
+    alignSelf: 'flex-end',
+  },
   BottomContainer: {
     flex: 1,
     height: Device.screenHeight * 0.6,

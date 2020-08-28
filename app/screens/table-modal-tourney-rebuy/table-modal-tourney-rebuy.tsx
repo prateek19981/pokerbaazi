@@ -50,20 +50,20 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
       setProgressPercents(0)
     }
 
-    // useEffect(() => {
-    //   let timeout
-    //   if (progressPercents / 5 < 20) {
-    //     timeout = setTimeout(function() {
-    //       setProgressPercents(prevState => prevState + 5)
-    //     }, 1000)
-    //   } else {
-    //     setProgressPercents(0)
-    //     onCloseModal && onCloseModal()
-    //   }
-    //   return () => {
-    //     clearTimeout(timeout)
-    //   }
-    // }, [progressPercents])
+    useEffect(() => {
+      let timeout
+      if (progressPercents / 5 < 20) {
+        timeout = setTimeout(function() {
+          setProgressPercents(prevState => prevState + 5)
+        }, 1000)
+      } else {
+        setProgressPercents(0)
+        onCloseModal && onCloseModal()
+      }
+      return () => {
+        clearTimeout(timeout)
+      }
+    }, [progressPercents])
 
     // @ts-ignore
     async function getTable(table) {
@@ -121,7 +121,6 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                 await gameTable.current.reserveSeat(tableDetails.seatIndex, true)
 
                 setBuyIn({ min: gameTable.current.minBuyIn, max: gameTable.current.maxBuyIn })
-                console.log(gameTable.current.minBuyIn, gameTable.current.maxBuyIn)
                 reserveTimer.current = gameTable.current.reserveTimer
                 setIsLoading(false)
               }

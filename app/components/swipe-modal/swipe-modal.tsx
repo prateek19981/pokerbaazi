@@ -21,6 +21,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     backdropColor = colors.palette.black90,
     modalCloseGestureThreshhold = 0,
     containerStyle,
+    animatedContainerStyle,
     contentContainerStyle,
     onModalOpening,
     onModalClosing,
@@ -115,7 +116,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
             <Animated.View
               style={[
                 inOutAnimation === 'slide' && { transform: [horizontal ? { translateX } : { translateY }] },
-                contentContainerStyle,
+                animatedContainerStyle,
               ]}
             >
               {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
