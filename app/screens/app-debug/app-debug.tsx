@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useEffect } from 'react'
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, useIsFocused } from '@react-navigation/native'
 import { Image, ScrollView, StatusBar, Text, View } from 'react-native'
 import { styles } from './app-debug.styles'
 import { CardView } from '../../components'
@@ -20,6 +20,7 @@ const bug = require('./assets/bug.png')
 const testID = 'StartScreen'
 export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props => {
   const navigation = useNavigation()
+  const isFocused = useIsFocused()
   const rootStore = useStores()
   const version = getVersion()
   const { disableRedirect } = props.route.params || {}
@@ -56,7 +57,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props =
       accessibilityLabel={testID}
       testID={testID}
     >
-      <StatusBar translucent={true} barStyle="dark-content" backgroundColor={colors.palette.transparent} />
+      <StatusBar translucent={true} barStyle={isFocused ? 'dark-content' : 'light-content'} backgroundColor={colors.palette.transparent} />
       <View style={styles.Header}>
         <View style={styles.Logo}>
           <Text style={styles.LogoText}>PokerBaazi.com</Text>
