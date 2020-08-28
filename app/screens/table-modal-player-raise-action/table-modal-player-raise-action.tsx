@@ -33,8 +33,11 @@ export const TableModalPlayerRaiseAction: React.FunctionComponent<TableModalPlay
     useEffect(() => {
       setRaiseValue(minValue)
     }, [visible])
-
+    useEffect(() => {
+      if (maxValue && minValue === maxValue) setRaiseValue(maxValue)
+    }, [minValue, maxValue])
     const onRaiseRequest = () => {
+      // Uncomment for user action calls
       // gameTable.gameRaiseAction(raiseValue)
       onRaisePress && onRaisePress()
     }
@@ -109,7 +112,7 @@ export const TableModalPlayerRaiseAction: React.FunctionComponent<TableModalPlay
                     <Input
                       inputContainerStyle={styles.InputUnderline}
                       containerStyle={styles.InputContainer}
-                      value={`${!editEnabled && raiseValue === maxValue ? 'All In' : raiseValue}`}
+                      value={`${!editEnabled && raiseValue === maxValue ? 'All In' : raiseValue || 0}`}
                       inputStyle={styles.InputText}
                       onChangeText={onChangeText}
                       onFocus={() => setEditEnabled(true)}
@@ -123,7 +126,7 @@ export const TableModalPlayerRaiseAction: React.FunctionComponent<TableModalPlay
                       horizontal={false}
                       sliderMin={minValue}
                       sliderMax={maxValue}
-                      step={raiseStep}
+                      step={0.01}
                       handleSize={25}
                       barWidth={6}
                       snapping={true}
