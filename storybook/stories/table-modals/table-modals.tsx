@@ -293,7 +293,7 @@ export const TableModals: Component<TableModalsProps> = memo(
     //     </Story>
     //   )
     // }
-    const Modals = () => {
+    const rendeModals = () => {
       return (
         <View
           style={{
@@ -400,6 +400,7 @@ export const TableModals: Component<TableModalsProps> = memo(
             tableId={tableId}
           />
           <TableModalPlayerAction
+            key={'TableModalPlayerAction'}
             visible={showPlayerMainAction}
             callAmount={250}
             check={false}
@@ -432,7 +433,7 @@ export const TableModals: Component<TableModalsProps> = memo(
       )
     }
     return tableLoaded ? (
-      <Story nonScrollableChildren={<Modals />}>
+      <Story renderNonScrollableChildren={rendeModals}>
         <View style={styles.Table}>
           <View style={styles.MarkupContainer}>
             <Button title="Opponent" containerStyle={styles.MarkupButton} onPress={triggerOpponentModal} />

@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
   Container: {
     width: Device.screenWidth,
     position: 'absolute',
-    bottom: Device.isIOS ? 0 : 50,
+    bottom: 0,
   },
   ButtonContainer: {
     alignItems: 'flex-end',

@@ -16,7 +16,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     isVisible,
     horizontal,
     animationOffset = 0,
-    animationDuration = 100,
+    animationDuration = 500,
     showHeader = true,
     backdropColor = colors.palette.black90,
     modalCloseGestureThreshhold = 0,
