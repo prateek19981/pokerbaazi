@@ -38,8 +38,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
     const [smallBlinds, setSmallBlinds] = useState<number>(0)
     const [bigBlinds, setBigBlinds] = useState<number>(0)
     const [isLoading, setIsLoading] = useState<boolean>(true)
-    const minBuyIn = useRef(0)
-    const maxBuyIn = useRef(1)
+    const [buyIn, setBuyIn] = useState({ min: 0, max: 1 })
     const reserveTimer = useRef(15)
 
     const store = useStores()
@@ -51,20 +50,20 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
       setProgressPercents(0)
     }
 
-    useEffect(() => {
-      let timeout
-      if (progressPercents / 5 < 20) {
-        timeout = setTimeout(function() {
-          setProgressPercents(prevState => prevState + 5)
-        }, 1000)
-      } else {
-        setProgressPercents(0)
-        onCloseModal && onCloseModal()
-      }
-      return () => {
-        clearTimeout(timeout)
-      }
-    }, [progressPercents])
+    // useEffect(() => {
+    //   let timeout
+    //   if (progressPercents / 5 < 20) {
+    //     timeout = setTimeout(function() {
+    //       setProgressPercents(prevState => prevState + 5)
+    //     }, 1000)
+    //   } else {
+    //     setProgressPercents(0)
+    //     onCloseModal && onCloseModal()
+    //   }
+    //   return () => {
+    //     clearTimeout(timeout)
+    //   }
+    // }, [progressPercents])
 
     // @ts-ignore
     async function getTable(table) {
@@ -99,7 +98,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
     }
 
     useEffect(() => {
-      (async () => {
+      ;(async () => {
         if (visible) {
           try {
             await store.CashGameStore.groups.subscribe()
@@ -121,8 +120,8 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                 gameTable.current = store.GameTables.get(tableConnectionId.toString())
                 await gameTable.current.reserveSeat(tableDetails.seatIndex, true)
 
-                minBuyIn.current = gameTable.current.minBuyIn
-                maxBuyIn.current = gameTable.current.maxBuyIn
+                setBuyIn({ min: gameTable.current.minBuyIn, max: gameTable.current.maxBuyIn })
+                console.log(gameTable.current.minBuyIn, gameTable.current.maxBuyIn)
                 reserveTimer.current = gameTable.current.reserveTimer
                 setIsLoading(false)
               }
@@ -232,8 +231,8 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
               <RangeSlider
                 horizontal={true}
                 type={'value'}
-                sliderMin={minBuyIn.current}
-                sliderMax={maxBuyIn.current}
+                sliderMin={buyIn.min}
+                sliderMax={buyIn.max}
                 step={bigBlinds}
                 handleSize={20}
                 barWidth={10}
@@ -246,8 +245,8 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                 }}
               />
               <View style={styles.BuyInLabelContainer}>
-                <Text style={styles.BuyInLabel}>{minBuyIn.current}</Text>
-                <Text style={styles.BuyInLabel}>{maxBuyIn.current}</Text>
+                <Text style={styles.BuyInLabel}>{buyIn.min}</Text>
+                <Text style={styles.BuyInLabel}>{buyIn.max}</Text>
               </View>
             </View>
             <View style={styles.AutoButtonContainer}>
