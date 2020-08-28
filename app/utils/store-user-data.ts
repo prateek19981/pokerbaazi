@@ -33,9 +33,7 @@ export const saveUserDataAsync = async (
 ) => {
   const userData = { userId, sessionId, username, password, userName, avatarNumber, loyaltyLevelText, realTotalBalance }
   const updatedData = (await updateUserSessionAsync(key, userId, sessionId)) || []
-
-  if (!getUserById(updatedData, userId)) updatedData && updatedData.push(userData)
-
+  updatedData && updatedData.push(userData)
   await Storage.save(key, updatedData, true)
 }
 
