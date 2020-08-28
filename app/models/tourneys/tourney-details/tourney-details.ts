@@ -47,6 +47,9 @@ export const MainTourneyDetailsModel = types
     paidPlayers: 0,
     nextLevel: '',
     entrants: 0,
+    isBounty: false,
+    playersEliminated: 0,
+    bountyCollected: 0,
   })
   .views(self => ({
     get lobbyConnector() {

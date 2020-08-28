@@ -39,6 +39,7 @@ function MainTourneyDetailsResponseHandler(response) {
   res.nextLevel = MainTourneyDetails.nextLevel
   res.entrants = MainTourneyDetails.tournmentRegPlayerCount
   res.tourneyName = MainTourneyDetails.tournmentName
+  res.isBounty = !!Number(MainTourneyDetails.bountyTournament)
 
   MainTourneyDetails.nextLevelIn && (res.nextLevelIn = MainTourneyDetails.nextLevelIn)
 
