@@ -22,7 +22,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props =
   const navigation = useNavigation()
   const rootStore = useStores()
   const version = getVersion()
-  const { disableRedirect } = props.route.params
+  const { disableRedirect } = props.route.params || {}
   if (!disableRedirect && rootStore.redirectRoute !== 'AppDebug') {
     navigation.navigate(rootStore.redirectRoute)
     return null
