@@ -9,6 +9,7 @@ import { Text, View } from 'react-native'
 import { colors } from '@theme'
 import { observer } from 'mobx-react-lite'
 import { styles } from './cashier-screens.styles'
+import { NavigationActions } from "react-navigation"
 
 declare const module
 
@@ -28,7 +29,7 @@ export const CashierScreen: React.FunctionComponent = observer(() => {
         <UseCase>
           <Button
             title="Main"
-            onPress={() => navigation.navigate('CashierMain')}
+            onPress={() => navigation.navigate('LobbyNavigator', { screen: 'lobby-drawer', params: { screen: 'Cashier' } })}
             containerStyle={styles.CashierScreenNavigator}
           />
           <Button

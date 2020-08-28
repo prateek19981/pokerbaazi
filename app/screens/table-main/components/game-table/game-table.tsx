@@ -98,7 +98,7 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
         }, 600))
     })()
     return () => {
-      if (store.isLoggedIn) {
+      if (store.isLoggedIn && tableConnector.current) {
         tableConnector.current.removeAllListeners()
         const table = store.GameTables.get(tableId.toString())
         table && table.disconnectGameSocket()
