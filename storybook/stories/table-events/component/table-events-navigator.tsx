@@ -46,7 +46,7 @@ export const TableEvents: React.FunctionComponent = observer(() => {
       if (!leaveTableDisabled) {
         setTableIdNavigator(table => table.filter((ele, idx) => idx !== index))
         const tableId = Array.from(store.GameTables)[index][0]
-        store.removeGameTableConnection(tableId)
+        store.removeGameTableConnection(Number(tableId))
       }
     } catch (error) {
       console.error('Error from leaveTable: ', error)

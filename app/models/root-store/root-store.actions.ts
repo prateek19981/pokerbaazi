@@ -139,7 +139,7 @@ export const rootStoreActions = self => {
 
   const getTableConnectorId = (roomId, tournamentId, serverId, lobbyId) => {
     const tableConnector = self.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
-    return tableConnector.getId()
+    return tableConnector ? tableConnector.getId() : -1
   }
 
   const initializeGameTable = flow(function*(tableConnectorId, roomId, tournamentId, serverId, lobbyId) {
@@ -166,15 +166,14 @@ export const rootStoreActions = self => {
       autoLogout: true,
     })
 
-    self.GameTables.clear()
     yield removeLastUserDataAsync(SECURE_STORAGE_USER_DATA)
     getEnv(self).removeLobbyConnector()
+    self.resetGameTables()
   })
 
   const removeGameTableConnection = tableKeyHash => {
     if (self.lobbyConnector) {
       const tableConnector = self.lobbyConnector.getTableConnectorById(tableKeyHash)
-
       if (tableConnector) {
         tableConnector.removeAllListeners()
         // self.GameTables.get(tableKeyHash).removeAllListeners()
@@ -186,7 +185,9 @@ export const rootStoreActions = self => {
   }
 
   const resetGameTables = () => {
-    self.GameTables.clear()
+    if (self.GameTables.size > 0) {
+      self.GameTables.clear()
+    }
   }
 
   return {

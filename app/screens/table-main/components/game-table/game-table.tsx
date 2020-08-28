@@ -90,7 +90,7 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
   }
 
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       similarTableFound &&
         (timer = setTimeout(async () => {
           if (index === 0) await joinTableHandler()
@@ -100,8 +100,7 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
     return () => {
       if (store.isLoggedIn) {
         tableConnector.current.removeAllListeners()
-        const table = store.GameTables.get(tableId.toString())
-        table && table.disconnectGameSocket()
+        store.removeGameTableConnection(Number(tableId))
       }
       if (timer) {
         clearTimeout(timer)
@@ -122,7 +121,7 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
 
   if (!loading) {
     return (
-      <View style={styles.Container} >
+      <View style={styles.Container}>
         <View style={styles.BottomMenu}>
           <TouchableOpacity onPress={() => {}}>
             <Image style={styles.BottomButton} source={assets.handHistory} />

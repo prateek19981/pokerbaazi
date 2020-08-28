@@ -90,7 +90,7 @@ export const Screen: React.FunctionComponent<ScreenProps> = memo(
     }
 
     useEffect(() => {
-      (async () => {
+      ;(async () => {
         setTimeout(async () => {
           await joinTableHandler()
         }, 600)
