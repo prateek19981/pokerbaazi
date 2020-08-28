@@ -22,7 +22,7 @@ import {
   TableModalTourneyRebuy,
 } from '@screens'
 import { Story, UseCase } from '../../views'
-import { InternetError, InternetSlow } from '@components'
+import { InternetError, InternetSlow, LobbyReconnectingLoader } from '@components'
 import { InternetConnection } from '../internet-connection/internet-connection.story'
 
 interface TableModalsProps {
@@ -55,6 +55,7 @@ export const TableModals: Component<TableModalsProps> = memo(
     const [statsDisabled, setStatsDisabled] = useState<boolean>(true)
     const [showPlayerMainAction, setPlayerMainAction] = useState<boolean>(false)
     const [showPlayerRaiseAction, setPlayerRaiseAction] = useState<boolean>(false)
+    const [showReconnectModal, setReconnectModal] = useState<boolean>(false)
 
     const store = useStores()
     const gameTable = tableId && store.GameTables.get(tableId)
@@ -272,6 +273,9 @@ export const TableModals: Component<TableModalsProps> = memo(
     const togglePlayerActionModal = () => {
       setPlayerMainAction(!showPlayerMainAction)
     }
+    const toggleReconnectModal = () => {
+      setReconnectModal(true)
+    }
 
     // if (errMsg) {
     //   return (
@@ -405,6 +409,8 @@ export const TableModals: Component<TableModalsProps> = memo(
             setPlayerMainAction(true)
           }}
         />
+        <LobbyReconnectingLoader visible={showReconnectModal} onPress={() => setReconnectModal(false)} />
+
         <View style={styles.MarkupContainer}>
           <Button title="Opponent" containerStyle={styles.MarkupButton} onPress={triggerOpponentModal} />
           <Button title="Self" containerStyle={styles.MarkupButton} onPress={triggerSelfModal} />
@@ -431,6 +437,7 @@ export const TableModals: Component<TableModalsProps> = memo(
           <Button title="Mini Lobby" containerStyle={styles.MarkupButton} onPress={triggerMiniLobbyModal} />
           <Button title="Settings" containerStyle={styles.MarkupButton} onPress={triggerSettingsModal} />
           <Button title="Player Actions" containerStyle={styles.MarkupButton} onPress={togglePlayerActionModal} />
+          <Button title="Reconnect" containerStyle={styles.MarkupButton} onPress={toggleReconnectModal} />
           <Button
             title="Game Stats"
             containerStyle={styles.MarkupButton}

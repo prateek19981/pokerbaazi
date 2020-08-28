@@ -69,7 +69,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
   const animatedRangeMaxY = useRef(new Animated.Value(0)).current
 
   const containerSize = useRef(0)
-  const maxAnimationValue = useRef(0)
+  const maxAnimationValue = useRef(1)
   const pointToValueRatio = useRef(1)
   const currentOffsetMin = useRef(0)
   const currentOffsetMax = useRef(0)
