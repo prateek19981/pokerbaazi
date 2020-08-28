@@ -126,15 +126,15 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           <Button
             title={'Cards Dealt'}
             titleStyle={styles.ButtonTitle}
-            // onPress={() => dealCardsRef.dealCards(0, { userPositionId: 2, cards: ['3S', '4S', '5S'] })}
-            onPress={() => dealCardsRef.dealCards(0, { userPositionId: 2, cards: ['BK', 'BK', 'BK'] })}
+            // onPress={() => dealCardsRef.dealCards(0, [{ userPositionId: 2, cards: ['2S', '4S', '5S'] }])}
+            onPress={() => dealCardsRef.dealCards(0, [{ userPositionId: 7, cards: ['BK', 'BK', 'BK', 'BK', 'BK'] }, { userPositionId: 3, cards: ['BK', 'BK', 'BK', 'BK', 'BK'] }])}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
             title={'Open cards'}
             titleStyle={styles.ButtonTitle}
-            onPress={() => dealCardsRef.openCards(0, 2, ['3S', '4S', '5S'])}
+            onPress={() => dealCardsRef.openCards(0, 5, ['3S', '4S', '5S'])}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
@@ -323,6 +323,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       <View style={styles.Content}>
         <View style={{ position: 'absolute', left: 200 }}>
           <AnimationCardsDealing
+            userPositions={usersPositions}
             ref={ref => (dealCardsRef = ref)}
           />
         </View>

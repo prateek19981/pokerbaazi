@@ -148,7 +148,7 @@ export const styles = StyleSheet.create({
   TableImageSE: {
     height: Device.screenHeight * 0.36,
     width: Device.screenHeight * 0.24,
-    resizeMode: 'contain'
+    resizeMode: 'contain',
   },
   TabContainer: {
     flexDirection: 'row',
@@ -260,7 +260,6 @@ export const styles = StyleSheet.create({
   },
 
   Modal: {
-    flex: 1,
     justifyContent: 'flex-end',
   },
   BlueBarView: {
@@ -286,7 +285,7 @@ export const styles = StyleSheet.create({
     resizeMode: 'contain',
     // flex: 1,
     height: Device.screenHeight * 0.048,
-    width: Device.screenHeight * 0.036
+    width: Device.screenHeight * 0.036,
 
     // height: '100%',
   },

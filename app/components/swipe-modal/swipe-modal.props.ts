@@ -54,6 +54,10 @@ export interface SwipeModalProps {
    * Set container style.
    */
   containerStyle?: ViewStyle
+  /**
+   * Set animated container style.
+   */
+  animatedContainerStyle?: ViewStyle
 
   /**
    * Set content container style.

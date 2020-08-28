@@ -4,15 +4,11 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { Tooltip } from 'react-native-elements'
 
 import { IconHeader, InternetError, LobbyReconnectingLoader } from '../../components'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
 import { FilterButtons, List } from './components'
 import { styles } from './home-cash-games.styles'
-
-import MyTickets from './assets/my-tickets.svg'
-import RegisteredTourneys from './assets/registered-tourneys.svg'
-import LeaderBoards from './assets/leader-boards.svg'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 
 const buttonActiveOpacity = 0.6
@@ -29,23 +25,23 @@ const customProps = {
 const dropDownData = [
   {
     title: 'My Tickets',
-    Icon: MyTickets,
+    IconName: 'my-tickets',
   },
   {
     title: 'Registered Tourneys',
-    Icon: RegisteredTourneys,
+    IconName: 'registered-tourneys',
   },
   {
     title: 'Leaderboards',
-    Icon: LeaderBoards,
+    IconName: 'leader-boards',
   },
   {
     title: 'Tutorial',
-    Icon: LeaderBoards,
+    IconName: 'leader-boards',
   },
   {
     title: 'How to play tournaments',
-    Icon: LeaderBoards,
+    IconName: 'leader-boards',
   },
 ]
 
@@ -57,9 +53,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
-      {dropDownData.map(({ Icon, title }, index) => (
+      {dropDownData.map(({ IconName, title }, index) => (
         <TouchableOpacity key={`-${index}`} activeOpacity={buttonActiveOpacity} style={styles.DropDownItem}>
-          <Icon/>
+          <Icon name={IconName} size={16} />
           <Text style={styles.DropDownText}>{title}</Text>
         </TouchableOpacity>
       ))}

@@ -3,11 +3,10 @@ import { useEffect } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { Image, ScrollView, StatusBar, Text, View } from 'react-native'
 import { styles } from './app-debug.styles'
-import ArrowIcon from './assets/arrow.svg'
 import { CardView } from '../../components'
 import { getVersion } from '@utils'
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
 import config from '@config'
 
@@ -79,7 +78,7 @@ export const AppDebug: React.FunctionComponent = observer(props => {
                 <Text style={styles.CardContentTitle}>{item.title}</Text>
                 <Text style={styles.CardContentDescription}>{item.description}</Text>
               </View>
-              <ArrowIcon style={styles.CardContentArrow} />
+              <Icon name={'ios-arrow-forward'} style={styles.CardContentArrow} size={24}/>
             </CardView>
           ),
       )}

@@ -12,17 +12,7 @@ import { useNavigation } from '@react-navigation/native'
 import { BlurView } from 'expo-blur'
 
 import { styles } from './home-open-face.styles'
-
-import BackIcon from './assets/back-icon.svg'
-import QuestionIcon from './assets/question-icon.svg'
-import WalletIcon from './assets/wallet-icon.svg'
-import Ellipsis from './assets/ellipsis.svg'
-import MyTickets from './assets/my-tickets.svg'
-import RegisteredTourneys from './assets/registered-tourneys.svg'
-import LeaderBoards from './assets/leader-boards.svg'
-import CrossIcon from './assets/cross-icon.svg'
-
-import { colors } from '../../../app/theme'
+import { colors, Icon } from '@theme'
 
 export interface LobbyOfcScreenProps {
 }
@@ -32,15 +22,15 @@ const tournamentFilter = ['Regular', 'Progressive', 'Ultimate', 'Low']
 
 const customProps = {
   title: 'OFC',
-  arrowImg: BackIcon,
-  headerIcon1: QuestionIcon,
-  headerIcon2: WalletIcon,
-  headerIcon3: Ellipsis,
-  dropDownIcon1: MyTickets,
-  dropDownIcon2: RegisteredTourneys,
-  dropDownIcon3: LeaderBoards,
-  dropDownIcon4: LeaderBoards,
-  dropDownIcon5: LeaderBoards,
+  arrowImg: 'header-back',
+  headerIcon1: 'header-question',
+  headerIcon2: 'header-wallet',
+  headerIcon3: 'header-more',
+  dropDownIcon1: 'my-tickets',
+  dropDownIcon2: 'registered-tourneys',
+  dropDownIcon3: 'leader-boards',
+  dropDownIcon4: 'leader-boards',
+  dropDownIcon5: 'leader-boards',
   dropDownText1: 'My Tickets',
   dropDownText2: 'History',
   dropDownText3: 'Leaderboards',
@@ -101,7 +91,7 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
             style={styles.IconStyle}
             hitSlop={styles.HitSlop}
           >
-            <customProps.headerIcon2/>
+            <Icon name={customProps.headerIcon2} />
           </TouchableOpacity>
           <TouchableOpacity
             activeOpacity={BUTTON_ACTIVE_OPACITY}
@@ -109,7 +99,7 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
             style={styles.IconStyle}
             hitSlop={styles.HitSlop}
           >
-            <customProps.headerIcon3/>
+            <Icon name={customProps.headerIcon3} />
           </TouchableOpacity>
         </View>
       ),
@@ -209,7 +199,7 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
           setNavigationScreen(v => !v)
         }}
       >
-        <CrossIcon style={styles.CrossIconStyle}/>
+        <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} style={styles.CrossIconStyle}/>
       </TouchableOpacity>
     </View>
   )
@@ -231,24 +221,24 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
             ]}
           >
             <TouchableOpacity activeOpacity={BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon1 style={styles.DropDownIcon}/>
+              <Icon name={customProps.dropDownIcon1} style={styles.DropDownIcon} size={16}/>
               <Text style={styles.DropDownText}>{customProps.dropDownText1}</Text>
             </TouchableOpacity>
             <TouchableOpacity activeOpacity={BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon2 style={styles.DropDownIcon}/>
+              <Icon name={customProps.dropDownIcon2} style={styles.DropDownIcon} size={16}/>
               <Text style={styles.DropDownText}>{customProps.dropDownText2}</Text>
             </TouchableOpacity>
             <TouchableOpacity activeOpacity={BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon3 style={styles.DropDownIcon}/>
+              <Icon name={customProps.dropDownIcon3} style={styles.DropDownIcon} size={16}/>
               <Text style={styles.DropDownText}>{customProps.dropDownText3}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity activeOpacity={BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon4 style={styles.DropDownIcon}/>
+              <Icon name={customProps.dropDownIcon4} style={styles.DropDownIcon} size={16}/>
               <Text style={styles.DropDownText}>{customProps.dropDownText4}</Text>
             </TouchableOpacity>
             <TouchableOpacity activeOpacity={BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
-              <customProps.dropDownIcon5 style={styles.DropDownIcon}/>
+              <Icon name={customProps.dropDownIcon5} style={styles.DropDownIcon} size={16}/>
               <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text>
             </TouchableOpacity>
           </CardView>

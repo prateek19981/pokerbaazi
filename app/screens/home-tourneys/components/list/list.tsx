@@ -4,13 +4,10 @@ import { SectionList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { styles } from './list.styles'
-import LateReg from './assets/late-reg-available-icon.svg'
-import Starting from './assets/starting-next-hours-icon.svg'
-import StartingLater from './assets/starting-later-icon.svg'
-import StartedFinished from './assets/started-finished-icon.svg'
 
 import { ListItem } from '../list-item/list-item'
 import { observer } from 'mobx-react-lite'
+import { colors, Icon } from '@theme'
 
 export interface MainTourneysListProps {
   tourneyList?: any
@@ -61,10 +58,10 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
   const renderSectionTitle = (title) => {
     return (
       <View style={styles.Content}>
-        {(title === 0 && data[0].data.length) ? <LateReg style={styles.ContentIcon} /> : null}
-        {(title === 1 && data[1].data.length) ? <Starting style={styles.ContentIcon} /> : null}
-        {(title === 2 && data[2].data.length) ? <StartingLater style={styles.ContentIcon} /> : null}
-        {(title === 3 && data[3].data.length) ? <StartedFinished style={styles.ContentIcon} /> : null}
+        {(title === 0 && data[0].data.length) ? <Icon name={'late-reg-available-icon'} size={20} style={styles.ContentIcon}/> : null}
+        {(title === 1 && data[1].data.length) ? <Icon name={'starting-next-hours-icon'} size={20} style={styles.ContentIcon} color={colors.palette.gray5e}/> : null}
+        {(title === 2 && data[2].data.length) ? <Icon name={'starting-later-icon'} size={20} style={styles.ContentIcon} color={colors.palette.gray52}/> : null}
+        {(title === 3 && data[3].data.length) ? <Icon name={'started-finished-icon'} size={20} style={styles.ContentIcon} color={colors.palette.gray52}/> : null}
         {(data[title].data.length)
           ? <Text style={styles.ContentValue}>{titles[title]}</Text> : null}
       </View>

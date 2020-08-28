@@ -2,8 +2,7 @@ import * as React from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 
 import { styles } from './internet-slow.styles'
-
-import CloseButton from './assets/close-button-icon.svg'
+import { Icon } from '@theme'
 
 const slowConnection = require('./assets/slow-connection.png')
 
@@ -31,7 +30,7 @@ export const InternetSlow: React.FunctionComponent<InternetConnectionModalProps>
           </Text>
         </View>
         <TouchableOpacity style={styles.CloseIconContainer} onPress={onClose}>
-          <CloseButton style={styles.CloseButton}/>
+          <Icon name={'header-cross'} style={styles.CloseButton} size={20}/>
         </TouchableOpacity>
       </View>
     </View>

@@ -4,7 +4,6 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './home-navigation-modal.styles'
-import CrossIcon from './assets/cross-icon.svg'
 import { BlurView } from 'expo-blur'
 import { colors, Icon } from '@theme'
 
@@ -38,7 +37,7 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
         </TouchableOpacity>
       </View>
       <TouchableOpacity onPress={() => navigation.goBack()} style={styles.CrossIconStyle}>
-        <CrossIcon/>
+        <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} style={styles.CrossIconStyle}/>
       </TouchableOpacity>
     </BlurView>
   )

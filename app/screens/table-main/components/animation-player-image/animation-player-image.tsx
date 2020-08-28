@@ -7,16 +7,13 @@ import {
   Animated,
 } from 'react-native'
 
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 import { IconAvatar } from '@components'
 
 import { styles } from './animation-player-image.styles'
 import { useUser } from './use-user'
 import { useStatus } from './use-status'
-
-import UserDisconnected from './assets/disconnected-state.svg'
-import UserSitOut from './assets/sit-out-state.svg'
 
 const sunFlare = require('./assets/sun-flare.png')
 const seat = require('./assets/seat.png')
@@ -119,14 +116,14 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
         styles.StatusContainer,
         { opacity: statuses.sitOut }
       ]}>
-        <UserSitOut style={styles.UserSitOut} />
+        <Icon name={'table-sit-out-state'} size={22} color={colors.palette.white} style={styles.UserSitOut}/>
         <Text style={styles.Caption}>Sitting Out</Text>
       </Animated.View>
       <Animated.View style={[
         styles.StatusContainer,
         { opacity: statuses.disconnected }
       ]}>
-        <UserDisconnected style={styles.UserSitOut} />
+        <Icon name={'table-disconnected-state'} size={22} color={colors.palette.white} style={styles.UserSitOut}/>
         <Text style={styles.Caption}>Disconnect</Text>
       </Animated.View>
       <Animated.Text style={[

@@ -11,6 +11,7 @@ export const styles = StyleSheet.create({
     paddingTop: '40%',
     alignItems: 'center',
     backgroundColor: colors.palette.black15,
+    zIndex: 2,
   } as ViewStyle,
 
   RowContainer: {

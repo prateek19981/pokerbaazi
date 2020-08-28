@@ -473,7 +473,7 @@ export const tableActions = self => {
           res.lobbyId,
         )
       } else {
-        console.error('No similar table found')
+        console.log('No similar table found')
         return null
       }
     } catch (err) {

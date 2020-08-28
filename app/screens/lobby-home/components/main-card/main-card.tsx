@@ -4,16 +4,12 @@ import { useObserver } from 'mobx-react-lite'
 // import { TouchableOpacity } from 'react-native-gesture-handler'
 import { CardView } from '../../../../components'
 import { formatDecimal } from '@utils'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 
 import { styles } from './main-card.styles'
 import { MainCardProps } from './main-card.props'
 import Presets from './main-card.presets'
 
-import OnlinePlayersCountIcon from './assets/icons/online-players-count-icon.svg'
-import OnlinePlayersCountDarkIcon from './assets/icons/online-players-count-dark-icon.svg'
-import EyeIcon from './assets/icons/eye-blink-icon.svg'
-import ToolTipIcon from './assets/icons/tool-tip-icon.svg'
 import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
 
 const activeOpacityBtn = 0.6
@@ -55,12 +51,12 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
     const getToolTipIcon = (preset, showImage) => {
       if (preset !== 'freerolls') {
         if (preset === 'open-face') {
-          return (showImage ? <ToolTipOfc/> : <ToolTipIcon color={colors.palette.white} />)
+          return (showImage ? <ToolTipOfc/> : <Icon name={'tool-tip-dark-icon'} color={colors.palette.white} size={24}/>)
         } else {
-          return (<ToolTipIcon color={colors.palette.white} />)
+          return (<Icon name={'tool-tip-dark-icon'} color={colors.palette.white} size={24}/>)
         }
       } else {
-        return (<ToolTipIcon color={colors.palette.black}/>)
+        return (<Icon name={'tool-tip-dark-icon'} color={colors.palette.black} size={24}/>)
       }
     }
 
@@ -110,12 +106,18 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
           {showStats && (
             <View style={[styles.Content, (!showImage && styles.ContentCorrection)]}>
               {preset !== 'freerolls' ? (
-                <OnlinePlayersCountIcon style={styles.ContentIcon}/>
+                <Icon name={'online-players-count-icon'}
+                  style={styles.ContentIcon}
+                  color={colors.palette.grayfc}
+                  size={14}/>
               ) : (
-                <OnlinePlayersCountDarkIcon style={styles.ContentIcon}/>
+                <Icon name={'online-players-count-dark-icon'}
+                  style={styles.ContentIcon}
+                  color={colors.palette.gray39}
+                  size={14}/>
               )}
               <Text style={[styles.ContentText, { color: customProps.contentTextColor }]}>
-                    Now Playing
+                Now Playing
               </Text>
               <Text
                 style={[
@@ -137,7 +139,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
                 onPress={(_onViewTapped)}
               >
                 <View style={styles.IconContainer}>
-                  <EyeIcon/>
+                  <Icon name={'eye-blink-icon'} size={16} color={colors.palette.white}/>
                 </View>
               </TouchableOpacity>
             </View>
@@ -148,7 +150,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
               {
                 backgroundColor: customProps.buttonBackgroundColor,
                 borderColor: customProps.buttonBorderColor,
-                zIndex: 100
+                zIndex: 100,
               },
             ]}
           >

@@ -12,6 +12,7 @@ import {
   TableModalMiniTourney,
   TableModalOpponent,
   TableModalPlayerAction,
+  TableModalPlayerRaiseAction,
   TableModalRebuy,
   TableModalSettings,
   TableModalTheme,
@@ -21,6 +22,8 @@ import {
   TableModalTourneyRebuy,
 } from '@screens'
 import { Story, UseCase } from '../../views'
+import { InternetError, InternetSlow, LobbyReconnectingLoader } from '@components'
+import { InternetConnection } from '../internet-connection/internet-connection.story'
 
 interface TableModalsProps {
   visible: boolean
@@ -50,7 +53,9 @@ export const TableModals: Component<TableModalsProps> = memo(
     const [playerButtonDisabled, setPlayerButtonDisabled] = useState<boolean>(false)
     const [tableLoaded, setTableLoaded] = useState<boolean>(false)
     const [statsDisabled, setStatsDisabled] = useState<boolean>(true)
-    const [errMsg, setErrMsg] = useState<string>('')
+    const [showPlayerMainAction, setPlayerMainAction] = useState<boolean>(false)
+    const [showPlayerRaiseAction, setPlayerRaiseAction] = useState<boolean>(false)
+    const [showReconnectModal, setReconnectModal] = useState<boolean>(false)
 
     const store = useStores()
     const gameTable = tableId && store.GameTables.get(tableId)
@@ -59,84 +64,101 @@ export const TableModals: Component<TableModalsProps> = memo(
       setGameStats(value)
     }).current
 
-    // @ts-ignore
     const opponentIcon = () => {
       if (gameTable && gameTable.seatInfoDataList.length) {
         return 'avatar-' + (gameTable.seatInfoDataList[0].avatarId % 8)
-      }
-      return 'avatar-0'
+      } else return 'avatar-0'
     }
-    // @ts-ignore
-    async function getTable(table) {
-      let found
+
+    function getTable(table) {
+      // let found
       for (let k = 0; k < table.length; k++) {
         const ele = table[k]
-        if (ele.maxPlayersCount > ele.currentPlayersCount) {
-          const tableConnectionId = await store.createGameTableConnection(
-            ele.roomId,
-            ele.tournamentId,
-            +ele.serverId,
-            ele.gameType,
-          )
-          const gameTable = store.GameTables.get(tableConnectionId.toString())
-          for (let i = 0; i < ele.maxPlayersCount; i++) {
-            found = true
-            for (let j = 0; j < gameTable.seatInfoDataList.length; j++) {
-              if (i === gameTable.seatInfoDataList[j].seatId) {
-                found = false
-                break
-              }
-            }
-            if (found) {
-              store.removeGameTableConnection(
-                hash(`table-${ele.roomId}-${ele.tournamentId}-${Number(ele.serverId)}-${ele.gameType}`),
-              )
-              return { table: ele, seatIndex: i }
-            }
-          }
-        }
+        if (ele.currentPlayersCount > 2) return ele
       }
+      //         if (ele.maxPlayersCount > ele.currentPlayersCount) {
+      //     const tableConnectionId = await store.createGameTableConnection(
+      //       ele.roomId,
+      //       ele.tournamentId,
+      //       +ele.serverId,
+      //       ele.gameType,
+      //     )
+      //     const gameTable = store.GameTables.get(tableConnectionId.toString())
+      //     for (let i = 0; i < ele.maxPlayersCount; i++) {
+      //       found = true
+      //       for (let j = 0; j < gameTable.seatInfoDataList.length; j++) {
+      //         if (i === gameTable.seatInfoDataList[j].seatId) {
+      //           found = false
+      //           break
+      //         }
+      //       }
+      //       if (found) {
+      //         store.removeGameTableConnection(
+      //           hash(`table-${ele.roomId}-${ele.tournamentId}-${Number(ele.serverId)}-${ele.gameType}`),
+      //         )
+      //         return { table: ele, seatIndex: i }
+      //       }
+      //     }
+      //   }
+      // }
     }
+
     let fetchTableGroup = useRef(null).current
     const joinPlayerHandler = async () => {
       try {
         fetchTableGroup = await store.CashGameStore.groups.subscribe()
+        fetchTableGroup()
         if (!store.CashGameStore.groups.isLoading) {
           const group = store.CashGameStore.groups.filteredList[0]
           if (!store.CashGameStore.tables.isLoading) {
             await store.CashGameStore.tables.getCashGameTableList(group.gameId, 1, group.coinType, group.bigBlind)
             const table = store.CashGameStore.tables.filteredList
-            const tableDetails: any = await getTable(table)
+            const tableDetails: any = getTable(table)
             const tableConnectionId = await store.createGameTableConnection(
-              tableDetails.table.roomId,
-              tableDetails.table.tournamentId,
-              +tableDetails.table.serverId,
-              tableDetails.table.gameType,
+              tableDetails.roomId,
+              tableDetails.tournamentId,
+              +tableDetails.serverId,
+              tableDetails.gameType,
             )
             const gameTable = store.GameTables.get(tableConnectionId.toString())
-            await gameTable.reserveSeat(tableDetails.seatIndex, true)
-
-            if (gameTable.isReserved) {
-              await gameTable.joinGame(tableDetails.seatIndex, gameTable.minBuyIn, false)
-              if (gameTable.isSeated) {
-                setTableId(tableConnectionId.toString())
-                setSpectatorModalsDisabled(false)
-                setPlayerButtonDisabled(true)
-              }
-            } else {
-              const errorMsg = gameTable.reserveSeatActionMessage
-              if (errorMsg === 'Seat already reserved') {
-                setErrMsg(`${errorMsg}. Please join another seat. This seat is reserved`)
-              } else {
-                setErrMsg(
-                  `${errorMsg}. Use one of the following credentials: \n Username: YuriPoker/StasPoker \n Password: Test@1234`,
-                )
-              }
-            }
+            setTableId(tableConnectionId.toString())
+            setTableLoaded(true)
           }
         }
-        setTableLoaded(true)
-        setStatsDisabled(false)
+        //    if (!store.CashGameStore.tables.isLoading) {
+        //     await store.CashGameStore.tables.getCashGameTableList(group.gameId, 1, group.coinType, group.bigBlind)
+        //     const table = store.CashGameStore.tables.filteredList
+        //     const tableDetails: any = await getTable(table)
+        //     const tableConnectionId = await store.createGameTableConnection(
+        //       tableDetails.table.roomId,
+        //       tableDetails.table.tournamentId,
+        //       +tableDetails.table.serverId,
+        //       tableDetails.table.gameType,
+        //     )
+        //     const gameTable = store.GameTables.get(tableConnectionId.toString())
+        //     await gameTable.reserveSeat(tableDetails.seatIndex, true)
+        //
+        //     if (gameTable.isReserved) {
+        //       await gameTable.joinGame(tableDetails.seatIndex, gameTable.minBuyIn, false)
+        //       if (gameTable.isSeated) {
+        //         setTableId(tableConnectionId.toString())
+        //         setSpectatorModalsDisabled(false)
+        //         setPlayerButtonDisabled(true)
+        //       }
+        //     } else {
+        //       const errorMsg = gameTable.reserveSeatActionMessage
+        //       if (errorMsg === 'Seat already reserved') {
+        //         setErrMsg(`${errorMsg}. Please join another seat. This seat is reserved`)
+        //       } else {
+        //         setErrMsg(
+        //           `${errorMsg}. Use one of the following credentials: \n Username: YuriPoker/StasPoker \n Password: Test@1234`,
+        //         )
+        //       }
+        //     }
+        //   }
+        // }
+
+        // setStatsDisabled(false)
       } catch (error) {
         setTableLoaded(false)
         console.error('Error at joinPlayerHandler: ', error)
@@ -147,14 +169,13 @@ export const TableModals: Component<TableModalsProps> = memo(
         try {
           setTimeout(async () => {
             await joinPlayerHandler()
-          }, 800)
+          }, 600)
         } catch (error) {
           console.error('Error at joinPlayerHandler: ', error)
         }
       }
 
       return async () => {
-        fetchTableGroup()
         if (tableId) {
           const gameTable = store.GameTables.get(tableId)
           // await gameTable.quit()
@@ -249,21 +270,28 @@ export const TableModals: Component<TableModalsProps> = memo(
       setGameStats(true)
     }
 
-    if (errMsg) {
-      return (
-        <Story>
-          <UseCase>
-            <Text style={styles.StoryDescription}>{errMsg}</Text>
-            <Button
-              containerStyle={styles.LogoutButtonContainer}
-              title="Logout"
-              buttonStyle={styles.LogoutButton}
-              onPress={logoutHandler}
-            />
-          </UseCase>
-        </Story>
-      )
+    const togglePlayerActionModal = () => {
+      setPlayerMainAction(!showPlayerMainAction)
     }
+    const toggleReconnectModal = () => {
+      setReconnectModal(true)
+    }
+
+    // if (errMsg) {
+    //   return (
+    //     <Story>
+    //       <UseCase>
+    //         <Text style={styles.StoryDescription}>{errMsg}</Text>
+    //         <Button
+    //           containerStyle={styles.LogoutButtonContainer}
+    //           title="Logout"
+    //           buttonStyle={styles.LogoutButton}
+    //           onPress={logoutHandler}
+    //         />
+    //       </UseCase>
+    //     </Story>
+    //   )
+    // }
 
     return tableLoaded ? (
       <View style={styles.Table}>
@@ -353,6 +381,35 @@ export const TableModals: Component<TableModalsProps> = memo(
         <TableModalMiniTourney visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)} />
         <TableModalSettings visible={showTableSettingsPopup} onCloseModal={() => setTableSettingsPopup(false)} />
         <TableModalGameTableStats visible={showGameStats} onCloseModal={() => setGameStats(false)} tableId={tableId} />
+        <TableModalPlayerAction
+          visible={showPlayerMainAction}
+          callAmount={250}
+          check={false}
+          fold={true}
+          raised={true}
+          tableId={tableId}
+          duration={100}
+          onRaisePress={() => {
+            setPlayerRaiseAction(true)
+            setPlayerMainAction(false)
+          }}
+          onCloseModal={() => setPlayerMainAction(false)}
+        />
+        <TableModalPlayerRaiseAction
+          visible={showPlayerRaiseAction}
+          duration={100}
+          tableId={tableId}
+          maxValue={250}
+          minValue={50}
+          onRaisePress={() => {
+            setPlayerRaiseAction(false)
+          }}
+          onCloseModal={() => {
+            setPlayerRaiseAction(false)
+            setPlayerMainAction(true)
+          }}
+        />
+        <LobbyReconnectingLoader visible={showReconnectModal} onPress={() => setReconnectModal(false)} />
 
         <View style={styles.MarkupContainer}>
           <Button title="Opponent" containerStyle={styles.MarkupButton} onPress={triggerOpponentModal} />
@@ -379,11 +436,13 @@ export const TableModals: Component<TableModalsProps> = memo(
           <Button title="Common Popup" containerStyle={styles.MarkupButton} onPress={triggerCommonPopup} />
           <Button title="Mini Lobby" containerStyle={styles.MarkupButton} onPress={triggerMiniLobbyModal} />
           <Button title="Settings" containerStyle={styles.MarkupButton} onPress={triggerSettingsModal} />
+          <Button title="Player Actions" containerStyle={styles.MarkupButton} onPress={togglePlayerActionModal} />
+          <Button title="Reconnect" containerStyle={styles.MarkupButton} onPress={toggleReconnectModal} />
           <Button
             title="Game Stats"
             containerStyle={styles.MarkupButton}
             onPress={triggerGameStatsModal}
-            disabled={statsDisabled}
+            // disabled={statsDisabled}
           />
         </View>
         <View style={styles.JoinTableContainer}>
@@ -394,7 +453,6 @@ export const TableModals: Component<TableModalsProps> = memo(
             onPress={logoutHandler}
           />
         </View>
-        <TableModalPlayerAction tableId={tableId} />
       </View>
     ) : (
       <View style={styles.ActivityIndicatorContainer}>

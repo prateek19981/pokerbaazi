@@ -56,6 +56,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
     const unsubscribe = navigation.addListener('appear', e => {
       navigation.setOptions({ stackAnimation: 'fade' })
     })
+
     return () => {
       unsubscribe()
       setIsloading(false)

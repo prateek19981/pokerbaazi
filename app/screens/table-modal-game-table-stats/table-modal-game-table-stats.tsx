@@ -29,7 +29,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
       (async () => {
         if (table && visible) {
           await table.getProfitLossDetails()
-          await table.getUserStatistics()
+          // await table.getUserStatistics()
         }
       })()
     }, [visible])
@@ -79,6 +79,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
         showHeader={false}
         horizontal={true}
         contentContainerStyle={styles.Container}
+        animatedContainerStyle={styles.Container}
       >
         <SafeAreaView style={styles.BgContainer} edges={Device.isIOS ? ['top'] : []}>
           <View>

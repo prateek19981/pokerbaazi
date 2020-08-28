@@ -100,7 +100,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginLeft: 22,
-    marginTop: 18,
+    marginTop: 16,
+    marginBottom: 16,
   } as ViewStyle,
 
   RightRowContainer: {

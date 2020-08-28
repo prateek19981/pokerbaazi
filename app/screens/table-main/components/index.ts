@@ -7,6 +7,6 @@ export * from './animation-timing/animation-timing'
 export * from './animation-winner/animation-winner'
 export * from './animation-dealer/dealer'
 
-export * from './progress-circle/progress-circle'
+export * from './honors/honors'
 export * from './tab-bar/tab-bar'
 export * from './game-table/game-table'

@@ -116,6 +116,6 @@ export const styles = StyleSheet.create({
   },
 
   Icon: {
-    marginLeft: 8,
+    marginLeft: 3,
   },
 })

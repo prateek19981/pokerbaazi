@@ -2,10 +2,9 @@ import React, { FunctionComponent as Component, memo, useEffect, useRef, useStat
 import { Animated, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-tourney-break.styles'
 import { useObserver } from 'mobx-react-lite'
-import Break from './assets/break.svg'
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
 import { ModalTournamentBreakProps } from './table-modal-tourney-break.props'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { SwipeModal } from '@components'
 
 export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = memo(props => {
@@ -106,7 +105,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = memo
           />
           <View style={styles.BreakModal}>
             <View style={styles.BreakContainer}>
-              <Break />
+              <Icon name={'table-break'} size={16} color={colors.palette.white} />
               <Text style={styles.BreakLabel}>{addOnBreak ? 'ADD-ON BREAK' : 'BREAK'}</Text>
             </View>
             <View style={styles.FlexRow}>

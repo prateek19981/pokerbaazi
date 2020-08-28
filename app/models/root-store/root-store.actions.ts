@@ -166,6 +166,7 @@ export const rootStoreActions = self => {
       autoLogout: true,
     })
 
+    self.GameTables.clear()
     yield removeLastUserDataAsync(SECURE_STORAGE_USER_DATA)
     getEnv(self).removeLobbyConnector()
   })
@@ -177,10 +178,15 @@ export const rootStoreActions = self => {
       if (tableConnector) {
         tableConnector.removeAllListeners()
         // self.GameTables.get(tableKeyHash).removeAllListeners()
+
         self.lobbyConnector.removeTableConnector(tableConnector)
         self.GameTables.delete(tableKeyHash)
       }
     }
+  }
+
+  const resetGameTables = () => {
+    self.GameTables.clear()
   }
 
   return {
@@ -194,5 +200,6 @@ export const rootStoreActions = self => {
     setLoginError,
     removeGameTableConnection,
     getTableConnectorId,
+    resetGameTables,
   }
 }
