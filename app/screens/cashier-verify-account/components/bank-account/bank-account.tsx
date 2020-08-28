@@ -6,7 +6,7 @@ import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native
 import { BetterInput, CardView } from '../../../../components'
 import { styles } from './bank-account.styles'
 import BankCard from './assets/bank-card.svg'
-import VerifiedSign from './assets/verified-sign.svg'
+import { colors, Icon } from '@theme'
 
 export interface BankAccountScreenProps {
 }
@@ -81,7 +81,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
               <BankCard/>
               <Text style={styles.AccountDetails}>Bank Account Details</Text>
             </View>
-            <VerifiedSign/>
+            <Icon name={'checkbox-checked'} size={30} color={colors.palette.green22}/>
           </View>
 
           <View style={styles.BankAccountDetailsContainer}>

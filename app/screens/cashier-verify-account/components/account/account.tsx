@@ -14,7 +14,6 @@ import { useFocusEffect } from '@react-navigation/native'
 
 import { styles } from './account.styles'
 import MobileLogo from './assets/mobile-logo.svg'
-import VerificationMark from './assets/verification-check.svg'
 import Envelope from './assets/envelope-logo.svg'
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
@@ -60,7 +59,7 @@ export const Account: React.FunctionComponent<AccountScreenProps> = observer(pro
           <Text style={styles.MobileVerificationMobileNumber}>+91 9910209188</Text>
         </View>
         <View style={styles.MobileVerificationVerificationMark}>
-          <VerificationMark style={styles.MobileVerificationVerificationLogo}/>
+          <Icon name={'checkbox-checked'} size={30} color={colors.palette.green22} style={styles.MobileVerificationVerificationLogo}/>
         </View>
       </View>
       <CardView style={styles.VerifyEmailWrapper}>

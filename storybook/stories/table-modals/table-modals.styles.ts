@@ -5,7 +5,7 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
   Table: {
     alignItems: 'center',
-    height: Device.screenHeight - Device.tabBarHeight - Device.statusBarHeight,
+    flex: 1,
   },
 
   MarkupContainer: {

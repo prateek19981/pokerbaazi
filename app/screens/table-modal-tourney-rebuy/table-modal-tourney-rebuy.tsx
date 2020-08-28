@@ -77,20 +77,22 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
             +ele.serverId,
             ele.gameType,
           )
-          const gameTable = store.GameTables.get(tableConnectionId.toString())
-          for (let i = 0; i < ele.maxPlayersCount; i++) {
-            found = true
-            for (let j = 0; j < gameTable.seatInfoDataList.length; j++) {
-              if (i === gameTable.seatInfoDataList[j].seatId) {
-                found = false
-                break
+          if (tableConnectionId) {
+            const gameTable = store.GameTables.get(tableConnectionId.toString())
+            for (let i = 0; i < ele.maxPlayersCount; i++) {
+              found = true
+              for (let j = 0; j < gameTable.seatInfoDataList.length; j++) {
+                if (i === gameTable.seatInfoDataList[j].seatId) {
+                  found = false
+                  break
+                }
               }
-            }
-            if (found) {
-              store.removeGameTableConnection(
-                hash(`table-${ele.roomId}-${ele.tournamentId}-${Number(ele.serverId)}-${ele.gameType}`),
-              )
-              return { table: ele, seatIndex: i }
+              if (found) {
+                store.removeGameTableConnection(
+                  hash(`table-${ele.roomId}-${ele.tournamentId}-${Number(ele.serverId)}-${ele.gameType}`),
+                )
+                return { table: ele, seatIndex: i }
+              }
             }
           }
         }
@@ -117,12 +119,14 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                   +tableDetails.table.serverId,
                   tableDetails.table.gameType,
                 )
-                gameTable.current = store.GameTables.get(tableConnectionId.toString())
-                await gameTable.current.reserveSeat(tableDetails.seatIndex, true)
+                if (tableConnectionId) {
+                  gameTable.current = store.GameTables.get(tableConnectionId.toString())
+                  await gameTable.current.reserveSeat(tableDetails.seatIndex, true)
 
-                setBuyIn({ min: gameTable.current.minBuyIn, max: gameTable.current.maxBuyIn })
-                reserveTimer.current = gameTable.current.reserveTimer
-                setIsLoading(false)
+                  setBuyIn({ min: gameTable.current.minBuyIn, max: gameTable.current.maxBuyIn })
+                  reserveTimer.current = gameTable.current.reserveTimer
+                  setIsLoading(false)
+                }
               }
             }
           } catch (error) {

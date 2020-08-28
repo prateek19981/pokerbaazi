@@ -24,6 +24,7 @@ import {
 import { Story, UseCase } from '../../views'
 import { InternetError, InternetSlow, LobbyReconnectingLoader } from '@components'
 import { InternetConnection } from '../internet-connection/internet-connection.story'
+import { colors } from '@theme'
 
 interface TableModalsProps {
   visible: boolean
@@ -292,168 +293,192 @@ export const TableModals: Component<TableModalsProps> = memo(
     //     </Story>
     //   )
     // }
+    const rendeModals = () => {
+      return (
+        <View
+          style={{
+            position: 'absolute',
+            top: 0,
+            bottom: 0,
+            left: 0,
+            right: 0,
+          }}
+          pointerEvents={'box-none'}
+        >
+          <TableModalOpponent
+            routeName={'Tourney'}
+            keyName={'opponent'}
+            visible={showOpponentPopup}
+            onCloseModal={() => setOpponentPopup(false)}
+            tableId={tableId}
+            userNickName={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].userName}
+            userLevelText={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].level}
+            userAvatarIcon={opponentIcon()}
+            opponent={showOpponentPopup}
+          />
+          <TableModalOpponent
+            routeName={'CashGame'}
+            keyName={'self'}
+            visible={showSelfPopup}
+            onCloseModal={() => setSelfPopup(false)}
+            tableId={tableId}
+            userNickName={store.UserInfoStore.userNickname}
+            userLevelText={store.UserInfoStore.userLevel}
+            userAvatarIcon={store.UserInfoStore.avatarImage}
+          />
+          <TableModalTopup visible={showTopupPopup} onCloseModal={() => setTopupPopup(false)} tableId={tableId} />
 
+          <TableModalTourneyRebuy
+            visible={showRebuyPopup}
+            onCloseModal={() => setRebuyPopup(false)}
+            tableId={tableId}
+          />
+          <TableModalAddon visible={showAddonPopup} onCloseModal={() => setAddonPopup(false)} tableId={tableId} />
+          <TableModalRebuy
+            routeKey="Double Re-buy"
+            visible={showDoubleRebuyPopup}
+            onCloseModal={() => setDoubleRebuyPopup(false)}
+            tableId={tableId}
+          />
+          <TableModalTourneyBreak
+            addOnBreak={false}
+            visible={showBreakPopup}
+            onCloseModal={() => setBreakPopup(false)}
+            tableId={tableId}
+          />
+          <TableModalTourney
+            titleKey="Blind"
+            blindStructure="Money"
+            visible={showBlindPopup}
+            onCloseModal={() => setBlindPopup(false)}
+            tableId={tableId}
+          />
+          <TableModalTourney
+            titleKey="ITM"
+            descriptiveText="LessThanEqualThree"
+            visible={showItmPopup}
+            onCloseModal={() => setItmPopup(false)}
+            tableId={tableId}
+          />
+          <TableModalTourney
+            titleKey="Bounty"
+            tourneyBounty={true}
+            visible={showBountyPopup}
+            onCloseModal={() => setBountyPopup(false)}
+            tableId={tableId}
+          />
+
+          <TableModalTheme visible={showThemePopup} onCloseModal={() => setThemePopup(false)} />
+
+          <TableModalCommon
+            onCloseModal={() => setCommonPopup(false)}
+            visible={showCommonPopup}
+            showCommonPopup={{
+              buttons: [
+                {
+                  label: 'Okay',
+                  handler: () => setCommonPopup(false),
+                },
+                {
+                  label: 'Cancel',
+                  handler: () => setCommonPopup(false),
+                },
+                {
+                  label: 'Done',
+                  handler: () => setCommonPopup(false),
+                },
+              ],
+              text:
+                'This is the body of the popup alert. This can stretch to 2 lines. Let’s make sure the content doesn’t go abov 3 lines maximum. Adding some extra text to accommodate 4 lines in this content.',
+            }}
+          />
+          <TableModalMiniTourney visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)} />
+          <TableModalSettings visible={showTableSettingsPopup} onCloseModal={() => setTableSettingsPopup(false)} />
+          <TableModalGameTableStats
+            visible={showGameStats}
+            onCloseModal={() => setGameStats(false)}
+            tableId={tableId}
+          />
+          <TableModalPlayerAction
+            key={'TableModalPlayerAction'}
+            visible={showPlayerMainAction}
+            callAmount={250}
+            check={false}
+            fold={true}
+            raised={true}
+            tableId={tableId}
+            duration={100}
+            onRaisePress={() => {
+              setPlayerRaiseAction(true)
+              setPlayerMainAction(false)
+            }}
+            onCloseModal={() => setPlayerMainAction(false)}
+          />
+          <TableModalPlayerRaiseAction
+            visible={showPlayerRaiseAction}
+            duration={100}
+            tableId={tableId}
+            maxValue={250}
+            minValue={50}
+            onRaisePress={() => {
+              setPlayerRaiseAction(false)
+            }}
+            onCloseModal={() => {
+              setPlayerRaiseAction(false)
+              setPlayerMainAction(true)
+            }}
+          />
+          <LobbyReconnectingLoader visible={showReconnectModal} onPress={() => setReconnectModal(false)} />
+        </View>
+      )
+    }
     return tableLoaded ? (
-      <View style={styles.Table}>
-        <TableModalOpponent
-          routeName={'Tourney'}
-          keyName={'opponent'}
-          visible={showOpponentPopup}
-          onCloseModal={() => setOpponentPopup(false)}
-          tableId={tableId}
-          userNickName={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].userName}
-          userLevelText={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].level}
-          userAvatarIcon={opponentIcon()}
-          opponent={showOpponentPopup}
-        />
-        <TableModalOpponent
-          routeName={'CashGame'}
-          keyName={'self'}
-          visible={showSelfPopup}
-          onCloseModal={() => setSelfPopup(false)}
-          tableId={tableId}
-          userNickName={store.UserInfoStore.userNickname}
-          userLevelText={store.UserInfoStore.userLevel}
-          userAvatarIcon={store.UserInfoStore.avatarImage}
-        />
-        <TableModalTopup visible={showTopupPopup} onCloseModal={() => setTopupPopup(false)} tableId={tableId} />
-
-        <TableModalTourneyRebuy visible={showRebuyPopup} onCloseModal={() => setRebuyPopup(false)} tableId={tableId} />
-        <TableModalAddon visible={showAddonPopup} onCloseModal={() => setAddonPopup(false)} tableId={tableId} />
-        <TableModalRebuy
-          routeKey="Double Re-buy"
-          visible={showDoubleRebuyPopup}
-          onCloseModal={() => setDoubleRebuyPopup(false)}
-          tableId={tableId}
-        />
-        <TableModalTourneyBreak
-          addOnBreak={false}
-          visible={showBreakPopup}
-          onCloseModal={() => setBreakPopup(false)}
-          tableId={tableId}
-        />
-        <TableModalTourney
-          titleKey="Blind"
-          blindStructure="Money"
-          visible={showBlindPopup}
-          onCloseModal={() => setBlindPopup(false)}
-          tableId={tableId}
-        />
-        <TableModalTourney
-          titleKey="ITM"
-          descriptiveText="LessThanEqualThree"
-          visible={showItmPopup}
-          onCloseModal={() => setItmPopup(false)}
-          tableId={tableId}
-        />
-        <TableModalTourney
-          titleKey="Bounty"
-          tourneyBounty={true}
-          visible={showBountyPopup}
-          onCloseModal={() => setBountyPopup(false)}
-          tableId={tableId}
-        />
-
-        <TableModalTheme visible={showThemePopup} onCloseModal={() => setThemePopup(false)} />
-
-        <TableModalCommon
-          onCloseModal={() => setCommonPopup(false)}
-          visible={showCommonPopup}
-          showCommonPopup={{
-            buttons: [
-              {
-                label: 'Okay',
-                handler: () => setCommonPopup(false),
-              },
-              {
-                label: 'Cancel',
-                handler: () => setCommonPopup(false),
-              },
-              {
-                label: 'Done',
-                handler: () => setCommonPopup(false),
-              },
-            ],
-            text:
-              'This is the body of the popup alert. This can stretch to 2 lines. Let’s make sure the content doesn’t go abov 3 lines maximum. Adding some extra text to accommodate 4 lines in this content.',
-          }}
-        />
-        <TableModalMiniTourney visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)} />
-        <TableModalSettings visible={showTableSettingsPopup} onCloseModal={() => setTableSettingsPopup(false)} />
-        <TableModalGameTableStats visible={showGameStats} onCloseModal={() => setGameStats(false)} tableId={tableId} />
-        <TableModalPlayerAction
-          visible={showPlayerMainAction}
-          callAmount={250}
-          check={false}
-          fold={true}
-          raised={true}
-          tableId={tableId}
-          duration={100}
-          onRaisePress={() => {
-            setPlayerRaiseAction(true)
-            setPlayerMainAction(false)
-          }}
-          onCloseModal={() => setPlayerMainAction(false)}
-        />
-        <TableModalPlayerRaiseAction
-          visible={showPlayerRaiseAction}
-          duration={100}
-          tableId={tableId}
-          maxValue={250}
-          minValue={50}
-          onRaisePress={() => {
-            setPlayerRaiseAction(false)
-          }}
-          onCloseModal={() => {
-            setPlayerRaiseAction(false)
-            setPlayerMainAction(true)
-          }}
-        />
-        <LobbyReconnectingLoader visible={showReconnectModal} onPress={() => setReconnectModal(false)} />
-
-        <View style={styles.MarkupContainer}>
-          <Button title="Opponent" containerStyle={styles.MarkupButton} onPress={triggerOpponentModal} />
-          <Button title="Self" containerStyle={styles.MarkupButton} onPress={triggerSelfModal} />
-          <Button title="Topup" containerStyle={styles.MarkupButton} onPress={triggerTopupModal} />
-          <Button title="Buy-in" containerStyle={styles.MarkupButton} onPress={triggerBuyInModal} />
-          <Button
-            title="Addon"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerAddonModal}
-            disabled={spectatorModalsDisabled}
-          />
-          <Button
-            title="Double Rebuy"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerDoubleRebuyModal}
-            disabled={spectatorModalsDisabled}
-          />
-          <Button title="Break" containerStyle={styles.MarkupButton} onPress={toggleTourneyBreakModal} />
-          <Button title="Blind" containerStyle={styles.MarkupButton} onPress={toggleTourneyBlindModal} />
-          <Button title="ITM" containerStyle={styles.MarkupButton} onPress={toggleTourneyItmModal} />
-          <Button title="Bounty" containerStyle={styles.MarkupButton} onPress={toggleTourneyBountyModal} />
-          <Button title="Theme" containerStyle={styles.MarkupButton} onPress={triggerThemeModal} />
-          <Button title="Common Popup" containerStyle={styles.MarkupButton} onPress={triggerCommonPopup} />
-          <Button title="Mini Lobby" containerStyle={styles.MarkupButton} onPress={triggerMiniLobbyModal} />
-          <Button title="Settings" containerStyle={styles.MarkupButton} onPress={triggerSettingsModal} />
-          <Button title="Player Actions" containerStyle={styles.MarkupButton} onPress={togglePlayerActionModal} />
-          <Button title="Reconnect" containerStyle={styles.MarkupButton} onPress={toggleReconnectModal} />
-          <Button
-            title="Game Stats"
-            containerStyle={styles.MarkupButton}
-            onPress={triggerGameStatsModal}
-            // disabled={statsDisabled}
-          />
+      <Story renderNonScrollableChildren={rendeModals}>
+        <View style={styles.Table}>
+          <View style={styles.MarkupContainer}>
+            <Button title="Opponent" containerStyle={styles.MarkupButton} onPress={triggerOpponentModal} />
+            <Button title="Self" containerStyle={styles.MarkupButton} onPress={triggerSelfModal} />
+            <Button title="Topup" containerStyle={styles.MarkupButton} onPress={triggerTopupModal} />
+            <Button title="Buy-in" containerStyle={styles.MarkupButton} onPress={triggerBuyInModal} />
+            <Button
+              title="Addon"
+              containerStyle={styles.MarkupButton}
+              onPress={triggerAddonModal}
+              disabled={spectatorModalsDisabled}
+            />
+            <Button
+              title="Double Rebuy"
+              containerStyle={styles.MarkupButton}
+              onPress={triggerDoubleRebuyModal}
+              disabled={spectatorModalsDisabled}
+            />
+            <Button title="Break" containerStyle={styles.MarkupButton} onPress={toggleTourneyBreakModal} />
+            <Button title="Blind" containerStyle={styles.MarkupButton} onPress={toggleTourneyBlindModal} />
+            <Button title="ITM" containerStyle={styles.MarkupButton} onPress={toggleTourneyItmModal} />
+            <Button title="Bounty" containerStyle={styles.MarkupButton} onPress={toggleTourneyBountyModal} />
+            <Button title="Theme" containerStyle={styles.MarkupButton} onPress={triggerThemeModal} />
+            <Button title="Common Popup" containerStyle={styles.MarkupButton} onPress={triggerCommonPopup} />
+            <Button title="Mini Lobby" containerStyle={styles.MarkupButton} onPress={triggerMiniLobbyModal} />
+            <Button title="Settings" containerStyle={styles.MarkupButton} onPress={triggerSettingsModal} />
+            <Button title="Player Actions" containerStyle={styles.MarkupButton} onPress={togglePlayerActionModal} />
+            <Button title="Reconnect" containerStyle={styles.MarkupButton} onPress={toggleReconnectModal} />
+            <Button
+              title="Game Stats"
+              containerStyle={styles.MarkupButton}
+              onPress={triggerGameStatsModal}
+              // disabled={statsDisabled}
+            />
+          </View>
+          <View style={styles.JoinTableContainer}>
+            <Button
+              containerStyle={styles.LogoutButtonContainer}
+              title="Logout"
+              buttonStyle={styles.LogoutButton}
+              onPress={logoutHandler}
+            />
+          </View>
         </View>
-        <View style={styles.JoinTableContainer}>
-          <Button
-            containerStyle={styles.LogoutButtonContainer}
-            title="Logout"
-            buttonStyle={styles.LogoutButton}
-            onPress={logoutHandler}
-          />
-        </View>
-      </View>
+      </Story>
     ) : (
       <View style={styles.ActivityIndicatorContainer}>
         <ActivityIndicator size="large" />

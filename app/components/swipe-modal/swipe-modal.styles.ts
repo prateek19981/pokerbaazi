@@ -5,9 +5,9 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
-    zIndex: 20,
-    height: Device.windowHeight - (Device.tabBarHeight + Device.statusBarHeight),
-    width: Device.windowWidth,
+    zIndex: 10,
+    height: '100%',
+    width: '100%',
     elevation: 5,
     overflow: 'hidden',
   } as ViewStyle,
