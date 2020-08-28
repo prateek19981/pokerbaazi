@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useEffect } from 'react'
 import { Image, Text, View, StatusBar } from 'react-native'
 import { styles } from './guest-auto-logout.styles'
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, useIsFocused } from '@react-navigation/native'
 // import { useStores } from '@models'
 // import { observer } from 'mobx-react-lite'
 const guestAutoLogout = require('./assets/guest-auto-logout.png')
@@ -12,9 +12,10 @@ export interface GuestAutoLogoutProps {
 
 export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = () => {
   const navigation = useNavigation()
+  const isFocused = useIsFocused()
   return (
     <View style={styles.Wrapper}>
-      <StatusBar hidden={true}/>
+      <StatusBar hidden={isFocused}/>
       <Image
         style={styles.GuestAutoLogoutImage}
         source={guestAutoLogout}
