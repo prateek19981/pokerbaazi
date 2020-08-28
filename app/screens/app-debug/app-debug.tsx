@@ -1,6 +1,6 @@
 import * as React from 'react'
-import { useEffect } from 'react'
-import { useNavigation } from '@react-navigation/native'
+import { useEffect, useLayoutEffect } from 'react'
+import { useNavigation, useNavigationState } from '@react-navigation/native'
 import { Image, ScrollView, StatusBar, Text, View } from 'react-native'
 import { styles } from './app-debug.styles'
 import { CardView } from '../../components'
@@ -22,11 +22,6 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props =
   const navigation = useNavigation()
   const rootStore = useStores()
   const version = getVersion()
-  const { disableRedirect } = props.route.params || {}
-  if (!disableRedirect && rootStore.redirectRoute !== 'AppDebug') {
-    navigation.navigate(rootStore.redirectRoute)
-    return null
-  }
 
   const startLinks = [
     {

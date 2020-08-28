@@ -117,6 +117,7 @@ export type RootParamList = {
   TableModalTourneyBreak: undefined
   TableModalTourneyRebuy: undefined
   WebView: undefined
+  InitialRoute: undefined
 }
 
 const Stack = createNativeStackNavigator<RootParamList>()
@@ -131,15 +132,31 @@ const fadeModalConfig: NativeStackNavigationOptions = {
   contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
 }
 
+const InitialRoute: React.FunctionComponent<{navigation: any}> = observer(({ navigation }) => {
+  const rootStore = useStores()
+  const navigationState = navigation.dangerouslyGetState()
+  const route = navigationState.routes[navigationState.index]
+  const begin = config.IS_RELEASE ? 'GuestLoginUsername' : 'AppDebug';
+
+  [
+    (rootStore.isLoggedIn && route.name === begin && 'LobbyNavigator') ||
+    (rootStore.autoLogout && 'GuestAutoLogout') ||
+    (route.name === 'InitialRoute' && begin)
+  ].forEach(redirect => redirect && navigation.navigate(redirect))
+
+  return null
+})
+
 const RootStack = observer(() => {
   const rootStore = useStores()
 
   return (
-    <Stack.Navigator initialRouteName={rootStore.redirectRoute} screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="AppDebug" component={AppDebug}/>
+    <Stack.Navigator initialRouteName={'InitialRoute'} screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="InitialRoute" component={InitialRoute}/>
 
       {!config.IS_RELEASE && (
         <>
+          <Stack.Screen name="AppDebug" component={AppDebug}/>
           <Stack.Screen name="Storybook" component={Storybook}/>
         </>
       )}
