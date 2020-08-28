@@ -4,7 +4,7 @@ import { colors } from '@theme'
 
 export interface StoryProps {
   children?: React.ReactNode
-  nonScrollableChildren?: React.ReactNode
+  renderNonScrollableChildren?: () => React.ReactNode
 }
 
 const styles = StyleSheet.create({
@@ -18,7 +18,7 @@ export function Story(props: StoryProps) {
   return (
     <View style={styles.Container}>
       <ScrollView style={styles.Container}>{props.children}</ScrollView>
-      {props.nonScrollableChildren}
+      {props.renderNonScrollableChildren && props.renderNonScrollableChildren()}
     </View>
   )
 }
