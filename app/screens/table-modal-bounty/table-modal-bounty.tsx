@@ -61,28 +61,14 @@ export const TableModalBounty: Component<TableModalBountyProps> = memo(
               fill="url(#grad)"
             />
             <View style={styles.Container}>
-              <View style={styles.PopupContainer}>
+              <View style={styles.BountyPopupContainer}>
                 <Image resizeMode="contain" style={styles.CoinsImage} source={coinsIcon} />
                 <ImageBackground resizeMode="contain" style={styles.CardBounty} source={cardBounty} >
+                  <Text style={styles.TitleCardText}>BOUNTY WON</Text>
                   <Text style={styles.TextAmount}>{'\u20B9'} 1,00,000</Text>
                 </ImageBackground>
-                {/* <View style={styles.AmountContainer}> */}
-                {/*  <ImageBackground style={{}} source={cardBounty} > */}
-                {/*    <Text style={styles.TextAmount}>{'\u20B9'} 1,00,000</Text> */}
-                {/*  </ImageBackground> */}
-                {/* /!*  <View style={styles.TopLine} />*!/ */}
-                {/* /!*  <View style={styles.DecorationLine} />*!/ */}
-                {/* /!*  <View style={styles.MiddleContainer}>*!/ */}
-                {/* /!*    <View style={styles.AmountValue}>*!/ */}
-                {/* /!*      <Text style={styles.TextAmount}>{'\u20B9'} 1,00,000</Text>*!/ */}
-                {/* /!*    </View>*!/ */}
-                {/* /!*  </View>*!/ */}
-                {/* /!*  <View style={styles.RowContainer} >*!/ */}
-                {/* /!*    <View style={styles.DecorationLine} />*!/ */}
-                {/* /!*    <View style={styles.DecorationLine} />*!/ */}
-                {/* /!*  </View>*!/ */}
-                {/* /!*  <View style={styles.Bottomline} />*!/ */}
-                {/* </View> */}
+                <View style={styles.BountyDecorationLine} />
+                <Text style={styles.TotalKOText}>TOTAL K.O.</Text>
               </View>
               <ImageBackground style={styles.KOBlankImage} source={koBlank} >
                 <Text style={styles.KOBlankText}>14</Text>

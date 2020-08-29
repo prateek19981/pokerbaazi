@@ -128,11 +128,31 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   // ------------------ Bounty Popup ------------------- //
+  BountyPopupContainer: {
+    height: '50%',
+    width: '90%',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+    backgroundColor: colors.palette.black57,
+    borderRadius: 15,
+  } as ViewStyle,
+
   CoinsImage: {
     position: 'absolute',
     height: '70%',
     top: '-50%',
   } as ImageStyle,
+
+  TitleCardText: {
+    position: 'absolute',
+    top: '31%',
+    fontSize: 24,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    textShadowColor: colors.palette.yellow255,
+    textShadowOffset: { width: 2, height: 1 },
+    textShadowRadius: 2,
+  } as TextStyle,
 
   KOBlankText: {
     fontSize: 82,
@@ -143,17 +163,36 @@ export const styles = StyleSheet.create({
     textShadowRadius: 2,
   } as TextStyle,
 
+  BountyDecorationLine: {
+    height: 3,
+    width: '40%',
+    backgroundColor: colors.palette.grey62,
+  } as ViewStyle,
+
+  TotalKOText: {
+    fontSize: 22,
+    marginTop: '2%',
+    marginBottom: '20%',
+    fontFamily: fonts.medium,
+    color: colors.palette.yellowFF,
+    textShadowColor: colors.palette.black,
+    textShadowOffset: { width: 4, height: 1 },
+    textShadowRadius: 2,
+  } as TextStyle,
+
   KOBlankImage: {
-    height: 200,
-    width: 250,
+    height: Device.windowHeight / 4.5,
+    width: Device.windowWidth / 2,
     marginTop: '-20%',
     justifyContent: 'flex-start',
     alignItems: 'center',
   } as ImageStyle,
 
   CardBounty: {
+    position: 'absolute',
     height: '100%',
     width: '100%',
+    top: '-5%',
     justifyContent: 'center',
     alignItems: 'center',
   } as ImageStyle,
