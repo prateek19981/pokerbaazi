@@ -21,7 +21,7 @@ const winnerCount = 1
 const winnerTimestamp = 0
 const usersPositions = [
   { x: 0, y: 0 },
-  { x: 10, y: 40 },
+  { x: 10, y: 50 },
   { x: 20, y: 20 },
   { x: 10, y: 25 },
   { x: 20, y: 40 },
@@ -323,6 +323,8 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       <View style={styles.Content}>
         <View style={{ position: 'absolute', left: 200 }}>
           <AnimationCardsDealing
+            seatCount={8}
+            cardCount={2}
             userPositions={usersPositions}
             ref={ref => (dealCardsRef = ref)}
           />

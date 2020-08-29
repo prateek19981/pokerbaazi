@@ -5,7 +5,8 @@ import { CardDeal } from './components/card'
 import CardsDealingProps from './animation-cards-dealing.props'
 import { styles } from './animation-cards-dealing.styles'
 import { hash } from '@utils'
-const cardCount = 4
+
+// const cardCount = 4
 
 export interface UserPosition {
   x: number,
@@ -18,84 +19,25 @@ export default interface AnimationCardsDealing {
     openCards: any
     resetCards: any
   }>
+  seatCount: number,
+  cardCount: number,
   userPositions: UserPosition[],
 }
 
 export const AnimationCardsDealing: React.FunctionComponent<any> = memo(
   forwardRef((props, ref) => {
-    const { userPositions } = props
-    const cardsDealtRefs = useRef([]).current
-    const currentUser = 2
-    const [dealingOpions, setDealingOptions] = useState({
-      time: 0,
-      usersCards: [],
-    })
+    const { current: dealing } = useRef<Animated.Value>(new Animated.Value(0))
+    const { userPositions, seatCount, cardCount } = props
+    const dealCards = (time, cards) => {
 
-    const [openedCards, setOpenedCards] = useState({
-      time: 0,
-      userPositionId: 0,
-      cards: [],
-    })
+    }
+    const openCards = (time, userPositionId, cards) => { }
+    const resetCards = () => { }
 
-    const cardsArray = useMemo(() => {
-      const result = []
-      let cardShift = 0
-      dealingOpions.usersCards.forEach((item, index) => {
-        const isCurrentPlayer = item.userPositionId === currentUser
-        for (let i = 0; i < item.cards.length; i++) {
-          cardShift += item.cards[i] !== 'BK' ? 30 : 7
-          result.push(
-            <CardDeal
-              key={`animation-${i}-${index}`}
-              ref={ref => cardsDealtRefs.push(ref)}
-              userPosition={userPositions[item.userPositionId]}
-              cardShift={cardShift}
-              cardFace={item.cards[i]}
-              userOpenedCards={openedCards.cards}
-              isCurrentPlayer={isCurrentPlayer}
-              delay={300 * i}
-            />,
-          )
-        }
-      })
-      return result
-    }, [dealingOpions, openedCards])
+    useImperativeHandle(ref, () => ({ dealCards, openCards, resetCards }))
 
-    useEffect(() => {
-      cardsDealtRefs.forEach(item => {
-        if (item) item.startCardsDealing(100, 5)
-      })
-    }, [dealingOpions])
-
-    useEffect(() => {
-      cardsDealtRefs.forEach(item => {
-        if (item) item.startOpenCards(openedCards.time, openedCards.cards)
-      })
-    }, [openedCards])
-
-    useImperativeHandle(ref, () => {
-      return {
-        dealCards(time, cards) {
-          setDealingOptions({
-            usersCards: [...dealingOpions.usersCards, ...cards],
-            time,
-          })
-        },
-        openCards(time, userPositionId, cards) {
-          setOpenedCards({
-            time,
-            userPositionId,
-            cards,
-          })
-        },
-        resetCards() {
-          cardsDealtRefs.forEach(item => {
-            if (item) item.resetCardsDealing()
-          })
-        },
-      }
-    })
-
-    return <>{cardsArray}</>
+    return useMemo(
+      () => Array(cardCount * seatCount).fill(0).map(
+        (_, index) => <CardDeal key={index}/>), [seatCount, cardCount])
   }),
 )
