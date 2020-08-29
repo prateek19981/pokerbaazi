@@ -36,7 +36,6 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
       ],
     }
 
-
     return (
       <Animated.View style={transform}>
         <IconCard card={'BK'}/>

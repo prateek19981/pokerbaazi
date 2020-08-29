@@ -98,7 +98,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
     }
 
     useEffect(() => {
-      ;(async () => {
+      (async () => {
         if (visible) {
           try {
             await store.CashGameStore.groups.subscribe()
