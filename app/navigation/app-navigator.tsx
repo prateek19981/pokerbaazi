@@ -123,7 +123,7 @@ export type RootParamList = {
 const Stack = createNativeStackNavigator<RootParamList>()
 
 const baseModalConfig: NativeStackNavigationOptions = {
-  stackPresentation: Device.isIOS ? 'transparentModal' : 'transparentModal'
+  stackPresentation: Device.isIOS ? 'modal' : 'transparentModal'
 }
 
 const fadeModalConfig: NativeStackNavigationOptions = {

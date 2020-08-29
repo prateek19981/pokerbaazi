@@ -35,8 +35,8 @@ export const styles = StyleSheet.create({
     // paddingBottom: 16,
   },
   EntrantsContainer: {
-    alignItems: 'center',
-    flex: 1,
+    // alignItems: 'center',
+    // flex: 1,
   },
   InnerContainer: {
     // paddingTop: 20,
