@@ -1,12 +1,14 @@
 import * as React from 'react'
 import { FunctionComponent } from 'react'
-import { FlatList, Text, TouchableWithoutFeedback, View } from 'react-native'
+import { FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './home-tourney-blinds-modal.styles'
 import { addKLCToNumber, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
+import { Header } from 'react-native-elements'
+import { colors, Icon } from '@theme'
 
 export interface MainTourneyBlindsModalProps {
   route: any
@@ -25,6 +27,18 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
     }
     return result
   }
+
+  const getLeftComponent = () => (
+    <TouchableOpacity style={{ height: 55 }} onPress={() => navigation.goBack()}>
+      <Icon name={'header-cross'} size={28} color={colors.palette.white}/>
+    </TouchableOpacity>
+  )
+
+  const getCenterComponent = () => (
+    <View style={{ height: 45 }}>
+      <Text style={styles.TitleText}>Blind Structure</Text>
+    </View>
+  )
 
   const renderTableItem = ({ item }) => (
     <View style={[styles.Row, { height: 50 }]}>
@@ -64,16 +78,15 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
   )
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
-        <View style={{ flex: 1 }} />
-      </TouchableWithoutFeedback>
-      <View style={styles.CloseButtonContainer}>
-        <View style={styles.CloseHandleContainer} />
-      </View>
+      <Header
+        leftComponent={getLeftComponent()}
+        centerComponent={getCenterComponent()}
+        containerStyle={{
+          backgroundColor: colors.palette.blue04,
+        }}
+      />
       <View style={styles.ModalContainer}>
-        <View style={styles.BlindStructure}>
-          <Text style={styles.BlindStructureTitle}>Blind Structure</Text>
-        </View>
+
         <View style={styles.ListContainer}>
           <FlatList
             data={stakeDetails}

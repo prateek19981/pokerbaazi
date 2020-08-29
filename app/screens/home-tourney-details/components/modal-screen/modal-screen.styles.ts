@@ -10,8 +10,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ModalContainer: {
-    height: '40%',
+    display: 'flex',
+    flex: 1,
     backgroundColor: colors.palette.white,
+    justifyContent: 'flex-end',
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
   } as ViewStyle,
@@ -36,11 +38,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TitleContainer: {
-    height: 31,
+    flex: 0.2,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginVertical: 10,
+    marginVertical: '2%',
     marginHorizontal: 20,
   } as ViewStyle,
 
@@ -51,10 +53,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ContentContainer: {
-    height: 260,
+    flex: 1,
     backgroundColor: colors.palette.white,
-    paddingLeft: 30,
-    paddingRight: 30,
     paddingBottom: 30,
   } as ViewStyle,
 
@@ -64,14 +64,14 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 19,
     textAlign: 'center',
-    fontFamily: fonts.regular
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   ButtonText: {
     color: colors.palette.white,
     fontSize: 16,
     lineHeight: 19,
-    fontFamily: fonts.regular
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   Button: {
@@ -87,30 +87,30 @@ export const styles = StyleSheet.create({
     flex: 1,
     alignSelf: 'center',
     flexDirection: 'row',
-    justifyContent: 'center'
+    justifyContent: 'space-between',
   } as ViewStyle,
 
   BuyInContainer: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   BalanceContainer: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   StaticText: {
     color: colors.palette.grey9A,
     fontFamily: fonts.regular,
     fontSize: 10,
-    lineHeight: 12
+    lineHeight: 12,
   } as TextStyle,
 
   BuyInRow: {
-    flexDirection: 'row'
+    flexDirection: 'row',
   } as ViewStyle,
 
   BalanceRow: {
@@ -118,7 +118,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Icon: {
-    height: 16, width: 16, marginTop: 1
+    height: 16, width: 16, marginTop: 1,
   } as ImageStyle,
 
   AmountText: {
@@ -126,6 +126,6 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 16,
     lineHeight: 20,
-    marginLeft: 4
-  } as TextStyle
+    marginLeft: 4,
+  } as TextStyle,
 })

@@ -3,27 +3,24 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   AlignSelf: {
-    alignSelf: 'flex-end'
+    alignSelf: 'flex-end',
   },
 
   Wrapper: {
     flex: 1,
-    backgroundColor: colors.palette.green22
+    backgroundColor: colors.palette.green22,
   } as ViewStyle,
 
   Container: {
     flex: 1,
-    justifyContent: 'flex-end',
     margin: 0,
     backgroundColor: colors.palette.transparent,
     zIndex: 3,
   } as ViewStyle,
 
   ContentContainer: {
-    height: '78%',
+    height: '100%',
     backgroundColor: colors.palette.white,
-    borderTopLeftRadius: 32,
-    borderTopRightRadius: 32,
   } as ViewStyle,
 
   ModalWrapper: {
@@ -32,7 +29,7 @@ export const styles = StyleSheet.create({
 
   ModalCustom: {
     backgroundColor: colors.palette.transparent,
-    zIndex: 3
+    zIndex: 3,
   } as ViewStyle,
 
   TablesTextContainer: {
@@ -56,15 +53,6 @@ export const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-  } as ViewStyle,
-
-  CloseButtonContainer: {
-    backgroundColor: colors.palette.grey9D,
-    height: 4,
-    width: 32,
-    borderRadius: 5,
-    margin: 6,
-    alignSelf: 'center',
   } as ViewStyle,
 
   CloseHandleContainer: {
@@ -156,6 +144,23 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey9E,
     marginLeft: 3,
   } as TextStyle,
+  TitleText: {
+    fontSize: 16,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    paddingLeft: 4,
+  } as TextStyle,
+  ItemLeftHeaderContainer: {
+    height: 55,
+  } as ViewStyle,
+
+  ItemRightHeaderContainer: {
+    height: 40,
+  } as ViewStyle,
+
+  ItemCenterHeaderContainer: {
+    height: 45,
+  } as ViewStyle,
 
   // -------- Filter buttons Styles ----------//
 
@@ -228,7 +233,7 @@ export const styles = StyleSheet.create({
   // ---------- FlatListCard Styles -------- //
 
   CardContainerWrapper: {
-    borderBottomWidth: 0.5
+    borderBottomWidth: 0.5,
   } as ViewStyle,
 
   CardContainer: {
