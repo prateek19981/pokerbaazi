@@ -5,8 +5,9 @@ import { colors } from '@theme'
 import { TableModalAddonProps } from './table-modal-addon.props'
 import { useStores } from '@models'
 import { SwipeModal } from '@components'
+import { observer } from 'mobx-react-lite'
 
-export const TableModalAddon: Component<TableModalAddonProps> = memo(props => {
+export const TableModalAddon: Component<TableModalAddonProps> = memo(observer(props => {
   const { visible, onCloseModal, balance = '24.52K', tableId } = props
   const store = useStores()
   const table = store.GameTables.get(tableId)
@@ -47,4 +48,5 @@ export const TableModalAddon: Component<TableModalAddonProps> = memo(props => {
       </View>
     </SwipeModal>
   )
-})
+}),
+)

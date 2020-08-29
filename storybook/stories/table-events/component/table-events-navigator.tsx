@@ -101,13 +101,13 @@ export const TableEvents: React.FunctionComponent = observer(() => {
                 <Text style={[styles.TabLabel, { color: isFocused ? colors.palette.blue : colors.palette.grey }]}>
                   {label}
                 </Text>
-                <TouchableOpacity
+                {tableIdNavigator.length > 1 && <TouchableOpacity
                   activeOpacity={0.6}
                   style={styles.CrossTabContainer}
                   onPress={() => leaveTable(state.index)}
                 >
                   <Icon name={'header-cross'} size={iconSize} color={'black'} />
-                </TouchableOpacity>
+                </TouchableOpacity>}
               </TouchableOpacity>
             )
           })}

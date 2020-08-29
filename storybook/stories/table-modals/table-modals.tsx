@@ -399,7 +399,7 @@ export const TableModals: Component<TableModalsProps> = memo(
             fold={true}
             raised={true}
             tableId={tableId}
-            duration={100}
+            duration={50}
             onRaisePress={() => {
               setPlayerRaiseAction(true)
               setPlayerMainAction(false)
