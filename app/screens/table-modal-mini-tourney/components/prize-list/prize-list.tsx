@@ -46,10 +46,8 @@ export const PrizeList: Component<GameTablePrizeListProps> = props => {
     <FlatList
       data={list}
       renderItem={renderItems}
-      keyExtractor={(item, index) => {
-        return item.playerName + index
-      }}
-      ListHeaderComponent={() => <ListHeader/>}
+      keyExtractor={item => String(item.rank || item.label)}
+      ListHeaderComponent={() => <ListHeader />}
       ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
       initialNumToRender={8}
       style={styles.ListContainer}

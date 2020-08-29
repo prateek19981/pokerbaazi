@@ -16,13 +16,14 @@ import { rootStoreViews } from './root-store.views'
 export const RootStoreModel = types
   .model('RootStore')
   .props({
-    isSessionVerified: types.boolean,
-    authToken: types.maybe(types.string),
-    sessionId: types.maybe(types.string),
-    isLoggedIn: types.boolean,
-    autoLogout: types.boolean,
-    userId: types.maybe(types.number),
-    loginError: types.string,
+    isSessionVerified: false,
+    authToken: '',
+    sessionId: '',
+    isLoggedIn: false,
+    autoLogout: false,
+    userId: -1,
+    loginError: '',
+    appState: false,
     UserInfoStore: types.optional(UserInformationModel, {}),
     CashGameStore: types.optional(CashGamesModel, {}),
     TourneyStore: types.optional(TourneysModel, {}),

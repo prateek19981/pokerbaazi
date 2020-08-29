@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.yellow42,
   },
   ContentContainer: {
-    flex: 1
+    flex: 1,
   },
   ContentHeader: {
     position: 'absolute',
@@ -35,8 +35,8 @@ export const styles = StyleSheet.create({
     // paddingBottom: 16,
   },
   EntrantsContainer: {
-    alignItems: 'center',
-    flex: 1,
+    // alignItems: 'center',
+    // flex: 1,
   },
   InnerContainer: {
     // paddingTop: 20,
