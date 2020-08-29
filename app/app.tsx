@@ -11,7 +11,7 @@
  */
 import './i18n'
 import React, { useEffect, useRef, useState } from 'react'
-import { YellowBox, View, TextInput } from 'react-native'
+import { YellowBox, View, TextInput, AppState } from 'react-native'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
@@ -31,9 +31,9 @@ import 'mobx-react-lite/batchingForReactNative'
 import { enableScreens } from 'react-native-screens'
 import * as SecureStore from 'expo-secure-store'
 import { observer } from 'mobx-react-lite'
+import { LobbyReconnectingLoader } from '@components'
 
 enableScreens()
-
 ;(async () => await SplashScreen.preventAutoHideAsync())()
 
 // let preventAutoHideResult = ''
@@ -88,14 +88,40 @@ const App: React.FunctionComponent = observer(() => {
     NAVIGATION_PERSISTENCE_KEY,
   )
 
+  const appState = useRef(AppState.currentState)
+
+  const _handleAppStateChange = async nextAppState => {
+    const rootStore = (await setupRootStore(setRootStore)) as RootStore
+
+    if (appState.current.match(/inactive|background/) && nextAppState === 'active') {
+      const connectionState = rootStore.lobbyConnector.getSocketConnectionState()
+      if (!connectionState) {
+        rootStore.setAppState(true)
+        const socket = await rootStore.lobbyConnector.getSocket()
+        if (socket.connected) {
+          rootStore.setAppState(false)
+        } else {
+          console.warn('No connection')
+        }
+      }
+    }
+
+    appState.current = nextAppState
+  }
+
   // Init #1: fonts, icons, theme and the root store
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       await initFonts()
       await initIcons()
       await initTheme(setRootTheme)
       await setupRootStore(setRootStore)
     })()
+    AppState.addEventListener('change', _handleAppStateChange)
+
+    return () => {
+      AppState.removeEventListener('change', _handleAppStateChange)
+    }
   }, [])
 
   // Init #2: thigs that depend on the root store
@@ -140,7 +166,8 @@ const App: React.FunctionComponent = observer(() => {
             initialState={initialNavigationState}
             onStateChange={onNavigationStateChange}
           />
-          <AppUpdate/>
+          <LobbyReconnectingLoader visible={rootStore.appState} />
+          <AppUpdate />
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

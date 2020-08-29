@@ -4,14 +4,15 @@ import { ActivityIndicator, Image, Text, TouchableWithoutFeedback, View } from '
 import { styles } from './internet-reconnect.styles'
 import { colors, Icon } from '@theme'
 import { LobbyReconnectingLoaderProps } from './internet-reconnect.props'
+import { memo } from 'react'
 
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
-export const LobbyReconnectingLoader: React.FunctionComponent<LobbyReconnectingLoaderProps> = props => {
-  const { visible, message = 'Reconnecting...', onPress } = props
+export const LobbyReconnectingLoader: React.FunctionComponent<LobbyReconnectingLoaderProps> = memo(props => {
+  const { visible, message = 'Reconnecting...' } = props
 
   return visible ? (
-    <TouchableWithoutFeedback style={styles.Container} onPress={onPress}>
+    <TouchableWithoutFeedback style={styles.Container}>
       <View style={styles.Container}>
         <View style={styles.RowContainer}>
           <Image style={styles.PokerBaaziImage} source={logoIcon} />
@@ -22,4 +23,4 @@ export const LobbyReconnectingLoader: React.FunctionComponent<LobbyReconnectingL
       </View>
     </TouchableWithoutFeedback>
   ) : null
-}
+})
