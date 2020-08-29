@@ -66,28 +66,28 @@ export const TableModalBounty: Component<TableModalBountyProps> = memo(
                 <ImageBackground resizeMode="contain" style={styles.CardBounty} source={cardBounty} >
                   <Text style={styles.TextAmount}>{'\u20B9'} 1,00,000</Text>
                 </ImageBackground>
-                {/*<View style={styles.AmountContainer}>*/}
-                {/*  <ImageBackground style={{}} source={cardBounty} >*/}
-                {/*    <Text style={styles.TextAmount}>{'\u20B9'} 1,00,000</Text>*/}
-                {/*  </ImageBackground>*/}
-                {/*/!*  <View style={styles.TopLine} />*!/*/}
-                {/*/!*  <View style={styles.DecorationLine} />*!/*/}
-                {/*/!*  <View style={styles.MiddleContainer}>*!/*/}
-                {/*/!*    <View style={styles.AmountValue}>*!/*/}
-                {/*/!*      <Text style={styles.TextAmount}>{'\u20B9'} 1,00,000</Text>*!/*/}
-                {/*/!*    </View>*!/*/}
-                {/*/!*  </View>*!/*/}
-                {/*/!*  <View style={styles.RowContainer} >*!/*/}
-                {/*/!*    <View style={styles.DecorationLine} />*!/*/}
-                {/*/!*    <View style={styles.DecorationLine} />*!/*/}
-                {/*/!*  </View>*!/*/}
-                {/*/!*  <View style={styles.Bottomline} />*!/*/}
-                {/*</View>*/}
+                {/* <View style={styles.AmountContainer}> */}
+                {/*  <ImageBackground style={{}} source={cardBounty} > */}
+                {/*    <Text style={styles.TextAmount}>{'\u20B9'} 1,00,000</Text> */}
+                {/*  </ImageBackground> */}
+                {/* /!*  <View style={styles.TopLine} />*!/ */}
+                {/* /!*  <View style={styles.DecorationLine} />*!/ */}
+                {/* /!*  <View style={styles.MiddleContainer}>*!/ */}
+                {/* /!*    <View style={styles.AmountValue}>*!/ */}
+                {/* /!*      <Text style={styles.TextAmount}>{'\u20B9'} 1,00,000</Text>*!/ */}
+                {/* /!*    </View>*!/ */}
+                {/* /!*  </View>*!/ */}
+                {/* /!*  <View style={styles.RowContainer} >*!/ */}
+                {/* /!*    <View style={styles.DecorationLine} />*!/ */}
+                {/* /!*    <View style={styles.DecorationLine} />*!/ */}
+                {/* /!*  </View>*!/ */}
+                {/* /!*  <View style={styles.Bottomline} />*!/ */}
+                {/* </View> */}
               </View>
               <ImageBackground style={styles.KOBlankImage} source={koBlank} >
                 <Text style={styles.KOBlankText}>14</Text>
               </ImageBackground>
-              {/*<Image style={styles.KOBlankImage} source={koBlank} />*/}
+              {/* <Image style={styles.KOBlankImage} source={koBlank} /> */}
             </View>
           </Svg>
           <TouchableOpacity
