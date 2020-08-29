@@ -50,20 +50,20 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
       setProgressPercents(0)
     }
 
-    // useEffect(() => {
-    //   let timeout
-    //   if (progressPercents / 5 < 20) {
-    //     timeout = setTimeout(function() {
-    //       setProgressPercents(prevState => prevState + 5)
-    //     }, 1000)
-    //   } else {
-    //     setProgressPercents(0)
-    //     onCloseModal && onCloseModal()
-    //   }
-    //   return () => {
-    //     clearTimeout(timeout)
-    //   }
-    // }, [progressPercents])
+    useEffect(() => {
+      let timeout
+      if (progressPercents / 5 < 20) {
+        timeout = setTimeout(function() {
+          setProgressPercents(prevState => prevState + 5)
+        }, 1000)
+      } else {
+        setProgressPercents(0)
+        onCloseModal && onCloseModal()
+      }
+      return () => {
+        clearTimeout(timeout)
+      }
+    }, [progressPercents])
 
     const getTable = async table => {
       let found
