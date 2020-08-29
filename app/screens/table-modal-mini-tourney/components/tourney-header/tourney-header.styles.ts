@@ -5,25 +5,21 @@ export const styles = StyleSheet.create({
   Arrow: {
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    // paddingTop: 9,
     textAlign: 'center',
   },
   Contents: {
-    fontSize: 14,
+    fontSize: 13,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    paddingTop: 9,
+    paddingTop: 8,
     textAlign: 'center',
   },
   ContentValue: {
-    fontSize: 24,
+    fontSize: 18,
     color: colors.palette.yellow42,
   },
   ContentContainer: {
-    // marginVertical: 16,
-    // backgroundColor: colors.palette.black11,
-    // opacity: 0.8,
-    // paddingBottom: 8
+    flex: 1
   },
   ContentHeader: {
     position: 'absolute',
@@ -35,14 +31,16 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black11,
   },
   ContentFirstRowContainer: {
-    paddingBottom: 16,
+    flex: 5,
+    // paddingBottom: 16,
   },
   EntrantsContainer: {
     alignItems: 'center',
     flex: 1,
   },
   InnerContainer: {
-    paddingTop: 10,
+    // paddingTop: 20,
+    flex: 1,
     flexDirection: 'row',
     // justifyContent: 'center',
     // backgroundColor: colors.palette.black11,
@@ -52,8 +50,12 @@ export const styles = StyleSheet.create({
     paddingTop: 12,
   },
   LateRegContainer: {
+    paddingTop: 2,
     alignItems: 'center',
-    flex: 1.2,
+    alignSelf: 'baseline',
+    justifyContent: 'center',
+    flex: 1,
+    // backgroundColor:'red',
   },
   LevelContainer: {
     alignItems: 'center',
@@ -70,11 +72,16 @@ export const styles = StyleSheet.create({
   BlindsUpContainer: { flexDirection: 'row', alignItems: 'center' },
   BlindsUpText: { fontSize: 32, lineHeight: 30 },
   NextLevelContainer: { alignItems: 'center', flex: 1 },
-  MiddleRowContainer: { paddingTop: 12 },
+  MiddleRowContainer: {
+    paddingTop: 12,
+    // backgroundColor: 'blue',
+    flex: 1.5,
+    justifyContent: 'center',
+  },
   RankingContainer: { alignItems: 'center', flex: 1 },
-  PrizeAmtContainer: { alignItems: 'center', flex: 1.2 },
+  PrizeAmtContainer: { alignItems: 'center', flex: 1.2, paddingTop: 5 },
   Separator: {
-    height: 8,
+    height: 0,
     backgroundColor: colors.palette.black11,
   },
   PD8: {
@@ -110,6 +117,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
   },
   Container: {
-    height: 330,
+    flex: 0.8,
+    // backgroundColor: 'red'
   } as ViewStyle,
 })

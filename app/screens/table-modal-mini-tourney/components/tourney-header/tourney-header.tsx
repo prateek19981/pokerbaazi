@@ -24,7 +24,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props =>
       </View>
       <View style={styles.ContentContainer}>
         <View style={styles.ContentHeader}/>
-        <View>
+        <View style={{ flex: 1 }}>
           <View style={styles.ContentFirstRowContainer}>
             <View style={[styles.InnerContainer, styles.InnerLevel]}>
               <View style={styles.LevelContainer}>
@@ -36,7 +36,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props =>
                 <View style={styles.BlindsUpContainer}>
                   <Text style={[styles.Contents, styles.BlindsUpText]}>{MainTourneyDetails.nextLevelIn || '-'}</Text>
                   <Text style={[styles.Contents, styles.BlindsUpText]}>m</Text>
-                  <Icon name={'arrow-up'} style={styles.Arrow} size={Device.screenHeight * 0.026}/>
+                  <Icon name={'arrow-up'} style={styles.Arrow} size={26}/>
                 </View>
               </View>
               <View style={styles.NextLevelContainer}>
@@ -101,15 +101,15 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props =>
             </View>
           </View>
         </View>
-        {bountyCollected > 0 && (
+        {MainTourneyDetails.isBounty && (
           <View style={[styles.InnerContainer, styles.BountyContainer]}>
             <View style={styles.EntrantsContainer}>
               <Text style={styles.InnerHeader}>Players Eliminated</Text>
-              <Text style={styles.Contents}>{playersEliminated}</Text>
+              <Text style={styles.Contents}>{MainTourneyDetails.playersEliminated}</Text>
             </View>
             <View style={styles.EntrantsContainer}>
               <Text style={styles.InnerHeader}>Bounty Collected</Text>
-              <Text style={styles.Contents}>{bountyCollected}</Text>
+              <Text style={styles.Contents}>{MainTourneyDetails.bountyCollected}</Text>
             </View>
           </View>
         )}
