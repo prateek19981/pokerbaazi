@@ -6,7 +6,7 @@ import { IconCard } from '@components'
 
 interface CardDealProps {
   ref?: Ref<{ startCardsDealing: any, startOpenCards: any, resetCardsDealing: any }>
-  // userPosition?: { x: number, y: number }
+  userPosition?: { x: number, y: number }
   // delay?: number
   // cardShift?: number
   // cardScale?: number
@@ -17,8 +17,30 @@ interface CardDealProps {
 
 export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
   forwardRef((props, ref) => {
+    const {
+      userPosition,
+      // cardFace,
+      // isCurrentPlayer,
+      // cardShift,
+      // cardScale,
+      // delay,
+      // userOpenedCards
+    } = props
+    const endX = userPosition.x
+    const endY = userPosition.y
+
+    const transform = {
+      transform: [
+        { translateX: endX },
+        { translateY: endY },
+      ],
+    }
+
+
     return (
-      <IconCard card={'BK'}/>
+      <Animated.View style={transform}>
+        <IconCard card={'BK'}/>
+      </Animated.View>
     )
   }),
 )

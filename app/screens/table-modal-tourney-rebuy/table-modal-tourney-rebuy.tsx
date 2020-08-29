@@ -87,9 +87,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                 }
               }
               if (found) {
-                store.removeGameTableConnection(
-                  hash(`table-${ele.roomId}-${ele.tournamentId}-${Number(ele.serverId)}-${ele.gameType}`),
-                )
+                gameTable && store.removeGameTableConnection(gameTable.identifier)
                 return { table: ele, seatIndex: i }
               }
             }
@@ -100,7 +98,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
     }
 
     useEffect(() => {
-      (async () => {
+      ;(async () => {
         if (visible) {
           try {
             await store.CashGameStore.groups.subscribe()
@@ -135,6 +133,12 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
         }
       })()
     }, [visible])
+
+    useEffect(() => {
+      return () => {
+        gameTable.current && store.removeGameTableConnection(gameTable.current.identifier)
+      }
+    }, [])
 
     const sliderReset = async () => {
       try {

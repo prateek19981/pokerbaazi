@@ -5,8 +5,10 @@ import { CardDeal } from './components/card'
 import CardsDealingProps from './animation-cards-dealing.props'
 import { styles } from './animation-cards-dealing.styles'
 import { hash } from '@utils'
+import isNumber from 'lodash/isNumber'
+import get from 'lodash/get'
 
-// const cardCount = 4
+const DEALING_DURATION = 1000
 
 export interface UserPosition {
   x: number,
@@ -28,16 +30,24 @@ export const AnimationCardsDealing: React.FunctionComponent<any> = memo(
   forwardRef((props, ref) => {
     const { current: dealing } = useRef<Animated.Value>(new Animated.Value(0))
     const { userPositions, seatCount, cardCount } = props
-    const dealCards = (time, cards) => {
 
+    const dealCards = (time, cards) => {
+      console.log(time, cards)
     }
-    const openCards = (time, userPositionId, cards) => { }
+    const openCards = (time, userPositionId, cards) => {}
     const resetCards = () => { }
 
     useImperativeHandle(ref, () => ({ dealCards, openCards, resetCards }))
 
     return useMemo(
       () => Array(cardCount * seatCount).fill(0).map(
-        (_, index) => <CardDeal key={index}/>), [seatCount, cardCount])
+        (_, index) => {
+          const seatID = index % seatCount
+          const position = get(userPositions, seatID)
+
+          return (<CardDeal
+            userPosition={position}
+            key={index}/>)
+        }), [seatCount, cardCount])
   }),
 )

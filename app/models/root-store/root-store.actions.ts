@@ -197,8 +197,14 @@ export const rootStoreActions = self => {
   }
 
   const resetGameTables = () => {
-    self.GameTables.forEach(model => model.tableConnector && model.tableConnector.removeAllListeners())
-    self.GameTables.clear()
+    if (self.GameTables.size > 0) {
+      self.GameTables.forEach(model => model.tableConnector && model.tableConnector.removeAllListeners())
+      self.GameTables.clear()
+    }
+  }
+
+  const setAppState = value => {
+    self.appState = value
   }
 
   return {
@@ -213,5 +219,6 @@ export const rootStoreActions = self => {
     removeGameTableConnection,
     getTableConnectorId,
     resetGameTables,
+    setAppState,
   }
 }

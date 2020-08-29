@@ -81,10 +81,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
   return (
     <>
       <StatusBar hidden={true} />
-      <SafeAreaView
-        style={styles.Container}
-        edges={Device.isIOS ? iPhoneAdges : ['top', 'right', 'left']}
-      >
+      <SafeAreaView style={styles.Container} edges={Device.isIOS ? iPhoneAdges : ['top', 'right', 'left']}>
         <Tab.Navigator tabBar={props => <TabBar {...props} onCreateTable={onCreateSimilarTable} />}>
           {tableIdNavigator.map((tableId, index) => (
             <Tab.Screen

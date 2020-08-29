@@ -5,7 +5,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.palette.black
+    // backgroundColor: colors.palette.black
   },
   Content: {
     width: '100%',

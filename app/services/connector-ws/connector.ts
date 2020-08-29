@@ -125,9 +125,14 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   openSocket(url, params): SocketClient {
     return new Promise((resolve, reject) => {
-      if (!this._socket) {
+      if (!this._socket || !this._socket.connected) {
         const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
         socket.on('error', err => reject(err))
+
+        // socket.on('reconnecting', () => console.warn('reconnecting'))
+        // socket.on('reconnect_error', () => console.warn('reconnect_error'))
+        // socket.on('reconnect_attempt', () => console.warn('reconnect_attempt'))
+
         socket.on('connect', () => {
           socket.on('response', data => this.handleAutoResponse(data))
           socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
@@ -239,6 +244,10 @@ export class LobbyConnector extends BaseConnector {
     const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + this._session.SESSION_ID } }
     const url = `${config.OLD_LOBBY}/ws/mainLobby`
     return this.openSocket(url, params)
+  }
+
+  getSocketConnectionState(): boolean {
+    return this._socket.connected
   }
 
   getTableConnectorById = tableKeyHash => {

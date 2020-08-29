@@ -2,12 +2,26 @@ import React, { useRef, useMemo } from 'react'
 import { Animated, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Button } from 'react-native-elements'
-import { userCoordenates } from '../../../app/screens/table-main/components/animation-cards-dealing/animation-cards-dealing.styles'
 import { AnimationTiming, AnimationOpenCards, AnimationMoveChips, AnimationCardsDealing, AnimationWinner, AnimatedPlayerImage, AnimatedPlayerBadge, Dealer } from '../../../app/screens/table-main/components'
-import { userPositions, chipPositions, BankCoordinates } from '../../../app/screens/table-main/components/animation-chips-dealing/chip.style'
 
 import { styles } from "./table-animations.styles"
 import { Device } from '@utils'
+
+export const bankPosition = {
+  x: new Animated.Value(0),
+  y: new Animated.Value(-160),
+}
+
+export const userPositions = [
+  { x: new Animated.Value(122), y: new Animated.Value(135) },
+  { x: new Animated.Value(-27), y: new Animated.Value(210) },
+  { x: new Animated.Value(-118), y: new Animated.Value(135) },
+  { x: new Animated.Value(-118), y: new Animated.Value(10) },
+  { x: new Animated.Value(-118), y: new Animated.Value(-148) },
+  { x: new Animated.Value(30), y: new Animated.Value(-253) },
+  { x: new Animated.Value(122), y: new Animated.Value(-148) },
+  { x: new Animated.Value(122), y: new Animated.Value(10) },
+]
 
 const gardCount = 16
 const cardsArr = [
@@ -43,8 +57,7 @@ const position = {
   y: new Animated.Value(Device.screenHeight / 4),
 }
 storiesOf('Poker Story', module).add('Table Animations', () => {
-  let bankRef = useRef(null).current
-  let chipRef = useRef(null).current
+  const chipRef = useRef(null)
   const spinnerRef = useRef(null)
   const playerImageRef = useRef(null)
   const playerBadgeRef = useRef(null)
@@ -148,24 +161,62 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         </View>
         <View style={styles.Row}>
           <Button
-            title="Bunk bump"
+            title="Bet"
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
-            onPress={() => bankRef.startBankBumpAnimation(100)}
+            onPress={() => chipRef.current.betChips(0, [{
+              userPositionId: 1,
+              amount: 100
+            }, {
+              userPositionId: 5,
+              amount: 1000
+            }, {
+              userPositionId: 3,
+              amount: 1000
+            }, {
+              userPositionId: 0,
+              amount: 1000
+            }])}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="Chip betting"
+            title="Collect 2"
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
-            onPress={() => chipRef.betChips(0, 0, 100)}
+            onPress={() => chipRef.current.collectChips(0, [2000, 1100])}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="Chip collection"
+            title="Win"
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
-            onPress={() => chipRef.collectChips(0)}
+            onPress={() => chipRef.current.winChips(0, [{
+              userPositionId: 3,
+              amount: 700
+            }, {
+              userPositionId: 0,
+              amount: 400
+            }], 1)}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Win 2"
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => chipRef.current.winChips(0, [{
+              userPositionId: 1,
+              amount: 300
+            }, {
+              userPositionId: 5,
+              amount: 1700
+            }], 0)}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Reset"
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => chipRef.current.reset()}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -331,16 +382,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         </View>
         {winners}
         <AnimationMoveChips
-          ref={ref => (bankRef = ref)}
-          bankCoordinates={BankCoordinates}
-          isBankComponent={true}
-        />
-        <AnimationMoveChips
-          ref={ref => (chipRef = ref)}
+          ref={chipRef}
           userPositions={userPositions}
-          chipPositions={chipPositions}
-          bankCoordinates={BankCoordinates}
-          onCollectChipsFinished={(amount) => bankRef.startBankBumpAnimation(amount)}
+          bankPosition={bankPosition}
         />
         <AnimationOpenCards ref={cardsBetRef} />
         <AnimationTiming
