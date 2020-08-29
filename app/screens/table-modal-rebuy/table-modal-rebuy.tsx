@@ -6,8 +6,9 @@ import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { SwipeModal } from '@components'
+import { observer } from 'mobx-react-lite'
 
-export const TableModalRebuy: Component<TableModalRebuyProps> = memo(props => {
+export const TableModalRebuy: Component<TableModalRebuyProps> = memo(observer(props => {
   const { visible, onCloseModal, routeKey, tableId } = props
   const [progressPercents, setProgressPercents] = useState(100)
   const store = useStores()
@@ -107,4 +108,5 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(props => {
       </View>
     </SwipeModal>
   )
-})
+}),
+)

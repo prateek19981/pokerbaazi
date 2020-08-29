@@ -408,7 +408,7 @@ export const TableModals: Component<TableModalsProps> = memo(
           />
           <TableModalPlayerRaiseAction
             visible={showPlayerRaiseAction}
-            duration={100}
+            duration={50}
             tableId={tableId}
             maxValue={250}
             minValue={50}

@@ -155,10 +155,10 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
       setSliderContent(value + '')
     }
 
-    const sliderValueHandler = useCallback(
-      debounce((value: any) => setSliderValue(value), 200),
-      [],
-    )
+    // const sliderValueHandler = useCallback(
+    //   debounce((value: any) => setSliderValue(value), 200),
+    //   [],
+    // )
 
     const updateActiveItems = index => {
       const copyList = [...itemsList]
@@ -257,8 +257,10 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                     inActiveColor={colors.palette.yellow42}
                     value={+sliderContent}
                     onValueChange={(value: any) => {
-                      sliderValueHandler(value)
+                      // sliderValueHandler(value)
+                      setSliderValue(value)
                     }}
+                    debounceDelay={50}
                   />
                   <View style={styles.BuyInLabelContainer}>
                     <Text style={styles.BuyInLabel}>{buyIn.min}</Text>

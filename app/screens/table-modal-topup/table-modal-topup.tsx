@@ -36,10 +36,10 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(observer(props =
     setSliderContent(value + '')
   }
 
-  const sliderValueHandler = useCallback(
-    debounce((value: any) => setSliderValue(value), 200),
-    [],
-  )
+  // const sliderValueHandler = useCallback(
+  //   debounce((value: any) => setSliderValue(value), 200),
+  //   [],
+  // )
 
   const changeText = (value: string | any | ((prevState: string) => string)) => {
     if (value.length < sliderContent.length || /^\d*$/.test(value)) {
@@ -114,8 +114,10 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(observer(props =
               inActiveColor={colors.palette.yellow42}
               value={+sliderContent}
               onValueChange={(value: any) => {
-                sliderValueHandler(value)
+                // sliderValueHandler(value)
+                setSliderValue(value)
               }}
+              debounceDelay={50}
             />
             <View style={styles.BuyInLabelContainer}>
               <Text style={styles.BuyInLabel}>{minValue}</Text>

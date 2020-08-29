@@ -31,7 +31,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
     step = 1,
     onValueChange,
     onSelectedRangeChange,
-    isDebounce = true,
+    debounceDelay,
   } = props
 
   const [_disabled, setDisabled] = useState(false)
@@ -41,9 +41,9 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
   const _sliderMax = useRef(1)
 
   const _onSelectedRangeChange =
-    isDebounce && !!onSelectedRangeChange ? debounce(onSelectedRangeChange, 150) : onSelectedRangeChange
+    debounceDelay && !!onSelectedRangeChange ? debounce(onSelectedRangeChange, debounceDelay) : onSelectedRangeChange
 
-  const _onValueChange = isDebounce && !!onValueChange ? debounce(onValueChange, 150) : onValueChange
+  const _onValueChange = debounceDelay && !!onValueChange ? debounce(onValueChange, debounceDelay) : onValueChange
 
   const _roundDigits = Math.floor(_step.current) === _step.current ? 0 : _step.current.toString().split('.')[1].length
 

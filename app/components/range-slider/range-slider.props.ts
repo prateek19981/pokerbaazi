@@ -132,7 +132,7 @@ export interface RangeSliderProps {
   onSelectedRangeChange?: (rangeSelected: { maximum: number, minimum: number }) => void
 
   /**
-   * Is debounce enabled.
+   * Debounce delay.
    */
-  isDebounce?: boolean,
+  debounceDelay?: number,
 }
