@@ -31,21 +31,20 @@ export async function setupRootStore(callback = null) {
   if (!rootStore) {
     let dataFromStorage
 
-    // const data = {
-    //   isSessionVerified: false,
-    //   isLoggedIn: false,
-    //   isLoading: false,
-    //   authToken: '',
-    //   sessionId: '',
-    //   userId: -1,
-    //   loginError: '',
-    //   autoLogout: false,
-    // }
-
     // prepare the environment that will be associated with the RootStore.
     const env = await createEnvironment()
     try {
-      dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) || {}
+      dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStoreSnapshotOrInstance
+      if (dataFromStorage) {
+        dataFromStorage.isSessionVerified = false
+        dataFromStorage.isLoggedIn = false
+        Array.from(dataFromStorage.GameTables.keys()).map(async ele => {
+          const tableSocket = await dataFromStorage.GameTables.get(ele).tableConnector.getSocket()
+          if (!tableSocket.connected) console.error('No connection for table: ', ele)
+        })
+        // dataFromStorage.GameTables.clear()
+      }
+
       // Load data from storage.
       rootStore = RootStoreModel.create(dataFromStorage, env)
     } catch (e) {

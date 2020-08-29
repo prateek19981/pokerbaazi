@@ -97,8 +97,12 @@ const App: React.FunctionComponent = observer(() => {
       const connectionState = rootStore.lobbyConnector.getSocketConnectionState()
       if (!connectionState) {
         rootStore.setAppState(true)
-        const socket = await rootStore.lobbyConnector.getSocket()
-        if (socket.connected) {
+        const lobbySocket = await rootStore.lobbyConnector.getSocket()
+        Array.from(rootStore.GameTables.keys()).map(async ele => {
+          const tableSocket = await rootStore.GameTables.get(ele).tableConnector.getSocket()
+          if (!tableSocket.connected) console.error('No connection for table: ', ele)
+        })
+        if (lobbySocket.connected) {
           rootStore.setAppState(false)
         } else {
           console.warn('No connection')

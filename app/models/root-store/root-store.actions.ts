@@ -150,7 +150,7 @@ export const rootStoreActions = self => {
   }
 
   const initializeGameTable = flow(function*(tableConnectorId, roomId, tournamentId, serverId, lobbyId) {
-    if (!self.GameTables.has(tableConnectorId)) {
+    if (!self.GameTables.has(tableConnectorId.toString())) {
       self.GameTables.set(tableConnectorId, { roomId, tournamentId, serverId, lobbyId, identifier: tableConnectorId })
       self.GameTables.get(tableConnectorId).responseHandler()
       yield self.GameTables.get(tableConnectorId).init()

@@ -122,6 +122,7 @@ export const TableModals: Component<TableModalsProps> = memo(
               +tableDetails.serverId,
               tableDetails.gameType,
             )
+
             const gameTable = store.GameTables.get(tableConnectionId.toString())
             setTableId(tableConnectionId.toString())
             setTableLoaded(true)
@@ -159,8 +160,6 @@ export const TableModals: Component<TableModalsProps> = memo(
         //     }
         //   }
         // }
-
-        // setStatsDisabled(false)
       } catch (error) {
         setTableLoaded(false)
         console.error('Error at joinPlayerHandler: ', error)
@@ -168,35 +167,26 @@ export const TableModals: Component<TableModalsProps> = memo(
     }
     useEffect(() => {
       if (store.isLoggedIn) {
-        try {
-          setTimeout(async () => {
-            await joinPlayerHandler()
-          }, 600)
-        } catch (error) {
-          console.error('Error at joinPlayerHandler: ', error)
-        }
+        (async () => {
+          await joinPlayerHandler()
+        })()
       }
 
       return async () => {
-        if (tableId) {
-          const gameTable = store.GameTables.get(tableId)
+        if (gameTable) {
           // await gameTable.quit()
-          store.removeGameTableConnection(
-            hash(`table-${gameTable.roomId}-${gameTable.tournamentId}-${gameTable.serverId}-${gameTable.gameType}`),
-          )
+          store.removeGameTableConnection(gameTable.identifier)
         }
       }
     }, [])
 
     const logoutHandler = async () => {
       if (store.isLoggedIn) {
-        gameTable &&
-          store.removeGameTableConnection(
-            hash(`table-${gameTable.roomId}-${gameTable.tournamentId}-${gameTable.serverId}-${gameTable.gameType}`),
-          )
+        gameTable && store.removeGameTableConnection(gameTable.identifier)
         await store.logout()
       }
     }
+
     const toggleTourneyBreakModal = () => {
       setModalLayer(false)
       setBreakPopup(true)

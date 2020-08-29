@@ -1,7 +1,7 @@
 import { TableConnector } from '../../connector'
 
-const extractInfo = response => {
-  if (!response.usersProfitLossList) return { userProfitList: {} }
+const getUserProfitLossDetails = response => {
+  if (!response.usersProfitLossList) return { userProfitList: [] }
 
   return { userProfitList: response.usersProfitLossList }
 }
@@ -21,7 +21,7 @@ async function getProfitLossDetails(this: TableConnector, roomId, gameType) {
 
   try {
     const response = await this._socket.emitAsync('request', request)
-    this.emit('tableUsersProfitLoss', extractInfo(response.classObj))
+    this.emit('tableUsersProfitLoss', getUserProfitLossDetails(response.classObj))
   } catch (err) {
     console.error('Error at getProfitLossDetails: ', err)
     return err
