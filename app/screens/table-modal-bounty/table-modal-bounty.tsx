@@ -2,36 +2,33 @@ import React, { FunctionComponent as Component, memo } from 'react'
 import { View, Text, Image, ImageBackground, TouchableOpacity } from 'react-native'
 import { styles, crossIconWidth } from './table-modal-bounty.styles'
 import { TableModalBountyProps } from './table-modal-bounty.props'
+import assets from './assets/bounty.images'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors, Icon } from '@theme'
-import { useStores } from '@models'
-import { BlindList } from '../table-modal-mini-tourney/components/blind-list/blind-list'
 import { SwipeModal } from '@components'
 import { observer } from 'mobx-react-lite'
 
-const blastRaysImage = require('./assets/blast-rays.png')
-const congratulationsImage = require('./assets/congratulations.png')
-const winner1 = require('./assets/winner1.png')
-const winner2 = require('./assets/winner2.png')
-const winner3 = require('./assets/winner3.png')
-
-const coinsIcon = require('./assets/coins.png')
-const cardBounty = require('./assets/card-bounty.png')
-const koBlank = require('./assets/ko-blank.png')
-
 const getUserWinnerImage = (place) => {
   switch (place) {
-    case 1: return winner1
-    case 2: return winner2
-    case 3: return winner3
-    default: return winner1
+    case 1: return assets.winner1
+    case 2: return assets.winner2
+    case 3: return assets.winner3
+    default: return assets.winner1
+  }
+}
+
+const getCardWinnerImage = (place) => {
+  switch (place) {
+    case 1: return assets.cardWinner1
+    case 2: return assets.cardWinner2
+    case 3: return assets.cardWinner3
+    default: return assets.cardWinner1
   }
 }
 
 export const TableModalBounty: Component<TableModalBountyProps> = memo(
   observer(props => {
     const { visible, onCloseModal, place, titleKey, tourneyBounty, blindStructure, descriptiveText } = props
-    const store = useStores()
 
     if (titleKey === 'Bounty') {
       return (
@@ -62,18 +59,17 @@ export const TableModalBounty: Component<TableModalBountyProps> = memo(
             />
             <View style={styles.Container}>
               <View style={styles.BountyPopupContainer}>
-                <Image resizeMode="contain" style={styles.CoinsImage} source={coinsIcon} />
-                <ImageBackground resizeMode="contain" style={styles.CardBounty} source={cardBounty} >
+                <Image resizeMode="contain" style={styles.CoinsImage} source={assets.coinsIcon} />
+                <ImageBackground resizeMode="contain" style={styles.CardBounty} source={assets.cardBounty} >
                   <Text style={styles.TitleCardText}>BOUNTY WON</Text>
                   <Text style={styles.TextAmount}>{'\u20B9'} 1,00,000</Text>
                 </ImageBackground>
                 <View style={styles.BountyDecorationLine} />
                 <Text style={styles.TotalKOText}>TOTAL K.O.</Text>
               </View>
-              <ImageBackground style={styles.KOBlankImage} source={koBlank} >
+              <ImageBackground style={styles.KOBlankImage} source={assets.koBlank} >
                 <Text style={styles.KOBlankText}>14</Text>
               </ImageBackground>
-              {/* <Image style={styles.KOBlankImage} source={koBlank} /> */}
             </View>
           </Svg>
           <TouchableOpacity
@@ -116,25 +112,14 @@ export const TableModalBounty: Component<TableModalBountyProps> = memo(
             fill="url(#grad)"
           />
           <View style={styles.Container}>
-            <Image style={styles.BlastRaysImage} source={blastRaysImage} />
+            <Image style={styles.BlastRaysImage} source={assets.blastRaysImage} />
             <View style={styles.PopupContainer}>
               <Image resizeMode="contain" style={styles.VictoryImage} source={getUserWinnerImage(place)} />
-              <View style={styles.AmountContainer}>
-                <View style={styles.TopLine} />
-                <View style={styles.DecorationLine} />
-                <View style={styles.MiddleContainer}>
-                  <View style={styles.AmountValue}>
-                    <Text style={styles.TextAmount}>{'\u20B9'} 1,00,000</Text>
-                  </View>
-                </View>
-                <View style={styles.RowContainer} >
-                  <View style={styles.DecorationLine} />
-                  <View style={styles.DecorationLine} />
-                </View>
-                <View style={styles.Bottomline} />
-              </View>
+              <ImageBackground resizeMode="contain" style={styles.CardWinner} source={getCardWinnerImage(place)} >
+                <Text style={styles.TextAmount}>{'\u20B9'} 1,00,000</Text>
+              </ImageBackground>
             </View>
-            <Image style={styles.CongratulationsImage} source={congratulationsImage} />
+            <Image style={styles.CongratulationsImage} source={assets.congratulationsImage} />
           </View>
         </Svg>
         <TouchableOpacity

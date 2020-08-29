@@ -56,67 +56,14 @@ export const styles = StyleSheet.create({
     zIndex: 10000,
   } as ViewStyle,
 
-  AmountContainer: {
-    shadowColor: colors.palette.yellow255,
-    shadowOffset: {
-      width: 0,
-      height: 6,
-    },
-    shadowOpacity: 0.37,
-    shadowRadius: 7.49,
-
-    elevation: 12,
-
-    height: '40%',
-    width: '90%',
-    marginBottom: '5%',
-    justifyContent: 'space-between',
-    backgroundColor: colors.palette.yellow250,
-    borderRadius: 15,
-  } as ViewStyle,
-
-  TopLine: {
+  CardWinner: {
+    position: 'absolute',
+    height: '100%',
     width: '100%',
-    height: '20%',
-    borderTopStartRadius: 15,
-    borderTopEndRadius: 15,
-    backgroundColor: colors.palette.yellow255,
-  } as ViewStyle,
-
-  Bottomline: {
-    width: '100%',
-    height: '15%',
-    borderBottomStartRadius: 15,
-    borderBottomEndRadius: 15,
-    backgroundColor: colors.palette.yellow255,
-  } as ViewStyle,
-
-  MiddleContainer: {
-    flex: 1,
+    top: '20%',
     justifyContent: 'center',
     alignItems: 'center',
-  } as ViewStyle,
-
-  RowContainer: {
-    flexDirection: 'row',
-  } as ViewStyle,
-
-  DecorationLine: {
-    height: 6,
-    width: 50,
-    marginLeft: '15%',
-    marginVertical: 5,
-    backgroundColor: colors.palette.yellow255,
-  } as ViewStyle,
-
-  AmountValue: {
-    width: '70%',
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: colors.palette.yellow255,
-    borderRadius: 5,
-  } as ViewStyle,
+  } as ImageStyle,
 
   TextAmount: {
     fontSize: 26,
