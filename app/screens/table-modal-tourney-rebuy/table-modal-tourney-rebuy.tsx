@@ -30,7 +30,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
   observer(props => {
     const { visible, onCloseModal, balance = '24.52K', title = '(NLH)' } = props
     const [sliderContent, setSliderContent] = useState('0')
-    const [progressPercents, setProgressPercents] = useState(0)
+    const [progressPercents, setProgressPercents] = useState(100)
     const [itemsList, setActiveItems] = useState(items)
     const [isAutoTopup, setAutoTopup] = useState(false)
     const [isAutoReBuy, setAutoReBuy] = useState(false)
@@ -52,18 +52,21 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
 
     useEffect(() => {
       let timeout
-      if (progressPercents / 5 < 20) {
-        timeout = setTimeout(function() {
-          setProgressPercents(prevState => prevState + 5)
-        }, 1000)
-      } else {
-        setProgressPercents(0)
-        onCloseModal && onCloseModal()
+      if (!isLoading && visible) {
+        if (progressPercents / 5 > 0) {
+          timeout = setTimeout(function() {
+            setProgressPercents(prevState => prevState - 5)
+          }, 1000)
+        } else {
+          // setProgressPercents(100)
+          onCloseModal && onCloseModal()
+        }
       }
       return () => {
         clearTimeout(timeout)
+        if (!visible) setProgressPercents(100)
       }
-    }, [progressPercents])
+    }, [isLoading, progressPercents, visible])
 
     const getTable = async table => {
       let found
@@ -183,14 +186,14 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
         <View style={styles.Container}>
           {isLoading ? (
             <View style={[styles.Container, styles.LoaderContainer]}>
-              <ActivityIndicator size="large" />
+              <ActivityIndicator size="large"/>
             </View>
           ) : (
             <View>
               <View style={styles.Header}>
-                <View style={styles.Nodge} />
+                <View style={styles.Nodge}/>
                 <View style={styles.TitleContainer}>
-                  <Image source={chips} />
+                  <Image source={chips}/>
                   <Text style={styles.Title}>
                     {smallBlinds}/{bigBlinds}
                     {title}
@@ -280,7 +283,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                           source={checkboxIcon}
                         />
                         <Text style={styles.AutoButtonLabel}>{item.name}</Text>
-                        <Icon name={'info-icon-big'} color={colors.palette.white} size={20} style={styles.InfoIcon} />
+                        <Icon name={'info-icon-big'} color={colors.palette.white} size={20} style={styles.InfoIcon}/>
                       </CardView>
                     )
                   })}

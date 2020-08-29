@@ -1,13 +1,12 @@
 import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
 import { Animated, Easing, Text, TouchableOpacity, TouchableWithoutFeedback, StyleSheet, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { CheckBox } from 'react-native-elements'
+import { CheckBox, Header } from 'react-native-elements'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
 import toLower from 'lodash/toLower'
 
-import { ScreenHeader } from '../../components'
 import { RangeSliderReanimated } from '../../components/range-slider/range-slider-reanimated'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -350,10 +349,13 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
         <View style={styles.CloseHandleContainer} />
       </View>
       <View style={styles.ModalContainer}>
-        <ScreenHeader
+        <Header
           leftComponent={getLeftComponent()}
           centerComponent={getCenterComponent()}
           rightComponent={getRightComponent()}
+          containerStyle={{
+            backgroundColor: colors.palette.blue04,
+          }}
         />
         <View style={styles.FilterCategory}>
           <Animated.View style={styles.FilterOptions}>
