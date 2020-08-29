@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Alert, View, TouchableOpacity, Image } from 'react-native'
 import { useStores } from '@models'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
@@ -6,6 +6,8 @@ import { styles } from './game-table.styles'
 import assets from './assets/table.images'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
+import { TableModalPlayerAction, TableModalPlayerRaiseAction } from '@screens'
+import { Button } from 'react-native-elements'
 
 export interface TableProps {
   route: {
@@ -44,7 +46,12 @@ const animationEvent = [
   'showReBuyModal',
   'showDealerCards',
 ]
-
+interface UserActions {
+  callAmount?: number
+  check?: boolean
+  fold?: boolean
+  raised?: { max: number; min: number }
+}
 export const GameTable: React.FunctionComponent<TableProps> = observer(({ route }) => {
   const { index, roomId, serverId, tournamentId, gameType, lobbyId } = route.params
   const store = useStores()
@@ -52,7 +59,11 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
 
   const [tableId, setTableId] = useState<string>('')
   const [loading, setLoading] = useState<boolean>(true)
-  const [similarTableFound, setSimilarTableFound] = useState(true)
+  const [similarTableFound, setSimilarTableFound] = useState<boolean>(true)
+  const [showUserActions, setShowUserActions] = useState<boolean>(false)
+  const [showUserRaiseAction, setShowUserRaiseAction] = useState<boolean>(false)
+
+  const userActions = useRef<UserActions>({}).current
   const tableConnector = useRef(null)
   const timer = useRef(null).current
   let table = store.GameTables.get(tableId)
@@ -88,6 +99,33 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
       console.error(error)
     }
   }
+  const userTurnRemainingTimeHandler = data => {
+    const userTurn = data && +data.whoseTurn === table.seatId
+    if (userTurn) {
+      const userTurnOptions = data.userTurnOptions
+      if (userTurnOptions) {
+        userActions.callAmount = userTurnOptions.callAmount
+        userActions.check = userTurnOptions.check
+        userActions.fold = userTurnOptions.fold
+        userActions.raised = userTurnOptions.raised
+      }
+    }
+    setShowUserActions(userTurn)
+  }
+  const showRaiseSlider = useRef(() => {
+    setShowUserRaiseAction(true)
+  }).current
+
+  const hideRaiseSlider = useRef(() => {
+    setShowUserRaiseAction(false)
+  }).current
+
+  const hideUserActions = useRef(() => {
+    setShowUserActions(false)
+    setShowUserRaiseAction(false)
+  }).current
+
+  const dataEvents = [{ eventName: 'userTurnRemainingTime', handler: userTurnRemainingTimeHandler }]
 
   useEffect(() => {
     (async () => {
@@ -112,8 +150,21 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
           console.log('Event:', event, JSON.stringify(data))
         })
       })
+      dataEvents.forEach(event => {
+        tableConnector.current.on(event.eventName, event.handler)
+      })
     }
   }, [table])
+
+  const takeSeat = async seatIndex => {
+    await table.reserveSeat(seatIndex, true)
+
+    if (table.isReserved) {
+      await table.joinGame(seatIndex, table.minBuyIn, false)
+    }
+  }
+
+  console.log('GameTable - RENDER', table && table.seatId)
 
   if (!loading) {
     return (
@@ -126,6 +177,32 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
             <Image style={styles.BottomButton} source={assets.playerChat} />
           </TouchableOpacity>
         </View>
+        <Button
+          title={'Take Seat'}
+          onPress={() => {
+            takeSeat(1).catch(error => console.log('Error while seating', error))
+          }}
+        />
+        <TableModalPlayerAction
+          tableId={tableId}
+          visible={showUserActions && !showUserRaiseAction}
+          callAmount={userActions.callAmount}
+          check={userActions.check}
+          fold={userActions.fold}
+          raised={!!userActions.raised}
+          duration={20}
+          onRaisePress={showRaiseSlider}
+          onCloseModal={hideUserActions}
+        />
+        <TableModalPlayerRaiseAction
+          tableId={tableId}
+          visible={showUserActions && showUserRaiseAction}
+          maxValue={userActions.raised && userActions.raised.max}
+          minValue={userActions.raised && userActions.raised.min}
+          duration={20}
+          onRaisePress={hideUserActions}
+          onCloseModal={hideRaiseSlider}
+        />
       </View>
     )
   } else return <ActivityIndicator style={styles.Container} size="large" />

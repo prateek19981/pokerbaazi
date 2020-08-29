@@ -350,7 +350,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
     _step.current = step || 1
     const disabled = sliderMin === sliderMax
     setDisabled(disabled)
-    _sliderMin.current = (sliderMin ? (_disabled ? sliderMin - 1 : sliderMin) : sliderMin) || 0
+    _sliderMin.current = (sliderMin ? (disabled ? sliderMin - 1 : sliderMin) : sliderMin) || 0
     _sliderMax.current = sliderMax || _sliderMin.current + 1
 
     pointToValueRatio.current = maxAnimationValue.current / (_sliderMax.current - _sliderMin.current)

@@ -500,6 +500,11 @@ export const GameTableModel = types
     tournamentName: '',
 
     /**
+     * Seat id of the new user reserving the seat on the table.
+     */
+    newUserReserveSeatId: -1,
+
+    /**
      * Messages details we get in between tournament games.
      */
     tournamentMessageDetails: types.optional(TournamentMessageDetailsModel, {}),
