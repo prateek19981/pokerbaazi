@@ -126,4 +126,35 @@ export const styles = StyleSheet.create({
     textShadowOffset: { width: 2, height: 1 },
     textShadowRadius: 2,
   } as TextStyle,
+
+  // ------------------ Bounty Popup ------------------- //
+  CoinsImage: {
+    position: 'absolute',
+    height: '70%',
+    top: '-50%',
+  } as ImageStyle,
+
+  KOBlankText: {
+    fontSize: 82,
+    fontFamily: fonts.medium,
+    color: colors.palette.redFF3,
+    textShadowColor: colors.palette.black,
+    textShadowOffset: { width: 4, height: 1 },
+    textShadowRadius: 2,
+  } as TextStyle,
+
+  KOBlankImage: {
+    height: 200,
+    width: 250,
+    marginTop: '-20%',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+  } as ImageStyle,
+
+  CardBounty: {
+    height: '100%',
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ImageStyle,
 })
