@@ -4,6 +4,7 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Table: {
+    paddingTop: 20,
     alignItems: 'center',
     flex: 1,
   },

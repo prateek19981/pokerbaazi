@@ -37,14 +37,12 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
   //   preFlopSlider: null,
   //   postFlopSlider: null,
   // }).current
-  const setPostFlopSliderValue = () => {
-  }
+  const setPostFlopSliderValue = () => {}
   useCallback(
     debounce(() => setPostFlopSliderValue(), 200),
     [],
   )
-  const setPreFlopSliderValue = () => {
-  }
+  const setPreFlopSliderValue = () => {}
   useCallback(
     debounce(() => setPreFlopSliderValue(), 200),
     [],
@@ -55,9 +53,9 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
     buttons[value] = useState(false)
   })
 
-  const [preFlop, setPreFlop] = useState(6)
+  const [preFlop, setPreFlop] = useState(3)
 
-  const [postFlop, setPostFlop] = useState(100)
+  const [postFlop, setPostFlop] = useState(50)
 
   useEffect(() => {
     (async () => {
@@ -78,13 +76,9 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
 
   const _renderListItem = ({ item }) => {
     return (
-
-      <View style={ styles.ItemContainer}>
+      <View style={styles.ItemContainer}>
         <Text style={styles.ItemText}>{item}</Text>
-        <Switch value={buttons[item][0]}
-          onValueChange={() => toggle(item)}
-        />
-
+        <Switch value={buttons[item][0]} onValueChange={() => toggle(item)} />
       </View>
     )
   }
@@ -98,7 +92,6 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
     tableSettings.postFlop = postFlop
     await saveTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS, tableSettings)
   }
-
   return (
     <SwipeModal
       isVisible={visible}
@@ -112,11 +105,11 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
     >
       <View style={styles.Container}>
         <View style={styles.HeaderContainer}>
-          <View style={styles.Nodge}/>
-          <Text style={ styles.HeaderText }>Table Settings</Text>
+          <View style={styles.Nodge} />
+          <Text style={styles.HeaderText}>Table Settings</Text>
         </View>
-        <View style={ styles.ContentContainer}>
-          <FlatList data={data} renderItem={_renderListItem} keyExtractor={(item, index) => index.toString()}/>
+        <View style={styles.ContentContainer}>
+          <FlatList data={data} renderItem={_renderListItem} keyExtractor={(item, index) => index.toString()} />
 
           <Text style={styles.SepratorText}>Customised Raise Actions</Text>
         </View>
@@ -150,6 +143,8 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
             handleSize={20}
             barWidth={10}
             snapping={true}
+            inActiveColor={colors.palette.blue}
+            activeColor={colors.palette.darkGrey}
             value={preFlop}
             onValueChange={value => {
               setPreFlop(value)
@@ -157,7 +152,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
           />
         </View>
         <View style={styles.FooterContainer}>
-          <Text style={styles.PreFlopText}> postflop </Text>
+          <Text style={styles.PreFlopText}> Postflop </Text>
 
           <View style={styles.SliderButtonsContainer}>
             {postFlops.map((item, key) => (
@@ -185,10 +180,13 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
             sliderMax={100}
             value={postFlop}
             step={5}
+            inActiveColor={colors.palette.blue}
+            activeColor={colors.palette.darkGrey}
             handleSize={20}
             barWidth={10}
             snapping={true}
             onValueChange={value => {
+              console.log('setPostFlop', value)
               setPostFlop(value)
             }}
           />

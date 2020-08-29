@@ -3,35 +3,27 @@ import { Device } from '@utils'
 import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
-  Modal: {
-    flex: 1,
-    width: Device.screenWidth * 0.75,
-    alignSelf: 'flex-end',
-  },
   BottomContainer: {
     flex: 1,
-    height: Device.screenHeight * 0.6,
   } as ViewStyle,
 
   BottomNavigator: {
-    width: Device.screenWidth * 0.3,
-    height: Device.screenHeight * 0.05,
+    width: 300,
+    height: 100,
   },
 
   TabBarIOS: {
-    height: Device.screenHeight * 0.06,
-    justifyContent: 'center',
     backgroundColor: colors.palette.black,
   } as ViewStyle,
 
   TabBarAndroid: {
-    height: Device.screenHeight * 0.06,
     paddingBottom: 0,
+    height: Device.tabBarHeight,
     backgroundColor: colors.palette.black,
   } as ViewStyle,
 
   Indicator: {
-    height: Device.screenHeight * 0.003,
+    height: 3,
     borderRadius: 4,
     backgroundColor: colors.palette.blue,
   } as ViewStyle,

@@ -5,6 +5,7 @@ import { RankingListProps } from './ranking-list.props'
 import { useStores } from '@models'
 
 export const RankingList: Component<RankingListProps> = props => {
+  const { bounty } = props
   const store = useStores()
   const playerEntriesList = store.TourneyStore.MainTourneyDetails.playerEntriesList
 
@@ -20,7 +21,7 @@ export const RankingList: Component<RankingListProps> = props => {
         <View style={styles.ChipHeader}>
           <Text style={styles.HeaderText}>Chip-stack</Text>
         </View>
-        {store.TourneyStore.MainTourneyDetails.isBounty && (
+        {bounty && (
           <View style={styles.BountyHeader}>
             <Text style={styles.HeaderText}>Bounty</Text>
           </View>
@@ -35,9 +36,7 @@ export const RankingList: Component<RankingListProps> = props => {
         <Text style={[styles.RankLabel, styles.TACenter]}>{item.rank || '-'}</Text>
         <Text style={styles.UsernameLabel}>{item.userName || '-'}</Text>
         <Text style={[styles.WalletLabel, styles.PL15]}>{item.walletAmount || '-'}</Text>
-        {store.TourneyStore.MainTourneyDetails.isBounty && (
-          <Text style={[styles.RankLabel, styles.PL15]}>{item.bountyAmount}</Text>
-        )}
+        {bounty && <Text style={[styles.RankLabel, styles.PL15]}>{item.bountyAmount}</Text>}
       </TouchableOpacity>
     )
   }

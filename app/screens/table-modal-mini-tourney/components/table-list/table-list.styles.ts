@@ -1,6 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   CardWrapper: {
@@ -10,7 +9,7 @@ export const styles = StyleSheet.create({
 
   CardContainer: {
     flexDirection: 'row',
-    height: Device.screenHeight * 0.04,
+    height: 40,
     backgroundColor: colors.palette.black2D,
   } as ViewStyle,
 

@@ -204,6 +204,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black18,
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
+    height: 500,
   },
   Modal: {
     backgroundColor: colors.palette.transparent,

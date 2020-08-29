@@ -20,9 +20,9 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
     barWidth = 5,
     sliderMin = 0,
     sliderMax = 100,
-    value = 0,
-    valueMin = 0,
-    valueMax = 100,
+    value = sliderMin,
+    valueMin = sliderMin,
+    valueMax = sliderMax,
     containerStyle,
     handleImage = sliderThumb,
     handleImageRangeMin,
@@ -337,7 +337,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
       const updatedValue = normalizeValue(value)
       if (horizontal) {
         currentOffsetMin.current = (updatedValue - _sliderMin.current) * pointToValueRatio.current
-        animatedRangeMaxX.setOffset(currentOffsetMin.current)
+        animatedRangeMinX.setOffset(currentOffsetMin.current)
       } else {
         currentOffsetMin.current =
           maxAnimationValue.current - (updatedValue - _sliderMin.current) * pointToValueRatio.current
@@ -350,8 +350,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
     _step.current = step || 1
     const disabled = sliderMin === sliderMax
     setDisabled(disabled)
-    _sliderMin.current =
-      (sliderMin ? (_disabled ? sliderMin - 1 : sliderMin) : sliderMin) || (sliderMax ? sliderMax - 1 : 0)
+    _sliderMin.current = (sliderMin ? (_disabled ? sliderMin - 1 : sliderMin) : sliderMin) || 0
     _sliderMax.current = sliderMax || _sliderMin.current + 1
 
     pointToValueRatio.current = maxAnimationValue.current / (_sliderMax.current - _sliderMin.current)
@@ -391,7 +390,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
         const updatedValue = normalizeValue(value)
         if (horizontal) {
           currentOffsetMin.current = (updatedValue - _sliderMin.current) * pointToValueRatio.current
-          animatedRangeMaxX.setOffset(currentOffsetMin.current)
+          animatedRangeMinX.setOffset(currentOffsetMin.current)
         } else {
           currentOffsetMin.current =
             maxAnimationValue.current - (updatedValue - _sliderMin.current) * pointToValueRatio.current

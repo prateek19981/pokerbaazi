@@ -3,7 +3,7 @@ import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-theme.styles'
 import { colors } from '@theme'
 import { ModalThemeProps } from './table-modal-theme.props'
-import { Storage, Device } from '@utils'
+import { Storage } from '@utils'
 import { SwipeModal } from '@components'
 
 const sheart13 = require('./assets/heart-13.png')
@@ -126,7 +126,7 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <Image style={styles.SmallTableImg} source={smallTable} />
+            <Image style={styles.SmallTableImg} source={smallTable}/>
           </View>
           <View style={styles.ThemesItems}>
             <Text style={styles.ThemesLabel}>{item.name}</Text>
@@ -146,7 +146,7 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <Image style={styles.SmallTableImg} source={cardImageSources[index]} />
+            <Image style={styles.SmallTableImg} source={cardImageSources[index]}/>
           </View>
           <View style={styles.ThemesItems}>
             <Text style={styles.ThemesLabel}>{item.name}</Text>
@@ -166,7 +166,7 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <Image style={styles.SmallTableImg} source={smallTable} />
+            <Image style={styles.SmallTableImg} source={smallTable}/>
           </View>
           <View style={styles.ThemesItems}>
             <Text style={styles.ThemesLabel}>{item.name}</Text>
@@ -229,13 +229,13 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
         </View>
         <View style={styles.ContentContainer}>
           <View style={styles.TableView}>
-            <Image source={smallTable1} style={styles.TableImageSE} />
+            <Image source={smallTable1} />
             <View style={styles.CardView}>
-              <Image source={spade14} style={styles.TableCard} />
-              <Image source={club4small} style={styles.TableCard} />
-              <Image source={spade14} style={styles.TableCard} />
-              <Image source={club4small} style={styles.TableCard} />
-              <Image source={spade14} style={styles.TableCard} />
+              <Image source={spade14} />
+              <Image source={club4small} />
+              <Image source={spade14} />
+              <Image source={club4small} />
+              <Image source={spade14} />
             </View>
           </View>
           <View style={styles.TabContainer}>

@@ -20,6 +20,7 @@ import {
   TableModalTourney,
   TableModalTourneyBreak,
   TableModalTourneyRebuy,
+  TableModalBounty,
 } from '@screens'
 import { Story, UseCase } from '../../views'
 import { InternetError, InternetSlow, LobbyReconnectingLoader } from '@components'
@@ -360,10 +361,11 @@ export const TableModals: Component<TableModalsProps> = memo(
             onCloseModal={() => setItmPopup(false)}
             tableId={tableId}
           />
-          <TableModalTourney
+          <TableModalBounty
             titleKey="Bounty"
             tourneyBounty={true}
             visible={showBountyPopup}
+            place={3}
             onCloseModal={() => setBountyPopup(false)}
             tableId={tableId}
           />

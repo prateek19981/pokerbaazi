@@ -1,31 +1,28 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Arrow: {
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    // paddingTop: 9,
     textAlign: 'center',
   },
   Contents: {
-    fontSize: Device.screenHeight * 0.014,
+    fontSize: 13,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    paddingTop: Device.screenHeight * 0.01,
+    paddingTop: 8,
     textAlign: 'center',
   },
   ContentValue: {
-    fontSize: Device.screenHeight * 0.024,
+    fontSize: 18,
     color: colors.palette.yellow42,
   },
   ContentContainer: {
-    height: Device.screenHeight,
+    flex: 1
   },
   ContentHeader: {
     position: 'absolute',
-    height: Device.screenHeight * 0.35,
     top: 0,
     right: 0,
     bottom: 0,
@@ -34,14 +31,16 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black11,
   },
   ContentFirstRowContainer: {
-    paddingBottom: Device.screenHeight * 0.01,
+    flex: 5,
+    // paddingBottom: 16,
   },
   EntrantsContainer: {
     alignItems: 'center',
     flex: 1,
   },
   InnerContainer: {
-    paddingTop: Device.screenHeight * 0.008,
+    // paddingTop: 20,
+    flex: 1,
     flexDirection: 'row',
     // justifyContent: 'center',
     // backgroundColor: colors.palette.black11,
@@ -51,8 +50,12 @@ export const styles = StyleSheet.create({
     paddingTop: 12,
   },
   LateRegContainer: {
+    paddingTop: 2,
     alignItems: 'center',
-    flex: 1.2,
+    alignSelf: 'baseline',
+    justifyContent: 'center',
+    flex: 1,
+    // backgroundColor:'red',
   },
   LevelContainer: {
     alignItems: 'center',
@@ -67,12 +70,18 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black11,
   },
   BlindsUpContainer: { flexDirection: 'row', alignItems: 'center' },
-  BlindsUpText: { fontSize: Device.screenHeight * 0.032, lineHeight: Device.screenHeight * 0.030 },
+  BlindsUpText: { fontSize: 32, lineHeight: 30 },
   NextLevelContainer: { alignItems: 'center', flex: 1 },
-  MiddleRowContainer: { paddingTop: Device.screenHeight * 0.010 },
+  MiddleRowContainer: {
+    paddingTop: 12,
+    // backgroundColor: 'blue',
+    flex: 1.5,
+    justifyContent: 'center',
+  },
   RankingContainer: { alignItems: 'center', flex: 1 },
-  PrizeAmtContainer: { alignItems: 'center', flex: 1.2 },
+  PrizeAmtContainer: { alignItems: 'center', flex: 1.2, paddingTop: 5 },
   Separator: {
+    height: 0,
     backgroundColor: colors.palette.black11,
   },
   PD8: {
@@ -80,15 +89,15 @@ export const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   InnerHeader: {
-    fontSize: Device.screenHeight * 0.014,
+    fontSize: 13,
     fontFamily: fonts.regular,
     opacity: 0.55,
     color: colors.palette.white,
   },
   LateRegButton: {
     backgroundColor: colors.palette.green4E,
-    width: Device.screenWidth * 1.05,
-    height: Device.screenWidth * 0.25,
+    width: 105,
+    height: 25,
     borderRadius: 4,
     alignItems: 'center',
     justifyContent: 'center',
@@ -108,9 +117,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
   },
   Container: {
-    height: Device.screenHeight * 0.35,
-    // flex: 1,
-    // backgroundColor: colors.palette.black11,
-    // opacity: 0.3,
+    flex: 0.8,
+    // backgroundColor: 'red'
   } as ViewStyle,
 })

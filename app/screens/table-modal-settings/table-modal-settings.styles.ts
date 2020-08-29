@@ -1,26 +1,22 @@
 import { colors, fonts } from '@theme'
 import { StyleSheet } from 'react-native'
-import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Modal: {
     justifyContent: 'flex-end',
   },
   Container: {
-    height: Device.screenHeight * 0.85,
-    alignContent: 'center',
+    // justifyContent: 'center',
     backgroundColor: colors.palette.black11,
-    borderTopLeftRadius: 40,
-    borderTopRightRadius: 40,
+    borderTopLeftRadius: 55,
+    borderTopRightRadius: 55,
     borderWidth: 1,
   },
   HeaderContainer: {
-    height: Device.screenHeight * 0.1,
     borderWidth: 1,
     justifyContent: 'center',
-    borderTopLeftRadius: 40,
-    borderTopRightRadius: 40,
-    // paddingVertical: 20,
+    borderTopLeftRadius: 105,
+    borderTopRightRadius: 105,
     borderColor: colors.palette.black13,
   },
   HeaderText: {
@@ -29,7 +25,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
     lineHeight: 35,
-    paddingTop: 10,
+    paddingTop: 7,
   },
   Nodge: {
     alignSelf: 'center',
@@ -37,10 +33,10 @@ export const styles = StyleSheet.create({
     borderRadius: 5,
     height: 2,
     width: 24,
-    marginTop: -10,
+    marginTop: 10,
   },
   ContentContainer: {
-    height: Device.screenHeight * 0.5,
+
     justifyContent: 'center',
     borderBottomColor: colors.palette.white,
     borderBottomWidth: 1,
@@ -56,7 +52,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.whiteAD,
   },
   FooterContainer: {
-    height: Device.screenHeight * 0.075,
     paddingTop: 10,
     paddingBottom: 10,
     paddingLeft: 10,
@@ -74,7 +69,7 @@ export const styles = StyleSheet.create({
   },
   SliderButtonsContainer: {
     flexDirection: 'row',
-    paddingTop: 10,
+    paddingTop: 7,
   },
   ButtonContainer: {
     borderWidth: 1,
@@ -102,7 +97,6 @@ export const styles = StyleSheet.create({
     marginBottom: 10,
   },
   ItemContainer: {
-    height: Device.screenHeight * 0.06,
     flexDirection: 'row',
     alignItems: 'center',
     minHeight: 44,
