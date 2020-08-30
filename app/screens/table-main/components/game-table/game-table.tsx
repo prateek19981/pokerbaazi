@@ -8,6 +8,8 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { TableModalPlayerAction, TableModalPlayerRaiseAction } from '@screens'
 import { Button } from 'react-native-elements'
+import { LobbyReconnectingLoader } from '@components'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 export interface TableProps {
   route: {
@@ -18,6 +20,14 @@ export interface TableProps {
       tournamentId: number
       gameType: number
       lobbyId: number
+      callbacks: {
+        showHidePlayerDetails: (tableId: number, seatId: number, isOpponent: boolean) => void
+        showHideThemeSettings: (show: boolean) => void
+        showHideTableSettings: (show: boolean) => void
+        showHideGameStats: (tableId: number, show: boolean) => void
+        showHideTopup: (tableId: number, show: boolean) => void
+        showHideBuyIn: (tableId: number, show: boolean) => void
+      }
     }
   }
 }
@@ -53,16 +63,22 @@ interface UserActions {
   raised?: { max: number; min: number }
 }
 export const GameTable: React.FunctionComponent<TableProps> = observer(({ route }) => {
-  const { index, roomId, serverId, tournamentId, gameType, lobbyId } = route.params
+  const { index, roomId, serverId, tournamentId, gameType, lobbyId, callbacks } = route.params
   const store = useStores()
   const navigation = useNavigation()
-
   const [tableId, setTableId] = useState<string>('')
   const [loading, setLoading] = useState<boolean>(true)
   const [similarTableFound, setSimilarTableFound] = useState<boolean>(true)
   const [showUserActions, setShowUserActions] = useState<boolean>(false)
   const [showUserRaiseAction, setShowUserRaiseAction] = useState<boolean>(false)
-
+  const {
+    showHidePlayerDetails,
+    showHideThemeSettings,
+    showHideTableSettings,
+    showHideGameStats,
+    showHideTopup,
+    showHideBuyIn,
+  } = callbacks
   const userActions = useRef<UserActions>({}).current
   const tableConnector = useRef(null)
   const timer = useRef(null).current
@@ -147,7 +163,7 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
       tableConnector.current = store.GameTables.get(tableId).tableConnector
       animationEvent.forEach(event => {
         tableConnector.current.on(event, data => {
-          console.log('Event:', event, JSON.stringify(data))
+          // console.log('Event:', event, JSON.stringify(data))
         })
       })
       dataEvents.forEach(event => {
@@ -165,45 +181,84 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
   }
 
   console.log('GameTable - RENDER', table && table.seatId)
+  const openPlayerDetails = useCallback(
+    (seatId = 1) => {
+      showHidePlayerDetails(table.tableId, seatId, table.seatId !== 1)
+    },
+    [table],
+  )
+  const openThemeSettings = useRef(() => {
+    showHideThemeSettings(true)
+  }).current
 
-  if (!loading) {
+  const openTableSettings = useRef(() => {
+    showHideTableSettings(true)
+  }).current
+
+  const openGameStats = useRef(() => {
+    showHideGameStats(table.tableId, true)
+  }).current
+
+  const openTopup = useRef(() => {
+    showHideTopup(table.tableId, true)
+  }).current
+
+  const openBuyIn = useRef(() => {
+    showHideBuyIn(table.tableId, true)
+  }).current
+
+  const renderTempButtons = () => {
+    const buttonStyle = { width: 150, marginVertical: 5 }
     return (
-      <View style={styles.Container}>
-        <View style={styles.BottomMenu}>
-          <TouchableOpacity onPress={() => {}}>
-            <Image style={styles.BottomButton} source={assets.handHistory} />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => {}}>
-            <Image style={styles.BottomButton} source={assets.playerChat} />
-          </TouchableOpacity>
-        </View>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-evenly' }}>
         <Button
           title={'Take Seat'}
           onPress={() => {
             takeSeat(1).catch(error => console.log('Error while seating', error))
           }}
+          style={buttonStyle}
         />
-        <TableModalPlayerAction
-          tableId={tableId}
-          visible={showUserActions && !showUserRaiseAction}
-          callAmount={userActions.callAmount}
-          check={userActions.check}
-          fold={userActions.fold}
-          raised={!!userActions.raised}
-          duration={20}
-          onRaisePress={showRaiseSlider}
-          onCloseModal={hideUserActions}
-        />
-        <TableModalPlayerRaiseAction
-          tableId={tableId}
-          visible={showUserActions && showUserRaiseAction}
-          maxValue={userActions.raised && userActions.raised.max}
-          minValue={userActions.raised && userActions.raised.min}
-          duration={20}
-          onRaisePress={hideUserActions}
-          onCloseModal={hideRaiseSlider}
-        />
+        <Button title={'Opponent'} onPress={openPlayerDetails} style={buttonStyle} />
+        <Button title={'Theme'} onPress={openThemeSettings} style={buttonStyle} />
+        <Button title={'Table Settings'} onPress={openTableSettings} style={buttonStyle} />
+        <Button title={'Game Stats'} onPress={openGameStats} style={buttonStyle} />
+        <Button title={'Top Up'} onPress={openTopup} style={buttonStyle} />
+        <Button title={'Buy In'} onPress={openBuyIn} style={buttonStyle} />
       </View>
     )
-  } else return <ActivityIndicator style={styles.Container} size="large" />
+  }
+  return (
+    <View style={styles.Container}>
+      <View style={styles.BottomMenu}>
+        <TouchableOpacity onPress={() => {}}>
+          <Image style={styles.BottomButton} source={assets.handHistory} />
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => {}}>
+          <Image style={styles.BottomButton} source={assets.playerChat} />
+        </TouchableOpacity>
+      </View>
+      {renderTempButtons()}
+      <TableModalPlayerAction
+        tableId={tableId}
+        visible={showUserActions && !showUserRaiseAction}
+        callAmount={userActions.callAmount}
+        check={userActions.check}
+        fold={userActions.fold}
+        raised={!!userActions.raised}
+        duration={20}
+        onRaisePress={showRaiseSlider}
+        onCloseModal={hideUserActions}
+      />
+      <TableModalPlayerRaiseAction
+        tableId={tableId}
+        visible={showUserActions && showUserRaiseAction}
+        maxValue={userActions.raised && userActions.raised.max}
+        minValue={userActions.raised && userActions.raised.min}
+        duration={20}
+        onRaisePress={hideUserActions}
+        onCloseModal={hideRaiseSlider}
+      />
+      <LobbyReconnectingLoader visible={loading} message={'Loading Table...'} />
+    </View>
+  )
 })

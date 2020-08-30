@@ -13,30 +13,59 @@ import { DrawerActions, useNavigation } from '@react-navigation/native'
 const colorTickGameTable = require('./assets/color-tick-game-table.png')
 const sunFlare = require('./assets/sun-flare.png')
 
+const colorLiterals = [
+  {
+    colorActive: styles.YellowBg,
+    colorId: '0',
+  },
+  {
+    colorActive: styles.OrangeBg,
+    colorId: '1',
+  },
+  {
+    colorActive: styles.RedBg,
+    colorId: '2',
+  },
+  {
+    colorActive: styles.PinkBg,
+    colorId: '3',
+  },
+  {
+    colorActive: styles.BlueBg,
+    colorId: '4',
+  },
+  {
+    colorActive: styles.TurquoiseBg,
+    colorId: '5',
+  },
+]
+
+const getAvatarIcon = avatarId => {
+  if (avatarId) {
+    return 'avatar-' + (avatarId % 8)
+  } else return 'avatar-0'
+}
+
 export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
   observer(props => {
-    const {
-      visible,
-      onCloseModal,
-      tableId,
-      routeName,
-      opponent,
-      keyName,
-      userAvatarIcon = 'avatar-0',
-      userLevelText = '-',
-      userNickName,
-      onUserAvatarPress,
-    } = props
+    const { visible, tableId, seatId, opponent, onCloseModal, routeName } = props
     const navigation = useNavigation()
-
     const [headerActive, setHeaderActive] = useState('stats')
     const [colorActive, setColorActive] = useState('0')
     const [inputPopup, setInputPopup] = useState(false)
     const [playerNotes, setPlayerNotes] = useState('')
     const store = useStores()
+    const [playerData, setPlayerData] = useState({
+      userNickName: '-',
+      userLevelText: '-',
+      avatarId: 0,
+      isOpponent: false,
+    })
     const gameTable = tableId && store.GameTables.get(tableId)
-
     const playerNote = gameTable && gameTable.playerNotes
+    const player = gameTable && gameTable.seatInfoDataList.find(item => item.seatId === seatId)
+
+    const { userNickName, userLevelText, avatarId, isOpponent } = playerData
 
     const opponentHandler = () => {
       if (playerNote[userNickName]) {
@@ -48,34 +77,15 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
     useEffect(() => {
       const playerNote = gameTable && gameTable.playerNotes
       opponent && opponentHandler()
+      if (opponent != null) {
+        setPlayerData({
+          userNickName: player && player.userName,
+          userLevelText: (player && player.level) || '-',
+          avatarId: player && player.avatarId,
+          isOpponent: opponent,
+        })
+      }
     }, [gameTable, opponent])
-
-    const colorLiterals = [
-      {
-        colorActive: styles.YellowBg,
-        colorId: '0',
-      },
-      {
-        colorActive: styles.OrangeBg,
-        colorId: '1',
-      },
-      {
-        colorActive: styles.RedBg,
-        colorId: '2',
-      },
-      {
-        colorActive: styles.PinkBg,
-        colorId: '3',
-      },
-      {
-        colorActive: styles.BlueBg,
-        colorId: '4',
-      },
-      {
-        colorActive: styles.TurquoiseBg,
-        colorId: '5',
-      },
-    ]
 
     const colorActiveHandler = () => {
       const color = colorLiterals.find(item => item.colorId === colorActive)
@@ -130,19 +140,19 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
           <Text style={styles.PercentageText}>74%</Text>
           <Text style={styles.CategoryText}>VPIP</Text>
         </View>
-        <View style={styles.Separator}/>
+        <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
           <Text style={styles.PercentageText}>58%</Text>
           <Text style={styles.CategoryText}>PFR</Text>
         </View>
-        <View style={styles.Separator}/>
+        <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
           <Text style={styles.PercentageText}>46%</Text>
           <Text style={styles.CategoryText}>3-Bet</Text>
         </View>
-        <View style={styles.Separator}/>
+        <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
           <Text style={styles.PercentageText}>3%</Text>
@@ -157,19 +167,19 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
           <Text style={styles.PercentageText}>74%</Text>
           <Text style={styles.CategoryText}>C-Bet</Text>
         </View>
-        <View style={styles.Separator}/>
+        <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
           <Text style={styles.PercentageText}>58%</Text>
           <Text style={styles.CategoryText}>Fold to C-Bet</Text>
         </View>
-        <View style={styles.Separator}/>
+        <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
           <Text style={styles.PercentageText}>46%</Text>
           <Text style={styles.CategoryText}>Steal</Text>
         </View>
-        <View style={styles.Separator}/>
+        <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
           <Text style={styles.PercentageText}>3%</Text>
@@ -188,7 +198,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
               activeOpacity={1}
               style={[styles.ColorTag, item.colorActive]}
             >
-              {colorActive === item.colorId ? <Image source={colorTickGameTable}/> : null}
+              {colorActive === item.colorId ? <Image source={colorTickGameTable} /> : null}
             </TouchableOpacity>
           )
         })}
@@ -250,7 +260,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
     const renderItem = ({ item, index }) => (
       <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => smileyHandler(item.id, index)}>
         <View style={styles.EmojiView}>
-          <LottieView ref={lottiesRef[index].ref} style={styles.LottieIcon} source={item.source} loop={false}/>
+          <LottieView ref={lottiesRef[index].ref} style={styles.LottieIcon} source={item.source} loop={false} />
         </View>
       </TouchableOpacity>
     )
@@ -266,19 +276,18 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
       </View>
     )
 
-    const getUserAvatarComponent = () => (
-      <IconAvatar icon={userAvatarIcon} style={styles.PlayerIconStyle}/>
-    )
+    const getUserAvatarComponent = () => <IconAvatar icon={getAvatarIcon(avatarId)} style={styles.PlayerIconStyle} />
+
     return inputPopup !== true ? (
       <SwipeModal isVisible={visible} onBackdropPress={onCloseModal} onModalHide={onCloseModal} showHeader={false}>
         <View style={styles.Container}>
           <View style={styles.UserDetailContainer}>
             <View style={styles.SubUserDetailContainer}>
               <View style={styles.ImageContainer}>
-                <View style={styles.BlackImageContainer}/>
+                <View style={styles.BlackImageContainer} />
                 {/* <PlayerIcon style={styles.PlayerIconStyle} /> */}
                 {getUserAvatarComponent()}
-                <Image source={sunFlare}/>
+                <Image source={sunFlare} />
               </View>
               <View style={styles.UserDetailView}>
                 <Text style={styles.UserDetailText}>
@@ -324,7 +333,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
           {/*  {routeName === 'CashGame' ? cashGameProgress() : tourneyProgress()} */}
           {/* </View> */}
 
-          {keyName === 'opponent' ? (
+          {isOpponent ? (
             <View>
               <View style={styles.NotesHeader}>
                 <Text style={styles.UserDetailText}>Player Notes</Text>

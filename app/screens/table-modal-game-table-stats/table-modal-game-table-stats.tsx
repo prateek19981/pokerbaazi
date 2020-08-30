@@ -81,7 +81,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
         contentContainerStyle={styles.Container}
         animatedContainerStyle={styles.Container}
       >
-        <SafeAreaView style={styles.BgContainer} edges={Device.isIOS ? ['top'] : []}>
+        <View style={styles.BgContainer}>
           <View>
             <View style={styles.HeaderContainer}>
               <Image style={styles.TopButtonIcon} source={stats} />
@@ -226,7 +226,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
               <Text style={styles.HandsPlayedText}>Hands Played : {handsPlayed || '-'}</Text>
             </View>
           </View>
-        </SafeAreaView>
+        </View>
       </SwipeModal>
     )
   }),

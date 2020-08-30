@@ -1,25 +1,5 @@
 export interface TableModalOpponentProps {
   /**
-   * Route from which you are opening the popup ( routeName = CashGame for CASH_GAME_LIST ) ( routeName = Tournament for TOURNAMENT_LIST ).
-   */
-  routeName: string
-
-  /**
-   *  ( Key = self for SELF_POPUP ) (key = opponent for OPPONENT_POPUP).
-   */
-  keyName: string
-
-  /**
-   * Function to hide modal.
-   */
-  onCloseModal?: () => void
-
-  /**
-   * User avatar press callback.
-   */
-  onUserAvatarPress?: () => void
-
-  /**
    * Visibility of popup.
    */
   visible: boolean
@@ -30,19 +10,19 @@ export interface TableModalOpponentProps {
   tableId: string
 
   /**
-   * User nick name
+   * Seat identifier to send request.
    */
-  userNickName?: string
+  seatId: number
 
   /**
-   * User level text
+   * Route from which you are opening the popup ( routeName = CashGame for CASH_GAME_LIST ) ( routeName = Tournament for TOURNAMENT_LIST ).
    */
-  userLevelText?: string
+  routeName: string
 
   /**
-   * Avatar image
+   * Function to hide modal.
    */
-  userAvatarIcon?: string
+  onCloseModal?: () => void
 
   /**
    * Opponent
