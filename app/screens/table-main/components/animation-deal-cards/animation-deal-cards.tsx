@@ -113,19 +113,19 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
 
     const components = useMemo(
       () => metadata.map(
-        (card) => {
-          const cardFace = get(opneList, card.id)
+        (meta) => {
+          const cardFace = get(opneList, meta.id)
           return (
             <CardDeal
-              begin={card.begin}
+              begin={meta.begin}
               dealing={dealing}
-              open={card.open}
-              seatID={card.seatID}
-              active={card.active}
-              numberSeatCard={card.numberSeatCard}
-              position={card.position}
+              open={meta.open}
+              seatID={meta.seatID}
+              active={meta.active}
+              numberSeatCard={meta.numberSeatCard}
+              position={meta.position}
               face={cardFace}
-              key={card.id}/>
+              key={meta.id}/>
           )
         }), [opneList])
 
