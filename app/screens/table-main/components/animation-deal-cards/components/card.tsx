@@ -41,7 +41,6 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
       const translateX = Animated.add(Animated.multiply(move, position.x), Animated.multiply(isOpen, numberSeatCard * 35))
       const translateY = Animated.add(Animated.multiply(move, position.y), Animated.multiply(isOpen, -10))
       const angle = Animated.multiply(move, Animated.subtract(1, isOpen))
-
       const opacity = Animated.multiply(active, Animated.subtract(1, isOpen))
 
       const rotate = angle.interpolate({
