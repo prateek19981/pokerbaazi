@@ -18,7 +18,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     const [opneList, setOpen] = useState([])
     const cardsCount = numberOfCards * numberOfSeats
 
-    const metadata = useMemo(() => Array(cardsCount).fill(0).map((_, id) => {
+    const metadatas = useMemo(() => Array(cardsCount).fill(0).map((_, id) => {
       const seatID = id % numberOfSeats
       const position = get(userPositions, seatID)
       const numberSeatCard = Math.floor(id / numberOfSeats)
@@ -41,9 +41,9 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
         cards.forEach(item => {
           item.cards.forEach((val, index) => {
             const id = item.userPositionId + index * numberOfSeats
-            const anim = metadata[id]
-            if (anim) {
-              Animated.timing(anim.active, {
+            const meta = metadatas[id]
+            if (meta) {
+              Animated.timing(meta.active, {
                 toValue: 1,
                 duration: 500,
                 useNativeDriver: true,
@@ -65,20 +65,20 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
       const newOpenList = [...opneList]
       cards.forEach((card, index) => {
         const id = userPositionId + index * numberOfSeats
-        const anim = metadata[id]
-        if (!anim) {
+        const meta = metadatas[id]
+        if (!meta) {
           return null
         }
         newOpenList[id] = card
         if (isNumber(time) && time < OPEN_DURATION) {
-          anim.open.setValue(time / OPEN_DURATION)
-          Animated.timing(anim.open, {
+          meta.open.setValue(time / OPEN_DURATION)
+          Animated.timing(meta.open, {
             toValue: 1,
             duration: OPEN_DURATION - time,
             useNativeDriver: true,
           }).start()
         } else {
-          anim.open.setValue(1)
+          meta.open.setValue(1)
         }
         setOpen(newOpenList)
       })
@@ -86,9 +86,9 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
 
     const resetCards = () => {
       const animateds = []
-      metadata.forEach(anim => {
+      metadatas.forEach(meta => {
         animateds.push(
-          Animated.timing(anim.active, {
+          Animated.timing(meta.active, {
             toValue: 0,
             duration: RESET_DURATION,
             useNativeDriver: true,
@@ -98,7 +98,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
       Animated.parallel(animateds).start(() => {
         dealing.setValue(0)
         opneList.forEach((_, cardID) => {
-          metadata[cardID].open.setValue(0)
+          metadatas[cardID].open.setValue(0)
         })
         setOpen([])
       })
@@ -107,10 +107,9 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     useImperativeHandle(ref, () => ({ dealCards, openCards, resetCards }))
 
     const components = useMemo(
-      () => metadata.map(
+      () => metadatas.map(
         (card) => {
           const cardFace = get(opneList, card.id)
-
           return (
             <CardDeal
               begin={card.begin}
