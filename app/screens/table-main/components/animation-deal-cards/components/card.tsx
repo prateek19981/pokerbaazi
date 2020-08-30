@@ -38,13 +38,13 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
         inputRange: [0, begin, 1],
         outputRange: [0, 0, 1],
       })
-      const x = Animated.add(Animated.multiply(move, position.x), Animated.multiply(isOpen, numberSeatCard * 35))
-      const y = Animated.add(Animated.multiply(move, position.y), Animated.multiply(isOpen, -10))
-      const rotate = Animated.multiply(move, Animated.subtract(1, isOpen))
+      const translateX = Animated.add(Animated.multiply(move, position.x), Animated.multiply(isOpen, numberSeatCard * 35))
+      const translateY = Animated.add(Animated.multiply(move, position.y), Animated.multiply(isOpen, -10))
+      const angle = Animated.multiply(move, Animated.subtract(1, isOpen))
 
       const opacity = Animated.multiply(active, Animated.subtract(1, isOpen))
 
-      const angle = rotate.interpolate({
+      const rotate = angle.interpolate({
         inputRange: [0, 1],
         outputRange: ['0deg', (numberSeatCard % 2 === 0) ? '15deg' : '-15deg']
       })
@@ -60,18 +60,18 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
       return {
         small: {
           transform: [
-            { translateX: x },
-            { translateY: y },
-            { rotate: angle },
-            { scale: scale },
+            { translateX },
+            { translateY },
+            { rotate },
+            { scale },
           ],
           opacity: opacity
         },
         big: {
           transform: [
-            { translateX: x },
-            { translateY: y },
-            { rotate: angle },
+            { translateX },
+            { translateY },
+            { rotate },
             { scale: scaleOpen },
           ],
           opacity: open
