@@ -38,7 +38,7 @@ const dealCards = [
   { userPositionId: 7, cards: ['BK', 'BK'] },
   { userPositionId: 2, cards: ['BK', 'BK'] },
   { userPositionId: 3, cards: ['3S', '3S'] },
-  { userPositionId: 8, cards: ['BK', 'BK'] },
+  // { userPositionId: 8, cards: ['BK', 'BK'] },
   { userPositionId: 4, cards: ['BK', 'BK'] },
   { userPositionId: 1, cards: ['BK', 'BK'] }
 ]
