@@ -111,7 +111,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     }
 
     const resetCards = () => {
-      // dealing.setValue(0)
+      dealing.setValue(0)
       opneList.forEach((_, cardID) => {
         cardsAnimated[cardID].open.setValue(0)
         cardsAnimated[cardID].active.setValue(0)
