@@ -9,6 +9,7 @@ import get from 'lodash/get'
 
 const DEALING_DURATION = 2500
 const OPEN_DURATION = 500
+const RESET_DURATION = 500
 
 export const AnimationDealCards: React.FunctionComponent<Props> = memo(
   forwardRef((props, ref) => {
@@ -111,12 +112,22 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     }
 
     const resetCards = () => {
-      dealing.setValue(0)
-      opneList.forEach((_, cardID) => {
-        cardsAnimated[cardID].open.setValue(0)
-      })
+      const animateds = []
       cardsAnimated.forEach(anim => {
-        anim.active.setValue(0)
+        animateds.push(
+          Animated.timing(anim.active, {
+            toValue: 0,
+            duration: RESET_DURATION,
+            useNativeDriver: true,
+          })
+        )
+        setOpen([])
+      })
+      Animated.parallel(animateds).start(() => {
+        dealing.setValue(0)
+        opneList.forEach((_, cardID) => {
+          cardsAnimated[cardID].open.setValue(0)
+        })
       })
     }
 
