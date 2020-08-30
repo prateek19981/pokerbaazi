@@ -34,7 +34,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
       const y = Animated.add(Animated.multiply(move, position.y), Animated.multiply(isOpen, -10))
       const rotate = Animated.multiply(move, Animated.subtract(1, isOpen))
 
-      const opacity = Animated.multiply(active, Animated.subtract(1, open))
+      const opacity = Animated.multiply(active, Animated.subtract(1, isOpen))
 
       const angle = rotate.interpolate({
         inputRange: [0, 1],
@@ -114,7 +114,9 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
       dealing.setValue(0)
       opneList.forEach((_, cardID) => {
         cardsAnimated[cardID].open.setValue(0)
-        cardsAnimated[cardID].active.setValue(0)
+      })
+      cardsAnimated.forEach(anim => {
+        anim.active.setValue(0)
       })
     }
 
