@@ -6,10 +6,11 @@ import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { SwipeModal } from '@components'
+import { observer } from 'mobx-react-lite'
 
-export const TableModalRebuy: Component<TableModalRebuyProps> = memo(props => {
+export const TableModalRebuy: Component<TableModalRebuyProps> = memo(observer(props => {
   const { visible, onCloseModal, routeKey, tableId } = props
-  const [progressPercents, setProgressPercents] = useState(0)
+  const [progressPercents, setProgressPercents] = useState(100)
   const store = useStores()
   const table = store.GameTables.get(tableId)
   const userInfo = store.UserInfoStore
@@ -23,19 +24,20 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(props => {
   }
   useEffect(() => {
     let timeout
-    if (progressPercents / 5 < 20) {
+    if (progressPercents / 5 > 0) {
       timeout = setTimeout(function() {
-        setProgressPercents(prevState => prevState + 5)
+        setProgressPercents(prevState => prevState - 5)
       }, 1000)
     } else {
-      visible && setProgressPercents(0)
+      // visible && setProgressPercents(0)
       onCloseModal && onCloseModal()
     }
 
     return () => {
       clearTimeout(timeout)
+      if (!visible) setProgressPercents(100)
     }
-  }, [progressPercents])
+  }, [progressPercents, visible])
 
   return (
     <SwipeModal
@@ -106,4 +108,5 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(props => {
       </View>
     </SwipeModal>
   )
-})
+}),
+)

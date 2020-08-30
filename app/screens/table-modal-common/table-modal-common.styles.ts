@@ -11,8 +11,10 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black18,
     borderColor: colors.palette.black1A,
     height: 274,
-    width: '100%',
+    // width: '100%',
     alignSelf: 'center',
+    marginHorizontal: 40,
+    borderRadius: 4
   },
   HeaderText: {
     color: colors.palette.white,
@@ -32,7 +34,7 @@ export const styles = StyleSheet.create({
   OkButtonContainer: {
     backgroundColor: colors.palette.black46,
     borderRadius: 5,
-    width: 113,
+    width: 80,
     height: 40,
     marginHorizontal: 5,
   },

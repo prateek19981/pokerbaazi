@@ -109,7 +109,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
           <Text style={styles.HeaderText}>Table Settings</Text>
         </View>
         <View style={styles.ContentContainer}>
-          <FlatList data={data} renderItem={_renderListItem} keyExtractor={(item, index) => index.toString()} />
+          <FlatList scrollEnabled={false} data={data} renderItem={_renderListItem} keyExtractor={(item, index) => index.toString()} />
 
           <Text style={styles.SepratorText}>Customised Raise Actions</Text>
         </View>
@@ -149,6 +149,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
             onValueChange={value => {
               setPreFlop(value)
             }}
+            debounceDelay={50}
           />
         </View>
         <View style={styles.FooterContainer}>
@@ -186,9 +187,9 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
             barWidth={10}
             snapping={true}
             onValueChange={value => {
-              console.log('setPostFlop', value)
               setPostFlop(value)
             }}
+            debounceDelay={50}
           />
         </View>
       </View>

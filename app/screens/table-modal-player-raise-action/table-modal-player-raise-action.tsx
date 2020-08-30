@@ -37,8 +37,7 @@ export const TableModalPlayerRaiseAction: React.FunctionComponent<TableModalPlay
       if (maxValue && minValue === maxValue) setRaiseValue(maxValue)
     }, [minValue, maxValue])
     const onRaiseRequest = () => {
-      // Uncomment for user action calls
-      // gameTable.gameRaiseAction(raiseValue)
+      gameTable.gameRaiseAction(raiseValue)
       onRaisePress && onRaisePress()
     }
     const onSliderIncreasePress = () => {

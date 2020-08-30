@@ -8,7 +8,6 @@ export const PLAYER_REJOIN_ACTION = 'playerRejoinAction'
 export const SITOUT = 'sitOutDetails'
 export const WINNER_BALANCE = 'winnerBalance'
 export const RESET_USER_BADGE = 'resetUserBadge'
-export const USER_JOIN_ACTION_RESPONSE = 'UserJoinActionResponse'
 export const GAME_INIT = 'gameInit'
 export const SEAT_INFO = 'seatInfo'
 export const POT_INFO = 'potInfo'
@@ -106,9 +105,7 @@ export const events = [
   REMOVE_BACK_CARD,
   ROUND_STOP_RESPONSE,
   WINNER_BALANCE,
-  USER_JOIN_ACTION_RESPONSE,
   TOURNEY_MESSAGE,
   USER_TURN_REMAINING_TIME,
-  USER_JOIN_GAME,
   JOINED_TABLE_INFO,
 ]

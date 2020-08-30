@@ -164,7 +164,7 @@ export const tableActions = self => {
         }
       })
     })
-    tableConnector.on(TABLE_METHODS.USER_JOIN_ACTION_RESPONSE, data => {
+    tableConnector.on(TABLE_METHODS.USER_JOIN_GAME, data => {
       self.populateSeatInfo(data)
     })
     tableConnector.on(TABLE_METHODS.SEAT, data => {

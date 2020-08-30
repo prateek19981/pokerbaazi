@@ -31,7 +31,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
     step = 1,
     onValueChange,
     onSelectedRangeChange,
-    isDebounce = true,
+    debounceDelay,
   } = props
 
   const [_disabled, setDisabled] = useState(false)
@@ -41,9 +41,9 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
   const _sliderMax = useRef(1)
 
   const _onSelectedRangeChange =
-    isDebounce && !!onSelectedRangeChange ? debounce(onSelectedRangeChange, 150) : onSelectedRangeChange
+    debounceDelay && !!onSelectedRangeChange ? debounce(onSelectedRangeChange, debounceDelay) : onSelectedRangeChange
 
-  const _onValueChange = isDebounce && !!onValueChange ? debounce(onValueChange, 150) : onValueChange
+  const _onValueChange = debounceDelay && !!onValueChange ? debounce(onValueChange, debounceDelay) : onValueChange
 
   const _roundDigits = Math.floor(_step.current) === _step.current ? 0 : _step.current.toString().split('.')[1].length
 
@@ -350,7 +350,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
     _step.current = step || 1
     const disabled = sliderMin === sliderMax
     setDisabled(disabled)
-    _sliderMin.current = (sliderMin ? (_disabled ? sliderMin - 1 : sliderMin) : sliderMin) || 0
+    _sliderMin.current = (sliderMin ? (disabled ? sliderMin - 1 : sliderMin) : sliderMin) || 0
     _sliderMax.current = sliderMax || _sliderMin.current + 1
 
     pointToValueRatio.current = maxAnimationValue.current / (_sliderMax.current - _sliderMin.current)

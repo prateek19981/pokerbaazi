@@ -35,8 +35,8 @@ export const styles = StyleSheet.create({
     // paddingBottom: 16,
   },
   EntrantsContainer: {
-    // alignItems: 'center',
-    // flex: 1,
+    alignItems: 'center',
+    flex: 1,
   },
   InnerContainer: {
     // paddingTop: 20,
@@ -50,10 +50,10 @@ export const styles = StyleSheet.create({
     paddingTop: 12,
   },
   LateRegContainer: {
-    paddingTop: 2,
+    // paddingTop: 2,
     alignItems: 'center',
-    alignSelf: 'baseline',
-    justifyContent: 'center',
+    // alignSelf: 'baseline',
+    // justifyContent: 'center',
     flex: 1,
     // backgroundColor:'red',
   },
@@ -66,6 +66,7 @@ export const styles = StyleSheet.create({
     flex: 1.2,
   },
   BountyContainer: {
+    flex: 0.1,
     paddingBottom: 16,
     backgroundColor: colors.palette.black11,
   },

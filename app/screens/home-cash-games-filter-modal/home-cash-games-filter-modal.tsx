@@ -1,13 +1,12 @@
 import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
 import { Animated, Easing, Text, TouchableOpacity, TouchableWithoutFeedback, StyleSheet, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { CheckBox } from 'react-native-elements'
+import { CheckBox, Header } from 'react-native-elements'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
 import toLower from 'lodash/toLower'
 
-import { ScreenHeader } from '../../components'
 import { RangeSliderReanimated } from '../../components/range-slider/range-slider-reanimated'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -138,7 +137,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
           const isSelected = form.blinds[key]
           const textStyle = StyleSheet.flatten([
             styles.SelectionTitle,
-            !isSelected && styles.RadioButtonTitleSelected
+            !isSelected && styles.RadioButtonTitleSelected,
           ])
           return (
             <TouchableOpacity
@@ -171,7 +170,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
           const isSelected = form.gameType[key]
           const textStyle = StyleSheet.flatten([
             styles.SelectionTitle,
-            !isSelected && styles.RadioButtonTitleSelected
+            !isSelected && styles.RadioButtonTitleSelected,
           ])
           return (
             <TouchableOpacity
@@ -225,7 +224,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
             <Text style={styles.BuyInLabel}>Min BuyIn</Text>
           </View>
         </View>
-        <View style={styles.EmptyContainer} />
+        <View style={styles.EmptyContainer}/>
       </View>
     )
   }
@@ -254,7 +253,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
       return sections[currentSection].render()
     }
 
-    return <View />
+    return <View/>
   }
 
   const getLeftComponent = () => (
@@ -278,16 +277,19 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
-        <View style={{ flex: 1 }} />
+        <View style={{ flex: 1 }}/>
       </TouchableWithoutFeedback>
       <View style={styles.CloseButtonContainer}>
-        <View style={styles.CloseHandleContainer} />
+        <View style={styles.CloseHandleContainer}/>
       </View>
       <View style={styles.ContentContainer}>
-        <ScreenHeader
+        <Header
           leftComponent={getLeftComponent()}
           centerComponent={getCenterComponent()}
           rightComponent={getRightComponent()}
+          containerStyle={{
+            backgroundColor: colors.palette.blue04,
+          }}
         />
 
         <View style={styles.FilterCategory}>
@@ -343,7 +345,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
                     {index === 0 && form.sortBy}
                     {(index === 1 || index === 2) && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
                     {index === 3 &&
-                      getMoneyValue(form.buyInRange.minBuyIn, 0) + ' - ' + getMoneyValue(form.buyInRange.maxBuyIn, 0)}
+                    getMoneyValue(form.buyInRange.minBuyIn, 0) + ' - ' + getMoneyValue(form.buyInRange.maxBuyIn, 0)}
                   </Animated.Text>
                 </TouchableOpacity>
               )

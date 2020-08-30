@@ -5,15 +5,13 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.palette.transparent,
-    justifyContent: 'flex-end',
+    justifyContent: 'flex-start',
     margin: 0,
   } as ViewStyle,
 
   ModalContainer: {
-    height: '80%',
+    height: '100%',
     backgroundColor: colors.palette.white,
-    borderTopLeftRadius: 32,
-    borderTopRightRadius: 32,
   } as ViewStyle,
 
   BlindStructure: {
@@ -54,6 +52,12 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.palette.greyA7,
   } as ViewStyle,
+  TitleText: {
+    fontSize: 16,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    paddingLeft: 4,
+  } as TextStyle,
 
   Row: {
     flexDirection: 'row',

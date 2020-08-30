@@ -60,6 +60,7 @@ export const styles = StyleSheet.create({
   },
   TabCard: {
     width: 15,
+    height: 20,
     borderWidth: 1,
     alignSelf: 'center',
     borderRadius: 5,
@@ -81,5 +82,4 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     paddingHorizontal: 0,
   },
-
 })

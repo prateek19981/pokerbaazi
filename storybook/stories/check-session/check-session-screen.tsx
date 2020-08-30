@@ -61,6 +61,7 @@ export const CheckSession: React.FunctionComponent = observer(() => {
           </TouchableOpacity>
         </View>
         <Button
+          disabled={sessionId.length === 0}
           title="Check Session"
           style={styles.CheckSession}
           containerStyle={styles.CheckSessionContainer}

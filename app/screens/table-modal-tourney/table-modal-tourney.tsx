@@ -78,7 +78,7 @@ export const TableModalTourney: Component<TableModalTourneyProps> = memo(
             </View>
           </Svg>
         ) : (
-          <Svg width="100%" height="275">
+          <Svg width="240" height="275">
             <Defs>
               <LinearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
                 <Stop offset="0" stopColor={colors.palette.black46} stopOpacity="1" />
@@ -90,7 +90,7 @@ export const TableModalTourney: Component<TableModalTourneyProps> = memo(
               ry={'4'}
               x="0"
               y="0"
-              width="100%"
+              width="240"
               height="275"
               strokeWidth="0"
               stroke={colors.palette.black}

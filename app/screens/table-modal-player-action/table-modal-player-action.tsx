@@ -39,18 +39,15 @@ export const TableModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
     })
   }
   const onFoldPress = () => {
-    // Uncomment for user action calls
-    // gameTable.gameFoldAction()
+    gameTable.gameFoldAction()
     showHideMainActionButtons(false)
   }
   const onCallPress = () => {
-    // Uncomment for user action calls
-    // gameTable.gameCallAction()
+    gameTable.gameCallAction()
     showHideMainActionButtons(false)
   }
   const onCheckPress = () => {
-    // Uncomment for user action calls
-    // gameTable.gameCheckAction()
+    gameTable.gameCheckAction()
     showHideMainActionButtons(false)
   }
   useEffect(() => {

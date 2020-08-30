@@ -28,7 +28,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     onModalHide,
     onBackdropPress,
   } = props
-  const maxGestureAnimationValue = (horizontal ? Device.screenWidth : Device.screenHeight) - animationOffset
+  const maxGestureAnimationValue = (horizontal ? Device.screenWidth : Device.screenHeight) / 2 - animationOffset
   const gestureX = useRef(new Animated.Value(maxGestureAnimationValue)).current
   const gestureY = useRef(new Animated.Value(maxGestureAnimationValue)).current
   const scale = useRef(new Animated.Value(1)).current
