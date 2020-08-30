@@ -139,28 +139,28 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           <Button
             title={'Cards Dealt'}
             titleStyle={styles.ButtonTitle}
-            onPress={() => dealCardsRef.dealCards(0, [{ userPositionId: 7, cards: ['BK', 'BK', 'BK', 'BK', 'BK'] }, { userPositionId: 3, cards: ['BK', 'BK', 'BK', 'BK', 'BK'] }])}
+            onPress={() => dealCardsRef.dealCards(0, [{ userPositionId: 7, cards: ['BK', 'BK'] }, { userPositionId: 2, cards: ['BK', 'BK'] }, { userPositionId: 3, cards: ['BK', 'BK'] }])}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
             title={'Dealt 50%'}
             titleStyle={styles.ButtonTitle}
-            onPress={() => dealCardsRef.dealCards(1250, [{ userPositionId: 7, cards: ['BK', 'BK', 'BK', 'BK', 'BK'] }, { userPositionId: 3, cards: ['BK', 'BK', 'BK', 'BK', 'BK'] }])}
+            onPress={() => dealCardsRef.dealCards(1250, [{ userPositionId: 7, cards: ['BK', 'BK'] }, { userPositionId: 2, cards: ['BK', 'BK'] }, { userPositionId: 3, cards: ['BK', 'BK'] }])}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
             title={'Open'}
             titleStyle={styles.ButtonTitle}
-            onPress={() => dealCardsRef.openCards(0, 5, ['3S', '4S'])}
+            onPress={() => dealCardsRef.openCards(0, 2, ['3S', '4S'])}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
             title={'Open 50%'}
             titleStyle={styles.ButtonTitle}
-            onPress={() => dealCardsRef.openCards(250, 5, ['3S', '4S'])}
+            onPress={() => dealCardsRef.openCards(250, 2, ['3S', '4S'])}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />

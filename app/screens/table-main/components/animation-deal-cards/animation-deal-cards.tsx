@@ -20,30 +20,31 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     const cardsAnimated = useMemo(() => Array(cardsCount).fill(0).map((_, id) => {
       const seatID = id % numberOfSeats
       const position = get(userPositions, seatID)
-      const move = dealing.interpolate({
+      const active = new Animated.Value(0)
+
+      const open = new Animated.Value(0)
+      const isOpen = Animated.multiply(active, open)
+
+      const numberSeatCard = Math.floor(id / numberOfSeats)
+      const move = Animated.multiply(active, dealing).interpolate({
         inputRange: [0, (id / cardsCount), 1],
         outputRange: [0, 0, 1],
       })
-      const open = new Animated.Value(0)
-      const numberSeatCard = Math.floor(id / numberOfSeats)
-      const x = Animated.add(Animated.multiply(move, position.x), Animated.multiply(open, numberSeatCard * 35))
-      const y = Animated.add(Animated.multiply(move, position.y), Animated.multiply(open, -10))
-      const rotate = Animated.multiply(move, Animated.subtract(1, open))
+      const x = Animated.add(Animated.multiply(move, position.x), Animated.multiply(isOpen, numberSeatCard * 35))
+      const y = Animated.add(Animated.multiply(move, position.y), Animated.multiply(isOpen, -10))
+      const rotate = Animated.multiply(move, Animated.subtract(1, isOpen))
+
+      const opacity = Animated.multiply(active, Animated.subtract(1, open))
 
       const angle = rotate.interpolate({
         inputRange: [0, 1],
         outputRange: ['0deg', (numberSeatCard % 2 === 0) ? '15deg' : '-15deg']
       })
-      const scale = open.interpolate({
+      const scale = isOpen.interpolate({
         inputRange: [0, 0.5, 1],
         outputRange: [1, 0, 0],
       })
-      const opacity = open.interpolate({
-        inputRange: [0, 1],
-        outputRange: [1, 0]
-      })
-
-      const scaleOpen = open.interpolate({
+      const scaleOpen = isOpen.interpolate({
         inputRange: [0, 0.5, 1],
         outputRange: [0, 0, 1],
       })
@@ -53,6 +54,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
         open,
         angle,
         scale,
+        active,
         opacity,
         scaleOpen,
         position: { x, y },
@@ -62,6 +64,19 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     const dealCards = (time, cards) => {
       if (isNumber(time) && time < DEALING_DURATION) {
         dealing.setValue(time / DEALING_DURATION)
+        cards.forEach(item => {
+          item.cards.forEach((val, index) => {
+            const id = item.userPositionId + index * numberOfSeats
+            const anim = cardsAnimated[id]
+            if (anim) {
+              Animated.timing(anim.active, {
+                toValue: 1,
+                duration: 500,
+                useNativeDriver: true,
+              }).start()
+            }
+          })
+        })
         Animated.timing(dealing, {
           toValue: 1,
           duration: DEALING_DURATION - time,
@@ -96,9 +111,10 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     }
 
     const resetCards = () => {
-      dealing.setValue(0)
+      // dealing.setValue(0)
       opneList.forEach((_, cardID) => {
         cardsAnimated[cardID].open.setValue(0)
+        cardsAnimated[cardID].active.setValue(0)
       })
     }
 
