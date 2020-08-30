@@ -2,7 +2,7 @@ import React, { useRef, useMemo } from 'react'
 import { Animated, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Button } from 'react-native-elements'
-import { AnimationTiming, AnimationOpenCards, AnimationMoveChips, AnimationCardsDealing, AnimationWinner, AnimatedPlayerImage, AnimatedPlayerBadge, Dealer } from '../../../app/screens/table-main/components'
+import { AnimationTiming, AnimationOpenCards, AnimationMoveChips, AnimationDealCards, AnimationWinner, AnimatedPlayerImage, AnimatedPlayerBadge, Dealer } from '../../../app/screens/table-main/components'
 
 import { styles } from "./table-animations.styles"
 import { Device } from '@utils'
@@ -386,7 +386,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       </View>
       <View style={styles.Content}>
         <View style={{ position: 'absolute', left: 200 }}>
-          <AnimationCardsDealing
+          <AnimationDealCards
             numberOfSeats={8}
             numberOfCards={2}
             userPositions={userPositions}

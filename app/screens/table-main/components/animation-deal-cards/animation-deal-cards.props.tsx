@@ -6,7 +6,7 @@ export interface UserPosition {
   y: Animated.Value
 }
 
-export default interface AnimationCardsDealingProps {
+export default interface AnimationDealCardsProps {
   ref?: Ref<{
     dealCards: any
     openCards: any

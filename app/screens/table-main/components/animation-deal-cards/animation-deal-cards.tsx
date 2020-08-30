@@ -2,15 +2,15 @@ import * as React from 'react'
 import { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
 import { CardDeal } from './components/card'
-import Props from './animation-cards-dealing.props'
-import { styles } from './animation-cards-dealing.styles'
+import Props from './animation-deal-cards.props'
+import { styles } from './animation-deal-cards.styles'
 import isNumber from 'lodash/isNumber'
 import get from 'lodash/get'
 
 const DEALING_DURATION = 2500
 const OPEN_DURATION = 500
 
-export const AnimationCardsDealing: React.FunctionComponent<Props> = memo(
+export const AnimationDealCards: React.FunctionComponent<Props> = memo(
   forwardRef((props, ref) => {
     const { current: dealing } = useRef<Animated.Value>(new Animated.Value(0))
     const { userPositions, numberOfSeats, numberOfCards } = props
