@@ -34,7 +34,7 @@ export const seats = [
   { x: new Animated.Value(122), y: new Animated.Value(10) },
 ]
 const dealCards = [
-  { userPositionId: 5, cards: ['BK', 'BK', 'BK', 'BK', 'BK'] },
+  { userPositionId: 5, cards: ['BK', 'BK'] },
   { userPositionId: 7, cards: ['BK', 'BK'] },
   { userPositionId: 2, cards: ['BK', 'BK'] },
   { userPositionId: 3, cards: ['3S', '3S'] },
@@ -421,7 +421,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <AnimationDealCards
           center={center}
           numberOfSeats={8}
-          numberOfCards={5}
+          numberOfCards={2}
           userPositions={seats}
           ref={ref => (dealCardsRef = ref)}
         />
