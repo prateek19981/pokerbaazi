@@ -44,27 +44,32 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     const dealCards = (time, cards) => {
       const anims = []
       const newOpenList = [...opneList]
-      if (isNumber(time) && time < DEALING_DURATION) {
-        dealing.setValue(time / DEALING_DURATION)
-        cards.forEach(item => {
-          item.cards.forEach((val, index) => {
-            const id = item.userPositionId + index * numberOfSeats
-            const meta = metadata[id]
-            if (meta) {
-              if (val !== 'BK') {
-                newOpenList[id] = val
-                meta.open.setValue(1)
-              }
+      const isAnim = isNumber(time) && time < DEALING_DURATION
+      cards.forEach(item => {
+        item.cards.forEach((val, index) => {
+          const id = item.userPositionId + index * numberOfSeats
+          const meta = metadata[id]
+          if (meta) {
+            if (val !== 'BK') {
+              newOpenList[id] = val
+              meta.open.setValue(1)
+            }
+            if (isAnim) {
               anims.push(
                 Animated.timing(meta.active, {
                   toValue: 1,
-                  duration: 500,
+                  duration: 300,
                   useNativeDriver: true,
                 })
               )
+            } else {
+              meta.active.setValue(1)
             }
-          })
+          }
         })
+      })
+      if (isAnim) {
+        dealing.setValue(time / DEALING_DURATION)
         anims.push(
           Animated.timing(dealing, {
             toValue: 1,
@@ -78,6 +83,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
       } else {
         dealing.setValue(1)
       }
+
       if (newOpenList.length) {
         setOpen(newOpenList)
       }
