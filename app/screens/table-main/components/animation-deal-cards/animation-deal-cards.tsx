@@ -10,6 +10,7 @@ import get from 'lodash/get'
 const DEALING_DURATION = 2500
 const OPEN_DURATION = 500
 const RESET_DURATION = 500
+const ACTIVE_DURATION = 500
 
 export const AnimationDealCards: React.FunctionComponent<Props> = memo(
   forwardRef((props, ref) => {
@@ -44,7 +45,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     const dealCards = (time, cards) => {
       const anims = []
       const newOpenList = [...opneList]
-      const isAnim = isNumber(time) && time < DEALING_DURATION
+
       cards.forEach(item => {
         item.cards.forEach((val, index) => {
           const id = item.userPositionId + index * numberOfSeats
@@ -54,11 +55,12 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
               newOpenList[id] = val
               meta.open.setValue(1)
             }
-            if (isAnim) {
+            if (isNumber(time) && time < ACTIVE_DURATION) {
+              dealing.setValue(time / ACTIVE_DURATION)
               anims.push(
                 Animated.timing(meta.active, {
                   toValue: 1,
-                  duration: 300,
+                  duration: ACTIVE_DURATION - time,
                   useNativeDriver: true,
                 })
               )
@@ -68,7 +70,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
           }
         })
       })
-      if (isAnim) {
+      if (isNumber(time) && time < DEALING_DURATION) {
         dealing.setValue(time / DEALING_DURATION)
         anims.push(
           Animated.timing(dealing, {

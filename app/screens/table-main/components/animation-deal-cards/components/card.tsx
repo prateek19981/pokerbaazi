@@ -42,7 +42,7 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
     } = props
 
     const anim = useMemo(() => {
-      const move = dealing.interpolate({
+      const move = Animated.multiply(active, dealing).interpolate({
         inputRange: [0, begin, 1],
         outputRange: [0, 0, 1],
       })
