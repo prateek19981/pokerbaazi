@@ -13,10 +13,15 @@ const RESET_DURATION = 500
 
 export const AnimationDealCards: React.FunctionComponent<Props> = memo(
   forwardRef((props, ref) => {
-    const { current: dealing } = useRef<Animated.Value>(new Animated.Value(0))
-    const { userPositions, numberOfSeats, numberOfCards } = props
+    const {
+      userPositions,
+      numberOfSeats,
+      numberOfCards
+    } = props
+
     const [opneList, setOpen] = useState([])
     const cardsCount = numberOfCards * numberOfSeats
+    const { current: dealing } = useRef<Animated.Value>(new Animated.Value(0))
 
     const metadatas = useMemo(() => Array(cardsCount).fill(0).map((_, id) => {
       const seatID = id % numberOfSeats
