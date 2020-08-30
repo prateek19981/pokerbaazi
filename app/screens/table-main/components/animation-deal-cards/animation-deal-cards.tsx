@@ -23,7 +23,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     const cardsCount = numberOfCards * numberOfSeats
     const { current: dealing } = useRef<Animated.Value>(new Animated.Value(0))
 
-    const metadatas = useMemo(() => Array(cardsCount).fill(0).map((_, id) => {
+    const metadata = useMemo(() => Array(cardsCount).fill(0).map((_, id) => {
       const seatID = id % numberOfSeats
       const position = get(userPositions, seatID)
       const numberSeatCard = Math.floor(id / numberOfSeats)
@@ -46,7 +46,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
         cards.forEach(item => {
           item.cards.forEach((val, index) => {
             const id = item.userPositionId + index * numberOfSeats
-            const meta = metadatas[id]
+            const meta = metadata[id]
             if (meta) {
               Animated.timing(meta.active, {
                 toValue: 1,
@@ -70,7 +70,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
       const newOpenList = [...opneList]
       cards.forEach((card, index) => {
         const id = userPositionId + index * numberOfSeats
-        const meta = metadatas[id]
+        const meta = metadata[id]
         if (!meta) {
           return null
         }
@@ -91,7 +91,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
 
     const resetCards = () => {
       const animateds = []
-      metadatas.forEach(meta => {
+      metadata.forEach(meta => {
         animateds.push(
           Animated.timing(meta.active, {
             toValue: 0,
@@ -103,7 +103,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
       Animated.parallel(animateds).start(() => {
         dealing.setValue(0)
         opneList.forEach((_, cardID) => {
-          metadatas[cardID].open.setValue(0)
+          metadata[cardID].open.setValue(0)
         })
         setOpen([])
       })
@@ -112,7 +112,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     useImperativeHandle(ref, () => ({ dealCards, openCards, resetCards }))
 
     const components = useMemo(
-      () => metadatas.map(
+      () => metadata.map(
         (card) => {
           const cardFace = get(opneList, card.id)
           return (
