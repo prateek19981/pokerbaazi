@@ -132,6 +132,16 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     playerBadgeRef.current.setStatus(time, status)
   }
 
+  const dealCards = [
+    { userPositionId: 5, cards: ['BK', 'BK'] },
+    { userPositionId: 7, cards: ['BK', 'BK'] },
+    { userPositionId: 2, cards: ['BK', 'BK'] },
+    { userPositionId: 3, cards: ['3S', '3S'] },
+    { userPositionId: 8, cards: ['BK', 'BK'] },
+    { userPositionId: 4, cards: ['BK', 'BK'] },
+    { userPositionId: 1, cards: ['BK', 'BK'] }
+  ]
+
   return (
     <View style={styles.Container}>
       <View style={styles.Buttons}>
@@ -139,21 +149,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           <Button
             title={'Cards Dealt'}
             titleStyle={styles.ButtonTitle}
-            onPress={() => dealCardsRef.dealCards(0, [{ userPositionId: 7, cards: ['BK', 'BK'] }, { userPositionId: 2, cards: ['BK', 'BK'] }, { userPositionId: 3, cards: ['BK', 'BK'] }])}
+            onPress={() => dealCardsRef.dealCards(0, dealCards)}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
             title={'Dealt 50%'}
             titleStyle={styles.ButtonTitle}
-            onPress={() => dealCardsRef.dealCards(1250, [{ userPositionId: 7, cards: ['BK', 'BK'] }, { userPositionId: 2, cards: ['BK', 'BK'] }, { userPositionId: 3, cards: ['BK', 'BK'] }])}
+            onPress={() => dealCardsRef.dealCards(1250, dealCards)}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
             title={'Open'}
             titleStyle={styles.ButtonTitle}
-            onPress={() => dealCardsRef.openCards(0, 2, ['3S', '4S'])}
+            onPress={() => dealCardsRef.openCards(0, 5, ['3S', '4S'])}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />

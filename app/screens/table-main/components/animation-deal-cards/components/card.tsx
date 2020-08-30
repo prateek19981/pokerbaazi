@@ -37,7 +37,12 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
         inputRange: [0, begin, 1],
         outputRange: [0, 0, 1],
       })
-      const isOpen = Animated.multiply(active, Animated.multiply(move, open))
+      const moveEnd = move.interpolate({
+        inputRange: [0, 0.9, 1],
+        outputRange: [0, 0, 1],
+      })
+
+      const isOpen = Animated.multiply(active, Animated.multiply(moveEnd, open))
       const translateX = Animated.add(Animated.multiply(move, position.x), Animated.multiply(isOpen, numberSeatCard * 35))
       const translateY = Animated.add(Animated.multiply(move, position.y), Animated.multiply(isOpen, -10))
       const angle = Animated.multiply(move, Animated.subtract(1, isOpen))

@@ -6,6 +6,7 @@ import Props from './animation-deal-cards.props'
 import { styles } from './animation-deal-cards.styles'
 import isNumber from 'lodash/isNumber'
 import get from 'lodash/get'
+import pushNotificationIos from '@react-native-community/push-notification-ios'
 
 const DEALING_DURATION = 2500
 const OPEN_DURATION = 500
@@ -41,6 +42,8 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     }), [numberOfSeats, numberOfCards])
 
     const dealCards = (time, cards) => {
+      const anims = []
+      const newOpenList = [...opneList]
       if (isNumber(time) && time < DEALING_DURATION) {
         dealing.setValue(time / DEALING_DURATION)
         cards.forEach(item => {
@@ -48,21 +51,35 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
             const id = item.userPositionId + index * numberOfSeats
             const meta = metadata[id]
             if (meta) {
-              Animated.timing(meta.active, {
-                toValue: 1,
-                duration: 500,
-                useNativeDriver: true,
-              }).start()
+              if (val !== 'BK') {
+                newOpenList[id] = val
+                meta.open.setValue(1)
+              }
+              anims.push(
+                Animated.timing(meta.active, {
+                  toValue: 1,
+                  duration: 500,
+                  useNativeDriver: true,
+                })
+              )
             }
           })
         })
-        Animated.timing(dealing, {
-          toValue: 1,
-          duration: DEALING_DURATION - time,
-          useNativeDriver: true,
-        }).start()
+        anims.push(
+          Animated.timing(dealing, {
+            toValue: 1,
+            duration: DEALING_DURATION - time,
+            useNativeDriver: true,
+          })
+        )
+        requestAnimationFrame(() => {
+          Animated.parallel(anims).start()
+        })
       } else {
         dealing.setValue(1)
+      }
+      if (newOpenList.length) {
+        setOpen(newOpenList)
       }
     }
 
@@ -92,9 +109,9 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     }
 
     const resetCards = () => {
-      const animateds = []
+      const anims = []
       metadata.forEach(meta => {
-        animateds.push(
+        anims.push(
           Animated.timing(meta.active, {
             toValue: 0,
             duration: RESET_DURATION,
@@ -102,7 +119,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
           })
         )
       })
-      Animated.parallel(animateds).start(() => {
+      Animated.parallel(anims).start(() => {
         dealing.setValue(0)
         opneList.forEach((_, cardID) => {
           metadata[cardID].open.setValue(0)
