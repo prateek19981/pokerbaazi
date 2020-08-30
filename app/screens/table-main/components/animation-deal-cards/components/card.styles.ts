@@ -10,6 +10,7 @@ export const styles = StyleSheet.create({
     width: 30 * scale,
   } as ViewStyle,
   CardSmall: {
+    borderRadius: 2.5,
     height: 20 * scale,
     width: 15 * scale,
   } as ViewStyle
