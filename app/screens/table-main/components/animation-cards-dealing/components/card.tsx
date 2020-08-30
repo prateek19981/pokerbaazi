@@ -4,9 +4,13 @@ import { Animated } from 'react-native'
 import { styles } from './card.styles'
 import { IconCard } from '@components'
 
+interface UserPosition {
+  x: any,
+  y: any
+}
+
 interface CardDealProps {
-  ref?: Ref<{ startCardsDealing: any, startOpenCards: any, resetCardsDealing: any }>
-  position?: any,
+  position: UserPosition,
   open: any,
   face: any,
   angle: any,

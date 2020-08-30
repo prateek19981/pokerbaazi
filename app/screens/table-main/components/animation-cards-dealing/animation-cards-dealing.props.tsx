@@ -1,6 +1,18 @@
 import { Ref } from 'react'
 import { Animated } from 'react-native'
 
+export interface UserPosition {
+  x: Animated.Value,
+  y: Animated.Value
+}
+
 export default interface AnimationCardsDealingProps {
-  ref?: Ref<{ dealCards: any, openCards: any, resetCards: any }>
+  ref?: Ref<{
+    dealCards: any
+    openCards: any
+    resetCards: any
+  }>
+  numberOfSeats: number,
+  numberOfCards: number,
+  userPositions: UserPosition[],
 }
