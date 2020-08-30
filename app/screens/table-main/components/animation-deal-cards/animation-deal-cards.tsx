@@ -48,7 +48,8 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
 
       cards.forEach(item => {
         item.cards.forEach((val, index) => {
-          const id = item.userPositionId + index * numberOfSeats
+          const id = (item.userPositionId + index * numberOfSeats) - 1
+
           const meta = metadata[id]
           if (meta) {
             if (val !== 'BK') {
@@ -94,7 +95,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     const openCards = (time, userPositionId, cards) => {
       const newOpenList = [...opneList]
       cards.forEach((card, index) => {
-        const id = userPositionId + index * numberOfSeats
+        const id = (userPositionId + index * numberOfSeats) - 1
         const meta = metadata[id]
         if (!meta) {
           return null
