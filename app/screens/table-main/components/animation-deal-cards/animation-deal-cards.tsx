@@ -121,13 +121,13 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
             useNativeDriver: true,
           })
         )
-        setOpen([])
       })
       Animated.parallel(animateds).start(() => {
         dealing.setValue(0)
         opneList.forEach((_, cardID) => {
           cardsAnimated[cardID].open.setValue(0)
         })
+        setOpen([])
       })
     }
 
