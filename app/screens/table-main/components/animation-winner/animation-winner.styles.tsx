@@ -1,10 +1,16 @@
 import { StyleSheet, ViewStyle, ImageStyle, TextStyle } from 'react-native'
 import { colors } from '@theme'
 
+const height = 60
+const width = 60
+
 export const styles = StyleSheet.create({
   Container: {
-    width: 60,
-    height: 60,
+    position: 'absolute',
+    left: -width / 2,
+    top: -height / 2,
+    width,
+    height,
   } as ViewStyle,
   CloudBlob: {
     ...StyleSheet.absoluteFillObject,
@@ -38,6 +44,7 @@ export const styles = StyleSheet.create({
   AmountText: {
     color: colors.palette.yellowE3,
     fontFamily: 'FiraSans-Medium',
+    alignSelf: 'center',
     fontSize: 16,
     zIndex: 110,
   } as TextStyle,

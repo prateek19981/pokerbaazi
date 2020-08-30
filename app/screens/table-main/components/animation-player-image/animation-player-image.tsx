@@ -11,7 +11,7 @@ import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 import { IconAvatar } from '@components'
 
-import { styles } from './animation-player-image.styles'
+import { styles, scaleAvatar } from './animation-player-image.styles'
 import { useUser } from './use-user'
 import { useStatus } from './use-status'
 
@@ -33,7 +33,8 @@ const getAvatarIcon = (themeEngineObject) => {
 }
 
 const {
-  divide
+  divide,
+  add
 } = Animated
 interface UserInfo{
   avatarId: number
@@ -97,7 +98,7 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
     />
   ), [])
 
-  const foldStatus = useMemo(() => (
+  const blackout = useMemo(() => (
     <Animated.View
       style={[
         styles.AvatarInner,
@@ -105,7 +106,14 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
           backgroundColor: colors.palette.black,
           position: 'absolute',
           zIndex: 1,
-          opacity: divide(statuses.fold, 2),
+          opacity: Object.values(statuses)
+            .reduce((prev, c) => prev ? add(prev, c) : c, null)
+            .interpolate({
+              inputRange: [0, 1],
+              outputRange: [0, 0.5],
+              extrapolate: 'clamp'
+            })
+          ,
         }]}
     />
   ), [])
@@ -146,11 +154,22 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
       <Animated.View
         style={[
           styles.AvatarContainer,
-          { opacity: animatedMount, transform: [{ scale: animatedMount }] }
+          {
+            opacity: animatedMount.interpolate({
+              inputRange: [0, 0.01, 1],
+              outputRange: [0, 0.05, 1]
+            }),
+            transform: [{
+              scale: animatedMount.interpolate({
+                inputRange: [0, 1],
+                outputRange: [scaleAvatar, 1]
+              })
+            }]
+          }
         ]}
       >
         {backgroundImage}
-        {foldStatus}
+        {blackout}
         <Animated.View style={[styles.AvatarInner,
           {
             opacity: statuses.sitOut.interpolate({

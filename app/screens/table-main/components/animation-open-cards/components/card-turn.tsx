@@ -2,7 +2,7 @@ import React, { useRef, useMemo } from 'react'
 import { Animated } from 'react-native'
 
 import { IconCard } from '@components'
-import { translateZ, getY, sin } from './animated'
+import { translateZ, getY, sin } from '@utils'
 import { styles } from './card-turn.styles'
 
 const {

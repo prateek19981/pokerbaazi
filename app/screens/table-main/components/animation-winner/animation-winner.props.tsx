@@ -2,12 +2,12 @@ import { Ref } from 'react'
 import { Animated } from 'react-native'
 
 export interface UserPosition {
-  x: number,
-  y: number
+  x: any,
+  y: any
 }
 
 export default interface AnimationWinnerProps {
-  ref?: Ref<{ startWinnerAnimation: any }>
+  ref?: Ref<{ startWinnerAnimation: any, reset: any }>
   particleCount?: number,
   userPositions: UserPosition[],
   onAnimationStart?: () => void,

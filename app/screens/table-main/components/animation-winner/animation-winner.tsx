@@ -1,10 +1,9 @@
 import * as React from 'react'
 import { forwardRef, memo, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { View, Animated, Text } from 'react-native'
+import { View, Animated, Image, Text, Easing } from 'react-native'
 import AnimationWinnerProps from './animation-winner.props'
 import { styles } from './animation-winner.styles'
-import { hash } from '@utils'
-import images from './assets'
+import { hash, easing } from '@utils'
 
 const cloudBlob1 = require('./assets/cloud-blob-1.png')
 const cloudBlob2 = require('./assets/cloud-blob-2.png')
@@ -39,52 +38,52 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
       time: 0,
       startAnimationFrom: 0
     })
-    const loaded = useRef(false)
+    const self = useRef({
+      loaded: false,
+    }).current
 
     const animation = useRef(new Animated.Value(winnerOptions.startAnimationFrom)).current
 
-    const streaksTopRotate = animation.interpolate({
-      inputRange: [MIN_RANGE, MAX_RANGE],
-      outputRange: ['0deg', '80deg'],
-    })
-    const streaksBottomRotate = animation.interpolate({
-      inputRange: [MIN_RANGE, MAX_RANGE],
-      outputRange: ['0deg', '-50deg'],
-    })
-
-    const streaksTopScale = animation.interpolate({
-      inputRange: [MIN_RANGE, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.9, MAX_RANGE],
-      outputRange: [1, 0.9, 1, 0.9, 1.15, 0],
-    })
-    const streaksBottomScale = animation.interpolate({
-      inputRange: [MIN_RANGE, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.9, MAX_RANGE],
-      outputRange: [1, 0.9, 1.15, 1.1, 0.9, 0],
-    })
-
-    const fadeIn = animation.interpolate({
-      inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
-      outputRange: [0.7, 1, 1, 0.7]
-    })
-
-    const scale = animation.interpolate({
-      inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
-      outputRange: [0.7, 1, 1, 0.7]
-    })
-
-    const amountTranslateY = () => {
-      const amountTextPosition = winnerOptions.userPositionId ? -50 : 50
-      return animation.interpolate({
+    const {
+      streaksBottomRotate,
+      streaksTopScale,
+      streaksBottomScale,
+      fadeIn,
+      fadeInParticles,
+      scale,
+    } = useMemo(() => ({
+      streaksBottomRotate: animation.interpolate({
+        inputRange: [MIN_RANGE, MAX_RANGE],
+        outputRange: ['0deg', '-50deg'],
+      }),
+      streaksTopScale: animation.interpolate({
+        inputRange: [MIN_RANGE, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.9, MAX_RANGE],
+        outputRange: [0, 0.9, 1, 0.9, 1.15, 0],
+      }),
+      streaksBottomScale: animation.interpolate({
+        inputRange: [MIN_RANGE, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.9, MAX_RANGE],
+        outputRange: [1, 0.9, 1.15, 1.1, 0.9, 1],
+      }),
+      fadeIn: animation.interpolate({
         inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
-        outputRange: [0, amountTextPosition, amountTextPosition, 0],
+        outputRange: [0, 1, 1, 0]
+      }),
+      fadeInParticles: animation.interpolate({
+        inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
+        outputRange: [0, 1, 1, 0]
+      }),
+      scale: animation.interpolate({
+        inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
+        outputRange: [0.7, 1, 1, 0.7]
       })
-    }
+    }), [])
 
     const particles = useMemo(() => {
       const result = []
       for (let i = 0; i < particleCount; i++) {
         const particleImage = stars[Math.floor(Math.random() * stars.length)]
         const particleDelay = Math.random() * MAX_RANGE * 0.2
-        const particleInterval = (Math.random() * MAX_RANGE * 0.8)
+        const particleInterval = Math.random() * MAX_RANGE * 0.8
         const particleAngle = Math.random() * Math.PI * 2
         const particleMinRadius = Math.random() * 25
         const particleMaxRadius = Math.random() * 80
@@ -112,7 +111,11 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
         })
 
         const animatedStyles = {
-          transform: [{ translateX: particlePositionX }, { translateY: particlePositionY }, { scale: blinking }],
+          transform: [
+            { translateX: particlePositionX },
+            { translateY: particlePositionY },
+            { scale: blinking }
+          ],
           opacity: blinking
         }
 
@@ -133,6 +136,13 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
       return result
     }, [])
 
+    const reset = () => {
+      if (animation) {
+        animation.stopAnimation()
+        animation.setValue(0)
+      }
+    }
+
     useImperativeHandle(ref, () => ({
       startWinnerAnimation(time, userPositionId, amount) {
         setWinnerOptions({
@@ -142,6 +152,7 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
           startAnimationFrom: time
         })
       },
+      reset,
     }))
 
     const winnerAnimation = () => {
@@ -157,50 +168,92 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
     }
 
     useEffect(() => {
-      if (loaded.current) {
+      if (self.loaded) {
         winnerAnimation()
       } else {
-        loaded.current = true
+        self.loaded = true
       }
     }, [winnerOptions])
 
+    const textAnimatedStyles = useMemo(() => {
+      const animatedValue = easing.outCubic(animation.interpolate({
+        inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
+        outputRange: [0, 1, 1, 0],
+        extrapolate: 'clamp'
+      }))
+
+      const translateY = Animated.multiply(animatedValue, 50)
+
+      return ({
+        transform: [
+          { scale: animatedValue },
+          { translateY }
+        ],
+      })
+    }, [])
+
+    const background = useMemo(() => {
+      return (
+        <>
+          <Image
+            source={winnerBottomGlow}
+            style={styles.WinnerImage}
+            resizeMode={'contain'}
+          />
+          <Image
+            source={winnerMidGlow}
+            style={styles.WinnerImage}
+            resizeMode={'contain'}
+          />
+          <Image
+            source={winnerTopGlow}
+            style={styles.WinnerImage}
+            resizeMode={'contain'}
+          />
+          <Animated.Image
+            source={streaksBottom}
+            style={[styles.WinnerImage,
+              {
+                transform: [
+                  { rotate: streaksBottomRotate },
+                  { scale: streaksBottomScale }]
+              }]}
+            resizeMode={'contain'}
+          />
+          <Animated.Image
+            source={streaksTop}
+            style={[styles.WinnerImage, {
+              transform: [
+                { rotate: streaksBottomRotate },
+                { scale: streaksTopScale }
+              ]
+            }]}
+            resizeMode={'contain'}
+          />
+        </>
+      )
+    }, [])
+
     return (
-      <Animated.View style={[styles.Container,
+      <Animated.View style={[
+        styles.Container,
         {
           opacity: fadeIn,
           transform: [
-            { scale: scale },
             { translateX: userPositions[winnerOptions.userPositionId].x },
-            { translateY: userPositions[winnerOptions.userPositionId].y }
+            { translateY: userPositions[winnerOptions.userPositionId].y },
+            { scale: scale },
           ]
         }]}>
-        <View>
-          <Animated.Image source={winnerBottomGlow} style={styles.WinnerImage} resizeMode={'contain'}
-          />
-          <Animated.Image source={winnerMidGlow} style={styles.WinnerImage} resizeMode={'contain'}
-          />
-          <Animated.Image source={winnerTopGlow} style={styles.WinnerImage} resizeMode={'contain'}
-          />
-          <Animated.Image source={streaksBottom} style={[styles.WinnerImage,
-            { transform: [{ rotate: streaksBottomRotate }, { scale: streaksBottomScale }] }]} resizeMode={'contain'} />
-          <Animated.Image
-            source={streaksTop}
-            style={[styles.WinnerImage, { transform: [{ rotate: streaksBottomRotate }, { scale: streaksTopScale }] }]}
-            resizeMode={'contain'}
-          />
+        {background}
+        <Animated.View style={{ opacity: fadeInParticles }}>
           {particles}
-        </View>
-        <View style={styles.AmountTextContainer}>
-          <Animated.Text
-            style={[
-              styles.AmountText,
-              { opacity: fadeIn },
-              {
-                transform: [{ scale: scale }, { translateY: amountTranslateY() }],
-              },
-            ]}
-          >{winnerOptions.amount}</Animated.Text>
-        </View>
+        </Animated.View>
+        <Animated.Text
+          style={[styles.AmountText, textAnimatedStyles]}
+        >
+          {winnerOptions.amount}
+        </Animated.Text>
       </Animated.View>
 
     )
