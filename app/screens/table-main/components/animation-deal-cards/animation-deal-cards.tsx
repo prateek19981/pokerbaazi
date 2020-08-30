@@ -24,12 +24,12 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
         inputRange: [0, (id / cardsCount), 1],
         outputRange: [0, 0, 1],
       })
-
       const open = new Animated.Value(0)
       const numberSeatCard = Math.floor(id / numberOfSeats)
       const x = Animated.add(Animated.multiply(move, position.x), Animated.multiply(open, numberSeatCard * 35))
       const y = Animated.add(Animated.multiply(move, position.y), Animated.multiply(open, -10))
       const rotate = Animated.multiply(move, Animated.subtract(1, open))
+
       const angle = rotate.interpolate({
         inputRange: [0, 1],
         outputRange: ['0deg', (numberSeatCard % 2 === 0) ? '15deg' : '-15deg']
@@ -71,6 +71,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
         dealing.setValue(1)
       }
     }
+
     const openCards = (time, userPositionId, cards) => {
       const newOpenList = [...opneList]
       cards.forEach((card, index) => {
@@ -96,7 +97,6 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
 
     const resetCards = () => {
       dealing.setValue(0)
-
       opneList.forEach((_, cardID) => {
         cardsAnimated[cardID].open.setValue(0)
       })
