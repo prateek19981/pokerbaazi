@@ -16,49 +16,22 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     const { current: dealing } = useRef<Animated.Value>(new Animated.Value(0))
     const { userPositions, numberOfSeats, numberOfCards } = props
     const [opneList, setOpen] = useState([])
-
     const cardsCount = numberOfCards * numberOfSeats
-    const cardsAnimated = useMemo(() => Array(cardsCount).fill(0).map((_, id) => {
+
+    const metadata = useMemo(() => Array(cardsCount).fill(0).map((_, id) => {
       const seatID = id % numberOfSeats
       const position = get(userPositions, seatID)
-      const active = new Animated.Value(0)
-
-      const open = new Animated.Value(0)
-      const isOpen = Animated.multiply(active, open)
-
       const numberSeatCard = Math.floor(id / numberOfSeats)
-      const move = Animated.multiply(active, dealing).interpolate({
-        inputRange: [0, (id / cardsCount), 1],
-        outputRange: [0, 0, 1],
-      })
-      const x = Animated.add(Animated.multiply(move, position.x), Animated.multiply(isOpen, numberSeatCard * 35))
-      const y = Animated.add(Animated.multiply(move, position.y), Animated.multiply(isOpen, -10))
-      const rotate = Animated.multiply(move, Animated.subtract(1, isOpen))
-
-      const opacity = Animated.multiply(active, Animated.subtract(1, isOpen))
-
-      const angle = rotate.interpolate({
-        inputRange: [0, 1],
-        outputRange: ['0deg', (numberSeatCard % 2 === 0) ? '15deg' : '-15deg']
-      })
-      const scale = isOpen.interpolate({
-        inputRange: [0, 0.5, 1],
-        outputRange: [1, 0, 0],
-      })
-      const scaleOpen = isOpen.interpolate({
-        inputRange: [0, 0.5, 1],
-        outputRange: [0, 0, 1],
-      })
-
+      const active = new Animated.Value(0)
+      const open = new Animated.Value(0)
       return {
         id,
         open,
-        angle,
-        scale,
+        seatID,
         active,
-        opacity,
-        scaleOpen,
-        position: { x, y },
+        numberSeatCard,
+        position,
+        begin: (id / cardsCount)
       }
     }), [numberOfSeats, numberOfCards])
 
@@ -68,7 +41,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
         cards.forEach(item => {
           item.cards.forEach((val, index) => {
             const id = item.userPositionId + index * numberOfSeats
-            const anim = cardsAnimated[id]
+            const anim = metadata[id]
             if (anim) {
               Animated.timing(anim.active, {
                 toValue: 1,
@@ -92,7 +65,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
       const newOpenList = [...opneList]
       cards.forEach((card, index) => {
         const id = userPositionId + index * numberOfSeats
-        const anim = cardsAnimated[id]
+        const anim = metadata[id]
         if (!anim) {
           return null
         }
@@ -113,7 +86,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
 
     const resetCards = () => {
       const animateds = []
-      cardsAnimated.forEach(anim => {
+      metadata.forEach(anim => {
         animateds.push(
           Animated.timing(anim.active, {
             toValue: 0,
@@ -125,7 +98,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
       Animated.parallel(animateds).start(() => {
         dealing.setValue(0)
         opneList.forEach((_, cardID) => {
-          cardsAnimated[cardID].open.setValue(0)
+          metadata[cardID].open.setValue(0)
         })
         setOpen([])
       })
@@ -133,24 +106,25 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
 
     useImperativeHandle(ref, () => ({ dealCards, openCards, resetCards }))
 
-    const cardsComponents = useMemo(
-      () => cardsAnimated.map(
+    const components = useMemo(
+      () => metadata.map(
         (card) => {
           const cardFace = get(opneList, card.id)
 
           return (
             <CardDeal
-              angle={card.angle}
-              opacity={card.opacity}
-              scale={card.scale}
-              scaleOpen={card.scaleOpen}
+              begin={card.begin}
+              dealing={dealing}
               open={card.open}
+              seatID={card.seatID}
+              active={card.active}
+              numberSeatCard={card.numberSeatCard}
               position={card.position}
               face={cardFace}
               key={card.id}/>
           )
         }), [opneList])
 
-    return (<>{cardsComponents}</>)
+    return (<>{components}</>)
   }), () => true
 )
