@@ -3,6 +3,7 @@ import { colors, cardAspectRatio } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
+    overflow: 'hidden',
     width: 40,
     borderWidth: 1,
     borderRadius: 5,

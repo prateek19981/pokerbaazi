@@ -1,3 +1,4 @@
+export * from './animated'
 export * from './audio-player'
 export * from './currency'
 export * from './hash'

@@ -1,0 +1,113 @@
+import * as React from 'react'
+import { forwardRef, memo, useMemo } from 'react'
+import { Animated } from 'react-native'
+import { styles } from './card.styles'
+import { IconCard } from '@components'
+import { Device } from '@utils'
+
+interface UserPosition {
+  x: Animated.Value,
+  y: Animated.Value
+}
+
+interface CardDealProps {
+  position: UserPosition,
+  open: Animated.Value,
+  face: string,
+  dealing: Animated.Value,
+  active: Animated.Value,
+  seatID: number,
+  numberSeatCard: number,
+  begin: number,
+  center?: {
+    x: number
+    y: number
+  }
+}
+
+export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
+  forwardRef((props, ref) => {
+    const {
+      position,
+      open,
+      face,
+      dealing,
+      active,
+      numberSeatCard,
+      begin,
+      center = {
+        x: Device.windowWidth / 2,
+        y: Device.windowHeight / 2,
+      },
+    } = props
+
+    const anim = useMemo(() => {
+      const move = Animated.multiply(active, dealing).interpolate({
+        inputRange: [0, begin, 1],
+        outputRange: [0, 0, 1],
+      })
+      const moveEnd = move.interpolate({
+        inputRange: [0, 0.9, 1],
+        outputRange: [0, 0, 1],
+      })
+
+      const isOpen = Animated.multiply(active, Animated.multiply(moveEnd, open))
+      const translateX = Animated.add(Animated.multiply(move, position.x), Animated.multiply(isOpen, numberSeatCard * 35))
+      const translateY = Animated.add(Animated.multiply(move, position.y), Animated.multiply(isOpen, -10))
+      const angle = Animated.multiply(move, Animated.subtract(1, isOpen))
+      const opacity = Animated.multiply(active, Animated.subtract(1, isOpen))
+
+      const rotate = angle.interpolate({
+        inputRange: [0, 1],
+        outputRange: ['0deg', (numberSeatCard % 2 === 0) ? '15deg' : '-15deg']
+      })
+      const scale = isOpen.interpolate({
+        inputRange: [0, 0.5, 1],
+        outputRange: [1, 0, 0],
+      })
+      const scaleOpen = isOpen.interpolate({
+        inputRange: [0, 0.5, 1],
+        outputRange: [0, 0, 1],
+      })
+
+      return {
+        center: {
+          left: center.x,
+          top: center.y,
+        },
+        small: {
+          transform: [
+            { translateX },
+            { translateY },
+            { rotate },
+            { scale },
+          ],
+          opacity: opacity
+        },
+        big: {
+          transform: [
+            { translateX },
+            { translateY },
+            { rotate },
+            { scale: scaleOpen },
+          ],
+          opacity: open
+        }
+      }
+    }, [
+      numberSeatCard,
+      begin,
+    ])
+
+    return (
+      <>
+        <Animated.View style={[styles.Container, anim.center, styles.CardSmall, anim.small]}>
+          <IconCard style={styles.CardSmall} card={'BK'}/>
+        </Animated.View>
+        <Animated.View style={[styles.Container, anim.center, anim.big]}>
+          <IconCard style={styles.CardBig} card={face || 'BK'}/>
+        </Animated.View>
+      </>
+    )
+  }),
+)

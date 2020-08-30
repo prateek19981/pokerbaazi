@@ -106,7 +106,7 @@ export const useStacks = (bankPosition) => {
 
     const chipsWidthWithMargin = chipWidth + margin
     const columnPositions = [
-      [0, 0, 0],
+      [0, chipsWidthWithMargin / 2, chipsWidthWithMargin],
       [-chipsWidthWithMargin / 2, chipsWidthWithMargin / 2, 0],
       [-chipsWidthWithMargin, 0, chipsWidthWithMargin]
     ]

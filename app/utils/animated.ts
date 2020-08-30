@@ -40,3 +40,28 @@ export const getTransXValue = (H, value) => subtract(
   H,
   getX(H, value)
 )
+
+const easeOutCubicInterpolations = withFunction((x) => 1 - Math.pow(1 - x, 3))
+const easeOutExpoInterpolations = withFunction((x) => x === 1 ? 1 : 1 - Math.pow(2, -10 * x))
+const easeOutBackInterpolations = withFunction((x) => {
+  const c1 = 1.70158
+  const c3 = c1 + 1
+
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2)
+})
+
+export const easing = {
+  outQuad: (animatedValue) => subtract(
+    1,
+    multiply(
+      subtract(1, animatedValue),
+      subtract(1, animatedValue)
+    )
+  ),
+  outBack: (animatedValue) =>
+    animatedValue.interpolate(easeOutBackInterpolations),
+  outExpo: (animatedValue) =>
+    animatedValue.interpolate(easeOutExpoInterpolations),
+  outCubic: (animatedValue) =>
+    animatedValue.interpolate(easeOutCubicInterpolations)
+}

@@ -1,13 +1,12 @@
 import React, { memo, useMemo } from 'react'
-import { Animated, Image, Text } from 'react-native'
+import { Animated, Text, View } from 'react-native'
 import {
   styles,
   chipWidth,
   textWidth,
 } from './chip.style'
 import { convertNumberToCommasKLC } from '@utils'
-
-const chipIcon = require('./assets/chip.png')
+import ChipIcon from './assets/chip.svg'
 
 const {
   add,
@@ -89,7 +88,9 @@ export const Chip: React.FunctionComponent<Props> = memo((props: Props) => {
           },
         ]}
       >
-        <Image source={chipIcon} style={styles.Image} />
+        <View style={styles.Image}>
+          <ChipIcon />
+        </View>
         <Text style={styles.Text}>
           {`${convertNumberToCommasKLC(amount)}  `}
         </Text>
@@ -140,6 +141,15 @@ export const Chip: React.FunctionComponent<Props> = memo((props: Props) => {
     return ({
       background: {
         opacity,
+        transform: [
+          {
+            translateX: animatedValue.interpolate({
+              inputRange: [0, 1],
+              outputRange: [textWidth, 0],
+              extrapolate: 'clamp'
+            }),
+          },
+        ],
       },
       image: {
         opacity,
@@ -195,13 +205,14 @@ export const Chip: React.FunctionComponent<Props> = memo((props: Props) => {
           animatedBetStyle.background,
         ]}
       />
-      <Animated.Image
-        source={chipIcon}
+      <Animated.View
         style={[
           styles.Image,
           animatedBetStyle.image,
         ]}
-      />
+      >
+        <ChipIcon/>
+      </Animated.View>
     </>
   ), [])
 

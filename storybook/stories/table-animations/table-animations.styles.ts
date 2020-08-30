@@ -2,23 +2,19 @@ import { StyleSheet } from 'react-native'
 import { colors } from '@theme'
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    // backgroundColor: colors.palette.black
+    // flex: 1,
+    borderBottomColor: colors.palette.black1A,
+    borderBottomWidth: 1
   },
   Content: {
-    width: '100%',
-    height: 300,
-    marginTop: 300,
+    flex: 1,
   },
-  Row: {
-    flexDirection: 'row',
+  Column: {
+    paddingLeft: 0,
   },
   Buttons: {
-    position: 'absolute',
-    top: 20,
-    left: 10
+    flex: 0,
+    height: 150,
   },
   Button: {
     paddingTop: 2,

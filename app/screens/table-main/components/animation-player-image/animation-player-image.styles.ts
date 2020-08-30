@@ -5,6 +5,7 @@ import { tableDimensions } from '../../adjuster'
 export const AVATAR_BASE_RADIUS = 60
 
 const seatAvatarRadius = AVATAR_BASE_RADIUS * tableDimensions.ratio
+export const scaleAvatar = 40 * tableDimensions.ratio / seatAvatarRadius
 
 export const styles = StyleSheet.create({
   Container: {
@@ -41,7 +42,7 @@ export const styles = StyleSheet.create({
 
   Caption: {
     fontFamily: 'FiraSans-Regular',
-    fontSize: 8,
+    fontSize: 7,
     color: colors.palette.white,
   } as TextStyle,
 

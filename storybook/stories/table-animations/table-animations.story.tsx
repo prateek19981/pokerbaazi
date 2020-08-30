@@ -1,15 +1,15 @@
 import React, { useRef, useMemo } from 'react'
-import { Animated, View } from 'react-native'
+import { Animated, View, ScrollView } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Button } from 'react-native-elements'
-import { AnimationTiming, AnimationOpenCards, AnimationMoveChips, AnimationCardsDealing, AnimationWinner, AnimatedPlayerImage, AnimatedPlayerBadge, Dealer } from '../../../app/screens/table-main/components'
+import { AnimationTiming, AnimationOpenCards, AnimationMoveChips, AnimationDealCards, AnimationWinner, AnimatedPlayerImage, AnimatedPlayerBadge, Dealer } from '../../../app/screens/table-main/components'
 
 import { styles } from "./table-animations.styles"
 import { Device } from '@utils'
 
 export const bankPosition = {
   x: new Animated.Value(0),
-  y: new Animated.Value(-160),
+  y: new Animated.Value(-100),
 }
 
 export const userPositions = [
@@ -23,6 +23,31 @@ export const userPositions = [
   { x: new Animated.Value(122), y: new Animated.Value(10) },
 ]
 
+export const seats = [
+  { x: new Animated.Value(122), y: new Animated.Value(135) },
+  { x: new Animated.Value(-27), y: new Animated.Value(210) },
+  { x: new Animated.Value(-118), y: new Animated.Value(135) },
+  { x: new Animated.Value(-118), y: new Animated.Value(10) },
+  { x: new Animated.Value(-118), y: new Animated.Value(-148) },
+  { x: new Animated.Value(30), y: new Animated.Value(-253) },
+  { x: new Animated.Value(122), y: new Animated.Value(-148) },
+  { x: new Animated.Value(122), y: new Animated.Value(10) },
+]
+const dealCards = [
+  { userPositionId: 5, cards: ['BK', 'BK'] },
+  { userPositionId: 7, cards: ['BK', 'BK'] },
+  { userPositionId: 2, cards: ['BK', 'BK'] },
+  { userPositionId: 3, cards: ['3S', '3S'] },
+  { userPositionId: 8, cards: ['BK', 'BK'] },
+  { userPositionId: 4, cards: ['BK', 'BK'] },
+  { userPositionId: 1, cards: ['BK', 'BK'] }
+]
+
+const center = {
+  x: 200,
+  y: 200,
+}
+
 const gardCount = 16
 const cardsArr = [
   { card: '3S' },
@@ -35,7 +60,7 @@ const winnerCount = 1
 const winnerTimestamp = 0
 const usersPositions = [
   { x: 0, y: 0 },
-  { x: 10, y: 40 },
+  { x: 10, y: 50 },
   { x: 20, y: 20 },
   { x: 10, y: 25 },
   { x: 20, y: 40 },
@@ -54,8 +79,12 @@ const userInfo = {
 }
 const position = {
   x: new Animated.Value(Device.screenWidth / 2),
-  y: new Animated.Value(Device.screenHeight / 4),
+  y: new Animated.Value(Device.screenHeight / 10),
 }
+
+const statuses = ['none', 'sitOut', 'disconnected', 'WaitForBB']
+const turns = ['none', 'call', 'fold', 'raise', 'allin']
+
 storiesOf('Poker Story', module).add('Table Animations', () => {
   const chipRef = useRef(null)
   const spinnerRef = useRef(null)
@@ -64,6 +93,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const cardsBetRef = useRef(null)
   const dealerRef = useRef(null)
   let dealCardsRef = useRef(null).current
+  const self = useRef({
+    status: 'none',
+    turn: 'none',
+  }).current
   const cardsDealPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
   const winnerRefs = useRef([]).current
   const winnerAnimationStarted = () => console.log('winner started')
@@ -73,13 +106,20 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       if (item) item.startWinnerAnimation(winnerTimestamp, 0, 100)
     })
   }
+
+  const winnerReset = () => {
+    winnerRefs.forEach((item) => {
+      if (item) item.reset()
+    })
+  }
+
   const winners = useMemo(() => {
     const result = []
     for (let i = 0; i < winnerCount; i++) {
       result.push(<AnimationWinner
         key={`animation-${i}`}
         ref={ref => winnerRefs.push(ref)}
-        userPositions={usersPositions}
+        userPositions={userPositions}
         onAnimationStart={winnerAnimationStarted}
         onAnimationEnd={winnerAnimationFinished}
       />)
@@ -115,53 +155,102 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     playerBadgeRef.current.setUser(time, user)
   }
 
-  const onChangeStatus = (time, status) => {
-    playerImageRef.current.setStatus(time, status)
-    playerBadgeRef.current.setStatus(time, status)
+  const onChangeStatus = () => {
+    const index = statuses.findIndex(el => el === self.status)
 
-    const turn = status === 'fold' ? 'fold' : 'none'
-    playerBadgeRef.current.setTurn(time, turn)
+    if (index !== -1) {
+      const nextIndex = index + 1 >= statuses.length ? 0 : index + 1
+      const status = statuses[nextIndex]
+      playerImageRef.current.setStatus(0, status)
+      playerBadgeRef.current.setStatus(0, status)
+
+      const turn = status === 'fold' ? 'fold' : 'none'
+      playerBadgeRef.current.setTurn(0, turn)
+      self.status = status
+    }
   }
 
-  const onChangeTurn = (time, turn) => {
-    playerBadgeRef.current.setTurn(time, turn)
+  const onChangeTurn = () => {
+    const index = turns.findIndex(el => el === self.turn)
 
-    const status = turn === 'fold' ? 'fold' : 'none'
+    if (index !== -1) {
+      const nextIndex = index + 1 >= turns.length ? 0 : index + 1
+      const turn = turns[nextIndex]
 
-    playerImageRef.current.setStatus(time, status)
-    playerBadgeRef.current.setStatus(time, status)
+      playerBadgeRef.current.setTurn(0, turn)
+
+      const status = turn === 'fold' ? 'fold' : 'none'
+
+      playerImageRef.current.setStatus(0, status)
+      playerBadgeRef.current.setStatus(0, status)
+      self.turn = turn
+    }
   }
 
   return (
     <View style={styles.Container}>
-      <View style={styles.Buttons}>
-        <View style={styles.Row}>
+      <ScrollView
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.Buttons}
+        style={styles.Buttons}
+        horizontal
+      >
+        <View style={styles.Column}>
           <Button
-            title={'Cards Dealt'}
+            title="Winner"
             titleStyle={styles.ButtonTitle}
-            // onPress={() => dealCardsRef.dealCards(0, [{ userPositionId: 2, cards: ['2S', '4S', '5S'] }])}
-            onPress={() => dealCardsRef.dealCards(0, [{ userPositionId: 7, cards: ['BK', 'BK', 'BK', 'BK', 'BK'] }, { userPositionId: 3, cards: ['BK', 'BK', 'BK', 'BK', 'BK'] }])}
+            buttonStyle={styles.Button}
+            onPress={() => startAllAnimations()}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Reset"
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => winnerReset()}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title={'Deal Cards'}
+            titleStyle={styles.ButtonTitle}
+            onPress={() => dealCardsRef.dealCards(0, dealCards)}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title={'Open cards'}
+            title={'Dealt 50%'}
             titleStyle={styles.ButtonTitle}
-            onPress={() => dealCardsRef.openCards(0, 5, ['3S', '4S', '5S'])}
+            onPress={() => dealCardsRef.dealCards(1250, dealCards)}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title={'Cards Dealt Reset'}
+            title={'Open'}
             titleStyle={styles.ButtonTitle}
-            onPress={() => dealCardsRef.resetCards()}
+            onPress={() => dealCardsRef.openCards(0, 5, ['3S', '4S'])}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title={'Open 50%'}
+            titleStyle={styles.ButtonTitle}
+            onPress={() => dealCardsRef.openCards(250, 2, ['3S', '4S'])}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title={'Reset'}
+            titleStyle={styles.ButtonTitle}
+            onPress={() => dealCardsRef.resetCards(0)}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
         </View>
-        <View style={styles.Row}>
+        <View style={styles.Column}>
           <Button
-            title="Bet"
+            title="Chips Bet"
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => chipRef.current.betChips(0, [{
@@ -180,14 +269,14 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="Collect 2"
+            title="Chips Collect"
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => chipRef.current.collectChips(0, [2000, 1100])}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="Win"
+            title="Win 1"
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => chipRef.current.winChips(0, [{
@@ -220,7 +309,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             containerStyle={styles.ButtonContainer}
           />
         </View>
-        <View style={styles.Row}>
+        <View style={styles.Column}>
           <Button
             title="Flop"
             titleStyle={styles.ButtonTitle}
@@ -257,134 +346,92 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             containerStyle={styles.ButtonContainer}
           />
         </View>
-        <View style={styles.Row}>
+        <View style={styles.Column}>
           <Button
-            title="Start Winner"
-            titleStyle={styles.ButtonTitle}
-            buttonStyle={styles.Button}
-            onPress={() => startAllAnimations()}
-            containerStyle={styles.ButtonContainer}
-          />
-        </View>
-        <View style={styles.Row}>
-          <Button
-            title="Start AnimationTiming"
+            title="Timing"
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => spinner(3000, 0, 12)}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="Stop AnimationTiming"
+            title="Reset"
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
             onPress={() => spinnerAbort()}
             containerStyle={styles.ButtonContainer}
           />
         </View>
-        <View style={styles.Row}>
+        <View style={styles.Column}>
           <Button
-            title="SitOut"
-            onPress={() => onChangeStatus(0, 'sitOut')}
+            title="Toggle Status"
+            onPress={() => onChangeStatus()}
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="Disconnected"
-            onPress={() => onChangeStatus(0, 'disconnected')}
+            title="Toggle Action"
+            onPress={() => onChangeTurn()}
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="WaitForBB"
-            onPress={() => onChangeStatus(0, 'WaitForBB')}
+            title="Take Seat"
+            onPress={() => onChangeUser(0, userInfo)}
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="Clear user"
+            title="Leave Seat"
             onPress={() => onChangeUser(0, null)}
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
-            title="clear"
-            onPress={() => onChangeTurn(0, 'none')}
-            titleStyle={styles.ButtonTitle}
-            buttonStyle={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
         </View>
-        <View style={styles.Row}>
+        <View style={styles.Column}>
           <Button
-            title="call"
-            onPress={() => onChangeTurn(0, 'call')}
+            title="Dealer Move"
+            onPress={() => dealerMove(0, 3)}
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="fold"
-            onPress={() => onChangeTurn(0, 'fold')}
-            titleStyle={styles.ButtonTitle}
-            buttonStyle={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
-          <Button
-            title="raise"
-            onPress={() => onChangeTurn(0, 'raise')}
-            titleStyle={styles.ButtonTitle}
-            buttonStyle={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
-          <Button
-            title="allin"
-            onPress={() => onChangeTurn(0, 'allin')}
-            titleStyle={styles.ButtonTitle}
-            buttonStyle={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
-          <Button
-            title="Dealer show"
+            title="Dealer Show"
             onPress={() => dealerShow(0, 0)}
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title="Dealer hide"
+            title="Dealer Hide"
             onPress={() => dealerHide(0)}
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
-          <Button
-            title="Dealer move"
-            onPress={() => dealerMove(0, 3)}
-            titleStyle={styles.ButtonTitle}
-            buttonStyle={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
+
         </View>
-      </View>
+      </ScrollView>
       <View style={styles.Content}>
-        <View style={{ position: 'absolute', left: 200 }}>
-          <AnimationCardsDealing
-            userPositions={usersPositions}
-            ref={ref => (dealCardsRef = ref)}
-          />
-        </View>
-        {winners}
+        <AnimationDealCards
+          center={center}
+          numberOfSeats={8}
+          numberOfCards={2}
+          userPositions={seats}
+          ref={ref => (dealCardsRef = ref)}
+        />
         <AnimationMoveChips
           ref={chipRef}
           userPositions={userPositions}
           bankPosition={bankPosition}
         />
         <AnimationOpenCards ref={cardsBetRef} />
+        {winners}
         <AnimationTiming
           ref={spinnerRef}
           userPositions={usersPositions}
@@ -400,6 +447,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           ref={playerBadgeRef}
           position={position}
         />
+
         <Dealer
           ref={dealerRef}
           dealPositions={usersPositions}
