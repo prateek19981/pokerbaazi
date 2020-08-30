@@ -76,12 +76,14 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
         }
         newOpenList[id] = card
         if (isNumber(time) && time < OPEN_DURATION) {
-          meta.open.setValue(time / OPEN_DURATION)
-          Animated.timing(meta.open, {
-            toValue: 1,
-            duration: OPEN_DURATION - time,
-            useNativeDriver: true,
-          }).start()
+          requestAnimationFrame(() => {
+            meta.open.setValue(time / OPEN_DURATION)
+            Animated.timing(meta.open, {
+              toValue: 1,
+              duration: OPEN_DURATION - time,
+              useNativeDriver: true,
+            }).start()
+          })
         } else {
           meta.open.setValue(1)
         }
