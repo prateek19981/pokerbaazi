@@ -42,7 +42,7 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
     } = props
 
     const anim = useMemo(() => {
-      const move = Animated.multiply(active, dealing).interpolate({
+      const move = dealing.interpolate({
         inputRange: [0, begin, 1],
         outputRange: [0, 0, 1],
       })
@@ -52,7 +52,7 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
       })
 
       const isOpen = Animated.multiply(active, Animated.multiply(moveEnd, open))
-      const translateX = Animated.add(Animated.multiply(move, position.x), Animated.multiply(isOpen, numberSeatCard * 35))
+      const translateX = Animated.add(Animated.multiply(move, position.x), Animated.multiply(isOpen, numberSeatCard * 12.5))
       const translateY = Animated.add(Animated.multiply(move, position.y), Animated.multiply(isOpen, -10))
       const angle = Animated.multiply(move, Animated.subtract(1, isOpen))
       const opacity = Animated.multiply(active, Animated.subtract(1, isOpen))
