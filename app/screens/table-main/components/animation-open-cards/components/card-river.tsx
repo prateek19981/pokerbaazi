@@ -1,7 +1,7 @@
 import React, { useRef, useMemo } from 'react'
 import { Animated } from 'react-native'
 
-import { translateZ, getTransXValue, getY } from './animated'
+import { translateZ, getTransXValue, getY } from '@utils'
 
 import { IconCard } from '@components'
 

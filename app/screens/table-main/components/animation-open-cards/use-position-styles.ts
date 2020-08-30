@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Animated } from 'react-native'
-import { translateZ } from './components/animated'
+import { translateZ } from '@utils'
 import { tableDimensions } from '../../adjuster'
 import { size, scaleRatio, distanceToTable, perspective, steps, marginX } from './animation-open-cards.styles'
 

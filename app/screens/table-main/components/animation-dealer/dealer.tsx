@@ -19,7 +19,7 @@ interface Props {
 
 const MIN_VALUE = 0
 const MAX_VALUE = 100
-const DURATION = 100
+const DURATION = 200
 
 export const Dealer: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
   const { dealPositions } = props
@@ -36,12 +36,7 @@ export const Dealer: React.FunctionComponent<Props> = memo(forwardRef((props: Pr
     outputRange: [0, 1]
   })
 
-  // const opacity = dealAnimation.interpolate({
-  //   inputRange: [MIN_VALUE, MAX_VALUE / 2, MAX_VALUE],
-  //   outputRange: [1, 0, 1]
-  // })
-
-  const deal = () => {
+  const deal = (callBack = undefined) => {
     Animated.timing(dealAnimation, {
       toValue: dealOptions.value,
       duration: DURATION - dealOptions.time,
@@ -71,11 +66,17 @@ export const Dealer: React.FunctionComponent<Props> = memo(forwardRef((props: Pr
       })
     },
     move(time, dealPositionId) {
-      setDealOptions({
-        time,
-        dealPositionId,
-        startAnimationFrom: time,
-        value: MAX_VALUE
+      Animated.timing(dealAnimation, {
+        toValue: 0,
+        duration: DURATION - dealOptions.time,
+        useNativeDriver: true
+      }).start(() => {
+        setDealOptions({
+          time,
+          dealPositionId,
+          startAnimationFrom: time,
+          value: MAX_VALUE
+        })
       })
     }
   }))

@@ -38,11 +38,19 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
   const progressOuter = images.progressOuterGlow
   const progress = images.progress
 
-  const abort = useMemo(() => (callback) => {
-    clearInterval(timer)
-    spinner.setValue(0)
-    callback && callback()
-  }, [])
+  const abort = (callback) => {
+    spinner.setValue(spinnerOptions.maxValue - fadeOut)
+    Animated.timing(spinner, {
+      toValue: spinnerOptions.maxValue,
+      duration: 200,
+      useNativeDriver: true,
+      easing: Easing.quad,
+    }).start(() => {
+      clearInterval(timer)
+      spinner.setValue(0)
+      callback && callback()
+    })
+  }
 
   const spin = (toValue, duration) => {
     Animated.timing(spinner, {
@@ -50,7 +58,10 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
       duration: duration,
       useNativeDriver: true,
       easing: Easing.quad,
-    }).start(() => abort(null))
+    }).start(() => {
+      clearInterval(timer)
+      spinner.setValue(0)
+    })
   }
 
   const fadeAnimation = () => {
@@ -62,6 +73,12 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
     }
     return 0
   }
+
+  const scale = spinner.interpolate({
+    inputRange: [spinnerOptions.maxValue - fadeOut, spinnerOptions.maxValue - 1, spinnerOptions.maxValue],
+    outputRange: [1, 3, 1],
+    extrapolate: 'clamp'
+  })
 
   const rotate = () => {
     const toValue = spinnerOptions.maxValue / 1000
@@ -121,13 +138,18 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
       <Animated.View style={[styles.SpinnerContainer, {
         opacity: fadeAnimation(),
         transform: [
+          { scale },
           { translateX: userPositions[spinnerOptions.userPositionId].x },
           { translateY: userPositions[spinnerOptions.userPositionId].y }
         ]
       }]}>
         <View style={styles.AvatarFilter}/>
         <Text style={styles.ProgressNumber}>{timerValue}</Text>
-        <Animated.View style={[styles.Progress, { opacity: fadeAnimation(), transform: [{ rotate: loaded.current && rotate() }] }]}>
+        <Animated.View style={[styles.Progress, {
+          opacity: fadeAnimation(),
+        }, loaded.current && {
+          transform: [{ rotate: rotate() }]
+        }]}>
           <Image source={progress} style={styles.ProgressImage} resizeMode={'contain'}/>
           <Image source={progressOuter} style={styles.ProgressImage} resizeMode={'contain'}/>
         </Animated.View>
