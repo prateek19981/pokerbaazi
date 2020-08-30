@@ -139,20 +139,33 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           <Button
             title={'Cards Dealt'}
             titleStyle={styles.ButtonTitle}
-            // onPress={() => dealCardsRef.dealCards(0, [{ userPositionId: 2, cards: ['2S', '4S', '5S'] }])}
             onPress={() => dealCardsRef.dealCards(0, [{ userPositionId: 7, cards: ['BK', 'BK', 'BK', 'BK', 'BK'] }, { userPositionId: 3, cards: ['BK', 'BK', 'BK', 'BK', 'BK'] }])}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title={'Open cards'}
+            title={'Dealt 50%'}
             titleStyle={styles.ButtonTitle}
-            onPress={() => dealCardsRef.openCards(0, 5, ['3S', '4S', '5S'])}
+            onPress={() => dealCardsRef.dealCards(1250, [{ userPositionId: 7, cards: ['BK', 'BK', 'BK', 'BK', 'BK'] }, { userPositionId: 3, cards: ['BK', 'BK', 'BK', 'BK', 'BK'] }])}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
           <Button
-            title={'Cards Dealt Reset'}
+            title={'Open'}
+            titleStyle={styles.ButtonTitle}
+            onPress={() => dealCardsRef.openCards(0, 5, ['3S', '4S'])}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title={'Open 50%'}
+            titleStyle={styles.ButtonTitle}
+            onPress={() => dealCardsRef.openCards(250, 5, ['3S', '4S'])}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title={'Reset'}
             titleStyle={styles.ButtonTitle}
             onPress={() => dealCardsRef.resetCards()}
             buttonStyle={styles.Button}
@@ -374,9 +387,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       <View style={styles.Content}>
         <View style={{ position: 'absolute', left: 200 }}>
           <AnimationCardsDealing
-            seatCount={8}
-            cardCount={2}
-            userPositions={usersPositions}
+            numberOfSeats={8}
+            numberOfCards={2}
+            userPositions={userPositions}
             ref={ref => (dealCardsRef = ref)}
           />
         </View>
