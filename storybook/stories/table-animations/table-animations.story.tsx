@@ -23,6 +23,31 @@ export const userPositions = [
   { x: new Animated.Value(122), y: new Animated.Value(10) },
 ]
 
+export const seats = [
+  { x: new Animated.Value(122), y: new Animated.Value(135) },
+  { x: new Animated.Value(-27), y: new Animated.Value(210) },
+  { x: new Animated.Value(-118), y: new Animated.Value(135) },
+  { x: new Animated.Value(-118), y: new Animated.Value(10) },
+  { x: new Animated.Value(-118), y: new Animated.Value(-148) },
+  { x: new Animated.Value(30), y: new Animated.Value(-253) },
+  { x: new Animated.Value(122), y: new Animated.Value(-148) },
+  { x: new Animated.Value(122), y: new Animated.Value(10) },
+]
+const dealCards = [
+  { userPositionId: 5, cards: ['BK', 'BK'] },
+  { userPositionId: 7, cards: ['BK', 'BK'] },
+  { userPositionId: 2, cards: ['BK', 'BK'] },
+  { userPositionId: 3, cards: ['3S', '3S'] },
+  { userPositionId: 8, cards: ['BK', 'BK'] },
+  { userPositionId: 4, cards: ['BK', 'BK'] },
+  { userPositionId: 1, cards: ['BK', 'BK'] }
+]
+
+const center = {
+  x: 200,
+  y: 200,
+}
+
 const gardCount = 16
 const cardsArr = [
   { card: '3S' },
@@ -162,16 +187,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     }
   }
 
-  const dealCards = [
-    { userPositionId: 5, cards: ['BK', 'BK'] },
-    { userPositionId: 7, cards: ['BK', 'BK'] },
-    { userPositionId: 2, cards: ['BK', 'BK'] },
-    { userPositionId: 3, cards: ['3S', '3S'] },
-    { userPositionId: 8, cards: ['BK', 'BK'] },
-    { userPositionId: 4, cards: ['BK', 'BK'] },
-    { userPositionId: 1, cards: ['BK', 'BK'] }
-  ]
-
   return (
     <View style={styles.Container}>
       <ScrollView
@@ -180,6 +195,22 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         style={styles.Buttons}
         horizontal
       >
+        <View style={styles.Column}>
+          <Button
+            title="Winner"
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => startAllAnimations()}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Reset"
+            titleStyle={styles.ButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => winnerReset()}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
         <View style={styles.Column}>
           <Button
             title={'Deal Cards'}
@@ -317,22 +348,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         </View>
         <View style={styles.Column}>
           <Button
-            title="Winner"
-            titleStyle={styles.ButtonTitle}
-            buttonStyle={styles.Button}
-            onPress={() => startAllAnimations()}
-            containerStyle={styles.ButtonContainer}
-          />
-          <Button
-            title="Reset"
-            titleStyle={styles.ButtonTitle}
-            buttonStyle={styles.Button}
-            onPress={() => winnerReset()}
-            containerStyle={styles.ButtonContainer}
-          />
-        </View>
-        <View style={styles.Column}>
-          <Button
             title="Timing"
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
@@ -403,14 +418,13 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         </View>
       </ScrollView>
       <View style={styles.Content}>
-        <View style={{ position: 'absolute', left: 200 }}>
-          <AnimationDealCards
-            numberOfSeats={8}
-            numberOfCards={2}
-            userPositions={userPositions}
-            ref={ref => (dealCardsRef = ref)}
-          />
-        </View>
+        <AnimationDealCards
+          center={center}
+          numberOfSeats={8}
+          numberOfCards={2}
+          userPositions={seats}
+          ref={ref => (dealCardsRef = ref)}
+        />
         <AnimationMoveChips
           ref={chipRef}
           userPositions={userPositions}

@@ -6,7 +6,6 @@ import Props from './animation-deal-cards.props'
 import { styles } from './animation-deal-cards.styles'
 import isNumber from 'lodash/isNumber'
 import get from 'lodash/get'
-import pushNotificationIos from '@react-native-community/push-notification-ios'
 
 const DEALING_DURATION = 2500
 const OPEN_DURATION = 500
@@ -17,7 +16,8 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     const {
       userPositions,
       numberOfSeats,
-      numberOfCards
+      numberOfCards,
+      center,
     } = props
 
     const [opneList, setOpen] = useState([])
@@ -136,6 +136,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
           const cardFace = get(opneList, meta.id)
           return (
             <CardDeal
+              center={center}
               begin={meta.begin}
               dealing={dealing}
               open={meta.open}

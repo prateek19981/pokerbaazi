@@ -3,6 +3,7 @@ import { forwardRef, memo, useMemo } from 'react'
 import { Animated } from 'react-native'
 import { styles } from './card.styles'
 import { IconCard } from '@components'
+import { Device } from '@utils'
 
 interface UserPosition {
   x: Animated.Value,
@@ -18,6 +19,10 @@ interface CardDealProps {
   seatID: number,
   numberSeatCard: number,
   begin: number,
+  center?: {
+    x: number
+    y: number
+  }
 }
 
 export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
@@ -30,6 +35,10 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
       active,
       numberSeatCard,
       begin,
+      center = {
+        x: Device.windowWidth / 2,
+        y: Device.windowHeight / 2,
+      },
     } = props
 
     const anim = useMemo(() => {
@@ -62,6 +71,10 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
       })
 
       return {
+        center: {
+          left: center.x,
+          top: center.y,
+        },
         small: {
           transform: [
             { translateX },
@@ -88,10 +101,10 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
 
     return (
       <>
-        <Animated.View style={[styles.Container, styles.CardSmall, anim.small]}>
+        <Animated.View style={[styles.Container, anim.center, styles.CardSmall, anim.small]}>
           <IconCard style={styles.CardSmall} card={'BK'}/>
         </Animated.View>
-        <Animated.View style={[styles.Container, anim.big]}>
+        <Animated.View style={[styles.Container, anim.center, anim.big]}>
           <IconCard style={styles.CardBig} card={face || 'BK'}/>
         </Animated.View>
       </>

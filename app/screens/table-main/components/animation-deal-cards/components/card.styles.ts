@@ -1,15 +1,16 @@
 import { StyleSheet, ViewStyle, ImageStyle } from 'react-native'
+const scale = 1
 
 export const styles = StyleSheet.create({
   Container: {
-    position: 'absolute'
+    position: 'absolute',
   } as ViewStyle,
   CardBig: {
-    height: 40,
-    width: 30,
+    height: 40 * scale,
+    width: 30 * scale,
   } as ViewStyle,
   CardSmall: {
-    height: 20,
-    width: 15,
+    height: 20 * scale,
+    width: 15 * scale,
   } as ViewStyle
 })

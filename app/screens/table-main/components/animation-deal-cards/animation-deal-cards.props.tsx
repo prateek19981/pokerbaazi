@@ -15,4 +15,8 @@ export default interface AnimationDealCardsProps {
   numberOfSeats: number,
   numberOfCards: number,
   userPositions: UserPosition[],
+  center?: {
+    x: number
+    y: number
+  }
 }
