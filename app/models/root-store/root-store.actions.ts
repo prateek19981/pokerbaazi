@@ -207,6 +207,10 @@ export const rootStoreActions = self => {
     self.appState = value
   }
 
+  const setActiveGameTableId = value => {
+    self.activeGameTableId = value
+  }
+
   return {
     login,
     checkSession,
@@ -220,5 +224,6 @@ export const rootStoreActions = self => {
     getTableConnectorId,
     resetGameTables,
     setAppState,
+    setActiveGameTableId,
   }
 }

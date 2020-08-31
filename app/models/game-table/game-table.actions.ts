@@ -22,19 +22,20 @@ export const tableActions = self => {
         if (data) {
           if (
             self.prvTimerName === data.timerName &&
-            self.timeCounter > data.timeCounter &&
+            self.timeCounter > data.counter &&
             self.prvWhoseTurn === data.whoseTurn
           ) {
             break
+          } else {
+            tableConnector.emit(TABLE_EVENTS.SHOW_SPINNER, {
+              seatId: data.whoseTurn,
+              timerName: data.timerName,
+              time: data.counter,
+            })
+            self.prvTimerName = data.timerName
+            self.timeCounter = data.counter
+            self.prvWhoseTurn = data.whoseTurn
           }
-          tableConnector.emit(TABLE_EVENTS.SHOW_SPINNER, {
-            seatId: data.whoseTurn,
-            timerName: data.timerName,
-            time: data.timeCounter,
-          })
-          self.prvTimerName = data.timerName
-          self.timeCounter = data.timeCounter
-          self.prvWhoseTurn = data.whoseTurn
         }
         break
       case TABLE_METHODS.DEALER_CARDS:
@@ -334,9 +335,10 @@ export const tableActions = self => {
     }
   })
 
-  const leaveSeat = flow(function*(seatId: number, isButtonTriggered: boolean) {
+  const leaveSeat = flow(function*() {
     try {
-      yield tableConnector.leaveSeat(self.roomId, seatId, isButtonTriggered, self.gameType)
+      yield tableConnector.leaveSeat(self.roomId, self.seatId, true, self.gameType)
+      self.isSeated = false
     } catch (err) {
       console.error('Error at leaveSeat() in game-table-model ', err)
     }
