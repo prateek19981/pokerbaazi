@@ -145,6 +145,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
           const cardFace = get(opneList, meta.id)
           return (
             <CardDeal
+              cardsCount={cardsCount}
               center={center}
               begin={meta.begin}
               dealing={dealing}
