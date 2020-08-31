@@ -37,17 +37,14 @@ function startGameResponseHandler(response) {
 
 const getSeatIndices = res => {
   const indices = []
-  const cards = []
+  let cards = []
   const tableIndex = res.tableIndex
   for (const values in Object.values(res.details)) {
-    if (res.details[values].status === 0) {
-      indices.push(Number(res.details[values].tableIndex))
-      if (res.playing) {
-        if (res.details[values].tableIndex === tableIndex) {
-          const userCards = splitCardsUtil(res.details[values].playersCards)
-          cards.push(userCards)
-        }
-      }
+    indices.push(Number(res.details[values].tableIndex))
+    if (res.playing) {
+      const splitCards = res.details[values].playersCards.split(',')
+      const userCards = splitCardsUtil(splitCards)
+      if (userCards[0] !== 'CB') cards = userCards
     }
   }
   return { indices, cards }
