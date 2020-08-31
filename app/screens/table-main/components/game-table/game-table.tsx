@@ -97,7 +97,8 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     }
   })
 
-  const seats = points.map(p => p.playerCards)
+  const seats = points.map(p => p.playerImage)
+  const playerCards = points.map(({ playerCards }) => playerCards)
 
   const {
     dataEvents,
@@ -318,7 +319,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
           <AnimationDealCards
             numberOfSeats={8}
             numberOfCards={2}
-            userPositions={seats}
+            userPositions={playerCards}
             ref={dealCardsRef}
           />
           <AnimationTiming
