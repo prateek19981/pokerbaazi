@@ -27,23 +27,34 @@ const tableTabsButtonActive = require('./assets/table-switch-glow.png')
 
 export interface TableMainProps {
   route?: {
-    params: {
-      roomId: number
-      serverId: number
-      tournamentId: number
-      gameType: number
-      lobbyId: number
+    params?: {
+      roomId?: number
+      serverId?: number
+      tournamentId?: number
+      gameType?: number
+      lobbyId?: number
     }
   }
   themeSettingsVisible: boolean
   tableSettingsVisible: boolean
+  topUpModalData: { isVisible: boolean; tableId: string }
   hideThemeSettings: () => void
   hideTableSettings: () => void
+  hideTopUpModal: (tableId: string) => void
 }
 
 export const TableMain: React.FunctionComponent<TableMainProps> = memo(
   observer(props => {
-    const { route, themeSettingsVisible, tableSettingsVisible, hideThemeSettings, hideTableSettings } = props
+    const {
+      route,
+      themeSettingsVisible,
+      tableSettingsVisible,
+      topUpModalData,
+      hideThemeSettings,
+      hideTableSettings,
+      hideTopUpModal,
+    } = props
+
     const { roomId, serverId, tournamentId, gameType, lobbyId } = route.params
     const store = useStores()
     const navigation = useNavigation()
@@ -140,10 +151,6 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
       setShowGameStats({ tableId, isVisible })
     }, [])
 
-    const showHideTopup = useCallback((tableId = '', isVisible = false) => {
-      setShowTopup({ tableId, isVisible })
-    }, [])
-
     const showHideBuyIn = useCallback((tableId = '', seatId = -1, isVisible = false) => {
       setShowBuyIn({ tableId, seatId, isVisible })
     }, [])
@@ -214,7 +221,6 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
                   index={index}
                   showHidePlayerDetails={showHidePlayerDetails}
                   showHideGameStats={showHideGameStats}
-                  showHideTopup={showHideTopup}
                   showHideBuyIn={showHideBuyIn}
                 />
               )}
@@ -237,9 +243,9 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           tableId={showGameStats && showGameStats.tableId}
         />
         <TableModalTopup
-          visible={showTopup && showTopup.isVisible}
-          onCloseModal={showHideTopup}
-          tableId={showTopup && showTopup.tableId}
+          visible={topUpModalData && topUpModalData.isVisible}
+          onCloseModal={() => hideTopUpModal(topUpModalData && topUpModalData.tableId)}
+          tableId={topUpModalData && topUpModalData.tableId}
         />
 
         <TableModalTourneyRebuy

@@ -28,7 +28,6 @@ export interface GameTableProps {
   tableId: string
   showHidePlayerDetails
   showHideGameStats
-  showHideTopup
   showHideBuyIn
 }
 
@@ -63,7 +62,7 @@ const bankPosition = {
 }
 
 export const GameTable: React.FunctionComponent<GameTableProps> = props => {
-  const { index, tableId, showHidePlayerDetails, showHideGameStats, showHideTopup, showHideBuyIn } = props
+  const { index, tableId, showHidePlayerDetails, showHideGameStats, showHideBuyIn } = props
   const store = useStores()
   const navigation = useNavigation()
   const points = usePlayerPoints(8) // TODO: Substitute this value with the actual number of seats
@@ -116,7 +115,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     hideUserActions,
     showUserRaiseAction,
     showRaiseSlider,
-    hideRaiseSlider
+    hideRaiseSlider,
   } = useDataEvents({ table })
 
   useEffect(() => {
@@ -164,11 +163,6 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     showHideGameStats(tableId, true)
   }).current
 
-  const openTopup = useCallback(() => {
-    table.getUserTopUpAvailability(table.seatId)
-    showHideTopup(tableId, true)
-  }, [table])
-
   const renderTempButtons = () => {
     const buttonStyle = { width: 110, marginVertical: 5, padding: 0 }
     return (
@@ -182,13 +176,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
           marginHorizontal: 50,
         }}
       >
-        {table && table.seatId === -1 ? (
-          <Button title={'Take Seat'} onPress={() => takeSeat(1)} style={buttonStyle} />
-        ) : (
-          <Button title={'Top Up'} onPress={openTopup} style={buttonStyle} />
-        )}
-        {/* <Button title={'Opponent'} onPress={openPlayerDetails} style={buttonStyle} /> */}
-        {/* <Button title={'Game Stats'} onPress={openGameStats} style={buttonStyle} /> */}
+        {table && !table.isSeated && <Button title={'Take Seat'} onPress={() => takeSeat(1)} style={buttonStyle} />}
       </View>
     )
   }
@@ -203,13 +191,13 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
             <>
               <AnimatedPlayerImage
                 key={`image-${index}`}
-                ref={(ref => refs.playerImages.set(ref, index))}
+                ref={ref => refs.playerImages.set(ref, index)}
                 position={playerImage}
                 onPress={() => takeSeat(index)}
               />
               <AnimatedPlayerBadge
                 key={`badge-${index}`}
-                ref={(ref => refs.playerBadges.set(ref, index))}
+                ref={ref => refs.playerBadges.set(ref, index)}
                 position={playerBadge}
               />
             </>
@@ -218,30 +206,15 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
             ref={refs.moveChips}
             userPositions={points.map(({ playerBadge }) => ({
               x: Animated.multiply(playerBadge.x, 0.8),
-              y: Animated.multiply(playerBadge.y, 0.8)
+              y: Animated.multiply(playerBadge.y, 0.8),
             }))}
             bankPosition={bankPosition}
           />
-          <Animated.View style={styles.Point}/>
-          <AnimationDealCards
-            numberOfSeats={8}
-            numberOfCards={2}
-            userPositions={seats}
-            ref={dealCardsRef}
-          />
-          <AnimationTiming
-            ref={timingRef}
-            userPositions={seats}
-          />
-          <AnimationWinner
-            key={`animation-1`}
-            ref={ref => winnerRefs.current.push(ref)}
-            userPositions={seats}
-          />
-          <AnimationDealer
-            ref={dealerRef}
-            dealPositions={seats}
-          />
+          <Animated.View style={styles.Point} />
+          <AnimationDealCards numberOfSeats={8} numberOfCards={2} userPositions={seats} ref={dealCardsRef} />
+          <AnimationTiming ref={timingRef} userPositions={seats} />
+          <AnimationWinner key={`animation-1`} ref={ref => winnerRefs.current.push(ref)} userPositions={seats} />
+          <AnimationDealer ref={dealerRef} dealPositions={seats} />
         </Animated.View>
 
         <AnimatedCircularProgress

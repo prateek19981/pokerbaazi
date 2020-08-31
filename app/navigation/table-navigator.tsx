@@ -13,10 +13,22 @@ const drawerStyle = {
 const drawerContentOptions = {}
 
 const Drawer = createDrawerNavigator()
-
-export function TableNavigator({ route }) {
+interface TableNavigatorProps {
+  route: {
+    params: {
+      roomId: number
+      serverId: number
+      tournamentId: number
+      gameType: number
+      lobbyId: number
+    }
+  }
+}
+export function TableNavigator(props: TableNavigatorProps) {
+  const { route } = props
   const [themeSettingsVisible, setThemeSettingsVisible] = useState(null)
   const [tableSettingsVisible, setTableSettingsVisible] = useState(null)
+  const [topUpModalData, setTopUpModalData] = useState({ tableId: '', isVisible: false })
 
   return (
     <Drawer.Navigator
@@ -26,6 +38,7 @@ export function TableNavigator({ route }) {
         <TableDrawer
           showThemeSettings={() => setThemeSettingsVisible(true)}
           showTableSettings={() => setTableSettingsVisible(true)}
+          showTopUpModal={tableId => setTopUpModalData({ tableId, isVisible: true })}
         />
       )}
     >
@@ -34,6 +47,8 @@ export function TableNavigator({ route }) {
           <TableMain
             themeSettingsVisible={themeSettingsVisible}
             tableSettingsVisible={tableSettingsVisible}
+            topUpModalData={topUpModalData}
+            hideTopUpModal={tableId => setTopUpModalData({ tableId, isVisible: false })}
             hideThemeSettings={() => setThemeSettingsVisible(false)}
             hideTableSettings={() => setTableSettingsVisible(false)}
             {...props}

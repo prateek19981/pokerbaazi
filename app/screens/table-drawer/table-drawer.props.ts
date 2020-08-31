@@ -10,4 +10,5 @@ export interface TableDrawerProps {
   userLevelImageId?: number
   showThemeSettings: () => void
   showTableSettings: () => void
+  showTopUpModal: (tableId: string) => void
 }

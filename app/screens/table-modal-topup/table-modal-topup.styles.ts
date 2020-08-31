@@ -148,6 +148,16 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black18,
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
+    height: 500,
+  },
+  LoaderContainer: {
+    justifyContent: 'center',
+    position: 'absolute',
+    alignItems: 'center',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
   },
   Modal: {
     backgroundColor: colors.palette.transparent,
