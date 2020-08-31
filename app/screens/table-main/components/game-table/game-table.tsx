@@ -171,7 +171,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     dealCardsOpen(openCards)
   }
 
-  const showFoldAvatars = (data) => {
+  const initialCaption = (data) => {
     data.map(
       el => el.caption === 'Fold' && removeBackCards(el)
     )
@@ -198,7 +198,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
       tableConnector.current.on('showCardsOnAvatar', dealCardsOpen)
       tableConnector.current.on('removeBackCards', removeBackCards)
 
-      tableConnector.current.on('showFoldAvatars', showFoldAvatars)
+      tableConnector.current.on('initialCaption', initialCaption)
 
       tableConnector.current.on('showSpinner', showSpinner)
       tableConnector.current.on('stopShowSpinner', stopShowSpinner)
