@@ -13,13 +13,14 @@ export const usePlayerPoints = (numberOfSeats) => {
   const playerPoints = layout[numberOfSeats]
 
   const playerIndexInputRange = new Array(numberOfSeats).fill(0).map((v, i) => i)
-  const playerValueInputRange = new Array(points.length * 2).fill(0).map((v, i) => i).filter((item, i) => i % 10 === 0)
 
-  const playerPointOutputRangeX = playerValueInputRange.map(v => points[(1000 + v) % 1000].x)
-  const playerPointOutputRangeY = playerValueInputRange.map(v => points[(1000 + v) % 1000].y)
+  // const playerValueInputRange = new Array(points.length * 2).fill(0).map((v, i) => i).filter((item, i) => i % 10 === 0)
+  // const playerPointOutputRangeX = playerValueInputRange.map(v => points[(1000 + v) % 1000].x)
+  // const playerPointOutputRangeY = playerValueInputRange.map(v => points[(1000 + v) % 1000].y)
 
-  // const playerPointOutputRangeX = playerValueInputRange.map(v => points[v].x)
-  // const playerPointOutputRangeY = playerValueInputRange.map(v => points[v].y)
+  const playerValueInputRange = new Array(points.length).fill(0).map((v, i) => i)
+  const playerPointOutputRangeX = playerValueInputRange.map(v => points[v].x)
+  const playerPointOutputRangeY = playerValueInputRange.map(v => points[v].y)
 
   // console.log('playerValueInputRange: ', playerValueInputRange)
   // console.log('playerPointOutputRangeX: ', playerPointOutputRangeX)
@@ -27,6 +28,8 @@ export const usePlayerPoints = (numberOfSeats) => {
   const PI = Math.PI
 
   const cardsDistanceFromImage = 35 * Device.tableScale
+  const chipsDistanceFromImage = 50 * Device.tableScale
+  const dealerDistanceFromImage = 75 * Device.tableScale
 
   for (let i = 0; i < playerPoints.length; i++) {
     // Generic base point values
@@ -54,6 +57,7 @@ export const usePlayerPoints = (numberOfSeats) => {
     const playerBadgeY = useRef(Animated.add(playerImageY, 30 * Device.tableScale)).current
 
     // Player cards
+    //
     const playerCardsAngle = seatValue.interpolate({
       inputRange: [0, 500, 500 + 150, 1000 - 150, 999],
       outputRange: [PI, PI, 0, 0, PI],
@@ -61,10 +65,30 @@ export const usePlayerPoints = (numberOfSeats) => {
     const playerCardsX = useRef(Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerCardsAngle), cardsDistanceFromImage))).current
     const playerCardsY = useRef(Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerCardsAngle), cardsDistanceFromImage))).current
 
+    // Player chips
+    //
+    const playerChipsAngle = seatValue.interpolate({
+      inputRange: [0, 150, 350, 500, 650, 850, 1000],
+      outputRange: [-PI / 2, PI, PI, PI / 2, 0, 0, -PI / 2],
+    })
+    const playerChipsX = useRef(Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerCardsAngle), chipsDistanceFromImage))).current
+    const playerChipsY = useRef(Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerCardsAngle), chipsDistanceFromImage))).current
+
+    // Dealer icon
+    //
+    const playerDealerAngle = seatValue.interpolate({
+      inputRange: [0, 150, 350, 500, 650, 850, 1000],
+      outputRange: [-1 * PI / 3, 4 * PI / 3, 2 * PI / 3, -4 * PI / 3, -1 * PI / 3, -1 * PI / 3, PI / 3],
+    })
+    const playerDealerX = useRef(Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerCardsAngle), dealerDistanceFromImage))).current
+    const playerDealerY = useRef(Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerCardsAngle), dealerDistanceFromImage))).current
+
     result.push({
       playerImage: { x: playerImageX, y: playerImageY },
       playerBadge: { x: playerBadgeX, y: playerBadgeY },
       playerCards: { x: playerCardsX, y: playerCardsY },
+      playerChips: { x: playerChipsX, y: playerChipsY },
+      playerDealer: { x: playerDealerX, y: playerDealerY },
     })
   }
 

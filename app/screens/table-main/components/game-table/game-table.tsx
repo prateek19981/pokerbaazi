@@ -98,6 +98,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   })
 
   const seats = points.map(p => p.playerImage)
+  const dealers = points.map(p => p.playerDealer)
   const playerCards = points.map(({ playerCards }) => playerCards)
 
   const {
@@ -255,82 +256,63 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     showHideTopup(tableId, true)
   }, [table])
 
-  const renderTempButtons = () => {
-    const buttonStyle = { width: 110, marginVertical: 5, padding: 0 }
-    return (
-      <View
-        style={{
-          alignItems: 'center',
-          position: 'absolute',
-          bottom: 200,
-          left: 0,
-          right: 0,
-          marginHorizontal: 50,
-        }}
-      >
-        {table && table.seatId === -1 ? (
-          <Button title={'Take Seat'} onPress={() => takeSeat(1)} style={buttonStyle} />
-        ) : (
-          <Button title={'Top Up'} onPress={openTopup} style={buttonStyle} />
-        )}
-        {/* <Button title={'Opponent'} onPress={openPlayerDetails} style={buttonStyle} /> */}
-        {/* <Button title={'Theme'} onPress={openThemeSettings} style={buttonStyle} /> */}
-        {/* <Button title={'Table Settings'} onPress={openTableSettings} style={buttonStyle} /> */}
-        {/* <Button title={'Game Stats'} onPress={openGameStats} style={buttonStyle} /> */}
-      </View>
-    )
-  }
+  // const renderTempButtons = () => {
+  //   const buttonStyle = { width: 110, marginVertical: 5, padding: 0 }
+  //   return (
+  //     <View
+  //       style={{
+  //         alignItems: 'center',
+  //         position: 'absolute',
+  //         bottom: 200,
+  //         left: 0,
+  //         right: 0,
+  //         marginHorizontal: 50,
+  //       }}
+  //     >
+  //       {table && table.seatId === -1 ? (
+  //         <Button title={'Take Seat'} onPress={() => takeSeat(1)} style={buttonStyle} />
+  //       ) : (
+  //         <Button title={'Top Up'} onPress={openTopup} style={buttonStyle} />
+  //       )}
+  //       {/* <Button title={'Opponent'} onPress={openPlayerDetails} style={buttonStyle} /> */}
+  //       {/* <Button title={'Theme'} onPress={openThemeSettings} style={buttonStyle} /> */}
+  //       {/* <Button title={'Table Settings'} onPress={openTableSettings} style={buttonStyle} /> */}
+  //       {/* <Button title={'Game Stats'} onPress={openGameStats} style={buttonStyle} /> */}
+  //     </View>
+  //   )
+  // }
   return (
     <View style={styles.Container}>
       <View style={styles.TableContainer}>
         <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'} />
 
         <Animated.View style={styles.Animations}>
-
-          <Animated.View style={styles.Point}/>
-
-          {points.map((p, i) => (<Animated.View key={`key-${i}`} style={[styles.Point, { transform: [{ translateX: p.playerImage.x }, { translateY: p.playerImage.y }] }] }/>))}
-
           <AnimationOpenCards ref={refs.openCards} />
+          {points.map(({ playerImage }, seatId) => (
+            <AnimatedPlayerImage
+              key={`image-${seatId}`}
+              ref={(ref => refs.playerImages.set(ref, seatId))}
+              position={playerImage}
+              onPress={() => takeSeat(seatId)}
+            />
 
-          {points.map(({ playerImage, playerBadge }, index) => (
-            <>
-              <AnimatedPlayerImage
-                key={`image-${index}`}
-                ref={(ref => refs.playerImages.set(ref, index))}
-                position={playerImage}
-                onPress={() => takeSeat(index)}
-              />
-              <AnimatedPlayerBadge
-                key={`badge-${index}`}
-                ref={(ref => refs.playerBadges.set(ref, index))}
-                position={playerBadge}
-              />
-            </>
+          ))}
+          {points.map(({ playerBadge }, seatId) => (
+            <AnimatedPlayerBadge
+              key={`badge-${seatId}`}
+              ref={(ref => refs.playerBadges.set(ref, seatId))}
+              position={playerBadge}
+            />
           ))}
           <AnimationMoveChips
             ref={refs.moveChips}
-            userPositions={points.map(({ playerBadge }) => ({
-              x: Animated.multiply(playerBadge.x, 0.8),
-              y: Animated.multiply(playerBadge.y, 0.8)
-            }))}
+            userPositions={points.map(({ playerChips }) => playerChips)}
             bankPosition={bankPosition}
-          />
-
-          <AnimationDealCards
-            numberOfSeats={8}
-            numberOfCards={2}
-            userPositions={playerCards}
-            ref={dealCardsRef}
-          />
-          <AnimationTiming
-            ref={timingRef}
-            userPositions={seats}
           />
           {winnerComponents}
           <AnimationDealer
             ref={dealerRef}
-            dealPositions={seats}
+            dealPositions={dealers}
           />
         </Animated.View>
 
@@ -355,9 +337,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
           <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
       </View>
-
-      {renderTempButtons()}
-
+      {/* {renderTempButtons()} */}
       <TableModalPlayerAction
         tableId={tableId}
         visible={showUserActions && !showUserRaiseAction}
