@@ -69,7 +69,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.transparent,
   } as ViewStyle,
 
-  ButtonTitle: {
+  TableButtonTitle: {
     color: colors.palette.grey9E,
     lineHeight: 17,
     fontSize: 12,
@@ -80,7 +80,7 @@ export const styles = StyleSheet.create({
     width: 16,
   } as ViewStyle,
 
-  Icon: {
+  TableRoundButton: {
     marginLeft: 3,
   },
 

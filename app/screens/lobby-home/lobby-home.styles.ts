@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1.5,
   },
-  Icon: {
+  TableRoundButton: {
     height: 24,
     width: 24,
     marginLeft: 24,

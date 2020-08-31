@@ -2,7 +2,6 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-
   Container: {
     flex: 1,
     backgroundColor: colors.palette.green29,
@@ -173,4 +172,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.black,
   },
 
+  SitOutArrow: {
+    color: colors.palette.whiteFF,
+  } as TextStyle,
 })

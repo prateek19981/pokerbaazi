@@ -55,7 +55,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
           <View style={styles.BalanceView}>
             <View style={styles.BuyInContainer}>
               <View style={styles.BuyInRow}>
-                <Image style={styles.Icon} source={buyInSource} />
+                <Image style={styles.TableRoundButton} source={buyInSource}/>
                 <Text style={styles.AmountText}>{buyIn}K</Text>
               </View>
               <Text style={[styles.StaticText, { marginLeft: 11 }]}>Buy in</Text>
@@ -63,7 +63,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
 
             <View style={styles.BalanceContainer}>
               <View style={styles.BalanceRow}>
-                <Image style={styles.Icon} source={buyInSource} />
+                <Image style={styles.TableRoundButton} source={buyInSource}/>
                 <Text style={styles.AmountText}>{balance}K</Text>
               </View>
               <Text style={[styles.StaticText, { marginRight: 11 }]}>Balance</Text>

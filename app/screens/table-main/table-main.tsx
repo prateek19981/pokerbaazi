@@ -1,16 +1,15 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, StatusBar, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { Alert, Image, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { Device, hash } from '@utils'
 import { useStores } from '@models'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import last from 'lodash/last'
-import { LobbyReconnectingLoader } from '@components'
+import { Edge } from 'react-native-safe-area-context'
+import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { styles } from './table-main.styles'
-import { TabBar, GameTable } from './components'
-import Honors from './components/honors/honors'
-import NetInfo from '@react-native-community/netinfo'
+import { colors, Icon } from '@theme'
+import { GameTable } from './components'
+import Reanimated from 'react-native-reanimated'
+import { LobbyReconnectingLoader } from '@components'
+import { Device } from '@utils'
 import {
   TableModalGameTableStats,
   TableModalOpponent,
@@ -22,6 +21,9 @@ import {
 import { observer } from 'mobx-react-lite'
 
 const Tab = createMaterialTopTabNavigator()
+
+const tableTabsButton = require('./assets/table-switch-no-glow.png')
+const tableTabsButtonActive = require('./assets/table-switch-glow.png')
 
 export interface TableMainProps {
   route: {
@@ -35,8 +37,6 @@ export interface TableMainProps {
   }
 }
 
-const getTableName = id => `Table-${id}`
-
 export const TableMain: React.FunctionComponent<TableMainProps> = memo(
   observer(({ route }) => {
     const { roomId, serverId, tournamentId, gameType, lobbyId } = route.params
@@ -45,48 +45,85 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     const tableModals = store.GameTableModalStore
     const navigation = useNavigation()
 
-    const [tablesIds, setTablesIds] = useState([])
-    const [isInternetConnection, setInternetConnection] = useState(true)
-    const [tableIdNavigator, setTableIdNavigator] = useState([1])
+    const [openTables, setOpenTables] = useState([1])
+    const [isConnected, setIsConnected] = useState(true)
+    const [tableId, setTableId] = useState([])
+    const [loading, setLoading] = useState(false)
+
+    const [isCrossFadeAnim, triggerCrossFadeAnim] = useState<boolean>(true)
     const { showOpponentModal, showThemeSettings, showTableSettings, showGameStats, showTopup, showBuyIn } = tableModals
 
-    const self = useRef({
-      timer: null,
-      tablesIds: [],
-    }).current
+    const getTableName = id => `Table-${id}`
 
-    self.tablesIds = tablesIds
+    let edges: Edge[] = ['top', 'right', 'left']
+    if (Device.isIOS) edges = ['right', 'bottom', 'left']
+    if (Device.isIphoneX) edges = ['top', 'right', 'bottom', 'left']
 
-    const joinSimilarDisabled = !store.isLoggedIn || tableIdNavigator.length >= 3
-    const leaveTableDisabled = !store.isLoggedIn || tableIdNavigator.length <= 1
+    // console.log('edges: ', edges)
 
-    useEffect(() => {
-      if (tableIdNavigator.length > 1) navigation.navigate(`Table-${tableIdNavigator.length - 1}`)
-    }, [tableIdNavigator])
+    const canJoinTable = store.isLoggedIn && openTables.length < 3
+    const canLeaveTable = store.isLoggedIn && openTables.length >= 0
 
     useEffect(() => {
-      NetInfo.addEventListener(networkInfo => {
-        setInternetConnection(networkInfo.isConnected && networkInfo.isInternetReachable)
-      })
+      if (openTables.length > 1) navigation.navigate(`Table-${openTables.length - 1}`)
+    }, [openTables])
+
+    const joinTableHandler = async () => {
+      try {
+        const tableConnectionId = store.getTableConnectorId(roomId, tournamentId, serverId, lobbyId)
+        setTableId(prv => [...prv, tableConnectionId])
+
+        await store.initializeGameTable(tableConnectionId, roomId, tournamentId, serverId, lobbyId)
+        setLoading(false)
+      } catch (error) {
+        setLoading(false)
+        console.error('Error at joinPlayerHandler: ', error)
+      }
+    }
+
+    const joinSimilarTableHandler = async () => {
+      const table = Array.from(store.GameTables)[store.GameTables.size - 1][1]
+      const similarTableId = await table.getSimilarTable()
+
+      if (similarTableId) {
+        setTableId(prv => [...prv, similarTableId])
+        setLoading(false)
+      } else {
+        setLoading(false)
+        Alert.alert("Didn't find a similar table")
+      }
+    }
+
+    const handleJoinTable = async () => {
+      if (canJoinTable) {
+        setLoading(true)
+        setOpenTables(tables => [...tables, tables[tables.length - 1] + 1])
+        await joinSimilarTableHandler()
+      }
+    }
+
+    const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
+
+    useEffect(() => {
+      (async () => await joinTableHandler())()
 
       return () => {
-        // store.resetGameTables()
+        store.resetGameTables()
       }
     }, [])
 
-    const leaveTable = index => {
-      try {
-        if (!leaveTableDisabled) {
-          setTableIdNavigator(table => table.filter((ele, idx) => idx !== index))
-        }
-      } catch (error) {
-        console.error('Error from leaveTable: ', error)
+    const handleLeaveTable = index => {
+      if (canLeaveTable) {
+        setOpenTables(tables => tables.filter((ele, idx) => idx !== index))
+        const tableHash = Array.from(store.GameTables)[index][0]
+        store.removeGameTableConnection(tableHash)
       }
     }
 
-    const onCreateSimilarTable = () => {
-      setTableIdNavigator(prv => [...prv, prv[prv.length - 1] * 2])
+    const handleOpenTable = route => {
+      navigation.navigate(route.name)
     }
+
     const showHidePlayerDetails = useRef((tableId = 0, seatId = -1, isOpponent = false) => {
       if (tableId && (seatId || seatId === 0) && seatId !== -1) {
         tableModals.setShowOpponentModal({ tableId, seatId, isOpponent })
@@ -115,57 +152,97 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
       tableModals.setShowBuyIn({ tableId, isVisible: show })
     }, [])
 
-    const iPhoneAdges = Device.isIphoneX ? ['top', 'right', 'bottom', 'left'] : ['right', 'bottom', 'left']
-    return (
-      <>
-        <StatusBar hidden={true} />
-        <SafeAreaView style={styles.Container} edges={Device.isIOS ? iPhoneAdges : ['top', 'right', 'left']}>
-          <Tab.Navigator tabBar={props => <TabBar {...props} onCreateTable={onCreateSimilarTable} />}>
-            {tableIdNavigator.map((tableId, index) => (
-              <Tab.Screen
-                key={`table-${index}`}
-                name={getTableName(index)}
-                initialParams={{
-                  index,
-                  roomId,
-                  serverId,
-                  tournamentId,
-                  gameType,
-                  lobbyId,
-                }}
-                component={GameTable}
-              />
-            ))}
-          </Tab.Navigator>
-          <Honors progressPercents={75} />
-          <TableModalOpponent
-            visible={showOpponentModal && showOpponentModal.isVisible}
-            tableId={showOpponentModal && showOpponentModal.tableId}
-            seatId={showOpponentModal && showOpponentModal.seatId}
-            onCloseModal={showHidePlayerDetails}
-            routeName={'CashGame'}
-            opponent={showOpponentModal && showOpponentModal.isOpponent}
-          />
-          <TableModalTheme visible={showThemeSettings} onCloseModal={showHideThemeSettings} />
-          <TableModalSettings visible={showTableSettings} onCloseModal={showHideTableSettings} />
-          <TableModalGameTableStats
-            visible={showGameStats && showGameStats.isVisible}
-            onCloseModal={showHideGameStats}
-            tableId={showGameStats && showGameStats.tableId}
-          />
-          <TableModalTopup
-            visible={showTopup && showTopup.isVisible}
-            onCloseModal={showHideTopup}
-            tableId={showTopup && showTopup.tableId}
-          />
+    const renderTableTabs = props => {
+      const { state, navigation, position } = props
 
-          <TableModalTourneyRebuy
-            visible={showBuyIn && showBuyIn.isVisible}
-            onCloseModal={showHideBuyIn}
-            tableId={showBuyIn && showBuyIn.tableId}
-          />
-        </SafeAreaView>
-      </>
+      return (
+        <View style={styles.TableTabs}>
+          {state.routes.map((route, index) => {
+            const isFocused = state.index === index
+            const range = state.routes.map((_, i) => i)
+
+            const opacity =
+              range.length <= 1
+                ? 1
+                : Reanimated.interpolate(position, {
+                  inputRange: range,
+                  outputRange: range.map(i => (i === index ? 1 : 0)),
+                })
+
+            return (
+              <TouchableOpacity
+                key={`tab-${index}`}
+                activeOpacity={1}
+                disabled={isFocused}
+                onPress={() => handleOpenTable(route)}
+                style={styles.TableTabsButton}
+              >
+                <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage} />
+                <Reanimated.Image
+                  resizeMode={'contain'}
+                  source={tableTabsButtonActive}
+                  style={[styles.TableTabsButtonImage, { opacity }]}
+                />
+                <Text style={styles.TableTabsButtonTitle}>{`Table ${index + 1}`}</Text>
+              </TouchableOpacity>
+            )
+          })}
+
+          {state.routes.length < 3 && (
+            <TouchableOpacity style={styles.TableTabsButton} onPress={handleJoinTable}>
+              <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage} />
+              <Icon style={styles.TableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
+              <Text style={styles.TableTabsButtonJoinTitle}>Join Similar</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+      )
+    }
+
+    return (
+      <View style={styles.Container}>
+        <StatusBar hidden={true} />
+        <LobbyReconnectingLoader visible={loading} message={'Initializing...'} />
+        <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
+          <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={() => {}}>
+          <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+        </TouchableOpacity>
+        <Tab.Navigator tabBar={renderTableTabs}>
+          {openTables.map((id, index) => (
+            <Tab.Screen key={`table-${index}`} name={getTableName(index)} initialParams={{ index }}>
+              {() => <GameTable tableId={tableId[index]} index={index} />}
+            </Tab.Screen>
+          ))}
+        </Tab.Navigator>
+        <TableModalOpponent
+          visible={showOpponentModal && showOpponentModal.isVisible}
+          tableId={showOpponentModal && showOpponentModal.tableId}
+          seatId={showOpponentModal && showOpponentModal.seatId}
+          onCloseModal={showHidePlayerDetails}
+          routeName={'CashGame'}
+          opponent={showOpponentModal && showOpponentModal.isOpponent}
+        />
+        <TableModalTheme visible={showThemeSettings} onCloseModal={showHideThemeSettings} />
+        <TableModalSettings visible={showTableSettings} onCloseModal={showHideTableSettings} />
+        <TableModalGameTableStats
+          visible={showGameStats && showGameStats.isVisible}
+          onCloseModal={showHideGameStats}
+          tableId={showGameStats && showGameStats.tableId}
+        />
+        <TableModalTopup
+          visible={showTopup && showTopup.isVisible}
+          onCloseModal={showHideTopup}
+          tableId={showTopup && showTopup.tableId}
+        />
+
+        <TableModalTourneyRebuy
+          visible={showBuyIn && showBuyIn.isVisible}
+          onCloseModal={showHideBuyIn}
+          tableId={showBuyIn && showBuyIn.tableId}
+        />
+      </View>
     )
   }),
 )

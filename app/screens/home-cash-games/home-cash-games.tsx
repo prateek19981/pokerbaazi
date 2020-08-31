@@ -64,7 +64,10 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
 
   const getRightComponent = () => (
     <>
-      <IconHeader icon="header-wallet" color={colors.palette.white} size={24} style={[styles.Icon, styles.IconWallet]} />
+      <IconHeader icon="header-wallet"
+        color={colors.palette.white}
+        size={24}
+        style={[styles.TableRoundButton, styles.IconWallet]}/>
       <Tooltip
         containerStyle={styles.DropDownContainer}
         backgroundColor={colors.palette.white}
@@ -73,7 +76,10 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
         height={customProps.dropDownHeight}
         width={customProps.dropDownWidth}
       >
-        <IconHeader icon="header-more" color={colors.palette.white} size={24} style={[styles.Icon, styles.IconMore]} />
+        <IconHeader icon="header-more"
+          color={colors.palette.white}
+          size={24}
+          style={[styles.TableRoundButton, styles.IconMore]}/>
       </Tooltip>
     </>
   )

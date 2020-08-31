@@ -4,18 +4,18 @@ import { Device } from '@utils'
 
 const scale = 1
 
-const height = 20 * scale
-const imageWidth = 16 * scale
-export const chipWidth = 64 * scale
-export const textWidth = chipWidth - imageWidth
+const height = 20 * Device.tableScale
+const imageSize = 16 * Device.tableScale
+export const chipWidth = 64 * Device.tableScale
+export const textWidth = chipWidth - imageSize
 
 const imageMarginLeft = 2
 
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
-    left: Device.windowWidth / 2 - (64 / 2) * scale,
-    top: Device.windowHeight / 2 - (16 + 50) * scale,
+    left: Device.windowWidth / 2 - (64 / 2) * Device.tableScale,
+    top: Device.windowHeight / 2 - (16 + 50) * Device.tableScale,
     flexDirection: 'row',
     overflow: 'hidden',
     borderRadius: height / 2,
@@ -35,13 +35,13 @@ export const styles = StyleSheet.create({
     paddingRight: height / 2,
     textAlign: 'center',
     color: colors.palette.white,
-    fontSize: 12 * scale,
-    lineHeight: 19 * scale,
+    fontSize: 12 * Device.tableScale,
+    lineHeight: 19 * Device.tableScale,
     width: textWidth,
   },
   Image: {
-    width: imageWidth,
-    height: imageWidth,
+    width: imageSize,
+    height: imageSize,
     marginLeft: imageMarginLeft,
   },
 })

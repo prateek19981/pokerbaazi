@@ -1,5 +1,5 @@
-import React, { useRef, FunctionComponent } from 'react'
-import { Dealer } from '../../../app/screens/table-main/components'
+import React, { FunctionComponent, useRef } from 'react'
+import { AnimationDealer } from '../../../app/screens/table-main/components'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { colors } from '@theme'
 import { UseCase } from '../../views'
@@ -34,7 +34,7 @@ export const DealerStory: FunctionComponent = props => {
   return (
     <UseCase text="Dealer">
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <Dealer
+        <AnimationDealer
           ref={dealerRef}
           dealPositions={positionsArray}
         />

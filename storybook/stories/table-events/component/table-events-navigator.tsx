@@ -1,15 +1,14 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { Button } from 'react-native-elements'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { styles } from '../table-events.styles'
 import { Screen } from '../table-events-screen'
 import { colors, Icon } from '@theme'
 import { Story, UseCase } from '../../../views'
-import { hash } from '@utils'
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 const iconSize = 18
@@ -55,7 +54,7 @@ export const TableEvents: React.FunctionComponent = observer(() => {
     const inset = useSafeAreaInsets()
     return (
       <SafeAreaView style={{ backgroundColor: colors.palette.white }} edges={['bottom']}>
-        <View style={styles.TabBarContainer}>
+        <View style={styles.TableTabsContainer}>
           {state.routes.map((route, index) => {
             const { options } = descriptors[route.key]
             const label =

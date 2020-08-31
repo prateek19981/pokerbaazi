@@ -57,14 +57,14 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = (
           <View style={styles.FilterOverlayIconContainer}>
             <LobbyFilterIcon height={10} width={10} style={styles.FilterOverlayIcon}/>
           </View>
-          <Text style={styles.ButtonTitle}>Filter</Text>
+          <Text style={styles.TableButtonTitle}>Filter</Text>
         </TouchableOpacity>
         {/* <FilterButtons filters={filters}/> */}
         <View style={styles.FiltersWrapper}>
           {filters.map((title, index) => {
             const titleColor = buttons[index].value[0].interpolate({
               inputRange: [0, 1],
-              outputRange: [styles.ButtonTitle.color, styles.ButtonTitleChecked.color],
+              outputRange: [styles.TableButtonTitle.color, styles.ButtonTitleChecked.color],
             })
             const borderColor = buttons[index].value[0].interpolate({
               inputRange: [0, 1],
@@ -112,11 +112,14 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = (
               >
                 <Animated.View style={styles.ButtonBackground}>
                   <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
-                    <Animated.Text style={[styles.ButtonTitle, { color: titleColor }]}>
+                    <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>
                       {title}
                     </Animated.Text>
                     <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
-                      <Icon name={'header-cross-filled'} size={12} color={colors.palette.blue04} style={styles.Icon}/>
+                      <Icon name={'header-cross-filled'}
+                        size={12}
+                        color={colors.palette.blue04}
+                        style={styles.TableRoundButton}/>
                     </Animated.View>
                   </Animated.View>
                 </Animated.View>

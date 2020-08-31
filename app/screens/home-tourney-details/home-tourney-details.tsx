@@ -12,7 +12,7 @@ import { styles } from './home-tourney-details.styles'
 import Presets from './home-tourney-details.presets'
 
 import { colors, Icon } from '@theme'
-import { CardView, IconCard, IconHeader, ScreenHeader } from '../../components'
+import { CardView, IconHeader, ScreenHeader } from '../../components'
 
 const satellitesIcon = require('./assets/satellites.png')
 const gameCardsIcon = require('./assets/game-cards.png')
@@ -130,7 +130,10 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       height={customProps.dropDownHeight}
       width={customProps.dropDownWidth}
     >
-      <IconHeader icon="header-question" color={colors.palette.white} size={24} style={[styles.Icon, styles.IconQuestion]} />
+      <IconHeader icon="header-question"
+        color={colors.palette.white}
+        size={24}
+        style={[styles.TableRoundButton, styles.IconQuestion]}/>
     </Tooltip>
   )
 

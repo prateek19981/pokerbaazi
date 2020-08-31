@@ -1,15 +1,6 @@
 import * as React from 'react'
 import { useRef, useState } from 'react'
-import {
-  ActivityIndicator,
-  Animated,
-  FlatList,
-  InteractionManager,
-  Text,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  View,
-} from 'react-native'
+import { ActivityIndicator, Animated, FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { Header } from 'react-native-elements'
 import { useNavigation } from '@react-navigation/native'
@@ -216,7 +207,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
             const titleColor = animatedValue.interpolate({
               inputRange: [0, 1],
-              outputRange: [styles.ButtonTitle.color, styles.ButtonTitleChecked.color],
+              outputRange: [styles.TableButtonTitle.color, styles.ButtonTitleChecked.color],
             })
 
             const borderColor = animatedValue.interpolate({
@@ -259,9 +250,12 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               >
                 <Animated.View style={styles.ButtonBackground}>
                   <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
-                    <Animated.Text style={[styles.ButtonTitle, { color: titleColor }]}>{title}</Animated.Text>
+                    <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</Animated.Text>
                     <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
-                      <Icon name={'header-cross-filled'} style={styles.Icon} color={colors.palette.blue04} size={14}/>
+                      <Icon name={'header-cross-filled'}
+                        style={styles.TableRoundButton}
+                        color={colors.palette.blue04}
+                        size={14}/>
                     </Animated.View>
                   </Animated.View>
                 </Animated.View>

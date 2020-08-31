@@ -1,10 +1,11 @@
 import { StyleSheet } from 'react-native'
 import { colors } from '@theme'
+
 export const styles = StyleSheet.create({
   Container: {
     // flex: 1,
     borderBottomColor: colors.palette.black1A,
-    borderBottomWidth: 1
+    borderBottomWidth: 1,
   },
   Content: {
     flex: 1,
@@ -25,7 +26,7 @@ export const styles = StyleSheet.create({
   ButtonContainer: {
     margin: 4,
   },
-  ButtonTitle: {
+  TableButtonTitle: {
     fontSize: 12,
-  }
+  },
 })

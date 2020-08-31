@@ -122,7 +122,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
               </View>
             </View>
           </View>
-          <View style={styles.ButtonsContainer}>
+          <View style={styles.TableTopButtons}>
             <TouchableOpacity
               onPress={() => navigation.navigate('CashierAddCash')}
               activeOpacity={BUTTON_ACTIVE_OPACITY}
@@ -176,14 +176,15 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
               </View>
             </View>
           </View>
-          <View style={[styles.ButtonsContainer, styles.CommissionBalanceButtons]}>
+          <View style={[styles.TableTopButtons, styles.CommissionBalanceButtons]}>
             <TouchableOpacity
               onPress={() => navigation.navigate('CashierTransferFunds')}
               style={[styles.Button, styles.LeftButton]}
             >
               <Text style={styles.ButtonText}>TRANSFER</Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => navigation.navigate('CashierWithdrawFunds')} style={[styles.Button, styles.RightButton]}>
+            <TouchableOpacity onPress={() => navigation.navigate('CashierWithdrawFunds')}
+              style={[styles.Button, styles.RightButton]}>
               <Text style={styles.ButtonText}>WITHDRAW</Text>
             </TouchableOpacity>
           </View>

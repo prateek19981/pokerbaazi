@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
 
   // header
 
-  Icon: {
+  TableRoundButton: {
     justifyContent: 'flex-start',
     alignItems: 'flex-start',
     height: 32,

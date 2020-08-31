@@ -4,8 +4,6 @@ import { createDrawerNavigator } from '@react-navigation/drawer'
 
 import { TableDrawer, TableMain } from '../screens'
 
-import { colors } from '@theme'
-
 const screenWidth = Device.screenWidth
 
 const drawerStyle = {
@@ -13,12 +11,6 @@ const drawerStyle = {
 }
 
 const drawerContentOptions = {
-  activeTintColor: colors.palette.pinkE9,
-  labelStyle: {
-    fontSize: 14,
-    color: colors.palette.black,
-  },
-
 }
 
 const Drawer = createDrawerNavigator()

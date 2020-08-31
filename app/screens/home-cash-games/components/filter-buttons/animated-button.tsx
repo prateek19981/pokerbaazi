@@ -109,7 +109,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
             </>
           )}
           <Animated.Text
-            style={[styles.ButtonTitle, { color: titleColor }]}
+            style={[styles.TableButtonTitle, { color: titleColor }]}
           >
             {title}
           </Animated.Text>
@@ -117,7 +117,10 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
             <Animated.View
               style={[styles.IconContainer, iconContainerStyle]}
             >
-              <Icon name={'header-cross-filled'} style={styles.Icon} color={colors.palette.blue04} size={14}/>
+              <Icon name={'header-cross-filled'}
+                style={styles.TableRoundButton}
+                color={colors.palette.blue04}
+                size={14}/>
             </Animated.View>
           )}
         </Animated.View>

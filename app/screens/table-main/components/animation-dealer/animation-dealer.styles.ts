@@ -1,5 +1,4 @@
-import { StyleSheet, ImageStyle } from 'react-native'
-import { colors } from '@theme'
+import { ImageStyle, StyleSheet } from 'react-native'
 
 export const styles = StyleSheet.create({
   Dealer: {

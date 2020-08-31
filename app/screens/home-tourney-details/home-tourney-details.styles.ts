@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
   } as ViewStyle,
 
-  Icon: {
+  TableRoundButton: {
     justifyContent: 'flex-start',
     alignItems: 'flex-start',
     height: 32,

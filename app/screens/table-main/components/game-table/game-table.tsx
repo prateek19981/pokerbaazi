@@ -1,27 +1,20 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, View, TouchableOpacity, Image } from 'react-native'
+import { Image, TouchableOpacity, View } from 'react-native'
 import { useStores } from '@models'
-import { AnimatedCircularProgress } from 'react-native-circular-progress'
-import { styles } from './game-table.styles'
-import assets from './assets/table.images'
-import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
+import { AnimatedCircularProgress } from 'react-native-circular-progress'
+import { colors, Icon } from '@theme'
+import { images } from './game-table.images'
+import { styles } from './game-table.styles'
+import { observer } from 'mobx-react-lite'
 import { TableModalPlayerAction, TableModalPlayerRaiseAction } from '@screens'
 import { Button } from 'react-native-elements'
 import { LobbyReconnectingLoader } from '@components'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
-export interface TableProps {
-  route: {
-    params: {
-      index: number
-      roomId: number
-      serverId: number
-      tournamentId: number
-      gameType: number
-      lobbyId: number
-    }
-  }
+export interface GameTableProps {
+  index: number
+  tableId: string
 }
 
 const animationEvent = [
@@ -48,58 +41,29 @@ const animationEvent = [
   'showReBuyModal',
   'showDealerCards',
 ]
+
 interface UserActions {
   callAmount?: number
   check?: boolean
   fold?: boolean
   raised?: { max: number; min: number }
 }
-export const GameTable: React.FunctionComponent<TableProps> = observer(({ route }) => {
-  const { index, roomId, serverId, tournamentId, gameType, lobbyId } = route.params
+
+export const GameTable: React.FunctionComponent<GameTableProps> = props => {
+  const { index, tableId } = props
   const store = useStores()
   const tableModals = store.GameTableModalStore
   const navigation = useNavigation()
-  const [tableId, setTableId] = useState<string>('')
-  const [loading, setLoading] = useState<boolean>(true)
-  const [similarTableFound, setSimilarTableFound] = useState<boolean>(true)
+
   const [showUserActions, setShowUserActions] = useState<boolean>(false)
   const [showUserRaiseAction, setShowUserRaiseAction] = useState<boolean>(false)
+  const [honourProgress, setHonourProgress] = useState<number>(75)
+  const honourPreProgress = useRef(75).current
+
   const userActions = useRef<UserActions>({}).current
   const tableConnector = useRef(null)
-  const timer = useRef(null).current
-  let table = store.GameTables.get(tableId)
+  let table = useRef(null).current
 
-  const joinTableHandler = async () => {
-    try {
-      const tableConnectionId = store.getTableConnectorId(roomId, tournamentId, serverId, lobbyId)
-      setTableId(tableConnectionId)
-      await store.initializeGameTable(tableConnectionId, roomId, tournamentId, serverId, lobbyId)
-      table = store.GameTables.get(tableConnectionId.toString())
-
-      setLoading(false)
-    } catch (error) {
-      setLoading(false)
-      console.error('Error at joinPlayerHandler: ', error)
-    }
-  }
-
-  const joinSimilarTableHandler = async () => {
-    try {
-      const table = Array.from(store.GameTables)[store.GameTables.size - 1][1]
-      const similarTableId = await table.getSimilarTable()
-
-      if (similarTableId) {
-        setTableId(similarTableId)
-        setLoading(false)
-      } else {
-        setLoading(false)
-        setSimilarTableFound(false)
-        Alert.alert("Didn't find a similar table")
-      }
-    } catch (error) {
-      console.error(error)
-    }
-  }
   const userTurnRemainingTimeHandler = data => {
     const userTurn = data && +data.whoseTurn === table.seatId
     if (userTurn) {
@@ -113,6 +77,7 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
     }
     setShowUserActions(userTurn)
   }
+
   const showRaiseSlider = useRef(() => {
     setShowUserRaiseAction(true)
   }).current
@@ -129,23 +94,17 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
   const dataEvents = [{ eventName: 'userTurnRemainingTime', handler: userTurnRemainingTimeHandler }]
 
   useEffect(() => {
-    (async () => {
-      if (index === 0) await joinTableHandler()
-      else await joinSimilarTableHandler()
-    })()
     return () => {
       if (store.isLoggedIn && table) {
         store.removeGameTableConnection(table.identifier)
-      }
-      if (timer) {
-        clearTimeout(timer)
       }
     }
   }, [])
 
   useEffect(() => {
+    table = store.GameTables.get(tableId)
     if (table) {
-      tableConnector.current = store.GameTables.get(tableId).tableConnector
+      tableConnector.current = table.tableConnector
       animationEvent.forEach(event => {
         tableConnector.current.on(event, data => {
           // console.log('Event:', event, JSON.stringify(data))
@@ -155,7 +114,7 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
         tableConnector.current.on(event.eventName, event.handler)
       })
     }
-  }, [table])
+  }, [tableId])
 
   const takeSeat = async seatIndex => {
     await table.reserveSeat(seatIndex, true)
@@ -218,14 +177,31 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
   }
   return (
     <View style={styles.Container}>
-      <View style={styles.BottomMenu}>
-        <TouchableOpacity onPress={() => {}}>
-          <Image style={styles.BottomButton} source={assets.handHistory} />
+      <View style={styles.TableContainer}>
+        <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'} />
+
+        <AnimatedCircularProgress
+          style={styles.StarHonors}
+          rotation={0}
+          size={40}
+          width={2}
+          fill={65}
+          prefill={65}
+          tintColor={colors.palette.yellowPC}
+          backgroundColor={colors.palette.black1A}
+        >
+          {() => <images.StarIcon style={styles.StarImage} />}
+        </AnimatedCircularProgress>
+
+        <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
+          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
-        <TouchableOpacity onPress={() => {}}>
-          <Image style={styles.BottomButton} source={assets.playerChat} />
+
+        <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
+          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
       </View>
+
       {renderTempButtons()}
       <TableModalPlayerAction
         tableId={tableId}
@@ -238,6 +214,7 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
         onRaisePress={showRaiseSlider}
         onCloseModal={hideUserActions}
       />
+
       <TableModalPlayerRaiseAction
         tableId={tableId}
         visible={showUserActions && showUserRaiseAction}
@@ -247,7 +224,6 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
         onRaisePress={hideUserActions}
         onCloseModal={hideRaiseSlider}
       />
-      <LobbyReconnectingLoader visible={loading} message={'Loading Table...'} />
     </View>
   )
-})
+}

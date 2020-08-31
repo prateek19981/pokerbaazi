@@ -1,24 +1,12 @@
-import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  FlatList,
-  Switch,
-  Text,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  View,
-} from 'react-native'
-import { colors, fonts } from '@theme'
+import React, { memo, useEffect, useRef, useState } from 'react'
+import { Animated, TouchableWithoutFeedback, View } from 'react-native'
+import { colors } from '@theme'
 import { RangeSlider, SwipeModal } from '@components'
 import { styles } from './table-modal-player-raise-action.styles'
 import { TableModalPlayerRaiseActionProps } from './table-modal-player-raise-action.props'
-import { getTableSettingsAsync, saveTableSettingsAsync, useStores } from '@models'
+import { useStores } from '@models'
 import { Button, Input } from 'react-native-elements'
-import { UseCase } from '../../../storybook/views'
 import { observer } from 'mobx-react-lite'
-import { opacity } from 'react-native-redash'
-import { Device } from '@utils'
 
 export const TableModalPlayerRaiseAction: React.FunctionComponent<TableModalPlayerRaiseActionProps> = memo(
   observer(props => {
@@ -88,21 +76,21 @@ export const TableModalPlayerRaiseAction: React.FunctionComponent<TableModalPlay
                     title="2x"
                     containerStyle={styles.ButtonCommon}
                     buttonStyle={styles.ButtonRaiseCommon}
-                    titleStyle={styles.ButtonTitle}
+                    titleStyle={styles.TableButtonTitle}
                     onPress={onDoublePress}
                   />
                   <Button
                     title={`2.5x`}
                     containerStyle={styles.ButtonCommon}
                     buttonStyle={styles.ButtonRaiseCommon}
-                    titleStyle={styles.ButtonTitle}
+                    titleStyle={styles.TableButtonTitle}
                     onPress={onTwoAndHalfPress}
                   />
                   <Button
                     title={`3x`}
                     containerStyle={styles.ButtonCommon}
                     buttonStyle={styles.ButtonRaiseCommon}
-                    titleStyle={styles.ButtonTitle}
+                    titleStyle={styles.TableButtonTitle}
                     onPress={onTriplePress}
                   />
                 </View>
@@ -155,7 +143,7 @@ export const TableModalPlayerRaiseAction: React.FunctionComponent<TableModalPlay
                     title="Raise"
                     containerStyle={styles.ButtonRaiseContainer}
                     buttonStyle={styles.ButtonRaise}
-                    titleStyle={styles.ButtonTitle}
+                    titleStyle={styles.TableButtonTitle}
                     onPress={onRaiseRequest}
                   />
                 </View>

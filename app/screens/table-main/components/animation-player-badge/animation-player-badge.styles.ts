@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native'
 import { colors } from '@theme'
-import { tableDimensions } from '../../adjuster'
+import { Device } from '@utils'
 
 export const AVATAR_BASE_RADIUS = 60
-const seatAvatarRadius = AVATAR_BASE_RADIUS * tableDimensions.ratio
+const seatAvatarRadius = AVATAR_BASE_RADIUS * Device.tableScale
 
 export const styles = StyleSheet.create({
   Container: {
@@ -12,10 +12,10 @@ export const styles = StyleSheet.create({
     left: -seatAvatarRadius / 2,
     backgroundColor: colors.palette.black,
     borderColor: colors.palette.grey70,
-    borderRadius: 4 * tableDimensions.ratio,
-    borderWidth: 2 * tableDimensions.ratio,
-    height: 32 * tableDimensions.ratio,
-    width: 64 * tableDimensions.ratio,
+    borderRadius: 4 * Device.tableScale,
+    borderWidth: 2 * Device.tableScale,
+    height: 32 * Device.tableScale,
+    width: 64 * Device.tableScale,
     opacity: 0.85,
   },
   BadgeContainer: {
@@ -26,18 +26,18 @@ export const styles = StyleSheet.create({
 
   BadgeMoney: {
     color: colors.palette.yellow8D,
-    fontSize: 12 * tableDimensions.ratio,
-    lineHeight: 14 * tableDimensions.ratio,
+    fontSize: 12 * Device.tableScale,
+    lineHeight: 14 * Device.tableScale,
   },
   BadgeTitle: {
     color: colors.palette.white,
-    fontSize: 10 * tableDimensions.ratio,
-    lineHeight: 12 * tableDimensions.ratio,
+    fontSize: 10 * Device.tableScale,
+    lineHeight: 12 * Device.tableScale,
   },
   BadgeWrapper: {
     alignItems: 'flex-start',
     backgroundColor: colors.transparent,
-    bottom: 50 * tableDimensions.ratio,
+    bottom: 50 * Device.tableScale,
     height: 60,
     justifyContent: 'flex-end',
     left: -5,
@@ -48,13 +48,13 @@ export const styles = StyleSheet.create({
   LastTurnBadgeText: {
     color: colors.palette.white,
     fontFamily: 'FiraSans-Regular',
-    fontSize: 10 * tableDimensions.ratio,
+    fontSize: 10 * Device.tableScale,
   },
   LastTurnBudge: {
     position: 'absolute',
     backgroundColor: colors.palette.red45,
-    borderRadius: 3 * tableDimensions.ratio,
-    paddingHorizontal: 4 * tableDimensions.ratio,
+    borderRadius: 3 * Device.tableScale,
+    paddingHorizontal: 4 * Device.tableScale,
   },
   Divider: {
     height: 2,

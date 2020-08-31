@@ -1,20 +1,9 @@
 import React, { memo, useEffect, useRef, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  FlatList,
-  Switch,
-  Text,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  View,
-} from 'react-native'
+import { Animated, Easing, View } from 'react-native'
 import { styles } from './table-modal-player-action.styles'
 import { ModalTablePlayerActionProps } from './table-modal-player-action.props'
 import { useStores } from '@models'
 import { Button } from 'react-native-elements'
-import { opacity } from 'react-native-redash'
-import { Device } from '@utils'
 
 export const TableModalPlayerAction: React.FunctionComponent<ModalTablePlayerActionProps> = memo(props => {
   const { tableId, visible, callAmount, check, fold, duration, raised, onCloseModal, onRaisePress } = props
@@ -42,14 +31,17 @@ export const TableModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
     gameTable.gameFoldAction()
     showHideMainActionButtons(false)
   }
+
   const onCallPress = () => {
     gameTable.gameCallAction()
     showHideMainActionButtons(false)
   }
+
   const onCheckPress = () => {
     gameTable.gameCheckAction()
     showHideMainActionButtons(false)
   }
+
   useEffect(() => {
     showHideMainActionButtons(visible)
   }, [visible])
@@ -63,7 +55,7 @@ export const TableModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
               title="Fold"
               containerStyle={styles.ButtonCommon}
               buttonStyle={styles.ButtonFold}
-              titleStyle={styles.ButtonTitle}
+              titleStyle={styles.TableButtonTitle}
               onPress={onFoldPress}
             />
           ) : null}
@@ -72,7 +64,7 @@ export const TableModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
               title={`Call ${callAmount}`}
               containerStyle={styles.ButtonCommon}
               buttonStyle={styles.ButtonCall}
-              titleStyle={styles.ButtonTitle}
+              titleStyle={styles.TableButtonTitle}
               onPress={onCallPress}
             />
           ) : null}
@@ -81,7 +73,7 @@ export const TableModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
               title={`Check`}
               containerStyle={styles.ButtonCommon}
               buttonStyle={styles.ButtonCall}
-              titleStyle={styles.ButtonTitle}
+              titleStyle={styles.TableButtonTitle}
               onPress={onCheckPress}
             />
           ) : null}
@@ -91,7 +83,7 @@ export const TableModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
             title="Raise"
             containerStyle={styles.ButtonCommon}
             buttonStyle={styles.ButtonRaise}
-            titleStyle={styles.ButtonTitle}
+            titleStyle={styles.TableButtonTitle}
             onPress={onRaisePress}
           />
         ) : null}
