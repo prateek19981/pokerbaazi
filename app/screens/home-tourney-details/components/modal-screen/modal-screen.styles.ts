@@ -80,7 +80,7 @@ export const styles = StyleSheet.create({
     height: 50,
     justifyContent: 'center',
     alignItems: 'center',
-
+    marginHorizontal: 30
   } as ViewStyle,
 
   BalanceView: {

@@ -51,6 +51,15 @@ const playSound = async (id: string): Promise<Audio.Sound | void> => {
   }
 }
 
+export const initSounds = async () => {
+  await loadSounds({
+    flop: require('../screens/table-main/components/game-table/assets/sound-flop.mp3'),
+    turn: require('../screens/table-main/components/game-table/assets/sound-turn.mp3'),
+    river: require('../screens/table-main/components/game-table/assets/sound-river.mp3'),
+    win: require('../screens/table-main/components/game-table/assets/sound-win.mp3'),
+  })
+}
+
 export const AudioPlayer = {
   loadSound,
   unloadSounds,

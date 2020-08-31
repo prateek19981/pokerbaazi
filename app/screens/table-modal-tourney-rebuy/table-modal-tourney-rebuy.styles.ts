@@ -68,6 +68,12 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
   },
+  Message: {
+    color: colors.palette.white,
+    textAlign: 'center',
+    fontFamily: fonts.regular,
+    fontSize: 14,
+  },
   BuyInLabelContainer: {
     flexDirection: 'row',
     marginTop: 5,
