@@ -116,20 +116,14 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.grey62,
   } as ViewStyle,
 
-  TotalKOText: {
-    fontSize: 22,
+  TotalKOImage: {
     marginTop: '2%',
-    marginBottom: '20%',
-    fontFamily: fonts.medium,
-    color: colors.palette.yellowFF,
-    textShadowColor: colors.palette.black,
-    textShadowOffset: { width: 4, height: 1 },
-    textShadowRadius: 2,
-  } as TextStyle,
+    marginBottom: Device.isIphoneX ? '25%' : '20%',
+  } as ImageStyle,
 
   KOBlankImage: {
     height: Device.windowHeight / 4.5,
-    width: Device.windowWidth / 2,
+    width: Device.isIphoneX ? Device.windowWidth / 1.7 : Device.windowWidth / 2,
     marginTop: '-20%',
     justifyContent: 'flex-start',
     alignItems: 'center',

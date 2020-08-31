@@ -346,8 +346,8 @@ export const TableModals: Component<TableModalsProps> = memo(
             tableId={tableId}
           />
           <TableModalBounty
-            // titleKey="Bounty"
-            titleKey="Winner"
+            titleKey="Bounty"
+            // titleKey="Winner"
             tourneyBounty={true}
             visible={showBountyPopup}
             place={3}
