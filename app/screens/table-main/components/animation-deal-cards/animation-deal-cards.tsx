@@ -94,6 +94,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     }
 
     const openCards = (time, userPositionId, cards) => {
+      console.log(time, userPositionId, cards)
       const newOpenList = [...opneList]
       cards.forEach((card, index) => {
         const id = (userPositionId + index * numberOfSeats)
