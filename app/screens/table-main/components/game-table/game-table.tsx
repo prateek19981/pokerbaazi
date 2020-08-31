@@ -1,7 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Image, TouchableOpacity, View } from 'react-native'
+import { Animated, Easing, Image, TouchableOpacity, View } from 'react-native'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
+import { AnimationDealCards } from '../animation-deal-cards/animation-deal-cards'
+import { AnimationTiming } from '../animation-timing/animation-timing'
+import { AnimationWinner } from '../animation-winner/animation-winner'
+import { AnimationDealer } from '../animation-dealer/animation-dealer'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors, Icon } from '@theme'
 import { images } from './game-table.images'
@@ -11,6 +15,8 @@ import { TableModalPlayerAction, TableModalPlayerRaiseAction } from '@screens'
 import { Button } from 'react-native-elements'
 import { LobbyReconnectingLoader } from '@components'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { Device, AudioPlayer } from '@utils'
+import { usePlayerPoints } from './import/use-player-points'
 
 export interface GameTableProps {
   index: number
@@ -68,6 +74,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   } = props
   const store = useStores()
   const navigation = useNavigation()
+  const points = usePlayerPoints(8) // TODO: Substitute this value with the actual number of seats
 
   const [showUserActions, setShowUserActions] = useState<boolean>(false)
   const [showUserRaiseAction, setShowUserRaiseAction] = useState<boolean>(false)
@@ -77,6 +84,11 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   const userActions = useRef<UserActions>({}).current
   const tableConnector = useRef(null)
   const table = store.GameTables.get(tableId)
+
+  const dealCardsRef = useRef(null)
+  const timingRef = useRef(null)
+  const winnerRefs = useRef([])
+  const dealerRef = useRef(null)
 
   const userTurnRemainingTimeHandler = data => {
     const userTurn = data && +data.whoseTurn === table.seatId
@@ -106,6 +118,30 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   }).current
 
   const dataEvents = [{ eventName: 'userTurnRemainingTime', handler: userTurnRemainingTimeHandler }]
+
+  // ==================== DEMO
+
+  const seats = points.map(p => p.playerImage)
+
+  const dealCards = [
+    { userPositionId: 5, cards: ['BK', 'BK'] },
+    { userPositionId: 7, cards: ['BK', 'BK'] },
+    { userPositionId: 2, cards: ['BK', 'BK'] },
+    { userPositionId: 3, cards: ['3S', '3S'] },
+    // { userPositionId: 8, cards: ['BK', 'BK'] },
+    { userPositionId: 4, cards: ['BK', 'BK'] },
+    { userPositionId: 1, cards: ['BK', 'BK'] }
+  ]
+
+  useEffect(() => {
+    timingRef.current.showTiming(3000, 0, 12)
+    dealCardsRef.current.dealCards(0, dealCards)
+    winnerRefs.current.forEach((item) => {
+      if (item) item.startWinnerAnimation(0, 1, 100)
+    })
+    dealerRef.current.show(0, 7)
+  }, [])
+  // ==================== END DEMO
 
   useEffect(() => {
     return () => {
@@ -195,6 +231,29 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
       <View style={styles.TableContainer}>
         <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'} />
 
+        <Animated.View style={styles.Animations}>
+          <Animated.View style={styles.Point}/>
+          <AnimationDealCards
+            numberOfSeats={8}
+            numberOfCards={2}
+            userPositions={seats}
+            ref={dealCardsRef}
+          />
+          <AnimationTiming
+            ref={timingRef}
+            userPositions={seats}
+          />
+          <AnimationWinner
+            key={`animation-1`}
+            ref={ref => winnerRefs.current.push(ref)}
+            userPositions={seats}
+          />
+          <AnimationDealer
+            ref={dealerRef}
+            dealPositions={seats}
+          />
+        </Animated.View>
+
         <AnimatedCircularProgress
           style={styles.StarHonors}
           rotation={0}
@@ -208,7 +267,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
           {() => <images.StarIcon style={styles.StarImage} />}
         </AnimatedCircularProgress>
 
-        <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
+        <TouchableOpacity style={styles.ButtonHand} onPress={() => AudioPlayer.playSound('win')}>
           <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
 

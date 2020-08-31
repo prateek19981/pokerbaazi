@@ -14,23 +14,10 @@ const cardImage = require('./assets/card.png')
 
 declare const module
 
-const preloadSounds = async () => {
-  await AudioPlayer.loadSounds({
-    flop: require('./assets/sound-flop.mp3'),
-    turn: require('./assets/sound-turn.mp3'),
-    river: require('./assets/sound-river.mp3'),
-    win: require('./assets/sound-win.mp3'),
-  })
-}
-
 // IMPORTANT: This preloads sounds on application launch,
 // which is probably okay for demo purposes, but not for
 // production. Should reimplement sound preload mechanics
 // and preload sounds before they are expected to be used.
-
-preloadSounds()
-  .then(() => {})
-  .catch(() => {})
 
 const styles = StyleSheet.create({
   AudioButtonsContainer: {

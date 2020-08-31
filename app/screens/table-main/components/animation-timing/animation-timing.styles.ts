@@ -1,5 +1,6 @@
 import { StyleSheet, ViewStyle, TextStyle, ImageStyle } from 'react-native'
 import { colors } from '@theme'
+import { Device } from '@utils'
 
 const seatAvatarRadius = 60
 
@@ -28,6 +29,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     position: 'absolute',
     width: seatAvatarRadius,
+    left: -24 * Device.tableScale + Device.tableWidth / 2,
+    top: -24 * Device.tableScale + Device.tableHeight / 2,
   } as ViewStyle,
 
   Progress: {

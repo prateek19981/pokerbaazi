@@ -21,6 +21,8 @@ const baseTableWidth = 375
 const baseTableHeight = 560
 const baseTableRatio = baseTableWidth / baseTableHeight
 
+let insetTop = 0
+let insetBottom = 0
 let tableShift = 0
 let tableWidth = 0
 let tableHeight = 0
@@ -51,25 +53,16 @@ function initializeTable() {
   const tableHeaderHeight = 60
   const tableFooterHeight = 60
 
-  const topHeight = initialWindowMetrics.insets.top
-  const bottomHeight = isAndroid ? 0 : initialWindowMetrics.insets.bottom
+  insetTop = initialWindowMetrics.insets.top
+  insetBottom = isAndroid ? 0 : initialWindowMetrics.insets.bottom
 
-  const availableHeight = screenHeight - topHeight - bottomHeight - tableHeaderHeight - tableFooterHeight
-  const screenRatio = screenWidth / availableHeight
+  const availableHeight = screenHeight - insetTop - insetBottom - tableHeaderHeight - tableFooterHeight
 
-  // Case when we fit-by-width and available height is excessive
   tableWidth = screenWidth
   tableHeight = screenWidth / baseTableRatio
   tableRatio = baseTableRatio
   tableScale = tableHeight / baseTableHeight
-  tableShift = screenHeight / 2 - tableHeight / 2
-
-  // // Case when we fit-by-height and available width is excessive
-  // if (screenRatio > baseTableRatio) {
-  //   tableWidth = screenHeight * baseTableRatio
-  //   tableHeight = screenHeight
-  //   tableScale = tableHeight / baseTableHeight
-  // }
+  tableShift = insetTop + tableHeaderHeight + availableHeight / 2 - tableHeight / 2
 }
 
 export function updateConstants(dimensions: any) {
@@ -106,6 +99,8 @@ export const Device = {
 
   getAndroidVersion: () => { return isAndroid ? parseInt(Platform.Version as string, 10) : undefined },
 
+  get insetTop() { return insetTop },
+  get insetBottom() { return insetBottom },
   get tableShift() { return tableShift },
   get tableWidth() { return tableWidth },
   get tableHeight() { return tableHeight },

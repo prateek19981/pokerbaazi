@@ -1,5 +1,6 @@
 import { StyleSheet, ViewStyle, ImageStyle, TextStyle } from 'react-native'
 import { colors } from '@theme'
+import { Device } from '@utils'
 
 const height = 60
 const width = 60
@@ -7,8 +8,8 @@ const width = 60
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
-    left: -width / 2,
-    top: -height / 2,
+    left: (-width / 2) * Device.tableScale + Device.tableWidth / 2,
+    top: (-height / 2) * Device.tableScale + Device.tableHeight / 2,
     width,
     height,
   } as ViewStyle,

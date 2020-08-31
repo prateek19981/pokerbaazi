@@ -36,10 +36,9 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
       active,
       numberSeatCard,
       begin,
-      cardsCount,
       center = {
-        x: Device.windowWidth / 2,
-        y: Device.windowHeight / 2,
+        x: -7.5 * Device.tableScale + Device.tableWidth / 2,
+        y: -10 * Device.tableScale + Device.tableHeight / 2,
       },
     } = props
 

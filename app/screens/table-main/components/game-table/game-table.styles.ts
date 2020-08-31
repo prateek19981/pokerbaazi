@@ -4,13 +4,31 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
+    // width: '100%',
+    // height: '100%',
     flex: 1,
     backgroundColor: colors.palette.black1A,
   } as ViewStyle,
 
+  Animations: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+  } as ViewStyle,
+
+  Point: {
+    position: 'absolute',
+    width: 5 * Device.tableScale,
+    height: 5 * Device.tableScale,
+    borderRadius: 5 * Device.tableScale,
+    marginLeft: -2.5 * Device.tableScale + Device.tableWidth / 2,
+    marginTop: -2.5 * Device.tableScale + Device.tableHeight / 2,
+    backgroundColor: colors.palette.whiteFF,
+  } as ViewStyle,
+
   StarHonors: {
     position: 'absolute',
-    top: 10 * Device.tableScale,
+    top: 45 * Device.tableScale,
     right: 10 * Device.tableScale,
     height: 40 * Device.tableScale,
     width: 40 * Device.tableScale,
@@ -53,7 +71,7 @@ export const styles = StyleSheet.create({
     width: Device.tableWidth,
     height: Device.tableHeight,
     marginTop: Device.tableShift,
-    // backgroundColor: 'red',
+    padding: 20, // Use this to control the size of a table image
   } as ViewStyle,
 
   TableBackground: {
