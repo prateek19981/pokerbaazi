@@ -104,7 +104,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
   // ==================== DEMO
 
-  const seats = points.map(p => p.playerImage)
+  const seats = points.map(p => p.playerCards)
 
   const dealCards = [
     { userPositionId: 5, cards: ['BK', 'BK'] },
@@ -167,7 +167,9 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
         <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'}/>
 
         <Animated.View style={styles.Animations}>
-          <Animated.View style={styles.Point}/>
+
+          {points.map((p, i) => (<Animated.View key={`key-${i}`} style={[styles.Point, { transform: [{ translateX: p.playerImage.x }, { translateY: p.playerImage.y }] }] }/>))}
+
           <AnimationDealCards
             numberOfSeats={8}
             numberOfCards={2}

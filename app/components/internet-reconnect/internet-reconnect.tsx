@@ -5,7 +5,7 @@ import { ActivityIndicator, Image, Text, View, Animated, Easing } from 'react-na
 import { styles } from './internet-reconnect.styles'
 import { colors, Icon } from '@theme'
 import { LobbyReconnectingLoaderProps } from './internet-reconnect.props'
-import { SwipeModal } from '..'
+import { SwipeModal } from '../swipe-modal/swipe-modal'
 
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
