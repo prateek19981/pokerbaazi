@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
@@ -21,25 +21,19 @@ import LeaveSeatIcon from './assets/leave-seat.svg'
 const userLevel = require('./assets/user-level.png')
 const checkboxIcon = require('./assets/checkbox.png')
 
-const itemsForCheckboxList = [
-  { name: 'Auto Re-buy', isActive: false },
-  { name: 'Auto 2x Re-buy', isActive: false },
-  { name: 'Auto Add-on', isActive: false },
-  { name: 'Straddle', isActive: false },
-  { name: 'Run it Twice', isActive: false },
-  { name: 'Exit Next Hard', isActive: false },
-  { name: 'Auto Ready', isActive: false },
-]
-
 export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(props => {
   const rootStore = useStores()
   const navigation = useNavigation()
-
-  // const activeScreenIndex: number = props.state.routes[0].state.index
-
+  const table = rootStore.GameTables.get(rootStore.activeGameTableId)
+  const activeGameTableId = rootStore.activeGameTableId
   const [isShowDropDown, triggerDropDown] = useState(false)
-  const [itemsList, setActiveItems] = useState(itemsForCheckboxList)
+  const isTournament = false
+  const isOFC = false
+  const { isSeated } = table || {}
 
+  const [itemsList, setActiveItems] = useState([])
+
+  const { showThemeSettings, showTableSettings, showTopUpModal } = props
   const updateActiveItems = index => {
     const copyList = [...itemsList]
     copyList[index].isActive = !itemsList[index].isActive
@@ -51,22 +45,52 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
     screen && navigation.navigate(screen, params)
   }
 
-  async function leaveSeatHandler() {
-    // console.log(activeScreenIndex, rootStore.GameTables.size)
-    // const tableId = Array.from(rootStore.GameTables)[activeScreenIndex][0]
-    const table = rootStore.GameTables.get(rootStore.activeGameTableId)
-    await table.leaveSeat()
-    navigation.dispatch(DrawerActions.closeDrawer())
-  }
-
   async function exitTableHandler(screen = null, params = {}) {
-    // const tableId = Array.from(rootStore.GameTables)[activeScreenIndex][0]
     const table = rootStore.GameTables.get(rootStore.activeGameTableId)
     await table.quit()
     rootStore.removeGameTableConnection(rootStore.activeGameTableId)
     navigation.dispatch(DrawerActions.closeDrawer())
     screen && navigation.navigate(screen, params)
   }
+
+  const onThemeSettingsPress = () => {
+    navigation.dispatch(DrawerActions.closeDrawer())
+    showThemeSettings && showThemeSettings()
+  }
+
+  const leaveSeatHandler = () => {
+    navigation.dispatch(DrawerActions.closeDrawer())
+    table.leaveSeat()
+  }
+
+  const onTableSettingsPress = () => {
+    navigation.dispatch(DrawerActions.closeDrawer())
+    showTableSettings && showTableSettings()
+  }
+
+  const onTopUpPress = () => {
+    navigation.dispatch(DrawerActions.closeDrawer())
+    showTopUpModal && showTopUpModal(activeGameTableId)
+  }
+
+  useEffect(() => {
+    if (isSeated) {
+      const itemsForCheckboxList = []
+      if (isTournament) {
+        itemsForCheckboxList.push(
+          { name: 'Auto Re-buy', isActive: false },
+          { name: 'Auto 2x Re-buy', isActive: false },
+          { name: 'Auto Add-on', isActive: false },
+        )
+      } else if (isOFC) {
+        itemsForCheckboxList.push({ name: 'Exit Next Hard', isActive: false }, { name: 'Auto Ready', isActive: false })
+      } else {
+        table.straddle && itemsForCheckboxList.push({ name: 'Straddle', isActive: false })
+        table.rit && itemsForCheckboxList.push({ name: 'Run it Twice', isActive: false })
+      }
+      setActiveItems(itemsForCheckboxList)
+    }
+  }, [isSeated])
 
   return (
     <SafeAreaView
@@ -94,26 +118,31 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
           <Icon name={'table-drawer-back-to-lobby'} color={colors.palette.white} size={20} />
           <Text style={styles.MenuItemText}>Back to Lobby</Text>
         </TouchableOpacity>
+        {isSeated ? (
+          <TouchableOpacity onPress={leaveSeatHandler} style={styles.Button}>
+            <LeaveSeatIcon color={colors.palette.white} height={20} />
+            <Text style={styles.MenuItemText}>Leave Seat</Text>
+          </TouchableOpacity>
+        ) : null}
 
-        <TouchableOpacity onPress={leaveSeatHandler} style={styles.Button}>
-          <LeaveSeatIcon color={colors.palette.white} height={20} />
-          <Text style={styles.MenuItemText}>Leave Seat</Text>
-        </TouchableOpacity>
+        {isSeated ? (
+          <TouchableOpacity onPress={onTopUpPress} style={styles.Button}>
+            <TopUpIcon color={colors.palette.white} height={20} />
+            <Text style={styles.MenuItemText}>Top up</Text>
+          </TouchableOpacity>
+        ) : null}
 
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}>
-          <TopUpIcon color={colors.palette.white} height={20} />
-          <Text style={styles.MenuItemText}>Top up</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}>
-          <ReBuyIcon color={colors.palette.white} height={20} />
-          <Text style={styles.MenuItemText}>Rebuy</Text>
-        </TouchableOpacity>
+        {isTournament ? (
+          <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}>
+            <ReBuyIcon color={colors.palette.white} height={20} />
+            <Text style={styles.MenuItemText}>Rebuy</Text>
+          </TouchableOpacity>
+        ) : null}
 
         <TouchableOpacity onPress={() => triggerDropDown(!isShowDropDown)} style={styles.DrawerRowContainer}>
           <View style={styles.RightRowContainer}>
             <StepAwayIcon color={colors.palette.white} height={20} />
-            <Text style={styles.MenuItemText}>Sit Out</Text>
+            <Text style={styles.MenuItemText}>Step Away</Text>
           </View>
           <View style={styles.LeftRowContainer}>
             {!isShowDropDown ? (
@@ -135,38 +164,39 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
           </View>
         )}
 
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}>
+        <TouchableOpacity onPress={onTableSettingsPress} style={styles.Button}>
           <Icon name={'table-drawer-table-settings'} color={colors.palette.white} size={20} />
           <Text style={styles.MenuItemText}>Table Settings</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}>
+        <TouchableOpacity onPress={onThemeSettingsPress} style={styles.Button}>
           <Icon name={'table-drawer-table-themes'} color={colors.palette.white} size={20} />
           <Text style={styles.MenuItemText}>Table Themes</Text>
         </TouchableOpacity>
 
         <Divider style={styles.Divider} />
 
-        {itemsList.map((item, index) => {
-          return (
-            <TouchableOpacity
-              onPress={() => updateActiveItems(index)}
-              key={`item-${index}`}
-              style={styles.DrawerRowContainer}
-            >
-              <View style={styles.RightRowContainer}>
-                <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
-                <Text style={styles.MenuItemText}>{item.name}</Text>
-              </View>
-              <View style={styles.LeftRowContainer}>
-                <Image
-                  style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-                  source={checkboxIcon}
-                />
-              </View>
-            </TouchableOpacity>
-          )
-        })}
+        {isSeated &&
+          itemsList.map((item, index) => {
+            return (
+              <TouchableOpacity
+                onPress={() => updateActiveItems(index)}
+                key={`item-${index}`}
+                style={styles.DrawerRowContainer}
+              >
+                <View style={styles.RightRowContainer}>
+                  <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
+                  <Text style={styles.MenuItemText}>{item.name}</Text>
+                </View>
+                <View style={styles.LeftRowContainer}>
+                  <Image
+                    style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                    source={checkboxIcon}
+                  />
+                </View>
+              </TouchableOpacity>
+            )
+          })}
         <Divider style={styles.Divider} />
         <TouchableOpacity onPress={() => exitTableHandler('LobbyNavigator')} style={styles.Button}>
           <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />

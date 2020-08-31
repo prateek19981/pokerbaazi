@@ -29,8 +29,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     position: 'absolute',
     width: seatAvatarRadius,
-    left: -24 * Device.tableScale + Device.tableWidth / 2,
-    top: -24 * Device.tableScale + Device.tableHeight / 2,
+    left: -30 * Device.tableScale + Device.tableWidth / 2,
+    top: -30 * Device.tableScale + Device.tableHeight / 2,
   } as ViewStyle,
 
   Progress: {

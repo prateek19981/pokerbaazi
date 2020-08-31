@@ -8,7 +8,7 @@ const seatAvatarRadius = AVATAR_BASE_RADIUS * Device.tableScale
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
-    top: Device.tableHeight / 2 - seatAvatarRadius / 2,
+    top: Device.tableHeight / 2,
     left: Device.tableWidth / 2 - seatAvatarRadius / 2,
     backgroundColor: colors.palette.black,
     borderColor: colors.palette.grey70,

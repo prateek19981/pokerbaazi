@@ -1,4 +1,6 @@
-import { useRef, useState, useCallback } from 'react'
+import { useRef, useState, useCallback, useEffect } from 'react'
+import { onSnapshot } from 'mobx-state-tree'
+import get from 'lodash/get'
 
 const useRefs = (initialValue = []) => {
   const refs = useRef(initialValue).current
@@ -23,7 +25,7 @@ interface UserActions {
     check?: boolean
     fold?: boolean
     raised?: { max: number; min: number }
-  }
+}
 
 export const useDataEvents = ({ table }) => {
   const [showUserActions, setShowUserActions] = useState<boolean>(false)
@@ -92,6 +94,31 @@ export const useDataEvents = ({ table }) => {
     }
   }
 
+  useEffect(() => {
+    if (!!table && table.seatInfoDataList) {
+      onSnapshot(table.seatInfoDataList, newSnapshopt => {
+        if (newSnapshopt) {
+          newSnapshopt.forEach((user) => {
+            playerImagesRefs.get(user.seatId).setUser(0, user)
+            playerBadgesRefs.get(user.seatId).setUser(0, user)
+          })
+        }
+      })
+    }
+  }, [get(table, 'seatInfoDataList')])
+
+  const onResetUserActionBadge = (params) => {
+    // console.tron.log('onResetUserActionBadge', params)
+  }
+
+  const onInitialCaption = (params) => {
+    // console.tron.log('onInitialCaption', params)
+  }
+
+  const onShiftSeats = (params) => {
+    // console.tron.log('params', params)
+  }
+
   const dataEvents = [{
     eventName: 'userTurnRemainingTime',
     handler: userTurnRemainingTimeHandler
@@ -107,6 +134,15 @@ export const useDataEvents = ({ table }) => {
   }, {
     eventName: 'resetGameTableConfig',
     handler: onResetGameTableConfig,
+  }, {
+    eventName: 'shiftSeats',
+    handler: onShiftSeats,
+  }, {
+    eventName: 'resetUserActionBadge',
+    handler: onResetUserActionBadge,
+  }, {
+    eventName: 'initialCaption',
+    handler: onInitialCaption,
   }]
 
   return {
