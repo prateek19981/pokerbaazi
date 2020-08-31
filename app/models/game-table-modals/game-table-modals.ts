@@ -7,6 +7,12 @@ const OpponentModalModel = types.model('PlayersCount').props({
   isOpponent: types.maybeNull(types.boolean),
   isVisible: false,
 })
+const BuyInModalModel = types.model('GameTableModalsCommon').props({
+  tableId: types.maybeNull(types.string),
+  seatId: -1,
+  isVisible: types.maybeNull(types.boolean),
+})
+
 const GameTableModalsCommonModel = types
   .model('GameTableModalsCommon')
   .props({ tableId: types.maybeNull(types.string), isVisible: types.maybeNull(types.boolean) })
@@ -19,7 +25,7 @@ export const GameTableModalsModel = types
     showTableSettings: false,
     showGameStats: types.optional(types.maybeNull(GameTableModalsCommonModel), null),
     showTopup: types.optional(types.maybeNull(GameTableModalsCommonModel), null),
-    showBuyIn: types.optional(types.maybeNull(GameTableModalsCommonModel), null),
+    showBuyIn: types.optional(types.maybeNull(BuyInModalModel), null),
   })
   .actions(self => ({
     setShowOpponentModal(value) {
@@ -61,6 +67,7 @@ export const GameTableModalsModel = types
       self.showBuyIn = {
         tableId: value && value.tableId + '',
         isVisible: value && value.isVisible,
+        seatId: value && value.seatId,
       }
     },
   }))

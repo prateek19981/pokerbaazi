@@ -62,7 +62,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
   const userActions = useRef<UserActions>({}).current
   const tableConnector = useRef(null)
-  let table = useRef(null).current
+  const table = store.GameTables.get(tableId)
 
   const userTurnRemainingTimeHandler = data => {
     const userTurn = data && +data.whoseTurn === table.seatId
@@ -102,12 +102,11 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   }, [])
 
   useEffect(() => {
-    table = store.GameTables.get(tableId)
     if (table) {
       tableConnector.current = table.tableConnector
       animationEvent.forEach(event => {
         tableConnector.current.on(event, data => {
-          // console.log('Event:', event, JSON.stringify(data))
+          console.log('Event:', event, JSON.stringify(data))
         })
       })
       dataEvents.forEach(event => {
@@ -116,18 +115,15 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     }
   }, [tableId])
 
-  const takeSeat = async seatIndex => {
-    await table.reserveSeat(seatIndex, true)
-
-    if (table.isReserved) {
-      await table.joinGame(seatIndex, table.minBuyIn, false)
-    }
+  const takeSeat = async seatId => {
+    seatId = 1
+    table.reserveSeat(seatId, true)
+    tableModals.setShowBuyIn({ tableId, seatId, isVisible: true })
   }
 
   // console.log('GameTable - RENDER', table && table.seatId)
   const openPlayerDetails = useCallback(
     (seatId = 1) => {
-      console.log(table.seatInfoDataList)
       if (table.seatInfoDataList.length) {
         seatId = table.seatInfoDataList[0].seatId
         tableModals.setShowOpponentModal({ tableId, seatId, isOpponent: table.seatId !== seatId })
@@ -143,22 +139,31 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     tableModals.setShowTableSettings(true)
   }).current
 
-  const openGameStats = useCallback(() => {
+  const openGameStats = useRef(() => {
     tableModals.setShowGameStats({ tableId, isVisible: true })
-  }, [table])
+  }).current
 
-  const openTopup = useCallback(() => {
+  const openTopup = useRef(() => {
     tableModals.setShowTopup({ tableId, isVisible: true })
-  }, [table])
+  }).current
 
-  const openBuyIn = useCallback(() => {
-    tableModals.setShowBuyIn({ tableId, isVisible: true })
-  }, [table])
+  const openBuyIn = useRef(() => {
+    tableModals.setShowBuyIn({ tableId, seatId: 1, isVisible: true })
+  }).current
 
   const renderTempButtons = () => {
-    const buttonStyle = { width: 150, marginVertical: 5 }
+    const buttonStyle = { width: 110, marginVertical: 5, padding: 0 }
     return (
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-evenly' }}>
+      <View
+        style={{
+          flexDirection: 'row',
+          flexWrap: 'wrap',
+          justifyContent: 'space-evenly',
+          position: 'absolute',
+          bottom: 200,
+          marginHorizontal: 50,
+        }}
+      >
         <Button
           title={'Take Seat'}
           onPress={() => {

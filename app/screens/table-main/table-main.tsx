@@ -133,11 +133,11 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     }).current
 
     const showHideThemeSettings = useRef((show = false) => {
-      tableModals.setShowThemeSettings(show)
+      tableModals.setShowThemeSettings(show === true)
     }).current
 
     const showHideTableSettings = useRef((show = false) => {
-      tableModals.setShowTableSettings(show)
+      tableModals.setShowTableSettings(show === true)
     }).current
 
     const showHideGameStats = useCallback((tableId = '', show = false) => {
@@ -148,8 +148,8 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
       tableModals.setShowTopup({ tableId, isVisible: show })
     }, [])
 
-    const showHideBuyIn = useCallback((tableId = '', show = false) => {
-      tableModals.setShowBuyIn({ tableId, isVisible: show })
+    const showHideBuyIn = useCallback((tableId = '', seatId = -1, show = false) => {
+      tableModals.setShowBuyIn({ tableId, seatId, isVisible: show })
     }, [])
 
     const renderTableTabs = props => {
@@ -241,6 +241,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           visible={showBuyIn && showBuyIn.isVisible}
           onCloseModal={showHideBuyIn}
           tableId={showBuyIn && showBuyIn.tableId}
+          seatId={showBuyIn && showBuyIn.seatId}
         />
       </View>
     )
