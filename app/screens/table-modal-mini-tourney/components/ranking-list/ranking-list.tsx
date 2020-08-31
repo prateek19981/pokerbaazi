@@ -2,6 +2,7 @@ import React, { FunctionComponent as Component } from 'react'
 import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './ranking-list.styles'
 import { RankingListProps } from './ranking-list.props'
+import { observer, useObserver } from 'mobx-react-lite'
 import { useStores } from '@models'
 
 export const RankingList: Component<RankingListProps> = props => {
@@ -41,15 +42,18 @@ export const RankingList: Component<RankingListProps> = props => {
     )
   }
 
-  return (
-    <FlatList
-      data={playerEntriesList}
-      keyExtractor={item => item.userName}
-      renderItem={renderItems}
-      ListHeaderComponent={() => <ListHeader />}
-      ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
-      initialNumToRender={8}
-      style={styles.ListContainer}
-    />
-  )
+  return useObserver(() => {
+    return (
+      <FlatList
+        data={playerEntriesList}
+        keyExtractor={item => item.userName}
+        renderItem={renderItems}
+        ListHeaderComponent={() => <ListHeader />}
+        ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
+        initialNumToRender={8}
+        extraData={playerEntriesList.length}
+        style={styles.ListContainer}
+      />
+    )
+  })
 }

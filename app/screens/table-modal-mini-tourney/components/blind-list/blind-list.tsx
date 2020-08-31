@@ -3,6 +3,7 @@ import { View, Text, FlatList, TouchableOpacity } from 'react-native'
 import { styles } from './blind-list.styles'
 import { useStores } from '@models'
 import { addKLCToNumber } from '@utils'
+import { useObserver } from 'mobx-react-lite'
 
 export interface GameTableBlindListProps {
 }
@@ -43,7 +44,7 @@ export const BlindList: Component<GameTableBlindListProps> = () => {
     )
   }
 
-  return (
+  return useObserver(() => (
     <FlatList
       data={stakeDetails}
       renderItem={renderItems}
@@ -51,7 +52,8 @@ export const BlindList: Component<GameTableBlindListProps> = () => {
       keyExtractor={item => item.level.toString()}
       ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
       initialNumToRender={8}
+      extraData={stakeDetails.length}
       style={styles.ListContainer}
     />
-  )
+  ))
 }

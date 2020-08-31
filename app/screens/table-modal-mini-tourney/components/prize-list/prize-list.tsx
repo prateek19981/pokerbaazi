@@ -50,6 +50,7 @@ export const PrizeList: Component<GameTablePrizeListProps> = props => {
       ListHeaderComponent={() => <ListHeader />}
       ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
       initialNumToRender={8}
+      extraData={list.length}
       style={styles.ListContainer}
     />
   ))
