@@ -6,6 +6,7 @@ import { TableModalPlayerAction } from './../../../table-modal-player-action/tab
 import { TableModalPlayerRaiseAction } from './../../../table-modal-player-raise-action/table-modal-player-raise-action'
 import { AnimationDealCards } from '../animation-deal-cards/animation-deal-cards'
 import { AnimationTiming } from '../animation-timing/animation-timing'
+import { AnimationWinner } from '../animation-winner/animation-winner'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors, Icon } from '@theme'
 import { images } from './game-table.images'
@@ -86,6 +87,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
   const dealCardsRef = useRef(null)
   const timingRef = useRef(null)
+  const winnerRefs = useRef([])
 
   let table = useRef(null).current
 
@@ -132,6 +134,9 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   useEffect(() => {
     timingRef.current.showTiming(3000, 0, 12)
     dealCardsRef.current.dealCards(0, dealCards)
+    winnerRefs.current.forEach((item) => {
+      if (item) item.startWinnerAnimation(0, 0, 100)
+    })
   }, [])
 
   useEffect(() => {
@@ -193,6 +198,11 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
           />
           <AnimationTiming
             ref={timingRef}
+            userPositions={seats}
+          />
+          <AnimationWinner
+            key={`animation-1`}
+            ref={ref => winnerRefs.current.push(ref)}
             userPositions={seats}
           />
 
