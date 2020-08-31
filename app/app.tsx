@@ -11,13 +11,13 @@
  */
 import './i18n'
 import React, { useEffect, useRef, useState } from 'react'
-import { YellowBox, View, TextInput, AppState } from 'react-native'
+import { AppState, YellowBox } from 'react-native'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
+import { Device, setRootNavigation, Storage, useBackButtonHandler, useNavigationPersistence } from '@utils'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { AppNavigator, canExit } from '@navigation'
-import { setRootNavigation, Storage, Device, useBackButtonHandler, useNavigationPersistence } from '@utils'
 import { RootStore, RootStoreProvider, setupRootStore } from '@models'
 import * as SplashScreen from 'expo-splash-screen'
 import { AppUpdate } from '@screens'
@@ -34,23 +34,8 @@ import { observer } from 'mobx-react-lite'
 import { LobbyReconnectingLoader } from '@components'
 
 enableScreens()
-;(async () => await SplashScreen.preventAutoHideAsync())()
 
-// let preventAutoHideResult = ''
-//
-// ;(async () => {
-//   preventAutoHideResult += 'B'
-//   const result = await SplashScreen.preventAutoHideAsync()
-//   preventAutoHideResult += 'E' + (result ? '1' : '0')
-// })()
-//
-// try {
-//   SplashScreen.preventAutoHideAsync()
-//     .then((arg) => { preventAutoHideResult += 'THEN: ' + JSON.stringify(arg) })
-//     .catch((err) => { preventAutoHideResult += 'CATCH: ' + JSON.stringify(err) })
-// } catch (err) {
-//   preventAutoHideResult += 'ERROR: ' + JSON.stringify(err)
-// }
+;(async () => await SplashScreen.preventAutoHideAsync())()
 
 YellowBox.ignoreWarnings([
   'componentWillMount is deprecated',
@@ -140,19 +125,6 @@ const App: React.FunctionComponent = observer(() => {
   // color set in native by rootView's background color. You can replace
   // with your own loading component if you wish.
   if (!rootTheme || !rootStore || !rootStore.isSessionVerified) return null
-
-  // if (!rootTheme || !rootStore || !rootStore.isSessionVerified) {
-  //   const red = '#FF0000'
-  //   const white = '#FFFFFF'
-  //   return (
-  //     <View style={{ width: '100%', height: '100%', backgroundColor: red, alignItems: 'center', justifyContent: 'center' }}>
-  //       <TextInput
-  //         style={{ width: '100%', height: '100%', fontSize: 32, color: white }}
-  //         value={(rootTheme ? 'Y' : 'N') + (rootStore ? 'Y' : 'N') + (rootStore && rootStore.isSessionVerified ? 'Y' : 'N') + (preventAutoHideResult)}
-  //       />
-  //     </View>
-  //   )
-  // }
 
   // On Android we use immersive mode, where action bar won't show. Veriable
   // initialWindowMetrics knows nothing about immersive mode and still thinks

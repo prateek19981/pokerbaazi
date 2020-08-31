@@ -33,7 +33,7 @@ export const styles = StyleSheet.create({
   ButtonRaiseCommon: {
     backgroundColor: colors.palette.green4E,
   },
-  ButtonTitle: {
+  TableButtonTitle: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 14,

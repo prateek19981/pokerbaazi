@@ -1,10 +1,19 @@
-import React, { useRef, useMemo } from 'react'
-import { Animated, View, ScrollView } from 'react-native'
+import React, { useMemo, useRef } from 'react'
+import { Animated, ScrollView, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Button } from 'react-native-elements'
-import { AnimationTiming, AnimationOpenCards, AnimationMoveChips, AnimationDealCards, AnimationWinner, AnimatedPlayerImage, AnimatedPlayerBadge, Dealer } from '../../../app/screens/table-main/components'
+import {
+  AnimatedPlayerBadge,
+  AnimatedPlayerImage,
+  AnimationDealCards,
+  AnimationDealer,
+  AnimationMoveChips,
+  AnimationOpenCards,
+  AnimationTiming,
+  AnimationWinner,
+} from '../../../app/screens/table-main/components'
 
-import { styles } from "./table-animations.styles"
+import { styles } from './table-animations.styles'
 import { Device } from '@utils'
 
 export const bankPosition = {
@@ -448,7 +457,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           position={position}
         />
 
-        <Dealer
+        <AnimationDealer
           ref={dealerRef}
           dealPositions={usersPositions}
         />

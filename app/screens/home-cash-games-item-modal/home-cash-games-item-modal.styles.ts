@@ -198,7 +198,7 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.blue04,
   } as ViewStyle,
 
-  ButtonTitle: {
+  TableButtonTitle: {
     fontFamily: fonts.light,
     color: colors.palette.grey9E,
     lineHeight: 22,
@@ -214,7 +214,7 @@ export const styles = StyleSheet.create({
     width: 16,
   } as ViewStyle,
 
-  Icon: {
+  TableRoundButton: {
     marginLeft: 3,
   },
 

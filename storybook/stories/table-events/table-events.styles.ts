@@ -87,7 +87,7 @@ export const styles = StyleSheet.create({
     borderColor: dividerColor,
   } as ViewStyle,
 
-  TabBarContainer: {
+  TableTabsContainer: {
     flexDirection: 'row',
     justifyContent: 'flex-start',
     // paddingRight: !joinSimilarDisabled ? 10 : 0,

@@ -2,8 +2,8 @@ import * as React from 'react'
 import { StyleSheet, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
-import { Icon, colors } from '@theme'
-import IconObject from '../../../app/theme/fonts/IcoMoon-Config.json'
+import { colors, Icon } from '@theme'
+import IconObject from '../../../app/theme/fonts/IcoMoon.json'
 
 declare const module
 
@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   icons: {
     margin: 10

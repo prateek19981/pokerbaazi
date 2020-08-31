@@ -1,11 +1,11 @@
 import { ImageStyle, StyleSheet, TextStyle } from 'react-native'
 import { colors } from '@theme'
-import { tableDimensions } from '../../adjuster'
+import { Device } from '@utils'
 
 export const AVATAR_BASE_RADIUS = 60
 
-const seatAvatarRadius = AVATAR_BASE_RADIUS * tableDimensions.ratio
-export const scaleAvatar = 40 * tableDimensions.ratio / seatAvatarRadius
+const seatAvatarRadius = AVATAR_BASE_RADIUS * Device.tableScale
+export const scaleAvatar = 40 * Device.tableScale / seatAvatarRadius
 
 export const styles = StyleSheet.create({
   Container: {
@@ -23,17 +23,17 @@ export const styles = StyleSheet.create({
     zIndex: 100,
   },
   AvatarImage: {
-    height: 48 * tableDimensions.ratio,
+    height: 48 * Device.tableScale,
     opacity: 0.7,
-    width: 48 * tableDimensions.ratio,
+    width: 48 * Device.tableScale,
   },
   AvatarInner: {
     alignItems: 'center',
     backgroundColor: colors.palette.black1A,
-    borderRadius: (48 / 2) * tableDimensions.ratio,
-    height: 48 * tableDimensions.ratio,
+    borderRadius: (48 / 2) * Device.tableScale,
+    height: 48 * Device.tableScale,
     justifyContent: 'center',
-    width: 48 * tableDimensions.ratio,
+    width: 48 * Device.tableScale,
   },
 
   UserSitOut: {
@@ -52,8 +52,8 @@ export const styles = StyleSheet.create({
     height: '100%'
   },
   Cross: {
-    height: 40 * tableDimensions.ratio,
-    width: 40 * tableDimensions.ratio,
+    height: 40 * Device.tableScale,
+    width: 40 * Device.tableScale,
   },
   CrossContainer: {
     ...StyleSheet.absoluteFillObject,
@@ -67,6 +67,6 @@ export const styles = StyleSheet.create({
   },
   StatusWaitForBB: {
     position: 'absolute',
-    top: 48 * tableDimensions.ratio - 15
+    top: 48 * Device.tableScale - 15
   }
 })

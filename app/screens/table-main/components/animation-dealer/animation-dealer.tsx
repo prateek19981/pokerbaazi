@@ -1,7 +1,7 @@
-import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Easing, Image, Text, View } from 'react-native'
+import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { Animated } from 'react-native'
 import images from './assets'
-import { styles } from './dealer.styles'
+import { styles } from './animation-dealer.styles'
 
 interface DealPosition {
   x: number,
@@ -21,13 +21,13 @@ const MIN_VALUE = 0
 const MAX_VALUE = 100
 const DURATION = 200
 
-export const Dealer: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
+export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
   const { dealPositions } = props
   const [dealOptions, setDealOptions] = useState({
     time: 0,
     dealPositionId: 0,
     startAnimationFrom: 0,
-    value: 0
+    value: 0,
   })
   const { current: dealAnimation } = useRef<Animated.Value>(new Animated.Value(dealOptions.startAnimationFrom))
 

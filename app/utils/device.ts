@@ -1,11 +1,6 @@
-import {
-  AccessibilityEvent,
-  AccessibilityInfo,
-  Dimensions,
-  I18nManager,
-  NativeModules,
-  Platform
-} from 'react-native'
+import { AccessibilityEvent, AccessibilityInfo, Dimensions, I18nManager, NativeModules, Platform } from 'react-native'
+
+import { initialWindowMetrics } from 'react-native-safe-area-context'
 
 const orientations = {
   PORTRAIT: 'portrait',
@@ -21,6 +16,16 @@ let screenHeight = Dimensions.get('screen').height
 let screenWidth = Dimensions.get('screen').width
 let windowHeight = Dimensions.get('window').height
 let windowWidth = Dimensions.get('window').width
+
+const baseTableWidth = 375
+const baseTableHeight = 560
+const baseTableRatio = baseTableWidth / baseTableHeight
+
+let tableShift = 0
+let tableWidth = 0
+let tableHeight = 0
+let tableRatio = 0
+let tableScale = 0
 
 function setStatusBarHeight() {
   const { StatusBarManager } = NativeModules
@@ -40,6 +45,31 @@ function getAspectRatio() {
 
 function getOrientation(height: number, width: number) {
   return width < height ? orientations.PORTRAIT : orientations.LANDSCAPE
+}
+
+function initializeTable() {
+  const tableHeaderHeight = 60
+  const tableFooterHeight = 60
+
+  const topHeight = initialWindowMetrics.insets.top
+  const bottomHeight = isAndroid ? 0 : initialWindowMetrics.insets.bottom
+
+  const availableHeight = screenHeight - topHeight - bottomHeight - tableHeaderHeight - tableFooterHeight
+  const screenRatio = screenWidth / availableHeight
+
+  // Case when we fit-by-width and available height is excessive
+  tableWidth = screenWidth
+  tableHeight = screenWidth / baseTableRatio
+  tableRatio = baseTableRatio
+  tableScale = tableHeight / baseTableHeight
+  tableShift = screenHeight / 2 - tableHeight / 2
+
+  // // Case when we fit-by-height and available width is excessive
+  // if (screenRatio > baseTableRatio) {
+  //   tableWidth = screenHeight * baseTableRatio
+  //   tableHeight = screenHeight
+  //   tableScale = tableHeight / baseTableHeight
+  // }
 }
 
 export function updateConstants(dimensions: any) {
@@ -67,6 +97,7 @@ function setAccessibility() {
 }
 
 export const Device = {
+
   orientations,
 
   isAndroid,
@@ -74,6 +105,12 @@ export const Device = {
   isRTL: I18nManager.isRTL,
 
   getAndroidVersion: () => { return isAndroid ? parseInt(Platform.Version as string, 10) : undefined },
+
+  get tableShift() { return tableShift },
+  get tableWidth() { return tableWidth },
+  get tableHeight() { return tableHeight },
+  get tableRatio() { return tableRatio },
+  get tableScale() { return tableScale },
 
   get accessibility() { return accessibility },
   get orientation() { return getOrientation(screenHeight, screenWidth) },
@@ -115,6 +152,8 @@ export const Device = {
 setAccessibility()
 
 setStatusBarHeight()
+
+initializeTable()
 
 AccessibilityInfo.addEventListener('screenReaderChanged', handleScreenReaderChanged)
 

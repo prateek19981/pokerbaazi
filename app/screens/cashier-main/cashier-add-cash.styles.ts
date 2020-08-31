@@ -234,7 +234,7 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
 
-  ButtonsContainer: {
+  TableTopButtons: {
     paddingVertical: 30,
     justifyContent: 'center',
     alignItems: 'center',

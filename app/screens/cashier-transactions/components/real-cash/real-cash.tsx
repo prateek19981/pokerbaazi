@@ -25,7 +25,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = (props
       {filters.map((title, index) => {
         const titleColor = buttons[index].value[0].interpolate({
           inputRange: [0, 1],
-          outputRange: [styles.ButtonTitle.color, styles.ButtonTitleChecked.color],
+          outputRange: [styles.TableButtonTitle.color, styles.ButtonTitleChecked.color],
         })
         const borderColor = buttons[index].value[0].interpolate({
           inputRange: [0, 1],
@@ -74,9 +74,9 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = (props
             <Animated.View style={styles.ButtonBackground}>
               <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
                 <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
-                  <Icon name={'tick-icon'} size={14} style={styles.Icon} color={colors.palette.blue04}/>
+                  <Icon name={'tick-icon'} size={14} style={styles.TableRoundButton} color={colors.palette.blue04}/>
                 </Animated.View>
-                <Animated.Text style={[styles.ButtonTitle, { color: titleColor }]}>
+                <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>
                   {title}
                 </Animated.Text>
 

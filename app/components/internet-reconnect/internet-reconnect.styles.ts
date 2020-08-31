@@ -8,9 +8,9 @@ export const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    paddingTop: '25%',
+    paddingTop: '65%',
     alignItems: 'center',
-    backgroundColor: colors.palette.black90,
+    backgroundColor: colors.palette.black50,
     zIndex: 2,
   } as ViewStyle,
 

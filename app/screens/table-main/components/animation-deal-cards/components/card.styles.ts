@@ -1,17 +1,17 @@
-import { StyleSheet, ViewStyle, ImageStyle } from 'react-native'
-const scale = 1
+import { StyleSheet, ViewStyle } from 'react-native'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
   } as ViewStyle,
   CardBig: {
-    height: 40 * scale,
-    width: 30 * scale,
+    height: 40 * Device.tableScale,
+    width: 30 * Device.tableScale,
   } as ViewStyle,
   CardSmall: {
     borderRadius: 2.5,
-    height: 20 * scale,
-    width: 15 * scale,
+    height: 20 * Device.tableScale,
+    width: 15 * Device.tableScale,
   } as ViewStyle
 })

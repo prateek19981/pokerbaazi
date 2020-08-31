@@ -1,6 +1,5 @@
 import { colors, fonts } from '@theme'
 import { StyleSheet } from 'react-native'
-import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   ButtonContainer: {
@@ -52,7 +51,7 @@ export const styles = StyleSheet.create({
   ButtonRaiseCommon: {
     backgroundColor: colors.palette.green4E,
   },
-  ButtonTitle: {
+  TableButtonTitle: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 14,

@@ -117,7 +117,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
   } as ViewStyle,
 
-  Icon: {
+  TableRoundButton: {
     height: 16, width: 16, marginTop: 1,
   } as ImageStyle,
 

@@ -1,6 +1,6 @@
 import * as React from 'react'
-import { observer } from 'mobx-react-lite'
 import { useState } from 'react'
+import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA } from '../../../app/utils/store-user-data'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
@@ -44,7 +44,7 @@ export const CheckSession: React.FunctionComponent = observer(() => {
         </Text>
         <Button
           title={store.isLoggedIn ? 'Logout' : 'Login'}
-          titleStyle={styles.ButtonTitle}
+          titleStyle={styles.TableButtonTitle}
           containerStyle={styles.LoginContainer}
           buttonStyle={[{ width: 100 }, store.isLoggedIn && styles.LogoutButton]} // Opened issue https://github.com/react-native-elements/react-native-elements/issues/2440
           onPress={authButtonHandler}
@@ -65,7 +65,7 @@ export const CheckSession: React.FunctionComponent = observer(() => {
           title="Check Session"
           style={styles.CheckSession}
           containerStyle={styles.CheckSessionContainer}
-          titleStyle={styles.ButtonTitle}
+          titleStyle={styles.TableButtonTitle}
           onPress={async () => {
             await store.checkSession()
             store.isLoggedIn ? setValid('Valid Session') : setValid('Invalid Session')
