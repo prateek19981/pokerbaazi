@@ -5,6 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { TableModalPlayerAction } from './../../../table-modal-player-action/table-modal-player-action'
 import { TableModalPlayerRaiseAction } from './../../../table-modal-player-raise-action/table-modal-player-raise-action'
 import { AnimationDealCards } from '../animation-deal-cards/animation-deal-cards'
+import { AnimationTiming } from '../animation-timing/animation-timing'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors, Icon } from '@theme'
 import { images } from './game-table.images'
@@ -82,7 +83,9 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
   const userActions = useRef<UserActions>({}).current
   const tableConnector = useRef(null)
+
   const dealCardsRef = useRef(null)
+  const timingRef = useRef(null)
 
   let table = useRef(null).current
 
@@ -125,8 +128,13 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   const pointX = pointAnimation.interpolate({ inputRange: inputRange, outputRange: coords.map(v => v.x) })
   const pointY = pointAnimation.interpolate({ inputRange: inputRange, outputRange: coords.map(v => v.y) })
 
+  // ==================== DEMO
   useEffect(() => {
+    timingRef.current.showTiming(3000, 0, 12)
     dealCardsRef.current.dealCards(0, dealCards)
+  }, [])
+
+  useEffect(() => {
     Animated.timing(pointAnimation, {
       toValue: 1000,
       duration: 1000,
@@ -182,6 +190,10 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
             numberOfCards={2}
             userPositions={seats}
             ref={dealCardsRef}
+          />
+          <AnimationTiming
+            ref={timingRef}
+            userPositions={seats}
           />
 
         </Animated.View>
