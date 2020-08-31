@@ -144,7 +144,7 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
   const dataEvents = [{ eventName: 'userTurnRemainingTime', handler: userTurnRemainingTimeHandler }]
 
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       if (index === 0) await joinTableHandler()
       else await joinSimilarTableHandler()
     })()
@@ -199,17 +199,17 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
     showHideTableSettings(true)
   }).current
 
-  const openGameStats = useRef(() => {
-    showHideGameStats(table.tableId, true)
-  }).current
+  const openGameStats = useCallback(() => {
+    showHideGameStats(+tableId, true)
+  }, [table])
 
-  const openTopup = useRef(() => {
-    showHideTopup(table.tableId, true)
-  }).current
+  const openTopup = useCallback(() => {
+    showHideTopup(+tableId, true)
+  }, [table])
 
-  const openBuyIn = useRef(() => {
-    showHideBuyIn(table.tableId, true)
-  }).current
+  const openBuyIn = useCallback(() => {
+    showHideBuyIn(+tableId, true)
+  }, [table])
 
   const renderTempButtons = () => {
     const buttonStyle = { width: 150, marginVertical: 5 }
