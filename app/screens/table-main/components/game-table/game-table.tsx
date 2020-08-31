@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Image, TouchableOpacity, View } from 'react-native'
+import { Animated, Easing, Image, TouchableOpacity, View } from 'react-native'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { TableModalPlayerAction } from './../../../table-modal-player-action/table-modal-player-action'
@@ -8,6 +8,7 @@ import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors, Icon } from '@theme'
 import { images } from './game-table.images'
 import { styles } from './game-table.styles'
+import { Device, getEllipsePoints } from '@utils'
 
 export interface GameTableProps {
   index: number
@@ -89,7 +90,23 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
   const dataEvents = [{ eventName: 'userTurnRemainingTime', handler: userTurnRemainingTimeHandler }]
 
+  const factor = Device.tableHeight / 600
+  const points = getEllipsePoints(145, 140, 150, 140, 200, factor)
+  const coords = points.coordinates
+
+  const inputRange = new Array(coords.length).fill(0).map((v, i) => i)
+
+  const pointAnimation = useRef(new Animated.Value(0)).current
+  const pointX = pointAnimation.interpolate({ inputRange: inputRange, outputRange: coords.map(v => v.x) })
+  const pointY = pointAnimation.interpolate({ inputRange: inputRange, outputRange: coords.map(v => v.y) })
+
   useEffect(() => {
+    Animated.timing(pointAnimation, {
+      toValue: 1000,
+      duration: 1000,
+      useNativeDriver: true,
+      easing: Easing.linear,
+    }).start()
     return () => {
       if (store.isLoggedIn && table) {
         store.removeGameTableConnection(table.identifier)
@@ -129,6 +146,14 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
         <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'}/>
 
+        <Animated.View style={styles.Animations}>
+
+          {/* { points.coordinates.map((point, index) => (<View key={`key-${index}`} style={[styles.Point, { transform: [{ translateX: point.x }, { translateY: point.y }] }] }/>)) } */}
+
+          <Animated.View style={[styles.Point, { transform: [{ translateX: pointX }, { translateY: pointY }] }] }/>
+
+        </Animated.View>
+
         <AnimatedCircularProgress
           style={styles.StarHonors}
           rotation={0}
@@ -142,13 +167,11 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
           {() => <images.StarIcon style={styles.StarImage}/>}
         </AnimatedCircularProgress>
 
-        <TouchableOpacity style={styles.ButtonHand} onPress={() => {
-        }}>
+        <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
           <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.ButtonChat} onPress={() => {
-        }}>
+        <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
           <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
 

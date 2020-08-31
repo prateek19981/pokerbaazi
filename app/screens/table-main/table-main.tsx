@@ -166,8 +166,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF}/>
       </TouchableOpacity>
-      <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={() => {
-      }}>
+      <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={() => {}}>
         <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF}/>
       </TouchableOpacity>
       <Tab.Navigator tabBar={renderTableTabs}>
