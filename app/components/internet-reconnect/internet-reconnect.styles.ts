@@ -3,14 +3,14 @@ import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
-    position: 'absolute',
+    // position: 'absolute',
     top: 0,
     bottom: 0,
     left: 0,
     right: 0,
-    paddingTop: '65%',
+    // paddingTop: '25%',
     alignItems: 'center',
-    backgroundColor: colors.palette.black50,
+    // backgroundColor: colors.palette.black50,
     zIndex: 2,
   } as ViewStyle,
 
@@ -29,4 +29,9 @@ export const styles = StyleSheet.create({
     height: 63,
     width: 72,
   } as ImageStyle,
+  Modal: {
+    justifyContent: 'center',
+    flex: 1,
+    backgroundColor: colors.palette.black50,
+  },
 })

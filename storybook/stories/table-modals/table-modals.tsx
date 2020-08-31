@@ -317,14 +317,14 @@ export const TableModals: Component<TableModalsProps> = memo(
             userLevelText={store.UserInfoStore.userLevel}
             userAvatarIcon={store.UserInfoStore.avatarImage}
           />
-          <TableModalTopup visible={showTopupPopup} onCloseModal={() => setTopupPopup(false)} tableId={tableId} />
+          <TableModalTopup visible={showTopupPopup} onCloseModal={() => setTopupPopup(false)} tableId={tableId}/>
 
           <TableModalTourneyRebuy
             visible={showRebuyPopup}
             onCloseModal={() => setRebuyPopup(false)}
             tableId={tableId}
           />
-          <TableModalAddon visible={showAddonPopup} onCloseModal={() => setAddonPopup(false)} tableId={tableId} />
+          <TableModalAddon visible={showAddonPopup} onCloseModal={() => setAddonPopup(false)} tableId={tableId}/>
           <TableModalRebuy
             routeKey="Double Re-buy"
             visible={showDoubleRebuyPopup}
@@ -361,7 +361,7 @@ export const TableModals: Component<TableModalsProps> = memo(
             tableId={tableId}
           />
 
-          <TableModalTheme visible={showThemePopup} onCloseModal={() => setThemePopup(false)} />
+          <TableModalTheme visible={showThemePopup} onCloseModal={() => setThemePopup(false)}/>
 
           <TableModalCommon
             onCloseModal={() => setCommonPopup(false)}
@@ -385,8 +385,8 @@ export const TableModals: Component<TableModalsProps> = memo(
                 'This is the body of the popup alert. This can stretch to 2 lines. Let’s make sure the content doesn’t go abov 3 lines maximum. Adding some extra text to accommodate 4 lines in this content.',
             }}
           />
-          <TableModalMiniTourney visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)} />
-          <TableModalSettings visible={showTableSettingsPopup} onCloseModal={() => setTableSettingsPopup(false)} />
+          <TableModalMiniTourney visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)}/>
+          <TableModalSettings visible={showTableSettingsPopup} onCloseModal={() => setTableSettingsPopup(false)}/>
           <TableModalGameTableStats
             visible={showGameStats}
             onCloseModal={() => setGameStats(false)}
@@ -421,7 +421,7 @@ export const TableModals: Component<TableModalsProps> = memo(
               setPlayerMainAction(true)
             }}
           />
-          <LobbyReconnectingLoader visible={showReconnectModal} onPress={() => setReconnectModal(false)} />
+          <LobbyReconnectingLoader visible={showReconnectModal} onPress={() => setReconnectModal(false)}/>
         </View>
       )
     }
@@ -429,10 +429,10 @@ export const TableModals: Component<TableModalsProps> = memo(
       <Story renderNonScrollableChildren={rendeModals}>
         <View style={styles.Table}>
           <View style={styles.MarkupContainer}>
-            <Button title="Opponent" containerStyle={styles.MarkupButton} onPress={triggerOpponentModal} />
-            <Button title="Self" containerStyle={styles.MarkupButton} onPress={triggerSelfModal} />
-            <Button title="Topup" containerStyle={styles.MarkupButton} onPress={triggerTopupModal} />
-            <Button title="Buy-in" containerStyle={styles.MarkupButton} onPress={triggerBuyInModal} />
+            <Button title="Opponent" containerStyle={styles.MarkupButton} onPress={triggerOpponentModal}/>
+            <Button title="Self" containerStyle={styles.MarkupButton} onPress={triggerSelfModal}/>
+            <Button title="Topup" containerStyle={styles.MarkupButton} onPress={triggerTopupModal}/>
+            <Button title="Buy-in" containerStyle={styles.MarkupButton} onPress={triggerBuyInModal}/>
             <Button
               title="Addon"
               containerStyle={styles.MarkupButton}
@@ -445,16 +445,16 @@ export const TableModals: Component<TableModalsProps> = memo(
               onPress={triggerDoubleRebuyModal}
               disabled={spectatorModalsDisabled}
             />
-            <Button title="Break" containerStyle={styles.MarkupButton} onPress={toggleTourneyBreakModal} />
-            <Button title="Blind" containerStyle={styles.MarkupButton} onPress={toggleTourneyBlindModal} />
-            <Button title="ITM" containerStyle={styles.MarkupButton} onPress={toggleTourneyItmModal} />
-            <Button title="Bounty" containerStyle={styles.MarkupButton} onPress={toggleTourneyBountyModal} />
-            <Button title="Theme" containerStyle={styles.MarkupButton} onPress={triggerThemeModal} />
-            <Button title="Common Popup" containerStyle={styles.MarkupButton} onPress={triggerCommonPopup} />
-            <Button title="Mini Lobby" containerStyle={styles.MarkupButton} onPress={triggerMiniLobbyModal} />
-            <Button title="Settings" containerStyle={styles.MarkupButton} onPress={triggerSettingsModal} />
-            <Button title="Player Actions" containerStyle={styles.MarkupButton} onPress={togglePlayerActionModal} />
-            <Button title="Reconnect" containerStyle={styles.MarkupButton} onPress={toggleReconnectModal} />
+            <Button title="Break" containerStyle={styles.MarkupButton} onPress={toggleTourneyBreakModal}/>
+            <Button title="Blind" containerStyle={styles.MarkupButton} onPress={toggleTourneyBlindModal}/>
+            <Button title="ITM" containerStyle={styles.MarkupButton} onPress={toggleTourneyItmModal}/>
+            <Button title="Bounty" containerStyle={styles.MarkupButton} onPress={toggleTourneyBountyModal}/>
+            <Button title="Theme" containerStyle={styles.MarkupButton} onPress={triggerThemeModal}/>
+            <Button title="Common Popup" containerStyle={styles.MarkupButton} onPress={triggerCommonPopup}/>
+            <Button title="Mini Lobby" containerStyle={styles.MarkupButton} onPress={triggerMiniLobbyModal}/>
+            <Button title="Settings" containerStyle={styles.MarkupButton} onPress={triggerSettingsModal}/>
+            <Button title="Player Actions" containerStyle={styles.MarkupButton} onPress={togglePlayerActionModal}/>
+            <Button title="Reconnect" containerStyle={styles.MarkupButton} onPress={toggleReconnectModal}/>
             <Button
               title="Game Stats"
               containerStyle={styles.MarkupButton}
@@ -474,7 +474,7 @@ export const TableModals: Component<TableModalsProps> = memo(
       </Story>
     ) : (
       <View style={styles.ActivityIndicatorContainer}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large"/>
       </View>
     )
   }),

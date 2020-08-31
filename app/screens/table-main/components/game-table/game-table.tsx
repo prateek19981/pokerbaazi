@@ -13,7 +13,7 @@ import { colors, Icon } from '@theme'
 import { images } from './game-table.images'
 import { styles } from './game-table.styles'
 import { Device, AudioPlayer } from '@utils'
-import { getEllipsePoints } from './import/ellipse'
+import { usePlayerPoints } from './import/use-player-points'
 
 export interface GameTableProps {
   index: number
@@ -45,9 +45,6 @@ const animationEvent = [
   'showDealerCards',
 ]
 
-const { points, layout } = getEllipsePoints(145, 140, 150, 140, 200, Device.tableHeight / 600)
-const inputRange = new Array(points.length).fill(0).map((v, i) => i)
-
 interface UserActions {
   callAmount?: number
   check?: boolean
@@ -59,6 +56,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   const { index, tableId } = props
   const store = useStores()
   const navigation = useNavigation()
+  const points = usePlayerPoints(8) // TODO: Substitute this value with the actual number of seats
 
   const [showUserActions, setShowUserActions] = useState<boolean>(false)
   const [showUserRaiseAction, setShowUserRaiseAction] = useState<boolean>(false)
@@ -105,16 +103,9 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   const dataEvents = [{ eventName: 'userTurnRemainingTime', handler: userTurnRemainingTimeHandler }]
 
   // ==================== DEMO
-  const seats = [
-    { x: new Animated.Value(122), y: new Animated.Value(135) },
-    { x: new Animated.Value(-27), y: new Animated.Value(210) },
-    { x: new Animated.Value(-118), y: new Animated.Value(135) },
-    { x: new Animated.Value(-118), y: new Animated.Value(10) },
-    { x: new Animated.Value(-118), y: new Animated.Value(-148) },
-    { x: new Animated.Value(30), y: new Animated.Value(-253) },
-    { x: new Animated.Value(122), y: new Animated.Value(-148) },
-    { x: new Animated.Value(122), y: new Animated.Value(10) },
-  ]
+
+  const seats = points.map(p => p.playerImage)
+
   const dealCards = [
     { userPositionId: 5, cards: ['BK', 'BK'] },
     { userPositionId: 7, cards: ['BK', 'BK'] },
