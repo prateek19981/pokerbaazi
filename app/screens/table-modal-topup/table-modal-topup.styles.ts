@@ -38,7 +38,7 @@ export const styles = StyleSheet.create({
     marginTop: 5,
     alignSelf: 'stretch',
     justifyContent: 'space-between',
-    paddingHorizontal: 30,
+    paddingHorizontal: 20,
   } as ViewStyle,
 
   BuyInLabel: {
@@ -81,7 +81,7 @@ export const styles = StyleSheet.create({
     width: 350,
   },
   SliderContainer: {
-    width: 350,
+    width: '80%',
     marginTop: 35,
     marginBottom: 111,
     alignItems: 'center',
