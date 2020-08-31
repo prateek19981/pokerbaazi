@@ -67,8 +67,6 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
             } else {
               meta.active.setValue(1)
             }
-          } else {
-            console.log('[dealCards] Not Found Cards:', item.userPositionId, index)
           }
         })
       })
@@ -94,13 +92,11 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     }
 
     const openCards = (time, userPositionId, cards) => {
-      console.log(time, userPositionId, cards)
       const newOpenList = [...opneList]
       cards.forEach((card, index) => {
         const id = (userPositionId + index * numberOfSeats)
         const meta = metadata[id]
         if (!meta) {
-          console.log('[openCards] Not Found Cards:', userPositionId, index)
           return null
         }
         newOpenList[id] = card
