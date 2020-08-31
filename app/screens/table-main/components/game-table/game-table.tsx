@@ -220,9 +220,12 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
         <Animated.View style={styles.Animations}>
 
+          <Animated.View style={styles.Point}/>
+
           {points.map((p, i) => (<Animated.View key={`key-${i}`} style={[styles.Point, { transform: [{ translateX: p.playerImage.x }, { translateY: p.playerImage.y }] }] }/>))}
 
           <AnimationOpenCards ref={refs.openCards} />
+
           {points.map(({ playerImage, playerBadge }, index) => (
             <>
               <AnimatedPlayerImage
@@ -246,7 +249,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
             }))}
             bankPosition={bankPosition}
           />
-          <Animated.View style={styles.Point}/>
+
           <AnimationDealCards
             numberOfSeats={8}
             numberOfCards={2}
@@ -291,6 +294,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
       </View>
 
       {renderTempButtons()}
+
       <TableModalPlayerAction
         tableId={tableId}
         visible={showUserActions && !showUserRaiseAction}
@@ -312,6 +316,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
         onRaisePress={hideUserActions}
         onCloseModal={hideRaiseSlider}
       />
+
     </View>
   )
 }
