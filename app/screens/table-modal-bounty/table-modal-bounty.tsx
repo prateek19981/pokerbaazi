@@ -61,11 +61,10 @@ export const TableModalBounty: Component<TableModalBountyProps> = memo(
               <View style={styles.BountyPopupContainer}>
                 <Image resizeMode="contain" style={styles.CoinsImage} source={assets.coinsIcon} />
                 <ImageBackground resizeMode="contain" style={styles.CardBounty} source={assets.cardBounty} >
-                  <Text style={styles.TitleCardText}>BOUNTY WON</Text>
                   <Text style={styles.TextAmount}>{'\u20B9'} 1,00,000</Text>
                 </ImageBackground>
                 <View style={styles.BountyDecorationLine} />
-                <Text style={styles.TotalKOText}>TOTAL K.O.</Text>
+                <Image resizeMode="contain" style={styles.TotalKOImage} source={assets.totalKO} />
               </View>
               <ImageBackground style={styles.KOBlankImage} source={assets.koBlank} >
                 <Text style={styles.KOBlankText}>14</Text>
