@@ -151,14 +151,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   const dealerShow = () => {
     dealerRef.current && dealerRef.current.show(0, table.dealerSeatId)
   }
-  const dealerHide = (time) => {
-    dealerRef.current && dealerRef.current.hide(time)
-  }
-  const dealerMove = (time, dealPositionId) => {
-    dealerRef.current && dealerRef.current.move(time, dealPositionId)
-  }
 
-  // Error Event: showSpinner {"seatId":"3","timerName":"TurnTime","time":1}
   const showSpinner = ({ seatId, time }) => {
     timingRef.current && timingRef.current.showTiming(0, seatId, time || 10)
   }
@@ -176,6 +169,12 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
       })
     })
     dealCardsOpen(openCards)
+  }
+
+  const showFoldAvatars = (data) => {
+    data.map(
+      el => el.caption === 'Fold' && removeBackCards(el)
+    )
   }
 
   const resetGameTableConfig = () => {
@@ -198,6 +197,8 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
       tableConnector.current.on('showBackCards', dealCards)
       tableConnector.current.on('showCardsOnAvatar', dealCardsOpen)
       tableConnector.current.on('removeBackCards', removeBackCards)
+
+      tableConnector.current.on('showFoldAvatars', showFoldAvatars)
 
       tableConnector.current.on('showSpinner', showSpinner)
       tableConnector.current.on('stopShowSpinner', stopShowSpinner)
