@@ -337,7 +337,7 @@ export const tableActions = self => {
 
   const leaveSeat = flow(function*() {
     try {
-      yield tableConnector.leaveSeat(self.roomId, self.seatId, true, self.gameType)
+      yield tableConnector.leaveSeat(self.roomId, self.seatId, 1, self.gameType)
       self.isSeated = false
     } catch (err) {
       console.error('Error at leaveSeat() in game-table-model ', err)

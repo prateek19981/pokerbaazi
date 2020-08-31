@@ -1,5 +1,5 @@
 import React, { FunctionComponent as Component, memo, useCallback, useEffect, useState } from 'react'
-import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-topup.styles'
 import { RangeSlider, SwipeModal } from '@components'
 import { debounce } from 'lodash'
@@ -49,6 +49,12 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(
         }
       }
     }
+    useEffect(() => {
+      if (visible && table) {
+        table.getUserTopUpAvailability(table.seatId)
+      }
+    }, [table, visible])
+
     return (
       <SwipeModal
         isVisible={visible}
@@ -59,7 +65,7 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(
       >
         <View style={styles.Container}>
           {!isLoading ? (
-            <>
+            <View>
               <View style={styles.Header}>
                 <View style={styles.Nodge} />
                 <View style={styles.TitleContainer}>
@@ -130,9 +136,11 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(
                   </TouchableOpacity>
                 </View>
               </View>
-            </>
+            </View>
           ) : (
-            <></>
+            <View style={styles.LoaderContainer}>
+              <ActivityIndicator size="large" />
+            </View>
           )}
         </View>
       </SwipeModal>

@@ -27,6 +27,7 @@ export const usePlayerPoints = (numberOfSeats) => {
 
   const PI = Math.PI
 
+  const badgeDistanceFromImage = 20 * Device.tableScale
   const cardsDistanceFromImage = 35 * Device.tableScale
   const chipsDistanceFromImage = 50 * Device.tableScale
   const dealerDistanceFromImage = 75 * Device.tableScale
@@ -54,7 +55,7 @@ export const usePlayerPoints = (numberOfSeats) => {
     // Player badge
     //
     const playerBadgeX = useRef(Animated.add(playerImageX, 0)).current
-    const playerBadgeY = useRef(Animated.add(playerImageY, 30 * Device.tableScale)).current
+    const playerBadgeY = useRef(Animated.add(playerImageY, badgeDistanceFromImage)).current
 
     // Player cards
     //

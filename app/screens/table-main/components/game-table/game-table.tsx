@@ -27,10 +27,7 @@ export interface GameTableProps {
   index: number
   tableId: string
   showHidePlayerDetails
-  showHideThemeSettings
-  showHideTableSettings
   showHideGameStats
-  showHideTopup
   showHideBuyIn
 }
 
@@ -65,16 +62,7 @@ const bankPosition = {
 }
 
 export const GameTable: React.FunctionComponent<GameTableProps> = props => {
-  const {
-    index,
-    tableId,
-    showHidePlayerDetails,
-    showHideThemeSettings,
-    showHideTableSettings,
-    showHideGameStats,
-    showHideTopup,
-    showHideBuyIn,
-  } = props
+  const { index, tableId, showHidePlayerDetails, showHideGameStats, showHideBuyIn } = props
   const store = useStores()
   const navigation = useNavigation()
   const points = usePlayerPoints(8) // TODO: Substitute this value with the actual number of seats
@@ -109,7 +97,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     hideUserActions,
     showUserRaiseAction,
     showRaiseSlider,
-    hideRaiseSlider
+    hideRaiseSlider,
   } = useDataEvents({ table })
 
   useEffect(() => {
@@ -222,7 +210,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   )
 
   // console.log('GameTable - RENDER', table && table.seatId)
-  const winnerComponents = useMemo(() => Array(8).fill(0).map(
+  const winnerComponents = useMemo(() => Array(3).fill(0).map(
     (_, index) => (<AnimationWinner
       key={`animation-winner-${index}`}
       ref={ref => winnerRefs.current.push(ref)}
@@ -239,23 +227,11 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     },
     [table],
   )
-  const openThemeSettings = useRef(() => {
-    showHideThemeSettings(true)
-  }).current
-
-  const openTableSettings = useRef(() => {
-    showHideTableSettings(true)
-  }).current
-
   const openGameStats = useRef(() => {
     showHideGameStats(tableId, true)
   }).current
 
-  const openTopup = useCallback(() => {
-    table.getUserTopUpAvailability(table.seatId)
-    showHideTopup(tableId, true)
-  }, [table])
-
+  //
   // const renderTempButtons = () => {
   //   const buttonStyle = { width: 110, marginVertical: 5, padding: 0 }
   //   return (
@@ -269,18 +245,11 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   //         marginHorizontal: 50,
   //       }}
   //     >
-  //       {table && table.seatId === -1 ? (
-  //         <Button title={'Take Seat'} onPress={() => takeSeat(1)} style={buttonStyle} />
-  //       ) : (
-  //         <Button title={'Top Up'} onPress={openTopup} style={buttonStyle} />
-  //       )}
-  //       {/* <Button title={'Opponent'} onPress={openPlayerDetails} style={buttonStyle} /> */}
-  //       {/* <Button title={'Theme'} onPress={openThemeSettings} style={buttonStyle} /> */}
-  //       {/* <Button title={'Table Settings'} onPress={openTableSettings} style={buttonStyle} /> */}
-  //       {/* <Button title={'Game Stats'} onPress={openGameStats} style={buttonStyle} /> */}
+  //       {table && !table.isSeated && <Button title={'Take Seat'} onPress={() => takeSeat(1)} style={buttonStyle} />}
   //     </View>
   //   )
   // }
+
   return (
     <View style={styles.Container}>
       <View style={styles.TableContainer}>
@@ -292,7 +261,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
           {points.map(({ playerImage }, seatId) => (
             <AnimatedPlayerImage
               key={`image-${seatId}`}
-              ref={(ref => refs.playerImages.set(ref, seatId))}
+              ref={ref => refs.playerImages.set(ref, seatId)}
               position={playerImage}
               onPress={() => takeSeat(seatId)}
             />
@@ -301,7 +270,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
           {points.map(({ playerBadge }, seatId) => (
             <AnimatedPlayerBadge
               key={`badge-${seatId}`}
-              ref={(ref => refs.playerBadges.set(ref, seatId))}
+              ref={ref => refs.playerBadges.set(ref, seatId)}
               position={playerBadge}
             />
           ))}
@@ -310,20 +279,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
             userPositions={points.map(({ playerChips }) => playerChips)}
             bankPosition={bankPosition}
           />
-          <AnimationDealCards
-            numberOfSeats={8}
-            numberOfCards={2}
-            userPositions={playerCards}
-            ref={dealCardsRef}
-          />
-          <AnimationTiming
-            ref={timingRef}
-            userPositions={seats}
-          />
-          <AnimationDealer
-            ref={dealerRef}
-            dealPositions={dealers}
-          />
+          <AnimationDealer ref={dealerRef} dealPositions={dealers} />
         </Animated.View>
 
         <AnimatedCircularProgress

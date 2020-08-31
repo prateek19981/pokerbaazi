@@ -28,21 +28,36 @@ const tableTabsButton = require('./assets/table-switch-no-glow.png')
 const tableTabsButtonActive = require('./assets/table-switch-glow.png')
 
 export interface TableMainProps {
-  route: {
-    params: {
-      roomId: number
-      serverId: number
-      tournamentId: number
-      gameType: number
-      lobbyId: number
+  route?: {
+    params?: {
+      roomId?: number
+      serverId?: number
+      tournamentId?: number
+      gameType?: number
+      lobbyId?: number
     }
   }
+  themeSettingsVisible: boolean
+  tableSettingsVisible: boolean
+  topUpModalData: { isVisible: boolean; tableId: string }
+  hideThemeSettings: () => void
+  hideTableSettings: () => void
+  hideTopUpModal: (tableId: string) => void
 }
 
 export const TableMain: React.FunctionComponent<TableMainProps> = memo(
-  observer(({ route }) => {
-    const { roomId, serverId, tournamentId, gameType, lobbyId } = route.params
+  observer(props => {
+    const {
+      route,
+      themeSettingsVisible,
+      tableSettingsVisible,
+      topUpModalData,
+      hideThemeSettings,
+      hideTableSettings,
+      hideTopUpModal,
+    } = props
 
+    const { roomId, serverId, tournamentId, gameType, lobbyId } = route.params
     const store = useStores()
     const navigation = useNavigation()
 
@@ -53,8 +68,6 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
 
     const [isCrossFadeAnim, triggerCrossFadeAnim] = useState<boolean>(true)
     const [showOpponentModal, setShowOpponentModal] = useState(null)
-    const [showThemeSettings, setShowThemeSettings] = useState(null)
-    const [showTableSettings, setShowTableSettings] = useState(null)
     const [showGameStats, setShowGameStats] = useState(null)
     const [showTopup, setShowTopup] = useState(null)
     const [showBuyIn, setShowBuyIn] = useState(null)
@@ -64,8 +77,6 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     let edges: Edge[] = ['top', 'right', 'left']
     if (Device.isIOS) edges = ['right', 'bottom', 'left']
     if (Device.isIphoneX) edges = ['top', 'right', 'bottom', 'left']
-
-    // console.log('edges: ', edges)
 
     const canJoinTable = store.isLoggedIn && openTables.length < 3
     const canLeaveTable = store.isLoggedIn && openTables.length >= 0
@@ -138,20 +149,8 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
       }
     }).current
 
-    const showHideThemeSettings = useRef((isVisible = false) => {
-      setShowThemeSettings(isVisible === true)
-    }).current
-
-    const showHideTableSettings = useRef((isVisible = false) => {
-      setShowTableSettings(isVisible === true)
-    }).current
-
     const showHideGameStats = useCallback((tableId = '', isVisible = false) => {
       setShowGameStats({ tableId, isVisible })
-    }, [])
-
-    const showHideTopup = useCallback((tableId = '', isVisible = false) => {
-      setShowTopup({ tableId, isVisible })
     }, [])
 
     const showHideBuyIn = useCallback((tableId = '', seatId = -1, isVisible = false) => {
@@ -223,10 +222,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
                   tableId={tableId[index]}
                   index={index}
                   showHidePlayerDetails={showHidePlayerDetails}
-                  showHideThemeSettings={showHideThemeSettings}
-                  showHideTableSettings={showHideTableSettings}
                   showHideGameStats={showHideGameStats}
-                  showHideTopup={showHideTopup}
                   showHideBuyIn={showHideBuyIn}
                 />
               )}
@@ -241,17 +237,17 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           routeName={'CashGame'}
           opponent={showOpponentModal && showOpponentModal.isOpponent}
         />
-        <TableModalTheme visible={showThemeSettings} onCloseModal={showHideThemeSettings} />
-        <TableModalSettings visible={showTableSettings} onCloseModal={showHideTableSettings} />
+        <TableModalTheme visible={themeSettingsVisible} onCloseModal={hideThemeSettings} />
+        <TableModalSettings visible={tableSettingsVisible} onCloseModal={hideTableSettings} />
         <TableModalGameTableStats
           visible={showGameStats && showGameStats.isVisible}
           onCloseModal={showHideGameStats}
           tableId={showGameStats && showGameStats.tableId}
         />
         <TableModalTopup
-          visible={showTopup && showTopup.isVisible}
-          onCloseModal={showHideTopup}
-          tableId={showTopup && showTopup.tableId}
+          visible={topUpModalData && topUpModalData.isVisible}
+          onCloseModal={() => hideTopUpModal(topUpModalData && topUpModalData.tableId)}
+          tableId={topUpModalData && topUpModalData.tableId}
         />
 
         <TableModalTourneyRebuy
