@@ -77,6 +77,7 @@ export const TableList: Component<TableListProps> = props => {
       keyExtractor={item => item.tableId.toString()}
       ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
       initialNumToRender={8}
+      extraData={tableList.length}
       style={styles.ListContainer}
     />
   ))

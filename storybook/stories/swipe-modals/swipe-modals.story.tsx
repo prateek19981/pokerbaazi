@@ -82,7 +82,7 @@ storiesOf('Poker Story', module).add('Swipe Modals', () => {
         onBackdropPress={toggleVerticalModal}
         horizontal={false}
         onModalHide={() => setVisibleVertical(false)}
-        animationOffset={500}
+        animationOffset={200}
       >
         <View style={styles.Container} />
       </SwipeModal>
