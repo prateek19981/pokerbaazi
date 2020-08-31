@@ -130,13 +130,13 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     { userPositionId: 3, cards: ['3S', '3S'] },
     // { userPositionId: 8, cards: ['BK', 'BK'] },
     { userPositionId: 4, cards: ['BK', 'BK'] },
-    { userPositionId: 1, cards: ['BK', 'BK'] }
+    { userPositionId: 1, cards: ['BK', 'BK'] },
   ]
 
   useEffect(() => {
     timingRef.current.showTiming(3000, 0, 12)
     dealCardsRef.current.dealCards(0, dealCards)
-    winnerRefs.current.forEach((item) => {
+    winnerRefs.current.forEach(item => {
       if (item) item.startWinnerAnimation(0, 1, 100)
     })
     dealerRef.current.show(0, 7)
@@ -206,11 +206,11 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     return (
       <View
         style={{
-          flexDirection: 'row',
-          flexWrap: 'wrap',
-          justifyContent: 'space-evenly',
+          alignItems: 'center',
           position: 'absolute',
           bottom: 200,
+          left: 0,
+          right: 0,
           marginHorizontal: 50,
         }}
       >
@@ -219,10 +219,10 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
         ) : (
           <Button title={'Top Up'} onPress={openTopup} style={buttonStyle} />
         )}
-        <Button title={'Opponent'} onPress={openPlayerDetails} style={buttonStyle} />
-        <Button title={'Theme'} onPress={openThemeSettings} style={buttonStyle} />
-        <Button title={'Table Settings'} onPress={openTableSettings} style={buttonStyle} />
-        <Button title={'Game Stats'} onPress={openGameStats} style={buttonStyle} />
+        {/* <Button title={'Opponent'} onPress={openPlayerDetails} style={buttonStyle} /> */}
+        {/* <Button title={'Theme'} onPress={openThemeSettings} style={buttonStyle} /> */}
+        {/* <Button title={'Table Settings'} onPress={openTableSettings} style={buttonStyle} /> */}
+        {/* <Button title={'Game Stats'} onPress={openGameStats} style={buttonStyle} /> */}
       </View>
     )
   }
@@ -232,26 +232,11 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
         <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'} />
 
         <Animated.View style={styles.Animations}>
-          <Animated.View style={styles.Point}/>
-          <AnimationDealCards
-            numberOfSeats={8}
-            numberOfCards={2}
-            userPositions={seats}
-            ref={dealCardsRef}
-          />
-          <AnimationTiming
-            ref={timingRef}
-            userPositions={seats}
-          />
-          <AnimationWinner
-            key={`animation-1`}
-            ref={ref => winnerRefs.current.push(ref)}
-            userPositions={seats}
-          />
-          <AnimationDealer
-            ref={dealerRef}
-            dealPositions={seats}
-          />
+          <Animated.View style={styles.Point} />
+          <AnimationDealCards numberOfSeats={8} numberOfCards={2} userPositions={seats} ref={dealCardsRef} />
+          <AnimationTiming ref={timingRef} userPositions={seats} />
+          <AnimationWinner key={`animation-1`} ref={ref => winnerRefs.current.push(ref)} userPositions={seats} />
+          <AnimationDealer ref={dealerRef} dealPositions={seats} />
         </Animated.View>
 
         <AnimatedCircularProgress
