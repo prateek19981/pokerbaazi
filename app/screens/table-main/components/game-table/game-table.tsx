@@ -12,7 +12,8 @@ import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors, Icon } from '@theme'
 import { images } from './game-table.images'
 import { styles } from './game-table.styles'
-import { Device, getEllipsePoints } from '@utils'
+import { Device } from '@utils'
+import { getEllipsePoints } from './import/ellipse'
 
 export interface GameTableProps {
   index: number
@@ -44,34 +45,15 @@ const animationEvent = [
   'showDealerCards',
 ]
 
+const { points, layout } = getEllipsePoints(145, 140, 150, 140, 200, Device.tableHeight / 600)
+const inputRange = new Array(points.length).fill(0).map((v, i) => i)
+
 interface UserActions {
   callAmount?: number
   check?: boolean
   fold?: boolean
   raised?: { max: number; min: number }
 }
-// ================================
-export const seats = [
-  { x: new Animated.Value(122), y: new Animated.Value(135) },
-  { x: new Animated.Value(-27), y: new Animated.Value(210) },
-  { x: new Animated.Value(-118), y: new Animated.Value(135) },
-  { x: new Animated.Value(-118), y: new Animated.Value(10) },
-  { x: new Animated.Value(-118), y: new Animated.Value(-148) },
-  { x: new Animated.Value(30), y: new Animated.Value(-253) },
-  { x: new Animated.Value(122), y: new Animated.Value(-148) },
-  { x: new Animated.Value(122), y: new Animated.Value(10) },
-]
-
-const dealCards = [
-  { userPositionId: 5, cards: ['BK', 'BK'] },
-  { userPositionId: 7, cards: ['BK', 'BK'] },
-  { userPositionId: 2, cards: ['BK', 'BK'] },
-  { userPositionId: 3, cards: ['3S', '3S'] },
-  // { userPositionId: 8, cards: ['BK', 'BK'] },
-  { userPositionId: 4, cards: ['BK', 'BK'] },
-  { userPositionId: 1, cards: ['BK', 'BK'] }
-]
-// ================================
 
 export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   const { index, tableId } = props
@@ -122,17 +104,27 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
   const dataEvents = [{ eventName: 'userTurnRemainingTime', handler: userTurnRemainingTimeHandler }]
 
-  const factor = Device.tableHeight / 600
-  const points = getEllipsePoints(145, 140, 150, 140, 200, factor)
-  const coords = points.coordinates
-
-  const inputRange = new Array(coords.length).fill(0).map((v, i) => i)
-
-  const pointAnimation = useRef(new Animated.Value(0)).current
-  const pointX = pointAnimation.interpolate({ inputRange: inputRange, outputRange: coords.map(v => v.x) })
-  const pointY = pointAnimation.interpolate({ inputRange: inputRange, outputRange: coords.map(v => v.y) })
-
   // ==================== DEMO
+  const seats = [
+    { x: new Animated.Value(122), y: new Animated.Value(135) },
+    { x: new Animated.Value(-27), y: new Animated.Value(210) },
+    { x: new Animated.Value(-118), y: new Animated.Value(135) },
+    { x: new Animated.Value(-118), y: new Animated.Value(10) },
+    { x: new Animated.Value(-118), y: new Animated.Value(-148) },
+    { x: new Animated.Value(30), y: new Animated.Value(-253) },
+    { x: new Animated.Value(122), y: new Animated.Value(-148) },
+    { x: new Animated.Value(122), y: new Animated.Value(10) },
+  ]
+  const dealCards = [
+    { userPositionId: 5, cards: ['BK', 'BK'] },
+    { userPositionId: 7, cards: ['BK', 'BK'] },
+    { userPositionId: 2, cards: ['BK', 'BK'] },
+    { userPositionId: 3, cards: ['3S', '3S'] },
+    // { userPositionId: 8, cards: ['BK', 'BK'] },
+    { userPositionId: 4, cards: ['BK', 'BK'] },
+    { userPositionId: 1, cards: ['BK', 'BK'] }
+  ]
+
   useEffect(() => {
     timingRef.current.showTiming(3000, 0, 12)
     dealCardsRef.current.dealCards(0, dealCards)
@@ -141,14 +133,9 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     })
     dealerRef.current.show(0, 7)
   }, [])
+  // ==================== END DEMO
 
   useEffect(() => {
-    Animated.timing(pointAnimation, {
-      toValue: 1000,
-      duration: 1000,
-      useNativeDriver: true,
-      easing: Easing.linear,
-    }).start()
     return () => {
       if (store.isLoggedIn && table) {
         store.removeGameTableConnection(table.identifier)
@@ -189,10 +176,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
         <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'}/>
 
         <Animated.View style={styles.Animations}>
-
-          {/* { points.coordinates.map((point, index) => (<View key={`key-${index}`} style={[styles.Point, { transform: [{ translateX: point.x }, { translateY: point.y }] }] }/>)) } */}
-
-          <Animated.View style={[styles.Point, { transform: [{ translateX: pointX }, { translateY: pointY }] }] }/>
+          <Animated.View style={styles.Point}/>
           <AnimationDealCards
             numberOfSeats={8}
             numberOfCards={2}
@@ -212,7 +196,6 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
             ref={dealerRef}
             dealPositions={seats}
           />
-
         </Animated.View>
 
         <AnimatedCircularProgress
