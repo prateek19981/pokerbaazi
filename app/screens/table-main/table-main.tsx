@@ -90,7 +90,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
     setTableIdNavigator(prv => [...prv, prv[prv.length - 1] * 2])
   }
   const showHidePlayerDetails = useRef((tableId = 0, seatId = -1, isOpponent = false) => {
-    if (tableId && seatId && seatId !== -1) {
+    if (tableId && (seatId || seatId === 0) && seatId !== -1) {
       setShowOpponentModal({ tableId, seatId, isOpponent })
     } else {
       setShowOpponentModal(null)

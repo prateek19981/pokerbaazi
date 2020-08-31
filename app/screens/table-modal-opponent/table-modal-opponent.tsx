@@ -53,7 +53,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
     const [headerActive, setHeaderActive] = useState('stats')
     const [colorActive, setColorActive] = useState('0')
     const [inputPopup, setInputPopup] = useState(false)
-    const [playerNotes, setPlayerNotes] = useState('')
+    const [playerNote, setPlayerNotes] = useState('')
     const store = useStores()
     const [playerData, setPlayerData] = useState({
       userNickName: '-',
@@ -62,22 +62,21 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
       isOpponent: false,
     })
     const gameTable = tableId && store.GameTables.get(tableId)
-    const playerNote = gameTable && gameTable.playerNotes
-    const player = gameTable && gameTable.seatInfoDataList.find(item => item.seatId === seatId)
+    const playerNotes = gameTable && gameTable.playerNotes
 
     const { userNickName, userLevelText, avatarId, isOpponent } = playerData
 
     const opponentHandler = () => {
-      if (playerNote[userNickName]) {
-        setPlayerNotes(playerNote[userNickName].message)
-        setColorActive(playerNote[userNickName].color)
+      if (playerNotes && playerNotes[userNickName]) {
+        setPlayerNotes(playerNotes[userNickName].message)
+        setColorActive(playerNotes[userNickName].color)
       }
     }
 
     useEffect(() => {
-      const playerNote = gameTable && gameTable.playerNotes
       opponent && opponentHandler()
       if (opponent != null) {
+        const player = gameTable && gameTable.seatInfoDataList.find(item => item.seatId === seatId)
         setPlayerData({
           userNickName: player && player.userName,
           userLevelText: (player && player.level) || '-',
@@ -89,13 +88,13 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
 
     const colorActiveHandler = () => {
       const color = colorLiterals.find(item => item.colorId === colorActive)
-      gameTable && gameTable.updatePlayerNotes(userNickName, playerNotes, 'add', color.colorId, 'ADD_PLAYER')
+      gameTable && gameTable.updatePlayerNotes(userNickName, playerNote, 'add', color.colorId, 'ADD_PLAYER')
       return color.colorActive.backgroundColor
     }
 
     const playerNotesHandler = () => {
       const color = colorLiterals.find(item => item.colorId === colorActive)
-      gameTable && gameTable.updatePlayerNotes(userNickName, playerNotes, 'add', color.colorId, 'ADD_PLAYER')
+      gameTable && gameTable.updatePlayerNotes(userNickName, playerNote, 'add', color.colorId, 'ADD_PLAYER')
       setInputPopup(false)
     }
 
@@ -225,7 +224,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
               placeholder={'Type here for player notes'}
               style={[styles.Input, { color: colorActiveHandler() }]}
               placeholderTextColor={colors.palette.grey83}
-              value={playerNotes}
+              value={playerNote}
               onChangeText={text => setPlayerNotes(text)}
             />
           </TouchableOpacity>
@@ -341,7 +340,7 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
               <View style={styles.NotesContainer}>
                 <TouchableOpacity onPress={() => setInputPopup(true)} activeOpacity={1} style={styles.NotesInput}>
                   <Text style={styles.NotesPlaceholder}>
-                    {playerNotes.length > 0 ? playerNotes : 'Type here for player notes'}
+                    {playerNote.length ? playerNote : 'Type here for player notes'}
                   </Text>
                 </TouchableOpacity>
                 {colorTag()}

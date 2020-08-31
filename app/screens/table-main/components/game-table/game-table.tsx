@@ -180,10 +180,14 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
     }
   }
 
-  console.log('GameTable - RENDER', table && table.seatId)
+  // console.log('GameTable - RENDER', table && table.seatId)
   const openPlayerDetails = useCallback(
     (seatId = 1) => {
-      showHidePlayerDetails(table.tableId, seatId, table.seatId !== 1)
+      console.log(table.seatInfoDataList)
+      if (table.seatInfoDataList.length) {
+        seatId = table.seatInfoDataList[0].seatId
+        showHidePlayerDetails(+tableId, seatId, table.seatId !== seatId)
+      }
     },
     [table],
   )
