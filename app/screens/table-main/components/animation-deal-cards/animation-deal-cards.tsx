@@ -48,8 +48,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
 
       cards.forEach(item => {
         item.cards.forEach((val, index) => {
-          const id = (item.userPositionId + index * numberOfSeats) - 1
-
+          const id = (item.userPositionId + index * numberOfSeats) 
           const meta = metadata[id]
           if (meta) {
             if (val !== 'BK') {
@@ -68,6 +67,8 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
             } else {
               meta.active.setValue(1)
             }
+          } else {
+            console.log('Not Found Cards:', item.userPositionId, index)
           }
         })
       })
@@ -95,9 +96,10 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     const openCards = (time, userPositionId, cards) => {
       const newOpenList = [...opneList]
       cards.forEach((card, index) => {
-        const id = (userPositionId + index * numberOfSeats) - 1
+        const id = (userPositionId + index * numberOfSeats)
         const meta = metadata[id]
         if (!meta) {
+          console.log('Not Found Cards:', userPositionId, index)
           return null
         }
         newOpenList[id] = card
@@ -113,8 +115,24 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
         } else {
           meta.open.setValue(1)
         }
-        setOpen(newOpenList)
       })
+      setOpen(newOpenList)
+    }
+
+    const removeCards = (userPositionId) => {
+      const anims = []
+      metadata.forEach(meta => {
+        if (meta.seatID === userPositionId) {
+          anims.push(
+            Animated.timing(meta.active, {
+              toValue: 0,
+              duration: RESET_DURATION,
+              useNativeDriver: true,
+            })
+          )
+        }
+      })
+      Animated.parallel(anims).start()
     }
 
     const resetCards = () => {
@@ -137,7 +155,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
       })
     }
 
-    useImperativeHandle(ref, () => ({ dealCards, openCards, resetCards }))
+    useImperativeHandle(ref, () => ({ dealCards, openCards, removeCards, resetCards }))
 
     const components = useMemo(
       () => metadata.map(

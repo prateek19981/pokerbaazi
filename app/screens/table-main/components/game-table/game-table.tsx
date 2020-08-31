@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState, useMemo } from 'react'
 import { Animated, Easing, Image, TouchableOpacity, View } from 'react-native'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
@@ -128,24 +128,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     { x: new Animated.Value(122), y: new Animated.Value(-148) },
     { x: new Animated.Value(122), y: new Animated.Value(10) },
   ]
-  const dealCards = [
-    { userPositionId: 5, cards: ['BK', 'BK'] },
-    { userPositionId: 7, cards: ['BK', 'BK'] },
-    { userPositionId: 2, cards: ['BK', 'BK'] },
-    { userPositionId: 3, cards: ['3S', '3S'] },
-    // { userPositionId: 8, cards: ['BK', 'BK'] },
-    { userPositionId: 4, cards: ['BK', 'BK'] },
-    { userPositionId: 1, cards: ['BK', 'BK'] }
-  ]
 
-  useEffect(() => {
-    timingRef.current.showTiming(3000, 0, 12)
-    dealCardsRef.current.dealCards(0, dealCards)
-    winnerRefs.current.forEach((item) => {
-      if (item) item.startWinnerAnimation(0, 1, 100)
-    })
-    dealerRef.current.show(0, 7)
-  }, [])
   // ==================== END DEMO
 
   useEffect(() => {
@@ -155,6 +138,69 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
       }
     }
   }, [])
+
+  // ==================== Event
+
+  const dealCards = ({ seatIndices, numberOfCards }) => {
+    const cards = seatIndices.map(
+      (userPositionId) => ({
+        userPositionId,
+        cards: Array(numberOfCards).fill('BK')
+      })
+    )
+    dealCardsRef.current &&
+    dealCardsRef.current.dealCards(0, cards)
+  }
+  const dealCardsOpen = (cards) => {
+    if (!dealCardsRef.current) {
+      return null
+    }
+    cards.forEach(({ seatId, cards }) => {
+      dealCardsRef.current.openCards(0, seatId, cards)
+    })
+  }
+  const dealCardsReset = () => {
+    dealCardsRef.current &&
+    dealCardsRef.current.resetCards(0)
+  }
+  const removeBackCards = ({ seatId }) => {
+    dealCardsRef.current &&
+    dealCardsRef.current.removeCards(seatId)
+  }
+
+  const dealerShow = () => {
+    dealerRef.current && dealerRef.current.show(0, table.dealerSeatId)
+  }
+  const dealerHide = (time) => {
+    dealerRef.current && dealerRef.current.hide(time)
+  }
+  const dealerMove = (time, dealPositionId) => {
+    dealerRef.current && dealerRef.current.move(time, dealPositionId)
+  }
+
+  // Error Event: showSpinner {"seatId":"3","timerName":"TurnTime","time":1}
+  const showSpinner = ({ seatId, time }) => {
+    timingRef.current && timingRef.current.showTiming(0, seatId, time)
+  }
+  const stopShowSpinner = () => {
+    timingRef.current && timingRef.current.abort()
+  }
+  const showWinning = ({ winnerInfo }) => {
+    const openCards = []
+    winnerInfo.forEach(winner => {
+      winnerRefs.current[winner.seatId] &&
+      winnerRefs.current[winner.seatId].startWinnerAnimation(0, winner.seatId, winner.amount)
+      openCards.push({
+        seatId: winner.seatId,
+        cards: winner.userCards
+      })
+    })
+    dealCardsOpen(openCards)
+  }
+
+  const resetGameTableConfig = () => {
+    dealCardsReset()
+  }
 
   useEffect(() => {
     table = store.GameTables.get(tableId)
@@ -168,6 +214,20 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
       dataEvents.forEach(event => {
         tableConnector.current.on(event.eventName, event.handler)
       })
+
+      tableConnector.current.on('dealCards', dealCards)
+      tableConnector.current.on('showBackCards', dealCards)
+      tableConnector.current.on('showCardsOnAvatar', dealCardsOpen)
+      tableConnector.current.on('removeBackCards', removeBackCards)
+
+      tableConnector.current.on('showSpinner', showSpinner)
+      tableConnector.current.on('stopShowSpinner', stopShowSpinner)
+
+      tableConnector.current.on('showWinning', showWinning)
+
+      tableConnector.current.on('showStaticChips', dealerShow)
+
+      tableConnector.current.on('resetGameTableConfig', resetGameTableConfig)
     }
   }, [tableId])
 
@@ -180,6 +240,13 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   }
 
   // console.log('GameTable - RENDER', table && table.seatId)
+  const winnerComponents = useMemo(() => Array(8).fill(0).map(
+    (_, index) => (<AnimationWinner
+      key={`animation-${index}`}
+      ref={ref => winnerRefs.current.push(ref)}
+      userPositions={seats}
+    />)
+  ), [])
 
   return (
     <View style={styles.Container}>
@@ -200,11 +267,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
             ref={timingRef}
             userPositions={seats}
           />
-          <AnimationWinner
-            key={`animation-1`}
-            ref={ref => winnerRefs.current.push(ref)}
-            userPositions={seats}
-          />
+          {winnerComponents}
           <AnimationDealer
             ref={dealerRef}
             dealPositions={seats}

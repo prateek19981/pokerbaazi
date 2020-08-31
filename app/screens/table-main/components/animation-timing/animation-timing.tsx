@@ -107,6 +107,9 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
   useImperativeHandle(ref, () => ({
     abort,
     showTiming(time, userPositionId, seconds) {
+      if (userPositionId === spinnerOptions.userPositionId && timerValue) {
+        return null
+      }
       setSpinnerOptions({
         time,
         startAnimationFrom: time,
@@ -138,7 +141,7 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
       <Animated.View style={[styles.SpinnerContainer, {
         opacity: fadeAnimation(),
         transform: [
-          { scale },
+          // { scale },
           { translateX: userPositions[spinnerOptions.userPositionId].x },
           { translateY: userPositions[spinnerOptions.userPositionId].y }
         ]
