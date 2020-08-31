@@ -23,4 +23,9 @@ export interface TableModalTourneyRebuyProps {
    * Table identifier to send request.
    */
   tableId: string
+
+  /**
+   * Seat identifier to send request.
+   */
+  seatId: number
 }

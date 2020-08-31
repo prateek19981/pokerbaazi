@@ -487,7 +487,7 @@ export const GameTableModel = types
     /**
      * Previous user time counter.
      */
-    timeCounter: types.optional(types.maybeNull(types.number), 0),
+    timeCounter: types.optional(types.maybeNull(types.number), 100),
 
     /**
      * Whether selected table is already open or not.

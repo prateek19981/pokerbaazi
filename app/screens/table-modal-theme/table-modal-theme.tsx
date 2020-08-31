@@ -63,7 +63,7 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
     await Storage.save('themeItemsList', themeItemsList, true)
     await Storage.save('cardsItemsList', cardsItemsList, true)
     await Storage.save('cardBackItemsList', cardBackItemsList, true)
-    onCloseModal && onCloseModal()
+    visible && onCloseModal && onCloseModal()
   }
 
   const resetThemes = async () => {
@@ -126,7 +126,7 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <Image style={styles.SmallTableImg} source={smallTable}/>
+            <Image style={styles.SmallTableImg} source={smallTable} />
           </View>
           <View style={styles.ThemesItems}>
             <Text style={styles.ThemesLabel}>{item.name}</Text>
@@ -146,7 +146,7 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <Image style={styles.SmallTableImg} source={cardImageSources[index]}/>
+            <Image style={styles.SmallTableImg} source={cardImageSources[index]} />
           </View>
           <View style={styles.ThemesItems}>
             <Text style={styles.ThemesLabel}>{item.name}</Text>
@@ -166,7 +166,7 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <Image style={styles.SmallTableImg} source={smallTable}/>
+            <Image style={styles.SmallTableImg} source={smallTable} />
           </View>
           <View style={styles.ThemesItems}>
             <Text style={styles.ThemesLabel}>{item.name}</Text>
@@ -217,8 +217,8 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
   return (
     <SwipeModal
       isVisible={visible}
-      onBackdropPress={onCloseModal}
-      onModalHide={onCloseModal}
+      onBackdropPress={visible && onCloseModal}
+      onModalHide={visible && onCloseModal}
       showHeader={false}
       containerStyle={styles.Modal}
     >

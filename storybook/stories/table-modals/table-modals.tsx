@@ -298,24 +298,18 @@ export const TableModals: Component<TableModalsProps> = memo(
         >
           <TableModalOpponent
             routeName={'Tourney'}
-            keyName={'opponent'}
             visible={showOpponentPopup}
             onCloseModal={() => setOpponentPopup(false)}
             tableId={tableId}
-            userNickName={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].userName}
-            userLevelText={gameTable && gameTable.seatInfoDataList.length && gameTable.seatInfoDataList[0].level}
-            userAvatarIcon={opponentIcon()}
+            seatId={1}
             opponent={showOpponentPopup}
           />
           <TableModalOpponent
             routeName={'CashGame'}
-            keyName={'self'}
             visible={showSelfPopup}
             onCloseModal={() => setSelfPopup(false)}
             tableId={tableId}
-            userNickName={store.UserInfoStore.userNickname}
-            userLevelText={store.UserInfoStore.userLevel}
-            userAvatarIcon={store.UserInfoStore.avatarImage}
+            seatId={1}
           />
           <TableModalTopup visible={showTopupPopup} onCloseModal={() => setTopupPopup(false)} tableId={tableId}/>
 
@@ -352,8 +346,8 @@ export const TableModals: Component<TableModalsProps> = memo(
             tableId={tableId}
           />
           <TableModalBounty
-            // titleKey="Bounty"
-            titleKey="Winner"
+            titleKey="Bounty"
+            // titleKey="Winner"
             tourneyBounty={true}
             visible={showBountyPopup}
             place={3}

@@ -10,8 +10,8 @@ export const scaleAvatar = 40 * Device.tableScale / seatAvatarRadius
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
-    top: -seatAvatarRadius / 2,
-    left: -seatAvatarRadius / 2,
+    top: Device.tableHeight / 2 - seatAvatarRadius / 2,
+    left: Device.tableWidth / 2 - seatAvatarRadius / 2,
   },
   AvatarContainer: {
     alignItems: 'center',

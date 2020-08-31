@@ -272,7 +272,7 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
     }), [stacks.amounts])
 
     const chipsComponents = useMemo(() => chipsActivity.map((isActive, index) => {
-      const position = get(userPositions, index)
+      const position = get(userPositions, index, { x: 0, y: 0 })
       const amount = get(chipsAmounts, index, 0)
 
       return (

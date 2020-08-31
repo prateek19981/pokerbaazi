@@ -9,7 +9,7 @@ import { ModalGameTableStatsProps } from './table-modal-game-table-stats.props'
 import { useStores } from '@models'
 import { Device } from '@utils'
 import { prop } from 'ramda'
-import { SwipeModal } from '@components'
+import { PieChart, SwipeModal } from '@components'
 
 const stats = require('./assets/stats.png')
 
@@ -29,7 +29,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
       (async () => {
         if (table && visible) {
           await table.getProfitLossDetails()
-          // await table.getUserStatistics()
+          if (table && table.seatId >= 0) await table.getUserStatistics()
         }
       })()
     }, [visible])
@@ -74,14 +74,14 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
     return (
       <SwipeModal
         isVisible={visible}
-        onBackdropPress={onCloseModal}
-        onModalHide={onCloseModal}
+        onBackdropPress={visible && onCloseModal}
+        onModalHide={visible && onCloseModal}
         showHeader={false}
         horizontal={true}
         contentContainerStyle={styles.Container}
         animatedContainerStyle={styles.Container}
       >
-        <SafeAreaView style={styles.BgContainer} edges={Device.isIOS ? ['top'] : []}>
+        <View style={styles.BgContainer}>
           <View>
             <View style={styles.HeaderContainer}>
               <Image style={styles.TopButtonIcon} source={stats} />
@@ -226,7 +226,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
               <Text style={styles.HandsPlayedText}>Hands Played : {handsPlayed || '-'}</Text>
             </View>
           </View>
-        </SafeAreaView>
+        </View>
       </SwipeModal>
     )
   }),
