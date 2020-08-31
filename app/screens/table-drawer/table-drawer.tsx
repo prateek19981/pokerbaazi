@@ -35,6 +35,8 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
   const rootStore = useStores()
   const navigation = useNavigation()
 
+  // const activeScreenIndex: number = props.state.routes[0].state.index
+
   const [isShowDropDown, triggerDropDown] = useState(false)
   const [itemsList, setActiveItems] = useState(itemsForCheckboxList)
 
@@ -47,6 +49,23 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
   const onPressNavigateToScreen = (screen = null, params = {}) => {
     navigation.dispatch(DrawerActions.closeDrawer())
     screen && navigation.navigate(screen, params)
+  }
+
+  async function leaveSeatHandler() {
+    // console.log(activeScreenIndex, rootStore.GameTables.size)
+    // const tableId = Array.from(rootStore.GameTables)[activeScreenIndex][0]
+    // const table = rootStore.GameTables.get(tableId)
+    // await table.leaveSeat()
+    navigation.dispatch(DrawerActions.closeDrawer())
+  }
+
+  async function exitTableHandler() {
+    // const tableId = Array.from(rootStore.GameTables)[activeScreenIndex][0]
+    // const table = rootStore.GameTables.get(tableId)
+    // await table.quit()
+    // rootStore.removeGameTableConnection(tableId)
+
+    navigation.dispatch(DrawerActions.closeDrawer())
   }
 
   return (
@@ -76,7 +95,7 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
           <Text style={styles.MenuItemText}>Back to Lobby</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}>
+        <TouchableOpacity onPress={leaveSeatHandler} style={styles.Button}>
           <LeaveSeatIcon color={colors.palette.white} height={20} />
           <Text style={styles.MenuItemText}>Leave Seat</Text>
         </TouchableOpacity>
@@ -148,12 +167,12 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
             </TouchableOpacity>
           )
         })}
+        <Divider style={styles.Divider} />
+        <TouchableOpacity onPress={exitTableHandler} style={styles.Button}>
+          <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
+          <Text style={styles.MenuItemText}>Exit</Text>
+        </TouchableOpacity>
       </ScrollView>
-      <Divider style={styles.Divider} />
-      <TouchableOpacity onPress={() => rootStore.logout()} style={styles.Button}>
-        <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
-        <Text style={styles.MenuItemText}>Exit</Text>
-      </TouchableOpacity>
     </SafeAreaView>
   )
 })

@@ -3,7 +3,7 @@ import { Alert, Image, StatusBar, Text, TouchableOpacity, View } from 'react-nat
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '@models'
 import { Edge } from 'react-native-safe-area-context'
-import { DrawerActions, useNavigation } from '@react-navigation/native'
+import { DrawerActions, useNavigation, CommonActions } from '@react-navigation/native'
 import { styles } from './table-main.styles'
 import { colors, Icon } from '@theme'
 import { GameTable } from './components'
@@ -78,7 +78,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
       setLoading(false)
     } else {
       setLoading(false)
-      Alert.alert('Didn\'t find a similar table')
+      Alert.alert("Didn't find a similar table")
     }
   }
 
@@ -93,7 +93,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
   const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
 
   useEffect(() => {
-    (async () => await joinTableHandler())()
+    ;(async () => await joinTableHandler())()
 
     return () => {
       store.resetGameTables()
@@ -125,9 +125,9 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
             range.length <= 1
               ? 1
               : Reanimated.interpolate(position, {
-                inputRange: range,
-                outputRange: range.map(i => (i === index ? 1 : 0)),
-              })
+                  inputRange: range,
+                  outputRange: range.map(i => (i === index ? 1 : 0)),
+                })
 
           return (
             <TouchableOpacity
@@ -137,7 +137,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
               onPress={() => handleOpenTable(route)}
               style={styles.TableTabsButton}
             >
-              <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage}/>
+              <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage} />
               <Reanimated.Image
                 resizeMode={'contain'}
                 source={tableTabsButtonActive}
@@ -150,8 +150,8 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
 
         {state.routes.length < 3 && (
           <TouchableOpacity style={styles.TableTabsButton} onPress={handleJoinTable}>
-            <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage}/>
-            <Icon style={styles.TableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF}/>
+            <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage} />
+            <Icon style={styles.TableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
             <Text style={styles.TableTabsButtonJoinTitle}>Join Similar</Text>
           </TouchableOpacity>
         )}
@@ -161,18 +161,18 @@ export const TableMain: React.FunctionComponent<TableMainProps> = ({ route }) =>
 
   return (
     <View style={styles.Container}>
-      <StatusBar hidden={true}/>
-      <LobbyReconnectingLoader visible={loading} message={'Initializing...'}/>
-      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
-        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF}/>
+      <StatusBar hidden={true} />
+      <LobbyReconnectingLoader visible={loading} message={'Initializing...'} />
+      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer(tableId)}>
+        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
       <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={() => {}}>
-        <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF}/>
+        <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
       <Tab.Navigator tabBar={renderTableTabs}>
         {openTables.map((id, index) => (
           <Tab.Screen key={`table-${index}`} name={getTableName(index)} initialParams={{ index }}>
-            {() => <GameTable tableId={tableId[index]} index={index}/>}
+            {() => <GameTable tableId={tableId[index]} index={index} />}
           </Tab.Screen>
         ))}
       </Tab.Navigator>

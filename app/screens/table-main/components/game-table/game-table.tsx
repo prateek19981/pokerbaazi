@@ -135,13 +135,13 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     { userPositionId: 3, cards: ['3S', '3S'] },
     // { userPositionId: 8, cards: ['BK', 'BK'] },
     { userPositionId: 4, cards: ['BK', 'BK'] },
-    { userPositionId: 1, cards: ['BK', 'BK'] }
+    { userPositionId: 1, cards: ['BK', 'BK'] },
   ]
 
   useEffect(() => {
     timingRef.current.showTiming(3000, 0, 12)
     dealCardsRef.current.dealCards(0, dealCards)
-    winnerRefs.current.forEach((item) => {
+    winnerRefs.current.forEach(item => {
       if (item) item.startWinnerAnimation(0, 1, 100)
     })
     dealerRef.current.show(0, 7)
@@ -183,32 +183,15 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
   return (
     <View style={styles.Container}>
-
       <View style={styles.TableContainer}>
-
-        <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'}/>
+        <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'} />
 
         <Animated.View style={styles.Animations}>
-          <Animated.View style={styles.Point}/>
-          <AnimationDealCards
-            numberOfSeats={8}
-            numberOfCards={2}
-            userPositions={seats}
-            ref={dealCardsRef}
-          />
-          <AnimationTiming
-            ref={timingRef}
-            userPositions={seats}
-          />
-          <AnimationWinner
-            key={`animation-1`}
-            ref={ref => winnerRefs.current.push(ref)}
-            userPositions={seats}
-          />
-          <AnimationDealer
-            ref={dealerRef}
-            dealPositions={seats}
-          />
+          <Animated.View style={styles.Point} />
+          <AnimationDealCards numberOfSeats={8} numberOfCards={2} userPositions={seats} ref={dealCardsRef} />
+          <AnimationTiming ref={timingRef} userPositions={seats} />
+          <AnimationWinner key={`animation-1`} ref={ref => winnerRefs.current.push(ref)} userPositions={seats} />
+          <AnimationDealer ref={dealerRef} dealPositions={seats} />
         </Animated.View>
 
         <AnimatedCircularProgress
@@ -221,17 +204,16 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
           tintColor={colors.palette.yellowPC}
           backgroundColor={colors.palette.black1A}
         >
-          {() => <images.StarIcon style={styles.StarImage}/>}
+          {() => <images.StarIcon style={styles.StarImage} />}
         </AnimatedCircularProgress>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => AudioPlayer.playSound('win')}>
-          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
-          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
-
       </View>
 
       <TableModalPlayerAction
