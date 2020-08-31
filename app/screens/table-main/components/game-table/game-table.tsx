@@ -8,7 +8,7 @@ import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors, Icon } from '@theme'
 import { images } from './game-table.images'
 import { styles } from './game-table.styles'
-import { Device } from '@utils'
+import { Device, AudioPlayer } from '@utils'
 import { getEllipsePoints } from './import/ellipse'
 
 export interface GameTableProps {
@@ -43,6 +43,19 @@ const animationEvent = [
 
 const { points, layout } = getEllipsePoints(145, 140, 150, 140, 200, Device.tableHeight / 600)
 const inputRange = new Array(points.length).fill(0).map((v, i) => i)
+
+const preloadSounds = async () => {
+  await AudioPlayer.loadSounds({
+    flop: require('./assets/sound-flop.mp3'),
+    turn: require('./assets/sound-turn.mp3'),
+    river: require('./assets/sound-river.mp3'),
+    win: require('./assets/sound-win.mp3'),
+  })
+}
+
+preloadSounds()
+  .then(() => {})
+  .catch(() => {})
 
 interface UserActions {
   callAmount?: number
@@ -151,7 +164,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
           {() => <images.StarIcon style={styles.StarImage}/>}
         </AnimatedCircularProgress>
 
-        <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
+        <TouchableOpacity style={styles.ButtonHand} onPress={() => AudioPlayer.playSound('win')}>
           <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
 
