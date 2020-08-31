@@ -103,7 +103,7 @@ export const TableEvents: React.FunctionComponent = observer(() => {
                 {tableIdNavigator.length > 1 && <TouchableOpacity
                   activeOpacity={0.6}
                   style={styles.CrossTabContainer}
-                  onPress={() => leaveTable(state.index)}
+                  onPress={() => leaveTable(index)}
                 >
                   <Icon name={'header-cross'} size={iconSize} color={'black'} />
                 </TouchableOpacity>}
@@ -114,7 +114,7 @@ export const TableEvents: React.FunctionComponent = observer(() => {
             <TouchableOpacity
               style={styles.TabPlusContainer}
               onPress={() => {
-                setTableIdNavigator(prv => [...prv, prv[prv.length - 1] * 2])
+                setTableIdNavigator(prv => [...prv, prv[prv.length - 1] + 1])
               }}
             >
               <Icon name={'addition'} size={20} color={'black'} />
@@ -133,7 +133,7 @@ export const TableEvents: React.FunctionComponent = observer(() => {
             name={`Table-${index + 1}`}
             component={Screen}
             initialParams={{ index }}
-            // options={{ tabBarLabel: `Table ${index + 1}` }}
+            options={{ tabBarLabel: `Table ${id}` }}
           />
         ))}
       </Tab.Navigator>
