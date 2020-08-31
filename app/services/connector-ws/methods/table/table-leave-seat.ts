@@ -14,7 +14,6 @@ async function leaveSeat(this: TableConnector, roomId, seatId, isButtonTriggered
       gameType: gameType,
     },
   }
-
   try {
     await this._socket.emitAsync('request', request)
   } catch (err) {
