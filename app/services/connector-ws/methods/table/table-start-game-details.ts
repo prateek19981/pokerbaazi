@@ -1,3 +1,5 @@
+import { splitCardsUtil } from '../../utils/util-functions'
+
 function startGameResponseHandler(response) {
   if (!response.details) {
     return {
@@ -35,12 +37,20 @@ function startGameResponseHandler(response) {
 
 const getSeatIndices = res => {
   const indices = []
+  const cards = []
+  const tableIndex = res.tableIndex
   for (const values in Object.values(res.details)) {
     if (res.details[values].status === 0) {
       indices.push(Number(res.details[values].tableIndex))
+      if (res.playing) {
+        if (res.details[values].tableIndex === tableIndex) {
+          const userCards = splitCardsUtil(res.details[values].playersCards)
+          cards.push(userCards)
+        }
+      }
     }
   }
-  return indices
+  return { indices, cards }
 }
 
 export default {

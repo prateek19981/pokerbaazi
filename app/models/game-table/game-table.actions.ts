@@ -12,12 +12,12 @@ export const tableActions = self => {
 
   const emitDataToAnimationApi = (tableMethod, { uiEvent, dataHandler, updateModel }: any, data: any) => {
     switch (tableMethod) {
-      case TABLE_METHODS.GAME_READY:
-        tableConnector.emit(TABLE_EVENTS.DEAL_CARDS, {
-          seatIndices: data,
-          numberOfCards: getNumberOfCards(self.gameType),
-        })
+      case TABLE_METHODS.GAME_READY: {
+        const dealCardsData: any = { seatIndices: data.indices, numberOfCards: getNumberOfCards(self.gameType) }
+        data.cards && (dealCardsData.cards = data.cards)
+        tableConnector.emit(TABLE_EVENTS.DEAL_CARDS, dealCardsData)
         break
+      }
       case TABLE_METHODS.USER_TURN_REMAINING_TIME:
         if (data) {
           if (
