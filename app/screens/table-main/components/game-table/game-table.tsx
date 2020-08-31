@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Image, TouchableOpacity, View } from 'react-native'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { AnimationDealCards } from '../animation-deal-cards/animation-deal-cards'
 import { AnimationTiming } from '../animation-timing/animation-timing'
 import { AnimationWinner } from '../animation-winner/animation-winner'
@@ -89,6 +89,12 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   const timingRef = useRef(null)
   const winnerRefs = useRef([])
   const dealerRef = useRef(null)
+
+  useFocusEffect(() => {
+    if (tableId) {
+      store.setActiveGameTableId(tableId.toString())
+    }
+  })
 
   const userTurnRemainingTimeHandler = data => {
     const userTurn = data && +data.whoseTurn === table.seatId

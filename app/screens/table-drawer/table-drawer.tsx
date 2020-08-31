@@ -54,16 +54,16 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
   async function leaveSeatHandler() {
     // console.log(activeScreenIndex, rootStore.GameTables.size)
     // const tableId = Array.from(rootStore.GameTables)[activeScreenIndex][0]
-    // const table = rootStore.GameTables.get(tableId)
-    // await table.leaveSeat()
+    const table = rootStore.GameTables.get(rootStore.activeGameTableId)
+    await table.leaveSeat()
     navigation.dispatch(DrawerActions.closeDrawer())
   }
 
   async function exitTableHandler() {
     // const tableId = Array.from(rootStore.GameTables)[activeScreenIndex][0]
-    // const table = rootStore.GameTables.get(tableId)
-    // await table.quit()
-    // rootStore.removeGameTableConnection(tableId)
+    const table = rootStore.GameTables.get(rootStore.activeGameTableId)
+    await table.quit()
+    rootStore.removeGameTableConnection(rootStore.activeGameTableId)
 
     navigation.dispatch(DrawerActions.closeDrawer())
   }
