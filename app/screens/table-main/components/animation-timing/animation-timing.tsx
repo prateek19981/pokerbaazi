@@ -138,7 +138,7 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
       <Animated.View style={[styles.SpinnerContainer, {
         opacity: fadeAnimation(),
         transform: [
-          { scale },
+          // { scale },
           { translateX: userPositions[spinnerOptions.userPositionId].x },
           { translateY: userPositions[spinnerOptions.userPositionId].y }
         ]

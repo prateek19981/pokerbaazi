@@ -47,9 +47,10 @@ const dealCards = [
   { userPositionId: 7, cards: ['BK', 'BK'] },
   { userPositionId: 2, cards: ['BK', 'BK'] },
   { userPositionId: 3, cards: ['3S', '3S'] },
-  // { userPositionId: 8, cards: ['BK', 'BK'] },
+  // { userPositionId: 6, cards: ['BK', 'BK'] },
   { userPositionId: 4, cards: ['BK', 'BK'] },
-  { userPositionId: 1, cards: ['BK', 'BK'] }
+  { userPositionId: 1, cards: ['BK', 'BK'] },
+  { userPositionId: 0, cards: ['BK', 'BK'] }
 ]
 
 const center = {
@@ -245,7 +246,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           <Button
             title={'Open 50%'}
             titleStyle={styles.ButtonTitle}
-            onPress={() => dealCardsRef.openCards(250, 2, ['3S', '4S'])}
+            onPress={() => dealCardsRef.openCards(250, 0, ['3S', '4S'])}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
@@ -404,7 +405,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <View style={styles.Column}>
           <Button
             title="Dealer Move"
-            onPress={() => dealerMove(0, 3)}
+            onPress={() => dealerMove(0, 0)}
             titleStyle={styles.ButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
@@ -443,7 +444,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         {winners}
         <AnimationTiming
           ref={spinnerRef}
-          userPositions={usersPositions}
+          userPositions={seats}
           onAnimationStart={spinnerAnimationStartCallBack}
           onAnimationEnd={spinnerAnimationEndCallback}
         />
@@ -459,7 +460,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
         <AnimationDealer
           ref={dealerRef}
-          dealPositions={usersPositions}
+          dealPositions={seats}
         />
       </View>
     </View>
