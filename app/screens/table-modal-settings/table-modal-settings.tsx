@@ -81,10 +81,10 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
   return (
     <SwipeModal
       isVisible={visible}
-      onBackdropPress={onCloseModal}
+      onBackdropPress={visible && onCloseModal}
       onModalHide={async () => {
         storeTableSettingsHandler()
-        onCloseModal()
+        visible && onCloseModal && onCloseModal()
       }}
       showHeader={false}
       containerStyle={styles.Modal}

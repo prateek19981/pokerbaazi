@@ -278,7 +278,12 @@ export const TableModalOpponent: Component<TableModalOpponentProps> = memo(
     const getUserAvatarComponent = () => <IconAvatar icon={getAvatarIcon(avatarId)} style={styles.PlayerIconStyle} />
 
     return inputPopup !== true ? (
-      <SwipeModal isVisible={visible} onBackdropPress={onCloseModal} onModalHide={onCloseModal} showHeader={false}>
+      <SwipeModal
+        isVisible={visible}
+        onBackdropPress={visible && onCloseModal}
+        onModalHide={visible && onCloseModal}
+        showHeader={false}
+      >
         <View style={styles.Container}>
           <View style={styles.UserDetailContainer}>
             <View style={styles.SubUserDetailContainer}>

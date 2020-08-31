@@ -74,8 +74,8 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
     return (
       <SwipeModal
         isVisible={visible}
-        onBackdropPress={onCloseModal}
-        onModalHide={onCloseModal}
+        onBackdropPress={visible && onCloseModal}
+        onModalHide={visible && onCloseModal}
         showHeader={false}
         horizontal={true}
         contentContainerStyle={styles.Container}

@@ -28,10 +28,10 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(
     const store = useStores()
     const table = store.GameTables.get(tableId)
     const userInfo = store.UserInfoStore
-    const sliderReset = async () => {
+    const onPressTopUp = async () => {
       console.log(tableId)
       // await table.topUpUserChips(Number(sliderContent))
-      // onCloseModal && onCloseModal()
+      // visible &&  onCloseModal && onCloseModal()
     }
 
     const setSliderValue = (value: number) => {
@@ -51,8 +51,8 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(
     return (
       <SwipeModal
         isVisible={visible}
-        onBackdropPress={onCloseModal}
-        onModalHide={onCloseModal}
+        onBackdropPress={visible && onCloseModal}
+        onModalHide={visible && onCloseModal}
         showHeader={false}
         containerStyle={{ justifyContent: 'flex-end' }}
       >
@@ -78,7 +78,7 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(
                   activeOpacity={0.3}
                   style={styles.AddCashButton}
                   onPress={() => {
-                    onCloseModal && onCloseModal()
+                    visible && onCloseModal && onCloseModal()
                     navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
                   }}
                 >
@@ -111,7 +111,6 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(
                 inActiveColor={colors.palette.yellow42}
                 value={+sliderContent}
                 onValueChange={(value: any) => {
-                  // sliderValueHandler(value)
                   setSliderValue(value)
                 }}
                 debounceDelay={50}
@@ -123,7 +122,7 @@ export const TableModalTopup: Component<ModalTopUpProps> = memo(
             </View>
 
             <View style={styles.TopUpButtonContainer}>
-              <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={sliderReset}>
+              <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={onPressTopUp}>
                 <Text style={styles.TopUpButtonText}>Top-up</Text>
               </TouchableOpacity>
             </View>

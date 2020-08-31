@@ -59,7 +59,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
           }, 1000)
         } else {
           // setProgressPercents(100)
-          onCloseModal && onCloseModal()
+          visible && onCloseModal && onCloseModal()
         }
       }
       return () => {
@@ -155,11 +155,6 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
       setSliderContent(value + '')
     }
 
-    // const sliderValueHandler = useCallback(
-    //   debounce((value: any) => setSliderValue(value), 200),
-    //   [],
-    // )
-
     const updateActiveItems = index => {
       const copyList = [...itemsList]
       copyList[index].isActive = !itemsList[index].isActive
@@ -178,22 +173,22 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
     return (
       <SwipeModal
         isVisible={visible}
-        onBackdropPress={onCloseModal}
-        onModalHide={onCloseModal}
+        onBackdropPress={visible && onCloseModal}
+        onModalHide={visible && onCloseModal}
         showHeader={false}
         containerStyle={{ justifyContent: 'flex-end' }}
       >
         <View style={styles.Container}>
           {isLoading ? (
             <View style={[styles.Container, styles.LoaderContainer]}>
-              <ActivityIndicator size="large"/>
+              <ActivityIndicator size="large" />
             </View>
           ) : (
             <View>
               <View style={styles.Header}>
-                <View style={styles.Nodge}/>
+                <View style={styles.Nodge} />
                 <View style={styles.TitleContainer}>
-                  <Image source={chips}/>
+                  <Image source={chips} />
                   <Text style={styles.Title}>
                     {smallBlinds}/{bigBlinds}
                     {title}
@@ -212,7 +207,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                         activeOpacity={0.3}
                         style={styles.AddCashButton}
                         onPress={() => {
-                          onCloseModal && onCloseModal()
+                          visible && onCloseModal && onCloseModal()
                           navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
                         }}
                       >
@@ -257,7 +252,6 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                     inActiveColor={colors.palette.yellow42}
                     value={+sliderContent}
                     onValueChange={(value: any) => {
-                      // sliderValueHandler(value)
                       setSliderValue(value)
                     }}
                     debounceDelay={50}
@@ -285,7 +279,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                           source={checkboxIcon}
                         />
                         <Text style={styles.AutoButtonLabel}>{item.name}</Text>
-                        <Icon name={'info-icon-big'} color={colors.palette.white} size={20} style={styles.InfoIcon}/>
+                        <Icon name={'info-icon-big'} color={colors.palette.white} size={20} style={styles.InfoIcon} />
                       </CardView>
                     )
                   })}

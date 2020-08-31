@@ -9,6 +9,7 @@ import { Storage } from '@utils'
 import config from '@config'
 import { rootStoreActions } from './root-store.actions'
 import { rootStoreViews } from './root-store.views'
+import { GameTableModalsModel } from '../game-table-modals'
 
 /**
  * A RootStore model.
@@ -28,6 +29,7 @@ export const RootStoreModel = types
     CashGameStore: types.optional(CashGamesModel, {}),
     TourneyStore: types.optional(TourneysModel, {}),
     GameTables: types.map(GameTableModel),
+    GameTableModalStore: types.optional(GameTableModalsModel, {}),
   })
   .views(rootStoreViews)
   .actions(rootStoreActions)

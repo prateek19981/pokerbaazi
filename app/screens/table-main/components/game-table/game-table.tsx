@@ -20,14 +20,6 @@ export interface TableProps {
       tournamentId: number
       gameType: number
       lobbyId: number
-      callbacks: {
-        showHidePlayerDetails: (tableId: number, seatId: number, isOpponent: boolean) => void
-        showHideThemeSettings: (show: boolean) => void
-        showHideTableSettings: (show: boolean) => void
-        showHideGameStats: (tableId: number, show: boolean) => void
-        showHideTopup: (tableId: number, show: boolean) => void
-        showHideBuyIn: (tableId: number, show: boolean) => void
-      }
     }
   }
 }
@@ -63,22 +55,15 @@ interface UserActions {
   raised?: { max: number; min: number }
 }
 export const GameTable: React.FunctionComponent<TableProps> = observer(({ route }) => {
-  const { index, roomId, serverId, tournamentId, gameType, lobbyId, callbacks } = route.params
+  const { index, roomId, serverId, tournamentId, gameType, lobbyId } = route.params
   const store = useStores()
+  const tableModals = store.GameTableModalStore
   const navigation = useNavigation()
   const [tableId, setTableId] = useState<string>('')
   const [loading, setLoading] = useState<boolean>(true)
   const [similarTableFound, setSimilarTableFound] = useState<boolean>(true)
   const [showUserActions, setShowUserActions] = useState<boolean>(false)
   const [showUserRaiseAction, setShowUserRaiseAction] = useState<boolean>(false)
-  const {
-    showHidePlayerDetails,
-    showHideThemeSettings,
-    showHideTableSettings,
-    showHideGameStats,
-    showHideTopup,
-    showHideBuyIn,
-  } = callbacks
   const userActions = useRef<UserActions>({}).current
   const tableConnector = useRef(null)
   const timer = useRef(null).current
@@ -144,7 +129,7 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
   const dataEvents = [{ eventName: 'userTurnRemainingTime', handler: userTurnRemainingTimeHandler }]
 
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       if (index === 0) await joinTableHandler()
       else await joinSimilarTableHandler()
     })()
@@ -186,29 +171,29 @@ export const GameTable: React.FunctionComponent<TableProps> = observer(({ route 
       console.log(table.seatInfoDataList)
       if (table.seatInfoDataList.length) {
         seatId = table.seatInfoDataList[0].seatId
-        showHidePlayerDetails(+tableId, seatId, table.seatId !== seatId)
+        tableModals.setShowOpponentModal({ tableId, seatId, isOpponent: table.seatId !== seatId })
       }
     },
     [table],
   )
   const openThemeSettings = useRef(() => {
-    showHideThemeSettings(true)
+    tableModals.setShowThemeSettings(true)
   }).current
 
   const openTableSettings = useRef(() => {
-    showHideTableSettings(true)
+    tableModals.setShowTableSettings(true)
   }).current
 
   const openGameStats = useCallback(() => {
-    showHideGameStats(+tableId, true)
+    tableModals.setShowGameStats({ tableId, isVisible: true })
   }, [table])
 
   const openTopup = useCallback(() => {
-    showHideTopup(+tableId, true)
+    tableModals.setShowTopup({ tableId, isVisible: true })
   }, [table])
 
   const openBuyIn = useCallback(() => {
-    showHideBuyIn(+tableId, true)
+    tableModals.setShowBuyIn({ tableId, isVisible: true })
   }, [table])
 
   const renderTempButtons = () => {
