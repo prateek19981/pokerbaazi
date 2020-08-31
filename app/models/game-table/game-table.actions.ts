@@ -256,9 +256,9 @@ export const tableActions = self => {
     }
   })
 
-  const getUserTopUpAvailability = flow(function*(seatId: number, isOverride: boolean) {
+  const getUserTopUpAvailability = flow(function*(seatId: number) {
     try {
-      yield tableConnector.getUserTopUpAvailability(self.roomId, seatId, isOverride, self.gameType)
+      yield tableConnector.getUserTopUpAvailability(self.roomId, seatId, 0, self.gameType)
     } catch (err) {
       console.error('Error at topUpLoad() in game-table-model ', err)
     }

@@ -15,6 +15,12 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 export interface GameTableProps {
   index: number
   tableId: string
+  showHidePlayerDetails
+  showHideThemeSettings
+  showHideTableSettings
+  showHideGameStats
+  showHideTopup
+  showHideBuyIn
 }
 
 const animationEvent = [
@@ -50,9 +56,17 @@ interface UserActions {
 }
 
 export const GameTable: React.FunctionComponent<GameTableProps> = props => {
-  const { index, tableId } = props
+  const {
+    index,
+    tableId,
+    showHidePlayerDetails,
+    showHideThemeSettings,
+    showHideTableSettings,
+    showHideGameStats,
+    showHideTopup,
+    showHideBuyIn,
+  } = props
   const store = useStores()
-  const tableModals = store.GameTableModalStore
   const navigation = useNavigation()
 
   const [showUserActions, setShowUserActions] = useState<boolean>(false)
@@ -115,41 +129,41 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     }
   }, [tableId])
 
-  const takeSeat = async seatId => {
-    seatId = 1
-    table.reserveSeat(seatId, true)
-    tableModals.setShowBuyIn({ tableId, seatId, isVisible: true })
-  }
+  const takeSeat = useCallback(
+    seatId => {
+      seatId = 1
+      table.reserveSeat(seatId, true)
+      showHideBuyIn(tableId, seatId, true)
+    },
+    [table],
+  )
 
   // console.log('GameTable - RENDER', table && table.seatId)
   const openPlayerDetails = useCallback(
     (seatId = 1) => {
       if (table.seatInfoDataList.length) {
         seatId = table.seatInfoDataList[0].seatId
-        tableModals.setShowOpponentModal({ tableId, seatId, isOpponent: table.seatId !== seatId })
+        showHidePlayerDetails(tableId, seatId, table.seatId !== seatId)
       }
     },
     [table],
   )
   const openThemeSettings = useRef(() => {
-    tableModals.setShowThemeSettings(true)
+    showHideThemeSettings(true)
   }).current
 
   const openTableSettings = useRef(() => {
-    tableModals.setShowTableSettings(true)
+    showHideTableSettings(true)
   }).current
 
   const openGameStats = useRef(() => {
-    tableModals.setShowGameStats({ tableId, isVisible: true })
+    showHideGameStats(tableId, true)
   }).current
 
-  const openTopup = useRef(() => {
-    tableModals.setShowTopup({ tableId, isVisible: true })
-  }).current
-
-  const openBuyIn = useRef(() => {
-    tableModals.setShowBuyIn({ tableId, seatId: 1, isVisible: true })
-  }).current
+  const openTopup = useCallback(() => {
+    table.getUserTopUpAvailability(table.seatId)
+    showHideTopup(tableId, true)
+  }, [table])
 
   const renderTempButtons = () => {
     const buttonStyle = { width: 110, marginVertical: 5, padding: 0 }
@@ -164,19 +178,15 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
           marginHorizontal: 50,
         }}
       >
-        <Button
-          title={'Take Seat'}
-          onPress={() => {
-            takeSeat(1).catch(error => console.log('Error while seating', error))
-          }}
-          style={buttonStyle}
-        />
+        {table && table.seatId === -1 ? (
+          <Button title={'Take Seat'} onPress={() => takeSeat(1)} style={buttonStyle} />
+        ) : (
+          <Button title={'Top Up'} onPress={openTopup} style={buttonStyle} />
+        )}
         <Button title={'Opponent'} onPress={openPlayerDetails} style={buttonStyle} />
         <Button title={'Theme'} onPress={openThemeSettings} style={buttonStyle} />
         <Button title={'Table Settings'} onPress={openTableSettings} style={buttonStyle} />
         <Button title={'Game Stats'} onPress={openGameStats} style={buttonStyle} />
-        <Button title={'Top Up'} onPress={openTopup} style={buttonStyle} />
-        <Button title={'Buy In'} onPress={openBuyIn} style={buttonStyle} />
       </View>
     )
   }

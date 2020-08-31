@@ -56,6 +56,7 @@ export const USER_JOIN_GAME = 'userJoinGame'
 export const JOINED_TABLE_INFO = 'joinedTableInfo'
 export const SHOW_ADD_ON_DETAILS = 'showAddOnDetails'
 export const SHOW_REBUY_DETAILS = 'showReBuyDetails'
+export const TOP_UP_AVALABILITY = 'topUpAvailability'
 
 export const events = [
   GAME_INIT,
@@ -108,4 +109,5 @@ export const events = [
   TOURNEY_MESSAGE,
   USER_TURN_REMAINING_TIME,
   JOINED_TABLE_INFO,
+  TOP_UP_AVALABILITY,
 ]

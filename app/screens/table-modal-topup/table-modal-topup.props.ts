@@ -1,10 +1,5 @@
 export interface ModalTopUpProps {
   /**
-   * User balance
-   */
-  balance?: string
-
-  /**
    * Title
    */
   title?: string

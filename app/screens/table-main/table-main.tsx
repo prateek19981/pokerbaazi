@@ -42,7 +42,6 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     const { roomId, serverId, tournamentId, gameType, lobbyId } = route.params
 
     const store = useStores()
-    const tableModals = store.GameTableModalStore
     const navigation = useNavigation()
 
     const [openTables, setOpenTables] = useState([1])
@@ -51,7 +50,12 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     const [loading, setLoading] = useState(false)
 
     const [isCrossFadeAnim, triggerCrossFadeAnim] = useState<boolean>(true)
-    const { showOpponentModal, showThemeSettings, showTableSettings, showGameStats, showTopup, showBuyIn } = tableModals
+    const [showOpponentModal, setShowOpponentModal] = useState(null)
+    const [showThemeSettings, setShowThemeSettings] = useState(null)
+    const [showTableSettings, setShowTableSettings] = useState(null)
+    const [showGameStats, setShowGameStats] = useState(null)
+    const [showTopup, setShowTopup] = useState(null)
+    const [showBuyIn, setShowBuyIn] = useState(null)
 
     const getTableName = id => `Table-${id}`
 
@@ -126,30 +130,30 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
 
     const showHidePlayerDetails = useRef((tableId = 0, seatId = -1, isOpponent = false) => {
       if (tableId && (seatId || seatId === 0) && seatId !== -1) {
-        tableModals.setShowOpponentModal({ tableId, seatId, isOpponent })
+        setShowOpponentModal({ tableId, seatId, isOpponent, isVisible: true })
       } else {
-        tableModals.setShowOpponentModal(null)
+        setShowOpponentModal(null)
       }
     }).current
 
-    const showHideThemeSettings = useRef((show = false) => {
-      tableModals.setShowThemeSettings(show === true)
+    const showHideThemeSettings = useRef((isVisible = false) => {
+      setShowThemeSettings(isVisible === true)
     }).current
 
-    const showHideTableSettings = useRef((show = false) => {
-      tableModals.setShowTableSettings(show === true)
+    const showHideTableSettings = useRef((isVisible = false) => {
+      setShowTableSettings(isVisible === true)
     }).current
 
-    const showHideGameStats = useCallback((tableId = '', show = false) => {
-      tableModals.setShowGameStats({ tableId, isVisible: show })
+    const showHideGameStats = useCallback((tableId = '', isVisible = false) => {
+      setShowGameStats({ tableId, isVisible })
     }, [])
 
-    const showHideTopup = useCallback((tableId = '', show = false) => {
-      tableModals.setShowTopup({ tableId, isVisible: show })
+    const showHideTopup = useCallback((tableId = '', isVisible = false) => {
+      setShowTopup({ tableId, isVisible })
     }, [])
 
-    const showHideBuyIn = useCallback((tableId = '', seatId = -1, show = false) => {
-      tableModals.setShowBuyIn({ tableId, seatId, isVisible: show })
+    const showHideBuyIn = useCallback((tableId = '', seatId = -1, isVisible = false) => {
+      setShowBuyIn({ tableId, seatId, isVisible })
     }, [])
 
     const renderTableTabs = props => {
@@ -212,7 +216,18 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
         <Tab.Navigator tabBar={renderTableTabs}>
           {openTables.map((id, index) => (
             <Tab.Screen key={`table-${index}`} name={getTableName(index)} initialParams={{ index }}>
-              {() => <GameTable tableId={tableId[index]} index={index} />}
+              {() => (
+                <GameTable
+                  tableId={tableId[index]}
+                  index={index}
+                  showHidePlayerDetails={showHidePlayerDetails}
+                  showHideThemeSettings={showHideThemeSettings}
+                  showHideTableSettings={showHideTableSettings}
+                  showHideGameStats={showHideGameStats}
+                  showHideTopup={showHideTopup}
+                  showHideBuyIn={showHideBuyIn}
+                />
+              )}
             </Tab.Screen>
           ))}
         </Tab.Navigator>

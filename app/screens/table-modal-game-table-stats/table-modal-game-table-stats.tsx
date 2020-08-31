@@ -9,7 +9,7 @@ import { ModalGameTableStatsProps } from './table-modal-game-table-stats.props'
 import { useStores } from '@models'
 import { Device } from '@utils'
 import { prop } from 'ramda'
-import { SwipeModal } from '@components'
+import { PieChart, SwipeModal } from '@components'
 
 const stats = require('./assets/stats.png')
 
