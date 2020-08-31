@@ -6,10 +6,11 @@ import { Edge } from 'react-native-safe-area-context'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { styles } from './table-main.styles'
 import { colors, Icon } from '@theme'
-import { GameTable } from './components'
+import { GameTable } from './components/game-table/game-table'
 import Reanimated from 'react-native-reanimated'
 import { LobbyReconnectingLoader } from '@components'
 import { Device } from '@utils'
+
 import {
   TableModalGameTableStats,
   TableModalOpponent,
@@ -17,7 +18,8 @@ import {
   TableModalTheme,
   TableModalTopup,
   TableModalTourneyRebuy,
-} from '..'
+} from '../'
+
 import { observer } from 'mobx-react-lite'
 
 const Tab = createMaterialTopTabNavigator()

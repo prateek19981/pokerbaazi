@@ -20,7 +20,7 @@ const getEllipseDimensionsCoordinates = (a: number, b: number, centerX = 0, cent
     y0 = y
     points.push({
       stepLength,
-      coordinatePoint: { x: Math.round(centerX + x0), y: Math.round(centerY + y0) },
+      coordinatePoint: { x: centerX + x0, y: centerY + y0 },
     })
   }
   return {
@@ -38,8 +38,8 @@ const getEllipseCoordinates = (ellipseInfo: any, step: number, centerX = 0, cent
     const currentPoint = ellipseInfo.points[i]
     currentStep += currentPoint.stepLength
     if (currentStep >= step) {
-      const x = Math.round(centerX + currentPoint.coordinatePoint.x) * (mirrorX ? -1 : 1)
-      const y = Math.round(centerY + currentPoint.coordinatePoint.y) * (mirrorY ? -1 : 1)
+      const x = (centerX + currentPoint.coordinatePoint.x) * (mirrorX ? -1 : 1)
+      const y = (centerY + currentPoint.coordinatePoint.y) * (mirrorY ? -1 : 1)
       points.push({ x, y })
       currentStep -= step
     }
@@ -56,7 +56,7 @@ const getLineCoordinates = (xs: number, ys: number, xl: number, yl: number, step
     while (Math.round(offset) < distance) {
       const x = xs
       const y = ys + (isReverse ? -offset : offset)
-      points.push({ x: Math.round(x), y: Math.round(y) })
+      points.push({ x: x, y: y })
       offset += step
     }
   } else {
@@ -64,7 +64,7 @@ const getLineCoordinates = (xs: number, ys: number, xl: number, yl: number, step
       const t = (offset) / distance
       const tx = ((1 - t) * xs + t * xl)
       const ty = ((1 - t) * ys + t * yl)
-      points.push({ x: Math.round(tx), y: Math.round(ty) })
+      points.push({ x: tx, y: ty })
       offset += step
     }
   }
@@ -72,11 +72,11 @@ const getLineCoordinates = (xs: number, ys: number, xl: number, yl: number, step
 }
 
 export const getEllipsePoints = (a1: number, b1: number, a2: number, b2: number, distance: number, factor = 1) => {
-  a1 = Math.round(a1 * factor)
-  b1 = Math.round(b1 * factor)
-  a2 = Math.round(a2 * factor)
-  b2 = Math.round(b2 * factor)
-  distance = Math.round(distance * factor)
+  a1 = a1 * factor
+  b1 = b1 * factor
+  a2 = a2 * factor
+  b2 = b2 * factor
+  distance = distance * factor
 
   const MAX_POSITIONS = 1000
   const verticalOffset = distance / 2
