@@ -10,6 +10,7 @@ const assets = {
   coinsIcon: require('./coins.png'),
   cardBounty: require('./card-bounty.png'),
   koBlank: require('./ko-blank.png'),
+  totalKO: require('./total-ko.png'),
 }
 
 export default assets

@@ -33,21 +33,7 @@ const postFlops = [
 
 export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps> = memo(props => {
   const { onCloseModal, visible } = props
-  // useRef({
-  //   preFlopSlider: null,
-  //   postFlopSlider: null,
-  // }).current
-  const setPostFlopSliderValue = () => {}
-  useCallback(
-    debounce(() => setPostFlopSliderValue(), 200),
-    [],
-  )
-  const setPreFlopSliderValue = () => {}
-  useCallback(
-    debounce(() => setPreFlopSliderValue(), 200),
-    [],
-  )
-
+  const saveEnabled = useRef(false)
   const buttons: any = {}
   data.forEach(value => {
     buttons[value] = useState(false)
@@ -57,18 +43,35 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
 
   const [postFlop, setPostFlop] = useState(50)
 
+  const storeTableSettingsHandler = async () => {
+    const tableSettings: any = {}
+    data.forEach(value => {
+      tableSettings[value] = buttons[value][0]
+    })
+    tableSettings.preFlop = preFlop
+    tableSettings.postFlop = postFlop
+    await saveTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS, tableSettings)
+  }
   useEffect(() => {
     (async () => {
-      const tableSettings = await getTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS)
-      if (tableSettings) {
-        data.forEach(value => {
-          buttons[value] && buttons[value][1](tableSettings[value])
-        })
-        setPostFlop(tableSettings.preFlop)
-        setPreFlop(tableSettings.postFlop)
+      if (visible) {
+        saveEnabled.current = true
+        const tableSettings = await getTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS)
+        if (tableSettings) {
+          data.forEach(value => {
+            buttons[value] && buttons[value][1](tableSettings[value])
+          })
+          setPostFlop(tableSettings.postFlop)
+          setPreFlop(tableSettings.preFlop)
+        }
+      } else {
+        if (saveEnabled.current) {
+          saveEnabled.current = false
+          storeTableSettingsHandler()
+        }
       }
     })()
-  }, [])
+  }, [visible])
 
   const toggle = item => {
     buttons[item][1](!buttons[item][0])
@@ -82,23 +85,12 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
       </View>
     )
   }
-
-  const storeTableSettingsHandler = async () => {
-    const tableSettings: any = {}
-    data.forEach(value => {
-      tableSettings[value] = buttons[value][0]
-    })
-    tableSettings.preFlop = preFlop
-    tableSettings.postFlop = postFlop
-    await saveTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS, tableSettings)
-  }
   return (
     <SwipeModal
       isVisible={visible}
-      onBackdropPress={onCloseModal}
+      onBackdropPress={visible && onCloseModal}
       onModalHide={async () => {
-        storeTableSettingsHandler()
-        onCloseModal()
+        visible && onCloseModal && onCloseModal()
       }}
       showHeader={false}
       containerStyle={styles.Modal}
@@ -109,7 +101,12 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
           <Text style={styles.HeaderText}>Table Settings</Text>
         </View>
         <View style={styles.ContentContainer}>
-          <FlatList scrollEnabled={false} data={data} renderItem={_renderListItem} keyExtractor={(item, index) => index.toString()} />
+          <FlatList
+            scrollEnabled={false}
+            data={data}
+            renderItem={_renderListItem}
+            keyExtractor={(item, index) => index.toString()}
+          />
 
           <Text style={styles.SepratorText}>Customised Raise Actions</Text>
         </View>
@@ -146,9 +143,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
             inActiveColor={colors.palette.blue}
             activeColor={colors.palette.darkGrey}
             value={preFlop}
-            onValueChange={value => {
-              setPreFlop(value)
-            }}
+            onValueChange={setPreFlop}
             debounceDelay={50}
           />
         </View>
@@ -186,9 +181,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
             handleSize={20}
             barWidth={10}
             snapping={true}
-            onValueChange={value => {
-              setPostFlop(value)
-            }}
+            onValueChange={setPostFlop}
             debounceDelay={50}
           />
         </View>

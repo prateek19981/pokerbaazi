@@ -185,7 +185,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={baseModalConfig}/>
           <Stack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={baseModalConfig}/>
           <Stack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails}/>
-          <Stack.Screen name="HomeTourneyDetailsModal" component={HomeTourneyDetailsModal} options={baseModalConfig}/>
+          <Stack.Screen name="HomeTourneyDetailsModal" component={HomeTourneyDetailsModal} options={{ stackPresentation: 'transparentModal', contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' }, }}/>
           <Stack.Screen name="HomeOpenFace" component={HomeOpenFace}/>
           <Stack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={fadeModalConfig}/>
           <Stack.Screen name="CashierMain" component={CashierMain}/>

@@ -1,23 +1,37 @@
-import React, { useEffect, useRef, useState, useMemo } from 'react'
+import React, { useCallback, useMemo, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Image, TouchableOpacity, View } from 'react-native'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
-import { TableModalPlayerAction } from './../../../table-modal-player-action/table-modal-player-action'
-import { TableModalPlayerRaiseAction } from './../../../table-modal-player-raise-action/table-modal-player-raise-action'
+import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { AnimationDealCards } from '../animation-deal-cards/animation-deal-cards'
 import { AnimationTiming } from '../animation-timing/animation-timing'
 import { AnimationWinner } from '../animation-winner/animation-winner'
 import { AnimationDealer } from '../animation-dealer/animation-dealer'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
+import { AnimationOpenCards } from '../animation-open-cards/animation-open-cards'
+import { AnimatedPlayerImage } from '../animation-player-image/animation-player-image'
+import { AnimatedPlayerBadge } from '../animation-player-badge/animation-player-badge'
+import { AnimationMoveChips } from '../animation-move-chips/animation-move-chips'
 import { colors, Icon } from '@theme'
 import { images } from './game-table.images'
 import { styles } from './game-table.styles'
+import { observer } from 'mobx-react-lite'
+import { TableModalPlayerAction, TableModalPlayerRaiseAction } from '@screens'
+import { Button } from 'react-native-elements'
+import { LobbyReconnectingLoader } from '@components'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device, AudioPlayer } from '@utils'
-import { getEllipsePoints } from './import/ellipse'
+import { usePlayerPoints } from './import/use-player-points'
+import { useDataEvents } from './import/use-data-events'
 
 export interface GameTableProps {
   index: number
   tableId: string
+  showHidePlayerDetails
+  showHideThemeSettings
+  showHideTableSettings
+  showHideGameStats
+  showHideTopup
+  showHideBuyIn
 }
 
 const animationEvent = [
@@ -45,91 +59,56 @@ const animationEvent = [
   'showDealerCards',
 ]
 
-const { points, layout } = getEllipsePoints(145, 140, 150, 140, 200, Device.tableHeight / 600)
-const inputRange = new Array(points.length).fill(0).map((v, i) => i)
-
-const preloadSounds = async () => {
-  await AudioPlayer.loadSounds({
-    flop: require('./assets/sound-flop.mp3'),
-    turn: require('./assets/sound-turn.mp3'),
-    river: require('./assets/sound-river.mp3'),
-    win: require('./assets/sound-win.mp3'),
-  })
-}
-
-preloadSounds()
-  .then(() => {})
-  .catch(() => {})
-
-interface UserActions {
-  callAmount?: number
-  check?: boolean
-  fold?: boolean
-  raised?: { max: number; min: number }
+const bankPosition = {
+  x: new Animated.Value(0),
+  y: new Animated.Value(-90),
 }
 
 export const GameTable: React.FunctionComponent<GameTableProps> = props => {
-  const { index, tableId } = props
+  const {
+    index,
+    tableId,
+    showHidePlayerDetails,
+    showHideThemeSettings,
+    showHideTableSettings,
+    showHideGameStats,
+    showHideTopup,
+    showHideBuyIn,
+  } = props
   const store = useStores()
   const navigation = useNavigation()
+  const points = usePlayerPoints(8) // TODO: Substitute this value with the actual number of seats
 
-  const [showUserActions, setShowUserActions] = useState<boolean>(false)
-  const [showUserRaiseAction, setShowUserRaiseAction] = useState<boolean>(false)
   const [honourProgress, setHonourProgress] = useState<number>(75)
   const honourPreProgress = useRef(75).current
 
-  const userActions = useRef<UserActions>({}).current
   const tableConnector = useRef(null)
+  const table = store.GameTables.get(tableId)
 
   const dealCardsRef = useRef(null)
   const timingRef = useRef(null)
   const winnerRefs = useRef([])
   const dealerRef = useRef(null)
-
-  let table = useRef(null).current
-
-  const userTurnRemainingTimeHandler = data => {
-    const userTurn = data && +data.whoseTurn === table.seatId
-    if (userTurn) {
-      const userTurnOptions = data.userTurnOptions
-      if (userTurnOptions) {
-        userActions.callAmount = userTurnOptions.callAmount
-        userActions.check = userTurnOptions.check
-        userActions.fold = userTurnOptions.fold
-        userActions.raised = userTurnOptions.raised
-      }
-    }
-    setShowUserActions(userTurn)
-  }
-
-  const showRaiseSlider = useRef(() => {
-    setShowUserRaiseAction(true)
-  }).current
-
-  const hideRaiseSlider = useRef(() => {
-    setShowUserRaiseAction(false)
-  }).current
-
-  const hideUserActions = useRef(() => {
-    setShowUserActions(false)
-    setShowUserRaiseAction(false)
-  }).current
-
-  const dataEvents = [{ eventName: 'userTurnRemainingTime', handler: userTurnRemainingTimeHandler }]
-
   // ==================== DEMO
-  const seats = [
-    { x: new Animated.Value(122), y: new Animated.Value(135) },
-    { x: new Animated.Value(-27), y: new Animated.Value(210) },
-    { x: new Animated.Value(-118), y: new Animated.Value(135) },
-    { x: new Animated.Value(-118), y: new Animated.Value(10) },
-    { x: new Animated.Value(-118), y: new Animated.Value(-148) },
-    { x: new Animated.Value(30), y: new Animated.Value(-253) },
-    { x: new Animated.Value(122), y: new Animated.Value(-148) },
-    { x: new Animated.Value(122), y: new Animated.Value(10) },
-  ]
 
-  // ==================== END DEMO
+  useFocusEffect(() => {
+    if (tableId) {
+      store.setActiveGameTableId(tableId.toString())
+    }
+  })
+
+  const seats = points.map(p => p.playerImage)
+
+  const {
+    dataEvents,
+    refs,
+    userActions,
+    showUserActions,
+    hideUserActions,
+    showUserRaiseAction,
+    showRaiseSlider,
+    hideRaiseSlider
+  } = useDataEvents({ table })
 
   useEffect(() => {
     return () => {
@@ -203,7 +182,6 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   }
 
   useEffect(() => {
-    table = store.GameTables.get(tableId)
     if (table) {
       tableConnector.current = table.tableConnector
       animationEvent.forEach(event => {
@@ -231,13 +209,14 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     }
   }, [tableId])
 
-  const takeSeat = async seatIndex => {
-    await table.reserveSeat(seatIndex, true)
-
-    if (table.isReserved) {
-      await table.joinGame(seatIndex, table.minBuyIn, false)
-    }
-  }
+  const takeSeat = useCallback(
+    seatId => {
+      seatId = 1
+      table.reserveSeat(seatId, true)
+      showHideBuyIn(tableId, seatId, true)
+    },
+    [table],
+  )
 
   // console.log('GameTable - RENDER', table && table.seatId)
   const winnerComponents = useMemo(() => Array(8).fill(0).map(
@@ -248,14 +227,87 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     />)
   ), [])
 
+  const openPlayerDetails = useCallback(
+    (seatId = 1) => {
+      if (table.seatInfoDataList.length) {
+        seatId = table.seatInfoDataList[0].seatId
+        showHidePlayerDetails(tableId, seatId, table.seatId !== seatId)
+      }
+    },
+    [table],
+  )
+  const openThemeSettings = useRef(() => {
+    showHideThemeSettings(true)
+  }).current
+
+  const openTableSettings = useRef(() => {
+    showHideTableSettings(true)
+  }).current
+
+  const openGameStats = useRef(() => {
+    showHideGameStats(tableId, true)
+  }).current
+
+  const openTopup = useCallback(() => {
+    table.getUserTopUpAvailability(table.seatId)
+    showHideTopup(tableId, true)
+  }, [table])
+
+  const renderTempButtons = () => {
+    const buttonStyle = { width: 110, marginVertical: 5, padding: 0 }
+    return (
+      <View
+        style={{
+          alignItems: 'center',
+          position: 'absolute',
+          bottom: 200,
+          left: 0,
+          right: 0,
+          marginHorizontal: 50,
+        }}
+      >
+        {table && table.seatId === -1 ? (
+          <Button title={'Take Seat'} onPress={() => takeSeat(1)} style={buttonStyle} />
+        ) : (
+          <Button title={'Top Up'} onPress={openTopup} style={buttonStyle} />
+        )}
+        {/* <Button title={'Opponent'} onPress={openPlayerDetails} style={buttonStyle} /> */}
+        {/* <Button title={'Theme'} onPress={openThemeSettings} style={buttonStyle} /> */}
+        {/* <Button title={'Table Settings'} onPress={openTableSettings} style={buttonStyle} /> */}
+        {/* <Button title={'Game Stats'} onPress={openGameStats} style={buttonStyle} /> */}
+      </View>
+    )
+  }
   return (
     <View style={styles.Container}>
-
       <View style={styles.TableContainer}>
-
-        <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'}/>
+        <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'} />
 
         <Animated.View style={styles.Animations}>
+          <AnimationOpenCards ref={refs.openCards} />
+          {points.map(({ playerImage, playerBadge }, index) => (
+            <>
+              <AnimatedPlayerImage
+                key={`image-${index}`}
+                ref={(ref => refs.playerImages.set(ref, index))}
+                position={playerImage}
+                onPress={() => takeSeat(index)}
+              />
+              <AnimatedPlayerBadge
+                key={`badge-${index}`}
+                ref={(ref => refs.playerBadges.set(ref, index))}
+                position={playerBadge}
+              />
+            </>
+          ))}
+          <AnimationMoveChips
+            ref={refs.moveChips}
+            userPositions={points.map(({ playerBadge }) => ({
+              x: Animated.multiply(playerBadge.x, 0.8),
+              y: Animated.multiply(playerBadge.y, 0.8)
+            }))}
+            bankPosition={bankPosition}
+          />
           <Animated.View style={styles.Point}/>
           <AnimationDealCards
             numberOfSeats={8}
@@ -284,19 +336,19 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
           tintColor={colors.palette.yellowPC}
           backgroundColor={colors.palette.black1A}
         >
-          {() => <images.StarIcon style={styles.StarImage}/>}
+          {() => <images.StarIcon style={styles.StarImage} />}
         </AnimatedCircularProgress>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => AudioPlayer.playSound('win')}>
-          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
-          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
-
       </View>
 
+      {renderTempButtons()}
       <TableModalPlayerAction
         tableId={tableId}
         visible={showUserActions && !showUserRaiseAction}

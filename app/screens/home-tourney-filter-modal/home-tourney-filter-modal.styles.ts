@@ -78,7 +78,7 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.palette.white,
     justifyContent: 'flex-end',
     margin: 0,
   } as ViewStyle,
