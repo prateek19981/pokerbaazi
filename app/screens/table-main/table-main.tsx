@@ -150,11 +150,11 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     }).current
 
     const showHideGameStats = useCallback((tableId = '', isVisible = false) => {
-      setShowGameStats({ tableId, isVisible })
+      setShowGameStats({ tableId: tableId || store.activeGameTableId, isVisible })
     }, [])
 
     const showHideBuyIn = useCallback((tableId = '', seatId = -1, isVisible = false) => {
-      setShowBuyIn({ tableId, seatId, isVisible })
+      setShowBuyIn({ tableId: tableId || store.activeGameTableId, seatId, isVisible })
     }, [])
 
     const renderTableTabs = props => {
@@ -211,7 +211,12 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
         <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
           <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
-        <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={() => {}}>
+        <TouchableOpacity
+          style={styles.TableTopMenuButtonStat}
+          onPress={() => {
+            showHideGameStats('', true)
+          }}
+        >
           <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
         <Tab.Navigator tabBar={renderTableTabs}>
