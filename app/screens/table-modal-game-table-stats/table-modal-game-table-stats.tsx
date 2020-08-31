@@ -29,7 +29,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
       (async () => {
         if (table && visible) {
           await table.getProfitLossDetails()
-          await table.getUserStatistics()
+          if (table && table.seatId >= 0) await table.getUserStatistics()
         }
       })()
     }, [visible])
