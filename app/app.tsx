@@ -15,7 +15,7 @@ import { AppState, YellowBox } from 'react-native'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
-import { Device, setRootNavigation, Storage, useBackButtonHandler, useNavigationPersistence } from '@utils'
+import { AudioPlayer, initSounds, Device, setRootNavigation, Storage, useBackButtonHandler, useNavigationPersistence } from '@utils'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { AppNavigator, canExit } from '@navigation'
 import { RootStore, RootStoreProvider, setupRootStore } from '@models'
@@ -103,6 +103,7 @@ const App: React.FunctionComponent = observer(() => {
     (async () => {
       await initFonts()
       await initIcons()
+      await initSounds()
       await initTheme(setRootTheme)
       await setupRootStore(setRootStore)
     })()

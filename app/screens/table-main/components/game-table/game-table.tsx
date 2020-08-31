@@ -48,19 +48,6 @@ const animationEvent = [
 const { points, layout } = getEllipsePoints(145, 140, 150, 140, 200, Device.tableHeight / 600)
 const inputRange = new Array(points.length).fill(0).map((v, i) => i)
 
-const preloadSounds = async () => {
-  await AudioPlayer.loadSounds({
-    flop: require('./assets/sound-flop.mp3'),
-    turn: require('./assets/sound-turn.mp3'),
-    river: require('./assets/sound-river.mp3'),
-    win: require('./assets/sound-win.mp3'),
-  })
-}
-
-preloadSounds()
-  .then(() => {})
-  .catch(() => {})
-
 interface UserActions {
   callAmount?: number
   check?: boolean
