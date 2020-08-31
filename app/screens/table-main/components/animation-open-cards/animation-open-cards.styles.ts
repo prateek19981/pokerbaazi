@@ -9,7 +9,13 @@ export const steps = {
   TURN_POSITION: 1750,
   TURN: 2500,
   RIVER_POSITION: 3000,
-  RIVER: 3750
+  RIVER: 3750,
+  END: 4250,
+}
+
+export const stepsReset = {
+  START: 0,
+  END: 500,
 }
 
 export const scaleRatio = 1
@@ -20,7 +26,7 @@ export const size = {
 }
 export const perspective = 1000
 export const distanceToTable = size.width * 4
-export const marginX = 6 * scaleRatio
+export const marginX = 3 * scaleRatio
 
 export const styles = StyleSheet.create({
   Highlight: {

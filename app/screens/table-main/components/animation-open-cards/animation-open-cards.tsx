@@ -5,17 +5,19 @@ import get from 'lodash/get'
 import isNumber from 'lodash/isNumber'
 
 import Card from './components/card'
-import { size, scaleRatio, distanceToTable, perspective, steps, styles } from './animation-open-cards.styles'
+import { size, scaleRatio, distanceToTable, perspective, steps, stepsReset, styles } from './animation-open-cards.styles'
 import { usePositionStyles } from './use-position-styles'
 import { useAnimatedValues } from './use-animated-values'
 
-interface Card {
-  card: string
-}
+const DURATION_RESET = 700
+
+const {
+  multiply
+} = Animated
 
 interface OpenCardsRef{
-  openCards: (time: number, cards: Card[]) => void
-  highlightCards: (time: number, cards: Card[]) => void
+  openCards: (time: number, cards: string[]) => void
+  highlightCards: (time: number, cards: string[]) => void
   reset: (time?: number) => void
 }
 
@@ -53,6 +55,7 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
   const animatedOpacity = useRef(new Animated.Value(0)).current
 
   const animatedValue = useRef(new Animated.Value(steps.START)).current
+  const animatedValueReset = useRef(new Animated.Value(stepsReset.START)).current
   const animatedValues = useAnimatedValues(cardsTemplate, animatedValue)
 
   const self = useRef({
@@ -66,17 +69,18 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
   const reset = (time = 0) => {
     const cleanup = () => {
       animatedValue.setValue(steps.START)
-      animatedOpacity.setValue(0)
+      animatedValue.setValue(steps.START)
+      animatedValueReset.setValue(0)
 
       self.prevCardsLength = 0
       setCards([])
       setHighlighted([])
     }
 
-    if (time !== 0) {
-      Animated.timing(animatedValue, {
-        toValue: steps.RIVER,
-        duration: 700 - time,
+    if (isNumber(time) && time < DURATION_RESET) {
+      Animated.timing(animatedValueReset, {
+        toValue: stepsReset.END,
+        duration: DURATION_RESET - time,
         useNativeDriver: true,
       }).start(cleanup)
     } else {
@@ -90,11 +94,11 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
     setCards(newCards)
   }
 
-  const highlightCards = (time, cards) => {
+  const highlightCards = (time, bestHandCards) => {
     const indexes = []
 
-    cards.forEach(el => {
-      const index = cards.findIndex((item) => item.card === el.card)
+    bestHandCards.forEach(bestHandCard => {
+      const index = cards.findIndex((card) => card === bestHandCard)
       if (index !== -1) {
         indexes.push(index)
       }
@@ -164,18 +168,18 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
     reset,
   }))
 
-  const positionStyles = usePositionStyles(cardsTemplate, animatedValue)
+  const positionStyles = usePositionStyles(cardsTemplate, animatedValue, animatedValueReset)
 
   const renderCardTemplate = (template, index) => {
     const style = get(positionStyles, index)
     const animatedValue = get(animatedValues, index)
-    const card = get(cards, index, {})
+    const card = get(cards, index, '')
 
     return (
       <Card
         key={`card-${index}`}
         type={template}
-        {...card}
+        card={card}
         {...size}
         scaleRatio={scaleRatio}
         perspective={perspective}
@@ -192,7 +196,16 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
     return (
       <Animated.View
         key={`highlight-${index}`}
-        style={[positionStyle, styles.Highlight, { opacity: animatedOpacity }]}
+        style={[
+          positionStyle,
+          styles.Highlight,
+          {
+            opacity: multiply(animatedOpacity, animatedValueReset.interpolate({
+              inputRange: [stepsReset.START, stepsReset.END / 4],
+              outputRange: [1, 0]
+            }))
+          }
+        ]}
       />
     )
   }, [])
