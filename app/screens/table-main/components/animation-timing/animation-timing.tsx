@@ -4,8 +4,8 @@ import images from './animation-timing.images'
 import { styles } from './animation-timing.styles'
 
 interface UserPosition {
-  x: number,
-  y: number
+  x: Animated.Value
+  y: Animated.Value
 }
 
 interface Props {

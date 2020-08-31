@@ -4,8 +4,8 @@ import images from './assets'
 import { styles } from './animation-dealer.styles'
 
 interface DealPosition {
-  x: number,
-  y: number
+  x: Animated.Value
+  y: Animated.Value
 }
 
 interface Props {

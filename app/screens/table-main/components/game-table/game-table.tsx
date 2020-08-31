@@ -4,6 +4,10 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { TableModalPlayerAction } from './../../../table-modal-player-action/table-modal-player-action'
 import { TableModalPlayerRaiseAction } from './../../../table-modal-player-raise-action/table-modal-player-raise-action'
+import { AnimationDealCards } from '../animation-deal-cards/animation-deal-cards'
+import { AnimationTiming } from '../animation-timing/animation-timing'
+import { AnimationWinner } from '../animation-winner/animation-winner'
+import { AnimationDealer } from '../animation-dealer/animation-dealer'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors, Icon } from '@theme'
 import { images } from './game-table.images'
@@ -76,6 +80,12 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
   const userActions = useRef<UserActions>({}).current
   const tableConnector = useRef(null)
+
+  const dealCardsRef = useRef(null)
+  const timingRef = useRef(null)
+  const winnerRefs = useRef([])
+  const dealerRef = useRef(null)
+
   let table = useRef(null).current
 
   const userTurnRemainingTimeHandler = data => {
@@ -106,6 +116,37 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   }).current
 
   const dataEvents = [{ eventName: 'userTurnRemainingTime', handler: userTurnRemainingTimeHandler }]
+
+  // ==================== DEMO
+  const seats = [
+    { x: new Animated.Value(122), y: new Animated.Value(135) },
+    { x: new Animated.Value(-27), y: new Animated.Value(210) },
+    { x: new Animated.Value(-118), y: new Animated.Value(135) },
+    { x: new Animated.Value(-118), y: new Animated.Value(10) },
+    { x: new Animated.Value(-118), y: new Animated.Value(-148) },
+    { x: new Animated.Value(30), y: new Animated.Value(-253) },
+    { x: new Animated.Value(122), y: new Animated.Value(-148) },
+    { x: new Animated.Value(122), y: new Animated.Value(10) },
+  ]
+  const dealCards = [
+    { userPositionId: 5, cards: ['BK', 'BK'] },
+    { userPositionId: 7, cards: ['BK', 'BK'] },
+    { userPositionId: 2, cards: ['BK', 'BK'] },
+    { userPositionId: 3, cards: ['3S', '3S'] },
+    // { userPositionId: 8, cards: ['BK', 'BK'] },
+    { userPositionId: 4, cards: ['BK', 'BK'] },
+    { userPositionId: 1, cards: ['BK', 'BK'] }
+  ]
+
+  useEffect(() => {
+    timingRef.current.showTiming(3000, 0, 12)
+    dealCardsRef.current.dealCards(0, dealCards)
+    winnerRefs.current.forEach((item) => {
+      if (item) item.startWinnerAnimation(0, 1, 100)
+    })
+    dealerRef.current.show(0, 7)
+  }, [])
+  // ==================== END DEMO
 
   useEffect(() => {
     return () => {
@@ -149,6 +190,25 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
         <Animated.View style={styles.Animations}>
           <Animated.View style={styles.Point}/>
+          <AnimationDealCards
+            numberOfSeats={8}
+            numberOfCards={2}
+            userPositions={seats}
+            ref={dealCardsRef}
+          />
+          <AnimationTiming
+            ref={timingRef}
+            userPositions={seats}
+          />
+          <AnimationWinner
+            key={`animation-1`}
+            ref={ref => winnerRefs.current.push(ref)}
+            userPositions={seats}
+          />
+          <AnimationDealer
+            ref={dealerRef}
+            dealPositions={seats}
+          />
         </Animated.View>
 
         <AnimatedCircularProgress
