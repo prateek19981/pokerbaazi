@@ -107,9 +107,6 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
   useImperativeHandle(ref, () => ({
     abort,
     showTiming(time, userPositionId, seconds) {
-      if (userPositionId === spinnerOptions.userPositionId && timerValue) {
-        return null
-      }
       setSpinnerOptions({
         time,
         startAnimationFrom: time,

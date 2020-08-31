@@ -159,7 +159,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
   // Error Event: showSpinner {"seatId":"3","timerName":"TurnTime","time":1}
   const showSpinner = ({ seatId, time }) => {
-    timingRef.current && timingRef.current.showTiming(0, seatId, time)
+    timingRef.current && timingRef.current.showTiming(0, seatId, time || 10)
   }
   const stopShowSpinner = () => {
     timingRef.current && timingRef.current.abort()
@@ -221,7 +221,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   // console.log('GameTable - RENDER', table && table.seatId)
   const winnerComponents = useMemo(() => Array(8).fill(0).map(
     (_, index) => (<AnimationWinner
-      key={`animation-${index}`}
+      key={`animation-winner-${index}`}
       ref={ref => winnerRefs.current.push(ref)}
       userPositions={seats}
     />)
