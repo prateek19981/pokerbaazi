@@ -109,7 +109,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
 
     useEffect(() => {
-      ;(async () => await joinTableHandler())()
+      (async () => await joinTableHandler())()
 
       return () => {
         store.resetGameTables()

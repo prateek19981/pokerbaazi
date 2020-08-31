@@ -59,13 +59,13 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
     navigation.dispatch(DrawerActions.closeDrawer())
   }
 
-  async function exitTableHandler() {
+  async function exitTableHandler(screen = null, params = {}) {
     // const tableId = Array.from(rootStore.GameTables)[activeScreenIndex][0]
     const table = rootStore.GameTables.get(rootStore.activeGameTableId)
     await table.quit()
     rootStore.removeGameTableConnection(rootStore.activeGameTableId)
-
     navigation.dispatch(DrawerActions.closeDrawer())
+    screen && navigation.navigate(screen, params)
   }
 
   return (
@@ -168,7 +168,7 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
           )
         })}
         <Divider style={styles.Divider} />
-        <TouchableOpacity onPress={exitTableHandler} style={styles.Button}>
+        <TouchableOpacity onPress={() => exitTableHandler('LobbyNavigator')} style={styles.Button}>
           <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
           <Text style={styles.MenuItemText}>Exit</Text>
         </TouchableOpacity>
