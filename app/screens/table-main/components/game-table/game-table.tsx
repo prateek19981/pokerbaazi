@@ -221,7 +221,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   )
 
   // console.log('GameTable - RENDER', table && table.seatId)
-  const winnerComponents = useMemo(() => Array(8).fill(0).map(
+  const winnerComponents = useMemo(() => Array(3).fill(0).map(
     (_, index) => (<AnimationWinner
       key={`animation-winner-${index}`}
       ref={ref => winnerRefs.current.push(ref)}
