@@ -33,20 +33,6 @@ const postFlops = [
 
 export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps> = memo(props => {
   const { onCloseModal, visible } = props
-  // useRef({
-  //   preFlopSlider: null,
-  //   postFlopSlider: null,
-  // }).current
-  const setPostFlopSliderValue = () => {}
-  useCallback(
-    debounce(() => setPostFlopSliderValue(), 200),
-    [],
-  )
-  const setPreFlopSliderValue = () => {}
-  useCallback(
-    debounce(() => setPreFlopSliderValue(), 200),
-    [],
-  )
 
   const buttons: any = {}
   data.forEach(value => {
@@ -109,7 +95,12 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
           <Text style={styles.HeaderText}>Table Settings</Text>
         </View>
         <View style={styles.ContentContainer}>
-          <FlatList scrollEnabled={false} data={data} renderItem={_renderListItem} keyExtractor={(item, index) => index.toString()} />
+          <FlatList
+            scrollEnabled={false}
+            data={data}
+            renderItem={_renderListItem}
+            keyExtractor={(item, index) => index.toString()}
+          />
 
           <Text style={styles.SepratorText}>Customised Raise Actions</Text>
         </View>
