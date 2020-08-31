@@ -22,8 +22,6 @@ export interface GameTableProps {
   index: number
   tableId: string
   showHidePlayerDetails
-  showHideThemeSettings
-  showHideTableSettings
   showHideGameStats
   showHideTopup
   showHideBuyIn
@@ -62,16 +60,7 @@ interface UserActions {
 }
 
 export const GameTable: React.FunctionComponent<GameTableProps> = props => {
-  const {
-    index,
-    tableId,
-    showHidePlayerDetails,
-    showHideThemeSettings,
-    showHideTableSettings,
-    showHideGameStats,
-    showHideTopup,
-    showHideBuyIn,
-  } = props
+  const { index, tableId, showHidePlayerDetails, showHideGameStats, showHideTopup, showHideBuyIn } = props
   const store = useStores()
   const navigation = useNavigation()
   const points = usePlayerPoints(8) // TODO: Substitute this value with the actual number of seats
@@ -184,14 +173,6 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     },
     [table],
   )
-  const openThemeSettings = useRef(() => {
-    showHideThemeSettings(true)
-  }).current
-
-  const openTableSettings = useRef(() => {
-    showHideTableSettings(true)
-  }).current
-
   const openGameStats = useRef(() => {
     showHideGameStats(tableId, true)
   }).current
@@ -220,8 +201,6 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
           <Button title={'Top Up'} onPress={openTopup} style={buttonStyle} />
         )}
         {/* <Button title={'Opponent'} onPress={openPlayerDetails} style={buttonStyle} /> */}
-        {/* <Button title={'Theme'} onPress={openThemeSettings} style={buttonStyle} /> */}
-        {/* <Button title={'Table Settings'} onPress={openTableSettings} style={buttonStyle} /> */}
         {/* <Button title={'Game Stats'} onPress={openGameStats} style={buttonStyle} /> */}
       </View>
     )

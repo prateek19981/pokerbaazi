@@ -37,7 +37,7 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
 
   const [isShowDropDown, triggerDropDown] = useState(false)
   const [itemsList, setActiveItems] = useState(itemsForCheckboxList)
-
+  const { showThemeSettings, showTableSettings } = props
   const updateActiveItems = index => {
     const copyList = [...itemsList]
     copyList[index].isActive = !itemsList[index].isActive
@@ -49,6 +49,15 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
     screen && navigation.navigate(screen, params)
   }
 
+  const onThemeSettingsPress = () => {
+    navigation.dispatch(DrawerActions.closeDrawer())
+    showThemeSettings && showThemeSettings()
+  }
+
+  const onTableSettingsPress = () => {
+    navigation.dispatch(DrawerActions.closeDrawer())
+    showTableSettings && showTableSettings()
+  }
   return (
     <SafeAreaView
       style={styles.Container}
@@ -116,12 +125,12 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
           </View>
         )}
 
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}>
+        <TouchableOpacity onPress={onThemeSettingsPress} style={styles.Button}>
           <Icon name={'table-drawer-table-settings'} color={colors.palette.white} size={20} />
           <Text style={styles.MenuItemText}>Table Settings</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}>
+        <TouchableOpacity onPress={onTableSettingsPress} style={styles.Button}>
           <Icon name={'table-drawer-table-themes'} color={colors.palette.white} size={20} />
           <Text style={styles.MenuItemText}>Table Themes</Text>
         </TouchableOpacity>
