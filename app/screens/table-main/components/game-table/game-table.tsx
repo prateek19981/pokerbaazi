@@ -7,6 +7,10 @@ import { AnimationTiming } from '../animation-timing/animation-timing'
 import { AnimationWinner } from '../animation-winner/animation-winner'
 import { AnimationDealer } from '../animation-dealer/animation-dealer'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
+import { AnimationOpenCards } from '../animation-open-cards/animation-open-cards'
+import { AnimatedPlayerImage } from '../animation-player-image/animation-player-image'
+import { AnimatedPlayerBadge } from '../animation-player-badge/animation-player-badge'
+import { AnimationMoveChips } from '../animation-move-chips/animation-move-chips'
 import { colors, Icon } from '@theme'
 import { images } from './game-table.images'
 import { styles } from './game-table.styles'
@@ -17,6 +21,7 @@ import { LobbyReconnectingLoader } from '@components'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device, AudioPlayer } from '@utils'
 import { usePlayerPoints } from './import/use-player-points'
+import { useDataEvents } from './import/use-data-events'
 
 export interface GameTableProps {
   index: number
@@ -54,11 +59,9 @@ const animationEvent = [
   'showDealerCards',
 ]
 
-interface UserActions {
-  callAmount?: number
-  check?: boolean
-  fold?: boolean
-  raised?: { max: number; min: number }
+const bankPosition = {
+  x: new Animated.Value(0),
+  y: new Animated.Value(-90),
 }
 
 export const GameTable: React.FunctionComponent<GameTableProps> = props => {
@@ -76,12 +79,9 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   const navigation = useNavigation()
   const points = usePlayerPoints(8) // TODO: Substitute this value with the actual number of seats
 
-  const [showUserActions, setShowUserActions] = useState<boolean>(false)
-  const [showUserRaiseAction, setShowUserRaiseAction] = useState<boolean>(false)
   const [honourProgress, setHonourProgress] = useState<number>(75)
   const honourPreProgress = useRef(75).current
 
-  const userActions = useRef<UserActions>({}).current
   const tableConnector = useRef(null)
   const table = store.GameTables.get(tableId)
 
@@ -89,36 +89,6 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   const timingRef = useRef(null)
   const winnerRefs = useRef([])
   const dealerRef = useRef(null)
-
-  const userTurnRemainingTimeHandler = data => {
-    const userTurn = data && +data.whoseTurn === table.seatId
-    if (userTurn) {
-      const userTurnOptions = data.userTurnOptions
-      if (userTurnOptions) {
-        userActions.callAmount = userTurnOptions.callAmount
-        userActions.check = userTurnOptions.check
-        userActions.fold = userTurnOptions.fold
-        userActions.raised = userTurnOptions.raised
-      }
-    }
-    setShowUserActions(userTurn)
-  }
-
-  const showRaiseSlider = useRef(() => {
-    setShowUserRaiseAction(true)
-  }).current
-
-  const hideRaiseSlider = useRef(() => {
-    setShowUserRaiseAction(false)
-  }).current
-
-  const hideUserActions = useRef(() => {
-    setShowUserActions(false)
-    setShowUserRaiseAction(false)
-  }).current
-
-  const dataEvents = [{ eventName: 'userTurnRemainingTime', handler: userTurnRemainingTimeHandler }]
-
   // ==================== DEMO
 
   const seats = points.map(p => p.playerImage)
@@ -142,6 +112,17 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     dealerRef.current.show(0, 7)
   }, [])
   // ==================== END DEMO
+
+  const {
+    dataEvents,
+    refs,
+    userActions,
+    showUserActions,
+    hideUserActions,
+    showUserRaiseAction,
+    showRaiseSlider,
+    hideRaiseSlider
+  } = useDataEvents({ table })
 
   useEffect(() => {
     return () => {
@@ -232,11 +213,50 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
         <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'} />
 
         <Animated.View style={styles.Animations}>
-          <Animated.View style={styles.Point} />
-          <AnimationDealCards numberOfSeats={8} numberOfCards={2} userPositions={seats} ref={dealCardsRef} />
-          <AnimationTiming ref={timingRef} userPositions={seats} />
-          <AnimationWinner key={`animation-1`} ref={ref => winnerRefs.current.push(ref)} userPositions={seats} />
-          <AnimationDealer ref={dealerRef} dealPositions={seats} />
+          <AnimationOpenCards ref={refs.openCards} />
+          {points.map(({ playerImage, playerBadge }, index) => (
+            <>
+              <AnimatedPlayerImage
+                key={`image-${index}`}
+                ref={(ref => refs.playerImages.set(ref, index))}
+                position={playerImage}
+                onPress={() => takeSeat(index)}
+              />
+              <AnimatedPlayerBadge
+                key={`badge-${index}`}
+                ref={(ref => refs.playerBadges.set(ref, index))}
+                position={playerBadge}
+              />
+            </>
+          ))}
+          <AnimationMoveChips
+            ref={refs.moveChips}
+            userPositions={points.map(({ playerBadge }) => ({
+              x: Animated.multiply(playerBadge.x, 0.8),
+              y: Animated.multiply(playerBadge.y, 0.8)
+            }))}
+            bankPosition={bankPosition}
+          />
+          <Animated.View style={styles.Point}/>
+          <AnimationDealCards
+            numberOfSeats={8}
+            numberOfCards={2}
+            userPositions={seats}
+            ref={dealCardsRef}
+          />
+          <AnimationTiming
+            ref={timingRef}
+            userPositions={seats}
+          />
+          <AnimationWinner
+            key={`animation-1`}
+            ref={ref => winnerRefs.current.push(ref)}
+            userPositions={seats}
+          />
+          <AnimationDealer
+            ref={dealerRef}
+            dealPositions={seats}
+          />
         </Animated.View>
 
         <AnimatedCircularProgress
