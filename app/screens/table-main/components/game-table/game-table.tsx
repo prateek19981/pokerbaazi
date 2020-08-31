@@ -279,6 +279,16 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
             userPositions={points.map(({ playerChips }) => playerChips)}
             bankPosition={bankPosition}
           />
+          <AnimationDealCards
+            numberOfSeats={8}
+            numberOfCards={2}
+            userPositions={playerCards}
+            ref={dealCardsRef}
+          />
+          <AnimationTiming
+            ref={timingRef}
+            userPositions={seats}
+          />
           <AnimationDealer ref={dealerRef} dealPositions={dealers} />
         </Animated.View>
 
