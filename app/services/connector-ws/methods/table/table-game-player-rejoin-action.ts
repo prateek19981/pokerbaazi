@@ -1,5 +1,5 @@
 function playerRejoinResponseHandler(data) {
-  return { seatId: data.seatId }
+  return { seatId: data.seatId, status: 0 }
 }
 
 export default {
@@ -7,7 +7,7 @@ export default {
   responseHandlers: [
     {
       processMethod: playerRejoinResponseHandler,
-      mobxEventName: 'playerRejoinAction',
+      mobxEventName: 'playerStateChange',
     },
   ],
 }
