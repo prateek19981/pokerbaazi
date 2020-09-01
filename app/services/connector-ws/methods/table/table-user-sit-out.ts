@@ -49,7 +49,7 @@ function sitOutResponseHandler(response) {
 }
 
 function sitOutAutoResponseHandler(data) {
-  return { seatId: data.seatId }
+  return { seatId: data.seatId, status: 1 }
 }
 
 export default {
@@ -63,7 +63,7 @@ export default {
     {
       processMethod: sitOutAutoResponseHandler,
       triggerAction: 'sitaction',
-      mobxEventName: 'sitOutDetails',
+      mobxEventName: 'playerStateChange',
     },
   ],
 }

@@ -180,11 +180,23 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     if (json.classObj.actionPerformed) {
       action += ':' + json.classObj.actionPerformed
     }
+
     const autoResponseModules = this.getAutoResponseModules()
+
+    function validateEvent(handler, event, json) {
+      if (!handler) return true
+      else if (event === 'userTurnRemainingTime') {
+        const data = handler(json)
+        return data.totalValue <= data.counter
+      }
+      return true
+    }
+
     for (const method of autoResponseModules) {
       if (action === method.triggerAction) {
         for (const handler of method.responseHandlers) {
-          this.emit(handler.mobxEventName, handler.processMethod && handler.processMethod(json.classObj))
+          validateEvent(handler.processMethod, handler.mobxEventName, json.classObj) &&
+            this.emit(handler.mobxEventName, handler.processMethod && handler.processMethod(json.classObj))
         }
         return true
       }

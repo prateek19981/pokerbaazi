@@ -120,17 +120,17 @@ function extractData(this: TableConnector, response) {
   }
 
   const userInitialCaption = getCaptions(response.spectators.details)
-  this.emit('initial', userInitialCaption)
+  // this.emit('initialBadges', userInitialCaption)
   if (response.timerResponse) {
     this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details))
   }
   if (response.spectators.dealerCards) {
-    this.emit('staticCards', tableCards)
+    this.emit('staticTableCards', tableCards)
   }
   this.emit('tableChips', tableChips)
   this.emit('roomSpecs', roomSpecs)
   this.emit('themeEngine', themeEngine)
-  this.emit('gameInit', gameInitResponse)
+  this.emit('gameInitData', gameInitResponse)
   this.emit('seatInfo', seatInfo)
   this.emit('potInfo', potInfo)
   this.emit('userTurnRemainingTime', util.timeRemainResponseHandler(response.timerResponse))

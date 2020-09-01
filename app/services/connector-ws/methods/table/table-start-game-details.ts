@@ -35,6 +35,17 @@ function startGameResponseHandler(response) {
   return res
 }
 
+const getNumberOfCards = (gameType: number) => {
+  switch (gameType) {
+    case 1:
+      return 2
+    case 2:
+      return 4
+    default:
+      return 5
+  }
+}
+
 const getSeatIndices = res => {
   const indices = []
   let cards = []
@@ -47,7 +58,7 @@ const getSeatIndices = res => {
       if (userCards[0] !== 'CB') cards = userCards
     }
   }
-  return { indices, cards }
+  return { seatIndices: indices, numberOfCards: getNumberOfCards(1), cards }
 }
 
 export default {
@@ -59,7 +70,7 @@ export default {
     },
     {
       processMethod: getSeatIndices,
-      mobxEventName: 'gameReady',
+      mobxEventName: 'dealCards',
     },
   ],
 }

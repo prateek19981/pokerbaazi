@@ -43,6 +43,16 @@ function actionTotalPotResponseHandler(response) {
   }
   return res
 }
+const getNumberOfCards = (gameType: number) => {
+  switch (gameType) {
+    case 1:
+      return 2
+    case 2:
+      return 4
+    default:
+      return 5
+  }
+}
 
 const getSeatIndices = res => {
   const indices = []
@@ -51,7 +61,7 @@ const getSeatIndices = res => {
       indices.push(Number(res.details[values].tableIndex))
     }
   }
-  return { indices }
+  return { seatIndices: indices, numberOfCards: getNumberOfCards(1) }
 }
 
 export function spectatorResponseHandler(response) {
@@ -101,7 +111,7 @@ export default {
     },
     {
       processMethod: getSeatIndices,
-      mobxEventName: 'gameReady',
+      mobxEventName: 'dealCards',
     },
     {
       processMethod: actionTotalPotResponseHandler,
