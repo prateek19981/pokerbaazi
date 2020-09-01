@@ -98,7 +98,20 @@ function winnerResponseHandler(response) {
       winnersHandInfo: getWinType(),
     },
   })
-  return { rit: response.runItTwice, winnerDataList: winnerDataList }
+  const winnerInformation = []
+  winnerDataList.forEach(potWinnerDetails => {
+    potWinnerDetails.winnerDetails.winnerList.forEach(user => {
+      winnerInformation.push({
+        playerId: user.playerId,
+        amount: user.actualWinAmount,
+        winnerHandInfo: potWinnerDetails.winnerDetails.winnersHandInfo,
+        userCards: user.userBestHand.userCards && user.userBestHand.userCards,
+        bestHandCards: user.userBestHand.bestHandCards && user.userBestHand.bestHandCards,
+      })
+    })
+  })
+
+  return { rit: response.runItTwice, winnerInfo: winnerInformation }
 }
 
 function autoMuckCards(response) {
