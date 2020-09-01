@@ -3,7 +3,7 @@ import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
-    // flex: 1,
+    flex: 1,
     borderBottomColor: colors.palette.black1A,
     borderBottomWidth: 1,
   },
@@ -11,11 +11,16 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   Column: {
-    paddingLeft: 0,
+    flexDirection: 'row',
+    // paddingLeft: 0,
+    // flex: 1,
+    justifyContent: 'center',
   },
   Buttons: {
-    flex: 0,
+    // flex: 1,
     height: 150,
+    borderTopWidth: 1,
+    borderTopColor: colors.palette.black
   },
   Button: {
     paddingTop: 2,
@@ -24,7 +29,8 @@ export const styles = StyleSheet.create({
     paddingRight: 5,
   },
   ButtonContainer: {
-    margin: 4,
+    marginHorizontal: 4,
+    marginVertical: 2
   },
   TableButtonTitle: {
     fontSize: 12,
