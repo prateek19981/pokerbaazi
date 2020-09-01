@@ -135,4 +135,6 @@ export interface RangeSliderProps {
    * Debounce delay.
    */
   debounceDelay?: number,
+
+  isDebounce?: boolean,
 }

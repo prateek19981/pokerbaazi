@@ -146,7 +146,7 @@ export const rootStoreActions = self => {
 
   const getTableConnectorId = (roomId, tournamentId, serverId, lobbyId) => {
     const tableConnector = self.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
-    return tableConnector.getId()
+    return tableConnector ? tableConnector.getId() : null
   }
 
   const initializeGameTable = flow(function*(tableConnectorId, roomId, tournamentId, serverId, lobbyId) {
