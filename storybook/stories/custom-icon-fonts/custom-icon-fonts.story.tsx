@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { colors, Icon } from '@theme'
-import IconObject from '../../../app/theme/fonts/IcoMoon.json'
+import IconObject from '../../../app/theme/fonts/IcoMoon-Config.json'
 
 declare const module
 
