@@ -26,8 +26,7 @@ export function userStandActionResponseHandler(response) {
   if (!response) {
     return {
       seatId: -1,
-      isSeatLeft: null,
-      caption: null,
+      isSeated: true,
     }
   }
 

@@ -31,16 +31,17 @@ export interface GameTableProps {
   showHideBuyIn
 }
 
+// These are new modified events to use now
+
 // const animationEvent = [
 //   'showStaticBackCards',
 //   'staticTableCards',
 //   'tableChips',
 //   'seatInfo',
 //   'potInfo',
-//   'userTurnRemainingTime',
+//   'showSpinner',
 //   'gameInitData',
 //   'totalPotInfo',
-//   'resetUserBadge',
 //   'collectTableChips',
 //   'dealCards',
 //   'stopSpinner',
@@ -54,6 +55,11 @@ export interface GameTableProps {
 //   'showSmiley',
 //   'showRit',
 //   'showStraddle',
+//   'winnerBalance',
+//   'winnerInfo',
+//   'autoMuckCards',
+//   'leaveSeat',
+//   'revealCards',
 // ]
 
 const animationEvent = [
@@ -214,7 +220,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
       tableConnector.current.on('showStaticChips', dealerShow)
 
-      tableConnector.current.on('resetGameTableConfig', resetGameTableConfig)
+      tableConnector.current.on('resetGameTable', resetGameTableConfig)
     }
   }, [tableId])
 

@@ -157,13 +157,11 @@ export function actionTotalPotResponseHandler(response) {
 export function actionSeatResponseHandler(response) {
   if (!response) {
     return {
-      currentUserActionInfo: {
-        seatId: -1,
-        lastUserTurnAction: null,
-        userChips: -1,
-        betAmount: -1,
-        userName: null,
-      },
+      seatId: -1,
+      lastUserTurnAction: null,
+      userChips: -1,
+      betAmount: -1,
+      userName: null,
     }
   }
 
@@ -177,7 +175,7 @@ export function actionSeatResponseHandler(response) {
   } catch (e) {
     console.error('Error at actionSeatResponseHandler', e)
   }
-  return { currentUserActionInfo: res }
+  return res
 }
 
 export function actionAdvanceResponseHandler(response) {
@@ -222,10 +220,10 @@ export function timeRemainResponseHandler(response) {
   }
 
   try {
-    res.whoseTurn = response.tableIndex + ''
+    res.seatId = response.tableIndex + ''
     res.turnTime = response.totalTimerValue
     res.timerName = getTimerName()
-    res.timeCounter = response.timeCounter
+    res.time = response.timeCounter
     if (response.playing) res.userTurnOptions = getUserTurnOptions()
   } catch (e) {
     console.info('Error: ', e, ' at timeRemainResponseHandler')

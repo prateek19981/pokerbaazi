@@ -72,12 +72,8 @@ function handStrengthResponseHandler(response) {
         handList.push({
           userBestHand: {
             userCards: getUserCards(id),
-            tableCards: response.dealerWinCards
-              ? util.getBestHandOrTableCards('tableCards', response)
-              : null,
-            bestHandCards: response.dealerCards
-              ? util.getBestHandOrTableCards('bestHandCards', response)
-              : null,
+            tableCards: response.dealerWinCards ? util.getBestHandOrTableCards('tableCards', response) : null,
+            bestHandCards: response.dealerCards ? util.getBestHandOrTableCards('bestHandCards', response) : null,
             handRank: getHandRankAndInfo('handRank'),
             handInfo: getHandRankAndInfo('handInfo'),
           },
@@ -94,55 +90,36 @@ function handStrengthResponseHandler(response) {
 
 function dealerCardsInfoResponseHandler(response) {
   if (!response) {
-    return {
-      dealerCards: {
-        flop: [],
-        turn: [],
-        river: [],
-      },
-    }
+    return []
   }
   let resp = []
-  const res = {
-    flop: [],
-    turn: [],
-    river: [],
-  }
-
   try {
     const splitCards = response.dealerCards.split(',')
     const array = util.splitCardsUtil(splitCards)
     resp = resp.concat(array)
-    splitCards.map((ele, index) => {
-      if (index === 2) {
-        res.flop = resp
-        resp = []
-      }
-      if (index === 3) {
-        res.turn = resp
-        resp = []
-      }
-      if (index === 4) {
-        res.river = resp
-      }
-    })
+    // splitCards.map((ele, index) => {
+    //   if (index === 2) {
+    //     res.flop = resp
+    //     resp = []
+    //   }
+    //   if (index === 3) {
+    //     res.turn = resp
+    //     resp = []
+    //   }
+    //   if (index === 4) {
+    //     res.river = resp
+    //   }
+    // })
   } catch (err) {
     console.error('Error at dealerCardsInfoResponseHandler: ', err)
     return err
   }
-  return {
-    dealerCards: res,
-    dealerCardsRit: {},
-  }
+  return { cards: resp }
 }
 
 export default {
   triggerAction: 'RoundResponse',
   responseHandlers: [
-    {
-      processMethod: null,
-      mobxEventName: 'resetUserBadge',
-    },
     {
       processMethod: null,
       mobxEventName: 'collectTableChips',
@@ -153,7 +130,7 @@ export default {
     },
     {
       processMethod: dealerCardsInfoResponseHandler,
-      mobxEventName: 'dealerCards',
+      mobxEventName: 'revealCards',
     },
     {
       processMethod: handStrengthResponseHandler,
