@@ -48,6 +48,7 @@ const animationEvent = [
   'showCardsOnAvatar',
   'showStaticTableCards',
   // 'showBackCards',
+  'leaveSeat',
   'showStaticBackCards',
   'resetUserActionBadge',
   'removeBackCards',
@@ -111,12 +112,13 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
   // ==================== Event
 
-  const dealCards = ({ seatIndices, numberOfCards }) => {
-    const cards = seatIndices.map(userPositionId => ({
+  const dealCards = ({ seatIndices, numberOfCards, cards }) => {
+    const normalize = seatIndices.map(userPositionId => ({
       userPositionId,
-      cards: Array(numberOfCards).fill('BK'),
+      cards: (table.currentUserActionInfo.seatId === userPositionId && cards) || Array(numberOfCards).fill('BK'),
     }))
-    dealCardsRef.current && dealCardsRef.current.dealCards(0, cards)
+
+    dealCardsRef.current && dealCardsRef.current.dealCards(0, normalize)
   }
   const dealCardsOpen = cards => {
     if (!dealCardsRef.current) {
