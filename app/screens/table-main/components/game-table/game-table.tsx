@@ -27,7 +27,6 @@ export interface GameTableProps {
   index: number
   tableId: string
   showHidePlayerDetails
-  showHideGameStats
   showHideBuyIn
 }
 
@@ -62,7 +61,7 @@ const bankPosition = {
 }
 
 export const GameTable: React.FunctionComponent<GameTableProps> = props => {
-  const { index, tableId, showHidePlayerDetails, showHideGameStats, showHideBuyIn } = props
+  const { index, tableId, showHidePlayerDetails, showHideBuyIn } = props
   const store = useStores()
   const navigation = useNavigation()
   const points = usePlayerPoints(8) // TODO: Substitute this value with the actual number of seats
@@ -197,7 +196,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     seatId => {
       seatId = 1
       table.reserveSeat(seatId, true)
-      showHideBuyIn(tableId, seatId, true)
+      showHideBuyIn(seatId, true)
     },
     [table],
   )
@@ -226,28 +225,6 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     },
     [table],
   )
-  const openGameStats = useRef(() => {
-    showHideGameStats(tableId, true)
-  }).current
-
-  //
-  // const renderTempButtons = () => {
-  //   const buttonStyle = { width: 110, marginVertical: 5, padding: 0 }
-  //   return (
-  //     <View
-  //       style={{
-  //         alignItems: 'center',
-  //         position: 'absolute',
-  //         bottom: 200,
-  //         left: 0,
-  //         right: 0,
-  //         marginHorizontal: 50,
-  //       }}
-  //     >
-  //       {table && !table.isSeated && <Button title={'Take Seat'} onPress={() => takeSeat(1)} style={buttonStyle} />}
-  //     </View>
-  //   )
-  // }
 
   return (
     <View style={styles.Container}>
@@ -303,7 +280,6 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
           <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
       </View>
-      {/* {renderTempButtons()} */}
       <TableModalPlayerAction
         tableId={tableId}
         visible={showUserActions && !showUserRaiseAction}

@@ -11,4 +11,5 @@ export interface TableDrawerProps {
   showThemeSettings: () => void
   showTableSettings: () => void
   showTopUpModal: (tableId: string) => void
+  navigation: any
 }

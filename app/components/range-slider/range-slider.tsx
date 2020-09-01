@@ -347,11 +347,12 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
   }, [value])
 
   useEffect(() => {
-    _step.current = step || 1
     const disabled = sliderMin === sliderMax
     setDisabled(disabled)
     _sliderMin.current = (sliderMin ? (disabled ? sliderMin - 1 : sliderMin) : sliderMin) || 0
     _sliderMax.current = sliderMax || _sliderMin.current + 1
+
+    _step.current = step ? normalizeValue(step) : 1
 
     pointToValueRatio.current = maxAnimationValue.current / (_sliderMax.current - _sliderMin.current)
     if (snapping) {
