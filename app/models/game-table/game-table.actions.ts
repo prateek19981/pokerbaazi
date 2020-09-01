@@ -146,15 +146,15 @@ export const tableActions = self => {
   }
 
   const responseHandler = flow(function*() {
-    tableConnector.on(TABLE_METHODS.PLAYER_STATE_CHANGE, data => {
-      self.setUserStatedBadge(data, 'connectionState')
-    })
-    tableConnector.on(TABLE_METHODS.PLAYER_REJOIN_ACTION, data => self.setUserStatedBadge(data, ''))
+    // tableConnector.on(TABLE_METHODS.PLAYER_STATE_CHANGE, data => {
+    //   self.setUserStatedBadge(data, 'connectionState')
+    // })
+    // tableConnector.on(TABLE_METHODS.PLAYER_REJOIN_ACTION, data => self.setUserStatedBadge(data, ''))
+    //
+    // tableConnector.on(TABLE_METHODS.SITOUT, data => self.setUserStatedBadge(data, TABLE_EVENTS.SIT_OUT))
 
-    tableConnector.on(TABLE_METHODS.SITOUT, data => self.setUserStatedBadge(data, TABLE_EVENTS.SIT_OUT))
-
-    tableConnector.on(TABLE_METHODS.WINNER_BALANCE, data => self.updateUserBalance(data))
-    tableConnector.on(TABLE_METHODS.RESET_USER_BADGE, () => self.resetBadge())
+    // tableConnector.on(TABLE_METHODS.WINNER_BALANCE, data => self.updateUserBalance(data))
+    // tableConnector.on(TABLE_METHODS.RESET_USER_BADGE, () => self.resetBadge())
 
     TABLE_METHODS.events.map((event: string) => {
       tableConnector.on(event, data => {
@@ -165,19 +165,19 @@ export const tableActions = self => {
         }
       })
     })
-    tableConnector.on(TABLE_METHODS.USER_JOIN_GAME, data => {
-      self.populateSeatInfo(data)
-    })
-    tableConnector.on(TABLE_METHODS.SEAT, data => {
-      const caption = data.currentUserActionInfo.lastUserTurnAction
-      if (caption === 'Call' || caption === 'Raise' || caption === 'Allin') {
-        self.updateUserChips(data)
-      }
-    })
+    // tableConnector.on(TABLE_METHODS.USER_JOIN_GAME, data => {
+    //   self.populateSeatInfo(data)
+    // })
+    // tableConnector.on(TABLE_METHODS.SEAT, data => {
+    //   const caption = data.currentUserActionInfo.lastUserTurnAction
+    //   if (caption === 'Call' || caption === 'Raise' || caption === 'Allin') {
+    //     self.updateUserChips(data)
+    //   }
+    // })
 
-    Object.entries(eventsWithAnimation).forEach(entry => {
-      tableConnector.on(entry[0], data => self.emitDataToAnimationApi(entry[0], entry[1], data))
-    })
+    // Object.entries(eventsWithAnimation).forEach(entry => {
+    //   tableConnector.on(entry[0], data => self.emitDataToAnimationApi(entry[0], entry[1], data))
+    // })
   })
 
   const removeAllListeners = () => {

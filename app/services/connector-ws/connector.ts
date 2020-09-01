@@ -185,9 +185,9 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
     function validateEvent(handler, event, json) {
       if (!handler) return true
-      else if (event === 'userTurnRemainingTime') {
+      else if (event === 'showSpinner') {
         const data = handler(json)
-        return data.totalValue <= data.counter
+        return data.totalValue === data.time
       }
       return true
     }

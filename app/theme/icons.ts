@@ -1,6 +1,6 @@
 import * as Font from 'expo-font'
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons'
-import icoMoonConfig from './fonts/IcoMoon.json'
+import icoMoonConfig from './fonts/IcoMoon-Config.json'
 
 // https://react-native-elements.github.io/react-native-elements/docs/icon.html#custom-icon-fonts
 // https://github.com/oblador/react-native-vector-icons#custom-fonts

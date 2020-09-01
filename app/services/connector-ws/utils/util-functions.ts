@@ -222,10 +222,10 @@ export function timeRemainResponseHandler(response) {
   }
 
   try {
-    res.whoseTurn = response.tableIndex + ''
+    res.seatId = response.tableIndex + ''
     res.turnTime = response.totalTimerValue
     res.timerName = getTimerName()
-    res.timeCounter = response.timeCounter
+    res.time = response.timeCounter
     if (response.playing) res.userTurnOptions = getUserTurnOptions()
   } catch (e) {
     console.info('Error: ', e, ' at timeRemainResponseHandler')

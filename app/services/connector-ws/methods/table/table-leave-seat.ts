@@ -26,14 +26,13 @@ export function userStandActionResponseHandler(response) {
   if (!response) {
     return {
       seatId: -1,
-      isSeatLeft: null,
-      caption: null,
+      isSeated: true,
     }
   }
 
   const res: any = {}
   try {
-    res.seatId = -1
+    res.seatId = response.tableIndex
     res.isSeated = false
     // res.isSeatLeft = true
     // res.caption = 'Seat Left'

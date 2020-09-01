@@ -73,19 +73,13 @@ function winnerResponseHandler(response) {
   const winnerList = []
   const winningUserId = response.userId.split('|')
   winningUserId.map((id, index) => {
-    const profit = getActualWinAmount()[index]
-      ? getActualWinAmount()[index]
-      : getActualWinAmount()[0]
+    const profit = getActualWinAmount()[index] ? getActualWinAmount()[index] : getActualWinAmount()[0]
     winnerList.push({
       playerId: Number(id),
       userBestHand: {
         userCards: getUserCards(Number(id), response),
-        tableCards: response.dealerWinCards
-          ? util.getBestHandOrTableCards('tableCards', response)
-          : null,
-        bestHandCards: response.dealerCards
-          ? util.getBestHandOrTableCards('bestHandCards', response)
-          : null,
+        tableCards: response.dealerWinCards ? util.getBestHandOrTableCards('tableCards', response) : null,
+        bestHandCards: response.dealerCards ? util.getBestHandOrTableCards('bestHandCards', response) : null,
         handRank: getHandRankAndInfo('handRank'),
         handInfo: getHandRankAndInfo('handInfo'),
       },
@@ -142,10 +136,6 @@ export default {
     {
       processMethod: autoMuckCards,
       mobxEventName: 'autoMuckCards',
-    },
-    {
-      processMethod: null,
-      mobxEventName: 'resetUserBadge',
     },
   ],
 }

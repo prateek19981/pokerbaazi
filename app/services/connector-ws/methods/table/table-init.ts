@@ -36,6 +36,7 @@ const gameInitData = response => {
       playerNotes: null,
       bigBlind: 0,
       smallBlind: 0,
+      maxSize: -1,
     }
   }
 
@@ -48,6 +49,7 @@ const gameInitData = response => {
   res.playerNotes = response.players
   res.bigBlind = response.bigBlind
   res.smallBlind = response.smallBlind
+  res.maxSize = response.maxPlayers
 
   if (response.spectators.details) {
     for (const values in Object.values(response.spectators.details)) {
@@ -133,7 +135,7 @@ function extractData(this: TableConnector, response) {
   this.emit('gameInitData', gameInitResponse)
   this.emit('seatInfo', seatInfo)
   this.emit('potInfo', potInfo)
-  this.emit('userTurnRemainingTime', util.timeRemainResponseHandler(response.timerResponse))
+  this.emit('showSpinner', util.timeRemainResponseHandler(response.timerResponse))
   return true
 }
 
