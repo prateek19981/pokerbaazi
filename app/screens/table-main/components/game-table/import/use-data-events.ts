@@ -27,7 +27,7 @@ interface UserActions {
   raised?: { max: number; min: number }
 }
 
-export const useDataEvents = ({ table }) => {
+export const useDataEvents = ({ table, userId }) => {
   const [showUserActions, setShowUserActions] = useState<boolean>(false)
   const [showUserRaiseAction, setShowUserRaiseAction] = useState<boolean>(false)
   const seatId = useRef<number>(-1)
@@ -52,7 +52,9 @@ export const useDataEvents = ({ table }) => {
   }).current
 
   const userJoinGameHandler = useRef(data => {
-    seatId.current = data.seatId
+    if (data && data.playerId === userId) {
+      seatId.current = data.seatId
+    }
   }).current
 
   const userTurnRemainingTimeHandler = data => {

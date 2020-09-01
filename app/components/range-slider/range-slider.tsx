@@ -54,9 +54,9 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
     throw Error(`Maximum range value (${valueMax}) should be greater than minimum range value (${valueMin})`)
   }
   if (((_sliderMax.current - _sliderMin.current) * 100) % (_step.current * 100) !== 0) {
-    console.warn(
-      `Slider length should be divisible by step value (i.e. sliderMax (${sliderMax}) - sliderMin(${sliderMin}) should be divisible by step(${step})`,
-    )
+    // console.warn(
+    //   `Slider length should be divisible by step value (i.e. sliderMax (${sliderMax}) - sliderMin(${sliderMin}) should be divisible by step(${step})`,
+    // )
   }
 
   const [snapStep, setSnapStep] = useState(1)

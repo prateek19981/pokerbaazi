@@ -75,8 +75,8 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   const timingRef = useRef(null)
   const winnerRefs = useRef([])
   const dealerRef = useRef(null)
+  const userId = store.userId
   // ==================== DEMO
-
   useFocusEffect(() => {
     if (tableId) {
       store.setActiveGameTableId(tableId.toString())
@@ -96,7 +96,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     showUserRaiseAction,
     showRaiseSlider,
     hideRaiseSlider,
-  } = useDataEvents({ table })
+  } = useDataEvents({ table, userId })
 
   useEffect(() => {
     return () => {
