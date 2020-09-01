@@ -1,6 +1,8 @@
 import React, { useCallback, useMemo, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Image, TouchableOpacity, View } from 'react-native'
 import { useStores } from '@models'
+import get from 'lodash/get'
+
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { AnimationDealCards } from '../animation-deal-cards/animation-deal-cards'
 import { AnimationTiming } from '../animation-timing/animation-timing'
@@ -93,7 +95,7 @@ const animationEvent = [
 
 const bankPosition = {
   x: new Animated.Value(0),
-  y: new Animated.Value(-90),
+  y: new Animated.Value(30),
 }
 
 export const GameTable: React.FunctionComponent<GameTableProps> = props => {
@@ -145,12 +147,14 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   // ==================== Event
 
   const dealCards = ({ seatIndices, numberOfCards, cards }) => {
-    const normalize = seatIndices.map(userPositionId => ({
-      userPositionId,
-      cards: (table.currentUserActionInfo.seatId === userPositionId && cards) || Array(numberOfCards).fill('BK'),
-    }))
+    if (table) {
+      const normalize = seatIndices.map(userPositionId => ({
+        userPositionId,
+        cards: (get(table, ['currentUserActionInfo', 'seatId']) === userPositionId && cards) || Array(numberOfCards).fill('BK'),
+      }))
 
-    dealCardsRef.current && dealCardsRef.current.dealCards(0, normalize)
+      dealCardsRef.current && dealCardsRef.current.dealCards(0, normalize)
+    }
   }
   const dealCardsOpen = cards => {
     if (!dealCardsRef.current) {
@@ -228,6 +232,11 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
       tableConnector.current.on('showStaticChips', dealerShow)
 
       tableConnector.current.on('resetGameTable', resetGameTableConfig)
+    }
+    return () => {
+      if (table) {
+        tableConnector.current.removeAllListeners()
+      }
     }
   }, [tableId])
 

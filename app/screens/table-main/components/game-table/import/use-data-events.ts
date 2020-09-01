@@ -1,6 +1,6 @@
 import { useRef, useState, useCallback, useEffect } from 'react'
-import { onSnapshot } from 'mobx-state-tree'
-import get from 'lodash/get'
+import isArray from 'lodash/isArray'
+import toLower from 'lodash/toLower'
 
 const useRefs = (initialValue = []) => {
   const refs = useRef(initialValue).current
@@ -81,6 +81,16 @@ export const useDataEvents = ({ table, userId }) => {
     if (openCardsRef.current) {
       openCardsRef.current.reset(0)
     }
+
+    if (moveChipsRef.current) {
+      moveChipsRef.current.reset(0)
+    }
+
+    for (let index = 0; index < 8; index++) {
+      playerBadgesRefs.get(index).setTurn(0, 'none')
+      playerImagesRefs.get(index).setStatus(0, 'none')
+      playerBadgesRefs.get(index).setStatus(0, 'none')
+    }
   }
 
   const onShowWinning = ({ winnerInfo }) => {
@@ -99,23 +109,62 @@ export const useDataEvents = ({ table, userId }) => {
 
       openCardsRef.current.highlightCards(0, bestHandCards)
     }
+
+    if (moveChipsRef.current) {
+      moveChipsRef.current.winChips(0, winnerInfo)
+    }
   }
 
-  useEffect(() => {
-    if (!!table && table.seatInfoDataList) {
-      onSnapshot(table.seatInfoDataList, (newSnapshopt: any[]) => {
-        if (newSnapshopt) {
-          newSnapshopt.forEach(user => {
-            playerImagesRefs.get(user.seatId).setUser(0, user)
-            playerBadgesRefs.get(user.seatId).setUser(0, user)
-          })
-        }
-      })
+  const onBetChips = (chips) => {
+    if (moveChipsRef.current) {
+      moveChipsRef.current.betChips(0, isArray(chips) ? chips : [chips])
     }
-  }, [get(table, 'seatInfoDataList')])
+  }
 
-  const onResetUserActionBadge = params => {
-    // console.tron.log('onResetUserActionBadge', params)
+  const onShowStaticChips = (chips) => {
+    if (moveChipsRef.current) {
+      moveChipsRef.current.betChips(null, isArray(chips) ? chips : [chips])
+    }
+  }
+
+  const onCollectChips = () => {
+    if (moveChipsRef.current) {
+      moveChipsRef.current.collectChips(0)
+    }
+  }
+
+  const onPotSplitAnimation = ({ potList }) => {
+    if (moveChipsRef.current) {
+      moveChipsRef.current.updateStacks(0, potList.slice())
+    }
+  }
+
+  const onSeatInfo = ({ seatInfoDataList }) => {
+    seatInfoDataList.forEach(user => {
+      playerImagesRefs.get(user.seatId).setUser(0, user)
+      playerBadgesRefs.get(user.seatId).setUser(0, user)
+    })
+  }
+
+  const onLastUserTurnDetails = ({ currentUserActionInfo }) => {
+    if (currentUserActionInfo) {
+      const lastUserTurnAction = toLower(currentUserActionInfo.lastUserTurnAction)
+
+      playerBadgesRefs.get(currentUserActionInfo.seatId).setTurn(0, lastUserTurnAction)
+
+      const status = lastUserTurnAction === 'fold' ? 'fold' : 'none'
+
+      playerImagesRefs.get(currentUserActionInfo.seatId).setStatus(0, status)
+      playerBadgesRefs.get(currentUserActionInfo.seatId).setStatus(0, status)
+    }
+  }
+
+  const onPlayerStateChange = (params) => {
+    console.tron.log('onPlayerStateChange', params)
+  }
+
+  const onResetUserActionBadge = (params) => {
+    console.tron.log('onResetUserActionBadge', params)
   }
 
   const onInitialCaption = params => {
@@ -126,44 +175,55 @@ export const useDataEvents = ({ table, userId }) => {
     // console.tron.log('params', params)
   }
 
-  const dataEvents = [
-    {
-      eventName: 'userJoinGame',
-      handler: userJoinGameHandler,
-    },
-    {
-      eventName: 'userTurnRemainingTime',
-      handler: userTurnRemainingTimeHandler,
-    },
-    {
-      eventName: 'revealCards',
-      handler: params => onOpenCards(0, params),
-    },
-    {
-      eventName: 'showStaticTableCards',
-      handler: params => onOpenCards(null, params),
-    },
-    {
-      eventName: 'showWinning',
-      handler: onShowWinning,
-    },
-    {
-      eventName: 'resetGameTableConfig',
-      handler: onResetGameTableConfig,
-    },
-    {
-      eventName: 'shiftSeats',
-      handler: onShiftSeats,
-    },
-    {
-      eventName: 'resetUserActionBadge',
-      handler: onResetUserActionBadge,
-    },
-    {
-      eventName: 'initialCaption',
-      handler: onInitialCaption,
-    },
-  ]
+  const dataEvents = [{
+    eventName: 'userJoinGame',
+    handler: userJoinGameHandler,
+  }, {
+    eventName: 'seatInfo',
+    handler: onSeatInfo,
+  }, {
+    eventName: 'lastUserTurnDetails',
+    handler: onLastUserTurnDetails,
+  }, {
+    eventName: 'playerStateChange',
+    handler: onPlayerStateChange,
+  }, {
+    eventName: 'userTurnRemainingTime',
+    handler: userTurnRemainingTimeHandler
+  }, {
+    eventName: 'revealCards',
+    handler: (params) => onOpenCards(0, params)
+  }, {
+    eventName: 'showStaticTableCards',
+    handler: (params) => onOpenCards(null, params)
+  }, {
+    eventName: 'showWinning',
+    handler: onShowWinning,
+  }, {
+    eventName: 'resetGameTableConfig',
+    handler: onResetGameTableConfig,
+  }, {
+    eventName: 'shiftSeats',
+    handler: onShiftSeats,
+  }, {
+    eventName: 'resetUserActionBadge',
+    handler: onResetUserActionBadge,
+  }, {
+    eventName: 'initialCaption',
+    handler: onInitialCaption,
+  }, {
+    eventName: 'tableChips',
+    handler: onBetChips,
+  }, {
+    eventName: 'showStaticChips',
+    handler: onShowStaticChips,
+  }, {
+    eventName: 'collectChips',
+    handler: onCollectChips,
+  }, {
+    eventName: 'potSplitAnimation',
+    handler: onPotSplitAnimation,
+  }]
 
   return {
     dataEvents,

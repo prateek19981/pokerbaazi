@@ -14,8 +14,8 @@ const imageMarginLeft = 2
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
-    left: Device.windowWidth / 2 - (64 / 2) * Device.tableScale,
-    top: Device.windowHeight / 2 - (16 + 50) * Device.tableScale,
+    left: Device.tableWidth / 2 - chipWidth / 2,
+    top: Device.tableHeight / 2 - height / 2,
     flexDirection: 'row',
     overflow: 'hidden',
     borderRadius: height / 2,
