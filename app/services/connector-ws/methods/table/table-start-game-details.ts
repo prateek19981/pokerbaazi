@@ -58,7 +58,7 @@ const getSeatIndices = res => {
       if (userCards[0] !== 'CB') cards = userCards
     }
   }
-  return { indices, numberOfCards: getNumberOfCards(res.gameType), cards }
+  return { indices, numberOfCards: getNumberOfCards(1), cards }
 }
 
 export default {
