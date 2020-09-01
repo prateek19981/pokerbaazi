@@ -142,7 +142,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   }
 
   const showSpinner = ({ seatId, time }) => {
-    timingRef.current && timingRef.current.showTiming(0, seatId, time || 10)
+    timingRef.current && timingRef.current.showTiming(time || 10, seatId, 0)
   }
   const stopShowSpinner = () => {
     timingRef.current && timingRef.current.abort()
