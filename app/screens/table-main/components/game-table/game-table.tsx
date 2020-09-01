@@ -111,16 +111,13 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   // ==================== Event
 
   const dealCards = ({ seatIndices, numberOfCards }) => {
-    const cards = seatIndices.map(
-      (userPositionId) => ({
-        userPositionId,
-        cards: Array(numberOfCards).fill('BK')
-      })
-    )
-    dealCardsRef.current &&
-    dealCardsRef.current.dealCards(0, cards)
+    const cards = seatIndices.map(userPositionId => ({
+      userPositionId,
+      cards: Array(numberOfCards).fill('BK'),
+    }))
+    dealCardsRef.current && dealCardsRef.current.dealCards(0, cards)
   }
-  const dealCardsOpen = (cards) => {
+  const dealCardsOpen = cards => {
     if (!dealCardsRef.current) {
       return null
     }
@@ -129,12 +126,10 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     })
   }
   const dealCardsReset = () => {
-    dealCardsRef.current &&
-    dealCardsRef.current.resetCards(0)
+    dealCardsRef.current && dealCardsRef.current.resetCards(0)
   }
   const removeBackCards = ({ seatId }) => {
-    dealCardsRef.current &&
-    dealCardsRef.current.removeCards(seatId)
+    dealCardsRef.current && dealCardsRef.current.removeCards(seatId)
   }
 
   const dealerShow = () => {
@@ -151,19 +146,17 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     const openCards = []
     winnerInfo.forEach(winner => {
       winnerRefs.current[winner.seatId] &&
-      winnerRefs.current[winner.seatId].startWinnerAnimation(0, winner.seatId, winner.amount)
+        winnerRefs.current[winner.seatId].startWinnerAnimation(0, winner.seatId, winner.amount)
       openCards.push({
         seatId: winner.seatId,
-        cards: winner.userCards
+        cards: winner.userCards,
       })
     })
     dealCardsOpen(openCards)
   }
 
-  const initialCaption = (data) => {
-    data.map(
-      el => el.caption === 'Fold' && removeBackCards(el)
-    )
+  const initialCaption = data => {
+    data.map(el => el.caption === 'Fold' && removeBackCards(el))
   }
 
   const resetGameTableConfig = () => {
@@ -210,13 +203,19 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   )
 
   // console.log('GameTable - RENDER', table && table.seatId)
-  const winnerComponents = useMemo(() => Array(3).fill(0).map(
-    (_, index) => (<AnimationWinner
-      key={`animation-winner-${index}`}
-      ref={ref => winnerRefs.current.push(ref)}
-      userPositions={seats}
-    />)
-  ), [])
+  const winnerComponents = useMemo(
+    () =>
+      Array(3)
+        .fill(0)
+        .map((_, index) => (
+          <AnimationWinner
+            key={`animation-winner-${index}`}
+            ref={ref => winnerRefs.current.push(ref)}
+            userPositions={seats}
+          />
+        )),
+    [],
+  )
 
   const openPlayerDetails = useCallback(
     (seatId = 1) => {
@@ -265,7 +264,6 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
               position={playerImage}
               onPress={() => takeSeat(seatId)}
             />
-
           ))}
           {points.map(({ playerBadge }, seatId) => (
             <AnimatedPlayerBadge
@@ -279,16 +277,8 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
             userPositions={points.map(({ playerChips }) => playerChips)}
             bankPosition={bankPosition}
           />
-          <AnimationDealCards
-            numberOfSeats={8}
-            numberOfCards={2}
-            userPositions={playerCards}
-            ref={dealCardsRef}
-          />
-          <AnimationTiming
-            ref={timingRef}
-            userPositions={seats}
-          />
+          <AnimationDealCards numberOfSeats={8} numberOfCards={2} userPositions={playerCards} ref={dealCardsRef} />
+          <AnimationTiming ref={timingRef} userPositions={seats} />
           <AnimationDealer ref={dealerRef} dealPositions={dealers} />
         </Animated.View>
 
@@ -335,7 +325,6 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
         onRaisePress={hideUserActions}
         onCloseModal={hideRaiseSlider}
       />
-
     </View>
   )
 }

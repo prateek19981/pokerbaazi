@@ -61,7 +61,7 @@ const getSeatIndices = res => {
       indices.push(Number(res.details[values].tableIndex))
     }
   }
-  return { indices, numberOfCards: getNumberOfCards(1) }
+  return { seatIndices: indices, numberOfCards: getNumberOfCards(1) }
 }
 
 export function spectatorResponseHandler(response) {
