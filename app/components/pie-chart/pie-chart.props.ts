@@ -1,15 +1,14 @@
-import { ViewStyle } from 'react-native'
+import { TextStyle, ViewStyle } from 'react-native'
 
 export interface PieChartProps {
   radius?: number
   strokeWidth?: number
   segmentPercents: number[]
-  gaugeText?: string
+  gaugeText?: string | number
   segmentColors: string[]
   fillColor?: string
   defaultColor?: string
   containerStyle?: ViewStyle
-  gaugeTextStyle?: ViewStyle
+  gaugeTextStyle?: TextStyle
   gaugeTextContainerStyle?: ViewStyle
-
 }
