@@ -146,7 +146,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   const dealCards = ({ seatIndices, numberOfCards, cards }) => {
     const normalize = seatIndices.map(userPositionId => ({
       userPositionId,
-      cards: (table.currentUserActionInfo.seatId === userPositionId && cards) || Array(numberOfCards).fill('BK'),
+      cards: ((table.currentUserActionInfo && table.currentUserActionInfo.seatId) === userPositionId && cards) || Array(numberOfCards).fill('BK'),
     }))
 
     dealCardsRef.current && dealCardsRef.current.dealCards(0, normalize)
