@@ -13,9 +13,12 @@ import { PieChart, SwipeModal } from '@components'
 
 const stats = require('./assets/stats.png')
 
-const circleRadius = 10
-const pointsToPercentRatio = (2 * Math.PI * circleRadius) / 100
-
+const getPercent = (value, total) => {
+  if (total && value && total > 0 && value > 0) {
+    return (value / total) * 100
+  }
+  return 0
+}
 export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = memo(
   observer(props => {
     const { visible, tableId, onCloseModal } = props
@@ -29,19 +32,23 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
       (async () => {
         if (table && visible) {
           await table.getProfitLossDetails()
-          if (table && table.seatId >= 0) await table.getUserStatistics()
+          if (table && table.isSeated) await table.getUserStatistics()
         }
       })()
     }, [visible])
 
-    const flopSB = userStats && userStats.flopSeenOnSB
-    const flopBB = userStats && userStats.flopSeenOnBB
-    const othersFlop = userStats && userStats.flopSeenOther
-    const totalFlop = flopSB + flopBB + othersFlop || 0
-    const showDown = userStats && userStats.showDown
-    const noShowDown = userStats && userStats.noShowDown
-    const handsPlayed = userStats && userStats.numberOfPlayedHands
-    const totalShowDown = showDown + noShowDown || 0
+    const {
+      flopSeen = 0,
+      flopSeenOnBB = 0,
+      flopSeenOnSB = 0,
+      flopSeenOther = 0,
+      noShowDown = 0,
+      numberOfPlayedHands = 0,
+      profit = 0,
+      showDown = 0,
+      totalBuyin = null,
+      wonHands = 0,
+    } = userStats || {}
 
     const _renderListItem = ({ item }) => {
       return (
@@ -82,7 +89,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
         animatedContainerStyle={styles.Container}
       >
         <View style={styles.BgContainer}>
-          <View>
+          <View style={styles.GameResultContainer}>
             <View style={styles.HeaderContainer}>
               <Image style={styles.TopButtonIcon} source={stats} />
               <Text style={styles.HeaderText}>Game Results</Text>
@@ -118,7 +125,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
               />
             </View>
           </View>
-          <View style={styles.StatsContainer}>
+          <View>
             <View style={styles.HeaderContainer}>
               <Text style={styles.HeaderText}>My Session Stats</Text>
             </View>
@@ -134,65 +141,28 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
             </View>
             <View style={styles.Session}>
               <View style={styles.SVG}>
-                <Svg width="100%" height="100%" viewBox="0 0 42 20">
-                  <Circle
-                    cx="21"
-                    cy="10"
-                    r={`${circleRadius}`}
-                    strokeWidth="1.5"
-                    stroke={totalFlop > 0 ? colors.palette.red4E : colors.palette.black46}
-                  />
-                  <Circle
-                    cx="21"
-                    cy="10"
-                    r={`${circleRadius}`}
-                    fill="transparent"
-                    stroke={totalFlop > 0 ? colors.palette.orange43 : colors.palette.black46}
-                    strokeWidth="1.5"
-                    strokeDasharray={`${20 * pointsToPercentRatio} ${80 * pointsToPercentRatio}`}
-                    strokeDashoffset={`${25 * pointsToPercentRatio}`}
-                  />
-                  <Circle
-                    cx="21"
-                    cy="10"
-                    r={`${circleRadius}`}
-                    fill="transparent"
-                    stroke={totalFlop > 0 ? colors.palette.green8B : colors.palette.black46}
-                    strokeWidth="1.5"
-                    strokeDasharray={`${30 * pointsToPercentRatio} ${70 * pointsToPercentRatio}`}
-                    strokeDashoffset={`${6 * pointsToPercentRatio}`}
-                  />
-                </Svg>
-
-                <View style={styles.Gauge}>
-                  <Text style={styles.GaugeText}>{totalFlop || '-'}</Text>
-                </View>
+                <PieChart
+                  radius={35}
+                  strokeWidth={5}
+                  segmentPercents={[
+                    getPercent(flopSeenOnSB, flopSeen),
+                    getPercent(flopSeenOnBB, flopSeen),
+                    getPercent(flopSeenOther, flopSeen),
+                  ]}
+                  gaugeText={flopSeen || '-'}
+                  segmentColors={[colors.palette.green8B, colors.palette.orange43, colors.palette.red4E]}
+                  gaugeTextStyle={styles.GaugeText}
+                />
               </View>
               <View style={styles.SVG}>
-                <Svg width="100%" height="100%" viewBox="0 0 42 20">
-                  <Circle
-                    cx="21"
-                    cy="10"
-                    r={`${circleRadius}`}
-                    fill="transparent"
-                    stroke={totalShowDown > 0 ? colors.palette.orange43 : colors.palette.black46}
-                    strokeWidth="1.5"
-                  />
-                  <Circle
-                    cx="21"
-                    cy="10"
-                    r={`${circleRadius}`}
-                    fill="transparent"
-                    stroke={totalShowDown > 0 ? colors.palette.green8B : colors.palette.black46}
-                    strokeWidth="1.5"
-                    strokeDasharray={`${30 * pointsToPercentRatio} ${70 * pointsToPercentRatio}`}
-                    strokeDashoffset={`${25 * pointsToPercentRatio}`}
-                  />
-                </Svg>
-
-                <View style={styles.Gauge}>
-                  <Text style={styles.GaugeText}>{totalShowDown || '-'}</Text>
-                </View>
+                <PieChart
+                  radius={35}
+                  strokeWidth={5}
+                  segmentPercents={[getPercent(showDown, wonHands), getPercent(noShowDown, wonHands)]}
+                  gaugeText={wonHands || '-'}
+                  segmentColors={[colors.palette.orange43, colors.palette.green8B]}
+                  gaugeTextStyle={styles.GaugeText}
+                />
               </View>
             </View>
 
@@ -200,15 +170,15 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
               <View style={styles.FlopSeenInfoContainer}>
                 <View style={styles.SB}>
                   <View style={styles.ContentSB} />
-                  <Text style={styles.PieChartDiscriptionText}>On SB : {flopSB || '-'}</Text>
+                  <Text style={styles.PieChartDiscriptionText}>On SB : {flopSeenOnBB || '-'}</Text>
                 </View>
                 <View style={styles.SB}>
                   <View style={styles.ContentBB} />
-                  <Text style={styles.PieChartDiscriptionText}>On BB : {flopBB || '-'}</Text>
+                  <Text style={styles.PieChartDiscriptionText}>On BB : {flopSeenOnSB || '-'}</Text>
                 </View>
                 <View style={styles.SB}>
                   <View style={styles.ContentOthers} />
-                  <Text style={styles.PieChartDiscriptionText}>Others : {othersFlop || '-'}</Text>
+                  <Text style={styles.PieChartDiscriptionText}>Others : {flopSeenOther || '-'}</Text>
                 </View>
               </View>
               <View style={styles.HandsWonInfoContainer}>
@@ -223,7 +193,7 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = mem
               </View>
             </View>
             <View style={styles.HandsPlayed}>
-              <Text style={styles.HandsPlayedText}>Hands Played : {handsPlayed || '-'}</Text>
+              <Text style={styles.HandsPlayedText}>Hands Played : {numberOfPlayedHands || '-'}</Text>
             </View>
           </View>
         </View>
