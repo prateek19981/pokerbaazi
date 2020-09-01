@@ -14,7 +14,6 @@ async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reser
       gameType: gameType,
     },
   }
-
   try {
     await this._socket.emitAsync('request', request)
   } catch (err) {

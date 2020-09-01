@@ -27,9 +27,10 @@ interface UserActions {
   raised?: { max: number; min: number }
 }
 
-export const useDataEvents = ({ table }) => {
+export const useDataEvents = ({ table, userId }) => {
   const [showUserActions, setShowUserActions] = useState<boolean>(false)
   const [showUserRaiseAction, setShowUserRaiseAction] = useState<boolean>(false)
+  const seatId = useRef<number>(-1)
   const userActions = useRef<UserActions>({}).current
 
   const openCardsRef = useRef(null)
@@ -50,8 +51,14 @@ export const useDataEvents = ({ table }) => {
     setShowUserRaiseAction(false)
   }).current
 
+  const userJoinGameHandler = useRef(data => {
+    if (data && data.playerId === userId) {
+      seatId.current = data.seatId
+    }
+  }).current
+
   const userTurnRemainingTimeHandler = data => {
-    const userTurn = data && table && +data.whoseTurn === table.seatId
+    const userTurn = data && +data.whoseTurn === seatId.current
     if (userTurn) {
       const userTurnOptions = data.userTurnOptions
       if (userTurnOptions) {
@@ -96,7 +103,7 @@ export const useDataEvents = ({ table }) => {
 
   useEffect(() => {
     if (!!table && table.seatInfoDataList) {
-      onSnapshot(table.seatInfoDataList, newSnapshopt => {
+      onSnapshot(table.seatInfoDataList, (newSnapshopt: any[]) => {
         if (newSnapshopt) {
           newSnapshopt.forEach(user => {
             playerImagesRefs.get(user.seatId).setUser(0, user)
@@ -120,6 +127,10 @@ export const useDataEvents = ({ table }) => {
   }
 
   const dataEvents = [
+    {
+      eventName: 'userJoinGame',
+      handler: userJoinGameHandler,
+    },
     {
       eventName: 'userTurnRemainingTime',
       handler: userTurnRemainingTimeHandler,

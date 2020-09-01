@@ -32,7 +32,7 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
   const loaded = useRef(false)
   const inputArray = []
   const outputArray = []
-  const [timerValue, setTimerValue] = useState(0)
+  const [timerValue, setTimerValue] = useState({ count: 0 })
 
   const progressInner = images.progressInnerGlow
   const progressOuter = images.progressOuterGlow
@@ -101,7 +101,7 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
     const toValue = spinnerOptions.maxValue
     const timeLeft = spinnerOptions.seconds - (spinnerOptions.startAnimationFrom / 1000)
     spin(toValue, duration)
-    setTimerValue(timeLeft)
+    setTimerValue({ count: timeLeft })
   }
 
   useImperativeHandle(ref, () => ({
@@ -126,8 +126,10 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
   }, [spinnerOptions])
 
   useEffect(() => {
-    if (timerValue > 0) {
-      timer = setInterval(() => setTimerValue(timerValue - 1), 1000)
+    if (timerValue.count > 0) {
+      timer = setInterval(() => {
+        setTimerValue({ count: timerValue.count - 1 })
+      }, 1000)
       return () => clearInterval(timer)
     }
     return undefined
@@ -144,7 +146,7 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
         ]
       }]}>
         <View style={styles.AvatarFilter}/>
-        <Text style={styles.ProgressNumber}>{timerValue}</Text>
+        <Text style={styles.ProgressNumber}>{timerValue.count}</Text>
         <Animated.View style={[styles.Progress, {
           opacity: fadeAnimation(),
         }, loaded.current && {

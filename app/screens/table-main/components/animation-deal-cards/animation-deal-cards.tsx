@@ -24,6 +24,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     const [opneList, setOpen] = useState([])
     const cardsCount = numberOfCards * numberOfSeats
     const { current: dealing } = useRef<Animated.Value>(new Animated.Value(0))
+    const cardBack = ['CB', 'BK']
 
     const metadata = useMemo(() => Array(cardsCount).fill(0).map((_, id) => {
       const seatID = id % numberOfSeats
@@ -51,7 +52,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
           const id = (item.userPositionId + index * numberOfSeats)
           const meta = metadata[id]
           if (meta) {
-            if (val !== 'BK') {
+            if (!cardBack.includes(val)) {
               newOpenList[id] = val
               meta.open.setValue(1)
             }
@@ -96,7 +97,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
       cards.forEach((card, index) => {
         const id = (userPositionId + index * numberOfSeats)
         const meta = metadata[id]
-        if (!meta) {
+        if (!meta || cardBack.includes(card)) {
           return null
         }
         newOpenList[id] = card

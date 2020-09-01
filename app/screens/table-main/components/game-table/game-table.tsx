@@ -27,7 +27,6 @@ export interface GameTableProps {
   index: number
   tableId: string
   showHidePlayerDetails
-  showHideGameStats
   showHideBuyIn
 }
 
@@ -63,6 +62,8 @@ export interface GameTableProps {
 // ]
 
 const animationEvent = [
+  'seatInfo',
+  'lastUserTurnDetails',
   'dealCards',
   'showSpinner',
   'stopShowSpinner',
@@ -77,7 +78,9 @@ const animationEvent = [
   'initialCaption',
   'showCardsOnAvatar',
   'showStaticTableCards',
-  'showBackCards',
+  // 'showBackCards',
+  'leaveSeat',
+  'showStaticBackCards',
   'resetUserActionBadge',
   'removeBackCards',
   'potSplitAnimation',
@@ -93,7 +96,7 @@ const bankPosition = {
 }
 
 export const GameTable: React.FunctionComponent<GameTableProps> = props => {
-  const { index, tableId, showHidePlayerDetails, showHideGameStats, showHideBuyIn } = props
+  const { index, tableId, showHidePlayerDetails, showHideBuyIn } = props
   const store = useStores()
   const navigation = useNavigation()
   const points = usePlayerPoints(8) // TODO: Substitute this value with the actual number of seats
@@ -103,13 +106,12 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
   const tableConnector = useRef(null)
   const table = store.GameTables.get(tableId)
-
   const dealCardsRef = useRef(null)
   const timingRef = useRef(null)
   const winnerRefs = useRef([])
   const dealerRef = useRef(null)
+  const userId = store.userId
   // ==================== DEMO
-
   useFocusEffect(() => {
     if (tableId) {
       store.setActiveGameTableId(tableId.toString())
@@ -129,7 +131,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     showUserRaiseAction,
     showRaiseSlider,
     hideRaiseSlider,
-  } = useDataEvents({ table })
+  } = useDataEvents({ table, userId })
 
   useEffect(() => {
     return () => {
@@ -141,12 +143,13 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
   // ==================== Event
 
-  const dealCards = ({ seatIndices, numberOfCards }) => {
-    const cards = seatIndices.map(userPositionId => ({
+  const dealCards = ({ seatIndices, numberOfCards, cards }) => {
+    const normalize = seatIndices.map(userPositionId => ({
       userPositionId,
-      cards: Array(numberOfCards).fill('BK'),
+      cards: (table.currentUserActionInfo.seatId === userPositionId && cards) || Array(numberOfCards).fill('BK'),
     }))
-    dealCardsRef.current && dealCardsRef.current.dealCards(0, cards)
+
+    dealCardsRef.current && dealCardsRef.current.dealCards(0, normalize)
   }
   const dealCardsOpen = cards => {
     if (!dealCardsRef.current) {
@@ -156,11 +159,14 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
       dealCardsRef.current.openCards(0, seatId, cards)
     })
   }
+
   const dealCardsReset = () => {
     dealCardsRef.current && dealCardsRef.current.resetCards(0)
   }
-  const removeBackCards = ({ seatId }) => {
-    dealCardsRef.current && dealCardsRef.current.removeCards(seatId)
+
+  const dealCardsRemove = (userPositionId) => {
+    dealCardsRef.current &&
+    dealCardsRef.current.removeCards(userPositionId)
   }
 
   const dealerShow = () => {
@@ -168,7 +174,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   }
 
   const showSpinner = ({ seatId, time }) => {
-    timingRef.current && timingRef.current.showTiming(0, seatId, time || 10)
+    timingRef.current && time && timingRef.current.showTiming(0, seatId, time)
   }
   const stopShowSpinner = () => {
     timingRef.current && timingRef.current.abort()
@@ -186,8 +192,10 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     dealCardsOpen(openCards)
   }
 
-  const initialCaption = data => {
-    data.map(el => el.caption === 'Fold' && removeBackCards(el))
+  const lastUserTurnDetails = ({ currentUserActionInfo }) => {
+    if (currentUserActionInfo.lastUserTurnAction === 'Fold') {
+      dealCardsRemove(currentUserActionInfo.seatId)
+    }
   }
 
   const resetGameTableConfig = () => {
@@ -207,11 +215,10 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
       })
 
       tableConnector.current.on('dealCards', dealCards)
-      tableConnector.current.on('showBackCards', dealCards)
+      tableConnector.current.on('showStaticBackCards', dealCards)
       tableConnector.current.on('showCardsOnAvatar', dealCardsOpen)
-      tableConnector.current.on('removeBackCards', removeBackCards)
 
-      tableConnector.current.on('initialCaption', initialCaption)
+      tableConnector.current.on('lastUserTurnDetails', lastUserTurnDetails)
 
       tableConnector.current.on('showSpinner', showSpinner)
       tableConnector.current.on('stopShowSpinner', stopShowSpinner)
@@ -226,9 +233,8 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
   const takeSeat = useCallback(
     seatId => {
-      seatId = 1
       table.reserveSeat(seatId, true)
-      showHideBuyIn(tableId, seatId, true)
+      showHideBuyIn(seatId, true)
     },
     [table],
   )
@@ -257,28 +263,6 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     },
     [table],
   )
-  const openGameStats = useRef(() => {
-    showHideGameStats(tableId, true)
-  }).current
-
-  //
-  // const renderTempButtons = () => {
-  //   const buttonStyle = { width: 110, marginVertical: 5, padding: 0 }
-  //   return (
-  //     <View
-  //       style={{
-  //         alignItems: 'center',
-  //         position: 'absolute',
-  //         bottom: 200,
-  //         left: 0,
-  //         right: 0,
-  //         marginHorizontal: 50,
-  //       }}
-  //     >
-  //       {table && !table.isSeated && <Button title={'Take Seat'} onPress={() => takeSeat(1)} style={buttonStyle} />}
-  //     </View>
-  //   )
-  // }
 
   return (
     <View style={styles.Container}>
@@ -334,7 +318,6 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
           <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
       </View>
-      {/* {renderTempButtons()} */}
       <TableModalPlayerAction
         tableId={tableId}
         visible={showUserActions && !showUserRaiseAction}
