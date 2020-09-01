@@ -101,7 +101,7 @@ export default {
     },
     {
       processMethod: getSeatIndices,
-      mobxEventName: 'gameReady',
+      mobxEventName: 'dealCards',
     },
     {
       processMethod: actionTotalPotResponseHandler,

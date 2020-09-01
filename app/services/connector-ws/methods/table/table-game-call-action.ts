@@ -22,6 +22,14 @@ async function gameCallAction(this: TableConnector, roomId, gameType) {
   }
 }
 
+function betChips(res) {
+  if (!res) return {}
+  return {
+    seatId: res.tableIndex,
+    betAmount: res.betAmount,
+  }
+}
+
 export default {
   requestMethod: gameCallAction,
   triggerAction: 'UserButtonActionResponse:Call',
@@ -41,6 +49,10 @@ export default {
     {
       processMethod: null,
       mobxEventName: 'stopSpinner',
+    },
+    {
+      processMethod: betChips,
+      mobxEventName: 'betChips',
     },
   ],
 }

@@ -59,7 +59,7 @@ export default {
     },
     {
       processMethod: getSeatIndices,
-      mobxEventName: 'gameReady',
+      mobxEventName: 'dealCards',
     },
   ],
 }
