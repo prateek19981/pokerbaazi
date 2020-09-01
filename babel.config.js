@@ -29,6 +29,10 @@ module.exports = api => {
     ['module-resolver', { alias: aliases }],
   ]
 
+  if (!config.IS_DEV) {
+    plugins.push(['transform-remove-console'])
+  }
+
   return {
     presets: ['module:metro-react-native-babel-preset'],
     env: {
