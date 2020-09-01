@@ -12,6 +12,9 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.black13,
     justifyContent: 'space-between',
   },
+  GameResultContainer: {
+    flex: 1,
+  },
   HeaderContainer: {
     flexDirection: 'row',
     marginVertical: 20,
@@ -115,9 +118,6 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
   },
-  StatsContainer: {
-    height: screen.height / 2,
-  },
   Gauge: {
     position: 'absolute',
     width: 68 * 2,
@@ -164,6 +164,8 @@ export const styles = StyleSheet.create({
   SVG: {
     height: 140,
     width: 140,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   CheckBox: {
     flexDirection: 'row',
@@ -199,7 +201,7 @@ export const styles = StyleSheet.create({
     marginRight: -10,
   },
   HandsPlayed: {
-    marginBottom: 30,
+    marginBottom: 20,
     marginTop: 20,
     marginLeft: 40,
   },
