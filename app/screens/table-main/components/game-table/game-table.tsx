@@ -196,7 +196,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     seatId => {
       seatId = 1
       table.reserveSeat(seatId, true)
-      showHideBuyIn(tableId, seatId, true)
+      showHideBuyIn(seatId, true)
     },
     [table],
   )
@@ -280,7 +280,6 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
           <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
       </View>
-      {/* {renderTempButtons()} */}
       <TableModalPlayerAction
         tableId={tableId}
         visible={showUserActions && !showUserRaiseAction}

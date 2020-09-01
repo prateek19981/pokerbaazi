@@ -39,6 +39,7 @@ export function TableNavigator(props: TableNavigatorProps) {
           showThemeSettings={() => setThemeSettingsVisible(true)}
           showTableSettings={() => setTableSettingsVisible(true)}
           showTopUpModal={() => setTopUpVisible(true)}
+          {...props}
         />
       )}
     >

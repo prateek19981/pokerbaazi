@@ -80,7 +80,14 @@ export const styles = StyleSheet.create({
     marginTop: 16,
     marginBottom: 16,
   } as ViewStyle,
-
+  StepAwayItems: {
+    flexDirection: 'row',
+    marginLeft: 24,
+    marginVertical: 5,
+    marginEnd: 20,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
   FirstDrawerIconTextContainer: {
     flexDirection: 'row',
     marginLeft: 22,

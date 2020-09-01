@@ -150,7 +150,6 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     }).current
 
     const showHideBuyIn = useCallback((seatId = -1, isVisible = false) => {
-      console.log(seatId, isVisible)
       setShowBuyIn({ seatId, isVisible })
     }, [])
 

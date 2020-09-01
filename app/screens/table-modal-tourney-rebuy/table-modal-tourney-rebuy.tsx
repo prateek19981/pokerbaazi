@@ -42,16 +42,6 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
     const gameTable = store.GameTables.get(tableId)
     const { minBuyIn, maxBuyIn, balance, reserveTimer, smallBlind, bigBlind, isReserved, reserveSeatActionMessage } =
       gameTable || {}
-    console.log({
-      minBuyIn,
-      maxBuyIn,
-      balance,
-      reserveTimer,
-      smallBlind,
-      bigBlind,
-      isReserved,
-      reserveSeatActionMessage,
-    })
     const resetTimer = () => {
       setCountDown(0)
       timer.current && clearInterval(timer.current)
@@ -93,7 +83,6 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
     }, [isLoading, reserveTimer])
 
     useEffect(() => {
-      console.log()
       if (reserveTimer || reserveSeatActionMessage) {
         setSliderValue(maxBuyIn)
         setIsLoading(false)
