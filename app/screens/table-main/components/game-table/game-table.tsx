@@ -32,6 +32,8 @@ export interface GameTableProps {
 }
 
 const animationEvent = [
+  'seatInfo',
+  'lastUserTurnDetails',
   'dealCards',
   'showSpinner',
   'stopShowSpinner',
@@ -46,7 +48,8 @@ const animationEvent = [
   'initialCaption',
   'showCardsOnAvatar',
   'showStaticTableCards',
-  'showBackCards',
+  // 'showBackCards',
+  'showStaticBackCards',
   'resetUserActionBadge',
   'removeBackCards',
   'potSplitAnimation',
@@ -132,9 +135,9 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     dealCardsRef.current &&
     dealCardsRef.current.resetCards(0)
   }
-  const removeBackCards = ({ seatId }) => {
+  const dealCardsRemove = (userPositionId) => {
     dealCardsRef.current &&
-    dealCardsRef.current.removeCards(seatId)
+    dealCardsRef.current.removeCards(userPositionId)
   }
 
   const dealerShow = () => {
@@ -142,7 +145,7 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   }
 
   const showSpinner = ({ seatId, time }) => {
-    timingRef.current && timingRef.current.showTiming(time || 10, seatId, 0)
+    timingRef.current && time && timingRef.current.showTiming(0, seatId, time)
   }
   const stopShowSpinner = () => {
     timingRef.current && timingRef.current.abort()
@@ -160,13 +163,13 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     dealCardsOpen(openCards)
   }
 
-  const initialCaption = (data) => {
-    data.map(
-      el => el.caption === 'Fold' && removeBackCards(el)
-    )
+  const lastUserTurnDetails = ({ currentUserActionInfo }) => {
+    if (currentUserActionInfo.lastUserTurnAction === 'Fold') {
+      dealCardsRemove(currentUserActionInfo.seatId)
+    }
   }
 
-  const resetGameTableConfig = () => {
+  const resßetGameTableConfig = () => {
     dealCardsReset()
   }
 
@@ -183,11 +186,10 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
       })
 
       tableConnector.current.on('dealCards', dealCards)
-      tableConnector.current.on('showBackCards', dealCards)
+      tableConnector.current.on('showStaticBackCards', dealCards)
       tableConnector.current.on('showCardsOnAvatar', dealCardsOpen)
-      tableConnector.current.on('removeBackCards', removeBackCards)
 
-      tableConnector.current.on('initialCaption', initialCaption)
+      tableConnector.current.on('lastUserTurnDetails', lastUserTurnDetails)
 
       tableConnector.current.on('showSpinner', showSpinner)
       tableConnector.current.on('stopShowSpinner', stopShowSpinner)
