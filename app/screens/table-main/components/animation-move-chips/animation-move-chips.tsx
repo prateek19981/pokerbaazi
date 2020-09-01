@@ -23,14 +23,14 @@ interface Position {
   y: AnimatedValue
 }
 interface Seat {
-  userPositionId: number
+  seatId: number
   amount: number
 }
 
 interface Props {
   ref?: Ref<{
      betChips: (time: number, seats: Seat[]) => void
-     collectChips: (time: number, stacks: number[]) => void
+     collectChips: (time: number) => void
      winChips: (time: number, seats: Seat[], stackIndex: number) => void
      reset: () => void
   }>
@@ -46,7 +46,7 @@ interface Props {
 
 const initialChips = new Array(8).fill(0)
 
-const getSum = amounts => amounts.reduce((prev, c) => prev + c, 0)
+const getSum = amounts => Math.round(amounts.reduce((prev, c) => c ? prev + c : prev, 0))
 
 export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
   forwardRef((props: Props, ref) => {
@@ -72,11 +72,18 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
     const chipsActivity = useRef(initialChips.map(() => new Value(0))).current
     const [chipsAmounts, setChipsAmounts] = useState(initialChips)
 
-    const animatedBet = useRef(new Value(0)).current
+    const chipsBet = useRef(initialChips.map(() => new Value(0))).current
     const animatedChipMoving = useRef(new Value(0)).current
     const animatedBank = useRef(new Value(0)).current
 
-    const stacks = useStacks(bankPosition)
+    const resetChips = () => {
+      chipsBet.forEach(value => value.setValue(0))
+      chipsActivity.forEach((el) => el.setValue(0))
+      animatedChipMoving.setValue(0)
+      setChipsAmounts([...initialChips])
+    }
+
+    const stacks = useStacks(bankPosition, animatedBank)
 
     useEffect(() => {
       return () => {
@@ -89,21 +96,16 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
       }
     }, [])
 
-    const resetChips = () => {
-      animatedBet.setValue(0)
-      animatedChipMoving.setValue(0)
-      chipsActivity.forEach((el) => el.setValue(0))
-      setChipsAmounts([...initialChips])
-    }
-
     const betChips = (time, positionsAmounts = []) => {
       const newAmounts = [...chipsAmounts]
+      animatedChipMoving.setValue(0)
+      const animatedChips = positionsAmounts.map(({ seatId, amount }) => {
+        chipsActivity[seatId].setValue(1)
 
-      positionsAmounts.forEach(({ userPositionId, amount }) => {
-        chipsActivity[userPositionId].setValue(1)
-        newAmounts[userPositionId] = amount
+        newAmounts[seatId] = amount
+
+        return chipsBet[seatId]
       })
-
       setChipsAmounts(newAmounts)
 
       if (self.betAnimationRequest) {
@@ -111,31 +113,36 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
         self.betAnimationRequest = null
       }
 
-      if (self.betAnimation) {
-        self.betAnimation.stop()
-        self.betAnimation = null
-      }
-
       if (isNumber(time) && time < BET_DURATION) {
         self.betAnimationRequest = requestAnimationFrame(() => {
           !!onBetAnimationStart && onBetAnimationStart()
-          animatedBet.setValue(time)
-          Animated.timing(animatedBet, {
-            toValue: BET_DURATION,
-            duration: BET_DURATION - time,
-            useNativeDriver: true,
-          }).start(() => {
+
+          if (time) {
+            animatedChips.forEach(value => {
+              value.setValue(time)
+            })
+          }
+
+          self.betAnimation = Animated.parallel(animatedChips.map(value => (
+            Animated.timing(value, {
+              toValue: BET_DURATION,
+              duration: BET_DURATION - time,
+              useNativeDriver: true,
+            })
+          ))).start(() => {
             self.betAnimationRequest = null
             self.betAnimation = null
             !!onBetAnimationEnd && onBetAnimationEnd()
           })
         })
       } else {
-        animatedBet.setValue(BET_DURATION)
+        animatedChips.forEach(value => {
+          value.setValue(BET_DURATION)
+        })
       }
     }
 
-    const collectChips = (time, newStacks) => {
+    const collectChips = (time) => {
       if (self.collectAnimation) {
         self.collectAnimation.stop()
         self.collectAnimation = null
@@ -144,54 +151,40 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
       if (isNumber(time) && time < COLLECTION_DURATION) {
         animatedChipMoving.setValue(time)
         !!onCollectAnimationStart && onCollectAnimationStart()
-        self.collectAnimation = Animated.sequence([
-          Animated.timing(animatedChipMoving, {
-            toValue: COLLECTION_DURATION,
-            duration: COLLECTION_DURATION - time,
-            useNativeDriver: true,
-          }),
-          // bank bump
-          Animated.timing(animatedBank, {
-            toValue: 1,
-            duration: BANK_ANIMATION_DURATION,
-            useNativeDriver: true,
-            easing: Easing.out(Easing.ease),
-          }),
-          Animated.timing(animatedBank, {
-            toValue: 0,
-            duration: BANK_ANIMATION_DURATION,
-            useNativeDriver: true,
-            easing: Easing.in(Easing.ease),
-          })
-        ]).start(({ finished }) => {
+        self.collectAnimation = Animated.timing(animatedChipMoving, {
+          toValue: COLLECTION_DURATION,
+          duration: COLLECTION_DURATION - time,
+          useNativeDriver: true,
+        }).start(() => {
           self.collectAnimation = null
-          stacks.update(time > COLLECTION_DURATION ? time - COLLECTION_DURATION : 0, newStacks)
+          chipsActivity.forEach(value => value.setValue(0))
           setChipsAmounts([...initialChips])
           !!onCollectAnimationEnd && onCollectAnimationEnd()
         })
       } else {
         animatedChipMoving.setValue(COLLECTION_DURATION)
+        chipsActivity.forEach(value => value.setValue(0))
 
         // clear chips amount data
         setChipsAmounts([...initialChips])
-        stacks.update(null, newStacks)
       }
     }
 
-    const winChips = (time, positionsAmounts = [], stackIndex) => {
+    const winChips = (time, positionsAmounts = []) => {
       const newChipsAmounts = [...chipsAmounts]
 
-      const keys = keyBy(positionsAmounts, 'userPositionId')
-      animatedBet.setValue(BET_DURATION)
+      const keys = keyBy(positionsAmounts, 'seatId')
       // set active chips
+
       chipsActivity.forEach((value, index) => {
         const winPosition = get(keys, index, null)
         value.setValue(winPosition ? 1 : 0)
+        chipsBet[index].setValue(winPosition ? 1 : 0)
+
         newChipsAmounts[index] = get(winPosition, 'amount', 0)
       })
 
       setChipsAmounts(newChipsAmounts)
-      stacks.setAmounts(stacks.amounts.filter((el, index) => index !== stackIndex))
 
       if (self.winAnimationRequest) {
         cancelAnimationFrame(self.winAnimationRequest)
@@ -204,32 +197,15 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
       }
 
       if (isNumber(time) && time < COLLECTION_DURATION) {
-        animatedChipMoving.setValue(BET_DURATION)
+        animatedChipMoving.setValue(COLLECTION_DURATION)
 
         self.winAnimationRequest = requestAnimationFrame(() => {
           !!onWinAnimationStart && onWinAnimationStart()
-          self.winAnimation = Animated.sequence([
-            Animated.parallel([
-              // Move winning chips to users
-              Animated.timing(animatedChipMoving, {
-                toValue: 0,
-                duration: COLLECTION_DURATION - time,
-                useNativeDriver: true,
-              }),
-              Animated.timing(stacks.activity[stackIndex], {
-                toValue: 0,
-                duration: COLLECTION_DURATION - time,
-                useNativeDriver: true,
-              })
-            ]),
-            // Hide all chips after moving finished
-            Animated.timing(animatedBet, {
-              delay: 500,
-              toValue: BET_DURATION * 2,
-              duration: BET_DURATION,
-              useNativeDriver: true,
-            })
-          ]).start(({ finished }) => {
+          self.winAnimation = Animated.timing(animatedChipMoving, {
+            toValue: 0,
+            duration: COLLECTION_DURATION - time,
+            useNativeDriver: true,
+          }).start(({ finished }) => {
             self.winAnimation = null
             self.winAnimationRequest = null
             resetChips()
@@ -238,7 +214,6 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
         })
       } else {
         animatedChipMoving.setValue(0)
-        stacks.activity[stackIndex].setValue(0)
         resetChips()
       }
     }
@@ -248,6 +223,7 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
         betChips,
         collectChips,
         winChips,
+        updateStacks: stacks.update,
         reset: () => {
           resetChips()
           stacks.reset()
@@ -274,6 +250,7 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
     const chipsComponents = useMemo(() => chipsActivity.map((isActive, index) => {
       const position = get(userPositions, index, { x: 0, y: 0 })
       const amount = get(chipsAmounts, index, 0)
+      const bet = get(chipsBet, index, 0)
 
       return (
         <Chip
@@ -281,7 +258,7 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
           position={position}
           positionBank={bankPosition}
           isActive={isActive}
-          animatedBet={animatedBet.interpolate({
+          animatedBet={bet.interpolate({
             inputRange: [0, BET_DURATION],
             outputRange: [0, 1],
           })}

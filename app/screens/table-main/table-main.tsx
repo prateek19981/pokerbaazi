@@ -11,14 +11,12 @@ import Reanimated from 'react-native-reanimated'
 import { LobbyReconnectingLoader } from '@components'
 import { Device } from '@utils'
 
-import {
-  TableModalGameTableStats,
-  TableModalOpponent,
-  TableModalSettings,
-  TableModalTheme,
-  TableModalTopup,
-  TableModalTourneyRebuy,
-} from '../'
+import { TableModalGameTableStats } from './../table-modal-game-table-stats/table-modal-game-table-stats'
+import { TableModalOpponent } from './../table-modal-opponent/table-modal-opponent'
+import { TableModalSettings } from './../table-modal-settings/table-modal-settings'
+import { TableModalTheme } from './../table-modal-theme/table-modal-theme'
+import { TableModalTopup } from './../table-modal-topup/table-modal-topup'
+import { TableModalTourneyRebuy } from './../table-modal-tourney-rebuy/table-modal-tourney-rebuy'
 
 import { observer } from 'mobx-react-lite'
 

@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, useEffect } from 'react'
-import { Animated } from 'react-native'
+import { Animated, Easing } from 'react-native'
 import isNumber from 'lodash/isNumber'
 
 const {
@@ -8,6 +8,7 @@ const {
 } = Animated
 
 const MOVE_STACKS_DURATION = 300
+const BANK_ANIMATION_DURATION = 50
 
 const maxSectionStacks = 7
 const maxRowStacks = 3
@@ -27,13 +28,13 @@ const getStackInfo = (i) => {
   )
   return { section, row }
 }
-export const useStacks = (bankPosition) => {
+export const useStacks = (bankPosition, animatedBank) => {
   const self = useRef({
     animationRequest: null,
     animation: null
   }).current
 
-  const activity = useRef(initialStacks.map((v, i) => new Value(i === 0 ? 1 : 0))).current
+  const activity = useRef(initialStacks.map(() => new Value(0))).current
   const [amounts, setAmounts] = useState([])
 
   useEffect(() => {
@@ -45,16 +46,12 @@ export const useStacks = (bankPosition) => {
   }, [])
 
   const reset = () => {
-    activity.forEach((el, i) => el.setValue(i === 0 ? 1 : 0))
+    activity.forEach((el, i) => el.setValue(0))
     setAmounts([])
   }
 
   const update = (time, newStacks) => {
     setAmounts(newStacks)
-
-    if (newStacks.length < 1) {
-      return
-    }
 
     if (self.animationRequest) {
       cancelAnimationFrame(self.animationRequest)
@@ -74,20 +71,32 @@ export const useStacks = (bankPosition) => {
           })
         }
 
-        self.animation = Animated.parallel([
-          ...newStacks.map((el, i) => (
-            Animated.timing(activity[i], {
+        self.animation =
+          Animated.sequence([
+            // bank bump
+            Animated.timing(animatedBank, {
               toValue: 1,
-              duration: MOVE_STACKS_DURATION,
+              duration: BANK_ANIMATION_DURATION,
               useNativeDriver: true,
-            })
-          )),
-        ]).start()
+              easing: Easing.out(Easing.ease),
+            }),
+            Animated.timing(animatedBank, {
+              toValue: 0,
+              duration: BANK_ANIMATION_DURATION,
+              useNativeDriver: true,
+              easing: Easing.in(Easing.ease),
+            }),
+            Animated.parallel(activity.map((value, i) => (
+              Animated.timing(value, {
+                toValue: newStacks[i] ? 1 : 0,
+                duration: MOVE_STACKS_DURATION,
+                useNativeDriver: true,
+              })
+            )))
+          ]).start()
       })
     } else {
-      newStacks.forEach((el, i) => {
-        activity[i].setValue(1)
-      })
+      activity.forEach((value, i) => value.setValue(newStacks[i] ? 1 : 0))
     }
   }
 

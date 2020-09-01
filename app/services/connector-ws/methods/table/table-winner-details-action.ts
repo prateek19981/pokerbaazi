@@ -23,18 +23,7 @@ function winnerResponseHandler(response) {
   if (!response) {
     return {
       rit: null,
-      winnerDataList: [
-        {
-          potId: 0,
-          potAmount: -1,
-          potAmountAfterRake: -1,
-          winnerDetails: {
-            winnerList: null,
-            kickerCards: null,
-            winnersHandInfo: null,
-          },
-        },
-      ],
+      winnerInfo: [],
     }
   }
 

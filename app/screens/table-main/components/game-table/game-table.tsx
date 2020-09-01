@@ -1,7 +1,9 @@
-import React, { useCallback, useMemo, useEffect, useRef, useState } from 'react'
-import { Animated, Easing, Image, TouchableOpacity, View } from 'react-native'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Animated, Image, TouchableOpacity, View } from 'react-native'
 import { useStores } from '@models'
-import { useNavigation, useFocusEffect } from '@react-navigation/native'
+import get from 'lodash/get'
+
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { AnimationDealCards } from '../animation-deal-cards/animation-deal-cards'
 import { AnimationTiming } from '../animation-timing/animation-timing'
 import { AnimationWinner } from '../animation-winner/animation-winner'
@@ -14,14 +16,12 @@ import { AnimationMoveChips } from '../animation-move-chips/animation-move-chips
 import { colors, Icon } from '@theme'
 import { images } from './game-table.images'
 import { styles } from './game-table.styles'
-import { observer } from 'mobx-react-lite'
-import { TableModalPlayerAction, TableModalPlayerRaiseAction } from '@screens'
-import { Button } from 'react-native-elements'
-import { LobbyReconnectingLoader } from '@components'
-import { SafeAreaView } from 'react-native-safe-area-context'
-import { Device, AudioPlayer } from '@utils'
+import { AudioPlayer } from '@utils'
 import { usePlayerPoints } from './import/use-player-points'
 import { useDataEvents } from './import/use-data-events'
+
+import { TableModalPlayerAction } from './../../../table-modal-player-action/table-modal-player-action'
+import { TableModalPlayerRaiseAction } from './../../../table-modal-player-raise-action/table-modal-player-raise-action'
 
 export interface GameTableProps {
   index: number
@@ -59,6 +59,7 @@ export interface GameTableProps {
 //   'autoMuckCards',
 //   'leaveSeat',
 //   'revealCards',
+//   'userJoinGame',
 // ]
 
 const animationEvent = [
@@ -92,7 +93,7 @@ const animationEvent = [
 
 const bankPosition = {
   x: new Animated.Value(0),
-  y: new Animated.Value(-90),
+  y: new Animated.Value(30),
 }
 
 export const GameTable: React.FunctionComponent<GameTableProps> = props => {
@@ -144,12 +145,14 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
   // ==================== Event
 
   const dealCards = ({ seatIndices, numberOfCards, cards }) => {
-    const normalize = seatIndices.map(userPositionId => ({
-      userPositionId,
-      cards: ((table.currentUserActionInfo && table.currentUserActionInfo.seatId) === userPositionId && cards) || Array(numberOfCards).fill('BK'),
-    }))
+    if (table) {
+      const normalize = seatIndices.map(userPositionId => ({
+        userPositionId,
+        cards: (get(table, ['currentUserActionInfo', 'seatId']) === userPositionId && cards) || Array(numberOfCards).fill('BK'),
+      }))
 
-    dealCardsRef.current && dealCardsRef.current.dealCards(0, normalize)
+      dealCardsRef.current && dealCardsRef.current.dealCards(0, normalize)
+    }
   }
   const dealCardsOpen = cards => {
     if (!dealCardsRef.current) {
@@ -164,9 +167,8 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     dealCardsRef.current && dealCardsRef.current.resetCards(0)
   }
 
-  const dealCardsRemove = (userPositionId) => {
-    dealCardsRef.current &&
-    dealCardsRef.current.removeCards(userPositionId)
+  const dealCardsRemove = userPositionId => {
+    dealCardsRef.current && dealCardsRef.current.removeCards(userPositionId)
   }
 
   const dealerShow = () => {
@@ -228,6 +230,11 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
       tableConnector.current.on('showStaticChips', dealerShow)
 
       tableConnector.current.on('resetGameTable', resetGameTableConfig)
+    }
+    return () => {
+      if (table) {
+        tableConnector.current.removeAllListeners()
+      }
     }
   }, [tableId])
 
