@@ -26,9 +26,9 @@ interface TableNavigatorProps {
 }
 export function TableNavigator(props: TableNavigatorProps) {
   const { route } = props
-  const [themeSettingsVisible, setThemeSettingsVisible] = useState(null)
-  const [tableSettingsVisible, setTableSettingsVisible] = useState(null)
-  const [topUpModalData, setTopUpModalData] = useState({ tableId: '', isVisible: false })
+  const [themeSettingsVisible, setThemeSettingsVisible] = useState(false)
+  const [tableSettingsVisible, setTableSettingsVisible] = useState(false)
+  const [topUpVisible, setTopUpVisible] = useState(false)
 
   return (
     <Drawer.Navigator
@@ -38,7 +38,7 @@ export function TableNavigator(props: TableNavigatorProps) {
         <TableDrawer
           showThemeSettings={() => setThemeSettingsVisible(true)}
           showTableSettings={() => setTableSettingsVisible(true)}
-          showTopUpModal={tableId => setTopUpModalData({ tableId, isVisible: true })}
+          showTopUpModal={() => setTopUpVisible(true)}
         />
       )}
     >
@@ -47,8 +47,8 @@ export function TableNavigator(props: TableNavigatorProps) {
           <TableMain
             themeSettingsVisible={themeSettingsVisible}
             tableSettingsVisible={tableSettingsVisible}
-            topUpModalData={topUpModalData}
-            hideTopUpModal={tableId => setTopUpModalData({ tableId, isVisible: false })}
+            topUpVisible={topUpVisible}
+            hideTopUp={() => setTopUpVisible(false)}
             hideThemeSettings={() => setThemeSettingsVisible(false)}
             hideTableSettings={() => setTableSettingsVisible(false)}
             {...props}

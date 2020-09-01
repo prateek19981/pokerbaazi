@@ -42,7 +42,16 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
     const gameTable = store.GameTables.get(tableId)
     const { minBuyIn, maxBuyIn, balance, reserveTimer, smallBlind, bigBlind, isReserved, reserveSeatActionMessage } =
       gameTable || {}
-
+    console.log({
+      minBuyIn,
+      maxBuyIn,
+      balance,
+      reserveTimer,
+      smallBlind,
+      bigBlind,
+      isReserved,
+      reserveSeatActionMessage,
+    })
     const resetTimer = () => {
       setCountDown(0)
       timer.current && clearInterval(timer.current)
@@ -84,11 +93,12 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
     }, [isLoading, reserveTimer])
 
     useEffect(() => {
-      if (minBuyIn) {
-        setSliderValue(minBuyIn)
+      console.log()
+      if (reserveTimer || reserveSeatActionMessage) {
+        setSliderValue(maxBuyIn)
         setIsLoading(false)
       }
-    }, [minBuyIn])
+    }, [reserveTimer, reserveSeatActionMessage])
 
     useEffect(() => {
       if (!visible) {
@@ -118,7 +128,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
             <View style={[styles.Container, styles.LoaderContainer]}>
               <ActivityIndicator size="large" />
             </View>
-          ) : isReserved ? (
+          ) : reserveTimer ? (
             <View>
               <View style={styles.Header}>
                 <View style={styles.Nodge} />
@@ -178,15 +188,15 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
                   <RangeSlider
                     horizontal={true}
                     type={'value'}
-                    sliderMin={minBuyIn}
-                    sliderMax={maxBuyIn}
-                    step={bigBlind}
+                    sliderMin={minBuyIn || 0}
+                    sliderMax={maxBuyIn || 1}
+                    step={bigBlind || 1}
                     handleSize={20}
                     barWidth={10}
                     snapping={true}
                     activeColor={colors.palette.black27}
                     inActiveColor={colors.palette.yellow42}
-                    value={+sliderContent}
+                    value={+sliderContent || 1}
                     onValueChange={setSliderValue}
                     debounceDelay={50}
                   />
