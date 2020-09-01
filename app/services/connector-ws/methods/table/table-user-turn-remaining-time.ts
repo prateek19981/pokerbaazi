@@ -1,7 +1,3 @@
-let sendResponse = true
-let prvTimerName = ''
-let prvTimerCounter = -1
-
 export function timeRemainResponseHandler(response) {
   if (!response) return null
   const res: any = {}
@@ -25,13 +21,10 @@ export function timeRemainResponseHandler(response) {
   }
 
   try {
-    sendResponse = !(getTimerName() === prvTimerName && response.timerCounter < prvTimerCounter)
     res.whoseTurn = response.tableIndex + ''
     res.totalValue = response.totalTimerValue
     res.timerName = getTimerName()
     res.counter = response.timeCounter
-    prvTimerCounter = response.timeCounter
-    prvTimerName = getTimerName()
     if (response.playing) res.userTurnOptions = getUserTurnOptions()
   } catch (e) {
     console.info('Error: ', e, ' at timeRemainResponseHandler')
@@ -45,7 +38,7 @@ export default {
   responseHandlers: [
     {
       processMethod: timeRemainResponseHandler,
-      mobxEventName: sendResponse ? 'userTurnRemainingTime' : '',
+      mobxEventName: 'userTurnRemainingTime',
     },
   ],
 }
