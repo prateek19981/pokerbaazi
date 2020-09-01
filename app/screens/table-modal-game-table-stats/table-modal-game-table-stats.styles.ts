@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
   },
   HeaderContainer: {
     flexDirection: 'row',
-    marginVertical: 20,
+    marginVertical: 15,
     justifyContent: 'center',
   },
   TopButtonIcon: {
@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   },
   AntiBankingTimeContainer: {
-    marginVertical: 10,
+    marginVertical: 8,
     marginLeft: 10,
   },
   AntiBankingTimeText: {
@@ -143,8 +143,11 @@ export const styles = StyleSheet.create({
     width: '20%',
   },
   FlatList: {
-    height: 200,
     marginVertical: 10,
+    flex: 1,
+  },
+  FlatListContainer: {
+    flex: 1,
   },
   FlatListSeparator: {
     width: '100%',

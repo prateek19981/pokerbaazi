@@ -9,27 +9,28 @@ const useRefs = (initialValue = []) => {
     refs[index] = ref
   }, [])
 
-  const get = useCallback((index) => {
+  const get = useCallback(index => {
     return refs[index] || null
   }, [])
 
   return {
     refs,
     get,
-    set
+    set,
   }
 }
 
 interface UserActions {
-    callAmount?: number
-    check?: boolean
-    fold?: boolean
-    raised?: { max: number; min: number }
+  callAmount?: number
+  check?: boolean
+  fold?: boolean
+  raised?: { max: number; min: number }
 }
 
-export const useDataEvents = ({ table }) => {
+export const useDataEvents = ({ table, userId }) => {
   const [showUserActions, setShowUserActions] = useState<boolean>(false)
   const [showUserRaiseAction, setShowUserRaiseAction] = useState<boolean>(false)
+  const seatId = useRef<number>(-1)
   const userActions = useRef<UserActions>({}).current
 
   const openCardsRef = useRef(null)
@@ -50,8 +51,14 @@ export const useDataEvents = ({ table }) => {
     setShowUserRaiseAction(false)
   }).current
 
+  const userJoinGameHandler = useRef(data => {
+    if (data && data.playerId === userId) {
+      seatId.current = data.seatId
+    }
+  }).current
+
   const userTurnRemainingTimeHandler = data => {
-    const userTurn = data && table && +data.whoseTurn === table.seatId
+    const userTurn = data && +data.whoseTurn === seatId.current
     if (userTurn) {
       const userTurnOptions = data.userTurnOptions
       if (userTurnOptions) {
@@ -80,7 +87,7 @@ export const useDataEvents = ({ table }) => {
     if (openCardsRef.current && winnerInfo) {
       const bestHandCards = []
 
-      winnerInfo.forEach((el) => {
+      winnerInfo.forEach(el => {
         if (el.bestHandCards) {
           el.bestHandCards.forEach(card => {
             if (!bestHandCards.includes(card)) {
@@ -96,9 +103,9 @@ export const useDataEvents = ({ table }) => {
 
   useEffect(() => {
     if (!!table && table.seatInfoDataList) {
-      onSnapshot(table.seatInfoDataList, newSnapshopt => {
+      onSnapshot(table.seatInfoDataList, (newSnapshopt: any[]) => {
         if (newSnapshopt) {
-          newSnapshopt.forEach((user) => {
+          newSnapshopt.forEach(user => {
             playerImagesRefs.get(user.seatId).setUser(0, user)
             playerBadgesRefs.get(user.seatId).setUser(0, user)
           })
@@ -107,43 +114,56 @@ export const useDataEvents = ({ table }) => {
     }
   }, [get(table, 'seatInfoDataList')])
 
-  const onResetUserActionBadge = (params) => {
+  const onResetUserActionBadge = params => {
     // console.tron.log('onResetUserActionBadge', params)
   }
 
-  const onInitialCaption = (params) => {
+  const onInitialCaption = params => {
     // console.tron.log('onInitialCaption', params)
   }
 
-  const onShiftSeats = (params) => {
+  const onShiftSeats = params => {
     // console.tron.log('params', params)
   }
 
-  const dataEvents = [{
-    eventName: 'userTurnRemainingTime',
-    handler: userTurnRemainingTimeHandler
-  }, {
-    eventName: 'revealCards',
-    handler: (params) => onOpenCards(0, params)
-  }, {
-    eventName: 'showStaticTableCards',
-    handler: (params) => onOpenCards(null, params)
-  }, {
-    eventName: 'showWinning',
-    handler: onShowWinning,
-  }, {
-    eventName: 'resetGameTableConfig',
-    handler: onResetGameTableConfig,
-  }, {
-    eventName: 'shiftSeats',
-    handler: onShiftSeats,
-  }, {
-    eventName: 'resetUserActionBadge',
-    handler: onResetUserActionBadge,
-  }, {
-    eventName: 'initialCaption',
-    handler: onInitialCaption,
-  }]
+  const dataEvents = [
+    {
+      eventName: 'userJoinGame',
+      handler: userJoinGameHandler,
+    },
+    {
+      eventName: 'userTurnRemainingTime',
+      handler: userTurnRemainingTimeHandler,
+    },
+    {
+      eventName: 'revealCards',
+      handler: params => onOpenCards(0, params),
+    },
+    {
+      eventName: 'showStaticTableCards',
+      handler: params => onOpenCards(null, params),
+    },
+    {
+      eventName: 'showWinning',
+      handler: onShowWinning,
+    },
+    {
+      eventName: 'resetGameTableConfig',
+      handler: onResetGameTableConfig,
+    },
+    {
+      eventName: 'shiftSeats',
+      handler: onShiftSeats,
+    },
+    {
+      eventName: 'resetUserActionBadge',
+      handler: onResetUserActionBadge,
+    },
+    {
+      eventName: 'initialCaption',
+      handler: onInitialCaption,
+    },
+  ]
 
   return {
     dataEvents,
@@ -151,13 +171,13 @@ export const useDataEvents = ({ table }) => {
       openCards: openCardsRef,
       moveChips: moveChipsRef,
       playerImages: playerImagesRefs,
-      playerBadges: playerBadgesRefs
+      playerBadges: playerBadgesRefs,
     },
     userActions,
     showUserActions,
     showUserRaiseAction,
     showRaiseSlider,
     hideRaiseSlider,
-    hideUserActions
+    hideUserActions,
   }
 }

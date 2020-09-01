@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react'
-import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Image, ScrollView, Switch, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { Device } from '@utils'
-import { DrawerActions, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 
 import { TableDrawerProps } from './table-drawer.props'
 import { styles } from './table-drawer.styles'
@@ -21,19 +21,25 @@ import LeaveSeatIcon from './assets/leave-seat.svg'
 const userLevel = require('./assets/user-level.png')
 const checkboxIcon = require('./assets/checkbox.png')
 
+const stepAwayItems = [
+  'Sitout Next Hand',
+  'Sitout Next BB',
+  'Sitout Cash Tables',
+  'Sitout Tourney Tables',
+  'Sitout All Tables',
+]
+
 export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(props => {
+  const { showThemeSettings, showTableSettings, showTopUpModal, navigation } = props
   const rootStore = useStores()
-  const navigation = useNavigation()
   const table = rootStore.GameTables.get(rootStore.activeGameTableId)
   const activeGameTableId = rootStore.activeGameTableId
   const [isShowDropDown, triggerDropDown] = useState(false)
   const isTournament = false
   const isOFC = false
   const { isSeated } = table || {}
-
+  const [stepAwayMenuItems, setStepAwayMenuItems] = useState(stepAwayItems.map(_ => false))
   const [itemsList, setActiveItems] = useState([])
-
-  const { showThemeSettings, showTableSettings, showTopUpModal } = props
   const updateActiveItems = index => {
     const copyList = [...itemsList]
     copyList[index].isActive = !itemsList[index].isActive
@@ -41,7 +47,7 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
   }
 
   const onPressNavigateToScreen = (screen = null, params = {}) => {
-    navigation.dispatch(DrawerActions.closeDrawer())
+    navigation.closeDrawer()
     screen && navigation.navigate(screen, params)
   }
 
@@ -49,30 +55,34 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
     const table = rootStore.GameTables.get(rootStore.activeGameTableId)
     await table.quit()
     rootStore.removeGameTableConnection(rootStore.activeGameTableId)
-    navigation.dispatch(DrawerActions.closeDrawer())
+    navigation.closeDrawer()
     screen && navigation.navigate(screen, params)
   }
 
   const onThemeSettingsPress = () => {
-    navigation.dispatch(DrawerActions.closeDrawer())
+    navigation.closeDrawer()
     showThemeSettings && showThemeSettings()
   }
 
   const leaveSeatHandler = () => {
-    navigation.dispatch(DrawerActions.closeDrawer())
+    navigation.closeDrawer()
     table.leaveSeat()
   }
 
   const onTableSettingsPress = () => {
-    navigation.dispatch(DrawerActions.closeDrawer())
+    navigation.closeDrawer()
     showTableSettings && showTableSettings()
   }
 
   const onTopUpPress = () => {
-    navigation.dispatch(DrawerActions.closeDrawer())
+    navigation.closeDrawer()
     showTopUpModal && showTopUpModal(activeGameTableId)
   }
-
+  const updateStepAwayData = (index, value) => {
+    table.userSitOut(true, index)
+    stepAwayMenuItems[index] = value
+    setStepAwayMenuItems([...stepAwayMenuItems])
+  }
   useEffect(() => {
     if (isSeated) {
       const itemsForCheckboxList = []
@@ -154,11 +164,18 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
         </TouchableOpacity>
         {isShowDropDown && (
           <View style={styles.DropDownContainer}>
-            {[1, 2, 3].map((value, index) => {
+            {stepAwayItems.map((value, index) => {
               return (
-                <TouchableOpacity key={`item-${index}`} style={styles.Button}>
-                  <Text style={styles.MenuItemText}>- Item {index + 1}</Text>
-                </TouchableOpacity>
+                <View key={`item-${value}`} style={styles.StepAwayItems}>
+                  <Text style={styles.MenuItemText}>- {value}</Text>
+                  <Switch
+                    disabled={!isSeated}
+                    value={stepAwayMenuItems[index]}
+                    onValueChange={value => {
+                      updateStepAwayData(index, value)
+                    }}
+                  />
+                </View>
               )
             })}
           </View>
