@@ -94,7 +94,6 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
         resetTimer()
       }
     }, [visible])
-
     const onPressBuyIn = async () => {
       try {
         await gameTable.joinGame(seatId, +sliderContent, itemsList[1].isActive)

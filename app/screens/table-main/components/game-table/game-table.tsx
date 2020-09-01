@@ -71,7 +71,6 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
   const tableConnector = useRef(null)
   const table = store.GameTables.get(tableId)
-
   const dealCardsRef = useRef(null)
   const timingRef = useRef(null)
   const winnerRefs = useRef([])
@@ -194,7 +193,6 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
 
   const takeSeat = useCallback(
     seatId => {
-      seatId = 1
       table.reserveSeat(seatId, true)
       showHideBuyIn(seatId, true)
     },
