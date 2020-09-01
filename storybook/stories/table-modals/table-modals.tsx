@@ -1,12 +1,12 @@
 import React, { FunctionComponent as Component, memo, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Text, View } from 'react-native'
+import { ActivityIndicator, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { styles } from './table-modals.styles'
-import { hash } from '@utils'
 import { Button } from 'react-native-elements'
 import { useStores } from '@models'
 import {
   TableModalAddon,
+  TableModalBounty,
   TableModalCommon,
   TableModalGameTableStats,
   TableModalMiniTourney,
@@ -20,12 +20,9 @@ import {
   TableModalTourney,
   TableModalTourneyBreak,
   TableModalTourneyRebuy,
-  TableModalBounty,
 } from '@screens'
-import { Story, UseCase } from '../../views'
-import { InternetError, InternetSlow, LobbyReconnectingLoader } from '@components'
-import { InternetConnection } from '../internet-connection/internet-connection.story'
-import { colors } from '@theme'
+import { Story } from '../../views'
+import { LobbyReconnectingLoader } from '@components'
 
 interface TableModalsProps {
   visible: boolean
@@ -317,6 +314,7 @@ export const TableModals: Component<TableModalsProps> = memo(
             visible={showRebuyPopup}
             onCloseModal={() => setRebuyPopup(false)}
             tableId={tableId}
+            seatId={1}
           />
           <TableModalAddon visible={showAddonPopup} onCloseModal={() => setAddonPopup(false)} tableId={tableId}/>
           <TableModalRebuy
