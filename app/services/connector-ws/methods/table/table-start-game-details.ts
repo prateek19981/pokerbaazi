@@ -49,16 +49,21 @@ const getNumberOfCards = (gameType: number) => {
 const getSeatIndices = res => {
   const indices = []
   let cards = []
+  let seatId
   const tableIndex = res.tableIndex
   for (const values in Object.values(res.details)) {
     indices.push(Number(res.details[values].tableIndex))
     if (res.playing) {
       const splitCards = res.details[values].playersCards.split(',')
       const userCards = splitCardsUtil(splitCards)
-      if (userCards[0] !== 'CB') cards = userCards
+      if (userCards[0] !== 'CB') {
+        cards = userCards
+        seatId = res.details[values].tableIndex
+      }
     }
   }
-  return { seatIndices: indices, numberOfCards: getNumberOfCards(1), cards }
+
+  return { seatIndices: indices, numberOfCards: getNumberOfCards(1), cards, currentUserSeatId: seatId }
 }
 
 export default {
