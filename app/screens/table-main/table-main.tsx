@@ -6,11 +6,11 @@ import { Edge } from 'react-native-safe-area-context'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { styles } from './table-main.styles'
 import { colors, Icon } from '@theme'
-import { GameTable } from './components/game-table/game-table'
 import Reanimated from 'react-native-reanimated'
 import { LobbyReconnectingLoader } from '@components'
 import { Device } from '@utils'
 
+import { TableGame } from './../table-game/table-game'
 import { TableModalGameTableStats } from './../table-modal-game-table-stats/table-modal-game-table-stats'
 import { TableModalOpponent } from './../table-modal-opponent/table-modal-opponent'
 import { TableModalSettings } from './../table-modal-settings/table-modal-settings'
@@ -217,7 +217,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           {openTables.map((id, index) => (
             <Tab.Screen key={`table-${index}`} name={getTableName(index)} initialParams={{ index }}>
               {() => (
-                <GameTable
+                <TableGame
                   tableId={tableId[index]}
                   index={index}
                   showHidePlayerDetails={showHidePlayerDetails}
