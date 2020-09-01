@@ -36,6 +36,7 @@ const gameInitData = response => {
       playerNotes: null,
       bigBlind: 0,
       smallBlind: 0,
+      maxSize: -1,
     }
   }
 
@@ -48,6 +49,7 @@ const gameInitData = response => {
   res.playerNotes = response.players
   res.bigBlind = response.bigBlind
   res.smallBlind = response.smallBlind
+  res.maxSize = response.maxPlayers
 
   if (response.spectators.details) {
     for (const values in Object.values(response.spectators.details)) {

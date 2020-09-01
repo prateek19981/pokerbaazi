@@ -47,7 +47,7 @@ export default {
   responseHandlers: [
     {
       processMethod: smileyResponseHandler,
-      mobxEventName: 'sendSmiley',
+      mobxEventName: 'showSmiley',
     },
   ],
 }

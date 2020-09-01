@@ -31,6 +31,31 @@ export interface GameTableProps {
   showHideBuyIn
 }
 
+// const animationEvent = [
+//   'showStaticBackCards',
+//   'staticTableCards',
+//   'tableChips',
+//   'seatInfo',
+//   'potInfo',
+//   'userTurnRemainingTime',
+//   'gameInitData',
+//   'totalPotInfo',
+//   'resetUserBadge',
+//   'collectTableChips',
+//   'dealCards',
+//   'stopSpinner',
+//   'betChips',
+//   'advancePlayerAction',
+//   'lastUserTurnDetails',
+//   'playerStateChange',
+//   'resetGameTable',
+//   'roundStop',
+//   'showChatMessage',
+//   'showSmiley',
+//   'showRit',
+//   'showStraddle',
+// ]
+
 const animationEvent = [
   'dealCards',
   'showSpinner',

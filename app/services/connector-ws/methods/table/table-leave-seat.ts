@@ -33,7 +33,7 @@ export function userStandActionResponseHandler(response) {
 
   const res: any = {}
   try {
-    res.seatId = -1
+    res.seatId = response.tableIndex
     res.isSeated = false
     // res.isSeatLeft = true
     // res.caption = 'Seat Left'

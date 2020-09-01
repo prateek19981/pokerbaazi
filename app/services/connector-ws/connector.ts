@@ -187,7 +187,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       if (!handler) return true
       else if (event === 'userTurnRemainingTime') {
         const data = handler(json)
-        return data.totalValue <= data.counter
+        return data.totalValue === data.counter
       }
       return true
     }

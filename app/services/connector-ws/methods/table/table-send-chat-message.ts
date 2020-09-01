@@ -51,7 +51,7 @@ export default {
   responseHandlers: [
     {
       processMethod: chatMessageResponseHandler,
-      mobxEventName: 'sendChatMessage',
+      mobxEventName: 'showChatMessage',
     },
   ],
 }
