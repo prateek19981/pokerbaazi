@@ -1,9 +1,9 @@
-import React, { useCallback, useMemo, useEffect, useRef, useState } from 'react'
-import { Animated, Easing, Image, TouchableOpacity, View } from 'react-native'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Animated, Image, TouchableOpacity, View } from 'react-native'
 import { useStores } from '@models'
 import get from 'lodash/get'
 
-import { useNavigation, useFocusEffect } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { AnimationDealCards } from '../animation-deal-cards/animation-deal-cards'
 import { AnimationTiming } from '../animation-timing/animation-timing'
 import { AnimationWinner } from '../animation-winner/animation-winner'
@@ -16,14 +16,12 @@ import { AnimationMoveChips } from '../animation-move-chips/animation-move-chips
 import { colors, Icon } from '@theme'
 import { images } from './game-table.images'
 import { styles } from './game-table.styles'
-import { observer } from 'mobx-react-lite'
-import { TableModalPlayerAction, TableModalPlayerRaiseAction } from '@screens'
-import { Button } from 'react-native-elements'
-import { LobbyReconnectingLoader } from '@components'
-import { SafeAreaView } from 'react-native-safe-area-context'
-import { Device, AudioPlayer } from '@utils'
+import { AudioPlayer } from '@utils'
 import { usePlayerPoints } from './import/use-player-points'
 import { useDataEvents } from './import/use-data-events'
+
+import { TableModalPlayerAction } from './../../../table-modal-player-action/table-modal-player-action'
+import { TableModalPlayerRaiseAction } from './../../../table-modal-player-raise-action/table-modal-player-raise-action'
 
 export interface GameTableProps {
   index: number
