@@ -59,6 +59,7 @@ export interface GameTableProps {
 //   'autoMuckCards',
 //   'leaveSeat',
 //   'revealCards',
+//   'userJoinGame',
 // ]
 
 const animationEvent = [
@@ -164,9 +165,8 @@ export const GameTable: React.FunctionComponent<GameTableProps> = props => {
     dealCardsRef.current && dealCardsRef.current.resetCards(0)
   }
 
-  const dealCardsRemove = (userPositionId) => {
-    dealCardsRef.current &&
-    dealCardsRef.current.removeCards(userPositionId)
+  const dealCardsRemove = userPositionId => {
+    dealCardsRef.current && dealCardsRef.current.removeCards(userPositionId)
   }
 
   const dealerShow = () => {
