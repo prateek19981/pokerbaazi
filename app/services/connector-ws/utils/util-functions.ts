@@ -157,11 +157,13 @@ export function actionTotalPotResponseHandler(response) {
 export function actionSeatResponseHandler(response) {
   if (!response) {
     return {
-      seatId: -1,
-      lastUserTurnAction: null,
-      userChips: -1,
-      betAmount: -1,
-      userName: null,
+      currentUserActionInfo: {
+        seatId: -1,
+        lastUserTurnAction: null,
+        userChips: -1,
+        betAmount: -1,
+        userName: null,
+      },
     }
   }
 
@@ -175,7 +177,7 @@ export function actionSeatResponseHandler(response) {
   } catch (e) {
     console.error('Error at actionSeatResponseHandler', e)
   }
-  return res
+  return { currentUserActionInfo: res }
 }
 
 export function actionAdvanceResponseHandler(response) {
