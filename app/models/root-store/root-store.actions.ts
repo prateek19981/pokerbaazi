@@ -227,6 +227,7 @@ export const rootStoreActions = self => {
 
   const handleJoinTable = flow(function*(roomId, tournamentId, serverId, lobbyId) {
     try {
+      setTableLoading(true)
       const tableConnectionId = self.getTableConnectorId(roomId, tournamentId, serverId, lobbyId)
       self.tableIds.push(tableConnectionId.toString())
       yield self.initializeGameTable(tableConnectionId, roomId, tournamentId, serverId, lobbyId)

@@ -10,6 +10,11 @@ import config from '@config'
 import { rootStoreActions } from './root-store.actions'
 import { rootStoreViews } from './root-store.views'
 
+const ActiveTableInfoModel = types.model('ActiveTableInfo', {
+  tableId: types.string,
+  tableIndex: types.number,
+})
+
 /**
  * A RootStore model.
  */
@@ -24,13 +29,7 @@ export const RootStoreModel = types
     userId: -1,
     loginError: '',
     appState: false,
-    activeGameTableInfo: types.optional(
-      types.model('ActiveTableInfoModel', {
-        tableId: types.string,
-        tableIndex: types.number,
-      }),
-      { tableId: '', tableIndex: 0 },
-    ),
+    activeGameTableInfo: types.optional(ActiveTableInfoModel, { tableId: '', tableIndex: 0 }),
     isTableLoading: true,
     openTables: types.optional(types.array(types.number), [1]),
     tableIds: types.optional(types.array(types.string), []),
