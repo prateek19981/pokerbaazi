@@ -6,12 +6,12 @@ function startGameResponseHandler(response) {
       dealerSeatId: -1,
       smallBlindSeatId: -1,
       bigBlindSeatId: -1,
-      straddleSeatId: -1,
+      // straddleSeatId: -1,
     }
   }
 
   const res: any = {}
-  res.straddleSeatId = -1
+  // res.straddleSeatId = -1
 
   try {
     for (const entries in Object.keys(response.details)) {
@@ -71,7 +71,7 @@ export default {
   responseHandlers: [
     {
       processMethod: startGameResponseHandler,
-      mobxEventName: 'gameInit',
+      mobxEventName: 'gameInitData',
     },
     {
       processMethod: getSeatIndices,

@@ -58,7 +58,7 @@ export const useDataEvents = ({ table, userId }) => {
   }).current
 
   const userTurnRemainingTimeHandler = data => {
-    const userTurn = data && +data.whoseTurn === seatId.current
+    const userTurn = data && +data.seatId === seatId.current
     if (userTurn) {
       const userTurnOptions = data.userTurnOptions
       if (userTurnOptions) {
@@ -115,13 +115,13 @@ export const useDataEvents = ({ table, userId }) => {
     }
   }
 
-  const onBetChips = (chips) => {
+  const onBetChips = chips => {
     if (moveChipsRef.current) {
       moveChipsRef.current.betChips(0, isArray(chips) ? chips : [chips])
     }
   }
 
-  const onShowStaticChips = (chips) => {
+  const onShowStaticChips = chips => {
     if (moveChipsRef.current) {
       moveChipsRef.current.betChips(null, isArray(chips) ? chips : [chips])
     }
@@ -159,11 +159,11 @@ export const useDataEvents = ({ table, userId }) => {
     }
   }
 
-  const onPlayerStateChange = (params) => {
+  const onPlayerStateChange = params => {
     console.tron.log('onPlayerStateChange', params)
   }
 
-  const onResetUserActionBadge = (params) => {
+  const onResetUserActionBadge = params => {
     console.tron.log('onResetUserActionBadge', params)
   }
 
@@ -180,9 +180,9 @@ export const useDataEvents = ({ table, userId }) => {
     { eventName: 'seatInfo', handler: onSeatInfo },
     { eventName: 'lastUserTurnDetails', handler: onLastUserTurnDetails },
     { eventName: 'playerStateChange', handler: onPlayerStateChange },
-    { eventName: 'userTurnRemainingTime', handler: userTurnRemainingTimeHandler },
-    { eventName: 'revealCards', handler: (params) => onOpenCards(0, params) },
-    { eventName: 'showStaticTableCards', handler: (params) => onOpenCards(null, params) },
+    { eventName: 'showSpinner', handler: userTurnRemainingTimeHandler },
+    { eventName: 'revealCards', handler: params => onOpenCards(0, params) },
+    { eventName: 'showStaticTableCards', handler: params => onOpenCards(null, params) },
     { eventName: 'showWinning', handler: onShowWinning },
     { eventName: 'resetGameTableConfig', handler: onResetGameTableConfig },
     { eventName: 'shiftSeats', handler: onShiftSeats },
