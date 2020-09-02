@@ -209,7 +209,7 @@ export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = 
           Math.abs(currentOffsetMin.current - x) <= Math.abs(maxAnimationValue.current + currentOffsetMax.current - x)
         ) {
           currentOffsetMin.current = snapCoordinateValue(x)
-          animatedMinOffset.setValue(currentOffsetMin.current)
+          animatedMinOffset.setValue(currentOffsetMin.current as any)
           const animationRangeMinValue =
             currentOffsetMin.current + minimumDifference.current - maxAnimationValue.current
           newMinValue = sliderMax - getValueFromCoordinate(currentOffsetMin.current)
@@ -217,7 +217,7 @@ export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = 
           setMaxSliderMinOffset(animationRangeMinValue)
         } else {
           currentOffsetMax.current = snapCoordinateValue(x - maxAnimationValue.current + handleSize * 2)
-          animatedMaxOffset.setValue(currentOffsetMax.current)
+          animatedMaxOffset.setValue(currentOffsetMax.current as any)
           const animationRangeMaxValue =
             maxAnimationValue.current - minimumDifference.current + currentOffsetMax.current
           newMaxValue = sliderMax - Math.abs(getValueFromCoordinate(currentOffsetMax.current))
@@ -229,7 +229,7 @@ export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = 
           Math.abs(currentOffsetMin.current - y) <= Math.abs(maxAnimationValue.current + currentOffsetMax.current - y)
         ) {
           currentOffsetMin.current = snapCoordinateValue(y)
-          animatedMinOffset.setValue(currentOffsetMin.current)
+          animatedMinOffset.setValue(currentOffsetMin.current as any)
           const animationRangeMinValue =
             currentOffsetMin.current + minimumDifference.current - maxAnimationValue.current
           newMinValue = sliderMax - getValueFromCoordinate(currentOffsetMin.current)
@@ -237,7 +237,7 @@ export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = 
           setMaxSliderMinOffset(animationRangeMinValue)
         } else {
           currentOffsetMax.current = snapCoordinateValue(y - maxAnimationValue.current + handleSize * 2)
-          animatedMaxOffset.setValue(currentOffsetMax.current)
+          animatedMaxOffset.setValue(currentOffsetMax.current as any)
           const animationRangeMaxValue =
             snapStep * Math.round((maxAnimationValue.current + currentOffsetMax.current) / snapStep) -
             minimumDifference.current
@@ -245,6 +245,7 @@ export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = 
           setMinSliderMaxOffset(newMaxValue)
         }
       }
+      // @ts-ignore
       if (type === 'range') {
         if (
           (newMinValue !== currentMinValue.current && newMinValue < currentMaxValue.current) ||
@@ -282,7 +283,7 @@ export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = 
       } else if (currentOffsetMax.current > 0) {
         currentOffsetMax.current = 0
       }
-      animatedMaxOffset.setValue(currentOffsetMax.current)
+      animatedMaxOffset.setValue(currentOffsetMax.current as any)
       const animationRangeMaxValue = maxAnimationValue.current + currentOffsetMax.current - minimumDifference.current
       setMinSliderMaxOffset(animationRangeMaxValue)
     } else {
@@ -305,7 +306,7 @@ export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = 
       } else if (currentOffsetMin.current < 0) {
         currentOffsetMin.current = 0
       }
-      animatedMinOffset.setValue(currentOffsetMin.current)
+      animatedMinOffset.setValue(currentOffsetMin.current as any)
 
       const animationRangeMinValue = -maxAnimationValue.current + currentOffsetMin.current + minimumDifference.current
       setMaxSliderMinOffset(animationRangeMinValue)
@@ -317,12 +318,12 @@ export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = 
   useEffect(() => {
     currentOffsetMax.current =
       Math.round((currentMaxValue.current - sliderMin) * pointToValueRatio.current) - maxAnimationValue.current
-    animatedMaxOffset.setValue(currentOffsetMax.current)
+    animatedMaxOffset.setValue(currentOffsetMax.current as any)
   }, [maxSliderMinOffset])
 
   useEffect(() => {
     currentOffsetMin.current = Math.round((currentMinValue.current - sliderMin) * pointToValueRatio.current)
-    animatedMinOffset.setValue(currentOffsetMin.current)
+    animatedMinOffset.setValue(currentOffsetMin.current as any)
   }, [minSliderMaxOffset])
 
   Animated.useCode(
@@ -356,7 +357,7 @@ export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = 
   useEffect(() => {
     const updatedValue = normalizeValue(value)
     currentOffsetMin.current = (updatedValue - sliderMin) * (maxAnimationValue.current / (sliderMax - sliderMin))
-    animatedMinOffset.setValue(currentOffsetMin.current)
+    animatedMinOffset.setValue(currentOffsetMin.current as any)
   }, [value])
 
   const onLayout = useRef(

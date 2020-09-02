@@ -36,7 +36,9 @@ module.exports = api => {
   return {
     presets: ['module:metro-react-native-babel-preset'],
     env: {
-      production: {},
+      production: {
+        plugins: ['transform-remove-console'],
+      },
     },
     plugins,
   }

@@ -76,7 +76,7 @@ export const events = [
   // WAITING_LIST,
   // PLAYER_INFO,
   // REQUEST_STATUS,
-  // RESERVE_SEAT,
+  RESERVE_SEAT,
   // TAKE_SEAT,
   // CHATTING,
   // TOPUP_LOAD,
@@ -110,6 +110,7 @@ export const events = [
   // WINNER_BALANCE,
   TOURNEY_MESSAGE,
   // USER_TURN_REMAINING_TIME,
-  // JOINED_TABLE_INFO,
+  JOINED_TABLE_INFO,
   TOP_UP_AVALABILITY,
+  SITOUT,
 ]

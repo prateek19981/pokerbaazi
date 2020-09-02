@@ -6,19 +6,17 @@ import { Edge } from 'react-native-safe-area-context'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { styles } from './table-main.styles'
 import { colors, Icon } from '@theme'
-import { GameTable } from './components/game-table/game-table'
 import Reanimated from 'react-native-reanimated'
 import { LobbyReconnectingLoader } from '@components'
 import { Device } from '@utils'
 
-import {
-  TableModalGameTableStats,
-  TableModalOpponent,
-  TableModalSettings,
-  TableModalTheme,
-  TableModalTopup,
-  TableModalTourneyRebuy,
-} from '../'
+import { TableGame } from './../table-game/table-game'
+import { TableModalGameTableStats } from './../table-modal-game-table-stats/table-modal-game-table-stats'
+import { TableModalOpponent } from './../table-modal-opponent/table-modal-opponent'
+import { TableModalSettings } from './../table-modal-settings/table-modal-settings'
+import { TableModalTheme } from './../table-modal-theme/table-modal-theme'
+import { TableModalTopup } from './../table-modal-topup/table-modal-topup'
+import { TableModalTourneyRebuy } from './../table-modal-tourney-rebuy/table-modal-tourney-rebuy'
 
 import { observer } from 'mobx-react-lite'
 
@@ -202,19 +200,24 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
 
     return (
       <View style={styles.Container}>
+
         <StatusBar hidden={true} />
+
         <LobbyReconnectingLoader visible={loading} message={'Initializing...'} />
+
         <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
           <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
+
         <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={() => setShowGameStats(true)}>
           <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
+
         <Tab.Navigator tabBar={renderTableTabs}>
           {openTables.map((id, index) => (
             <Tab.Screen key={`table-${index}`} name={getTableName(index)} initialParams={{ index }}>
               {() => (
-                <GameTable
+                <TableGame
                   tableId={tableId[index]}
                   index={index}
                   showHidePlayerDetails={showHidePlayerDetails}
@@ -224,6 +227,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
             </Tab.Screen>
           ))}
         </Tab.Navigator>
+
         <TableModalOpponent
           visible={showOpponentModal && showOpponentModal.isVisible}
           tableId={store.activeGameTableId}
@@ -232,14 +236,28 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           routeName={'CashGame'}
           opponent={showOpponentModal && showOpponentModal.isOpponent}
         />
-        <TableModalTheme visible={themeSettingsVisible} onCloseModal={hideThemeSettings} />
-        <TableModalSettings visible={tableSettingsVisible} onCloseModal={hideTableSettings} />
+
+        <TableModalTheme
+          visible={themeSettingsVisible}
+          onCloseModal={hideThemeSettings}
+        />
+
+        <TableModalSettings
+          visible={tableSettingsVisible}
+          onCloseModal={hideTableSettings}
+        />
+
         <TableModalGameTableStats
           visible={showGameStats}
           onCloseModal={() => setShowGameStats(false)}
           tableId={store.activeGameTableId}
         />
-        <TableModalTopup visible={topUpVisible} onCloseModal={hideTopUp} tableId={store.activeGameTableId} />
+
+        <TableModalTopup
+          visible={topUpVisible}
+          onCloseModal={hideTopUp}
+          tableId={store.activeGameTableId}
+        />
 
         <TableModalTourneyRebuy
           visible={showBuyIn && showBuyIn.isVisible}
@@ -247,6 +265,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           tableId={store.activeGameTableId}
           seatId={showBuyIn && showBuyIn.seatId}
         />
+
       </View>
     )
   }),

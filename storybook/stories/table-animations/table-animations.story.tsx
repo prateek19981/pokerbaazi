@@ -11,11 +11,11 @@ import {
   AnimationOpenCards,
   AnimationTiming,
   AnimationWinner,
-} from '../../../app/screens/table-main/components'
+} from '../../../app/screens/table-game/animations'
 
 import { styles } from './table-animations.styles'
 import { Device } from '@utils'
-import { Story, UseCase } from '../../views'
+import { UseCase } from '../../views'
 
 export const bankPosition = {
   x: new Animated.Value(0),

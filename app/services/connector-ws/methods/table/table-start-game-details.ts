@@ -6,12 +6,12 @@ function startGameResponseHandler(response) {
       dealerSeatId: -1,
       smallBlindSeatId: -1,
       bigBlindSeatId: -1,
-      straddleSeatId: -1,
+      // straddleSeatId: -1,
     }
   }
 
   const res: any = {}
-  res.straddleSeatId = -1
+  // res.straddleSeatId = -1
 
   try {
     for (const entries in Object.keys(response.details)) {
@@ -49,16 +49,21 @@ const getNumberOfCards = (gameType: number) => {
 const getSeatIndices = res => {
   const indices = []
   let cards = []
+  let seatId
   const tableIndex = res.tableIndex
   for (const values in Object.values(res.details)) {
     indices.push(Number(res.details[values].tableIndex))
     if (res.playing) {
       const splitCards = res.details[values].playersCards.split(',')
       const userCards = splitCardsUtil(splitCards)
-      if (userCards[0] !== 'CB') cards = userCards
+      if (userCards[0] !== 'CB') {
+        cards = userCards
+        seatId = res.details[values].tableIndex
+      }
     }
   }
-  return { seatIndices: indices, numberOfCards: getNumberOfCards(1), cards }
+
+  return { seatIndices: indices, numberOfCards: getNumberOfCards(1), cards, currentUserSeatId: seatId }
 }
 
 export default {
@@ -66,7 +71,7 @@ export default {
   responseHandlers: [
     {
       processMethod: startGameResponseHandler,
-      mobxEventName: 'gameInit',
+      mobxEventName: 'gameInitData',
     },
     {
       processMethod: getSeatIndices,

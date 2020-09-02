@@ -60,6 +60,7 @@ import tableStartGameDetails from './methods/table/table-start-game-details'
 import tableTopUpUserChips from './methods/table/table-top-up-user-chips'
 import tableUpdatePlayerNotes from './methods/table/table-update-player-notes'
 import tableUserSitOut from './methods/table/table-user-sit-out'
+import tableOtherUserSitOut from './methods/table/table-other-user-sit-out'
 import tableUserTurnRemainingTime from './methods/table/table-user-turn-remaining-time'
 import tableWinnerDetailsAction from './methods/table/table-winner-details-action'
 
@@ -417,6 +418,7 @@ export class TableConnector extends BaseConnector {
       tableTopUpUserChips,
       tableUpdatePlayerNotes,
       tableUserSitOut,
+      tableOtherUserSitOut,
       tableWinnerDetailsAction,
     ]
   }

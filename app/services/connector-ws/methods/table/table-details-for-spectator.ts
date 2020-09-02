@@ -68,19 +68,20 @@ export function spectatorResponseHandler(response) {
   if (!response) {
     return {
       dealerSeatId: -1,
-      whoseTurnSeatId: -1,
-      dealerCards: null,
-      dealerCardsRit: null,
+      // whoseTurnSeatId: -1,
+      // dealerCards: null,
+      // dealerCardsRit: null,
       smallBlindSeatId: -1,
       bigBlindSeatId: -1,
     }
   }
+
   const res: any = {}
-  res.tableId = response.roomId
+  // res.tableId = response.roomId
   res.dealerSeatId = util.getDealer(response.details)
-  res.gameId = response.tournamentId
-  res.dealerCards = util.getUserCards(response.dealerCards)
-  res.dealerCardsRit = util.getUserCards(response.dealerCardsRit)
+  // res.gameId = response.tournamentId
+  // res.dealerCards = util.getUserCards(response.dealerCards)
+  // res.dealerCardsRit = util.getUserCards(response.dealerCardsRit)
 
   if (response.details) {
     for (const values in Object.values(response.details)) {
@@ -107,7 +108,7 @@ export default {
     },
     {
       processMethod: spectatorResponseHandler,
-      mobxEventName: 'gameInit',
+      mobxEventName: 'gameInitData',
     },
     {
       processMethod: getSeatIndices,
