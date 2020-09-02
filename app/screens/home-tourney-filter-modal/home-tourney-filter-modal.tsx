@@ -7,7 +7,7 @@ import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
 import toLower from 'lodash/toLower'
 
-import { RangeSliderReanimated } from '../../components/range-slider/range-slider-reanimated'
+import { RangeSlider } from '../../components/range-slider/range-slider'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { Device, getMoneyValue } from '@utils'
@@ -138,8 +138,8 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
               <CheckBox
                 title={el.label}
                 textStyle={styles.SelectionTitle}
-                checkedIcon={<Icon name={'radio-checked'} size={20} color={colors.palette.blue04}/>}
-                uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.blue04}/>}
+                checkedIcon={<Icon name={'radio-checked'} size={20} color={colors.palette.blue04} />}
+                uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.blue04} />}
                 checkedColor={colors.palette.blue04}
                 uncheckedColor={colors.palette.blue04}
                 checked={el.value === form.sortBy}
@@ -167,18 +167,13 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
               onPress={() => updateValue('format', !isSelected, item.key)}
             >
               <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04}/>}
-                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04} />}
+                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04} />}
                 checked={isSelected}
                 onPress={() => updateValue('format', !isSelected, item.key)}
                 containerStyle={styles.CheckBoxContainerStyle}
                 title={item.title}
-                textStyle={
-                  StyleSheet.flatten([
-                    styles.SelectionTitle,
-                    !isSelected && styles.RadioButtonTitleSelected
-                  ])
-                }
+                textStyle={StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])}
               />
             </TouchableOpacity>
           )
@@ -202,18 +197,13 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
               onPress={() => updateValue('gameType', !isSelected, key)}
             >
               <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04}/>}
-                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04} />}
+                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04} />}
                 checked={isSelected}
                 onPress={() => updateValue('gameType', !isSelected, key)}
                 containerStyle={styles.CheckBoxContainerStyle}
                 title={title}
-                textStyle={
-                  StyleSheet.flatten([
-                    styles.SelectionTitle,
-                    !isSelected && styles.RadioButtonTitleSelected
-                  ])
-                }
+                textStyle={StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])}
               />
             </TouchableOpacity>
           )
@@ -236,7 +226,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
         <View style={styles.SliderContainer}>
           <View style={styles.SliderContentContainer}>
             <Text style={styles.BuyInLabel}>Max BuyIn</Text>
-            <RangeSliderReanimated
+            <RangeSlider
               horizontal={false}
               type={'range'}
               sliderMin={filter.buyIn.minBuyIn || DEFAULT_MIN_BUY_RANGE}
@@ -260,7 +250,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
 
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
-      <Icon name={'header-cross'} size={28} color={colors.palette.white}/>
+      <Icon name={'header-cross'} size={28} color={colors.palette.white} />
     </TouchableOpacity>
   )
 
@@ -290,18 +280,13 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
               onPress={() => updateValue('category', !isSelected, item.key)}
             >
               <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04}/>}
-                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04} />}
+                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04} />}
                 checked={isSelected}
                 onPress={() => updateValue('category', !isSelected, item.key)}
                 containerStyle={styles.CheckBoxContainerStyle}
                 title={item.title}
-                textStyle={
-                  StyleSheet.flatten([
-                    styles.SelectionTitle,
-                    !isSelected && styles.RadioButtonTitleSelected
-                  ])
-                }
+                textStyle={StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])}
               />
             </TouchableOpacity>
           )

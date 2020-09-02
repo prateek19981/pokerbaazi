@@ -24,7 +24,16 @@ export const RootStoreModel = types
     userId: -1,
     loginError: '',
     appState: false,
-    activeGameTableId: '',
+    activeGameTableInfo: types.optional(
+      types.model('ActiveTableInfoModel', {
+        tableId: types.string,
+        tableIndex: types.number,
+      }),
+      { tableId: '', tableIndex: 0 },
+    ),
+    isTableLoading: true,
+    openTables: types.optional(types.array(types.number), [1]),
+    tableIds: types.optional(types.array(types.string), []),
     UserInfoStore: types.optional(UserInformationModel, {}),
     CashGameStore: types.optional(CashGamesModel, {}),
     TourneyStore: types.optional(TourneysModel, {}),

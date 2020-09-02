@@ -46,6 +46,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
       setCountDown(0)
       timer.current && clearInterval(timer.current)
       visible && onCloseModal && onCloseModal()
+      // visible && gameTable.setShowHideBuyIn()
     }
 
     const setSliderValue = (value: number) => {
@@ -94,6 +95,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
         resetTimer()
       }
     }, [visible])
+
     const onPressBuyIn = async () => {
       try {
         await gameTable.joinGame(seatId, +sliderContent, itemsList[1].isActive)
