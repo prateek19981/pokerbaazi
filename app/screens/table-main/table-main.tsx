@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, Image, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { Image, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '@models'
 import { Edge } from 'react-native-safe-area-context'
@@ -66,7 +66,6 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     const [showGameStats, setShowGameStats] = useState(false)
     const [showTopup, setShowTopup] = useState(null)
     const [showBuyIn, setShowBuyIn] = useState(null)
-    // const table = store.GameTables.get(store.activeGameTableInfo.tableId)
 
     const getTableName = id => `Table-${id}`
 
@@ -76,18 +75,20 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
 
     const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
 
-    useEffect(() => {
-      ;(async () => await store.handleJoinTable(roomId, tournamentId, serverId, lobbyId))()
-
-      return () => {
-        store.resetGameTables()
-      }
-    }, [])
-
     const handleOpenTable = route => {
       navigation.navigate(route.name)
     }
-
+    const handleJoin = async () => {
+      if (store.openTables.length < 3) {
+        requestAnimationFrame(() => {
+          store.addTabsOnGameTable()
+        })
+        if (store.openTables.length > 1) {
+          // navigation.navigate(`Table-${store.openTables[store.openTables.length - 1]}`)
+        }
+        await store.handleJoinSimilarTable()
+      }
+    }
     const showHidePlayerDetails = useRef((tableId = 0, seatId = -1, isOpponent = false) => {
       if (tableId && (seatId || seatId === 0) && seatId !== -1) {
         setShowOpponentModal({ tableId, seatId, isOpponent, isVisible: true })
@@ -98,6 +99,21 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
 
     const showHideBuyIn = useCallback((seatId = -1, isVisible = false) => {
       setShowBuyIn({ seatId, isVisible })
+    }, [])
+
+    const [isFocus, setFocus] = useState<boolean>(false)
+    useEffect(() => {
+      const unsubscribe = navigation.addListener('focus', () => {
+        (async () => {
+          await store.handleJoinTable(roomId, tournamentId, serverId, lobbyId)
+          setFocus(true)
+        })()
+      })
+
+      return () => {
+        unsubscribe()
+        store.resetGameTables()
+      }
     }, [])
 
     const renderTableTabs = props => {
@@ -125,7 +141,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
                 onPress={() => handleOpenTable(route)}
                 style={styles.TableTabsButton}
               >
-                <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage} />
+                <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage}/>
                 <Reanimated.Image
                   resizeMode={'contain'}
                   source={tableTabsButtonActive}
@@ -139,18 +155,10 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           {state.routes.length < 3 && (
             <TouchableOpacity
               style={styles.TableTabsButton}
-              onPress={async () => {
-                if (store.openTables.length < 3) {
-                  store.addTabsOnGameTable()
-                  if (store.openTables.length > 1) {
-                    // navigation.navigate(`Table-${store.openTables[store.openTables.length - 1]}`)
-                  }
-                  await store.handleJoinSimilarTable()
-                }
-              }}
+              onPress={handleJoin}
             >
-              <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage} />
-              <Icon style={styles.TableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
+              <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage}/>
+              <Icon style={styles.TableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF}/>
               <Text style={styles.TableTabsButtonJoinTitle}>Join Similar</Text>
             </TouchableOpacity>
           )}
@@ -160,19 +168,19 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
 
     return (
       <View style={styles.Container}>
-        <StatusBar hidden={true} />
+        <StatusBar hidden={true}/>
 
-        <LobbyReconnectingLoader visible={store.isTableLoading} message={'Initializing...'} />
+        <LobbyReconnectingLoader visible={store.isTableLoading} message={'Initializing...'}/>
 
         <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
-          <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
+          <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={() => setShowGameStats(true)}>
-          <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+          <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
 
-        <Tab.Navigator tabBar={renderTableTabs}>
+        {isFocus && (<Tab.Navigator tabBar={renderTableTabs}>
           {store.openTables.map((id, index) => {
             return (
               <Tab.Screen key={`table-${id}`} name={getTableName(id)}>
@@ -186,7 +194,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
               </Tab.Screen>
             )
           })}
-        </Tab.Navigator>
+        </Tab.Navigator>)}
 
         <TableModalOpponent
           visible={showOpponentModal && showOpponentModal.isVisible}
@@ -197,9 +205,15 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           opponent={showOpponentModal && showOpponentModal.isOpponent}
         />
 
-        <TableModalTheme visible={themeSettingsVisible} onCloseModal={hideThemeSettings} />
+        <TableModalTheme
+          visible={themeSettingsVisible}
+          onCloseModal={hideThemeSettings}
+        />
 
-        <TableModalSettings visible={tableSettingsVisible} onCloseModal={hideTableSettings} />
+        <TableModalSettings
+          visible={tableSettingsVisible}
+          onCloseModal={hideTableSettings}
+        />
 
         <TableModalGameTableStats
           visible={showGameStats}
@@ -207,7 +221,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           tableId={store.activeGameTableInfo.tableId}
         />
 
-        <TableModalTopup visible={topUpVisible} onCloseModal={hideTopUp} tableId={store.activeGameTableInfo.tableId} />
+        <TableModalTopup visible={topUpVisible} onCloseModal={hideTopUp} tableId={store.activeGameTableInfo.tableId}/>
 
         <TableModalTourneyRebuy
           visible={showBuyIn && showBuyIn.isVisible}
