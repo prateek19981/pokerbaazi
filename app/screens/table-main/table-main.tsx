@@ -116,7 +116,6 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
       return () => {
         unsubscribe()
         store.resetGameTables()
-        store.setTableLoading(true)
       }
     }, [])
 
