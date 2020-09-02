@@ -1,9 +1,9 @@
-import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
+import React, { memo, useCallback, useEffect, useRef, useState, useMemo } from 'react'
 import { Alert, Image, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '@models'
 import { Edge } from 'react-native-safe-area-context'
-import { DrawerActions, useNavigation } from '@react-navigation/native'
+import { DrawerActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { styles } from './table-main.styles'
 import { colors, Icon } from '@theme'
 import Reanimated from 'react-native-reanimated'
@@ -62,7 +62,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     const [openTables, setOpenTables] = useState([1])
     const [isConnected, setIsConnected] = useState(true)
     const [tableId, setTableId] = useState([])
-    const [loading, setLoading] = useState(false)
+    const [loading, setLoading] = useState(true)
 
     const [isCrossFadeAnim, triggerCrossFadeAnim] = useState<boolean>(true)
     const [showOpponentModal, setShowOpponentModal] = useState(null)
@@ -112,20 +112,23 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     const handleJoinTable = async () => {
       if (canJoinTable) {
         setLoading(true)
-        setOpenTables(tables => [...tables, tables[tables.length - 1] + 1])
+        requestAnimationFrame(() => {
+          setOpenTables(tables => [...tables, tables[tables.length - 1] + 1])
+        })
         await joinSimilarTableHandler()
       }
     }
 
     const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
 
-    useEffect(() => {
-      (async () => await joinTableHandler())()
-
-      return () => {
-        store.resetGameTables()
-      }
-    }, [])
+    // useEffect(() => {
+    //   requestAnimationFrame(() => {
+    //     (async () => await joinTableHandler())()
+    //   })
+    //   return () => {
+    //     store.resetGameTables()
+    //   }
+    // }, [])
 
     const handleLeaveTable = index => {
       if (canLeaveTable) {
@@ -149,6 +152,21 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
 
     const showHideBuyIn = useCallback((seatId = -1, isVisible = false) => {
       setShowBuyIn({ seatId, isVisible })
+    }, [])
+
+    const [isFocus, setFocus] = useState<boolean>(false)
+    useEffect(() => {
+      const unsubscribe = navigation.addListener('focus',() => {
+        (async () => {
+          await joinTableHandler()
+          setFocus(true)
+        })()
+      })
+
+      return () => {
+        unsubscribe()
+        store.resetGameTables()
+      }
     }, [])
 
     const renderTableTabs = props => {
@@ -213,20 +231,22 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
 
-        <Tab.Navigator tabBar={renderTableTabs}>
-          {openTables.map((id, index) => (
-            <Tab.Screen key={`table-${index}`} name={getTableName(index)} initialParams={{ index }}>
-              {() => (
-                <TableGame
-                  tableId={tableId[index]}
-                  index={index}
-                  showHidePlayerDetails={showHidePlayerDetails}
-                  showHideBuyIn={showHideBuyIn}
-                />
-              )}
-            </Tab.Screen>
-          ))}
-        </Tab.Navigator>
+        {isFocus && (
+          <Tab.Navigator tabBar={renderTableTabs}>
+            {openTables.map((id, index) => (
+              <Tab.Screen key={`table-${index}`} name={getTableName(index)} initialParams={{ index }}>
+                {() => (
+                  <TableGame
+                    tableId={tableId[index]}
+                    index={index}
+                    showHidePlayerDetails={showHidePlayerDetails}
+                    showHideBuyIn={showHideBuyIn}
+                  />
+                )}
+              </Tab.Screen>
+            ))}
+          </Tab.Navigator>
+        )}
 
         <TableModalOpponent
           visible={showOpponentModal && showOpponentModal.isVisible}

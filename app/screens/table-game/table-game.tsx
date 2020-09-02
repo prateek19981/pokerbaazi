@@ -1,4 +1,5 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+
 import { Animated, Image, TouchableOpacity, View } from 'react-native'
 import { useStores } from '@models'
 import get from 'lodash/get'
@@ -114,6 +115,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(observer(
   const winnerRefs = useRef([])
   const dealerRef = useRef(null)
   const userId = store.userId
+
   // ==================== DEMO
   useFocusEffect(() => {
     if (tableId) {
@@ -183,6 +185,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(observer(
   const stopShowSpinner = () => {
     timingRef.current && timingRef.current.abort()
   }
+
   const showWinning = ({ winnerInfo }) => {
     const openCards = []
     winnerInfo.forEach(winner => {
