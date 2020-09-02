@@ -7,25 +7,25 @@ export const SitOutDetailsModel = types.model('SitOutDetails', {
   /**
    * Sit out from all tables.
    */
-  sitOutAll: types.boolean,
+  sitOutAll: false,
 
   /**
    * Sit out from tourney tables.
    */
-  sitOutTourney: types.boolean,
+  sitOutTourney: false,
 
   /**
    * Sit out on next hand.
    */
-  sitOutNextHand: types.boolean,
+  sitOutNextHand: false,
 
   /**
    * Sit out on next big blind.
    */
-  sitOutNextBB: types.boolean,
+  sitOutNextBB: false,
 
   /**
    * Sit out on cash.
    */
-  sitOutCash: types.boolean,
+  sitOutCash: false,
 })

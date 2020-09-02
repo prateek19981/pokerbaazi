@@ -21,13 +21,13 @@ import LeaveSeatIcon from './assets/leave-seat.svg'
 const userLevel = require('./assets/user-level.png')
 const checkboxIcon = require('./assets/checkbox.png')
 
-const stepAwayItems = [
-  'Sitout Next Hand',
-  'Sitout Next BB',
-  'Sitout Cash Tables',
-  'Sitout Tourney Tables',
-  'Sitout All Tables',
-]
+const stepAwayItems = {
+  sitOutNextHand: { title: 'Sitout Next Hand', type: 1 },
+  sitOutNextBB: { title: 'Sitout Next BB', type: 5 },
+  sitOutCash: { title: 'Sitout Cash Tables', type: 2 },
+  sitOutTourney: { title: 'Sitout Tourney Tables', type: 3 },
+  sitOutAll: { title: 'Sitout All Tables', type: 4 },
+}
 
 export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(props => {
   const { showThemeSettings, showTableSettings, showTopUpModal, navigation } = props
@@ -37,20 +37,17 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
   const [isShowDropDown, triggerDropDown] = useState(false)
   const isTournament = false
   const isOFC = false
-  const { isSeated } = table || {}
-  const [stepAwayMenuItems, setStepAwayMenuItems] = useState(stepAwayItems.map(_ => false))
+  const { isSeated, sitOutMap = {} } = table || {}
   const [itemsList, setActiveItems] = useState([])
   const updateActiveItems = index => {
     const copyList = [...itemsList]
     copyList[index].isActive = !itemsList[index].isActive
     setActiveItems(copyList)
   }
-
   const onPressNavigateToScreen = (screen = null, params = {}) => {
     navigation.closeDrawer()
     screen && navigation.navigate(screen, params)
   }
-
   async function exitTableHandler(screen = null, params = {}) {
     const table = rootStore.GameTables.get(rootStore.activeGameTableId)
     await table.quit()
@@ -78,10 +75,8 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
     navigation.closeDrawer()
     showTopUpModal && showTopUpModal(activeGameTableId)
   }
-  const updateStepAwayData = (index, value) => {
-    table.userSitOut(true, index)
-    stepAwayMenuItems[index] = value
-    setStepAwayMenuItems([...stepAwayMenuItems])
+  const updateStepAwayData = (type, sitOut: boolean) => {
+    table.userSitOut(sitOut, type)
   }
   useEffect(() => {
     if (isSeated) {
@@ -164,16 +159,14 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
         </TouchableOpacity>
         {isShowDropDown && (
           <View style={styles.DropDownContainer}>
-            {stepAwayItems.map((value, index) => {
+            {Object.keys(stepAwayItems).map((key, index) => {
               return (
-                <View key={`item-${value}`} style={styles.StepAwayItems}>
-                  <Text style={styles.MenuItemText}>- {value}</Text>
+                <View key={`item-${key}`} style={styles.StepAwayItems}>
+                  <Text style={styles.MenuItemText}>- {stepAwayItems[key].title}</Text>
                   <Switch
                     disabled={!isSeated}
-                    value={stepAwayMenuItems[index]}
-                    onValueChange={value => {
-                      updateStepAwayData(index, value)
-                    }}
+                    value={sitOutMap[key]}
+                    onValueChange={sitOut => updateStepAwayData(stepAwayItems[key].type, sitOut)}
                   />
                 </View>
               )
