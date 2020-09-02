@@ -239,7 +239,7 @@ export const rootStoreActions = self => {
   })
 
   const addTabsOnGameTable = () => {
-    setTableLoading(true)
+    // setTableLoading(true)
     self.openTables.push(self.openTables[self.openTables.length - 1] + 1)
   }
 
@@ -277,5 +277,6 @@ export const rootStoreActions = self => {
     removeTableIds,
     removeOpenTables,
     addTabsOnGameTable,
+    setTableLoading,
   }
 }
