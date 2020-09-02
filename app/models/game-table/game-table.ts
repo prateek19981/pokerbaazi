@@ -312,7 +312,7 @@ export const GameTableModel = types
     /**
      * Details of all sit out options for user.
      */
-    sitOutMap: types.map(SitOutDetailsModel),
+    sitOutMap: types.optional(SitOutDetailsModel, {}),
 
     /**
      * Details of user cards.

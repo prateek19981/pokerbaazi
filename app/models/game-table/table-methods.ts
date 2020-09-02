@@ -112,4 +112,5 @@ export const events = [
   // USER_TURN_REMAINING_TIME,
   JOINED_TABLE_INFO,
   TOP_UP_AVALABILITY,
+  SITOUT,
 ]

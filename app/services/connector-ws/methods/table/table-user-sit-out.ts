@@ -15,7 +15,6 @@ async function userSitOut(this: TableConnector, roomId, sitOut, type, gameType) 
       gameType: gameType,
     },
   }
-
   try {
     await this._socket.emitAsync('request', request)
   } catch (err) {
@@ -39,31 +38,22 @@ function sitOutResponseHandler(response) {
   try {
     const checkBox = response.sitOutCheckBox
     util.sitOutParams.map(ele => {
-      res[ele] = checkBox[ele]
+      res[ele] = !!checkBox[ele]
     })
   } catch (err) {
     console.error('Error at sitOutResponseHandler: ', err)
     return err
   }
-  return res
-}
-
-function sitOutAutoResponseHandler(data) {
-  return { seatId: data.seatId, status: 1 }
+  return { sitOutMap: res }
 }
 
 export default {
   requestMethod: userSitOut,
+  triggerAction: 'SitOutResponse',
   responseHandlers: [
     {
       processMethod: sitOutResponseHandler,
-      triggerAction: 'SitOutResponse',
       mobxEventName: 'sitOutDetails',
-    },
-    {
-      processMethod: sitOutAutoResponseHandler,
-      triggerAction: 'sitaction',
-      mobxEventName: 'playerStateChange',
     },
   ],
 }
