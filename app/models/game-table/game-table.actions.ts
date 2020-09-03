@@ -6,6 +6,7 @@ import { OpenGameTable, RootStore } from '@models'
 import { TableConnector } from '@services'
 import EventEmitter from 'events'
 
+const EVENT_MAX_AGE = 5000 // In miliseconds
 export const tableActions = self => {
   const tableConnector = self.tableConnector as TableConnector
   const eventEmmiter = new EventEmitter.EventEmitter()
@@ -541,13 +542,13 @@ export const tableActions = self => {
   }
   const addEventToQueue = (eventType: string, eventData?: any) => {
     const currentTime = new Date().getTime()
-    self.eventQueue = self.eventQueue.filter(event => currentTime - event.eventData.timestamp < 5000)
+    self.eventQueue = self.eventQueue.filter(event => currentTime - event.eventData.timestamp < EVENT_MAX_AGE)
     eventData.timestamp = new Date().getTime()
     self.eventQueue.push({ eventType, eventData })
   }
   const getEventQueue = () => {
     const currentTime = new Date().getTime()
-    return self.eventQueue.filter(event => currentTime - event.eventData.timestamp < 5000)
+    return self.eventQueue.filter(event => currentTime - event.eventData.timestamp < EVENT_MAX_AGE)
   }
 
   const executeEventQueue = () => {
@@ -560,7 +561,7 @@ export const tableActions = self => {
     self.eventQueue = []
   }
   const getEventEmmiter = () => {
-    if (tableConnector.listeners('dealCards').length === 0) {
+    if (tableConnector.listeners('lastUserTurnDetails').length === 0) {
       const dealCards = data => {
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
@@ -625,15 +626,16 @@ export const tableActions = self => {
           self.addEventToQueue('resetGameTable', data)
         }
       }
-      tableConnector.on('dealCards', dealCards)
-      tableConnector.on('showStaticBackCards', dealCards)
-      tableConnector.on('showCardsOnAvatar', dealCardsOpen)
-      tableConnector.on('lastUserTurnDetails', lastUserTurnDetails)
-      tableConnector.on('showSpinner', showSpinner)
-      tableConnector.on('stopShowSpinner', stopShowSpinner)
-      tableConnector.on('showWinning', showWinning)
-      tableConnector.on('showStaticChips', dealerShow)
-      tableConnector.on('resetGameTable', resetGameTableConfig)
+      tableConnector
+        .on('dealCards', dealCards)
+        .on('showStaticBackCards', dealCards)
+        .on('showCardsOnAvatar', dealCardsOpen)
+        .on('lastUserTurnDetails', lastUserTurnDetails)
+        .on('showSpinner', showSpinner)
+        .on('stopShowSpinner', stopShowSpinner)
+        .on('showWinning', showWinning)
+        .on('showStaticChips', dealerShow)
+        .on('resetGameTable', resetGameTableConfig)
     }
     return eventEmmiter
   }
