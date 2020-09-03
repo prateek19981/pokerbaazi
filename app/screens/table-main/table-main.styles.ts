@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 10 * Device.tableScale + Device.insetTop,
     left: 10 * Device.tableScale,
-    zIndex: 100,
+    zIndex: 1,
   },
 
   TableTopMenuButtonStat: {
@@ -35,7 +35,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 10 * Device.tableScale + Device.insetTop,
     right: 10 * Device.tableScale,
-    zIndex: 100,
+    zIndex: 1,
   },
 
   TableTabs: {
