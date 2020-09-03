@@ -148,6 +148,18 @@ export const tableActions = self => {
     self.potAmountList = null
   }
 
+  const setUserSeatingInfo = data => {
+    if (data.seatId === self.seatId) {
+      self.isPlaying = false
+      self.isSeated = false
+      self.seatId = -1
+    }
+  }
+
+  const setUserTurn = data => {
+    data && (self.whoseTurnSeatId = +data.seatId)
+  }
+
   const responseHandler = flow(function*() {
     // tableConnector.on(TABLE_METHODS.PLAYER_STATE_CHANGE, data => {
     //   self.setUserStatedBadge(data, 'connectionState')
@@ -169,17 +181,15 @@ export const tableActions = self => {
       })
     })
 
-    // tableConnector.on('reconnecting', () => {
-    //   console.log('reconnecting')
-    // })
+    tableConnector.on('leaveSeat', self.setUserSeatingInfo)
+
+    tableConnector.on('showSpinner', self.setUserTurn)
 
     tableConnector.on('disconnect', () => {
-      // console.log('disconnect2')
       self.setSocketConnected(false)
     })
 
     tableConnector.on('connected', () => {
-      // console.log('connected2')
       !self.isSocketConnected && self.setSocketConnected(true)
     })
 
@@ -367,6 +377,7 @@ export const tableActions = self => {
     try {
       yield tableConnector.leaveSeat(self.roomId, self.seatId, 1, self.gameType)
       self.isSeated = false
+      self.isPlaying = false
     } catch (err) {
       console.error('Error at leaveSeat() in game-table-model ', err)
     }
@@ -598,5 +609,7 @@ export const tableActions = self => {
     clearEventQueue,
     setSocketConnected,
     setDomReady,
+    setUserSeatingInfo,
+    setUserTurn,
   }
 }

@@ -65,7 +65,7 @@ const getSeatIndices = res => {
     }
   }
 
-  return { seatIndices: indices, numberOfCards: getNumberOfCards(1), cards, currentUserSeatId: seatId }
+  return { seatIndices: indices, numberOfCards: getNumberOfCards(1), userCards: cards, currentUserSeatId: seatId }
 }
 
 export default {

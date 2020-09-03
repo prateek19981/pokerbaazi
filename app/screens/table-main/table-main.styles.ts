@@ -1,9 +1,8 @@
-import { StyleSheet, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
-
   Container: {
     width: '100%',
     height: '100%',
@@ -48,7 +47,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.transparent,
     width: 260 * Device.tableScale,
     height: 72 * Device.tableScale,
-    marginLeft: -1 / 2 * 260 * Device.tableScale,
+    marginLeft: (-1 / 2) * 260 * Device.tableScale,
     zIndex: 100,
     margin: 0,
     padding: 0,
@@ -89,4 +88,34 @@ export const styles = StyleSheet.create({
     paddingLeft: 6,
   },
 
+  Exclamation: {
+    color: colors.palette.whiteFF,
+    fontSize: 13,
+    fontFamily: fonts.regular,
+    padding: 1,
+  } as TextStyle,
+
+  UserTurnNotification: {
+    position: 'absolute',
+    left: 80,
+    width: 16,
+    height: 16,
+    top: 20,
+    backgroundColor: colors.palette.redCC0,
+    borderRadius: 500,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  TabCardsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingLeft: 6,
+    paddingTop: 4,
+  } as ViewStyle,
+
+  TabCards: {
+    width: 18,
+  } as ViewStyle,
 })

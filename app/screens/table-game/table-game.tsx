@@ -132,7 +132,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
 
     // ==================== Event
 
-    const dealCards = (data) => {
+    const dealCards = data => {
       const { seatIndices, currentUserSeatId, numberOfCards, cards } = data
       if (table) {
         if (table.isVisible) {
@@ -179,7 +179,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
       }
     }
 
-    const showSpinner = (data) => {
+    const showSpinner = data => {
       const { seatId, time } = data
       if (table) {
         if (table.isVisible) {
@@ -199,14 +199,14 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
       }
     }
 
-    const showWinning = (data) => {
+    const showWinning = data => {
       const { winnerInfo } = data
       if (table) {
         if (table.isVisible) {
           const openCards = []
           winnerInfo.forEach(winner => {
             winnerRefs.current[winner.seatId] &&
-            winnerRefs.current[winner.seatId].startWinnerAnimation(0, winner.seatId, winner.amount)
+              winnerRefs.current[winner.seatId].startWinnerAnimation(0, winner.seatId, winner.amount)
             openCards.push({
               seatId: winner.seatId,
               cards: winner.userCards,
@@ -219,7 +219,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
       }
     }
 
-    const lastUserTurnDetails = (data) => {
+    const lastUserTurnDetails = data => {
       const { currentUserActionInfo } = data
       if (table) {
         if (table.isVisible) {

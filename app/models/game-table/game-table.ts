@@ -521,9 +521,14 @@ export const GameTableModel = types
     playerNotes: types.frozen(),
 
     /**
+     * Player notes for self player.
+     */
+    userCards: types.optional(types.array(types.string), []),
+
+    /**
      * Whether user is playing or not.
      */
-    isPlaying: types.boolean,
+    isPlaying: false,
 
     /**
      * Show hide buyIn popup on game table.

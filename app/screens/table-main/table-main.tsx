@@ -6,7 +6,7 @@ import { uniq } from 'lodash'
 import { Edge } from 'react-native-safe-area-context'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { styles } from './table-main.styles'
-import { colors, Icon } from '@theme'
+import { colors, fonts, Icon } from '@theme'
 import Reanimated, {
   abs,
   add,
@@ -33,6 +33,7 @@ import { TableGame } from './../table-game/table-game'
 // import { TableModalTourneyRebuy } from './../table-modal-tourney-rebuy/table-modal-tourney-rebuy'
 
 import { observer } from 'mobx-react-lite'
+import { IconCard } from '@components'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -61,9 +62,9 @@ interface TabsProps {
 }
 const table = 1
 
-const TableTabs: React.FunctionComponent<TabsProps> = props => {
+const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   const { state, navigation, position, handleOpenTable, handleJoinTable, onActiveScreenChange } = props
-  // const store = useStores()
+  const store = useStores()
 
   const updateTabStatus = useCallback(
     ([value]) => {
@@ -117,6 +118,10 @@ const TableTabs: React.FunctionComponent<TabsProps> = props => {
     ]
   }, [position])
 
+  const table = store.OpenGameTables.GameTables.size > 0 && Array.from(store.OpenGameTables.GameTables)[state.index][1]
+  const tableCards = store.OpenGameTables.GameTables.size > 0 && table.userCards.length > 0 && table.userCards
+  const isUserTurn = table.seatId === table.whoseTurnSeatId
+
   return (
     <View style={styles.TableTabs}>
       {state.routes.map((route, index) => {
@@ -127,9 +132,9 @@ const TableTabs: React.FunctionComponent<TabsProps> = props => {
           range.length <= 1
             ? 1
             : Reanimated.interpolate(position, {
-              inputRange: range,
-              outputRange: range.map(i => (i === index ? 1 : 0)),
-            })
+                inputRange: range,
+                outputRange: range.map(i => (i === index ? 1 : 0)),
+              })
 
         return (
           <TouchableOpacity
@@ -145,7 +150,22 @@ const TableTabs: React.FunctionComponent<TabsProps> = props => {
               source={tableTabsButtonActive}
               style={[styles.TableTabsButtonImage, { opacity }]}
             />
-            <Text style={styles.TableTabsButtonTitle}>{`Table ${index + 1}`}</Text>
+
+            {isUserTurn && (
+              <View style={styles.UserTurnNotification}>
+                <Text style={styles.Exclamation}>!</Text>
+              </View>
+            )}
+
+            {tableCards && table.isPlaying ? (
+              <View style={styles.TabCardsContainer}>
+                {tableCards.map(item => (
+                  <IconCard key={item} card={item} style={styles.TabCards} />
+                ))}
+              </View>
+            ) : (
+              <Text style={styles.TableTabsButtonTitle}>{`Table ${index + 1}`}</Text>
+            )}
           </TouchableOpacity>
         )
       })}
@@ -159,7 +179,7 @@ const TableTabs: React.FunctionComponent<TabsProps> = props => {
       )}
     </View>
   )
-}
+})
 
 export const TableMain: React.FunctionComponent<TableMainProps> = memo(
   observer(props => {
@@ -225,7 +245,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     const [isFocus, setFocus] = useState<boolean>(false)
     useEffect(() => {
       const unsubscribe = navigation.addListener('focus', () => {
-        (async () => {
+        ;(async () => {
           await store.OpenGameTables.handleJoinTable(roomId, tournamentId, serverId, lobbyId)
           setFocus(true)
         })()
@@ -260,7 +280,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
         </TouchableOpacity>
 
         {isFocus && (
-          <Tab.Navigator tabBar={props => <TableTabs {...props} onActiveScreenChange={onActiveScreenChange}/>}>
+          <Tab.Navigator tabBar={props => <TableTabs {...props} onActiveScreenChange={onActiveScreenChange} />}>
             {store.OpenGameTables.openTables.map((id, index) => {
               return (
                 <Tab.Screen key={`table-${id}`} name={getTableName(id)}>

@@ -57,6 +57,7 @@ export const JOINED_TABLE_INFO = 'joinedTableInfo'
 export const SHOW_ADD_ON_DETAILS = 'showAddOnDetails'
 export const SHOW_REBUY_DETAILS = 'showReBuyDetails'
 export const TOP_UP_AVALABILITY = 'topUpAvailability'
+export const DEAL_CARDS = 'dealCards'
 
 export const events = [
   ROOM_SPECS,
@@ -113,4 +114,5 @@ export const events = [
   JOINED_TABLE_INFO,
   TOP_UP_AVALABILITY,
   SITOUT,
+  DEAL_CARDS,
 ]

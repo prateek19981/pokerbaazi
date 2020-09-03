@@ -9,6 +9,7 @@ const getTableJoinInfo = response => {
       ritCheckBox: null,
     }
   }
+
   const res: any = {}
   res.seatId = response.tableIndex
   res.buyInAmount = response.tempBetBalance
