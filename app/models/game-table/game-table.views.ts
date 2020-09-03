@@ -3,7 +3,7 @@ import { RootStore } from '@models'
 
 export const tableViews = self => ({
   get lobbyConnector() {
-    return getParent<RootStore>(self, 3).lobbyConnector
+    return getParent<RootStore>(self, 2).lobbyConnector
   },
 
   get tableConnector() {
@@ -20,5 +20,5 @@ export const tableViews = self => ({
 
   get tableEventEmmiter() {
     return self.getEventEmmiter()
-  }
+  },
 })

@@ -92,7 +92,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     const tableConnector = useRef(null)
     const tableId = index <= store.OpenGameTables.tableIds.length - 1 && store.OpenGameTables.tableIds[index]
     const table = store.OpenGameTables.GameTables.get(tableId)
-    const { isVisible } = table
+    const { isVisible } = table || {}
     const dealCardsRef = useRef(null)
     const timingRef = useRef(null)
     const winnerRefs = useRef([])
@@ -123,6 +123,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     } = useDataEvents({ table, userId })
 
     useEffect(() => {
+      table && table.setDomReady(true)
       // return () => {
       // if (store.isLoggedIn && table) {
       // console.log('table.identifier')
@@ -130,12 +131,12 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
       //   }
       // }
       // dealCardsRef.current && dealCardsRef.current.dealCards(0, cardTempList)
-    }, [])
+    }, [table])
 
     // ==================== Event
 
-    const dealCards = (data) => {
-      console.log("Game-Table => ", 'dealCards', JSON.stringify(data))
+    const dealCards = data => {
+      console.log('Game-Table => ', 'dealCards', JSON.stringify(data))
       const { seatIndices, currentUserSeatId, numberOfCards, cards } = data
       if (table) {
         const normalize = seatIndices.map(userPositionId => ({
@@ -146,7 +147,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
       }
     }
     const dealCardsOpen = cards => {
-      console.log("Game-Table => ", 'dealCardsOpen', JSON.stringify(cards))
+      console.log('Game-Table => ', 'dealCardsOpen', JSON.stringify(cards))
       if (dealCardsRef.current) {
         cards.forEach(({ seatId, cards }) => {
           dealCardsRef.current.openCards(0, seatId, cards)
@@ -162,23 +163,23 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
       dealCardsRef.current && dealCardsRef.current.removeCards(userPositionId)
     }
 
-    const dealerShow = (data) => {
-      console.log("Game-Table => ", 'dealerShow', JSON.stringify(data))
+    const dealerShow = data => {
+      console.log('Game-Table => ', 'dealerShow', JSON.stringify(data))
       dealerRef.current && dealerRef.current.show(0, table.dealerSeatId)
     }
 
-    const showSpinner = (data) => {
-      console.log("Game-Table => ", 'showSpinner', JSON.stringify(data))
+    const showSpinner = data => {
+      console.log('Game-Table => ', 'showSpinner', JSON.stringify(data))
       const { seatId, time } = data
       timingRef.current && time && timingRef.current.showTiming(0, seatId, time)
     }
-    const stopShowSpinner = (data) => {
-      console.log("Game-Table => ", 'stopShowSpinner', JSON.stringify(data))
+    const stopShowSpinner = data => {
+      console.log('Game-Table => ', 'stopShowSpinner', JSON.stringify(data))
       timingRef.current && timingRef.current.abort()
     }
 
-    const showWinning = (data) => {
-      console.log("Game-Table => ", 'showWinning', JSON.stringify(data))
+    const showWinning = data => {
+      console.log('Game-Table => ', 'showWinning', JSON.stringify(data))
       const { winnerInfo } = data
       if (table) {
         const openCards = []
@@ -194,21 +195,38 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
       }
     }
 
-    const lastUserTurnDetails = (data) => {
-      console.log("Game-Table => ", 'lastUserTurnDetails', JSON.stringify(data))
+    const lastUserTurnDetails = data => {
+      console.log('Game-Table => ', 'lastUserTurnDetails', JSON.stringify(data))
       const { currentUserActionInfo } = data
       if (currentUserActionInfo.lastUserTurnAction === 'Fold') {
         dealCardsRemove(currentUserActionInfo.seatId)
       }
     }
 
-    const resetGameTableConfig = (data) => {
-      console.log("Game-Table => ", 'resetGameTableConfig', JSON.stringify(data))
+    const resetGameTableConfig = data => {
+      console.log('Game-Table => ', 'resetGameTableConfig', JSON.stringify(data))
       dealCardsReset()
     }
 
     useEffect(() => {
+      return () => {
+        table &&
+          table.tableEventEmmiter
+            .removeAllListeners('dealCards')
+            .removeAllListeners('showStaticBackCards')
+            .removeAllListeners('showCardsOnAvatar')
+            .removeAllListeners('lastUserTurnDetails')
+            .removeAllListeners('showSpinner')
+            .removeAllListeners('stopShowSpinner')
+            .removeAllListeners('showWinning')
+            .removeAllListeners('showStaticChips')
+            .removeAllListeners('resetGameTable')
+      }
+    }, [])
+
+    useEffect(() => {
       if (table) {
+        // tableConnector.current = table.tableConnector
         // animationEvent.forEach(event => {
         //   tableConnector.current.on(event, data => {
         //     console.log('Event:', event, JSON.stringify(data))
@@ -229,20 +247,8 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
           .on('showStaticChips', dealerShow)
           .on('resetGameTable', resetGameTableConfig)
       }
-
-      return () => {
-        table.tableEventEmmiter
-          .removeAllListeners('dealCards')
-          .removeAllListeners('showStaticBackCards')
-          .removeAllListeners('showCardsOnAvatar')
-          .removeAllListeners('lastUserTurnDetails')
-          .removeAllListeners('showSpinner')
-          .removeAllListeners('stopShowSpinner')
-          .removeAllListeners('showWinning')
-          .removeAllListeners('showStaticChips')
-          .removeAllListeners('resetGameTable')
-      }
     }, [tableId])
+
     useEffect(() => {
       if (isVisible) {
         table.executeEventQueue()
@@ -349,7 +355,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
           </TouchableOpacity>
           {/* {testPoints()} */}
         </View>
-        {/* <TableModalPlayerAction
+        <TableModalPlayerAction
           tableId={tableId}
           visible={showUserActions && !showUserRaiseAction}
           callAmount={userActions.callAmount}
@@ -369,7 +375,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
           duration={20}
           onRaisePress={hideUserActions}
           onCloseModal={hideRaiseSlider}
-        /> */}
+        />
       </View>
     )
   }),

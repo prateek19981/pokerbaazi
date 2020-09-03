@@ -21,8 +21,7 @@ export const rootStoreViews = self => ({
   },
 
   get isAppReady() {
-    const isLobbyConnected = self.lobbyConnector.getSocketConnectionState()
-    return self.isAppLoaded && isLobbyConnected && self.OpenGameTables.isAllTablesReady
+    return self.isAppLoaded && self.OpenGameTables.isAllTablesReady
   },
 
   get redirectRoute() {

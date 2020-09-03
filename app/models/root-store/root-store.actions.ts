@@ -66,6 +66,7 @@ export const rootStoreActions = self => {
     const userId = userData.userId
 
     if (sessionId && userId) {
+      self.setAppLoaded(false)
       const lobbyConnector = getEnv(self).getLobbyConnector({
         SESSION_ID: sessionId,
         USERNAME: '',
@@ -82,11 +83,12 @@ export const rootStoreActions = self => {
           autoLogout: false,
           isSessionVerified: true,
         })
+        self.setAppLoaded(true)
       }
 
       const errorListener = async () => {
         await removeLastUserDataAsync(SECURE_STORAGE_USER_DATA)
-
+        self.setAppLoaded(true)
         self.setData({
           sessionId: '',
           userId: -1,

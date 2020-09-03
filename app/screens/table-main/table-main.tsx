@@ -57,13 +57,13 @@ interface TabsProps {
   navigation?: any
   position?: any
   handleOpenTable?: (route: any) => void
-  handleJoinTable?: () => void
+  handleJoinSimilarTable?: () => void
   onActiveScreenChange?: (activeScreens: number[]) => void
 }
 const table = 1
 
 const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
-  const { state, navigation, position, handleOpenTable, handleJoinTable, onActiveScreenChange } = props
+  const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange } = props
   const store = useStores()
 
   const updateTabStatus = useCallback(
@@ -171,7 +171,7 @@ const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
       })}
 
       {state.routes.length < 3 && (
-        <TouchableOpacity style={styles.TableTabsButton} onPress={handleJoinTable}>
+        <TouchableOpacity style={styles.TableTabsButton} onPress={handleJoinSimilarTable}>
           <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage} />
           <Icon style={styles.TableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
           <Text style={styles.TableTabsButtonJoinTitle}>Join Similar</Text>
@@ -209,7 +209,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
       navigation.navigate(route.name)
     }
 
-    const handleJoinTable = async () => {
+    const handleJoinSimilarTable = async () => {
       if (store.OpenGameTables.openTables.length < 3) {
         store.OpenGameTables.setTableLoading(true)
         requestAnimationFrame(() => {
@@ -243,6 +243,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     }
 
     const [isFocus, setFocus] = useState<boolean>(false)
+
     useEffect(() => {
       const unsubscribe = navigation.addListener('focus', () => {
         ;(async () => {
@@ -280,7 +281,16 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
         </TouchableOpacity>
 
         {isFocus && (
-          <Tab.Navigator tabBar={props => <TableTabs {...props} onActiveScreenChange={onActiveScreenChange} />}>
+          <Tab.Navigator
+            tabBar={props => (
+              <TableTabs
+                {...props}
+                handleOpenTable={handleOpenTable}
+                handleJoinSimilarTable={handleJoinSimilarTable}
+                onActiveScreenChange={onActiveScreenChange}
+              />
+            )}
+          >
             {store.OpenGameTables.openTables.map((id, index) => {
               return (
                 <Tab.Screen key={`table-${id}`} name={getTableName(id)}>

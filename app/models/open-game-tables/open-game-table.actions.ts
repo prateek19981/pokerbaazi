@@ -8,6 +8,7 @@ export const openGameTableActions = self => {
     const tableConnector = self.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
     return tableConnector ? tableConnector.getId() : null
   }
+
   const initializeGameTable = flow(function*(tableConnectorId, roomId, tournamentId, serverId, lobbyId) {
     if (!self.GameTables.has(tableConnectorId.toString())) {
       self.GameTables.set(tableConnectorId, { roomId, tournamentId, serverId, lobbyId, identifier: tableConnectorId })

@@ -2,7 +2,7 @@ import * as TABLE_METHODS from './table-methods'
 import * as TABLE_EVENTS from './../animation-events'
 import { getDealerCards, getNumberOfCards, getWinnerSeatIndices } from './game-table.utils'
 import { flow, getParent } from 'mobx-state-tree'
-import { RootStore } from '@models'
+import { OpenGameTable, RootStore } from '@models'
 import { TableConnector } from '@services'
 import EventEmitter from 'events'
 
@@ -510,7 +510,7 @@ export const tableActions = self => {
     try {
       const res = yield self.lobbyConnector.getSimilarTable(self.roomId, self.gameType, self.lobbyId)
       if (res) {
-        return yield getParent<RootStore>(self, 2).createGameTableConnection(
+        return yield getParent<OpenGameTable>(self, 2).createGameTableConnection(
           res.id,
           res.tournamentId,
           +res.serverId,
@@ -561,7 +561,7 @@ export const tableActions = self => {
   }
   const getEventEmmiter = () => {
     if (tableConnector.listeners('dealCards').length === 0) {
-      const dealCards = (data) => {
+      const dealCards = data => {
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
           eventEmmiter.emit('dealCards', data)
@@ -569,7 +569,7 @@ export const tableActions = self => {
           self.addEventToQueue('dealCards', data)
         }
       }
-      const dealCardsOpen = (data) => {
+      const dealCardsOpen = data => {
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
           eventEmmiter.emit('showCardsOnAvatar', data)
@@ -577,7 +577,7 @@ export const tableActions = self => {
           self.addEventToQueue('showCardsOnAvatar', data)
         }
       }
-      const lastUserTurnDetails = (data) => {
+      const lastUserTurnDetails = data => {
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
           eventEmmiter.emit('lastUserTurnDetails', data)
@@ -585,7 +585,7 @@ export const tableActions = self => {
           self.addEventToQueue('lastUserTurnDetails', data)
         }
       }
-      const showSpinner = (data) => {
+      const showSpinner = data => {
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
           eventEmmiter.emit('showSpinner', data)
@@ -601,7 +601,7 @@ export const tableActions = self => {
           self.addEventToQueue('stopShowSpinner', data)
         }
       }
-      const showWinning = (data) => {
+      const showWinning = data => {
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
           eventEmmiter.emit('showWinning', data)
@@ -609,7 +609,7 @@ export const tableActions = self => {
           self.addEventToQueue('showWinning', data)
         }
       }
-      const dealerShow = (data) => {
+      const dealerShow = data => {
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
           eventEmmiter.emit('showStaticChips', data)
@@ -696,6 +696,6 @@ export const tableActions = self => {
     setUserSeatingInfo,
     setUserTurn,
     getEventEmmiter,
-    executeEventQueue
+    executeEventQueue,
   }
 }
