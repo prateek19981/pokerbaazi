@@ -156,8 +156,8 @@ export const rootStoreActions = self => {
     getEnv(self).removeLobbyConnector()
   })
 
-  const setAppState = value => {
-    self.appState = value
+  const setAppLoaded = value => {
+    self.isAppLoaded = value
   }
 
   const setActiveTableIndexes = array => {
@@ -175,6 +175,6 @@ export const rootStoreActions = self => {
     setAutoLogout,
     setData,
     setLoginError,
-    setAppState,
+    setAppLoaded,
   }
 }

@@ -26,7 +26,7 @@ export const RootStoreModel = types
     autoLogout: false,
     userId: -1,
     loginError: '',
-    appState: false,
+    isAppLoaded: true,
     UserInfoStore: types.optional(UserInformationModel, {}),
     CashGameStore: types.optional(CashGamesModel, {}),
     TourneyStore: types.optional(TourneysModel, {}),

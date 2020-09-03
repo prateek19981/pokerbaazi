@@ -77,22 +77,26 @@ const App: React.FunctionComponent = observer(() => {
 
   const _handleAppStateChange = async nextAppState => {
     const rootStore = (await setupRootStore(setRootStore)) as RootStore
-
     if (appState.current.match(/inactive|background/) && nextAppState === 'active') {
-      const connectionState = rootStore.lobbyConnector.getSocketConnectionState()
-      if (!connectionState) {
-        rootStore.setAppState(true)
-        const lobbySocket = await rootStore.lobbyConnector.getSocket()
+      rootStore.setAppLoaded(false)
+      const lobbySocket = await rootStore.lobbyConnector.getSocket()
+      if (lobbySocket.connected) {
+        rootStore.setAppLoaded(true)
         Array.from(rootStore.OpenGameTables.GameTables.keys()).map(async ele => {
-          const tableSocket = await rootStore.OpenGameTables.GameTables.get(ele).tableConnector.getSocket()
-          if (!tableSocket.connected) console.error('No connection for table: ', ele)
+          const table = rootStore.OpenGameTables.GameTables.get(ele)
+          table.setSocketConnected(false)
+          const tableSocket = await table.tableConnector.getSocket()
+          if (tableSocket.connected) {
+            table.setSocketConnected(true)
+          } else {
+            console.warn('Unable to connect socket for game table')
+          }
         })
-        if (lobbySocket.connected) {
-          rootStore.setAppState(false)
-        } else {
-          console.warn('No connection')
-        }
+      } else {
+        console.warn('No connection')
       }
+    } else if (nextAppState.match(/inactive|background/)) {
+      rootStore.setAppLoaded(false)
     }
 
     appState.current = nextAppState
@@ -143,7 +147,7 @@ const App: React.FunctionComponent = observer(() => {
             initialState={initialNavigationState}
             onStateChange={onNavigationStateChange}
           />
-          <LobbyReconnectingLoader visible={rootStore.appState} />
+          <LobbyReconnectingLoader visible={!rootStore.isAppReady} />
           <AppUpdate />
         </SafeAreaProvider>
       </RootStoreProvider>
