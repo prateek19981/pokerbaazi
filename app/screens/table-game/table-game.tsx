@@ -216,9 +216,9 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
 
     const takeSeat = useCallback(
       seatId => {
-        // shiftSeats(seatId)
-        table.reserveSeat(seatId, true)
-        showHideBuyIn(seatId, true)
+        shiftSeats(seatId, 0, 2000)
+        // table.reserveSeat(seatId, true)
+        // showHideBuyIn(seatId, true)
       },
       [table],
     )
