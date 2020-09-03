@@ -5,12 +5,15 @@ import isNumber from 'lodash/isNumber'
 import AnimatedMath from 'react-native-animated-math'
 import { colors } from '@theme'
 
+// TODO: Shouldn't we use Animated.ValueXY here?
+//
 interface Coordinate {
   x: Animated.Value
   y: Animated.Value
 }
 
 interface PointsResultType {
+  bankPosition: Coordinate
   playerImage: Coordinate[]
   playerBadge: Coordinate[]
   playerCards: Coordinate[]
@@ -167,6 +170,7 @@ export const usePlayerPoints: (numberOfSeats: number, numberOfPoints?: number) =
   (userStyle?: ViewStyle) => React.ReactNode
 ] = (numberOfSeats = 8, numberOfPoints = 1000) => {
   const result = {
+    bankPosition: null,
     playerImage: [],
     playerBadge: [],
     playerCards: [],
@@ -183,6 +187,12 @@ export const usePlayerPoints: (numberOfSeats: number, numberOfPoints?: number) =
   const playerValueInputRange = new Array(points.length * 2).fill(0).map((v, i) => i).filter((item, i) => i % 10 === 0)
   const playerPointOutputRangeX = playerValueInputRange.map(v => points[(points.length + v) % points.length].x)
   const playerPointOutputRangeY = playerValueInputRange.map(v => points[(points.length + v) % points.length].y)
+
+  // Bank position doesn't move, it's always static
+  result.bankPosition = {
+    x: new Animated.Value(0),
+    y: new Animated.Value(30),
+  }
 
   // const playerValueInputRange = new Array(points.length).fill(0).map((v, i) => i)
   // const playerPointOutputRangeX = playerValueInputRange.map(v => points[v].x)

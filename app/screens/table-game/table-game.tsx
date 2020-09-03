@@ -48,13 +48,11 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(observer(
           {testPoints()}
         </View>
 
-        <TouchableOpacity style={styles.ButtonHand} onPress={() => {
-        }}>
+        <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
           <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.ButtonChat} onPress={() => {
-        }}>
+        <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
           <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
 
