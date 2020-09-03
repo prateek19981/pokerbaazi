@@ -132,9 +132,9 @@ const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
           range.length <= 1
             ? 1
             : Reanimated.interpolate(position, {
-                inputRange: range,
-                outputRange: range.map(i => (i === index ? 1 : 0)),
-              })
+              inputRange: range,
+              outputRange: range.map(i => (i === index ? 1 : 0)),
+            })
 
         return (
           <TouchableOpacity
@@ -245,7 +245,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     const [isFocus, setFocus] = useState<boolean>(false)
     useEffect(() => {
       const unsubscribe = navigation.addListener('focus', () => {
-        ;(async () => {
+        (async () => {
           await store.OpenGameTables.handleJoinTable(roomId, tournamentId, serverId, lobbyId)
           setFocus(true)
         })()
