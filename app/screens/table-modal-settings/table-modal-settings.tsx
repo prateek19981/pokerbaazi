@@ -52,7 +52,7 @@ export const TableModalSettings: React.FunctionComponent = observer(() => {
     await saveTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS, tableSettings)
   }
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       if (store.OpenGameTables.GameTableModal.showTableSettings) {
         saveEnabled.current = true
         const tableSettings = await getTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS)

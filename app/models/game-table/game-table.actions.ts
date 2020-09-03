@@ -487,6 +487,12 @@ export const tableActions = self => {
     }
   })
 
+  const setVisibility = (isVisible: boolean) => {
+    if (isVisible !== self.isVisible) {
+      self.isVisible = isVisible
+    }
+  }
+
   const disconnectGameSocket = () => {
     try {
       self.lobbyConnector.removeTableConnector(tableConnector)
@@ -494,6 +500,23 @@ export const tableActions = self => {
     } catch (err) {
       console.error('Error at disconnectGameSocket() in game-table-model ', err)
     }
+  }
+  const addEventToQueue = (eventType: string, timeStamp: number, eventData?: any) => {
+    const currentTime = new Date().getTime()
+    self.eventQueue = self.eventQueue.filter(event => currentTime - event.timeStamp < 5000)
+    self.eventQueue.push({
+      eventType,
+      timeStamp,
+      eventData
+    })
+  }
+  const getEventQueue = () => {
+    const currentTime = new Date().getTime()
+    return self.eventQueue.filter(event => currentTime - event.timeStamp < 5000)
+  }
+
+  const clearEventQueue = () => {
+    self.eventQueue = []
   }
 
   return {
@@ -545,5 +568,9 @@ export const tableActions = self => {
     updateUserChips,
     updateUserBalance,
     resetPotAmounts,
+    setVisibility,
+    addEventToQueue,
+    getEventQueue,
+    clearEventQueue
   }
 }
