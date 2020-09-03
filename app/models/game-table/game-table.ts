@@ -523,7 +523,7 @@ export const GameTableModel = types
     /**
      * Whether user is playing or not.
      */
-    isPlaying: types.boolean,
+    isPlaying: false,
 
     /**
      * Show hide buyIn popup on game table.
