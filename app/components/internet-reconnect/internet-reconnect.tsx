@@ -11,6 +11,7 @@ const logoIcon = require('./assets/pokerbaazi-logo.png')
 
 export const LobbyReconnectingLoader: React.FunctionComponent<LobbyReconnectingLoaderProps> = memo(props => {
   const { visible, message = 'Please wait...', onPress } = props
+
   return (
     <SwipeModal
       isVisible={visible}
@@ -23,10 +24,10 @@ export const LobbyReconnectingLoader: React.FunctionComponent<LobbyReconnectingL
     >
       <View style={styles.Container}>
         <View style={styles.RowContainer}>
-          <Image style={styles.PokerBaaziImage} source={logoIcon}/>
-          <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
+          <Image style={styles.PokerBaaziImage} source={logoIcon} />
+          <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25} />
         </View>
-        <ActivityIndicator color={colors.palette.white} size={'large'}/>
+        <ActivityIndicator color={colors.palette.white} size={'large'} />
         <Text style={styles.LoadingText}>{message}</Text>
       </View>
     </SwipeModal>

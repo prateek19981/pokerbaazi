@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, memo, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent as Component, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-tourney-rebuy.styles'
 import { RangeSlider, SwipeModal } from '@components'
@@ -26,214 +26,219 @@ const items = [
   },
 ]
 
-export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = memo(
-  observer(props => {
-    const { visible, onCloseModal, title = '(NLH)', seatId, tableId } = props
-    const [sliderContent, setSliderContent] = useState('0')
-    const [countDown, setCountDown] = useState(0)
-    const [itemsList, setActiveItems] = useState(items)
-    const [isAutoTopup, setAutoTopup] = useState(false)
-    const [isAutoReBuy, setAutoReBuy] = useState(false)
-    const [isLoading, setIsLoading] = useState<boolean>(true)
-    const timer = useRef(null)
-    const store = useStores()
-    const navigation = useNavigation()
-    const gameTable = store.GameTables.get(tableId)
-    const { minBuyIn, maxBuyIn, balance, reserveTimer, smallBlind, bigBlind, isReserved, reserveSeatActionMessage } =
-      gameTable || {}
-    const resetTimer = () => {
-      setCountDown(0)
-      timer.current && clearInterval(timer.current)
-      visible && onCloseModal && onCloseModal()
-      // visible && gameTable.setShowHideBuyIn()
-    }
+export const TableModalTourneyRebuy: Component = observer(() => {
+  const [sliderContent, setSliderContent] = useState('0')
+  const [countDown, setCountDown] = useState(0)
+  const [itemsList, setActiveItems] = useState(items)
+  const [isAutoTopup, setAutoTopup] = useState(false)
+  const [isAutoReBuy, setAutoReBuy] = useState(false)
+  const [isLoading, setIsLoading] = useState<boolean>(true)
+  const timer = useRef(null)
+  const store = useStores()
+  const navigation = useNavigation()
+  const gameTable = store.GameTables.get(store.GameTableModal.showBuyIn.tableId)
+  const { minBuyIn, maxBuyIn, balance, reserveTimer, smallBlind, bigBlind, isReserved, reserveSeatActionMessage } =
+    gameTable || {}
 
-    const setSliderValue = (value: number) => {
-      setSliderContent(value + '')
-    }
+  const resetTimer = () => {
+    setCountDown(0)
+    timer.current && clearInterval(timer.current)
+    store.GameTableModal.showBuyIn.isVisible && store.GameTableModal.setShowBuyIn({ isVisible: false })
+  }
 
-    const updateActiveItems = index => {
-      const copyList = [...itemsList]
-      copyList[index].isActive = !itemsList[index].isActive
-      setActiveItems(copyList)
-    }
+  const setSliderValue = (value: number) => {
+    setSliderContent(value + '')
+  }
 
-    const changeText = (value: string | any | ((prevState: string) => string)) => {
-      if (value.length < sliderContent.length || /^\d*$/.test(value)) {
-        if (value >= gameTable.maxBuyIn + '') {
-          setSliderContent(gameTable.maxBuyIn + '')
+  const updateActiveItems = index => {
+    const copyList = [...itemsList]
+    copyList[index].isActive = !itemsList[index].isActive
+    setActiveItems(copyList)
+  }
+
+  const changeText = (value: string | any | ((prevState: string) => string)) => {
+    if (value.length < sliderContent.length || /^\d*$/.test(value)) {
+      if (value >= gameTable.maxBuyIn + '') {
+        setSliderContent(gameTable.maxBuyIn + '')
+      } else {
+        setSliderContent(value)
+      }
+    }
+  }
+
+  useEffect(() => {
+    if (reserveTimer && !isLoading) {
+      let countDown = reserveTimer
+      setCountDown(countDown)
+      timer.current = setInterval(() => {
+        if (countDown > 0) {
+          setCountDown(countDown--)
         } else {
-          setSliderContent(value)
+          resetTimer()
         }
-      }
+      }, 1000)
     }
+  }, [isLoading, reserveTimer])
 
-    useEffect(() => {
-      if (reserveTimer && !isLoading) {
-        let countDown = reserveTimer
-        setCountDown(countDown)
-        timer.current = setInterval(() => {
-          if (countDown > 0) {
-            setCountDown(countDown--)
-          } else {
-            resetTimer()
-          }
-        }, 1000)
-      }
-    }, [isLoading, reserveTimer])
-
-    useEffect(() => {
-      if (reserveTimer || reserveSeatActionMessage) {
-        setSliderValue(maxBuyIn)
-        setIsLoading(false)
-      }
-    }, [reserveTimer, reserveSeatActionMessage])
-
-    useEffect(() => {
-      if (!visible) {
-        resetTimer()
-      }
-    }, [visible])
-
-    const onPressBuyIn = async () => {
-      try {
-        await gameTable.joinGame(seatId, +sliderContent, itemsList[1].isActive)
-        resetTimer()
-      } catch (error) {
-        console.error('Error at joinPlayerHandler: ', error)
-      }
+  useEffect(() => {
+    if (reserveTimer || reserveSeatActionMessage) {
+      setSliderValue(maxBuyIn)
+      setIsLoading(false)
     }
+  }, [reserveTimer, reserveSeatActionMessage])
 
-    return (
-      <SwipeModal
-        isVisible={visible}
-        onBackdropPress={visible && resetTimer}
-        onModalHide={visible && resetTimer}
-        showHeader={false}
-        containerStyle={{ justifyContent: 'flex-end' }}
-      >
-        <View style={styles.Container}>
-          {isLoading ? (
-            <View style={[styles.Container, styles.LoaderContainer]}>
-              <ActivityIndicator size="large" />
-            </View>
-          ) : reserveTimer ? (
-            <View>
-              <View style={styles.Header}>
-                <View style={styles.Nodge} />
-                <View style={styles.TitleContainer}>
-                  <Image source={chips} />
-                  <Text style={styles.Title}>
-                    {smallBlind}/{bigBlind}
-                    {title}
-                  </Text>
-                </View>
-              </View>
-              <View style={styles.ContentContainer}>
-                <View style={styles.AddCashProgressContainer}>
-                  <View style={styles.AddCashBalanceContainer}>
-                    <View style={styles.BalanceContainer}>
-                      <Text style={styles.Balance}>Balance : </Text>
-                      <Text style={[styles.Balance, styles.fs17]}>{convertNumberToCommasKLC(balance)}</Text>
-                    </View>
-                    <View style={styles.AddCashContainer}>
-                      <TouchableOpacity
-                        activeOpacity={0.3}
-                        style={styles.AddCashButton}
-                        onPress={() => {
-                          resetTimer()
-                          navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
-                        }}
-                      >
-                        <Text style={styles.SmallText}>ADD CASH</Text>
-                      </TouchableOpacity>
-                    </View>
-                  </View>
-                  <View>
-                    <AnimatedCircularProgress
-                      rotation={0}
-                      size={40}
-                      width={2}
-                      fill={reserveTimer ? (countDown / reserveTimer) * 100 : 100}
-                      prefill={100}
-                      tintColor={colors.palette.blue06}
-                      backgroundColor={colors.palette.black}
-                    />
-                    <Text style={styles.ProgressNumber}>{countDown}</Text>
-                  </View>
-                </View>
-                <View style={styles.TopUpContainer}>
-                  <Text style={styles.TopUpText}>Buy-in</Text>
-                  <TextInput
-                    style={styles.TopUpInput}
-                    onChangeText={text => changeText(text)}
-                    keyboardType="number-pad"
-                    maxLength={5}
-                    returnKeyType={'done'}
-                    value={sliderContent}
-                  />
-                </View>
-                <View style={styles.SliderContainer}>
-                  <RangeSlider
-                    horizontal={true}
-                    type={'value'}
-                    sliderMin={minBuyIn || 0}
-                    sliderMax={maxBuyIn || 1}
-                    step={bigBlind || 1}
-                    handleSize={20}
-                    barWidth={10}
-                    snapping={true}
-                    activeColor={colors.palette.black27}
-                    inActiveColor={colors.palette.yellow42}
-                    value={+sliderContent || 1}
-                    onValueChange={setSliderValue}
-                    debounceDelay={50}
-                  />
-                  <View style={styles.BuyInLabelContainer}>
-                    <Text style={styles.BuyInLabel}>{minBuyIn}</Text>
-                    <Text style={styles.BuyInLabel}>{maxBuyIn}</Text>
-                  </View>
-                </View>
-                <View style={styles.AutoButtonContainer}>
-                  {itemsList.map((item, index) => {
-                    return (
-                      <CardView
-                        isTouchable={true}
-                        onPress={() => updateActiveItems(index)}
-                        key={`item-${index}`}
-                        style={[
-                          styles.AutoButton,
-                          item.isActive ? styles.BorderColorActive : styles.BorderColorInActive,
-                          item.isActive ? styles.BGActiveColor : styles.BGInActiveColor,
-                        ]}
-                      >
-                        <Image
-                          style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-                          source={checkboxIcon}
-                        />
-                        <Text style={styles.AutoButtonLabel}>{item.name}</Text>
-                        <Icon name={'info-icon-big'} color={colors.palette.white} size={20} style={styles.InfoIcon} />
-                      </CardView>
-                    )
-                  })}
-                </View>
-                <View style={styles.TopUpButtonContainer}>
-                  <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={onPressBuyIn}>
-                    <Text style={styles.TopUpButtonText}>Buy-in</Text>
-                  </TouchableOpacity>
-                </View>
+  useEffect(() => {
+    if (!store.GameTableModal.showBuyIn.isVisible) {
+      resetTimer()
+    } else {
+      const table = store.GameTables.get(store.activeGameTableInfo.tableId)
+      table.reserveSeat(store.GameTableModal.showBuyIn.seatId, true)
+    }
+  }, [store.GameTableModal.showBuyIn.isVisible])
+
+  const onPressBuyIn = async () => {
+    try {
+      await gameTable.joinGame(store.GameTableModal.showBuyIn.seatId, +sliderContent, itemsList[1].isActive)
+      resetTimer()
+    } catch (error) {
+      console.error('Error at joinPlayerHandler: ', error)
+    }
+  }
+
+  return (
+    <SwipeModal
+      isVisible={store.GameTableModal.showBuyIn.isVisible}
+      onBackdropPress={store.GameTableModal.showBuyIn.isVisible && resetTimer}
+      onModalHide={store.GameTableModal.showBuyIn.isVisible && resetTimer}
+      showHeader={false}
+      containerStyle={{ justifyContent: 'flex-end' }}
+    >
+      <View style={styles.Container}>
+        {isLoading ? (
+          <View style={[styles.Container, styles.LoaderContainer]}>
+            <ActivityIndicator size="large" />
+          </View>
+        ) : reserveTimer ? (
+          <View>
+            <View style={styles.Header}>
+              <View style={styles.Nodge} />
+              <View style={styles.TitleContainer}>
+                <Image source={chips} />
+                <Text style={styles.Title}>
+                  {smallBlind}/{bigBlind}
+                  (NLH)
+                </Text>
               </View>
             </View>
-          ) : (
-            <View style={{ flex: 1, justifyContent: 'space-evenly', paddingHorizontal: 20 }}>
-              <Text style={styles.Message}>
-                Message : {reserveSeatActionMessage || 'Cannot reserve seat on the table!'}
-              </Text>
-              <Button title={'OK'} onPress={onCloseModal} />
+            <View style={styles.ContentContainer}>
+              <View style={styles.AddCashProgressContainer}>
+                <View style={styles.AddCashBalanceContainer}>
+                  <View style={styles.BalanceContainer}>
+                    <Text style={styles.Balance}>Balance : </Text>
+                    <Text style={[styles.Balance, styles.fs17]}>{convertNumberToCommasKLC(balance)}</Text>
+                  </View>
+                  <View style={styles.AddCashContainer}>
+                    <TouchableOpacity
+                      activeOpacity={0.3}
+                      style={styles.AddCashButton}
+                      onPress={() => {
+                        resetTimer()
+                        navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
+                      }}
+                    >
+                      <Text style={styles.SmallText}>ADD CASH</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+                <View>
+                  <AnimatedCircularProgress
+                    rotation={0}
+                    size={40}
+                    width={2}
+                    fill={reserveTimer ? (countDown / reserveTimer) * 100 : 100}
+                    prefill={100}
+                    tintColor={colors.palette.blue06}
+                    backgroundColor={colors.palette.black}
+                  />
+                  <Text style={styles.ProgressNumber}>{countDown}</Text>
+                </View>
+              </View>
+              <View style={styles.TopUpContainer}>
+                <Text style={styles.TopUpText}>Buy-in</Text>
+                <TextInput
+                  style={styles.TopUpInput}
+                  onChangeText={text => changeText(text)}
+                  keyboardType="number-pad"
+                  maxLength={5}
+                  returnKeyType={'done'}
+                  value={sliderContent}
+                />
+              </View>
+              <View style={styles.SliderContainer}>
+                <RangeSlider
+                  horizontal={true}
+                  type={'value'}
+                  sliderMin={minBuyIn || 0}
+                  sliderMax={maxBuyIn || 1}
+                  step={bigBlind || 1}
+                  handleSize={20}
+                  barWidth={10}
+                  snapping={true}
+                  activeColor={colors.palette.black27}
+                  inActiveColor={colors.palette.yellow42}
+                  value={+sliderContent || 1}
+                  onValueChange={setSliderValue}
+                  debounceDelay={50}
+                />
+                <View style={styles.BuyInLabelContainer}>
+                  <Text style={styles.BuyInLabel}>{minBuyIn}</Text>
+                  <Text style={styles.BuyInLabel}>{maxBuyIn}</Text>
+                </View>
+              </View>
+              <View style={styles.AutoButtonContainer}>
+                {itemsList.map((item, index) => {
+                  return (
+                    <CardView
+                      isTouchable={true}
+                      onPress={() => updateActiveItems(index)}
+                      key={`item-${index}`}
+                      style={[
+                        styles.AutoButton,
+                        item.isActive ? styles.BorderColorActive : styles.BorderColorInActive,
+                        item.isActive ? styles.BGActiveColor : styles.BGInActiveColor,
+                      ]}
+                    >
+                      <Image
+                        style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                        source={checkboxIcon}
+                      />
+                      <Text style={styles.AutoButtonLabel}>{item.name}</Text>
+                      <Icon name={'info-icon-big'} color={colors.palette.white} size={20} style={styles.InfoIcon} />
+                    </CardView>
+                  )
+                })}
+              </View>
+              <View style={styles.TopUpButtonContainer}>
+                <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={onPressBuyIn}>
+                  <Text style={styles.TopUpButtonText}>Buy-in</Text>
+                </TouchableOpacity>
+              </View>
             </View>
-          )}
-        </View>
-      </SwipeModal>
-    )
-  }),
-)
+          </View>
+        ) : (
+          <View style={{ flex: 1, justifyContent: 'space-evenly', paddingHorizontal: 20 }}>
+            <Text style={styles.Message}>
+              Message : {reserveSeatActionMessage || 'Cannot reserve seat on the table!'}
+            </Text>
+            <Button
+              title={'OK'}
+              onPress={() => {
+                store.GameTableModal.setShowBuyIn({ isVisible: false })
+              }}
+            />
+          </View>
+        )}
+      </View>
+    </SwipeModal>
+  )
+})

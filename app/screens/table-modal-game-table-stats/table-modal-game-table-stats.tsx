@@ -5,7 +5,6 @@ import { styles } from './table-modal-game-table-stats.styles'
 import { observer } from 'mobx-react-lite'
 import { colors } from '@theme'
 import Svg, { Circle } from 'react-native-svg'
-import { ModalGameTableStatsProps } from './table-modal-game-table-stats.props'
 import { useStores } from '@models'
 import { Device } from '@utils'
 import { prop } from 'ramda'
@@ -19,21 +18,19 @@ const getPercent = (value, total) => {
   }
   return 0
 }
-export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = observer(props => {
-  const { visible, tableId, onCloseModal } = props
+export const TableModalGameTableStats: Component = observer(() => {
   const store = useStores()
   const userName = store.UserInfoStore.userNickname
-  const table = store.GameTables.get(tableId)
+  const table = store.GameTables.get(store.GameTableModal.showGameStats.tableId)
   const userStats = table && table.userGameStatisticsDetails
   const profitLossData = table && table.userProfitList
 
   useEffect(() => {
-    if (visible) {
+    if (store.GameTableModal.showGameStats.isVisible) {
       table.getProfitLossDetails()
       if (table && table.isSeated) table.getUserStatistics()
     }
-    return () => {}
-  }, [visible])
+  }, [store.GameTableModal.showGameStats.isVisible])
 
   const {
     flopSeen = 0,
@@ -78,9 +75,13 @@ export const TableModalGameTableStats: Component<ModalGameTableStatsProps> = obs
 
   return (
     <SwipeModal
-      isVisible={visible}
-      onBackdropPress={visible && onCloseModal}
-      onModalHide={visible && onCloseModal}
+      isVisible={store.GameTableModal.showGameStats.isVisible}
+      onBackdropPress={() => {
+        store.GameTableModal.setShowGameStats({ isVisible: false })
+      }}
+      onModalHide={() => {
+        store.GameTableModal.setShowGameStats({ isVisible: false })
+      }}
       showHeader={false}
       horizontal={true}
       contentContainerStyle={styles.Container}
