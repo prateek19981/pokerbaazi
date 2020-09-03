@@ -83,7 +83,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     const store = useStores()
     const navigation = useNavigation()
     const numberOfSeats = 8 // TODO: Substitute this value with the actual number of seats
-    const [points, shiftSeats] = usePlayerPoints(numberOfSeats, 500)
+    const [points, shiftSeats, testPoints] = usePlayerPoints(numberOfSeats, 500)
     const [honourProgress, setHonourProgress] = useState<number>(75)
     const honourPreProgress = useRef(75).current
 
@@ -250,7 +250,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     )
 
     const openPlayerDetails = useCallback(
-      (seatId = 1) => {
+      (seatId) => {
         if (table.seatInfoDataList.length) {
           seatId = table.seatInfoDataList[0].seatId
           showHidePlayerDetails(tableId, seatId, table.seatId !== seatId)
@@ -312,6 +312,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
           <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
             <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
           </TouchableOpacity>
+          {/* {testPoints()} */}
         </View>
         <TableModalPlayerAction
           tableId={tableId}
