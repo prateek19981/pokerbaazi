@@ -2,7 +2,6 @@ import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from '
 
 import { Animated, Image, TouchableOpacity, View } from 'react-native'
 import { useStores } from '@models'
-import get from 'lodash/get'
 
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
@@ -30,7 +29,9 @@ export interface GameTableProps {
   index: number
   showHidePlayerDetails
   showHideBuyIn
+  onTableReady
 }
+
 //
 // const cardTempList = [
 //   { "cards": ["BK", "BK"], "userPositionId": 3 },
@@ -218,11 +219,11 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
 
         tableConnector.current.on('resetGameTable', resetGameTableConfig)
       }
-    // return () => {
-    //   if (table) {
-    //     tableConnector.current.removeAllListeners()
-    //   }
-    // }
+      // return () => {
+      //   if (table) {
+      //     tableConnector.current.removeAllListeners()
+      //   }
+      // }
     }, [tableId])
 
     const takeSeat = useCallback(
@@ -262,11 +263,11 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     return (
       <View style={styles.Container}>
         <View style={styles.TableContainer}>
-          <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'} />
+          <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'}/>
 
           <Animated.View style={styles.Animations}>
             {winnerComponents}
-            <AnimationOpenCards ref={refs.openCards} />
+            <AnimationOpenCards ref={refs.openCards}/>
             {seats.map((playerImage, seatId) => (
               <AnimatedPlayerImage
                 key={`image-${seatId}`}
@@ -287,9 +288,12 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
               userPositions={playerChips}
               bankPosition={bankPosition}
             />
-            <AnimationDealCards numberOfSeats={numberOfSeats} numberOfCards={2} userPositions={playerCards} ref={dealCardsRef} />
-            <AnimationTiming ref={timingRef} userPositions={seats} />
-            <AnimationDealer ref={dealerRef} dealPositions={dealers} />
+            <AnimationDealCards numberOfSeats={numberOfSeats}
+              numberOfCards={2}
+              userPositions={playerCards}
+              ref={dealCardsRef}/>
+            <AnimationTiming ref={timingRef} userPositions={seats}/>
+            <AnimationDealer ref={dealerRef} dealPositions={dealers}/>
           </Animated.View>
 
           <AnimatedCircularProgress
@@ -302,15 +306,16 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
             tintColor={colors.palette.yellowPC}
             backgroundColor={colors.palette.black1A}
           >
-            {() => <images.StarIcon style={styles.StarImage} />}
+            {() => <images.StarIcon style={styles.StarImage}/>}
           </AnimatedCircularProgress>
 
           <TouchableOpacity style={styles.ButtonHand} onPress={() => AudioPlayer.playSound('win')}>
-            <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
+            <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
-            <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
+          <TouchableOpacity style={styles.ButtonChat} onPress={() => {
+          }}>
+            <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
           </TouchableOpacity>
         </View>
         <TableModalPlayerAction

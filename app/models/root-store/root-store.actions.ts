@@ -5,7 +5,6 @@ import {
   saveUserDataAsync,
   SECURE_STORAGE_USER_DATA,
 } from '../../utils/store-user-data'
-import { Storage } from '@utils'
 import { Alert } from 'react-native'
 
 const MAX_GAME_TABLE_MODEL = 3
@@ -225,7 +224,7 @@ export const rootStoreActions = self => {
     index <= self.tableIds.length - 1 && self.tableIds.splice(index, 1)
   }
 
-  const handleJoinTable = flow(function*(roomId, tournamentId, serverId, lobbyId) {
+  const handleJoinTable = flow(function* (roomId, tournamentId, serverId, lobbyId) {
     try {
       setTableLoading(true)
       const tableConnectionId = self.getTableConnectorId(roomId, tournamentId, serverId, lobbyId)
@@ -243,7 +242,7 @@ export const rootStoreActions = self => {
     self.openTables.push(self.openTables[self.openTables.length - 1] + 1)
   }
 
-  const handleJoinSimilarTable = flow(function*() {
+  const handleJoinSimilarTable = flow(function* () {
     const table = Array.from(self.GameTables)[self.GameTables.size - 1][1]
     const similarTableId = yield table.getSimilarTable()
 
@@ -253,10 +252,18 @@ export const rootStoreActions = self => {
     } else {
       setTableLoading(false)
       self.removeOpenTables(self.openTables.length - 1)
-      console.log("Didn't find a similar table")
-      Alert.alert("Didn't find a similar table")
+      console.log('Didn\'t find a similar table')
+      Alert.alert('Didn\'t find a similar table')
     }
   })
+
+  const setActiveTableIndexes = array => {
+    self.activeTableIndexes = array
+  }
+
+  const setInactiveTableIndexes = array => {
+    self.inactiveTableIndexes = array
+  }
 
   return {
     login,

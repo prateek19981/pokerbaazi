@@ -2,11 +2,25 @@ import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { Image, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '@models'
+import { uniq } from 'lodash'
 import { Edge } from 'react-native-safe-area-context'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { styles } from './table-main.styles'
 import { colors, Icon } from '@theme'
-import Reanimated from 'react-native-reanimated'
+import Reanimated, {
+  abs,
+  add,
+  call,
+  cond,
+  divide,
+  floor,
+  lessThan,
+  neq,
+  round,
+  set,
+  sub,
+  useCode,
+} from 'react-native-reanimated'
 import { LobbyReconnectingLoader } from '@components'
 import { Device } from '@utils'
 
@@ -41,6 +55,110 @@ export interface TableMainProps {
   hideThemeSettings: () => void
   hideTableSettings: () => void
   hideTopUp: () => void
+}
+
+interface TabsProps {
+  state?: any
+  navigation?: any
+  position?: any
+  handleOpenTable?: (route: any) => void
+  handleJoinTable?: () => void
+}
+const table = 1
+
+const TableTabs: React.FunctionComponent<TabsProps> = props => {
+  const { state, navigation, position, handleOpenTable, handleJoinTable } = props
+  const store = useStores()
+
+  const updateTabStatus = useCallback(([value]) => {
+    function limit(v) {
+      v = Math.max(v, 0)
+      v = Math.min(state.routes.length - 1, v)
+      return v
+    }
+
+    let result = []
+
+    if (value % 1 === 0.5) {
+      const tableOne = Math.floor(value)
+      const tableTwo = Math.ceil(value)
+      result.push(limit(tableOne))
+      result.push(limit(tableTwo))
+      result = uniq(result)
+    } else {
+      result.push(limit(value))
+    }
+
+    console.log('Tab status changed: ', JSON.stringify(result))
+
+    // TODO: Update storage flags here: which game table is activated
+  }, [state])
+
+  const precision = 0.001
+
+  const main = useRef(new Reanimated.Value<number>(0)).current
+  const newMin = useRef(new Reanimated.Value<number>(0)).current
+  const newMax = useRef(new Reanimated.Value<number>(0)).current
+  const newMid = useRef(new Reanimated.Value<number>(0)).current
+  const oldMid = useRef(new Reanimated.Value<number>(0)).current
+
+  useCode(() => {
+    return [
+      set(main, position),
+      cond(lessThan(abs(sub(main, round(main))), precision), [
+        set(newMid, round(main)),
+      ], [
+        set(newMin, floor(main)),
+        set(newMax, add(newMin, 1)),
+        set(newMid, add(newMin, divide(sub(newMax, newMin), 2))),
+      ]),
+      cond(neq(newMid, oldMid), call([newMid], updateTabStatus)),
+      set(oldMid, newMid),
+    ]
+  }, [position])
+
+  return (
+    <View style={styles.TableTabs}>
+      {state.routes.map((route, index) => {
+        const isFocused = state.index === index
+        const range = state.routes.map((_, i) => i)
+
+        const opacity =
+          range.length <= 1
+            ? 1
+            : Reanimated.interpolate(position, {
+              inputRange: range,
+              outputRange: range.map(i => (i === index ? 1 : 0)),
+            })
+
+        return (
+          <TouchableOpacity
+            key={`tab-${index}`}
+            activeOpacity={1}
+            disabled={isFocused}
+            onPress={() => handleOpenTable(route)}
+            style={styles.TableTabsButton}
+          >
+            <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage} />
+            <Reanimated.Image
+              resizeMode={'contain'}
+              source={tableTabsButtonActive}
+              style={[styles.TableTabsButtonImage, { opacity }]}
+            />
+            <Text style={styles.TableTabsButtonTitle}>{`Table ${index + 1}`}</Text>
+          </TouchableOpacity>
+        )
+      })}
+
+      {state.routes.length < 3 && (
+        <TouchableOpacity style={styles.TableTabsButton} onPress={handleJoinTable}>
+          <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage} />
+          <Icon style={styles.TableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
+          <Text style={styles.TableTabsButtonJoinTitle}>Join Similar</Text>
+        </TouchableOpacity>
+      )}
+    </View>
+  )
 }
 
 export const TableMain: React.FunctionComponent<TableMainProps> = memo(
@@ -119,69 +237,69 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
       }
     }, [])
 
-    const renderTableTabs = props => {
-      const { state, navigation, position } = props
-
-      return (
-        <View style={styles.TableTabs}>
-          {state.routes.map((route, index) => {
-            const isFocused = state.index === index
-            const range = state.routes.map((_, i) => i)
-
-            const opacity =
-              range.length <= 1
-                ? 1
-                : Reanimated.interpolate(position, {
-                  inputRange: range,
-                  outputRange: range.map(i => (i === index ? 1 : 0)),
-                })
-
-            return (
-              <TouchableOpacity
-                key={`tab-${index}`}
-                activeOpacity={1}
-                disabled={isFocused}
-                onPress={() => handleOpenTable(route)}
-                style={styles.TableTabsButton}
-              >
-                <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage} />
-                <Reanimated.Image
-                  resizeMode={'contain'}
-                  source={tableTabsButtonActive}
-                  style={[styles.TableTabsButtonImage, { opacity }]}
-                />
-                <Text style={styles.TableTabsButtonTitle}>{`Table ${index + 1}`}</Text>
-              </TouchableOpacity>
-            )
-          })}
-
-          {state.routes.length < 3 && (
-            <TouchableOpacity style={styles.TableTabsButton} onPress={handleJoinTable}>
-              <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage} />
-              <Icon style={styles.TableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
-              <Text style={styles.TableTabsButtonJoinTitle}>Join Similar</Text>
-            </TouchableOpacity>
-          )}
-        </View>
-      )
-    }
+    // const renderTableTabs = props => {
+    //   const { state, navigation, position } = props
+    //
+    //   return (
+    //     <View style={styles.TableTabs}>
+    //       {state.routes.map((route, index) => {
+    //         const isFocused = state.index === index
+    //         const range = state.routes.map((_, i) => i)
+    //
+    //         const opacity =
+    //           range.length <= 1
+    //             ? 1
+    //             : Reanimated.interpolate(position, {
+    //               inputRange: range,
+    //               outputRange: range.map(i => (i === index ? 1 : 0)),
+    //             })
+    //
+    //         return (
+    //           <TouchableOpacity
+    //             key={`tab-${index}`}
+    //             activeOpacity={1}
+    //             disabled={isFocused}
+    //             onPress={() => handleOpenTable(route)}
+    //             style={styles.TableTabsButton}
+    //           >
+    //             <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage} />
+    //             <Reanimated.Image
+    //               resizeMode={'contain'}
+    //               source={tableTabsButtonActive}
+    //               style={[styles.TableTabsButtonImage, { opacity }]}
+    //             />
+    //             <Text style={styles.TableTabsButtonTitle}>{`Table ${index + 1}`}</Text>
+    //           </TouchableOpacity>
+    //         )
+    //       })}
+    //
+    //       {state.routes.length < 3 && (
+    //         <TouchableOpacity style={styles.TableTabsButton} onPress={handleJoinTable}>
+    //           <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage} />
+    //           <Icon style={styles.TableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
+    //           <Text style={styles.TableTabsButtonJoinTitle}>Join Similar</Text>
+    //         </TouchableOpacity>
+    //       )}
+    //     </View>
+    //   )
+    // }
 
     return (
       <View style={styles.Container}>
         <StatusBar hidden={true} />
 
-        <LobbyReconnectingLoader visible={store.isTableLoading} message={'Initializing...'} />
+        <LobbyReconnectingLoader visible={store.isTableLoading} message={'Initializing...'}/>
 
         <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
-          <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
+          <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={() => setShowGameStats(true)}>
-          <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+          <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
 
         {isFocus && (
-          <Tab.Navigator tabBar={renderTableTabs}>
+          <Tab.Navigator tabBar={TableTabs}>
             {store.openTables.map((id, index) => {
               return (
                 <Tab.Screen key={`table-${id}`} name={getTableName(id)}>
@@ -190,6 +308,8 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
                       index={index}
                       showHidePlayerDetails={showHidePlayerDetails}
                       showHideBuyIn={showHideBuyIn}
+                      onTableReady={() => {
+                      }}
                     />
                   )}
                 </Tab.Screen>
@@ -207,9 +327,9 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           opponent={showOpponentModal && showOpponentModal.isOpponent}
         />
 
-        <TableModalTheme visible={themeSettingsVisible} onCloseModal={hideThemeSettings} />
+        <TableModalTheme visible={themeSettingsVisible} onCloseModal={hideThemeSettings}/>
 
-        <TableModalSettings visible={tableSettingsVisible} onCloseModal={hideTableSettings} />
+        <TableModalSettings visible={tableSettingsVisible} onCloseModal={hideTableSettings}/>
 
         <TableModalGameTableStats
           visible={showGameStats}
@@ -217,7 +337,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           tableId={store.activeGameTableInfo.tableId}
         />
 
-        <TableModalTopup visible={topUpVisible} onCloseModal={hideTopUp} tableId={store.activeGameTableInfo.tableId} />
+        <TableModalTopup visible={topUpVisible} onCloseModal={hideTopUp} tableId={store.activeGameTableInfo.tableId}/>
 
         <TableModalTourneyRebuy
           visible={showBuyIn && showBuyIn.isVisible}

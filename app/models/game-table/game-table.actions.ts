@@ -1,6 +1,6 @@
 import * as TABLE_METHODS from './table-methods'
 import * as TABLE_EVENTS from './../animation-events'
-import { eventsWithAnimation, getDealerCards, getNumberOfCards, getWinnerSeatIndices } from './game-table.utils'
+import { getDealerCards, getNumberOfCards, getWinnerSeatIndices } from './game-table.utils'
 import { flow, getParent } from 'mobx-state-tree'
 import { RootStore } from '@models'
 import { TableConnector } from '@services'

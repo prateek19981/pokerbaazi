@@ -4,10 +4,11 @@ import { Device } from '@utils'
 import isNumber from 'lodash/isNumber'
 import AnimatedMath from 'react-native-animated-math'
 
-interface Coordinate{
+interface Coordinate {
   x: Animated.Value
   y: Animated.Value
 }
+
 interface PointsResultType {
   playerImage: Coordinate[]
   playerBadge: Coordinate[]
@@ -15,6 +16,7 @@ interface PointsResultType {
   playerChips: Coordinate[]
   playerDealer: Coordinate[]
 }
+
 const getDistanceBetweenPoints = (x1: number, y1: number, x2: number, y2: number) => {
   return Math.sqrt(Math.pow((x2 - x1), 2) + Math.pow((y2 - y1), 2))
 }
@@ -164,7 +166,7 @@ export const usePlayerPoints: (numberOfSeats: number, numberOfPoints?: number) =
     playerBadge: [],
     playerCards: [],
     playerChips: [],
-    playerDealer: []
+    playerDealer: [],
   }
   const { points, layout } = getEllipsePoints(145, 140, 150, 140, 200, Device.tableHeight / 600, numberOfPoints)
   const pointsFactor = numberOfPoints / 1000

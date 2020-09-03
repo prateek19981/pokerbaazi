@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
-import { Animated, Easing, Text, TouchableOpacity, TouchableWithoutFeedback, StyleSheet, View } from 'react-native'
+import { Animated, Easing, StyleSheet, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CheckBox, Header } from 'react-native-elements'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -138,8 +138,8 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
               <CheckBox
                 title={el.label}
                 textStyle={styles.SelectionTitle}
-                checkedIcon={<Icon name={'radio-checked'} size={20} color={colors.palette.blue04} />}
-                uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.blue04} />}
+                checkedIcon={<Icon name={'radio-checked'} size={20} color={colors.palette.blue04}/>}
+                uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.blue04}/>}
                 checkedColor={colors.palette.blue04}
                 uncheckedColor={colors.palette.blue04}
                 checked={el.value === form.sortBy}
@@ -167,8 +167,8 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
               onPress={() => updateValue('format', !isSelected, item.key)}
             >
               <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04} />}
-                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04} />}
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04}/>}
+                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
                 checked={isSelected}
                 onPress={() => updateValue('format', !isSelected, item.key)}
                 containerStyle={styles.CheckBoxContainerStyle}
@@ -197,8 +197,8 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
               onPress={() => updateValue('gameType', !isSelected, key)}
             >
               <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04} />}
-                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04} />}
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04}/>}
+                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
                 checked={isSelected}
                 onPress={() => updateValue('gameType', !isSelected, key)}
                 containerStyle={styles.CheckBoxContainerStyle}
@@ -250,7 +250,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
 
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
-      <Icon name={'header-cross'} size={28} color={colors.palette.white} />
+      <Icon name={'header-cross'} size={28} color={colors.palette.white}/>
     </TouchableOpacity>
   )
 
@@ -280,8 +280,8 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
               onPress={() => updateValue('category', !isSelected, item.key)}
             >
               <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04} />}
-                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04} />}
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04}/>}
+                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
                 checked={isSelected}
                 onPress={() => updateValue('category', !isSelected, item.key)}
                 containerStyle={styles.CheckBoxContainerStyle}

@@ -4,7 +4,6 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { Device } from '@utils'
-import { useNavigation } from '@react-navigation/native'
 
 import { TableDrawerProps } from './table-drawer.props'
 import { styles } from './table-drawer.styles'
@@ -221,9 +220,9 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
               </TouchableOpacity>
             )
           })}
-        <Divider style={styles.Divider} />
+        <Divider style={styles.Divider}/>
         <TouchableOpacity onPress={exitTableHandler} style={styles.Button}>
-          <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
+          <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20}/>
           <Text style={styles.MenuItemText}>Exit</Text>
         </TouchableOpacity>
       </ScrollView>
