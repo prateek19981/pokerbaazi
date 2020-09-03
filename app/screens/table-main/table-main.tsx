@@ -299,7 +299,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
         </TouchableOpacity>
 
         {isFocus && (
-          <Tab.Navigator tabBar={TableTabs}>
+          <Tab.Navigator tabBar={props => <TableTabs {...props} />}>
             {store.openTables.map((id, index) => {
               return (
                 <Tab.Screen key={`table-${id}`} name={getTableName(id)}>
