@@ -6,6 +6,7 @@ import { GameTableModel } from '../game-table'
 import { rootStoreActions } from './root-store.actions'
 import { rootStoreViews } from './root-store.views'
 import { GameTableModalsModel } from '../game-table-modals'
+import { OpenGameTableModel } from '../open-game-tables'
 
 const ActiveTableInfoModel = types.model('ActiveTableInfo', {
   tableId: types.string,
@@ -26,15 +27,10 @@ export const RootStoreModel = types
     userId: -1,
     loginError: '',
     appState: false,
-    activeGameTableInfo: types.optional(ActiveTableInfoModel, { tableId: '', tableIndex: 0 }),
-    isTableLoading: true,
-    openTables: types.optional(types.array(types.number), [1]),
-    tableIds: types.optional(types.array(types.string), []),
     UserInfoStore: types.optional(UserInformationModel, {}),
     CashGameStore: types.optional(CashGamesModel, {}),
     TourneyStore: types.optional(TourneysModel, {}),
-    GameTables: types.map(GameTableModel),
-    GameTableModal: types.optional(GameTableModalsModel, {}),
+    OpenGameTables: types.optional(OpenGameTableModel, {}),
   })
   .views(rootStoreViews)
   .actions(rootStoreActions)

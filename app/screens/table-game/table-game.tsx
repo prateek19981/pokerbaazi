@@ -90,8 +90,8 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     const honourPreProgress = useRef(75).current
 
     const tableConnector = useRef(null)
-    const tableId = index <= store.tableIds.length - 1 && store.tableIds[index]
-    const table = store.GameTables.get(tableId)
+    const tableId = index <= store.OpenGameTables.tableIds.length - 1 && store.OpenGameTables.tableIds[index]
+    const table = store.OpenGameTables.GameTables.get(tableId)
     const dealCardsRef = useRef(null)
     const timingRef = useRef(null)
     const winnerRefs = useRef([])
@@ -100,7 +100,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
 
     // ==================== DEMO
     useFocusEffect(() => {
-      tableId && store.setActiveGameTableInfo({ tableId: tableId.toString(), tableIndex: index })
+      tableId && store.OpenGameTables.setActiveGameTableInfo({ tableId: tableId.toString(), tableIndex: index })
     })
 
     const seats = points.playerImage
@@ -174,7 +174,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
       const openCards = []
       winnerInfo.forEach(winner => {
         winnerRefs.current[winner.seatId] &&
-        winnerRefs.current[winner.seatId].startWinnerAnimation(0, winner.seatId, winner.amount)
+          winnerRefs.current[winner.seatId].startWinnerAnimation(0, winner.seatId, winner.amount)
         openCards.push({
           seatId: winner.seatId,
           cards: winner.userCards,
@@ -227,16 +227,16 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     }, [tableId])
 
     const takeSeat = seatId => {
-      store.GameTableModal.setShowBuyIn({
-        tableId: store.activeGameTableInfo.tableId,
+      store.OpenGameTables.GameTableModal.setShowBuyIn({
+        tableId: store.OpenGameTables.activeGameTableInfo.tableId,
         isVisible: true,
         seatId,
       })
     }
 
     const openPlayerNotesModal = seatId => {
-      store.GameTableModal.setShowOpponentModal({
-        tableId: store.activeGameTableInfo.tableId,
+      store.OpenGameTables.GameTableModal.setShowOpponentModal({
+        tableId: store.OpenGameTables.activeGameTableInfo.tableId,
         isVisible: true,
         seatId,
         isOpponent: seatId === table.seatId,
@@ -259,7 +259,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     )
 
     const openPlayerDetails = useCallback(
-      (seatId) => {
+      seatId => {
         if (table.seatInfoDataList.length) {
           seatId = table.seatInfoDataList[0].seatId
           showHidePlayerDetails(tableId, seatId, table.seatId !== seatId)
@@ -271,7 +271,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     return (
       <View style={styles.Container}>
         <View style={styles.TableContainer}>
-          <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'}/>
+          <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'} />
 
           <Animated.View style={styles.Animations}>
             {/* {winnerComponents}
@@ -318,12 +318,11 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
           </AnimatedCircularProgress> */}
 
           <TouchableOpacity style={styles.ButtonHand} onPress={() => AudioPlayer.playSound('win')}>
-            <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
+            <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.ButtonChat} onPress={() => {
-          }}>
-            <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
+          <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
+            <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
           </TouchableOpacity>
           {/* {testPoints()} */}
         </View>

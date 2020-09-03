@@ -64,28 +64,31 @@ const TableTabs: React.FunctionComponent<TabsProps> = props => {
   const { state, navigation, position, handleOpenTable, handleJoinTable } = props
   // const store = useStores()
 
-  const updateTabStatus = useCallback(([value]) => {
-    function limit(v) {
-      v = Math.max(v, 0)
-      v = Math.min(state.routes.length - 1, v)
-      return v
-    }
+  const updateTabStatus = useCallback(
+    ([value]) => {
+      function limit(v) {
+        v = Math.max(v, 0)
+        v = Math.min(state.routes.length - 1, v)
+        return v
+      }
 
-    let result = []
+      let result = []
 
-    if (value % 1 === 0.5) {
-      const tableOne = Math.floor(value)
-      const tableTwo = Math.ceil(value)
-      result.push(limit(tableOne))
-      result.push(limit(tableTwo))
-      result = uniq(result)
-    } else {
-      result.push(limit(value))
-    }
+      if (value % 1 === 0.5) {
+        const tableOne = Math.floor(value)
+        const tableTwo = Math.ceil(value)
+        result.push(limit(tableOne))
+        result.push(limit(tableTwo))
+        result = uniq(result)
+      } else {
+        result.push(limit(value))
+      }
 
-    // TODO: Update storage flags here: which game table is activated
-    console.log('Tab status changed: ', JSON.stringify(result))
-  }, [state])
+      // TODO: Update storage flags here: which game table is activated
+      console.log('Tab status changed: ', JSON.stringify(result))
+    },
+    [state],
+  )
 
   const precision = 0.001
 
@@ -98,13 +101,15 @@ const TableTabs: React.FunctionComponent<TabsProps> = props => {
   useCode(() => {
     return [
       set(main, position),
-      cond(lessThan(abs(sub(main, round(main))), precision), [
-        set(newMid, round(main)),
-      ], [
-        set(newMin, floor(main)),
-        set(newMax, add(newMin, 1)),
-        set(newMid, add(newMin, divide(sub(newMax, newMin), 2))),
-      ]),
+      cond(
+        lessThan(abs(sub(main, round(main))), precision),
+        [set(newMid, round(main))],
+        [
+          set(newMin, floor(main)),
+          set(newMax, add(newMin, 1)),
+          set(newMid, add(newMin, divide(sub(newMax, newMin), 2))),
+        ],
+      ),
       cond(neq(newMid, oldMid), call([newMid], updateTabStatus)),
       set(oldMid, newMid),
     ]
@@ -183,15 +188,15 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     }
 
     const handleJoinTable = async () => {
-      if (store.openTables.length < 3) {
-        store.setTableLoading(true)
+      if (store.OpenGameTables.openTables.length < 3) {
+        store.OpenGameTables.setTableLoading(true)
         requestAnimationFrame(() => {
-          store.addTabsOnGameTable()
+          store.OpenGameTables.addTabsOnGameTable()
         })
-        if (store.openTables.length > 1) {
-        // navigation.navigate(`Table-${store.openTables[store.openTables.length - 1]}`)
+        if (store.OpenGameTables.openTables.length > 1) {
+          // navigation.navigate(`Table-${store.openTables[store.openTables.length - 1]}`)
         }
-        await store.handleJoinSimilarTable()
+        await store.OpenGameTables.handleJoinSimilarTable()
       }
     }
 
@@ -211,39 +216,42 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     useEffect(() => {
       const unsubscribe = navigation.addListener('focus', () => {
         (async () => {
-          await store.handleJoinTable(roomId, tournamentId, serverId, lobbyId)
+          await store.OpenGameTables.handleJoinTable(roomId, tournamentId, serverId, lobbyId)
           setFocus(true)
         })()
       })
 
       return () => {
         unsubscribe()
-        store.resetGameTables()
+        store.OpenGameTables.resetGameTables()
       }
     }, [])
 
     return (
       <View style={styles.Container}>
-        <StatusBar hidden={true}/>
+        <StatusBar hidden={true} />
 
         {/* <LobbyReconnectingLoader visible={store.isTableLoading} message={'Initializing...'}/> */}
 
         <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
-          <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
 
         <TouchableOpacity
           style={styles.TableTopMenuButtonStat}
           onPress={() =>
-            store.GameTableModal.setShowGameStats({ tableId: store.activeGameTableInfo.tableId, isVisible: true })
+            store.OpenGameTables.GameTableModal.setShowGameStats({
+              tableId: store.OpenGameTables.activeGameTableInfo.tableId,
+              isVisible: true,
+            })
           }
         >
-          <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
 
         {isFocus && (
           <Tab.Navigator tabBar={props => <TableTabs {...props} />}>
-            {store.openTables.map((id, index) => {
+            {store.OpenGameTables.openTables.map((id, index) => {
               return (
                 <Tab.Screen key={`table-${id}`} name={getTableName(id)}>
                   {() => (
@@ -251,8 +259,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
                       index={index}
                       showHidePlayerDetails={showHidePlayerDetails}
                       showHideBuyIn={showHideBuyIn}
-                      onTableReady={() => {
-                      }}
+                      onTableReady={() => {}}
                     />
                   )}
                 </Tab.Screen>
@@ -272,7 +279,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
         {/* <TableModalTopup /> */}
 
         {/* <TableModalTourneyRebuy /> */}
-
       </View>
     )
-  }))
+  }),
+)

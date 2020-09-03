@@ -52,8 +52,8 @@ export const TableModalSettings: React.FunctionComponent = observer(() => {
     await saveTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS, tableSettings)
   }
   useEffect(() => {
-    (async () => {
-      if (store.GameTableModal.showTableSettings) {
+    ;(async () => {
+      if (store.OpenGameTables.GameTableModal.showTableSettings) {
         saveEnabled.current = true
         const tableSettings = await getTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS)
         if (tableSettings) {
@@ -70,7 +70,7 @@ export const TableModalSettings: React.FunctionComponent = observer(() => {
         }
       }
     })()
-  }, [store.GameTableModal.showTableSettings])
+  }, [store.OpenGameTables.GameTableModal.showTableSettings])
 
   const toggle = item => {
     buttons[item][1](!buttons[item][0])
@@ -86,12 +86,12 @@ export const TableModalSettings: React.FunctionComponent = observer(() => {
   }
   return (
     <SwipeModal
-      isVisible={store.GameTableModal.showTableSettings}
+      isVisible={store.OpenGameTables.GameTableModal.showTableSettings}
       onBackdropPress={() => {
-        store.GameTableModal.setShowTableSettings(false)
+        store.OpenGameTables.GameTableModal.setShowTableSettings(false)
       }}
       onModalHide={() => {
-        store.GameTableModal.setShowTableSettings(false)
+        store.OpenGameTables.GameTableModal.setShowTableSettings(false)
       }}
       showHeader={false}
       containerStyle={styles.Modal}

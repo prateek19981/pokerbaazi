@@ -5,9 +5,6 @@ import {
   saveUserDataAsync,
   SECURE_STORAGE_USER_DATA,
 } from '../../utils/store-user-data'
-import { Alert } from 'react-native'
-
-const MAX_GAME_TABLE_MODEL = 3
 
 export const rootStoreActions = self => {
   const setData = (data: any) => {
@@ -144,30 +141,6 @@ export const rootStoreActions = self => {
     }
   })
 
-  const getTableConnectorId = (roomId, tournamentId, serverId, lobbyId) => {
-    const tableConnector = self.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
-    return tableConnector ? tableConnector.getId() : null
-  }
-
-  const initializeGameTable = flow(function*(tableConnectorId, roomId, tournamentId, serverId, lobbyId) {
-    if (!self.GameTables.has(tableConnectorId.toString())) {
-      self.GameTables.set(tableConnectorId, { roomId, tournamentId, serverId, lobbyId, identifier: tableConnectorId })
-      self.GameTables.get(tableConnectorId).responseHandler()
-      yield self.GameTables.get(tableConnectorId).init()
-    }
-  })
-
-  const createGameTableConnection = flow(function*(roomId, tournamentId, serverId, lobbyId) {
-    if (self.GameTables.size <= MAX_GAME_TABLE_MODEL) {
-      const tableConnectorId = getTableConnectorId(roomId, tournamentId, serverId, lobbyId)
-      yield initializeGameTable(tableConnectorId, roomId, tournamentId, serverId, lobbyId)
-      return tableConnectorId
-    } else {
-      console.warn('Already created 3 game table model !')
-      return null
-    }
-  })
-
   const setAutoLogout = flow(function*() {
     self.setData({
       sessionId: '',
@@ -183,80 +156,9 @@ export const rootStoreActions = self => {
     getEnv(self).removeLobbyConnector()
   })
 
-  const removeGameTableConnection = tableKeyHash => {
-    if (self.lobbyConnector) {
-      const tableConnector = self.lobbyConnector.getTableConnectorById(tableKeyHash)
-
-      if (tableConnector) {
-        tableConnector.removeAllListeners()
-        self.lobbyConnector.removeTableConnector(tableConnector)
-        self.GameTables.delete(tableKeyHash)
-      }
-    }
-  }
-
-  const resetGameTables = () => {
-    if (self.GameTables.size > 0) {
-      Array.from(self.GameTables).forEach(model => self.removeGameTableConnection(Number(model[0])))
-      self.tableIds = []
-      self.openTables = [1]
-    }
-  }
-
   const setAppState = value => {
     self.appState = value
   }
-
-  const setActiveGameTableInfo = value => {
-    self.activeGameTableInfo = value
-  }
-
-  const removeTableIds = (tableId: string) => {
-    self.tableIds = self.tableIds.filter(id => id !== tableId)
-  }
-
-  const setTableLoading = loading => {
-    self.isTableLoading = loading
-  }
-
-  const removeOpenTables = index => {
-    self.openTables.splice(index, 1)
-    index <= self.tableIds.length - 1 && self.tableIds.splice(index, 1)
-  }
-
-  const handleJoinTable = flow(function* (roomId, tournamentId, serverId, lobbyId) {
-    try {
-      setTableLoading(true)
-      const tableConnectionId = self.getTableConnectorId(roomId, tournamentId, serverId, lobbyId)
-      self.tableIds.push(tableConnectionId.toString())
-      yield self.initializeGameTable(tableConnectionId, roomId, tournamentId, serverId, lobbyId)
-      setTableLoading(false)
-    } catch (error) {
-      setTableLoading(false)
-      console.error('Error at handleJoinTable: ', error)
-    }
-  })
-
-  const addTabsOnGameTable = () => {
-    // setTableLoading(true)
-    self.openTables.push(self.openTables[self.openTables.length - 1] + 1)
-  }
-
-  const handleJoinSimilarTable = flow(function*() {
-    if (self.openTables.length > 0 && self.openTables.length < 3) {
-      const table = Array.from(self.GameTables)[self.GameTables.size - 1][1]
-      const similarTableId = yield table.getSimilarTable()
-
-      if (similarTableId) {
-        self.tableIds.push(similarTableId.toString())
-        setTableLoading(false)
-      } else {
-        setTableLoading(false)
-        self.removeOpenTables(self.openTables.length - 1)
-        Alert.alert("Didn't find a similar table")
-      }
-    }
-  })
 
   const setActiveTableIndexes = array => {
     self.activeTableIndexes = array
@@ -271,20 +173,8 @@ export const rootStoreActions = self => {
     checkSession,
     logout,
     setAutoLogout,
-    createGameTableConnection,
-    initializeGameTable,
-    handleJoinTable,
-    handleJoinSimilarTable,
     setData,
     setLoginError,
-    removeGameTableConnection,
-    getTableConnectorId,
-    resetGameTables,
     setAppState,
-    setActiveGameTableInfo,
-    removeTableIds,
-    removeOpenTables,
-    addTabsOnGameTable,
-    setTableLoading,
   }
 }

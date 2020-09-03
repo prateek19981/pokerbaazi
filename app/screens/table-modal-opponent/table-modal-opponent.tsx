@@ -60,7 +60,7 @@ export const TableModalOpponent: Component = observer(() => {
     isOpponent: false,
   })
 
-  const gameTable = store.GameTables.get(store.GameTableModal.showOpponentModal.tableId)
+  const gameTable = store.OpenGameTables.GameTables.get(store.OpenGameTables.GameTableModal.showOpponentModal.tableId)
   const playerNotes = gameTable && gameTable.playerNotes
 
   const { userNickName, userLevelText, avatarId, isOpponent } = playerData
@@ -73,19 +73,21 @@ export const TableModalOpponent: Component = observer(() => {
   }
 
   useEffect(() => {
-    store.GameTableModal.showOpponentModal.isOpponent && opponentHandler()
-    if (store.GameTableModal.showOpponentModal.isOpponent) {
+    store.OpenGameTables.GameTableModal.showOpponentModal.isOpponent && opponentHandler()
+    if (store.OpenGameTables.GameTableModal.showOpponentModal.isOpponent) {
       const player =
         gameTable &&
-        gameTable.seatInfoDataList.find(item => item.seatId === store.GameTableModal.showOpponentModal.seatId)
+        gameTable.seatInfoDataList.find(
+          item => item.seatId === store.OpenGameTables.GameTableModal.showOpponentModal.seatId,
+        )
       setPlayerData({
         userNickName: player && player.userName,
         userLevelText: (player && player.level) || '-',
         avatarId: player && player.avatarId,
-        isOpponent: store.GameTableModal.showOpponentModal.isOpponent,
+        isOpponent: store.OpenGameTables.GameTableModal.showOpponentModal.isOpponent,
       })
     }
-  }, [gameTable, store.GameTableModal.showOpponentModal.isOpponent])
+  }, [gameTable, store.OpenGameTables.GameTableModal.showOpponentModal.isOpponent])
 
   const colorActiveHandler = () => {
     const color = colorLiterals.find(item => item.colorId === colorActive)
@@ -275,12 +277,12 @@ export const TableModalOpponent: Component = observer(() => {
 
   return inputPopup !== true ? (
     <SwipeModal
-      isVisible={store.GameTableModal.showOpponentModal.isVisible}
+      isVisible={store.OpenGameTables.GameTableModal.showOpponentModal.isVisible}
       onBackdropPress={() => {
-        store.GameTableModal.setShowOpponentModal({ isVisible: false })
+        store.OpenGameTables.GameTableModal.setShowOpponentModal({ isVisible: false })
       }}
       onModalHide={() => {
-        store.GameTableModal.setShowOpponentModal({ isVisible: false })
+        store.OpenGameTables.GameTableModal.setShowOpponentModal({ isVisible: false })
       }}
       showHeader={false}
     >

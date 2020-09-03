@@ -36,14 +36,15 @@ export const TableModalTourneyRebuy: Component = observer(() => {
   const timer = useRef(null)
   const store = useStores()
   const navigation = useNavigation()
-  const gameTable = store.GameTables.get(store.GameTableModal.showBuyIn.tableId)
+  const gameTable = store.OpenGameTables.GameTables.get(store.OpenGameTables.GameTableModal.showBuyIn.tableId)
   const { minBuyIn, maxBuyIn, balance, reserveTimer, smallBlind, bigBlind, isReserved, reserveSeatActionMessage } =
     gameTable || {}
 
   const resetTimer = () => {
     setCountDown(0)
     timer.current && clearInterval(timer.current)
-    store.GameTableModal.showBuyIn.isVisible && store.GameTableModal.setShowBuyIn({ isVisible: false })
+    store.OpenGameTables.GameTableModal.showBuyIn.isVisible &&
+      store.OpenGameTables.GameTableModal.setShowBuyIn({ isVisible: false })
   }
 
   const setSliderValue = (value: number) => {
@@ -88,17 +89,21 @@ export const TableModalTourneyRebuy: Component = observer(() => {
   }, [reserveTimer, reserveSeatActionMessage])
 
   useEffect(() => {
-    if (!store.GameTableModal.showBuyIn.isVisible) {
+    if (!store.OpenGameTables.GameTableModal.showBuyIn.isVisible) {
       resetTimer()
     } else {
-      const table = store.GameTables.get(store.activeGameTableInfo.tableId)
-      table.reserveSeat(store.GameTableModal.showBuyIn.seatId, true)
+      const table = store.OpenGameTables.GameTables.get(store.OpenGameTables.activeGameTableInfo.tableId)
+      table.reserveSeat(store.OpenGameTables.GameTableModal.showBuyIn.seatId, true)
     }
-  }, [store.GameTableModal.showBuyIn.isVisible])
+  }, [store.OpenGameTables.GameTableModal.showBuyIn.isVisible])
 
   const onPressBuyIn = async () => {
     try {
-      await gameTable.joinGame(store.GameTableModal.showBuyIn.seatId, +sliderContent, itemsList[1].isActive)
+      await gameTable.joinGame(
+        store.OpenGameTables.GameTableModal.showBuyIn.seatId,
+        +sliderContent,
+        itemsList[1].isActive,
+      )
       resetTimer()
     } catch (error) {
       console.error('Error at joinPlayerHandler: ', error)
@@ -107,9 +112,9 @@ export const TableModalTourneyRebuy: Component = observer(() => {
 
   return (
     <SwipeModal
-      isVisible={store.GameTableModal.showBuyIn.isVisible}
-      onBackdropPress={store.GameTableModal.showBuyIn.isVisible && resetTimer}
-      onModalHide={store.GameTableModal.showBuyIn.isVisible && resetTimer}
+      isVisible={store.OpenGameTables.GameTableModal.showBuyIn.isVisible}
+      onBackdropPress={store.OpenGameTables.GameTableModal.showBuyIn.isVisible && resetTimer}
+      onModalHide={store.OpenGameTables.GameTableModal.showBuyIn.isVisible && resetTimer}
       showHeader={false}
       containerStyle={{ justifyContent: 'flex-end' }}
     >
@@ -233,7 +238,7 @@ export const TableModalTourneyRebuy: Component = observer(() => {
             <Button
               title={'OK'}
               onPress={() => {
-                store.GameTableModal.setShowBuyIn({ isVisible: false })
+                store.OpenGameTables.GameTableModal.setShowBuyIn({ isVisible: false })
               }}
             />
           </View>

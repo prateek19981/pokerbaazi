@@ -12,7 +12,7 @@ export const TableModalPlayerRaiseAction: React.FunctionComponent<TableModalPlay
   observer(props => {
     const { tableId, visible, maxValue, minValue, duration, onCloseModal, onRaisePress } = props
     const store = useStores()
-    const gameTable = tableId && store.GameTables.get(tableId)
+    const gameTable = tableId && store.OpenGameTables.GameTables.get(tableId)
     const raiseStep = gameTable ? gameTable.bigBlind || 1 : 1
     const [raiseValue, setRaiseValue] = useState(minValue)
     const [editEnabled, setEditEnabled] = useState(false)
@@ -21,9 +21,11 @@ export const TableModalPlayerRaiseAction: React.FunctionComponent<TableModalPlay
     useEffect(() => {
       setRaiseValue(minValue)
     }, [visible])
+
     useEffect(() => {
       if (maxValue && minValue === maxValue) setRaiseValue(maxValue)
     }, [minValue, maxValue])
+
     const onRaiseRequest = () => {
       gameTable.gameRaiseAction(raiseValue)
       onRaisePress && onRaisePress()

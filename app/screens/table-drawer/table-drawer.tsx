@@ -32,8 +32,8 @@ const stepAwayItems = {
 export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(props => {
   const { navigation } = props
   const rootStore = useStores()
-  const table = rootStore.GameTables.get(rootStore.activeGameTableInfo.tableId)
-  const activeGameTableId = rootStore.activeGameTableInfo.tableId
+  const table = rootStore.OpenGameTables.GameTables.get(rootStore.OpenGameTables.activeGameTableInfo.tableId)
+  const activeGameTableId = rootStore.OpenGameTables.activeGameTableInfo.tableId
   const [isShowDropDown, triggerDropDown] = useState(false)
   const isTournament = false
   const isOFC = false
@@ -53,13 +53,13 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
   const exitTableHandler = async () => {
     navigation.closeDrawer()
     try {
-      const tableId = toJS(rootStore.activeGameTableInfo.tableId)
-      const tableIndex = toJS(rootStore.activeGameTableInfo.tableIndex)
+      const tableId = toJS(rootStore.OpenGameTables.activeGameTableInfo.tableId)
+      const tableIndex = toJS(rootStore.OpenGameTables.activeGameTableInfo.tableIndex)
       if (tableId) {
-        const table = rootStore.GameTables.get(tableId)
+        const table = rootStore.OpenGameTables.GameTables.get(tableId)
         table && (await table.quit())
-        rootStore.removeGameTableConnection(Number(tableId))
-        if (rootStore.openTables.length > 1) rootStore.removeOpenTables(tableIndex)
+        rootStore.OpenGameTables.removeGameTableConnection(Number(tableId))
+        if (rootStore.OpenGameTables.openTables.length > 1) rootStore.OpenGameTables.removeOpenTables(tableIndex)
         else navigation.navigate('LobbyNavigator')
       }
     } catch (error) {
@@ -69,7 +69,7 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
 
   const onThemeSettingsPress = () => {
     navigation.closeDrawer()
-    rootStore.GameTableModal.setShowThemeSettings(true)
+    rootStore.OpenGameTables.GameTableModal.setShowThemeSettings(true)
   }
 
   const leaveSeatHandler = () => {
@@ -79,13 +79,13 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
 
   const onTableSettingsPress = () => {
     navigation.closeDrawer()
-    rootStore.GameTableModal.setShowTableSettings(true)
+    rootStore.OpenGameTables.GameTableModal.setShowTableSettings(true)
     // showTableSettings && showTableSettings()
   }
 
   const onTopUpPress = () => {
     navigation.closeDrawer()
-    rootStore.GameTableModal.setShowTopup(true)
+    rootStore.OpenGameTables.GameTableModal.setShowTopup(true)
   }
 
   const updateStepAwayData = (type, sitOut: boolean) => {
@@ -221,9 +221,9 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
               </TouchableOpacity>
             )
           })}
-        <Divider style={styles.Divider}/>
+        <Divider style={styles.Divider} />
         <TouchableOpacity onPress={exitTableHandler} style={styles.Button}>
-          <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20}/>
+          <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
           <Text style={styles.MenuItemText}>Exit</Text>
         </TouchableOpacity>
       </ScrollView>

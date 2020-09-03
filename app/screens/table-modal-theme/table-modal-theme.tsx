@@ -65,7 +65,8 @@ export const TableModalTheme: Component = observer(() => {
     await Storage.save('themeItemsList', themeItemsList, true)
     await Storage.save('cardsItemsList', cardsItemsList, true)
     await Storage.save('cardBackItemsList', cardBackItemsList, true)
-    store.GameTableModal.showThemeSettings && store.GameTableModal.setShowThemeSettings(false)
+    store.OpenGameTables.GameTableModal.showThemeSettings &&
+      store.OpenGameTables.GameTableModal.setShowThemeSettings(false)
   }
 
   const resetThemes = async () => {
@@ -219,12 +220,12 @@ export const TableModalTheme: Component = observer(() => {
 
   return (
     <SwipeModal
-      isVisible={store.GameTableModal.showThemeSettings}
+      isVisible={store.OpenGameTables.GameTableModal.showThemeSettings}
       onBackdropPress={() => {
-        store.GameTableModal.setShowThemeSettings(false)
+        store.OpenGameTables.GameTableModal.setShowThemeSettings(false)
       }}
       onModalHide={() => {
-        store.GameTableModal.setShowThemeSettings(false)
+        store.OpenGameTables.GameTableModal.setShowThemeSettings(false)
       }}
       showHeader={false}
       containerStyle={styles.Modal}

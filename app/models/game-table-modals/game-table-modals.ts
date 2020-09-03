@@ -19,11 +19,11 @@ const GameTableModalsCommonModel = types.model('GameTableModalsCommon').props({ 
 export const GameTableModalsModel = types
   .model('GameTableModals')
   .props({
-    showOpponentModal: types.optional(OpponentModalModel, {}),
     showThemeSettings: false,
     showTableSettings: false,
-    showGameStats: types.optional(GameTableModalsCommonModel, {}),
     showTopup: false,
+    showOpponentModal: types.optional(OpponentModalModel, {}),
+    showGameStats: types.optional(GameTableModalsCommonModel, {}),
     showBuyIn: types.optional(BuyInModalModel, {}),
   })
   .actions(self => ({
