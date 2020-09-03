@@ -72,7 +72,8 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     const { index, showHidePlayerDetails, showHideBuyIn } = props
     const store = useStores()
     const navigation = useNavigation()
-    const points = usePlayerPoints(8) // TODO: Substitute this value with the actual number of seats
+    const numberOfSeats = 8 // TODO: Substitute this value with the actual number of seats
+    const [points, shiftSeats] = usePlayerPoints(numberOfSeats, 500)
     const [honourProgress, setHonourProgress] = useState<number>(75)
     const honourPreProgress = useRef(75).current
 
@@ -90,9 +91,11 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
       tableId && store.setActiveGameTableInfo({ tableId: tableId.toString(), tableIndex: index })
     })
 
-    const seats = points.map(p => p.playerImage)
-    const dealers = points.map(p => p.playerDealer)
-    const playerCards = points.map(p => p.playerCards)
+    const seats = points.playerImage
+    const dealers = points.playerDealer
+    const playerCards = points.playerCards
+    const playerChips = points.playerChips
+    const playerBadge = points.playerBadge
 
     const {
       dataEvents,
@@ -213,6 +216,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
 
     const takeSeat = useCallback(
       seatId => {
+        // shiftSeats(seatId)
         table.reserveSeat(seatId, true)
         showHideBuyIn(seatId, true)
       },
@@ -252,7 +256,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
           <Animated.View style={styles.Animations}>
             {winnerComponents}
             <AnimationOpenCards ref={refs.openCards} />
-            {points.map(({ playerImage }, seatId) => (
+            {seats.map((playerImage, seatId) => (
               <AnimatedPlayerImage
                 key={`image-${seatId}`}
                 ref={ref => refs.playerImages.set(ref, seatId)}
@@ -260,19 +264,19 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
                 onPress={() => takeSeat(seatId)}
               />
             ))}
-            {points.map(({ playerBadge }, seatId) => (
+            {playerBadge.map((badge, seatId) => (
               <AnimatedPlayerBadge
                 key={`badge-${seatId}`}
                 ref={ref => refs.playerBadges.set(ref, seatId)}
-                position={playerBadge}
+                position={badge}
               />
             ))}
             <AnimationMoveChips
               ref={refs.moveChips}
-              userPositions={points.map(({ playerChips }) => playerChips)}
+              userPositions={playerChips}
               bankPosition={bankPosition}
             />
-            <AnimationDealCards numberOfSeats={8} numberOfCards={2} userPositions={playerCards} ref={dealCardsRef} />
+            <AnimationDealCards numberOfSeats={numberOfSeats} numberOfCards={2} userPositions={playerCards} ref={dealCardsRef} />
             <AnimationTiming ref={timingRef} userPositions={seats} />
             <AnimationDealer ref={dealerRef} dealPositions={dealers} />
           </Animated.View>

@@ -71,20 +71,27 @@ const getLineCoordinates = (xs: number, ys: number, xl: number, yl: number, step
   return points
 }
 
-export const getEllipsePoints = (a1: number, b1: number, a2: number, b2: number, distance: number, factor = 1) => {
+export const getEllipsePoints = (
+  a1: number,
+  b1: number,
+  a2: number,
+  b2: number,
+  distance: number,
+  factor = 1,
+  numberOfPoints = 1000,
+) => {
   a1 = a1 * factor
   b1 = b1 * factor
   a2 = a2 * factor
   b2 = b2 * factor
   distance = distance * factor
 
-  const MAX_POSITIONS = 1000
   const verticalOffset = distance / 2
   const topEllipse = getEllipseDimensionsCoordinates(a1, b1, 0, verticalOffset - b1)
   const bottomEllipse = getEllipseDimensionsCoordinates(a2, b2, 0, verticalOffset - b2)
   const lineLength = Math.round(getDistanceBetweenPoints(a1, 0, a2, distance))
   const perimeter = (topEllipse.totalLength * 2) + (bottomEllipse.totalLength * 2) + (lineLength * 2)
-  const step = perimeter / MAX_POSITIONS
+  const step = perimeter / numberOfPoints
   const points = []
 
   let offset = 0
@@ -117,17 +124,19 @@ export const getEllipsePoints = (a1: number, b1: number, a2: number, b2: number,
   )
 
   const l = points.length
+  const halfPoint = Math.round(l / 2)
+  const pointsFactor = numberOfPoints / 1000
 
   return {
     points: points,
     layout: {
-      2: [l / 2, 0],
-      3: [l / 2, l - 150, 150],
-      4: [l / 2, l - 150, 0, 150],
-      5: [l / 2, l - 300, l - 150, 150, 300],
-      6: [l / 2, l - 300, l - 150, 0, 150, 300],
-      7: [l / 2, l - 350, l - 270, l - 150, 150, 270, 350],
-      8: [l / 2, l - 350, l - 270, l - 150, 0, 150, 270, 350],
+      2: [halfPoint, 0],
+      3: [halfPoint, Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor)],
+      4: [halfPoint, Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor)],
+      5: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor), Math.round(300 * pointsFactor)],
+      6: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor), Math.round(300 * pointsFactor)],
+      7: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 270 * pointsFactor), Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor), Math.round(270 * pointsFactor), Math.round(350 * pointsFactor)],
+      8: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 270 * pointsFactor), Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor), Math.round(270 * pointsFactor), Math.round(350 * pointsFactor)],
     },
   }
 }
