@@ -107,7 +107,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     const [isFocus, setFocus] = useState<boolean>(false)
     useEffect(() => {
       const unsubscribe = navigation.addListener('focus', () => {
-        ;(async () => {
+        (async () => {
           await store.handleJoinTable(roomId, tournamentId, serverId, lobbyId)
           setFocus(true)
         })()
