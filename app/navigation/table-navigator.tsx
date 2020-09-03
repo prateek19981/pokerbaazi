@@ -26,35 +26,15 @@ interface TableNavigatorProps {
 }
 export function TableNavigator(props: TableNavigatorProps) {
   const { route } = props
-  const [themeSettingsVisible, setThemeSettingsVisible] = useState(false)
-  const [tableSettingsVisible, setTableSettingsVisible] = useState(false)
-  const [topUpVisible, setTopUpVisible] = useState(false)
 
   return (
     <Drawer.Navigator
       drawerStyle={drawerStyle}
       drawerContentOptions={drawerContentOptions}
-      drawerContent={props => (
-        <TableDrawer
-          showThemeSettings={() => setThemeSettingsVisible(true)}
-          showTableSettings={() => setTableSettingsVisible(true)}
-          showTopUpModal={() => setTopUpVisible(true)}
-          {...props}
-        />
-      )}
+      drawerContent={props => <TableDrawer {...props} />}
     >
       <Drawer.Screen name="table-drawer" initialParams={route.params}>
-        {props => (
-          <TableMain
-            themeSettingsVisible={themeSettingsVisible}
-            tableSettingsVisible={tableSettingsVisible}
-            topUpVisible={topUpVisible}
-            hideTopUp={() => setTopUpVisible(false)}
-            hideThemeSettings={() => setThemeSettingsVisible(false)}
-            hideTableSettings={() => setTableSettingsVisible(false)}
-            {...props}
-          />
-        )}
+        {props => <TableMain {...props} />}
       </Drawer.Screen>
     </Drawer.Navigator>
   )

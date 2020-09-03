@@ -30,7 +30,7 @@ const stepAwayItems = {
 }
 
 export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(props => {
-  const { showThemeSettings, showTableSettings, showTopUpModal, navigation } = props
+  const { navigation } = props
   const rootStore = useStores()
   const table = rootStore.GameTables.get(rootStore.activeGameTableInfo.tableId)
   const activeGameTableId = rootStore.activeGameTableInfo.tableId
@@ -56,11 +56,11 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
       const tableId = toJS(rootStore.activeGameTableInfo.tableId)
       const tableIndex = toJS(rootStore.activeGameTableInfo.tableIndex)
       if (tableId) {
+        const table = rootStore.GameTables.get(tableId)
+        table && (await table.quit())
+        rootStore.removeGameTableConnection(Number(tableId))
         if (rootStore.openTables.length > 1) rootStore.removeOpenTables(tableIndex)
         else navigation.navigate('LobbyNavigator')
-        const table = rootStore.GameTables.get(tableId)
-        await table.quit()
-        rootStore.removeGameTableConnection(Number(tableId))
       }
     } catch (error) {
       console.error('Error at exitTableHandler', error)
@@ -69,7 +69,7 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
 
   const onThemeSettingsPress = () => {
     navigation.closeDrawer()
-    showThemeSettings && showThemeSettings()
+    rootStore.GameTableModal.setShowThemeSettings(true)
   }
 
   const leaveSeatHandler = () => {
@@ -79,12 +79,13 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
 
   const onTableSettingsPress = () => {
     navigation.closeDrawer()
-    showTableSettings && showTableSettings()
+    rootStore.GameTableModal.setShowTableSettings(true)
+    // showTableSettings && showTableSettings()
   }
 
   const onTopUpPress = () => {
     navigation.closeDrawer()
-    showTopUpModal && showTopUpModal(activeGameTableId)
+    rootStore.GameTableModal.setShowTopup(true)
   }
 
   const updateStepAwayData = (type, sitOut: boolean) => {

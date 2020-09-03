@@ -4,9 +4,9 @@ import { colors } from '@theme'
 import { RangeSlider, SwipeModal } from '@components'
 import { debounce } from 'lodash'
 import { styles } from './table-modal-settings.styles'
-import { ModalTableSettingsProps } from './table-modal-settings.props'
-import { getTableSettingsAsync, saveTableSettingsAsync } from '@models'
+import { getTableSettingsAsync, saveTableSettingsAsync, useStores } from '@models'
 import { Device } from '@utils'
+import { observer } from 'mobx-react-lite'
 
 const ASYNC_STORAGE_TABLE_SETTINGS = 'TABLE_SETTINGS'
 const data = [
@@ -31,14 +31,13 @@ const postFlops = [
   { label: '75%', value: 75 },
 ]
 
-export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps> = memo(props => {
-  const { onCloseModal, visible } = props
+export const TableModalSettings: React.FunctionComponent = observer(() => {
   const saveEnabled = useRef(false)
   const buttons: any = {}
   data.forEach(value => {
     buttons[value] = useState(false)
   })
-
+  const store = useStores()
   const [preFlop, setPreFlop] = useState(3)
 
   const [postFlop, setPostFlop] = useState(50)
@@ -54,7 +53,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
   }
   useEffect(() => {
     (async () => {
-      if (visible) {
+      if (store.GameTableModal.showTableSettings) {
         saveEnabled.current = true
         const tableSettings = await getTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS)
         if (tableSettings) {
@@ -71,7 +70,7 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
         }
       }
     })()
-  }, [visible])
+  }, [store.GameTableModal.showTableSettings])
 
   const toggle = item => {
     buttons[item][1](!buttons[item][0])
@@ -87,10 +86,12 @@ export const TableModalSettings: React.FunctionComponent<ModalTableSettingsProps
   }
   return (
     <SwipeModal
-      isVisible={visible}
-      onBackdropPress={visible && onCloseModal}
-      onModalHide={async () => {
-        visible && onCloseModal && onCloseModal()
+      isVisible={store.GameTableModal.showTableSettings}
+      onBackdropPress={() => {
+        store.GameTableModal.setShowTableSettings(false)
+      }}
+      onModalHide={() => {
+        store.GameTableModal.setShowTableSettings(false)
       }}
       showHeader={false}
       containerStyle={styles.Modal}

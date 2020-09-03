@@ -49,12 +49,6 @@ export interface TableMainProps {
       lobbyId?: number
     }
   }
-  themeSettingsVisible: boolean
-  tableSettingsVisible: boolean
-  topUpVisible: boolean
-  hideThemeSettings: () => void
-  hideTableSettings: () => void
-  hideTopUp: () => void
 }
 
 interface TabsProps {
@@ -163,15 +157,7 @@ const TableTabs: React.FunctionComponent<TabsProps> = props => {
 
 export const TableMain: React.FunctionComponent<TableMainProps> = memo(
   observer(props => {
-    const {
-      route,
-      themeSettingsVisible,
-      tableSettingsVisible,
-      topUpVisible,
-      hideThemeSettings,
-      hideTableSettings,
-      hideTopUp,
-    } = props
+    const { route } = props
 
     const { roomId, serverId, tournamentId, gameType, lobbyId } = route.params
     const store = useStores()
@@ -223,6 +209,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     }, [])
 
     const [isFocus, setFocus] = useState<boolean>(false)
+
     useEffect(() => {
       const unsubscribe = navigation.addListener('focus', () => {
         (async () => {
@@ -294,8 +281,13 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={() => setShowGameStats(true)}>
-          <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF}/>
+        <TouchableOpacity
+          style={styles.TableTopMenuButtonStat}
+          onPress={() =>
+            store.GameTableModal.setShowGameStats({ tableId: store.activeGameTableInfo.tableId, isVisible: true })
+          }
+        >
+          <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
 
         {isFocus && (
@@ -318,33 +310,17 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           </Tab.Navigator>
         )}
 
-        <TableModalOpponent
-          visible={showOpponentModal && showOpponentModal.isVisible}
-          tableId={store.activeGameTableInfo.tableId}
-          seatId={showOpponentModal && showOpponentModal.seatId}
-          onCloseModal={showHidePlayerDetails}
-          routeName={'CashGame'}
-          opponent={showOpponentModal && showOpponentModal.isOpponent}
-        />
+        <TableModalOpponent />
 
-        <TableModalTheme visible={themeSettingsVisible} onCloseModal={hideThemeSettings}/>
+        <TableModalTheme />
 
-        <TableModalSettings visible={tableSettingsVisible} onCloseModal={hideTableSettings}/>
+        <TableModalSettings />
 
-        <TableModalGameTableStats
-          visible={showGameStats}
-          onCloseModal={() => setShowGameStats(false)}
-          tableId={store.activeGameTableInfo.tableId}
-        />
+        <TableModalGameTableStats />
 
-        <TableModalTopup visible={topUpVisible} onCloseModal={hideTopUp} tableId={store.activeGameTableInfo.tableId}/>
+        <TableModalTopup />
 
-        <TableModalTourneyRebuy
-          visible={showBuyIn && showBuyIn.isVisible}
-          onCloseModal={showHideBuyIn}
-          tableId={store.activeGameTableInfo.tableId}
-          seatId={showBuyIn && showBuyIn.seatId}
-        />
+        <TableModalTourneyRebuy />
       </View>
     )
   }),

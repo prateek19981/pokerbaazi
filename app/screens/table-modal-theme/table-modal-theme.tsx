@@ -2,9 +2,10 @@ import React, { FunctionComponent as Component, useEffect, useState } from 'reac
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-theme.styles'
 import { colors } from '@theme'
-import { ModalThemeProps } from './table-modal-theme.props'
 import { Storage } from '@utils'
 import { SwipeModal } from '@components'
+import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
 const sheart13 = require('./assets/heart-13.png')
 const club4 = require('./assets/club-4.png')
@@ -38,11 +39,12 @@ const cardBackTabItems = [
   { name: 'Retro', isActive: false },
 ]
 
-export const TableModalTheme: Component<ModalThemeProps> = props => {
-  const { visible, onCloseModal } = props
+export const TableModalTheme: Component = observer(() => {
   const [themeItemsList, setThemeItemsList] = useState(themeTabItems)
   const [cardsItemsList, setCardsItemsList] = useState(cardsTabItems)
   const [cardBackItemsList, setCardBackItemsList] = useState(cardBackTabItems)
+
+  const store = useStores()
 
   const getValue = async () => {
     const resultTheme = await Storage.load('themeItemsList', true)
@@ -63,7 +65,7 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
     await Storage.save('themeItemsList', themeItemsList, true)
     await Storage.save('cardsItemsList', cardsItemsList, true)
     await Storage.save('cardBackItemsList', cardBackItemsList, true)
-    visible && onCloseModal && onCloseModal()
+    store.GameTableModal.showThemeSettings && store.GameTableModal.setShowThemeSettings(false)
   }
 
   const resetThemes = async () => {
@@ -214,11 +216,16 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
         return null
     }
   }
+
   return (
     <SwipeModal
-      isVisible={visible}
-      onBackdropPress={visible && onCloseModal}
-      onModalHide={visible && onCloseModal}
+      isVisible={store.GameTableModal.showThemeSettings}
+      onBackdropPress={() => {
+        store.GameTableModal.setShowThemeSettings(false)
+      }}
+      onModalHide={() => {
+        store.GameTableModal.setShowThemeSettings(false)
+      }}
       showHeader={false}
       containerStyle={styles.Modal}
     >
@@ -257,4 +264,4 @@ export const TableModalTheme: Component<ModalThemeProps> = props => {
       </View>
     </SwipeModal>
   )
-}
+})

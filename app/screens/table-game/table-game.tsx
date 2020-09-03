@@ -24,6 +24,7 @@ import { observer } from 'mobx-react-lite'
 
 import { TableModalPlayerAction } from './../table-modal-player-action/table-modal-player-action'
 import { TableModalPlayerRaiseAction } from './../table-modal-player-raise-action/table-modal-player-raise-action'
+import { toJS } from 'mobx'
 
 export interface GameTableProps {
   index: number
@@ -219,21 +220,28 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
 
         tableConnector.current.on('resetGameTable', resetGameTableConfig)
       }
-      // return () => {
-      //   if (table) {
-      //     tableConnector.current.removeAllListeners()
-      //   }
-      // }
+
+      return () => {
+        tableConnector.current && tableConnector.current.removeAllListeners()
+      }
     }, [tableId])
 
-    const takeSeat = useCallback(
-      seatId => {
-        shiftSeats(seatId, 0, 2000)
-        // table.reserveSeat(seatId, true)
-        // showHideBuyIn(seatId, true)
-      },
-      [table],
-    )
+    const takeSeat = seatId => {
+      store.GameTableModal.setShowBuyIn({
+        tableId: store.activeGameTableInfo.tableId,
+        isVisible: true,
+        seatId,
+      })
+    }
+
+    const openPlayerNotesModal = seatId => {
+      store.GameTableModal.setShowOpponentModal({
+        tableId: store.activeGameTableInfo.tableId,
+        isVisible: true,
+        seatId,
+        isOpponent: seatId === table.seatId,
+      })
+    }
 
     // console.log('GameTable - RENDER', table && table.seatId)
     const winnerComponents = useMemo(
@@ -342,4 +350,5 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
         />
       </View>
     )
-  }))
+  }),
+)

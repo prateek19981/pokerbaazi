@@ -5,6 +5,7 @@ import { TourneysModel } from '../tourneys'
 import { GameTableModel } from '../game-table'
 import { rootStoreActions } from './root-store.actions'
 import { rootStoreViews } from './root-store.views'
+import { GameTableModalsModel } from '../game-table-modals'
 
 const ActiveTableInfoModel = types.model('ActiveTableInfo', {
   tableId: types.string,
@@ -33,6 +34,7 @@ export const RootStoreModel = types
     CashGameStore: types.optional(CashGamesModel, {}),
     TourneyStore: types.optional(TourneysModel, {}),
     GameTables: types.map(GameTableModel),
+    GameTableModal: types.optional(GameTableModalsModel, {}),
   })
   .views(rootStoreViews)
   .actions(rootStoreActions)
