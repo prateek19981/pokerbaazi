@@ -21,16 +21,16 @@ import Reanimated, {
   sub,
   useCode,
 } from 'react-native-reanimated'
-import { LobbyReconnectingLoader } from '@components'
+// import { LobbyReconnectingLoader } from '@components'
 import { Device } from '@utils'
 
 import { TableGame } from './../table-game/table-game'
-import { TableModalGameTableStats } from './../table-modal-game-table-stats/table-modal-game-table-stats'
-import { TableModalOpponent } from './../table-modal-opponent/table-modal-opponent'
-import { TableModalSettings } from './../table-modal-settings/table-modal-settings'
-import { TableModalTheme } from './../table-modal-theme/table-modal-theme'
-import { TableModalTopup } from './../table-modal-topup/table-modal-topup'
-import { TableModalTourneyRebuy } from './../table-modal-tourney-rebuy/table-modal-tourney-rebuy'
+// import { TableModalGameTableStats } from './../table-modal-game-table-stats/table-modal-game-table-stats'
+// import { TableModalOpponent } from './../table-modal-opponent/table-modal-opponent'
+// import { TableModalSettings } from './../table-modal-settings/table-modal-settings'
+// import { TableModalTheme } from './../table-modal-theme/table-modal-theme'
+// import { TableModalTopup } from './../table-modal-topup/table-modal-topup'
+// import { TableModalTourneyRebuy } from './../table-modal-tourney-rebuy/table-modal-tourney-rebuy'
 
 import { observer } from 'mobx-react-lite'
 
@@ -62,7 +62,7 @@ const table = 1
 
 const TableTabs: React.FunctionComponent<TabsProps> = props => {
   const { state, navigation, position, handleOpenTable, handleJoinTable } = props
-  const store = useStores()
+  // const store = useStores()
 
   const updateTabStatus = useCallback(([value]) => {
     function limit(v) {
@@ -83,9 +83,8 @@ const TableTabs: React.FunctionComponent<TabsProps> = props => {
       result.push(limit(value))
     }
 
-    console.log('Tab status changed: ', JSON.stringify(result))
-
     // TODO: Update storage flags here: which game table is activated
+    console.log('Tab status changed: ', JSON.stringify(result))
   }, [state])
 
   const precision = 0.001
@@ -190,7 +189,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           store.addTabsOnGameTable()
         })
         if (store.openTables.length > 1) {
-          // navigation.navigate(`Table-${store.openTables[store.openTables.length - 1]}`)
+        // navigation.navigate(`Table-${store.openTables[store.openTables.length - 1]}`)
         }
         await store.handleJoinSimilarTable()
       }
@@ -209,7 +208,6 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
     }, [])
 
     const [isFocus, setFocus] = useState<boolean>(false)
-
     useEffect(() => {
       const unsubscribe = navigation.addListener('focus', () => {
         (async () => {
@@ -224,56 +222,9 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
       }
     }, [])
 
-    // const renderTableTabs = props => {
-    //   const { state, navigation, position } = props
-    //
-    //   return (
-    //     <View style={styles.TableTabs}>
-    //       {state.routes.map((route, index) => {
-    //         const isFocused = state.index === index
-    //         const range = state.routes.map((_, i) => i)
-    //
-    //         const opacity =
-    //           range.length <= 1
-    //             ? 1
-    //             : Reanimated.interpolate(position, {
-    //               inputRange: range,
-    //               outputRange: range.map(i => (i === index ? 1 : 0)),
-    //             })
-    //
-    //         return (
-    //           <TouchableOpacity
-    //             key={`tab-${index}`}
-    //             activeOpacity={1}
-    //             disabled={isFocused}
-    //             onPress={() => handleOpenTable(route)}
-    //             style={styles.TableTabsButton}
-    //           >
-    //             <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage} />
-    //             <Reanimated.Image
-    //               resizeMode={'contain'}
-    //               source={tableTabsButtonActive}
-    //               style={[styles.TableTabsButtonImage, { opacity }]}
-    //             />
-    //             <Text style={styles.TableTabsButtonTitle}>{`Table ${index + 1}`}</Text>
-    //           </TouchableOpacity>
-    //         )
-    //       })}
-    //
-    //       {state.routes.length < 3 && (
-    //         <TouchableOpacity style={styles.TableTabsButton} onPress={handleJoinTable}>
-    //           <Image resizeMode={'contain'} source={tableTabsButton} style={styles.TableTabsButtonImage} />
-    //           <Icon style={styles.TableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
-    //           <Text style={styles.TableTabsButtonJoinTitle}>Join Similar</Text>
-    //         </TouchableOpacity>
-    //       )}
-    //     </View>
-    //   )
-    // }
-
     return (
       <View style={styles.Container}>
-        <StatusBar hidden={true} />
+        <StatusBar hidden={true}/>
 
         {/* <LobbyReconnectingLoader visible={store.isTableLoading} message={'Initializing...'}/> */}
 
@@ -287,7 +238,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
             store.GameTableModal.setShowGameStats({ tableId: store.activeGameTableInfo.tableId, isVisible: true })
           }
         >
-          <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+          <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
 
         {isFocus && (
@@ -310,18 +261,18 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           </Tab.Navigator>
         )}
 
-        {/* <TableModalOpponent />
+        {/* <TableModalOpponent /> */}
 
-        <TableModalTheme />
+        {/* <TableModalTheme /> */}
 
-        <TableModalSettings />
+        {/* <TableModalSettings /> */}
 
-        <TableModalGameTableStats />
+        {/* <TableModalGameTableStats /> */}
 
-        <TableModalTopup />
+        {/* <TableModalTopup /> */}
 
-        <TableModalTourneyRebuy /> */}
+        {/* <TableModalTourneyRebuy /> */}
+
       </View>
     )
-  }),
-)
+  }))
