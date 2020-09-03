@@ -275,7 +275,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
       <View style={styles.Container}>
         <StatusBar hidden={true} />
 
-        <LobbyReconnectingLoader visible={store.isTableLoading} message={'Initializing...'}/>
+        {/* <LobbyReconnectingLoader visible={store.isTableLoading} message={'Initializing...'}/> */}
 
         <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
           <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF}/>
@@ -310,7 +310,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
           </Tab.Navigator>
         )}
 
-        <TableModalOpponent />
+        {/* <TableModalOpponent />
 
         <TableModalTheme />
 
@@ -320,7 +320,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
 
         <TableModalTopup />
 
-        <TableModalTourneyRebuy />
+        <TableModalTourneyRebuy /> */}
       </View>
     )
   }),

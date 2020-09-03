@@ -196,29 +196,29 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     useEffect(() => {
       if (table) {
         tableConnector.current = table.tableConnector
-        animationEvent.forEach(event => {
-          tableConnector.current.on(event, data => {
-            console.log('Event:', event, JSON.stringify(data))
-          })
-        })
-        dataEvents.forEach(event => {
-          tableConnector.current.on(event.eventName, event.handler)
-        })
+        // animationEvent.forEach(event => {
+        //   tableConnector.current.on(event, data => {
+        //     console.log('Event:', event, JSON.stringify(data))
+        //   })
+        // })
+        // dataEvents.forEach(event => {
+        //   tableConnector.current.on(event.eventName, event.handler)
+        // })
 
-        tableConnector.current.on('dealCards', dealCards)
-        tableConnector.current.on('showStaticBackCards', dealCards)
-        tableConnector.current.on('showCardsOnAvatar', dealCardsOpen)
+        // tableConnector.current.on('dealCards', dealCards)
+        // tableConnector.current.on('showStaticBackCards', dealCards)
+        // tableConnector.current.on('showCardsOnAvatar', dealCardsOpen)
 
-        tableConnector.current.on('lastUserTurnDetails', lastUserTurnDetails)
+        // tableConnector.current.on('lastUserTurnDetails', lastUserTurnDetails)
 
-        tableConnector.current.on('showSpinner', showSpinner)
-        tableConnector.current.on('stopShowSpinner', stopShowSpinner)
+        // tableConnector.current.on('showSpinner', showSpinner)
+        // tableConnector.current.on('stopShowSpinner', stopShowSpinner)
 
-        tableConnector.current.on('showWinning', showWinning)
+        // tableConnector.current.on('showWinning', showWinning)
 
-        tableConnector.current.on('showStaticChips', dealerShow)
+        // tableConnector.current.on('showStaticChips', dealerShow)
 
-        tableConnector.current.on('resetGameTable', resetGameTableConfig)
+        // tableConnector.current.on('resetGameTable', resetGameTableConfig)
       }
 
       return () => {
@@ -274,7 +274,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
           <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'}/>
 
           <Animated.View style={styles.Animations}>
-            {winnerComponents}
+            {/* {winnerComponents}
             <AnimationOpenCards ref={refs.openCards}/>
             {seats.map((playerImage, seatId) => (
               <AnimatedPlayerImage
@@ -301,10 +301,10 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
               userPositions={playerCards}
               ref={dealCardsRef}/>
             <AnimationTiming ref={timingRef} userPositions={seats}/>
-            <AnimationDealer ref={dealerRef} dealPositions={dealers}/>
+            <AnimationDealer ref={dealerRef} dealPositions={dealers}/> */}
           </Animated.View>
 
-          <AnimatedCircularProgress
+          {/* <AnimatedCircularProgress
             style={styles.StarHonors}
             rotation={0}
             size={40}
@@ -315,7 +315,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
             backgroundColor={colors.palette.black1A}
           >
             {() => <images.StarIcon style={styles.StarImage}/>}
-          </AnimatedCircularProgress>
+          </AnimatedCircularProgress> */}
 
           <TouchableOpacity style={styles.ButtonHand} onPress={() => AudioPlayer.playSound('win')}>
             <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
@@ -327,7 +327,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
           </TouchableOpacity>
           {/* {testPoints()} */}
         </View>
-        <TableModalPlayerAction
+        {/* <TableModalPlayerAction
           tableId={tableId}
           visible={showUserActions && !showUserRaiseAction}
           callAmount={userActions.callAmount}
@@ -347,7 +347,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
           duration={20}
           onRaisePress={hideUserActions}
           onCloseModal={hideRaiseSlider}
-        />
+        /> */}
       </View>
     )
   }),
