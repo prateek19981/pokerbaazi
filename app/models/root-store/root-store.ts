@@ -1,14 +1,15 @@
-import { flow, getEnv, IModelType, Instance, SnapshotOrInstance, SnapshotOut, types } from 'mobx-state-tree'
-import { Environment } from '../environment'
+import { Instance, SnapshotOrInstance, SnapshotOut, types } from 'mobx-state-tree'
 import { UserInformationModel } from '../user-info'
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
 import { GameTableModel } from '../game-table'
-import { LobbyConnector, LoginConnector } from '@services'
-import { Storage } from '@utils'
-import config from '@config'
 import { rootStoreActions } from './root-store.actions'
 import { rootStoreViews } from './root-store.views'
+
+const ActiveTableInfoModel = types.model('ActiveTableInfo', {
+  tableId: types.string,
+  tableIndex: types.number,
+})
 
 /**
  * A RootStore model.
@@ -24,7 +25,10 @@ export const RootStoreModel = types
     userId: -1,
     loginError: '',
     appState: false,
-    activeGameTableId: '',
+    activeGameTableInfo: types.optional(ActiveTableInfoModel, { tableId: '', tableIndex: 0 }),
+    isTableLoading: true,
+    openTables: types.optional(types.array(types.number), [1]),
+    tableIds: types.optional(types.array(types.string), []),
     UserInfoStore: types.optional(UserInformationModel, {}),
     CashGameStore: types.optional(CashGamesModel, {}),
     TourneyStore: types.optional(TourneysModel, {}),

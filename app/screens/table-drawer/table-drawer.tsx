@@ -4,7 +4,6 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { Device } from '@utils'
-import { useNavigation } from '@react-navigation/native'
 
 import { TableDrawerProps } from './table-drawer.props'
 import { styles } from './table-drawer.styles'
@@ -17,6 +16,7 @@ import ReBuyIcon from './assets/rebuy.svg'
 import StepAwayIcon from './assets/step-away.svg'
 import TopUpIcon from './assets/top-up.svg'
 import LeaveSeatIcon from './assets/leave-seat.svg'
+import { toJS } from 'mobx'
 
 const userLevel = require('./assets/user-level.png')
 const checkboxIcon = require('./assets/checkbox.png')
@@ -32,13 +32,14 @@ const stepAwayItems = {
 export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(props => {
   const { showThemeSettings, showTableSettings, showTopUpModal, navigation } = props
   const rootStore = useStores()
-  const table = rootStore.GameTables.get(rootStore.activeGameTableId)
-  const activeGameTableId = rootStore.activeGameTableId
+  const table = rootStore.GameTables.get(rootStore.activeGameTableInfo.tableId)
+  const activeGameTableId = rootStore.activeGameTableInfo.tableId
   const [isShowDropDown, triggerDropDown] = useState(false)
   const isTournament = false
   const isOFC = false
   const { isSeated, sitOutMap = {} } = table || {}
   const [itemsList, setActiveItems] = useState([])
+
   const updateActiveItems = index => {
     const copyList = [...itemsList]
     copyList[index].isActive = !itemsList[index].isActive
@@ -48,12 +49,22 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
     navigation.closeDrawer()
     screen && navigation.navigate(screen, params)
   }
-  async function exitTableHandler(screen = null, params = {}) {
-    const table = rootStore.GameTables.get(rootStore.activeGameTableId)
-    await table.quit()
-    rootStore.removeGameTableConnection(rootStore.activeGameTableId)
+
+  const exitTableHandler = async () => {
     navigation.closeDrawer()
-    screen && navigation.navigate(screen, params)
+    try {
+      const tableId = toJS(rootStore.activeGameTableInfo.tableId)
+      const tableIndex = toJS(rootStore.activeGameTableInfo.tableIndex)
+      if (tableId) {
+        if (rootStore.openTables.length > 1) rootStore.removeOpenTables(tableIndex)
+        else navigation.navigate('LobbyNavigator')
+        const table = rootStore.GameTables.get(tableId)
+        await table.quit()
+        rootStore.removeGameTableConnection(Number(tableId))
+      }
+    } catch (error) {
+      console.error('Error at exitTableHandler', error)
+    }
   }
 
   const onThemeSettingsPress = () => {
@@ -75,9 +86,11 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
     navigation.closeDrawer()
     showTopUpModal && showTopUpModal(activeGameTableId)
   }
+
   const updateStepAwayData = (type, sitOut: boolean) => {
     table.userSitOut(sitOut, type)
   }
+
   useEffect(() => {
     if (isSeated) {
       const itemsForCheckboxList = []
@@ -207,9 +220,9 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
               </TouchableOpacity>
             )
           })}
-        <Divider style={styles.Divider} />
-        <TouchableOpacity onPress={() => exitTableHandler('LobbyNavigator')} style={styles.Button}>
-          <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
+        <Divider style={styles.Divider}/>
+        <TouchableOpacity onPress={exitTableHandler} style={styles.Button}>
+          <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20}/>
           <Text style={styles.MenuItemText}>Exit</Text>
         </TouchableOpacity>
       </ScrollView>

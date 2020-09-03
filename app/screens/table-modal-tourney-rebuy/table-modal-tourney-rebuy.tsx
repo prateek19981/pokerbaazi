@@ -1,8 +1,7 @@
-import React, { FunctionComponent as Component, memo, useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Easing, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import React, { FunctionComponent as Component, memo, useEffect, useRef, useState } from 'react'
+import { ActivityIndicator, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-tourney-rebuy.styles'
 import { RangeSlider, SwipeModal } from '@components'
-import { debounce } from 'lodash'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors, Icon } from '@theme'
 import { CardView } from '../../components'
@@ -46,6 +45,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
       setCountDown(0)
       timer.current && clearInterval(timer.current)
       visible && onCloseModal && onCloseModal()
+      // visible && gameTable.setShowHideBuyIn()
     }
 
     const setSliderValue = (value: number) => {
@@ -94,6 +94,7 @@ export const TableModalTourneyRebuy: Component<TableModalTourneyRebuyProps> = me
         resetTimer()
       }
     }, [visible])
+
     const onPressBuyIn = async () => {
       try {
         await gameTable.joinGame(seatId, +sliderContent, itemsList[1].isActive)

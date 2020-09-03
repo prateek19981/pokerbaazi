@@ -1,6 +1,6 @@
 import * as TABLE_METHODS from './table-methods'
 import * as TABLE_EVENTS from './../animation-events'
-import { eventsWithAnimation, getDealerCards, getNumberOfCards, getWinnerSeatIndices } from './game-table.utils'
+import { getDealerCards, getNumberOfCards, getWinnerSeatIndices } from './game-table.utils'
 import { flow, getParent } from 'mobx-state-tree'
 import { RootStore } from '@models'
 import { TableConnector } from '@services'
@@ -73,6 +73,9 @@ export const tableActions = self => {
   const resetPotList = () => {
     self.potAmountListRit = null
     self.potAmountList = null
+  }
+  const setShowHideBuyIn = () => {
+    self.showHideBuyIn = false
   }
 
   const populateFieldsFromResponse = (identifier: string, data: any) => {
@@ -203,6 +206,7 @@ export const tableActions = self => {
 
   const reserveSeat = flow(function*(seatId: number, reserve: boolean) {
     try {
+      self.showHideBuyIn = true
       yield tableConnector.reserveSeat(self.roomId, seatId, self.gameType, reserve)
     } catch (err) {
       console.error('Could not reserveSeat(): ', err)
@@ -530,6 +534,7 @@ export const tableActions = self => {
     disconnectGameSocket,
     responseHandler,
     removeAllListeners,
+    setShowHideBuyIn,
     resetBadge,
     emitDataToAnimationApi,
     resetPotList,

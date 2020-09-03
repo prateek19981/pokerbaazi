@@ -518,6 +518,11 @@ export const GameTableModel = types
      * Player notes for self player.
      */
     playerNotes: types.frozen(),
+
+    /**
+     * Show hide buyIn popup on game table.
+     */
+    showHideBuyIn: false,
   })
   .views(tableViews)
   .actions(tableActions)

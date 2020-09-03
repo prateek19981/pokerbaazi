@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
-import { Animated, Easing, Text, TouchableOpacity, TouchableWithoutFeedback, StyleSheet, View } from 'react-native'
+import { Animated, Easing, StyleSheet, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CheckBox, Header } from 'react-native-elements'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -7,7 +7,7 @@ import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
 import toLower from 'lodash/toLower'
 
-import { RangeSliderReanimated } from '../../components/range-slider/range-slider-reanimated'
+import { RangeSlider } from '../../components/range-slider/range-slider'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { Device, getMoneyValue } from '@utils'
@@ -173,12 +173,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
                 onPress={() => updateValue('format', !isSelected, item.key)}
                 containerStyle={styles.CheckBoxContainerStyle}
                 title={item.title}
-                textStyle={
-                  StyleSheet.flatten([
-                    styles.SelectionTitle,
-                    !isSelected && styles.RadioButtonTitleSelected
-                  ])
-                }
+                textStyle={StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])}
               />
             </TouchableOpacity>
           )
@@ -208,12 +203,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
                 onPress={() => updateValue('gameType', !isSelected, key)}
                 containerStyle={styles.CheckBoxContainerStyle}
                 title={title}
-                textStyle={
-                  StyleSheet.flatten([
-                    styles.SelectionTitle,
-                    !isSelected && styles.RadioButtonTitleSelected
-                  ])
-                }
+                textStyle={StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])}
               />
             </TouchableOpacity>
           )
@@ -236,7 +226,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
         <View style={styles.SliderContainer}>
           <View style={styles.SliderContentContainer}>
             <Text style={styles.BuyInLabel}>Max BuyIn</Text>
-            <RangeSliderReanimated
+            <RangeSlider
               horizontal={false}
               type={'range'}
               sliderMin={filter.buyIn.minBuyIn || DEFAULT_MIN_BUY_RANGE}
@@ -296,12 +286,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
                 onPress={() => updateValue('category', !isSelected, item.key)}
                 containerStyle={styles.CheckBoxContainerStyle}
                 title={item.title}
-                textStyle={
-                  StyleSheet.flatten([
-                    styles.SelectionTitle,
-                    !isSelected && styles.RadioButtonTitleSelected
-                  ])
-                }
+                textStyle={StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])}
               />
             </TouchableOpacity>
           )
