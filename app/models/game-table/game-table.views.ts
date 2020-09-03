@@ -17,4 +17,8 @@ export const tableViews = self => ({
   get isUserTurn() {
     return self.seatId === self.whoseTurnSeatId
   },
+
+  get tableEventEmmiter() {
+    return self.getEventEmmiter()
+  }
 })
