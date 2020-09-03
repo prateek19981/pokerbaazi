@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { Animated } from 'react-native'
 import { Device } from '@utils'
+import isNumber from 'lodash/isNumber'
 import AnimatedMath from 'react-native-animated-math'
 
 interface Coordinate{
@@ -166,7 +167,7 @@ export const usePlayerPoints: (numberOfSeats: number, numberOfPoints?: number) =
     playerDealer: []
   }
   const { points, layout } = getEllipsePoints(145, 140, 150, 140, 200, Device.tableHeight / 600, numberOfPoints)
-
+  const pointsFactor = numberOfPoints / 1000
   const seatShift = useRef(new Animated.Value(0)).current
 
   const playerPoints = layout[numberOfSeats]
@@ -219,11 +220,16 @@ export const usePlayerPoints: (numberOfSeats: number, numberOfPoints?: number) =
     // Player cards
     //
     const playerCardsAngle = seatValue.interpolate({
-      inputRange: [0, 500, 500 + 150, 850, 999],
-      outputRange: [PI, PI, 0, 0, PI],
+      inputRange: [0, 500 * pointsFactor, 650 * pointsFactor, 850 * pointsFactor, 999 * pointsFactor, 1500 * pointsFactor, 1650 * pointsFactor, 1850 * pointsFactor],
+      outputRange: [-1, -1, 1, 1, -1, -1, 1, 1],
     })
-    const playerCardsX = useRef(Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerCardsAngle), cardsDistanceFromImage))).current
-    const playerCardsY = useRef(Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerCardsAngle), cardsDistanceFromImage))).current
+
+    // const playerCardsX = useRef(Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerCardsAngle), cardsDistanceFromImage))).current
+    // const playerCardsY = useRef(Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerCardsAngle), cardsDistanceFromImage))).current
+
+    const playerCardsX = useRef(Animated.add(playerImageX, Animated.multiply(playerCardsAngle, cardsDistanceFromImage))).current
+    // const playerCardsY = useRef(Animated.add(playerImageY, Animated.multiply(playerCardsAngle, cardsDistanceFromImage))).current
+    const playerCardsY = useRef(Animated.add(playerImageY, 0)).current
 
     // Player chips
     //
@@ -252,15 +258,17 @@ export const usePlayerPoints: (numberOfSeats: number, numberOfPoints?: number) =
 
   const shiftSeats = (index, startTimeOffset, animationDuration = 2000) => {
     const shift = index < numberOfSeats / 2 ? -index : numberOfSeats - index
-    if (startTimeOffset === null) {
-      seatShift.setValue(shift)
-    } else if (startTimeOffset || startTimeOffset === 0) {
-      seatShift.setValue(shift * startTimeOffset / animationDuration)
+    if (isNumber(startTimeOffset) && startTimeOffset < animationDuration) {
+      if (shift > 0) {
+        seatShift.setValue(shift * startTimeOffset / animationDuration)
+      }
       Animated.timing(seatShift, {
         toValue: shift,
         duration: animationDuration - startTimeOffset,
         useNativeDriver: true,
       }).start()
+    } else {
+      seatShift.setValue(shift)
     }
   }
   return [result, shiftSeats]

@@ -31,7 +31,17 @@ export interface GameTableProps {
   showHidePlayerDetails
   showHideBuyIn
 }
-
+//
+// const cardTempList = [
+//   { "cards": ["BK", "BK"], "userPositionId": 3 },
+//   { "cards": ["BK", "BK"], "userPositionId": 4 },
+//   { "cards": ["BK", "BK"], "userPositionId": 5 },
+//   { "cards": ["BK", "BK"], "userPositionId": 6 },
+//   { "cards": ["BK", "BK"], "userPositionId": 7 },
+//   { "cards": ["BK", "BK"], "userPositionId": 1 },
+//   { "cards": ["BK", "BK"], "userPositionId": 2 },
+//   { "cards": ["BK", "BK"], "userPositionId": 0 },
+// ]
 const animationEvent = [
   'showStaticBackCards',
   'staticTableCards',
@@ -115,6 +125,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
       //     store.removeGameTableConnection(table.identifier)
       //   }
       // }
+      // dealCardsRef.current && dealCardsRef.current.dealCards(0, cardTempList)
     }, [])
 
     // ==================== Event
