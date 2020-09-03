@@ -17,7 +17,7 @@ export const OpenGameTableModel = types
   .model('OpenGameTable')
   .props({
     isTableLoading: true,
-    isSocketConnected: false,
+    // isSocketConnected: false,
     isTableDomReady: false,
     GameTables: types.map(GameTableModel),
     activeGameTableInfo: types.optional(ActiveTableInfoModel, {}),

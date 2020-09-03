@@ -38,7 +38,7 @@ export const Screen: React.FunctionComponent<ScreenProps> = memo(
     const { index } = route.params
     const [logs, setLogs] = useState<{ event: string; data: any }[]>([])
     const [tableId, setTableId] = useState<string>('')
-    const table = store.GameTables.get(tableId)
+    const table = store.OpenGameTables.GameTables.get(tableId)
     const tableConnector = useRef(null)
     const [loading, setLoading] = useState<boolean>(true)
     let gameTable = useRef(null).current
@@ -63,7 +63,7 @@ export const Screen: React.FunctionComponent<ScreenProps> = memo(
             const tables = store.CashGameStore.tables.filteredList
             const tableDetails: any = getTable(tables)
 
-            const tableConnectionId = store.getTableConnectorId(
+            const tableConnectionId = store.OpenGameTables.getTableConnectorId(
               tableDetails.roomId,
               tableDetails.tournamentId,
               +tableDetails.serverId,
@@ -72,14 +72,14 @@ export const Screen: React.FunctionComponent<ScreenProps> = memo(
 
             setTableId(tableConnectionId)
 
-            await store.initializeGameTable(
+            await store.OpenGameTables.initializeGameTable(
               tableConnectionId,
               tableDetails.roomId,
               tableDetails.tournamentId,
               +tableDetails.serverId,
               tableDetails.lobbyId,
             )
-            gameTable = store.GameTables.get(tableConnectionId.toString())
+            gameTable = store.OpenGameTables.GameTables.get(tableConnectionId.toString())
             setLoading(false)
           }
         }
@@ -90,20 +90,20 @@ export const Screen: React.FunctionComponent<ScreenProps> = memo(
     }
 
     useEffect(() => {
-      (async () => {
+      ;(async () => {
         await joinTableHandler()
       })()
 
       return () => {
         if (store.isLoggedIn && gameTable) {
-          store.removeGameTableConnection(gameTable.identifier)
+          store.OpenGameTables.removeGameTableConnection(gameTable.identifier)
         }
       }
     }, [])
 
     useEffect(() => {
       if (table) {
-        tableConnector.current = store.GameTables.get(tableId).tableConnector
+        tableConnector.current = store.OpenGameTables.GameTables.get(tableId).tableConnector
         animationEvent.forEach(event => {
           tableConnector.current.on(event, data => {
             setLogs(logs => [{ event, data: data && JSON.stringify(data) }, ...logs])

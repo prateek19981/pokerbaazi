@@ -130,11 +130,25 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
         const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
         socket.on('error', err => reject(err))
 
-        // socket.on('reconnecting', () => console.warn('reconnecting'))
-        // socket.on('reconnect_error', () => console.warn('reconnect_error'))
-        // socket.on('reconnect_attempt', () => console.warn('reconnect_attempt'))
+        socket.on('reconnect', () => console.warn('reconnecting'))
+        socket.on('reconnect_error', () => console.warn('reconnect_error'))
+        socket.on('reconnect_attempt', () => console.warn('reconnect_attempt'))
+        socket.on('reconnect', attemptNumber => {
+          // console.log('reconnect', attemptNumber)
+        })
+
+        socket.on('disconnect', reason => {
+          this.emit('disconnect')
+          // console.log('disconnect1', reason)
+        })
+
+        socket.on('reconnect_failed', () => {
+          // console.warn('reconnect_failed')
+        })
 
         socket.on('connect', () => {
+          this.emit('connected')
+          // console.log('connected1')
           socket.on('response', data => this.handleAutoResponse(data))
           socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
             return new Promise((resolve, reject) => {

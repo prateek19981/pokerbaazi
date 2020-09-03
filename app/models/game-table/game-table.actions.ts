@@ -168,6 +168,21 @@ export const tableActions = self => {
         }
       })
     })
+
+    // tableConnector.on('reconnecting', () => {
+    //   console.log('reconnecting')
+    // })
+
+    tableConnector.on('disconnect', () => {
+      // console.log('disconnect2')
+      self.setSocketConnected(false)
+    })
+
+    tableConnector.on('connected', () => {
+      // console.log('connected2')
+      !self.isSocketConnected && self.setSocketConnected(true)
+    })
+
     // tableConnector.on(TABLE_METHODS.USER_JOIN_GAME, data => {
     //   self.populateSeatInfo(data)
     // })
@@ -187,9 +202,18 @@ export const tableActions = self => {
     tableConnector.removeAllListeners()
   }
 
+  const setSocketConnected = (value: boolean) => {
+    self.isSocketConnected = value
+  }
+
+  const setDomReady = value => {
+    self.isTableDomReady = value
+  }
+
   const init = flow(function*() {
     try {
-      yield tableConnector.getSocket()
+      const socket = yield tableConnector.getSocket()
+      self.setSocketConnected(socket.connected)
       yield tableConnector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
     } catch (err) {
       console.error('Could not init(): ', err)
@@ -545,5 +569,7 @@ export const tableActions = self => {
     updateUserChips,
     updateUserBalance,
     resetPotAmounts,
+    setSocketConnected,
+    setDomReady,
   }
 }

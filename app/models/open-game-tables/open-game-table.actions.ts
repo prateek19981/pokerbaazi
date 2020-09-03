@@ -95,6 +95,7 @@ export const openGameTableActions = self => {
       }
     }
   })
+
   return {
     createGameTableConnection,
     initializeGameTable,

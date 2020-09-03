@@ -523,6 +523,16 @@ export const GameTableModel = types
      * Show hide buyIn popup on game table.
      */
     showHideBuyIn: false,
+
+    /**
+     * Whether socket is connected or not.
+     */
+    isSocketConnected: false,
+
+    /**
+     * Whether table DOM is ready or not.
+     */
+    isTableDomReady: false,
   })
   .views(tableViews)
   .actions(tableActions)
