@@ -54,7 +54,7 @@ const dealCards = [
   { userPositionId: 0, cards: ['BK', 'BK'] },
 ]
 
-const center = {
+const dealPoint = {
   x: 200,
   y: 200,
 }
@@ -202,10 +202,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     <View style={styles.Container}>
       <View style={styles.Content}>
         <AnimationDealCards
-          center={center}
+          dealPoint={dealPoint}
           numberOfSeats={8}
           numberOfCards={2}
-          userPositions={seats}
+          cardPositions={seats}
           ref={ref => (dealCardsRef = ref)}
         />
         <AnimationMoveChips

@@ -1,17 +1,17 @@
-import { ImageStyle, StyleSheet } from 'react-native'
-import { colors } from '@theme'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 
-const scale = 1
-
 export const styles = StyleSheet.create({
-  CardDealingAvatar: {
+  Container: {
     position: 'absolute',
-    backgroundColor: colors.palette.redAE,
-    borderColor: colors.palette.white,
-    borderRadius: 2 * Device.tableScale,
-    borderWidth: Device.tableScale,
+  } as ViewStyle,
+  CardBig: {
+    height: 40 * Device.tableScale,
+    width: 30 * Device.tableScale,
+  } as ViewStyle,
+  CardSmall: {
+    borderRadius: 2.5,
     height: 20 * Device.tableScale,
-    width: 14 * Device.tableScale,
-  } as ImageStyle
+    width: 15 * Device.tableScale,
+  } as ViewStyle
 })
