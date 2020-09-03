@@ -131,7 +131,8 @@ export const rootStoreActions = self => {
       yield self.lobbyConnector.logout()
       if (result.kind === 'ok') {
         yield removeLastUserDataAsync(SECURE_STORAGE_USER_DATA)
-        self.resetGameTables()
+        // TODO: Should call this on the OpenGameTable model. Commeting out to fix app.
+        // self.resetGameTables()
         getEnv(self).removeLobbyConnector()
       } else {
         self.setLoginError('error')
