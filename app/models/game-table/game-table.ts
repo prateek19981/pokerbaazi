@@ -12,6 +12,7 @@ import { tableActions } from './game-table.actions'
 import { tableViews } from './game-table.views'
 import { TournamentMessageDetailsModel } from './tournament-message-details'
 import { UserGameStatisticsDetailsModel } from './user-game-statistics'
+import { TableAnimationEvent } from './table-animation-event'
 
 /**
  * All the states required for the game table.
@@ -533,6 +534,17 @@ export const GameTableModel = types
      * Whether table DOM is ready or not.
      */
     isTableDomReady: false,
+
+    /**
+     * Is table visible on screen.
+     */
+    isVisible: false,
+
+    /**
+     * Table animation pending events queue.
+     */
+    eventQueue: types.array(TableAnimationEvent),
+
   })
   .views(tableViews)
   .actions(tableActions)

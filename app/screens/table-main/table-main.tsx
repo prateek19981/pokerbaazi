@@ -57,11 +57,12 @@ interface TabsProps {
   position?: any
   handleOpenTable?: (route: any) => void
   handleJoinTable?: () => void
+  onActiveScreenChange?: (activeScreens: number[]) => void
 }
 const table = 1
 
 const TableTabs: React.FunctionComponent<TabsProps> = props => {
-  const { state, navigation, position, handleOpenTable, handleJoinTable } = props
+  const { state, navigation, position, handleOpenTable, handleJoinTable, onActiveScreenChange } = props
   // const store = useStores()
 
   const updateTabStatus = useCallback(
@@ -86,6 +87,7 @@ const TableTabs: React.FunctionComponent<TabsProps> = props => {
 
       // TODO: Update storage flags here: which game table is activated
       console.log('Tab status changed: ', JSON.stringify(result))
+      onActiveScreenChange && onActiveScreenChange(result)
     },
     [state],
   )
@@ -212,6 +214,14 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
       setShowBuyIn({ seatId, isVisible })
     }, [])
 
+    const onActiveScreenChange = (activeScreens: number[]) => {
+      let index = 0
+      store.OpenGameTables.GameTables.forEach((table, key) => {
+        table.setVisibility(activeScreens.includes(index))
+        index++
+      })
+    }
+
     const [isFocus, setFocus] = useState<boolean>(false)
     useEffect(() => {
       const unsubscribe = navigation.addListener('focus', () => {
@@ -250,7 +260,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
         </TouchableOpacity>
 
         {isFocus && (
-          <Tab.Navigator tabBar={props => <TableTabs {...props} />}>
+          <Tab.Navigator tabBar={props => <TableTabs {...props} onActiveScreenChange={onActiveScreenChange}/>}>
             {store.OpenGameTables.openTables.map((id, index) => {
               return (
                 <Tab.Screen key={`table-${id}`} name={getTableName(id)}>
