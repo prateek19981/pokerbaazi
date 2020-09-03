@@ -20,6 +20,11 @@ export const rootStoreViews = self => ({
     return getEnv(self).getLoginConnector()
   },
 
+  get isAppReady() {
+    const isLobbyConnected = self.lobbyConnector.getSocketConnectionState()
+    return self.OpenGameTables.isAllTablesReady && isLobbyConnected
+  },
+
   get redirectRoute() {
     if (self.isLoggedIn) return 'LobbyNavigator'
     if (self.autoLogout) return 'GuestAutoLogout'

@@ -521,6 +521,11 @@ export const GameTableModel = types
     playerNotes: types.frozen(),
 
     /**
+     * Whether user is playing or not.
+     */
+    isPlaying: types.boolean,
+
+    /**
      * Show hide buyIn popup on game table.
      */
     showHideBuyIn: false,
@@ -544,7 +549,6 @@ export const GameTableModel = types
      * Table animation pending events queue.
      */
     eventQueue: types.array(TableAnimationEvent),
-
   })
   .views(tableViews)
   .actions(tableActions)

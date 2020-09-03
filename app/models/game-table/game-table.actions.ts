@@ -206,7 +206,7 @@ export const tableActions = self => {
     self.isSocketConnected = value
   }
 
-  const setDomReady = value => {
+  const setDomReady = (value: boolean) => {
     self.isTableDomReady = value
   }
 

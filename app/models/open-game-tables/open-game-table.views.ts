@@ -9,4 +9,12 @@ export const openGameTableViews = self => ({
   get showHideUserActions() {
     return getParent<RootStore>(self, 1).lobbyConnector
   },
+
+  get isAllTablesReady() {
+    let flag = true
+    const ids = Array.from(self.GameTables.values()).map((table: any) => {
+      flag = table.isSocketConnected && flag
+    })
+    return flag
+  },
 })

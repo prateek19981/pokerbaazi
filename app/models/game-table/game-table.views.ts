@@ -10,7 +10,7 @@ export const tableViews = self => ({
     return self.lobbyConnector.getTableConnector(self.roomId, self.tournamentId, self.serverId, self.lobbyId)
   },
 
-  get showTableBlocker() {
+  get isGameReady() {
     return self.isSocketConnected && self.isTableDomReady
   },
 })
