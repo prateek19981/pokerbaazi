@@ -92,6 +92,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     const tableConnector = useRef(null)
     const tableId = index <= store.OpenGameTables.tableIds.length - 1 && store.OpenGameTables.tableIds[index]
     const table = store.OpenGameTables.GameTables.get(tableId)
+    const { isVisible } = table
     const dealCardsRef = useRef(null)
     const timingRef = useRef(null)
     const winnerRefs = useRef([])
@@ -101,6 +102,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     // ==================== DEMO
     useFocusEffect(() => {
       tableId && store.OpenGameTables.setActiveGameTableInfo({ tableId: tableId.toString(), tableIndex: index })
+      table && table.setVisibility(true)
     })
 
     const seats = points.playerImage
@@ -133,31 +135,22 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     // ==================== Event
 
     const dealCards = (data) => {
+      console.log("Game-Table => ", 'dealCards', JSON.stringify(data))
       const { seatIndices, currentUserSeatId, numberOfCards, cards } = data
       if (table) {
-        if (table.isVisible) {
-          const normalize = seatIndices.map(userPositionId => ({
-            userPositionId,
-            cards: (currentUserSeatId === userPositionId && cards) || Array(numberOfCards).fill('BK'),
-          }))
-
-          dealCardsRef.current && dealCardsRef.current.dealCards(0, normalize)
-        } else {
-          table.addEventToQueue('dealCards', new Date().getTime(), data)
-        }
+        const normalize = seatIndices.map(userPositionId => ({
+          userPositionId,
+          cards: (currentUserSeatId === userPositionId && cards) || Array(numberOfCards).fill('BK'),
+        }))
+        dealCardsRef.current && dealCardsRef.current.dealCards(0, normalize)
       }
     }
     const dealCardsOpen = cards => {
-      if (table) {
-        if (table.isVisible) {
-          if (dealCardsRef.current) {
-            cards.forEach(({ seatId, cards }) => {
-              dealCardsRef.current.openCards(0, seatId, cards)
-            })
-          }
-        } else {
-          table.addEventToQueue('showCardsOnAvatar', new Date().getTime(), cards)
-        }
+      console.log("Game-Table => ", 'dealCardsOpen', JSON.stringify(cards))
+      if (dealCardsRef.current) {
+        cards.forEach(({ seatId, cards }) => {
+          dealCardsRef.current.openCards(0, seatId, cards)
+        })
       }
     }
 
@@ -169,82 +162,53 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
       dealCardsRef.current && dealCardsRef.current.removeCards(userPositionId)
     }
 
-    const dealerShow = () => {
-      if (table) {
-        if (table.isVisible) {
-          dealerRef.current && dealerRef.current.show(0, table.dealerSeatId)
-        } else {
-          table.addEventToQueue('showStaticChips', new Date().getTime())
-        }
-      }
+    const dealerShow = (data) => {
+      console.log("Game-Table => ", 'dealerShow', JSON.stringify(data))
+      dealerRef.current && dealerRef.current.show(0, table.dealerSeatId)
     }
 
     const showSpinner = (data) => {
+      console.log("Game-Table => ", 'showSpinner', JSON.stringify(data))
       const { seatId, time } = data
-      if (table) {
-        if (table.isVisible) {
-          timingRef.current && time && timingRef.current.showTiming(0, seatId, time)
-        } else {
-          table.addEventToQueue('showSpinner', new Date().getTime(), data)
-        }
-      }
+      timingRef.current && time && timingRef.current.showTiming(0, seatId, time)
     }
-    const stopShowSpinner = () => {
-      if (table) {
-        if (table.isVisible) {
-          timingRef.current && timingRef.current.abort()
-        } else {
-          table.addEventToQueue('stopShowSpinner', new Date().getTime())
-        }
-      }
+    const stopShowSpinner = (data) => {
+      console.log("Game-Table => ", 'stopShowSpinner', JSON.stringify(data))
+      timingRef.current && timingRef.current.abort()
     }
 
     const showWinning = (data) => {
+      console.log("Game-Table => ", 'showWinning', JSON.stringify(data))
       const { winnerInfo } = data
       if (table) {
-        if (table.isVisible) {
-          const openCards = []
-          winnerInfo.forEach(winner => {
-            winnerRefs.current[winner.seatId] &&
+        const openCards = []
+        winnerInfo.forEach(winner => {
+          winnerRefs.current[winner.seatId] &&
             winnerRefs.current[winner.seatId].startWinnerAnimation(0, winner.seatId, winner.amount)
-            openCards.push({
-              seatId: winner.seatId,
-              cards: winner.userCards,
-            })
+          openCards.push({
+            seatId: winner.seatId,
+            cards: winner.userCards,
           })
-          dealCardsOpen(openCards)
-        } else {
-          table.addEventToQueue('showWinning', new Date().getTime(), data)
-        }
+        })
+        dealCardsOpen(openCards)
       }
     }
 
     const lastUserTurnDetails = (data) => {
+      console.log("Game-Table => ", 'lastUserTurnDetails', JSON.stringify(data))
       const { currentUserActionInfo } = data
-      if (table) {
-        if (table.isVisible) {
-          if (currentUserActionInfo.lastUserTurnAction === 'Fold') {
-            dealCardsRemove(currentUserActionInfo.seatId)
-          }
-        } else {
-          table.addEventToQueue('lastUserTurnDetails', new Date().getTime(), data)
-        }
+      if (currentUserActionInfo.lastUserTurnAction === 'Fold') {
+        dealCardsRemove(currentUserActionInfo.seatId)
       }
     }
 
-    const resetGameTableConfig = () => {
-      if (table) {
-        if (table.isVisible) {
-          dealCardsReset()
-        } else {
-          table.addEventToQueue('resetGameTable', new Date().getTime())
-        }
-      }
+    const resetGameTableConfig = (data) => {
+      console.log("Game-Table => ", 'resetGameTableConfig', JSON.stringify(data))
+      dealCardsReset()
     }
 
     useEffect(() => {
       if (table) {
-        tableConnector.current = table.tableConnector
         // animationEvent.forEach(event => {
         //   tableConnector.current.on(event, data => {
         //     console.log('Event:', event, JSON.stringify(data))
@@ -254,21 +218,36 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
         //   tableConnector.current.on(event.eventName, event.handler)
         // })
 
-        tableConnector.current.on('dealCards', dealCards)
-        tableConnector.current.on('showStaticBackCards', dealCards)
-        tableConnector.current.on('showCardsOnAvatar', dealCardsOpen)
-        tableConnector.current.on('lastUserTurnDetails', lastUserTurnDetails)
-        tableConnector.current.on('showSpinner', showSpinner)
-        tableConnector.current.on('stopShowSpinner', stopShowSpinner)
-        tableConnector.current.on('showWinning', showWinning)
-        tableConnector.current.on('showStaticChips', dealerShow)
-        tableConnector.current.on('resetGameTable', resetGameTableConfig)
+        table.tableEventEmmiter
+          .on('dealCards', dealCards)
+          .on('showStaticBackCards', dealCards)
+          .on('showCardsOnAvatar', dealCardsOpen)
+          .on('lastUserTurnDetails', lastUserTurnDetails)
+          .on('showSpinner', showSpinner)
+          .on('stopShowSpinner', stopShowSpinner)
+          .on('showWinning', showWinning)
+          .on('showStaticChips', dealerShow)
+          .on('resetGameTable', resetGameTableConfig)
       }
 
       return () => {
-        tableConnector.current && tableConnector.current.removeAllListeners()
+        table.tableEventEmmiter
+          .removeAllListeners('dealCards')
+          .removeAllListeners('showStaticBackCards')
+          .removeAllListeners('showCardsOnAvatar')
+          .removeAllListeners('lastUserTurnDetails')
+          .removeAllListeners('showSpinner')
+          .removeAllListeners('stopShowSpinner')
+          .removeAllListeners('showWinning')
+          .removeAllListeners('showStaticChips')
+          .removeAllListeners('resetGameTable')
       }
     }, [tableId])
+    useEffect(() => {
+      if (isVisible) {
+        table.executeEventQueue()
+      }
+    }, [isVisible])
 
     const takeSeat = seatId => {
       store.OpenGameTables.GameTableModal.setShowBuyIn({

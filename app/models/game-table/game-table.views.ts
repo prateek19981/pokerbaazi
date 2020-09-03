@@ -13,4 +13,8 @@ export const tableViews = self => ({
   get isGameReady() {
     return self.isSocketConnected && self.isTableDomReady
   },
+
+  get tableEventEmmiter() {
+    return self.getEventEmmiter()
+  }
 })
