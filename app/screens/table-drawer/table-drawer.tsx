@@ -46,8 +46,10 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
     setActiveItems(copyList)
   }
   const onPressNavigateToScreen = (screen = null, params = {}) => {
-    navigation.closeDrawer()
-    screen && navigation.navigate(screen, params)
+    requestAnimationFrame(() => {
+      navigation.closeDrawer()
+      screen && navigation.navigate(screen, params)
+    })
   }
 
   const exitTableHandler = async () => {
