@@ -42,7 +42,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(observer(
     <View style={styles.Container}>
       <View style={styles.TableContainer}>
 
-        <Image style={styles.TableBackground} source={images.Desk} resizeMode={'contain'}/>
+        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'}/>
 
         <View style={styles.Animations}>
           {testPoints()}
@@ -59,6 +59,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(observer(
       </View>
 
       {testContainer}
+
     </View>
 
   )
