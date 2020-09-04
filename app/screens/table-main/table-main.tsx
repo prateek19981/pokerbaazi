@@ -65,12 +65,12 @@ const table = 1
 const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange } = props
   const store = useStores()
-
+  const screensCount = useRef(0)
   const updateTabStatus = useCallback(
     ([value]) => {
       function limit(v) {
         v = Math.max(v, 0)
-        v = Math.min(state.routes.length - 1, v)
+        v = Math.min(screensCount.current - 1, v)
         return v
       }
 
@@ -86,14 +86,14 @@ const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
         result.push(limit(value))
       }
 
-      // TODO: Update storage flags here: which game table is activated
-      // "result" is not updating with the screen change
       console.log('Tab status changed: ', value, JSON.stringify(result))
       onActiveScreenChange && onActiveScreenChange(result)
     },
     [state],
   )
-
+  useEffect(() => {
+    screensCount.current = state.routes.length
+  }, [state])
   const precision = 0.001
 
   const main = useRef(new Reanimated.Value<number>(0)).current
