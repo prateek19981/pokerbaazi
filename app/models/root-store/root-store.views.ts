@@ -21,12 +21,7 @@ export const rootStoreViews = self => ({
   },
 
   get isAppReady() {
-    // TODO: Had to comment this out, since it blocks whole application because of a missing socket.
-    // Lobby socket connects while user logs in, and is not needed when user is viewing AddDebug page,
-    // for example.
-    //
-    // return self.isAppLoaded && self.OpenGameTables.isAllTablesReady
-    return true
+    return self.isAppLoaded && self.OpenGameTables.isAllTablesReady
   },
 
   get redirectRoute() {

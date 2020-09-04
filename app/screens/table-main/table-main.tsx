@@ -87,7 +87,8 @@ const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
       }
 
       // TODO: Update storage flags here: which game table is activated
-      console.log('Tab status changed: ', JSON.stringify(result))
+      // "result" is not updating with the screen change
+      console.log('Tab status changed: ', value, JSON.stringify(result))
       onActiveScreenChange && onActiveScreenChange(result)
     },
     [state],

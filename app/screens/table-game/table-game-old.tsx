@@ -209,22 +209,6 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     }
 
     useEffect(() => {
-      return () => {
-        table &&
-        table.tableEventEmmiter
-          .removeAllListeners('dealCards')
-          .removeAllListeners('showStaticBackCards')
-          .removeAllListeners('showCardsOnAvatar')
-          .removeAllListeners('lastUserTurnDetails')
-          .removeAllListeners('showSpinner')
-          .removeAllListeners('stopShowSpinner')
-          .removeAllListeners('showWinning')
-          .removeAllListeners('showStaticChips')
-          .removeAllListeners('resetGameTable')
-      }
-    }, [])
-
-    useEffect(() => {
       if (table) {
         // tableConnector.current = table.tableConnector
         // animationEvent.forEach(event => {
