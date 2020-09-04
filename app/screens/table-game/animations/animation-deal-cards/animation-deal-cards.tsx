@@ -10,6 +10,7 @@ import get from 'lodash/get'
 
 const DEALING_DURATION = 2500
 const OPEN_DURATION = 500
+const CLOSE_DURATION = 500
 const RESET_DURATION = 500
 const ACTIVE_DURATION = 500
 
@@ -39,25 +40,29 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(
         inputRange: [0, 0.9, 1],
         outputRange: [0, 0, 1],
       })
+      const openEnd = open.interpolate({
+        inputRange: [0, 1, 2],
+        outputRange: [0, 0, 1],
+      })
 
       const isOpen = Animated.multiply(used, Animated.multiply(moveEnd, open))
       const translateX = Animated.add(Animated.multiply(move, position.x), Animated.multiply(isOpen, cardNumber * 12.5))
       const translateY = Animated.add(Animated.multiply(move, position.y), Animated.multiply(isOpen, -10))
       const angle = Animated.multiply(move, Animated.subtract(1, isOpen))
-      const opacity = Animated.multiply(Animated.multiply(used, move), Animated.subtract(1, isOpen))
+      const opacity = Animated.multiply(Animated.multiply(used, move), isOpen.interpolate({
+        inputRange: [0, 0.5, 1],
+        outputRange: [1, 0, 1],
+      }))
 
       const deg = (cardNumber * 15)
       const rotate = angle.interpolate({
         inputRange: [0, 1],
         outputRange: ['0deg', `${deg}deg`]
       })
+
       const scale = isOpen.interpolate({
         inputRange: [0, 0.5, 1],
-        outputRange: [1, 0, 0],
-      })
-      const scaleOpen = isOpen.interpolate({
-        inputRange: [0, 0.5, 1],
-        outputRange: [0, 0, 1],
+        outputRange: [0.5, 0, 1],
       })
 
       return {
@@ -81,7 +86,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(
             { translateX },
             { translateY },
             { rotate },
-            { scale: scaleOpen },
+            // { scale: scaleOpen },
           ],
           opacity: open
         }
@@ -94,11 +99,14 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(
     return (
       <>
         <Animated.View style={[styles.Container, anim.dealPoint, styles.CardSmall, anim.small]}>
+          <IconCard style={styles.CardBig} card={face || 'BK'}/>
+        </Animated.View>
+        {/* <Animated.View style={[styles.Container, anim.dealPoint, styles.CardSmall, anim.small]}>
           <IconCard style={styles.CardSmall} card={'BK'}/>
         </Animated.View>
         <Animated.View style={[styles.Container, anim.dealPoint, anim.big]}>
           <IconCard style={styles.CardBig} card={face || 'BK'}/>
-        </Animated.View>
+        </Animated.View> */}
       </>
     )
   }),
@@ -135,19 +143,61 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
       }
     }), [numberOfSeats, numberOfCards])
 
-    const dealCards = (time, cards) => {
-      const anims = []
+    const openCards = (time, userPositionId, cards) => {
       const newOpenList = [...openCardList]
+      const closeList = []
+      const openList = []
+      const closeValue = 0.5
+      const openValue = 1
+      cards.forEach((card, index) => {
+        const id = (userPositionId + index * numberOfSeats)
+        const meta = metadata[id]
+        if (!meta || cardBack.includes(card)) {
+          return null
+        }
+        newOpenList[id] = card
 
-      cards.forEach(item => {
-        item.cards.forEach((val, index) => {
-          const id = (item.userPositionId + index * numberOfSeats)
+        if (isNumber(time) && time < CLOSE_DURATION) {
+          meta.open.setValue((time / CLOSE_DURATION) / closeValue)
+          closeList.push(
+            Animated.timing(meta.open, {
+              toValue: closeValue,
+              duration: CLOSE_DURATION - time,
+              useNativeDriver: true,
+            })
+          )
+        } else {
+          meta.open.setValue(closeValue)
+        }
+
+        if (isNumber(time) && time < OPEN_DURATION) {
+          meta.open.setValue((time / OPEN_DURATION) / openValue)
+          openList.push(
+            Animated.timing(meta.open, {
+              toValue: openValue,
+              duration: OPEN_DURATION - time,
+              useNativeDriver: true,
+            })
+          )
+        } else {
+          meta.open.setValue(openValue)
+        }
+      })
+      Animated.parallel(closeList).start(() => {
+        setOpen(newOpenList)
+        requestAnimationFrame(() => {
+          Animated.parallel(openList).start()
+        })
+      })
+    }
+
+    const dealCards = (time, seatIndices, cards, user) => {
+      const anims = []
+      seatIndices.forEach(seat => {
+        Array(cards).fill(0).map((_, index) => {
+          const id = (seat + index * numberOfSeats)
           const meta = metadata[id]
           if (meta) {
-            if (!cardBack.includes(val)) {
-              newOpenList[id] = val
-              meta.open.setValue(1)
-            }
             if (isNumber(time) && time < ACTIVE_DURATION) {
               dealing.setValue(time / ACTIVE_DURATION)
               anims.push(
@@ -172,41 +222,15 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
             useNativeDriver: true,
           })
         )
-        requestAnimationFrame(() => {
-          Animated.parallel(anims).start()
-        })
       } else {
         dealing.setValue(1)
       }
-
-      if (newOpenList.length) {
-        setOpen(newOpenList)
-      }
-    }
-
-    const openCards = (time, userPositionId, cards) => {
-      const newOpenList = [...openCardList]
-      cards.forEach((card, index) => {
-        const id = (userPositionId + index * numberOfSeats)
-        const meta = metadata[id]
-        if (!meta || cardBack.includes(card)) {
-          return null
-        }
-        newOpenList[id] = card
-        if (isNumber(time) && time < OPEN_DURATION) {
-          requestAnimationFrame(() => {
-            meta.open.setValue(time / OPEN_DURATION)
-            Animated.timing(meta.open, {
-              toValue: 1,
-              duration: OPEN_DURATION - time,
-              useNativeDriver: true,
-            }).start()
-          })
-        } else {
-          meta.open.setValue(1)
-        }
+      requestAnimationFrame(() => {
+        Animated.parallel(anims).start(() => {
+          const start = time > DEALING_DURATION ? time - DEALING_DURATION : 0
+          user && openCards(start, user.seatId, user.cards)
+        })
       })
-      setOpen(newOpenList)
     }
 
     const removeCards = (userPositionId) => {
