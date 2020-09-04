@@ -40,10 +40,6 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(
         inputRange: [0, 0.9, 1],
         outputRange: [0, 0, 1],
       })
-      const openEnd = open.interpolate({
-        inputRange: [0, 1, 2],
-        outputRange: [0, 0, 1],
-      })
 
       const isOpen = Animated.multiply(used, Animated.multiply(moveEnd, open))
       const translateX = Animated.add(Animated.multiply(move, position.x), Animated.multiply(isOpen, cardNumber * 12.5))
@@ -70,7 +66,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(
           left: dealPoint.x,
           top: dealPoint.y,
         },
-        small: {
+        card: {
           transform: [
             { translateX },
             { translateY },
@@ -79,17 +75,8 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(
             { translateY: -10 },
             { scale },
           ],
-          opacity: opacity
+          opacity
         },
-        big: {
-          transform: [
-            { translateX },
-            { translateY },
-            { rotate },
-            // { scale: scaleOpen },
-          ],
-          opacity: open
-        }
       }
     }, [
       cardNumber,
@@ -98,15 +85,9 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(
 
     return (
       <>
-        <Animated.View style={[styles.Container, anim.dealPoint, styles.CardSmall, anim.small]}>
+        <Animated.View style={[styles.Container, anim.dealPoint, styles.CardSmall, anim.card]}>
           <IconCard style={styles.CardBig} card={face || 'BK'}/>
         </Animated.View>
-        {/* <Animated.View style={[styles.Container, anim.dealPoint, styles.CardSmall, anim.small]}>
-          <IconCard style={styles.CardSmall} card={'BK'}/>
-        </Animated.View>
-        <Animated.View style={[styles.Container, anim.dealPoint, anim.big]}>
-          <IconCard style={styles.CardBig} card={face || 'BK'}/>
-        </Animated.View> */}
       </>
     )
   }),
