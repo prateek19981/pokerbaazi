@@ -77,12 +77,11 @@ export const openGameTableActions = self => {
   })
 
   const addTabsOnGameTable = () => {
-    // setTableLoading(true)
     self.openTables.push(self.openTables[self.openTables.length - 1] + 1)
   }
 
   const handleJoinSimilarTable = flow(function*() {
-    if (self.openTables.length > 0 && self.openTables.length < 3) {
+    if (self.openTables.length > 0 && self.openTables.length <= 3) {
       const table = Array.from(self.GameTables)[self.GameTables.size - 1][1]
       const similarTableId = yield table.getSimilarTable()
 
