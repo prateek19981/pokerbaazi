@@ -1,16 +1,19 @@
 import React, { useRef } from 'react'
-import { Animated, View } from 'react-native'
+import { Animated, Easing, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import isNumber from 'lodash/isNumber'
 import AnimatedMath from 'react-native-animated-math'
-import { styles } from '../table-game.styles'
+import { colors } from '@theme'
 
+// TODO: Shouldn't we use Animated.ValueXY here?
+//
 interface Coordinate {
   x: Animated.Value
   y: Animated.Value
 }
 
 interface PointsResultType {
+  bankPosition: Coordinate
   playerImage: Coordinate[]
   playerBadge: Coordinate[]
   playerCards: Coordinate[]
@@ -164,9 +167,10 @@ export const getEllipsePoints = (
 export const usePlayerPoints: (numberOfSeats: number, numberOfPoints?: number) => [
   PointsResultType,
   (index: number, startTimeOffset: number, animationDuration: number) => void,
-  () => React.ReactNode
-] = function(numberOfSeats = 8, numberOfPoints = 1000) {
+  (userStyle?: ViewStyle) => React.ReactNode
+] = (numberOfSeats = 8, numberOfPoints = 1000) => {
   const result = {
+    bankPosition: null,
     playerImage: [],
     playerBadge: [],
     playerCards: [],
@@ -183,6 +187,12 @@ export const usePlayerPoints: (numberOfSeats: number, numberOfPoints?: number) =
   const playerValueInputRange = new Array(points.length * 2).fill(0).map((v, i) => i).filter((item, i) => i % 10 === 0)
   const playerPointOutputRangeX = playerValueInputRange.map(v => points[(points.length + v) % points.length].x)
   const playerPointOutputRangeY = playerValueInputRange.map(v => points[(points.length + v) % points.length].y)
+
+  // Bank position doesn't move, it's always static
+  result.bankPosition = {
+    x: new Animated.Value(0),
+    y: new Animated.Value(30),
+  }
 
   // const playerValueInputRange = new Array(points.length).fill(0).map((v, i) => i)
   // const playerPointOutputRangeX = playerValueInputRange.map(v => points[v].x)
@@ -228,12 +238,13 @@ export const usePlayerPoints: (numberOfSeats: number, numberOfPoints?: number) =
     //
     const playerCardsAngle = seatValue.interpolate({
       inputRange: [0, 500, 650, 850, 999, 1500, 1650, 1850].map(v => v * pointsFactor),
-      outputRange: [-180, -180, 0, 0, 180, 180, 360, 360]
+      outputRange: [-180, -180, 0, 0, 180, 180, 360, 360],
     })
-
     const playerCardsX = useRef(Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))).current
     const playerCardsY = useRef(Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))).current
 
+    // Player chips
+    //
     const playerChipsAngle = seatValue.interpolate({
       inputRange: [0, 150, 350, 500, 650, 850, 999, 1150, 1350, 1500, 1650, 1850, 2000].map(v => v * pointsFactor),
       outputRange: [270, 180, 180, 90, 0, 0, -90, -180, -180, -270, -360, -360, 270],
@@ -263,6 +274,7 @@ export const usePlayerPoints: (numberOfSeats: number, numberOfPoints?: number) =
 
   const shiftSeats = (index, startTimeOffset, animationDuration = 500) => {
     const shift = index < numberOfSeats / 2 ? -index : numberOfSeats - index
+    // console.log('Debug: ', index, shift, numberOfSeats)
     animationDuration = Math.abs(shift) * animationDuration
     if (isNumber(startTimeOffset) && startTimeOffset < animationDuration) {
       if (shift > 0) {
@@ -271,29 +283,54 @@ export const usePlayerPoints: (numberOfSeats: number, numberOfPoints?: number) =
       Animated.timing(seatShift, {
         toValue: shift,
         duration: animationDuration - startTimeOffset,
+        easing: Easing.bounce,
         useNativeDriver: true,
-      }).start()
+      }).start(() => seatShift.setValue(0))
     } else {
       seatShift.setValue(shift)
     }
   }
-  const testPoints = () => {
-    return (<>
-      {
-        result.playerImage.map((point, i) =>
-          <Animated.View
-            key={`Point-${i}`}
-            style={[styles.Point, {
-              transform: [
-                {
-                  translateX: point.x
-                },
-                {
-                  translateY: point.y
-                }
-              ]
-            }]}/>)}
-    </>)
+
+  const testPoints = (userStyle: ViewStyle = {}) => {
+
+    const baseStyle: ViewStyle = {
+      position: 'absolute',
+      width: 5 * Device.tableScale,
+      height: 5 * Device.tableScale,
+      borderRadius: 5 * Device.tableScale,
+      marginLeft: -2.5 * Device.tableScale + Device.tableWidth / 2,
+      marginTop: -2.5 * Device.tableScale + Device.tableHeight / 2,
+      backgroundColor: colors.palette.whiteFF,
+    }
+
+    const colorMap = [
+      { color: '#cacfd2', points: result.playerImage },
+      { color: '#58d68d', points: result.playerBadge },
+      { color: '#dc7633', points: result.playerCards },
+      { color: '#5dade2', points: result.playerChips },
+      { color: '#d4ac0d', points: result.playerDealer },
+    ]
+
+    const points = []
+
+    colorMap.map((group, i) =>
+      group.points.map((point, j) => points.push(
+        <Animated.View
+          key={`test-point-${i}-${j}`}
+          style={[baseStyle, userStyle, {
+            backgroundColor: group.color,
+            transform: [
+              { translateX: point.x },
+              { translateY: point.y },
+            ],
+          }]}
+        />),
+      ),
+    )
+
+    return <>{points}</>
+
   }
+
   return [result, shiftSeats, testPoints]
 }
