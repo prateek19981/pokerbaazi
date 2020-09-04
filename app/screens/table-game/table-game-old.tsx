@@ -4,7 +4,16 @@ import { Animated, Image, TouchableOpacity, View } from 'react-native'
 import { useStores } from '@models'
 
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { AnimatedCircularProgress } from 'react-native-circular-progress'
+
+import { AnimationDealCards } from './animations/animation-deal-cards/animation-deal-cards'
+import { AnimationTiming } from './animations/animation-timing/animation-timing'
 import { AnimationWinner } from './animations/animation-winner/animation-winner'
+import { AnimationDealer } from './animations/animation-dealer/animation-dealer'
+import { AnimationOpenCards } from './animations/animation-open-cards/animation-open-cards'
+import { AnimatedPlayerImage } from './animations/animation-player-image/animation-player-image'
+import { AnimatedPlayerBadge } from './animations/animation-player-badge/animation-player-badge'
+import { AnimationMoveChips } from './animations/animation-move-chips/animation-move-chips'
 import { colors, Icon } from '@theme'
 import { images } from './table-game.images'
 import { styles } from './table-game.styles'
@@ -12,6 +21,10 @@ import { AudioPlayer } from '@utils'
 import { usePlayerPoints } from './import/use-player-points'
 import { useDataEvents } from './import/use-data-events'
 import { observer } from 'mobx-react-lite'
+
+import { TableModalPlayerAction } from './../table-modal-player-action/table-modal-player-action'
+import { TableModalPlayerRaiseAction } from './../table-modal-player-raise-action/table-modal-player-raise-action'
+import { toJS } from 'mobx'
 
 export interface GameTableProps {
   index: number
@@ -79,7 +92,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     const tableConnector = useRef(null)
     const tableId = index <= store.OpenGameTables.tableIds.length - 1 && store.OpenGameTables.tableIds[index]
     const table = store.OpenGameTables.GameTables.get(tableId)
-    const { isVisible } = table
+    const { isVisible } = table || {}
     const dealCardsRef = useRef(null)
     const timingRef = useRef(null)
     const winnerRefs = useRef([])
@@ -110,6 +123,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     } = useDataEvents({ table, userId })
 
     useEffect(() => {
+      table && table.setDomReady(true)
       // return () => {
       // if (store.isLoggedIn && table) {
       // console.log('table.identifier')
@@ -117,11 +131,11 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
       //   }
       // }
       // dealCardsRef.current && dealCardsRef.current.dealCards(0, cardTempList)
-    }, [])
+    }, [table])
 
     // ==================== Event
 
-    const dealCards = (data) => {
+    const dealCards = data => {
       console.log('Game-Table => ', 'dealCards', JSON.stringify(data))
       const { seatIndices, currentUserSeatId, numberOfCards, cards } = data
       if (table) {
@@ -149,22 +163,22 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
       dealCardsRef.current && dealCardsRef.current.removeCards(userPositionId)
     }
 
-    const dealerShow = (data) => {
+    const dealerShow = data => {
       console.log('Game-Table => ', 'dealerShow', JSON.stringify(data))
       dealerRef.current && dealerRef.current.show(0, table.dealerSeatId)
     }
 
-    const showSpinner = (data) => {
+    const showSpinner = data => {
       console.log('Game-Table => ', 'showSpinner', JSON.stringify(data))
       const { seatId, time } = data
       timingRef.current && time && timingRef.current.showTiming(0, seatId, time)
     }
-    const stopShowSpinner = (data) => {
+    const stopShowSpinner = data => {
       console.log('Game-Table => ', 'stopShowSpinner', JSON.stringify(data))
       timingRef.current && timingRef.current.abort()
     }
 
-    const showWinning = (data) => {
+    const showWinning = data => {
       console.log('Game-Table => ', 'showWinning', JSON.stringify(data))
       const { winnerInfo } = data
       if (table) {
@@ -181,7 +195,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
       }
     }
 
-    const lastUserTurnDetails = (data) => {
+    const lastUserTurnDetails = data => {
       console.log('Game-Table => ', 'lastUserTurnDetails', JSON.stringify(data))
       const { currentUserActionInfo } = data
       if (currentUserActionInfo.lastUserTurnAction === 'Fold') {
@@ -189,13 +203,30 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
       }
     }
 
-    const resetGameTableConfig = (data) => {
+    const resetGameTableConfig = data => {
       console.log('Game-Table => ', 'resetGameTableConfig', JSON.stringify(data))
       dealCardsReset()
     }
 
     useEffect(() => {
+      return () => {
+        table &&
+        table.tableEventEmmiter
+          .removeAllListeners('dealCards')
+          .removeAllListeners('showStaticBackCards')
+          .removeAllListeners('showCardsOnAvatar')
+          .removeAllListeners('lastUserTurnDetails')
+          .removeAllListeners('showSpinner')
+          .removeAllListeners('stopShowSpinner')
+          .removeAllListeners('showWinning')
+          .removeAllListeners('showStaticChips')
+          .removeAllListeners('resetGameTable')
+      }
+    }, [])
+
+    useEffect(() => {
       if (table) {
+        // tableConnector.current = table.tableConnector
         // animationEvent.forEach(event => {
         //   tableConnector.current.on(event, data => {
         //     console.log('Event:', event, JSON.stringify(data))
@@ -216,20 +247,8 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
           .on('showStaticChips', dealerShow)
           .on('resetGameTable', resetGameTableConfig)
       }
-
-      return () => {
-        table.tableEventEmmiter
-          .removeAllListeners('dealCards')
-          .removeAllListeners('showStaticBackCards')
-          .removeAllListeners('showCardsOnAvatar')
-          .removeAllListeners('lastUserTurnDetails')
-          .removeAllListeners('showSpinner')
-          .removeAllListeners('stopShowSpinner')
-          .removeAllListeners('showWinning')
-          .removeAllListeners('showStaticChips')
-          .removeAllListeners('resetGameTable')
-      }
     }, [tableId])
+
     useEffect(() => {
       if (isVisible) {
         table.executeEventQueue()
@@ -281,7 +300,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     return (
       <View style={styles.Container}>
         <View style={styles.TableContainer}>
-          <Image style={styles.TableBackground} source={images.Desk2} resizeMode={'contain'}/>
+          <Image style={styles.TableBackground} source={images.Desk} resizeMode={'contain'} />
 
           <Animated.View style={styles.Animations}>
             {/* {winnerComponents}
@@ -328,16 +347,15 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
           </AnimatedCircularProgress> */}
 
           <TouchableOpacity style={styles.ButtonHand} onPress={() => AudioPlayer.playSound('win')}>
-            <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
+            <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.ButtonChat} onPress={() => {
-          }}>
-            <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
+          <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
+            <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
           </TouchableOpacity>
           {/* {testPoints()} */}
         </View>
-        {/* <TableModalPlayerAction
+        <TableModalPlayerAction
           tableId={tableId}
           visible={showUserActions && !showUserRaiseAction}
           callAmount={userActions.callAmount}
@@ -357,7 +375,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
           duration={20}
           onRaisePress={hideUserActions}
           onCloseModal={hideRaiseSlider}
-        /> */}
+        />
       </View>
     )
   }),
