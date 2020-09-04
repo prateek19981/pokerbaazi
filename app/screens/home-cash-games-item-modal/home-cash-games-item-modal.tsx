@@ -66,8 +66,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const buttons = useRef(arrFilters.map(({ key }) => new Animated.Value(filters[key] ? 1 : 0))).current
 
-  const [internetConnectionStatus, setInternetConnectionStatus] = useState(true)
-
   const handleOnScroll = event => {}
 
   const ANIMATION_DURATION = 250
@@ -195,10 +193,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     return <ActivityIndicator size="large" animating={true} color={colors.palette.black30}/>
   }
 
-  const renderContent = isInternetConnection => {
-    if (!isInternetConnection) {
-      return <InternetError connectionStatus={true}/>
-    }
+  const renderContent = () => {
     return (
       <>
         <View style={styles.FilterButtonContainer}>
@@ -308,7 +303,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               <Text style={[styles.ContentText, styles.AlignSelf]}>Min Buy-in</Text>
             </View>
           </View>
-          {renderContent(internetConnectionStatus)}
+          {renderContent()}
         </View>
       </View>
     </View>

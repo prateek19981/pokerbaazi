@@ -9,7 +9,6 @@ import { LoadProgress } from '../../../../components/load-progress/load-progress
 import { MainTourneysList } from '../../components/list/list'
 
 import { useIsFocused } from '@react-navigation/native'
-import NetInfo from '@react-native-community/netinfo'
 import { useStores } from '@models'
 
 export interface TabPplProps {
@@ -18,7 +17,6 @@ export interface TabPplProps {
 
 export const TabPpl: React.FunctionComponent<TabPplProps> = (props) => {
   const isFocused = useIsFocused()
-  const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
   const [pullToRefresh, setPullToRefresh] = useState(false)
   const [count, toggleItemVisiblity] = useState(0)
 
@@ -31,9 +29,6 @@ export const TabPpl: React.FunctionComponent<TabPplProps> = (props) => {
       if (count === 0) {
         toggleItemVisiblity(count + 1)
       }
-      NetInfo.fetch().then((state) => {
-        setInternetConnectionStatus(!state.isConnected)
-      })
     }
     const unsubscribe = props.navigation.addListener('tabPress', e => {
       Vibration.vibrate(200)
@@ -41,11 +36,6 @@ export const TabPpl: React.FunctionComponent<TabPplProps> = (props) => {
     return unsubscribe
   }, [isFocused])
 
-  // const getConnectionStatus = () => {
-  //   NetInfo.fetch().then((state) => {
-  //     setInternetConnectionStatus(!state.isConnected)
-  //   })
-  // }
   return (
     <View style={styles.ContentContainer}>
       {isTimeoutError ? (

@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, Text, View, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import NetInfo from '@react-native-community/netinfo'
 
 import { styles } from './list.styles'
 import { ListItem } from '../list-item/list-item'
@@ -41,7 +40,6 @@ export interface HomeCashGamesListProps {
 
 const ListComponent: React.FunctionComponent<HomeCashGamesListProps> = props => {
   const { connected, groups = {} } = props
-  const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
   const navigation = useNavigation()
 
   const { isLoading, filteredList, fetch, subscribe } = groups
@@ -84,9 +82,6 @@ const ListComponent: React.FunctionComponent<HomeCashGamesListProps> = props => 
   }
 
   useEffect(() => {
-    NetInfo.fetch().then(state => {
-      setInternetConnectionStatus(!state.isConnected)
-    })
 
     const task = InteractionManager.runAfterInteractions(async () => {
       self.unsubscribe = await subscribe()
@@ -112,17 +107,10 @@ const ListComponent: React.FunctionComponent<HomeCashGamesListProps> = props => 
 
   const isPlaceholderVisible = !isMount || isLoading
 
-  const getConnectionStatus = () => {
-    NetInfo.fetch().then(state => {
-      setInternetConnectionStatus(!state.isConnected)
-    })
-  }
   // TODO: fix conditions
   return (
     <View style={styles.Container}>
-      {internetConnectionStatus ? (
-        <InternetError connectionStatus={getConnectionStatus} />
-      ) : isPlaceholderVisible ? (
+      {isPlaceholderVisible ? (
         <LoadProgress visible={true} />
       ) : (
         <AnimatedList

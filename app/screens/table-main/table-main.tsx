@@ -298,9 +298,9 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
                   {() => (
                     <TableGame
                       index={index}
-                      showHidePlayerDetails={showHidePlayerDetails}
-                      showHideBuyIn={showHideBuyIn}
-                      onTableReady={() => {}}
+                      // showHidePlayerDetails={showHidePlayerDetails}
+                      // showHideBuyIn={showHideBuyIn}
+                      // onTableReady={() => {}}
                     />
                   )}
                 </Tab.Screen>

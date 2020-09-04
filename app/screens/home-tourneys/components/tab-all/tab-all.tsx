@@ -9,7 +9,6 @@ import { MainTourneysList } from '../../components/list/list'
 import { InternetError } from '../../../../components/internet-error/internet-error'
 import { LoadProgress } from '../../../../components/load-progress/load-progress'
 
-import NetInfo from '@react-native-community/netinfo'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -20,7 +19,6 @@ export interface LobbyExploreScreenProps {
 
 export const TabAll: React.FunctionComponent<LobbyExploreScreenProps> = observer((props) => {
   const isFocused = useIsFocused()
-  const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
   const [loader, setLoader] = useState(false)
   const [pullToRefresh, setPullToRefresh] = useState(false)
   const store = useStores()
@@ -29,9 +27,6 @@ export const TabAll: React.FunctionComponent<LobbyExploreScreenProps> = observer
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
-      NetInfo.fetch().then(state => {
-        setInternetConnectionStatus(!state.isConnected)
-      })
       setTimeout(() => {
         setLoader(false)
       }, 1000)
@@ -43,11 +38,6 @@ export const TabAll: React.FunctionComponent<LobbyExploreScreenProps> = observer
     return () => task.cancel()
   }, [])
 
-  // const getConnectionStatus = () => {
-  //   NetInfo.fetch().then(state => {
-  //     setInternetConnectionStatus(!state.isConnected)
-  //   })
-  // }
   return (
     <View style={styles.ContentContainer}>
       {isTimeoutError ? (
