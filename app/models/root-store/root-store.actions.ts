@@ -12,7 +12,11 @@ export const rootStoreActions = self => {
   }
 
   const setLoginError = error => (self.loginError = error)
-
+  const setInternetConnection = isConnected => {
+    if (isConnected !== self.isInternetConnected) {
+      self.isInternetConnected = isConnected
+    }
+  }
   const login = flow(function*(username, password) {
     try {
       const result = yield self.environment.api.login(username, password)
@@ -179,5 +183,6 @@ export const rootStoreActions = self => {
     setData,
     setLoginError,
     setAppLoaded,
+    setInternetConnection,
   }
 }

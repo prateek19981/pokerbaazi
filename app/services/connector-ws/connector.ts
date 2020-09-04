@@ -79,6 +79,7 @@ import * as Device from 'expo-device'
 const DEFAULT_RESPONSE_TIMEOUT = 10000
 const MAX_TABLE_CONNECTIONS = 3
 const MAX_TOURNEY_CONNECTIONS = 3
+const MAX_DELAY_BETWEEN_RESPONSES = 10000
 
 const getUserAgent = () =>
   `${Device.modelName} ${Device.manufacturer} ${Device.brand} (${Device.osName} ${Device.osVersion}; Build/${Device.osBuildId};)`
