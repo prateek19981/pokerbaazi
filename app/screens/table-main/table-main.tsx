@@ -119,9 +119,12 @@ const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
     ]
   }, [position])
 
-  const table = store.OpenGameTables.GameTables.size > 0 && Array.from(store.OpenGameTables.GameTables)[state.index][1]
-  const tableCards = store.OpenGameTables.GameTables.size > 0 && table.userCards.length > 0 && table.userCards
-  const isUserTurn = table.seatId === table.whoseTurnSeatId
+  const table =
+    (store.OpenGameTables.GameTables.size - 1 >= state.index &&
+      Array.from(store.OpenGameTables.GameTables)[state.index][1]) ||
+    null
+  const tableCards = table && table.userCards.length > 0 && table.userCards
+  const isUserTurn = table && table.seatId === table.whoseTurnSeatId
 
   return (
     <View style={styles.TableTabs}>
@@ -133,9 +136,9 @@ const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
           range.length <= 1
             ? 1
             : Reanimated.interpolate(position, {
-              inputRange: range,
-              outputRange: range.map(i => (i === index ? 1 : 0)),
-            })
+                inputRange: range,
+                outputRange: range.map(i => (i === index ? 1 : 0)),
+              })
 
         return (
           <TouchableOpacity
@@ -215,10 +218,11 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
         store.OpenGameTables.setTableLoading(true)
         requestAnimationFrame(() => {
           store.OpenGameTables.addTabsOnGameTable()
+          if (store.OpenGameTables.openTables.length > 1 && store.OpenGameTables.openTables.length <= 3) {
+            navigation.navigate(`Table-${store.OpenGameTables.openTables.length}`)
+          }
         })
-        if (store.OpenGameTables.openTables.length > 1) {
-          // navigation.navigate(`Table-${store.openTables[store.openTables.length - 1]}`)
-        }
+
         await store.OpenGameTables.handleJoinSimilarTable()
       }
     }
@@ -247,7 +251,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
 
     useEffect(() => {
       const unsubscribe = navigation.addListener('focus', () => {
-        (async () => {
+        ;(async () => {
           await store.OpenGameTables.handleJoinTable(roomId, tournamentId, serverId, lobbyId)
           setFocus(true)
         })()
