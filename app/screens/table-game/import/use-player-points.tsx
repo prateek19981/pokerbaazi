@@ -5,22 +5,6 @@ import isNumber from 'lodash/isNumber'
 import AnimatedMath from 'react-native-animated-math'
 import { colors } from '@theme'
 
-// TODO: Shouldn't we use Animated.ValueXY here?
-//
-interface Coordinate {
-  x: Animated.Value
-  y: Animated.Value
-}
-
-interface PointsResultType {
-  bankPosition: Coordinate
-  playerImage: Coordinate[]
-  playerBadge: Coordinate[]
-  playerCards: Coordinate[]
-  playerChips: Coordinate[]
-  playerDealer: Coordinate[]
-}
-
 const getDistanceBetweenPoints = (x1: number, y1: number, x2: number, y2: number) => {
   return Math.sqrt(Math.pow((x2 - x1), 2) + Math.pow((y2 - y1), 2))
 }
@@ -164,19 +148,18 @@ export const getEllipsePoints = (
   }
 }
 
-export const usePlayerPoints: (numberOfSeats: number, numberOfPoints?: number) => [
-  PointsResultType,
-  (index: number, startTimeOffset: number, animationDuration: number) => void,
-  (userStyle?: ViewStyle) => React.ReactNode
-] = (numberOfSeats = 8, numberOfPoints = 1000) => {
-  const result = {
-    bankPosition: null,
-    playerImage: [],
-    playerBadge: [],
-    playerCards: [],
-    playerChips: [],
-    playerDealer: [],
+export interface AnimatedPoint {
+  x: Animated.Value
+  y: Animated.Value
+}
+
+export const usePlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000) => {
+
+  const bank: AnimatedPoint = {
+    x: new Animated.Value(0),
+    y: new Animated.Value(30),
   }
+
   const { points, layout } = getEllipsePoints(145, 140, 150, 140, 200, Device.tableHeight / 600, numberOfPoints)
   const pointsFactor = numberOfPoints / 1000
   const seatShift = useRef(new Animated.Value(0)).current
@@ -187,16 +170,6 @@ export const usePlayerPoints: (numberOfSeats: number, numberOfPoints?: number) =
   const playerValueInputRange = new Array(points.length * 2).fill(0).map((v, i) => i).filter((item, i) => i % 10 === 0)
   const playerPointOutputRangeX = playerValueInputRange.map(v => points[(points.length + v) % points.length].x)
   const playerPointOutputRangeY = playerValueInputRange.map(v => points[(points.length + v) % points.length].y)
-
-  // Bank position doesn't move, it's always static
-  result.bankPosition = {
-    x: new Animated.Value(0),
-    y: new Animated.Value(30),
-  }
-
-  // const playerValueInputRange = new Array(points.length).fill(0).map((v, i) => i)
-  // const playerPointOutputRangeX = playerValueInputRange.map(v => points[v].x)
-  // const playerPointOutputRangeY = playerValueInputRange.map(v => points[v].y)
 
   const PI = Math.PI
 
@@ -209,89 +182,168 @@ export const usePlayerPoints: (numberOfSeats: number, numberOfPoints?: number) =
   for (let i = 0; i < playerPoints.length * 2; i++) {
     playerIndexOutputRange.push(playerPoints[(playerPoints.length + i - midPoint) % playerPoints.length] + (numberOfPoints * (i >= (playerPoints.length - 1) ? 1 : 0)))
   }
-  for (let i = 0; i < playerPoints.length; i++) {
-    // Generic base point values
-    //
-    const seatIndex = useRef(Animated.add(seatShift, i)).current
-    const seatValue = useRef(seatIndex.interpolate({
-      inputRange: playerIndexInputRange,
-      outputRange: playerIndexOutputRange,
-    })).current
 
-    // Player image
-    //
-    const playerImageX = useRef(seatValue.interpolate({
-      inputRange: playerValueInputRange,
-      outputRange: playerPointOutputRangeX,
-    })).current
-    const playerImageY = useRef(seatValue.interpolate({
-      inputRange: playerValueInputRange,
-      outputRange: playerPointOutputRangeY,
-    })).current
+  const createSeatBoundPositions = () => {
 
-    // Player badge
-    //
-    const playerBadgeX = useRef(Animated.add(playerImageX, 0)).current
-    const playerBadgeY = useRef(Animated.add(playerImageY, badgeDistanceFromImage)).current
-
-    // Player cards
-    //
-    const playerCardsAngle = seatValue.interpolate({
-      inputRange: [0, 500, 650, 850, 999, 1500, 1650, 1850].map(v => v * pointsFactor),
-      outputRange: [-180, -180, 0, 0, 180, 180, 360, 360],
-    })
-    const playerCardsX = useRef(Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))).current
-    const playerCardsY = useRef(Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))).current
-
-    // Player chips
-    //
-    const playerChipsAngle = seatValue.interpolate({
-      inputRange: [0, 150, 350, 500, 650, 850, 999, 1150, 1350, 1500, 1650, 1850, 2000].map(v => v * pointsFactor),
-      outputRange: [270, 180, 180, 90, 0, 0, -90, -180, -180, -270, -360, -360, 270],
-    })
-    const playerChipsX = useRef(Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerChipsAngle, PI / 180)), chipsDistanceFromImage))).current
-    const playerChipsY = useRef(Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerChipsAngle, PI / 180)), -chipsDistanceFromImage))).current
-
-    // Dealer icon
-    //
-    const playerDealerAngle = seatValue.interpolate({
-      inputRange: [0, 150, 270, 350, 500, 650, 730, 850, 999, 1150, 1270, 1350, 1500, 1650, 1730, 1850, 2000].map(v => v * pointsFactor),
-      outputRange: [160, 240, 260, 130, 200, 420, 280, 300, 520, 600, 620, 490, 560, 780, 640, 660, 160],
-    })
-    const dealerRadiusScaleFromImage = seatValue.interpolate({
-      inputRange: [0, 150, 270, 350, 500, 650, 730, 850, 999, 1150, 1270, 1350, 1500, 1650, 1730, 1850, 2000].map(v => v * pointsFactor),
-      outputRange: [1, 0.8, 0.8, 1, 1, 1, 0.8, 0.8, 1, 0.8, 0.8, 1, 1, 1, 0.8, 0.8, 1],
-    })
-    const playerDealerX = useRef(Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerDealerAngle, PI / 180)), Animated.multiply(dealerRadiusScaleFromImage, dealerDistanceFromImage)))).current
-    const playerDealerY = useRef(Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerDealerAngle, PI / 180)), Animated.multiply(dealerRadiusScaleFromImage, dealerDistanceFromImage)))).current
-
-    result.playerImage.push({ x: playerImageX, y: playerImageY })
-    result.playerBadge.push({ x: playerBadgeX, y: playerBadgeY })
-    result.playerCards.push({ x: playerCardsX, y: playerCardsY })
-    result.playerChips.push({ x: playerChipsX, y: playerChipsY })
-    result.playerDealer.push({ x: playerDealerX, y: playerDealerY })
-  }
-
-  const shiftSeats = (index, startTimeOffset, animationDuration = 500) => {
-    const shift = index < numberOfSeats / 2 ? -index : numberOfSeats - index
-    // console.log('Debug: ', index, shift, numberOfSeats)
-    animationDuration = Math.abs(shift) * animationDuration
-    if (isNumber(startTimeOffset) && startTimeOffset < animationDuration) {
-      if (shift > 0) {
-        seatShift.setValue(shift * startTimeOffset / animationDuration)
+    const shiftSeats = (seatId, startTimeOffset, animationDuration = 500) => {
+      const shift = seatId < numberOfSeats / 2 ? -seatId : numberOfSeats - seatId
+      animationDuration = Math.abs(shift) * animationDuration
+      if (isNumber(startTimeOffset) && startTimeOffset < animationDuration) {
+        if (shift > 0) {
+          seatShift.setValue(shift * startTimeOffset / animationDuration)
+        }
+        Animated.timing(seatShift, {
+          toValue: shift,
+          duration: animationDuration - startTimeOffset,
+          easing: Easing.bounce,
+          useNativeDriver: true,
+        }).start()
+      } else {
+        seatShift.setValue(shift)
       }
-      Animated.timing(seatShift, {
-        toValue: shift,
-        duration: animationDuration - startTimeOffset,
-        easing: Easing.bounce,
-        useNativeDriver: true,
-      }).start(() => seatShift.setValue(0))
-    } else {
-      seatShift.setValue(shift)
+    }
+
+    const playerImages = []
+    const playerBadges = []
+    const playerCards = []
+    const playerChips = []
+
+    // Loop through seat indices
+    //
+    for (let i = 0; i < playerPoints.length; i++) {
+
+      // Generic base point values
+      //
+      const seatIndex = useRef(Animated.add(seatShift, i)).current
+      const seatValue = useRef(seatIndex.interpolate({
+        inputRange: playerIndexInputRange,
+        outputRange: playerIndexOutputRange,
+      })).current
+
+      // Player image
+      //
+      const playerImageX = useRef(seatValue.interpolate({
+        inputRange: playerValueInputRange,
+        outputRange: playerPointOutputRangeX,
+      })).current
+      const playerImageY = useRef(seatValue.interpolate({
+        inputRange: playerValueInputRange,
+        outputRange: playerPointOutputRangeY,
+      })).current
+
+      // Player badge
+      //
+      const playerBadgeX = useRef(Animated.add(playerImageX, 0)).current
+      const playerBadgeY = useRef(Animated.add(playerImageY, badgeDistanceFromImage)).current
+
+      // Player cards
+      //
+      const playerCardsAngle = seatValue.interpolate({
+        inputRange: [0, 500, 650, 850, 999, 1500, 1650, 1850].map(v => v * pointsFactor),
+        outputRange: [-180, -180, 0, 0, 180, 180, 360, 360],
+      })
+      const playerCardsX = useRef(Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))).current
+      const playerCardsY = useRef(Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))).current
+
+      // Player chips
+      //
+      const playerChipsAngle = seatValue.interpolate({
+        inputRange: [0, 150, 350, 500, 650, 850, 999, 1150, 1350, 1500, 1650, 1850, 2000].map(v => v * pointsFactor),
+        outputRange: [270, 180, 180, 90, 0, 0, -90, -180, -180, -270, -360, -360, 270],
+      })
+      const playerChipsX = useRef(Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerChipsAngle, PI / 180)), chipsDistanceFromImage))).current
+      const playerChipsY = useRef(Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerChipsAngle, PI / 180)), -chipsDistanceFromImage))).current
+
+      playerImages.push({ x: playerImageX, y: playerImageY })
+      playerBadges.push({ x: playerBadgeX, y: playerBadgeY })
+      playerCards.push({ x: playerCardsX, y: playerCardsY })
+      playerChips.push({ x: playerChipsX, y: playerChipsY })
+    }
+
+    return {
+      shiftSeats,
+      playerImages,
+      playerBadges,
+      playerCards,
+      playerChips,
     }
   }
 
-  const testPoints = (userStyle: ViewStyle = {}) => {
+  const createFloatingPositions = () => {
+
+    const createFloatingPosition = (dealer = false) => {
+      const seatIndex = useRef(new Animated.Value(0)).current
+
+      const seatValue = useRef(Animated.add(seatShift, seatIndex).interpolate({
+        inputRange: playerIndexInputRange,
+        outputRange: playerIndexOutputRange,
+      })).current
+
+      let seatX = useRef(seatValue.interpolate({
+        inputRange: playerValueInputRange,
+        outputRange: playerPointOutputRangeX,
+      })).current
+
+      let seatY = useRef(seatValue.interpolate({
+        inputRange: playerValueInputRange,
+        outputRange: playerPointOutputRangeY,
+      })).current
+
+      if (dealer) {
+        const playerDealerAngle = seatValue.interpolate({
+          inputRange: [0, 150, 270, 350, 500, 650, 730, 850, 999, 1150, 1270, 1350, 1500, 1650, 1730, 1850, 2000].map(v => v * pointsFactor),
+          outputRange: [160, 240, 260, 130, 200, 420, 280, 300, 520, 600, 620, 490, 560, 780, 640, 660, 160],
+        })
+
+        const dealerRadiusScaleFromImage = seatValue.interpolate({
+          inputRange: [0, 150, 270, 350, 500, 650, 730, 850, 999, 1150, 1270, 1350, 1500, 1650, 1730, 1850, 2000].map(v => v * pointsFactor),
+          outputRange: [1, 0.8, 0.8, 1, 1, 1, 0.8, 0.8, 1, 0.8, 0.8, 1, 1, 1, 0.8, 0.8, 1],
+        })
+
+        seatX = useRef(Animated.add(seatX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerDealerAngle, PI / 180)), Animated.multiply(dealerRadiusScaleFromImage, dealerDistanceFromImage)))).current
+        seatY = useRef(Animated.add(seatY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerDealerAngle, PI / 180)), Animated.multiply(dealerRadiusScaleFromImage, dealerDistanceFromImage)))).current
+      }
+
+      return {
+        index: seatIndex,
+        value: seatValue,
+        point: { x: seatX, y: seatY },
+      }
+    }
+
+    const timing1 = createFloatingPosition(false)
+    const winner1 = createFloatingPosition(false)
+    const winner2 = createFloatingPosition(false)
+    const winner3 = createFloatingPosition(false)
+    const dealer1 = createFloatingPosition(true)
+    const dealer2 = createFloatingPosition(true)
+
+    const positions = [
+      timing1,
+      winner1,
+      winner2,
+      winner3,
+      dealer1,
+      dealer2,
+    ]
+
+    const shiftPoint = (point, seatId) => {
+      const position = positions.find(el => el.point === point)
+      return position && position.index && position.index.setValue(seatId)
+    }
+
+    return {
+      shiftPoint,
+      timing: [timing1.point],
+      winner: [winner1.point, winner2.point, winner3.point],
+      dealer: [dealer1.point, dealer2.point],
+    }
+  }
+
+  const seatBoundPositions = createSeatBoundPositions()
+  const floatingPositions = createFloatingPositions()
+
+  const getTesters = (userStyle: ViewStyle = {}) => {
 
     const baseStyle: ViewStyle = {
       position: 'absolute',
@@ -304,11 +356,14 @@ export const usePlayerPoints: (numberOfSeats: number, numberOfPoints?: number) =
     }
 
     const colorMap = [
-      { color: '#cacfd2', points: result.playerImage },
-      { color: '#58d68d', points: result.playerBadge },
-      { color: '#dc7633', points: result.playerCards },
-      { color: '#5dade2', points: result.playerChips },
-      { color: '#d4ac0d', points: result.playerDealer },
+      { color: '#cacfd2', points: seatBoundPositions.playerImages },
+      { color: '#58d68d', points: seatBoundPositions.playerBadges },
+      { color: '#dc7633', points: seatBoundPositions.playerCards },
+      { color: '#5dade2', points: seatBoundPositions.playerChips },
+      {
+        color: '#d4ac0d',
+        points: [...floatingPositions.timing, ...floatingPositions.winner, ...floatingPositions.dealer],
+      },
     ]
 
     const points = []
@@ -332,5 +387,14 @@ export const usePlayerPoints: (numberOfSeats: number, numberOfPoints?: number) =
 
   }
 
-  return [result, shiftSeats, testPoints]
+  return {
+
+    bank,
+
+    ...seatBoundPositions,
+    ...floatingPositions,
+
+    getTesters,
+
+  }
 }

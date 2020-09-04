@@ -25,15 +25,20 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(observer(
   const store = useStores()
   const navigation = useNavigation()
 
-  const [points, shiftSeats, testPoints] = usePlayerPoints(8, 500)
+  const points = usePlayerPoints(8, 500)
 
   const testShiftSeats = () => {
-    shiftSeats(Math.round(Math.random() * 7), 0, 500)
+    points.shiftSeats(Math.round(Math.random() * 7), 0, 500)
+  }
+
+  const testShiftPoint = () => {
+    points.shiftPoint(points.dealer[0], Math.round(Math.random() * 7))
   }
 
   const testContainer = (
     <View style={styles.TestsContainer}>
       <Button buttonStyle={styles.ButtonTest} onPress={testShiftSeats} title="1"/>
+      <Button buttonStyle={styles.ButtonTest} onPress={testShiftPoint} title="2"/>
     </View>
   )
 
@@ -45,7 +50,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(observer(
         <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'}/>
 
         <View style={styles.Animations}>
-          {testPoints()}
+          {points.getTesters()}
         </View>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>

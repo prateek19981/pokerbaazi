@@ -6,7 +6,7 @@ import { uniq } from 'lodash'
 import { Edge } from 'react-native-safe-area-context'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { styles } from './table-main.styles'
-import { colors, fonts, Icon } from '@theme'
+import { colors, Icon } from '@theme'
 import Reanimated, {
   abs,
   add,
@@ -31,7 +31,6 @@ import { TableGame } from './../table-game/table-game'
 // import { TableModalTheme } from './../table-modal-theme/table-modal-theme'
 // import { TableModalTopup } from './../table-modal-topup/table-modal-topup'
 // import { TableModalTourneyRebuy } from './../table-modal-tourney-rebuy/table-modal-tourney-rebuy'
-
 import { observer } from 'mobx-react-lite'
 import { IconCard } from '@components'
 
@@ -65,6 +64,8 @@ const table = 1
 const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange } = props
   const store = useStores()
+  // TODO: Need to refractor checking of the state.routes.length
+  //
   const screensCount = useRef(0)
   const updateTabStatus = useCallback(
     ([value]) => {
@@ -86,7 +87,7 @@ const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
         result.push(limit(value))
       }
 
-      console.log('Tab status changed: ', value, JSON.stringify(result))
+      console.log('Tab status changed: ', JSON.stringify(result))
       onActiveScreenChange && onActiveScreenChange(result)
     },
     [state],
@@ -299,31 +300,13 @@ export const TableMain: React.FunctionComponent<TableMainProps> = memo(
             {store.OpenGameTables.openTables.map((id, index) => {
               return (
                 <Tab.Screen key={`table-${id}`} name={getTableName(id)}>
-                  {() => (
-                    <TableGame
-                      index={index}
-                      // showHidePlayerDetails={showHidePlayerDetails}
-                      // showHideBuyIn={showHideBuyIn}
-                      // onTableReady={() => {}}
-                    />
-                  )}
+                  {() => (<TableGame index={index}/>)}
                 </Tab.Screen>
               )
             })}
           </Tab.Navigator>
         )}
 
-        {/* <TableModalOpponent /> */}
-
-        {/* <TableModalTheme /> */}
-
-        {/* <TableModalSettings /> */}
-
-        {/* <TableModalGameTableStats /> */}
-
-        {/* <TableModalTopup /> */}
-
-        {/* <TableModalTourneyRebuy /> */}
       </View>
     )
   }),

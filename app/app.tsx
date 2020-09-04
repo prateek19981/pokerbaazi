@@ -15,15 +15,7 @@ import { AppState, YellowBox } from 'react-native'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
-import {
-  AudioPlayer,
-  initSounds,
-  Device,
-  setRootNavigation,
-  Storage,
-  useBackButtonHandler,
-  useNavigationPersistence,
-} from '@utils'
+import { Device, initSounds, setRootNavigation, Storage, useBackButtonHandler, useNavigationPersistence } from '@utils'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { AppNavigator, canExit } from '@navigation'
 import { RootStore, RootStoreProvider, setupRootStore } from '@models'
@@ -83,6 +75,9 @@ const App: React.FunctionComponent = observer(() => {
 
   const appState = useRef(AppState.currentState)
 
+  // TODO: Sourav, you keep writing business logic everywhere, but the place it should live.
+  // What should I say/do to stop you from doing this? -- Sergey
+
   const _handleAppStateChange = async nextAppState => {
     const rootStore = (await setupRootStore(setRootStore)) as RootStore
     if (appState.current.match(/inactive|background/) && nextAppState === 'active') {
@@ -119,6 +114,9 @@ const App: React.FunctionComponent = observer(() => {
       await initTheme(setRootTheme)
       await setupRootStore(setRootStore)
     })()
+
+    // TODO: Respect the notation of init methods - check methods above
+    // TODO: Move that into the next useEffect, which is specifically dedicated to rootStore.
     AppState.addEventListener('change', _handleAppStateChange)
 
     return () => {

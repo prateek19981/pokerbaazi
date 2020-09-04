@@ -84,6 +84,7 @@ export const styles = StyleSheet.create({
     bottom: 25,
     left: 70,
     right: 70,
+    flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
@@ -92,6 +93,7 @@ export const styles = StyleSheet.create({
     width: 20,
     height: 20,
     marginBottom: 10,
+    marginHorizontal: 5,
     padding: 0,
   } as ViewStyle,
 })

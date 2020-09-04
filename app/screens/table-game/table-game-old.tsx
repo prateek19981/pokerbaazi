@@ -4,27 +4,17 @@ import { Animated, Image, TouchableOpacity, View } from 'react-native'
 import { useStores } from '@models'
 
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { AnimatedCircularProgress } from 'react-native-circular-progress'
-
-import { AnimationDealCards } from './animations/animation-deal-cards/animation-deal-cards'
-import { AnimationTiming } from './animations/animation-timing/animation-timing'
 import { AnimationWinner } from './animations/animation-winner/animation-winner'
-import { AnimationDealer } from './animations/animation-dealer/animation-dealer'
-import { AnimationOpenCards } from './animations/animation-open-cards/animation-open-cards'
-import { AnimatedPlayerImage } from './animations/animation-player-image/animation-player-image'
-import { AnimatedPlayerBadge } from './animations/animation-player-badge/animation-player-badge'
-import { AnimationMoveChips } from './animations/animation-move-chips/animation-move-chips'
 import { colors, Icon } from '@theme'
 import { images } from './table-game.images'
 import { styles } from './table-game.styles'
 import { AudioPlayer } from '@utils'
-import { usePlayerPoints } from './import/use-player-points'
+import { getPlayerPoints } from './import/use-player-points'
 import { useDataEvents } from './import/use-data-events'
 import { observer } from 'mobx-react-lite'
 
 import { TableModalPlayerAction } from './../table-modal-player-action/table-modal-player-action'
 import { TableModalPlayerRaiseAction } from './../table-modal-player-raise-action/table-modal-player-raise-action'
-import { toJS } from 'mobx'
 
 export interface GameTableProps {
   index: number
@@ -85,7 +75,7 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(
     const store = useStores()
     const navigation = useNavigation()
     const numberOfSeats = 8 // TODO: Substitute this value with the actual number of seats
-    const [points, shiftSeats, testPoints] = usePlayerPoints(numberOfSeats, 500)
+    const [points, shiftSeats, testPoints] = getPlayerPoints(numberOfSeats, 500)
     const [honourProgress, setHonourProgress] = useState<number>(75)
     const honourPreProgress = useRef(75).current
 
