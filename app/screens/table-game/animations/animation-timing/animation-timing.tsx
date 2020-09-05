@@ -17,6 +17,7 @@ interface Props {
 export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
   const { points } = props
   const position = points.timing[0]
+
   const textRef = useRef(null)
   const intervalRef = useRef<NodeJS.Timeout>(null)
   const secondsRef = useRef<number>(null)
