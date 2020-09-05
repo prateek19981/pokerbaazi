@@ -1,51 +1,62 @@
-import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState, useMemo } from 'react'
 import { Animated, Easing, Image, TextInput, Text, View } from 'react-native'
 import images from './animation-timing.images'
 import { styles } from './animation-timing.styles'
-import range from 'lodash/range'
+import isNumber from 'lodash/isNumber'
 
-interface UserPosition {
+interface ImagePositions {
   x: Animated.Value
   y: Animated.Value
 }
 
 interface Props {
   ref?: Ref<{ showTiming: any }>,
-  onAnimationStart?: () => void
-  onAnimationEnd?: () => void,
-  userPositions: UserPosition[]
+  imagePositions: ImagePositions[]
 }
 
 export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
-  const { onAnimationStart, onAnimationEnd, userPositions } = props
-  const { current: seconds } = useRef<Animated.Value>(new Animated.Value(0))
-  const { current: timing } = useRef<Animated.Value>(new Animated.Value(0))
+  const { imagePositions } = props
+
   const textRef = useRef(null)
   const intervalRef = useRef<NodeJS.Timeout>(null)
   const secondsRef = useRef<number>(null)
 
-  // const timing = Animated.multiply(seconds, scale)
-  const rotate = Animated.modulo(timing, 1000).interpolate({
-    inputRange: [0, 1000],
-    outputRange: ["0deg", "360deg"]
-  })
-  const scaleStart = timing.interpolate({
-    inputRange: [0, 100],
-    outputRange: [0, 1],
-  })
+  const position = imagePositions[0]
 
-  const scaleEnd = Animated.subtract(timing, seconds).interpolate({
-    inputRange: [-1000, 0, 1],
-    outputRange: [0, 1, 1],
-  })
-  console.log(scaleEnd, scaleStart)
+  const anim = useMemo(() => {
+    const ms = new Animated.Value(0)
+    const timing = new Animated.Value(0)
 
-  const opacity = Animated.multiply(scaleStart, 1).interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, 1],
-  })
+    const rotate = Animated.modulo(timing, 1000).interpolate({
+      inputRange: [0, 1000],
+      outputRange: ["0deg", "360deg"]
+    })
 
-  const abort = (callback) => {
+    const start = timing.interpolate({
+      inputRange: [0, 100],
+      outputRange: [0, 1],
+      extrapolate: 'clamp',
+    })
+
+    const end = Animated.subtract(ms, timing).interpolate({
+      inputRange: [0, 500],
+      outputRange: [0, 1],
+      extrapolate: 'clamp',
+    })
+
+    const opacity = Animated.multiply(start, end).interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, 1],
+    })
+
+    return {
+      rotate, start, end, opacity, ms, timing
+    }
+  }, [])
+
+  const setNativeText = text => {
+    textRef.current &&
+    textRef.current.setNativeProps({ text: `${text}` })
   }
 
   const clearIntervalRef = () => {
@@ -53,6 +64,7 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
       clearInterval(intervalRef.current)
       intervalRef.current = undefined
       secondsRef.current = 0
+      setNativeText(0)
     }
   }
 
@@ -64,8 +76,7 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
         if (secondsRef.current <= 0) {
           clearIntervalRef()
         }
-        textRef.current &&
-        textRef.current.setNativeProps({ text: `${secondsRef.current}` })
+        setNativeText(secondsRef.current)
       }, 1000)
     }
   }
@@ -76,42 +87,47 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
     }
   }, [])
 
-  const showTiming = (time, userPositionId, minute) => {
+  const abort = (callback) => {
+    anim.timing.setValue(0)
+    anim.ms.setValue(0)
     clearIntervalRef()
-    runInterval(minute)
-    const duration = minute * 1000
-    seconds.setValue(duration)
-    Animated.timing(timing, {
-      toValue: duration,
-      duration,
-      useNativeDriver: true,
-      easing: Easing.quad,
-    }).start(() => {
-      // timing.setValue(0)
-    })
+  }
+
+  const showTiming = (time, userPositionId, seconds) => {
+    const DURATION = seconds * 1000
+    if (isNumber(time) && time < DURATION) {
+      const timing = DURATION - time
+      runInterval(Math.floor(timing / 1000))
+      anim.ms.setValue(timing)
+      Animated.timing(anim.timing, {
+        toValue: timing,
+        duration: timing,
+        useNativeDriver: true,
+        easing: Easing.quad,
+      }).start()
+    }
   }
 
   useImperativeHandle(ref, () => ({
     abort, showTiming,
   }))
 
-  return (
+  return (<>
     <Animated.View style={[styles.SpinnerContainer, {
-      opacity: opacity,
+      opacity: anim.opacity,
       transform: [
-        { translateX: userPositions[2].x },
-        { translateY: userPositions[2].y }
+        { translateX: position.x },
+        { translateY: position.y }
       ]
     }]}>
       <View style={styles.AvatarFilter}/>
       <TextInput editable={false} ref={textRef} style={styles.ProgressNumber}/>
       <Animated.View style={[styles.Progress, {
-        transform: [{ rotate }]
+        transform: [{ rotate: anim.rotate }]
       }]}>
         <Image source={images.progress} style={styles.ProgressImage} resizeMode={'contain'}/>
         <Image source={images.progressOuterGlow} style={styles.ProgressImage} resizeMode={'contain'}/>
       </Animated.View>
-
     </Animated.View>
-  )
+  </>)
 }), (prevProps, nextProps) => true)
