@@ -65,7 +65,7 @@ function CardTurn({
       backTransform: [{ perspective }, { rotateY: '180deg' }, { rotateY }, { scale: sumScale }],
       opacity: sin(_animatedValue),
     }
-  }, [])
+  }, [_animatedValue, perspective, size.width, translateZValue])
 
   return (
     <Animated.View style={[styles.card, size, style]}>

@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useRef, useState } from 'react'
+import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import { PlaceholderProps } from './placeholder.props'
 import { styles } from './placeholder.styles'
@@ -49,20 +49,20 @@ const PlaceholderView: React.FunctionComponent<PlaceholderProps> = props => {
     useNativeDriver: true,
   })
 
-  const setPlaceholderVisibility = () => {
+  const setPlaceholderVisibility = useCallback(() => {
     fadeOutAnimation.start(({ finished }) => {
       if (finished) {
         !!onAnimationFinished && onAnimationFinished()
       }
     })
-  }
+  }, [fadeOutAnimation, onAnimationFinished])
 
-  const getShimmerHorizontalShift = height => {
+  const getShimmerHorizontalShift = useCallback(height => {
     const radius = height / Math.sin((angle * Math.PI) / 180)
     return radius * Math.cos((angle * Math.PI) / 180)
-  }
+  }, [angle])
 
-  const onTileMeasure = () => {
+  const onTileMeasure = useCallback(() => {
     const tileItemsMeasures = []
     for (let index = 0; index < itemsOnOneTile; index++) {
       const { top: y, height, width } = placeholders[index]
@@ -92,7 +92,7 @@ const PlaceholderView: React.FunctionComponent<PlaceholderProps> = props => {
     }
     setAnimationData([...tileItemsMeasures])
     shimmerAnimation.start()
-  }
+  }, [angle, containerStyle, getShimmerHorizontalShift, itemsOnOneTile, placeholders, shimmerAnimation, tileHeight])
 
   useEffect(() => {
     fadeValue.setValue(1)
@@ -101,7 +101,7 @@ const PlaceholderView: React.FunctionComponent<PlaceholderProps> = props => {
       shimmerAnimation.stop()
       onAnimationFinished && onAnimationFinished()
     }
-  }, [])
+  }, [onAnimationFinished, onTileMeasure, shimmerAnimation])
 
   useEffect(() => {
     if (visible) {
@@ -109,7 +109,7 @@ const PlaceholderView: React.FunctionComponent<PlaceholderProps> = props => {
     } else {
       setPlaceholderVisibility()
     }
-  }, [visible])
+  }, [setPlaceholderVisibility, visible])
 
   const renderPlaceholderItem = (item, index) => {
     const { width, height, top, left } = item || {}

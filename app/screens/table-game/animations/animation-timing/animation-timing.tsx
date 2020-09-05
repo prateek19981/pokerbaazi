@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, Easing, Image, Text, View } from 'react-native'
 import images from './animation-timing.images'
 import { styles } from './animation-timing.styles'
@@ -52,7 +52,7 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
     })
   }
 
-  const spin = (toValue, duration) => {
+  const spin = useCallback((toValue, duration) => {
     Animated.timing(spinner, {
       toValue: toValue,
       duration: duration,
@@ -62,7 +62,7 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
       clearInterval(timer)
       spinner.setValue(0)
     })
-  }
+  }, [spinner, timer])
 
   const fadeAnimation = () => {
     if (loaded.current) {
@@ -96,13 +96,13 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
     })
   }
 
-  const startAnimation = () => {
+  const startAnimation = useCallback(() => {
     const duration = Math.max((spinnerOptions.seconds * 1000 + fadeIn + fadeOut) - spinnerOptions.time, 0)
     const toValue = spinnerOptions.maxValue
     const timeLeft = spinnerOptions.seconds - (spinnerOptions.startAnimationFrom / 1000)
     spin(toValue, duration)
     setTimerValue({ count: timeLeft })
-  }
+  }, [spin, spinnerOptions.maxValue, spinnerOptions.seconds, spinnerOptions.startAnimationFrom, spinnerOptions.time])
 
   useImperativeHandle(ref, () => ({
     abort,
@@ -123,10 +123,11 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
     } else {
       loaded.current = true
     }
-  }, [spinnerOptions])
+  }, [spinnerOptions, startAnimation])
 
   useEffect(() => {
     if (timerValue.count > 0) {
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       timer = setInterval(() => {
         setTimerValue({ count: timerValue.count - 1 })
       }, 1000)

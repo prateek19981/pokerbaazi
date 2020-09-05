@@ -50,7 +50,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   useEffect(() => {
     navigation.dispatch(DrawerActions.closeDrawer())
-  }, [])
+  }, [navigation])
 
   const renderMainItem = useCallback(
     ({ item, animatedIndex, index }) => {
@@ -103,7 +103,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         </Animated.View>
       )
     },
-    [props.toolTip, props.toggleToolTip],
+    [showImage, showStats, props.toolTip, navigation],
   )
 
   const renderTinyItem = useCallback(({ item }) => <TinyCard preset={item} />, [])

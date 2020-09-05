@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 
-import { CardView, InternetError, LoadProgress } from '../../components'
+import { CardView, LoadProgress } from '../../components'
 
 // TODO: Use own buttons panel
 // import { MainTourneyFilterButtonsPanel } from '../../components'

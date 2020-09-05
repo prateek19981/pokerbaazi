@@ -1,6 +1,4 @@
 import { types } from 'mobx-state-tree'
-import { CardModel } from './card'
-import { type } from 'ramda'
 
 /**
  * Cards details of every round on table.

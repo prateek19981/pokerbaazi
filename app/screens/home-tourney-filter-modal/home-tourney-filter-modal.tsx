@@ -127,7 +127,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
 
   const onSelectedRangeChange = useCallback(value => {
     updateValue('buyIn', value)
-  }, [])
+  }, [updateValue])
 
   const renderFirstFilterSection = () => {
     return (

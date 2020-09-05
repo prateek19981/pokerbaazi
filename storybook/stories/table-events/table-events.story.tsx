@@ -1,6 +1,6 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import React from 'react'
 import { storiesOf } from '@storybook/react-native'
-import { TableEvents } from './component/table-events-navigator'
+import { TableEvents } from './table-events-navigator'
 
 declare const module
 

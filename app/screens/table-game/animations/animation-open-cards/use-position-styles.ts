@@ -186,7 +186,7 @@ export const usePositionStyles = (cards: any[], value, animatedValueReset) => {
         { scale: multiply(getScale(index), reset) },
       ],
     }))
-  }, [])
+  }, [animatedValueReset, cards, value])
 
   return styles
 }

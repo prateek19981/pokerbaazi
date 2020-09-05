@@ -1,11 +1,9 @@
-import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { FlatList, Switch, Text, TouchableOpacity, View } from 'react-native'
 import { colors } from '@theme'
 import { RangeSlider, SwipeModal } from '@components'
-import { debounce } from 'lodash'
 import { styles } from './table-modal-settings.styles'
 import { getTableSettingsAsync, saveTableSettingsAsync, useStores } from '@models'
-import { Device } from '@utils'
 import { observer } from 'mobx-react-lite'
 
 const ASYNC_STORAGE_TABLE_SETTINGS = 'TABLE_SETTINGS'
@@ -33,16 +31,16 @@ const postFlops = [
 
 export const TableModalSettings: React.FunctionComponent = observer(() => {
   const saveEnabled = useRef(false)
-  const buttons: any = {}
-  data.forEach(value => {
-    buttons[value] = useState(false)
-  })
+  const buttons: any = useMemo(() => data.reduce((a, v) => {
+    a[v] = useState(false)
+    return a
+  }, {}), [])
   const store = useStores()
   const [preFlop, setPreFlop] = useState(3)
 
   const [postFlop, setPostFlop] = useState(50)
 
-  const storeTableSettingsHandler = async () => {
+  const storeTableSettingsHandler = useCallback(async () => {
     const tableSettings: any = {}
     data.forEach(value => {
       tableSettings[value] = buttons[value][0]
@@ -50,7 +48,8 @@ export const TableModalSettings: React.FunctionComponent = observer(() => {
     tableSettings.preFlop = preFlop
     tableSettings.postFlop = postFlop
     await saveTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS, tableSettings)
-  }
+  }, [buttons, preFlop, postFlop])
+
   useEffect(() => {
     (async () => {
       if (store.OpenGameTables.GameTableModal.showTableSettings) {
@@ -70,7 +69,7 @@ export const TableModalSettings: React.FunctionComponent = observer(() => {
         }
       }
     })()
-  }, [store.OpenGameTables.GameTableModal.showTableSettings])
+  }, [store.OpenGameTables.GameTableModal.showTableSettings, buttons, storeTableSettingsHandler])
 
   const toggle = item => {
     buttons[item][1](!buttons[item][0])

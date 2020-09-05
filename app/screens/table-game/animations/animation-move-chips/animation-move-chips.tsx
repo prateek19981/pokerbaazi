@@ -94,7 +94,7 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
           cancelAnimationFrame(self.betAnimationRequest)
         }
       }
-    }, [])
+    }, [self.betAnimationRequest, self.winAnimationRequest])
 
     const betChips = (time, positionsAmounts = []) => {
       const newAmounts = [...chipsAmounts]
@@ -245,7 +245,7 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
           amount={amount}
         />
       )
-    }), [stacks.amounts])
+    }), [animatedBank, stacks.activity, stacks.amounts, stacks.positions])
 
     const chipsComponents = useMemo(() => chipsActivity.map((isActive, index) => {
       const position = get(userPositions, index, { x: 0, y: 0 })
@@ -270,7 +270,7 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
           amount={amount}
         />
       )
-    }), [chipsAmounts])
+    }), [animatedChipMoving, bankPosition, chipsActivity, chipsAmounts, chipsBet, userPositions])
 
     return (
       <>

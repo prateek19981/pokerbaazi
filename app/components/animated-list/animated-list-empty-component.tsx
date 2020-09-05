@@ -19,7 +19,7 @@ export const EmptyListComponent = ({ isVisible, children }) => {
     return () => {
       animation.stop()
     }
-  }, [isVisible])
+  }, [isVisible, opacity])
 
   return (
     <Animated.View style={[styles.Empty, { opacity }]} pointerEvents="none">

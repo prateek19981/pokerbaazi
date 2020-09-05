@@ -98,10 +98,7 @@ export const CardDeal: React.FunctionComponent<CardDealProps> = memo(
           opacity: open
         }
       }
-    }, [
-      numberSeatCard,
-      begin,
-    ])
+    }, [dealing, begin, active, open, position.x, position.y, numberSeatCard, center.x, center.y])
 
     return (
       <>

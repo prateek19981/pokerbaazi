@@ -37,7 +37,7 @@ export const Pagination = memo((props: PaginationProps) => {
       ))
     }
     return Dots
-  }, [total])
+  }, [animatedIndex, theme, total])
 
   return (
     <View

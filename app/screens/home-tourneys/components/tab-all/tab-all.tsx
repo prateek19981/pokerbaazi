@@ -36,7 +36,7 @@ export const TabAll: React.FunctionComponent<LobbyExploreScreenProps> = observer
       return unsubscribe
     })
     return () => task.cancel()
-  }, [])
+  }, [props.navigation])
 
   return (
     <View style={styles.ContentContainer}>

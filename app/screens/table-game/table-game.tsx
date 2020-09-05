@@ -1,4 +1,4 @@
-import React, { memo } from 'react'
+import React from 'react'
 
 import { Animated, Image, TouchableOpacity, View } from 'react-native'
 import { Button } from 'react-native-elements'
@@ -20,7 +20,7 @@ const bankPosition = {
   y: new Animated.Value(30),
 }
 
-export const TableGame: React.FunctionComponent<GameTableProps> = memo(observer(props => {
+export const TableGame: React.FunctionComponent<GameTableProps> = observer(props => {
   const { index } = props
   const store = useStores()
   const navigation = useNavigation()
@@ -68,4 +68,4 @@ export const TableGame: React.FunctionComponent<GameTableProps> = memo(observer(
     </View>
 
   )
-}))
+})

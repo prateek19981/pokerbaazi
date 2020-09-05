@@ -1,7 +1,6 @@
-import { flow, getParent, Instance, types } from 'mobx-state-tree'
+import { Instance, types } from 'mobx-state-tree'
 import { GameTableModel } from '../game-table'
 import { GameTableModalsModel } from '../game-table-modals/game-table-modals'
-import { RootStore, RootStoreModel } from '@models'
 import { openGameTableActions } from './open-game-table.actions'
 import { openGameTableViews } from './open-game-table.views'
 

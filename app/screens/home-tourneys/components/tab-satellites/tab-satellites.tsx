@@ -33,7 +33,7 @@ export const TabSatellites: React.FunctionComponent<TabSatellitesProps> = (props
       Vibration.vibrate(200)
     })
     return unsubscribe
-  }, [isFocused])
+  }, [count, isFocused, props.navigation])
 
   return (
     <View style={styles.ContentContainer}>

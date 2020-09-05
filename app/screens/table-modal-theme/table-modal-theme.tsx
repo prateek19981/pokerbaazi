@@ -1,7 +1,6 @@
 import React, { FunctionComponent as Component, useEffect, useState } from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-theme.styles'
-import { colors } from '@theme'
 import { Storage } from '@utils'
 import { SwipeModal } from '@components'
 import { useStores } from '@models'
@@ -66,7 +65,7 @@ export const TableModalTheme: Component = observer(() => {
     await Storage.save('cardsItemsList', cardsItemsList, true)
     await Storage.save('cardBackItemsList', cardBackItemsList, true)
     store.OpenGameTables.GameTableModal.showThemeSettings &&
-      store.OpenGameTables.GameTableModal.setShowThemeSettings(false)
+    store.OpenGameTables.GameTableModal.setShowThemeSettings(false)
   }
 
   const resetThemes = async () => {

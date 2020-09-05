@@ -35,7 +35,7 @@ export const TabNps: React.FunctionComponent<TabNpsProps> = (props) => {
       Vibration.vibrate(200)
     })
     return unsubscribe
-  }, [isFocused])
+  }, [count, isFocused, props.navigation])
 
   return (
     <View style={styles.ContentContainer}>

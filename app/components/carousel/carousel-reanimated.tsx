@@ -85,7 +85,8 @@ const ifLoop = proc((isLoop, index, dataLength) => {
   )
 })
 
-const getPointersEvent = proc((animatedIndex, itemIndex) => {
+// @ts-ignore
+const getPointersEvent = proc(({ animatedIndex, itemIndex }) => {
   return cond(
     eq(round(animatedIndex), itemIndex),
     string`auto`,
@@ -283,8 +284,9 @@ export const Carousel = memo((props: CarouselProps) => {
     return () => {
       self.stopAutoplay()
     }
-  }, [autoplay])
+  }, [autoplay, self])
 
+  // @ts-ignore
   return useMemo(() => (
     <View style={[{ width, overflow: 'hidden' }, style]}>
       <PanGestureHandler
@@ -307,12 +309,12 @@ export const Carousel = memo((props: CarouselProps) => {
           }]}>
           {_data.map((item, index) => (
             <Animated.View
-              pointerEvents={getPointersEvent(self.animatedIndex, new Value(index))}
+              pointerEvents={getPointersEvent({ animatedIndex: self.animatedIndex, itemIndex: new Value(index) }) as any}
               key={index}
               style={{ width: itemWidth }}>
               {renderItem({
                 item,
-                animatedIndex: self.animatedIndex,
+                animatedIndex: self.animatedIndex as any,
                 itemWidth,
                 index,
               })}
@@ -322,15 +324,13 @@ export const Carousel = memo((props: CarouselProps) => {
       </PanGestureHandler>
       {!!renderPagination && renderPagination({
         data: _data,
-        animatedIndex: loop
-          ? interpolate(self.animatedIndex, {
-            inputRange: [2, _data.length - 2],
-            outputRange: [0, data.length],
-            extrapolate: Extrapolate.CLAMP,
-          })
-          : self.animatedIndex,
+        animatedIndex: (!loop ? self.animatedIndex : interpolate(self.animatedIndex, {
+          inputRange: [2, _data.length - 2],
+          outputRange: [0, data.length],
+          extrapolate: Extrapolate.CLAMP,
+        })) as any,
         itemWidth,
       })}
     </View>
-  ), [_data, renderPagination, renderItem])
+  ), [width, style, self.onGestureEvent, self.translateX, self.animatedIndex, _data, itemWidth, contentContainerStyle, renderPagination, loop, data.length, renderItem])
 })

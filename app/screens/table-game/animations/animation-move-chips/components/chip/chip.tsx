@@ -93,7 +93,7 @@ export const Chip: React.FunctionComponent<Props> = memo((props: Props) => {
       </Animated.View>
     )
   }
-
+  // eslint-disable-next-line react-hooks/rules-of-hooks
   const animatedCollectionStyles = useMemo(() => {
     const animatedValue = multiply(
       isActive,
@@ -120,8 +120,9 @@ export const Chip: React.FunctionComponent<Props> = memo((props: Props) => {
         },
       ],
     })
-  }, [])
+  }, [animatedChipMoving, isActive, position.x, position.y, positionBank.x, positionBank.y])
 
+  // eslint-disable-next-line react-hooks/rules-of-hooks
   const animatedBetStyle = useMemo(() => {
     const animatedValue = multiply(
       isActive,
@@ -190,8 +191,9 @@ export const Chip: React.FunctionComponent<Props> = memo((props: Props) => {
         ],
       },
     })
-  }, [])
+  }, [animatedBet, isActive])
 
+  // eslint-disable-next-line react-hooks/rules-of-hooks
   const backgroundAndImage = useMemo(() => (
     <>
       <Animated.View
@@ -210,7 +212,7 @@ export const Chip: React.FunctionComponent<Props> = memo((props: Props) => {
         <ChipIcon/>
       </Animated.View>
     </>
-  ), [])
+  ), [animatedBetStyle.background, animatedBetStyle.image])
 
   return (
     <Animated.View

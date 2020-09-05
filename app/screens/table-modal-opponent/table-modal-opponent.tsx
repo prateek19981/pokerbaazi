@@ -1,13 +1,13 @@
-import React, { FunctionComponent as Component, memo, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent as Component, useCallback, useEffect, useRef, useState } from 'react'
 import { FlatList, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import * as Progress from 'react-native-progress'
 import { CardView, IconAvatar, LottieView, SwipeModal } from '@components'
 import { styles } from './table-modal-opponent.styles'
 import Preset from './table-modal-opponent.presets'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { DrawerActions, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 
 const colorTickGameTable = require('./assets/color-tick-game-table.png')
 const sunFlare = require('./assets/sun-flare.png')
@@ -65,12 +65,12 @@ export const TableModalOpponent: Component = observer(() => {
 
   const { userNickName, userLevelText, avatarId, isOpponent } = playerData
 
-  const opponentHandler = () => {
+  const opponentHandler = useCallback(() => {
     if (playerNotes && playerNotes[userNickName]) {
       setPlayerNotes(playerNotes[userNickName].message)
       setColorActive(playerNotes[userNickName].color)
     }
-  }
+  }, [playerNotes, userNickName])
 
   useEffect(() => {
     store.OpenGameTables.GameTableModal.showOpponentModal.isOpponent && opponentHandler()
@@ -87,7 +87,12 @@ export const TableModalOpponent: Component = observer(() => {
         isOpponent: store.OpenGameTables.GameTableModal.showOpponentModal.isOpponent,
       })
     }
-  }, [gameTable, store.OpenGameTables.GameTableModal.showOpponentModal.isOpponent])
+  }, [
+    gameTable,
+    opponentHandler,
+    store.OpenGameTables.GameTableModal.showOpponentModal.isOpponent,
+    store.OpenGameTables.GameTableModal.showOpponentModal.seatId,
+  ])
 
   const colorActiveHandler = () => {
     const color = colorLiterals.find(item => item.colorId === colorActive)

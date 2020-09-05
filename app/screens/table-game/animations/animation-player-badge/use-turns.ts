@@ -52,7 +52,7 @@ export const useTurns = () => {
         prevTurnValue.setValue(0)
       }
     }
-  }, [])
+  }, [self, turns])
 
   return { setTurn, turns }
 }

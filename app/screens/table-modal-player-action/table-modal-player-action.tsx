@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useRef, useState } from 'react'
+import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import { styles } from './table-modal-player-action.styles'
 import { ModalTablePlayerActionProps } from './table-modal-player-action.props'
@@ -11,7 +11,7 @@ export const TableModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
   const gameTable = tableId && store.OpenGameTables.GameTables.get(tableId)
   const opacity = useRef(new Animated.Value(0)).current
   const [isHidden, setIsHidden] = useState(false)
-  const showHideMainActionButtons = (show: boolean) => {
+  const showHideMainActionButtons = useCallback((show: boolean) => {
     if (show) {
       setIsHidden(false)
     }
@@ -26,7 +26,7 @@ export const TableModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
         onCloseModal && onCloseModal()
       }
     })
-  }
+  }, [duration, onCloseModal, opacity])
   const onFoldPress = () => {
     gameTable.gameFoldAction()
     showHideMainActionButtons(false)
@@ -44,7 +44,7 @@ export const TableModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
 
   useEffect(() => {
     showHideMainActionButtons(visible)
-  }, [visible])
+  }, [showHideMainActionButtons, visible])
 
   return (
     <View style={[styles.Container, isHidden && { display: 'none' }]}>

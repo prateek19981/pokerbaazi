@@ -1,5 +1,4 @@
 import { types } from 'mobx-state-tree'
-import { useState } from 'react'
 
 const OpponentModalModel = types.model('PlayersCount').props({
   tableId: '',

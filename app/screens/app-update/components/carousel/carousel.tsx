@@ -19,7 +19,7 @@ export const Carousel: FunctionComponent<CarouselProps> = props => {
 
   const _data = useMemo(() => (
     isAnimated ? [...data, data[0]] : data
-  ), [data])
+  ), [data, isAnimated])
 
   const currentIndex = useRef(new Value(0)).current
   const animation = useRef(null)
@@ -50,7 +50,7 @@ export const Carousel: FunctionComponent<CarouselProps> = props => {
         animation.current.stop()
       }
     }
-  }, [autoplay, data.length])
+  }, [_data, autoplay, currentIndex, data.length, isAnimated])
 
   return (
     <Animated.View style={[style, styles.Container]}>

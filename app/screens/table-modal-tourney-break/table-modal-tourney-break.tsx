@@ -28,7 +28,7 @@ export const TableModalTourneyBreak: Component<ModalTournamentBreakProps> = memo
     } else {
       clearInterval(timerInterval.current)
     }
-  }, [visible])
+  }, [breakTime, visible])
   useEffect(() => {
     return () => {
       clearInterval(timerInterval.current)

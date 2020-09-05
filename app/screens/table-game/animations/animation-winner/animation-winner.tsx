@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { forwardRef, memo, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { forwardRef, memo, useEffect, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Image } from 'react-native'
 import AnimationWinnerProps from './animation-winner.props'
 import { styles } from './animation-winner.styles'
@@ -76,7 +76,7 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
         inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
         outputRange: [0.7, 1, 1, 0.7]
       })
-    }), [])
+    }), [animation])
 
     const particles = useMemo(() => {
       const result = []
@@ -134,7 +134,7 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
         result.push(<Animated.Image key={key} style={[styles.Particle, animatedStyles]} source={particleImage} />)
       }
       return result
-    }, [])
+    }, [animation, particleCount])
 
     const reset = () => {
       if (animation) {
@@ -155,7 +155,7 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
       reset,
     }))
 
-    const winnerAnimation = () => {
+    const winnerAnimation = useCallback(() => {
       onAnimationStart && onAnimationStart()
       Animated.timing(animation, {
         toValue: MAX_RANGE,
@@ -165,7 +165,7 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
         animation.setValue(0)
         onAnimationEnd && onAnimationEnd()
       })
-    }
+    }, [animation, onAnimationEnd, onAnimationStart, winnerOptions.time])
 
     useEffect(() => {
       if (self.loaded) {
@@ -173,7 +173,7 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
       } else {
         self.loaded = true
       }
-    }, [winnerOptions])
+    }, [self, winnerOptions, winnerAnimation])
 
     const textAnimatedStyles = useMemo(() => {
       const animatedValue = easing.outCubic(animation.interpolate({
@@ -190,7 +190,7 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
           { translateY }
         ],
       })
-    }, [])
+    }, [animation])
 
     const background = useMemo(() => {
       return (
@@ -232,7 +232,7 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
           />
         </>
       )
-    }, [])
+    }, [streaksBottomRotate, streaksBottomScale, streaksTopScale])
 
     return (
       <Animated.View style={[

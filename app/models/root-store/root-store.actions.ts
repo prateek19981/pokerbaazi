@@ -17,7 +17,7 @@ export const rootStoreActions = self => {
       self.isInternetConnected = isConnected
     }
   }
-  const login = flow(function*(username, password) {
+  const login = flow(function* (username, password) {
     try {
       const result = yield self.environment.api.login(username, password)
 

@@ -1,11 +1,11 @@
 import * as React from 'react'
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { ActivityIndicator, Animated, FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { Header } from 'react-native-elements'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, InternetError } from '../../components'
+import { CardView } from '../../components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
@@ -75,7 +75,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
     })
     return () => task.cancel()
-  }, [])
+  }, [gameType, getCashGameTableList, item.bigBlind, item.coinType, item.gameId])
 
   const getTableContentIcon = icon => {
     if (icon === 'anonymous') {
@@ -175,6 +175,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           <View>
             <FlatList
               ref={scrollViewRef}
+              style={styles.FlatListStyle}
               onScroll={handleOnScroll}
               data={itemTables}
               bounces={true}

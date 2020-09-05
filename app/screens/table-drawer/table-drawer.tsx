@@ -111,7 +111,7 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
       }
       setActiveItems(itemsForCheckboxList)
     }
-  }, [isSeated])
+  }, [isOFC, isSeated, isTournament, table])
 
   return (
     <SafeAreaView
@@ -223,9 +223,9 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
               </TouchableOpacity>
             )
           })}
-        <Divider style={styles.Divider} />
+        <Divider style={styles.Divider}/>
         <TouchableOpacity onPress={exitTableHandler} style={styles.Button}>
-          <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
+          <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20}/>
           <Text style={styles.MenuItemText}>Exit</Text>
         </TouchableOpacity>
       </ScrollView>

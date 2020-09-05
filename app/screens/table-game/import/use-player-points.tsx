@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React from 'react'
 import { Animated, Easing, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import isNumber from 'lodash/isNumber'
@@ -162,7 +162,7 @@ export const usePlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000) => {
 
   const { points, layout } = getEllipsePoints(145, 140, 150, 140, 200, Device.tableHeight / 600, numberOfPoints)
   const pointsFactor = numberOfPoints / 1000
-  const seatShift = useRef(new Animated.Value(0)).current
+  const seatShift = new Animated.Value(0)
 
   const playerPoints = layout[numberOfSeats]
   const midPoint = Math.floor((numberOfSeats) / 2) - 1
@@ -214,27 +214,27 @@ export const usePlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000) => {
 
       // Generic base point values
       //
-      const seatIndex = useRef(Animated.add(seatShift, i)).current
-      const seatValue = useRef(seatIndex.interpolate({
+      const seatIndex = Animated.add(seatShift, i)
+      const seatValue = seatIndex.interpolate({
         inputRange: playerIndexInputRange,
         outputRange: playerIndexOutputRange,
-      })).current
+      })
 
       // Player image
       //
-      const playerImageX = useRef(seatValue.interpolate({
+      const playerImageX = seatValue.interpolate({
         inputRange: playerValueInputRange,
         outputRange: playerPointOutputRangeX,
-      })).current
-      const playerImageY = useRef(seatValue.interpolate({
+      })
+      const playerImageY = seatValue.interpolate({
         inputRange: playerValueInputRange,
         outputRange: playerPointOutputRangeY,
-      })).current
+      })
 
       // Player badge
       //
-      const playerBadgeX = useRef(Animated.add(playerImageX, 0)).current
-      const playerBadgeY = useRef(Animated.add(playerImageY, badgeDistanceFromImage)).current
+      const playerBadgeX = Animated.add(playerImageX, 0)
+      const playerBadgeY = Animated.add(playerImageY, badgeDistanceFromImage)
 
       // Player cards
       //
@@ -242,8 +242,8 @@ export const usePlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000) => {
         inputRange: [0, 500, 650, 850, 999, 1500, 1650, 1850].map(v => v * pointsFactor),
         outputRange: [-180, -180, 0, 0, 180, 180, 360, 360],
       })
-      const playerCardsX = useRef(Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))).current
-      const playerCardsY = useRef(Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))).current
+      const playerCardsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))
+      const playerCardsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))
 
       // Player chips
       //
@@ -251,8 +251,8 @@ export const usePlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000) => {
         inputRange: [0, 150, 350, 500, 650, 850, 999, 1150, 1350, 1500, 1650, 1850, 2000].map(v => v * pointsFactor),
         outputRange: [270, 180, 180, 90, 0, 0, -90, -180, -180, -270, -360, -360, 270],
       })
-      const playerChipsX = useRef(Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerChipsAngle, PI / 180)), chipsDistanceFromImage))).current
-      const playerChipsY = useRef(Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerChipsAngle, PI / 180)), -chipsDistanceFromImage))).current
+      const playerChipsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerChipsAngle, PI / 180)), chipsDistanceFromImage))
+      const playerChipsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerChipsAngle, PI / 180)), -chipsDistanceFromImage))
 
       playerImages.push({ x: playerImageX, y: playerImageY })
       playerBadges.push({ x: playerBadgeX, y: playerBadgeY })
@@ -272,22 +272,22 @@ export const usePlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000) => {
   const createFloatingPositions = () => {
 
     const createFloatingPosition = (dealer = false) => {
-      const seatIndex = useRef(new Animated.Value(0)).current
+      const seatIndex = new Animated.Value(0)
 
-      const seatValue = useRef(Animated.add(seatShift, seatIndex).interpolate({
+      const seatValue = Animated.add(seatShift, seatIndex).interpolate({
         inputRange: playerIndexInputRange,
         outputRange: playerIndexOutputRange,
-      })).current
+      })
 
-      let seatX = useRef(seatValue.interpolate({
+      let seatX = seatValue.interpolate({
         inputRange: playerValueInputRange,
         outputRange: playerPointOutputRangeX,
-      })).current
+      })
 
-      let seatY = useRef(seatValue.interpolate({
+      let seatY = seatValue.interpolate({
         inputRange: playerValueInputRange,
         outputRange: playerPointOutputRangeY,
-      })).current
+      })
 
       if (dealer) {
         const playerDealerAngle = seatValue.interpolate({
@@ -300,8 +300,8 @@ export const usePlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000) => {
           outputRange: [1, 0.8, 0.8, 1, 1, 1, 0.8, 0.8, 1, 0.8, 0.8, 1, 1, 1, 0.8, 0.8, 1],
         })
 
-        seatX = useRef(Animated.add(seatX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerDealerAngle, PI / 180)), Animated.multiply(dealerRadiusScaleFromImage, dealerDistanceFromImage)))).current
-        seatY = useRef(Animated.add(seatY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerDealerAngle, PI / 180)), Animated.multiply(dealerRadiusScaleFromImage, dealerDistanceFromImage)))).current
+        seatX = Animated.add(seatX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerDealerAngle, PI / 180)), Animated.multiply(dealerRadiusScaleFromImage, dealerDistanceFromImage)))
+        seatY = Animated.add(seatY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerDealerAngle, PI / 180)), Animated.multiply(dealerRadiusScaleFromImage, dealerDistanceFromImage)))
       }
 
       return {

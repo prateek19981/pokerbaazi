@@ -2,7 +2,7 @@ import * as TABLE_METHODS from './table-methods'
 import * as TABLE_EVENTS from './../animation-events'
 import { getDealerCards, getNumberOfCards, getWinnerSeatIndices } from './game-table.utils'
 import { flow, getParent } from 'mobx-state-tree'
-import { OpenGameTable, RootStore } from '@models'
+import { OpenGameTable } from '@models'
 import { TableConnector } from '@services'
 import EventEmitter from 'events'
 
@@ -162,7 +162,7 @@ export const tableActions = self => {
     data && (self.whoseTurnSeatId = +data.seatId)
   }
 
-  const responseHandler = flow(function*() {
+  const responseHandler = flow(function* () {
     // tableConnector.on(TABLE_METHODS.PLAYER_STATE_CHANGE, data => {
     //   self.setUserStatedBadge(data, 'connectionState')
     // })
@@ -224,7 +224,7 @@ export const tableActions = self => {
     self.isTableDomReady = value
   }
 
-  const init = flow(function*() {
+  const init = flow(function* () {
     try {
       const socket = yield tableConnector.getSocket()
       self.setSocketConnected(socket.connected)

@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Animated } from 'react-native'
 import images from './assets'
 import { styles } from './animation-dealer.styles'
@@ -36,17 +36,17 @@ export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((
     outputRange: [0, 1]
   })
 
-  const deal = (callBack = undefined) => {
+  const deal = useCallback((callBack = undefined) => {
     Animated.timing(dealAnimation, {
       toValue: dealOptions.value,
       duration: DURATION - dealOptions.time,
       useNativeDriver: true
     }).start()
-  }
+  }, [dealAnimation, dealOptions.time, dealOptions.value])
 
   useEffect(() => {
     deal()
-  }, [dealOptions])
+  }, [deal, dealOptions])
 
   useImperativeHandle(ref, () => ({
     show(time, dealPositionId) {

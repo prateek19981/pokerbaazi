@@ -1,11 +1,10 @@
-import React, { FunctionComponent as Component, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent as Component, useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-tourney-rebuy.styles'
 import { RangeSlider, SwipeModal } from '@components'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors, Icon } from '@theme'
 import { CardView } from '../../components'
-import { TableModalTourneyRebuyProps } from './table-modal-tourney-rebuy.props'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { convertNumberToCommasKLC } from '@utils'
@@ -38,14 +37,14 @@ export const TableModalTourneyRebuy: Component = observer(() => {
   const navigation = useNavigation()
   const gameTable = store.OpenGameTables.GameTables.get(store.OpenGameTables.GameTableModal.showBuyIn.tableId)
   const { minBuyIn, maxBuyIn, balance, reserveTimer, smallBlind, bigBlind, isReserved, reserveSeatActionMessage } =
-    gameTable || {}
+  gameTable || {}
 
-  const resetTimer = () => {
+  const resetTimer = useCallback(() => {
     setCountDown(0)
     timer.current && clearInterval(timer.current)
     store.OpenGameTables.GameTableModal.showBuyIn.isVisible &&
-      store.OpenGameTables.GameTableModal.setShowBuyIn({ isVisible: false })
-  }
+    store.OpenGameTables.GameTableModal.setShowBuyIn({ isVisible: false })
+  }, [store.OpenGameTables.GameTableModal])
 
   const setSliderValue = (value: number) => {
     setSliderContent(value + '')
@@ -79,14 +78,14 @@ export const TableModalTourneyRebuy: Component = observer(() => {
         }
       }, 1000)
     }
-  }, [isLoading, reserveTimer])
+  }, [isLoading, reserveTimer, resetTimer])
 
   useEffect(() => {
     if (reserveTimer || reserveSeatActionMessage) {
       setSliderValue(maxBuyIn)
       setIsLoading(false)
     }
-  }, [reserveTimer, reserveSeatActionMessage])
+  }, [reserveTimer, reserveSeatActionMessage, maxBuyIn])
 
   useEffect(() => {
     if (!store.OpenGameTables.GameTableModal.showBuyIn.isVisible) {
@@ -95,7 +94,13 @@ export const TableModalTourneyRebuy: Component = observer(() => {
       const table = store.OpenGameTables.GameTables.get(store.OpenGameTables.activeGameTableInfo.tableId)
       table.reserveSeat(store.OpenGameTables.GameTableModal.showBuyIn.seatId, true)
     }
-  }, [store.OpenGameTables.GameTableModal.showBuyIn.isVisible])
+  }, [
+    store.OpenGameTables.GameTables,
+    store.OpenGameTables.GameTableModal.showBuyIn.isVisible,
+    store.OpenGameTables.GameTableModal.showBuyIn.seatId,
+    store.OpenGameTables.activeGameTableInfo.tableId,
+    resetTimer,
+  ])
 
   const onPressBuyIn = async () => {
     try {
@@ -121,7 +126,7 @@ export const TableModalTourneyRebuy: Component = observer(() => {
       <View style={styles.Container}>
         {isLoading ? (
           <View style={[styles.Container, styles.LoaderContainer]}>
-            <ActivityIndicator size="large" />
+            <ActivityIndicator size="large"/>
           </View>
         ) : reserveTimer ? (
           <View>

@@ -72,7 +72,7 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
   const indexes = useMemo(() => ({
     new: indexBy(newList, 'id'),
     old: indexBy(oldList, 'id'),
-  }), [newList])
+  }), [newList, oldList])
 
   // tricks for optimization
   info.current.indexes = indexes
@@ -144,7 +144,7 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
         : Animated.add(transYForScroll, translateY),
       opacity,
     }
-  }, [])
+  }, [animatedValue, height])
 
   useEffect(() => {
     /**
@@ -169,7 +169,7 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
 
       setNewList(list)
     }
-  }, [list, oldList])
+  }, [animatedValue, height, layoutHeight, list, newList, offsetY, oldList])
 
   useEffect(() => {
     if (shouldAnimate && !animation.current) {
@@ -191,12 +191,12 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
     return () => {
       animation.current && animation.current.stop()
     }
-  }, [newList])
+  }, [animatedValue, newList, shouldAnimate])
 
   const animatedList = useMemo(() => union(
     oldList.slice(0, 7 + numberItemsAbove),
     newList.slice(0, 7 + numberItemsAbove),
-  ), [newList])
+  ), [newList, numberItemsAbove, oldList])
 
   return {
     getItemAnimatedStyle,

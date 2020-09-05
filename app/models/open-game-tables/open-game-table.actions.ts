@@ -9,7 +9,7 @@ export const openGameTableActions = self => {
     return tableConnector ? tableConnector.getId() : null
   }
 
-  const initializeGameTable = flow(function*(tableConnectorId, roomId, tournamentId, serverId, lobbyId) {
+  const initializeGameTable = flow(function* (tableConnectorId, roomId: number, tournamentId: number, serverId: number, lobbyId: number) {
     if (!self.GameTables.has(tableConnectorId.toString())) {
       self.GameTables.set(tableConnectorId, { roomId, tournamentId, serverId, lobbyId, identifier: tableConnectorId })
       self.GameTables.get(tableConnectorId).responseHandler()
@@ -17,7 +17,7 @@ export const openGameTableActions = self => {
     }
   })
 
-  const createGameTableConnection = flow(function*(roomId, tournamentId, serverId, lobbyId) {
+  const createGameTableConnection = flow(function* (roomId, tournamentId, serverId, lobbyId) {
     if (self.GameTables.size <= MAX_GAME_TABLE_MODEL) {
       const tableConnectorId = getTableConnectorId(roomId, tournamentId, serverId, lobbyId)
       yield initializeGameTable(tableConnectorId, roomId, tournamentId, serverId, lobbyId)
@@ -63,7 +63,7 @@ export const openGameTableActions = self => {
     index <= self.tableIds.length - 1 && self.tableIds.splice(index, 1)
   }
 
-  const handleJoinTable = flow(function*(roomId, tournamentId, serverId, lobbyId) {
+  const handleJoinTable = flow(function* (roomId: number, tournamentId: number, serverId: number, lobbyId: number) {
     try {
       setTableLoading(true)
       const tableConnectionId = self.getTableConnectorId(roomId, tournamentId, serverId, lobbyId)
@@ -80,7 +80,7 @@ export const openGameTableActions = self => {
     self.openTables.push(self.openTables[self.openTables.length - 1] + 1)
   }
 
-  const handleJoinSimilarTable = flow(function*() {
+  const handleJoinSimilarTable = flow(function* () {
     if (self.openTables.length > 0 && self.openTables.length <= 3) {
       const table = Array.from(self.GameTables)[self.GameTables.size - 1][1]
       const similarTableId = yield table.getSimilarTable()
@@ -91,7 +91,7 @@ export const openGameTableActions = self => {
       } else {
         setTableLoading(false)
         self.removeOpenTables(self.openTables.length - 1)
-        Alert.alert("Didn't find a similar table")
+        Alert.alert('Didn\'t find a similar table')
       }
     }
   })

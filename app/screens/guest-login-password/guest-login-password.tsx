@@ -61,7 +61,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
       unsubscribe()
       setIsloading(false)
     }
-  }, [])
+  }, [navigation])
 
   const handleTextChange = text => {
     setPassword(text)
@@ -89,7 +89,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
       setIsloading(false)
       rootStore.loginError.length && rootStore.setLoginError('')
     }
-  }, [])
+  }, [rootStore, username])
 
   return (
     <View style={styles.Container}>

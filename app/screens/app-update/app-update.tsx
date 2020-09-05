@@ -62,7 +62,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
         useNativeDriver: true,
       }).start()
     })
-  }, [])
+  }, [animatedValue])
 
   const onInstall = useCallback(async () => {
     await update.install()
@@ -81,7 +81,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
       isFunction(props.onFinished) && props.onFinished()
       setRemove(true)
     })
-  }, [])
+  }, [fadeOutValue, props])
 
   const startFadeIn = useCallback(async () => {
     Animated.timing(animatedValue, {
@@ -89,7 +89,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
       duration: timing.quick,
       useNativeDriver: true,
     }).start()
-  }, [])
+  }, [animatedValue])
 
   const logoTranslateY = animatedValue.interpolate({
     inputRange: [0, 1],
@@ -141,11 +141,11 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
       // skip this screen if err ?
       console.log('err', err)
     }
-  }, [])
+  }, [startFadeIn, startFadeOut])
 
   useEffect(() => {
     loaded && checkForUpdate()
-  }, [loaded])
+  }, [checkForUpdate, loaded])
 
   return remove ? null : (
     <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
