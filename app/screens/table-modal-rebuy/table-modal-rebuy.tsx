@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, memo, useEffect, useState } from 'react'
+import React, { FunctionComponent as Component, useEffect, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-rebuy.styles'
 import { TableModalRebuyProps } from './table-modal-rebuy.props'
@@ -8,11 +8,11 @@ import { useStores } from '@models'
 import { SwipeModal } from '@components'
 import { observer } from 'mobx-react-lite'
 
-export const TableModalRebuy: Component<TableModalRebuyProps> = memo(observer(props => {
+export const TableModalRebuy: Component<TableModalRebuyProps> = observer(props => {
   const { visible, onCloseModal, routeKey, tableId } = props
   const [progressPercents, setProgressPercents] = useState(100)
   const store = useStores()
-  const table = store.GameTables.get(tableId)
+  const table = store.OpenGameTables.GameTables.get(tableId)
   const userInfo = store.UserInfoStore
   const sendRebuyReq = async () => {
     await table.reBuyChips()
@@ -37,7 +37,7 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(observer(pr
       clearTimeout(timeout)
       if (!visible) setProgressPercents(100)
     }
-  }, [progressPercents, visible])
+  }, [progressPercents, visible, onCloseModal])
 
   return (
     <SwipeModal
@@ -108,5 +108,4 @@ export const TableModalRebuy: Component<TableModalRebuyProps> = memo(observer(pr
       </View>
     </SwipeModal>
   )
-}),
-)
+})

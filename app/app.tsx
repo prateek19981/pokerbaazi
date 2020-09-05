@@ -15,7 +15,7 @@ import { AppState, YellowBox } from 'react-native'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
-import { AudioPlayer, initSounds, Device, setRootNavigation, Storage, useBackButtonHandler, useNavigationPersistence } from '@utils'
+import { Device, initSounds, setRootNavigation, Storage, useBackButtonHandler, useNavigationPersistence } from '@utils'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { AppNavigator, canExit } from '@navigation'
 import { RootStore, RootStoreProvider, setupRootStore } from '@models'
@@ -75,24 +75,31 @@ const App: React.FunctionComponent = observer(() => {
 
   const appState = useRef(AppState.currentState)
 
+  // TODO: Sourav, you keep writing business logic everywhere, but the place it should live.
+  // What should I say/do to stop you from doing this? -- Sergey
+
   const _handleAppStateChange = async nextAppState => {
     const rootStore = (await setupRootStore(setRootStore)) as RootStore
-
     if (appState.current.match(/inactive|background/) && nextAppState === 'active') {
-      const connectionState = rootStore.lobbyConnector.getSocketConnectionState()
-      if (!connectionState) {
-        rootStore.setAppState(true)
-        const lobbySocket = await rootStore.lobbyConnector.getSocket()
-        Array.from(rootStore.GameTables.keys()).map(async ele => {
-          const tableSocket = await rootStore.GameTables.get(ele).tableConnector.getSocket()
-          if (!tableSocket.connected) console.error('No connection for table: ', ele)
+      rootStore.setAppLoaded(false)
+      const lobbySocket = await rootStore.lobbyConnector.getSocket()
+      if (lobbySocket.connected) {
+        rootStore.setAppLoaded(true)
+        Array.from(rootStore.OpenGameTables.GameTables.keys()).map(async ele => {
+          const table = rootStore.OpenGameTables.GameTables.get(ele)
+          table.setSocketConnected(false)
+          const tableSocket = await table.tableConnector.getSocket()
+          if (tableSocket.connected) {
+            table.setSocketConnected(true)
+          } else {
+            console.warn('Unable to connect socket for game table')
+          }
         })
-        if (lobbySocket.connected) {
-          rootStore.setAppState(false)
-        } else {
-          console.warn('No connection')
-        }
+      } else {
+        console.warn('No connection')
       }
+    } else if (nextAppState.match(/inactive|background/)) {
+      rootStore.setAppLoaded(false)
     }
 
     appState.current = nextAppState
@@ -107,6 +114,9 @@ const App: React.FunctionComponent = observer(() => {
       await initTheme(setRootTheme)
       await setupRootStore(setRootStore)
     })()
+
+    // TODO: Respect the notation of init methods - check methods above
+    // TODO: Move that into the next useEffect, which is specifically dedicated to rootStore.
     AppState.addEventListener('change', _handleAppStateChange)
 
     return () => {
@@ -143,8 +153,8 @@ const App: React.FunctionComponent = observer(() => {
             initialState={initialNavigationState}
             onStateChange={onNavigationStateChange}
           />
-          <LobbyReconnectingLoader visible={rootStore.appState} />
-          <AppUpdate />
+          <LobbyReconnectingLoader visible={!rootStore.isAppReady}/>
+          <AppUpdate/>
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

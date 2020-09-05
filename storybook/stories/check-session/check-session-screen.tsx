@@ -34,7 +34,7 @@ export const CheckSession: React.FunctionComponent = observer(() => {
           }
         }
       })()
-    }, []),
+    }, [store]),
   )
   return (
     <Story>

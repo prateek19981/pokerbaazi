@@ -149,7 +149,7 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
       }
     }
     self.time = 0
-  }, [cards])
+  }, [animatedValue, cards, onAnimationEnd, onAnimationStart, self])
 
   useEffect(() => {
     const duration = 100
@@ -168,7 +168,7 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
     }
 
     self.timeHighlighted = 0
-  }, [highlighted])
+  }, [animatedOpacity, highlighted, self])
 
   useImperativeHandle(ref, () => ({
     openCards,
@@ -216,7 +216,7 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
         ]}
       />
     )
-  }, [])
+  }, [animatedOpacity, animatedValueReset, positionStyles])
 
   return (
     <>

@@ -1,10 +1,8 @@
-import React, { memo, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useStores } from '@models'
 import { ListItem } from 'react-native-elements'
-import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { styles } from './table-events.styles'
 import { observer } from 'mobx-react-lite'
-import { hash } from '@utils'
 
 const animationEvent = [
   'dealCards',
@@ -32,99 +30,98 @@ interface ScreenProps {
   route: any
 }
 
-export const Screen: React.FunctionComponent<ScreenProps> = memo(
-  observer(({ route }) => {
-    const store = useStores()
-    const { index } = route.params
-    const [logs, setLogs] = useState<{ event: string; data: any }[]>([])
-    const [tableId, setTableId] = useState<string>('')
-    const table = store.GameTables.get(tableId)
-    const tableConnector = useRef(null)
-    const [loading, setLoading] = useState<boolean>(true)
-    let gameTable = useRef(null).current
+export const Screen: React.FunctionComponent<ScreenProps> = observer(({ route }) => {
+  const store = useStores()
+  const { index } = route.params
+  const [logs, setLogs] = useState<{ event: string; data: any }[]>([])
+  const [tableId, setTableId] = useState<string>('')
+  const table = store.OpenGameTables.GameTables.get(tableId)
+  const tableConnector = useRef(null)
+  const [loading, setLoading] = useState<boolean>(true)
+  const gameTable = useRef(null).current
 
-    function getTable(table) {
-      for (let k = 0; k < table.length; k++) {
-        const ele = table[k]
-        if (ele.currentPlayersCount > 2) return ele
-      }
+  function getTable(table) {
+    for (let k = 0; k < table.length; k++) {
+      const ele = table[k]
+      if (ele.currentPlayersCount > 2) return ele
     }
+  }
 
-    let fetchTableGroup = useRef(null).current
-    const joinTableHandler = async () => {
-      try {
-        fetchTableGroup = await store.CashGameStore.groups.subscribe()
-        fetchTableGroup()
+  let fetchTableGroup = useRef(null).current
+  const joinTableHandler = useCallback(async () => {
+    try {
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      fetchTableGroup = await store.CashGameStore.groups.subscribe()
+      fetchTableGroup()
 
-        if (!store.CashGameStore.groups.isLoading) {
-          const group = store.CashGameStore.groups.filteredList[index]
-          if (!store.CashGameStore.tables.isLoading) {
-            await store.CashGameStore.tables.getCashGameTableList(group.gameId, 1, group.coinType, group.bigBlind)
-            const tables = store.CashGameStore.tables.filteredList
-            const tableDetails: any = getTable(tables)
+      if (!store.CashGameStore.groups.isLoading) {
+        const group = store.CashGameStore.groups.filteredList[index]
+        if (!store.CashGameStore.tables.isLoading) {
+          await store.CashGameStore.tables.getCashGameTableList(group.gameId, 1, group.coinType, group.bigBlind)
+          const tables = store.CashGameStore.tables.filteredList
+          const tableDetails: any = getTable(tables)
 
-            const tableConnectionId = store.getTableConnectorId(
-              tableDetails.roomId,
-              tableDetails.tournamentId,
-              +tableDetails.serverId,
-              tableDetails.lobbyId,
-            )
+          const tableConnectionId = store.OpenGameTables.getTableConnectorId(
+            tableDetails.roomId,
+            tableDetails.tournamentId,
+            +tableDetails.serverId,
+            tableDetails.lobbyId,
+          )
 
-            setTableId(tableConnectionId)
+          setTableId(tableConnectionId)
 
-            await store.initializeGameTable(
-              tableConnectionId,
-              tableDetails.roomId,
-              tableDetails.tournamentId,
-              +tableDetails.serverId,
-              tableDetails.lobbyId,
-            )
-            gameTable = store.GameTables.get(tableConnectionId.toString())
-            setLoading(false)
-          }
-        }
-      } catch (error) {
-        setLoading(false)
-        console.error('Error at joinTableHandler: ', error)
-      }
-    }
-
-    useEffect(() => {
-      (async () => {
-        await joinTableHandler()
-      })()
-
-      return () => {
-        if (store.isLoggedIn && gameTable) {
-          store.removeGameTableConnection(gameTable.identifier)
+          await store.OpenGameTables.initializeGameTable(
+            tableConnectionId,
+            tableDetails.roomId,
+            tableDetails.tournamentId,
+            +tableDetails.serverId,
+            tableDetails.lobbyId,
+          )
+          gameTable.current = store.OpenGameTables.GameTables.get(tableConnectionId.toString())
+          setLoading(false)
         }
       }
-    }, [])
+    } catch (error) {
+      setLoading(false)
+      console.error('Error at joinTableHandler: ', error)
+    }
+  }, [])
 
-    useEffect(() => {
-      if (table) {
-        tableConnector.current = store.GameTables.get(tableId).tableConnector
-        animationEvent.forEach(event => {
-          tableConnector.current.on(event, data => {
-            setLogs(logs => [{ event, data: data && JSON.stringify(data) }, ...logs])
-          })
+  useEffect(() => {
+    (async () => {
+      await joinTableHandler()
+    })()
+
+    return () => {
+      if (store.isLoggedIn && gameTable) {
+        store.OpenGameTables.removeGameTableConnection(gameTable.identifier)
+      }
+    }
+  }, [gameTable, joinTableHandler, store])
+
+  useEffect(() => {
+    if (table) {
+      tableConnector.current = store.OpenGameTables.GameTables.get(tableId).tableConnector
+      animationEvent.forEach(event => {
+        tableConnector.current.on(event, data => {
+          setLogs(logs => [{ event, data: data && JSON.stringify(data) }, ...logs])
         })
-      }
-    }, [table])
+      })
+    }
+  }, [store.OpenGameTables.GameTables, table, tableId])
 
-    const _renderListItem = ({ item }) => (
-      <ListItem
-        title={item.event}
-        titleStyle={styles.ListItemTitle}
-        subtitle={item.data}
-        subtitleStyle={styles.ListItemSubtitle}
-        bottomDivider
-      />
-    )
+  const _renderListItem = ({ item }) => (
+    <ListItem
+      title={item.event}
+      titleStyle={styles.ListItemTitle}
+      subtitle={item.data}
+      subtitleStyle={styles.ListItemSubtitle}
+      bottomDivider
+    />
+  )
 
-    const _keyExtractor = (item, index) => `TableEvents-${index}`
-    if (!loading) {
-      return <FlatList data={logs} keyExtractor={_keyExtractor} renderItem={_renderListItem} />
-    } else return <ActivityIndicator style={{ flex: 1 }} size="large" />
-  }),
-)
+  const _keyExtractor = (item, index) => `TableEvents-${index}`
+  // if (!loading) {
+  //   return <FlatList data={logs} keyExtractor={_keyExtractor} renderItem={_renderListItem} />
+  // } else return <ActivityIndicator style={{ flex: 1 }} size="large" />
+})

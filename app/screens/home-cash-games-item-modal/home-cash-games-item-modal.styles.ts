@@ -1,4 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { Device } from '@utils'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -53,6 +54,10 @@ export const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
+  } as ViewStyle,
+
+  FlatListStyle: {
+    marginBottom: Device.isIphoneX ? 100 : 80
   } as ViewStyle,
 
   CloseHandleContainer: {

@@ -121,7 +121,7 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
   const indexes = useMemo(() => ({
     new: indexBy(newList, 'id'),
     old: indexBy(oldList, 'id'),
-  }), [newList])
+  }), [newList, oldList])
 
   // tricks for optimization
   self.indexes = indexes
@@ -181,9 +181,9 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
     }
 
     const translateY = interpolate(animatedValue, {
-      inputRange: [START, END],
-      outputRange: outputRangeY,
-      extrapolate: Extrapolate.CLAMP,
+      'inputRange': [START, END],
+      'outputRange': outputRangeY,
+      'extrapolate': Extrapolate.CLAMP,
     })
 
     return {
@@ -193,7 +193,7 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
         : add(transYForScroll, translateY),
       opacity,
     }
-  }, [])
+  }, [animatedValue, height, self])
 
   useEffect(() => {
     /**
@@ -218,20 +218,21 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
 
       setNewList(list)
     }
-  }, [list, oldList])
+  }, [animatedValue, height, layoutHeight, list, newList, offsetY, oldList, self])
 
   useEffect(() => {
     if (shouldAnimate) {
+      // @ts-ignore
       value.setValue(END)
     } else if (!shouldAnimate) {
       setOldList(newList)
     }
-  }, [newList])
+  }, [newList, shouldAnimate, value])
 
   const animatedList = useMemo(() => union(
     oldList.slice(0, 7 + numberItemsAbove),
     newList.slice(0, 7 + numberItemsAbove),
-  ), [newList])
+  ), [newList, numberItemsAbove, oldList])
 
   return {
     getItemAnimatedStyle,

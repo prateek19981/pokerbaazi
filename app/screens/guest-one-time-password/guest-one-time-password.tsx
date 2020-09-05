@@ -76,7 +76,7 @@ export const Otp = props => {
       })
 
       return () => task.cancel()
-    }, []),
+    }, [shouldAutoFocus]),
   )
 
   const _onFocus = () => setFocus(true)

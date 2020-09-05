@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Alert, Clipboard, Switch, Text, TouchableOpacity } from 'react-native'
 import { Box } from '../components/box'
 import { FCM } from '../../../../app/services/fcm'
@@ -13,7 +13,7 @@ export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
   const [active, setActive] = useState<boolean>(false)
   const [subscription, setSubscription] = useState<string>(null)
 
-  const display = notification => {
+  const display = useCallback(notification => {
     if (notification) {
       notify.display({
         title: notification.title,
@@ -22,7 +22,7 @@ export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
     } else {
       console.error('Received an empty push notification')
     }
-  }
+  }, [notify])
 
   const showAlert = ({ title, body }) =>
     Alert.alert(
@@ -37,7 +37,7 @@ export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
       { cancelable: false },
     )
 
-  const toggle = async () => {
+  const toggle = useCallback(async () => {
     fcm.register()
     const permission = await fcm.hasPermission()
     await notify.checkPermissions()
@@ -56,7 +56,7 @@ export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
       setActive(false)
       setSubscription('No permission')
     }
-  }
+  }, [active, fcm, notify])
 
   const writeToClipboard = async () => {
     if (subscription) {
@@ -68,19 +68,19 @@ export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
 
   useEffect(() => {
     (async () => await toggle())()
-  }, [])
+  }, [toggle])
 
   useEffect(() => {
     if (active) {
       return fcm.onOpened(data => display(data))
     }
-  }, [active])
+  }, [active, display, fcm])
 
   useEffect(() => {
     if (active) {
       return fcm.onMessage(data => display(data))
     }
-  }, [active])
+  }, [active, display, fcm])
 
   return (
     <Box title={'Push Notifications'} headerRight={<Switch value={active} onValueChange={toggle} />}>

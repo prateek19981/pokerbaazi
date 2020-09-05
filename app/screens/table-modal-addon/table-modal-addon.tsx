@@ -1,16 +1,15 @@
-import React, { FunctionComponent as Component, memo } from 'react'
-import { Text, View, TouchableOpacity } from 'react-native'
+import React, { FunctionComponent as Component } from 'react'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-addon.styles'
-import { colors } from '@theme'
 import { TableModalAddonProps } from './table-modal-addon.props'
 import { useStores } from '@models'
 import { SwipeModal } from '@components'
 import { observer } from 'mobx-react-lite'
 
-export const TableModalAddon: Component<TableModalAddonProps> = memo(observer(props => {
+export const TableModalAddon: Component<TableModalAddonProps> = observer(props => {
   const { visible, onCloseModal, balance = '24.52K', tableId } = props
   const store = useStores()
-  const table = store.GameTables.get(tableId)
+  const table = store.OpenGameTables.GameTables.get(tableId)
   const userInfo = store.UserInfoStore
   const sendAddOnReq = async () => {
     await table.addOnUserChips()
@@ -48,5 +47,4 @@ export const TableModalAddon: Component<TableModalAddonProps> = memo(observer(pr
       </View>
     </SwipeModal>
   )
-}),
-)
+})

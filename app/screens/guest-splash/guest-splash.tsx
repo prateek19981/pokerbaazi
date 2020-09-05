@@ -23,7 +23,7 @@ export const GuestSplash: React.FunctionComponent<SplashScreenProps> = () => {
     setTimeout(() => {
       return navigation.navigate('GuestWelcome')
     }, 2000)
-  }, [])
+  }, [navigation])
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Splash screen'}/>

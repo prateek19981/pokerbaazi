@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, memo, useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Text, TouchableWithoutFeedback, View } from 'react-native'
 import { PanGestureHandler, State } from 'react-native-gesture-handler'
 import { styles } from './swipe-modal.styles'
@@ -56,7 +56,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     Animated.event([{ nativeEvent: { translationX: gestureX, translationY: gestureY } }], { useNativeDriver: true }),
   ).current
 
-  const open = () => {
+  const open = useCallback(() => {
     scale.setValue(1)
     setShowModal(true)
     Animated.timing(horizontal ? gestureX : gestureY, {
@@ -65,9 +65,9 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
       easing: Easing.inOut(Easing.ease),
       useNativeDriver: true,
     }).start()
-  }
+  }, [animationDuration, gestureX, gestureY, horizontal, scale])
 
-  const close = () => {
+  const close = useCallback(() => {
     Animated.timing(horizontal ? gestureX : gestureY, {
       toValue: maxGestureAnimationValue,
       duration: animationDuration,
@@ -78,7 +78,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
       setShowModal(false)
       onModalHide && onModalHide()
     })
-  }
+  }, [animationDuration, gestureX, gestureY, horizontal, maxGestureAnimationValue, onModalHide, scale])
 
   const handleGestureStateChange = ({ nativeEvent: { oldState, translationX, translationY } }) => {
     if (oldState === State.ACTIVE) {
@@ -101,7 +101,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
       onModalClosing && onModalClosing()
       close()
     }
-  }, [isVisible])
+  }, [close, isVisible, onModalClosing, onModalOpening, open])
 
   return (
     <Animated.View style={[styles.Container, { opacity, transform: [{ scale }] }]}>

@@ -30,14 +30,14 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = (
 ) => {
   const { filters = [] } = props
   const navigation = useNavigation()
-  const _filterButton = gameTypeFilterValues.map(() => useRef(null))
+  const _filterButton = useRef([])
   const [modalVisible, setModalVisible] = useState(false)
-  const buttons = filters.map(() => ({
-    check: useState(false),
-    value: useState(new Animated.Value(0)),
-    state: useState(false),
-  }))
-  // const _filterButton = gameTypeFilterValues.map(() => useRef(null))
+
+  const check = useState(false)
+  const value = useState(new Animated.Value(0))
+  const state = useState(false)
+
+  const buttons = filters.map(() => ({ check, value, state }))
 
   return useObserver(() => (
     <View style={styles.Container}>

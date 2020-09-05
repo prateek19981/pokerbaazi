@@ -1,12 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, Text, View, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import NetInfo from '@react-native-community/netinfo'
 
 import { styles } from './list.styles'
 import { ListItem } from '../list-item/list-item'
 import { HomeCashGamesItemInterface } from '../list-item/list-item.props'
-import { AnimatedList, InternetError, LoadProgress } from '@components'
+import { AnimatedList, LoadProgress } from '@components'
 // import { Placeholder } from '../../../../components/placeholder/placeholder'
 import { Device } from '@utils'
 import { CashGamesGroupList } from '../../../../models/cash-games/cash-games-group-list/list'
@@ -41,7 +40,6 @@ export interface HomeCashGamesListProps {
 
 const ListComponent: React.FunctionComponent<HomeCashGamesListProps> = props => {
   const { connected, groups = {} } = props
-  const [internetConnectionStatus, setInternetConnectionStatus] = useState(false)
   const navigation = useNavigation()
 
   const { isLoading, filteredList, fetch, subscribe } = groups
@@ -68,7 +66,7 @@ const ListComponent: React.FunctionComponent<HomeCashGamesListProps> = props => 
     if (!isLoading || !isRefreshing) {
       navigation.navigate('HomeCashGamesItemModal', { item })
     }
-  }, [])
+  }, [navigation, self])
 
   const onAnimationFinished = useCallback(() => {
     setShimmerFinished(true)
@@ -84,9 +82,6 @@ const ListComponent: React.FunctionComponent<HomeCashGamesListProps> = props => 
   }
 
   useEffect(() => {
-    NetInfo.fetch().then(state => {
-      setInternetConnectionStatus(!state.isConnected)
-    })
 
     const task = InteractionManager.runAfterInteractions(async () => {
       self.unsubscribe = await subscribe()
@@ -104,26 +99,19 @@ const ListComponent: React.FunctionComponent<HomeCashGamesListProps> = props => 
         self.unsubscribe()
       }
     }
-  }, [])
+  }, [self, subscribe])
 
   const renderListItem = useCallback(({ item }) => {
     return <ListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onPress} />
-  }, [])
+  }, [onPress])
 
   const isPlaceholderVisible = !isMount || isLoading
 
-  const getConnectionStatus = () => {
-    NetInfo.fetch().then(state => {
-      setInternetConnectionStatus(!state.isConnected)
-    })
-  }
   // TODO: fix conditions
   return (
     <View style={styles.Container}>
-      {internetConnectionStatus ? (
-        <InternetError connectionStatus={getConnectionStatus} />
-      ) : isPlaceholderVisible ? (
-        <LoadProgress visible={true} />
+      {isPlaceholderVisible ? (
+        <LoadProgress visible={true}/>
       ) : (
         <AnimatedList
           isEmptyList={!filteredList.length && isShimmerFinished && !isPlaceholderVisible}

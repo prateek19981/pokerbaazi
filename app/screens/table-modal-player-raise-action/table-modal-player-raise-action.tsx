@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Animated, TouchableWithoutFeedback, View } from 'react-native'
 import { colors } from '@theme'
 import { RangeSlider, SwipeModal } from '@components'
@@ -8,11 +8,11 @@ import { useStores } from '@models'
 import { Button, Input } from 'react-native-elements'
 import { observer } from 'mobx-react-lite'
 
-export const TableModalPlayerRaiseAction: React.FunctionComponent<TableModalPlayerRaiseActionProps> = memo(
+export const TableModalPlayerRaiseAction: React.FunctionComponent<TableModalPlayerRaiseActionProps> =
   observer(props => {
     const { tableId, visible, maxValue, minValue, duration, onCloseModal, onRaisePress } = props
     const store = useStores()
-    const gameTable = tableId && store.GameTables.get(tableId)
+    const gameTable = tableId && store.OpenGameTables.GameTables.get(tableId)
     const raiseStep = gameTable ? gameTable.bigBlind || 1 : 1
     const [raiseValue, setRaiseValue] = useState(minValue)
     const [editEnabled, setEditEnabled] = useState(false)
@@ -20,10 +20,11 @@ export const TableModalPlayerRaiseAction: React.FunctionComponent<TableModalPlay
 
     useEffect(() => {
       setRaiseValue(minValue)
-    }, [visible])
+    }, [minValue, visible])
     useEffect(() => {
       if (maxValue && minValue === maxValue) setRaiseValue(maxValue)
     }, [minValue, maxValue])
+
     const onRaiseRequest = () => {
       gameTable.gameRaiseAction(raiseValue)
       onRaisePress && onRaisePress()
@@ -153,5 +154,4 @@ export const TableModalPlayerRaiseAction: React.FunctionComponent<TableModalPlay
         </TouchableWithoutFeedback>
       </SwipeModal>
     )
-  }),
-)
+  })

@@ -1,13 +1,13 @@
-import React, { FunctionComponent as Component, memo, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent as Component, useCallback, useEffect, useRef, useState } from 'react'
 import { FlatList, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import * as Progress from 'react-native-progress'
 import { CardView, IconAvatar, LottieView, SwipeModal } from '@components'
 import { styles } from './table-modal-opponent.styles'
 import Preset from './table-modal-opponent.presets'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { DrawerActions, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 
 const colorTickGameTable = require('./assets/color-tick-game-table.png')
 const sunFlare = require('./assets/sun-flare.png')
@@ -60,32 +60,39 @@ export const TableModalOpponent: Component = observer(() => {
     isOpponent: false,
   })
 
-  const gameTable = store.GameTables.get(store.GameTableModal.showOpponentModal.tableId)
+  const gameTable = store.OpenGameTables.GameTables.get(store.OpenGameTables.GameTableModal.showOpponentModal.tableId)
   const playerNotes = gameTable && gameTable.playerNotes
 
   const { userNickName, userLevelText, avatarId, isOpponent } = playerData
 
-  const opponentHandler = () => {
+  const opponentHandler = useCallback(() => {
     if (playerNotes && playerNotes[userNickName]) {
       setPlayerNotes(playerNotes[userNickName].message)
       setColorActive(playerNotes[userNickName].color)
     }
-  }
+  }, [playerNotes, userNickName])
 
   useEffect(() => {
-    store.GameTableModal.showOpponentModal.isOpponent && opponentHandler()
-    if (store.GameTableModal.showOpponentModal.isOpponent) {
+    store.OpenGameTables.GameTableModal.showOpponentModal.isOpponent && opponentHandler()
+    if (store.OpenGameTables.GameTableModal.showOpponentModal.isOpponent) {
       const player =
         gameTable &&
-        gameTable.seatInfoDataList.find(item => item.seatId === store.GameTableModal.showOpponentModal.seatId)
+        gameTable.seatInfoDataList.find(
+          item => item.seatId === store.OpenGameTables.GameTableModal.showOpponentModal.seatId,
+        )
       setPlayerData({
         userNickName: player && player.userName,
         userLevelText: (player && player.level) || '-',
         avatarId: player && player.avatarId,
-        isOpponent: store.GameTableModal.showOpponentModal.isOpponent,
+        isOpponent: store.OpenGameTables.GameTableModal.showOpponentModal.isOpponent,
       })
     }
-  }, [gameTable, store.GameTableModal.showOpponentModal.isOpponent])
+  }, [
+    gameTable,
+    opponentHandler,
+    store.OpenGameTables.GameTableModal.showOpponentModal.isOpponent,
+    store.OpenGameTables.GameTableModal.showOpponentModal.seatId,
+  ])
 
   const colorActiveHandler = () => {
     const color = colorLiterals.find(item => item.colorId === colorActive)
@@ -275,12 +282,12 @@ export const TableModalOpponent: Component = observer(() => {
 
   return inputPopup !== true ? (
     <SwipeModal
-      isVisible={store.GameTableModal.showOpponentModal.isVisible}
+      isVisible={store.OpenGameTables.GameTableModal.showOpponentModal.isVisible}
       onBackdropPress={() => {
-        store.GameTableModal.setShowOpponentModal({ isVisible: false })
+        store.OpenGameTables.GameTableModal.setShowOpponentModal({ isVisible: false })
       }}
       onModalHide={() => {
-        store.GameTableModal.setShowOpponentModal({ isVisible: false })
+        store.OpenGameTables.GameTableModal.setShowOpponentModal({ isVisible: false })
       }}
       showHeader={false}
     >

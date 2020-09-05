@@ -36,6 +36,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   const [secureEntry, setSecureEntry] = useState(secureTextEntry)
   const animatedValue = useRef(new Animated.Value(isFocused ? 1 : 0)).current
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const animatedConfig = {
     duration: 100,
     easing: Easing.ease,
@@ -62,7 +63,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
       }
     })
     return () => task.cancel()
-  }, [])
+  }, [autoFocus])
 
   useEffect(() => {
     if (isValue) {
@@ -71,7 +72,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
         ...animatedConfig,
       }).start()
     }
-  }, [value])
+  }, [animatedConfig, animatedValue, isValue, value])
 
   useEffect(() => {
     animatedValue.setValue(1)
@@ -79,7 +80,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
       // @ts-ignore
       setValue(defaultValue)
     }
-  }, [defaultValue])
+  }, [animatedValue, defaultValue, setValue])
 
   const handleFocus = () => {
     onChangeFocus(true)

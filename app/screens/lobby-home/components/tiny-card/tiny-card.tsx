@@ -18,6 +18,7 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
     const timer = useRef<any>()
 
     const lottiesRef = lotties.map(() => ({
+      // eslint-disable-next-line react-hooks/rules-of-hooks
       ref: useRef(null),
     }))
 
@@ -31,7 +32,7 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
       }
 
       return () => clearTimeout(timer.current)
-    }, [])
+    }, [lottiesRef])
 
     return (
       <View style={styles.Container}>

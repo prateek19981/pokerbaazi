@@ -61,7 +61,7 @@ export const HomeTourneys: React.FunctionComponent<MainTourneyProps> = observer(
         unsubscribe.current()
       }
     }
-  }, [])
+  }, [subscribe])
 
   // const getRightComponent = () => (
   //   <>

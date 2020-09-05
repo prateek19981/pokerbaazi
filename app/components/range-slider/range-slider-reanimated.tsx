@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Image, View } from 'react-native'
 import debounce from 'lodash/debounce'
 import Animated, {
@@ -89,9 +89,9 @@ export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = 
   const onLayoutCalled = useRef(false)
   const isGestureActive = useRef(false)
 
-  const normalizeValue = (value: number) => {
+  const normalizeValue = useCallback((value: number) => {
     return value < sliderMin ? sliderMin : value > sliderMax ? sliderMax : value
-  }
+  }, [sliderMax, sliderMin])
   const normalizeCoordinate = (value: number) => {
     return value < 0 ? 0 : value > maxAnimationValue.current ? maxAnimationValue.current : value
   }
@@ -319,12 +319,12 @@ export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = 
     currentOffsetMax.current =
       Math.round((currentMaxValue.current - sliderMin) * pointToValueRatio.current) - maxAnimationValue.current
     animatedMaxOffset.setValue(currentOffsetMax.current as any)
-  }, [maxSliderMinOffset])
+  }, [animatedMaxOffset, maxSliderMinOffset, sliderMin])
 
   useEffect(() => {
     currentOffsetMin.current = Math.round((currentMinValue.current - sliderMin) * pointToValueRatio.current)
     animatedMinOffset.setValue(currentOffsetMin.current as any)
-  }, [minSliderMaxOffset])
+  }, [animatedMinOffset, minSliderMaxOffset, sliderMin])
 
   Animated.useCode(
     () => [set(animatedRangeMinX, 0), set(animatedRangeMinY, 0), set(animatedRangeMaxX, 0), set(animatedRangeMaxY, 0)],
@@ -352,13 +352,13 @@ export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = 
       const animationRangeMaxValue = maxAnimationValue.current + currentOffsetMax.current - minimumDifference.current
       setMinSliderMaxOffset(animationRangeMaxValue)
     }
-  }, [valueMax])
+  }, [sliderMin, valueMax])
 
   useEffect(() => {
     const updatedValue = normalizeValue(value)
     currentOffsetMin.current = (updatedValue - sliderMin) * (maxAnimationValue.current / (sliderMax - sliderMin))
     animatedMinOffset.setValue(currentOffsetMin.current as any)
-  }, [value])
+  }, [animatedMinOffset, normalizeValue, sliderMax, sliderMin, value])
 
   const onLayout = useRef(
     ({

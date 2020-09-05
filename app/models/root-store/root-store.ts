@@ -1,11 +1,10 @@
-import { Instance, SnapshotOrInstance, SnapshotOut, types } from 'mobx-state-tree'
+import { Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { UserInformationModel } from '../user-info'
 import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
-import { GameTableModel } from '../game-table'
 import { rootStoreActions } from './root-store.actions'
 import { rootStoreViews } from './root-store.views'
-import { GameTableModalsModel } from '../game-table-modals'
+import { OpenGameTableModel } from '../open-game-tables'
 
 const ActiveTableInfoModel = types.model('ActiveTableInfo', {
   tableId: types.string,
@@ -25,16 +24,12 @@ export const RootStoreModel = types
     autoLogout: false,
     userId: -1,
     loginError: '',
-    appState: false,
-    activeGameTableInfo: types.optional(ActiveTableInfoModel, { tableId: '', tableIndex: 0 }),
-    isTableLoading: true,
-    openTables: types.optional(types.array(types.number), [1]),
-    tableIds: types.optional(types.array(types.string), []),
+    isAppLoaded: true,
+    isInternetConnected: true,
     UserInfoStore: types.optional(UserInformationModel, {}),
     CashGameStore: types.optional(CashGamesModel, {}),
     TourneyStore: types.optional(TourneysModel, {}),
-    GameTables: types.map(GameTableModel),
-    GameTableModal: types.optional(GameTableModalsModel, {}),
+    OpenGameTables: types.optional(OpenGameTableModel, {}),
   })
   .views(rootStoreViews)
   .actions(rootStoreActions)
@@ -42,17 +37,9 @@ export const RootStoreModel = types
 /**
  * The RootStore instance.
  */
-export interface RootStore extends Instance<typeof RootStoreModel> {
-  // lobbyConnector: IModelType<any, LobbyConnector>
-  createGameTableConnection
-}
+export interface RootStore extends Instance<typeof RootStoreModel> {}
 
 /**
  * The data of a RootStore.
  */
 export interface RootStoreSnapshot extends SnapshotOut<typeof RootStoreModel> {}
-
-/**
- * The data and snapshots of a RootStore.
- */
-export interface RootStoreSnapshotOrInstance extends SnapshotOrInstance<typeof RootStoreModel> {}

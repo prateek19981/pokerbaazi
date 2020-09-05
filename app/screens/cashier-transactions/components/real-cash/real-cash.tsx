@@ -14,12 +14,13 @@ export interface RealCashScreenProps {
 
 export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = (props) => {
   const { filters = [] } = props
-  const buttons = filters.map(() => ({
-    check: useState(false),
-    value: useState(new Animated.Value(0)),
-    state: useState(false),
-  }))
-  const _filterButton = filters.map(() => useRef(null))
+  const check = useState(false)
+  const value = useState(new Animated.Value(0))
+  const state = useState(false)
+
+  const buttons = filters.map(() => ({ check, value, state }))
+
+  const _filterButton = useRef([])
   return useObserver(() => (
     <View style={styles.Row}>
       {filters.map((title, index) => {

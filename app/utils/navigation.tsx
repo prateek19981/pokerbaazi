@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useRef, useState } from 'react'
 import { BackHandler } from 'react-native'
 import { NavigationContainerRef, NavigationState, PartialState } from '@react-navigation/native'

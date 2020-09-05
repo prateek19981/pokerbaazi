@@ -6,6 +6,7 @@ function startGameResponseHandler(response) {
       dealerSeatId: -1,
       smallBlindSeatId: -1,
       bigBlindSeatId: -1,
+      isPlaying: false,
       // straddleSeatId: -1,
     }
   }
@@ -28,6 +29,7 @@ function startGameResponseHandler(response) {
         res.straddleSeatId = response.details[entries].tableIndex
       }
     }
+    res.isPlaying = true
   } catch (err) {
     console.error('Error at startGameResponseHandler: ', err)
     return err
@@ -63,7 +65,7 @@ const getSeatIndices = res => {
     }
   }
 
-  return { seatIndices: indices, numberOfCards: getNumberOfCards(1), cards, currentUserSeatId: seatId }
+  return { seatIndices: indices, numberOfCards: getNumberOfCards(1), userCards: cards, currentUserSeatId: seatId }
 }
 
 export default {

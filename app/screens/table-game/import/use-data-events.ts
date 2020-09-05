@@ -7,11 +7,11 @@ const useRefs = (initialValue = []) => {
 
   const set = useCallback((ref, index) => {
     refs[index] = ref
-  }, [])
+  }, [refs])
 
   const get = useCallback(index => {
     return refs[index] || null
-  }, [])
+  }, [refs])
 
   return {
     refs,

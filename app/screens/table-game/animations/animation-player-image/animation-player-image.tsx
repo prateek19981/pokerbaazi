@@ -71,7 +71,7 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
 
   const transform = useMemo(() => ({
     transform: [{ translateX: x }, { translateY: y }]
-  }), [])
+  }), [x, y])
 
   const crossImage = useMemo(() => (
     <Animated.View style={[styles.CrossContainer, {
@@ -82,7 +82,7 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
         source={seat}
       />
     </Animated.View>
-  ), [])
+  ), [animatedMount])
 
   const backgroundImage = useMemo(() => (
     <Image
@@ -110,7 +110,7 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
           ,
         }]}
     />
-  ), [])
+  ), [statuses])
 
   const restStatuses = useMemo(() => (
     <>
@@ -136,7 +136,7 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
           Wait For BB
       </Animated.Text>
     </>
-  ), [])
+  ), [statuses.WaitForBB, statuses.disconnected, statuses.sitOut])
 
   return (
     <AnimatedTouchableOpacity

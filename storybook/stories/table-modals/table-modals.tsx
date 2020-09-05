@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, memo, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent as Component, memo, useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { styles } from './table-modals.styles'
@@ -29,8 +29,8 @@ interface TableModalsProps {
   toggleModal: () => void
 }
 
-export const TableModals: Component<TableModalsProps> = memo(
-  observer(props => {
+export const TableModals: Component<TableModalsProps> = observer(
+  memo(props => {
     const [showOpponentPopup, setOpponentPopup] = useState(false)
     const [showSelfPopup, setSelfPopup] = useState(false)
     const [showModalLayer, setModalLayer] = useState(false)
@@ -103,8 +103,9 @@ export const TableModals: Component<TableModalsProps> = memo(
     }
 
     let fetchTableGroup = useRef(null).current
-    const joinPlayerHandler = async () => {
+    const joinPlayerHandler = useCallback(async () => {
       try {
+        // eslint-disable-next-line react-hooks/exhaustive-deps
         fetchTableGroup = await store.CashGameStore.groups.subscribe()
         fetchTableGroup()
         if (!store.CashGameStore.groups.isLoading) {
@@ -161,7 +162,7 @@ export const TableModals: Component<TableModalsProps> = memo(
         setTableLoaded(false)
         console.error('Error at joinPlayerHandler: ', error)
       }
-    }
+    }, [])
     useEffect(() => {
       if (store.isLoggedIn) {
         (async () => {
@@ -175,7 +176,7 @@ export const TableModals: Component<TableModalsProps> = memo(
           store.removeGameTableConnection(gameTable.identifier)
         }
       }
-    }, [])
+    }, [gameTable, joinPlayerHandler, store])
 
     const logoutHandler = async () => {
       if (store.isLoggedIn) {
@@ -294,27 +295,31 @@ export const TableModals: Component<TableModalsProps> = memo(
           pointerEvents={'box-none'}
         >
           <TableModalOpponent
-            routeName={'Tourney'}
-            visible={showOpponentPopup}
-            onCloseModal={() => setOpponentPopup(false)}
-            tableId={tableId}
-            seatId={1}
-            opponent={showOpponentPopup}
+            // routeName={'Tourney'}
+            // visible={showOpponentPopup}
+            // onCloseModal={() => setOpponentPopup(false)}
+            // tableId={tableId}
+            // seatId={1}
+            // opponent={showOpponentPopup}
           />
           <TableModalOpponent
-            routeName={'CashGame'}
-            visible={showSelfPopup}
-            onCloseModal={() => setSelfPopup(false)}
-            tableId={tableId}
-            seatId={1}
+            // routeName={'CashGame'}
+            // visible={showSelfPopup}
+            // onCloseModal={() => setSelfPopup(false)}
+            // tableId={tableId}
+            // seatId={1}
           />
-          <TableModalTopup visible={showTopupPopup} onCloseModal={() => setTopupPopup(false)} tableId={tableId}/>
+          <TableModalTopup
+            // visible={showTopupPopup}
+            // onCloseModal={() => setTopupPopup(false)}
+            // tableId={tableId}
+          />
 
           <TableModalTourneyRebuy
-            visible={showRebuyPopup}
-            onCloseModal={() => setRebuyPopup(false)}
-            tableId={tableId}
-            seatId={1}
+            // visible={showRebuyPopup}
+            // onCloseModal={() => setRebuyPopup(false)}
+            // tableId={tableId}
+            // seatId={1}
           />
           <TableModalAddon visible={showAddonPopup} onCloseModal={() => setAddonPopup(false)} tableId={tableId}/>
           <TableModalRebuy
@@ -353,7 +358,10 @@ export const TableModals: Component<TableModalsProps> = memo(
             tableId={tableId}
           />
 
-          <TableModalTheme visible={showThemePopup} onCloseModal={() => setThemePopup(false)}/>
+          <TableModalTheme
+            // visible={showThemePopup}
+            // onCloseModal={() => setThemePopup(false)}
+          />
 
           <TableModalCommon
             onCloseModal={() => setCommonPopup(false)}
@@ -378,11 +386,14 @@ export const TableModals: Component<TableModalsProps> = memo(
             }}
           />
           <TableModalMiniTourney visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)}/>
-          <TableModalSettings visible={showTableSettingsPopup} onCloseModal={() => setTableSettingsPopup(false)}/>
+          <TableModalSettings
+            // visible={showTableSettingsPopup}
+            // onCloseModal={() => setTableSettingsPopup(false)}
+          />
           <TableModalGameTableStats
-            visible={showGameStats}
-            onCloseModal={() => setGameStats(false)}
-            tableId={tableId}
+            // visible={showGameStats}
+            // onCloseModal={() => setGameStats(false)}
+            // tableId={tableId}
           />
           <TableModalPlayerAction
             key={'TableModalPlayerAction'}

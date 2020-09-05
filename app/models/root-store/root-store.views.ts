@@ -20,6 +20,10 @@ export const rootStoreViews = self => ({
     return getEnv(self).getLoginConnector()
   },
 
+  get isAppReady() {
+    return self.isInternetConnected && self.isAppLoaded && self.OpenGameTables.isAllTablesReady
+  },
+
   get redirectRoute() {
     if (self.isLoggedIn) return 'LobbyNavigator'
     if (self.autoLogout) return 'GuestAutoLogout'

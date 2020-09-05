@@ -1,11 +1,11 @@
 import * as React from 'react'
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { ActivityIndicator, Animated, FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { Header } from 'react-native-elements'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, InternetError } from '../../components'
+import { CardView } from '../../components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
@@ -66,8 +66,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const buttons = useRef(arrFilters.map(({ key }) => new Animated.Value(filters[key] ? 1 : 0))).current
 
-  const [internetConnectionStatus, setInternetConnectionStatus] = useState(true)
-
   const handleOnScroll = event => {}
 
   const ANIMATION_DURATION = 250
@@ -77,7 +75,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
     })
     return () => task.cancel()
-  }, [])
+  }, [gameType, getCashGameTableList, item.bigBlind, item.coinType, item.gameId])
 
   const getTableContentIcon = icon => {
     if (icon === 'anonymous') {
@@ -177,6 +175,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           <View>
             <FlatList
               ref={scrollViewRef}
+              style={styles.FlatListStyle}
               onScroll={handleOnScroll}
               data={itemTables}
               bounces={true}
@@ -195,10 +194,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     return <ActivityIndicator size="large" animating={true} color={colors.palette.black30}/>
   }
 
-  const renderContent = isInternetConnection => {
-    if (!isInternetConnection) {
-      return <InternetError connectionStatus={true}/>
-    }
+  const renderContent = () => {
     return (
       <>
         <View style={styles.FilterButtonContainer}>
@@ -308,7 +304,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               <Text style={[styles.ContentText, styles.AlignSelf]}>Min Buy-in</Text>
             </View>
           </View>
-          {renderContent(internetConnectionStatus)}
+          {renderContent()}
         </View>
       </View>
     </View>

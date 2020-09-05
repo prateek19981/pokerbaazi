@@ -75,7 +75,7 @@ export const AnimatedPlayerBadge: React.FunctionComponent<Props> = memo(forwardR
 
   const transform = useMemo(() => ({
     transform: [{ translateX: x }, { translateY: y }, { scale: animatedMount }]
-  }), [])
+  }), [animatedMount, x, y])
 
   const badges = useMemo(() => (
     <View style={styles.BadgeWrapper}>
@@ -96,7 +96,7 @@ export const AnimatedPlayerBadge: React.FunctionComponent<Props> = memo(forwardR
         )
       })}
     </View>
-  ), [])
+  ), [turns])
 
   const sitOutOpacity = {
     opacity: statuses.sitOut.interpolate({

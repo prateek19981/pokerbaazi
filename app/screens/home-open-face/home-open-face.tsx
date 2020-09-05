@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 
-import { CardView, InternetError, LoadProgress } from '../../components'
+import { CardView, LoadProgress } from '../../components'
 
 // TODO: Use own buttons panel
 // import { MainTourneyFilterButtonsPanel } from '../../components'
@@ -47,7 +47,6 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
   const pageOffsetY = 0
   const flatListRef = useRef(null)
   const navigation = useNavigation()
-  const [internetConnectionStatus, setInternetConnectionStatus] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
 
   let DATA_ARR: any = [
@@ -125,9 +124,6 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
   }
 
   const renderContent = () => {
-    if (!internetConnectionStatus) {
-      return (<InternetError connectionStatus={internetConnectionStatus}/>)
-    }
     if (isLoading) {
       return (<LoadProgress visible={isLoading}/>)
     }

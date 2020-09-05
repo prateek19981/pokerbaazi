@@ -42,7 +42,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
 
     const _onViewTapped = useCallback(() => {
       !!onViewTapped && onViewTapped(preset)
-    }, [onViewTapped])
+    }, [onViewTapped, preset])
 
     // const _onSeatTapped = useCallback((e) => {
     //   !!onSeatTapped && onSeatTapped(e)

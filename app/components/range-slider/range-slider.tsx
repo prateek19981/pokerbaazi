@@ -87,9 +87,9 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
   const normalizeCoordinate = (value: number) => {
     return value < 0 ? 0 : value > maxAnimationValue.current ? maxAnimationValue.current : value
   }
-  const getValueFromCoordinate = (coordinate: number) => {
+  const getValueFromCoordinate = useCallback((coordinate: number) => {
     return _sliderMin.current + normalizeCoordinate(coordinate) / pointToValueRatio.current
-  }
+  }, [])
   const snapCoordinateValue = (coordinate: number) => {
     return snapStep * Math.round(coordinate / snapStep)
   }
@@ -148,7 +148,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
         }
       }
     },
-    [sliderMin, sliderMax],
+    [type, horizontal, getValueFromCoordinate, _onSelectedRangeChange, _roundDigits, _onValueChange],
   )
 
   const onMaxRangeGestureEvent = useRef(
@@ -301,7 +301,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
         ? animatedRangeMaxX.setOffset(currentOffsetMax.current)
         : animatedRangeMaxY.setOffset(currentOffsetMax.current)
     }
-  }, [maxSliderMinOffset])
+  }, [animatedRangeMaxX, animatedRangeMaxY, horizontal, maxSliderMinOffset, type])
 
   useEffect(() => {
     if (type === 'range') {
@@ -310,7 +310,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
         ? animatedRangeMinX.setOffset(currentOffsetMin.current)
         : animatedRangeMinY.setOffset(currentOffsetMin.current)
     }
-  }, [minSliderMaxOffset])
+  }, [animatedRangeMinX, animatedRangeMinY, horizontal, minSliderMaxOffset, type])
 
   useEffect(() => {
     if (!isGestureActive.current) {
@@ -344,7 +344,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
         animatedRangeMinY.setOffset(currentOffsetMin.current)
       }
     }
-  }, [value])
+  }, [animatedRangeMinX, animatedRangeMinY, horizontal, value])
 
   useEffect(() => {
     const disabled = sliderMin === sliderMax
@@ -360,7 +360,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
       minimumDifference.current = Math.ceil(minimumDifference.current / snapStep) * snapStep
       setSnapStep(snapStep)
     }
-  }, [sliderMin, sliderMax, step])
+  }, [sliderMin, sliderMax, step, snapping])
 
   const onLayout = useRef(
     ({

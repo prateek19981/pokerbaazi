@@ -40,13 +40,13 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   useEffect(() => {
     const newValue = totalFilterCount ? 1 : 0
     activeButton.setValue(newValue)
-  }, [totalFilterCount])
+  }, [activeButton, totalFilterCount])
 
   useEffect(() => {
     filterValues.forEach((el, index) => {
       buttons[index].setValue(el.value ? 1 : 0)
     })
-  }, filterValues.map(el => el.value))
+  }, [buttons, filterValues])
 
   const onPressButtonFilter = (index) => {
     if (timing.current) {

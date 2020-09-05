@@ -19,7 +19,7 @@ export const useAnimatedValues = (cards, animatedValue) => {
       default:
         return undefined
     }
-  }), [])
+  }), [animatedValue, cards])
 
   return animatedValues
 }

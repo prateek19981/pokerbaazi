@@ -36,7 +36,6 @@ import tableInit from './methods/table/table-init'
 import tableJoinGame from './methods/table/table-join-game'
 import tableJoinWaitingList from './methods/table/table-join-waiting-list'
 import tableLeaveSeat from './methods/table/table-leave-seat'
-import tableNextRoundAction from './methods/table/table-next-round-action'
 import tablePlayerStateChange from './methods/table/table-player-state-change'
 import tableQuit from './methods/table/table-quit'
 import tableReBuyAvailability from './methods/table/table-check-rebuy-availability'
@@ -79,6 +78,7 @@ import * as Device from 'expo-device'
 const DEFAULT_RESPONSE_TIMEOUT = 10000
 const MAX_TABLE_CONNECTIONS = 3
 const MAX_TOURNEY_CONNECTIONS = 3
+const MAX_DELAY_BETWEEN_RESPONSES = 10000
 
 const getUserAgent = () =>
   `${Device.modelName} ${Device.manufacturer} ${Device.brand} (${Device.osName} ${Device.osVersion}; Build/${Device.osBuildId};)`
@@ -130,11 +130,25 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
         const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
         socket.on('error', err => reject(err))
 
-        // socket.on('reconnecting', () => console.warn('reconnecting'))
-        // socket.on('reconnect_error', () => console.warn('reconnect_error'))
-        // socket.on('reconnect_attempt', () => console.warn('reconnect_attempt'))
+        socket.on('reconnect', () => console.warn('reconnecting'))
+        socket.on('reconnect_error', () => console.warn('reconnect_error'))
+        socket.on('reconnect_attempt', () => console.warn('reconnect_attempt'))
+        socket.on('reconnect', attemptNumber => {
+          // console.log('reconnect', attemptNumber)
+        })
+
+        socket.on('disconnect', reason => {
+          this.emit('disconnect')
+          // console.log('disconnect1', reason)
+        })
+
+        socket.on('reconnect_failed', () => {
+          // console.warn('reconnect_failed')
+        })
 
         socket.on('connect', () => {
+          this.emit('connected')
+          // console.log('connected1')
           socket.on('response', data => this.handleAutoResponse(data))
           socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
             return new Promise((resolve, reject) => {

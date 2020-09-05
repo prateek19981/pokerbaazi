@@ -52,7 +52,7 @@ export const useStatus = () => {
         prevStatusValue.setValue(0)
       }
     }
-  }, [])
+  }, [self, statuses])
 
   return { setStatus, statuses }
 }

@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/camelcase */
+import { any } from 'ramda'
+
 const path = require("path")
 
 const apk = path.resolve(__dirname, '../android/app/build/outputs/apk/release/app-testing.apk')

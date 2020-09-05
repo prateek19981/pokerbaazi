@@ -71,7 +71,7 @@ const Authentication: React.FunctionComponent = observer(() => {
       setIsloading(false)
       store.loginError.length && store.setLoginError('')
     }
-  }, [])
+  }, [store])
 
   const onSubmit = async () => {
     setIsloading(true)

@@ -122,7 +122,7 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
         position,
         begin: (id / cardsCount)
       }
-    }), [numberOfSeats, numberOfCards])
+    }), [numberOfSeats, cardsCount, userPositions])
 
     const openCards = (time, userPositionId, cards) => {
       const newOpenList = [...openCardList]
@@ -270,7 +270,7 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
               face={cardFace}
               key={meta.id}/>
           )
-        }), [openCardList])
+        }), [opneList, cardsCount, center, dealing, metadata])
 
     return (<>{components}</>)
   }), () => true

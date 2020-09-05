@@ -91,6 +91,7 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
           <FlatList
             data={stakeDetails}
             bounces={true}
+            style={styles.FlatListStyle}
             scrollEnabled={true}
             overScrollMode={'always'}
             renderItem={item => renderTableItem(item)}

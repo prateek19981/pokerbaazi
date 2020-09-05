@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import get from 'lodash/get'
@@ -103,7 +104,7 @@ export const Carousel = memo((props: CarouselProps) => {
         outputRange: [1, 0],
       }),
     }
-  }, [_data.length])
+  }, [_data.length, itemWidth, self.x.index, self.x.offset])
 
   const runLoop = useCallback(() => {
     if (loop) {
@@ -125,7 +126,7 @@ export const Carousel = memo((props: CarouselProps) => {
         }
       }
     }
-  }, [loop, _data.length])
+  }, [loop, _data.length, self.index])
 
   const runAnimation = useCallback(({
     index, duration = 150, looped = true, shouldResetAutoplay = true,
@@ -156,7 +157,7 @@ export const Carousel = memo((props: CarouselProps) => {
         runLoop()
       }
     })
-  }, [runLoop])
+  }, [runLoop, self])
 
   const setIndex = useCallback(({ index, animated = true, ...rest }) => {
     setPointerEvents(index, true)
@@ -168,12 +169,12 @@ export const Carousel = memo((props: CarouselProps) => {
     } else {
       self.x.index.setValue(index)
     }
-  }, [runAnimation])
+  }, [runAnimation, self])
 
   const stopAutoPlay = useCallback(() => {
     clearInterval(self.autoPlayTimer)
     self.autoPlayTimer = null
-  }, [])
+  }, [self])
 
   const runAutoPlay = useCallback(() => {
     if (!self.autoPlayTimer && autoplay) {
@@ -185,12 +186,12 @@ export const Carousel = memo((props: CarouselProps) => {
         }
       }, interval)
     }
-  }, [autoplay, interval])
+  }, [autoplay, interval, self, setIndex])
 
   const resetAutoPlay = useCallback(() => {
     stopAutoPlay()
     runAutoPlay()
-  }, [])
+  }, [runAutoPlay, stopAutoPlay])
 
   useEffect(() => {
     resetAutoPlay()
@@ -225,7 +226,7 @@ export const Carousel = memo((props: CarouselProps) => {
         runAnimation({ index: self.index })
       }
     }
-  }, [itemWidth, _data, setIndex, runAnimation])
+  }, [self, _data.length, itemWidth, resetAutoPlay, setIndex, runAnimation])
 
   return (
     <View style={[{ width, overflow: 'hidden' }, style]}>

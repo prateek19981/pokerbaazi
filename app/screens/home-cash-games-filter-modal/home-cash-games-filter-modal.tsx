@@ -103,7 +103,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
 
   const onSelectedRangeChange = useCallback(value => {
     updateValue('buyInRange', value)
-  }, [])
+  }, [updateValue])
 
   const renderFirstFilterSection = () => {
     return (

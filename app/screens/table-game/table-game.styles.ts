@@ -78,4 +78,22 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   } as ImageStyle,
+
+  TestsContainer: {
+    position: 'absolute',
+    bottom: 25,
+    left: 70,
+    right: 70,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  ButtonTest: {
+    width: 20,
+    height: 20,
+    marginBottom: 10,
+    marginHorizontal: 5,
+    padding: 0,
+  } as ViewStyle,
 })

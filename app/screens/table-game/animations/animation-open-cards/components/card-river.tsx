@@ -207,7 +207,7 @@ function CardRiver({
         extrapolate: 'clamp',
       }),
     }
-  }, [])
+  }, [_animatedValue, perspective, sideWidth.large, sideWidth.small, translateZValue])
 
   return (
     <Animated.View

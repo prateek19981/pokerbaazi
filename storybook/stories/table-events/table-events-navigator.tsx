@@ -5,10 +5,10 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { Button } from 'react-native-elements'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
-import { styles } from '../table-events.styles'
-import { Screen } from '../table-events-screen'
+import { styles } from './table-events.styles'
+import { Screen } from './table-events-screen'
 import { colors, Icon } from '@theme'
-import { Story, UseCase } from '../../../views'
+import { Story, UseCase } from '../../views'
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 const iconSize = 18
@@ -30,15 +30,16 @@ export const TableEvents: React.FunctionComponent = observer(() => {
 
   useEffect(() => {
     if (tableIdNavigator.length > 1) navigation.navigate(`Table-${tableIdNavigator.length}`)
-  }, [tableIdNavigator])
+  }, [navigation, tableIdNavigator])
 
   const leaveTableDisabled = !store.isLoggedIn || tableIdNavigator.length <= 1
   const leaveTable = index => {
     try {
       if (!leaveTableDisabled) {
         setTableIdNavigator(table => table.filter((ele, idx) => idx !== index))
-        const tableId = Array.from(store.GameTables)[index][0]
-        store.removeGameTableConnection(tableId)
+        // TODO: Rewrite this!
+        const tableId = Array.from(store.OpenGameTables.openTables)[index][0]
+        store.OpenGameTables.removeGameTableConnection(tableId)
       }
     } catch (error) {
       console.error('Error from leaveTable: ', error)
@@ -51,6 +52,7 @@ export const TableEvents: React.FunctionComponent = observer(() => {
     if (focusedOptions.tabBarVisible === false) {
       return null
     }
+    // eslint-disable-next-line react-hooks/rules-of-hooks
     const inset = useSafeAreaInsets()
     return (
       <SafeAreaView style={{ backgroundColor: colors.palette.white }} edges={['bottom']}>

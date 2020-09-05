@@ -1,13 +1,9 @@
-import React, { FunctionComponent as Component, memo, useEffect } from 'react'
+import React, { FunctionComponent as Component, useEffect } from 'react'
 import { FlatList, Image, Text, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './table-modal-game-table-stats.styles'
 import { observer } from 'mobx-react-lite'
 import { colors } from '@theme'
-import Svg, { Circle } from 'react-native-svg'
 import { useStores } from '@models'
-import { Device } from '@utils'
-import { prop } from 'ramda'
 import { PieChart, SwipeModal } from '@components'
 
 const stats = require('./assets/stats.png')
@@ -21,16 +17,16 @@ const getPercent = (value, total) => {
 export const TableModalGameTableStats: Component = observer(() => {
   const store = useStores()
   const userName = store.UserInfoStore.userNickname
-  const table = store.GameTables.get(store.GameTableModal.showGameStats.tableId)
+  const table = store.OpenGameTables.GameTables.get(store.OpenGameTables.GameTableModal.showGameStats.tableId)
   const userStats = table && table.userGameStatisticsDetails
   const profitLossData = table && table.userProfitList
 
   useEffect(() => {
-    if (store.GameTableModal.showGameStats.isVisible) {
+    if (store.OpenGameTables.GameTableModal.showGameStats.isVisible) {
       table.getProfitLossDetails()
       if (table && table.isSeated) table.getUserStatistics()
     }
-  }, [store.GameTableModal.showGameStats.isVisible])
+  }, [table, store.OpenGameTables.GameTableModal.showGameStats.isVisible])
 
   const {
     flopSeen = 0,
@@ -75,12 +71,12 @@ export const TableModalGameTableStats: Component = observer(() => {
 
   return (
     <SwipeModal
-      isVisible={store.GameTableModal.showGameStats.isVisible}
+      isVisible={store.OpenGameTables.GameTableModal.showGameStats.isVisible}
       onBackdropPress={() => {
-        store.GameTableModal.setShowGameStats({ isVisible: false })
+        store.OpenGameTables.GameTableModal.setShowGameStats({ isVisible: false })
       }}
       onModalHide={() => {
-        store.GameTableModal.setShowGameStats({ isVisible: false })
+        store.OpenGameTables.GameTableModal.setShowGameStats({ isVisible: false })
       }}
       showHeader={false}
       horizontal={true}

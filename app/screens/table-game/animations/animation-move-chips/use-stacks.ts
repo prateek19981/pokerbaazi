@@ -43,7 +43,7 @@ export const useStacks = (bankPosition, animatedBank) => {
         cancelAnimationFrame(self.animationRequest)
       }
     }
-  }, [])
+  }, [self.animationRequest])
 
   const reset = () => {
     activity.forEach((el, i) => el.setValue(0))
@@ -141,7 +141,7 @@ export const useStacks = (bankPosition, animatedBank) => {
         x: add(bankPosition.x, offsetX)
       }
     })
-  }, [])
+  }, [activity, bankPosition.x, bankPosition.y])
 
   return {
     positions,

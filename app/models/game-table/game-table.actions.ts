@@ -2,12 +2,14 @@ import * as TABLE_METHODS from './table-methods'
 import * as TABLE_EVENTS from './../animation-events'
 import { getDealerCards, getNumberOfCards, getWinnerSeatIndices } from './game-table.utils'
 import { flow, getParent } from 'mobx-state-tree'
-import { RootStore } from '@models'
+import { OpenGameTable } from '@models'
 import { TableConnector } from '@services'
+import EventEmitter from 'events'
 
+const EVENT_MAX_AGE = 5000 // In miliseconds
 export const tableActions = self => {
   const tableConnector = self.tableConnector as TableConnector
-
+  const eventEmmiter = new EventEmitter.EventEmitter()
   const resetBadge = () => self.currentUserActionInfo && (self.currentUserActionInfo.lastUserTurnAction = null)
 
   const emitDataToAnimationApi = (tableMethod, { uiEvent, dataHandler, updateModel }: any, data: any) => {
@@ -148,7 +150,19 @@ export const tableActions = self => {
     self.potAmountList = null
   }
 
-  const responseHandler = flow(function*() {
+  const setUserSeatingInfo = data => {
+    if (data.seatId === self.seatId) {
+      self.isPlaying = false
+      self.isSeated = false
+      self.seatId = -1
+    }
+  }
+
+  const setUserTurn = data => {
+    data && (self.whoseTurnSeatId = +data.seatId)
+  }
+
+  const responseHandler = flow(function* () {
     // tableConnector.on(TABLE_METHODS.PLAYER_STATE_CHANGE, data => {
     //   self.setUserStatedBadge(data, 'connectionState')
     // })
@@ -168,6 +182,21 @@ export const tableActions = self => {
         }
       })
     })
+
+    tableConnector.on('leaveSeat', self.setUserSeatingInfo)
+
+    tableConnector.on('showSpinner', self.setUserTurn)
+
+    tableConnector.on('disconnect', () => {
+      // console.log('disconnect2')
+      self.setSocketConnected(false)
+    })
+
+    tableConnector.on('connected', () => {
+      // console.log('connected2')
+      !self.isSocketConnected && self.setSocketConnected(true)
+    })
+
     // tableConnector.on(TABLE_METHODS.USER_JOIN_GAME, data => {
     //   self.populateSeatInfo(data)
     // })
@@ -187,9 +216,18 @@ export const tableActions = self => {
     tableConnector.removeAllListeners()
   }
 
-  const init = flow(function*() {
+  const setSocketConnected = (value: boolean) => {
+    self.isSocketConnected = value
+  }
+
+  const setDomReady = (value: boolean) => {
+    self.isTableDomReady = value
+  }
+
+  const init = flow(function* () {
     try {
-      yield tableConnector.getSocket()
+      const socket = yield tableConnector.getSocket()
+      self.setSocketConnected(socket.connected)
       yield tableConnector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
     } catch (err) {
       console.error('Could not init(): ', err)
@@ -343,6 +381,7 @@ export const tableActions = self => {
     try {
       yield tableConnector.leaveSeat(self.roomId, self.seatId, 1, self.gameType)
       self.isSeated = false
+      self.isPlaying = false
     } catch (err) {
       console.error('Error at leaveSeat() in game-table-model ', err)
     }
@@ -472,7 +511,7 @@ export const tableActions = self => {
     try {
       const res = yield self.lobbyConnector.getSimilarTable(self.roomId, self.gameType, self.lobbyId)
       if (res) {
-        return yield getParent<RootStore>(self, 2).createGameTableConnection(
+        return yield getParent<OpenGameTable>(self, 2).createGameTableConnection(
           res.id,
           res.tournamentId,
           +res.serverId,
@@ -487,6 +526,12 @@ export const tableActions = self => {
     }
   })
 
+  const setVisibility = (isVisible: boolean) => {
+    if (isVisible !== self.isVisible) {
+      self.isVisible = isVisible
+    }
+  }
+
   const disconnectGameSocket = () => {
     try {
       self.lobbyConnector.removeTableConnector(tableConnector)
@@ -494,6 +539,105 @@ export const tableActions = self => {
     } catch (err) {
       console.error('Error at disconnectGameSocket() in game-table-model ', err)
     }
+  }
+  const addEventToQueue = (eventType: string, eventData?: any) => {
+    const currentTime = new Date().getTime()
+    self.eventQueue = self.eventQueue.filter(event => currentTime - event.eventData.timestamp < EVENT_MAX_AGE)
+    eventData.timestamp = new Date().getTime()
+    self.eventQueue.push({ eventType, eventData })
+  }
+  const getEventQueue = () => {
+    const currentTime = new Date().getTime()
+    return self.eventQueue.filter(event => currentTime - event.eventData.timestamp < EVENT_MAX_AGE)
+  }
+
+  const executeEventQueue = () => {
+    getEventQueue().forEach(event => {
+      console.log('Event Queue => ', event.eventType, JSON.stringify(event.eventData))
+      eventEmmiter.emit(event.eventType, event.eventData)
+    })
+  }
+  const clearEventQueue = () => {
+    self.eventQueue = []
+  }
+  const getEventEmmiter = () => {
+    if (tableConnector.listeners('lastUserTurnDetails').length === 0) {
+      const dealCards = data => {
+        data.timestamp = new Date().getTime()
+        if (self.isVisible) {
+          eventEmmiter.emit('dealCards', data)
+        } else {
+          self.addEventToQueue('dealCards', data)
+        }
+      }
+      const dealCardsOpen = data => {
+        data.timestamp = new Date().getTime()
+        if (self.isVisible) {
+          eventEmmiter.emit('showCardsOnAvatar', data)
+        } else {
+          self.addEventToQueue('showCardsOnAvatar', data)
+        }
+      }
+      const lastUserTurnDetails = data => {
+        data.timestamp = new Date().getTime()
+        if (self.isVisible) {
+          eventEmmiter.emit('lastUserTurnDetails', data)
+        } else {
+          self.addEventToQueue('lastUserTurnDetails', data)
+        }
+      }
+      const showSpinner = data => {
+        data.timestamp = new Date().getTime()
+        if (self.isVisible) {
+          eventEmmiter.emit('showSpinner', data)
+        } else {
+          self.addEventToQueue('showSpinner', data)
+        }
+      }
+      const stopShowSpinner = () => {
+        const data = { timestamp: new Date().getTime() }
+        if (self.isVisible) {
+          eventEmmiter.emit('stopShowSpinner', data)
+        } else {
+          self.addEventToQueue('stopShowSpinner', data)
+        }
+      }
+      const showWinning = data => {
+        data.timestamp = new Date().getTime()
+        if (self.isVisible) {
+          eventEmmiter.emit('showWinning', data)
+        } else {
+          self.addEventToQueue('showWinning', data)
+        }
+      }
+      const dealerShow = data => {
+        data.timestamp = new Date().getTime()
+        if (self.isVisible) {
+          eventEmmiter.emit('showStaticChips', data)
+        } else {
+          self.addEventToQueue('showWinning', data)
+        }
+      }
+      const resetGameTableConfig = () => {
+        const data = { timestamp: new Date().getTime() }
+        if (self.isVisible) {
+          eventEmmiter.emit('showStaticChips', data)
+        } else {
+          self.addEventToQueue('resetGameTable', data)
+        }
+      }
+      tableConnector
+        .on('dealCards', dealCards)
+        .on('showStaticBackCards', dealCards)
+        .on('showCardsOnAvatar', dealCardsOpen)
+        .on('lastUserTurnDetails', lastUserTurnDetails)
+        .on('showSpinner', showSpinner)
+        .on('stopShowSpinner', stopShowSpinner)
+        .on('showWinning', showWinning)
+        .on('showStaticChips', dealerShow)
+        .on('resetGameTable', resetGameTableConfig)
+    }
+    return eventEmmiter
   }
 
   return {
@@ -545,5 +689,15 @@ export const tableActions = self => {
     updateUserChips,
     updateUserBalance,
     resetPotAmounts,
+    setVisibility,
+    addEventToQueue,
+    getEventQueue,
+    clearEventQueue,
+    setSocketConnected,
+    setDomReady,
+    setUserSeatingInfo,
+    setUserTurn,
+    getEventEmmiter,
+    executeEventQueue,
   }
 }

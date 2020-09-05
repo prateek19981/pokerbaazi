@@ -23,12 +23,6 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
   const documentType = ['Aadhaar', 'Others']
   const [frontImageSource, setFrontImageSource] = useState(null)
   const [backImageSource, setBackImageSource] = useState(null)
-  const buttons = documentType.map(() => ({
-    check: useState(false),
-    value: useState(new Animated.Value(0)),
-    state: useState(false),
-  }))
-  const documentTypeRef = documentType.map(() => useRef(null))
 
   const getPermissionAsync = async () => {
     if (Constants.platform.ios) {

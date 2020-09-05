@@ -136,7 +136,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       />)
     }
     return result
-  }, [])
+  }, [winnerRefs])
 
   const spinner = (time, userPositionId, seconds) => {
     spinnerRef.current && spinnerRef.current.showTiming(time, userPositionId, seconds)

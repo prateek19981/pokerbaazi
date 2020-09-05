@@ -32,7 +32,7 @@ export const useUser = () => {
       removeUser()
     }
     animated.time = 0
-  }, [])
+  }, [animated])
 
   const onChangeUser = useCallback((time, newUser) => {
     animated.time = time
@@ -42,13 +42,13 @@ export const useUser = () => {
     } else {
       setUser(newUser)
     }
-  }, [])
+  }, [animated, toggleUser])
 
   useEffect(() => {
     if (user) {
       toggleUser(user)
     }
-  }, [user])
+  }, [toggleUser, user])
 
   return {
     user,
