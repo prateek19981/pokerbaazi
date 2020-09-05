@@ -104,7 +104,11 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
 
   const showTiming = (time, userPositionId, seconds) => {
     const DURATION = seconds * 1000
-    abort()
+    if (intervalRef.current) {
+      cleanInterval()
+    } else {
+      abort()
+    }
     if (isNumber(time) && time < DURATION) {
       const timing = DURATION - time
       runInterval(Math.floor(timing / 1000))

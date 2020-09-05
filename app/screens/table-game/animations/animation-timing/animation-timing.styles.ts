@@ -22,7 +22,6 @@ export const styles = StyleSheet.create({
     zIndex: 100,
   } as TextStyle,
 
-
   SpinnerContainer: {
     alignItems: 'center',
     borderRadius: seatAvatarRadius / 2,
