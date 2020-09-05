@@ -5,9 +5,9 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { Device } from '@utils'
 
-import { TableDrawerProps } from './table-drawer.props'
-import { styles } from './table-drawer.styles'
-// import Presets from './table-drawer.presets'
+import { PokerDrawerProps } from './poker-drawer.props'
+import { styles } from './poker-drawer.styles'
+// import Presets from './poker-drawer.presets'
 import { IconAvatar } from '../../components'
 import { Divider } from 'react-native-elements'
 import { colors, Icon } from '@theme'
@@ -29,7 +29,7 @@ const stepAwayItems = {
   sitOutAll: { title: 'Sitout All Tables', type: 4 },
 }
 
-export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(props => {
+export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(props => {
   const { navigation } = props
   const rootStore = useStores()
   const table = rootStore.OpenGameTables.GameTables.get(rootStore.OpenGameTables.activeGameTableInfo.tableId)

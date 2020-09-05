@@ -6,16 +6,16 @@ import { useStores } from '@models'
 
 import { useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
-import { images } from './table-game.images'
-import { styles } from './table-game.styles'
+import { images } from './poker-table-view.images'
+import { styles } from './poker-table-view.styles'
 import { getPlayerPoints } from './import/get-player-points'
 import { observer } from 'mobx-react-lite'
 
-export interface GameTableProps {
-  index: number
+export interface PokerTableViewProps {
+  // index: number
 }
 
-export const TableGame: React.FunctionComponent<GameTableProps> = observer(props => {
+export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
   const { index } = props
   const store = useStores()

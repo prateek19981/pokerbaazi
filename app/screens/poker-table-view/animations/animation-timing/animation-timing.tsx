@@ -1,5 +1,5 @@
-import React, { forwardRef, memo, Ref, useEffect, useCallback, useImperativeHandle, useRef, useState, useMemo } from 'react'
-import { Animated, Easing, Image, TextInput, Text, View } from 'react-native'
+import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
+import { Animated, Easing, Image, TextInput, View } from 'react-native'
 import images from './animation-timing.images'
 import { styles } from './animation-timing.styles'
 import isNumber from 'lodash/isNumber'

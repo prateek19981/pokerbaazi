@@ -11,8 +11,8 @@ import {
   AnimationOpenCards,
   AnimationTiming,
   AnimationWinner,
-} from '../../../app/screens/table-game/animations'
-import { getPlayerPoints } from '../../../app/screens/table-game/import/get-player-points'
+} from '../../../app/screens/poker-table-view/animations'
+import { getPlayerPoints } from '../../../app/screens/poker-table-view/import/get-player-points'
 
 import { styles } from './table-animations.styles'
 import { Device } from '@utils'
