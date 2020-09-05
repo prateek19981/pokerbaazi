@@ -1,7 +1,8 @@
-import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState, useMemo } from 'react'
 import { Animated } from 'react-native'
 import images from './assets'
 import { styles } from './animation-dealer.styles'
+import isNumber from 'lodash/isNumber'
 
 interface DealPosition {
   x: Animated.Value
@@ -17,68 +18,69 @@ interface Props {
   dealPositions: DealPosition[]
 }
 
-const MIN_VALUE = 0
-const MAX_VALUE = 100
 const DURATION = 200
 
 export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
   const { dealPositions } = props
-  const [dealOptions, setDealOptions] = useState({
-    time: 0,
-    dealPositionId: 0,
-    startAnimationFrom: 0,
-    value: 0,
-  })
-  const { current: dealAnimation } = useRef<Animated.Value>(new Animated.Value(dealOptions.startAnimationFrom))
 
-  const opacity = dealAnimation.interpolate({
-    inputRange: [MIN_VALUE, MAX_VALUE],
+  const isShow = useRef<boolean>(false)
+  const { current: dealer } = useRef<Animated.Value>(new Animated.Value(0))
+
+  const opacity = dealer.interpolate({
+    inputRange: [0, 1],
     outputRange: [0, 1]
   })
 
-  const deal = (callBack = undefined) => {
-    Animated.timing(dealAnimation, {
-      toValue: dealOptions.value,
-      duration: DURATION - dealOptions.time,
-      useNativeDriver: true
-    }).start()
-  }
-
-  useEffect(() => {
-    deal()
-  }, [dealOptions])
-
-  useImperativeHandle(ref, () => ({
-    show(time, dealPositionId) {
-      setDealOptions({
-        time,
-        dealPositionId,
-        startAnimationFrom: time,
-        value: MAX_VALUE
-      })
-    },
-    hide(time) {
-      setDealOptions({
-        ...dealOptions,
-        time,
-        startAnimationFrom: time,
-        value: MIN_VALUE
-      })
-    },
-    move(time, dealPositionId) {
-      Animated.timing(dealAnimation, {
-        toValue: 0,
-        duration: DURATION - dealOptions.time,
+  const show = (time, dealPositionId, callback?: () => void) => {
+    if (isShow.current) {
+      callback && callback()
+      return null
+    }
+    if (isNumber(time) && time < DURATION) {
+      dealer.setValue(time / DURATION)
+      Animated.timing(dealer, {
+        toValue: 1,
+        duration: DURATION - time,
         useNativeDriver: true
       }).start(() => {
-        setDealOptions({
-          time,
-          dealPositionId,
-          startAnimationFrom: time,
-          value: MAX_VALUE
-        })
+        isShow.current = true
+        callback && callback()
       })
+    } else {
+      dealer.setValue(1)
+      callback && callback()
+      isShow.current = true
     }
+  }
+
+  const hide = (time, callback) => {
+    if (!isShow) {
+      callback && callback()
+      return null
+    }
+    if (isNumber(time) && time < DURATION) {
+      dealer.setValue(time / DURATION)
+      Animated.timing(dealer, {
+        toValue: 0,
+        duration: DURATION - time,
+        useNativeDriver: true
+      }).start(() => {
+        isShow.current = false
+        callback && callback()
+      })
+    } else {
+      dealer.setValue(0)
+      callback && callback()
+      isShow.current = false
+    }
+  }
+
+  const move = (time, dealPositionId) => {
+    hide(0, () => show(time, dealPositionId))
+  }
+
+  useImperativeHandle(ref, () => ({
+    show, hide, move
   }))
 
   return (
@@ -86,8 +88,8 @@ export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((
       style={[styles.Dealer, {
         opacity,
         transform: [
-          { translateX: dealPositions[dealOptions.dealPositionId].x },
-          { translateY: dealPositions[dealOptions.dealPositionId].y }
+          { translateX: dealPositions[0].x },
+          { translateY: dealPositions[0].y }
         ]
       }]}
       source={images.dealerMark}
