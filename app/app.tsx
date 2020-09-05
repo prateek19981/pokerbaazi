@@ -31,7 +31,6 @@ import 'mobx-react-lite/batchingForReactNative'
 import { enableScreens } from 'react-native-screens'
 import * as SecureStore from 'expo-secure-store'
 import { observer } from 'mobx-react-lite'
-import { LobbyReconnectingLoader } from '@components'
 
 enableScreens()
 
@@ -153,7 +152,7 @@ const App: React.FunctionComponent = observer(() => {
             initialState={initialNavigationState}
             onStateChange={onNavigationStateChange}
           />
-          <LobbyReconnectingLoader visible={!rootStore.isAppReady}/>
+          {/* <LobbyReconnectingLoader visible={!rootStore.isAppReady}/> */}
           <AppUpdate/>
         </SafeAreaProvider>
       </RootStoreProvider>
