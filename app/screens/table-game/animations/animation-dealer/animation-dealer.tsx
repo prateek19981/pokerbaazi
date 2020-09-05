@@ -73,7 +73,7 @@ export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((
   }
 
   const move = (time, dealPositionId) => {
-    hide(0, () => show(time, dealPositionId))
+    hide(time, () => show(time, dealPositionId))
   }
 
   useImperativeHandle(ref, () => ({
