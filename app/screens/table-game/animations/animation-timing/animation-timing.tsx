@@ -1,17 +1,13 @@
-import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState, useMemo } from 'react'
+import React, { forwardRef, memo, Ref, useEffect, useCallback, useImperativeHandle, useRef, useState, useMemo } from 'react'
 import { Animated, Easing, Image, TextInput, Text, View } from 'react-native'
 import images from './animation-timing.images'
 import { styles } from './animation-timing.styles'
 import isNumber from 'lodash/isNumber'
-
-interface ImagePositions {
-  x: Animated.Value
-  y: Animated.Value
-}
+import { PlayerPoints } from '../../import/get-player-points'
 
 interface Props {
   ref?: Ref<{ showTiming: any }>,
-  points: any
+  points: PlayerPoints
 }
 
 export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
@@ -65,14 +61,14 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
     textRef.current.setNativeProps({ text: `${text}` })
   }
 
-  const cleanInterval = () => {
+  const cleanInterval = useCallback(() => {
     if (intervalRef.current) {
       clearInterval(intervalRef.current)
       intervalRef.current = undefined
       secondsRef.current = 0
       setNativeText(0)
     }
-  }
+  }, [])
 
   const runInterval = (seconds) => {
     if (!intervalRef.current) {
@@ -92,7 +88,7 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
     return () => {
       cleanInterval()
     }
-  }, [])
+  }, [cleanInterval])
 
   const abort = () => {
     anim.timing.setValue(0)

@@ -78,10 +78,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(
           opacity
         },
       }
-    }, [
-      cardNumber,
-      begin,
-    ])
+    }, [dealing, begin, used, open, position.x, position.y, cardNumber, dealPoint.x, dealPoint.y])
 
     return (
       <>
