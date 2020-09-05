@@ -71,7 +71,7 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
 
   const onThemeSettingsPress = () => {
     navigation.closeDrawer()
-    rootStore.OpenGameTables.GameTableModal.setShowThemeSettings(true)
+    rootStore.OpenGameTables.GamePokerModal.setShowThemeSettings(true)
   }
 
   const leaveSeatHandler = () => {
@@ -81,13 +81,13 @@ export const TableDrawer: React.FunctionComponent<TableDrawerProps> = observer(p
 
   const onTableSettingsPress = () => {
     navigation.closeDrawer()
-    rootStore.OpenGameTables.GameTableModal.setShowTableSettings(true)
+    rootStore.OpenGameTables.GamePokerModal.setShowTableSettings(true)
     // showTableSettings && showTableSettings()
   }
 
   const onTopUpPress = () => {
     navigation.closeDrawer()
-    rootStore.OpenGameTables.GameTableModal.setShowTopup(true)
+    rootStore.OpenGameTables.GamePokerModal.setShowTopup(true)
   }
 
   const updateStepAwayData = (type, sitOut: boolean) => {

@@ -30,12 +30,12 @@ import { observer } from 'mobx-react-lite'
 import { IconCard } from '@components'
 
 // import { LobbyReconnectingLoader } from '@components'
-// import { TableModalGameTableStats } from './../table-modal-game-table-stats/table-modal-game-table-stats'
-// import { TableModalOpponent } from './../table-modal-opponent/table-modal-opponent'
-// import { TableModalSettings } from './../table-modal-settings/table-modal-settings'
-// import { TableModalTheme } from './../table-modal-theme/table-modal-theme'
-// import { TableModalTopup } from './../table-modal-topup/table-modal-topup'
-// import { TableModalTourneyRebuy } from './../table-modal-tourney-rebuy/table-modal-tourney-rebuy'
+// import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
+// import { PokerModalOpponent } from './../poker-modal-opponent/poker-modal-opponent'
+// import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settings'
+// import { PokerModalTheme } from './../poker-modal-theme/poker-modal-theme'
+// import { PokerModalTopup } from './../poker-modal-topup/poker-modal-topup'
+// import { PokerModalTourneyRebuy } from './../poker-modal-tourney-rebuy/poker-modal-tourney-rebuy'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -274,7 +274,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = observer(props
       <TouchableOpacity
         style={styles.TableTopMenuButtonStat}
         onPress={() =>
-          store.OpenGameTables.GameTableModal.setShowGameStats({
+          store.OpenGameTables.GamePokerModal.setShowGameStats({
             tableId: store.OpenGameTables.activeGameTableInfo.tableId,
             isVisible: true,
           })

@@ -25,8 +25,8 @@ export const TableGame: React.FunctionComponent<GameTableProps> = observer(props
 
   // const table = store.OpenGameTables.get(store.OpenGameTables.activeGameTableInfo.tableId)
   // console.log('Table: ', table)
-  console.log('Index #1: ', index)
-  console.log('Index #2: ', store.OpenGameTables.activeGameTableInfo.tableId)
+  // console.log('Index #1: ', index)
+  // console.log('Index #2: ', store.OpenGameTables.activeGameTableInfo.tableId)
 
   /* BEGIN DEMO CODE */
 
