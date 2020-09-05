@@ -4,12 +4,12 @@ import images from './assets'
 import { styles } from './animation-dealer.styles'
 import { PlayerPoints } from '../../import/get-player-points'
 import get from 'lodash/get'
+import isNumber from 'lodash/isNumber'
 
 interface Props {
   ref?: Ref<{
     show: any
     hide: any
-    move: any
   }>,
   points: PlayerPoints
 }
@@ -26,12 +26,10 @@ export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((
       dealer.interpolate({
         inputRange: [0, 1, 2, 3],
         outputRange: [0, 1, 0, 0],
-        // extrapolate: 'clamp',
       }),
       dealer.interpolate({
         inputRange: [0, 1, 2, 3],
         outputRange: [0, 0, 1, 0],
-        // extrapolate: 'clamp',
       })
     ]
   }, [dealer])
@@ -39,45 +37,30 @@ export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((
   const show = (time, seatId, callback?: () => void) => {
     toggleRef.current = 1 - toggleRef.current
     points.shiftPoint(seatId, points.dealer[toggleRef.current])
-    console.log(seatId, toggleRef.current)
-    Animated.timing(dealer, {
-      toValue: toggleRef.current === 0 ? 1 : 2,
-      duration: DURATION,
-      useNativeDriver: true
-    }).start()
+    requestAnimationFrame(() => {
+      Animated.timing(dealer, {
+        toValue: toggleRef.current === 0 ? 1 : 2,
+        duration: DURATION,
+        useNativeDriver: true
+      }).start()
+    })
 
   }
 
   const hide = (time, callback) => {
     const toValue = toggleRef.current === 0 ? 0 : 3
     toggleRef.current = 1 - toggleRef.current
-    Animated.timing(dealer, {
-      toValue,
-      duration: DURATION,
-      useNativeDriver: true
-    }).start()
-
-    // if (isNumber(time) && time < DURATION) {
-    //   dealer.setValue(time / DURATION)
-    //   Animated.timing(dealer, {
-    //     toValue: 0,
-    //     duration: DURATION - time,
-    //     useNativeDriver: true
-    //   }).start(() => {
-    //     callback && callback()
-    //   })
-    // } else {
-    //   dealer.setValue(0)
-    //   callback && callback()
-    // }
-  }
-
-  const move = (time, dealPositionId) => {
-    // hide(time, () => show(time, dealPositionId))
+    requestAnimationFrame(() => {
+      Animated.timing(dealer, {
+        toValue,
+        duration: DURATION,
+        useNativeDriver: true
+      }).start()
+    })
   }
 
   useImperativeHandle(ref, () => ({
-    show, hide, move
+    show, hide
   }))
 
   return points.dealer.map((point, key) => {

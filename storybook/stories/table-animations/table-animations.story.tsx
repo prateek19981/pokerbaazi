@@ -147,10 +147,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     dealerRef.current && dealerRef.current.hide(time)
   }
 
-  const dealerMove = (time, dealPositionId) => {
-    dealerRef.current && dealerRef.current.move(time, dealPositionId)
-  }
-
   const spinnerAnimationStartCallBack = () => console.log('spinner start')
   const spinnerAnimationEndCallback = () => console.log('spinner end')
 
@@ -450,13 +446,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           </UseCase>
           <UseCase text={'Should play dealer animation'}>
             <View style={styles.Column}>
-              <Button
-                title="Dealer Move"
-                onPress={() => dealerMove(0, Math.round(Math.random() * 7))}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
               <Button
                 title="Dealer Show"
                 onPress={() => dealerShow(0, Math.round(Math.random() * 7))}
