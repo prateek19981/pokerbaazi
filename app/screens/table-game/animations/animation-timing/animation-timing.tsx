@@ -75,7 +75,7 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
       intervalRef.current = setInterval(() => {
         secondsRef.current -= 1
         if (secondsRef.current <= 0) {
-          clearIntervalRef()
+          cleanInterval()
         }
         setNativeText(secondsRef.current)
       }, 1000)
