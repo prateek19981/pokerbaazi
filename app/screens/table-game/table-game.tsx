@@ -32,7 +32,9 @@ export const TableGame: React.FunctionComponent<GameTableProps> = observer(props
   }
 
   const testShiftPoint = () => {
-    points.shiftPoint(points.dealer[0], Math.round(Math.random() * 7))
+    const newSeatId = Math.round(Math.random() * 7)
+    const pointIndex = Math.round(Math.random() * 2)
+    points.shiftPoint(points.dealer[pointIndex], newSeatId)
   }
 
   const testContainer = (
