@@ -194,7 +194,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           points={points}
           numberOfSeats={8}
           numberOfCards={2}
-          cardPositions={seats}
           ref={ref => (dealCardsRef = ref)}
         />
         <AnimationMoveChips
