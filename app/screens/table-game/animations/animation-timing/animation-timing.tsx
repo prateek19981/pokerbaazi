@@ -56,7 +56,7 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
     })
 
     return {
-      rotate, start, end, opacity, ms, timing, scale
+      rotate, start, end, opacity, ms, timing, scale,
     }
   }, [])
 
