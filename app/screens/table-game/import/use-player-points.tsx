@@ -357,14 +357,14 @@ export const usePlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000) => {
 
     const colorMap = [
       { color: '#cacfd2', points: seatBoundPositions.playerImages },
-      { color: '#58d68d', points: seatBoundPositions.playerBadges },
-      { color: '#dc7633', points: seatBoundPositions.playerCards },
-      { color: '#5dade2', points: seatBoundPositions.playerChips },
+      // { color: '#58d68d', points: seatBoundPositions.playerBadges },
+      // { color: '#dc7633', points: seatBoundPositions.playerCards },
+      // { color: '#5dade2', points: seatBoundPositions.playerChips },
       {
         color: '#d4ac0d',
         points: [
-          ...floatingPositions.timing,
-          ...floatingPositions.winner,
+          // ...floatingPositions.timing,
+          // ...floatingPositions.winner,
           ...floatingPositions.dealer,
         ],
       },
