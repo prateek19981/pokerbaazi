@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 
 import { Animated, Image, TouchableOpacity, View } from 'react-native'
 import { Button } from 'react-native-elements'
@@ -8,7 +8,7 @@ import { useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
 import { images } from './table-game.images'
 import { styles } from './table-game.styles'
-import { usePlayerPoints } from './import/use-player-points'
+import { getPlayerPoints } from './import/get-player-points'
 import { observer } from 'mobx-react-lite'
 
 export interface GameTableProps {
@@ -21,21 +21,20 @@ const bankPosition = {
 }
 
 export const TableGame: React.FunctionComponent<GameTableProps> = observer(props => {
+
+  console.log('Re-rendering TableGame')
+
   const { index } = props
   const store = useStores()
   const navigation = useNavigation()
 
-  const points = usePlayerPoints(8, 500)
+  const points = useMemo(() => getPlayerPoints(8, 500), [])
 
-  const testShiftSeats = () => {
-    points.shiftSeats(Math.round(Math.random() * 7), 0, 500)
-  }
+  const getNewSeatId = () => Math.round(Math.random() * 7)
+  const getPointId = () => Math.round(Math.random())
 
-  const testShiftPoint = () => {
-    const newSeatId = Math.round(Math.random() * 7)
-    const pointIndex = Math.round(Math.random() * 2)
-    points.shiftPoint(points.dealer[pointIndex], newSeatId)
-  }
+  const testShiftSeats = () => points.shiftSeats(getNewSeatId(), 0, 500)
+  const testShiftPoint = () => points.shiftPoint(getNewSeatId(), points.dealer[getPointId()])
 
   const testContainer = (
     <View style={styles.TestsContainer}>

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Animated, Easing, ViewStyle } from 'react-native'
+import { Animated, Easing, Text, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import isNumber from 'lodash/isNumber'
 import AnimatedMath from 'react-native-animated-math'
@@ -149,11 +149,31 @@ export const getEllipsePoints = (
 }
 
 export interface AnimatedPoint {
-  x: Animated.Value
-  y: Animated.Value
+  x: Animated.Value | Animated.AnimatedInterpolation
+  y: Animated.Value | Animated.AnimatedInterpolation
 }
 
-export const usePlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000) => {
+export interface PlayerPoints {
+  shiftSeats: (seatId: number, startTimeOffset: number, animationDuration: number) => void,
+  shiftPoint: (seatId: number, point: AnimatedPoint) => void,
+
+  bank: AnimatedPoint,
+
+  playerImages: AnimatedPoint[],
+  playerBadges: AnimatedPoint[],
+  playerCards: AnimatedPoint[],
+  playerChips: AnimatedPoint[],
+
+  timing: AnimatedPoint[],
+  winner: AnimatedPoint[],
+  dealer: AnimatedPoint[],
+
+  getTesters: () => JSX.Element,
+}
+
+export const getPlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000): PlayerPoints => {
+
+  console.log('Calling getPlayerPoints: ', numberOfSeats, numberOfPoints)
 
   const bank: AnimatedPoint = {
     x: new Animated.Value(0),
@@ -327,9 +347,11 @@ export const usePlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000) => {
       dealer2,
     ]
 
-    const shiftPoint = (point, seatId) => {
+    const shiftPoint = (seatId, point) => {
       const position = positions.find(el => el.point === point)
-      return position && position.index && position.index.setValue(seatId)
+      if (position && position.index) {
+        position.index.setValue(seatId)
+      }
     }
 
     return {
@@ -343,16 +365,23 @@ export const usePlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000) => {
   const seatBoundPositions = createSeatBoundPositions()
   const floatingPositions = createFloatingPositions()
 
-  const getTesters = (userStyle: ViewStyle = {}) => {
+  const getTesters = () => {
 
     const baseStyle: ViewStyle = {
       position: 'absolute',
-      width: 5 * Device.tableScale,
-      height: 5 * Device.tableScale,
-      borderRadius: 5 * Device.tableScale,
-      marginLeft: -2.5 * Device.tableScale + Device.tableWidth / 2,
-      marginTop: -2.5 * Device.tableScale + Device.tableHeight / 2,
+      width: 16 * Device.tableScale,
+      height: 16 * Device.tableScale,
+      borderRadius: 16 * Device.tableScale,
+      marginLeft: -8 * Device.tableScale + Device.tableWidth / 2,
+      marginTop: -8 * Device.tableScale + Device.tableHeight / 2,
       backgroundColor: colors.palette.whiteFF,
+      alignItems: 'center',
+    }
+
+    const textStyle: TextStyle = {
+      lineHeight: 16,
+      fontSize: 12,
+      textAlign: 'center',
     }
 
     const colorMap = [
@@ -376,14 +405,16 @@ export const usePlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000) => {
       group.points.map((point, j) => points.push(
         <Animated.View
           key={`test-point-${i}-${j}`}
-          style={[baseStyle, userStyle, {
+          style={[baseStyle, {
             backgroundColor: group.color,
             transform: [
               { translateX: point.x },
               { translateY: point.y },
             ],
           }]}
-        />),
+        >
+          <Text style={textStyle}>{j}</Text>
+        </Animated.View>),
       ),
     )
 

@@ -126,29 +126,31 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
     abort, showTiming,
   }))
 
-  return (<>
-    <Animated.View style={[styles.SpinnerContainer, {
-      opacity: anim.opacity,
-      transform: [
-        { translateX: position.x },
-        { translateY: position.y },
-        { scale: anim.scale },
-      ]
-    }]}>
-      <View style={styles.AvatarFilter}/>
-      <TextInput editable={false} ref={textRef} style={styles.ProgressNumber}/>
-    </Animated.View>
-    <Animated.View style={[styles.Progress, {
-      opacity: anim.opacity,
-      transform: [
-        { translateX: position.x },
-        { translateY: position.y },
-        { rotate: anim.rotate },
-        { scale: anim.scale },
-      ]
-    }]}>
-      <Image source={images.progress} style={styles.ProgressImage} resizeMode={'contain'}/>
-      <Image source={images.progressOuterGlow} style={styles.ProgressImage} resizeMode={'contain'}/>
-    </Animated.View>
-  </>)
+  return (
+    <>
+      <Animated.View style={[styles.SpinnerContainer, {
+        opacity: anim.opacity,
+        transform: [
+          { translateX: position.x },
+          { translateY: position.y },
+          { scale: anim.scale },
+        ]
+      }]}>
+        <View style={styles.AvatarFilter}/>
+        <TextInput editable={false} ref={textRef} style={styles.ProgressNumber}/>
+      </Animated.View>
+      <Animated.View style={[styles.Progress, {
+        opacity: anim.opacity,
+        transform: [
+          { translateX: position.x },
+          { translateY: position.y },
+          { rotate: anim.rotate },
+          { scale: anim.scale },
+        ]
+      }]}>
+        <Image source={images.progress} style={styles.ProgressImage} resizeMode={'contain'}/>
+        <Image source={images.progressOuterGlow} style={styles.ProgressImage} resizeMode={'contain'}/>
+      </Animated.View>
+    </>
+  )
 }), (prevProps, nextProps) => true)
