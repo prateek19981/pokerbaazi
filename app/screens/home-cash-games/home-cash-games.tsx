@@ -3,7 +3,7 @@ import { FunctionComponent, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { Tooltip } from 'react-native-elements'
 
-import { IconHeader, InternetError, LobbyReconnectingLoader } from '../../components'
+import { IconHeader, InternetError } from '../../components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
@@ -98,7 +98,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
             : (<List connected={!isShowReconnectingLoader} groups={store.CashGameStore.groups} />)
         }
       </View>
-      {isShowReconnectingLoader && <LobbyReconnectingLoader visible={false} />}
     </View>
   )
 }
