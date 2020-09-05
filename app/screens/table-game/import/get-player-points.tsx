@@ -209,7 +209,8 @@ export const getPlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000): Playe
       const shift = seatId < numberOfSeats / 2 ? -seatId : numberOfSeats - seatId
       animationDuration = Math.abs(shift) * animationDuration
       if (isNumber(startTimeOffset) && startTimeOffset < animationDuration) {
-        if (shift > 0) {
+
+        if (startTimeOffset > 0) {
           seatShift.setValue(shift * startTimeOffset / animationDuration)
         }
 
