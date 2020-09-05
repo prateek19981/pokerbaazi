@@ -1,5 +1,5 @@
 import React from 'react'
-import { Animated, Easing, Text, TextStyle, ViewStyle } from 'react-native'
+import { Animated, Text, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import isNumber from 'lodash/isNumber'
 import AnimatedMath from 'react-native-animated-math'
@@ -212,12 +212,22 @@ export const getPlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000): Playe
         if (shift > 0) {
           seatShift.setValue(shift * startTimeOffset / animationDuration)
         }
-        Animated.timing(seatShift, {
+
+        // This animation is also interesting
+        //
+        // Animated.timing(seatShift, {
+        //   toValue: shift,
+        //   duration: animationDuration - startTimeOffset,
+        //   easing: Easing.bounce,
+        //   useNativeDriver: true,
+        // }).start()
+
+        Animated.spring(seatShift, {
           toValue: shift,
-          duration: animationDuration - startTimeOffset,
-          easing: Easing.bounce,
+          tension: 0,
           useNativeDriver: true,
         }).start()
+
       } else {
         seatShift.setValue(shift)
       }
