@@ -10,7 +10,7 @@ export const openGameTableViews = self => ({
     return getParent<RootStore>(self, 1).lobbyConnector
   },
 
-  get isAllTablesReady() {
+  get areAllTablesReady() {
     let flag = true
     const ids = Array.from(self.GameTables.values()).map((table: any) => {
       flag = table.isSocketConnected && flag

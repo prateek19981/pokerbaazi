@@ -9,7 +9,7 @@ import EventEmitter from 'events'
 const EVENT_MAX_AGE = 5000 // In miliseconds
 export const tableActions = self => {
   const tableConnector = self.tableConnector as TableConnector
-  const eventEmmiter = new EventEmitter.EventEmitter()
+  const eventEmitter = new EventEmitter.EventEmitter()
   const resetBadge = () => self.currentUserActionInfo && (self.currentUserActionInfo.lastUserTurnAction = null)
 
   const emitDataToAnimationApi = (tableMethod, { uiEvent, dataHandler, updateModel }: any, data: any) => {
@@ -554,18 +554,18 @@ export const tableActions = self => {
   const executeEventQueue = () => {
     getEventQueue().forEach(event => {
       console.log('Event Queue => ', event.eventType, JSON.stringify(event.eventData))
-      eventEmmiter.emit(event.eventType, event.eventData)
+      eventEmitter.emit(event.eventType, event.eventData)
     })
   }
   const clearEventQueue = () => {
     self.eventQueue = []
   }
-  const getEventEmmiter = () => {
+  const getEventEmitter = () => {
     if (tableConnector.listeners('lastUserTurnDetails').length === 0) {
       const dealCards = data => {
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
-          eventEmmiter.emit('dealCards', data)
+          eventEmitter.emit('dealCards', data)
         } else {
           self.addEventToQueue('dealCards', data)
         }
@@ -573,7 +573,7 @@ export const tableActions = self => {
       const dealCardsOpen = data => {
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
-          eventEmmiter.emit('showCardsOnAvatar', data)
+          eventEmitter.emit('showCardsOnAvatar', data)
         } else {
           self.addEventToQueue('showCardsOnAvatar', data)
         }
@@ -581,7 +581,7 @@ export const tableActions = self => {
       const lastUserTurnDetails = data => {
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
-          eventEmmiter.emit('lastUserTurnDetails', data)
+          eventEmitter.emit('lastUserTurnDetails', data)
         } else {
           self.addEventToQueue('lastUserTurnDetails', data)
         }
@@ -589,7 +589,7 @@ export const tableActions = self => {
       const showSpinner = data => {
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
-          eventEmmiter.emit('showSpinner', data)
+          eventEmitter.emit('showSpinner', data)
         } else {
           self.addEventToQueue('showSpinner', data)
         }
@@ -597,7 +597,7 @@ export const tableActions = self => {
       const stopShowSpinner = () => {
         const data = { timestamp: new Date().getTime() }
         if (self.isVisible) {
-          eventEmmiter.emit('stopShowSpinner', data)
+          eventEmitter.emit('stopShowSpinner', data)
         } else {
           self.addEventToQueue('stopShowSpinner', data)
         }
@@ -605,7 +605,7 @@ export const tableActions = self => {
       const showWinning = data => {
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
-          eventEmmiter.emit('showWinning', data)
+          eventEmitter.emit('showWinning', data)
         } else {
           self.addEventToQueue('showWinning', data)
         }
@@ -613,7 +613,7 @@ export const tableActions = self => {
       const dealerShow = data => {
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
-          eventEmmiter.emit('showStaticChips', data)
+          eventEmitter.emit('showStaticChips', data)
         } else {
           self.addEventToQueue('showWinning', data)
         }
@@ -621,7 +621,7 @@ export const tableActions = self => {
       const resetGameTableConfig = () => {
         const data = { timestamp: new Date().getTime() }
         if (self.isVisible) {
-          eventEmmiter.emit('showStaticChips', data)
+          eventEmitter.emit('showStaticChips', data)
         } else {
           self.addEventToQueue('resetGameTable', data)
         }
@@ -637,7 +637,7 @@ export const tableActions = self => {
         .on('showStaticChips', dealerShow)
         .on('resetGameTable', resetGameTableConfig)
     }
-    return eventEmmiter
+    return eventEmitter
   }
 
   return {
@@ -697,7 +697,7 @@ export const tableActions = self => {
     setDomReady,
     setUserSeatingInfo,
     setUserTurn,
-    getEventEmmiter,
+    getEventEmitter,
     executeEventQueue,
   }
 }

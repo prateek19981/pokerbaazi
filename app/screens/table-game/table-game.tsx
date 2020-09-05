@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
 
-import { Animated, Image, TouchableOpacity, View } from 'react-native'
+import { Image, TouchableOpacity, View } from 'react-native'
 import { Button } from 'react-native-elements'
 import { useStores } from '@models'
 
@@ -15,11 +15,6 @@ export interface GameTableProps {
   index: number
 }
 
-const bankPosition = {
-  x: new Animated.Value(0),
-  y: new Animated.Value(30),
-}
-
 export const TableGame: React.FunctionComponent<GameTableProps> = observer(props => {
 
   console.log('Re-rendering TableGame')
@@ -29,6 +24,13 @@ export const TableGame: React.FunctionComponent<GameTableProps> = observer(props
   const navigation = useNavigation()
 
   const points = useMemo(() => getPlayerPoints(8, 500), [])
+
+  // const table = store.OpenGameTables.get(store.OpenGameTables.activeGameTableInfo.tableId)
+  // console.log('Table: ', table)
+  console.log('Index #1: ', index)
+  console.log('Index #2: ', store.OpenGameTables.activeGameTableInfo.tableId)
+
+  /* BEGIN DEMO CODE */
 
   const getNewSeatId = () => Math.round(Math.random() * 7)
   const getPointId = () => Math.round(Math.random())
@@ -42,6 +44,8 @@ export const TableGame: React.FunctionComponent<GameTableProps> = observer(props
       <Button buttonStyle={styles.ButtonTest} onPress={testShiftPoint} title="2"/>
     </View>
   )
+
+  /* END DEMO CODE */
 
   return (
 

@@ -21,7 +21,7 @@ export const rootStoreViews = self => ({
   },
 
   get isAppReady() {
-    return self.isInternetConnected && self.isAppLoaded && self.OpenGameTables.isAllTablesReady
+    return self.isInternetConnected && self.isAppLoaded && self.OpenGameTables.areAllTablesReady
   },
 
   get redirectRoute() {

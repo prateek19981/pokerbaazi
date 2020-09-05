@@ -7,6 +7,8 @@ import { Edge } from 'react-native-safe-area-context'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { styles } from './table-main.styles'
 import { colors, Icon } from '@theme'
+import { Device } from '@utils'
+
 import Reanimated, {
   abs,
   add,
@@ -21,18 +23,19 @@ import Reanimated, {
   sub,
   useCode,
 } from 'react-native-reanimated'
-// import { LobbyReconnectingLoader } from '@components'
-import { Device } from '@utils'
 
 import { TableGame } from './../table-game/table-game'
+
+import { observer } from 'mobx-react-lite'
+import { IconCard } from '@components'
+
+// import { LobbyReconnectingLoader } from '@components'
 // import { TableModalGameTableStats } from './../table-modal-game-table-stats/table-modal-game-table-stats'
 // import { TableModalOpponent } from './../table-modal-opponent/table-modal-opponent'
 // import { TableModalSettings } from './../table-modal-settings/table-modal-settings'
 // import { TableModalTheme } from './../table-modal-theme/table-modal-theme'
 // import { TableModalTopup } from './../table-modal-topup/table-modal-topup'
 // import { TableModalTourneyRebuy } from './../table-modal-tourney-rebuy/table-modal-tourney-rebuy'
-import { observer } from 'mobx-react-lite'
-import { IconCard } from '@components'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -59,6 +62,7 @@ interface TabsProps {
   handleJoinSimilarTable?: () => void
   onActiveScreenChange?: (activeScreens: number[]) => void
 }
+
 const table = 1
 
 const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
@@ -120,26 +124,22 @@ const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
     ]
   }, [position])
 
-  const table =
-    (store.OpenGameTables.GameTables.size - 1 >= state.index &&
-      Array.from(store.OpenGameTables.GameTables)[state.index][1]) ||
-    null
+  const table = (store.OpenGameTables.GameTables.size - 1 >= state.index && Array.from(store.OpenGameTables.GameTables)[state.index][1]) || null
   const tableCards = table && table.userCards.length > 0 && table.userCards
   const isUserTurn = table && table.seatId === table.whoseTurnSeatId
 
   return (
     <View style={styles.TableTabs}>
+      {console.log('Re-rendering table-main')}
       {state.routes.map((route, index) => {
         const isFocused = state.index === index
         const range = state.routes.map((_, i) => i)
 
-        const opacity =
-          range.length <= 1
-            ? 1
-            : Reanimated.interpolate(position, {
-              inputRange: range,
-              outputRange: range.map(i => (i === index ? 1 : 0)),
-            })
+        const opacity = range.length <= 1 ? 1
+          : Reanimated.interpolate(position, {
+            inputRange: range,
+            outputRange: range.map(i => (i === index ? 1 : 0)),
+          })
 
         return (
           <TouchableOpacity
@@ -164,9 +164,7 @@ const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
 
             {tableCards && table.isPlaying ? (
               <View style={styles.TabCardsContainer}>
-                {tableCards.map(item => (
-                  <IconCard key={item} card={item} style={styles.TabCards}/>
-                ))}
+                {tableCards.map(item => (<IconCard key={item} card={item} style={styles.TabCards}/>))}
               </View>
             ) : (
               <Text style={styles.TableTabsButtonTitle}>{`Table ${index + 1}`}</Text>
@@ -214,6 +212,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = observer(props
   }
 
   const handleJoinSimilarTable = async () => {
+    // TODO: store.OpenGameTables.canJoinSimilar()
     if (store.OpenGameTables.openTables.length < 3) {
       store.OpenGameTables.setTableLoading(true)
       requestAnimationFrame(() => {
