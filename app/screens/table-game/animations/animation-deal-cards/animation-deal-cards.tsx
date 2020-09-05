@@ -21,7 +21,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(
       open,
       face,
       dealing,
-      used,
+      visible,
       cardNumber,
       begin,
       dealPoint = {
@@ -41,11 +41,11 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(
         outputRange: [0, 0, 1],
       })
 
-      const isOpen = Animated.multiply(used, Animated.multiply(moveEnd, open))
+      const isOpen = Animated.multiply(visible, Animated.multiply(moveEnd, open))
       const translateX = Animated.add(Animated.multiply(move, position.x), Animated.multiply(isOpen, cardNumber * 12.5))
       const translateY = Animated.add(Animated.multiply(move, position.y), Animated.multiply(isOpen, -10))
       const angle = Animated.multiply(move, Animated.subtract(1, isOpen))
-      const opacity = Animated.multiply(Animated.multiply(used, move), isOpen.interpolate({
+      const opacity = Animated.multiply(Animated.multiply(visible, move), isOpen.interpolate({
         inputRange: [0, 0.5, 1],
         outputRange: [1, 0, 1],
       }))
@@ -78,7 +78,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(
           opacity
         },
       }
-    }, [dealing, begin, used, open, position.x, position.y, cardNumber, dealPoint.x, dealPoint.y])
+    }, [dealing, begin, visible, open, position.x, position.y, cardNumber, dealPoint.x, dealPoint.y])
 
     return (
       <>
@@ -108,13 +108,13 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
       const seatID = id % numberOfSeats
       const position = get(points.playerCards, seatID)
       const cardNumber = Math.floor(id / numberOfSeats)
-      const used = new Animated.Value(0)
+      const visible = new Animated.Value(0)
       const open = new Animated.Value(0)
       return {
         id,
         open,
         seatID,
-        used,
+        visible,
         cardNumber,
         position,
         begin: (id / cardsCount)
@@ -179,14 +179,14 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
             if (isNumber(time) && time < ACTIVE_DURATION) {
               dealing.setValue(time / ACTIVE_DURATION)
               anims.push(
-                Animated.timing(meta.used, {
+                Animated.timing(meta.visible, {
                   toValue: 1,
                   duration: ACTIVE_DURATION - time,
                   useNativeDriver: true,
                 })
               )
             } else {
-              meta.used.setValue(1)
+              meta.visible.setValue(1)
             }
           }
         })
@@ -216,7 +216,7 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
       metadata.forEach(meta => {
         if (meta.seatID === userPositionId) {
           anims.push(
-            Animated.timing(meta.used, {
+            Animated.timing(meta.visible, {
               toValue: 0,
               duration: RESET_DURATION,
               useNativeDriver: true,
@@ -231,7 +231,7 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
       const anims = []
       metadata.forEach(meta => {
         anims.push(
-          Animated.timing(meta.used, {
+          Animated.timing(meta.visible, {
             toValue: 0,
             duration: RESET_DURATION,
             useNativeDriver: true,
@@ -261,7 +261,7 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
               dealing={dealing}
               open={meta.open}
               seatID={meta.seatID}
-              used={meta.used}
+              visible={meta.visible}
               cardNumber={meta.cardNumber}
               position={meta.position}
               face={cardFace}

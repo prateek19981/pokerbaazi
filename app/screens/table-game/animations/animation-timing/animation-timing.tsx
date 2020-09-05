@@ -113,14 +113,16 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
 
     if (isNumber(time) && time < DURATION) {
       const timing = DURATION - time
-      runInterval(Math.floor(timing / 1000))
-      anim.ms.setValue(timing)
-      Animated.timing(anim.timing, {
-        toValue: timing,
-        duration: timing,
-        useNativeDriver: true,
-        easing: Easing.quad,
-      }).start()
+      requestAnimationFrame(() => {
+        runInterval(Math.floor(timing / 1000))
+        anim.ms.setValue(timing)
+        Animated.timing(anim.timing, {
+          toValue: timing,
+          duration: timing,
+          useNativeDriver: true,
+          easing: Easing.quad,
+        }).start()
+      })
     }
   }
 

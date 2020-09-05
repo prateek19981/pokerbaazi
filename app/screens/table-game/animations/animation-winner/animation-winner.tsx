@@ -16,7 +16,7 @@ const DURATION = 5000
 const DEFAULT_PARTICLE_COUNT = 30
 
 const Winner: React.FunctionComponent<any> = memo((props) => {
-  const { particleCount = DEFAULT_PARTICLE_COUNT, active, amount, point } = props
+  const { particleCount = DEFAULT_PARTICLE_COUNT, visible, amount, point } = props
 
   const {
     streaksBottomRotate,
@@ -26,31 +26,31 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
     fadeInParticles,
     scale,
   } = useMemo(() => ({
-    streaksBottomRotate: active.interpolate({
+    streaksBottomRotate: visible.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE],
       outputRange: ['0deg', '-50deg'],
     }),
-    streaksTopScale: active.interpolate({
+    streaksTopScale: visible.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [0, 0.9, 1, 0.9, 1.15, 0],
     }),
-    streaksBottomScale: active.interpolate({
+    streaksBottomScale: visible.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [1, 0.9, 1.15, 1.1, 0.9, 1],
     }),
-    fadeIn: active.interpolate({
+    fadeIn: visible.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [0, 1, 1, 0]
     }),
-    fadeInParticles: active.interpolate({
+    fadeInParticles: visible.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [0, 1, 1, 0]
     }),
-    scale: active.interpolate({
+    scale: visible.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [0.7, 1, 1, 0.7]
     })
-  }), [active])
+  }), [visible])
 
   const particles = useMemo(() => {
     const result = []
@@ -68,7 +68,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
       const endX = Math.cos(particleAngle) * particleMaxRadius + randomDeviation
       const endY = Math.sin(particleAngle) * particleMaxRadius + randomDeviation
 
-      const particlePosition = Animated.modulo(Animated.diffClamp(Animated.subtract(active, particleDelay), MIN_RANGE, MAX_RANGE),
+      const particlePosition = Animated.modulo(Animated.diffClamp(Animated.subtract(visible, particleDelay), MIN_RANGE, MAX_RANGE),
         particleInterval)
       const particlePositionX = particlePosition.interpolate({
         inputRange: [0, particleInterval],
@@ -112,10 +112,10 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
       ]} source={particleImage} />)
     }
     return result
-  }, [active, fadeInParticles, particleCount, point.x, point.y])
+  }, [visible, fadeInParticles, particleCount, point.x, point.y])
 
   const textAnimatedStyles = useMemo(() => {
-    const animatedValue = easing.outCubic(active.interpolate({
+    const animatedValue = easing.outCubic(visible.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [0, 1, 1, 0],
       extrapolate: 'clamp'
@@ -127,7 +127,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
       { scale: animatedValue },
       { translateY }
     ]
-  }, [active])
+  }, [visible])
 
   const background = useMemo(() => {
     return (
@@ -220,14 +220,14 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
       (point, id) => ({
         id,
         point,
-        active: new Animated.Value(0)
+        visible: new Animated.Value(0)
       })), [points])
 
     const reset = () => {
       metadata.forEach((meta) => {
-        if (meta.active) {
-          meta.active.stopAnimation()
-          meta.active.setValue(0)
+        if (meta.visible) {
+          meta.visible.stopAnimation()
+          meta.visible.setValue(0)
         }
       })
       setAmounts([])
@@ -242,9 +242,9 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
           points.shiftPoint(winner.seatId, meta.point)
           newAmount[meta.id] = winner.amount
           if (isNumber(time) && time < DURATION) {
-            meta.active.setValue(MAX_RANGE * (time / DURATION))
+            meta.visible.setValue(MAX_RANGE * (time / DURATION))
             anims.push(
-              Animated.timing(meta.active, {
+              Animated.timing(meta.visible, {
                 toValue: MAX_RANGE,
                 duration: Math.max(DURATION - time, 0),
                 useNativeDriver: true,
@@ -268,7 +268,7 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
           <Winner
             key={meta.id}
             point={meta.point}
-            active={meta.active}
+            visible={meta.visible}
             amount={amount}
           />
         )

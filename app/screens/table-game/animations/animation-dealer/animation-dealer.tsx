@@ -3,11 +3,7 @@ import { Animated } from 'react-native'
 import images from './assets'
 import { styles } from './animation-dealer.styles'
 import isNumber from 'lodash/isNumber'
-
-interface DealPosition {
-  x: Animated.Value
-  y: Animated.Value
-}
+import { PlayerPoints } from '../../import/get-player-points'
 
 interface Props {
   ref?: Ref<{
@@ -15,7 +11,7 @@ interface Props {
     hide: any
     move: any
   }>,
-  points: any
+  points: PlayerPoints
 }
 
 const DURATION = 200

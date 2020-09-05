@@ -1,17 +1,18 @@
 import { Ref } from 'react'
 import { Animated } from 'react-native'
+import { PlayerPoints } from '../../import/get-player-points'
 
-export interface CardPositions {
+export interface PositionAnimated {
   x: Animated.Value,
   y: Animated.Value
 }
 
 export interface DealCardProps {
-  position: CardPositions,
+  position: PositionAnimated,
   open: Animated.Value,
   face: string,
   dealing: Animated.Value,
-  used: Animated.Value,
+  visible: Animated.Value,
   seatID: number,
   cardNumber: number,
   begin: number,
@@ -30,7 +31,7 @@ export interface DealCardsProps {
   }>
   numberOfSeats: number,
   numberOfCards: number,
-  points: any,
+  points: PlayerPoints,
   dealPoint?: {
     x: number
     y: number
