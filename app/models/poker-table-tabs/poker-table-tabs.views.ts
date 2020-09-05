@@ -1,7 +1,7 @@
 import { getParent } from 'mobx-state-tree'
 import { RootStore } from '@models'
 
-export const openGameTableViews = self => ({
+export const pokerTableTabsViews = self => ({
   get lobbyConnector() {
     return getParent<RootStore>(self, 1).lobbyConnector
   },

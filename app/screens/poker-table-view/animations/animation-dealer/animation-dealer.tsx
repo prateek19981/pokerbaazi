@@ -1,8 +1,7 @@
-import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState, useMemo } from 'react'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated } from 'react-native'
 import images from './assets'
 import { styles } from './animation-dealer.styles'
-import isNumber from 'lodash/isNumber'
 import { PlayerPoints } from '../../import/get-player-points'
 import get from 'lodash/get'
 
