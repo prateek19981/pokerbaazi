@@ -34,7 +34,7 @@ export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((
     ]
   }, [dealer])
 
-  const show = (time, seatId, callback?: () => void) => {
+  const show = (time, seatId) => {
     toggleRef.current = 1 - toggleRef.current
     points.shiftPoint(seatId, points.dealer[toggleRef.current])
     requestAnimationFrame(() => {
