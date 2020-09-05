@@ -362,7 +362,11 @@ export const usePlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000) => {
       { color: '#5dade2', points: seatBoundPositions.playerChips },
       {
         color: '#d4ac0d',
-        points: [...floatingPositions.timing, ...floatingPositions.winner, ...floatingPositions.dealer],
+        points: [
+          ...floatingPositions.timing,
+          ...floatingPositions.winner,
+          ...floatingPositions.dealer,
+        ],
       },
     ]
 
@@ -388,13 +392,9 @@ export const usePlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000) => {
   }
 
   return {
-
     bank,
-
     ...seatBoundPositions,
     ...floatingPositions,
-
     getTesters,
-
   }
 }
