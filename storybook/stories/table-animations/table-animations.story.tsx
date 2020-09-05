@@ -218,7 +218,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <AnimationTiming
           ref={spinnerRef}
           imagePositions={seats}
-  
+
           onAnimationStart={spinnerAnimationStartCallBack}
           onAnimationEnd={spinnerAnimationEndCallback}
         />
