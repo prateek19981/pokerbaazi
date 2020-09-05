@@ -195,7 +195,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     <View style={styles.Container}>
       <View style={styles.Content}>
         <AnimationDealCards
-          dealPoint={dealPoint}
+          points={points}
           numberOfSeats={8}
           numberOfCards={2}
           cardPositions={seats}

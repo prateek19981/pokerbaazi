@@ -96,7 +96,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(
 export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
   forwardRef((props, ref) => {
     const {
-      cardPositions,
+      points,
       numberOfSeats,
       numberOfCards,
       dealPoint,
@@ -109,7 +109,7 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
 
     const metadata = useMemo(() => Array(cardsCount).fill(0).map((_, id) => {
       const seatID = id % numberOfSeats
-      const position = get(cardPositions, seatID)
+      const position = get(points.playerCards, seatID)
       const cardNumber = Math.floor(id / numberOfSeats)
       const used = new Animated.Value(0)
       const open = new Animated.Value(0)
@@ -122,7 +122,7 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
         position,
         begin: (id / cardsCount)
       }
-    }), [numberOfSeats, cardsCount, cardPositions])
+    }), [numberOfSeats, cardsCount, points])
 
     const openCards = (time, userPositionId, cards) => {
       const newOpenList = [...openCardList]

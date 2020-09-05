@@ -30,7 +30,7 @@ export interface DealCardsProps {
   }>
   numberOfSeats: number,
   numberOfCards: number,
-  cardPositions: CardPositions[],
+  points: any,
   dealPoint?: {
     x: number
     y: number
