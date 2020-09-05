@@ -59,7 +59,7 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
     textRef.current.setNativeProps({ text: `${text}` })
   }
 
-  const clearIntervalRef = () => {
+  const cleanInterval = () => {
     if (intervalRef.current) {
       clearInterval(intervalRef.current)
       intervalRef.current = undefined
@@ -71,6 +71,7 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
   const runInterval = (seconds) => {
     if (!intervalRef.current) {
       secondsRef.current = seconds
+      setNativeText(secondsRef.current)
       intervalRef.current = setInterval(() => {
         secondsRef.current -= 1
         if (secondsRef.current <= 0) {
@@ -83,18 +84,21 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
 
   useEffect(() => {
     return () => {
-      clearIntervalRef()
+      cleanInterval()
     }
   }, [])
 
   const abort = (callback) => {
     anim.timing.setValue(0)
     anim.ms.setValue(0)
-    clearIntervalRef()
+    cleanInterval()
   }
 
   const showTiming = (time, userPositionId, seconds) => {
     const DURATION = seconds * 1000
+    if (intervalRef.current) {
+      cleanInterval()
+    }
     if (isNumber(time) && time < DURATION) {
       const timing = DURATION - time
       runInterval(Math.floor(timing / 1000))
