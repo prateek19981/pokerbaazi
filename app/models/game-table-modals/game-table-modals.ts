@@ -7,22 +7,22 @@ const OpponentModalModel = types.model('PlayersCount').props({
   isVisible: false,
 })
 
-const BuyInModalModel = types.model('GameTableModalsCommon').props({
+const BuyInModalModel = types.model('GamePokerModalsCommon').props({
   tableId: '',
   seatId: -1,
   isVisible: false,
 })
 
-const GameTableModalsCommonModel = types.model('GameTableModalsCommon').props({ tableId: '', isVisible: false })
+const GamePokerModalsCommonModel = types.model('GamePokerModalsCommon').props({ tableId: '', isVisible: false })
 
-export const GameTableModalsModel = types
-  .model('GameTableModals')
+export const GamePokerModalsModel = types
+  .model('GamePokerModals')
   .props({
     showThemeSettings: false,
     showTableSettings: false,
     showTopup: false,
     showOpponentModal: types.optional(OpponentModalModel, {}),
-    showGameStats: types.optional(GameTableModalsCommonModel, {}),
+    showGameStats: types.optional(GamePokerModalsCommonModel, {}),
     showBuyIn: types.optional(BuyInModalModel, {}),
   })
   .actions(self => ({

@@ -173,8 +173,6 @@ export interface PlayerPoints {
 
 export const getPlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000): PlayerPoints => {
 
-  console.log('Calling getPlayerPoints: ', numberOfSeats, numberOfPoints)
-
   const bank: AnimatedPoint = {
     x: new Animated.Value(0),
     y: new Animated.Value(30),

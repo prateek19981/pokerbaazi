@@ -1,6 +1,6 @@
 import { Instance, types } from 'mobx-state-tree'
 import { GameTableModel } from '../game-table'
-import { GameTableModalsModel } from '../game-table-modals/game-table-modals'
+import { GamePokerModalsModel } from '../game-table-modals/game-table-modals'
 import { openGameTableActions } from './open-game-table.actions'
 import { openGameTableViews } from './open-game-table.views'
 
@@ -20,7 +20,7 @@ export const OpenGameTableModel = types
     isTableDomReady: false,
     GameTables: types.map(GameTableModel),
     activeGameTableInfo: types.optional(ActiveTableInfoModel, {}),
-    GameTableModal: types.optional(GameTableModalsModel, {}),
+    GamePokerModal: types.optional(GamePokerModalsModel, {}),
     openTables: types.optional(types.array(types.number), [1]),
     tableIds: types.optional(types.array(types.string), []),
   })

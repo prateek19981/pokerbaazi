@@ -47,14 +47,14 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
   }
 
   const handleContactUsButton = () => {
-    navigation.navigate('WebView', {
+    navigation.navigate('BrowserView', {
       uri: 'https://www.pokerbaazi.com/support',
       title: 'Contact Us',
     })
   }
 
   const handleTermsAndConditionsButton = () => {
-    navigation.navigate('WebView', {
+    navigation.navigate('BrowserView', {
       uri: 'https://www.pokerbaazi.com/terms-and-conditions',
       title: 'Terms and Conditions',
     })

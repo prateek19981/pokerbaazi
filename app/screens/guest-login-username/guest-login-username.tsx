@@ -82,7 +82,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   }
 
   const goToContactUs = () => {
-    navigation.navigate('WebView', {
+    navigation.navigate('BrowserView', {
       uri: 'https://www.pokerbaazi.com/support',
       title: 'Contact Us',
     })

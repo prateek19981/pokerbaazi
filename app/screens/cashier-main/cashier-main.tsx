@@ -273,7 +273,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
   }
 
   const goToOffers = () => {
-    navigation.navigate('WebView', {
+    navigation.navigate('BrowserView', {
       uri: 'https://www.pokerbaazi.com/promotions',
       title: 'Offers & Promotions',
     })

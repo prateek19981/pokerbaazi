@@ -10,6 +10,7 @@ import { createNativeStackNavigator, NativeStackNavigationOptions } from 'react-
 
 import {
   AppDebug,
+  BrowserView,
   CashierAddCash,
   CashierMain,
   CashierTransactions,
@@ -36,19 +37,18 @@ import {
   HomeTourneyDetailsModal,
   HomeTourneyFilterModal,
   HomeTourneys,
-  TableModalAddon,
-  TableModalCommon,
-  TableModalGameTableStats,
-  TableModalMiniTourney,
-  TableModalOpponent,
-  TableModalRebuy,
-  TableModalSettings,
-  TableModalTheme,
-  TableModalTopup,
-  TableModalTourney,
-  TableModalTourneyBreak,
-  TableModalTourneyRebuy,
-  WebView,
+  PokerModalAddon,
+  PokerModalCommon,
+  PokerModalGameTableStats,
+  PokerModalMiniTourney,
+  PokerModalOpponent,
+  PokerModalRebuy,
+  PokerModalSettings,
+  PokerModalTheme,
+  PokerModalTopup,
+  PokerModalTourney,
+  PokerModalTourneyBreak,
+  PokerModalTourneyRebuy,
 } from '../screens'
 
 import { LobbyNavigator } from './lobby-navigator'
@@ -104,19 +104,19 @@ export type RootParamList = {
   HomeTourneyFilterModal: undefined
   HomeTourneyDetailsModal: undefined
   TableNavigator: undefined
-  TableModalAddon: undefined
-  TableModalCommon: undefined
-  TableModalGameTableStats: undefined
-  TableModalMiniTourney: undefined
-  TableModalOpponent: undefined
-  TableModalRebuy: undefined
-  TableModalSettings: undefined
-  TableModalTheme: undefined
-  TableModalTopup: undefined
-  TableModalTourney: undefined
-  TableModalTourneyBreak: undefined
-  TableModalTourneyRebuy: undefined
-  WebView: undefined
+  PokerModalAddon: undefined
+  PokerModalCommon: undefined
+  PokerModalGameTableStats: undefined
+  PokerModalMiniTourney: undefined
+  PokerModalOpponent: undefined
+  PokerModalRebuy: undefined
+  PokerModalSettings: undefined
+  PokerModalTheme: undefined
+  PokerModalTopup: undefined
+  PokerModalTourney: undefined
+  PokerModalTourneyBreak: undefined
+  PokerModalTourneyRebuy: undefined
+  BrowserView: undefined
   InitialRoute: undefined
 }
 
@@ -173,7 +173,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="GuestSplash" component={GuestSplash}/>
           <Stack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile}/>
           <Stack.Screen name="GuestWelcome" component={GuestWelcome} options={{ stackAnimation: 'fade' }}/>
-          <Stack.Screen name="WebView" component={WebView}/>
+          <Stack.Screen name="BrowserView" component={BrowserView}/>
         </>
       ) : (
         <>
@@ -185,7 +185,12 @@ const RootStack = observer(() => {
           <Stack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={baseModalConfig}/>
           <Stack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={baseModalConfig}/>
           <Stack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails}/>
-          <Stack.Screen name="HomeTourneyDetailsModal" component={HomeTourneyDetailsModal} options={{ stackPresentation: 'transparentModal', contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' }, }}/>
+          <Stack.Screen name="HomeTourneyDetailsModal"
+            component={HomeTourneyDetailsModal}
+            options={{
+              stackPresentation: 'transparentModal',
+              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
+            }}/>
           <Stack.Screen name="HomeOpenFace" component={HomeOpenFace}/>
           <Stack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={fadeModalConfig}/>
           <Stack.Screen name="CashierMain" component={CashierMain}/>
@@ -195,19 +200,19 @@ const RootStack = observer(() => {
           <Stack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount}/>
           <Stack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds}/>
           <Stack.Screen name="TableNavigator" component={TableNavigator}/>
-          <Stack.Screen name="TableModalAddon" component={TableModalAddon}/>
-          <Stack.Screen name="TableModalCommon" component={TableModalCommon}/>
-          <Stack.Screen name="TableModalGameTableStats" component={TableModalGameTableStats}/>
-          <Stack.Screen name="TableModalMiniTourney" component={TableModalMiniTourney}/>
-          <Stack.Screen name="TableModalOpponent" component={TableModalOpponent}/>
-          <Stack.Screen name="TableModalRebuy" component={TableModalRebuy}/>
-          <Stack.Screen name="TableModalSettings" component={TableModalSettings}/>
-          <Stack.Screen name="TableModalTheme" component={TableModalTheme}/>
-          <Stack.Screen name="TableModalTopup" component={TableModalTopup}/>
-          <Stack.Screen name="TableModalTourney" component={TableModalTourney}/>
-          <Stack.Screen name="TableModalTourneyBreak" component={TableModalTourneyBreak}/>
-          <Stack.Screen name="TableModalTourneyRebuy" component={TableModalTourneyRebuy}/>
-          <Stack.Screen name="WebView" component={WebView}/>
+          <Stack.Screen name="PokerModalAddon" component={PokerModalAddon}/>
+          <Stack.Screen name="PokerModalCommon" component={PokerModalCommon}/>
+          <Stack.Screen name="PokerModalGameTableStats" component={PokerModalGameTableStats}/>
+          <Stack.Screen name="PokerModalMiniTourney" component={PokerModalMiniTourney}/>
+          <Stack.Screen name="PokerModalOpponent" component={PokerModalOpponent}/>
+          <Stack.Screen name="PokerModalRebuy" component={PokerModalRebuy}/>
+          <Stack.Screen name="PokerModalSettings" component={PokerModalSettings}/>
+          <Stack.Screen name="PokerModalTheme" component={PokerModalTheme}/>
+          <Stack.Screen name="PokerModalTopup" component={PokerModalTopup}/>
+          <Stack.Screen name="PokerModalTourney" component={PokerModalTourney}/>
+          <Stack.Screen name="PokerModalTourneyBreak" component={PokerModalTourneyBreak}/>
+          <Stack.Screen name="PokerModalTourneyRebuy" component={PokerModalTourneyRebuy}/>
+          <Stack.Screen name="BrowserView" component={BrowserView}/>
         </>
       )}
     </Stack.Navigator>
