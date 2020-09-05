@@ -227,7 +227,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
         <AnimationDealer
           ref={dealerRef}
-          dealPositions={seats}
+          points={points}
         />
       </View>
       <View style={styles.Buttons}>
@@ -452,14 +452,14 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             <View style={styles.Column}>
               <Button
                 title="Dealer Move"
-                onPress={() => dealerMove(0, 0)}
+                onPress={() => dealerMove(0, Math.round(Math.random() * 7))}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="Dealer Show"
-                onPress={() => dealerShow(0, 0)}
+                onPress={() => dealerShow(0, Math.round(Math.random() * 7))}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}

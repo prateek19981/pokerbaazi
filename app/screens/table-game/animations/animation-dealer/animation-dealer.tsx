@@ -15,27 +15,30 @@ interface Props {
     hide: any
     move: any
   }>,
-  dealPositions: DealPosition[]
+  points: any
 }
 
 const DURATION = 200
 
 export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
-  const { dealPositions } = props
-
-  const isShow = useRef<boolean>(false)
+  const { points } = props
+  const position = points.dealer[0]
   const { current: dealer } = useRef<Animated.Value>(new Animated.Value(0))
 
-  const opacity = dealer.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, 1]
-  })
+  const anim = useMemo(() => {
+    const opacity = dealer.interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, 1]
+    })
 
-  const show = (time, dealPositionId, callback?: () => void) => {
-    if (isShow.current) {
-      callback && callback()
-      return null
+    return {
+      opacity
     }
+  }, [dealer])
+
+  const show = (time, seatId, callback?: () => void) => {
+    points.shiftPoint(seatId, position)
+
     if (isNumber(time) && time < DURATION) {
       dealer.setValue(time / DURATION)
       Animated.timing(dealer, {
@@ -43,21 +46,17 @@ export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((
         duration: DURATION - time,
         useNativeDriver: true
       }).start(() => {
-        isShow.current = true
+
         callback && callback()
       })
     } else {
       dealer.setValue(1)
       callback && callback()
-      isShow.current = true
+
     }
   }
 
   const hide = (time, callback) => {
-    if (!isShow) {
-      callback && callback()
-      return null
-    }
     if (isNumber(time) && time < DURATION) {
       dealer.setValue(time / DURATION)
       Animated.timing(dealer, {
@@ -65,13 +64,11 @@ export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((
         duration: DURATION - time,
         useNativeDriver: true
       }).start(() => {
-        isShow.current = false
         callback && callback()
       })
     } else {
       dealer.setValue(0)
       callback && callback()
-      isShow.current = false
     }
   }
 
@@ -86,10 +83,10 @@ export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((
   return (
     <Animated.Image
       style={[styles.Dealer, {
-        opacity,
+        opacity: anim.opacity,
         transform: [
-          { translateX: dealPositions[0].x },
-          { translateY: dealPositions[0].y }
+          { translateX: position.x },
+          { translateY: position.y }
         ]
       }]}
       source={images.dealerMark}
