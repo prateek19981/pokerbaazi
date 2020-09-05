@@ -22,6 +22,7 @@ export const styles = StyleSheet.create({
     zIndex: 100,
   } as TextStyle,
 
+
   SpinnerContainer: {
     alignItems: 'center',
     borderRadius: seatAvatarRadius / 2,
@@ -37,6 +38,8 @@ export const styles = StyleSheet.create({
     height: 60,
     position: 'absolute',
     width: 60,
+    left: -30 * Device.tableScale + Device.tableWidth / 2,
+    top: -30 * Device.tableScale + Device.tableHeight / 2,
   } as ViewStyle,
 
   ProgressContainer: {

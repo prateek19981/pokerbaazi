@@ -49,8 +49,14 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
       outputRange: [0, 1],
     })
 
+    const scale = end.interpolate({
+      inputRange: [0, 1],
+      outputRange: [3, 1],
+      extrapolate: 'clamp'
+    })
+
     return {
-      rotate, start, end, opacity, ms, timing
+      rotate, start, end, opacity, ms, timing, scale
     }
   }, [])
 
@@ -88,17 +94,17 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
     }
   }, [])
 
-  const abort = (callback) => {
-    anim.timing.setValue(0)
-    anim.ms.setValue(0)
-    cleanInterval()
+  const abort = () => {
+    if (intervalRef.current) {
+      anim.timing.setValue(0)
+      anim.ms.setValue(0)
+      cleanInterval()
+    }
   }
 
   const showTiming = (time, userPositionId, seconds) => {
     const DURATION = seconds * 1000
-    if (intervalRef.current) {
-      cleanInterval()
-    }
+    abort()
     if (isNumber(time) && time < DURATION) {
       const timing = DURATION - time
       runInterval(Math.floor(timing / 1000))
@@ -121,17 +127,24 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
       opacity: anim.opacity,
       transform: [
         { translateX: position.x },
-        { translateY: position.y }
+        { translateY: position.y },
+        { scale: anim.scale },
       ]
     }]}>
       <View style={styles.AvatarFilter}/>
       <TextInput editable={false} ref={textRef} style={styles.ProgressNumber}/>
-      <Animated.View style={[styles.Progress, {
-        transform: [{ rotate: anim.rotate }]
-      }]}>
-        <Image source={images.progress} style={styles.ProgressImage} resizeMode={'contain'}/>
-        <Image source={images.progressOuterGlow} style={styles.ProgressImage} resizeMode={'contain'}/>
-      </Animated.View>
+    </Animated.View>
+    <Animated.View style={[styles.Progress, {
+      opacity: anim.opacity,
+      transform: [
+        { translateX: position.x },
+        { translateY: position.y },
+        { rotate: anim.rotate },
+        { scale: anim.scale },
+      ]
+    }]}>
+      <Image source={images.progress} style={styles.ProgressImage} resizeMode={'contain'}/>
+      <Image source={images.progressOuterGlow} style={styles.ProgressImage} resizeMode={'contain'}/>
     </Animated.View>
   </>)
 }), (prevProps, nextProps) => true)
