@@ -50,14 +50,14 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   }
 
   const handleTNCBtn = () => {
-    navigation.navigate('WebView', {
+    navigation.navigate('BrowserView', {
       headerTitle: 'Terms & Conditions',
       uri: 'https://pokerbaazi.com',
     })
   }
 
   const handleContactUsBtn = () => {
-    navigation.navigate('WebView', {
+    navigation.navigate('BrowserView', {
       uri: 'https://www.pokerbaazi.com/support',
       title: 'Contact Us',
     })

@@ -4,13 +4,13 @@ import { StatusBar, View } from 'react-native'
 
 import { ScreenHeader } from '../../components'
 import { colors } from '@theme'
-import { styles } from './web-view.styles'
+import { styles } from './browser-view.styles'
 
-interface WebViewScreenProps {
+interface BrowserViewProps {
   route?: any
 }
 
-export const WebView: React.FunctionComponent<WebViewScreenProps> = ({ route }) => {
+export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }) => {
   const { uri, title, showHeader = true } = route.params || {}
 
   return uri ? (

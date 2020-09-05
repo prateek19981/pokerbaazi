@@ -2,7 +2,8 @@ import * as React from 'react'
 import { useEffect, useState } from 'react'
 import {
   Clipboard,
-  InteractionManager, KeyboardAvoidingView,
+  InteractionManager,
+  KeyboardAvoidingView,
   Platform,
   ScrollView,
   Text,
@@ -137,7 +138,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
   const { username = '', password = '' } = route.params
   const navigation = useNavigation()
   const goToContactUs = () => {
-    navigation.navigate('WebView', {
+    navigation.navigate('BrowserView', {
       uri: 'https://www.pokerbaazi.com/support',
       title: 'Contact Us',
     })

@@ -1,21 +1,11 @@
 import * as React from 'react'
-import { useRef, useState } from 'react'
-import {
-  Animated,
-  Easing,
-  InteractionManager,
-  Keyboard,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-  ScrollView, Platform, KeyboardAvoidingView,
-} from 'react-native'
+import { useState } from 'react'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
-import { CardView, BetterInput } from '../../components'
+import { useNavigation } from '@react-navigation/native'
+import { BetterInput, CardView } from '../../components'
 import { colors, Icon } from '@theme'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 
@@ -123,7 +113,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   }
 
   const goToOffers = () => {
-    navigation.navigate('WebView', {
+    navigation.navigate('BrowserView', {
       uri: 'https://www.pokerbaazi.com/promotions',
       title: 'Offers & Promotions',
     })

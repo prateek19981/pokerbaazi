@@ -1,10 +1,8 @@
-import React, { FunctionComponent as Component, memo, useCallback, useEffect, useState } from 'react'
+import React, { FunctionComponent as Component, useEffect, useState } from 'react'
 import { ActivityIndicator, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-modal-topup.styles'
 import { RangeSlider, SwipeModal } from '@components'
-import { debounce } from 'lodash'
 import { colors } from '@theme'
-import { ModalTopUpProps } from './table-modal-topup.props'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -19,7 +17,7 @@ export const TableModalTopup: Component = observer(() => {
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const navigation = useNavigation()
   const store = useStores()
-  const table = store.GameTables.get(store.activeGameTableInfo.tableId)
+  const table = store.OpenGameTables.get(store.OpenGameTables.activeGameTableInfo.tableId)
   const { topUpLoad, balance, minBuyIn, maxBuyIn, bigBlind } = table || {}
   const [sliderContent, setSliderContent] = useState(minBuyIn || 0)
 
@@ -31,7 +29,7 @@ export const TableModalTopup: Component = observer(() => {
 
   const onPressTopUp = async () => {
     await table.topUpUserChips(Number(sliderContent))
-    store.GameTableModal.showTopup && store.GameTableModal.setShowTopup(false)
+    store.OpenGameTables.GameTableModal.showTopup && store.OpenGameTables.GameTableModal.setShowTopup(false)
   }
 
   const setSliderValue = (value: number) => {
@@ -48,19 +46,19 @@ export const TableModalTopup: Component = observer(() => {
     }
   }
   useEffect(() => {
-    if (store.GameTableModal.showTopup && table) {
+    if (store.OpenGameTables.GameTableModal.showTopup && table) {
       table.getUserTopUpAvailability(table.seatId)
     }
-  }, [table, store.GameTableModal.showTopup])
+  }, [table, store.OpenGameTables.GameTableModal.showTopup])
 
   return (
     <SwipeModal
-      isVisible={store.GameTableModal.showTopup}
+      isVisible={store.OpenGameTables.GameTableModal.showTopup}
       onBackdropPress={() => {
-        store.GameTableModal.setShowTopup(false)
+        store.OpenGameTables.GameTableModal.setShowTopup(false)
       }}
       onModalHide={() => {
-        store.GameTableModal.setShowTopup(false)
+        store.OpenGameTables.GameTableModal.setShowTopup(false)
       }}
       showHeader={false}
       containerStyle={{ justifyContent: 'flex-end' }}
@@ -89,7 +87,7 @@ export const TableModalTopup: Component = observer(() => {
                     activeOpacity={0.3}
                     style={styles.AddCashButton}
                     onPress={() => {
-                      store.GameTableModal.showTopup && store.GameTableModal.setShowTopup(false)
+                      store.OpenGameTables.GameTableModal.showTopup && store.OpenGameTables.GameTableModal.setShowTopup(false)
                       navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
                     }}
                   >

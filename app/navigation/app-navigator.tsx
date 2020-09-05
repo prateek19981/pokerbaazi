@@ -10,6 +10,7 @@ import { createNativeStackNavigator, NativeStackNavigationOptions } from 'react-
 
 import {
   AppDebug,
+  BrowserView,
   CashierAddCash,
   CashierMain,
   CashierTransactions,
@@ -48,7 +49,6 @@ import {
   TableModalTourney,
   TableModalTourneyBreak,
   TableModalTourneyRebuy,
-  WebView,
 } from '../screens'
 
 import { LobbyNavigator } from './lobby-navigator'
@@ -116,7 +116,7 @@ export type RootParamList = {
   TableModalTourney: undefined
   TableModalTourneyBreak: undefined
   TableModalTourneyRebuy: undefined
-  WebView: undefined
+  BrowserView: undefined
   InitialRoute: undefined
 }
 
@@ -173,7 +173,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="GuestSplash" component={GuestSplash}/>
           <Stack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile}/>
           <Stack.Screen name="GuestWelcome" component={GuestWelcome} options={{ stackAnimation: 'fade' }}/>
-          <Stack.Screen name="WebView" component={WebView}/>
+          <Stack.Screen name="BrowserView" component={BrowserView}/>
         </>
       ) : (
         <>
@@ -207,7 +207,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="TableModalTourney" component={TableModalTourney}/>
           <Stack.Screen name="TableModalTourneyBreak" component={TableModalTourneyBreak}/>
           <Stack.Screen name="TableModalTourneyRebuy" component={TableModalTourneyRebuy}/>
-          <Stack.Screen name="WebView" component={WebView}/>
+          <Stack.Screen name="BrowserView" component={BrowserView}/>
         </>
       )}
     </Stack.Navigator>

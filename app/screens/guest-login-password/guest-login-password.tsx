@@ -5,7 +5,7 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOp
 import config from '@config'
 import { styles } from './guest-login-password.styles'
 import { getUserPasswordByUserName, SECURE_STORAGE_USER_DATA } from '../../utils/store-user-data'
-import { RootNavigation, validate } from '@utils'
+import { validate } from '@utils'
 import { useStores } from '@models'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView } from '../../components'
@@ -70,7 +70,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
   }
 
   const goToContactUs = () => {
-    navigation.navigate('WebView', {
+    navigation.navigate('BrowserView', {
       uri: 'https://www.pokerbaazi.com/support',
       title: 'Contact Us',
     })
