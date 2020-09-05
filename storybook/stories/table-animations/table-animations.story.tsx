@@ -113,34 +113,23 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const points = useMemo(() => getPlayerPoints(8, 500), [])
 
   const cardsDealPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
-  const winnerRefs = useRef([]).current
+  const winnerRefs = useRef(null)
   const winnerAnimationStarted = () => console.log('winner started')
   const winnerAnimationFinished = () => console.log('winner finished')
   const startAllAnimations = () => {
-    winnerRefs.forEach((item) => {
-      if (item) item.startWinnerAnimation(winnerTimestamp, 0, 100)
-    })
+    winnerRefs.current.start(
+      0,
+      [
+        { seatId: 1, amount: 100 },
+        { seatId: 2, amount: 200 },
+        { seatId: 4, amount: 400 },
+      ]
+    )
   }
 
   const winnerReset = () => {
-    winnerRefs.forEach((item) => {
-      if (item) item.reset()
-    })
+    winnerRefs.current.reset()
   }
-
-  const winners = useMemo(() => {
-    const result = []
-    for (let i = 0; i < winnerCount; i++) {
-      result.push(<AnimationWinner
-        key={`animation-${i}`}
-        ref={ref => winnerRefs.push(ref)}
-        userPositions={userPositions}
-        onAnimationStart={winnerAnimationStarted}
-        onAnimationEnd={winnerAnimationFinished}
-      />)
-    }
-    return result
-  }, [winnerRefs])
 
   const spinner = (time, userPositionId, seconds) => {
     spinnerRef.current && spinnerRef.current.showTiming(time, userPositionId, seconds)
@@ -218,7 +207,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           bankPosition={bankPosition}
         />
         <AnimationOpenCards ref={cardsBetRef}/>
-        {winners}
+        <AnimationWinner
+          ref={winnerRefs}
+          points={points}
+        />
         <AnimationTiming
           ref={spinnerRef}
           points={points}
