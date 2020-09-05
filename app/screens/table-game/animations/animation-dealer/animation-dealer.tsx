@@ -50,9 +50,10 @@ export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((
   }
 
   const hide = (time, callback) => {
-    console.log('hide', toggleRef.current, toggleRef.current === 0 ? 0 : 3)
+    const toValue = toggleRef.current === 0 ? 0 : 3
+    toggleRef.current = 1 - toggleRef.current
     Animated.timing(dealer, {
-      toValue: toggleRef.current === 0 ? 0 : 3,
+      toValue,
       duration: DURATION,
       useNativeDriver: true
     }).start()
