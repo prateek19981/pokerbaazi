@@ -12,6 +12,7 @@ import {
   AnimationTiming,
   AnimationWinner,
 } from '../../../app/screens/table-game/animations'
+import { getPlayerPoints } from '../../../app/screens/table-game/import/get-player-points'
 
 import { styles } from './table-animations.styles'
 import { Device } from '@utils'
@@ -108,6 +109,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     status: 'none',
     turn: 'none',
   }).current
+
+  const points = useMemo(() => getPlayerPoints(8, 500), [])
+
   const cardsDealPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
   const winnerRefs = useRef([]).current
   const winnerAnimationStarted = () => console.log('winner started')
@@ -217,10 +221,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         {winners}
         <AnimationTiming
           ref={spinnerRef}
-          imagePositions={seats}
-
-          onAnimationStart={spinnerAnimationStartCallBack}
-          onAnimationEnd={spinnerAnimationEndCallback}
+          points={points}
         />
         <AnimatedPlayerImage
           ref={playerImageRef}
@@ -411,7 +412,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="Timing"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => spinner(3000, 0, 12)}
+                onPress={() => spinner(3000, Math.round(Math.random() * 7), 12)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button

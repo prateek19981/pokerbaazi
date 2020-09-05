@@ -11,17 +11,16 @@ interface ImagePositions {
 
 interface Props {
   ref?: Ref<{ showTiming: any }>,
-  imagePositions: ImagePositions[]
+  points: any
 }
 
 export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
-  const { imagePositions } = props
-
+  const { points } = props
+  const position = points.timing[0]
   const textRef = useRef(null)
   const intervalRef = useRef<NodeJS.Timeout>(null)
   const secondsRef = useRef<number>(null)
-
-  const position = imagePositions[0]
+  const psitionId = useRef<number>(0)
 
   const anim = useMemo(() => {
     const ms = new Animated.Value(0)
@@ -95,20 +94,26 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
   }, [])
 
   const abort = () => {
-    if (intervalRef.current) {
-      anim.timing.setValue(0)
-      anim.ms.setValue(0)
-      cleanInterval()
-    }
+    anim.timing.setValue(0)
+    anim.ms.setValue(0)
+    cleanInterval()
+  }
+
+  const shiftPoint = (userPositionId) => {
+    psitionId.current = userPositionId
+    points.shiftPoint(userPositionId, position)
   }
 
   const showTiming = (time, userPositionId, seconds) => {
     const DURATION = seconds * 1000
-    if (intervalRef.current) {
-      cleanInterval()
-    } else {
+
+    if (userPositionId !== psitionId.current) {
       abort()
+      shiftPoint(userPositionId)
+    } else {
+      cleanInterval()
     }
+
     if (isNumber(time) && time < DURATION) {
       const timing = DURATION - time
       runInterval(Math.floor(timing / 1000))
