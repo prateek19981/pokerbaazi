@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="20" height="20" viewBox="0 0 20 20"><defs><style>.a{fill:#d9d8d8;}.b{clip-path:url(#a);}.c{fill:#fff;}</style><clipPath id="a"><rect class="a" width="20" height="20" transform="translate(17 165)"/></clipPath></defs><g class="b" transform="translate(-17 -165)"><path class="c" d="M8.149,3.221a10,10,0,1,0,14.159,9.087,10.082,10.082,0,0,0-5.841-9.087l-.625,1.394a8.463,8.463,0,1,1-12,7.692A8.53,8.53,0,0,1,8.774,4.615Zm4.159,1.466-.553.529L7.909,9.063l1.106,1.106,2.524-2.524v7.74h1.538V7.644L15.6,10.168l1.106-1.106L12.861,5.216Z" transform="translate(14.692 162.236)"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <defs>
+    <style>.a{fill:#d9d8d8;}.b{clip-path:url(#a);}.c{fill:#fff;}</style>
+    <clipPath id="a">
+      <rect class="a" width="20" height="20" transform="translate(17 165)"/>
+    </clipPath>
+  </defs>
+  <g class="b" transform="translate(-17 -165)">
+    <path class="c"
+          d="M8.149,3.221a10,10,0,1,0,14.159,9.087,10.082,10.082,0,0,0-5.841-9.087l-.625,1.394a8.463,8.463,0,1,1-12,7.692A8.53,8.53,0,0,1,8.774,4.615Zm4.159,1.466-.553.529L7.909,9.063l1.106,1.106,2.524-2.524v7.74h1.538V7.644L15.6,10.168l1.106-1.106L12.861,5.216Z"
+          transform="translate(14.692 162.236)"/>
+  </g>
+</svg>
