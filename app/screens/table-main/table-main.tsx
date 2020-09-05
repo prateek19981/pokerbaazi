@@ -130,7 +130,6 @@ const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
 
   return (
     <View style={styles.TableTabs}>
-      {console.log('Re-rendering table-main')}
       {state.routes.map((route, index) => {
         const isFocused = state.index === index
         const range = state.routes.map((_, i) => i)

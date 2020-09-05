@@ -17,8 +17,6 @@ export interface GameTableProps {
 
 export const TableGame: React.FunctionComponent<GameTableProps> = observer(props => {
 
-  console.log('Re-rendering TableGame')
-
   const { index } = props
   const store = useStores()
   const navigation = useNavigation()
