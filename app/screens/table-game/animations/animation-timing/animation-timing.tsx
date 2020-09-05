@@ -149,7 +149,7 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
         ]
       }]}>
         <Image source={images.progress} style={styles.ProgressImage} resizeMode={'contain'}/>
-        <Image source={images.progressOuterGlow} style={styles.ProgressImage} resizeMode={'contain'}/>
+        <Image source={images.progressGlow} style={styles.ProgressImage} resizeMode={'contain'}/>
       </Animated.View>
     </>
   )

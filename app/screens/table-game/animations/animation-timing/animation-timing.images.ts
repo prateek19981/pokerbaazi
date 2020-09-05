@@ -1,6 +1,5 @@
 const assets = {
-  progressInnerGlow: require('./assets/progress-inner-glow.png'),
-  progressOuterGlow: require('./assets/progress-outer-glow.png'),
+  progressGlow: require('./assets/progress-glow.png'),
   progress: require('./assets/progress.png'),
 }
 
