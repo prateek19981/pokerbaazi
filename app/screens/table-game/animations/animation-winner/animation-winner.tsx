@@ -86,11 +86,13 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
 
       const animatedStyles = {
         transform: [
+          { translateX: point.x },
+          { translateY: point.y },
           { translateX: particlePositionX },
           { translateY: particlePositionY },
           { scale: blinking }
         ],
-        opacity: blinking
+        opacity: Animated.multiply(fadeInParticles, blinking)
       }
 
       const key = hash(
@@ -121,37 +123,50 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
 
     const translateY = Animated.multiply(animatedValue, 50)
 
-    return ({
-      transform: [
-        { scale: animatedValue },
-        { translateY }
-      ],
-    })
+    return [
+      { scale: animatedValue },
+      { translateY }
+    ]
   }, [])
 
   const background = useMemo(() => {
     return (
       <>
-        <Image
-          source={images.winnerBottomGlow}
-          style={styles.WinnerImage}
-          resizeMode={'contain'}
-        />
-        <Image
-          source={images.winnerMidGlow}
-          style={styles.WinnerImage}
-          resizeMode={'contain'}
-        />
-        <Image
-          source={images.winnerTopGlow}
-          style={styles.WinnerImage}
-          resizeMode={'contain'}
-        />
+        <Animated.View style={[
+          styles.Container,
+          {
+            zIndex: 3,
+            opacity: fadeIn,
+            transform: [
+              { translateX: point.x },
+              { translateY: point.y },
+              { scale: scale },
+            ]
+          }]}>
+          <Image
+            source={images.winnerBottomGlow}
+            style={styles.WinnerImage}
+            resizeMode={'contain'}
+          />
+          <Image
+            source={images.winnerMidGlow}
+            style={styles.WinnerImage}
+            resizeMode={'contain'}
+          />
+          <Image
+            source={images.winnerTopGlow}
+            style={styles.WinnerImage}
+            resizeMode={'contain'}
+          />
+        </Animated.View>
         <Animated.Image
           source={images.streaksBottom}
-          style={[styles.WinnerImage,
+          style={[styles.WinnerImageAnim,
             {
+              opacity: fadeIn,
               transform: [
+                { translateX: point.x },
+                { translateY: point.y },
                 { rotate: streaksBottomRotate },
                 { scale: streaksBottomScale }]
             }]}
@@ -159,8 +174,11 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
         />
         <Animated.Image
           source={images.streaksTop}
-          style={[styles.WinnerImage, {
+          style={[styles.WinnerImageAnim, {
+            opacity: fadeIn,
             transform: [
+              { translateX: point.x },
+              { translateY: point.y },
               { rotate: streaksBottomRotate },
               { scale: streaksTopScale }
             ]
@@ -172,27 +190,24 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
   }, [])
 
   return (
-    <Animated.View style={[
-      styles.Container,
-      {
-        opacity: fadeIn,
-        transform: [
-          { translateX: point.x },
-          { translateY: point.y },
-          { scale: scale },
-        ]
-      }]}>
+    <>
+      {particles}
       {background}
-      <Animated.View style={{ opacity: fadeInParticles }}>
-        {particles}
-      </Animated.View>
       <Animated.Text
-        style={[styles.AmountText, textAnimatedStyles]}
+        style={[styles.Container, styles.AmountText,
+          {
+            opacity: fadeIn,
+            transform: [
+              { translateX: point.x },
+              { translateY: point.y },
+              { scale: scale },
+              ...textAnimatedStyles
+            ]
+          }]}
       >
         { amount }
       </Animated.Text>
-    </Animated.View>
-
+    </>
   )
 })
 
