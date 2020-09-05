@@ -39,7 +39,7 @@ export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((
   const show = (time, seatId, callback?: () => void) => {
     toggleRef.current = 1 - toggleRef.current
     points.shiftPoint(seatId, points.dealer[toggleRef.current])
-    console.log(seatId, toggleRef.current)
+    // console.log(seatId, toggleRef.current)
     Animated.timing(dealer, {
       toValue: toggleRef.current === 0 ? 1 : 2,
       duration: DURATION,
@@ -49,7 +49,7 @@ export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((
   }
 
   const hide = (time, callback) => {
-    console.log('hide', toggleRef.current, toggleRef.current === 0 ? 0 : 3)
+    // console.log('hide', toggleRef.current, toggleRef.current === 0 ? 0 : 3)
     Animated.timing(dealer, {
       toValue: toggleRef.current === 0 ? 0 : 3,
       duration: DURATION,

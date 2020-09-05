@@ -518,7 +518,7 @@ export const tableActions = self => {
           res.lobbyId,
         )
       } else {
-        console.log('No similar table found')
+        // console.log('No similar table found')
         return null
       }
     } catch (err) {
@@ -553,7 +553,7 @@ export const tableActions = self => {
 
   const executeEventQueue = () => {
     getEventQueue().forEach(event => {
-      console.log('Event Queue => ', event.eventType, JSON.stringify(event.eventData))
+      // console.log('Event Queue => ', event.eventType, JSON.stringify(event.eventData))
       eventEmitter.emit(event.eventType, event.eventData)
     })
   }

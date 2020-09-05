@@ -155,7 +155,6 @@ export const PokerTableTabs: React.FunctionComponent<PokerTableTabsProps> = obse
           )}
         >
           {store.OpenGameTables.openTables.map((id, index) => {
-            console.log('Open table: ', id, index)
             return (
               <Tab.Screen key={`table-${id}`} name={getTableName(id)}>
                 {() => (<PokerTableView index={index}/>)}
