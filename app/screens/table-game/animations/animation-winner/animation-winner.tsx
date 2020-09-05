@@ -50,7 +50,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
       inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [0.7, 1, 1, 0.7]
     })
-  }), [])
+  }), [active])
 
   const particles = useMemo(() => {
     const result = []
@@ -112,7 +112,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
       ]} source={particleImage} />)
     }
     return result
-  }, [])
+  }, [active, fadeInParticles, particleCount, point.x, point.y])
 
   const textAnimatedStyles = useMemo(() => {
     const animatedValue = easing.outCubic(active.interpolate({
@@ -127,7 +127,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
       { scale: animatedValue },
       { translateY }
     ]
-  }, [])
+  }, [active])
 
   const background = useMemo(() => {
     return (
@@ -187,7 +187,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
         />
       </>
     )
-  }, [])
+  }, [fadeIn, point.x, point.y, scale, streaksBottomRotate, streaksBottomScale, streaksTopScale])
 
   return (
     <>
