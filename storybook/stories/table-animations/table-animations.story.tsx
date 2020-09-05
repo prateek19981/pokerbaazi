@@ -54,7 +54,7 @@ const dealCards = [
   { userPositionId: 0, cards: ['BK', 'BK'] },
 ]
 
-const center = {
+const dealPoint = {
   x: 200,
   y: 200,
 }
@@ -202,10 +202,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     <View style={styles.Container}>
       <View style={styles.Content}>
         <AnimationDealCards
-          center={center}
+          dealPoint={dealPoint}
           numberOfSeats={8}
           numberOfCards={2}
-          userPositions={seats}
+          cardPositions={seats}
           ref={ref => (dealCardsRef = ref)}
         />
         <AnimationMoveChips
@@ -262,28 +262,34 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'Deal Cards'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.dealCards(0, dealCards)}
+                onPress={() => dealCardsRef.dealCards(0, [1, 7, 3, 4, 5], 2, {
+                  seatId: 1,
+                  cards: ['3S', '4S']
+                })}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'Dealt 50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.dealCards(1250, dealCards)}
+                onPress={() => dealCardsRef.dealCards(1250, [1, 7, 3, 4, 5], 2, {
+                  seatId: 1,
+                  cards: ['3S', '4S']
+                })}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'Open'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.openCards(0, 5, ['3S', '4S'])}
+                onPress={() => dealCardsRef.openCards(0, 4, ['3S', '4S'])}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'Open 50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.openCards(250, 0, ['3S', '4S'])}
+                onPress={() => dealCardsRef.openCards(250, 7, ['3S', '4S'])}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />

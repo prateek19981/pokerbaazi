@@ -1,7 +1,8 @@
-import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, Image, Text, View } from 'react-native'
+import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { Animated, Easing, Image, TextInput, Text, View } from 'react-native'
 import images from './animation-timing.images'
 import { styles } from './animation-timing.styles'
+import range from 'lodash/range'
 
 interface UserPosition {
   x: Animated.Value
@@ -17,146 +18,100 @@ interface Props {
 
 export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
   const { onAnimationStart, onAnimationEnd, userPositions } = props
-  const [spinnerOptions, setSpinnerOptions] = useState({
-    time: 0,
-    startAnimationFrom: 0,
-    seconds: 0,
-    userPositionId: 0,
-    maxValue: 0
-  })
-  const fadeIn = 50
-  const fadeOut = 500
-  const { current: spinner } = useRef<Animated.Value>(new Animated.Value(spinnerOptions.startAnimationFrom))
-  const timerID = useRef<number>(null)
-  let timer
-  const loaded = useRef(false)
-  const inputArray = []
-  const outputArray = []
-  const [timerValue, setTimerValue] = useState({ count: 0 })
+  const { current: seconds } = useRef<Animated.Value>(new Animated.Value(0))
+  const { current: timing } = useRef<Animated.Value>(new Animated.Value(0))
+  const textRef = useRef(null)
+  const intervalRef = useRef<NodeJS.Timeout>(null)
+  const secondsRef = useRef<number>(null)
 
-  const progressInner = images.progressInnerGlow
-  const progressOuter = images.progressOuterGlow
-  const progress = images.progress
+  // const timing = Animated.multiply(seconds, scale)
+  const rotate = Animated.modulo(timing, 1000).interpolate({
+    inputRange: [0, 1000],
+    outputRange: ["0deg", "360deg"]
+  })
+  const scaleStart = timing.interpolate({
+    inputRange: [0, 100],
+    outputRange: [0, 1],
+  })
+
+  const scaleEnd = Animated.subtract(timing, seconds).interpolate({
+    inputRange: [-1000, 0, 1],
+    outputRange: [0, 1, 1],
+  })
+  console.log(scaleEnd, scaleStart)
+
+  const opacity = Animated.multiply(scaleStart, 1).interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, 1],
+  })
 
   const abort = (callback) => {
-    spinner.setValue(spinnerOptions.maxValue - fadeOut)
-    Animated.timing(spinner, {
-      toValue: spinnerOptions.maxValue,
-      duration: 200,
+  }
+
+  const clearIntervalRef = () => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current)
+      intervalRef.current = undefined
+      secondsRef.current = 0
+    }
+  }
+
+  const runInterval = (seconds) => {
+    if (!intervalRef.current) {
+      secondsRef.current = seconds
+      intervalRef.current = setInterval(() => {
+        secondsRef.current -= 1
+        if (secondsRef.current <= 0) {
+          clearIntervalRef()
+        }
+        textRef.current &&
+        textRef.current.setNativeProps({ text: `${secondsRef.current}` })
+      }, 1000)
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      clearIntervalRef()
+    }
+  }, [])
+
+  const showTiming = (time, userPositionId, minute) => {
+    clearIntervalRef()
+    runInterval(minute)
+    const duration = minute * 1000
+    seconds.setValue(duration)
+    Animated.timing(timing, {
+      toValue: duration,
+      duration,
       useNativeDriver: true,
       easing: Easing.quad,
     }).start(() => {
-      clearInterval(timer)
-      spinner.setValue(0)
-      callback && callback()
+      // timing.setValue(0)
     })
   }
-
-  const spin = useCallback((toValue, duration) => {
-    Animated.timing(spinner, {
-      toValue: toValue,
-      duration: duration,
-      useNativeDriver: true,
-      easing: Easing.quad,
-    }).start(() => {
-      clearInterval(timer)
-      spinner.setValue(0)
-    })
-  }, [spinner, timer])
-
-  const fadeAnimation = () => {
-    if (loaded.current) {
-      return spinner.interpolate({
-        inputRange: [0, fadeIn, spinnerOptions.maxValue - fadeOut, spinnerOptions.maxValue],
-        outputRange: [0, 1, 1, 0]
-      })
-    }
-    return 0
-  }
-
-  const scale = spinner.interpolate({
-    inputRange: [spinnerOptions.maxValue - fadeOut, spinnerOptions.maxValue - 1, spinnerOptions.maxValue],
-    outputRange: [1, 3, 1],
-    extrapolate: 'clamp'
-  })
-
-  const rotate = () => {
-    const toValue = spinnerOptions.maxValue / 1000
-    for (let i = 0; i < toValue; i++) {
-      inputArray.push(i * 1000)
-      if (toValue - i < 8) {
-        outputArray.push(`${360 * i + (10 * Math.pow(i - toValue + 8, 2)) / 2}deg`)
-      } else {
-        outputArray.push(`${360 * i}deg`)
-      }
-    }
-    return spinner.interpolate({
-      inputRange: inputArray,
-      outputRange: outputArray,
-    })
-  }
-
-  const startAnimation = useCallback(() => {
-    const duration = Math.max((spinnerOptions.seconds * 1000 + fadeIn + fadeOut) - spinnerOptions.time, 0)
-    const toValue = spinnerOptions.maxValue
-    const timeLeft = spinnerOptions.seconds - (spinnerOptions.startAnimationFrom / 1000)
-    spin(toValue, duration)
-    setTimerValue({ count: timeLeft })
-  }, [spin, spinnerOptions.maxValue, spinnerOptions.seconds, spinnerOptions.startAnimationFrom, spinnerOptions.time])
 
   useImperativeHandle(ref, () => ({
-    abort,
-    showTiming(time, userPositionId, seconds) {
-      setSpinnerOptions({
-        time,
-        startAnimationFrom: time,
-        userPositionId,
-        seconds,
-        maxValue: seconds * 1000
-      })
-    },
+    abort, showTiming,
   }))
 
-  useEffect(() => {
-    if (loaded.current) {
-      startAnimation()
-    } else {
-      loaded.current = true
-    }
-  }, [spinnerOptions, startAnimation])
-
-  useEffect(() => {
-    if (timerValue.count > 0) {
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-      timer = setInterval(() => {
-        setTimerValue({ count: timerValue.count - 1 })
-      }, 1000)
-      return () => clearInterval(timer)
-    }
-    return undefined
-  }, [timerValue])
-
   return (
-    <>
-      <Animated.View style={[styles.SpinnerContainer, {
-        opacity: fadeAnimation(),
-        transform: [
-          // { scale },
-          { translateX: userPositions[spinnerOptions.userPositionId].x },
-          { translateY: userPositions[spinnerOptions.userPositionId].y }
-        ]
+    <Animated.View style={[styles.SpinnerContainer, {
+      opacity: opacity,
+      transform: [
+        { translateX: userPositions[2].x },
+        { translateY: userPositions[2].y }
+      ]
+    }]}>
+      <View style={styles.AvatarFilter}/>
+      <TextInput editable={false} ref={textRef} style={styles.ProgressNumber}/>
+      <Animated.View style={[styles.Progress, {
+        transform: [{ rotate }]
       }]}>
-        <View style={styles.AvatarFilter}/>
-        <Text style={styles.ProgressNumber}>{timerValue.count}</Text>
-        <Animated.View style={[styles.Progress, {
-          opacity: fadeAnimation(),
-        }, loaded.current && {
-          transform: [{ rotate: rotate() }]
-        }]}>
-          <Image source={progress} style={styles.ProgressImage} resizeMode={'contain'}/>
-          <Image source={progressOuter} style={styles.ProgressImage} resizeMode={'contain'}/>
-        </Animated.View>
+        <Image source={images.progress} style={styles.ProgressImage} resizeMode={'contain'}/>
+        <Image source={images.progressOuterGlow} style={styles.ProgressImage} resizeMode={'contain'}/>
       </Animated.View>
-    </>
+
+    </Animated.View>
   )
 }), (prevProps, nextProps) => true)

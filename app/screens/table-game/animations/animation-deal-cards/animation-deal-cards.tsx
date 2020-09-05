@@ -1,71 +1,195 @@
 import * as React from 'react'
-import { forwardRef, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { forwardRef, memo, useImperativeHandle, useMemo, useRef, useState, FunctionComponent } from 'react'
 import { Animated } from 'react-native'
-import { CardDeal } from './components/card'
-import Props from './animation-deal-cards.props'
+import { IconCard } from '@components'
+import { Device } from '@utils'
+import { DealCardsProps, DealCardProps } from './animation-deal-cards.props'
+import { styles } from './animation-deal-cards.styles'
 import isNumber from 'lodash/isNumber'
 import get from 'lodash/get'
 
 const DEALING_DURATION = 2500
 const OPEN_DURATION = 500
+const CLOSE_DURATION = 500
 const RESET_DURATION = 500
 const ACTIVE_DURATION = 500
 
-export const AnimationDealCards: React.FunctionComponent<Props> = memo(
+const CardDeal: FunctionComponent<DealCardProps> = memo(
   forwardRef((props, ref) => {
     const {
-      userPositions,
-      numberOfSeats,
-      numberOfCards,
-      center,
+      position,
+      open,
+      face,
+      dealing,
+      used,
+      cardNumber,
+      begin,
+      dealPoint = {
+        x: -7.5 * Device.tableScale + Device.tableWidth / 2,
+        y: -10 * Device.tableScale + Device.tableHeight / 2,
+      },
     } = props
 
-    const [opneList, setOpen] = useState([])
+    const anim = useMemo(() => {
+      const move = dealing.interpolate({
+        inputRange: [0, begin, 1],
+        outputRange: [0, 0, 1],
+      })
+
+      const moveEnd = move.interpolate({
+        inputRange: [0, 0.9, 1],
+        outputRange: [0, 0, 1],
+      })
+
+      const isOpen = Animated.multiply(used, Animated.multiply(moveEnd, open))
+      const translateX = Animated.add(Animated.multiply(move, position.x), Animated.multiply(isOpen, cardNumber * 12.5))
+      const translateY = Animated.add(Animated.multiply(move, position.y), Animated.multiply(isOpen, -10))
+      const angle = Animated.multiply(move, Animated.subtract(1, isOpen))
+      const opacity = Animated.multiply(Animated.multiply(used, move), isOpen.interpolate({
+        inputRange: [0, 0.5, 1],
+        outputRange: [1, 0, 1],
+      }))
+
+      const deg = (cardNumber * 15)
+      const rotate = angle.interpolate({
+        inputRange: [0, 1],
+        outputRange: ['0deg', `${deg}deg`]
+      })
+
+      const scale = isOpen.interpolate({
+        inputRange: [0, 0.5, 1],
+        outputRange: [0.5, 0, 1],
+      })
+
+      return {
+        dealPoint: {
+          left: dealPoint.x,
+          top: dealPoint.y,
+        },
+        card: {
+          transform: [
+            { translateX },
+            { translateY },
+            { translateY: +10 },
+            { rotate },
+            { translateY: -10 },
+            { scale },
+          ],
+          opacity
+        },
+      }
+    }, [
+      cardNumber,
+      begin,
+    ])
+
+    return (
+      <>
+        <Animated.View style={[styles.Container, anim.dealPoint, styles.CardSmall, anim.card]}>
+          <IconCard style={styles.CardBig} card={face || 'BK'}/>
+        </Animated.View>
+      </>
+    )
+  }),
+)
+
+export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
+  forwardRef((props, ref) => {
+    const {
+      cardPositions,
+      numberOfSeats,
+      numberOfCards,
+      dealPoint,
+    } = props
+
+    const [openCardList, setOpen] = useState([])
     const cardsCount = numberOfCards * numberOfSeats
     const { current: dealing } = useRef<Animated.Value>(new Animated.Value(0))
     const cardBack = ['CB', 'BK']
 
     const metadata = useMemo(() => Array(cardsCount).fill(0).map((_, id) => {
       const seatID = id % numberOfSeats
-      const position = get(userPositions, seatID)
-      const numberSeatCard = Math.floor(id / numberOfSeats)
-      const active = new Animated.Value(0)
+      const position = get(cardPositions, seatID)
+      const cardNumber = Math.floor(id / numberOfSeats)
+      const used = new Animated.Value(0)
       const open = new Animated.Value(0)
       return {
         id,
         open,
         seatID,
-        active,
-        numberSeatCard,
+        used,
+        cardNumber,
         position,
         begin: (id / cardsCount)
       }
     }), [numberOfSeats, cardsCount, userPositions])
 
-    const dealCards = (time, cards) => {
-      const anims = []
-      const newOpenList = [...opneList]
+    const openCards = (time, userPositionId, cards) => {
+      const newOpenList = [...openCardList]
+      const closeList = []
+      const openList = []
+      const closeValue = 0.5
+      const openValue = 1
+      cards.forEach((card, index) => {
+        const id = (userPositionId + index * numberOfSeats)
+        const meta = metadata[id]
+        if (!meta || cardBack.includes(card)) {
+          return null
+        }
+        newOpenList[id] = card
 
-      cards.forEach(item => {
-        item.cards.forEach((val, index) => {
-          const id = (item.userPositionId + index * numberOfSeats)
+        if (isNumber(time) && time < CLOSE_DURATION) {
+          meta.open.setValue((time / CLOSE_DURATION) / closeValue)
+          closeList.push(
+            Animated.timing(meta.open, {
+              toValue: closeValue,
+              duration: CLOSE_DURATION - time,
+              useNativeDriver: true,
+            })
+          )
+        } else {
+          meta.open.setValue(closeValue)
+        }
+
+        if (isNumber(time) && time < OPEN_DURATION) {
+          meta.open.setValue((time / OPEN_DURATION) / openValue)
+          openList.push(
+            Animated.timing(meta.open, {
+              toValue: openValue,
+              duration: OPEN_DURATION - time,
+              useNativeDriver: true,
+            })
+          )
+        } else {
+          meta.open.setValue(openValue)
+        }
+      })
+      Animated.parallel(closeList).start(() => {
+        setOpen(newOpenList)
+        requestAnimationFrame(() => {
+          Animated.parallel(openList).start()
+        })
+      })
+    }
+
+    const dealCards = (time, seatIndices, cards, user) => {
+      const anims = []
+      seatIndices.forEach(seat => {
+        Array(cards).fill(0).map((_, index) => {
+          const id = (seat + index * numberOfSeats)
           const meta = metadata[id]
           if (meta) {
-            if (!cardBack.includes(val)) {
-              newOpenList[id] = val
-              meta.open.setValue(1)
-            }
             if (isNumber(time) && time < ACTIVE_DURATION) {
               dealing.setValue(time / ACTIVE_DURATION)
               anims.push(
-                Animated.timing(meta.active, {
+                Animated.timing(meta.used, {
                   toValue: 1,
                   duration: ACTIVE_DURATION - time,
                   useNativeDriver: true,
                 })
               )
             } else {
-              meta.active.setValue(1)
+              meta.used.setValue(1)
             }
           }
         })
@@ -79,41 +203,15 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
             useNativeDriver: true,
           })
         )
-        requestAnimationFrame(() => {
-          Animated.parallel(anims).start()
-        })
       } else {
         dealing.setValue(1)
       }
-
-      if (newOpenList.length) {
-        setOpen(newOpenList)
-      }
-    }
-
-    const openCards = (time, userPositionId, cards) => {
-      const newOpenList = [...opneList]
-      cards.forEach((card, index) => {
-        const id = (userPositionId + index * numberOfSeats)
-        const meta = metadata[id]
-        if (!meta || cardBack.includes(card)) {
-          return null
-        }
-        newOpenList[id] = card
-        if (isNumber(time) && time < OPEN_DURATION) {
-          requestAnimationFrame(() => {
-            meta.open.setValue(time / OPEN_DURATION)
-            Animated.timing(meta.open, {
-              toValue: 1,
-              duration: OPEN_DURATION - time,
-              useNativeDriver: true,
-            }).start()
-          })
-        } else {
-          meta.open.setValue(1)
-        }
+      requestAnimationFrame(() => {
+        Animated.parallel(anims).start(() => {
+          const start = time > DEALING_DURATION ? time - DEALING_DURATION : 0
+          user && openCards(start, user.seatId, user.cards)
+        })
       })
-      setOpen(newOpenList)
     }
 
     const removeCards = (userPositionId) => {
@@ -121,7 +219,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
       metadata.forEach(meta => {
         if (meta.seatID === userPositionId) {
           anims.push(
-            Animated.timing(meta.active, {
+            Animated.timing(meta.used, {
               toValue: 0,
               duration: RESET_DURATION,
               useNativeDriver: true,
@@ -136,7 +234,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
       const anims = []
       metadata.forEach(meta => {
         anims.push(
-          Animated.timing(meta.active, {
+          Animated.timing(meta.used, {
             toValue: 0,
             duration: RESET_DURATION,
             useNativeDriver: true,
@@ -145,7 +243,7 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
       })
       Animated.parallel(anims).start(() => {
         dealing.setValue(0)
-        opneList.forEach((_, cardID) => {
+        openCardList.forEach((_, cardID) => {
           metadata[cardID].open.setValue(0)
         })
         setOpen([])
@@ -157,17 +255,17 @@ export const AnimationDealCards: React.FunctionComponent<Props> = memo(
     const components = useMemo(
       () => metadata.map(
         (meta) => {
-          const cardFace = get(opneList, meta.id)
+          const cardFace = get(openCardList, meta.id)
           return (
             <CardDeal
               cardsCount={cardsCount}
-              center={center}
+              dealPoint={dealPoint}
               begin={meta.begin}
               dealing={dealing}
               open={meta.open}
               seatID={meta.seatID}
-              active={meta.active}
-              numberSeatCard={meta.numberSeatCard}
+              used={meta.used}
+              cardNumber={meta.cardNumber}
               position={meta.position}
               face={cardFace}
               key={meta.id}/>
