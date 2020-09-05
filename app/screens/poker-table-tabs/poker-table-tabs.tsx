@@ -5,7 +5,7 @@ import { useStores } from '@models'
 import { uniq } from 'lodash'
 import { Edge } from 'react-native-safe-area-context'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
-import { styles } from './table-main.styles'
+import { styles } from './poker-table-tabs.styles'
 import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 
@@ -24,7 +24,7 @@ import Reanimated, {
   useCode,
 } from 'react-native-reanimated'
 
-import { TableGame } from './../table-game/table-game'
+import { PokerTableView } from './../poker-table-view/poker-table-view'
 
 import { observer } from 'mobx-react-lite'
 import { IconCard } from '@components'
@@ -183,7 +183,7 @@ const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   )
 })
 
-export const TableMain: React.FunctionComponent<TableMainProps> = observer(props => {
+export const PokerTableTabs: React.FunctionComponent<TableMainProps> = observer(props => {
   const { route } = props
 
   const { roomId, serverId, tournamentId, gameType, lobbyId } = route.params
@@ -297,7 +297,7 @@ export const TableMain: React.FunctionComponent<TableMainProps> = observer(props
           {store.OpenGameTables.openTables.map((id, index) => {
             return (
               <Tab.Screen key={`table-${id}`} name={getTableName(id)}>
-                {() => (<TableGame index={index}/>)}
+                {() => (<PokerTableView index={index}/>)}
               </Tab.Screen>
             )
           })}
