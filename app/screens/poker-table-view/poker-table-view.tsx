@@ -12,7 +12,7 @@ import { getPlayerPoints } from './import/get-player-points'
 import { observer } from 'mobx-react-lite'
 
 export interface PokerTableViewProps {
-  // index: number
+  index: number
 }
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
@@ -22,11 +22,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const navigation = useNavigation()
 
   const points = useMemo(() => getPlayerPoints(8, 500), [])
-
-  // const table = store.OpenGameTables.get(store.OpenGameTables.activeGameTableInfo.tableId)
-  // console.log('Table: ', table)
-  // console.log('Index #1: ', index)
-  // console.log('Index #2: ', store.OpenGameTables.activeGameTableInfo.tableId)
 
   /* BEGIN DEMO CODE */
 

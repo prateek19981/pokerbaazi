@@ -2,7 +2,7 @@ import React from 'react'
 import { Device } from '@utils'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 
-import { PokerDrawer, PokerTableView } from '../screens'
+import { PokerDrawer, PokerTableTabs } from '../screens'
 
 const screenWidth = Device.screenWidth
 
@@ -34,7 +34,7 @@ export function TableNavigator(props: TableNavigatorProps) {
       drawerContent={props => <PokerDrawer {...props} />}
     >
       <Drawer.Screen name="table-drawer" initialParams={route.params}>
-        {props => <PokerTableView {...props} />}
+        {props => <PokerTableTabs {...props} />}
       </Drawer.Screen>
     </Drawer.Navigator>
   )

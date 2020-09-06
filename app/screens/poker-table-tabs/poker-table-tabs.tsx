@@ -6,6 +6,7 @@ import { uniq } from 'lodash'
 import { Edge } from 'react-native-safe-area-context'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { styles } from './poker-table-tabs.styles'
+import { PokerTableTabsProps, TabsProps } from './poker-table-tabs.props'
 import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 
@@ -42,34 +43,134 @@ const Tab = createMaterialTopTabNavigator()
 const tableTabsButton = require('./assets/table-switch-no-glow.png')
 const tableTabsButtonActive = require('./assets/table-switch-glow.png')
 
-export interface TableMainProps {
-  route?: {
-    params?: {
-      roomId?: number
-      serverId?: number
-      tournamentId?: number
-      gameType?: number
-      lobbyId?: number
+export const PokerTableTabs: React.FunctionComponent<PokerTableTabsProps> = observer(props => {
+  const { route } = props
+
+  const { roomId, serverId, tournamentId, gameType, lobbyId } = route.params
+  const store = useStores()
+  const navigation = useNavigation()
+
+  const [isConnected, setIsConnected] = useState(true)
+
+  const [isCrossFadeAnim, triggerCrossFadeAnim] = useState<boolean>(true)
+  const [showOpponentModal, setShowOpponentModal] = useState(null)
+  const [showGameStats, setShowGameStats] = useState(false)
+  const [showTopup, setShowTopup] = useState(null)
+  const [showBuyIn, setShowBuyIn] = useState(null)
+
+  const getTableName = id => `Table-${id}`
+
+  let edges: Edge[] = ['top', 'right', 'left']
+  if (Device.isIOS) edges = ['right', 'bottom', 'left']
+  if (Device.isIphoneX) edges = ['top', 'right', 'bottom', 'left']
+
+  const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
+
+  const handleOpenTable = route => {
+    navigation.navigate(route.name)
+  }
+
+  const handleJoinSimilarTable = async () => {
+    // TODO: store.OpenGameTables.canJoinSimilar()
+    if (store.OpenGameTables.openTables.length < 3) {
+      store.OpenGameTables.setTableLoading(true)
+      requestAnimationFrame(() => {
+        store.OpenGameTables.addTabsOnGameTable()
+        if (store.OpenGameTables.openTables.length > 1 && store.OpenGameTables.openTables.length <= 3) {
+          navigation.navigate(`Table-${store.OpenGameTables.openTables.length}`)
+        }
+      })
+
+      await store.OpenGameTables.handleJoinSimilarTable()
     }
   }
-}
 
-interface TabsProps {
-  state?: any
-  navigation?: any
-  position?: any
-  handleOpenTable?: (route: any) => void
-  handleJoinSimilarTable?: () => void
-  onActiveScreenChange?: (activeScreens: number[]) => void
-}
+  const showHidePlayerDetails = useRef((tableId = 0, seatId = -1, isOpponent = false) => {
+    if (tableId && (seatId || seatId === 0) && seatId !== -1) {
+      setShowOpponentModal({ tableId, seatId, isOpponent, isVisible: true })
+    } else {
+      setShowOpponentModal(null)
+    }
+  }).current
 
-const table = 1
+  const showHideBuyIn = useCallback((seatId = -1, isVisible = false) => {
+    setShowBuyIn({ seatId, isVisible })
+  }, [])
+
+  const onActiveScreenChange = (activeScreens: number[]) => {
+    let index = 0
+    store.OpenGameTables.GameTables.forEach((table, key) => {
+      table.setVisibility(activeScreens.includes(index))
+      index++
+    })
+  }
+
+  const [isFocused, setIsFocused] = useState<boolean>(false)
+
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('focus', () => {
+      (async () => {
+        await store.OpenGameTables.handleJoinTable(roomId, tournamentId, serverId, lobbyId)
+        setIsFocused(true)
+      })()
+    })
+
+    return () => {
+      unsubscribe()
+      store.OpenGameTables.resetGameTables()
+    }
+  }, [navigation, store.OpenGameTables, roomId, tournamentId, serverId, lobbyId])
+
+  return (
+    <View style={styles.Container}>
+      <StatusBar hidden={true}/>
+
+      {/* <LobbyReconnectingLoader visible={store.isTableLoading} message={'Initializing...'}/> */}
+
+      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
+        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF}/>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.TableTopMenuButtonStat}
+        onPress={() =>
+          store.OpenGameTables.GamePokerModal.setShowGameStats({
+            tableId: store.OpenGameTables.activeGameTableInfo.tableId,
+            isVisible: true,
+          })
+        }
+      >
+        <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF}/>
+      </TouchableOpacity>
+
+      {isFocused && (
+        <Tab.Navigator
+          tabBar={props => (
+            <TableTabs
+              {...props}
+              handleOpenTable={handleOpenTable}
+              handleJoinSimilarTable={handleJoinSimilarTable}
+              onActiveScreenChange={onActiveScreenChange}
+            />
+          )}
+        >
+          {store.OpenGameTables.openTables.map((id, index) => {
+            return (
+              <Tab.Screen key={`table-${id}`} name={getTableName(id)}>
+                {() => (<PokerTableView index={index}/>)}
+              </Tab.Screen>
+            )
+          })}
+        </Tab.Navigator>
+      )}
+
+    </View>
+  )
+})
 
 const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange } = props
   const store = useStores()
-  // TODO: Need to refractor checking of the state.routes.length
-  //
   const screensCount = useRef(0)
   const updateTabStatus = useCallback(
     ([value]) => {
@@ -179,131 +280,6 @@ const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
           <Text style={styles.TableTabsButtonJoinTitle}>Join Similar</Text>
         </TouchableOpacity>
       )}
-    </View>
-  )
-})
-
-export const PokerTableTabs: React.FunctionComponent<TableMainProps> = observer(props => {
-  const { route } = props
-
-  const { roomId, serverId, tournamentId, gameType, lobbyId } = route.params
-  const store = useStores()
-  const navigation = useNavigation()
-
-  const [isConnected, setIsConnected] = useState(true)
-
-  const [isCrossFadeAnim, triggerCrossFadeAnim] = useState<boolean>(true)
-  const [showOpponentModal, setShowOpponentModal] = useState(null)
-  const [showGameStats, setShowGameStats] = useState(false)
-  const [showTopup, setShowTopup] = useState(null)
-  const [showBuyIn, setShowBuyIn] = useState(null)
-
-  const getTableName = id => `Table-${id}`
-
-  let edges: Edge[] = ['top', 'right', 'left']
-  if (Device.isIOS) edges = ['right', 'bottom', 'left']
-  if (Device.isIphoneX) edges = ['top', 'right', 'bottom', 'left']
-
-  const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
-
-  const handleOpenTable = route => {
-    navigation.navigate(route.name)
-  }
-
-  const handleJoinSimilarTable = async () => {
-    // TODO: store.OpenGameTables.canJoinSimilar()
-    if (store.OpenGameTables.openTables.length < 3) {
-      store.OpenGameTables.setTableLoading(true)
-      requestAnimationFrame(() => {
-        store.OpenGameTables.addTabsOnGameTable()
-        if (store.OpenGameTables.openTables.length > 1 && store.OpenGameTables.openTables.length <= 3) {
-          navigation.navigate(`Table-${store.OpenGameTables.openTables.length}`)
-        }
-      })
-
-      await store.OpenGameTables.handleJoinSimilarTable()
-    }
-  }
-
-  const showHidePlayerDetails = useRef((tableId = 0, seatId = -1, isOpponent = false) => {
-    if (tableId && (seatId || seatId === 0) && seatId !== -1) {
-      setShowOpponentModal({ tableId, seatId, isOpponent, isVisible: true })
-    } else {
-      setShowOpponentModal(null)
-    }
-  }).current
-
-  const showHideBuyIn = useCallback((seatId = -1, isVisible = false) => {
-    setShowBuyIn({ seatId, isVisible })
-  }, [])
-
-  const onActiveScreenChange = (activeScreens: number[]) => {
-    let index = 0
-    store.OpenGameTables.GameTables.forEach((table, key) => {
-      table.setVisibility(activeScreens.includes(index))
-      index++
-    })
-  }
-
-  const [isFocus, setFocus] = useState<boolean>(false)
-
-  useEffect(() => {
-    const unsubscribe = navigation.addListener('focus', () => {
-      (async () => {
-        await store.OpenGameTables.handleJoinTable(roomId, tournamentId, serverId, lobbyId)
-        setFocus(true)
-      })()
-    })
-
-    return () => {
-      unsubscribe()
-      store.OpenGameTables.resetGameTables()
-    }
-  }, [navigation, store.OpenGameTables, roomId, tournamentId, serverId, lobbyId])
-
-  return (
-    <View style={styles.Container}>
-      <StatusBar hidden={true}/>
-
-      {/* <LobbyReconnectingLoader visible={store.isTableLoading} message={'Initializing...'}/> */}
-
-      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
-        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF}/>
-      </TouchableOpacity>
-
-      <TouchableOpacity
-        style={styles.TableTopMenuButtonStat}
-        onPress={() =>
-          store.OpenGameTables.GamePokerModal.setShowGameStats({
-            tableId: store.OpenGameTables.activeGameTableInfo.tableId,
-            isVisible: true,
-          })
-        }
-      >
-        <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF}/>
-      </TouchableOpacity>
-
-      {isFocus && (
-        <Tab.Navigator
-          tabBar={props => (
-            <TableTabs
-              {...props}
-              handleOpenTable={handleOpenTable}
-              handleJoinSimilarTable={handleJoinSimilarTable}
-              onActiveScreenChange={onActiveScreenChange}
-            />
-          )}
-        >
-          {store.OpenGameTables.openTables.map((id, index) => {
-            return (
-              <Tab.Screen key={`table-${id}`} name={getTableName(id)}>
-                {() => (<PokerTableView index={index}/>)}
-              </Tab.Screen>
-            )
-          })}
-        </Tab.Navigator>
-      )}
-
     </View>
   )
 })

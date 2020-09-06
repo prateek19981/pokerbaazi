@@ -4,7 +4,7 @@ import { CashGamesModel } from '../cash-games'
 import { TourneysModel } from '../tourneys'
 import { rootStoreActions } from './root-store.actions'
 import { rootStoreViews } from './root-store.views'
-import { OpenGameTableModel } from '../open-game-tables'
+import { OpenGameTableModel } from '../poker-table-tabs'
 
 const ActiveTableInfoModel = types.model('ActiveTableInfo', {
   tableId: types.string,

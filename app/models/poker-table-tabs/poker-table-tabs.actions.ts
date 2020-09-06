@@ -3,7 +3,7 @@ import { Alert } from 'react-native'
 
 const MAX_GAME_TABLE_MODEL = 3
 
-export const openGameTableActions = self => {
+export const pokerTableTabsActions = self => {
   const getTableConnectorId = (roomId, tournamentId, serverId, lobbyId) => {
     const tableConnector = self.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
     return tableConnector ? tableConnector.getId() : null

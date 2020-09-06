@@ -1,8 +1,8 @@
 import { Instance, types } from 'mobx-state-tree'
-import { GameTableModel } from '../game-table'
-import { GamePokerModalsModel } from '../game-table-modals/game-table-modals'
-import { openGameTableActions } from './open-game-table.actions'
-import { openGameTableViews } from './open-game-table.views'
+import { GameTableModel } from '../poker-table-view'
+import { GamePokerModalsModel } from '../poker-modals/poker-modals'
+import { pokerTableTabsActions } from './poker-table-tabs.actions'
+import { pokerTableTabsViews } from './poker-table-tabs.views'
 
 /**
  * Active table information model.
@@ -24,10 +24,10 @@ export const OpenGameTableModel = types
     openTables: types.optional(types.array(types.number), [1]),
     tableIds: types.optional(types.array(types.string), []),
   })
-  .views(openGameTableViews)
-  .actions(openGameTableActions)
+  .views(pokerTableTabsViews)
+  .actions(pokerTableTabsActions)
 
 /**
  * The OpenGameTable instance.
  */
-export interface OpenGameTable extends Instance<typeof OpenGameTableModel> {}
+export interface PokerTableTabs extends Instance<typeof OpenGameTableModel> {}
