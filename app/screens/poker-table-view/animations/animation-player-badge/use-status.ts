@@ -1,7 +1,7 @@
 import { useCallback, useRef } from 'react'
 import { Animated } from 'react-native'
-import isNumber from 'lodash/isNumber'
-import get from 'lodash/get'
+
+const isNumber = num => typeof num === 'number'
 
 export const useStatus = () => {
   const self = useRef({
@@ -20,8 +20,8 @@ export const useStatus = () => {
       return
     }
 
-    const statusValue = get(statuses, newStatus)
-    const prevStatusValue = get(statuses, self.prevStatus)
+    const statusValue = statuses[newStatus]
+    const prevStatusValue = statuses[self.prevStatus]
 
     self.prevStatus = newStatus
 

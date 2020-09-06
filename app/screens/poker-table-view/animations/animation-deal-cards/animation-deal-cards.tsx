@@ -5,8 +5,6 @@ import { IconCard } from '@components'
 import { Device } from '@utils'
 import { DealCardProps, DealCardsProps } from './animation-deal-cards.props'
 import { styles } from './animation-deal-cards.styles'
-import isNumber from 'lodash/isNumber'
-import get from 'lodash/get'
 
 const DEALING_DURATION = 2500
 const OPEN_DURATION = 500
@@ -106,7 +104,7 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
 
     const metadata = useMemo(() => Array(cardsCount).fill(0).map((_, id) => {
       const seatID = id % numberOfSeats
-      const position = get(points.playerCards, seatID)
+      const position = points.playerCards[seatID]
       const cardNumber = Math.floor(id / numberOfSeats)
       const visible = new Animated.Value(0)
       const open = new Animated.Value(0)
@@ -135,7 +133,7 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
         }
         newOpenList[id] = card
 
-        if (isNumber(time) && time < CLOSE_DURATION) {
+        if (time < CLOSE_DURATION) {
           meta.open.setValue((time / CLOSE_DURATION) / closeValue)
           closeList.push(
             Animated.timing(meta.open, {
@@ -148,7 +146,7 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
           meta.open.setValue(closeValue)
         }
 
-        if (isNumber(time) && time < OPEN_DURATION) {
+        if (time < OPEN_DURATION) {
           meta.open.setValue((time / OPEN_DURATION) / openValue)
           openList.push(
             Animated.timing(meta.open, {
@@ -176,7 +174,7 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
           const id = (seat + index * numberOfSeats)
           const meta = metadata[id]
           if (meta) {
-            if (isNumber(time) && time < ACTIVE_DURATION) {
+            if (time < ACTIVE_DURATION) {
               dealing.setValue(time / ACTIVE_DURATION)
               anims.push(
                 Animated.timing(meta.visible, {
@@ -191,7 +189,7 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
           }
         })
       })
-      if (isNumber(time) && time < DEALING_DURATION) {
+      if (time < DEALING_DURATION) {
         dealing.setValue(time / DEALING_DURATION)
         anims.push(
           Animated.timing(dealing, {
@@ -252,7 +250,7 @@ export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(
     const components = useMemo(
       () => metadata.map(
         (meta) => {
-          const cardFace = get(openCardList, meta.id)
+          const cardFace = openCardList[meta.id]
           return (
             <CardDeal
               cardsCount={cardsCount}

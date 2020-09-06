@@ -70,8 +70,8 @@ export const AnimatedPlayerBadge: React.FunctionComponent<Props> = memo(forwardR
     setStatus
   }))
 
-  const userName = get(user, 'userName')
-  const betAmount = get(user, 'betAmount')
+  const userName = (user && user.userName) || undefined
+  const betAmount = (user && user.betAmount) || undefined
 
   const transform = useMemo(() => ({
     transform: [{ translateX: x }, { translateY: y }, { scale: animatedMount }]

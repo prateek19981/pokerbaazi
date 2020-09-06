@@ -2,7 +2,6 @@ import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHand
 import { Animated, Easing, Image, TextInput, View } from 'react-native'
 import images from './animation-timing.images'
 import { styles } from './animation-timing.styles'
-import isNumber from 'lodash/isNumber'
 import { PlayerPoints } from '../../import/get-player-points'
 
 interface Props {
@@ -111,7 +110,7 @@ export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((
       cleanInterval()
     }
 
-    if (isNumber(time) && time < DURATION) {
+    if (time < DURATION) {
       const timing = DURATION - time
       requestAnimationFrame(() => {
         runInterval(Math.floor(timing / 1000))
