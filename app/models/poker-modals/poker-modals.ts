@@ -13,7 +13,10 @@ const BuyInModalModel = types.model('GamePokerModalsCommon').props({
   isVisible: false,
 })
 
-const GamePokerModalsCommonModel = types.model('GamePokerModalsCommon').props({ tableId: '', isVisible: false })
+const GamePokerModalsCommonModel = types.model('GamePokerModalsCommon').props({
+  tableId: '',
+  isVisible: false,
+})
 
 export const GamePokerModalsModel = types
   .model('GamePokerModals')
@@ -26,6 +29,7 @@ export const GamePokerModalsModel = types
     showBuyIn: types.optional(BuyInModalModel, {}),
   })
   .actions(self => ({
+
     setShowOpponentModal(value) {
       if (value) {
         self.showOpponentModal = {
