@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Image, View } from 'react-native'
+import { Image, View, Animated } from 'react-native'
 
 import { IconAvatarProps } from './icon-avatar.props'
 import { styles } from './icon-avatar.styles'
@@ -17,11 +17,14 @@ const icons = {
 }
 
 export const IconAvatar: React.FunctionComponent<IconAvatarProps> = (props) => {
-  const { icon, style } = props
+  const { icon, style, animated } = props
   const Icon = icons[icon.toLowerCase()]
+
+  const Tag = animated ? Animated.View : View
+
   return (
-    <View {...props} style={[styles.Container, style]}>
+    <Tag {...props} style={[styles.Container, style]}>
       {Icon ? <Image style={styles.Avatar} source={Icon}/> : null}
-    </View>
+    </Tag>
   )
 }

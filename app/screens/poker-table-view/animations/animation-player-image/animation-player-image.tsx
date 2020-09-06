@@ -1,17 +1,17 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo } from 'react'
-import { Animated, GestureResponderEvent, Image, Text, TouchableOpacity } from 'react-native'
+import React, { forwardRef, memo, Ref, useCallback, useEffect, useState, useRef, useImperativeHandle, useMemo } from 'react'
+import { Animated, GestureResponderEvent, Text, TouchableOpacity, ImageStyle } from 'react-native'
 
 import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 import { IconAvatar } from '@components'
 
 import { scaleAvatar, styles } from './animation-player-image.styles'
-import { useUser } from './use-user'
-import { useStatus } from './use-status'
 import { PlayerPoints } from '../../import/get-player-points'
 
 const sunFlare = require('./assets/sun-flare.png')
 const seat = require('./assets/seat.png')
+
+const isNumber = num => typeof num === 'number'
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
@@ -61,69 +61,204 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
     onPress,
   } = props
   const { x, y } = points.playerImages[seatId]
-  const { user, setUser, animatedMount } = useUser()
-  const { statuses, setStatus } = useStatus()
+  const [user, setUser] = useState(null)
+
+  const self = useRef({
+    prevStatus: 'none',
+  }).current
+
+  const animated = useRef({
+    value: new Animated.Value(0),
+    time: 0,
+  }).current
+
+  const statuses = useRef({
+    sitOut: new Animated.Value(0),
+    disconnected: new Animated.Value(0),
+    WaitForBB: new Animated.Value(0),
+    fold: new Animated.Value(0),
+  }).current
+
+  const setStatus = useCallback((time, newStatus) => {
+    if (self.prevStatus === newStatus) {
+      return
+    }
+
+    const statusValue = statuses[newStatus]
+    const prevStatusValue = statuses[self.prevStatus]
+
+    self.prevStatus = newStatus
+
+    if (isNumber(time)) {
+      const duration = time < 200 ? 200 - time : 0
+      const animations = []
+
+      if (statusValue) {
+        animations.push(Animated.timing(statusValue, {
+          toValue: 1,
+          duration,
+          useNativeDriver: true,
+        }))
+      }
+
+      if (prevStatusValue) {
+        animations.push(Animated.timing(prevStatusValue, {
+          toValue: 0,
+          duration,
+          useNativeDriver: true,
+        }))
+      }
+
+      Animated.parallel(animations).start()
+    } else {
+      statusValue.setValue(1)
+      if (prevStatusValue) {
+        prevStatusValue.setValue(0)
+      }
+    }
+  }, [self, statuses])
+
+  const toggleUser = useCallback((newUser) => {
+    const toValue = newUser ? 1 : 0
+
+    const removeUser = () => {
+      if (!newUser) {
+        setUser(newUser)
+      }
+    }
+
+    if (isNumber(animated.time)) {
+      const duration = animated.time < 100 ? 100 - animated.time : 0
+
+      Animated.timing(animated.value, {
+        toValue,
+        duration,
+        useNativeDriver: true,
+      }).start(removeUser)
+    } else {
+      animated.value.setValue(toValue)
+      removeUser()
+    }
+    animated.time = 0
+  }, [animated])
+
+  const onChangeUser = useCallback((time, newUser) => {
+    animated.time = time
+
+    if (!newUser) {
+      toggleUser(newUser)
+    } else {
+      setUser(newUser)
+    }
+  }, [animated, toggleUser])
+
+  useEffect(() => {
+    if (user) {
+      toggleUser(user)
+    }
+  }, [toggleUser, user])
 
   useImperativeHandle(ref, () => ({
-    setUser,
+    setUser: onChangeUser,
     setStatus
   }))
 
-  const transform = useMemo(() => ({
-    transform: [{ translateX: x }, { translateY: y }]
-  }), [x, y])
+  const anim = useMemo(() => {
+    const visible = animated.value.interpolate({
+      inputRange: [0, 0.01, 1],
+      outputRange: [0, 0.05, 1]
+    })
+    const transform = [{ translateX: x }, { translateY: y }]
+
+    return {
+      visible,
+      transform: {
+        transform
+      },
+      avatar: {
+        transform,
+        opacity: Animated.multiply(
+          visible,
+          statuses.sitOut.interpolate({
+            inputRange: [0, 1],
+            outputRange: [1, 0.5],
+            extrapolate: 'clamp',
+          })
+        ),
+      } as unknown as ImageStyle,
+      background: {
+        opacity: animated.value.interpolate({
+          inputRange: [0, 0.01, 1],
+          outputRange: [0, 0.05, 1]
+        }),
+        transform: [
+          ...transform,
+          {
+            scale: animated.value.interpolate({
+              inputRange: [0, 1],
+              outputRange: [scaleAvatar, 1]
+            })
+          }
+        ]
+      },
+      cross: {
+        opacity: invert(animated.value),
+        transform,
+      },
+      blackout: {
+        transform,
+        opacity: Animated.multiply(visible, Object.values(statuses)
+          .reduce((prev, c) => prev ? add(prev, c) : c, null)
+          .interpolate({
+            inputRange: [0, 1],
+            outputRange: [0, 0.5],
+            extrapolate: 'clamp'
+          }))
+      },
+    }
+  }, [animated.value, statuses, x, y])
 
   const crossImage = useMemo(() => (
-    <Animated.View style={[styles.CrossContainer, {
-      opacity: invert(animatedMount),
-    }]}>
-      <Image
-        style={styles.Cross}
-        source={seat}
-      />
-    </Animated.View>
-  ), [animatedMount])
+    <Animated.Image
+      style={[styles.Cross, anim.cross]}
+      source={seat}
+    />
+  ), [anim.cross])
 
   const backgroundImage = useMemo(() => (
-    <Image
+    <Animated.Image
       defaultSource={Device.isIOS ? sunFlare : null}
       source={sunFlare}
-      style={styles.SunFlare}
+      style={[styles.Container, styles.AvatarContainer, anim.background]}
     />
-  ), [])
+  ), [anim.background])
 
   const blackout = useMemo(() => (
     <Animated.View
       style={[
         styles.AvatarInner,
-        {
-          backgroundColor: colors.palette.black,
-          position: 'absolute',
-          zIndex: 1,
-          opacity: Object.values(statuses)
-            .reduce((prev, c) => prev ? add(prev, c) : c, null)
-            .interpolate({
-              inputRange: [0, 1],
-              outputRange: [0, 0.5],
-              extrapolate: 'clamp'
-            })
-          ,
-        }]}
+        styles.Blackout,
+        anim.blackout
+      ]}
     />
-  ), [statuses])
+  ), [anim.blackout])
 
   const restStatuses = useMemo(() => (
     <>
       <Animated.View style={[
+        styles.Container,
         styles.StatusContainer,
-        { opacity: statuses.sitOut }
+        anim.transform,
+        { opacity: Animated.multiply(anim.visible, statuses.sitOut) }
       ]}>
         <Icon name={'table-sit-out-state'} size={22} color={colors.palette.white} style={styles.UserSitOut}/>
         <Text style={styles.Caption}>Sitting Out</Text>
       </Animated.View>
       <Animated.View style={[
+        styles.Container,
         styles.StatusContainer,
-        { opacity: statuses.disconnected }
+        anim.transform,
+        { opacity: Animated.multiply(anim.visible, statuses.disconnected) }
       ]}>
         <Icon name={'table-disconnected-state'} size={22} color={colors.palette.white} style={styles.UserSitOut}/>
         <Text style={styles.Caption}>Disconnect</Text>
@@ -131,55 +266,30 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
       <Animated.Text style={[
         styles.Caption,
         styles.StatusWaitForBB,
-        { opacity: statuses.WaitForBB }
+        anim.transform,
+        { opacity: Animated.multiply(anim.visible, statuses.WaitForBB) }
       ]} >
           Wait For BB
       </Animated.Text>
     </>
-  ), [statuses.WaitForBB, statuses.disconnected, statuses.sitOut])
+  ), [anim.transform, anim.visible, statuses.WaitForBB, statuses.disconnected, statuses.sitOut])
 
   return (
-    <AnimatedTouchableOpacity
-      activeOpacity={1}
-      style={[styles.Container, transform]}
-      onPress={onPress}
-    >
-      {crossImage}
-      <Animated.View
-        style={[
-          styles.AvatarContainer,
-          {
-            opacity: animatedMount.interpolate({
-              inputRange: [0, 0.01, 1],
-              outputRange: [0, 0.05, 1]
-            }),
-            transform: [{
-              scale: animatedMount.interpolate({
-                inputRange: [0, 1],
-                outputRange: [scaleAvatar, 1]
-              })
-            }]
-          }
-        ]}
-      >
-        {backgroundImage}
-        {blackout}
-        <Animated.View style={[styles.AvatarInner,
-          {
-            opacity: statuses.sitOut.interpolate({
-              inputRange: [0, 1],
-              outputRange: [1, 0.5],
-              extrapolate: 'clamp',
-            })
-          }
-        ]}>
-          <IconAvatar
-            icon={getAvatarIcon(user)}
-            style={styles.AvatarImage}
-          />
-          {restStatuses}
-        </Animated.View>
-      </Animated.View>
-    </AnimatedTouchableOpacity>
+    <>
+      { crossImage }
+      { backgroundImage }
+      { blackout }
+      <IconAvatar
+        animated={true}
+        icon={getAvatarIcon(user)}
+        style={[styles.AvatarInner, anim.avatar]}
+      />
+      { restStatuses }
+      <AnimatedTouchableOpacity
+        activeOpacity={1}
+        style={[styles.Container, styles.Touchable, anim.transform]}
+        onPress={onPress}
+      />
+    </>
   )
 }), () => true)
