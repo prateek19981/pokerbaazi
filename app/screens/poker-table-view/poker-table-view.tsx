@@ -9,6 +9,8 @@ import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
 import { getPlayerPoints } from './import/get-player-points'
 
+import { AnimationDealer } from './animations/animation-dealer/animation-dealer'
+
 export interface PokerTableViewProps {
   index: number
 }
@@ -78,7 +80,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'}/>
 
         <View style={styles.Animations}>
+
           {points.getTesters()}
+
+          <AnimationDealer points={points}/>
+
         </View>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
