@@ -132,7 +132,7 @@ export const pokerTableTabsViews = self => ({
   },
 })
 
-export const PokerTableTabsModel = types
+export const PokerTableMainModel = types
   .model('OpenGameTable')
   .extend(withRootStore)
   .extend(withEnvironment)
@@ -148,4 +148,4 @@ export const PokerTableTabsModel = types
   .views(pokerTableTabsViews)
   .actions(pokerTableTabsActions)
 
-export interface PokerTableTabs extends Instance<typeof PokerTableTabsModel> {}
+export interface PokerTableMain extends Instance<typeof PokerTableMainModel> {}

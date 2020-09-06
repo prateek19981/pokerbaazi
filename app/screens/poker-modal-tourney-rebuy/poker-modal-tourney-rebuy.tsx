@@ -35,7 +35,7 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
   const timer = useRef(null)
   const store = useStores()
   const navigation = useNavigation()
-  const gameTable = store.PokerTableTabs.GameTables.get(store.PokerModals.showBuyIn.tableId)
+  const gameTable = store.PokerTableMain.GameTables.get(store.PokerModals.showBuyIn.tableId)
   const { minBuyIn, maxBuyIn, balance, reserveTimer, smallBlind, bigBlind, isReserved, reserveSeatActionMessage } =
   gameTable || {}
 
@@ -91,14 +91,14 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
     if (!store.PokerModals.showBuyIn.isVisible) {
       resetTimer()
     } else {
-      const table = store.PokerTableTabs.GameTables.get(store.PokerTableTabs.activeGameTableInfo.tableId)
+      const table = store.PokerTableMain.GameTables.get(store.PokerTableMain.activeGameTableInfo.tableId)
       table.reserveSeat(store.PokerModals.showBuyIn.seatId, true)
     }
   }, [
-    store.PokerTableTabs.GameTables,
+    store.PokerTableMain.GameTables,
     store.PokerModals.showBuyIn.isVisible,
     store.PokerModals.showBuyIn.seatId,
-    store.PokerTableTabs.activeGameTableInfo.tableId,
+    store.PokerTableMain.activeGameTableInfo.tableId,
     resetTimer,
   ])
 

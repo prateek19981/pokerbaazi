@@ -28,7 +28,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   // useEffect(() => {
   //   console.log('MOUNT: ', index)
   //
-  //   const games = Array.from(store.PokerTableTabs.GameTables)
+  //   const games = Array.from(store.PokerTableMain.GameTables)
   //   const table = games[index][1] || null
   //
   //   // console.log('DEBUG: ', index, games.length, table.tableEventEmitter)
@@ -41,7 +41,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   //     table.tableEventEmitter.removeAllListeners('showSpinner')
   //   }
   //
-  // }, [index, store.PokerTableTabs.GameTables])
+  // }, [index, store.PokerTableMain.GameTables])
 
   const getNewSeatId = () => Math.round(Math.random() * 7)
   const getPointId = () => Math.round(Math.random())

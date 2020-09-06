@@ -60,7 +60,7 @@ export const PokerModalOpponent: Component = observer(() => {
     isOpponent: false,
   })
 
-  const gameTable = store.PokerTableTabs.GameTables.get(store.PokerModals.showOpponentModal.tableId)
+  const gameTable = store.PokerTableMain.GameTables.get(store.PokerModals.showOpponentModal.tableId)
   const playerNotes = gameTable && gameTable.playerNotes
 
   const { userNickName, userLevelText, avatarId, isOpponent } = playerData

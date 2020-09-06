@@ -32,8 +32,8 @@ const stepAwayItems = {
 export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(props => {
   const { navigation } = props
   const store = useStores()
-  const table = store.PokerTableTabs.GameTables.get(store.PokerTableTabs.activeGameTableInfo.tableId)
-  const activeGameTableId = store.PokerTableTabs.activeGameTableInfo.tableId
+  const table = store.PokerTableMain.GameTables.get(store.PokerTableMain.activeGameTableInfo.tableId)
+  const activeGameTableId = store.PokerTableMain.activeGameTableInfo.tableId
   const [isShowDropDown, triggerDropDown] = useState(false)
   const isTournament = false
   const isOFC = false
@@ -55,13 +55,13 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   const exitTableHandler = async () => {
     navigation.closeDrawer()
     try {
-      const tableId = toJS(store.PokerTableTabs.activeGameTableInfo.tableId)
-      const tableIndex = toJS(store.PokerTableTabs.activeGameTableInfo.tableIndex)
+      const tableId = toJS(store.PokerTableMain.activeGameTableInfo.tableId)
+      const tableIndex = toJS(store.PokerTableMain.activeGameTableInfo.tableIndex)
       if (tableId) {
-        const table = store.PokerTableTabs.GameTables.get(tableId)
+        const table = store.PokerTableMain.GameTables.get(tableId)
         table && (await table.quit())
-        store.PokerTableTabs.removeGameTableConnection(Number(tableId))
-        if (store.PokerTableTabs.openTables.length > 1) store.PokerTableTabs.removeOpenTables(tableIndex)
+        store.PokerTableMain.removeGameTableConnection(Number(tableId))
+        if (store.PokerTableMain.openTables.length > 1) store.PokerTableMain.removeOpenTables(tableIndex)
         else navigation.navigate('LobbyNavigator')
       }
     } catch (error) {

@@ -1,4 +1,4 @@
-export interface PokerTableTabsProps {
+export interface PokerTableMainProps {
   route?: {
     params?: {
       roomId?: number
