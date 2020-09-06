@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useEffect, useMemo } from 'react'
 
 import { Image, TouchableOpacity, View } from 'react-native'
 import { Button } from 'react-native-elements'
@@ -25,10 +25,23 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   /* BEGIN DEMO CODE */
 
-  const games = Array.from(store.PokerTableTabs.GameTables)
-  const table = games[index] || null
+  useEffect(() => {
+    console.log('MOUNT: ', index)
 
-  console.log(games, table, index)
+    const games = Array.from(store.PokerTableTabs.GameTables)
+    const table = games[index][1] || null
+
+    // console.log('DEBUG: ', index, games.length, table.tableEventEmitter)
+    if (table) {
+      table.tableEventEmitter.on('showSpinner', (a) => console.log('showSpinner: ', JSON.stringify(a)))
+    }
+
+    return () => {
+      console.log('UNMOUNT: ', index)
+      table.tableEventEmitter.removeAllListeners('showSpinner')
+    }
+
+  }, [index, store.PokerTableTabs.GameTables])
 
   const getNewSeatId = () => Math.round(Math.random() * 7)
   const getPointId = () => Math.round(Math.random())

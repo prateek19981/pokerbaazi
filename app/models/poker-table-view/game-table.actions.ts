@@ -509,9 +509,9 @@ export const tableActions = self => {
 
   const getSimilarTable = flow(function*() {
     try {
-      const res = yield self.lobbyConnector.getSimilarTable(self.roomId, self.gameType, self.lobbyId)
+      const res = yield self.env.lobbyConnector.getSimilarTable(self.roomId, self.gameType, self.lobbyId)
       if (res) {
-        return yield self.rootStore.PokerTableTabsModel.createGameTableConnection(
+        return yield self.rootStore.PokerTableTabs.createGameTableConnection(
           res.id,
           res.tournamentId,
           +res.serverId,

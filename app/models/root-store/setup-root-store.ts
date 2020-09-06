@@ -34,6 +34,9 @@ export async function setupRootStore(callback = null) {
     try {
 
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
+
+      console.log('dataFromStorage: ', dataFromStorage)
+
       if (dataFromStorage) {
         dataFromStorage.isSessionVerified = false
         dataFromStorage.isLoggedIn = false
@@ -41,7 +44,6 @@ export async function setupRootStore(callback = null) {
           const tableSocket = await dataFromStorage.GameTables.get(ele).tableConnector.getSocket()
           if (!tableSocket.connected) console.error('No connection for table: ', ele)
         })
-        // dataFromStorage.GameTables.clear()
       }
 
       // Load data from storage

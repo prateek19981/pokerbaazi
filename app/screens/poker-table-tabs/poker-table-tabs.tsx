@@ -172,31 +172,29 @@ const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange } = props
   const store = useStores()
   const screensCount = useRef(0)
-  const updateTabStatus = useCallback(
-    ([value]) => {
-      function limit(v) {
-        v = Math.max(v, 0)
-        v = Math.min(screensCount.current - 1, v)
-        return v
-      }
+  const updateTabStatus = useCallback(([value]) => {
+    function limit(v) {
+      v = Math.max(v, 0)
+      v = Math.min(screensCount.current - 1, v)
+      return v
+    }
 
-      let result = []
+    let result = []
 
-      if (value % 1 === 0.5) {
-        const tableOne = Math.floor(value)
-        const tableTwo = Math.ceil(value)
-        result.push(limit(tableOne))
-        result.push(limit(tableTwo))
-        result = uniq(result)
-      } else {
-        result.push(limit(value))
-      }
+    if (value % 1 === 0.5) {
+      const tableOne = Math.floor(value)
+      const tableTwo = Math.ceil(value)
+      result.push(limit(tableOne))
+      result.push(limit(tableTwo))
+      result = uniq(result)
+    } else {
+      result.push(limit(value))
+    }
 
-      console.log('Tab status changed: ', JSON.stringify(result))
-      onActiveScreenChange && onActiveScreenChange(result)
-    },
-    [onActiveScreenChange],
-  )
+    // console.log('Tab status changed: ', JSON.stringify(result))
+    onActiveScreenChange && onActiveScreenChange(result)
+  }, [onActiveScreenChange])
+
   useEffect(() => {
     screensCount.current = state.routes.length
   }, [state])
