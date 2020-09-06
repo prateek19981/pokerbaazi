@@ -6,11 +6,8 @@ export const defaultFilterValues = {
   hideFullTables: false,
 }
 
-/**
- * Cash games table filter model.
- */
-export const CashGamesTableFilterModel = types
-  .model('CashGamesTableFilter')
+export const HomeCashGamesTablesFilterModel = types
+  .model('HomeCashGamesTablesFilterModel')
   .props({
     headsUp: types.boolean,
     runItTwice: types.boolean,

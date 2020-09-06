@@ -1,17 +1,16 @@
-import { flow, getParent, Instance, types } from 'mobx-state-tree'
-import { CashGamesItemModel } from './item'
-import { CashGamesGroupFilterModel, defaultFilterValues } from './filter'
-import { CashGames } from '../cash-games'
-import { lobbyType } from '../../constants'
+import { flow, Instance, types } from 'mobx-state-tree'
+import { HomeCashGamesListItemModel } from './home-cash-games-list-item'
+import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
+import { withEnvironment } from '../extensions/with-environment'
+// import { HomeCashGames } from '../cash-games'
+import { lobbyType } from '../constants'
 
-/**
- * Cash games group list model.
- */
-export const CashGamesGroupListModel = types
-  .model('CashGamesGroupList')
+export const HomeCashGamesGroupsListModel = types
+  .model('HomeCashGamesGroupsListModel')
+  .extend(withEnvironment)
   .props({
-    list: types.array(CashGamesItemModel),
-    filterDetails: types.optional(CashGamesGroupFilterModel, defaultFilterValues),
+    list: types.array(HomeCashGamesListItemModel),
+    filterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
     isLoading: false,
     isTimeoutError: false,
   })
@@ -28,9 +27,6 @@ export const CashGamesGroupListModel = types
       return filteredListData
     },
 
-    get lobbyConnector() {
-      return getParent<CashGames>(self).lobbyConnector
-    },
   }))
   .actions(self => {
     const setList = list => {
@@ -44,8 +40,8 @@ export const CashGamesGroupListModel = types
   })
   .actions(self => {
     const fetch = flow(function*() {
-      // yield self.lobbyConnector.getSocket()
-      yield self.lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
+      // yield self.env.lobbyConnector.getSocket()
+      yield self.env.lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
     })
 
     const subscribe = flow(function*() {
@@ -57,15 +53,15 @@ export const CashGamesGroupListModel = types
       }
 
       const unsubscribe = () => {
-        if (self.lobbyConnector) {
-          self.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
-          self.lobbyConnector.removeListener('refreshCashGameGroup', listener)
+        if (self.env.lobbyConnector) {
+          self.env.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
+          self.env.lobbyConnector.removeListener('refreshCashGameGroup', listener)
         }
       }
 
       try {
-        self.lobbyConnector.on('cashGameGroupListResponse', listener)
-        self.lobbyConnector.on('refreshCashGameGroup', listener)
+        self.env.lobbyConnector.on('cashGameGroupListResponse', listener)
+        self.env.lobbyConnector.on('refreshCashGameGroup', listener)
         yield fetch()
       } catch (err) {
         console.error('Error at getCashGameGroupList: ', err)
@@ -80,4 +76,4 @@ export const CashGamesGroupListModel = types
     return { subscribe, fetch }
   })
 
-export interface CashGamesGroupList extends Instance<typeof CashGamesGroupListModel> {}
+export interface CashGamesGroupList extends Instance<typeof HomeCashGamesGroupsListModel> {}

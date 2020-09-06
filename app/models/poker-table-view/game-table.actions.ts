@@ -1,12 +1,12 @@
 import * as TABLE_METHODS from './table-methods'
 import * as TABLE_EVENTS from './../animation-events'
 import { getDealerCards, getNumberOfCards, getWinnerSeatIndices } from './game-table.utils'
-import { flow, getParent } from 'mobx-state-tree'
-import { OpenGameTable } from '@models'
+import { flow } from 'mobx-state-tree'
 import { TableConnector } from '@services'
 import EventEmitter from 'events'
 
 const EVENT_MAX_AGE = 5000 // In miliseconds
+
 export const tableActions = self => {
   const tableConnector = self.tableConnector as TableConnector
   const eventEmitter = new EventEmitter.EventEmitter()
@@ -511,7 +511,7 @@ export const tableActions = self => {
     try {
       const res = yield self.lobbyConnector.getSimilarTable(self.roomId, self.gameType, self.lobbyId)
       if (res) {
-        return yield getParent<OpenGameTable>(self, 2).createGameTableConnection(
+        return yield self.rootStore.PokerTableTabsModel.createGameTableConnection(
           res.id,
           res.tournamentId,
           +res.serverId,

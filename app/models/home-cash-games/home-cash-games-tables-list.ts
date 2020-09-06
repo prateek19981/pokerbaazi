@@ -1,22 +1,18 @@
-import { flow, getParent, Instance, SnapshotOut, types } from 'mobx-state-tree'
-import { CashGamesTableItemModel } from './item'
-import { CashGames } from '../cash-games'
-import { CashGamesTableFilterModel, defaultFilterValues } from './filter'
+import { flow, Instance, SnapshotOut, types } from 'mobx-state-tree'
+import { HomeCashGamesTablesItemModel } from './home-cash-games-tables-item'
+// import { HomeCashGames } from '../cash-games'
+import { defaultFilterValues, HomeCashGamesTablesFilterModel } from './home-cash-games-tables-filter'
+import { withEnvironment } from '../extensions/with-environment'
 
-/**
- * Cash games table list model.
- */
-export const CashGamesTableListModel = types
-  .model('CashGamesTableList')
+export const HomeCashGamesTablesListModel = types
+  .model('HomeCashGamesTablesListModel')
+  .extend(withEnvironment)
   .props({
-    list: types.array(CashGamesTableItemModel),
-    filterDetails: types.optional(CashGamesTableFilterModel, defaultFilterValues),
+    list: types.array(HomeCashGamesTablesItemModel),
+    filterDetails: types.optional(HomeCashGamesTablesFilterModel, defaultFilterValues),
     isLoading: false,
   })
   .views(self => ({
-    get lobbyConnector() {
-      return getParent<CashGames>(self).lobbyConnector
-    },
     get filteredList() {
       if (self.filterDetails.headsUp || self.filterDetails.hideFullTables || self.filterDetails.runItTwice) {
         return self.list.filter(item => {
@@ -51,15 +47,15 @@ export const CashGamesTableListModel = types
 
       const listener = data => {
         self.setList(data)
-        self.lobbyConnector && self.lobbyConnector.removeListener('cashGameTableListResponse', listener)
+        self.env.lobbyConnector && self.env.lobbyConnector.removeListener('cashGameTableListResponse', listener)
       }
       try {
-        self.lobbyConnector.on('cashGameTableListResponse', listener)
-        yield self.lobbyConnector.getCashGameTableList(gameId, gameType, coinType, bigBlind)
+        self.env.lobbyConnector.on('cashGameTableListResponse', listener)
+        yield self.env.lobbyConnector.getCashGameTableList(gameId, gameType, coinType, bigBlind)
       } catch (err) {
         console.error('Error at getCashGameTableList(): ', err)
         self.isLoading = false
-        self.lobbyConnector.removeListener('cashGameTableListResponse', listener)
+        self.env.lobbyConnector.removeListener('cashGameTableListResponse', listener)
       }
       return self.list
     })
@@ -67,8 +63,8 @@ export const CashGamesTableListModel = types
     return { getCashGameTableList }
   })
 
-type CashGamesTableListType = Instance<typeof CashGamesTableListModel>
+type CashGamesTableListType = Instance<typeof HomeCashGamesTablesListModel>
 
 export interface CashGamesTableList extends CashGamesTableListType {}
 
-type CashGamesTableListSnapshotType = SnapshotOut<typeof CashGamesTableListModel>
+type CashGamesTableListSnapshotType = SnapshotOut<typeof HomeCashGamesTablesListModel>

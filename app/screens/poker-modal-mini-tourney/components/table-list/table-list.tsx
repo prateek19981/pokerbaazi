@@ -11,7 +11,7 @@ const chips = require('./assets/chips.png')
 
 export const TableList: Component<TableListProps> = props => {
   const store = useStores()
-  const tableList = store.TourneyStore.MainTourneyDetails.tableList
+  const tableList = store.HomeTourneysDetails.tableList
 
   const addKLC = (value: number) => {
     const result = value.toString()

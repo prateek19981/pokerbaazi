@@ -1,8 +1,8 @@
 import { onSnapshot } from 'mobx-state-tree'
-import config from '@config'
 import { RootStore, RootStoreModel } from './root-store'
 import { Environment } from '../environment'
 import { Storage } from '@utils'
+import config from '@config'
 
 /**
  * The key we'll be saving our state as within async storage.
@@ -24,16 +24,15 @@ export async function createEnvironment() {
 
 let rootStore: RootStore
 
-/**
- * Setup the root state.
- */
 export async function setupRootStore(callback = null) {
   if (!rootStore) {
     let dataFromStorage
 
-    // prepare the environment that will be associated with the RootStore.
+    // Prepare the environment that will be associated with the RootStore
     const env = await createEnvironment()
+
     try {
+
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
       if (dataFromStorage) {
         dataFromStorage.isSessionVerified = false
@@ -45,22 +44,25 @@ export async function setupRootStore(callback = null) {
         // dataFromStorage.GameTables.clear()
       }
 
-      // Load data from storage.
+      // Load data from storage
       rootStore = RootStoreModel.create(dataFromStorage, env)
+
     } catch (e) {
+
       // If there's any problems loading, then let's at least fallback to
-      // an empty state instead of crashing.
+      // an empty state instead of crashing
       rootStore = RootStoreModel.create({}, env)
 
-      // But please inform us what happened.
+      // But please inform us what happened
       config.IS_DEV && console.tron.error(e.message, null)
+
     }
 
     if (config.IS_DEV) {
       env.reactotron.setRootStore(rootStore, dataFromStorage)
     }
 
-    // track changes & save to storage
+    // Track changes & save to storage
     onSnapshot(rootStore, snapshot => Storage.save(ROOT_STATE_STORAGE_KEY, snapshot, false))
 
     if (callback) {

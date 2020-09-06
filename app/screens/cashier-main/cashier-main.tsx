@@ -27,7 +27,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
   const titlePosition = new Animated.Value(isFieldActive ? 1 : 0)
   let [isFieldColorActive, setIsFieldColorActive] = useState(false)
   const navigation = useNavigation()
-  const rootStore = useStores()
+  const store = useStores()
 
   const handleFocus = () => {
     if (!isFieldActive) {
@@ -329,8 +329,8 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
   return (
     <View style={styles.Container}>
       <ScreenHeader
-        showUserAvatar={rootStore.isLoggedIn}
-        avatarImage={rootStore.isLoggedIn && rootStore.UserInfoStore.avatarImage}
+        showUserAvatar={store.isLoggedIn}
+        avatarImage={store.isLoggedIn && store.avatarImage}
         rightComponent={renderRightHeaderComponent()}
         title={'Cashier'}
       />

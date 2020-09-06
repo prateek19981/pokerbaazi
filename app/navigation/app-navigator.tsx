@@ -133,22 +133,22 @@ const fadeModalConfig: NativeStackNavigationOptions = {
 }
 
 const InitialRoute: React.FunctionComponent<{navigation: any}> = observer(({ navigation }) => {
-  const rootStore = useStores()
+  const store = useStores()
   const navigationState = navigation.dangerouslyGetState()
   const route = navigationState.routes[navigationState.index]
   const begin = config.IS_RELEASE ? 'GuestLoginUsername' : 'AppDebug';
 
   [
-    (rootStore.isLoggedIn && [begin, 'InitialRoute'].includes(route.name) && 'LobbyNavigator') ||
-    (rootStore.autoLogout && 'GuestAutoLogout') ||
-    (route.name === 'InitialRoute' && begin)
+    (store.isLoggedIn && [begin, 'InitialRoute'].includes(route.name) && 'LobbyNavigator') ||
+    (store.autoLogout && 'GuestAutoLogout') ||
+    (route.name === 'InitialRoute' && begin),
   ].forEach(redirect => redirect && navigation.navigate(redirect))
 
   return null
 })
 
 const RootStack = observer(() => {
-  const rootStore = useStores()
+  const store = useStores()
 
   return (
     <Stack.Navigator initialRouteName={'InitialRoute'} screenOptions={{ headerShown: false }}>
@@ -161,7 +161,7 @@ const RootStack = observer(() => {
         </>
       )}
 
-      {!rootStore.isLoggedIn ? (
+      {!store.isLoggedIn ? (
         <>
           <Stack.Screen name="GuestAutoLogout" component={GuestAutoLogout}/>
           <Stack.Screen name="GuestLoginUsername" component={GuestLoginUsername}/>

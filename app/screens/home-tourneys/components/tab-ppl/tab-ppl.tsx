@@ -21,7 +21,7 @@ export const TabPpl: React.FunctionComponent<TabPplProps> = (props) => {
   const [count, toggleItemVisiblity] = useState(0)
 
   const store = useStores()
-  const tourney = store.TourneyStore.tourney
+  const tourney = store.HomeTourneysList
   const { isLoading, plsList, fetch, isTimeoutError } = tourney
 
   useEffect(() => {

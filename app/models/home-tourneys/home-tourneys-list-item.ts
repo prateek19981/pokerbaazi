@@ -1,9 +1,6 @@
-/**
- * Tourney list item model.
- */
 import { types } from 'mobx-state-tree'
 
-export const TourneyItemModel = types.model('TourneyListItem').props({
+export const HomeTourneysListItemModel = types.model('TourneyListItem').props({
   id: types.identifier,
   maxPlayers: 0,
   gameType: 2,

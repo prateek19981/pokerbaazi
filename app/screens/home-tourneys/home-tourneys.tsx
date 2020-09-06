@@ -43,7 +43,7 @@ export const HomeTourneys: React.FunctionComponent<MainTourneyProps> = observer(
   const unsubscribe = useRef(null)
   const store = useStores()
 
-  const { subscribe } = store.TourneyStore.tourney
+  const { subscribe } = store.HomeTourneysList
 
   // NOTE: These values are consistent with YouTube
   // header/footer, this is approved by Avneet. Do

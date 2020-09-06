@@ -18,8 +18,8 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
   const store = useStores()
   const navigation = useNavigation()
   const [isModalVisible, setModalVisible] = useState(true)
-  const balance = store.UserInfoStore.userBalance
-  const { isRegistered, buyIn, setTourneyRegistration } = store.TourneyStore.MainTourneyDetails
+  const balance = store.userBalance
+  const { isRegistered, buyIn, setTourneyRegistration } = store.HomeTourneysDetails
 
   const isBalance = balance >= buyIn
 
@@ -30,7 +30,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
     const { tournamentId, serverId, gameType, serverURL } = route.params
     const action = isRegistered ? 'REGISTER' : 'UNREGISTER'
     await setTourneyRegistration(action, tournamentId, serverId, gameType, serverURL)
-    if (!store.TourneyStore.MainTourneyDetails.isRegistered) {
+    if (!store.HomeTourneysDetails.isRegistered) {
       Alert.alert('Registration failed')
     } else {
       close()

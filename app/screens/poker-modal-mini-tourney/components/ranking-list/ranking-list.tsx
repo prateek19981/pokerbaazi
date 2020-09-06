@@ -8,7 +8,7 @@ import { useStores } from '@models'
 export const RankingList: Component<RankingListProps> = props => {
   const { bounty } = props
   const store = useStores()
-  const playerEntriesList = store.TourneyStore.MainTourneyDetails.playerEntriesList
+  const playerEntriesList = store.HomeTourneysDetails.playerEntriesList
 
   const ListHeader = () => {
     return (

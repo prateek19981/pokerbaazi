@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useNavigation, useIsFocused } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { Image, ScrollView, StatusBar, Text, View } from 'react-native'
 import { styles } from './app-debug.styles'
 import { CardView } from '../../components'
@@ -19,13 +19,13 @@ const testID = 'StartScreen'
 export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
-  const rootStore = useStores()
+  const store = useStores()
   const version = getVersion()
 
   const startLinks = [
     {
       enabled: true,
-      path: rootStore.isLoggedIn ? 'LobbyNavigator' : 'GuestLoginUsername',
+      path: store.isLoggedIn ? 'LobbyNavigator' : 'GuestLoginUsername',
       title: 'Main Application',
       description: 'Open login screen or lobby',
     },

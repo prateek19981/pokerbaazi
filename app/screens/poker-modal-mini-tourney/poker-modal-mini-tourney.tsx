@@ -23,7 +23,7 @@ export const PokerModalMiniTourney: Component<PokerModalMiniTourneyProps> = memo
   const { visible, onCloseModal } = props
   const store = useStores()
   const unsubscribe = useRef(null)
-  const MainTourneyDetails = store.TourneyStore.MainTourneyDetails
+  const MainTourneyDetails = store.HomeTourneysDetails
   const subscribe = MainTourneyDetails.subscribe
   const Tab = useRef(createMaterialTopTabNavigator()).current
 

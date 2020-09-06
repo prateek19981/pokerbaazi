@@ -13,7 +13,7 @@ export interface EntriesScreenProps {}
 
 export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() => {
   const store = useStores()
-  const playerEntriesList = store.TourneyStore.MainTourneyDetails.playerEntriesList
+  const playerEntriesList = store.HomeTourneysDetails.playerEntriesList
 
   const renderItem = useCallback(item => {
     return (

@@ -35,16 +35,16 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
   const timer = useRef(null)
   const store = useStores()
   const navigation = useNavigation()
-  const gameTable = store.OpenGameTables.GameTables.get(store.OpenGameTables.GamePokerModal.showBuyIn.tableId)
+  const gameTable = store.PokerTableTabs.GameTables.get(store.PokerTableTabs.GamePokerModal.showBuyIn.tableId)
   const { minBuyIn, maxBuyIn, balance, reserveTimer, smallBlind, bigBlind, isReserved, reserveSeatActionMessage } =
   gameTable || {}
 
   const resetTimer = useCallback(() => {
     setCountDown(0)
     timer.current && clearInterval(timer.current)
-    store.OpenGameTables.GamePokerModal.showBuyIn.isVisible &&
-    store.OpenGameTables.GamePokerModal.setShowBuyIn({ isVisible: false })
-  }, [store.OpenGameTables.GamePokerModal])
+    store.PokerTableTabs.GamePokerModal.showBuyIn.isVisible &&
+    store.PokerTableTabs.GamePokerModal.setShowBuyIn({ isVisible: false })
+  }, [store.PokerTableTabs.GamePokerModal])
 
   const setSliderValue = (value: number) => {
     setSliderContent(value + '')
@@ -88,24 +88,24 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
   }, [reserveTimer, reserveSeatActionMessage, maxBuyIn])
 
   useEffect(() => {
-    if (!store.OpenGameTables.GamePokerModal.showBuyIn.isVisible) {
+    if (!store.PokerTableTabs.GamePokerModal.showBuyIn.isVisible) {
       resetTimer()
     } else {
-      const table = store.OpenGameTables.GameTables.get(store.OpenGameTables.activeGameTableInfo.tableId)
-      table.reserveSeat(store.OpenGameTables.GamePokerModal.showBuyIn.seatId, true)
+      const table = store.PokerTableTabs.GameTables.get(store.PokerTableTabs.activeGameTableInfo.tableId)
+      table.reserveSeat(store.PokerTableTabs.GamePokerModal.showBuyIn.seatId, true)
     }
   }, [
-    store.OpenGameTables.GameTables,
-    store.OpenGameTables.GamePokerModal.showBuyIn.isVisible,
-    store.OpenGameTables.GamePokerModal.showBuyIn.seatId,
-    store.OpenGameTables.activeGameTableInfo.tableId,
+    store.PokerTableTabs.GameTables,
+    store.PokerTableTabs.GamePokerModal.showBuyIn.isVisible,
+    store.PokerTableTabs.GamePokerModal.showBuyIn.seatId,
+    store.PokerTableTabs.activeGameTableInfo.tableId,
     resetTimer,
   ])
 
   const onPressBuyIn = async () => {
     try {
       await gameTable.joinGame(
-        store.OpenGameTables.GamePokerModal.showBuyIn.seatId,
+        store.PokerTableTabs.GamePokerModal.showBuyIn.seatId,
         +sliderContent,
         itemsList[1].isActive,
       )
@@ -117,9 +117,9 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
 
   return (
     <SwipeModal
-      isVisible={store.OpenGameTables.GamePokerModal.showBuyIn.isVisible}
-      onBackdropPress={store.OpenGameTables.GamePokerModal.showBuyIn.isVisible && resetTimer}
-      onModalHide={store.OpenGameTables.GamePokerModal.showBuyIn.isVisible && resetTimer}
+      isVisible={store.PokerTableTabs.GamePokerModal.showBuyIn.isVisible}
+      onBackdropPress={store.PokerTableTabs.GamePokerModal.showBuyIn.isVisible && resetTimer}
+      onModalHide={store.PokerTableTabs.GamePokerModal.showBuyIn.isVisible && resetTimer}
       showHeader={false}
       containerStyle={{ justifyContent: 'flex-end' }}
     >
@@ -243,7 +243,7 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
             <Button
               title={'OK'}
               onPress={() => {
-                store.OpenGameTables.GamePokerModal.setShowBuyIn({ isVisible: false })
+                store.PokerTableTabs.GamePokerModal.setShowBuyIn({ isVisible: false })
               }}
             />
           </View>

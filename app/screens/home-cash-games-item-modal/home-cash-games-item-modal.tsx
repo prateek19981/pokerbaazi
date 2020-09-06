@@ -56,10 +56,10 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const store = useStores()
   const navigation = useNavigation()
 
-  const itemTables = store.CashGameStore.tables.filteredList
-  const filters = store.CashGameStore.tables.filterDetails
-  const loading = store.CashGameStore.tables.isLoading
-  const getCashGameTableList = store.CashGameStore.tables.getCashGameTableList
+  const itemTables = store.HomeCashGamesTables.filteredList
+  const filters = store.HomeCashGamesTables.filterDetails
+  const loading = store.HomeCashGamesTables.isLoading
+  const getCashGameTableList = store.HomeCashGamesTables.getCashGameTableList
 
   const badgeColors = item && item.gameId && Presets[item.gameId]
   const scrollViewRef = React.useRef(null)

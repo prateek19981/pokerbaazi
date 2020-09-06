@@ -1,5 +1,5 @@
 import { Instance, types } from 'mobx-state-tree'
-import { tourneyType, tourneyStatus } from '../../constants'
+import { tourneyStatus, tourneyType } from '../constants'
 import merge from 'lodash/merge'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
@@ -84,7 +84,7 @@ export const defaultFilterValues = {
 /**
  * Cash games group filter model.
  */
-export const TourneyFilterModel = types
+export const HomeTourneysFilterModel = types
   .model('TourneyFilter')
   .props({
     sortBy: types.enumeration<SortByEnum>(Object.values(SortByEnum)),
@@ -301,4 +301,4 @@ export const TourneyFilterModel = types
     return { setFilter, applyFilter, resetFilter }
   })
 
-type TourneyFilterModelType = Instance<typeof TourneyFilterModel>
+type TourneyFilterModelType = Instance<typeof HomeTourneysFilterModel>

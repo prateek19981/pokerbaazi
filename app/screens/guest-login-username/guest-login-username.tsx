@@ -17,10 +17,12 @@ import Google from './assets/google-logo.svg'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { styles } from './guest-login-username.styles'
-import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA } from '../../utils/store-user-data'
+// import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA } from '../../utils/store-user-data'
 import { Device, validate } from '@utils'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView, ScreenHeader } from '@components'
+import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 
@@ -39,7 +41,10 @@ export interface LoginCredentialsProps {
   navigation: any
 }
 
-export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> = ({ navigation }) => {
+export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> = observer(({ navigation }) => {
+
+  const store = useStores()
+
   const [emailMobileUsername, setEmailMobileUsername] = useState('')
   const [errorMsgForEmailMobileUsername, setErrorMsgForEmailMobileUsername] = useState('')
 
@@ -58,13 +63,14 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   useEffect(() => {
     if (config.IS_DEV) {
       (async () => {
-        const userData = await getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
+        const userData = await store.getLastUserDataAsync()
+        // console.log('getLastUserDataAsync: ', userData)
         setEmailMobileUsername(userData.username || '')
       })()
     }
     return () => {
     }
-  }, [])
+  }, [store])
 
   const onSubmit = () => {
     Keyboard.dismiss()
@@ -182,4 +188,4 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
       </KeyboardAvoidingView>
     </SafeAreaView>
   )
-}
+})
