@@ -1,15 +1,13 @@
 import React, { useMemo } from 'react'
-
 import { Image, TouchableOpacity, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 import { Button } from 'react-native-elements'
 import { useStores } from '@models'
-
 import { useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
 import { getPlayerPoints } from './import/get-player-points'
-import { observer } from 'mobx-react-lite'
 
 export interface PokerTableViewProps {
   index: number
@@ -23,25 +21,39 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const points = useMemo(() => getPlayerPoints(8, 500), [])
 
+  const animationEvent = [
+    'showStaticBackCards',
+    'staticTableCards',
+    'tableChips',
+    'seatInfo',
+    'potInfo',
+    'showSpinner',
+    'gameInitData',
+    'totalPotInfo',
+    'collectTableChips',
+    'dealCards',
+    'stopSpinner',
+    'betChips',
+    'advancePlayerAction',
+    'lastUserTurnDetails',
+    'playerStateChange',
+    'resetGameTable',
+    'roundStop',
+    'showChatMessage',
+    'showSmiley',
+    'showRit',
+    'showStraddle',
+    'winnerBalance',
+    'winnerInfo',
+    'autoMuckCards',
+    'leaveSeat',
+    'revealCards',
+    'userJoinGame',
+  ]
+
   /* BEGIN DEMO CODE */
 
-  // useEffect(() => {
-  //   console.log('MOUNT: ', index)
-  //
-  //   const games = Array.from(store.PokerTableMain.GameTables)
-  //   const table = games[index][1] || null
-  //
-  //   // console.log('DEBUG: ', index, games.length, table.tableEventEmitter)
-  //   if (table) {
-  //     table.tableEventEmitter.on('showSpinner', (a) => console.log('showSpinner: ', JSON.stringify(a)))
-  //   }
-  //
-  //   return () => {
-  //     console.log('UNMOUNT: ', index)
-  //     table.tableEventEmitter.removeAllListeners('showSpinner')
-  //   }
-  //
-  // }, [index, store.PokerTableMain.GameTables])
+  console.log('Re-rendering PokerTableView: ', index)
 
   const getNewSeatId = () => Math.round(Math.random() * 7)
   const getPointId = () => Math.round(Math.random())
@@ -49,7 +61,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const testShiftSeats = () => points.shiftSeats(getNewSeatId(), 0, 500)
   const testShiftPoint = () => points.shiftPoint(getNewSeatId(), points.dealer[getPointId()])
 
-  const testContainer = (
+  const testContainer = () => (
     <View style={styles.TestsContainer}>
       <Button buttonStyle={styles.ButtonTest} onPress={testShiftSeats} title="1"/>
       <Button buttonStyle={styles.ButtonTest} onPress={testShiftPoint} title="2"/>
@@ -79,7 +91,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       </View>
 
-      {testContainer}
+      {testContainer()}
 
     </View>
 
