@@ -213,13 +213,13 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <AnimatedPlayerImage
           ref={playerImageRef}
           points={points}
-          seatId={0}
+          seatId={5}
           onPress={() => onChangeUser(0, userInfo)}
         />
         <AnimatedPlayerBadge
           ref={playerBadgeRef}
           points={points}
-          seatId={0}
+          seatId={5}
         />
 
         <AnimationDealer

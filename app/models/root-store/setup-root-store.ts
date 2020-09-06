@@ -35,7 +35,7 @@ export async function setupRootStore(callback = null) {
 
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
 
-      console.log('dataFromStorage: ', dataFromStorage)
+      // console.log('dataFromStorage: ', dataFromStorage)
 
       if (dataFromStorage) {
         dataFromStorage.isSessionVerified = false
