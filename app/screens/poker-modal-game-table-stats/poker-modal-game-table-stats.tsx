@@ -17,16 +17,16 @@ const getPercent = (value, total) => {
 export const PokerModalGameTableStats: Component = observer(() => {
   const store = useStores()
   const userName = store.userNickname
-  const table = store.PokerTableTabs.GameTables.get(store.PokerTableTabs.GamePokerModal.showGameStats.tableId)
+  const table = store.PokerTableMain.GameTables.get(store.PokerModals.showGameStats.tableId)
   const userStats = table && table.userGameStatisticsDetails
   const profitLossData = table && table.userProfitList
 
   useEffect(() => {
-    if (store.PokerTableTabs.GamePokerModal.showGameStats.isVisible) {
+    if (store.PokerModals.showGameStats.isVisible) {
       table.getProfitLossDetails()
       if (table && table.isSeated) table.getUserStatistics()
     }
-  }, [table, store.PokerTableTabs.GamePokerModal.showGameStats.isVisible])
+  }, [table, store.PokerModals.showGameStats.isVisible])
 
   const {
     flopSeen = 0,
@@ -71,12 +71,12 @@ export const PokerModalGameTableStats: Component = observer(() => {
 
   return (
     <SwipeModal
-      isVisible={store.PokerTableTabs.GamePokerModal.showGameStats.isVisible}
+      isVisible={store.PokerModals.showGameStats.isVisible}
       onBackdropPress={() => {
-        store.PokerTableTabs.GamePokerModal.setShowGameStats({ isVisible: false })
+        store.PokerModals.setShowGameStats({ isVisible: false })
       }}
       onModalHide={() => {
-        store.PokerTableTabs.GamePokerModal.setShowGameStats({ isVisible: false })
+        store.PokerModals.setShowGameStats({ isVisible: false })
       }}
       showHeader={false}
       horizontal={true}

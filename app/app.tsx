@@ -84,8 +84,8 @@ const App: React.FunctionComponent = observer(() => {
       const lobbySocket = await rootStore.env.lobbyConnector.getSocket()
       if (lobbySocket.connected) {
         rootStore.setAppLoaded(true)
-        Array.from(rootStore.PokerTableTabs.GameTables.keys()).map(async ele => {
-          const table = rootStore.PokerTableTabs.GameTables.get(ele)
+        Array.from(rootStore.PokerTableMain.GameTables.keys()).map(async ele => {
+          const table = rootStore.PokerTableMain.GameTables.get(ele)
           table.setSocketConnected(false)
           const tableSocket = await table.tableConnector.getSocket()
           if (tableSocket.connected) {

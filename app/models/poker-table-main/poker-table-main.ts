@@ -1,9 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { GameTableModel } from '../poker-table-view'
-import { GamePokerModalsModel } from '../poker-modals/poker-modals'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
-import { Alert } from 'react-native'
 
 const ActiveTableInfoModel = types.model('ActiveTableInfo').props({
   tableId: '',
@@ -12,7 +10,8 @@ const ActiveTableInfoModel = types.model('ActiveTableInfo').props({
 
 const MAX_GAME_TABLE_MODEL = 3
 
-export const pokerTableTabsActions = self => {
+export const pokerTableMainActions = self => {
+
   const getTableConnectorId = (roomId, tournamentId, serverId, lobbyId) => {
     const tableConnector = self.env.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
     return tableConnector ? tableConnector.getId() : null
@@ -100,7 +99,7 @@ export const pokerTableTabsActions = self => {
       } else {
         setTableLoading(false)
         self.removeOpenTables(self.openTables.length - 1)
-        Alert.alert('Didn\'t find a similar table')
+        console.warn('Didn\'t find a similar table')
       }
     }
   })
@@ -120,7 +119,7 @@ export const pokerTableTabsActions = self => {
   }
 }
 
-export const pokerTableTabsViews = self => ({
+export const pokerTableMainViews = self => ({
   get showHideUserActions() {
     return null
   },
@@ -134,21 +133,20 @@ export const pokerTableTabsViews = self => ({
   },
 })
 
-export const PokerTableTabsModel = types
+export const PokerTableMainModel = types
   .model('OpenGameTable')
   .extend(withRootStore)
   .extend(withEnvironment)
   .props({
     isTableLoading: true,
-    // isSocketConnected: false,
+    isTableConnected: false,
     isTableDomReady: false,
     GameTables: types.map(GameTableModel),
     activeGameTableInfo: types.optional(ActiveTableInfoModel, {}),
-    GamePokerModal: types.optional(GamePokerModalsModel, {}),
     openTables: types.optional(types.array(types.number), [1]),
     tableIds: types.optional(types.array(types.string), []),
   })
-  .views(pokerTableTabsViews)
-  .actions(pokerTableTabsActions)
+  .views(pokerTableMainViews)
+  .actions(pokerTableMainActions)
 
-export interface PokerTableTabs extends Instance<typeof PokerTableTabsModel> {}
+export interface PokerTableMain extends Instance<typeof PokerTableMainModel> {}

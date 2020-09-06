@@ -6,7 +6,8 @@ import { HomeCashGamesTablesListModel } from '../home-cash-games/home-cash-games
 import { HomeTourneysListModel } from '../home-tourneys/home-tourneys-list-list'
 import { HomeTourneysDetailsModel } from '../home-tourneys/home-tourneys-details'
 
-import { PokerTableTabsModel } from '../poker-table-tabs/poker-table-tabs'
+import { PokerModalsModel } from '../poker-modals/poker-modals'
+import { PokerTableMainModel } from '../poker-table-main/poker-table-main'
 
 import config from '@config'
 
@@ -143,13 +144,14 @@ const rootStoreProps = {
   HomeTourneysList: types.optional(HomeTourneysListModel, {}),
   HomeTourneysDetails: types.optional(HomeTourneysDetailsModel, {}),
 
-  PokerTableTabs: types.optional(PokerTableTabsModel, {}),
+  PokerModals: types.optional(PokerModalsModel, {}),
+  PokerTableMain: types.optional(PokerTableMainModel, {}),
 }
 
 const rootStoreViews = (self) => ({
 
   get isAppReady() {
-    return self.isInternetConnected && self.isAppLoaded && self.PokerTableTabs.areAllTablesReady
+    return self.isInternetConnected && self.isAppLoaded && self.PokerTableMain.areAllTablesReady
   },
 
   get redirectRoute() {

@@ -12,7 +12,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
   observer(props => {
     const { tableId, visible, maxValue, minValue, duration, onCloseModal, onRaisePress } = props
     const store = useStores()
-    const gameTable = tableId && store.PokerTableTabs.GameTables.get(tableId)
+    const gameTable = tableId && store.PokerTableMain.GameTables.get(tableId)
     const raiseStep = gameTable ? gameTable.bigBlind || 1 : 1
     const [raiseValue, setRaiseValue] = useState(minValue)
     const [editEnabled, setEditEnabled] = useState(false)

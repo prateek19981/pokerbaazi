@@ -18,7 +18,7 @@ const GamePokerModalsCommonModel = types.model('GamePokerModalsCommon').props({
   isVisible: false,
 })
 
-export const GamePokerModalsModel = types
+export const PokerModalsModel = types
   .model('GamePokerModals')
   .props({
     showThemeSettings: false,

@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
     zIndex: 1,
   },
 
-  TableTabs: {
+  PokerTableTabs: {
     position: 'absolute',
     top: -9 * Device.tableScale + Device.insetTop,
     left: '50%',
@@ -53,7 +53,7 @@ export const styles = StyleSheet.create({
     padding: 0,
   },
 
-  TableTabsButton: {
+  PokerTableTabsButton: {
     width: 104 * Device.tableScale,
     height: 72 * Device.tableScale,
     alignItems: 'center',
@@ -61,27 +61,27 @@ export const styles = StyleSheet.create({
     marginHorizontal: -13,
   },
 
-  TableTabsButtonImage: {
+  PokerTableTabsButtonImage: {
     position: 'absolute',
     width: '100%',
     height: '100%',
   },
 
-  TableTabsButtonTitle: {
+  PokerTableTabsButtonTitle: {
     lineHeight: 76 * Device.tableScale,
     color: colors.palette.whiteFF,
     fontSize: 12 * Device.tableScale,
     paddingLeft: 6,
   },
 
-  TableTabsButtonJoinTitle: {
+  PokerTableTabsButtonJoinTitle: {
     lineHeight: 10 * Device.tableScale,
     color: colors.palette.whiteFF,
     fontSize: 10 * Device.tableScale,
     paddingLeft: 6,
   },
 
-  TableTabsButtonJoinIcon: {
+  PokerTableTabsButtonJoinIcon: {
     color: colors.palette.whiteFF,
     lineHeight: 14 * Device.tableScale,
     fontSize: 14 * Device.tableScale,

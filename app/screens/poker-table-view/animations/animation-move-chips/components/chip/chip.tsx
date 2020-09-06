@@ -3,6 +3,7 @@ import { Animated, Text, View } from 'react-native'
 import { chipWidth, styles, textWidth } from './chip.style'
 import { convertNumberToCommasKLC } from '@utils'
 import ChipIcon from './assets/chip.svg'
+import { AnimatedPoint } from '../../../../import/get-player-points'
 
 const {
   add,
@@ -13,14 +14,9 @@ const {
 
 type AnimatedValue = Animated.AnimatedInterpolation | Animated.AnimatedValue
 
-interface Position {
-  x: AnimatedValue,
-  y: AnimatedValue
-}
-
 interface Props {
-  position?: Position
-  positionBank: Position
+  position?: AnimatedPoint
+  positionBank: AnimatedPoint
   animatedBet?: AnimatedValue // 0 - 2
   animatedBank?: AnimatedValue // 0 - 1
   animatedChipMoving?: AnimatedValue // 0 - 1

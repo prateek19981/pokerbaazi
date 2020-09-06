@@ -511,7 +511,7 @@ export const tableActions = self => {
     try {
       const res = yield self.env.lobbyConnector.getSimilarTable(self.roomId, self.gameType, self.lobbyId)
       if (res) {
-        return yield self.rootStore.PokerTableTabs.createGameTableConnection(
+        return yield self.rootStore.PokerTableMain.createGameTableConnection(
           res.id,
           res.tournamentId,
           +res.serverId,

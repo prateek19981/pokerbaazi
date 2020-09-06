@@ -4,17 +4,17 @@ import images from './assets'
 import { styles } from './animation-dealer.styles'
 import { PlayerPoints } from '../../import/get-player-points'
 
-interface Props {
+interface AnimationDealerProps {
   ref?: Ref<{
-    show: any
-    hide: any
+    show: (time: number, seats: number) => void
+    hide: (time: number, callback: any) => void
   }>,
   points: PlayerPoints
 }
 
 const DURATION = 200
 
-export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
+export const AnimationDealer: React.FunctionComponent<AnimationDealerProps> = memo(forwardRef((props: AnimationDealerProps, ref) => {
   const { points } = props
   const { current: dealer } = useRef<Animated.Value>(new Animated.Value(0))
   const toggleRef = useRef(1)
@@ -61,7 +61,7 @@ export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((
     show, hide
   }))
 
-  return points.dealer.map((point, key) => {
+  const dealerIcons = points.dealer.map((point, key) => {
     const opacity = opacitys[key]
     return (
       <Animated.Image
@@ -70,12 +70,18 @@ export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((
           opacity,
           transform: [
             { translateX: point.x },
-            { translateY: point.y }
-          ]
+            { translateY: point.y },
+          ],
         }]}
         source={images.dealerMark}
       />
     )
   })
+
+  return (
+    <>
+      {dealerIcons}
+    </>
+  )
 
 }))

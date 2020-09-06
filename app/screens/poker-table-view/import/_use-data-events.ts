@@ -1,6 +1,4 @@
 import { useCallback, useRef, useState } from 'react'
-import isArray from 'lodash/isArray'
-import toLower from 'lodash/toLower'
 
 const useRefs = (initialValue = []) => {
   const refs = useRef(initialValue).current
@@ -27,7 +25,7 @@ interface UserActions {
   raised?: { max: number; min: number }
 }
 
-export const useDataEvents = ({ table, userId }) => {
+export const _useDataEvents = ({ table, userId }) => {
   const [showUserActions, setShowUserActions] = useState<boolean>(false)
   const [showUserRaiseAction, setShowUserRaiseAction] = useState<boolean>(false)
   const seatId = useRef<number>(-1)
@@ -117,13 +115,13 @@ export const useDataEvents = ({ table, userId }) => {
 
   const onBetChips = chips => {
     if (moveChipsRef.current) {
-      moveChipsRef.current.betChips(0, isArray(chips) ? chips : [chips])
+      moveChipsRef.current.betChips(0, Array.isArray(chips) ? chips : [chips])
     }
   }
 
   const onShowStaticChips = chips => {
     if (moveChipsRef.current) {
-      moveChipsRef.current.betChips(null, isArray(chips) ? chips : [chips])
+      moveChipsRef.current.betChips(null, Array.isArray(chips) ? chips : [chips])
     }
   }
 
@@ -148,7 +146,7 @@ export const useDataEvents = ({ table, userId }) => {
 
   const onLastUserTurnDetails = ({ currentUserActionInfo }) => {
     if (currentUserActionInfo) {
-      const lastUserTurnAction = toLower(currentUserActionInfo.lastUserTurnAction)
+      const lastUserTurnAction = currentUserActionInfo.lastUserTurnAction.toLowerCase()
 
       playerBadgesRefs.get(currentUserActionInfo.seatId).setTurn(0, lastUserTurnAction)
 
@@ -182,16 +180,16 @@ export const useDataEvents = ({ table, userId }) => {
     { eventName: 'playerStateChange', handler: onPlayerStateChange },
     { eventName: 'showSpinner', handler: userTurnRemainingTimeHandler },
     { eventName: 'revealCards', handler: params => onOpenCards(0, params) },
-    { eventName: 'showStaticTableCards', handler: params => onOpenCards(null, params) },
-    { eventName: 'showWinning', handler: onShowWinning },
-    { eventName: 'resetGameTableConfig', handler: onResetGameTableConfig },
-    { eventName: 'shiftSeats', handler: onShiftSeats },
-    { eventName: 'resetUserActionBadge', handler: onResetUserActionBadge },
-    { eventName: 'initialCaption', handler: onInitialCaption },
+    // { eventName: 'showStaticTableCards', handler: params => onOpenCards(null, params) },
+    // { eventName: 'showWinning', handler: onShowWinning },
+    // { eventName: 'resetGameTableConfig', handler: onResetGameTableConfig },
+    // { eventName: 'shiftSeats', handler: onShiftSeats },
+    // { eventName: 'resetUserActionBadge', handler: onResetUserActionBadge },
+    // { eventName: 'initialCaption', handler: onInitialCaption },
     { eventName: 'tableChips', handler: onBetChips },
-    { eventName: 'showStaticChips', handler: onShowStaticChips },
-    { eventName: 'collectChips', handler: onCollectChips },
-    { eventName: 'potSplitAnimation', handler: onPotSplitAnimation },
+    // { eventName: 'showStaticChips', handler: onShowStaticChips },
+    // { eventName: 'collectChips', handler: onCollectChips },
+    // { eventName: 'potSplitAnimation', handler: onPotSplitAnimation },
   ]
 
   return {

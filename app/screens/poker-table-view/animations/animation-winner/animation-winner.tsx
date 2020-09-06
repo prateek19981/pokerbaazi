@@ -208,71 +208,69 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
   )
 })
 
-export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = memo(
-  forwardRef((props, ref) => {
-    const { points } = props
-    const [amounts, setAmounts] = useState([])
+export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = memo(forwardRef((props, ref) => {
+  const { points } = props
+  const [amounts, setAmounts] = useState([])
 
-    const metadata = useMemo(() => points.winner.map(
-      (point, id) => ({
-        id,
-        point,
-        visible: new Animated.Value(0)
-      })), [points])
+  const metadata = useMemo(() => points.winner.map(
+    (point, id) => ({
+      id,
+      point,
+      visible: new Animated.Value(0),
+    })), [points])
 
-    const reset = () => {
-      metadata.forEach((meta) => {
-        if (meta.visible) {
-          meta.visible.stopAnimation()
-          meta.visible.setValue(0)
+  const reset = () => {
+    metadata.forEach((meta) => {
+      if (meta.visible) {
+        meta.visible.stopAnimation()
+        meta.visible.setValue(0)
+      }
+    })
+    setAmounts([])
+  }
+
+  const start = (time, winners) => {
+    const anims = []
+    const newAmount = [...amounts]
+    winners.forEach((winner, index) => {
+      const meta = metadata[index]
+      if (meta) {
+        points.shiftPoint(winner.seatId, meta.point)
+        newAmount[meta.id] = winner.amount
+        if (time < DURATION) {
+          meta.visible.setValue(MAX_RANGE * (time / DURATION))
+          anims.push(
+            Animated.timing(meta.visible, {
+              toValue: MAX_RANGE,
+              duration: Math.max(DURATION - time, 0),
+              useNativeDriver: true,
+            }),
+          )
         }
-      })
-      setAmounts([])
-    }
+      }
+    })
+    setAmounts(newAmount)
+    requestAnimationFrame(() => {
+      Animated.parallel(anims).start()
+    })
+  }
 
-    const start = (time, winners) => {
-      const anims = []
-      const newAmount = [...amounts]
-      winners.forEach((winner, index) => {
-        const meta = metadata[index]
-        if (meta) {
-          points.shiftPoint(winner.seatId, meta.point)
-          newAmount[meta.id] = winner.amount
-          if (time < DURATION) {
-            meta.visible.setValue(MAX_RANGE * (time / DURATION))
-            anims.push(
-              Animated.timing(meta.visible, {
-                toValue: MAX_RANGE,
-                duration: Math.max(DURATION - time, 0),
-                useNativeDriver: true,
-              })
-            )
-          }
-        }
-      })
-      setAmounts(newAmount)
-      requestAnimationFrame(() => {
-        Animated.parallel(anims).start()
-      })
-    }
+  useImperativeHandle(ref, () => ({ start, reset }))
 
-    useImperativeHandle(ref, () => ({ start, reset }))
+  const components = useMemo(() => {
+    return metadata.map((meta) => {
+      const amount = amounts[meta.id]
+      return (
+        <Winner
+          key={meta.id}
+          point={meta.point}
+          visible={meta.visible}
+          amount={amount}
+        />
+      )
 
-    const components = useMemo(() => {
-      return metadata.map((meta) => {
-        const amount = amounts[meta.id]
-        return (
-          <Winner
-            key={meta.id}
-            point={meta.point}
-            visible={meta.visible}
-            amount={amount}
-          />
-        )
+    })
+  }, [metadata, amounts])
 
-      })
-    }, [metadata, amounts])
-
-    return (<>{components}</>)
-  })
-)
+  return (<>{components}</>)
+}))
