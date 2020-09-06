@@ -200,8 +200,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <AnimationMoveChips
           ref={chipRef}
           points={points}
-          // userPositions={userPositions}
-          // bankPosition={bankPosition}
         />
         <AnimationOpenCards ref={cardsBetRef}/>
         <AnimationWinner
@@ -328,10 +326,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 onPress={() => chipRef.current.winChips(0, [{
-                  userPositionId: 3,
+                  seatId: 3,
                   amount: 700,
                 }, {
-                  userPositionId: 0,
+                  seatId: 0,
                   amount: 400,
                 }], 1)}
                 containerStyle={styles.ButtonContainer}
@@ -341,10 +339,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 onPress={() => chipRef.current.winChips(0, [{
-                  userPositionId: 1,
+                  seatId: 1,
                   amount: 300,
                 }, {
-                  userPositionId: 5,
+                  seatId: 5,
                   amount: 1700,
                 }], 0)}
                 containerStyle={styles.ButtonContainer}

@@ -1,8 +1,6 @@
 import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated } from 'react-native'
 import { PlayerPoints } from '../../import/get-player-points'
-import get from 'lodash/get'
-import keyBy from 'lodash/keyBy'
 
 import { Chip } from './components/chip/chip'
 import { styles } from './animation-move-chips.style'
@@ -174,15 +172,18 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
     const winChips = (time, positionsAmounts = []) => {
       const newChipsAmounts = [...chipsAmounts]
 
-      const keys = keyBy(positionsAmounts, 'seatId')
+      const keys = positionsAmounts.reduce((previous, item) => {
+        previous[item.seatId] = item
+        return previous
+      }, {})
       // set active chips
 
       chipsActivity.forEach((value, index) => {
-        const winPosition = get(keys, index, null)
+        const winPosition = keys[index] || null
         value.setValue(winPosition ? 1 : 0)
         chipsBet[index].setValue(winPosition ? 1 : 0)
 
-        newChipsAmounts[index] = get(winPosition, 'amount', 0)
+        newChipsAmounts[index] = (winPosition && winPosition.amount) || 0
       })
 
       setChipsAmounts(newChipsAmounts)
@@ -233,8 +234,8 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
     })
 
     const stacksComponents = useMemo(() => stacks.activity.map((isActive, index) => {
-      const amount = get(stacks.amounts, index, 0)
-      const currentBankPosition = get(stacks.positions, index, 0)
+      const amount = stacks.amounts[index] || 0
+      const currentBankPosition = stacks.positions[index] || 0
 
       return (
         <Chip
@@ -249,9 +250,9 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
     }), [animatedBank, stacks.activity, stacks.amounts, stacks.positions])
 
     const chipsComponents = useMemo(() => chipsActivity.map((isActive, index) => {
-      const position = get(userPositions, index, { x: 0, y: 0 })
-      const amount = get(chipsAmounts, index, 0)
-      const bet = get(chipsBet, index, 0)
+      const position = userPositions[index] || { x: new Animated.Value(0), y: new Animated.Value(0) }
+      const amount = chipsAmounts[index] || 0
+      const bet = chipsBet[index] || 0
 
       return (
         <Chip
