@@ -43,7 +43,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
   setTables,
 }) => {
   const TAB_WITH = windowWidth / state.routes.length
-  const rootStore = useStores()
+  const store = useStores()
 
   return (
     <View>
@@ -114,10 +114,10 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
         })}
       </CardView>
       <FilterButtons
-        filterOfTourney={rootStore.TourneyStore.tourney.filterDetails}
-        filterDetails={rootStore.CashGameStore.groups.filterDetails}
+        filterOfTourney={store.HomeTourneysList.filterDetails}
+        filterDetails={store.HomeCashGamesGroups.filterDetails}
       />
-      <TinyCarousel />
+      <TinyCarousel/>
     </View>
   )
 }

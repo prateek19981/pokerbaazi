@@ -20,7 +20,7 @@ export const TabSatellites: React.FunctionComponent<TabSatellitesProps> = (props
   const [count, toggleItemVisiblity] = useState(0)
 
   const store = useStores()
-  const tourney = store.TourneyStore.tourney
+  const tourney = store.HomeTourneysList
   const { isLoading, satelliteList, fetch, isTimeoutError } = tourney
 
   useEffect(() => {

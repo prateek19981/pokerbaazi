@@ -37,9 +37,9 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
   const navigation = useNavigation()
   const store = useStores()
 
-  const filter = store.TourneyStore.tourney.filterDetails
-  const applyFilter = store.TourneyStore.tourney.filterDetails.applyFilter
-  const resetFilter = store.TourneyStore.tourney.filterDetails.resetFilter
+  const filter = store.HomeTourneysList.filterDetails
+  const applyFilter = store.HomeTourneysList.filterDetails.applyFilter
+  const resetFilter = store.HomeTourneysList.filterDetails.resetFilter
 
   const animCurrentSection = useRef(new Animated.Value(0)).current
   const [form, setForm] = useState(cloneDeep(filter))

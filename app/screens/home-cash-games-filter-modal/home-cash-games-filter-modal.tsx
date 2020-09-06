@@ -36,9 +36,9 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
   const navigation = useNavigation()
   const store = useStores()
 
-  const filter = store.CashGameStore.groups.filterDetails
-  const applyFilter = store.CashGameStore.groups.filterDetails.applyFilter
-  const resetFilter = store.CashGameStore.groups.filterDetails.resetFilter
+  const filter = store.HomeCashGamesGroups.filterDetails
+  const applyFilter = store.HomeCashGamesGroups.filterDetails.applyFilter
+  const resetFilter = store.HomeCashGamesGroups.filterDetails.resetFilter
 
   const animCurrentSection = useRef(new Animated.Value(0)).current
   const [form, setForm] = useState(cloneDeep(filter))

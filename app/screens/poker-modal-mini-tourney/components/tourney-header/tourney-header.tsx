@@ -12,7 +12,7 @@ const cup = require('./assets/cup.png')
 export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props => {
   const store = useStores()
 
-  const MainTourneyDetails = store.TourneyStore.MainTourneyDetails
+  const MainTourneyDetails = store.HomeTourneysDetails
   const lateRegEndTime = MainTourneyDetails.lateRegEndTime
 
   const { ranking = '-', level = 9, playersEliminated = 5, bountyCollected = 0 } = props

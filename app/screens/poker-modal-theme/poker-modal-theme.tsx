@@ -64,8 +64,8 @@ export const PokerModalTheme: Component = observer(() => {
     await Storage.save('themeItemsList', themeItemsList, true)
     await Storage.save('cardsItemsList', cardsItemsList, true)
     await Storage.save('cardBackItemsList', cardBackItemsList, true)
-    store.OpenGameTables.GamePokerModal.showThemeSettings &&
-    store.OpenGameTables.GamePokerModal.setShowThemeSettings(false)
+    store.PokerTableTabs.GamePokerModal.showThemeSettings &&
+    store.PokerTableTabs.GamePokerModal.setShowThemeSettings(false)
   }
 
   const resetThemes = async () => {
@@ -219,12 +219,12 @@ export const PokerModalTheme: Component = observer(() => {
 
   return (
     <SwipeModal
-      isVisible={store.OpenGameTables.GamePokerModal.showThemeSettings}
+      isVisible={store.PokerTableTabs.GamePokerModal.showThemeSettings}
       onBackdropPress={() => {
-        store.OpenGameTables.GamePokerModal.setShowThemeSettings(false)
+        store.PokerTableTabs.GamePokerModal.setShowThemeSettings(false)
       }}
       onModalHide={() => {
-        store.OpenGameTables.GamePokerModal.setShowThemeSettings(false)
+        store.PokerTableTabs.GamePokerModal.setShowThemeSettings(false)
       }}
       showHeader={false}
       containerStyle={styles.Modal}

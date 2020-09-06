@@ -1,9 +1,6 @@
 import { types } from 'mobx-state-tree'
 
-/**
- * Cash games list item model.
- */
-export const CashGamesItemModel = types.model('CashGamesItem', {
+export const HomeCashGamesListItemModel = types.model('HomeCashGamesListItemModel', {
   id: types.identifier,
   gameId: 0,
   coinType: 0,

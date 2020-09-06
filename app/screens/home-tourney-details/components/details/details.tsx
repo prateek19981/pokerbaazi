@@ -9,7 +9,7 @@ import { getMoneyValue } from '../../../../utils/currency'
 import { getDateDiff } from '../../../../utils/date'
 
 import { styles } from './details.styles'
-import { Icon, colors } from '@theme'
+import { colors, Icon } from '@theme'
 
 const moneyIcon = require('../../assets/money.png')
 const gobletIcon = require('../../assets/goblet.png')
@@ -27,10 +27,10 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   const [isMount, setMount] = useState(false)
   const navigation = useNavigation()
 
-  const MainTourneyDetails = store.TourneyStore.MainTourneyDetails
-  const isLoading = store.TourneyStore.MainTourneyDetails.isLoading
+  const MainTourneyDetails = store.HomeTourneysDetails
+  const isLoading = store.HomeTourneysDetails.isLoading
 
-  const tourneyStartTime = store.TourneyStore.MainTourneyDetails.tourneyStartTime
+  const tourneyStartTime = store.HomeTourneysDetails.tourneyStartTime
   const [remainsDays, remainsHours, remainsMins] = getDateDiff(tourneyStartTime, Date.now())
 
   const reBuyInCount = MainTourneyDetails.rebuyInCount === 9999 ? 'Unlimited' : MainTourneyDetails.rebuyInCount

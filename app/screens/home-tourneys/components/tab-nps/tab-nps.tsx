@@ -16,13 +16,13 @@ export interface TabNpsProps {
 }
 
 export const TabNps: React.FunctionComponent<TabNpsProps> = (props) => {
-  // const { someStore } = useStores()
+  // const { store } = useStores()
   const isFocused = useIsFocused()
   const [pullToRefresh, setPullToRefresh] = useState(false)
   const [count, toggleItemVisiblity] = useState(0)
 
   const store = useStores()
-  const tourney = store.TourneyStore.tourney
+  const tourney = store.HomeTourneysList
   const { isLoading, npsList, fetch, isTimeoutError } = tourney
 
   useEffect(() => {

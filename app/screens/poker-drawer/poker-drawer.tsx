@@ -31,9 +31,9 @@ const stepAwayItems = {
 
 export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(props => {
   const { navigation } = props
-  const rootStore = useStores()
-  const table = rootStore.OpenGameTables.GameTables.get(rootStore.OpenGameTables.activeGameTableInfo.tableId)
-  const activeGameTableId = rootStore.OpenGameTables.activeGameTableInfo.tableId
+  const store = useStores()
+  const table = store.PokerTableTabs.GameTables.get(store.PokerTableTabs.activeGameTableInfo.tableId)
+  const activeGameTableId = store.PokerTableTabs.activeGameTableInfo.tableId
   const [isShowDropDown, triggerDropDown] = useState(false)
   const isTournament = false
   const isOFC = false
@@ -55,13 +55,13 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   const exitTableHandler = async () => {
     navigation.closeDrawer()
     try {
-      const tableId = toJS(rootStore.OpenGameTables.activeGameTableInfo.tableId)
-      const tableIndex = toJS(rootStore.OpenGameTables.activeGameTableInfo.tableIndex)
+      const tableId = toJS(store.PokerTableTabs.activeGameTableInfo.tableId)
+      const tableIndex = toJS(store.PokerTableTabs.activeGameTableInfo.tableIndex)
       if (tableId) {
-        const table = rootStore.OpenGameTables.GameTables.get(tableId)
+        const table = store.PokerTableTabs.GameTables.get(tableId)
         table && (await table.quit())
-        rootStore.OpenGameTables.removeGameTableConnection(Number(tableId))
-        if (rootStore.OpenGameTables.openTables.length > 1) rootStore.OpenGameTables.removeOpenTables(tableIndex)
+        store.PokerTableTabs.removeGameTableConnection(Number(tableId))
+        if (store.PokerTableTabs.openTables.length > 1) store.PokerTableTabs.removeOpenTables(tableIndex)
         else navigation.navigate('LobbyNavigator')
       }
     } catch (error) {
@@ -71,7 +71,7 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
 
   const onThemeSettingsPress = () => {
     navigation.closeDrawer()
-    rootStore.OpenGameTables.GamePokerModal.setShowThemeSettings(true)
+    store.PokerTableTabs.GamePokerModal.setShowThemeSettings(true)
   }
 
   const leaveSeatHandler = () => {
@@ -81,13 +81,13 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
 
   const onTableSettingsPress = () => {
     navigation.closeDrawer()
-    rootStore.OpenGameTables.GamePokerModal.setShowTableSettings(true)
+    store.PokerTableTabs.GamePokerModal.setShowTableSettings(true)
     // showTableSettings && showTableSettings()
   }
 
   const onTopUpPress = () => {
     navigation.closeDrawer()
-    rootStore.OpenGameTables.GamePokerModal.setShowTopup(true)
+    store.PokerTableTabs.GamePokerModal.setShowTopup(true)
   }
 
   const updateStepAwayData = (type, sitOut: boolean) => {
@@ -119,12 +119,12 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
       edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
     >
       <TouchableOpacity style={styles.UserInfoContainer} onPress={() => {}}>
-        <IconAvatar style={styles.AvatarImage} icon={rootStore.UserInfoStore.avatarImage} />
+        <IconAvatar style={styles.AvatarImage} icon={store.avatarImage}/>
         <View style={styles.UserDetails}>
-          <Text style={styles.UserNickname}>{rootStore.UserInfoStore.userNickname}</Text>
+          <Text style={styles.UserNickname}>{store.userNickname}</Text>
           <View style={styles.UserLevel}>
-            <Image style={styles.UserLevelIcon} source={userLevel} />
-            <Text style={styles.UserLevelText}>{rootStore.UserInfoStore.userLevel}</Text>
+            <Image style={styles.UserLevelIcon} source={userLevel}/>
+            <Text style={styles.UserLevelText}>{store.userLevel}</Text>
           </View>
         </View>
         <View style={styles.ProfileArrow}>

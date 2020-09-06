@@ -8,17 +8,18 @@ import { UserProfitModel } from './user-profit'
 import { RoomConfigModel } from './room-config'
 import { UserActionModel } from './user-action'
 import { ThemeEngineDetailsModel } from './theme-engine'
-import { tableActions } from './game-table.actions'
-import { tableViews } from './game-table.views'
 import { TournamentMessageDetailsModel } from './tournament-message-details'
 import { UserGameStatisticsDetailsModel } from './user-game-statistics'
 import { TableAnimationEvent } from './table-animation-event'
+import { tableActions } from './game-table.actions'
+import { tableViews } from './game-table.views'
+import { withRootStore } from '../extensions/with-root-store'
+import { withEnvironment } from '../extensions/with-environment'
 
-/**
- * All the states required for the game table.
- */
 export const GameTableModel = types
   .model('GameTable')
+  .extend(withEnvironment)
+  .extend(withRootStore)
   .props({
     /**
      * Unique identifier for a model.

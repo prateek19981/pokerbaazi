@@ -49,7 +49,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
   const [isShowReconnectingLoader] = useState(false)
   const store = useStores()
 
-  const { isTimeoutError } = store.CashGameStore.groups
+  const { isTimeoutError } = store.HomeCashGamesGroups
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
@@ -90,12 +90,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
         title={customProps.title}
         showTitleDropDown
       />
-      <FilterButtons filterDetails={store.CashGameStore.groups.filterDetails} />
+      <FilterButtons filterDetails={store.HomeCashGamesGroups.filterDetails}/>
       <View style={styles.ListContainer}>
         {
           isTimeoutError
-            ? (<InternetError connectionStatus={() => {}} />)
-            : (<List connected={!isShowReconnectingLoader} groups={store.CashGameStore.groups} />)
+            ? (<InternetError connectionStatus={() => {}}/>)
+            : (<List connected={!isShowReconnectingLoader} groups={store.HomeCashGamesGroups}/>)
         }
       </View>
     </View>

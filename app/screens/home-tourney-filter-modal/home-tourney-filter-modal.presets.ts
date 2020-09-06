@@ -1,4 +1,4 @@
-import { SortByEnum } from '../../models/tourneys/tourney-list/filter'
+import { SortByEnum } from '../../models/home-tourneys/home-tourneys-list-filter'
 
 export const _formatFilterValues = [
   {

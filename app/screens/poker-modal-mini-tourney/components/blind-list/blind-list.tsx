@@ -10,7 +10,7 @@ export interface GameTableBlindListProps {
 
 export const BlindList: Component<GameTableBlindListProps> = () => {
   const store = useStores()
-  const stakeDetails = store.TourneyStore.MainTourneyDetails.stakeDetails
+  const stakeDetails = store.HomeTourneysDetails.stakeDetails
 
   const addKLC = (value: number) => {
     const result = value.toString()

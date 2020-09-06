@@ -1,17 +1,19 @@
-import { flow, getParent, types } from 'mobx-state-tree'
-import { TourneyItemModel } from './item'
-import { Tourneys } from '../tourneys'
-import { lobbyType, tourneyType } from '../../constants'
-import { defaultFilterValues, TourneyFilterModel } from './filter'
+import { flow, types } from 'mobx-state-tree'
+import { HomeTourneysListItemModel } from './home-tourneys-list-item'
+// import { Tourneys } from '../tourneys'
+import { lobbyType, tourneyType } from '../constants'
+import { defaultFilterValues, HomeTourneysFilterModel } from './home-tourneys-list-filter'
+import { withEnvironment } from '../extensions/with-environment'
 
 /**
  * Tourney group list model.
  */
-export const TourneyListModel = types
+export const HomeTourneysListModel = types
   .model('TourneyList')
+  .extend(withEnvironment)
   .props({
-    list: types.optional(types.array(TourneyItemModel), []),
-    filterDetails: types.optional(TourneyFilterModel, defaultFilterValues),
+    list: types.optional(types.array(HomeTourneysListItemModel), []),
+    filterDetails: types.optional(HomeTourneysFilterModel, defaultFilterValues),
     isLoading: false,
     isTimeoutError: false,
   })
@@ -46,10 +48,6 @@ export const TourneyListModel = types
         return item.type.includes(tourneyType.special2)
       })
     },
-
-    get lobbyConnector() {
-      return getParent<Tourneys>(self).lobbyConnector
-    },
   }))
   .actions(self => {
     const setList = list => {
@@ -76,7 +74,7 @@ export const TourneyListModel = types
   })
   .actions(self => {
     const fetch = flow(function*() {
-      yield self.lobbyConnector.getTableGroupList(lobbyType.tourney, 1)
+      yield self.env.lobbyConnector.getTableGroupList(lobbyType.tourney, 1)
     })
 
     const subscribe = flow(function*() {
@@ -92,15 +90,15 @@ export const TourneyListModel = types
       }
 
       const unsubscribe = () => {
-        if (self.lobbyConnector) {
-          self.lobbyConnector.removeListener('tourneyGroupListResponse', groupListListener)
-          self.lobbyConnector.removeListener('refreshTourneyList', refreshTourneyListListener)
+        if (self.env.lobbyConnector) {
+          self.env.lobbyConnector.removeListener('tourneyGroupListResponse', groupListListener)
+          self.env.lobbyConnector.removeListener('refreshTourneyList', refreshTourneyListListener)
         }
       }
 
       try {
-        self.lobbyConnector.on('tourneyGroupListResponse', groupListListener)
-        self.lobbyConnector.on('refreshTourneyList', refreshTourneyListListener)
+        self.env.lobbyConnector.on('tourneyGroupListResponse', groupListListener)
+        self.env.lobbyConnector.on('refreshTourneyList', refreshTourneyListListener)
         yield fetch()
       } catch (err) {
         console.error('Error at getTourneyList: ', err)

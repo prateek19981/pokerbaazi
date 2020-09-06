@@ -17,7 +17,7 @@ export interface TablesScreenProps {
 export const Tables: React.FunctionComponent<TablesScreenProps> = observer(() => {
   const store = useStores()
 
-  const tableList = store.TourneyStore.MainTourneyDetails.tableList
+  const tableList = store.HomeTourneysDetails.tableList
 
   const renderItem = useCallback((item) => {
     const [skip, tableNumber] = typeof item.tableName === 'string'

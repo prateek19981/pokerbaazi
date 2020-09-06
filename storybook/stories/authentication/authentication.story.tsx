@@ -1,13 +1,12 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
 import { storiesOf } from '@storybook/react-native'
-import { Story, UseCase } from '../../views'
-import { Keyboard, StyleSheet, Text, View, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+import { Story } from '../../views'
+import { StyleSheet, Text, View, ViewStyle } from 'react-native'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView } from '@components'
 import { useStores } from '@models'
-import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA } from '../../../app/utils/store-user-data'
+// import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA } from '../../../app/utils/store-user-data'
 import { validate } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -60,7 +59,7 @@ const Authentication: React.FunctionComponent = observer(() => {
 
   useEffect(() => {
     (async () => {
-      const userData = await getLastUserDataAsync(SECURE_STORAGE_USER_DATA)
+      const userData = await store.getLastUserDataAsync()
       setEmailMobileUsername(userData.username || '')
       setPassword(userData.password || '')
       setErrorMsgForEmailMobileUsername('')

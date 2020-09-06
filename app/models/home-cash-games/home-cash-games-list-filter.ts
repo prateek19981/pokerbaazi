@@ -23,10 +23,7 @@ export const defaultFilterValues = {
   totalFilterCount: 0,
 }
 
-/**
- * Cash games group filter model.
- */
-export const CashGamesGroupFilterModel = types
+export const HomeCashGamesListFilterModel = types
   .model('CashGamesGroupFilter', {
     sortBy: types.enumeration<SortByEnum>(Object.values(SortByEnum)),
     gameType: types.model('GameType', {

@@ -17,7 +17,7 @@ export const PokerModalTopup: Component = observer(() => {
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const navigation = useNavigation()
   const store = useStores()
-  const table = store.OpenGameTables.get(store.OpenGameTables.activeGameTableInfo.tableId)
+  const table = store.PokerTableTabs.get(store.PokerTableTabs.activeGameTableInfo.tableId)
   const { topUpLoad, balance, minBuyIn, maxBuyIn, bigBlind } = table || {}
   const [sliderContent, setSliderContent] = useState(minBuyIn || 0)
 
@@ -29,7 +29,7 @@ export const PokerModalTopup: Component = observer(() => {
 
   const onPressTopUp = async () => {
     await table.topUpUserChips(Number(sliderContent))
-    store.OpenGameTables.GamePokerModal.showTopup && store.OpenGameTables.GamePokerModal.setShowTopup(false)
+    store.PokerTableTabs.GamePokerModal.showTopup && store.PokerTableTabs.GamePokerModal.setShowTopup(false)
   }
 
   const setSliderValue = (value: number) => {
@@ -46,19 +46,19 @@ export const PokerModalTopup: Component = observer(() => {
     }
   }
   useEffect(() => {
-    if (store.OpenGameTables.GamePokerModal.showTopup && table) {
+    if (store.PokerTableTabs.GamePokerModal.showTopup && table) {
       table.getUserTopUpAvailability(table.seatId)
     }
-  }, [table, store.OpenGameTables.GamePokerModal.showTopup])
+  }, [table, store.PokerTableTabs.GamePokerModal.showTopup])
 
   return (
     <SwipeModal
-      isVisible={store.OpenGameTables.GamePokerModal.showTopup}
+      isVisible={store.PokerTableTabs.GamePokerModal.showTopup}
       onBackdropPress={() => {
-        store.OpenGameTables.GamePokerModal.setShowTopup(false)
+        store.PokerTableTabs.GamePokerModal.setShowTopup(false)
       }}
       onModalHide={() => {
-        store.OpenGameTables.GamePokerModal.setShowTopup(false)
+        store.PokerTableTabs.GamePokerModal.setShowTopup(false)
       }}
       showHeader={false}
       containerStyle={{ justifyContent: 'flex-end' }}
@@ -87,7 +87,7 @@ export const PokerModalTopup: Component = observer(() => {
                     activeOpacity={0.3}
                     style={styles.AddCashButton}
                     onPress={() => {
-                      store.OpenGameTables.GamePokerModal.showTopup && store.OpenGameTables.GamePokerModal.setShowTopup(false)
+                      store.PokerTableTabs.GamePokerModal.showTopup && store.PokerTableTabs.GamePokerModal.setShowTopup(false)
                       navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
                     }}
                   >

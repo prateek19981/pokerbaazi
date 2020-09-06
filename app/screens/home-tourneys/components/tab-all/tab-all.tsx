@@ -22,7 +22,7 @@ export const TabAll: React.FunctionComponent<LobbyExploreScreenProps> = observer
   const [loader, setLoader] = useState(false)
   const [pullToRefresh, setPullToRefresh] = useState(false)
   const store = useStores()
-  const tourney = store.TourneyStore.tourney
+  const tourney = store.HomeTourneysList
   const { isLoading, filterDetails, list, filteredList, fetch, isTimeoutError } = tourney
 
   useEffect(() => {

@@ -17,8 +17,8 @@ const getItemData = (item, isWinnerList) => {
 
 export const PrizeList: Component<GameTablePrizeListProps> = props => {
   const store = useStores()
-  const prizeList = store.TourneyStore.MainTourneyDetails.prizeList
-  const winnerList = store.TourneyStore.MainTourneyDetails.winnerList
+  const prizeList = store.HomeTourneysDetails.prizeList
+  const winnerList = store.HomeTourneysDetails.winnerList
 
   const isWinnerList = !!winnerList && !!winnerList.length
   const list = isWinnerList ? winnerList : prizeList

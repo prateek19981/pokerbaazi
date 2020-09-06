@@ -3,10 +3,9 @@ import { FlatList, Switch, Text, TouchableOpacity, View } from 'react-native'
 import { colors } from '@theme'
 import { RangeSlider, SwipeModal } from '@components'
 import { styles } from './poker-modal-settings.styles'
-import { getTableSettingsAsync, saveTableSettingsAsync, useStores } from '@models'
+import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
-const ASYNC_STORAGE_TABLE_SETTINGS = 'TABLE_SETTINGS'
 const data = [
   'Show Hand Strength',
   'Show Stack in BB',
@@ -47,14 +46,14 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
     })
     tableSettings.preFlop = preFlop
     tableSettings.postFlop = postFlop
-    await saveTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS, tableSettings)
-  }, [buttons, preFlop, postFlop])
+    await store.saveTableSettingsAsync(tableSettings)
+  }, [buttons, preFlop, postFlop, store])
 
   useEffect(() => {
     (async () => {
-      if (store.OpenGameTables.GamePokerModal.showTableSettings) {
+      if (store.PokerTableTabs.GamePokerModal.showTableSettings) {
         saveEnabled.current = true
-        const tableSettings = await getTableSettingsAsync(ASYNC_STORAGE_TABLE_SETTINGS)
+        const tableSettings = await store.loadTableSettingsAsync()
         if (tableSettings) {
           data.forEach(value => {
             buttons[value] && buttons[value][1](tableSettings[value])
@@ -69,7 +68,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
         }
       }
     })()
-  }, [store.OpenGameTables.GamePokerModal.showTableSettings, buttons, storeTableSettingsHandler])
+  }, [store, store.PokerTableTabs.GamePokerModal.showTableSettings, buttons, storeTableSettingsHandler])
 
   const toggle = item => {
     buttons[item][1](!buttons[item][0])
@@ -85,12 +84,12 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
   }
   return (
     <SwipeModal
-      isVisible={store.OpenGameTables.GamePokerModal.showTableSettings}
+      isVisible={store.PokerTableTabs.GamePokerModal.showTableSettings}
       onBackdropPress={() => {
-        store.OpenGameTables.GamePokerModal.setShowTableSettings(false)
+        store.PokerTableTabs.GamePokerModal.setShowTableSettings(false)
       }}
       onModalHide={() => {
-        store.OpenGameTables.GamePokerModal.setShowTableSettings(false)
+        store.PokerTableTabs.GamePokerModal.setShowTableSettings(false)
       }}
       showHeader={false}
       containerStyle={styles.Modal}

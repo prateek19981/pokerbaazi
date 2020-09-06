@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { FunctionComponent } from 'react'
-import { FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
+import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './home-tourney-blinds-modal.styles'
 import { addKLCToNumber, Device } from '@utils'
@@ -16,7 +16,7 @@ export interface MainTourneyBlindsModalProps {
 
 export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalProps> = observer(() => {
   const store = useStores()
-  const stakeDetails = store.TourneyStore.MainTourneyDetails.stakeDetails
+  const stakeDetails = store.HomeTourneysDetails.stakeDetails
   const navigation = useNavigation()
 
   const addKLC = (value: number) => {

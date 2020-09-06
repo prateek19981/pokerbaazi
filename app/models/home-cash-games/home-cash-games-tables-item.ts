@@ -3,7 +3,7 @@ import { Instance, types } from 'mobx-state-tree'
 /**
  * Cash game table item model.
  */
-export const CashGamesTableItemModel = types.model('CashGamesTableItem').props({
+export const HomeCashGamesTablesItemModel = types.model('HomeCashGamesTablesItemModel').props({
   id: 0,
   averageStack: 0,
   runItTwice: false,
@@ -21,6 +21,6 @@ export const CashGamesTableItemModel = types.model('CashGamesTableItem').props({
   lobbyId: 1,
 })
 
-type CashGamesTableItemType = Instance<typeof CashGamesTableItemModel>
+type CashGamesTableItemType = Instance<typeof HomeCashGamesTablesItemModel>
 
 export interface CashGamesTableItem extends CashGamesTableItemType {}
