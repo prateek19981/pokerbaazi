@@ -61,9 +61,15 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
     onPress,
   } = props
   const { x, y } = points.playerImages[seatId]
+  const [user, setUser] = useState(null)
 
   const self = useRef({
     prevStatus: 'none',
+  }).current
+
+  const animated = useRef({
+    value: new Animated.Value(0),
+    time: 0,
   }).current
 
   const statuses = useRef({
@@ -112,13 +118,6 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
     }
   }, [self, statuses])
 
-  const animated = useRef({
-    value: new Animated.Value(0),
-    time: 0,
-  }).current
-
-  const [user, setUser] = useState(null)
-
   const toggleUser = useCallback((newUser) => {
     const toValue = newUser ? 1 : 0
 
@@ -163,7 +162,6 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
     setUser: onChangeUser,
     setStatus
   }))
-
 
   const anim = useMemo(() => {
     const visible = animated.value.interpolate({
@@ -231,7 +229,7 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
     <Animated.Image
       defaultSource={Device.isIOS ? sunFlare : null}
       source={sunFlare}
-      style={[styles.Container, styles.AvatarContainer, anim.background ]}
+      style={[styles.Container, styles.AvatarContainer, anim.background]}
     />
   ), [anim.background])
 
