@@ -189,9 +189,9 @@ const rootStoreActions = (self) => {
 
       if (result.kind === 'ok' && result.data) {
         const { authToken, userId } = result.data
-        yield self.loginConnector.getSocket(authToken)
+        yield self.env.loginConnector.getSocket(authToken)
 
-        const loginSocketResponse = yield self.loginConnector.authenticate(username, password)
+        const loginSocketResponse = yield self.env.loginConnector.authenticate(username, password)
 
         if (loginSocketResponse.sessionId) {
           self.setUserData(loginSocketResponse)

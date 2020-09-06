@@ -81,7 +81,7 @@ const App: React.FunctionComponent = observer(() => {
     const rootStore = (await setupRootStore(setRootStore)) as RootStore
     if (appState.current.match(/inactive|background/) && nextAppState === 'active') {
       rootStore.setAppLoaded(false)
-      const lobbySocket = await rootStore.lobbyConnector.getSocket()
+      const lobbySocket = await rootStore.env.lobbyConnector.getSocket()
       if (lobbySocket.connected) {
         rootStore.setAppLoaded(true)
         Array.from(rootStore.PokerTableTabs.GameTables.keys()).map(async ele => {

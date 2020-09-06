@@ -25,6 +25,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   /* BEGIN DEMO CODE */
 
+  const games = Array.from(store.PokerTableTabs.GameTables)
+  const table = games[index] || null
+
+  console.log(games, table, index)
+
   const getNewSeatId = () => Math.round(Math.random() * 7)
   const getPointId = () => Math.round(Math.random())
 
