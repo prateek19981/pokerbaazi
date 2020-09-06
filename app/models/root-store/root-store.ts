@@ -6,6 +6,7 @@ import { HomeCashGamesTablesListModel } from '../home-cash-games/home-cash-games
 import { HomeTourneysListModel } from '../home-tourneys/home-tourneys-list-list'
 import { HomeTourneysDetailsModel } from '../home-tourneys/home-tourneys-details'
 
+import { PokerModalsModel } from '../poker-modals/poker-modals'
 import { PokerTableTabsModel } from '../poker-table-tabs/poker-table-tabs'
 
 import config from '@config'
@@ -143,6 +144,7 @@ const rootStoreProps = {
   HomeTourneysList: types.optional(HomeTourneysListModel, {}),
   HomeTourneysDetails: types.optional(HomeTourneysDetailsModel, {}),
 
+  GamePokerModal: types.optional(PokerModalsModel, {}),
   PokerTableTabs: types.optional(PokerTableTabsModel, {}),
 }
 

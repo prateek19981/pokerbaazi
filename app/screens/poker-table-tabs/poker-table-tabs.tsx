@@ -134,7 +134,7 @@ export const PokerTableTabs: React.FunctionComponent<PokerTableTabsProps> = obse
       <TouchableOpacity
         style={styles.TableTopMenuButtonStat}
         onPress={() =>
-          store.PokerTableTabs.GamePokerModal.setShowGameStats({
+          store.PokerModals.setShowGameStats({
             tableId: store.PokerTableTabs.activeGameTableInfo.tableId,
             isVisible: true,
           })

@@ -51,7 +51,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
 
   useEffect(() => {
     (async () => {
-      if (store.PokerTableTabs.GamePokerModal.showTableSettings) {
+      if (store.PokerModals.showTableSettings) {
         saveEnabled.current = true
         const tableSettings = await store.loadTableSettingsAsync()
         if (tableSettings) {
@@ -68,7 +68,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
         }
       }
     })()
-  }, [store, store.PokerTableTabs.GamePokerModal.showTableSettings, buttons, storeTableSettingsHandler])
+  }, [store, store.PokerModals.showTableSettings, buttons, storeTableSettingsHandler])
 
   const toggle = item => {
     buttons[item][1](!buttons[item][0])
@@ -84,12 +84,12 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
   }
   return (
     <SwipeModal
-      isVisible={store.PokerTableTabs.GamePokerModal.showTableSettings}
+      isVisible={store.PokerModals.showTableSettings}
       onBackdropPress={() => {
-        store.PokerTableTabs.GamePokerModal.setShowTableSettings(false)
+        store.PokerModals.setShowTableSettings(false)
       }}
       onModalHide={() => {
-        store.PokerTableTabs.GamePokerModal.setShowTableSettings(false)
+        store.PokerModals.setShowTableSettings(false)
       }}
       showHeader={false}
       containerStyle={styles.Modal}

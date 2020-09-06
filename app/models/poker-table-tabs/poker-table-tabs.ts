@@ -1,9 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { GameTableModel } from '../poker-table-view'
-import { GamePokerModalsModel } from '../poker-modals/poker-modals'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
-import { Alert } from 'react-native'
 
 const ActiveTableInfoModel = types.model('ActiveTableInfo').props({
   tableId: '',
@@ -100,7 +98,7 @@ export const pokerTableTabsActions = self => {
       } else {
         setTableLoading(false)
         self.removeOpenTables(self.openTables.length - 1)
-        Alert.alert('Didn\'t find a similar table')
+        console.warn('Didn\'t find a similar table')
       }
     }
   })
@@ -144,7 +142,6 @@ export const PokerTableTabsModel = types
     isTableDomReady: false,
     GameTables: types.map(GameTableModel),
     activeGameTableInfo: types.optional(ActiveTableInfoModel, {}),
-    GamePokerModal: types.optional(GamePokerModalsModel, {}),
     openTables: types.optional(types.array(types.number), [1]),
     tableIds: types.optional(types.array(types.string), []),
   })

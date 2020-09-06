@@ -60,7 +60,7 @@ export const PokerModalOpponent: Component = observer(() => {
     isOpponent: false,
   })
 
-  const gameTable = store.PokerTableTabs.GameTables.get(store.PokerTableTabs.GamePokerModal.showOpponentModal.tableId)
+  const gameTable = store.PokerTableTabs.GameTables.get(store.PokerModals.showOpponentModal.tableId)
   const playerNotes = gameTable && gameTable.playerNotes
 
   const { userNickName, userLevelText, avatarId, isOpponent } = playerData
@@ -73,25 +73,25 @@ export const PokerModalOpponent: Component = observer(() => {
   }, [playerNotes, userNickName])
 
   useEffect(() => {
-    store.PokerTableTabs.GamePokerModal.showOpponentModal.isOpponent && opponentHandler()
-    if (store.PokerTableTabs.GamePokerModal.showOpponentModal.isOpponent) {
+    store.PokerModals.showOpponentModal.isOpponent && opponentHandler()
+    if (store.PokerModals.showOpponentModal.isOpponent) {
       const player =
         gameTable &&
         gameTable.seatInfoDataList.find(
-          item => item.seatId === store.PokerTableTabs.GamePokerModal.showOpponentModal.seatId,
+          item => item.seatId === store.PokerModals.showOpponentModal.seatId,
         )
       setPlayerData({
         userNickName: player && player.userName,
         userLevelText: (player && player.level) || '-',
         avatarId: player && player.avatarId,
-        isOpponent: store.PokerTableTabs.GamePokerModal.showOpponentModal.isOpponent,
+        isOpponent: store.PokerModals.showOpponentModal.isOpponent,
       })
     }
   }, [
     gameTable,
     opponentHandler,
-    store.PokerTableTabs.GamePokerModal.showOpponentModal.isOpponent,
-    store.PokerTableTabs.GamePokerModal.showOpponentModal.seatId,
+    store.PokerModals.showOpponentModal.isOpponent,
+    store.PokerModals.showOpponentModal.seatId,
   ])
 
   const colorActiveHandler = () => {
@@ -282,12 +282,12 @@ export const PokerModalOpponent: Component = observer(() => {
 
   return inputPopup !== true ? (
     <SwipeModal
-      isVisible={store.PokerTableTabs.GamePokerModal.showOpponentModal.isVisible}
+      isVisible={store.PokerModals.showOpponentModal.isVisible}
       onBackdropPress={() => {
-        store.PokerTableTabs.GamePokerModal.setShowOpponentModal({ isVisible: false })
+        store.PokerModals.setShowOpponentModal({ isVisible: false })
       }}
       onModalHide={() => {
-        store.PokerTableTabs.GamePokerModal.setShowOpponentModal({ isVisible: false })
+        store.PokerModals.setShowOpponentModal({ isVisible: false })
       }}
       showHeader={false}
     >
