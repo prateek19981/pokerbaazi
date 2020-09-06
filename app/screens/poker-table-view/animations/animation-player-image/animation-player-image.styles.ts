@@ -13,6 +13,11 @@ export const styles = StyleSheet.create({
     top: Device.tableHeight / 2 - seatAvatarRadius / 2,
     left: Device.tableWidth / 2 - seatAvatarRadius / 2,
   },
+  Touchable: {
+    height: 48 * Device.tableScale,
+    width: 48 * Device.tableScale,
+    zIndex: 3,
+  },
   AvatarContainer: {
     alignItems: 'center',
     backgroundColor: colors.palette.black1A,
@@ -20,7 +25,7 @@ export const styles = StyleSheet.create({
     height: seatAvatarRadius,
     justifyContent: 'center',
     width: seatAvatarRadius,
-    zIndex: 100,
+    zIndex: 1,
   },
   AvatarImage: {
     height: 48 * Device.tableScale,
@@ -28,12 +33,16 @@ export const styles = StyleSheet.create({
     width: 48 * Device.tableScale,
   },
   AvatarInner: {
+    zIndex: 1.1,
     alignItems: 'center',
     backgroundColor: colors.palette.black1A,
     borderRadius: (48 / 2) * Device.tableScale,
     height: 48 * Device.tableScale,
     justifyContent: 'center',
     width: 48 * Device.tableScale,
+    position: 'absolute',
+    top: Device.tableHeight / 2 - ((48 / 2) * Device.tableScale),
+    left: Device.tableWidth / 2 - ((48 / 2) * Device.tableScale),
   },
 
   UserSitOut: {
@@ -52,8 +61,11 @@ export const styles = StyleSheet.create({
     height: '100%'
   },
   Cross: {
-    height: 40 * Device.tableScale,
-    width: 40 * Device.tableScale,
+    position: 'absolute',
+    height: 35 * Device.tableScale,
+    width: 35 * Device.tableScale,
+    top: Device.tableHeight / 2 - ((35 / 2) * Device.tableScale),
+    left: Device.tableWidth / 2 - ((35 / 2) * Device.tableScale),
   },
   CrossContainer: {
     ...StyleSheet.absoluteFillObject,
@@ -61,12 +73,20 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   },
   StatusContainer: {
-    ...StyleSheet.absoluteFillObject,
+    top: Device.tableHeight / 2 - ((35 / 2) * Device.tableScale),
+    left: Device.tableWidth / 2 - ((35 / 2) * Device.tableScale),
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    zIndex: 1.2
   },
   StatusWaitForBB: {
+    zIndex: 1.2,
     position: 'absolute',
-    top: 48 * Device.tableScale - 15
+    top: Device.tableHeight / 2 - (-15 * Device.tableScale),
+    left: Device.tableWidth / 2 - ((35 / 2) * Device.tableScale),
+  },
+  Blackout: {
+    zIndex: 1.3,
+    backgroundColor: colors.palette.black,
   }
 })
