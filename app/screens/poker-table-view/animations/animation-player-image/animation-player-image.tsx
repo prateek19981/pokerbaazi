@@ -8,6 +8,7 @@ import { IconAvatar } from '@components'
 import { scaleAvatar, styles } from './animation-player-image.styles'
 import { useUser } from './use-user'
 import { useStatus } from './use-status'
+import { PlayerPoints } from '../../import/get-player-points'
 
 const sunFlare = require('./assets/sun-flare.png')
 const seat = require('./assets/seat.png')
@@ -42,10 +43,8 @@ interface PlayerBadgeRef{
 
 interface Props {
   ref: Ref<PlayerBadgeRef>
-  position: {
-    x: number | Animated.Value | Animated.AnimatedInterpolation,
-    y: number | Animated.Value | Animated.AnimatedInterpolation
-  }
+  seatId: number,
+  points: PlayerPoints,
   onPress?: (event: GestureResponderEvent) => void
 }
 
@@ -57,10 +56,11 @@ const invert = (animatedValue) => animatedValue.interpolate({
 
 export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<PlayerBadgeRef>) => {
   const {
-    position: { x = 0, y = 0, },
+    seatId,
+    points,
     onPress,
   } = props
-
+  const { x, y } = points.playerImages[seatId]
   const { user, setUser, animatedMount } = useUser()
   const { statuses, setStatus } = useStatus()
 

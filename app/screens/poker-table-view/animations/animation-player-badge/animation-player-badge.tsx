@@ -1,7 +1,5 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo } from 'react'
 import { Animated, GestureResponderEvent, Image, Text, TouchableOpacity, View } from 'react-native'
-import get from 'lodash/get'
-import upperFirst from 'lodash/upperFirst'
 
 import { convertNumberToCommasKLC, Device } from '@utils'
 
@@ -9,8 +7,10 @@ import { styles } from './animation-player-badge.styles'
 import { useUser } from './use-user'
 import { useTurns } from './use-turns'
 import { useStatus } from './use-status'
-
+import { PlayerPoints } from '../../import/get-player-points'
 const divider = require('./assets/divider.png')
+
+const upperFirst = (str: string) => str.charAt(0).toUpperCase() + str.slice(1)
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
@@ -27,10 +27,8 @@ interface PlayerBadgeRef{
 
 interface Props {
   ref: Ref<PlayerBadgeRef>
-  position: {
-    x: number | Animated.Value | Animated.AnimatedInterpolation,
-    y: number | Animated.Value | Animated.AnimatedInterpolation
-  }
+  seatId: number,
+  points: PlayerPoints,
   onPress?: (event: GestureResponderEvent) => void
 }
 
@@ -56,9 +54,12 @@ const turnsData = [{
 
 export const AnimatedPlayerBadge: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<PlayerBadgeRef>) => {
   const {
-    position: { x = 0, y = 0 },
+    points,
+    seatId,
     onPress,
   } = props
+
+  const { x, y } = points.playerBadges[seatId]
 
   const { user, setUser, animatedMount } = useUser()
   const { turns, setTurn } = useTurns()

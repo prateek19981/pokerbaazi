@@ -62,11 +62,12 @@ const dealPoint = {
 
 const gardCount = 16
 const cardsArr = [
-  { card: '3S' },
-  { card: '4S' },
-  { card: 'QH' },
-  { card: 'AH' },
-  { card: '8H' },
+  '3S', '4S', 'QH', 'AH', '8H'
+  // { card: '3S' },
+  // { card: '4S' },
+  // { card: 'QH' },
+  // { card: 'AH' },
+  // { card: '8H' },
 ]
 const winnerCount = 1
 const winnerTimestamp = 0
@@ -198,8 +199,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         />
         <AnimationMoveChips
           ref={chipRef}
-          userPositions={userPositions}
-          bankPosition={bankPosition}
+          points={points}
+          // userPositions={userPositions}
+          // bankPosition={bankPosition}
         />
         <AnimationOpenCards ref={cardsBetRef}/>
         <AnimationWinner
@@ -212,12 +214,14 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         />
         <AnimatedPlayerImage
           ref={playerImageRef}
-          position={position}
+          points={points}
+          seatId={0}
           onPress={() => onChangeUser(0, userInfo)}
         />
         <AnimatedPlayerBadge
           ref={playerBadgeRef}
-          position={position}
+          points={points}
+          seatId={0}
         />
 
         <AnimationDealer
@@ -298,16 +302,16 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 onPress={() => chipRef.current.betChips(0, [{
-                  userPositionId: 1,
+                  seatId: 1,
                   amount: 100,
                 }, {
-                  userPositionId: 5,
+                  seatId: 5,
                   amount: 1000,
                 }, {
-                  userPositionId: 3,
+                  seatId: 3,
                   amount: 1000,
                 }, {
-                  userPositionId: 0,
+                  seatId: 0,
                   amount: 1000,
                 }])}
                 containerStyle={styles.ButtonContainer}

@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Animated, Easing } from 'react-native'
-import isNumber from 'lodash/isNumber'
 
 const {
   Value,
@@ -63,7 +62,7 @@ export const useStacks = (bankPosition, animatedBank) => {
       self.animation = null
     }
 
-    if (isNumber(time) && time < MOVE_STACKS_DURATION) {
+    if (time < MOVE_STACKS_DURATION) {
       self.animationRequest = requestAnimationFrame(() => {
         if (time) {
           newStacks.forEach((el, i) => {

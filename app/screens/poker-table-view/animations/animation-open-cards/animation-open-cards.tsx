@@ -1,8 +1,6 @@
 import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 
 import { Animated, Easing } from 'react-native'
-import get from 'lodash/get'
-import isNumber from 'lodash/isNumber'
 
 import Card from './components/card'
 import {
@@ -22,6 +20,7 @@ const DURATION_RESET = 700
 const {
   multiply
 } = Animated
+const isNumber = num => typeof num === 'number'
 
 interface OpenCardsRef{
   openCards: (time: number, cards: string[]) => void
@@ -85,7 +84,7 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
       setHighlighted([])
     }
 
-    if (isNumber(time) && time < DURATION_RESET) {
+    if (time < DURATION_RESET) {
       Animated.timing(animatedValueReset, {
         toValue: stepsReset.END,
         duration: DURATION_RESET - time,
@@ -179,9 +178,9 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
   const positionStyles = usePositionStyles(cardsTemplate, animatedValue, animatedValueReset)
 
   const renderCardTemplate = (template, index) => {
-    const style = get(positionStyles, index)
-    const animatedValue = get(animatedValues, index)
-    const card = get(cards, index, '')
+    const style = positionStyles[index]
+    const animatedValue = animatedValues[index]
+    const card = cards[index] || ''
 
     return (
       <Card
@@ -199,7 +198,7 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
   }
 
   const renderHighlightedItem = useCallback((index) => {
-    const positionStyle = get(positionStyles, index)
+    const positionStyle = positionStyles[index]
 
     return (
       <Animated.View

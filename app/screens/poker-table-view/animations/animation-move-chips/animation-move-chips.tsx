@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated } from 'react-native'
+import { PlayerPoints } from '../../import/get-player-points'
 import get from 'lodash/get'
-import isNumber from 'lodash/isNumber'
 import keyBy from 'lodash/keyBy'
 
 import { Chip } from './components/chip/chip'
@@ -34,8 +34,7 @@ interface Props {
      winChips: (time: number, seats: Seat[], stackIndex: number) => void
      reset: () => void
   }>
-  userPositions: Position[]
-  bankPosition: Position
+  points: PlayerPoints,
   onCollectAnimationStart?: () => void
   onCollectAnimationEnd?: () => void
   onBetAnimationStart?: () => void
@@ -51,8 +50,7 @@ const getSum = amounts => Math.round(amounts.reduce((prev, c) => c ? prev + c : 
 export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
   forwardRef((props: Props, ref) => {
     const {
-      userPositions = [],
-      bankPosition,
+      points,
       onBetAnimationStart,
       onBetAnimationEnd,
       onCollectAnimationStart,
@@ -60,6 +58,9 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
       onWinAnimationStart,
       onWinAnimationEnd,
     } = props
+
+    const userPositions = points.playerCards
+    const bankPosition = points.bank
 
     const self = useRef({
       betAnimationRequest: null,
@@ -113,7 +114,7 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
         self.betAnimationRequest = null
       }
 
-      if (isNumber(time) && time < BET_DURATION) {
+      if (time < BET_DURATION) {
         self.betAnimationRequest = requestAnimationFrame(() => {
           !!onBetAnimationStart && onBetAnimationStart()
 
@@ -148,7 +149,7 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
         self.collectAnimation = null
       }
 
-      if (isNumber(time) && time < COLLECTION_DURATION) {
+      if (time < COLLECTION_DURATION) {
         animatedChipMoving.setValue(time)
         !!onCollectAnimationStart && onCollectAnimationStart()
         self.collectAnimation = Animated.timing(animatedChipMoving, {
@@ -196,7 +197,7 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(
         self.winAnimation = null
       }
 
-      if (isNumber(time) && time < COLLECTION_DURATION) {
+      if (time < COLLECTION_DURATION) {
         animatedChipMoving.setValue(COLLECTION_DURATION)
 
         self.winAnimationRequest = requestAnimationFrame(() => {
