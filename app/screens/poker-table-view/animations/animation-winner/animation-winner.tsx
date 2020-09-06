@@ -6,9 +6,6 @@ import { styles } from './animation-winner.styles'
 import { easing, hash } from '@utils'
 import images from './animation-winner.images'
 
-import get from 'lodash/get'
-import isNumber from 'lodash/isNumber'
-
 const MIN_RANGE = 0
 const MAX_RANGE = 5000
 const DURATION = 5000
@@ -237,11 +234,11 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
       const anims = []
       const newAmount = [...amounts]
       winners.forEach((winner, index) => {
-        const meta = get(metadata, index)
+        const meta = metadata[index]
         if (meta) {
           points.shiftPoint(winner.seatId, meta.point)
           newAmount[meta.id] = winner.amount
-          if (isNumber(time) && time < DURATION) {
+          if (time < DURATION) {
             meta.visible.setValue(MAX_RANGE * (time / DURATION))
             anims.push(
               Animated.timing(meta.visible, {
@@ -263,7 +260,7 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
 
     const components = useMemo(() => {
       return metadata.map((meta) => {
-        const amount = get(amounts, meta.id, 0)
+        const amount = amounts[meta.id]
         return (
           <Winner
             key={meta.id}

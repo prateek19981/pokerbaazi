@@ -1,7 +1,7 @@
 import { useCallback, useRef } from 'react'
 import { Animated } from 'react-native'
-import isNumber from 'lodash/isNumber'
-import get from 'lodash/get'
+
+const isNumber = num => typeof num === 'number'
 
 export const useTurns = () => {
   const self = useRef({
@@ -20,8 +20,8 @@ export const useTurns = () => {
       return
     }
 
-    const turnValue = get(turns, newTurn)
-    const prevTurnValue = get(turns, self.prevTurn)
+    const turnValue = turns[newTurn]
+    const prevTurnValue = turns[self.prevTurn]
 
     self.prevTurn = newTurn
 

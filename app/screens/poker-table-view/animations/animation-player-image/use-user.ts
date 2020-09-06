@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated } from 'react-native'
-import isNumber from 'lodash/isNumber'
+
+const isNumber = num => typeof num === 'number'
 
 export const useUser = () => {
   const animated = useRef({

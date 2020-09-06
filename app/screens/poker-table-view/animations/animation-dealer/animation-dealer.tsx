@@ -3,8 +3,6 @@ import { Animated } from 'react-native'
 import images from './assets'
 import { styles } from './animation-dealer.styles'
 import { PlayerPoints } from '../../import/get-player-points'
-import get from 'lodash/get'
-import isNumber from 'lodash/isNumber'
 
 interface Props {
   ref?: Ref<{
@@ -64,7 +62,7 @@ export const AnimationDealer: React.FunctionComponent<Props> = memo(forwardRef((
   }))
 
   return points.dealer.map((point, key) => {
-    const opacity = get(opacitys, key)
+    const opacity = opacitys[key]
     return (
       <Animated.Image
         key={key}
