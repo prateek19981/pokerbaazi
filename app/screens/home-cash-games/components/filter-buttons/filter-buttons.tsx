@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useEffect, useRef } from 'react'
 import { Animated, InteractionManager, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import toLower from 'lodash/toLower'
+// import toLower from 'lodash/toLower'
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './filter-buttons.styles'
@@ -29,7 +29,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const getFilterPrams = (filter) => {
     const isGameType = filter === 'Texas' || filter === 'PLO'
     const id = isGameType ? 'gameType' : 'blinds'
-    const key = toLower(filter)
+    const key = (filter).toLowerCase()
     const value = !!filterDetails[id][key]
 
     return { id, key, value }
