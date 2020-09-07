@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Animated } from 'react-native'
-import get from 'lodash/get'
+// import get from 'lodash/get'
 import union from 'lodash/union'
 import isNumber from 'lodash/isNumber'
 import { Device } from '@utils'
@@ -83,16 +83,16 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
    * translateX, translateY, opacity
    */
   const getItemAnimatedStyle = useCallback((item, index) => {
-    const id = get(item, 'id')
+    const { id } = item
 
     const {
-      indexes,
+      indexes: any,
       isAnimating,
       transYForScroll,
     } = info.current
 
-    const newIndex = get(indexes, ['new', id])
-    const oldIndex = get(indexes, ['old', id])
+    const newIndex = indexes.new[id]
+    const oldIndex = indexes.old[id]
 
     const isRemovedItem = !isNumber(newIndex)
     const isAddedItem = !isNumber(oldIndex)
@@ -144,7 +144,7 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
         : Animated.add(transYForScroll, translateY),
       opacity,
     }
-  }, [animatedValue, height])
+  }, [indexes, animatedValue, height])
 
   useEffect(() => {
     /**

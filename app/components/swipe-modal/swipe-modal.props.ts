@@ -41,6 +41,16 @@ export interface SwipeModalProps {
   animationDuration?: number
 
   /**
+   * Set open animation duration
+   */
+  fadeInDuration?: number
+
+  /**
+   * Set close animation duration
+   */
+  fadeOutDuration?: number
+
+  /**
    * Set gesture threshold for closing modal.
    */
   modalCloseGestureThreshhold?: number

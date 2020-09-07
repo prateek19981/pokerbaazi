@@ -156,7 +156,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       <Carousel
         width={mainCarousel.width}
         itemWidth={mainCarousel.itemWidth}
-        initialIndex={1}
+        initialIndex={0}
         data={mainCarouselData}
         contentContainerStyle={styles.MainCarouselContent}
         style={styles.MainCarousel}

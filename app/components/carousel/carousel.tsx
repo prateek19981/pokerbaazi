@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react'
 import { Animated, Easing, View } from 'react-native'
-import get from 'lodash/get'
+// import get from 'lodash/get'
 import { PanGestureHandler, State } from 'react-native-gesture-handler'
 import { CarouselProps } from './carousel.props'
 
@@ -203,9 +203,7 @@ export const Carousel = memo((props: CarouselProps) => {
   })
 
   const onHandlerStateChange = useCallback((e) => {
-    const velocityX = get(e, ['nativeEvent', 'velocityX'], 0)
-    const translationX = get(e, ['nativeEvent', 'translationX'], 0)
-    const state = get(e, ['nativeEvent', 'state'], State.UNDETERMINED)
+    const { nativeEvent: { velocityX = 0, translationX = 0, state = State.UNDETERMINED } } = e
 
     self.isMoving = true
     if (isMoveEnd(state)) {
