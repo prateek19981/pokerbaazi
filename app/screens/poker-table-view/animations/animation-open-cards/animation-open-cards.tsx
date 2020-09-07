@@ -51,9 +51,9 @@ interface Props {
   ref: Ref<OpenCardsRef>
   onAnimationStart?: () => void
   onAnimationEnd?: () => void
-  pointInitial: Point
-  pointOpened: Point
-  marginX: number
+  pointInitial?: Point
+  pointOpened?: Point
+  marginX?: number
 }
 
 const getValue = (cardsLength) => {
