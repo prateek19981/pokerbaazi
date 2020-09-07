@@ -35,10 +35,10 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
   const timer = useRef(null)
   const store = useStores()
   const navigation = useNavigation()
-  const gameTable = store.PokerTableMain.OpenTables[store.PokerTableMain.activeGameTableInfo.tableIndex]
+  const gameTable = store.PokerTableMain.activeTable
   // TODO: Remove default values after debugging
-  const { minBuyIn = 20, maxBuyIn = 200, balance = 10000, reserveTimer = 15, smallBlind = 5, bigBlind = 10, isReserved, reserveSeatActionMessage } =
-  gameTable || {}
+  const { minBuyIn = 20, maxBuyIn = 200, balance = 10000, reserveTimer = 15, smallBlind = 5, bigBlind = 10, reserveSeatActionMessage = '' } =
+   {} || gameTable
 
   const resetTimer = useCallback(() => {
     setCountDown(0)
@@ -92,7 +92,7 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
     if (!store.PokerModals.showBuyIn.isVisible) {
       resetTimer()
     } else {
-      const table = store.PokerTableMain.OpenTables[store.PokerTableMain.activeGameTableInfo.tableIndex]
+      const table = store.PokerTableMain.activeTable
       setIsLoading(false) // TODO : Remove after debugging
       // table.reserveSeat(store.PokerModals.showBuyIn.seatId, true)  // TODO : Uncomment after debugging
     }
@@ -100,8 +100,7 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
     store.PokerTableMain.OpenTables,
     store.PokerModals.showBuyIn.isVisible,
     store.PokerModals.showBuyIn.seatId,
-    store.PokerTableMain.activeGameTableInfo.tableId,
-    store.PokerTableMain.activeGameTableInfo.tableIndex,
+    store.PokerTableMain.activeTable,
     resetTimer,
   ])
 

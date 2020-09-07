@@ -229,12 +229,6 @@ export const pokerTableViewActions = self => {
     }
   })
 
-  const setVisibility = (isVisible: boolean) => {
-    if (isVisible !== self.isVisible) {
-      self.isVisible = isVisible
-    }
-  }
-
   const disconnectGameSocket = () => {
     self.lobbyConnector.removeTableConnector(tableConnector)
     self.alreadyOpen = false
@@ -253,8 +247,10 @@ export const pokerTableViewActions = self => {
   }
 
   const executeEventQueue = () => {
+    console.log('/*********************************************/')
+    console.log(`Event Queue [${self.roomId}]=> `, JSON.stringify(getEventQueue()))
+    console.log('/*********************************************/')
     getEventQueue().forEach(event => {
-      // console.log('Event Queue => ', event.eventType, JSON.stringify(event.eventData))
       eventEmitter.emit(event.eventType, event.eventData)
     })
   }
@@ -264,7 +260,6 @@ export const pokerTableViewActions = self => {
   const getEventEmitter = () => {
     if (self.tableConnector.listeners('lastUserTurnDetails').length === 0) {
       const eventHandler = (data) => {
-        console.log('eventHandler', self.roomId, self.isVisible)
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
           eventEmitter.emit(data.eventType, data)
@@ -322,6 +317,15 @@ export const pokerTableViewActions = self => {
     setTableLoading(false)
   })
 
+  const setVisibility = (isVisible: boolean) => {
+    if (isVisible !== self.isVisible) {
+      self.isVisible = isVisible
+      if (isVisible) {
+        executeEventQueue()
+        clearEventQueue()
+      }
+    }
+  }
   return {
     init,
     joinWaitingList,
