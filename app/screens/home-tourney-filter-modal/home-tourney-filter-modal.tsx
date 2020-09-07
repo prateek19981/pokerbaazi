@@ -5,7 +5,7 @@ import { CheckBox, Header } from 'react-native-elements'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
-import toLower from 'lodash/toLower'
+// import toLower from 'lodash/toLower'
 
 import { RangeSlider } from '../../components/range-slider/range-slider'
 import { colors, Icon } from '@theme'
@@ -186,7 +186,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
     return (
       <View style={styles.CheckboxFilterContainer}>
         {gameTypeFilterValues.map((title, index) => {
-          const key = toLower(title)
+          const key = (title).toLowerCase()
           const isSelected = form.gameType[key]
 
           return (

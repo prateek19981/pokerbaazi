@@ -41,6 +41,12 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  CheckBoxContainerStyle: {
+    backgroundColor: colors.palette.transparent,
+    borderWidth: 0,
+    margin: 0,
+  } as ViewStyle,
+
   UserLevelIcon: {
     width: 34,
     height: 26,

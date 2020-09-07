@@ -9,24 +9,20 @@ import { PokerDrawerProps } from './poker-drawer.props'
 import { styles } from './poker-drawer.styles'
 // import Presets from './poker-drawer.presets'
 import { IconAvatar } from '../../components'
-import { Divider } from 'react-native-elements'
+import { CheckBox, Divider } from 'react-native-elements'
 import { colors, Icon } from '@theme'
 
-import ReBuyIcon from './assets/rebuy.svg'
-import StepAwayIcon from './assets/step-away.svg'
-import TopUpIcon from './assets/top-up.svg'
-import LeaveSeatIcon from './assets/leave-seat.svg'
 import { toJS } from 'mobx'
 
 const userLevel = require('./assets/user-level.png')
 const checkboxIcon = require('./assets/checkbox.png')
 
-const stepAwayItems = {
-  sitOutNextHand: { title: 'Sitout Next Hand', type: 1 },
-  sitOutNextBB: { title: 'Sitout Next BB', type: 5 },
-  sitOutCash: { title: 'Sitout Cash Tables', type: 2 },
-  sitOutTourney: { title: 'Sitout Tourney Tables', type: 3 },
-  sitOutAll: { title: 'Sitout All Tables', type: 4 },
+const InitialStepAwayItems = {
+  sitOutNextHand: { title: 'Sitout Next Hand', type: 1, isSelected: false },
+  sitOutNextBB: { title: 'Sitout Next BB', type: 5, isSelected: false },
+  sitOutCash: { title: 'Sitout Cash Tables', type: 2, isSelected: false },
+  sitOutTourney: { title: 'Sitout Tourney Tables', type: 3, isSelected: false },
+  sitOutAll: { title: 'Sitout All Tables', type: 4, isSelected: false },
 }
 
 export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(props => {
@@ -38,6 +34,7 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   const isOFC = false
   const { isSeated, sitOutMap = {} } = table || {}
   const [itemsList, setActiveItems] = useState([])
+  const [stepAwayItems, setStepAwayItems] = useState(InitialStepAwayItems)
 
   const updateActiveItems = index => {
     const copyList = [...itemsList]
@@ -85,8 +82,11 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
     store.PokerModals.setShowTopup(true)
   }
 
-  const updateStepAwayData = (type, sitOut: boolean) => {
-    table.userSitOut(sitOut, type)
+  const updateStepAwayData = (key, type, sitOut: boolean) => {
+    const copyStepAwayItems = { ...stepAwayItems }
+    copyStepAwayItems[key].isSelected = sitOut
+    setStepAwayItems(copyStepAwayItems)
+    // table.userSitOut(sitOut, type) // with error "table.userSitOut" undefined
   }
 
   useEffect(() => {
@@ -136,28 +136,28 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
         </TouchableOpacity>
         {isSeated ? (
           <TouchableOpacity onPress={leaveSeatHandler} style={styles.Button}>
-            <LeaveSeatIcon color={colors.palette.white} height={20} />
+            <Icon name={'table-leave-seat'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Leave Seat</Text>
           </TouchableOpacity>
         ) : null}
 
         {isSeated ? (
           <TouchableOpacity onPress={onTopUpPress} style={styles.Button}>
-            <TopUpIcon color={colors.palette.white} height={20} />
+            <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Top up</Text>
           </TouchableOpacity>
         ) : null}
 
         {isTournament ? (
           <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}>
-            <ReBuyIcon color={colors.palette.white} height={20} />
+            <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Rebuy</Text>
           </TouchableOpacity>
         ) : null}
 
         <TouchableOpacity onPress={() => triggerDropDown(!isShowDropDown)} style={styles.DrawerRowContainer}>
           <View style={styles.RightRowContainer}>
-            <StepAwayIcon color={colors.palette.white} height={20} />
+            <Icon name={'table-step-away'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Step Away</Text>
           </View>
           <View style={styles.LeftRowContainer}>
@@ -171,13 +171,17 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
         {isShowDropDown && (
           <View style={styles.DropDownContainer}>
             {Object.keys(stepAwayItems).map((key, index) => {
+              const isSelected = stepAwayItems[key].isSelected
               return (
                 <View key={`item-${key}`} style={styles.StepAwayItems}>
                   <Text style={styles.MenuItemText}>- {stepAwayItems[key].title}</Text>
-                  <Switch
-                    disabled={!isSeated}
-                    value={sitOutMap[key]}
-                    onValueChange={sitOut => updateStepAwayData(stepAwayItems[key].type, sitOut)}
+                  <CheckBox
+                    checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.white}/>}
+                    uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.white}/>}
+                    checked={isSelected}
+                    onPress={() => updateStepAwayData(key, stepAwayItems[key].type, !isSelected)}
+                    containerStyle={styles.CheckBoxContainerStyle}
+                    title={null}
                   />
                 </View>
               )

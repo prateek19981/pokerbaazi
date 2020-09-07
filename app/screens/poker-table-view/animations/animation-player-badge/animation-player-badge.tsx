@@ -3,7 +3,7 @@ import { Animated, GestureResponderEvent, Image, Text, TouchableOpacity, View } 
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { styles } from './animation-player-badge.styles'
 
-import { PlayerPoints } from '../../import/get-player-points'
+import { PlayerPoints, AnimatedPoint } from '../../import/get-player-points'
 const divider = require('./assets/divider.png')
 
 const upperFirst = (str: string) => str.charAt(0).toUpperCase() + str.slice(1)
@@ -16,16 +16,26 @@ interface UserInfo{
   betAmount: number
 }
 
-interface PlayerBadgeRef{
+interface AnimatedPlayerBadgeRef {
+  setUser: (time: number, seatId: number, userInfo: UserInfo) => void
+  setStatus: (time: number, seatId: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
+  setTurn: (time: number, seatId: number, turn: 'call' | 'fold' | 'raise' | 'allin') => void
+}
+interface PlayerBadgeRef {
   setUser: (time: number, userInfo: UserInfo) => void
   setStatus: (time: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
   setTurn: (time: number, turn: 'call' | 'fold' | 'raise' | 'allin') => void
 }
 
-interface Props {
-  ref: Ref<PlayerBadgeRef>
-  seatId: number,
+interface AnimatedPlayerBadgeProps {
+  ref: Ref<AnimatedPlayerBadgeRef>
   points: PlayerPoints,
+  onPress?: (seatId: number) => void
+}
+
+interface PlayerBadgeProps {
+  ref: Ref<PlayerBadgeRef>
+  point: AnimatedPoint,
   onPress?: (event: GestureResponderEvent) => void
 }
 
@@ -49,14 +59,13 @@ const turnsData = [{
   value: 'allin',
 }]
 
-export const AnimatedPlayerBadge: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<PlayerBadgeRef>) => {
+const PlayerBadge: React.FunctionComponent<PlayerBadgeProps> = memo(forwardRef((props: PlayerBadgeProps, ref: Ref<PlayerBadgeRef>) => {
   const {
-    points,
-    seatId,
+    point,
     onPress,
   } = props
 
-  const { x, y } = points.playerBadges[seatId]
+  const { x, y } = point
   const [user, setUser] = useState(null)
 
   const self = useRef({
@@ -276,4 +285,46 @@ export const AnimatedPlayerBadge: React.FunctionComponent<Props> = memo(forwardR
       />
     </>
   )
+}), () => true)
+
+export const AnimatedPlayerBadge: React.FunctionComponent<AnimatedPlayerBadgeProps> = memo(forwardRef((props: AnimatedPlayerBadgeProps, ref: Ref<AnimatedPlayerBadgeRef>) => {
+  const {
+    points,
+    onPress,
+  } = props
+  const badgesRef = useRef([])
+  const setRef = (ref, key) => {
+    badgesRef.current[key] = ref
+  }
+
+  const setUser = (time, seatId, user) => {
+    badgesRef.current[seatId] &&
+    badgesRef.current[seatId].setUser(time, user)
+  }
+
+  const setTurn = (time, seatId, turn) => {
+    badgesRef.current[seatId] &&
+    badgesRef.current[seatId].setTurn(time, turn)
+
+  }
+  const setStatus = (time, seatId, status) => {
+    badgesRef.current[seatId] &&
+    badgesRef.current[seatId].setStatus(time, status)
+  }
+
+  useImperativeHandle(ref, () => ({
+    setUser,
+    setTurn,
+    setStatus
+  }))
+
+  return (<>{points.playerBadges.map((point, key) => (
+    <PlayerBadge
+      key={key}
+      ref={(ref) => setRef(ref, key)}
+      point={point}
+      onPress={() => onPress && onPress(key)}
+    />
+  ))}</>)
+
 }), () => true)

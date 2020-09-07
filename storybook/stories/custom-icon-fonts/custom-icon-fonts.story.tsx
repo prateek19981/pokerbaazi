@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { StyleSheet, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { colors, Icon } from '@theme'
