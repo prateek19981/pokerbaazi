@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Image, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Image, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '@models'
 import uniq from 'lodash/uniq'
@@ -77,11 +77,24 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       requestAnimationFrame(() => {
         store.PokerTableMain.addTabsOnGameTable()
         if (store.PokerTableMain.OpenTables.length > 1 && store.PokerTableMain.OpenTables.length <= 3) {
-          navigation.navigate(`Table-${store.PokerTableMain.OpenTables.length}`)
+          navigation.navigate(`Table-${store.PokerTableMain.OpenTables.length - 1}`)
         }
       })
+      const OpenTableLength = store.PokerTableMain.OpenTables.length - 1
 
-      await store.PokerTableMain.OpenTables.get()
+      const similarTableData = await store.PokerTableMain.OpenTables[OpenTableLength].getSimilarTable()
+
+      if (similarTableData) {
+        store.PokerTableMain.OpenTables[OpenTableLength].createGameTableConnection(
+          similarTableData.roomId,
+          similarTableData.tournamentId,
+          similarTableData.serverId,
+          similarTableData.lobbyId,
+          similarTableData.index,
+        )
+      } else {
+        Alert.alert('No similar table found!')
+      }
     }
   }
 

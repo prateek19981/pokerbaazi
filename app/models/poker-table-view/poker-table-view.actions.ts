@@ -2,6 +2,7 @@ import { flow, getParent } from 'mobx-state-tree'
 import * as TABLE_METHODS from '../_old-poker-table-view/table-methods'
 import { TableConnector } from '@services'
 import EventEmitter from 'events'
+import { PokerTableMain } from '../poker-table-main/poker-table-main'
 
 const EVENT_MAX_AGE = 5000 // In miliseconds
 
@@ -215,13 +216,14 @@ export const pokerTableViewActions = self => {
 
     if (res) {
       return {
-        id: res.id,
+        roomId: res.id,
         tournamentId: res.tournamentId,
-        serverId: res.serverId,
+        serverId: +res.serverId,
         lobbyId: res.lobbyId,
+        index: self.index + 1,
       }
     } else {
-      getParent(self).removeOpenTables(self.index)
+      getParent<PokerTableMain>(self, 2).removeOpenTables(self.index)
       return null
     }
   })
