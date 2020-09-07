@@ -177,11 +177,11 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
                   <Text style={styles.MenuItemText}>- {stepAwayItems[key].title}</Text>
                   <Icon name={'checkbox-unchecked'} color={colors.palette.white} size={12} />
                   <Icon name={'checkbox-checked'} color={colors.palette.white} size={12} />
-                  {/*<Switch*/}
-                  {/*  disabled={!isSeated}*/}
-                  {/*  value={sitOutMap[key]}*/}
-                  {/*  onValueChange={sitOut => updateStepAwayData(stepAwayItems[key].type, sitOut)}*/}
-                  {/*/>*/}
+                  {/* <Switch */}
+                  {/*  disabled={!isSeated} */}
+                  {/*  value={sitOutMap[key]} */}
+                  {/*  onValueChange={sitOut => updateStepAwayData(stepAwayItems[key].type, sitOut)} */}
+                  {/* /> */}
                 </View>
               )
             })}
