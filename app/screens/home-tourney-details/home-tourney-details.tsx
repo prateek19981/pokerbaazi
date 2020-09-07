@@ -169,7 +169,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       <View style={styles.NavigatorContainer}>
         <Tab.Navigator
           initialLayout={styles.InitialLayout}
-          lazy={true}
+          lazy={false}
           tabBarOptions={{
             style: styles.TabBarStyle,
             indicatorStyle: styles.IndicatorStyle,

@@ -64,7 +64,7 @@ const Drawer = createDrawerNavigator()
 
 const LobbyTabsNavigator = () => {
   return (
-    <LobbyTabs.Navigator lazy={true} tabBarOptions={tabBarOptions}>
+    <LobbyTabs.Navigator lazy={false} tabBarOptions={tabBarOptions}>
       <LobbyTabs.Screen name="Home" component={LobbyHome} options={getTabOptions('footer-home', 'Home')}/>
       <LobbyTabs.Screen name="Rewards" component={LobbyRewardsStub} options={getTabOptions('footer-rewards', 'Rewards')}/>
       <LobbyTabs.Screen name="Explore" component={LobbyExploreStub} options={getTabOptions('footer-explore', 'Explore')}/>
