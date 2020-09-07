@@ -1,17 +1,27 @@
 import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated } from 'react-native'
+import { Animated, Easing } from 'react-native'
 import { PlayerPoints } from '../../import/get-player-points'
 
 import { Chip } from './components/chip/chip'
 import { styles } from './animation-move-chips.style'
-import { useStacks } from './use-stacks'
 
 const BET_DURATION = 150
 const COLLECTION_DURATION = 500
 const BANK_ANIMATION_DURATION = 50
 
+const MOVE_STACKS_DURATION = 300
+
+const maxSectionStacks = 7
+const maxRowStacks = 3
+
+const chipWidth = 64
+
+const chipHeight = 20
+const margin = 4
+
 const {
   Value,
+  add
 } = Animated
 
 type AnimatedValue = Animated.AnimatedInterpolation | Animated.AnimatedValue
@@ -41,6 +51,17 @@ const initialChips = new Array(8).fill(0)
 
 const getSum = amounts => Math.round(amounts.reduce((prev, c) => c ? prev + c : prev, 0))
 
+const getStackInfo = (i) => {
+  const section = Math.floor(i / maxSectionStacks)
+  const row = (
+    Math.floor((i - section * maxSectionStacks) / maxRowStacks) +
+    section * maxRowStacks
+  )
+  return { section, row }
+}
+
+const initialStacks = new Array(14).fill(0)
+
 export const AnimationMoveChips: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
   const {
     points,
@@ -52,7 +73,7 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(forwardRe
     onWinAnimationEnd,
   } = props
 
-  const userAnimatedPoints = points.playerCards
+  const userAnimatedPoints = points.playerChips
   const bankAnimatedPoint = points.bank
 
   const self = useRef({
@@ -61,10 +82,15 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(forwardRe
     betAnimation: null,
     collectAnimation: null,
     winAnimation: null,
+    animationRequest: null,
+    animation: null
   }).current
 
-  const chipsActivity = useRef(initialChips.map(() => new Value(0))).current
+  const chipsActivity = useRef(initialChips.map(() => new Value(1))).current
   const [chipsAmounts, setChipsAmounts] = useState(initialChips)
+
+  const stacksActivity = useRef(initialStacks.map(() => new Value(0))).current
+  const [stacksAmounts, setStacksAmounts] = useState([])
 
   const chipsBet = useRef(initialChips.map(() => new Value(0))).current
   const animatedChipMoving = useRef(new Value(0)).current
@@ -77,7 +103,10 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(forwardRe
     setChipsAmounts([...initialChips])
   }
 
-  const stacks = useStacks(bankAnimatedPoint, animatedBank)
+  const resetStacks = () => {
+    stacksActivity.forEach((el, i) => el.setValue(0))
+    setStacksAmounts([])
+  }
 
   useEffect(() => {
     return () => {
@@ -87,8 +116,11 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(forwardRe
       if (self.winAnimationRequest) {
         cancelAnimationFrame(self.betAnimationRequest)
       }
+      if (self.animationRequest) {
+        cancelAnimationFrame(self.animationRequest)
+      }
     }
-  }, [self.betAnimationRequest, self.winAnimationRequest])
+  }, [])
 
   const betChips = (time, positionsAmounts = []) => {
     const newAmounts = [...chipsAmounts]
@@ -215,22 +247,115 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(forwardRe
     }
   }
 
+  const updateStacks = (time, newStacks) => {
+    setStacksAmounts(newStacks)
+
+    if (self.animationRequest) {
+      cancelAnimationFrame(self.animationRequest)
+      self.animationRequest = null
+    }
+
+    if (self.animation) {
+      self.animation.stop()
+      self.animation = null
+    }
+
+    if (time < MOVE_STACKS_DURATION) {
+      self.animationRequest = requestAnimationFrame(() => {
+        if (time) {
+          newStacks.forEach((el, i) => {
+            stacksActivity[i].setValue(time / MOVE_STACKS_DURATION)
+          })
+        }
+
+        self.animation =
+          Animated.sequence([
+            // bank bump
+            Animated.timing(animatedBank, {
+              toValue: 1,
+              duration: BANK_ANIMATION_DURATION,
+              useNativeDriver: true,
+              easing: Easing.out(Easing.ease),
+            }),
+            Animated.timing(animatedBank, {
+              toValue: 0,
+              duration: BANK_ANIMATION_DURATION,
+              useNativeDriver: true,
+              easing: Easing.in(Easing.ease),
+            }),
+            Animated.parallel(stacksActivity.map((value, i) => (
+              Animated.timing(value, {
+                toValue: newStacks[i] ? 1 : 0,
+                duration: MOVE_STACKS_DURATION,
+                useNativeDriver: true,
+              })
+            )))
+          ]).start()
+      })
+    } else {
+      stacksActivity.forEach((value, i) => value.setValue(newStacks[i] ? 1 : 0))
+    }
+  }
+
   useImperativeHandle(ref, () => {
     return {
       betChips,
       collectChips,
       winChips,
-      updateStacks: stacks.update,
+      updateStacks,
       reset: () => {
         resetChips()
-        stacks.reset()
+        resetStacks()
       },
     }
   })
 
-  const stacksComponents = useMemo(() => stacks.activity.map((isActive, index) => {
-    const amount = stacks.amounts[index] || 0
-    const currentBankAnimatedPoint = stacks.positions[index]
+  const stacksPositions = useMemo(() => {
+    const rows = []
+
+    stacksActivity.forEach((el, i) => {
+      const { row } = getStackInfo(i)
+
+      if (!rows[row]) {
+        rows[row] = []
+      }
+
+      rows[row].push(i)
+    })
+
+    const chipsWidthWithMargin = chipWidth + margin
+    const columnPositions = [
+      [0, chipsWidthWithMargin / 2, chipsWidthWithMargin],
+      [-chipsWidthWithMargin / 2, chipsWidthWithMargin / 2, 0],
+      [-chipsWidthWithMargin, 0, chipsWidthWithMargin]
+    ]
+
+    return stacksActivity.map((isActive, i) => {
+      const { row } = getStackInfo(i)
+      const columns = rows[row]
+
+      const indexColumn = columns.findIndex(el => i === el)
+      const totalItemsColumn = columns.reduce((prev, c) => (
+        prev ? add(prev, stacksActivity[c] || 0) : stacksActivity[c]
+      ), 0)
+
+      const offsetY = row * (chipHeight + margin)
+      const offsetX = totalItemsColumn.interpolate({
+        inputRange: [1, 2, 3],
+        outputRange: columnPositions.map((positions, i) => positions[indexColumn]),
+        extrapolate: 'clamp'
+      })
+
+      return {
+        y: add(bankAnimatedPoint.y, offsetY),
+        x: add(bankAnimatedPoint.x, offsetX)
+      }
+    })
+  }, [stacksActivity, bankAnimatedPoint])
+
+  const stacksComponents = useMemo(() => stacksActivity.map((isActive, index) => {
+    const amount = stacksAmounts[index] || 0
+    const currentBankAnimatedPoint = stacksPositions[index]
 
     return (
       <Chip
@@ -242,10 +367,10 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(forwardRe
         amount={amount}
       />
     )
-  }), [animatedBank, stacks.activity, stacks.amounts, stacks.positions])
+  }), [animatedBank, stacksAmounts])
 
   const chipsComponents = useMemo(() => chipsActivity.map((isActive, index) => {
-    const position = userAnimatedPoints[index] || { x: new Animated.Value(0), y: new Animated.Value(0) }
+    const position = userAnimatedPoints[index] || { x: new Value(0), y: new Value(0) }
     const amount = chipsAmounts[index] || 0
     const bet = chipsBet[index]
 
@@ -272,7 +397,7 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(forwardRe
   return (
     <>
       <Animated.Text style={styles.Text}>
-        Total Pot {getSum(chipsAmounts) + getSum(stacks.amounts)}
+        Total Pot {getSum(chipsAmounts) + getSum(stacksAmounts)}
       </Animated.Text>
       {stacksComponents}
       {chipsComponents}
