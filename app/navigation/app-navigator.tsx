@@ -189,7 +189,6 @@ const RootStack = observer(() => {
             component={HomeTourneyDetailsModal}
             options={{
               stackPresentation: 'transparentModal',
-              contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
             }}/>
           <Stack.Screen name="HomeOpenFace" component={HomeOpenFace}/>
           <Stack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={fadeModalConfig}/>
