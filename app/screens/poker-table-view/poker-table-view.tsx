@@ -31,9 +31,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       let newValue = null
       do newValue = Math.round(min + Math.random() * (max - min))
       while (newValue === prevValues[id])
-      prevValues[id] = newValue
-      if (Math.random() > 0.5 && prevValues[id] > 0) { newValue = 0 }
+      // if (Math.random() > 0.5 && prevValues[id] > 0) { newValue = 0 }
       // console.log('random: ', id, newValue)
+      prevValues[id] = newValue
       return newValue
     }
   })()

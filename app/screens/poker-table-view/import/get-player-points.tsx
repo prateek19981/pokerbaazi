@@ -206,7 +206,7 @@ export const getPlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000): Playe
     const shiftSeats = (seatId, startTimeOffset, animationDuration = 500) => {
       const shift = seatId < numberOfSeats / 2 ? -seatId : numberOfSeats - seatId
       animationDuration = Math.abs(shift) * animationDuration
-      if (isNumber(startTimeOffset) && startTimeOffset < animationDuration) {
+      if (isNumber(startTimeOffset) && startTimeOffset <= animationDuration) {
 
         if (startTimeOffset > 0) {
           seatShift.setValue(shift * startTimeOffset / animationDuration)
@@ -221,6 +221,8 @@ export const getPlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000): Playe
         //   useNativeDriver: true,
         // }).start()
 
+        // console.log('Animating to: ', seatId, shift)
+
         Animated.spring(seatShift, {
           toValue: shift,
           tension: 0,
@@ -228,6 +230,7 @@ export const getPlayerPoints = (numberOfSeats = 8, numberOfPoints = 1000): Playe
         }).start()
 
       } else {
+        // console.log('Jumping to: ', seatId, shift)
         seatShift.setValue(shift)
       }
     }
