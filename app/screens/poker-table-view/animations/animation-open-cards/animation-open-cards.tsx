@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, Ref, useMemo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 
 import { Animated, Easing } from 'react-native'
 
@@ -12,14 +12,29 @@ import {
   stepsReset,
   styles,
 } from './animation-open-cards.styles'
-import { usePositionStyles } from './use-position-styles'
-import { useAnimatedValues } from './use-animated-values'
+import { Device, translateZ } from '@utils'
 
-const DURATION_RESET = 700
+const HIGHLIGHT_DURATION = 100
+
+const center = {
+  y: Device.tableHeight / 2 - size.height / 2,
+  x: Device.tableWidth / 2
+}
+
+const _pointInitial = {
+  y: center.y + 130,
+  x: center.x,
+}
+
+const _pointOpened = {
+  y: center.y - 40,
+  x: center.x,
+}
 
 const {
   multiply
 } = Animated
+
 const isNumber = num => typeof num === 'number'
 
 interface OpenCardsRef{
@@ -28,10 +43,17 @@ interface OpenCardsRef{
   reset: (time?: number) => void
 }
 
+interface Point{
+  x: number
+  y: number
+}
 interface Props {
   ref: Ref<OpenCardsRef>
   onAnimationStart?: () => void
   onAnimationEnd?: () => void
+  pointInitial: Point
+  pointOpened: Point
+  marginX: number
 }
 
 const getValue = (cardsLength) => {
@@ -53,17 +75,51 @@ const getValue = (cardsLength) => {
 }
 
 export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<OpenCardsRef>) => {
-  const { onAnimationStart = () => {}, onAnimationEnd = () => {} } = props
+  const {
+    onAnimationStart,
+    onAnimationEnd,
+    pointInitial = _pointInitial,
+    pointOpened = _pointOpened,
+    marginX = 3
+  } = props
 
   const [cardsTemplate] = useState(['flop', 'flop', 'flop', 'turn', 'river'])
   const [cards, setCards] = useState([])
   const [highlighted, setHighlighted] = useState([])
 
-  const animatedOpacity = useRef(new Animated.Value(0)).current
-
+  const animatedHighlight = useRef(new Animated.Value(0)).current
   const animatedValue = useRef(new Animated.Value(steps.START)).current
   const animatedValueReset = useRef(new Animated.Value(stepsReset.START)).current
-  const animatedValues = useAnimatedValues(cardsTemplate, animatedValue)
+
+  const { x, y } = useMemo(() => ({
+    x: {
+      initial: pointOpened.x - size.width / 2,
+      firstCard: pointOpened.x - (size.width * 2.5 + marginX * 2),
+    },
+    y: {
+      initial: pointInitial.y - size.height / 2,
+      opened: pointOpened.y - size.height / 2,
+    }
+  }), [])
+
+  const animatedValues = useMemo(() => cardsTemplate.map((el, index) => {
+    switch (index) {
+      case 4:
+        return animatedValue.interpolate({
+          inputRange: [steps.RIVER_POSITION, steps.RIVER],
+          outputRange: [0, 1],
+          extrapolate: 'clamp',
+        })
+      case 3:
+        return animatedValue.interpolate({
+          inputRange: [steps.TURN_POSITION, steps.TURN],
+          outputRange: [0, 1],
+          extrapolate: 'clamp',
+        })
+      default:
+        return undefined
+    }
+  }), [animatedValue, cardsTemplate])
 
   const self = useRef({
     prevCardsLength: 0,
@@ -76,18 +132,22 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
   const reset = (time = 0) => {
     const cleanup = () => {
       animatedValue.setValue(steps.START)
-      animatedValue.setValue(steps.START)
-      animatedValueReset.setValue(0)
+      animatedValueReset.setValue(stepsReset.START)
 
       self.prevCardsLength = 0
       setCards([])
       setHighlighted([])
     }
 
-    if (time < DURATION_RESET) {
+    if (time < stepsReset.END) {
+
+      if (time) {
+        animatedValueReset.setValue(time)
+      }
+
       Animated.timing(animatedValueReset, {
         toValue: stepsReset.END,
-        duration: DURATION_RESET - time,
+        duration: stepsReset.END - time,
         useNativeDriver: true,
       }).start(cleanup)
     } else {
@@ -151,23 +211,21 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
   }, [animatedValue, cards, onAnimationEnd, onAnimationStart, self])
 
   useEffect(() => {
-    const duration = 100
-
-    if (isNumber(self.timeHighlighted) && self.timeHighlighted < duration) {
-      self.animationHighlighted = Animated.timing(animatedOpacity, {
+    if (isNumber(self.timeHighlighted) && self.timeHighlighted < HIGHLIGHT_DURATION) {
+      self.animationHighlighted = Animated.timing(animatedHighlight, {
         toValue: 1,
-        duration: duration - self.timeHighlighted,
+        duration: HIGHLIGHT_DURATION - self.timeHighlighted,
         useNativeDriver: true,
         easing: Easing.linear
       }).start(() => {
         self.animationHighlighted = null
       })
     } else {
-      animatedOpacity.setValue(1)
+      animatedHighlight.setValue(1)
     }
 
     self.timeHighlighted = 0
-  }, [animatedOpacity, highlighted, self])
+  }, [animatedHighlight, highlighted, self])
 
   useImperativeHandle(ref, () => ({
     openCards,
@@ -175,7 +233,177 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
     reset,
   }))
 
-  const positionStyles = usePositionStyles(cardsTemplate, animatedValue, animatedValueReset)
+  const positionStyles = useMemo(() => {
+    const getAnimatedValue = index => {
+      switch (index) {
+        case 4:
+          return animatedValue.interpolate({
+            inputRange: [steps.TURN, steps.RIVER_POSITION, steps.RIVER, steps.END],
+            outputRange: [0, 1, 1, 2],
+            extrapolate: 'clamp',
+          })
+        case 3:
+          return animatedValue.interpolate({
+            inputRange: [steps.FLOP, steps.TURN_POSITION, steps.RIVER, steps.END],
+            outputRange: [0, 1, 1, 2],
+            extrapolate: 'clamp',
+          })
+        default:
+          return animatedValue.interpolate({
+            inputRange: [steps.START, steps.FLOP, steps.RIVER, steps.END],
+            outputRange: [0, 2, 2, 3],
+            extrapolate: 'clamp',
+          })
+      }
+    }
+
+    const getOpacity = index => {
+      const animatedValue = getAnimatedValue(index)
+
+      switch (index) {
+        case 4:
+        case 3:
+          return animatedValue.interpolate({
+            inputRange: [0, 0.4, 1, 2],
+            outputRange: [0, 1, 1, 0],
+            extrapolate: 'clamp'
+          })
+        case 1:
+        case 0:
+          return animatedValue.interpolate({
+            inputRange: [0, 0.99, 1, 2, 3],
+            outputRange: [0, 0, 1, 1, 0],
+            extrapolate: 'clamp'
+          })
+        default:
+          return animatedValue.interpolate({
+            inputRange: [0, 0.4, 2, 3],
+            outputRange: [0, 1, 1, 0],
+            extrapolate: 'clamp'
+          })
+      }
+    }
+
+    const getScale = index => {
+      const animatedValue = getAnimatedValue(index)
+      let inputRange = []
+
+      switch (index) {
+        case 4:
+          inputRange = [0, 0.75, 1]
+          break
+        case 3:
+          inputRange = [0, 0.75, 1]
+          break
+        case 2:
+          inputRange = [0, 1.65, 2]
+          break
+        case 1:
+          inputRange = [0, 1.325, 1.65]
+          break
+        default:
+          inputRange = [0, 1, 1.325]
+          break
+      }
+
+      return translateZ(
+        perspective,
+        multiply(
+          distanceToTable,
+          animatedValue.interpolate({
+            inputRange,
+            outputRange: [1, 1, 0],
+            extrapolate: 'clamp',
+          }),
+        ),
+      )
+    }
+
+    const getTranslateX = index => {
+      const animatedValue = getAnimatedValue(index)
+
+      switch (index) {
+        case 4:
+        case 3:
+          return animatedValue.interpolate({
+            inputRange: [0, 0.65],
+            outputRange: [x.initial, x.firstCard + (size.width + marginX) * index],
+            extrapolate: 'clamp',
+          })
+        case 2:
+          return animatedValue.interpolate({
+            inputRange: [0, 0.65, 1, 1.325, 1.65],
+            outputRange: [
+              x.initial,
+              x.firstCard,
+              x.firstCard,
+              x.firstCard + (size.width + marginX),
+              x.firstCard + (size.width + marginX) * index,
+            ],
+            extrapolate: 'clamp',
+          })
+        case 1:
+          return animatedValue.interpolate({
+            inputRange: [0, 0.65, 1, 1.325],
+            outputRange: [
+              x.initial,
+              x.firstCard,
+              x.firstCard,
+              x.firstCard + (size.width + marginX) * index,
+            ],
+            extrapolate: 'clamp',
+          })
+        default:
+          return animatedValue.interpolate({
+            inputRange: [0, 0.65],
+            outputRange: [x.initial, x.firstCard],
+            extrapolate: 'clamp',
+          })
+      }
+    }
+
+    const getTranslateY = index => {
+      const animatedValue = getAnimatedValue(index)
+
+      switch (index) {
+        case 4:
+        case 3:
+          return animatedValue.interpolate({
+            inputRange: [0, 0.65],
+            outputRange: [y.initial, y.opened],
+            extrapolate: 'clamp',
+          })
+        default:
+          return animatedValue.interpolate({
+            inputRange: [0, 0.65],
+            outputRange: [y.initial, y.opened],
+            extrapolate: 'clamp',
+          })
+      }
+    }
+
+    const reset = animatedValueReset.interpolate({
+      inputRange: [stepsReset.START, stepsReset.END],
+      outputRange: [1, 0],
+      extrapolate: 'clamp',
+    })
+
+    const resetX = animatedValueReset.interpolate({
+      inputRange: [stepsReset.START, stepsReset.END],
+      outputRange: [0, 1],
+      extrapolate: 'clamp',
+    })
+
+    return cardsTemplate.map((el, index) => ({
+      opacity: multiply(getOpacity(index), reset),
+      transform: [
+        { translateX: multiply(resetX, x.initial) },
+        { translateX: multiply(getTranslateX(index), reset) },
+        { translateY: getTranslateY(index) },
+        { scale: multiply(getScale(index), reset) },
+      ],
+    }))
+  }, [animatedValueReset, cardsTemplate, animatedValue])
 
   const renderCardTemplate = (template, index) => {
     const style = positionStyles[index]
@@ -207,7 +435,7 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
           positionStyle,
           styles.Highlight,
           {
-            opacity: multiply(animatedOpacity, animatedValueReset.interpolate({
+            opacity: multiply(animatedHighlight, animatedValueReset.interpolate({
               inputRange: [stepsReset.START, stepsReset.END / 4],
               outputRange: [1, 0]
             }))
@@ -215,7 +443,7 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
         ]}
       />
     )
-  }, [animatedOpacity, animatedValueReset, positionStyles])
+  }, [animatedHighlight, animatedValueReset, positionStyles])
 
   return (
     <>

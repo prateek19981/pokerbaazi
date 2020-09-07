@@ -26,7 +26,6 @@ export const size = {
 }
 export const perspective = 1000
 export const distanceToTable = size.width * 4
-export const marginX = 3 * scaleRatio
 
 export const styles = StyleSheet.create({
   Highlight: {
