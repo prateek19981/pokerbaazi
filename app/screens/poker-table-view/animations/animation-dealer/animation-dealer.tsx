@@ -51,25 +51,24 @@ export const AnimationDealer: React.FunctionComponent<AnimationDealerProps> = me
   }
 
   const hide = (time) => {
-    const toValue = toggleRef.current <= 1 ? 0 : 3
-    const toggle = toggleRef.current <= 1 ? 0 : 2
+    const toggle = toggleRef.current <= 1 ? 0 : 3
     if (time < DURATION) {
       if (toggleRef.current !== toggle) {
         dealer.setValue(
-          toValue <= 1
+          toggle <= 1
             ? (time / DURATION)
-            : (toValue - (1 - (time / DURATION)))
+            : (toggle - (1 - (time / DURATION)))
         )
         requestAnimationFrame(() => {
           Animated.timing(dealer, {
-            toValue,
+            toValue: toggle,
             duration: DURATION - time,
             useNativeDriver: true,
           }).start()
         })
       }
     } else {
-      dealer.setValue(toValue)
+      dealer.setValue(toggle)
     }
     toggleRef.current = toggle
   }
