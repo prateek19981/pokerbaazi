@@ -53,7 +53,7 @@ export const PokerModalTopup: Component = observer(() => {
 
   return (
     <SwipeModal
-      isVisible={store.PokerModals.showTopup}
+      isVisible={!!store.PokerModals.showTopup}
       onBackdropPress={() => {
         store.PokerModals.setShowTopup(false)
       }}

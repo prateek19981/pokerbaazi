@@ -1,5 +1,5 @@
 export interface PokerModalPlayerRaiseActionProps {
-  tableId: string
+  tableIndex: number
   visible: boolean
   maxValue: number
   minValue: number

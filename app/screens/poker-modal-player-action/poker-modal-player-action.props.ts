@@ -1,5 +1,5 @@
 export interface ModalTablePlayerActionProps {
-  index: number
+  tableIndex: number
   visible: boolean
   callAmount: number
   check: boolean
