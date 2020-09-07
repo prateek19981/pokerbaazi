@@ -110,10 +110,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const onActiveScreenChange = (activeScreens: number[]) => {
-    let index = 0
-    store.PokerTableMain.OpenTables.forEach((table, key) => {
+    store.PokerTableMain.OpenTables.forEach((table, index) => {
       table.setVisibility(activeScreens.includes(index))
-      index++
+      console.log(table.roomId, index)
     })
   }
 
