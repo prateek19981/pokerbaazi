@@ -1,5 +1,5 @@
 import { Platform } from 'react-native'
-import get from 'lodash/get'
+// import get from 'lodash/get'
 
 import { Storage } from '@utils'
 
@@ -113,15 +113,18 @@ export class Updater {
   }
 
   public get version() {
-    return get(this.updater, ['info', 'version'])
+    const { info: version } = this.updater
+    return version
   }
 
   public get type() {
-    return get(this.updater, ['info', 'type'])
+    const { info: type } = this.updater
+    return type
   }
 
   public get force() {
-    return get(this.updater, ['info', 'force'])
+    const { info: force } = this.updater
+    return force
   }
 
   public async skip() {
