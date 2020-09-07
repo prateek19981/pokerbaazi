@@ -28,18 +28,18 @@ export const PokerModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
     })
   }, [duration, onCloseModal, opacity])
   const onFoldPress = () => {
-    gameTable.gameFoldAction()
     showHideMainActionButtons(false)
+    gameTable.gameFoldAction()
   }
 
   const onCallPress = () => {
-    gameTable.gameCallAction()
     showHideMainActionButtons(false)
+    gameTable.gameCallAction()
   }
 
   const onCheckPress = () => {
-    gameTable.gameCheckAction()
     showHideMainActionButtons(false)
+    gameTable.gameCheckAction()
   }
 
   useEffect(() => {
