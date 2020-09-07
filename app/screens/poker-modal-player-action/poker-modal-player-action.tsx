@@ -6,9 +6,9 @@ import { useStores } from '@models'
 import { Button } from 'react-native-elements'
 
 export const PokerModalPlayerAction: React.FunctionComponent<ModalTablePlayerActionProps> = memo(props => {
-  const { tableId, visible, callAmount, check, fold, duration, raised, onCloseModal, onRaisePress } = props
+  const { tableIndex, visible, callAmount, check, fold, duration, raised, onCloseModal, onRaisePress } = props
   const store = useStores()
-  const gameTable = tableId && store.PokerTableMain.GameTables.get(tableId)
+  const gameTable = store.PokerTableMain.OpenTables[tableIndex]
   const opacity = useRef(new Animated.Value(0)).current
   const [isHidden, setIsHidden] = useState(false)
   const showHideMainActionButtons = useCallback((show: boolean) => {

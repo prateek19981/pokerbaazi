@@ -1,9 +1,9 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Image, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { Button } from 'react-native-elements'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
@@ -63,41 +63,35 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const navigation = useNavigation()
 
   const points = useMemo(() => getPlayerPoints(8, 500), [])
-  console.log(store.PokerTableMain.tableIds)
-  const tableId = store.PokerTableMain.tableIds[index]
+  const tableInstance = store.PokerTableMain.OpenTables[index]
   const eventsAttached = useRef(false)
   const [isUserTurnVisible, setUserTurnVisible] = useState<boolean>(false)
   const [isBuyInVisible, setBuyInVisible] = useState<boolean>(false)
   const [isUserRaiseVisible, setUserRaiseVisible] = useState<boolean>(false)
 
+  console.log(tableInstance.roomId, eventsAttached.current)
+
   // Make sure to set game table visibility
   //
-  // useFocusEffect(() => {
-  //   const tableId = store.PokerTableMain.tableIds[index]
-  //   if (!tableId) return
-  //   const tableInstance = store.PokerTableMain.GameTables.get(tableId)
-  //   if (!tableInstance) return
-  //   tableId && store.PokerTableMain.setActiveGameTableInfo({ tableId: tableId && tableId.toString(), tableIndex: index })
-  //   tableInstance && tableInstance.setVisibility(true)
-  //   tableInstance && tableInstance.executeEventQueue()
-  // })
+  useFocusEffect(useCallback(() => {
+    if (!tableInstance) return
+    // tableInstance && store.PokerTableMain.setActiveGameTableInfo({ tableId: tableId && tableId.toString(), tableIndex: index })
+    tableInstance && tableInstance.setVisibility(true)
+  }, [tableInstance]))
 
   // Get table events
   //
   useEffect(() => {
-    if (!tableId) return
-    const tableInstance = store.PokerTableMain.GameTables.get(tableId)
     if (!tableInstance) return
     const tableEvents = tableInstance.tableEventEmitter
-    tableInstance && tableInstance.setVisibility(true)
     if (!tableEvents) return
     if (!eventsAttached.current) {
       animationEvents.forEach((eventName) => {
-        // tableEvents.on(eventName, (params) => console.log(`Event [${tableId}] [${eventName}]: `, JSON.stringify(params)))
+        tableEvents.on(eventName, (params) => console.log(`Event [${tableInstance.roomId}] [${eventName}]: `, JSON.stringify(params)))
       })
     }
     eventsAttached.current = true
-  }, [tableId, store.PokerTableMain.GameTables])
+  }, [tableInstance])
 
   // Generate a new value without repeating previous
   //
@@ -164,7 +158,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       {testContainer()}
       <PokerModalPlayerAction
-        tableId={'1234'}
+        tableIndex={index}
         visible={isUserTurnVisible}
         callAmount={250}
         check={false}
@@ -177,7 +171,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         }}
         onCloseModal={() => setUserTurnVisible(false)}/>
       <PokerModalPlayerRaiseAction
-        tableId={'1234'}
+        tableIndex={index}
         visible={isUserRaiseVisible}
         maxValue={200}
         minValue={20}

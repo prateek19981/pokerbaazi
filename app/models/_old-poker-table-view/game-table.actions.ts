@@ -6,7 +6,7 @@ import { TableConnector } from '@services'
 import EventEmitter from 'events'
 import { animationEvents } from '@screens'
 
-const EVENT_MAX_AGE = 5000 // In miliseconds
+const EVENT_MAX_AGE = 50000 // In miliseconds
 
 export const tableActions = self => {
   const tableConnector = self.tableConnector as TableConnector
@@ -548,7 +548,6 @@ export const tableActions = self => {
 
   const executeEventQueue = () => {
     getEventQueue().forEach(event => {
-      // console.log('Event Queue ==> ', event.eventType, JSON.stringify(event.eventData))
       eventEmitter.emit(event.eventType, event.eventData)
     })
   }
@@ -577,7 +576,11 @@ export const tableActions = self => {
   const setVisibility = (isVisible: boolean) => {
     if (isVisible !== self.isVisible) {
       self.isVisible = isVisible
-      isVisible && executeEventQueue()
+      if (isVisible) {
+        console.log(`Event Queue [${self.tableId}] : ${JSON.stringify(self.eventQueue)}`)
+        executeEventQueue()
+        clearEventQueue()
+      }
     }
   }
 
