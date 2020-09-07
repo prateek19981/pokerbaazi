@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Image, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { Button } from 'react-native-elements'
@@ -10,10 +10,51 @@ import { styles } from './poker-table-view.styles'
 import { getPlayerPoints } from './import/get-player-points'
 
 import { AnimationDealer } from './animations/animation-dealer/animation-dealer'
+import { PokerModalPlayerAction, PokerModalPlayerRaiseAction, PokerModalTourneyRebuy } from '..'
 
 export interface PokerTableViewProps {
   index: number
 }
+
+export const animationEvents = [
+  // 'showStaticBackCards',
+  // 'staticTableCards',
+  // 'tableChips',
+  // 'seatInfo',
+  // 'potInfo',
+  // 'showSpinner',
+  // 'gameInitData',
+  // 'totalPotInfo',
+  // 'collectTableChips',
+  // 'dealCards',
+  // 'stopSpinner',
+  // 'betChips',
+  // 'advancePlayerAction',
+  // 'lastUserTurnDetails',
+  // 'playerStateChange',
+  // 'resetGameTable',
+  // 'roundStop',
+  // 'showChatMessage',
+  // 'showSmiley',
+  // 'showRit',
+  // 'showStraddle',
+  // 'winnerBalance',
+  // 'winnerInfo',
+  // 'autoMuckCards',
+  // 'leaveSeat',
+  // 'revealCards',
+  // 'userJoinGame',
+
+  'dealCards',
+  'showStaticBackCards',
+  'showCardsOnAvatar',
+  'lastUserTurnDetails',
+  'showSpinner',
+  'stopShowSpinner',
+  'showWinning',
+  'showStaticChips',
+  'resetGameTable',
+]
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
@@ -22,6 +63,41 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const navigation = useNavigation()
 
   const points = useMemo(() => getPlayerPoints(8, 500), [])
+  console.log(store.PokerTableMain.tableIds)
+  const tableId = store.PokerTableMain.tableIds[index]
+  const eventsAttached = useRef(false)
+  const [isUserTurnVisible, setUserTurnVisible] = useState<boolean>(false)
+  const [isBuyInVisible, setBuyInVisible] = useState<boolean>(false)
+  const [isUserRaiseVisible, setUserRaiseVisible] = useState<boolean>(false)
+
+  // Make sure to set game table visibility
+  //
+  // useFocusEffect(() => {
+  //   const tableId = store.PokerTableMain.tableIds[index]
+  //   if (!tableId) return
+  //   const tableInstance = store.PokerTableMain.GameTables.get(tableId)
+  //   if (!tableInstance) return
+  //   tableId && store.PokerTableMain.setActiveGameTableInfo({ tableId: tableId && tableId.toString(), tableIndex: index })
+  //   tableInstance && tableInstance.setVisibility(true)
+  //   tableInstance && tableInstance.executeEventQueue()
+  // })
+
+  // Get table events
+  //
+  useEffect(() => {
+    if (!tableId) return
+    const tableInstance = store.PokerTableMain.GameTables.get(tableId)
+    if (!tableInstance) return
+    const tableEvents = tableInstance.tableEventEmitter
+    tableInstance && tableInstance.setVisibility(true)
+    if (!tableEvents) return
+    if (!eventsAttached.current) {
+      animationEvents.forEach((eventName) => {
+        // tableEvents.on(eventName, (params) => console.log(`Event [${tableId}] [${eventName}]: `, JSON.stringify(params)))
+      })
+    }
+    eventsAttached.current = true
+  }, [tableId, store.PokerTableMain.GameTables])
 
   // Generate a new value without repeating previous
   //
@@ -44,11 +120,17 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const testShiftSeats = () => points.shiftSeats(random('seat-shift', 0, 7), 0, 500)
   const testShiftPoint = () => points.shiftPoint(random('seat-point', 0, 7), points.dealer[random('seat-point-id', 0, 1)])
+  const testBuyInModal = () => {
+    store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 8 })
+  }
+  const testUserTurnModal = () => setUserTurnVisible(true)
 
   const testContainer = () => (
     <View style={styles.TestsContainer}>
       <Button buttonStyle={styles.ButtonTest} onPress={testShiftSeats} title="1"/>
       <Button buttonStyle={styles.ButtonTest} onPress={testShiftPoint} title="2"/>
+      <Button buttonStyle={styles.ButtonTest} onPress={testBuyInModal} title="3"/>
+      <Button buttonStyle={styles.ButtonTest} onPress={testUserTurnModal} title="4"/>
     </View>
   )
 
@@ -81,7 +163,34 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       </View>
 
       {testContainer()}
-
+      <PokerModalPlayerAction
+        tableId={'1234'}
+        visible={isUserTurnVisible}
+        callAmount={250}
+        check={false}
+        fold={true}
+        raised={true}
+        duration={50}
+        onRaisePress={() => {
+          setUserTurnVisible(false)
+          setUserRaiseVisible(true)
+        }}
+        onCloseModal={() => setUserTurnVisible(false)}/>
+      <PokerModalPlayerRaiseAction
+        tableId={'1234'}
+        visible={isUserRaiseVisible}
+        maxValue={200}
+        minValue={20}
+        duration={50}
+        onCloseModal={() => {
+          setUserRaiseVisible(false)
+          setUserTurnVisible(true)
+        }}
+        onRaisePress={() => {
+          setUserRaiseVisible(false)
+          setUserTurnVisible(false)
+        }}/>
+      <PokerModalTourneyRebuy/>
     </View>
 
   )

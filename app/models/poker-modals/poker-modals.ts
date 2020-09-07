@@ -1,5 +1,6 @@
 import { types } from 'mobx-state-tree'
 
+const EmptyModel = types.model('EmptyModel').props(({}))
 const OpponentModalModel = types.model('PlayersCount').props({
   tableId: '',
   seatId: -1,
@@ -21,9 +22,9 @@ const GamePokerModalsCommonModel = types.model('GamePokerModalsCommon').props({
 export const PokerModalsModel = types
   .model('GamePokerModals')
   .props({
-    showThemeSettings: false,
-    showTableSettings: false,
-    showTopup: false,
+    showThemeSettings: types.maybeNull(EmptyModel),
+    showTableSettings: types.maybeNull(EmptyModel),
+    showTopup: types.maybeNull(EmptyModel),
     showOpponentModal: types.optional(OpponentModalModel, {}),
     showGameStats: types.optional(GamePokerModalsCommonModel, {}),
     showBuyIn: types.optional(BuyInModalModel, {}),
@@ -49,11 +50,11 @@ export const PokerModalsModel = types
     },
 
     setShowThemeSettings(value) {
-      self.showThemeSettings = value
+      self.showThemeSettings = value ? {} : null
     },
 
     setShowTableSettings(value) {
-      self.showTableSettings = value
+      self.showTableSettings = value ? {} : null
     },
 
     setShowGameStats(value) {
@@ -64,7 +65,7 @@ export const PokerModalsModel = types
     },
 
     setShowTopup(value) {
-      self.showTopup = value
+      self.showTopup = value ? {} : null
     },
 
     setShowBuyIn(value) {

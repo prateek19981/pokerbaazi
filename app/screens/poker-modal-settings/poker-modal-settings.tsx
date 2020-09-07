@@ -84,7 +84,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
   }
   return (
     <SwipeModal
-      isVisible={store.PokerModals.showTableSettings}
+      isVisible={!!store.PokerModals.showTableSettings}
       onBackdropPress={() => {
         store.PokerModals.setShowTableSettings(false)
       }}

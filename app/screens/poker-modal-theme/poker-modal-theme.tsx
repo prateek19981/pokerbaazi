@@ -219,7 +219,7 @@ export const PokerModalTheme: Component = observer(() => {
 
   return (
     <SwipeModal
-      isVisible={store.PokerModals.showThemeSettings}
+      isVisible={!!store.PokerModals.showThemeSettings}
       onBackdropPress={() => {
         store.PokerModals.setShowThemeSettings(false)
       }}

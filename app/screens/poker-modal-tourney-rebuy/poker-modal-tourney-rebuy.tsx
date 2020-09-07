@@ -36,7 +36,8 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
   const gameTable = store.PokerTableMain.GameTables.get(store.PokerModals.showBuyIn.tableId)
-  const { minBuyIn, maxBuyIn, balance, reserveTimer, smallBlind, bigBlind, isReserved, reserveSeatActionMessage } =
+  // TODO: Remove default values after debugging
+  const { minBuyIn = 20, maxBuyIn = 200, balance = 10000, reserveTimer = 15, smallBlind = 5, bigBlind = 10, isReserved, reserveSeatActionMessage } =
   gameTable || {}
 
   const resetTimer = useCallback(() => {
@@ -92,7 +93,8 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
       resetTimer()
     } else {
       const table = store.PokerTableMain.GameTables.get(store.PokerTableMain.activeGameTableInfo.tableId)
-      table.reserveSeat(store.PokerModals.showBuyIn.seatId, true)
+      setIsLoading(false) // TODO : Remove after debugging
+      // table.reserveSeat(store.PokerModals.showBuyIn.seatId, true)  // TODO : Uncomment after debugging
     }
   }, [
     store.PokerTableMain.GameTables,
@@ -104,11 +106,11 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
 
   const onPressBuyIn = async () => {
     try {
-      await gameTable.joinGame(
-        store.PokerModals.showBuyIn.seatId,
-        +sliderContent,
-        itemsList[1].isActive,
-      )
+      // await gameTable.joinGame(
+      //   store.PokerModals.showBuyIn.seatId,
+      //   +sliderContent,
+      //   itemsList[1].isActive,
+      // )  // TODO : Uncomment after debugging
       resetTimer()
     } catch (error) {
       console.error('Error at joinPlayerHandler: ', error)

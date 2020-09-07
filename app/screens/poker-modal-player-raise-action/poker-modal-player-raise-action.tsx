@@ -26,7 +26,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }, [minValue, maxValue])
 
     const onRaiseRequest = () => {
-      gameTable.gameRaiseAction(raiseValue)
+      // gameTable.gameRaiseAction(raiseValue) // TODO : Uncomment after debugging
       onRaisePress && onRaisePress()
     }
     const onSliderIncreasePress = () => {
