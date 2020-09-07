@@ -3,58 +3,22 @@ import { Image, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { Button } from 'react-native-elements'
 import { useStores } from '@models'
-import { useNavigation, useFocusEffect } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
 import { getPlayerPoints } from './import/get-player-points'
+import { animationEvents } from './../../services/connector-ws/connector'
 
 import { AnimationDealer } from './animations/animation-dealer/animation-dealer'
-import { PokerModalPlayerAction, PokerModalPlayerRaiseAction, PokerModalTourneyRebuy } from '..'
+
+import { PokerModalPlayerAction } from './../poker-modal-player-action/poker-modal-player-action'
+import { PokerModalPlayerRaiseAction } from './../poker-modal-player-raise-action/poker-modal-player-raise-action'
+import { PokerModalTourneyRebuy } from './../poker-modal-tourney-rebuy/poker-modal-tourney-rebuy'
 
 export interface PokerTableViewProps {
   index: number
 }
-
-export const animationEvents = [
-  // 'showStaticBackCards',
-  // 'staticTableCards',
-  // 'tableChips',
-  // 'seatInfo',
-  // 'potInfo',
-  // 'showSpinner',
-  // 'gameInitData',
-  // 'totalPotInfo',
-  // 'collectTableChips',
-  // 'dealCards',
-  // 'stopSpinner',
-  // 'betChips',
-  // 'advancePlayerAction',
-  // 'lastUserTurnDetails',
-  // 'playerStateChange',
-  // 'resetGameTable',
-  // 'roundStop',
-  // 'showChatMessage',
-  // 'showSmiley',
-  // 'showRit',
-  // 'showStraddle',
-  // 'winnerBalance',
-  // 'winnerInfo',
-  // 'autoMuckCards',
-  // 'leaveSeat',
-  // 'revealCards',
-  // 'userJoinGame',
-
-  'dealCards',
-  'showStaticBackCards',
-  'showCardsOnAvatar',
-  'lastUserTurnDetails',
-  'showSpinner',
-  'stopShowSpinner',
-  'showWinning',
-  'showStaticChips',
-  'resetGameTable',
-]
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
   const { index } = props
@@ -70,7 +34,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   // Make sure to set game table visibility
   //
   useFocusEffect(useCallback(() => {
-    console.log("useFocusEffect", tableInstance.roomId)
+    console.log('useFocusEffect', tableInstance.roomId)
     // tableInstance && store.PokerTableMain.setActiveGameTableInfo({ tableId: tableId && tableId.toString(), tableIndex: index })
     tableInstance && tableInstance.setVisibility(true)
   }, [tableInstance]))

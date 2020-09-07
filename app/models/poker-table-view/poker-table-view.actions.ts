@@ -3,7 +3,7 @@ import * as TABLE_METHODS from './poker-table-view-methods'
 import { TableConnector } from '@services'
 import EventEmitter from 'events'
 import { PokerTableMain } from '../poker-table-main/poker-table-main'
-import { animationEvents } from '@screens'
+import { animationEvents } from './../../services/connector-ws/connector'
 
 const EVENT_MAX_AGE = 50000 // In miliseconds
 

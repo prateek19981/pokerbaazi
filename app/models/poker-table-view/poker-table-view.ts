@@ -6,7 +6,8 @@ import { PokerTableViewTourneyMessageDetailsModel } from './poker-table-view-tou
 import { PokerTableViewSitOutDetailsModel } from './poker-table-view-sit-out-details'
 import { pokerTableViewActions } from './poker-table-view.actions'
 import { pokerTableViews } from './poker-table-view.views'
-import { withEnvironment, withRootStore } from '@models'
+import { withEnvironment } from '../extensions/with-environment'
+import { withRootStore } from '../extensions/with-root-store'
 import { PokerTableViewAnimationEventModel } from './poker-table-view-animation-event'
 
 export const PokerTableViewModel = types
