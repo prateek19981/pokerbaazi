@@ -314,6 +314,13 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 containerStyle={styles.ButtonContainer}
               />
               <Button
+                title="Update stacks"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => chipRef.current.updateStacks(0, [2000, 1100])}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
                 title="Chips Collect"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
