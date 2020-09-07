@@ -1,5 +1,35 @@
 import { useCallback, useRef, useState } from 'react'
 
+const newAnimationEvent = [
+  'showStaticBackCards',
+  'staticTableCards',
+  'tableChips',
+  'seatInfo',
+  'potInfo',
+  'showSpinner',
+  'gameInitData',
+  'totalPotInfo',
+  'collectTableChips',
+  'dealCards',
+  'stopSpinner',
+  'betChips',
+  'advancePlayerAction',
+  'lastUserTurnDetails',
+  'playerStateChange',
+  'resetGameTable',
+  'roundStop',
+  'showChatMessage',
+  'showSmiley',
+  'showRit',
+  'showStraddle',
+  'winnerBalance',
+  'winnerInfo',
+  'autoMuckCards',
+  'leaveSeat',
+  'revealCards',
+  'userJoinGame',
+]
+
 const useRefs = (initialValue = []) => {
   const refs = useRef(initialValue).current
 

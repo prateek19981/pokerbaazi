@@ -38,53 +38,17 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
   })()
 
-  const animationEvent = [
-    'showStaticBackCards',
-    'staticTableCards',
-    'tableChips',
-    'seatInfo',
-    'potInfo',
-    'showSpinner',
-    'gameInitData',
-    'totalPotInfo',
-    'collectTableChips',
-    'dealCards',
-    'stopSpinner',
-    'betChips',
-    'advancePlayerAction',
-    'lastUserTurnDetails',
-    'playerStateChange',
-    'resetGameTable',
-    'roundStop',
-    'showChatMessage',
-    'showSmiley',
-    'showRit',
-    'showStraddle',
-    'winnerBalance',
-    'winnerInfo',
-    'autoMuckCards',
-    'leaveSeat',
-    'revealCards',
-    'userJoinGame',
-  ]
-
   /* BEGIN DEMO CODE */
-
-  // console.log('Re-rendering PokerTableView: ', index)
 
   const animationDealerRef = useRef(null)
 
   const testShiftSeats = () => points.shiftSeats(random('seat-shift', 0, 7), 0, 500)
   const testShiftPoint = () => points.shiftPoint(random('seat-point', 0, 7), points.dealer[random('seat-point-id', 0, 1)])
-  // const testMoveDealer = () => animationDealerRef.current.show(0, random('dealer-seat', 0, 7))
-  // const testHideDealer = () => animationDealerRef.current.hide(0)
 
   const testContainer = () => (
     <View style={styles.TestsContainer}>
       <Button buttonStyle={styles.ButtonTest} onPress={testShiftSeats} title="1"/>
       <Button buttonStyle={styles.ButtonTest} onPress={testShiftPoint} title="2"/>
-      {/* <Button buttonStyle={styles.ButtonTest} onPress={testMoveDealer} title="3"/> */}
-      {/* <Button buttonStyle={styles.ButtonTest} onPress={testHideDealer} title="4"/> */}
     </View>
   )
 
