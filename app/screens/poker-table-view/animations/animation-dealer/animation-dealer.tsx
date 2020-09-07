@@ -33,13 +33,14 @@ export const AnimationDealer: React.FunctionComponent<AnimationDealerProps> = me
   }, [dealer])
 
   const show = (time, seatId) => {
+    const toValue = toggleRef.current === 0 ? 1 : 2
     toggleRef.current = 1 - toggleRef.current
     points.shiftPoint(seatId, points.dealer[toggleRef.current])
     requestAnimationFrame(() => {
       Animated.timing(dealer, {
-        toValue: toggleRef.current === 0 ? 1 : 2,
-        duration: DURATION,
-        useNativeDriver: true
+        toValue: toValue,
+        duration: DURATION - time,
+        useNativeDriver: true,
       }).start()
     })
 
@@ -51,8 +52,8 @@ export const AnimationDealer: React.FunctionComponent<AnimationDealerProps> = me
     requestAnimationFrame(() => {
       Animated.timing(dealer, {
         toValue,
-        duration: DURATION,
-        useNativeDriver: true
+        duration: DURATION - time,
+        useNativeDriver: true,
       }).start()
     })
   }
