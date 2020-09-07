@@ -223,7 +223,7 @@ export const pokerTableViewActions = self => {
         index: self.index + 1,
       }
     } else {
-      getParent<PokerTableMain>(self, 2).removeOpenTables(self.index)
+      getParent<PokerTableMain>(self, 2).removeOpenTables(self.index + 1)
       return null
     }
   })

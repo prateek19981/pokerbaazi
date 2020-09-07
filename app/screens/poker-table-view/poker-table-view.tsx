@@ -16,7 +16,6 @@ export interface PokerTableViewProps {
 }
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
-
   const { index } = props
   const store = useStores()
   const navigation = useNavigation()
@@ -43,46 +42,41 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const animationDealerRef = useRef(null)
 
   const testShiftSeats = () => points.shiftSeats(random('seat-shift', 0, 7), 0, 500)
-  const testShiftPoint = () => points.shiftPoint(random('seat-point', 0, 7), points.dealer[random('seat-point-id', 0, 1)])
+  const testShiftPoint = () =>
+    points.shiftPoint(random('seat-point', 0, 7), points.dealer[random('seat-point-id', 0, 1)])
+
+  console.log(store.PokerTableMain.OpenTables.map(item => item.roomId))
 
   const testContainer = () => (
     <View style={styles.TestsContainer}>
-      <Button buttonStyle={styles.ButtonTest} onPress={testShiftSeats} title="1"/>
-      <Button buttonStyle={styles.ButtonTest} onPress={testShiftPoint} title="2"/>
+      <Button buttonStyle={styles.ButtonTest} onPress={testShiftSeats} title="1" />
+      <Button buttonStyle={styles.ButtonTest} onPress={testShiftPoint} title="2" />
     </View>
   )
 
   /* END DEMO CODE */
 
   return (
-
     <View style={styles.Container}>
-
       <View style={styles.TableContainer}>
-
-        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'}/>
+        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
 
         <View style={styles.Animations}>
-
           {points.getTesters()}
 
-          <AnimationDealer points={points} ref={animationDealerRef}/>
-
+          <AnimationDealer points={points} ref={animationDealerRef} />
         </View>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
-          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
-          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
-
       </View>
 
       {testContainer()}
-
     </View>
-
   )
 })
