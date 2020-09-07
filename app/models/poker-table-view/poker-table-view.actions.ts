@@ -282,18 +282,18 @@ export const pokerTableViewActions = self => {
     yield self.init()
   })
 
-  const removeGameTableConnection = () => {
+  const removeGameTableConnection = flow(function*() {
     if (self.env.lobbyConnector) {
       const tableConnector = self.env.lobbyConnector.getTableConnectorById(self.identifier)
       if (tableConnector) {
         tableConnector.removeAllListeners()
+        yield self.quit()
         self.disconnectGameSocket()
         console.log('eventNames()', tableConnector.eventNames())
         getParent<PokerTableMain>(self, 2).removeOpenTables(self.index)
       }
     }
-  }
-
+  })
   const setTableLoading = loading => {
     self.isTableLoading = loading
   }

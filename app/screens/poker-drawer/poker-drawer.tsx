@@ -51,9 +51,8 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   const exitTableHandler = async () => {
     navigation.closeDrawer()
     try {
-      table && (await table.quit())
-      if (store.PokerTableMain.openTablesLength > 1) table.removeGameTableConnection()
-      else navigation.navigate('LobbyNavigator')
+      if (store.PokerTableMain.openTablesLength === 1) navigation.navigate('LobbyNavigator')
+      await table.removeGameTableConnection()
     } catch (error) {
       console.error('Error at exitTableHandler', error)
     }
@@ -174,8 +173,8 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
                 <View key={`item-${key}`} style={styles.StepAwayItems}>
                   <Text style={styles.MenuItemText}>- {stepAwayItems[key].title}</Text>
                   <CheckBox
-                    checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.white}/>}
-                    uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.white}/>}
+                    checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.white} />}
+                    uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.white} />}
                     checked={isSelected}
                     onPress={() => updateStepAwayData(key, stepAwayItems[key].type, !isSelected)}
                     containerStyle={styles.CheckBoxContainerStyle}
