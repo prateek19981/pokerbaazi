@@ -19,7 +19,6 @@ export const pokerTableMainActions = self => {
   //   self.OpenTables[index].responseHandler()
   //   yield self.OpenTables[index].init()
   // })
-
   // const createGameTableConnection = flow(function*(roomId, tournamentId, serverId, lobbyId) {
   //   if (self.GameTables.size <= MAX_GAME_TABLE_MODEL) {
   //     const tableConnector = self.env.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
@@ -31,7 +30,6 @@ export const pokerTableMainActions = self => {
   //     return null
   //   }
   // })
-
   // const removeGameTableConnection = tableKeyHash => {
   //   if (self.lobbyConnector) {
   //     const tableConnector = self.lobbyConnector.getTableConnectorById(tableKeyHash)
@@ -83,6 +81,7 @@ export const pokerTableMainActions = self => {
   const addTabsOnGameTable = () => {
     if (self.OpenTables.length <= MAX_GAME_TABLE_MODEL) {
       self.OpenTables.push({})
+      console.log('self.OpenTables.length', self.OpenTables.length)
     }
   }
 
