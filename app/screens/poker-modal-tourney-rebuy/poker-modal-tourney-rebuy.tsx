@@ -91,8 +91,7 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
       resetTimer()
     } else {
       const table = store.PokerTableMain.activeTable
-      setIsLoading(false) // TODO : Remove after debugging
-      // table.reserveSeat(store.PokerModals.showBuyIn.seatId, true)  // TODO : Uncomment after debugging
+      table.reserveSeat(store.PokerModals.showBuyIn.seatId, true)
     }
   }, [
     store.PokerTableMain.OpenTables,
