@@ -9,10 +9,10 @@ import { SwipeModal } from '@components'
 import { observer } from 'mobx-react-lite'
 
 export const PokerModalRebuy: Component<PokerModalRebuyProps> = observer(props => {
-  const { visible, onCloseModal, routeKey, tableId } = props
+  const { visible, onCloseModal, routeKey, index } = props
   const [progressPercents, setProgressPercents] = useState(100)
   const store = useStores()
-  const table = store.PokerTableMain.GameTables.get(tableId)
+  const table = store.PokerTableMain.openTablesLength > index && store.PokerTableMain.getOpenTable(index)
   const sendRebuyReq = async () => {
     await table.reBuyChips()
     onCloseModal && onCloseModal()

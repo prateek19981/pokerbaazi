@@ -17,7 +17,7 @@ export const PokerModalTopup: Component = observer(() => {
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const navigation = useNavigation()
   const store = useStores()
-  const table = store.PokerTableMain.GameTables.get(store.PokerTableMain.activeGameTableInfo.tableId)
+  const table = store.PokerTableMain.activeTable
   const { topUpLoad, balance, minBuyIn, maxBuyIn, bigBlind } = table || {}
   const [sliderContent, setSliderContent] = useState(minBuyIn || 0)
 

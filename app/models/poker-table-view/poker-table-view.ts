@@ -1,4 +1,4 @@
-import { types } from 'mobx-state-tree'
+import { Instance, types } from 'mobx-state-tree'
 import { PokerTableViewRoomConfigModel } from './poker-table-view-room-config'
 import { PokerTableViewUserProfitDetailsModel } from './poker-table-view-user-profit-details'
 import { PokerTableViewUserGameStatisticsDetailsModel } from './poker-table-view-user-game-statistics'
@@ -231,3 +231,5 @@ export const PokerTableViewModel = types
   })
   .actions(pokerTableViewActions)
   .views(pokerTableViews)
+
+export interface PokerTableView extends Instance<typeof PokerTableViewModel> {}

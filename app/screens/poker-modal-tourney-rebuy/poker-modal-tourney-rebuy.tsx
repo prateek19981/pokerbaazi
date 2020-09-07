@@ -35,16 +35,14 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
   const timer = useRef(null)
   const store = useStores()
   const navigation = useNavigation()
-  const gameTable = store.PokerTableMain.activeTable
-  // TODO: Remove default values after debugging
+  const table = store.PokerTableMain.activeTable
   const { minBuyIn = 20, maxBuyIn = 200, balance = 10000, reserveTimer = 15, smallBlind = 5, bigBlind = 10, reserveSeatActionMessage = '' } =
-   {} || gameTable
+    table || {}
 
   const resetTimer = useCallback(() => {
     setCountDown(0)
     timer.current && clearInterval(timer.current)
-    store.PokerModals.showBuyIn.isVisible &&
-    store.PokerModals.setShowBuyIn({ isVisible: false })
+    store.PokerModals.showBuyIn.isVisible && store.PokerModals.setShowBuyIn({ isVisible: false })
   }, [store.PokerModals])
 
   const setSliderValue = (value: number) => {
@@ -59,8 +57,8 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
 
   const changeText = (value: string | any | ((prevState: string) => string)) => {
     if (value.length < sliderContent.length || /^\d*$/.test(value)) {
-      if (value >= gameTable.maxBuyIn + '') {
-        setSliderContent(gameTable.maxBuyIn + '')
+      if (value >= table.maxBuyIn + '') {
+        setSliderContent(table.maxBuyIn + '')
       } else {
         setSliderContent(value)
       }
@@ -128,7 +126,7 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
       <View style={styles.Container}>
         {isLoading ? (
           <View style={[styles.Container, styles.LoaderContainer]}>
-            <ActivityIndicator size="large"/>
+            <ActivityIndicator size="large" />
           </View>
         ) : reserveTimer ? (
           <View>

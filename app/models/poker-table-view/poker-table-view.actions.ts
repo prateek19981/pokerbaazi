@@ -230,7 +230,7 @@ export const pokerTableViewActions = self => {
   })
 
   const disconnectGameSocket = () => {
-    self.lobbyConnector.removeTableConnector(tableConnector)
+    self.env.lobbyConnector.removeTableConnector(tableConnector)
     self.alreadyOpen = false
   }
 
@@ -282,13 +282,13 @@ export const pokerTableViewActions = self => {
   })
 
   const removeGameTableConnection = () => {
-    if (self.lobbyConnector) {
-      const tableConnector = self.lobbyConnector.getTableConnectorById(self.identifier)
-
+    if (self.env.lobbyConnector) {
+      const tableConnector = self.env.lobbyConnector.getTableConnectorById(self.identifier)
       if (tableConnector) {
         tableConnector.removeAllListeners()
-        self.lobbyConnector.removeTableConnector(tableConnector)
-        getParent<PokerTableMain>(self).removeOpenTables(self.index)
+        self.disconnectGameSocket()
+        console.log('eventNames()', tableConnector.eventNames())
+        getParent<PokerTableMain>(self, 2).removeOpenTables(self.index)
       }
     }
   }
