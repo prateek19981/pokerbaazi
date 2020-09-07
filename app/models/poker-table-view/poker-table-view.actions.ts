@@ -3,8 +3,9 @@ import * as TABLE_METHODS from '../_old-poker-table-view/table-methods'
 import { TableConnector } from '@services'
 import EventEmitter from 'events'
 import { PokerTableMain } from '../poker-table-main/poker-table-main'
+import { animationEvents } from '@screens'
 
-const EVENT_MAX_AGE = 5000 // In miliseconds
+const EVENT_MAX_AGE = 50000 // In miliseconds
 
 const MAX_GAME_TABLE_MODEL = 3
 
@@ -223,7 +224,7 @@ export const pokerTableViewActions = self => {
         index: self.index + 1,
       }
     } else {
-      getParent<PokerTableMain>(self, 2).removeOpenTables(self.index)
+      getParent<PokerTableMain>(self, 2).removeOpenTables(self.index + 1)
       return null
     }
   })
@@ -261,89 +262,21 @@ export const pokerTableViewActions = self => {
     self.eventQueue = []
   }
   const getEventEmitter = () => {
-    if (tableConnector.listeners('lastUserTurnDetails').length === 0) {
-      const dealCards = data => {
+    if (self.tableConnector.listeners('lastUserTurnDetails').length === 0) {
+      const eventHandler = (data) => {
+        console.log('eventHandler', self.roomId, self.isVisible)
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
-          eventEmitter.emit('dealCards', data)
+          eventEmitter.emit(data.eventType, data)
         } else {
-          self.addEventToQueue('dealCards', data)
+          self.addEventToQueue(data.eventType, data)
         }
       }
-
-      const dealCardsOpen = data => {
-        data.timestamp = new Date().getTime()
-        if (self.isVisible) {
-          eventEmitter.emit('showCardsOnAvatar', data)
-        } else {
-          self.addEventToQueue('showCardsOnAvatar', data)
-        }
-      }
-
-      const lastUserTurnDetails = data => {
-        data.timestamp = new Date().getTime()
-        if (self.isVisible) {
-          eventEmitter.emit('lastUserTurnDetails', data)
-        } else {
-          self.addEventToQueue('lastUserTurnDetails', data)
-        }
-      }
-
-      const showSpinner = data => {
-        data.timestamp = new Date().getTime()
-        if (self.isVisible) {
-          eventEmitter.emit('showSpinner', data)
-        } else {
-          self.addEventToQueue('showSpinner', data)
-        }
-      }
-
-      const stopShowSpinner = () => {
-        const data = { timestamp: new Date().getTime() }
-        if (self.isVisible) {
-          eventEmitter.emit('stopShowSpinner', data)
-        } else {
-          self.addEventToQueue('stopShowSpinner', data)
-        }
-      }
-
-      const showWinning = data => {
-        data.timestamp = new Date().getTime()
-        if (self.isVisible) {
-          eventEmitter.emit('showWinning', data)
-        } else {
-          self.addEventToQueue('showWinning', data)
-        }
-      }
-
-      const dealerShow = data => {
-        data.timestamp = new Date().getTime()
-        if (self.isVisible) {
-          eventEmitter.emit('showStaticChips', data)
-        } else {
-          self.addEventToQueue('showWinning', data)
-        }
-      }
-
-      const resetGameTableConfig = () => {
-        const data = { timestamp: new Date().getTime() }
-        if (self.isVisible) {
-          eventEmitter.emit('showStaticChips', data)
-        } else {
-          self.addEventToQueue('resetGameTable', data)
-        }
-      }
-
-      tableConnector
-        .on('dealCards', dealCards)
-        .on('showStaticBackCards', dealCards)
-        .on('showCardsOnAvatar', dealCardsOpen)
-        .on('lastUserTurnDetails', lastUserTurnDetails)
-        .on('showSpinner', showSpinner)
-        .on('stopShowSpinner', stopShowSpinner)
-        .on('showWinning', showWinning)
-        .on('showStaticChips', dealerShow)
-        .on('resetGameTable', resetGameTableConfig)
+      animationEvents.forEach(eventType => {
+        self.tableConnector.on(eventType, (data) => {
+          eventHandler({ ...data, eventType })
+        })
+      })
     }
     return eventEmitter
   }
@@ -360,7 +293,7 @@ export const pokerTableViewActions = self => {
       if (tableConnector) {
         tableConnector.removeAllListeners()
         self.lobbyConnector.removeTableConnector(tableConnector)
-        getParent(self).removeOpenTables(self.index)
+        getParent<PokerTableMain>(self).removeOpenTables(self.index)
       }
     }
   }

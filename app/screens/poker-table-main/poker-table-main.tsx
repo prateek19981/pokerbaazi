@@ -71,21 +71,20 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }
 
   const handleJoinSimilarTable = async () => {
-    // TODO: store.PokerTableMain.canJoinSimilar()
-    if (store.PokerTableMain.OpenTables.length < 3) {
+    if (store.PokerTableMain.openTablesLength < 3) {
       // store.PokerTableMain.setTableLoading(true)
+      store.PokerTableMain.addTabsOnGameTable()
       requestAnimationFrame(() => {
-        store.PokerTableMain.addTabsOnGameTable()
-        if (store.PokerTableMain.OpenTables.length > 1 && store.PokerTableMain.OpenTables.length <= 3) {
-          navigation.navigate(`Table-${store.PokerTableMain.OpenTables.length - 1}`)
+        if (store.PokerTableMain.openTablesLength > 1 && store.PokerTableMain.openTablesLength <= 3) {
+          navigation.navigate(`Table-${store.PokerTableMain.openTablesLength - 1}`)
         }
       })
-      const OpenTableLength = store.PokerTableMain.OpenTables.length - 1
 
-      const similarTableData = await store.PokerTableMain.OpenTables[OpenTableLength].getSimilarTable()
+      const OpenTableLength = store.PokerTableMain.openTablesLength - 1
 
+      const similarTableData = await store.PokerTableMain.getOpenTable(OpenTableLength - 1).getSimilarTable()
       if (similarTableData) {
-        store.PokerTableMain.OpenTables[OpenTableLength].createGameTableConnection(
+        store.PokerTableMain.getOpenTable(OpenTableLength).createGameTableConnection(
           similarTableData.roomId,
           similarTableData.tournamentId,
           similarTableData.serverId,
@@ -124,7 +123,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     const unsubscribe = navigation.addListener('focus', () => {
       (async () => {
         await store.PokerTableMain.addTabsOnGameTable()
-        await store.PokerTableMain.OpenTables[0].createGameTableConnection(roomId, tournamentId, serverId, lobbyId, 0)
+        await store.PokerTableMain.getOpenTable(0).createGameTableConnection(roomId, tournamentId, serverId, lobbyId, 0)
         setIsFocused(true)
       })()
     })
@@ -133,7 +132,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       unsubscribe()
       store.PokerTableMain.resetGameTables()
     }
-  }, [navigation, store.PokerTableMain, roomId, tournamentId, serverId, lobbyId])
+  }, [])
+
+  // useEffect(() => {
+  //
+  // }, [navigation, store.PokerTableMain, roomId, tournamentId, serverId, lobbyId])
 
   return (
     <View style={styles.Container}>
@@ -149,7 +152,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         style={styles.TableTopMenuButtonStat}
         onPress={() =>
           store.PokerModals.setShowGameStats({
-            tableId: store.PokerTableMain.activeGameTableInfo.tableId,
+            // tableId: store.PokerTableMain.activeGameTableInfo.tableId,
             isVisible: true,
           })
         }
@@ -240,11 +243,8 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   }, [position])
 
   const table =
-    (store.PokerTableMain.OpenTables.length - 1 >= state.index &&
-      Array.from(store.PokerTableMain.OpenTables)[state.index][1]) ||
-    null
+    store.PokerTableMain.openTablesLength - 1 >= state.index && (store.PokerTableMain.getOpenTable(state.index) || null)
   const tableCards = table && table.userCards.length > 0 && table.userCards
-  const isUserTurn = table && table.seatId === table.whoseTurnSeatId
 
   return (
     <View style={styles.PokerTableTabs}>
@@ -275,7 +275,7 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
               style={[styles.PokerTableTabsButtonImage, { opacity }]}
             />
 
-            {isUserTurn && (
+            {table.isUserTurn && (
               <View style={styles.UserTurnNotification}>
                 <Text style={styles.Exclamation}>!</Text>
               </View>

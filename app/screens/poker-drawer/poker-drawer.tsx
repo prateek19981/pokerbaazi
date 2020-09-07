@@ -32,8 +32,7 @@ const stepAwayItems = {
 export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(props => {
   const { navigation } = props
   const store = useStores()
-  const table = store.PokerTableMain.OpenTables[store.PokerTableMain.activeGameTableInfo.tableIndex]
-  const activeGameTableId = store.PokerTableMain.activeGameTableInfo.tableId
+  const table = store.PokerTableMain.activeTable
   const [isShowDropDown, triggerDropDown] = useState(false)
   const isTournament = false
   const isOFC = false
@@ -55,15 +54,11 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   const exitTableHandler = async () => {
     navigation.closeDrawer()
     try {
-      const tableId = toJS(store.PokerTableMain.activeGameTableInfo.tableId)
-      const tableIndex = toJS(store.PokerTableMain.activeGameTableInfo.tableIndex)
-      if (tableId) {
-        const table = store.PokerTableMain.OpenTables[tableIndex]
-        table && (await table.quit())
-        table.removeGameTableConnection()
-        if (store.PokerTableMain.OpenTables.length > 1) store.PokerTableMain.removeOpenTables(tableIndex)
-        else navigation.navigate('LobbyNavigator')
-      }
+      console.log(table)
+      table && (await table.quit())
+      table.removeGameTableConnection()
+      if (store.PokerTableMain.OpenTables.length > 1) store.PokerTableMain.removeOpenTables(table.index)
+      else navigation.navigate('LobbyNavigator')
     } catch (error) {
       console.error('Error at exitTableHandler', error)
     }

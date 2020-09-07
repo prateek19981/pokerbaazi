@@ -57,7 +57,6 @@ export const animationEvents = [
 ]
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
-
   const { index } = props
   const store = useStores()
   const navigation = useNavigation()
@@ -68,13 +67,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const [isUserTurnVisible, setUserTurnVisible] = useState<boolean>(false)
   const [isBuyInVisible, setBuyInVisible] = useState<boolean>(false)
   const [isUserRaiseVisible, setUserRaiseVisible] = useState<boolean>(false)
-
-  console.log(tableInstance.roomId, eventsAttached.current)
-
+  console.log(store.PokerTableMain.OpenTables.map(item => item.roomId))
   // Make sure to set game table visibility
   //
   useFocusEffect(useCallback(() => {
-    if (!tableInstance) return
+    console.log("useFocusEffect", tableInstance.roomId)
     // tableInstance && store.PokerTableMain.setActiveGameTableInfo({ tableId: tableId && tableId.toString(), tableIndex: index })
     tableInstance && tableInstance.setVisibility(true)
   }, [tableInstance]))
@@ -82,7 +79,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   // Get table events
   //
   useEffect(() => {
-    if (!tableInstance) return
     const tableEvents = tableInstance.tableEventEmitter
     if (!tableEvents) return
     if (!eventsAttached.current) {
@@ -121,8 +117,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const testContainer = () => (
     <View style={styles.TestsContainer}>
-      <Button buttonStyle={styles.ButtonTest} onPress={testShiftSeats} title="1"/>
-      <Button buttonStyle={styles.ButtonTest} onPress={testShiftPoint} title="2"/>
+      <Button buttonStyle={styles.ButtonTest} onPress={testShiftSeats} title="1" />
+      <Button buttonStyle={styles.ButtonTest} onPress={testShiftPoint} title="2" />
       <Button buttonStyle={styles.ButtonTest} onPress={testBuyInModal} title="3"/>
       <Button buttonStyle={styles.ButtonTest} onPress={testUserTurnModal} title="4"/>
     </View>
@@ -131,29 +127,23 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   /* END DEMO CODE */
 
   return (
-
     <View style={styles.Container}>
-
       <View style={styles.TableContainer}>
-
-        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'}/>
+        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
 
         <View style={styles.Animations}>
-
           {points.getTesters()}
 
-          <AnimationDealer points={points} ref={animationDealerRef}/>
-
+          <AnimationDealer points={points} ref={animationDealerRef} />
         </View>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
-          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
-          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
-
       </View>
 
       {testContainer()}
@@ -186,6 +176,5 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         }}/>
       <PokerModalTourneyRebuy/>
     </View>
-
   )
 })
