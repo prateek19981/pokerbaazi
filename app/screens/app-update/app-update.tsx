@@ -2,7 +2,7 @@ import React, { FunctionComponent, useCallback, useEffect, useRef, useState } fr
 import { Animated, Image, Text } from 'react-native'
 import * as SplashScreen from 'expo-splash-screen'
 import { timing } from '@theme'
-import { isFunction } from 'lodash'
+import isFunction from 'lodash/isFunction'
 import { LOGO_TRANSLATE_Y, styles } from './app-update.styles'
 import IntroScreenProps from './app-update.props'
 import { ProgressBar } from '../../components'
