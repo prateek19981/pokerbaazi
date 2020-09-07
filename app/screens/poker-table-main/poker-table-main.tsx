@@ -120,7 +120,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
-      ;(async () => {
+      (async () => {
         await store.PokerTableMain.addTabsOnGameTable()
         await store.PokerTableMain.getOpenTable(0).createGameTableConnection(
           roomId,
@@ -258,9 +258,9 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
           range.length <= 1
             ? 1
             : Reanimated.interpolate(position, {
-                inputRange: range,
-                outputRange: range.map(i => (i === index ? 1 : 0)),
-              })
+              inputRange: range,
+              outputRange: range.map(i => (i === index ? 1 : 0)),
+            })
 
         return (
           <TouchableOpacity

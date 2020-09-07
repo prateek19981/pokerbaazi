@@ -303,8 +303,8 @@ export const pokerTableViewActions = self => {
     tournamentId: number,
     serverId: number,
     lobbyId: number,
-    index: number,
     gameType: number,
+    index: number,
   ) {
     setTableLoading(true)
 
