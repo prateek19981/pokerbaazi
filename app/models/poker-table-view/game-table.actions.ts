@@ -4,6 +4,7 @@ import { getDealerCards, getNumberOfCards, getWinnerSeatIndices } from './game-t
 import { flow } from 'mobx-state-tree'
 import { TableConnector } from '@services'
 import EventEmitter from 'events'
+import { animationEvents } from '@screens'
 
 const EVENT_MAX_AGE = 5000 // In miliseconds
 
@@ -526,12 +527,6 @@ export const tableActions = self => {
     }
   })
 
-  const setVisibility = (isVisible: boolean) => {
-    if (isVisible !== self.isVisible) {
-      self.isVisible = isVisible
-    }
-  }
-
   const disconnectGameSocket = () => {
     try {
       self.lobbyConnector.removeTableConnector(tableConnector)
@@ -553,7 +548,7 @@ export const tableActions = self => {
 
   const executeEventQueue = () => {
     getEventQueue().forEach(event => {
-      // console.log('Event Queue => ', event.eventType, JSON.stringify(event.eventData))
+      // console.log('Event Queue ==> ', event.eventType, JSON.stringify(event.eventData))
       eventEmitter.emit(event.eventType, event.eventData)
     })
   }
@@ -562,82 +557,28 @@ export const tableActions = self => {
   }
   const getEventEmitter = () => {
     if (tableConnector.listeners('lastUserTurnDetails').length === 0) {
-      const dealCards = data => {
+      const eventHandler = (data) => {
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
-          eventEmitter.emit('dealCards', data)
+          eventEmitter.emit(data.eventType, data)
         } else {
-          self.addEventToQueue('dealCards', data)
+          self.addEventToQueue(data.eventType, data)
         }
       }
-      const dealCardsOpen = data => {
-        data.timestamp = new Date().getTime()
-        if (self.isVisible) {
-          eventEmitter.emit('showCardsOnAvatar', data)
-        } else {
-          self.addEventToQueue('showCardsOnAvatar', data)
-        }
-      }
-      const lastUserTurnDetails = data => {
-        data.timestamp = new Date().getTime()
-        if (self.isVisible) {
-          eventEmitter.emit('lastUserTurnDetails', data)
-        } else {
-          self.addEventToQueue('lastUserTurnDetails', data)
-        }
-      }
-      const showSpinner = data => {
-        data.timestamp = new Date().getTime()
-        if (self.isVisible) {
-          eventEmitter.emit('showSpinner', data)
-        } else {
-          self.addEventToQueue('showSpinner', data)
-        }
-      }
-      const stopShowSpinner = () => {
-        const data = { timestamp: new Date().getTime() }
-        if (self.isVisible) {
-          eventEmitter.emit('stopShowSpinner', data)
-        } else {
-          self.addEventToQueue('stopShowSpinner', data)
-        }
-      }
-      const showWinning = data => {
-        data.timestamp = new Date().getTime()
-        if (self.isVisible) {
-          eventEmitter.emit('showWinning', data)
-        } else {
-          self.addEventToQueue('showWinning', data)
-        }
-      }
-      const dealerShow = data => {
-        data.timestamp = new Date().getTime()
-        if (self.isVisible) {
-          eventEmitter.emit('showStaticChips', data)
-        } else {
-          self.addEventToQueue('showWinning', data)
-        }
-      }
-      const resetGameTableConfig = () => {
-        const data = { timestamp: new Date().getTime() }
-        if (self.isVisible) {
-          eventEmitter.emit('showStaticChips', data)
-        } else {
-          self.addEventToQueue('resetGameTable', data)
-        }
-      }
-      tableConnector
-        .on('dealCards', dealCards)
-        .on('showStaticBackCards', dealCards)
-        .on('showCardsOnAvatar', dealCardsOpen)
-        .on('lastUserTurnDetails', lastUserTurnDetails)
-        .on('showSpinner', showSpinner)
-        .on('stopShowSpinner', stopShowSpinner)
-        .on('showWinning', showWinning)
-        .on('showStaticChips', dealerShow)
-        .on('resetGameTable', resetGameTableConfig)
+      animationEvents.forEach(eventType => {
+        tableConnector.on(eventType, (data) => {
+          eventHandler({ ...data, eventType })
+        })
+      })
     }
     return eventEmitter
+  }
+
+  const setVisibility = (isVisible: boolean) => {
+    if (isVisible !== self.isVisible) {
+      self.isVisible = isVisible
+      isVisible && executeEventQueue()
+    }
   }
 
   return {

@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import { Image, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { Button } from 'react-native-elements'
@@ -62,7 +62,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const navigation = useNavigation()
 
   const points = useMemo(() => getPlayerPoints(8, 500), [])
-
+  console.log(store.PokerTableMain.tableIds)
+  const tableId = store.PokerTableMain.tableIds[index]
+  const eventsAttached = useRef(false)
   // Make sure to set game table visibility
   //
   // useFocusEffect(() => {
@@ -77,17 +79,20 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   // Get table events
   //
-  // useEffect(() => {
-  //   const tableId = store.PokerTableMain.tableIds[index]
-  //   if (!tableId) return
-  //   const tableInstance = store.PokerTableMain.GameTables.get(tableId)
-  //   if (!tableInstance) return
-  //   const tableEvents = tableInstance.tableEventEmitter
-  //   if (!tableEvents) return
-  //   animationEvents.forEach((eventName) => {
-  //     tableEvents.on(eventName, (params) => console.log(`Event [${tableId}] [${eventName}]: `, JSON.stringify(params)))
-  //   })
-  // }, [store.PokerTableMain.tableIds, index])
+  useEffect(() => {
+    if (!tableId) return
+    const tableInstance = store.PokerTableMain.GameTables.get(tableId)
+    if (!tableInstance) return
+    const tableEvents = tableInstance.tableEventEmitter
+    tableInstance && tableInstance.setVisibility(true)
+    if (!tableEvents) return
+    if (!eventsAttached.current) {
+      animationEvents.forEach((eventName) => {
+        tableEvents.on(eventName, (params) => console.log(`Event [${tableId}] [${eventName}]: `, JSON.stringify(params)))
+      })
+    }
+    eventsAttached.current = true
+  }, [tableId, store.PokerTableMain.GameTables])
 
   // Generate a new value without repeating previous
   //
