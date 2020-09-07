@@ -1,16 +1,13 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo } from 'react'
+import React, { forwardRef, memo, Ref, useCallback, useRef, useEffect, useState, useImperativeHandle, useMemo } from 'react'
 import { Animated, GestureResponderEvent, Image, Text, TouchableOpacity, View } from 'react-native'
-
 import { convertNumberToCommasKLC, Device } from '@utils'
-
 import { styles } from './animation-player-badge.styles'
-import { useUser } from './use-user'
-import { useTurns } from './use-turns'
-import { useStatus } from './use-status'
+
 import { PlayerPoints } from '../../import/get-player-points'
 const divider = require('./assets/divider.png')
 
 const upperFirst = (str: string) => str.charAt(0).toUpperCase() + str.slice(1)
+const isNumber = num => typeof num === 'number'
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
@@ -60,13 +57,149 @@ export const AnimatedPlayerBadge: React.FunctionComponent<Props> = memo(forwardR
   } = props
 
   const { x, y } = points.playerBadges[seatId]
+  const [user, setUser] = useState(null)
 
-  const { user, setUser, animatedMount } = useUser()
-  const { turns, setTurn } = useTurns()
-  const { statuses, setStatus } = useStatus()
+  const self = useRef({
+    value: new Animated.Value(0),
+    time: 0,
+    prevStatus: 'none',
+    prevTurn: 'none',
+  }).current
+
+  const statuses = useRef({
+    sitOut: new Animated.Value(0),
+    disconnected: new Animated.Value(0),
+    WaitForBB: new Animated.Value(0),
+    fold: new Animated.Value(0),
+  }).current
+
+  const setStatus = useCallback((time, newStatus) => {
+    if (self.prevStatus === newStatus) {
+      return
+    }
+
+    const statusValue = statuses[newStatus]
+    const prevStatusValue = statuses[self.prevStatus]
+
+    self.prevStatus = newStatus
+
+    if (isNumber(time)) {
+      const duration = time < 200 ? 200 - time : 0
+      const animations = []
+
+      if (statusValue) {
+        animations.push(Animated.timing(statusValue, {
+          toValue: 1,
+          duration,
+          useNativeDriver: true,
+        }))
+      }
+
+      if (prevStatusValue) {
+        animations.push(Animated.timing(prevStatusValue, {
+          toValue: 0,
+          duration,
+          useNativeDriver: true,
+        }))
+      }
+
+      Animated.parallel(animations).start()
+    } else {
+      statusValue.setValue(1)
+      if (prevStatusValue) {
+        prevStatusValue.setValue(0)
+      }
+    }
+  }, [self, statuses])
+
+  const turns = useRef({
+    call: new Animated.Value(0),
+    fold: new Animated.Value(0),
+    raise: new Animated.Value(0),
+    allin: new Animated.Value(0),
+  }).current
+
+  const toggleUser = useCallback((newUser) => {
+    const toValue = newUser ? 1 : 0
+
+    const removeUser = () => {
+      if (!newUser) {
+        setUser(newUser)
+      }
+    }
+
+    if (isNumber(self.time)) {
+      const duration = self.time < 100 ? 100 - self.time : 0
+
+      Animated.timing(self.value, {
+        toValue,
+        duration,
+        useNativeDriver: true,
+      }).start(removeUser)
+    } else {
+      self.value.setValue(toValue)
+      removeUser()
+    }
+    self.time = 0
+  }, [self])
+
+  const setTurn = useCallback((time, newTurn) => {
+    if (self.prevTurn === newTurn) {
+      return
+    }
+
+    const turnValue = turns[newTurn]
+    const prevTurnValue = turns[self.prevTurn]
+
+    self.prevTurn = newTurn
+
+    if (isNumber(time)) {
+      const duration = time < 200 ? 200 - time : 0
+      const animations = []
+
+      if (turnValue) {
+        animations.push(Animated.timing(turnValue, {
+          toValue: 1,
+          duration,
+          useNativeDriver: true,
+        }))
+      }
+
+      if (prevTurnValue) {
+        animations.push(Animated.timing(prevTurnValue, {
+          toValue: 0,
+          duration,
+          useNativeDriver: true,
+        }))
+      }
+
+      Animated.parallel(animations).start()
+    } else {
+      turnValue.setValue(1)
+      if (prevTurnValue) {
+        prevTurnValue.setValue(0)
+      }
+    }
+  }, [self, turns])
+
+  const onChangeUser = useCallback((time, newUser) => {
+    self.time = time
+
+    if (!newUser) {
+      toggleUser(newUser)
+    } else {
+      setUser(newUser)
+    }
+  }, [self, toggleUser])
+
+  useEffect(() => {
+    if (user) {
+      toggleUser(user)
+    }
+  }, [toggleUser, user])
 
   useImperativeHandle(ref, () => ({
-    setUser,
+    setUser: onChangeUser,
     setTurn,
     setStatus
   }))
@@ -74,50 +207,47 @@ export const AnimatedPlayerBadge: React.FunctionComponent<Props> = memo(forwardR
   const userName = (user && user.userName) || undefined
   const betAmount = (user && user.betAmount) || undefined
 
-  const transform = useMemo(() => ({
-    transform: [{ translateX: x }, { translateY: y }, { scale: animatedMount }]
-  }), [animatedMount, x, y])
+  const anim = useMemo(() => {
+    const transform = [{ translateX: x }, { translateY: y }, { scale: self.value }]
 
-  const badges = useMemo(() => (
-    <View style={styles.BadgeWrapper}>
-      {turnsData.map(({ title, value }) => {
-        const animatedValue = turns[value]
+    return {
+      transform: { transform },
+      sitOutOpacity: {
+        opacity: statuses.sitOut.interpolate({
+          inputRange: [0, 1],
+          outputRange: [0.85, 0.5],
+          extrapolate: 'clamp',
+        })
+      },
+    }
+  }, [self.value, statuses.sitOut, x, y])
 
-        return (
-          <Animated.View
-            key={value}
-            style={[
-              styles.LastTurnBudge,
-              getBudgeStyle(value),
-              { opacity: animatedValue, transform: [{ scale: animatedValue }] }
-            ]}
-          >
-            <Text style={styles.LastTurnBadgeText}>{title}</Text>
-          </Animated.View>
-        )
-      })}
-    </View>
-  ), [turns])
+  const badges = useMemo(() => turnsData.map(({ title, value }) => {
+    const animatedValue = turns[value]
 
-  const sitOutOpacity = {
-    opacity: statuses.sitOut.interpolate({
-      inputRange: [0, 1],
-      outputRange: [0.85, 0.5],
-      extrapolate: 'clamp',
-    })
-  }
+    return (
+      <Animated.View
+        key={value}
+        style={[
+          styles.LastTurnBudge,
+          getBudgeStyle(value),
+          { opacity: animatedValue, transform: [...anim.transform.transform, { scale: animatedValue }] }
+        ]}
+      >
+        <Text style={styles.LastTurnBadgeText}>{title}</Text>
+      </Animated.View>
+    )
+  })
+  , [anim.transform.transform, turns])
 
   return (
-    <AnimatedTouchableOpacity
-      activeOpacity={1}
-      onPress={onPress}
-      style={[
+    <>
+      <Animated.View style={[
         styles.Container,
-        transform,
-        { opacity: animatedMount }
-      ]}
-    >
-      <Animated.View style={[styles.BadgeContainer, sitOutOpacity]}>
+        anim.transform,
+        styles.BadgeContainer,
+        anim.sitOutOpacity
+      ]}>
         <Text
           ellipsizeMode={'tail'}
           numberOfLines={1}
@@ -134,7 +264,16 @@ export const AnimatedPlayerBadge: React.FunctionComponent<Props> = memo(forwardR
           {convertNumberToCommasKLC(betAmount)}
         </Text>
       </Animated.View>
-      {badges}
-    </AnimatedTouchableOpacity>
+      { badges }
+      <AnimatedTouchableOpacity
+        activeOpacity={1}
+        onPress={onPress}
+        style={[
+          styles.Touchable,
+          anim.transform,
+          { opacity: self.value }
+        ]}
+      />
+    </>
   )
 }), () => true)

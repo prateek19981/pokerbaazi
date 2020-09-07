@@ -278,12 +278,12 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
     <>
       { crossImage }
       { backgroundImage }
-      { blackout }
       <IconAvatar
         animated={true}
         icon={getAvatarIcon(user)}
         style={[styles.AvatarInner, anim.avatar]}
       />
+      { blackout }
       { restStatuses }
       <AnimatedTouchableOpacity
         activeOpacity={1}

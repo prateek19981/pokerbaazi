@@ -342,7 +342,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                   seatId: 1,
                   amount: 300,
                 }, {
-                  seatId: 5,
+                  userPositionId: 5,
                   amount: 1700,
                 }], 0)}
                 containerStyle={styles.ButtonContainer}

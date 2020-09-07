@@ -82,7 +82,7 @@ export const styles = StyleSheet.create({
   StatusWaitForBB: {
     zIndex: 1.2,
     position: 'absolute',
-    top: Device.tableHeight / 2 - (-15 * Device.tableScale),
+    top: Device.tableHeight / 2 - (-10 * Device.tableScale),
     left: Device.tableWidth / 2 - ((35 / 2) * Device.tableScale),
   },
   Blackout: {

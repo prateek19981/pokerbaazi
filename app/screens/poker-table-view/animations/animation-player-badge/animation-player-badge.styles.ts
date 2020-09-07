@@ -6,6 +6,16 @@ export const AVATAR_BASE_RADIUS = 60
 const seatAvatarRadius = AVATAR_BASE_RADIUS * Device.tableScale
 
 export const styles = StyleSheet.create({
+  Touchable: {
+    position: 'absolute',
+    top: Device.tableHeight / 2,
+    left: Device.tableWidth / 2 - seatAvatarRadius / 2,
+    height: 32 * Device.tableScale,
+    width: 64 * Device.tableScale,
+    zIndex: 3.5,
+    backgroundColor: colors.transparent,
+  },
+
   Container: {
     position: 'absolute',
     top: Device.tableHeight / 2,
@@ -21,7 +31,7 @@ export const styles = StyleSheet.create({
   BadgeContainer: {
     alignItems: 'center',
     justifyContent: 'center',
-    zIndex: 100,
+    zIndex: 3,
   },
 
   BadgeMoney: {
@@ -55,6 +65,9 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.red45,
     borderRadius: 3 * Device.tableScale,
     paddingHorizontal: 4 * Device.tableScale,
+    top: Device.tableHeight / 2 - (30 * Device.tableScale),
+    left: Device.tableWidth / 2 - (45 * Device.tableScale),
+    zIndex: 4,
   },
   Divider: {
     height: 2,
