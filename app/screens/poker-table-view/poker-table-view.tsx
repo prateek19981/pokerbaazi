@@ -67,7 +67,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const [isUserTurnVisible, setUserTurnVisible] = useState<boolean>(false)
   const [isBuyInVisible, setBuyInVisible] = useState<boolean>(false)
   const [isUserRaiseVisible, setUserRaiseVisible] = useState<boolean>(false)
-  console.log(store.PokerTableMain.OpenTables.map(item => item.roomId))
   // Make sure to set game table visibility
   //
   useFocusEffect(useCallback(() => {
