@@ -1,12 +1,22 @@
-import React, { forwardRef, memo, Ref, useCallback, useEffect, useState, useRef, useImperativeHandle, useMemo } from 'react'
-import { Animated, GestureResponderEvent, Text, TouchableOpacity, ImageStyle } from 'react-native'
+import React, {
+  forwardRef,
+  memo,
+  Ref,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+import { Animated, GestureResponderEvent, ImageStyle, Text, TouchableOpacity } from 'react-native'
 
 import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 import { IconAvatar } from '@components'
 
 import { scaleAvatar, styles } from './animation-player-image.styles'
-import { PlayerPoints, AnimatedPoint } from '../../import/get-player-points'
+import { AnimatedPoint, PlayerPoints } from '../../import/get-player-points'
 
 const sunFlare = require('./assets/sun-flare.png')
 const seat = require('./assets/seat.png')
@@ -301,7 +311,7 @@ export const PlayerImage: React.FunctionComponent<{
   )
 }), () => true)
 
-export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<AnimatedPlayerImageRef>) => {
+export const AnimationPlayerImage: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<AnimatedPlayerImageRef>) => {
   const {
     points,
     onPress,

@@ -62,6 +62,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         enableSwipe={false}
         isVisible={visible}
         onBackdropPress={onCloseModal}
+        animationOffset={50}
         showHeader={false}
         containerStyle={styles.Modal}
         animationDuration={duration}

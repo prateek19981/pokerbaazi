@@ -98,6 +98,7 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
     store.PokerModals.showBuyIn.seatId,
     store.PokerTableMain.activeTable,
     resetTimer,
+    table,
   ])
 
   const onPressBuyIn = async () => {
@@ -119,12 +120,14 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
       onBackdropPress={store.PokerModals.showBuyIn.isVisible && resetTimer}
       onModalHide={store.PokerModals.showBuyIn.isVisible && resetTimer}
       showHeader={false}
+      animationOffset={0}
+      animationDuration={250}
       containerStyle={{ justifyContent: 'flex-end' }}
     >
       <View style={styles.Container}>
         {isLoading ? (
           <View style={[styles.Container, styles.LoaderContainer]}>
-            <ActivityIndicator size="large" />
+            <ActivityIndicator size="large"/>
           </View>
         ) : reserveTimer ? (
           <View>

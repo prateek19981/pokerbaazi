@@ -43,7 +43,7 @@ export const styles = StyleSheet.create({
 
   ButtonHand: {
     position: 'absolute',
-    bottom: 0,
+    bottom: 20 * Device.tableScale,
     left: 20 * Device.tableScale,
     height: 40 * Device.tableScale,
     width: 40 * Device.tableScale,
@@ -56,7 +56,7 @@ export const styles = StyleSheet.create({
 
   ButtonChat: {
     position: 'absolute',
-    bottom: 0,
+    bottom: 20 * Device.tableScale,
     right: 20 * Device.tableScale,
     height: 40 * Device.tableScale,
     width: 40 * Device.tableScale,
@@ -81,7 +81,7 @@ export const styles = StyleSheet.create({
 
   TestsContainer: {
     position: 'absolute',
-    bottom: 25,
+    bottom: 360,
     left: 70,
     right: 70,
     flexDirection: 'row',

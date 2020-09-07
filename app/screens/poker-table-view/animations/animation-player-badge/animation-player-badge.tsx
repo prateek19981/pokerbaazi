@@ -1,9 +1,20 @@
-import React, { forwardRef, memo, Ref, useCallback, useRef, useEffect, useState, useImperativeHandle, useMemo } from 'react'
-import { Animated, GestureResponderEvent, Image, Text, TouchableOpacity, View } from 'react-native'
+import React, {
+  forwardRef,
+  memo,
+  Ref,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+import { Animated, GestureResponderEvent, Image, Text, TouchableOpacity } from 'react-native'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { styles } from './animation-player-badge.styles'
 
-import { PlayerPoints, AnimatedPoint } from '../../import/get-player-points'
+import { AnimatedPoint, PlayerPoints } from '../../import/get-player-points'
+
 const divider = require('./assets/divider.png')
 
 const upperFirst = (str: string) => str.charAt(0).toUpperCase() + str.slice(1)
@@ -11,7 +22,7 @@ const isNumber = num => typeof num === 'number'
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
-interface UserInfo{
+interface UserInfo {
   userName: string
   betAmount: number
 }
@@ -27,7 +38,7 @@ interface PlayerBadgeRef {
   setTurn: (time: number, turn: 'call' | 'fold' | 'raise' | 'allin') => void
 }
 
-interface AnimatedPlayerBadgeProps {
+interface AnimationPlayerBadgeProps {
   ref: Ref<AnimatedPlayerBadgeRef>
   points: PlayerPoints,
   onPress?: (seatId: number) => void
@@ -287,7 +298,7 @@ const PlayerBadge: React.FunctionComponent<PlayerBadgeProps> = memo(forwardRef((
   )
 }), () => true)
 
-export const AnimatedPlayerBadge: React.FunctionComponent<AnimatedPlayerBadgeProps> = memo(forwardRef((props: AnimatedPlayerBadgeProps, ref: Ref<AnimatedPlayerBadgeRef>) => {
+export const AnimationPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps> = memo(forwardRef((props: AnimationPlayerBadgeProps, ref: Ref<AnimatedPlayerBadgeRef>) => {
   const {
     points,
     onPress,
