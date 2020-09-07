@@ -221,6 +221,7 @@ export const pokerTableViewActions = self => {
         tournamentId: res.tournamentId,
         serverId: +res.serverId,
         lobbyId: res.lobbyId,
+        gameType: res.gameType,
         index: self.index + 1,
       }
     } else {
@@ -303,6 +304,7 @@ export const pokerTableViewActions = self => {
     serverId: number,
     lobbyId: number,
     index: number,
+    gameType: number,
   ) {
     setTableLoading(true)
 
@@ -310,7 +312,7 @@ export const pokerTableViewActions = self => {
     const tableConnectorId = tableConnector ? tableConnector.getId() : null
 
     if (tableConnectorId) {
-      self.setTableData({ identifier: tableConnectorId, roomId, tournamentId, serverId, lobbyId, index })
+      self.setTableData({ identifier: tableConnectorId, roomId, tournamentId, serverId, lobbyId, gameType, index })
       yield self.initializeGameTable()
     }
 

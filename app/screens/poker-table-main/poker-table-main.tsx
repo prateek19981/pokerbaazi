@@ -89,6 +89,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           similarTableData.tournamentId,
           similarTableData.serverId,
           similarTableData.lobbyId,
+          similarTableData.gameType,
           similarTableData.index,
         )
       } else {
@@ -121,7 +122,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     const unsubscribe = navigation.addListener('focus', () => {
       ;(async () => {
         await store.PokerTableMain.addTabsOnGameTable()
-        await store.PokerTableMain.getOpenTable(0).createGameTableConnection(roomId, tournamentId, serverId, lobbyId, 0)
+        await store.PokerTableMain.getOpenTable(0).createGameTableConnection(
+          roomId,
+          tournamentId,
+          serverId,
+          lobbyId,
+          gameType,
+          0,
+        )
         setIsFocused(true)
       })()
     })
