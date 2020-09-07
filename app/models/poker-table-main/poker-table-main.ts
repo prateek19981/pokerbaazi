@@ -6,7 +6,6 @@ import { PokerTableView, PokerTableViewModel } from '../poker-table-view/poker-t
 
 const MAX_POKER_TABLE_MODEL = 3
 
-const SECURE_STORAGE_USER_DATA = 'USER_DATA'
 const ASYNC_STORAGE_TABLE_SETTINGS = 'TABLE_SETTINGS'
 
 export const pokerTableMainActions = self => {
@@ -25,13 +24,11 @@ export const pokerTableMainActions = self => {
 
   const removeOpenTables = index => {
     self.OpenTables.splice(index, 1)
-    console.log('openTablesLength', self.openTablesLength)
   }
 
   const addTabsOnGameTable = () => {
     if (self.openTablesLength <= MAX_POKER_TABLE_MODEL) {
       self.OpenTables.push({})
-      console.log('openTablesLength', self.openTablesLength)
     }
   }
 
@@ -60,10 +57,6 @@ export const pokerTableMainActions = self => {
 }
 
 export const pokerTableMainViews = self => ({
-  // get showHideUserActions() {
-  //   return null
-  // },
-
   get areAllTablesReady() {
     let flag = true
     self.OpenTables.forEach((table: any) => {

@@ -1,5 +1,5 @@
 import { flow, getParent } from 'mobx-state-tree'
-import * as TABLE_METHODS from '../_old-poker-table-view/table-methods'
+import * as TABLE_METHODS from './poker-table-view-methods'
 import { TableConnector } from '@services'
 import EventEmitter from 'events'
 import { PokerTableMain } from '../poker-table-main/poker-table-main'
@@ -259,7 +259,7 @@ export const pokerTableViewActions = self => {
   }
   const getEventEmitter = () => {
     if (self.tableConnector.listeners('lastUserTurnDetails').length === 0) {
-      const eventHandler = (data) => {
+      const eventHandler = data => {
         data.timestamp = new Date().getTime()
         if (self.isVisible) {
           eventEmitter.emit(data.eventType, data)
@@ -268,7 +268,7 @@ export const pokerTableViewActions = self => {
         }
       }
       animationEvents.forEach(eventType => {
-        self.tableConnector.on(eventType, (data) => {
+        self.tableConnector.on(eventType, data => {
           eventHandler({ ...data, eventType })
         })
       })
