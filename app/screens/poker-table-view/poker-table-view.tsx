@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react'
+import React, { useMemo, useRef } from 'react'
 import { Image, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { Button } from 'react-native-elements'
@@ -77,17 +77,17 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   // Get table events
   //
-  useEffect(() => {
-    const tableId = store.PokerTableMain.tableIds[index]
-    if (!tableId) return
-    const tableInstance = store.PokerTableMain.GameTables.get(tableId)
-    if (!tableInstance) return
-    const tableEvents = tableInstance.tableEventEmitter
-    if (!tableEvents) return
-    animationEvents.forEach((eventName) => {
-      tableEvents.on(eventName, (params) => console.log(`Event [${tableId}] [${eventName}]: `, JSON.stringify(params)))
-    })
-  }, [store.PokerTableMain.tableIds, index])
+  // useEffect(() => {
+  //   const tableId = store.PokerTableMain.tableIds[index]
+  //   if (!tableId) return
+  //   const tableInstance = store.PokerTableMain.GameTables.get(tableId)
+  //   if (!tableInstance) return
+  //   const tableEvents = tableInstance.tableEventEmitter
+  //   if (!tableEvents) return
+  //   animationEvents.forEach((eventName) => {
+  //     tableEvents.on(eventName, (params) => console.log(`Event [${tableId}] [${eventName}]: `, JSON.stringify(params)))
+  //   })
+  // }, [store.PokerTableMain.tableIds, index])
 
   // Generate a new value without repeating previous
   //
