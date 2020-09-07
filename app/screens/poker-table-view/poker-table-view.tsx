@@ -33,7 +33,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       while (newValue === prevValues[id])
       prevValues[id] = newValue
       if (Math.random() > 0.5 && prevValues[id] > 0) { newValue = 0 }
-      console.log('random: ', id, newValue)
+      // console.log('random: ', id, newValue)
       return newValue
     }
   })()
@@ -70,7 +70,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   /* BEGIN DEMO CODE */
 
-  console.log('Re-rendering PokerTableView: ', index)
+  // console.log('Re-rendering PokerTableView: ', index)
 
   const animationDealerRef = useRef(null)
 
