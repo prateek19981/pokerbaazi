@@ -67,7 +67,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const [isUserTurnVisible, setUserTurnVisible] = useState<boolean>(false)
   const [isBuyInVisible, setBuyInVisible] = useState<boolean>(false)
   const [isUserRaiseVisible, setUserRaiseVisible] = useState<boolean>(false)
-  console.log(store.PokerTableMain.OpenTables.map(item => item.roomId))
   // Make sure to set game table visibility
   //
   useFocusEffect(useCallback(() => {
@@ -110,9 +109,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const testShiftSeats = () => points.shiftSeats(random('seat-shift', 0, 7), 0, 500)
   const testShiftPoint = () => points.shiftPoint(random('seat-point', 0, 7), points.dealer[random('seat-point-id', 0, 1)])
-  const testBuyInModal = () => {
-    store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 8 })
-  }
+  const testBuyInModal = () => store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 8 })
   const testUserTurnModal = () => setUserTurnVisible(true)
 
   const testContainer = () => (
