@@ -3,7 +3,7 @@ import { types } from 'mobx-state-tree'
 /**
  * Theme configuration of the table.
  */
-export const RoomConfigModel = types.model('RoomConfig', {
+export const PokerTableViewRoomConfigModel = types.model('PokerTableViewRoomConfig', {
   /**
    * Ante of a table.
    */

@@ -3,7 +3,7 @@ import { types } from 'mobx-state-tree'
 /**
  * Sit out details model containing each round sit out details.
  */
-export const SitOutDetailsModel = types.model('SitOutDetails', {
+export const PokerTableViewSitOutDetailsModel = types.model('PokerTableViewSitOutDetails', {
   /**
    * Sit out from all tables.
    */

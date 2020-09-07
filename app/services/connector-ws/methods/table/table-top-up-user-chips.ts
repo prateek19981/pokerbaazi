@@ -24,18 +24,14 @@ async function topUpUserChips(this: TableConnector, roomId, topUpAmount, gameTyp
 
 function topUpAvailabilityResponseHandler(response) {
   if (!response) {
-    return {
-      addedChip: -1,
-      currentTableAmount: -1,
-      message: null,
-    }
+    return {}
   }
 
-  const res: any = {}
-  res.addedChip = response.addedChip
-  res.currentTableAmount = response.currentTableAmount
-  res.message = response.message
-  return res
+  return {
+    addedChips: response.addedChip,
+    currentTableAmount: response.currentTableAmount,
+    topUpMessage: response.message,
+  }
 }
 
 export default {

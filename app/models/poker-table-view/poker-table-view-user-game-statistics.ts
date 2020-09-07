@@ -3,7 +3,7 @@ import { types } from 'mobx-state-tree'
 /**
  * User statistics of current playing games.
  */
-export const UserGameStatisticsDetailsModel = types.model('userGameStatisticsDetails', {
+export const PokerTableViewUserGameStatisticsDetailsModel = types.model('PokerTableViewUserGameStatisticsDetails', {
   /**
    * Number of hands user already played in the game.
    */

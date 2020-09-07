@@ -1,0 +1,31 @@
+export const SITOUT = 'sitOutDetails'
+export const GAME_INIT_DATA = 'gameInitData'
+export const RESERVE_SEAT = 'reserveSeat'
+export const TOPUP = 'topUpDetails'
+export const USER_PROFIT_LOSS = 'tableUsersProfitLoss'
+export const USER_STATISTICS = 'userStatistics'
+export const ROOM_SPECS = 'roomSpecs'
+export const THEME_ENGINE = 'themeEngine'
+export const TOURNEY_MESSAGE = 'tourneyMessage'
+export const LEAVE_SEAT = 'leaveSeat'
+export const JOINED_TABLE_INFO = 'joinedTableInfo'
+export const SHOW_ADD_ON_DETAILS = 'showAddOnDetails'
+export const TOP_UP_AVALABILITY = 'topUpAvailability'
+export const DEAL_CARDS = 'dealCards'
+export const USER_TURN_DETAILS = 'userTurnDetails'
+
+export const events = [
+  ROOM_SPECS,
+  // THEME_ENGINE,
+  GAME_INIT_DATA,
+  RESERVE_SEAT,
+  TOPUP,
+  USER_PROFIT_LOSS,
+  USER_STATISTICS,
+  USER_TURN_DETAILS,
+  TOURNEY_MESSAGE,
+  JOINED_TABLE_INFO,
+  TOP_UP_AVALABILITY,
+  SITOUT,
+  DEAL_CARDS,
+]

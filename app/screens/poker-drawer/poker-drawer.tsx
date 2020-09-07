@@ -32,7 +32,7 @@ const stepAwayItems = {
 export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(props => {
   const { navigation } = props
   const store = useStores()
-  const table = store.PokerTableMain.GameTables.get(store.PokerTableMain.activeGameTableInfo.tableId)
+  const table = store.PokerTableMain.OpenTables[store.PokerTableMain.activeGameTableInfo.tableIndex]
   const activeGameTableId = store.PokerTableMain.activeGameTableInfo.tableId
   const [isShowDropDown, triggerDropDown] = useState(false)
   const isTournament = false
@@ -58,10 +58,10 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
       const tableId = toJS(store.PokerTableMain.activeGameTableInfo.tableId)
       const tableIndex = toJS(store.PokerTableMain.activeGameTableInfo.tableIndex)
       if (tableId) {
-        const table = store.PokerTableMain.GameTables.get(tableId)
+        const table = store.PokerTableMain.OpenTables[tableIndex]
         table && (await table.quit())
-        store.PokerTableMain.removeGameTableConnection(Number(tableId))
-        if (store.PokerTableMain.openTables.length > 1) store.PokerTableMain.removeOpenTables(tableIndex)
+        table.removeGameTableConnection()
+        if (store.PokerTableMain.OpenTables.length > 1) store.PokerTableMain.removeOpenTables(tableIndex)
         else navigation.navigate('LobbyNavigator')
       }
     } catch (error) {
@@ -119,11 +119,11 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
       edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
     >
       <TouchableOpacity style={styles.UserInfoContainer} onPress={() => {}}>
-        <IconAvatar style={styles.AvatarImage} icon={store.avatarImage}/>
+        <IconAvatar style={styles.AvatarImage} icon={store.avatarImage} />
         <View style={styles.UserDetails}>
           <Text style={styles.UserNickname}>{store.userNickname}</Text>
           <View style={styles.UserLevel}>
-            <Image style={styles.UserLevelIcon} source={userLevel}/>
+            <Image style={styles.UserLevelIcon} source={userLevel} />
             <Text style={styles.UserLevelText}>{store.userLevel}</Text>
           </View>
         </View>
@@ -223,9 +223,9 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
               </TouchableOpacity>
             )
           })}
-        <Divider style={styles.Divider}/>
+        <Divider style={styles.Divider} />
         <TouchableOpacity onPress={exitTableHandler} style={styles.Button}>
-          <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20}/>
+          <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
           <Text style={styles.MenuItemText}>Exit</Text>
         </TouchableOpacity>
       </ScrollView>

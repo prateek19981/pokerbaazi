@@ -60,7 +60,7 @@ export const PokerModalOpponent: Component = observer(() => {
     isOpponent: false,
   })
 
-  const gameTable = store.PokerTableMain.GameTables.get(store.PokerModals.showOpponentModal.tableId)
+  const gameTable = store.PokerTableMain.OpenTables[store.PokerModals.showOpponentModal.index]
   const playerNotes = gameTable && gameTable.playerNotes
 
   const { userNickName, userLevelText, avatarId, isOpponent } = playerData
@@ -76,10 +76,7 @@ export const PokerModalOpponent: Component = observer(() => {
     store.PokerModals.showOpponentModal.isOpponent && opponentHandler()
     if (store.PokerModals.showOpponentModal.isOpponent) {
       const player =
-        gameTable &&
-        gameTable.seatInfoDataList.find(
-          item => item.seatId === store.PokerModals.showOpponentModal.seatId,
-        )
+        gameTable && gameTable.seatInfoDataList.find(item => item.seatId === store.PokerModals.showOpponentModal.seatId)
       setPlayerData({
         userNickName: player && player.userName,
         userLevelText: (player && player.level) || '-',

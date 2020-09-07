@@ -33,12 +33,25 @@ export function timeRemainResponseHandler(response) {
   return res
 }
 
+const userTurnResponseHandler = response => {
+  if (!response) return {}
+
+  return {
+    currentTurnSeatId: response.tableIndex,
+    timerCounter: response.timeCounter,
+  }
+}
+
 export default {
   triggerAction: 'TimeRemainResponse',
   responseHandlers: [
     {
       processMethod: timeRemainResponseHandler,
       mobxEventName: 'showSpinner',
+    },
+    {
+      processMethod: userTurnResponseHandler,
+      mobxEventName: 'userTurnDetails',
     },
   ],
 }

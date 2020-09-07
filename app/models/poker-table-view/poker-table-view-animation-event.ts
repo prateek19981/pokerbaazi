@@ -3,8 +3,7 @@ import { types } from 'mobx-state-tree'
 /**
  * Cards details of every round on table.
  */
-export const TableAnimationEvent = types.model('TableAnimationEvent', {
-
+export const PokerTableViewAnimationEventModel = types.model('PokerTableViewTableAnimationEvent', {
   /**
    *  Type of the event.
    */

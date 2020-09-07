@@ -3,14 +3,14 @@ import { WinnerDetailsModel } from './winner-details'
 import { Seat } from './seat'
 import { CardTypeModel } from './card-type'
 import { CardModel } from './card'
-import { SitOutDetailsModel } from './sit-out-details'
-import { UserProfitModel } from './user-profit'
-import { RoomConfigModel } from './room-config'
+import { SitOutDetailsModel } from '../poker-table-view/poker-table-view-sit-out-details'
+import { UserProfitModel } from '../poker-table-view/poker-table-view-user-profit-details'
+import { RoomConfigModel } from '../poker-table-view/poker-table-view-room-config'
 import { UserActionModel } from './user-action'
 import { ThemeEngineDetailsModel } from './theme-engine'
-import { TournamentMessageDetailsModel } from './tournament-message-details'
-import { UserGameStatisticsDetailsModel } from './user-game-statistics'
-import { TableAnimationEvent } from './table-animation-event'
+import { TournamentMessageDetailsModel } from '../poker-table-view/poker-table-view-tourney-message-details'
+import { UserGameStatisticsDetailsModel } from '../poker-table-view/poker-table-view-user-game-statistics'
+import { PokerTableViewAnimationEvent } from '../poker-table-view/poker-table-view-animation-event'
 import { tableActions } from './game-table.actions'
 import { tableViews } from './game-table.views'
 import { withRootStore } from '../extensions/with-root-store'
@@ -522,7 +522,7 @@ export const GameTableModel = types
     playerNotes: types.frozen(),
 
     /**
-     * Player notes for self player.
+     * Cards to show on user avatar.
      */
     userCards: types.optional(types.array(types.string), []),
 
@@ -554,7 +554,7 @@ export const GameTableModel = types
     /**
      * Table animation pending events queue.
      */
-    eventQueue: types.array(TableAnimationEvent),
+    eventQueue: types.array(PokerTableViewAnimationEvent),
   })
   .views(tableViews)
   .actions(tableActions)

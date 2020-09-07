@@ -33,7 +33,6 @@ import * as SecureStore from 'expo-secure-store'
 import { observer } from 'mobx-react-lite'
 
 enableScreens()
-
 ;(async () => await SplashScreen.preventAutoHideAsync())()
 
 YellowBox.ignoreWarnings([
@@ -84,16 +83,16 @@ const App: React.FunctionComponent = observer(() => {
       const lobbySocket = await rootStore.env.lobbyConnector.getSocket()
       if (lobbySocket.connected) {
         rootStore.setAppLoaded(true)
-        Array.from(rootStore.PokerTableMain.GameTables.keys()).map(async ele => {
-          const table = rootStore.PokerTableMain.GameTables.get(ele)
-          table.setSocketConnected(false)
-          const tableSocket = await table.tableConnector.getSocket()
-          if (tableSocket.connected) {
-            table.setSocketConnected(true)
-          } else {
-            console.warn('Unable to connect socket for game table')
-          }
-        })
+        // Array.from(rootStore.PokerTableMain.OpenTables.keys()).map(async ele => {
+        //   const table = rootStore.PokerTableMain.OpenTables.get(ele)
+        //   table.setSocketConnected(false)
+        //   const tableSocket = await table.tableConnector.getSocket()
+        //   if (tableSocket.connected) {
+        //     table.setSocketConnected(true)
+        //   } else {
+        //     console.warn('Unable to connect socket for game table')
+        //   }
+        // })
       } else {
         console.warn('No connection')
       }
@@ -106,7 +105,7 @@ const App: React.FunctionComponent = observer(() => {
 
   // Init #1: fonts, icons, theme and the root store
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       await initFonts()
       await initIcons()
       await initSounds()
@@ -153,7 +152,7 @@ const App: React.FunctionComponent = observer(() => {
             onStateChange={onNavigationStateChange}
           />
           {/* <LobbyReconnectingLoader visible={!rootStore.isAppReady}/> */}
-          <AppUpdate/>
+          <AppUpdate />
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

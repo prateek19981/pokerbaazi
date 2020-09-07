@@ -3,7 +3,7 @@ import { types } from 'mobx-state-tree'
 /**
  * Tournament Message Details.
  */
-export const TournamentMessageDetailsModel = types.model('TournamentMessageDetails', {
+export const PokerTableViewTourneyMessageDetailsModel = types.model('PokerTableViewTourneyMessageDetails', {
   /**
    * Type of modal to open.
    */

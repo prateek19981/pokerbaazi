@@ -1,7 +1,8 @@
 import { flow, Instance, types } from 'mobx-state-tree'
-import { GameTableModel } from '../poker-table-view'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
+import { Storage } from '@utils'
+import { PokerTableViewModel } from '../poker-table-view/poker-table-view'
 
 const ActiveTableInfoModel = types.model('ActiveTableInfo').props({
   tableId: '',
@@ -10,112 +11,118 @@ const ActiveTableInfoModel = types.model('ActiveTableInfo').props({
 
 const MAX_GAME_TABLE_MODEL = 3
 
+const SECURE_STORAGE_USER_DATA = 'USER_DATA'
+const ASYNC_STORAGE_TABLE_SETTINGS = 'TABLE_SETTINGS'
+
 export const pokerTableMainActions = self => {
+  // const initializeGameTable = flow(function*(index: number) {
+  //   self.OpenTables[index].responseHandler()
+  //   yield self.OpenTables[index].init()
+  // })
 
-  const getTableConnectorId = (roomId, tournamentId, serverId, lobbyId) => {
-    const tableConnector = self.env.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
-    return tableConnector ? tableConnector.getId() : null
-  }
+  // const createGameTableConnection = flow(function*(roomId, tournamentId, serverId, lobbyId) {
+  //   if (self.GameTables.size <= MAX_GAME_TABLE_MODEL) {
+  //     const tableConnector = self.env.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
+  //     const tableConnectorId = tableConnector ? tableConnector.getId() : null
+  //
+  //     return tableConnectorId
+  //   } else {
+  //     console.warn('Already created 3 game table model !')
+  //     return null
+  //   }
+  // })
 
-  const initializeGameTable = flow(function* (tableConnectorId, roomId: number, tournamentId: number, serverId: number, lobbyId: number) {
-    if (!self.GameTables.has(tableConnectorId.toString())) {
-      self.GameTables.set(tableConnectorId, { roomId, tournamentId, serverId, lobbyId, identifier: tableConnectorId })
-      self.GameTables.get(tableConnectorId).responseHandler()
-      yield self.GameTables.get(tableConnectorId).init()
-    }
-  })
-
-  const createGameTableConnection = flow(function* (roomId, tournamentId, serverId, lobbyId) {
-    if (self.GameTables.size <= MAX_GAME_TABLE_MODEL) {
-      const tableConnectorId = getTableConnectorId(roomId, tournamentId, serverId, lobbyId)
-      yield initializeGameTable(tableConnectorId, roomId, tournamentId, serverId, lobbyId)
-      return tableConnectorId
-    } else {
-      console.warn('Already created 3 game table model !')
-      return null
-    }
-  })
-  const removeGameTableConnection = tableKeyHash => {
-    if (self.lobbyConnector) {
-      const tableConnector = self.lobbyConnector.getTableConnectorById(tableKeyHash)
-
-      if (tableConnector) {
-        tableConnector.removeAllListeners()
-        self.lobbyConnector.removeTableConnector(tableConnector)
-        self.GameTables.delete(tableKeyHash)
-      }
-    }
-  }
+  // const removeGameTableConnection = tableKeyHash => {
+  //   if (self.lobbyConnector) {
+  //     const tableConnector = self.lobbyConnector.getTableConnectorById(tableKeyHash)
+  //
+  //     if (tableConnector) {
+  //       tableConnector.removeAllListeners()
+  //       self.lobbyConnector.removeTableConnector(tableConnector)
+  //       self.OpenTables = []
+  //     }
+  //   }
+  // }
 
   const resetGameTables = () => {
-    if (self.GameTables.size > 0) {
-      Array.from(self.GameTables).forEach(model => self.removeGameTableConnection(Number(model[0])))
-      self.tableIds = []
-      self.openTables = [1]
+    if (self.OpenTables.length > 0) {
+      self.OpenTables.forEach(model => {
+        model.removeGameTableConnection()
+      })
+      self.OpenTables = []
     }
   }
+
   const setActiveGameTableInfo = value => {
     self.activeGameTableInfo = value
   }
 
-  const removeTableIds = (tableId: string) => {
-    self.tableIds = self.tableIds.filter(id => id !== tableId)
-  }
-
-  const setTableLoading = loading => {
-    self.isTableLoading = loading
-  }
-
   const removeOpenTables = index => {
-    self.openTables.splice(index, 1)
-    index <= self.tableIds.length - 1 && self.tableIds.splice(index, 1)
+    self.OpenTables.splice(index, 1)
   }
 
-  const handleJoinTable = flow(function* (roomId: number, tournamentId: number, serverId: number, lobbyId: number) {
-    try {
-      setTableLoading(true)
-      const tableConnectionId = self.getTableConnectorId(roomId, tournamentId, serverId, lobbyId)
-      self.tableIds.push(tableConnectionId.toString())
-      yield self.initializeGameTable(tableConnectionId, roomId, tournamentId, serverId, lobbyId)
-      setTableLoading(false)
-    } catch (error) {
-      setTableLoading(false)
-      console.error('Error at handleJoinTable: ', error)
-    }
-  })
+  // const handleJoinTable = flow(function*(
+  //   roomId: number,
+  //   tournamentId: number,
+  //   serverId: number,
+  //   lobbyId: number,
+  //   index: number,
+  // ) {
+  //   try {
+  //     // setTableLoading(true)
+  //     const tableConnectionId = self.getTableConnectorId(roomId, tournamentId, serverId, lobbyId)
+  //     self.OpenTables[index].setTableData({ identifier: tableConnectionId, roomId, tournamentId, serverId, lobbyId })
+  //     yield self.initializeGameTable(index)
+  //     // setTableLoading(false)
+  //   } catch (error) {
+  //     // setTableLoading(false)
+  //     console.error('Error at handleJoinTable: ', error)
+  //   }
+  // })
 
   const addTabsOnGameTable = () => {
-    self.openTables.push(self.openTables[self.openTables.length - 1] + 1)
+    if (self.OpenTables.length <= MAX_GAME_TABLE_MODEL) {
+      self.OpenTables.push({})
+    }
   }
 
-  const handleJoinSimilarTable = flow(function* () {
-    if (self.openTables.length > 0 && self.openTables.length <= 3) {
-      const table = Array.from(self.GameTables)[self.GameTables.size - 1][1]
-      const similarTableId = yield table.getSimilarTable()
+  // const handleJoinSimilarTable = flow(function*() {
+  //   if (self.openTables.length > 0 && self.openTables.length <= 3) {
+  //     const table = Array.from(self.GameTables)[self.GameTables.size - 1][1]
+  //     const similarTableId = yield table.getSimilarTable()
+  //
+  //     if (similarTableId) {
+  //       self.tableIds.push(similarTableId.toString())
+  //       setTableLoading(false)
+  //     } else {
+  //       setTableLoading(false)
+  //       self.removeOpenTables(self.openTables.length - 1)
+  //       console.warn("Didn't find a similar table")
+  //     }
+  //   }
+  // })
 
-      if (similarTableId) {
-        self.tableIds.push(similarTableId.toString())
-        setTableLoading(false)
-      } else {
-        setTableLoading(false)
-        self.removeOpenTables(self.openTables.length - 1)
-        console.warn('Didn\'t find a similar table')
-      }
+  const saveTableSettingsAsync = async (tableSettings: any) => {
+    const updatedData = await Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
+    const isTableSettingsSame = JSON.stringify(updatedData) === JSON.stringify(tableSettings)
+    if (!isTableSettingsSame) {
+      updatedData && (tableSettings = Object.assign(updatedData, tableSettings))
+      await Storage.save(ASYNC_STORAGE_TABLE_SETTINGS, tableSettings, false)
     }
-  })
+  }
+
+  const loadTableSettingsAsync = async () => {
+    const loadedTableSettingsData = await Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
+    return loadedTableSettingsData || null
+  }
 
   return {
-    createGameTableConnection,
-    initializeGameTable,
-    handleJoinTable,
-    handleJoinSimilarTable,
-    removeGameTableConnection,
-    getTableConnectorId,
     resetGameTables,
     setActiveGameTableInfo,
-    setTableLoading,
     addTabsOnGameTable,
     removeOpenTables,
+    saveTableSettingsAsync,
+    loadTableSettingsAsync,
   }
 }
 
@@ -138,15 +145,15 @@ export const PokerTableMainModel = types
   .extend(withRootStore)
   .extend(withEnvironment)
   .props({
-    isTableLoading: true,
-    isTableConnected: false,
-    isTableDomReady: false,
-    GameTables: types.map(GameTableModel),
+    // isTableLoading: true,
+    // isTableConnected: false,
+    // isTableDomReady: false,
     activeGameTableInfo: types.optional(ActiveTableInfoModel, {}),
-    openTables: types.optional(types.array(types.number), [1]),
-    tableIds: types.optional(types.array(types.string), []),
+    OpenTables: types.optional(types.array(PokerTableViewModel), []),
   })
   .views(pokerTableMainViews)
   .actions(pokerTableMainActions)
 
-export interface PokerTableMain extends Instance<typeof PokerTableMainModel> {}
+export interface PokerTableMain extends Instance<typeof PokerTableMainModel> {
+  removeOpenTables
+}

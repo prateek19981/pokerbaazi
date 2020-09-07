@@ -35,8 +35,6 @@ const PlayersCountModel = types.model('PlayersCount').props({
   'sit-and-go': 0,
 })
 
-const getUserById = (loadedUserData, userId) => loadedUserData && loadedUserData.find(item => item.userId === userId)
-
 const updateUserSessionAsync = async (key: string, userId: string, newSessionId: string) => {
   const userData = await Storage.load(key, true)
   return userData && userData.map(item => (item.userId === userId ? { ...item, sessionId: newSessionId } : item))
@@ -90,32 +88,12 @@ const getLastUserDataAsync = async (): Promise<InterfaceUserData> => {
   return loadedUserData ? loadedUserData[loadedUserData.length - 1] : DEFAULT_DATA
 }
 
-const rootStoreUserDataActions = (self) => ({
-  getUserById,
+const rootStoreUserDataActions = self => ({
   updateUserSessionAsync,
   saveUserDataAsync,
   removeLastUserDataAsync,
   getUserPasswordByUsername,
   getLastUserDataAsync,
-})
-
-const saveTableSettingsAsync = async (tableSettings: any) => {
-  const updatedData = await Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
-  const isTableSettingsSame = JSON.stringify(updatedData) === JSON.stringify(tableSettings)
-  if (!isTableSettingsSame) {
-    updatedData && (tableSettings = Object.assign(updatedData, tableSettings))
-    await Storage.save(ASYNC_STORAGE_TABLE_SETTINGS, tableSettings, false)
-  }
-}
-
-const loadTableSettingsAsync = async () => {
-  const loadedTableSettingsData = await Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
-  return loadedTableSettingsData || null
-}
-
-const rootStoreTableSettingsActions = (self) => ({
-  saveTableSettingsAsync,
-  loadTableSettingsAsync,
 })
 
 const ActiveTableInfoModel = types.model('ActiveTableInfo', {
@@ -148,8 +126,7 @@ const rootStoreProps = {
   PokerTableMain: types.optional(PokerTableMainModel, {}),
 }
 
-const rootStoreViews = (self) => ({
-
+const rootStoreViews = self => ({
   get isAppReady() {
     return self.isInternetConnected && self.isAppLoaded && self.PokerTableMain.areAllTablesReady
   },
@@ -163,12 +140,10 @@ const rootStoreViews = (self) => ({
   get avatarImage() {
     return 'avatar-' + (self.avatarId % 8)
   },
-
 })
 
-const rootStoreActions = (self) => {
-
-  const setUserData = (value) => {
+const rootStoreActions = self => {
+  const setUserData = value => {
     self.userNickname = value.userName
     self.avatarId = Number(value.avatarNumber)
     self.userLevel = value.loyaltyLevelText
@@ -185,7 +160,7 @@ const rootStoreActions = (self) => {
       self.isInternetConnected = isConnected
     }
   }
-  const login = flow(function* (username, password) {
+  const login = flow(function*(username, password) {
     try {
       const result = yield self.env.api.login(username, password)
 
@@ -232,7 +207,7 @@ const rootStoreActions = (self) => {
     }
   })
 
-  const checkSession = flow(function* () {
+  const checkSession = flow(function*() {
     const userData = yield getLastUserDataAsync()
     const sessionId = userData.sessionId
     const userId = userData.userId
@@ -289,7 +264,7 @@ const rootStoreActions = (self) => {
     }
   })
 
-  const logout = flow(function* () {
+  const logout = flow(function*() {
     self.setData({
       sessionId: '',
       authToken: '',
@@ -316,7 +291,7 @@ const rootStoreActions = (self) => {
     }
   })
 
-  const setAutoLogout = flow(function* () {
+  const setAutoLogout = flow(function*() {
     self.setData({
       sessionId: '',
       authToken: '',
@@ -333,14 +308,6 @@ const rootStoreActions = (self) => {
 
   const setAppLoaded = value => {
     self.isAppLoaded = value
-  }
-
-  const setActiveTableIndexes = array => {
-    self.activeTableIndexes = array
-  }
-
-  const setInactiveTableIndexes = array => {
-    self.inactiveTableIndexes = array
   }
 
   return {
@@ -363,7 +330,6 @@ export const RootStoreModel = types
   .views(rootStoreViews)
   .actions(rootStoreActions)
   .actions(rootStoreUserDataActions)
-  .actions(rootStoreTableSettingsActions)
 
 export interface RootStore extends Instance<typeof RootStoreModel> {}
 
