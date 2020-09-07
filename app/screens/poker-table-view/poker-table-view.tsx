@@ -45,8 +45,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const testShiftPoint = () =>
     points.shiftPoint(random('seat-point', 0, 7), points.dealer[random('seat-point-id', 0, 1)])
 
-  console.log(store.PokerTableMain.OpenTables.map(item => item.roomId))
-
   const testContainer = () => (
     <View style={styles.TestsContainer}>
       <Button buttonStyle={styles.ButtonTest} onPress={testShiftSeats} title="1" />

@@ -19,5 +19,5 @@ export interface PokerModalRebuyProps {
   /**
    * Table identifier to send request.
    */
-  tableId: string
+  index: number
 }

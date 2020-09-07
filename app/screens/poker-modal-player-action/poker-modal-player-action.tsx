@@ -6,27 +6,30 @@ import { useStores } from '@models'
 import { Button } from 'react-native-elements'
 
 export const PokerModalPlayerAction: React.FunctionComponent<ModalTablePlayerActionProps> = memo(props => {
-  const { tableId, visible, callAmount, check, fold, duration, raised, onCloseModal, onRaisePress } = props
+  const { index, visible, callAmount, check, fold, duration, raised, onCloseModal, onRaisePress } = props
   const store = useStores()
-  const gameTable = tableId && store.PokerTableMain.GameTables.get(tableId)
+  const gameTable = store.PokerTableMain.openTablesLength > index && store.PokerTableMain.getOpenTable(index)
   const opacity = useRef(new Animated.Value(0)).current
   const [isHidden, setIsHidden] = useState(false)
-  const showHideMainActionButtons = useCallback((show: boolean) => {
-    if (show) {
-      setIsHidden(false)
-    }
-    Animated.timing(opacity, {
-      toValue: show ? 1 : 0,
-      duration: duration,
-      easing: Easing.inOut(Easing.ease),
-      useNativeDriver: true,
-    }).start(() => {
-      if (!show) {
-        setIsHidden(true)
-        onCloseModal && onCloseModal()
+  const showHideMainActionButtons = useCallback(
+    (show: boolean) => {
+      if (show) {
+        setIsHidden(false)
       }
-    })
-  }, [duration, onCloseModal, opacity])
+      Animated.timing(opacity, {
+        toValue: show ? 1 : 0,
+        duration: duration,
+        easing: Easing.inOut(Easing.ease),
+        useNativeDriver: true,
+      }).start(() => {
+        if (!show) {
+          setIsHidden(true)
+          onCloseModal && onCloseModal()
+        }
+      })
+    },
+    [duration, onCloseModal, opacity],
+  )
   const onFoldPress = () => {
     gameTable.gameFoldAction()
     showHideMainActionButtons(false)

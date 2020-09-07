@@ -162,7 +162,7 @@ export const tableActions = self => {
     data && (self.whoseTurnSeatId = +data.seatId)
   }
 
-  const responseHandler = flow(function* () {
+  const responseHandler = flow(function*() {
     // tableConnector.on(TABLE_METHODS.PLAYER_STATE_CHANGE, data => {
     //   self.setUserStatedBadge(data, 'connectionState')
     // })
@@ -224,7 +224,7 @@ export const tableActions = self => {
     self.isTableDomReady = value
   }
 
-  const init = flow(function* () {
+  const init = flow(function*() {
     try {
       const socket = yield tableConnector.getSocket()
       self.setSocketConnected(socket.connected)
@@ -626,16 +626,16 @@ export const tableActions = self => {
           self.addEventToQueue('resetGameTable', data)
         }
       }
-      tableConnector
-        .on('dealCards', dealCards)
-        .on('showStaticBackCards', dealCards)
-        .on('showCardsOnAvatar', dealCardsOpen)
-        .on('lastUserTurnDetails', lastUserTurnDetails)
-        .on('showSpinner', showSpinner)
-        .on('stopShowSpinner', stopShowSpinner)
-        .on('showWinning', showWinning)
-        .on('showStaticChips', dealerShow)
-        .on('resetGameTable', resetGameTableConfig)
+      // tableConnector
+      //   .on('dealCards', dealCards)
+      //   .on('showStaticBackCards', dealCards)
+      //   .on('showCardsOnAvatar', dealCardsOpen)
+      //   .on('lastUserTurnDetails', lastUserTurnDetails)
+      //   .on('showSpinner', showSpinner)
+      //   .on('stopShowSpinner', stopShowSpinner)
+      //   .on('showWinning', showWinning)
+      //   .on('showStaticChips', dealerShow)
+      //   .on('resetGameTable', resetGameTableConfig)
     }
     return eventEmitter
   }
