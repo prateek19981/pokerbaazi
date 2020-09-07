@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import { Image, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { Button } from 'react-native-elements'
@@ -15,6 +15,46 @@ export interface PokerTableViewProps {
   index: number
 }
 
+export const animationEvents = [
+  // 'showStaticBackCards',
+  // 'staticTableCards',
+  // 'tableChips',
+  // 'seatInfo',
+  // 'potInfo',
+  // 'showSpinner',
+  // 'gameInitData',
+  // 'totalPotInfo',
+  // 'collectTableChips',
+  // 'dealCards',
+  // 'stopSpinner',
+  // 'betChips',
+  // 'advancePlayerAction',
+  // 'lastUserTurnDetails',
+  // 'playerStateChange',
+  // 'resetGameTable',
+  // 'roundStop',
+  // 'showChatMessage',
+  // 'showSmiley',
+  // 'showRit',
+  // 'showStraddle',
+  // 'winnerBalance',
+  // 'winnerInfo',
+  // 'autoMuckCards',
+  // 'leaveSeat',
+  // 'revealCards',
+  // 'userJoinGame',
+
+  'dealCards',
+  'showStaticBackCards',
+  'showCardsOnAvatar',
+  'lastUserTurnDetails',
+  'showSpinner',
+  'stopShowSpinner',
+  'showWinning',
+  'showStaticChips',
+  'resetGameTable',
+]
+
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
   const { index } = props
@@ -22,6 +62,32 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const navigation = useNavigation()
 
   const points = useMemo(() => getPlayerPoints(8, 500), [])
+
+  // Make sure to set game table visibility
+  //
+  // useFocusEffect(() => {
+  //   const tableId = store.PokerTableMain.tableIds[index]
+  //   if (!tableId) return
+  //   const tableInstance = store.PokerTableMain.GameTables.get(tableId)
+  //   if (!tableInstance) return
+  //   tableId && store.PokerTableMain.setActiveGameTableInfo({ tableId: tableId && tableId.toString(), tableIndex: index })
+  //   tableInstance && tableInstance.setVisibility(true)
+  //   tableInstance && tableInstance.executeEventQueue()
+  // })
+
+  // Get table events
+  //
+  useEffect(() => {
+    const tableId = store.PokerTableMain.tableIds[index]
+    if (!tableId) return
+    const tableInstance = store.PokerTableMain.GameTables.get(tableId)
+    if (!tableInstance) return
+    const tableEvents = tableInstance.tableEventEmitter
+    if (!tableEvents) return
+    animationEvents.forEach((eventName) => {
+      tableEvents.on(eventName, (params) => console.log(`Event [${tableId}] [${eventName}]: `, JSON.stringify(params)))
+    })
+  }, [store.PokerTableMain.tableIds, index])
 
   // Generate a new value without repeating previous
   //
