@@ -6,7 +6,7 @@ import { colors, Icon } from '@theme'
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
 
-import { useGamePoints } from './import/use-game-points'
+import { initPoints, useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
 import { useGameEvents } from './import/use-game-events'
 import { useGameBlocks } from './import/use-game-blocks'
@@ -25,28 +25,31 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const modals = useGameModals(ready, tableTabIndex)
   const events = useGameEvents(ready, tableTabIndex)
-  const points = useGamePoints(ready, tableTabIndex)
+  // const points = useGamePoints(ready, tableTabIndex)
   const blocks = useGameBlocks(ready, tableTabIndex)
+
+  const points = useGamePoints(ready, tableTabIndex)
 
   const store = useStores()
   const tests = useGameTests(ready, seats, points, modals, events, blocks)
 
+  // console.log('Rendering PokerTableView: ', tableTabIndex, points.playerImages.length)
+
   events.onTableReady((table) => {
     if (!ready) {
 
-      console.log('Inside events.onTableReady: ', tableTabIndex, table.roomSpecs.maxSize)
+      // Initialize points and blocks.
+      // points.initialize(table.roomSpecs.maxSize, 500)
+      // blocks.initialize(points)
+      initPoints(points)
+
+      // Pre-animate every component with zero duration.
+      // This helps to avoid delay before first animation.
+      points.current.shiftSeats(0, 0, 0)
 
       // Update ready-state.
       setReady(true)
       setSeats(table.roomSpecs.maxSize)
-
-      // Initialize points and blocks.
-      points.initialize(table.roomSpecs.maxSize, 500)
-      blocks.initialize(points)
-
-      // Pre-animate every component with zero duration.
-      // This helps to avoid delay before first animation.
-      points.shiftSeats(0, 0, 0)
 
     }
   })
@@ -63,8 +66,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         />
 
         <View style={styles.Animations}>
-          {ready && points.renderTestPoints()}
-          {ready && blocks.renderGameBlocks()}
+          {ready && points.current.renderTestPoints()}
+          {/* {ready && blocks.renderGameBlocks()} */}
         </View>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FunctionComponent, useState } from 'react'
+import { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { Alert, Image, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { styles } from './modal-screen.styles'
 import { observer } from 'mobx-react-lite'
@@ -19,6 +19,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
   const authDetails = store.AuthDetails
   const navigation = useNavigation()
   const [isModalVisible, setModalVisible] = useState(true)
+  const unsubscribe = useRef(null)
   const balance = authDetails.userBalance
   const { isRegistered, buyIn, setTourneyRegistration } = store.HomeTourneysDetails
 
@@ -30,13 +31,17 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
   const register = async () => {
     const { tournamentId, serverId, gameType, serverURL } = route.params
     const action = isRegistered ? 'REGISTER' : 'UNREGISTER'
-    await setTourneyRegistration(action, tournamentId, serverId, gameType, serverURL)
+    unsubscribe.current = await setTourneyRegistration(action, tournamentId, serverId, gameType, serverURL)
     if (!store.HomeTourneysDetails.isRegistered) {
       Alert.alert('Registration failed')
     } else {
       close()
     }
   }
+  useEffect(() => {
+    unsubscribe.current && unsubscribe.current()
+  }, [])
+
   return (
     <View style={styles.Container}>
       <TouchableWithoutFeedback onPress={() => navigation.goBack()}>

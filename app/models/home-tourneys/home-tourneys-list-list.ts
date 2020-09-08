@@ -70,7 +70,11 @@ export const HomeTourneysListModel = types
       }
     }
 
-    return { setList, updateList }
+    const clearList = () => {
+      self.list.clear()
+    }
+
+    return { setList, updateList, clearList }
   })
   .actions(self => {
     const fetch = flow(function*() {

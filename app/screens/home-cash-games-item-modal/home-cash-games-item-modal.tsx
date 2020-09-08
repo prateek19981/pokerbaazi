@@ -71,28 +71,34 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const ANIMATION_DURATION = 250
 
   React.useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
+    let unsubscribe = null
+    const task = InteractionManager.runAfterInteractions(async () => {
+      unsubscribe = await getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
     })
-    return () => task.cancel()
+    return () => {
+      task.cancel()
+      unsubscribe && unsubscribe()
+    }
   }, [gameType, getCashGameTableList, item.bigBlind, item.coinType, item.gameId])
 
   const getTableContentIcon = icon => {
     if (icon === 'anonymous') {
-      return <Anonymous height={17} width={16}/>
+      return <Anonymous height={17} width={16} />
     }
-    return <Features/>
+    return <Features />
   }
 
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
-      <Icon name={'header-cross'} size={28} color={colors.palette.white}/>
+      <Icon name={'header-cross'} size={28} color={colors.palette.white} />
     </TouchableOpacity>
   )
 
   const getRightComponent = () => (
     <View style={styles.ItemRightHeaderContainer}>
-      <Text style={{ fontSize: 14, color: colors.palette.white }}>{`${`${itemTables.length ? `${itemTables.length}` : 'no'}   tables`}`}</Text>
+      <Text style={{ fontSize: 14, color: colors.palette.white }}>{`${`${
+        itemTables.length ? `${itemTables.length}` : 'no'
+      }   tables`}`}</Text>
     </View>
   )
 
@@ -124,6 +130,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               gameType: item.gameType,
               lobbyId: lobbyId.cashGames,
             })
+            store.HomeCashGamesTables.clearList()
           }, 0)
         }}
         style={styles.CardContainerWrapper}
@@ -136,7 +143,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           {isRIT && (
             <View style={styles.TableDetailsContainer}>
               <View style={styles.TableContentIcon}>
-                <Rit/>
+                <Rit />
               </View>
               <Text style={styles.TableDetailsValuesRit}>Run it Twice</Text>
             </View>
@@ -152,7 +159,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             <Text style={styles.TableDetailsValues}>Players</Text>
           </View>
           <View style={styles.BottomTableDetailsContainer}>
-            <View style={styles.Arrow} onStartShouldSetResponder={() => true}/>
+            <View style={styles.Arrow} onStartShouldSetResponder={() => true} />
           </View>
         </View>
       </CardView>
@@ -166,11 +173,11 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           <Svg style={styles.Gradient} pointerEvents="none">
             <Defs>
               <LinearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-                <Stop offset="0" stopColor="#ffffff" stopOpacity="1"/>
-                <Stop offset="1" stopColor="#ffffff" stopOpacity="0"/>
+                <Stop offset="0" stopColor="#ffffff" stopOpacity="1" />
+                <Stop offset="1" stopColor="#ffffff" stopOpacity="0" />
               </LinearGradient>
             </Defs>
-            <Rect x="0" y="0" width="100%" height="100%" fill="url(#grad)"/>
+            <Rect x="0" y="0" width="100%" height="100%" fill="url(#grad)" />
           </Svg>
           <View>
             <FlatList
@@ -182,7 +189,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               scrollEnabled={!loading}
               overScrollMode={'always'}
               renderItem={_renderListItem}
-              ListHeaderComponent={() => <View style={styles.FlatListContainer}/>}
+              ListHeaderComponent={() => <View style={styles.FlatListContainer} />}
               ListHeaderComponentStyle={{}}
               keyExtractor={item => item.id.toString()}
               extraData={item}
@@ -191,7 +198,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         </>
       )
     }
-    return <ActivityIndicator size="large" animating={true} color={colors.palette.black30}/>
+    return <ActivityIndicator size="large" animating={true} color={colors.palette.black30} />
   }
 
   const renderContent = () => {
@@ -248,10 +255,12 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
                   <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
                     <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</Animated.Text>
                     <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
-                      <Icon name={'header-cross-filled'}
+                      <Icon
+                        name={'header-cross-filled'}
                         style={styles.TableRoundButton}
                         color={colors.palette.blue04}
-                        size={14}/>
+                        size={14}
+                      />
                     </Animated.View>
                   </Animated.View>
                 </Animated.View>
@@ -279,7 +288,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           <View style={styles.ModalHeaderContainer}>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
-                <BlindsIcon height={18} width={18}/>
+                <BlindsIcon height={18} width={18} />
                 <Text style={styles.ContentValue}>
                   {item && item.smallBlind}/{item && item.bigBlind}
                 </Text>
@@ -288,7 +297,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             </View>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
-                <PlayerLogo height={18} width={18}/>
+                <PlayerLogo height={18} width={18} />
                 <Text style={styles.ContentValue}>
                   {item && item.playersCount}
                   {item && item.playersCount > 0 && '+'}
@@ -298,7 +307,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             </View>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
-                <StakesIcon height={18} width={18}/>
+                <StakesIcon height={18} width={18} />
                 <Text style={styles.ContentValue}>{item && item.minBuyIn}K</Text>
               </View>
               <Text style={[styles.ContentText, styles.AlignSelf]}>Min Buy-in</Text>

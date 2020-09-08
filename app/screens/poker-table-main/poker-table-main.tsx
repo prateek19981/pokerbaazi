@@ -28,7 +28,7 @@ import Reanimated, {
 import { PokerTableView } from './../poker-table-view/poker-table-view'
 
 import { observer } from 'mobx-react-lite'
-import { IconCard, LobbyReconnectingLoader } from '@components'
+import { IconCard } from '@components'
 
 // import { LobbyReconnectingLoader } from '@components'
 // import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
@@ -80,11 +80,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         }
       })
 
-      const OpenTableLength = store.PokerTableMain.openTablesLength - 1
+      const OpenTableIndex = store.PokerTableMain.openTablesLength - 1
 
-      const similarTableData = await store.PokerTableMain.getOpenTable(OpenTableLength - 1).getSimilarTable()
+      const similarTableData = await store.PokerTableMain.getOpenTable(OpenTableIndex - 1).getSimilarTable()
       if (similarTableData) {
-        store.PokerTableMain.getOpenTable(OpenTableLength).createGameTableConnection(
+        store.PokerTableMain.getOpenTable(OpenTableIndex).createGameTableConnection(
           similarTableData.roomId,
           similarTableData.tournamentId,
           similarTableData.serverId,
@@ -121,34 +121,38 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
       (async () => {
-        await store.PokerTableMain.addTabsOnGameTable()
-        await store.PokerTableMain.getOpenTable(0).createGameTableConnection(
-          roomId,
-          tournamentId,
-          serverId,
-          lobbyId,
-          gameType,
-          0,
-        )
+        if (store.PokerTableMain.openTablesLength < 3) {
+          await store.PokerTableMain.addTabsOnGameTable()
+          const tableIndex = store.PokerTableMain.openTablesLength ? store.PokerTableMain.openTablesLength - 1 : 0
+          await store.PokerTableMain.getOpenTable(tableIndex).createGameTableConnection(
+            roomId,
+            tournamentId,
+            serverId,
+            lobbyId,
+            gameType,
+            tableIndex,
+          )
+        }
+        // tableIndex && navigation.navigate(`Table-${store.PokerTableMain.openTablesLength - 1}`)
         setIsFocused(true)
       })()
     })
 
     return () => {
       unsubscribe()
-      store.PokerTableMain.resetGameTables()
+      store.PokerTableMain.activeTable && store.PokerTableMain.activeTable.setVisible(false)
+      // store.PokerTableMain.resetGameTables()
     }
-
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <View style={styles.Container}>
-      <StatusBar hidden={true}/>
+      <StatusBar hidden={true} />
 
-      <LobbyReconnectingLoader visible={!store.PokerTableMain.areAllTablesReady} message={'Initializing...'}/>
+      {/* <LobbyReconnectingLoader visible={!store.PokerTableMain.areAllTablesReady} message={'Initializing...'} /> */}
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
-        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF}/>
+        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
       <TouchableOpacity
@@ -177,7 +181,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           {store.PokerTableMain.OpenTables.map((id, index) => {
             return (
               <Tab.Screen key={`table-${index}`} name={getTableName(index)}>
-                {() => <PokerTableView tableTabIndex={index}/>}
+                {() => <PokerTableView tableTabIndex={index} />}
               </Tab.Screen>
             )
           })}
