@@ -57,6 +57,7 @@ export const TableModals: Component<TableModalsProps> = observer(
     const [showReconnectModal, setReconnectModal] = useState<boolean>(false)
 
     const store = useStores()
+    const authDetails = store.AuthDetails
     const gameTable = tableId && store.GameTables.get(tableId)
 
     const toggleGameStats = useRef(value => {
@@ -164,7 +165,7 @@ export const TableModals: Component<TableModalsProps> = observer(
       }
     }, [])
     useEffect(() => {
-      if (store.isLoggedIn) {
+      if (authDetails.isLoggedIn) {
         (async () => {
           await joinPlayerHandler()
         })()
@@ -176,12 +177,12 @@ export const TableModals: Component<TableModalsProps> = observer(
           store.removeGameTableConnection(gameTable.identifier)
         }
       }
-    }, [gameTable, joinPlayerHandler, store])
+    }, [gameTable, joinPlayerHandler, store, authDetails])
 
     const logoutHandler = async () => {
-      if (store.isLoggedIn) {
+      if (authDetails.isLoggedIn) {
         gameTable && store.removeGameTableConnection(gameTable.identifier)
-        await store.logout()
+        await authDetails.logout()
       }
     }
 

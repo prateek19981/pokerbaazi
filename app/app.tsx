@@ -62,7 +62,7 @@ const App: React.FunctionComponent = observer(() => {
   const navigationRef = useRef<NavigationContainerRef>()
   const [rootStore, setRootStore] = useState<RootStore | undefined>(undefined)
   const [rootTheme, setRootTheme] = useState(null)
-
+  const { AuthDetails } = rootStore || {}
   setRootNavigation(navigationRef)
   useBackButtonHandler(navigationRef, canExit)
 
@@ -77,12 +77,12 @@ const App: React.FunctionComponent = observer(() => {
   // What should I say/do to stop you from doing this? -- Sergey
 
   const _handleAppStateChange = async nextAppState => {
-    const rootStore = (await setupRootStore(setRootStore)) as RootStore
+    const { AuthDetails } = (await setupRootStore(setRootStore)) as RootStore
     if (appState.current.match(/inactive|background/) && nextAppState === 'active') {
-      rootStore.setAppLoaded(false)
+      AuthDetails.setAppLoaded(false)
       const lobbySocket = await rootStore.env.lobbyConnector.getSocket()
       if (lobbySocket.connected) {
-        rootStore.setAppLoaded(true)
+        AuthDetails.setAppLoaded(true)
         // Array.from(rootStore.PokerTableMain.OpenTables.keys()).map(async ele => {
         //   const table = rootStore.PokerTableMain.OpenTables.get(ele)
         //   table.setConnected(false)
@@ -97,7 +97,7 @@ const App: React.FunctionComponent = observer(() => {
         console.warn('No connection')
       }
     } else if (nextAppState.match(/inactive|background/)) {
-      rootStore.setAppLoaded(false)
+      AuthDetails.setAppLoaded(false)
     }
 
     appState.current = nextAppState
@@ -124,16 +124,16 @@ const App: React.FunctionComponent = observer(() => {
 
   // Init #2: thigs that depend on the root store
   useEffect(() => {
-    if (rootStore) {
-      rootStore.checkSession()
+    if (AuthDetails) {
+      AuthDetails.checkSession()
     }
-  }, [rootStore])
+  }, [AuthDetails])
 
   // Before we show the app, we have to wait for our state to be ready.
   // In the meantime, don't render anything. This will be the background
   // color set in native by rootView's background color. You can replace
   // with your own loading component if you wish.
-  if (!rootTheme || !rootStore || !rootStore.isSessionVerified) return null
+  if (!rootTheme || !AuthDetails || !AuthDetails.isSessionVerified) return null
 
   // On Android we use immersive mode, where action bar won't show. Veriable
   // initialWindowMetrics knows nothing about immersive mode and still thinks

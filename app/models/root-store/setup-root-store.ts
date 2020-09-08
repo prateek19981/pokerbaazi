@@ -38,8 +38,8 @@ export async function setupRootStore(callback = null) {
       // console.log('dataFromStorage: ', dataFromStorage)
 
       if (dataFromStorage) {
-        dataFromStorage.isSessionVerified = false
-        dataFromStorage.isLoggedIn = false
+        dataFromStorage.AuthDetails.isSessionVerified = false
+        dataFromStorage.AuthDetails.isLoggedIn = false
         Array.from(dataFromStorage.GameTables.keys()).map(async ele => {
           const tableSocket = await dataFromStorage.GameTables.get(ele).tableConnector.getSocket()
           if (!tableSocket.connected) console.error('No connection for table: ', ele)

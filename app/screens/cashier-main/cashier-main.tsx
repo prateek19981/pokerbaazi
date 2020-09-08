@@ -28,6 +28,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
   let [isFieldColorActive, setIsFieldColorActive] = useState(false)
   const navigation = useNavigation()
   const store = useStores()
+  const authDetails = store.AuthDetails
 
   const handleFocus = () => {
     if (!isFieldActive) {
@@ -329,8 +330,8 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
   return (
     <View style={styles.Container}>
       <ScreenHeader
-        showUserAvatar={store.isLoggedIn}
-        avatarImage={store.isLoggedIn && store.avatarImage}
+        showUserAvatar={authDetails.isLoggedIn}
+        avatarImage={authDetails.isLoggedIn && authDetails.avatarImage}
         rightComponent={renderRightHeaderComponent()}
         title={'Cashier'}
       />

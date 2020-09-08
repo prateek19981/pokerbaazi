@@ -44,6 +44,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
+  const authDetails = store.AuthDetails
 
   const { showStats, showImage } = getMainCardInfo()
   const jumpToCashier = TabActions.jumpTo('Cashier')
@@ -130,7 +131,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       <ScreenHeader
         rightComponent={getRightComponent()}
         showUserAvatar={true}
-        avatarImage={store.avatarImage}
+        avatarImage={authDetails.avatarImage}
       />
       <StatusBar barStyle="light-content" translucent={true} animated={true} backgroundColor={colors.palette.blue04}/>
       <CardView

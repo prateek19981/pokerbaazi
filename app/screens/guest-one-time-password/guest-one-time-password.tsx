@@ -24,6 +24,7 @@ export interface LoginOneTimePasswordScreenProps {
 export const Otp = props => {
   const { shouldAutoFocus = true, username = '', password = '' } = props
   const store = useStores()
+  const authDetails = store.AuthDetails
   const autoFocus = React.useRef(null)
   const [flag, setFlag] = useState(false)
   const [hasFocus, setHasFocus] = useState(false)
@@ -45,7 +46,7 @@ export const Otp = props => {
     if (/^\d*$/.test(value)) {
       setValue(value)
       setInput(value.split(''))
-      if (value.length === 6) store.login(username, password)
+      if (value.length === 6) authDetails.login(username, password)
     }
     setErrorMsg('')
   }

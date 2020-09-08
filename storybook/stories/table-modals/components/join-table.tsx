@@ -10,8 +10,9 @@ import { Login } from '../components/login'
 
 export const JoinTable: React.FunctionComponent = observer(() => {
   const store = useStores()
+  const authDetails = store.AuthDetails
 
-  if (store.isLoggedIn) {
+  if (authDetails.isLoggedIn) {
     return <TableModals visible={true} toggleModal={() => console.log('click to close')} />
   }
 

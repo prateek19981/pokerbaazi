@@ -113,7 +113,6 @@ export const authActions = (self) => {
   const login = flow(function* (username, password) {
     try {
       const result = yield self.env.api.login(username, password)
-
       if (result.kind === 'ok' && result.data) {
         const { authToken, userId } = result.data
         yield self.env.loginConnector.getSocket(authToken)

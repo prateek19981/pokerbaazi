@@ -16,9 +16,10 @@ export interface ModalScreenProps {
 
 export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = observer(({ route }) => {
   const store = useStores()
+  const authDetails = store.AuthDetails
   const navigation = useNavigation()
   const [isModalVisible, setModalVisible] = useState(true)
-  const balance = store.userBalance
+  const balance = authDetails.userBalance
   const { isRegistered, buyIn, setTourneyRegistration } = store.HomeTourneysDetails
 
   const isBalance = balance >= buyIn

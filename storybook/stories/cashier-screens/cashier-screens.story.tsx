@@ -16,14 +16,15 @@ declare const module
 export const CashierScreen: React.FunctionComponent = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
+  const authDetails = store.AuthDetails
 
   const authButtonHandler = async () => {
-    if (store.isLoggedIn) {
-      await store.logout()
+    if (authDetails.isLoggedIn) {
+      await authDetails.logout()
     } else navigation.navigate('Authentication')
   }
 
-  if (store.isLoggedIn) {
+  if (authDetails.isLoggedIn) {
     return (
       <Story>
         <UseCase>
