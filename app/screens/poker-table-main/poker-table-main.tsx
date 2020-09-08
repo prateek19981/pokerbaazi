@@ -120,7 +120,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
-      ;(async () => {
+      (async () => {
         if (store.PokerTableMain.openTablesLength < 3) {
           await store.PokerTableMain.addTabsOnGameTable()
           const tableIndex = store.PokerTableMain.openTablesLength ? store.PokerTableMain.openTablesLength - 1 : 0
