@@ -1,17 +1,19 @@
-import React, { forwardRef, memo, Ref, useMemo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, {
+  forwardRef,
+  memo,
+  Ref,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 
 import { Animated, Easing } from 'react-native'
 
 import Card from './components/card'
-import {
-  distanceToTable,
-  perspective,
-  scaleRatio,
-  size,
-  steps,
-  stepsReset,
-  styles,
-} from './animation-open-cards.styles'
+import { distanceToTable, perspective, scaleRatio, size, steps, stepsReset, styles } from './block-open-cards.styles'
 import { Device, translateZ } from '@utils'
 
 const HIGHLIGHT_DURATION = 100
@@ -74,13 +76,13 @@ const getValue = (cardsLength) => {
   return value
 }
 
-export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<OpenCardsRef>) => {
+export const BlockOpenCards: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<OpenCardsRef>) => {
   const {
     onAnimationStart,
     onAnimationEnd,
     pointInitial = _pointInitial,
     pointOpened = _pointOpened,
-    marginX = 3
+    marginX = 3,
   } = props
 
   const [cardsTemplate] = useState(['flop', 'flop', 'flop', 'turn', 'river'])
@@ -99,8 +101,8 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
     y: {
       initial: pointInitial.y - size.height / 2,
       opened: pointOpened.y - size.height / 2,
-    }
-  }), [])
+    },
+  }), [pointOpened.x, pointInitial.y, pointOpened.y, marginX])
 
   const animatedValues = useMemo(() => cardsTemplate.map((el, index) => {
     switch (index) {
@@ -403,7 +405,7 @@ export const AnimationOpenCards: React.FunctionComponent<Props> = memo(forwardRe
         { scale: multiply(getScale(index), reset) },
       ],
     }))
-  }, [animatedValueReset, cardsTemplate, animatedValue])
+  }, [animatedValueReset, cardsTemplate, animatedValue, marginX, x.firstCard, x.initial, y.initial, y.opened])
 
   const renderCardTemplate = (template, index) => {
     const style = positionStyles[index]

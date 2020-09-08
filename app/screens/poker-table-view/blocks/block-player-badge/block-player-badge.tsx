@@ -11,9 +11,9 @@ import React, {
 } from 'react'
 import { Animated, GestureResponderEvent, Image, Text, TouchableOpacity } from 'react-native'
 import { convertNumberToCommasKLC, Device } from '@utils'
-import { styles } from './animation-player-badge.styles'
+import { styles } from './block-player-badge.styles'
 
-import { AnimatedPoint, PlayerPoints } from '../../import/get-player-points'
+import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 
 const divider = require('./assets/divider.png')
 
@@ -298,7 +298,7 @@ const PlayerBadge: React.FunctionComponent<PlayerBadgeProps> = memo(forwardRef((
   )
 }), () => true)
 
-export const AnimationPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps> = memo(forwardRef((props: AnimationPlayerBadgeProps, ref: Ref<AnimatedPlayerBadgeRef>) => {
+export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps> = memo(forwardRef((props: AnimationPlayerBadgeProps, ref: Ref<AnimatedPlayerBadgeRef>) => {
   const {
     points,
     onPress,

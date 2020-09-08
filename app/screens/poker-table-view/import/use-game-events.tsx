@@ -32,33 +32,48 @@ export const useGameEvents = (index) => {
   const store = useStores()
   const table = store.PokerTableMain.OpenTables[index]
   const eventsAttached = useRef(false)
+  const onTableReadyCallback = useRef(null)
+  const onTableEventCallback = useRef(null)
 
-  // Make sure to set game table visibility
-  //
   useFocusEffect(useCallback(() => {
     table && table.setVisible(true)
   }, [table]))
 
-  // Get table events
-  //
   useEffect(() => {
     const tableEvents = table && table.tableEventEmitter
 
-    if (eventsAttached.current) {
-      console.log('Repeated useEffect for attaching events')
-    }
-
     if (tableEvents && !eventsAttached.current) {
-      animationEvents.forEach((eventName) => {
-        const logMessage = `Event [${table.roomId}] [${eventName}]: `
-        const logEvents = (params) => console.log(logMessage, JSON.stringify(params))
-        tableEvents.on(eventName, logEvents)
+      // console.log('[DEBUG] Attaching events: ', JSON.stringify(table.roomSpecs))
+      onTableReadyCallback.current.forEach(callback => callback(table))
+      animationEvents.forEach((event) => {
+        tableEvents.on(event, (params) => {
+          onTableEventCallback.current.forEach(callback => {
+            callback(table, event, params)
+          })
+        })
       })
       eventsAttached.current = true
     }
 
+    if (eventsAttached.current) {
+      console.log('[DEBUG] Repeated useEffect for attaching events')
+    }
+
     return () => {
-      console.log('Should detach events here...')
+      console.log('[DEBUG] Should detach events here...')
     }
   }, [table])
+
+  return {
+    onTableReady: (callback) => {
+      if (eventsAttached.current) {
+        callback(table)
+      } else {
+        onTableReadyCallback.current.push(callback)
+      }
+    },
+    onTableEvent: (callback) => {
+      onTableEventCallback.current.push(callback)
+    },
+  }
 }

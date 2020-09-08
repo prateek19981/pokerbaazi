@@ -3,16 +3,16 @@ import { Animated, ScrollView, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Button } from 'react-native-elements'
 import {
-  AnimatedPlayerBadge,
-  AnimatedPlayerImage,
-  AnimationDealCards,
-  AnimationDealer,
-  AnimationMoveChips,
-  AnimationOpenCards,
-  AnimationTiming,
-  AnimationWinner,
-} from '../../../app/screens/poker-table-view/animations'
-import { getPlayerPoints } from '../../../app/screens/poker-table-view/import/get-player-points'
+  BlockDealCards,
+  BlockDealer,
+  BlockMoveChips,
+  BlockOpenCards,
+  BlockPlayerBadge,
+  BlockPlayerImage,
+  BlockTiming,
+  BlockWinner,
+} from '../../../app/screens/poker-table-view/blocks'
+import { useGamePoints } from '../../../app/screens/poker-table-view/import/use-game-points'
 
 import { styles } from './table-animations.styles'
 import { Device } from '@utils'
@@ -111,7 +111,17 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     turn: 'none',
   }).current
 
-  const points = useMemo(() => getPlayerPoints(8, 500), [])
+  // const points = useMemo(() => useGamePoints(8, 500), [])
+
+  const points = useMemo(() => {
+    const points = useGamePoints()
+    points.initialize(8, 500)
+    return points
+  }, [])
+
+  console.log('points.bank.y: ', points.bank.y)
+
+  // useMemo(() => points.initialize(8, 500), [])
 
   const cardsDealPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
   const winnerRefs = useRef(null)
@@ -191,37 +201,37 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   return (
     <View style={styles.Container}>
       <View style={styles.Content}>
-        <AnimationDealCards
+        <BlockDealCards
           points={points}
           numberOfSeats={8}
           numberOfCards={2}
           ref={ref => (dealCardsRef = ref)}
         />
-        <AnimationMoveChips
+        <BlockMoveChips
           ref={chipRef}
           points={points}
         />
-        <AnimationOpenCards ref={cardsBetRef}/>
-        <AnimationWinner
+        <BlockOpenCards ref={cardsBetRef}/>
+        <BlockWinner
           ref={winnerRefs}
           points={points}
         />
-        <AnimationTiming
+        <BlockTiming
           ref={spinnerRef}
           points={points}
         />
-        <AnimatedPlayerImage
+        <BlockPlayerImage
           ref={playerImageRef}
           points={points}
           onPress={(seatId) => onChangeUser(0, seatId, userInfo)}
         />
-        <AnimatedPlayerBadge
+        <BlockPlayerBadge
           ref={playerBadgeRef}
           points={points}
           onPress={(seatId) => onChangeUser(0, seatId, null)}
         />
 
-        <AnimationDealer
+        <BlockDealer
           ref={dealerRef}
           points={points}
         />
