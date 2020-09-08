@@ -17,88 +17,16 @@ import { setupRootStore } from './setup-root-store'
 import { AppState } from 'react-native'
 import { useRef } from 'react'
 
-const SECURE_STORAGE_USER_DATA = 'USER_DATA'
-const ASYNC_STORAGE_TABLE_SETTINGS = 'TABLE_SETTINGS'
+const rootStoreProps = {
+  AuthDetails: types.optional(AuthStoreModel, {}),
+  HomeCashGamesGroups: types.optional(HomeCashGamesGroupsListModel, {}),
+  HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
+  HomeTourneysList: types.optional(HomeTourneysListModel, {}),
+  HomeTourneysDetails: types.optional(HomeTourneysDetailsModel, {}),
 
-interface InterfaceUserData {
-  userId: string
-  sessionId: string
-  username: string
-  password: string
-  userName: string
-  avatarNumber: number
-  loyaltyLevelText: string
-  realTotalBalance: number
+  PokerModals: types.optional(PokerModalsModel, {}),
+  PokerTableMain: types.optional(PokerTableMainModel, {}),
 }
-
-const PlayersCountModel = types.model('PlayersCount').props({
-  'cash-games': 0,
-  'tournaments': 0,
-  'open-face': 0,
-  'freerolls': 0,
-  'sit-and-go': 0,
-})
-
-const updateUserSessionAsync = async (key: string, userId: string, newSessionId: string) => {
-  const userData = await Storage.load(key, true)
-  return userData && userData.map(item => (item.userId === userId ? { ...item, sessionId: newSessionId } : item))
-}
-
-const saveUserDataAsync = async (
-  key: string,
-  userId: string,
-  sessionId: string,
-  username: string,
-  password: string,
-  userName: string,
-  avatarNumber: number,
-  loyaltyLevelText: string,
-  realTotalBalance: number,
-) => {
-  const userData = { userId, sessionId, username, password, userName, avatarNumber, loyaltyLevelText, realTotalBalance }
-  const updatedData = (await updateUserSessionAsync(key, userId, sessionId)) || []
-  updatedData && updatedData.push(userData)
-  await Storage.save(key, updatedData, true)
-}
-
-const removeLastUserDataAsync = async (key: string) => {
-  const loadedUserData = await Storage.load(key, true)
-
-  if (loadedUserData && loadedUserData.length >= 2) loadedUserData.splice(0, 1)
-
-  await Storage.save(key, loadedUserData, true)
-}
-
-const getUserPasswordByUsername = async (username: string) => {
-  const loadedUserData = await Storage.load(SECURE_STORAGE_USER_DATA, true)
-  const user = loadedUserData && loadedUserData.find(item => item.username === username)
-
-  return user ? user.password : ''
-}
-
-const getLastUserDataAsync = async (): Promise<InterfaceUserData> => {
-  const DEFAULT_DATA = {
-    userId: null,
-    sessionId: null,
-    password: null,
-    username: null,
-    userName: null,
-    avatarNumber: null,
-    loyaltyLevelText: null,
-    realTotalBalance: null,
-  }
-  const loadedUserData = await Storage.load(SECURE_STORAGE_USER_DATA, true)
-
-  return loadedUserData ? loadedUserData[loadedUserData.length - 1] : DEFAULT_DATA
-}
-
-const rootStoreUserDataActions = self => ({
-  updateUserSessionAsync,
-  saveUserDataAsync,
-  removeLastUserDataAsync,
-  getUserPasswordByUsername,
-  getLastUserDataAsync,
-})
 
 const rootStoreActions = self => {
   let appState = AppState.currentState
@@ -150,31 +78,9 @@ const rootStoreActions = self => {
   }
 }
 
-const ActiveTableInfoModel = types.model('ActiveTableInfo', {
-  tableId: types.string,
-  tableIndex: types.number,
-})
-
-const rootStoreProps = {
-  AuthDetails: types.optional(AuthStoreModel, {}),
-  HomeCashGamesGroups: types.optional(HomeCashGamesGroupsListModel, {}),
-  HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
-  HomeTourneysList: types.optional(HomeTourneysListModel, {}),
-  HomeTourneysDetails: types.optional(HomeTourneysDetailsModel, {}),
-
-  PokerModals: types.optional(PokerModalsModel, {}),
-  PokerTableMain: types.optional(PokerTableMainModel, {}),
-}
-
 const rootStoreViews = self => ({
   get isAppReady() {
-    return self.isInternetConnected && self.isAppLoaded && self.PokerTableMain.areAllTablesReady
-  },
-
-  get redirectRoute() {
-    if (self.isLoggedIn) return 'LobbyNavigator'
-    if (self.autoLogout) return 'GuestAutoLogout'
-    return config.IS_RELEASE ? 'GuestLoginUsername' : 'AppDebug'
+    return self.AuthDetails.isAppLoaded && self.PokerTableMain.areAllTablesReady
   },
 })
 

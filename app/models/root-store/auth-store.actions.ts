@@ -69,7 +69,7 @@ const getLastUserDataAsync = async (): Promise<InterfaceUserData> => {
   return loadedUserData ? loadedUserData[loadedUserData.length - 1] : DEFAULT_DATA
 }
 
-export const rootStoreUserDataActions = (self) => ({
+export const authUserDataActions = (self) => ({
   getUserById,
   updateUserSessionAsync,
   saveUserDataAsync,
@@ -92,7 +92,7 @@ const loadTableSettingsAsync = async () => {
   return loadedTableSettingsData || null
 }
 
-export const rootStoreTableSettingsActions = (self) => ({
+export const authTableSettingsActions = (self) => ({
   saveTableSettingsAsync,
   loadTableSettingsAsync,
 })

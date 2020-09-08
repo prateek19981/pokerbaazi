@@ -61,7 +61,8 @@ export async function setupRootStore(callback = null) {
     }
 
     if (config.IS_DEV) {
-      env.reactotron.setRootStore(rootStore, dataFromStorage)
+      //
+      // env.reactotron.setRootStore(rootStore, dataFromStorage)
     }
 
     // Track changes & save to storage
