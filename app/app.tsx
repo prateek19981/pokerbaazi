@@ -125,7 +125,7 @@ const App: React.FunctionComponent = observer(() => {
   // Init #2: thigs that depend on the root store
   useEffect(() => {
     if (AuthDetails) {
-      AuthDetails.checkSession()
+      AuthDetails.check()
     }
   }, [AuthDetails])
 

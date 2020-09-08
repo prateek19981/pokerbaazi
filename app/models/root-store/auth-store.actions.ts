@@ -97,13 +97,6 @@ export const rootStoreTableSettingsActions = (self) => ({
   loadTableSettingsAsync,
 })
 export const authActions = (self) => {
-  const setUserData = (value) => {
-    self.userNickname = value.userName
-    self.avatarId = Number(value.avatarNumber)
-    self.userLevel = value.loyaltyLevelText
-    self.userBalance = Number(value.realTotalBalance)
-  }
-
   const setData = (data: any) => {
     Object.keys(data).forEach(key => (self[key] = data[key]))
   }
@@ -120,7 +113,10 @@ export const authActions = (self) => {
         const loginSocketResponse = yield self.env.loginConnector.authenticate(username, password)
 
         if (loginSocketResponse.sessionId) {
-          self.setUserData(loginSocketResponse)
+          self.userNickname = loginSocketResponse.userName
+          self.avatarId = Number(loginSocketResponse.avatarNumber)
+          self.userLevel = loginSocketResponse.loyaltyLevelText
+          self.userBalance = Number(loginSocketResponse.realTotalBalance)
           yield saveUserDataAsync(
             SECURE_STORAGE_USER_DATA,
             userId.toString(),
@@ -139,7 +135,7 @@ export const authActions = (self) => {
             USER_ID: userId,
           })
           yield lobbyConnector.getSocket()
-          lobbyConnector.listenerCount('logout') === 0 && lobbyConnector.once('logout', () => self.setAutoLogout())
+          lobbyConnector.listenerCount('logout') === 0 && lobbyConnector.once('logout', () => self.eject())
 
           self.setData({
             sessionId: loginSocketResponse.sessionId,
@@ -156,7 +152,7 @@ export const authActions = (self) => {
     }
   })
 
-  const checkSession = flow(function* () {
+  const check = flow(function* () {
     const userData = yield getLastUserDataAsync()
     const sessionId = userData.sessionId
     const userId = userData.userId
@@ -170,7 +166,10 @@ export const authActions = (self) => {
       })
 
       const listener = () => {
-        self.setUserData(userData)
+        self.userNickname = userData.userName
+        self.avatarId = Number(userData.avatarNumber)
+        self.userLevel = userData.loyaltyLevelText
+        self.userBalance = Number(userData.realTotalBalance)
         self.setData({
           sessionId,
           userId: +userId,
@@ -201,7 +200,7 @@ export const authActions = (self) => {
       try {
         const socket = yield lobbyConnector.getSocket()
 
-        lobbyConnector.listenerCount('logout') === 0 && lobbyConnector.once('logout', () => self.setAutoLogout())
+        lobbyConnector.listenerCount('logout') === 0 && lobbyConnector.once('logout', () => self.eject())
 
         if (socket.connected) listener()
         else yield errorListener()
@@ -240,7 +239,7 @@ export const authActions = (self) => {
     }
   })
 
-  const setAutoLogout = flow(function* () {
+  const eject = flow(function* () {
     self.setData({
       sessionId: '',
       authToken: '',
@@ -251,7 +250,8 @@ export const authActions = (self) => {
     })
 
     yield removeLastUserDataAsync(SECURE_STORAGE_USER_DATA)
-    self.resetGameTables()
+    // TODO: needs to be discussed.
+    // self.resetGameTables()
     getEnv(self).removeLobbyConnector()
   })
 
@@ -268,11 +268,10 @@ export const authActions = (self) => {
   }
 
   return {
-    setUserData,
     login,
-    checkSession,
+    check,
     logout,
-    setAutoLogout,
+    eject,
     setData,
     setLoginError,
     setAppLoaded,

@@ -69,7 +69,7 @@ export const CheckSession: React.FunctionComponent = observer(() => {
           containerStyle={styles.CheckSessionContainer}
           titleStyle={styles.TableButtonTitle}
           onPress={async () => {
-            await authDetails.checkSession()
+            await authDetails.check()
             authDetails.isLoggedIn ? setValid('Valid Session') : setValid('Invalid Session')
           }}
         />
