@@ -31,13 +31,8 @@ async function setUserShowCard(this: TableConnector, roomId, showCardNo1, showCa
     },
   }
 
-  try {
-    const response = await this._socket.emitAsync('request', request)
-    this.emit('showCards', extractInfo(response.classObj))
-  } catch (err) {
-    console.error('Error at setUserShowCard: ', err)
-    return err
-  }
+  const response = await this._socket.emitAsync('request', request)
+  this.emit('showCards', extractInfo(response.classObj))
 }
 
 export default {

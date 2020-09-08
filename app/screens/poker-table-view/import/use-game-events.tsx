@@ -54,8 +54,8 @@ export const useGameEvents = (ready, index) => {
         // console.log('[DEBUG] Attaching events: ', JSON.stringify(table.roomSpecs))
         eventsAttached.current = true
         onTableReadyCallback.current.forEach(callback => callback(table))
-        animationEvents.forEach((event) => {
-          tableEvents.on(event, (params) => {
+        animationEvents.forEach(event => {
+          tableEvents.on(event, params => {
             onTableEventCallback.current.forEach(callback => {
               callback(table, event, params)
             })
@@ -78,14 +78,14 @@ export const useGameEvents = (ready, index) => {
   }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return {
-    onTableReady: (callback) => {
+    onTableReady: callback => {
       if (eventsAttached.current) {
         callback(table)
       } else {
         onTableReadyCallback.current.push(callback)
       }
     },
-    onTableEvent: (callback) => {
+    onTableEvent: callback => {
       onTableEventCallback.current.push(callback)
     },
   }

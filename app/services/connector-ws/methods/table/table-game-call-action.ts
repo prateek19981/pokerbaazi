@@ -14,12 +14,7 @@ async function gameCallAction(this: TableConnector, roomId, gameType) {
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at GameCallAction: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 function betChips(res) {

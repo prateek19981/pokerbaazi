@@ -15,12 +15,7 @@ async function setAutoReBuy(this: TableConnector, roomId, rebuyTarget, gameType)
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at setAutoReBuy: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 export default {

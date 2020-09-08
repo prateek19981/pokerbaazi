@@ -14,12 +14,7 @@ async function gameCheckAction(this: TableConnector, roomId, gameType) {
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at gameCheckAction: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 export default {

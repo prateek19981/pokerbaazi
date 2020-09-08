@@ -6,13 +6,7 @@ function registrationResponseHandler(response) {
   } else return { isRegistered: !response.classObj.success, message: response.classObj.message }
 }
 
-async function setUserRegistrationStatus(
-  this: TourneyConnector,
-  action,
-  tournamentId,
-  serverId,
-  gameType,
-) {
+async function setUserRegistrationStatus(this: TourneyConnector, action, tournamentId, serverId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -27,13 +21,8 @@ async function setUserRegistrationStatus(
     },
   }
 
-  try {
-    const response = await this._socket.emitAsync('request', request)
-    this.emit('tourneyRegStatus', registrationResponseHandler(response))
-  } catch (err) {
-    console.error('Error at setUserRegistrationStatus: ', err)
-    return err
-  }
+  const response = await this._socket.emitAsync('request', request)
+  this.emit('tourneyRegStatus', registrationResponseHandler(response))
 }
 
 // namespace ws/serverId:TournamentIdTD

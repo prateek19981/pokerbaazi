@@ -96,16 +96,9 @@ export const HomeTourneysListModel = types
         }
       }
 
-      try {
-        self.env.lobbyConnector.on('tourneyGroupListResponse', groupListListener)
-        self.env.lobbyConnector.on('refreshTourneyList', refreshTourneyListListener)
-        yield fetch()
-      } catch (err) {
-        console.error('Error at getTourneyList: ', err)
-        self.isLoading = false
-        self.isTimeoutError = true
-        unsubscribe()
-      }
+      self.env.lobbyConnector.once('tourneyGroupListResponse', groupListListener)
+      self.env.lobbyConnector.on('refreshTourneyList', refreshTourneyListListener)
+      yield fetch()
 
       return unsubscribe
     })

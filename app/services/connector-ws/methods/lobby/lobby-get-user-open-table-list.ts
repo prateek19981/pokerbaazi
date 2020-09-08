@@ -14,12 +14,7 @@ async function getUserOpenTableList(this: LobbyConnector, lobbyId, gameType, gam
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at getUserOpenTableList: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 export default {

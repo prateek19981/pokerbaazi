@@ -19,13 +19,8 @@ async function getProfitLossDetails(this: TableConnector, roomId, gameType) {
     },
   }
 
-  try {
-    const response = await this._socket.emitAsync('request', request)
-    this.emit('tableUsersProfitLoss', getUserProfitLossDetails(response.classObj))
-  } catch (err) {
-    console.error('Error at getProfitLossDetails: ', err)
-    return err
-  }
+  const response = await this._socket.emitAsync('request', request)
+  this.emit('tableUsersProfitLoss', getUserProfitLossDetails(response.classObj))
 }
 
 export default {

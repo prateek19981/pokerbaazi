@@ -13,13 +13,8 @@ async function getRegisteredTourneyList(this: LobbyConnector, lobbyId, gameType)
     },
   }
 
-  try {
-    const response = await this._socket.emitAsync('request', request)
-    this.emit('registeredMainTourneyDetailsResponse', response)
-  } catch (err) {
-    console.error('Error at getRegisteredTourneyList: ', err)
-    return err
-  }
+  const response = await this._socket.emitAsync('request', request)
+  this.emit('registeredMainTourneyDetailsResponse', response)
 }
 
 export default {

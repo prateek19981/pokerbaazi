@@ -15,13 +15,8 @@ async function reJoinTable(this: TourneyConnector, tournamentId, serverId, gameT
     },
   }
 
-  try {
-    const response = await this._socket.emitAsync('request', request)
-    this.emit('tourneyReJoinTableResponse', response)
-  } catch (err) {
-    console.error('Error at reJoinTable: ', err)
-    return err
-  }
+  const response = await this._socket.emitAsync('request', request)
+  this.emit('tourneyReJoinTableResponse', response)
 }
 
 // namespace ws/serverId:TournamentIdTD

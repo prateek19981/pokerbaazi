@@ -14,12 +14,7 @@ async function getUserAddOnAvailability(this: TableConnector, roomId, tableIndex
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at getUserAddOnAvailability: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 export default {

@@ -116,13 +116,9 @@ async function getDetails(this: TourneyConnector, tournamentId, serverId, gameTy
       sessionId: session.SESSION_ID,
     },
   }
-  try {
-    const response = await this._socket.emitAsync('request', request)
-    this.emit('MainTourneyDetailsResponse', MainTourneyDetailsResponseHandler(response))
-  } catch (err) {
-    console.error('Error at getDetails: ', err)
-    return err
-  }
+
+  const response = await this._socket.emitAsync('request', request)
+  this.emit('MainTourneyDetailsResponse', MainTourneyDetailsResponseHandler(response))
 }
 
 // namespace ws/serverId:TournamentIdTD

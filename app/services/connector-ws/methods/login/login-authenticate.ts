@@ -19,15 +19,10 @@ async function authenticate(this: LoginConnector, username, password) {
     },
   }
 
-  try {
-    const sessionResponse = await this._socket.emitAsync('request', request)
-    this.emit('loginResponse', sessionResponse)
-    this.closeSocket()
-    return sessionResponse.classObj
-  } catch (err) {
-    console.error('Error at authenticate', err)
-    return err
-  }
+  const sessionResponse = await this._socket.emitAsync('request', request)
+  this.emit('loginResponse', sessionResponse)
+  this.closeSocket()
+  return sessionResponse.classObj
 }
 
 export default {

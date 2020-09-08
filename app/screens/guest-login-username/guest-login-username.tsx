@@ -17,7 +17,6 @@ import Google from './assets/google-logo.svg'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { styles } from './guest-login-username.styles'
-// import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA } from '../../utils/store-user-data'
 import { Device, validate } from '@utils'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView, ScreenHeader } from '@components'
@@ -63,9 +62,8 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   useEffect(() => {
     if (config.IS_DEV) {
       (async () => {
-        const userData = await authDetails.getLastUserDataAsync()
-        // console.log('getLastUserDataAsync: ', userData)
-        setEmailMobileUsername(userData.username || '')
+        const username = await authDetails.getLastUsername()
+        setEmailMobileUsername(username || '')
       })()
     }
     return () => {

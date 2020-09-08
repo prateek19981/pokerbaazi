@@ -85,19 +85,14 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
     },
   }
 
-  try {
-    const response = await this._socket.emitAsync('request', request)
+  const response = await this._socket.emitAsync('request', request)
 
-    if (lobbyId === 1) {
-      this.emit('cashGameGroupListResponse', parseCashGameGroupListData(response.classObj))
-    } else if (lobbyId === 2) {
-      this.emit('tourneyGroupListResponse', parseTourneyGroupListData(response.classObj))
-    } else if (lobbyId === 10) this.emit('ofcGroupListResponse', response.classObj)
-    else this.emit('freeTourneyGroupListResponse', response.classObj)
-  } catch (err) {
-    console.error('Error at getTableGroupList: ', err)
-    return err
-  }
+  if (lobbyId === 1) {
+    this.emit('cashGameGroupListResponse', parseCashGameGroupListData(response.classObj))
+  } else if (lobbyId === 2) {
+    this.emit('tourneyGroupListResponse', parseTourneyGroupListData(response.classObj))
+  } else if (lobbyId === 10) this.emit('ofcGroupListResponse', response.classObj)
+  else this.emit('freeTourneyGroupListResponse', response.classObj)
 }
 
 export default {

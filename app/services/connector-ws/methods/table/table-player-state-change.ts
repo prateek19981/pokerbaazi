@@ -1,12 +1,12 @@
 function stateChangeHandler(data) {
   return {
     seatId: data.tableIndex,
-    status: 3,
+    status: data.status,
   }
 }
 
 export default {
-  triggerAction: 'userStateChangeResponse',
+  triggerAction: 'StateChangeResponse',
   responseHandlers: [
     {
       processMethod: stateChangeHandler,

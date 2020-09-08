@@ -25,12 +25,7 @@ async function setWaitForBigBlindState(
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at setWaitForBigBlindState: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 function waitBBStateResponseHandler(response) {
@@ -40,15 +35,15 @@ function waitBBStateResponseHandler(response) {
       showAutoPostBB: null,
     }
   }
-  const res: any = {}
-  try {
-    res.autoPostBB = response.status === 1
-    res.showAutoPostBB = response.gameResponse
-  } catch (err) {
-    console.error('Error at waitBBStateResponseHandler: ', err)
-    return err
+
+  return {
+    autoPostBB: response.status === 1,
+    showAutoPostBB: response.gameResponse,
   }
-  return res
+}
+
+function playerStateChangeHandler(data) {
+  return { seatId: data.tableIndex, status: data.status }
 }
 
 export default {
@@ -58,6 +53,10 @@ export default {
     {
       processMethod: waitBBStateResponseHandler,
       mobxEventName: 'autoPostBB',
+    },
+    {
+      processMethod: playerStateChangeHandler,
+      mobxEventName: 'playerStateChange',
     },
   ],
 }

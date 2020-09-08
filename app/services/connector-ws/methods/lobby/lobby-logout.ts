@@ -12,13 +12,8 @@ async function logout(this: LobbyConnector) {
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-    this.closeSocket()
-  } catch (err) {
-    console.error('Error at logout: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
+  this.closeSocket()
 }
 
 function logoutResponseHandler(data) {

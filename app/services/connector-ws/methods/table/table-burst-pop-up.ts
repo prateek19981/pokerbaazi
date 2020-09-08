@@ -13,13 +13,8 @@ async function burstPopUp(this: TableConnector, roomId, gameType) {
     },
   }
 
-  try {
-    const response = await this._socket.emitAsync('request', request)
-    this.emit('burstPopUpResponse', response)
-  } catch (err) {
-    console.error('Error at burstPopUp: ', err)
-    return err
-  }
+  const response = await this._socket.emitAsync('request', request)
+  this.emit('burstPopUpResponse', response)
 }
 
 export default {
