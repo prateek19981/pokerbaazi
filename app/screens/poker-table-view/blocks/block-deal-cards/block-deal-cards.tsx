@@ -168,9 +168,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
 
   const dealCards = (time, seatIndices, cards, user) => {
     const anims = []
-    visibleCount.setValue(seatIndices.length * numberOfCards)
-    console.log('dealCards', seatIndices.length * numberOfCards)
-
+    visibles.setValue(seatIndices.length * numberOfCards)
     seatIndices.sort().forEach((seat, index) => {
       Array(cards).fill(0).map((_, card) => {
         const id = (seat + card * numberOfSeats)
@@ -178,7 +176,9 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
         if (meta) {
           meta.id.setValue(index + card * seatIndices.length)
           if (time < ACTIVE_DURATION) {
-            dealing.setValue(time / ACTIVE_DURATION)
+            if (time > 0) {
+              dealing.setValue(time / ACTIVE_DURATION)
+            }
             anims.push(
               Animated.timing(meta.visible, {
                 toValue: 1,
@@ -194,7 +194,9 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
       })
     })
     if (time < DEALING_DURATION) {
-      dealing.setValue(time / DEALING_DURATION)
+      if (time > 0) {
+        dealing.setValue(time / DEALING_DURATION)
+      }
       anims.push(
         Animated.timing(dealing, {
           toValue: 1,

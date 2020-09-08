@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react'
+import React, { useMemo, useState, useRef, useEffect } from 'react'
 import { Animated, ScrollView, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Button } from 'react-native-elements'
@@ -12,7 +12,7 @@ import {
   BlockTiming,
   BlockWinner,
 } from '../../../app/screens/poker-table-view/blocks'
-import { useGamePoints } from '../../../app/screens/poker-table-view/import/use-game-points'
+import { initPoints, useGamePoints } from '../../../app/screens/poker-table-view/import/use-game-points'
 
 import { styles } from './table-animations.styles'
 import { Device } from '@utils'
@@ -55,12 +55,6 @@ const dealCards = [
   { userPositionId: 0, cards: ['BK', 'BK'] },
 ]
 
-const dealPoint = {
-  x: 200,
-  y: 200,
-}
-
-const gardCount = 16
 const cardsArr = [
   '3S', '4S', 'QH', 'AH', '8H'
   // { card: '3S' },
@@ -69,19 +63,7 @@ const cardsArr = [
   // { card: 'AH' },
   // { card: '8H' },
 ]
-const winnerCount = 1
-const winnerTimestamp = 0
-const usersPositions = [
-  { x: 0, y: 0 },
-  { x: 10, y: 50 },
-  { x: 20, y: 20 },
-  { x: 10, y: 25 },
-  { x: 20, y: 40 },
-  { x: 30, y: 30 },
-  { x: 40, y: 20 },
-  { x: 30, y: 0 },
-]
-const spinnerPosition = { x: 0, y: 0 }
+
 const userInfo = {
   seatId: 1,
   userName: 'User',
@@ -89,10 +71,6 @@ const userInfo = {
   avatarImage: null,
   caption: 'call',
   betAmount: 299,
-}
-const position = {
-  x: new Animated.Value(Device.screenWidth / 2),
-  y: new Animated.Value(Device.screenHeight / 10),
 }
 
 const statuses = ['none', 'sitOut', 'disconnected', 'WaitForBB']
@@ -111,15 +89,28 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     turn: 'none',
   }).current
 
-  // const points = useMemo(() => useGamePoints(8, 500), [])
+  const [ready, setReady] = useState(false)
+  const [seats, setSeats] = useState(0)
+  const points = useGamePoints(ready, 1)
 
-  const points = useMemo(() => {
-    const points = useGamePoints(true, 0)
-    points.initialize(8, 500)
-    return points
-  }, [])
+  useEffect(() => {
+    if (!ready) {
 
-  console.log('points.bank.y: ', points.bank.y)
+      // Initialize points and blocks.
+      // points.initialize(table.roomSpecs.maxSize, 500)
+      // blocks.initialize(points)
+      initPoints(points)
+
+      // Pre-animate every component with zero duration.
+      // This helps to avoid delay before first animation.
+      points.current.shiftSeats(0, 0, 0)
+
+      // Update ready-state.
+      setReady(true)
+      setSeats(8)
+
+    }
+  }, [points, ready])
 
   // useMemo(() => points.initialize(8, 500), [])
 
@@ -198,41 +189,41 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     }
   }
 
-  return (
+  return ready && (
     <View style={styles.Container}>
       <View style={styles.Content}>
         <BlockDealCards
-          points={points}
+          points={points.current}
           numberOfSeats={8}
           numberOfCards={2}
           ref={ref => (dealCardsRef = ref)}
         />
         <BlockMoveChips
           ref={chipRef}
-          points={points}
+          points={points.current}
         />
         <BlockOpenCards ref={cardsBetRef}/>
         <BlockWinner
           ref={winnerRefs}
-          points={points}
+          points={points.current}
         />
         <BlockPlayerImage
           ref={playerImageRef}
-          points={points}
+          points={points.current}
           onPress={(seatId) => onChangeUser(0, seatId, userInfo)}
         />
         <BlockPlayerBadge
           ref={playerBadgeRef}
-          points={points}
+          points={points.current}
           onPress={(seatId) => onChangeUser(0, seatId, null)}
         />
         <BlockTiming
           ref={spinnerRef}
-          points={points}
+          points={points.current}
         />
         <BlockDealer
           ref={dealerRef}
-          points={points}
+          points={points.current}
         />
       </View>
       <View style={styles.Buttons}>
