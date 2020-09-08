@@ -73,7 +73,7 @@ const App: React.FunctionComponent = observer(() => {
 
   // Init #1: fonts, icons, theme and the root store
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       await initFonts()
       await initIcons()
       await initSounds()

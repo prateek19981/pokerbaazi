@@ -2,7 +2,6 @@ import * as React from 'react'
 import { useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-// import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA } from '../../../app/utils/store-user-data'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { Story, UseCase } from '../../views'
 import { Clipboard, Text, TouchableOpacity, View } from 'react-native'
@@ -27,7 +26,7 @@ export const CheckSession: React.FunctionComponent = observer(() => {
   useFocusEffect(
     React.useCallback(() => {
       (async () => {
-        const userData = await authDetails.getLastUserDataAsync()
+        const userData = await authDetails.getUserSessionData()
         setSessionId(userData.sessionId)
         return () => {
           if (authDetails.isLoggedIn) {
