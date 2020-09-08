@@ -175,9 +175,7 @@ export const useGamePoints = (ready, index): PlayerPoints => {
     y: new Animated.Value(30),
   }
 
-  const result = useRef([]).current
-
-  result[index] = {
+  const result = useRef({
 
     initialize: (numberOfSeats, numberOfPoints) => {},
     shiftSeats: (seatId, startTimeOffset, animationDuration) => {},
@@ -196,16 +194,7 @@ export const useGamePoints = (ready, index): PlayerPoints => {
     winner: [],
     dealer: [],
 
-  }
-
-  // const playerImages = []
-  // const playerBadges = []
-  // const playerCards = []
-  // const playerChips = []
-  //
-  // const timing = []
-  // const winner = []
-  // const dealer = []
+  }).current
 
   const initialize = (numberOfSeats = 8, numberOfPoints = 500) => {
 
@@ -311,13 +300,13 @@ export const useGamePoints = (ready, index): PlayerPoints => {
         const playerChipsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerChipsAngle, PI / 180)), chipsDistanceFromImage))
         const playerChipsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerChipsAngle, PI / 180)), -chipsDistanceFromImage))
 
-        result[index].playerImages.push({ x: playerImageX, y: playerImageY })
-        result[index].playerBadges.push({ x: playerBadgeX, y: playerBadgeY })
-        result[index].playerCards.push({ x: playerCardsX, y: playerCardsY })
-        result[index].playerChips.push({ x: playerChipsX, y: playerChipsY })
+        result.playerImages.push({ x: playerImageX, y: playerImageY })
+        result.playerBadges.push({ x: playerBadgeX, y: playerBadgeY })
+        result.playerCards.push({ x: playerCardsX, y: playerCardsY })
+        result.playerChips.push({ x: playerChipsX, y: playerChipsY })
       }
 
-      result[index].shiftSeats = shiftSeats
+      result.shiftSeats = shiftSeats
     }
 
     const createFloatingPositions = () => {
@@ -378,14 +367,14 @@ export const useGamePoints = (ready, index): PlayerPoints => {
         }
       }
 
-      result[index].timing.push(points[0].point) // timing1
-      result[index].winner.push(points[1].point) // winner1
-      result[index].winner.push(points[2].point) // winner2
-      result[index].winner.push(points[3].point) // winner3
-      result[index].dealer.push(points[4].point) // dealer1
-      result[index].dealer.push(points[5].point) // dealer2
+      result.timing.push(points[0].point) // timing1
+      result.winner.push(points[1].point) // winner1
+      result.winner.push(points[2].point) // winner2
+      result.winner.push(points[3].point) // winner3
+      result.dealer.push(points[4].point) // dealer1
+      result.dealer.push(points[5].point) // dealer2
 
-      result[index].shiftPoint = shiftPoint
+      result.shiftPoint = shiftPoint
     }
 
     createSeatBoundPositions()
@@ -453,9 +442,9 @@ export const useGamePoints = (ready, index): PlayerPoints => {
 
   }
 
-  result[index].initialize = initialize
+  result.initialize = initialize
 
-  result[index].renderTestPoints = renderTestPoints
+  result.renderTestPoints = renderTestPoints
 
-  return result[index]
+  return result
 }

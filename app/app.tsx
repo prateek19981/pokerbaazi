@@ -62,7 +62,7 @@ const App: React.FunctionComponent = observer(() => {
   const navigationRef = useRef<NavigationContainerRef>()
   const [rootStore, setRootStore] = useState<RootStore | undefined>(undefined)
   const [rootTheme, setRootTheme] = useState(null)
-  const { AuthDetails } = rootStore || {}
+  // const { AuthDetails } = rootStore || {}
   setRootNavigation(navigationRef)
   useBackButtonHandler(navigationRef, canExit)
 
@@ -84,21 +84,21 @@ const App: React.FunctionComponent = observer(() => {
     return () => {
       rootStore && rootStore.removeAppStateListener()
     }
-  }, [])
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Init #2: thigs that depend on the root store
   useEffect(() => {
-    if (AuthDetails) {
-      AuthDetails.check()
+    if (rootStore && rootStore.AuthDetails) {
+      rootStore.AuthDetails.check()
       rootStore.addAppStateListener()
     }
-  }, [AuthDetails, rootStore])
+  }, [rootStore])
 
   // Before we show the app, we have to wait for our state to be ready.
   // In the meantime, don't render anything. This will be the background
   // color set in native by rootView's background color. You can replace
   // with your own loading component if you wish.
-  if (!rootTheme || !AuthDetails || !AuthDetails.isSessionVerified) return null
+  if (!rootTheme || !rootStore || !rootStore.AuthDetails || !rootStore.AuthDetails.isSessionVerified) return null
 
   // On Android we use immersive mode, where action bar won't show. Veriable
   // initialWindowMetrics knows nothing about immersive mode and still thinks
