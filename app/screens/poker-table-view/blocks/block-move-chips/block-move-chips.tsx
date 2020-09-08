@@ -1,9 +1,9 @@
 import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing } from 'react-native'
-import { PlayerPoints } from '../../import/get-player-points'
+import { PlayerPoints } from '../../import/use-game-points'
 
 import { Chip } from './components/chip/chip'
-import { styles } from './animation-move-chips.style'
+import { styles } from './block-move-chips.style'
 
 const BET_DURATION = 150
 const COLLECTION_DURATION = 500
@@ -62,7 +62,7 @@ const getStackInfo = (i) => {
 
 const initialStacks = new Array(14).fill(0)
 
-export const AnimationMoveChips: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
+export const BlockMoveChips: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
   const {
     points,
     onBetAnimationStart,
@@ -120,7 +120,7 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(forwardRe
         cancelAnimationFrame(self.animationRequest)
       }
     }
-  }, [])
+  }, [self.betAnimationRequest, self.animationRequest, self.winAnimationRequest])
 
   const betChips = (time, positionsAmounts = []) => {
     const newAmounts = [...chipsAmounts]
@@ -367,7 +367,7 @@ export const AnimationMoveChips: React.FunctionComponent<Props> = memo(forwardRe
         amount={amount}
       />
     )
-  }), [animatedBank, stacksAmounts])
+  }), [animatedBank, stacksAmounts, stacksActivity, stacksPositions])
 
   const chipsComponents = useMemo(() => chipsActivity.map((isActive, index) => {
     const position = userAnimatedPoints[index] || { x: new Value(0), y: new Value(0) }

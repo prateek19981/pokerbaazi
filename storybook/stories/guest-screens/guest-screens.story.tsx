@@ -15,9 +15,10 @@ declare const module
 export const GuestScreens: React.FunctionComponent = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
+  const authDetails = store.AuthDetails
 
   const logout = async () => {
-    await store.logout()
+    await authDetails.logout()
   }
 
   // useEffect(() => {
@@ -26,7 +27,7 @@ export const GuestScreens: React.FunctionComponent = observer(() => {
   //   }
   // }, [])
 
-  if (!store.isLoggedIn) {
+  if (!authDetails.isLoggedIn) {
     return (
       <Story>
         <UseCase>

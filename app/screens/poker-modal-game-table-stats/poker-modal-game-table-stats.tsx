@@ -16,8 +16,9 @@ const getPercent = (value, total) => {
 }
 export const PokerModalGameTableStats: Component = observer(() => {
   const store = useStores()
-  const userName = store.userNickname
-  const table = store.PokerTableMain.GameTables.get(store.PokerModals.showGameStats.tableId)
+  const authDetails = store.AuthDetails
+  const userName = authDetails.userNickname
+  const table = store.PokerTableMain.activeTable
   const userStats = table && table.userGameStatisticsDetails
   const profitLossData = table && table.userProfitList
 

@@ -1,12 +1,22 @@
-import React, { forwardRef, memo, Ref, useCallback, useEffect, useState, useRef, useImperativeHandle, useMemo } from 'react'
-import { Animated, GestureResponderEvent, Text, TouchableOpacity, ImageStyle } from 'react-native'
+import React, {
+  forwardRef,
+  memo,
+  Ref,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+import { Animated, GestureResponderEvent, ImageStyle, Text, TouchableOpacity } from 'react-native'
 
 import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 import { IconAvatar } from '@components'
 
-import { scaleAvatar, styles } from './animation-player-image.styles'
-import { PlayerPoints } from '../../import/get-player-points'
+import { scaleAvatar, styles } from './block-player-image.styles'
+import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 
 const sunFlare = require('./assets/sun-flare.png')
 const seat = require('./assets/seat.png')
@@ -36,16 +46,20 @@ interface UserInfo{
   avatarImage: string
 }
 
-interface PlayerBadgeRef{
+interface PlayerBadgeRef {
   setUser: (time: number, userInfo: UserInfo) => void
   setStatus: (time: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
 }
 
+interface AnimatedPlayerImageRef {
+  setUser: (time: number, seatId: number, userInfo: UserInfo) => void
+  setStatus: (time: number, seatId: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
+}
+
 interface Props {
-  ref: Ref<PlayerBadgeRef>
-  seatId: number,
+  ref: Ref<AnimatedPlayerImageRef>
   points: PlayerPoints,
-  onPress?: (event: GestureResponderEvent) => void
+  onPress?: (seatId: number) => void
 }
 
 const invert = (animatedValue) => animatedValue.interpolate({
@@ -54,13 +68,16 @@ const invert = (animatedValue) => animatedValue.interpolate({
   extrapolate: 'clamp',
 })
 
-export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<PlayerBadgeRef>) => {
+export const PlayerImage: React.FunctionComponent<{
+  ref: Ref<PlayerBadgeRef>
+  point: AnimatedPoint
+  onPress?: (event: GestureResponderEvent) => void
+}> = memo(forwardRef((props, ref) => {
   const {
-    seatId,
-    points,
+    point,
     onPress,
   } = props
-  const { x, y } = points.playerImages[seatId]
+  const { x, y } = point
   const [user, setUser] = useState(null)
 
   const self = useRef({
@@ -292,4 +309,40 @@ export const AnimatedPlayerImage: React.FunctionComponent<Props> = memo(forwardR
       />
     </>
   )
+}), () => true)
+
+export const BlockPlayerImage: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<AnimatedPlayerImageRef>) => {
+  const {
+    points,
+    onPress,
+  } = props
+
+  const usersRef = useRef([])
+  const setRef = (ref, key) => {
+    usersRef.current[key] = ref
+  }
+
+  const setUser = (time, seatId, user) => {
+    usersRef.current[seatId] &&
+    usersRef.current[seatId].setUser(time, user)
+  }
+
+  const setStatus = (time, seatId, status) => {
+    usersRef.current[seatId] &&
+    usersRef.current[seatId].setStatus(time, status)
+  }
+
+  useImperativeHandle(ref, () => ({
+    setUser,
+    setStatus
+  }))
+
+  return (<>{points.playerImages.map((point, key) => (
+    <PlayerImage
+      key={key}
+      ref={(ref) => setRef(ref, key)}
+      point={point}
+      onPress={() => onPress(key)}
+    />
+  ))}</>)
 }), () => true)

@@ -1,10 +1,10 @@
 import * as React from 'react'
 import { forwardRef, memo, useImperativeHandle, useMemo, useState } from 'react'
 import { Animated, Image } from 'react-native'
-import AnimationWinnerProps from './animation-winner.props'
-import { styles } from './animation-winner.styles'
+import BlockWinnerProps from './block-winner.props'
+import { styles } from './block-winner.styles'
 import { easing, hash } from '@utils'
-import images from './animation-winner.images'
+import images from './block-winner.images'
 
 const MIN_RANGE = 0
 const MAX_RANGE = 5000
@@ -208,7 +208,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
   )
 })
 
-export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = memo(forwardRef((props, ref) => {
+export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwardRef((props, ref) => {
   const { points } = props
   const [amounts, setAmounts] = useState([])
 

@@ -1,6 +1,6 @@
 import { Ref } from 'react'
 import { Animated } from 'react-native'
-import { AnimatedPoint, PlayerPoints } from '../../import/get-player-points'
+import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 
 export interface DealCardProps {
   position: AnimatedPoint,

@@ -6,7 +6,8 @@ import { PokerTableViewTourneyMessageDetailsModel } from './poker-table-view-tou
 import { PokerTableViewSitOutDetailsModel } from './poker-table-view-sit-out-details'
 import { pokerTableViewActions } from './poker-table-view.actions'
 import { pokerTableViews } from './poker-table-view.views'
-import { withEnvironment, withRootStore } from '@models'
+import { withEnvironment } from '../extensions/with-environment'
+import { withRootStore } from '../extensions/with-root-store'
 import { PokerTableViewAnimationEventModel } from './poker-table-view-animation-event'
 
 export const PokerTableViewModel = types
@@ -25,9 +26,24 @@ export const PokerTableViewModel = types
     index: -1,
 
     /**
-     * Whether game table is loaded or not.
+     * Whether game table is initialized or not.
      */
-    isTableLoading: true,
+    isInitialized: false,
+
+    /**
+     * Whether socket is connected or not.
+     */
+    isConnected: false,
+
+    /**
+     * Whether table DOM is ready or not.
+     */
+    isDomReady: false,
+
+    /**
+     * Is table visible on screen.
+     */
+    isVisible: false,
 
     /**
      * Whether the table is straddle type or not.
@@ -208,21 +224,6 @@ export const PokerTableViewModel = types
      * Message after topup is successfull.
      */
     topUpMessage: types.optional(types.maybeNull(types.string), ''),
-
-    /**
-     * Whether socket is connected or not.
-     */
-    isSocketConnected: false,
-
-    /**
-     * Whether table DOM is ready or not.
-     */
-    isTableDomReady: false,
-
-    /**
-     * Is table visible on screen.
-     */
-    isVisible: false,
 
     /**
      * Table animation pending events queue.

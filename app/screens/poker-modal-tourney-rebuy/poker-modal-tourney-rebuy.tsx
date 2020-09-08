@@ -90,7 +90,6 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
     if (!store.PokerModals.showBuyIn.isVisible) {
       resetTimer()
     } else {
-      const table = store.PokerTableMain.activeTable
       table.reserveSeat(store.PokerModals.showBuyIn.seatId, true)
     }
   }, [
@@ -99,15 +98,16 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
     store.PokerModals.showBuyIn.seatId,
     store.PokerTableMain.activeTable,
     resetTimer,
+    table,
   ])
 
   const onPressBuyIn = async () => {
     try {
-      // await gameTable.joinGame(
-      //   store.PokerModals.showBuyIn.seatId,
-      //   +sliderContent,
-      //   itemsList[1].isActive,
-      // )  // TODO : Uncomment after debugging
+      await table.joinGame(
+        store.PokerModals.showBuyIn.seatId,
+        +sliderContent,
+        itemsList[1].isActive,
+      )
       resetTimer()
     } catch (error) {
       console.error('Error at joinPlayerHandler: ', error)
@@ -120,12 +120,14 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
       onBackdropPress={store.PokerModals.showBuyIn.isVisible && resetTimer}
       onModalHide={store.PokerModals.showBuyIn.isVisible && resetTimer}
       showHeader={false}
+      animationOffset={0}
+      animationDuration={250}
       containerStyle={{ justifyContent: 'flex-end' }}
     >
       <View style={styles.Container}>
         {isLoading ? (
           <View style={[styles.Container, styles.LoaderContainer]}>
-            <ActivityIndicator size="large" />
+            <ActivityIndicator size="large"/>
           </View>
         ) : reserveTimer ? (
           <View>

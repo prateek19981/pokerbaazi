@@ -12,6 +12,7 @@ export const PokerModalRebuy: Component<PokerModalRebuyProps> = observer(props =
   const { visible, onCloseModal, routeKey, index } = props
   const [progressPercents, setProgressPercents] = useState(100)
   const store = useStores()
+  const authDetails = store.AuthDetails
   const table = store.PokerTableMain.openTablesLength > index && store.PokerTableMain.getOpenTable(index)
   const sendRebuyReq = async () => {
     await table.reBuyChips()
@@ -55,7 +56,7 @@ export const PokerModalRebuy: Component<PokerModalRebuyProps> = observer(props =
           <View style={styles.BalanceContainer}>
             <View style={styles.BalanceView}>
               <Text style={styles.Balance}>Balance : </Text>
-              <Text style={[styles.Balance, styles.BalanceAmt]}>{store.userBalance}</Text>
+              <Text style={[styles.Balance, styles.BalanceAmt]}>{authDetails.userBalance}</Text>
             </View>
             <View>
               <AnimatedCircularProgress

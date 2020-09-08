@@ -106,6 +106,36 @@ export interface SessionData {
   USERNAME: string
 }
 
+export const animationEvents = [
+  'showStaticBackCards',
+  'staticTableCards',
+  'tableChips',
+  'seatInfo',
+  'potInfo',
+  'showSpinner',
+  'gameInitData',
+  'totalPotInfo',
+  'collectTableChips',
+  'dealCards',
+  'stopSpinner',
+  'betChips',
+  'advancePlayerAction',
+  'lastUserTurnDetails',
+  'playerStateChange',
+  'resetGameTable',
+  'roundStop',
+  'showChatMessage',
+  'showSmiley',
+  'showRit',
+  'showStraddle',
+  'winnerBalance',
+  'winnerInfo',
+  'autoMuckCards',
+  'leaveSeat',
+  'revealCards',
+  'userJoinGame',
+]
+
 abstract class BaseConnector extends EventEmitter.EventEmitter {
   _config: ConnectorConfig
 

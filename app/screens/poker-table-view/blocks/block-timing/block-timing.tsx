@@ -1,15 +1,15 @@
 import React, { forwardRef, memo, Ref, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Easing, Image, TextInput, View } from 'react-native'
-import images from './animation-timing.images'
-import { styles } from './animation-timing.styles'
-import { PlayerPoints } from '../../import/get-player-points'
+import images from './block-timing.images'
+import { styles } from './block-timing.styles'
+import { PlayerPoints } from '../../import/use-game-points'
 
 interface Props {
   ref?: Ref<{ showTiming: any }>,
   points: PlayerPoints
 }
 
-export const AnimationTiming: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
+export const BlockTiming: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
   const { points } = props
   const position = points.timing[0]
 

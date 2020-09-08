@@ -1,8 +1,8 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated } from 'react-native'
 import images from './assets'
-import { styles } from './animation-dealer.styles'
-import { PlayerPoints } from '../../import/get-player-points'
+import { styles } from './block-dealer.styles'
+import { PlayerPoints } from '../../import/use-game-points'
 
 interface AnimationDealerProps {
   ref?: Ref<{
@@ -14,7 +14,7 @@ interface AnimationDealerProps {
 
 const DURATION = 200
 
-export const AnimationDealer: React.FunctionComponent<AnimationDealerProps> = memo(forwardRef((props: AnimationDealerProps, ref) => {
+export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(forwardRef((props: AnimationDealerProps, ref) => {
   const { points } = props
   const toggleRef = useRef(0)
   const { current: dealer } = useRef<Animated.Value>(new Animated.Value(0))

@@ -58,11 +58,11 @@ export const pokerTableMainActions = self => {
 
 export const pokerTableMainViews = self => ({
   get areAllTablesReady() {
-    let flag = true
+    let allTablesReady = true
     self.OpenTables.forEach((table: any) => {
-      flag = table.isSocketConnected && flag
+      allTablesReady = table.isTableReady && allTablesReady
     })
-    return flag
+    return allTablesReady
   },
 
   getOpenTable(index) {
