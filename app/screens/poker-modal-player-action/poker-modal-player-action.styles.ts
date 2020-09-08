@@ -11,6 +11,7 @@ export const styles = StyleSheet.create({
   ButtonContainer: {
     alignItems: 'flex-end',
     flexDirection: 'row',
+    marginHorizontal: 20 * Device.tableScale,
   },
   ButtonSubContainer: {
     flex: 2,

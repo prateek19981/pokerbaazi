@@ -1,10 +1,12 @@
 import { colors, fonts } from '@theme'
 import { StyleSheet } from 'react-native'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   ButtonContainer: {
     flexDirection: 'row',
     alignItems: 'flex-end',
+    marginHorizontal: 20 * Device.tableScale,
   },
   RaiseMultipleContainer: {
     flex: 2,
