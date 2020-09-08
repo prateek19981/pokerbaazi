@@ -39,7 +39,12 @@ export const HomeCashGamesTablesListModel = types
       self.list = list
       self.isLoading = false
     }
-    return { setList }
+
+    const clearList = () => {
+      self.list.clear()
+    }
+
+    return { setList, clearList }
   })
   .actions(self => {
     const getCashGameTableList = flow(function*(gameId: number, gameType: number, coinType: number, bigBlind: number) {

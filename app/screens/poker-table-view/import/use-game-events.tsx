@@ -28,7 +28,6 @@ import { useStores } from '@models'
 // animation-winner:reset() - non-stop
 
 export const useGameEvents = (ready, index) => {
-
   const store = useStores()
   const table = store.PokerTableMain.OpenTables[index]
 
@@ -36,18 +35,20 @@ export const useGameEvents = (ready, index) => {
   const onTableReadyCallback = useRef([])
   const onTableEventCallback = useRef([])
 
-  useFocusEffect(useCallback(() => {
-    table && table.setVisible(true)
-  }, [])) // eslint-disable-line react-hooks/exhaustive-deps
+  useFocusEffect(
+    useCallback(() => {
+      store.PokerTableMain.setActiveGameTableIndex(index)
+      table && table.setVisible(true)
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []),
+  )
 
   useEffect(() => {
     table && table.setDomReady(true)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-
     if (table.isTableReady) {
-
       const tableEvents = table && table.tableEventEmitter
 
       if (tableEvents && !eventsAttached.current) {
@@ -62,7 +63,6 @@ export const useGameEvents = (ready, index) => {
           })
         })
       }
-
     }
 
     // console.log('table.isTableReady: ', table.isTableReady)

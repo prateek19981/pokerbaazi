@@ -11,11 +11,11 @@ export const HomeCashGamesGroupsListModel = types
   .props({
     filterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
     list: types.array(HomeCashGamesListItemModel),
+    isLoading: false,
+    isTimeoutError: false,
   })
   .volatile(self => ({
     // list: [] as HomeCashGamesListItem[],
-    isLoading: false,
-    isTimeoutError: false,
   }))
   .views(self => ({
     get filteredList() {
@@ -38,7 +38,11 @@ export const HomeCashGamesGroupsListModel = types
       self.isTimeoutError = false
     }
 
-    return { setList }
+    const clearList = () => {
+      self.list.clear()
+    }
+
+    return { setList, clearList }
   })
   .actions(self => {
     const fetch = flow(function*() {

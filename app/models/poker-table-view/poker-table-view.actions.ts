@@ -311,7 +311,6 @@ export const pokerTableViewActions = self => {
     gameType: number,
     index: number,
   ) {
-    console.log('here')
     setTableInitialized(false)
     const tableConnector = self.env.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
     const tableConnectorId = tableConnector ? tableConnector.getId() : null

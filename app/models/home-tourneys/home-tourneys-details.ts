@@ -1,4 +1,4 @@
-import { flow, Instance, types } from 'mobx-state-tree'
+import { applySnapshot, flow, getSnapshot, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 // import { Tourneys } from '../tourneys'
 
@@ -51,6 +51,8 @@ export const WinnerListModel = types.model('WinnerList').props({
   playerName: types.maybe(types.string),
   winAmount: types.string,
 })
+
+let initialState
 
 export const HomeTourneysDetailsModel = types
   .model('MainTourneyDetails')
@@ -112,6 +114,14 @@ export const HomeTourneysDetailsModel = types
     },
     setRegStatus(data) {
       self.isRegistered = data.isRegistered
+    },
+
+    afterCreate() {
+      initialState = getSnapshot(self)
+    },
+
+    clearData() {
+      applySnapshot(self, initialState)
     },
   }))
   .actions(self => ({

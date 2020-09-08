@@ -120,7 +120,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
-      (async () => {
+      ;(async () => {
         if (store.PokerTableMain.openTablesLength < 3) {
           await store.PokerTableMain.addTabsOnGameTable()
           const tableIndex = store.PokerTableMain.openTablesLength ? store.PokerTableMain.openTablesLength - 1 : 0
@@ -140,6 +140,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
     return () => {
       unsubscribe()
+      store.PokerTableMain.activeTable && store.PokerTableMain.activeTable.setVisible(false)
       // store.PokerTableMain.resetGameTables()
     }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -262,9 +263,9 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
           range.length <= 1
             ? 1
             : Reanimated.interpolate(position, {
-              inputRange: range,
-              outputRange: range.map(i => (i === index ? 1 : 0)),
-            })
+                inputRange: range,
+                outputRange: range.map(i => (i === index ? 1 : 0)),
+              })
 
         return (
           <TouchableOpacity
