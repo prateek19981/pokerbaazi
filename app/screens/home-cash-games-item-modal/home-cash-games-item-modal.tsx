@@ -71,10 +71,14 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const ANIMATION_DURATION = 250
 
   React.useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
+    let unsubscribe = null
+    const task = InteractionManager.runAfterInteractions(async () => {
+      unsubscribe = await getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
     })
-    return () => task.cancel()
+    return () => {
+      task.cancel()
+      unsubscribe && unsubscribe()
+    }
   }, [gameType, getCashGameTableList, item.bigBlind, item.coinType, item.gameId])
 
   const getTableContentIcon = icon => {

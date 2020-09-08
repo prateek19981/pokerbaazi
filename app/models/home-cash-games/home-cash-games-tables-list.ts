@@ -51,7 +51,10 @@ export const HomeCashGamesTablesListModel = types
       self.env.lobbyConnector.once('cashGameTableListResponse', listener)
       yield self.env.lobbyConnector.getCashGameTableList(gameId, gameType, coinType, bigBlind)
 
-      return self.list
+      const unsubscribe = () => {
+        self.env.lobbyConnector.removeListener('cashGameTableListResponse', listener)
+      }
+      return unsubscribe
     })
 
     return { getCashGameTableList }

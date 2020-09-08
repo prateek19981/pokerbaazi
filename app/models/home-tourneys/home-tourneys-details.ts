@@ -145,11 +145,16 @@ export const HomeTourneysDetailsModel = types
 
       const tourneyRegListener = data => {
         self.setRegStatus(data)
-        tourneyConnector.removeListener('tourneyRegStatus', tourneyRegListener)
       }
 
       tourneyConnector.once('tourneyRegStatus', tourneyRegListener)
       tourneyConnector.setUserRegistrationStatus(action, tournamentId, serverId, gameType)
+
+      const unsubscribe = () => {
+        tourneyConnector.removeListener('tourneyRegStatus', tourneyRegListener)
+      }
+
+      return unsubscribe
     },
   }))
 
