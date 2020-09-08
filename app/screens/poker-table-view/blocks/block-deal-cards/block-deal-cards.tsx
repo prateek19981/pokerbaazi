@@ -1,12 +1,12 @@
 import * as React from 'react'
 import { forwardRef, FunctionComponent, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated } from 'react-native'
+import { Animated, Easing } from 'react-native'
 import { IconCard } from '@components'
 import { Device } from '@utils'
 import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
 import { styles } from './block-deal-cards.styles'
 
-const DEALING_DURATION = 2500
+const DEALING_DURATION = 4000
 const OPEN_DURATION = 500
 const CLOSE_DURATION = 500
 const RESET_DURATION = 500
@@ -14,13 +14,14 @@ const ACTIVE_DURATION = 500
 
 const CardDeal: FunctionComponent<DealCardProps> = memo(forwardRef((props, ref) => {
   const {
+    id,
+    visibles,
     position,
     open,
     face,
     dealing,
     visible,
     cardNumber,
-    begin,
     dealPoint = {
       x: -7.5 * Device.tableScale + Device.tableWidth / 2,
       y: -10 * Device.tableScale + Device.tableHeight / 2,
@@ -28,9 +29,15 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(forwardRef((props, ref) 
   } = props
 
   const anim = useMemo(() => {
-    const move = dealing.interpolate({
-      inputRange: [0, begin, 1],
-      outputRange: [0, 0, 1],
+    const from = Animated.divide(id, visibles)
+    const to = Animated.divide(Animated.add(id, 1), visibles)
+    const move = Animated.divide(
+      Animated.subtract(dealing, from),
+      Animated.subtract(to, from)
+    ).interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, 1],
+      extrapolate: 'clamp'
     })
 
     const moveEnd = move.interpolate({
@@ -75,7 +82,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(forwardRef((props, ref) 
         opacity,
       },
     }
-  }, [dealing, begin, visible, open, position.x, position.y, cardNumber, dealPoint.x, dealPoint.y])
+  }, [id, count, dealing, visible, open, position.x, position.y, cardNumber, dealPoint.x, dealPoint.y])
 
   return (
     <>
@@ -97,22 +104,18 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
   const [openCardList, setOpen] = useState([])
   const cardsCount = numberOfCards * numberOfSeats
   const { current: dealing } = useRef<Animated.Value>(new Animated.Value(0))
+  const { current: visibles } = useRef<Animated.Value>(new Animated.Value(1))
   const cardBack = ['CB', 'BK']
 
   const metadata = useMemo(() => Array(cardsCount).fill(0).map((_, id) => {
     const seatID = id % numberOfSeats
-    const position = points.playerCards[seatID]
-    const cardNumber = Math.floor(id / numberOfSeats)
-    const visible = new Animated.Value(0)
-    const open = new Animated.Value(0)
     return {
-      id,
-      open,
       seatID,
-      visible,
-      cardNumber,
-      position,
-      begin: (id / cardsCount),
+      id: new Animated.Value(0),
+      open: new Animated.Value(0),
+      visible: new Animated.Value(0),
+      cardNumber: Math.floor(id / numberOfSeats),
+      position: points.playerCards[seatID]
     }
   }), [numberOfSeats, cardsCount, points])
 
@@ -129,7 +132,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
         return null
       }
       newOpenList[id] = card
-
       if (time < CLOSE_DURATION) {
         meta.open.setValue((time / CLOSE_DURATION) / closeValue)
         closeList.push(
@@ -166,11 +168,15 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
 
   const dealCards = (time, seatIndices, cards, user) => {
     const anims = []
-    seatIndices.forEach(seat => {
-      Array(cards).fill(0).map((_, index) => {
-        const id = (seat + index * numberOfSeats)
+    visibleCount.setValue(seatIndices.length * numberOfCards)
+    console.log('dealCards', seatIndices.length * numberOfCards)
+
+    seatIndices.sort().forEach((seat, index) => {
+      Array(cards).fill(0).map((_, card) => {
+        const id = (seat + card * numberOfSeats)
         const meta = metadata[id]
         if (meta) {
+          meta.id.setValue(index + card * seatIndices.length)
           if (time < ACTIVE_DURATION) {
             dealing.setValue(time / ACTIVE_DURATION)
             anims.push(
@@ -178,6 +184,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
                 toValue: 1,
                 duration: ACTIVE_DURATION - time,
                 useNativeDriver: true,
+                easing: Easing.linear
               }),
             )
           } else {
@@ -193,6 +200,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
           toValue: 1,
           duration: DEALING_DURATION - time,
           useNativeDriver: true,
+          easing: Easing.linear
         }),
       )
     } else {
@@ -246,13 +254,14 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
 
   const components = useMemo(
     () => metadata.map(
-      (meta) => {
-        const cardFace = openCardList[meta.id]
+      (meta, key) => {
+        const cardFace = openCardList[key]
         return (
           <CardDeal
+            id={meta.id}
+            visibles={visibles}
             cardsCount={cardsCount}
             dealPoint={dealPoint}
-            begin={meta.begin}
             dealing={dealing}
             open={meta.open}
             seatID={meta.seatID}
@@ -260,9 +269,9 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
             cardNumber={meta.cardNumber}
             position={meta.position}
             face={cardFace}
-            key={meta.id}/>
+            key={`CardDeal-${key}`}/>
         )
-      }), [openCardList, cardsCount, dealPoint, dealing, metadata])
+      }), [metadata, openCardList, visibles, cardsCount, dealPoint, dealing])
 
   return (<>{components}</>)
 }), () => true)

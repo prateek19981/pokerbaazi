@@ -102,7 +102,8 @@ export const BlockTiming: React.FunctionComponent<Props> = memo(forwardRef((prop
         Animated.timing(anim.progress, {
           toValue: 1,
           duration: DURATION - time,
-          useNativeDriver: true
+          useNativeDriver: true,
+          easing: Easing.linear
         }).start(({ finished }) => finished && abort())
       })
     }

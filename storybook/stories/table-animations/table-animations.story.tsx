@@ -416,7 +416,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="Timing"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => spinner(0, 1, 12)}
+                onPress={() => spinner(0, Math.round(Math.random() * 7), 12)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
