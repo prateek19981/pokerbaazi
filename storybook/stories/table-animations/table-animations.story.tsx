@@ -216,10 +216,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           ref={winnerRefs}
           points={points}
         />
-        <BlockTiming
-          ref={spinnerRef}
-          points={points}
-        />
         <BlockPlayerImage
           ref={playerImageRef}
           points={points}
@@ -230,7 +226,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           points={points}
           onPress={(seatId) => onChangeUser(0, seatId, null)}
         />
-
+        <BlockTiming
+          ref={spinnerRef}
+          points={points}
+        />
         <BlockDealer
           ref={dealerRef}
           points={points}
@@ -417,7 +416,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="Timing"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => spinner(3000, Math.round(Math.random() * 7), 12)}
+                onPress={() => spinner(0, 1, 12)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
