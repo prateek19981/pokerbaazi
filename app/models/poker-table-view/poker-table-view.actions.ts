@@ -13,6 +13,10 @@ export const pokerTableViewActions = self => {
   let tableConnector: TableConnector
   const eventEmitter = new EventEmitter.EventEmitter()
 
+  const setTableIndex = index => {
+    self.index = index
+  }
+
   const setTableData = data => {
     for (const [key, value] of Object.entries(data)) self[key] = value
   }
@@ -232,16 +236,19 @@ export const pokerTableViewActions = self => {
     self.alreadyOpen = false
   }
 
-  const addEventToQueue = (eventType: string, eventData?: any) => {
+  const cleanEventQueue = () => {
     const currentTime = new Date().getTime()
-    self.eventQueue = self.eventQueue.filter(event => currentTime - event.eventData.timestamp < EVENT_MAX_AGE)
+    return self.eventQueue.filter(event => currentTime - event.eventData.timestamp < EVENT_MAX_AGE)
+  }
+
+  const addEventToQueue = (eventType: string, eventData?: any) => {
+    self.eventQueue = self.cleanEventQueue()
     eventData.timestamp = new Date().getTime()
     self.eventQueue.push({ eventType, eventData })
   }
 
   const getEventQueue = () => {
-    const currentTime = new Date().getTime()
-    return self.eventQueue.filter(event => currentTime - event.eventData.timestamp < EVENT_MAX_AGE)
+    return self.cleanEventQueue()
   }
 
   const executeEventQueue = () => {
@@ -283,11 +290,12 @@ export const pokerTableViewActions = self => {
 
   const removeGameTableConnection = () => {
     if (self.env.lobbyConnector) {
+      console.log('self.identifier', self.identifier)
       const tableConnector = self.env.lobbyConnector.getTableConnectorById(self.identifier)
+      console.log('tableconnector', tableConnector)
       if (tableConnector) {
         tableConnector.removeAllListeners()
         self.disconnectGameSocket()
-        console.log('eventNames()', tableConnector.eventNames())
         getParent<PokerTableMain>(self, 2).removeOpenTables(self.index)
       }
     }
@@ -305,8 +313,8 @@ export const pokerTableViewActions = self => {
     gameType: number,
     index: number,
   ) {
+    console.log('here')
     setTableInitialized(false)
-
     const tableConnector = self.env.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
     const tableConnectorId = tableConnector ? tableConnector.getId() : null
 
@@ -372,6 +380,7 @@ export const pokerTableViewActions = self => {
     responseHandler,
     createGameTableConnection,
     initializeGameTable,
+    setTableIndex,
     setUserSeatingInfo,
     setConnected,
     removeGameTableConnection,
@@ -385,6 +394,7 @@ export const pokerTableViewActions = self => {
     getEventQueue,
     clearEventQueue,
     getEventEmitter,
+    cleanEventQueue,
     executeEventQueue,
     setDomReady,
   }

@@ -1,5 +1,5 @@
 import { flow, Instance, types } from 'mobx-state-tree'
-import { HomeCashGamesListItemModel } from './home-cash-games-list-item'
+import { HomeCashGamesListItem, HomeCashGamesListItemModel } from './home-cash-games-list-item'
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
 // import { HomeCashGames } from '../cash-games'
@@ -11,10 +11,12 @@ export const HomeCashGamesGroupsListModel = types
   .props({
     filterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
     list: types.array(HomeCashGamesListItemModel),
+  })
+  .volatile(self => ({
+    // list: [] as HomeCashGamesListItem[],
     isLoading: false,
     isTimeoutError: false,
-  })
-  .volatile(self => ({}))
+  }))
   .views(self => ({
     get filteredList() {
       const filteredListData = self.list.filter(item => {

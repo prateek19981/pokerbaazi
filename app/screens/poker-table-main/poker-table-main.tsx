@@ -80,21 +80,23 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         }
       })
 
-      const OpenTableLength = store.PokerTableMain.openTablesLength - 1
-
-      const similarTableData = await store.PokerTableMain.getOpenTable(OpenTableLength - 1).getSimilarTable()
-      if (similarTableData) {
-        store.PokerTableMain.getOpenTable(OpenTableLength).createGameTableConnection(
-          similarTableData.roomId,
-          similarTableData.tournamentId,
-          similarTableData.serverId,
-          similarTableData.lobbyId,
-          similarTableData.gameType,
-          similarTableData.index,
-        )
-      } else {
-        Alert.alert('No similar table found!')
-      }
+      // const OpenTableIndex = store.PokerTableMain.openTablesLength - 1
+      //
+      // const similarTableData = await store.PokerTableMain.getOpenTable(OpenTableIndex - 1).getSimilarTable()
+      // console.log(122112)
+      // if (similarTableData) {
+      //   store.PokerTableMain.getOpenTable(OpenTableIndex).createGameTableConnection(
+      //     similarTableData.roomId,
+      //     similarTableData.tournamentId,
+      //     similarTableData.serverId,
+      //     similarTableData.lobbyId,
+      //     similarTableData.gameType,
+      //     similarTableData.index,
+      //   )
+      //   console.log(12211291)
+      // } else {
+      //   Alert.alert('No similar table found!')
+      // }
     }
   }
 
@@ -120,7 +122,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
-      (async () => {
+      ;(async () => {
         await store.PokerTableMain.addTabsOnGameTable()
         await store.PokerTableMain.getOpenTable(0).createGameTableConnection(
           roomId,
@@ -136,7 +138,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
     return () => {
       unsubscribe()
-      store.PokerTableMain.resetGameTables()
+      // store.PokerTableMain.resetGameTables()
     }
   }, [])
 

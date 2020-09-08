@@ -24,6 +24,9 @@ export const pokerTableMainActions = self => {
 
   const removeOpenTables = index => {
     self.OpenTables.splice(index, 1)
+    for (let i = 0; i < self.openTablesLength; i++) {
+      self.getOpenTable(i).setTableIndex(i)
+    }
   }
 
   const addTabsOnGameTable = () => {

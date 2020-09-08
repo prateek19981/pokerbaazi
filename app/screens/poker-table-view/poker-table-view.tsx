@@ -17,56 +17,45 @@ export interface PokerTableViewProps {
 }
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
-
   const { index } = props
 
   const [ready, setReady] = useState(false)
 
   const modals = useGameModals(ready, index)
   const events = useGameEvents(ready, index)
-  const points = useGamePoints(ready, index)
-  const blocks = useGameBlocks(ready, index)
+  // const points = useGamePoints(ready, index)
+  // const blocks = useGameBlocks(ready, index)
+  //
+  // const store = useStores()
+  // const tests = useGameTests(ready, points, modals, events)
 
-  const store = useStores()
-  const tests = useGameTests(ready, points, modals, events)
-
-  events.onTableReady((table) => {
-    if (!ready) {
-      setReady(true)
-      points.initialize(table.roomSpecs.maxSize, 500)
-      blocks.initialize(points)
-    }
-  })
+  // events.onTableReady((table) => {
+  //   if (!ready) {
+  //     setReady(true)
+  //     points.initialize(table.roomSpecs.maxSize, 500)
+  //     blocks.initialize(points)
+  //   }
+  // })
 
   return (
     <View style={styles.Container}>
-
       <View style={styles.TableContainer}>
+        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
 
-        <Image style={styles.TableBackground}
-          source={images.Desk}
-          fadeDuration={0}
-          resizeMode={'contain'}
-        />
-
-        <View style={styles.Animations}>
-          {ready && points.renderTestPoints()}
-        </View>
+        {/*<View style={styles.Animations}>{ready && points.renderTestPoints()}</View>*/}
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
-          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
-          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
-
       </View>
 
-      {ready && modals.renderModals()}
+      {/*{ready && modals.renderModals()}*/}
 
-      {ready && tests.renderButtons()}
-
+      {/*{ready && tests.renderButtons()}*/}
     </View>
   )
 })
