@@ -164,7 +164,7 @@ export interface PlayerPoints {
   dealer: AnimatedPoint[],
 }
 
-export const useGamePoints = (): PlayerPoints => {
+export const useGamePoints = (ready): PlayerPoints => {
 
   const PI = Math.PI
 
@@ -206,6 +206,8 @@ export const useGamePoints = (): PlayerPoints => {
   const dealer = []
 
   const initialize = (numberOfSeats = 8, numberOfPoints = 500) => {
+
+    console.log('Initializing use-game-points: ', numberOfSeats, numberOfPoints)
 
     const { points, layout } = getEllipsePoints(145, 140, 150, 140, 200, Device.tableHeight / 600, numberOfPoints)
     const pointsFactor = numberOfPoints / 1000
@@ -385,6 +387,8 @@ export const useGamePoints = (): PlayerPoints => {
     }
 
     const renderTestPoints = function(this: PlayerPoints) {
+
+      console.log('renderTestPoints', this)
 
       const baseStyle: ViewStyle = {
         position: 'absolute',

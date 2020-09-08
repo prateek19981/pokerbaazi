@@ -1,6 +1,6 @@
 import React from 'react'
 
-export const useGameBlocks = () => {
+export const useGameBlocks = (ready) => {
 }
 
 //   const animationDealerRef = useRef(null)

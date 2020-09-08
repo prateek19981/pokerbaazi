@@ -1,5 +1,5 @@
-import React from 'react'
-import { Image, TouchableOpacity, View } from 'react-native'
+import React, { useState } from 'react'
+import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -18,31 +18,44 @@ export interface PokerTableViewProps {
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
-  console.log('Re-rendering PokerTableView')
-
   const { index } = props
+
+  const [ready, setReady] = useState(false)
+
+  const modals = useGameModals(ready, index)
+  const events = useGameEvents(ready, index)
+  const points = useGamePoints(ready)
+  const blocks = useGameBlocks(ready)
+
   const store = useStores()
-
-  const modals = useGameModals(index)
-  const events = useGameEvents(index)
-  const points = useGamePoints()
-  const blocks = useGameBlocks()
-
   const tests = useGameTests(points, modals, events)
 
+  console.log('Re-rendering PokerTableView: ', ready)
+
   events.onTableReady((table) => {
-    points.initialize(table.roomSpecs.maxSize, 500)
-    // blocks.initialize(points)
+    if (!ready) {
+      points.initialize(table.roomSpecs.maxSize, 500)
+      // blocks.initialize(points)
+      setReady(true)
+    }
   })
 
   return (
     <View style={styles.Container}>
 
+      {console.log(ready ? 'READY' : 'NOT READY')}
+      <Text>{ready ? 'READY' : 'NOT READY'}</Text>
+
       <View style={styles.TableContainer}>
 
-        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'}/>
+        <Image style={styles.TableBackground}
+          source={images.Desk}
+          fadeDuration={0}
+          resizeMode={'contain'}
+        />
 
         <View style={styles.Animations}>
+          {console.log(points.renderTestPoints())}
           {points.renderTestPoints()}
         </View>
 
@@ -56,9 +69,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       </View>
 
-      {modals.renderModals()}
+      {ready && modals.renderModals()}
 
-      {tests.renderButtons()}
+      {ready && tests.renderButtons()}
 
     </View>
   )
