@@ -107,45 +107,43 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
 
   return (
     <Animated.View style={[styles.Container, { opacity, transform: [{ scale }] }]}>
-      <SafeAreaView style={styles.SubContainer} edges={Device.isIOS ? ['bottom'] : []}>
-        <TouchableWithoutFeedback onPress={onBackdropPress || null}>
-          <View style={[styles.ModalBackground, { backgroundColor: backdropColor }]} />
-        </TouchableWithoutFeedback>
-        <View style={[styles.SubContainer, containerStyle]} pointerEvents={'box-none'}>
-          <PanGestureHandler
-            onGestureEvent={enableSwipe ? handleGestureEvent : null}
-            onHandlerStateChange={enableSwipe ? handleGestureStateChange : null}
+      <TouchableWithoutFeedback onPress={onBackdropPress || null}>
+        <View style={[styles.ModalBackground, { backgroundColor: backdropColor }]} />
+      </TouchableWithoutFeedback>
+      <View style={[styles.SubContainer, containerStyle]} pointerEvents={'box-none'}>
+        <PanGestureHandler
+          onGestureEvent={enableSwipe ? handleGestureEvent : null}
+          onHandlerStateChange={enableSwipe ? handleGestureStateChange : null}
+        >
+          <Animated.View
+            style={[
+              inOutAnimation === 'slide' && { transform: [horizontal ? { translateX } : { translateY }] },
+              animatedContainerStyle,
+            ]}
           >
-            <Animated.View
+            {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
+            <View
               style={[
-                inOutAnimation === 'slide' && { transform: [horizontal ? { translateX } : { translateY }] },
-                animatedContainerStyle,
+                {
+                  borderTopLeftRadius: showHeader ? 20 : 0,
+                  borderTopRightRadius: showHeader ? 20 : 0,
+                  overflow: 'hidden',
+                },
+                contentContainerStyle,
               ]}
             >
-              {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
-              <View
-                style={[
-                  {
-                    borderTopLeftRadius: showHeader ? 20 : 0,
-                    borderTopRightRadius: showHeader ? 20 : 0,
-                    overflow: 'hidden',
-                  },
-                  contentContainerStyle,
-                ]}
-              >
-                {showHeader ? (
-                  <TouchableWithoutFeedback onPress={close}>
-                    <View style={styles.ModalHeaderContainer}>
-                      <Text style={styles.ModalHeaderTitle}> {title} </Text>
-                    </View>
-                  </TouchableWithoutFeedback>
-                ) : null}
-                {children}
-              </View>
-            </Animated.View>
-          </PanGestureHandler>
-        </View>
-      </SafeAreaView>
+              {showHeader ? (
+                <TouchableWithoutFeedback onPress={close}>
+                  <View style={styles.ModalHeaderContainer}>
+                    <Text style={styles.ModalHeaderTitle}> {title} </Text>
+                  </View>
+                </TouchableWithoutFeedback>
+              ) : null}
+              {children}
+            </View>
+          </Animated.View>
+        </PanGestureHandler>
+      </View>
     </Animated.View>
   )
 })
