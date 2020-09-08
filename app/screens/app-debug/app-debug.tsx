@@ -20,12 +20,14 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props =
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
+  const authDetails = store.AuthDetails
+
   const version = getVersion()
 
   const startLinks = [
     {
       enabled: true,
-      path: store.isLoggedIn ? 'LobbyNavigator' : 'GuestLoginUsername',
+      path: authDetails.isLoggedIn ? 'LobbyNavigator' : 'GuestLoginUsername',
       title: 'Main Application',
       description: 'Open login screen or lobby',
     },

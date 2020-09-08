@@ -51,6 +51,7 @@ const styles = StyleSheet.create({
 const Authentication: React.FunctionComponent = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
+  const authDetails = store.AuthDetails
   const [emailMobileUsername, setEmailMobileUsername] = useState('')
   const [password, setPassword] = useState('')
   const [errorMsgForEmailMobileUsername, setErrorMsgForEmailMobileUsername] = useState('')
@@ -59,7 +60,7 @@ const Authentication: React.FunctionComponent = observer(() => {
 
   useEffect(() => {
     (async () => {
-      const userData = await store.getLastUserDataAsync()
+      const userData = await authDetails.getLastUserDataAsync()
       setEmailMobileUsername(userData.username || '')
       setPassword(userData.password || '')
       setErrorMsgForEmailMobileUsername('')
@@ -68,9 +69,9 @@ const Authentication: React.FunctionComponent = observer(() => {
 
     return () => {
       setIsloading(false)
-      store.loginError.length && store.setLoginError('')
+      authDetails.loginError.length && authDetails.setLoginError('')
     }
-  }, [store])
+  }, [authDetails])
 
   const onSubmit = async () => {
     setIsloading(true)
@@ -84,8 +85,8 @@ const Authentication: React.FunctionComponent = observer(() => {
         setIsloading(false)
       } else {
         try {
-          await store.login(emailMobileUsername, password)
-          store.isLoggedIn ? navigation.goBack() : setIsloading(false)
+          await authDetails.login(emailMobileUsername, password)
+          authDetails.isLoggedIn ? navigation.goBack() : setIsloading(false)
         } catch (err) {
           console.error(err)
         }
@@ -101,7 +102,7 @@ const Authentication: React.FunctionComponent = observer(() => {
   const passwordInputHandler = text => {
     setPassword(text)
     errorMsgForPassword.length && setErrorMsgForPassword('')
-    store.loginError.length && store.setLoginError('')
+    authDetails.loginError.length && authDetails.setLoginError('')
   }
 
   return (
@@ -128,12 +129,12 @@ const Authentication: React.FunctionComponent = observer(() => {
             returnKeyType={'done'}
             secureTextEntry={true}
             descriptiveText="Must be 8 to 16 characters with 1 number, 1 alphabet & 1 symbol"
-            isError={errorMsgForPassword || store.loginError}
-            errorText={errorMsgForPassword || store.loginError}
+            isError={errorMsgForPassword || authDetails.loginError}
+            errorText={errorMsgForPassword || authDetails.loginError}
             onSubmitEditing={onSubmit}
           />
           <Button
-            disabled={!password || !!store.loginError || !!errorMsgForPassword || isLoading}
+            disabled={!password || !!authDetails.loginError || !!errorMsgForPassword || isLoading}
             loading={isLoading}
             title={'Login'}
             titleStyle={{ lineHeight: 21 }}

@@ -31,6 +31,7 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
   } = props
 
   const store = useStores()
+  const authDetails = store.AuthDetails
 
   const navigation = useNavigation()
 
@@ -63,7 +64,7 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
         rightComponent={getRightComponent()}
         title={headerTitle}
         showUserAvatar={true}
-        avatarImage={store.avatarImage}
+        avatarImage={authDetails.avatarImage}
       />
       <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.blue04} />
 

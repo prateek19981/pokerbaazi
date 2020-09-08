@@ -13,11 +13,13 @@ export const CheckSession: React.FunctionComponent = observer(() => {
   const [valid, setValid] = useState<string>('Invalid Session')
   const [sessionId, setSessionId] = useState<string>('')
   const store = useStores()
+  const authDetails = store.AuthDetails
+
   const navigation = useNavigation()
 
   const authButtonHandler = async () => {
-    if (store.isLoggedIn) {
-      await store.logout()
+    if (authDetails.isLoggedIn) {
+      await authDetails.logout()
       setSessionId('')
     } else navigation.navigate('Authentication')
   }
@@ -25,16 +27,16 @@ export const CheckSession: React.FunctionComponent = observer(() => {
   useFocusEffect(
     React.useCallback(() => {
       (async () => {
-        const userData = await store.getLastUserDataAsync()
+        const userData = await authDetails.getLastUserDataAsync()
         setSessionId(userData.sessionId)
         return () => {
-          if (store.isLoggedIn) {
-            store.logout()
+          if (authDetails.isLoggedIn) {
+            authDetails.logout()
             setSessionId('')
           }
         }
       })()
-    }, [store]),
+    }, [authDetails]),
   )
   return (
     <Story>
@@ -43,10 +45,10 @@ export const CheckSession: React.FunctionComponent = observer(() => {
           This story will test username/password authentication and sessionId checking.
         </Text>
         <Button
-          title={store.isLoggedIn ? 'Logout' : 'Login'}
+          title={authDetails.isLoggedIn ? 'Logout' : 'Login'}
           titleStyle={styles.TableButtonTitle}
           containerStyle={styles.LoginContainer}
-          buttonStyle={[{ width: 100 }, store.isLoggedIn && styles.LogoutButton]} // Opened issue https://github.com/react-native-elements/react-native-elements/issues/2440
+          buttonStyle={[{ width: 100 }, authDetails.isLoggedIn && styles.LogoutButton]} // Opened issue https://github.com/react-native-elements/react-native-elements/issues/2440
           onPress={authButtonHandler}
         />
         <View style={styles.SessionIdContainer}>
@@ -67,8 +69,8 @@ export const CheckSession: React.FunctionComponent = observer(() => {
           containerStyle={styles.CheckSessionContainer}
           titleStyle={styles.TableButtonTitle}
           onPress={async () => {
-            await store.checkSession()
-            store.isLoggedIn ? setValid('Valid Session') : setValid('Invalid Session')
+            await authDetails.check()
+            authDetails.isLoggedIn ? setValid('Valid Session') : setValid('Invalid Session')
           }}
         />
       </UseCase>

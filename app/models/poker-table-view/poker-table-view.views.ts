@@ -5,8 +5,8 @@ export const pokerTableViews = self => ({
     return self.env.lobbyConnector.getTableConnector(self.roomId, self.tournamentId, self.serverId, self.lobbyId)
   },
 
-  get isGameReady() {
-    return self.isSocketConnected && self.isTableDomReady
+  get isTableReady() {
+    return self.isInitialized && self.isConnected && self.isDomReady
   },
 
   get tableEventEmitter() {
