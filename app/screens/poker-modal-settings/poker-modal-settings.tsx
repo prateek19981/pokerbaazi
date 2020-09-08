@@ -62,14 +62,6 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
     return selectedItem.value
   }
 
-  const setPostFlopValue = (value) => {
-    const copyPostFlop = postFlop.map((item, index) => {
-      if (item.isSelected) return { ...item, value }
-      else return item
-    })
-    setPostFlop(copyPostFlop)
-  }
-
   const _renderListItem = ({ item, index }) => {
     return (
       <View style={styles.ItemContainer}>
