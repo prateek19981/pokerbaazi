@@ -39,19 +39,19 @@ const random = (() => {
 
 export const useGameTests = (ready, seats, points, modals, events, blocks) => {
 
-  const testShiftSeats = () => points.shiftSeats(random('seat-shift', 0, seats), 0, 500)
-  const testShiftPoint = () => points.shiftPoint(random('seat-point', 0, seats), points.dealer[random('seat-point-id', 0, 1)])
+  const testShiftSeats = () => points.current.shiftSeats(random('seat-shift', 0, seats), 0, 500)
+  const testShiftPoint = () => points.current.shiftPoint(random('seat-point', 0, seats), points.current.dealer[random('seat-point-id', 0, 1)])
   const testBuyInModal = () => modals.testBuyInModal()
   const testUserTurnModal = () => modals.testUserTurnModal()
   const testDealerShow = () => blocks.animationDealerRef.current.show(0, random('dealer-point', 0, seats))
 
-  events.onTableReady((table) => {
-    console.log('Table: ', JSON.stringify(table.roomSpecs))
-  })
+  // events.onTableReady((table) => {
+  //   console.log('Table: ', JSON.stringify(table.roomSpecs))
+  // })
 
-  events.onTableEvent((table, event, params) => {
-    console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
-  })
+  // events.onTableEvent((table, event, params) => {
+  //   console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+  // })
 
   const renderButtons = () => (
     <View style={styles.TestsContainer}>

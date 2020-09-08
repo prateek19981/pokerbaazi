@@ -28,7 +28,7 @@ import Reanimated, {
 import { PokerTableView } from './../poker-table-view/poker-table-view'
 
 import { observer } from 'mobx-react-lite'
-import { IconCard, LobbyReconnectingLoader } from '@components'
+import { IconCard } from '@components'
 
 // import { LobbyReconnectingLoader } from '@components'
 // import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
@@ -145,7 +145,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     <View style={styles.Container}>
       <StatusBar hidden={true}/>
 
-      <LobbyReconnectingLoader visible={!store.PokerTableMain.areAllTablesReady} message={'Initializing...'}/>
+      {/* <LobbyReconnectingLoader visible={!store.PokerTableMain.areAllTablesReady} message={'Initializing...'}/> */}
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF}/>
