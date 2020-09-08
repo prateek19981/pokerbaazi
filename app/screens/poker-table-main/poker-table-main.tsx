@@ -28,7 +28,7 @@ import Reanimated, {
 import { PokerTableView } from './../poker-table-view/poker-table-view'
 
 import { observer } from 'mobx-react-lite'
-import { IconCard, LobbyReconnectingLoader } from '@components'
+import { IconCard } from '@components'
 
 // import { LobbyReconnectingLoader } from '@components'
 // import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
@@ -120,7 +120,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
-      ;(async () => {
+      (async () => {
         if (store.PokerTableMain.openTablesLength < 3) {
           await store.PokerTableMain.addTabsOnGameTable()
           const tableIndex = store.PokerTableMain.openTablesLength ? store.PokerTableMain.openTablesLength - 1 : 0
@@ -149,7 +149,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     <View style={styles.Container}>
       <StatusBar hidden={true} />
 
-      <LobbyReconnectingLoader visible={!store.PokerTableMain.areAllTablesReady} message={'Initializing...'} />
+      {/* <LobbyReconnectingLoader visible={!store.PokerTableMain.areAllTablesReady} message={'Initializing...'} /> */}
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
@@ -263,9 +263,9 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
           range.length <= 1
             ? 1
             : Reanimated.interpolate(position, {
-                inputRange: range,
-                outputRange: range.map(i => (i === index ? 1 : 0)),
-              })
+              inputRange: range,
+              outputRange: range.map(i => (i === index ? 1 : 0)),
+            })
 
         return (
           <TouchableOpacity
