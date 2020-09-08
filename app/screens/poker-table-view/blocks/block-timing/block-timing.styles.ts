@@ -54,4 +54,20 @@ export const styles = StyleSheet.create({
     top: -30,
     width: 120,
   } as ImageStyle,
+
+  TimerContainer: {
+    flexDirection: 'row',
+    width: 40,
+    height: 30,
+    overflow: 'hidden',
+    borderRadius: seatAvatarRadius / 2,
+    position: 'absolute',
+    left: -17 * Device.tableScale + Device.tableWidth / 2,
+    top: -15 * Device.tableScale + Device.tableHeight / 2,
+  },
+  TimerNumber: {
+    height: 30,
+    width: 20,
+    justifyContent: 'center' 
+  }
 })
