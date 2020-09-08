@@ -82,7 +82,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(forwardRef((props, ref) 
         opacity,
       },
     }
-  }, [id, count, dealing, visible, open, position.x, position.y, cardNumber, dealPoint.x, dealPoint.y])
+  }, [id, visibles, dealing, visible, open, position.x, position.y, cardNumber, dealPoint.x, dealPoint.y])
 
   return (
     <>
