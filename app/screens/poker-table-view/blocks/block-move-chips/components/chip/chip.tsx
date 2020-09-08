@@ -3,7 +3,7 @@ import { Animated, Text, View } from 'react-native'
 import { chipWidth, styles, textWidth } from './chip.style'
 import { convertNumberToCommasKLC } from '@utils'
 import ChipIcon from './assets/chip.svg'
-import { AnimatedPoint } from '../../../../import/get-player-points'
+import { AnimatedPoint } from '../../../../import/use-game-points'
 
 const {
   add,

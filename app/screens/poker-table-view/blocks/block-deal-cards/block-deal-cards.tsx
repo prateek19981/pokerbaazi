@@ -3,8 +3,8 @@ import { forwardRef, FunctionComponent, memo, useImperativeHandle, useMemo, useR
 import { Animated } from 'react-native'
 import { IconCard } from '@components'
 import { Device } from '@utils'
-import { DealCardProps, DealCardsProps } from './animation-deal-cards.props'
-import { styles } from './animation-deal-cards.styles'
+import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
+import { styles } from './block-deal-cards.styles'
 
 const DEALING_DURATION = 2500
 const OPEN_DURATION = 500
@@ -86,7 +86,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(forwardRef((props, ref) 
   )
 }))
 
-export const AnimationDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef((props, ref) => {
+export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef((props, ref) => {
   const {
     points,
     numberOfSeats,
