@@ -30,10 +30,10 @@ const postFlops = [
 
 export const PokerModalSettings: React.FunctionComponent = observer(() => {
   const saveEnabled = useRef(false)
-  const buttons: any = useMemo(() => data.reduce((a, v) => {
+  const buttons: any = data.reduce((a, v) => {
     a[v] = useState(false)
     return a
-  }, {}), [])
+  }, {})
   const store = useStores()
   const authDetails = store.AuthDetails
   const [preFlop, setPreFlop] = useState(3)

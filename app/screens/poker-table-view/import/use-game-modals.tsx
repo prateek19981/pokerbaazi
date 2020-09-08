@@ -4,6 +4,8 @@ import { useStores } from '@models'
 import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-modal-player-action'
 import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-action/poker-modal-player-raise-action'
 import { PokerModalTourneyRebuy } from './../../poker-modal-tourney-rebuy/poker-modal-tourney-rebuy'
+import { PokerModalSettings } from './../../poker-modal-settings/poker-modal-settings'
+import { View } from 'react-native'
 
 export const useGameModals = function(ready, index) {
 
@@ -61,6 +63,9 @@ export const useGameModals = function(ready, index) {
       />
 
       <PokerModalTourneyRebuy/>
+
+      <PokerModalSettings />
+
     </>
   )
 
