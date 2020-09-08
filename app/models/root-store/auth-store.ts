@@ -1,5 +1,6 @@
 import { Instance, types } from 'mobx-state-tree'
-import { withEnvironment, withRootStore } from '@models'
+import { withEnvironment } from './../extensions/with-environment'
+import { withRootStore } from './../extensions/with-root-store'
 import { authViews } from './auth-store.views'
 import { authActions, rootStoreTableSettingsActions, rootStoreUserDataActions } from './auth-store.actions'
 

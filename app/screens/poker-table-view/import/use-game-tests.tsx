@@ -16,7 +16,7 @@ const random = (() => {
   }
 })()
 
-export const useGameTests = (points, modals, events) => {
+export const useGameTests = (ready, points, modals, events) => {
 
   const testShiftSeats = () => points.shiftSeats(random('seat-shift', 0, 7), 0, 500)
   const testShiftPoint = () => points.shiftPoint(random('seat-point', 0, 7), points.dealer[random('seat-point-id', 0, 1)])
