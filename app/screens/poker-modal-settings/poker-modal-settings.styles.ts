@@ -92,6 +92,7 @@ export const styles = StyleSheet.create({
   SliderContainer: {
     justifyContent: 'center',
     marginTop: -10,
+    marginHorizontal: 10,
   },
   SliderContainerBottom: {
     marginBottom: 10,
