@@ -300,7 +300,6 @@ export class LobbyConnector extends BaseConnector {
 
   getTableConnector = (roomId, tournamentId, serverId, lobbyId) => {
     const tableKeyHash = hash(`table-${roomId}-${tournamentId}-${serverId}-${lobbyId}`)
-
     if (this._tableConnectors.get(tableKeyHash)) {
       return this._tableConnectors.get(tableKeyHash)
     }

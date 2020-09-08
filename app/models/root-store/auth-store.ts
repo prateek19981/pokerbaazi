@@ -2,7 +2,7 @@ import { Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { authViews } from './auth-store.views'
-import { authActions, authUserDataActions, authTableSettingsActions } from './auth-store.actions'
+import { authActions, authUserDataActions } from './auth-store.actions'
 
 const PlayersCountModel = types.model('PlayersCount').props({
   'cash-games': 0,
@@ -34,6 +34,5 @@ export const AuthStoreModel = types
   .views(authViews)
   .actions(authActions)
   .actions(authUserDataActions)
-  .actions(authTableSettingsActions)
 
 export interface AuthStore extends Instance<typeof AuthStoreModel> {}

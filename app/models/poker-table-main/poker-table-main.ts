@@ -24,6 +24,9 @@ export const pokerTableMainActions = self => {
 
   const removeOpenTables = index => {
     self.OpenTables.splice(index, 1)
+    for (let i = 0; i < self.openTablesLength; i++) {
+      self.getOpenTable(i).setTableIndex(i)
+    }
   }
 
   const addTabsOnGameTable = () => {
@@ -32,7 +35,7 @@ export const pokerTableMainActions = self => {
     }
   }
 
-  const saveTableSettingsAsync = async (tableSettings: any) => {
+  const saveTableSettings = async (tableSettings: any) => {
     const updatedData = await Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
     const isTableSettingsSame = JSON.stringify(updatedData) === JSON.stringify(tableSettings)
     if (!isTableSettingsSame) {
@@ -41,7 +44,7 @@ export const pokerTableMainActions = self => {
     }
   }
 
-  const loadTableSettingsAsync = async () => {
+  const loadTableSettings = async () => {
     const loadedTableSettingsData = await Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
     return loadedTableSettingsData || null
   }
@@ -51,9 +54,23 @@ export const pokerTableMainActions = self => {
     setActiveGameTableIndex,
     addTabsOnGameTable,
     removeOpenTables,
-    saveTableSettingsAsync,
-    loadTableSettingsAsync,
+    saveTableSettings,
+    loadTableSettings,
   }
+}
+
+const saveTableSettings = async (tableSettings: any) => {
+  const updatedData = await Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
+  const isTableSettingsSame = JSON.stringify(updatedData) === JSON.stringify(tableSettings)
+  if (!isTableSettingsSame) {
+    updatedData && (tableSettings = Object.assign(updatedData, tableSettings))
+    await Storage.save(ASYNC_STORAGE_TABLE_SETTINGS, tableSettings, false)
+  }
+}
+
+const loadTableSettings = async () => {
+  const loadedTableSettingsData = await Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
+  return loadedTableSettingsData || null
 }
 
 export const pokerTableMainViews = self => ({

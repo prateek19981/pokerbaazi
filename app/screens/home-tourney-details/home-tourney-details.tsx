@@ -64,6 +64,12 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const buttonDetails = Presets[status] && Presets[status]
 
   useEffect(() => {
+    return () => {
+      MainTourneyDetails.clearData()
+    }
+  }, [])
+
+  useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
       unsubscribe.current = await subscribe(
         item.tournamentId,
@@ -90,12 +96,12 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
             style={styles.SatellitesButton}
-            disabled={!MainTourneyDetails.satelliteCount}
+            disabled={!MainTourneyDetails.satelliteTourneyCount}
             onPress={() => console.warn('navigation to Satellites')}
           >
             <View style={styles.SatellitesContainer}>
               <Image source={satellitesIcon} style={styles.SatellitesIconStyle} />
-              <Text style={styles.SatellitesText}>{MainTourneyDetails.satelliteCount} satellites</Text>
+              <Text style={styles.SatellitesText}>{MainTourneyDetails.satelliteTourneyCount} satellites</Text>
             </View>
           </TouchableOpacity>
           {buttonDetails && (
@@ -106,7 +112,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                 onPress={() => navigation.navigate('HomeTourneyDetailsModal')}
               >
                 <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
-                <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white}/>
+                <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />
               </TouchableOpacity>
             </View>
           )}
@@ -130,10 +136,12 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       height={customProps.dropDownHeight}
       width={customProps.dropDownWidth}
     >
-      <IconHeader icon="header-question"
+      <IconHeader
+        icon="header-question"
         color={colors.palette.white}
         size={24}
-        style={[styles.TableRoundButton, styles.IconQuestion]}/>
+        style={[styles.TableRoundButton, styles.IconQuestion]}
+      />
     </Tooltip>
   )
 
