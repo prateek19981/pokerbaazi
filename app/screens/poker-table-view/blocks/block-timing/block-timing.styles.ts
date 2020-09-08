@@ -68,6 +68,6 @@ export const styles = StyleSheet.create({
   TimerNumber: {
     height: 30,
     width: 20,
-    justifyContent: 'center' 
+    justifyContent: 'center'
   }
 })

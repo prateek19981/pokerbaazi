@@ -9,8 +9,6 @@ interface Props {
   points: PlayerPoints
 }
 
-
-
 export const BlockTiming: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
   const { points } = props
   const position = points.timing[0]
@@ -25,7 +23,7 @@ export const BlockTiming: React.FunctionComponent<Props> = memo(forwardRef((prop
     const seconds = Animated.subtract(Animated.divide(ms, 1000), Animated.divide(timing, 1000))
     const s1 = Animated.multiply(wrap, Animated.divide(Animated.subtract(seconds, Animated.modulo(seconds, 10)), 10))
     const s2 = Animated.multiply(wrap, Animated.subtract(Animated.modulo(seconds, 10), Animated.modulo(seconds, 1)))
- 
+
     const rotate = Animated.modulo(Animated.multiply(timing, Animated.multiply(progress, progress)), 1000).interpolate({
       inputRange: [0, 1000],
       outputRange: ["0deg", "360deg"]
@@ -74,7 +72,6 @@ export const BlockTiming: React.FunctionComponent<Props> = memo(forwardRef((prop
       scale,
     }
   }, [])
-
 
   const abort = () => {
     anim.progress.setValue(0)
