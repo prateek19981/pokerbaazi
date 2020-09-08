@@ -5,19 +5,30 @@ import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-
 import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-action/poker-modal-player-raise-action'
 import { PokerModalTourneyRebuy } from './../../poker-modal-tourney-rebuy/poker-modal-tourney-rebuy'
 
-export const useGameModals = (ready, index) => {
+export const useGameModals = function(ready, index) {
 
   const store = useStores()
 
-  const [isUserTurnVisible, setUserTurnVisible] = useState<boolean>(false)
-  const [isBuyInVisible, setBuyInVisible] = useState<boolean>(false)
-  const [isUserRaiseVisible, setUserRaiseVisible] = useState<boolean>(false)
+  const [isUserTurnVisible, setUserTurnVisible] = useState(false)
+  const [isUserRaiseVisible, setUserRaiseVisible] = useState(false)
+  const [isBuyInVisible, setBuyInVisible] = useState(false)
 
-  const testBuyInModal = () => store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 7 })
-  const testUserTurnModal = () => setUserTurnVisible(!isUserTurnVisible)
+  const testBuyInModal = () => {
+    store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 7 })
+  }
+
+  const testUserTurnModal = () => {
+    if (isUserTurnVisible || isUserRaiseVisible) {
+      setUserTurnVisible(false)
+      setUserRaiseVisible(false)
+    } else {
+      setUserTurnVisible(true)
+    }
+  }
 
   const renderModals = () => (
     <>
+
       <PokerModalPlayerAction
         tableIndex={index}
         visible={isUserTurnVisible}

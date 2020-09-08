@@ -16,7 +16,7 @@ const random = (() => {
   }
 })()
 
-export const useGameTests = (points, modals, events) => {
+export const useGameTests = (ready, points, modals, events) => {
 
   const testShiftSeats = () => points.shiftSeats(random('seat-shift', 0, 7), 0, 500)
   const testShiftPoint = () => points.shiftPoint(random('seat-point', 0, 7), points.dealer[random('seat-point-id', 0, 1)])
@@ -26,7 +26,7 @@ export const useGameTests = (points, modals, events) => {
   // events.onTableReady((table) => {
   //   console.log('Table: ', JSON.stringify(table.roomSpecs))
   // })
-  //
+
   // events.onTableEvent((table, event, params) => {
   //   console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
   // })
