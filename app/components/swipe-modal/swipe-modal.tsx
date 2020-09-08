@@ -16,6 +16,8 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     isVisible,
     horizontal,
     animationOffset = 0,
+    fadeInDuration,
+    fadeOutDuration,
     animationDuration = 500,
     showHeader = true,
     backdropColor = colors.palette.black90,
@@ -61,16 +63,16 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     setShowModal(true)
     Animated.timing(horizontal ? gestureX : gestureY, {
       toValue: 0,
-      duration: animationDuration,
+      duration: fadeInDuration || animationDuration,
       easing: Easing.inOut(Easing.ease),
       useNativeDriver: true,
     }).start()
-  }, [animationDuration, gestureX, gestureY, horizontal, scale])
+  }, [animationDuration, fadeInDuration, gestureX, gestureY, horizontal, scale])
 
   const close = useCallback(() => {
     Animated.timing(horizontal ? gestureX : gestureY, {
       toValue: maxGestureAnimationValue,
-      duration: animationDuration,
+      duration: fadeOutDuration || animationDuration,
       easing: Easing.inOut(Easing.ease),
       useNativeDriver: true,
     }).start(() => {
@@ -78,7 +80,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
       setShowModal(false)
       onModalHide && onModalHide()
     })
-  }, [animationDuration, gestureX, gestureY, horizontal, maxGestureAnimationValue, onModalHide, scale])
+  }, [animationDuration, fadeOutDuration, gestureX, gestureY, horizontal, maxGestureAnimationValue, onModalHide, scale])
 
   const handleGestureStateChange = ({ nativeEvent: { oldState, translationX, translationY } }) => {
     if (oldState === State.ACTIVE) {

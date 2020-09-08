@@ -1,5 +1,4 @@
-import get from 'lodash/get'
-import last from 'lodash/last'
+// import get from 'lodash/get'
 
 import { UpdateInfo } from './types'
 export const isTrueString = (name: boolean | string): boolean =>
@@ -9,7 +8,7 @@ export const isSkippedVersion = (
   skippedVersions: { [key: string]: string[]},
   info: UpdateInfo
 ): boolean => {
-  const arrSkippedVersions = get(skippedVersions, info.type, [])
+  const arrSkippedVersions = skippedVersions[info.type] || []
 
   const isSkippedVersion = arrSkippedVersions.length
     ? arrSkippedVersions.includes(info.version)

@@ -17,7 +17,7 @@ export const PokerModalTopup: Component = observer(() => {
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const navigation = useNavigation()
   const store = useStores()
-  const table = store.PokerTableMain.get(store.PokerTableMain.activeGameTableInfo.tableId)
+  const table = store.PokerTableMain.activeTable
   const { topUpLoad, balance, minBuyIn, maxBuyIn, bigBlind } = table || {}
   const [sliderContent, setSliderContent] = useState(minBuyIn || 0)
 
@@ -53,7 +53,7 @@ export const PokerModalTopup: Component = observer(() => {
 
   return (
     <SwipeModal
-      isVisible={store.PokerModals.showTopup}
+      isVisible={!!store.PokerModals.showTopup}
       onBackdropPress={() => {
         store.PokerModals.setShowTopup(false)
       }}

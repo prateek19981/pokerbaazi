@@ -9,7 +9,8 @@ import { observer } from 'mobx-react-lite'
 export const PokerModalAddon: Component<PokerModalAddonProps> = observer(props => {
   const { visible, onCloseModal, balance = '24.52K', tableId } = props
   const store = useStores()
-  const table = store.PokerTableMain.GameTables.get(tableId)
+  const authDetails = store.AuthDetails
+  const table = store.PokerTableMain.activeTable
   const sendAddOnReq = async () => {
     await table.addOnUserChips()
     onCloseModal && onCloseModal()
@@ -30,7 +31,7 @@ export const PokerModalAddon: Component<PokerModalAddonProps> = observer(props =
         <View style={styles.Container}>
           <View style={styles.BalanceContainer}>
             <Text style={styles.Balance}>Balance : </Text>
-            <Text style={[styles.Balance, styles.BalanceValue]}>{store.userBalance}</Text>
+            <Text style={[styles.Balance, styles.BalanceValue]}>{authDetails.userBalance}</Text>
           </View>
           <View style={styles.TopUpContainer}>
             <Text style={styles.TopUpText}>Add-on Cost:</Text>

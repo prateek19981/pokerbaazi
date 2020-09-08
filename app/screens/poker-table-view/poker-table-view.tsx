@@ -1,139 +1,62 @@
-import React, { useMemo, useRef } from 'react'
-import { Image, TouchableOpacity, View } from 'react-native'
+import React, { useState } from 'react'
+import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { Button } from 'react-native-elements'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
-import { getPlayerPoints } from './import/get-player-points'
 
-import { AnimationDealer } from './animations/animation-dealer/animation-dealer'
+import { useGamePoints } from './import/use-game-points'
+import { useGameModals } from './import/use-game-modals'
+import { useGameEvents } from './import/use-game-events'
+import { useGameTests } from './import/use-game-tests'
+import { useGameBlocks } from './import/use-game-blocks'
 
 export interface PokerTableViewProps {
   index: number
 }
 
-export const animationEvents = [
-  // 'showStaticBackCards',
-  // 'staticTableCards',
-  // 'tableChips',
-  // 'seatInfo',
-  // 'potInfo',
-  // 'showSpinner',
-  // 'gameInitData',
-  // 'totalPotInfo',
-  // 'collectTableChips',
-  // 'dealCards',
-  // 'stopSpinner',
-  // 'betChips',
-  // 'advancePlayerAction',
-  // 'lastUserTurnDetails',
-  // 'playerStateChange',
-  // 'resetGameTable',
-  // 'roundStop',
-  // 'showChatMessage',
-  // 'showSmiley',
-  // 'showRit',
-  // 'showStraddle',
-  // 'winnerBalance',
-  // 'winnerInfo',
-  // 'autoMuckCards',
-  // 'leaveSeat',
-  // 'revealCards',
-  // 'userJoinGame',
-
-  'dealCards',
-  'showStaticBackCards',
-  'showCardsOnAvatar',
-  'lastUserTurnDetails',
-  'showSpinner',
-  'stopShowSpinner',
-  'showWinning',
-  'showStaticChips',
-  'resetGameTable',
-]
-
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
   const { index } = props
+
+  const [ready, setReady] = useState(false)
+
+  const modals = useGameModals(ready, index)
+  const events = useGameEvents(ready, index)
+  const points = useGamePoints(ready)
+  const blocks = useGameBlocks(ready)
+
   const store = useStores()
-  const navigation = useNavigation()
+  const tests = useGameTests(points, modals, events)
 
-  const points = useMemo(() => getPlayerPoints(8, 500), [])
+  console.log('Re-rendering PokerTableView: ', ready)
 
-  // Make sure to set game table visibility
-  //
-  // useFocusEffect(() => {
-  //   const tableId = store.PokerTableMain.tableIds[index]
-  //   if (!tableId) return
-  //   const tableInstance = store.PokerTableMain.GameTables.get(tableId)
-  //   if (!tableInstance) return
-  //   tableId && store.PokerTableMain.setActiveGameTableInfo({ tableId: tableId && tableId.toString(), tableIndex: index })
-  //   tableInstance && tableInstance.setVisibility(true)
-  //   tableInstance && tableInstance.executeEventQueue()
-  // })
-
-  // Get table events
-  //
-  // useEffect(() => {
-  //   const tableId = store.PokerTableMain.tableIds[index]
-  //   if (!tableId) return
-  //   const tableInstance = store.PokerTableMain.GameTables.get(tableId)
-  //   if (!tableInstance) return
-  //   const tableEvents = tableInstance.tableEventEmitter
-  //   if (!tableEvents) return
-  //   animationEvents.forEach((eventName) => {
-  //     tableEvents.on(eventName, (params) => console.log(`Event [${tableId}] [${eventName}]: `, JSON.stringify(params)))
-  //   })
-  // }, [store.PokerTableMain.tableIds, index])
-
-  // Generate a new value without repeating previous
-  //
-  const random = (() => {
-    const prevValues = {}
-    return (id: string, min = 0, max = 1) => {
-      let newValue = null
-      do newValue = Math.round(min + Math.random() * (max - min))
-      while (newValue === prevValues[id])
-      // if (Math.random() > 0.5 && prevValues[id] > 0) { newValue = 0 }
-      // console.log('random: ', id, newValue)
-      prevValues[id] = newValue
-      return newValue
+  events.onTableReady((table) => {
+    if (!ready) {
+      points.initialize(table.roomSpecs.maxSize, 500)
+      // blocks.initialize(points)
+      setReady(true)
     }
-  })()
-
-  /* BEGIN DEMO CODE */
-
-  const animationDealerRef = useRef(null)
-
-  const testShiftSeats = () => points.shiftSeats(random('seat-shift', 0, 7), 0, 500)
-  const testShiftPoint = () => points.shiftPoint(random('seat-point', 0, 7), points.dealer[random('seat-point-id', 0, 1)])
-
-  const testContainer = () => (
-    <View style={styles.TestsContainer}>
-      <Button buttonStyle={styles.ButtonTest} onPress={testShiftSeats} title="1"/>
-      <Button buttonStyle={styles.ButtonTest} onPress={testShiftPoint} title="2"/>
-    </View>
-  )
-
-  /* END DEMO CODE */
+  })
 
   return (
-
     <View style={styles.Container}>
+
+      {console.log(ready ? 'READY' : 'NOT READY')}
+      <Text>{ready ? 'READY' : 'NOT READY'}</Text>
 
       <View style={styles.TableContainer}>
 
-        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'}/>
+        <Image style={styles.TableBackground}
+          source={images.Desk}
+          fadeDuration={0}
+          resizeMode={'contain'}
+        />
 
         <View style={styles.Animations}>
-
-          {points.getTesters()}
-
-          <AnimationDealer points={points} ref={animationDealerRef}/>
-
+          {console.log(points.renderTestPoints())}
+          {points.renderTestPoints()}
         </View>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
@@ -146,9 +69,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       </View>
 
-      {testContainer()}
+      {ready && modals.renderModals()}
+
+      {ready && tests.renderButtons()}
 
     </View>
-
   )
 })

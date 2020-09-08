@@ -47,10 +47,9 @@ export const HomeCashGamesTablesListModel = types
 
       const listener = data => {
         self.setList(data)
-        self.env.lobbyConnector && self.env.lobbyConnector.removeListener('cashGameTableListResponse', listener)
       }
       try {
-        self.env.lobbyConnector.on('cashGameTableListResponse', listener)
+        self.env.lobbyConnector.once('cashGameTableListResponse', listener)
         yield self.env.lobbyConnector.getCashGameTableList(gameId, gameType, coinType, bigBlind)
       } catch (err) {
         console.error('Error at getCashGameTableList(): ', err)

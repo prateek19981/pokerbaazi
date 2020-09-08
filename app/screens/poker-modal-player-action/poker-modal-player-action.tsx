@@ -6,9 +6,9 @@ import { useStores } from '@models'
 import { Button } from 'react-native-elements'
 
 export const PokerModalPlayerAction: React.FunctionComponent<ModalTablePlayerActionProps> = memo(props => {
-  const { tableId, visible, callAmount, check, fold, duration, raised, onCloseModal, onRaisePress } = props
+  const { tableIndex, visible, callAmount, check, fold, duration, raised, onCloseModal, onRaisePress } = props
   const store = useStores()
-  const gameTable = tableId && store.PokerTableMain.GameTables.get(tableId)
+  const gameTable = store.PokerTableMain.openTablesLength > tableIndex && store.PokerTableMain.getOpenTable(tableIndex)
   const opacity = useRef(new Animated.Value(0)).current
   const [isHidden, setIsHidden] = useState(false)
   const showHideMainActionButtons = useCallback((show: boolean) => {
@@ -28,18 +28,18 @@ export const PokerModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
     })
   }, [duration, onCloseModal, opacity])
   const onFoldPress = () => {
-    gameTable.gameFoldAction()
     showHideMainActionButtons(false)
+    // gameTable.gameFoldAction() // TODO : Uncomment after debugging
   }
 
   const onCallPress = () => {
-    gameTable.gameCallAction()
     showHideMainActionButtons(false)
+    // gameTable.gameCallAction() // TODO : Uncomment after debugging
   }
 
   const onCheckPress = () => {
-    gameTable.gameCheckAction()
     showHideMainActionButtons(false)
+    // gameTable.gameCheckAction() // TODO : Uncomment after debugging
   }
 
   useEffect(() => {

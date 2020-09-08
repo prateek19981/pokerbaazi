@@ -90,7 +90,7 @@ export const HomeTourneys: React.FunctionComponent<MainTourneyProps> = observer(
         showTitleDropDown
         // rightComponent={getRightComponent()}
       />
-      <Tab.Navigator initialLayout={{ width: width, height: 100 }} tabBar={props => <Tabs {...props} />}>
+      <Tab.Navigator lazy={true} initialLayout={{ width: width, height: 100 }} tabBar={props => <Tabs {...props} />}>
         <Tab.Screen name="All" component={TabAll} />
         <Tab.Screen name="Satellites" component={TabSatellites} />
         <Tab.Screen name="Nps" component={TabNps} />

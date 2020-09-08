@@ -31,6 +31,7 @@ const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps> = observer(({ route }) => {
   const store = useStores()
+  const authDetails = store.AuthDetails
   const navigation = useNavigation()
   const { username } = route.params
   const [password, setPassword] = useState('')
@@ -45,8 +46,8 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
       setErrorMsgForPassword(error.password[0])
       setIsloading(false)
     } else {
-      await store.login(username, password)
-      !store.isLoggedIn && setIsloading(false)
+      await authDetails.login(username, password)
+      !authDetails.isLoggedIn && setIsloading(false)
       // RootNavigation.navigate('RedirectRoute')
     }
   }
@@ -66,7 +67,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
   const handleTextChange = text => {
     setPassword(text)
     errorMsgForPassword.length && setErrorMsgForPassword('')
-    store.loginError.length && store.setLoginError('')
+    authDetails.loginError.length && authDetails.setLoginError('')
   }
 
   const goToContactUs = () => {
@@ -79,7 +80,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
   useEffect(() => {
     if (config.IS_DEV) {
       (async () => {
-        const userPassword = await store.getUserPasswordByUsername(username)
+        const userPassword = await authDetails.getUserPasswordByUsername(username)
         // console.log('getUserPasswordByUsername: ', userPassword)
         setPassword(userPassword || '')
         setErrorMsgForPassword('')
@@ -88,9 +89,9 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
 
     return () => {
       setIsloading(false)
-      store.loginError.length && store.setLoginError('')
+      authDetails.loginError.length && authDetails.setLoginError('')
     }
-  }, [store, username])
+  }, [authDetails, username])
 
   return (
     <View style={styles.Container}>
@@ -112,8 +113,8 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
                     returnKeyType={'done'}
                     secureTextEntry={true}
                     descriptiveText="Must be 8 to 16 characters with 1 number, 1 alphabet & 1 symbol"
-                    isError={errorMsgForPassword || store.loginError}
-                    errorText={errorMsgForPassword || store.loginError}
+                    isError={errorMsgForPassword || authDetails.loginError}
+                    errorText={errorMsgForPassword || authDetails.loginError}
                     onChangeText={handleTextChange}
                     onSubmitEditing={onSubmit}
                     autoFocus={true}
@@ -124,7 +125,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
                     title="LOGIN"
                     type="solid"
                     raised={true}
-                    disabled={!password || !!store.loginError || !!errorMsgForPassword || isLoading}
+                    disabled={!password || !!authDetails.loginError || !!errorMsgForPassword || isLoading}
                     buttonStyle={styles.NextButtonContainer}
                     titleStyle={styles.NextText}
                     onPress={onSubmit}

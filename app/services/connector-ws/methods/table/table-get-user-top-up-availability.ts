@@ -1,20 +1,13 @@
 import { TableConnector } from '../../connector'
 
-const extractInfo = response => {
-  if (!response) {
-    return {
-      balance: -1,
-      topUpLoad: -1,
-      message: null,
-    }
+const getTopUpAvailabilityData = response => {
+  if (!response) return {}
+
+  return {
+    balance: response.balance,
+    topUpLoad: response.topupLoad,
+    topUpAvailabilityMessage: response.message,
   }
-
-  const res: any = {}
-  res.balance = response.balance
-  res.topUpLoad = response.topupLoad
-  res.message = response.message
-
-  return res
 }
 
 async function getUserTopUpAvailability(this: TableConnector, roomId, index, override, gameType) {
@@ -34,8 +27,7 @@ async function getUserTopUpAvailability(this: TableConnector, roomId, index, ove
 
   try {
     const response = await this._socket.emitAsync('request', request)
-    const res = extractInfo(response.classObj)
-    this.emit('topUpAvailability', res)
+    this.emit('topUpAvailability', getTopUpAvailabilityData(response.classObj))
   } catch (err) {
     console.error('Error at getUserTopUpAvailability: ', err)
     return err

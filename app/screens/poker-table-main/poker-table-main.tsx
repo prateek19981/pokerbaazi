@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Image, StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Image, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '@models'
 import uniq from 'lodash/uniq'
@@ -71,17 +71,30 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }
 
   const handleJoinSimilarTable = async () => {
-    // TODO: store.PokerTableMain.canJoinSimilar()
-    if (store.PokerTableMain.openTables.length < 3) {
-      store.PokerTableMain.setTableLoading(true)
+    if (store.PokerTableMain.openTablesLength < 3) {
+      // store.PokerTableMain.setTableLoading(true)
+      store.PokerTableMain.addTabsOnGameTable()
       requestAnimationFrame(() => {
-        store.PokerTableMain.addTabsOnGameTable()
-        if (store.PokerTableMain.openTables.length > 1 && store.PokerTableMain.openTables.length <= 3) {
-          navigation.navigate(`Table-${store.PokerTableMain.openTables.length}`)
+        if (store.PokerTableMain.openTablesLength > 1 && store.PokerTableMain.openTablesLength <= 3) {
+          navigation.navigate(`Table-${store.PokerTableMain.openTablesLength - 1}`)
         }
       })
 
-      await store.PokerTableMain.handleJoinSimilarTable()
+      const OpenTableLength = store.PokerTableMain.openTablesLength - 1
+
+      const similarTableData = await store.PokerTableMain.getOpenTable(OpenTableLength - 1).getSimilarTable()
+      if (similarTableData) {
+        store.PokerTableMain.getOpenTable(OpenTableLength).createGameTableConnection(
+          similarTableData.roomId,
+          similarTableData.tournamentId,
+          similarTableData.serverId,
+          similarTableData.lobbyId,
+          similarTableData.gameType,
+          similarTableData.index,
+        )
+      } else {
+        Alert.alert('No similar table found!')
+      }
     }
   }
 
@@ -98,10 +111,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const onActiveScreenChange = (activeScreens: number[]) => {
-    let index = 0
-    store.PokerTableMain.GameTables.forEach((table, key) => {
-      table.setVisibility(activeScreens.includes(index))
-      index++
+    store.PokerTableMain.OpenTables.forEach((table, index) => {
+      table.setVisible(activeScreens.includes(index))
     })
   }
 
@@ -110,7 +121,15 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
       (async () => {
-        await store.PokerTableMain.handleJoinTable(roomId, tournamentId, serverId, lobbyId)
+        await store.PokerTableMain.addTabsOnGameTable()
+        await store.PokerTableMain.getOpenTable(0).createGameTableConnection(
+          roomId,
+          tournamentId,
+          serverId,
+          lobbyId,
+          gameType,
+          0,
+        )
         setIsFocused(true)
       })()
     })
@@ -119,28 +138,28 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       unsubscribe()
       store.PokerTableMain.resetGameTables()
     }
-  }, [navigation, store.PokerTableMain, roomId, tournamentId, serverId, lobbyId])
+  }, [])
 
   return (
     <View style={styles.Container}>
-      <StatusBar hidden={true}/>
+      <StatusBar hidden={true} />
 
       {/* <LobbyReconnectingLoader visible={store.isTableLoading} message={'Initializing...'}/> */}
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
-        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF}/>
+        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
       <TouchableOpacity
         style={styles.TableTopMenuButtonStat}
         onPress={() =>
           store.PokerModals.setShowGameStats({
-            tableId: store.PokerTableMain.activeGameTableInfo.tableId,
+            // tableId: store.PokerTableMain.activeGameTableInfo.tableId,
             isVisible: true,
           })
         }
       >
-        <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF}/>
+        <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
       {isFocused && (
@@ -154,16 +173,15 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             />
           )}
         >
-          {store.PokerTableMain.openTables.map((id, index) => {
+          {store.PokerTableMain.OpenTables.map((id, index) => {
             return (
-              <Tab.Screen key={`table-${id}`} name={getTableName(id)}>
-                {() => (<PokerTableView index={index}/>)}
+              <Tab.Screen key={`table-${index}`} name={getTableName(index)}>
+                {() => <PokerTableView index={index} />}
               </Tab.Screen>
             )
           })}
         </Tab.Navigator>
       )}
-
     </View>
   )
 })
@@ -172,28 +190,31 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange } = props
   const store = useStores()
   const screensCount = useRef(0)
-  const updateTabStatus = useCallback(([value]) => {
-    function limit(v) {
-      v = Math.max(v, 0)
-      v = Math.min(screensCount.current - 1, v)
-      return v
-    }
+  const updateTabStatus = useCallback(
+    ([value]) => {
+      function limit(v) {
+        v = Math.max(v, 0)
+        v = Math.min(screensCount.current - 1, v)
+        return v
+      }
 
-    let result = []
+      let result = []
 
-    if (value % 1 === 0.5) {
-      const tableOne = Math.floor(value)
-      const tableTwo = Math.ceil(value)
-      result.push(limit(tableOne))
-      result.push(limit(tableTwo))
-      result = uniq(result)
-    } else {
-      result.push(limit(value))
-    }
+      if (value % 1 === 0.5) {
+        const tableOne = Math.floor(value)
+        const tableTwo = Math.ceil(value)
+        result.push(limit(tableOne))
+        result.push(limit(tableTwo))
+        result = uniq(result)
+      } else {
+        result.push(limit(value))
+      }
 
-    // console.log('Tab status changed: ', JSON.stringify(result))
-    onActiveScreenChange && onActiveScreenChange(result)
-  }, [onActiveScreenChange])
+      // console.log('Tab status changed: ', JSON.stringify(result))
+      onActiveScreenChange && onActiveScreenChange(result)
+    },
+    [onActiveScreenChange],
+  )
 
   useEffect(() => {
     screensCount.current = state.routes.length
@@ -223,9 +244,9 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
     ]
   }, [position])
 
-  const table = (store.PokerTableMain.GameTables.size - 1 >= state.index && Array.from(store.PokerTableMain.GameTables)[state.index][1]) || null
+  const table =
+    store.PokerTableMain.openTablesLength - 1 >= state.index && (store.PokerTableMain.getOpenTable(state.index) || null)
   const tableCards = table && table.userCards.length > 0 && table.userCards
-  const isUserTurn = table && table.seatId === table.whoseTurnSeatId
 
   return (
     <View style={styles.PokerTableTabs}>
@@ -233,11 +254,13 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
         const isFocused = state.index === index
         const range = state.routes.map((_, i) => i)
 
-        const opacity = range.length <= 1 ? 1
-          : Reanimated.interpolate(position, {
-            inputRange: range,
-            outputRange: range.map(i => (i === index ? 1 : 0)),
-          })
+        const opacity =
+          range.length <= 1
+            ? 1
+            : Reanimated.interpolate(position, {
+              inputRange: range,
+              outputRange: range.map(i => (i === index ? 1 : 0)),
+            })
 
         return (
           <TouchableOpacity
@@ -247,14 +270,14 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
             onPress={() => handleOpenTable(route)}
             style={styles.PokerTableTabsButton}
           >
-            <Image resizeMode={'contain'} source={tableTabsButton} style={styles.PokerTableTabsButtonImage}/>
+            <Image resizeMode={'contain'} source={tableTabsButton} style={styles.PokerTableTabsButtonImage} />
             <Reanimated.Image
               resizeMode={'contain'}
               source={tableTabsButtonActive}
               style={[styles.PokerTableTabsButtonImage, { opacity }]}
             />
 
-            {isUserTurn && (
+            {table.isUserTurn && (
               <View style={styles.UserTurnNotification}>
                 <Text style={styles.Exclamation}>!</Text>
               </View>
@@ -262,7 +285,9 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
 
             {tableCards && table.isPlaying ? (
               <View style={styles.TabCardsContainer}>
-                {tableCards.map(item => (<IconCard key={item} card={item} style={styles.TabCards}/>))}
+                {tableCards.map(item => (
+                  <IconCard key={item} card={item} style={styles.TabCards} />
+                ))}
               </View>
             ) : (
               <Text style={styles.PokerTableTabsButtonTitle}>{`Table ${index + 1}`}</Text>
@@ -273,8 +298,8 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
 
       {state.routes.length < 3 && (
         <TouchableOpacity style={styles.PokerTableTabsButton} onPress={handleJoinSimilarTable}>
-          <Image resizeMode={'contain'} source={tableTabsButton} style={styles.PokerTableTabsButtonImage}/>
-          <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF}/>
+          <Image resizeMode={'contain'} source={tableTabsButton} style={styles.PokerTableTabsButtonImage} />
+          <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
           <Text style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</Text>
         </TouchableOpacity>
       )}

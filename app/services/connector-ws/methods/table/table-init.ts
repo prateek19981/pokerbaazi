@@ -70,8 +70,8 @@ const gameInitData = response => {
 const getRoomSpecs = response => {
   if (!response) return null
   const res: any = {}
-  res.ante = response.ante
-  res.rake = response.rake
+  // res.ante = response.ante
+  // res.rake = response.rake
   res.maxSize = response.maxPlayers
   res.isAnonymous = response.anonymousTable
   res.ritCheckBox = response.ritCheckBox

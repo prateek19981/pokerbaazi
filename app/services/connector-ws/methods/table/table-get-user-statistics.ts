@@ -1,6 +1,6 @@
 import { TableConnector } from '@services'
 
-const extractInfo = response => {
+const getUserStatisticsData = response => {
   if (!response) {
     return {
       userGameStatisticsDetails: {
@@ -18,19 +18,20 @@ const extractInfo = response => {
     }
   }
 
-  const res: any = {}
-  res.numberOfPlayedHands = response.playedHands
-  res.wonHands = response.wonHands
-  res.profit = +response.profit
-  res.showDown = response.showDown
-  res.noShowDown = response.noShowDown
-  res.flopSeen = response.flopSeen
-  res.flopSeenOnSB = response.flopSeenOnSB
-  res.flopSeenOnBB = response.flopSeenOnBB
-  res.flopSeenOther = response.flopSeenOther
-  res.totalBuyin = response.totalBuyin
-
-  return { userGameStatisticsDetails: res }
+  return {
+    userGameStatisticsDetails: {
+      numberOfPlayedHands: response.playedHands,
+      wonHands: response.wonHands,
+      profit: +response.profit,
+      showDown: response.showDown,
+      noShowDown: response.noShowDown,
+      flopSeen: response.flopSeen,
+      flopSeenOnSB: response.flopSeenOnSB,
+      flopSeenOnBB: response.flopSeenOnBB,
+      flopSeenOther: response.flopSeenOther,
+      totalBuyin: response.totalBuyin,
+    },
+  }
 }
 
 async function getUserStatistics(this: TableConnector, roomId, gameType) {
@@ -48,8 +49,7 @@ async function getUserStatistics(this: TableConnector, roomId, gameType) {
 
   try {
     const response = await this._socket.emitAsync('request', request)
-
-    this.emit('userStatistics', extractInfo(response.classObj))
+    this.emit('userStatistics', getUserStatisticsData(response.classObj))
   } catch (err) {
     console.error('Error at getUserStatistics: ', err)
     return err

@@ -22,10 +22,11 @@ const bug = require('./assets/bug.png')
 
 export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
+  const authDetails = store.AuthDetails
   const navigation = useNavigation()
 
   const onPressLogout = () => {
-    store.logout()
+    authDetails.logout()
   }
 
   const onPressNavigateToScreen = (screen = null, params = {}) => {
@@ -39,12 +40,12 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
     >
       <TouchableOpacity style={styles.UserInfoContainer} onPress={() => {}}>
-        <IconAvatar style={styles.AvatarImage} icon={store.avatarImage}/>
+        <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage}/>
         <View style={styles.UserDetails}>
-          <Text style={styles.UserNickname}>{store.userNickname}</Text>
+          <Text style={styles.UserNickname}>{authDetails.userNickname}</Text>
           <View style={styles.UserLevel}>
             <Image style={styles.UserLevelIcon} source={userLevel}/>
-            <Text style={styles.UserLevelText}>{store.userLevel}</Text>
+            <Text style={styles.UserLevelText}>{authDetails.userLevel}</Text>
           </View>
         </View>
         <View style={styles.ProfileArrow}>

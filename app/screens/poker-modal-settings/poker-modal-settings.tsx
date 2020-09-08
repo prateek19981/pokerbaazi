@@ -35,6 +35,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
     return a
   }, {}), [])
   const store = useStores()
+  const authDetails = store.AuthDetails
   const [preFlop, setPreFlop] = useState(3)
 
   const [postFlop, setPostFlop] = useState(50)
@@ -46,14 +47,14 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
     })
     tableSettings.preFlop = preFlop
     tableSettings.postFlop = postFlop
-    await store.saveTableSettingsAsync(tableSettings)
-  }, [buttons, preFlop, postFlop, store])
+    await authDetails.saveTableSettingsAsync(tableSettings)
+  }, [buttons, preFlop, postFlop, authDetails])
 
   useEffect(() => {
     (async () => {
       if (store.PokerModals.showTableSettings) {
         saveEnabled.current = true
-        const tableSettings = await store.loadTableSettingsAsync()
+        const tableSettings = await authDetails.loadTableSettingsAsync()
         if (tableSettings) {
           data.forEach(value => {
             buttons[value] && buttons[value][1](tableSettings[value])
@@ -68,7 +69,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
         }
       }
     })()
-  }, [store, store.PokerModals.showTableSettings, buttons, storeTableSettingsHandler])
+  }, [authDetails, store.PokerModals.showTableSettings, buttons, storeTableSettingsHandler])
 
   const toggle = item => {
     buttons[item][1](!buttons[item][0])
@@ -84,7 +85,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
   }
   return (
     <SwipeModal
-      isVisible={store.PokerModals.showTableSettings}
+      isVisible={!!store.PokerModals.showTableSettings}
       onBackdropPress={() => {
         store.PokerModals.setShowTableSettings(false)
       }}

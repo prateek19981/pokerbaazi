@@ -44,7 +44,7 @@ export interface LoginCredentialsProps {
 export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> = observer(({ navigation }) => {
 
   const store = useStores()
-
+  const authDetails = store.AuthDetails
   const [emailMobileUsername, setEmailMobileUsername] = useState('')
   const [errorMsgForEmailMobileUsername, setErrorMsgForEmailMobileUsername] = useState('')
 
@@ -63,14 +63,14 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   useEffect(() => {
     if (config.IS_DEV) {
       (async () => {
-        const userData = await store.getLastUserDataAsync()
+        const userData = await authDetails.getLastUserDataAsync()
         // console.log('getLastUserDataAsync: ', userData)
         setEmailMobileUsername(userData.username || '')
       })()
     }
     return () => {
     }
-  }, [store])
+  }, [authDetails])
 
   const onSubmit = () => {
     Keyboard.dismiss()

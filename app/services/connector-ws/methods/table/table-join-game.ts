@@ -1,21 +1,14 @@
 import { TableConnector } from '../../connector'
 
 const getTableJoinInfo = response => {
-  if (!response) {
-    return {
-      seatId: -1,
-      buyInAmount: -1,
-      isSeated: null,
-      ritCheckBox: null,
-    }
-  }
+  if (!response) return {}
 
-  const res: any = {}
-  res.seatId = response.tableIndex
-  res.buyInAmount = response.tempBetBalance
-  res.isSeated = true
-  res.ritCheckBox = response.ritCheckBox
-  return res
+  return {
+    seatId: response.tableIndex,
+    buyInAmount: response.tempBetBalance,
+    isSeated: true,
+    ritCheckBox: response.ritCheckBox,
+  }
 }
 
 const getSeatInfo = response => {
@@ -62,33 +55,18 @@ async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoB
 }
 
 function userJoinActionResponseHandler(data) {
-  if (!data) {
-    return {
-      seatId: -1,
-      betAmount: -1,
-      userChips: -1,
-      caption: 'BB',
-      userName: '',
-      playerId: 0,
-    }
-  }
+  if (!data) return {}
 
-  const res: any = {}
-  try {
-    res.seatId = data.tableIndex
-    res.caption = 'BB'
-    res.userChips = null
-    res.betAmount = data.tempBetBalance
-    res.userName = data.userName
-    res.playerId = data.userId
-    res.avatarId = data.avatarNumber
-    res.cards = ['CB']
-  } catch (err) {
-    console.error('Error at userJoinActionResponseHandler: ', err)
-    return err
+  return {
+    seatId: data.tableIndex,
+    caption: 'BB', // TODO: Fix caption here
+    userChips: null,
+    betAmount: data.tempBetBalance,
+    userName: data.userName,
+    playerId: data.userId,
+    avatarId: data.avatarNumber,
+    cards: ['CB'],
   }
-
-  return res
 }
 
 export default {

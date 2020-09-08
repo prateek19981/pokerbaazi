@@ -1,0 +1,268 @@
+import * as React from 'react'
+import { forwardRef, FunctionComponent, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { Animated } from 'react-native'
+import { IconCard } from '@components'
+import { Device } from '@utils'
+import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
+import { styles } from './block-deal-cards.styles'
+
+const DEALING_DURATION = 2500
+const OPEN_DURATION = 500
+const CLOSE_DURATION = 500
+const RESET_DURATION = 500
+const ACTIVE_DURATION = 500
+
+const CardDeal: FunctionComponent<DealCardProps> = memo(forwardRef((props, ref) => {
+  const {
+    position,
+    open,
+    face,
+    dealing,
+    visible,
+    cardNumber,
+    begin,
+    dealPoint = {
+      x: -7.5 * Device.tableScale + Device.tableWidth / 2,
+      y: -10 * Device.tableScale + Device.tableHeight / 2,
+    },
+  } = props
+
+  const anim = useMemo(() => {
+    const move = dealing.interpolate({
+      inputRange: [0, begin, 1],
+      outputRange: [0, 0, 1],
+    })
+
+    const moveEnd = move.interpolate({
+      inputRange: [0, 0.9, 1],
+      outputRange: [0, 0, 1],
+    })
+
+    const isOpen = Animated.multiply(visible, Animated.multiply(moveEnd, open))
+    const translateX = Animated.add(Animated.multiply(move, position.x), Animated.multiply(isOpen, cardNumber * 12.5))
+    const translateY = Animated.add(Animated.multiply(move, position.y), Animated.multiply(isOpen, -10))
+    const angle = Animated.multiply(move, Animated.subtract(1, isOpen))
+    const opacity = Animated.multiply(Animated.multiply(visible, move), isOpen.interpolate({
+      inputRange: [0, 0.5, 1],
+      outputRange: [1, 0, 1],
+    }))
+
+    const deg = (cardNumber * 15)
+    const rotate = angle.interpolate({
+      inputRange: [0, 1],
+      outputRange: ['0deg', `${deg}deg`],
+    })
+
+    const scale = isOpen.interpolate({
+      inputRange: [0, 0.5, 1],
+      outputRange: [0.5, 0, 1],
+    })
+
+    return {
+      dealPoint: {
+        left: dealPoint.x,
+        top: dealPoint.y,
+      },
+      card: {
+        transform: [
+          { translateX },
+          { translateY },
+          { translateY: +10 },
+          { rotate },
+          { translateY: -10 },
+          { scale },
+        ],
+        opacity,
+      },
+    }
+  }, [dealing, begin, visible, open, position.x, position.y, cardNumber, dealPoint.x, dealPoint.y])
+
+  return (
+    <>
+      <Animated.View style={[styles.Container, anim.dealPoint, styles.CardSmall, anim.card]}>
+        <IconCard style={styles.CardBig} card={face || 'BK'}/>
+      </Animated.View>
+    </>
+  )
+}))
+
+export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef((props, ref) => {
+  const {
+    points,
+    numberOfSeats,
+    numberOfCards,
+    dealPoint,
+  } = props
+
+  const [openCardList, setOpen] = useState([])
+  const cardsCount = numberOfCards * numberOfSeats
+  const { current: dealing } = useRef<Animated.Value>(new Animated.Value(0))
+  const cardBack = ['CB', 'BK']
+
+  const metadata = useMemo(() => Array(cardsCount).fill(0).map((_, id) => {
+    const seatID = id % numberOfSeats
+    const position = points.playerCards[seatID]
+    const cardNumber = Math.floor(id / numberOfSeats)
+    const visible = new Animated.Value(0)
+    const open = new Animated.Value(0)
+    return {
+      id,
+      open,
+      seatID,
+      visible,
+      cardNumber,
+      position,
+      begin: (id / cardsCount),
+    }
+  }), [numberOfSeats, cardsCount, points])
+
+  const openCards = (time, userPositionId, cards) => {
+    const newOpenList = [...openCardList]
+    const closeList = []
+    const openList = []
+    const closeValue = 0.5
+    const openValue = 1
+    cards.forEach((card, index) => {
+      const id = (userPositionId + index * numberOfSeats)
+      const meta = metadata[id]
+      if (!meta || cardBack.includes(card)) {
+        return null
+      }
+      newOpenList[id] = card
+
+      if (time < CLOSE_DURATION) {
+        meta.open.setValue((time / CLOSE_DURATION) / closeValue)
+        closeList.push(
+          Animated.timing(meta.open, {
+            toValue: closeValue,
+            duration: CLOSE_DURATION - time,
+            useNativeDriver: true,
+          }),
+        )
+      } else {
+        meta.open.setValue(closeValue)
+      }
+
+      if (time < OPEN_DURATION) {
+        meta.open.setValue((time / OPEN_DURATION) / openValue)
+        openList.push(
+          Animated.timing(meta.open, {
+            toValue: openValue,
+            duration: OPEN_DURATION - time,
+            useNativeDriver: true,
+          }),
+        )
+      } else {
+        meta.open.setValue(openValue)
+      }
+    })
+    Animated.parallel(closeList).start(() => {
+      setOpen(newOpenList)
+      requestAnimationFrame(() => {
+        Animated.parallel(openList).start()
+      })
+    })
+  }
+
+  const dealCards = (time, seatIndices, cards, user) => {
+    const anims = []
+    seatIndices.forEach(seat => {
+      Array(cards).fill(0).map((_, index) => {
+        const id = (seat + index * numberOfSeats)
+        const meta = metadata[id]
+        if (meta) {
+          if (time < ACTIVE_DURATION) {
+            dealing.setValue(time / ACTIVE_DURATION)
+            anims.push(
+              Animated.timing(meta.visible, {
+                toValue: 1,
+                duration: ACTIVE_DURATION - time,
+                useNativeDriver: true,
+              }),
+            )
+          } else {
+            meta.visible.setValue(1)
+          }
+        }
+      })
+    })
+    if (time < DEALING_DURATION) {
+      dealing.setValue(time / DEALING_DURATION)
+      anims.push(
+        Animated.timing(dealing, {
+          toValue: 1,
+          duration: DEALING_DURATION - time,
+          useNativeDriver: true,
+        }),
+      )
+    } else {
+      dealing.setValue(1)
+    }
+    requestAnimationFrame(() => {
+      Animated.parallel(anims).start(() => {
+        const start = time > DEALING_DURATION ? time - DEALING_DURATION : 0
+        user && openCards(start, user.seatId, user.cards)
+      })
+    })
+  }
+
+  const removeCards = (userPositionId) => {
+    const anims = []
+    metadata.forEach(meta => {
+      if (meta.seatID === userPositionId) {
+        anims.push(
+          Animated.timing(meta.visible, {
+            toValue: 0,
+            duration: RESET_DURATION,
+            useNativeDriver: true,
+          }),
+        )
+      }
+    })
+    Animated.parallel(anims).start()
+  }
+
+  const resetCards = () => {
+    const anims = []
+    metadata.forEach(meta => {
+      anims.push(
+        Animated.timing(meta.visible, {
+          toValue: 0,
+          duration: RESET_DURATION,
+          useNativeDriver: true,
+        }),
+      )
+    })
+    Animated.parallel(anims).start(() => {
+      dealing.setValue(0)
+      openCardList.forEach((_, cardID) => {
+        metadata[cardID].open.setValue(0)
+      })
+      setOpen([])
+    })
+  }
+
+  useImperativeHandle(ref, () => ({ dealCards, openCards, removeCards, resetCards }))
+
+  const components = useMemo(
+    () => metadata.map(
+      (meta) => {
+        const cardFace = openCardList[meta.id]
+        return (
+          <CardDeal
+            cardsCount={cardsCount}
+            dealPoint={dealPoint}
+            begin={meta.begin}
+            dealing={dealing}
+            open={meta.open}
+            seatID={meta.seatID}
+            visible={meta.visible}
+            cardNumber={meta.cardNumber}
+            position={meta.position}
+            face={cardFace}
+            key={meta.id}/>
+        )
+      }), [openCardList, cardsCount, dealPoint, dealing, metadata])
+
+  return (<>{components}</>)
+}), () => true)

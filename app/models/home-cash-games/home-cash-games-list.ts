@@ -60,7 +60,7 @@ export const HomeCashGamesGroupsListModel = types
       }
 
       try {
-        self.env.lobbyConnector.on('cashGameGroupListResponse', listener)
+        self.env.lobbyConnector.once('cashGameGroupListResponse', listener)
         self.env.lobbyConnector.on('refreshCashGameGroup', listener)
         yield fetch()
       } catch (err) {

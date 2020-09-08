@@ -17,10 +17,11 @@ const Tab = createBottomTabNavigator()
 
 export const TableEvents: React.FunctionComponent = observer(() => {
   const store = useStores()
+  const authDetails = store.AuthDetails
   const navigation = useNavigation()
   const [tableIdNavigator, setTableIdNavigator] = useState([1])
-  const [isLoggedIn, setLoggedIn] = useState<boolean>(store.isLoggedIn)
-  const joinSimilarDisabled = !store.isLoggedIn || tableIdNavigator.length >= 3
+  const [isLoggedIn, setLoggedIn] = useState<boolean>(authDetails.isLoggedIn)
+  const joinSimilarDisabled = !authDetails.isLoggedIn || tableIdNavigator.length >= 3
 
   useFocusEffect(
     useCallback(() => {
@@ -32,7 +33,7 @@ export const TableEvents: React.FunctionComponent = observer(() => {
     if (tableIdNavigator.length > 1) navigation.navigate(`Table-${tableIdNavigator.length}`)
   }, [navigation, tableIdNavigator])
 
-  const leaveTableDisabled = !store.isLoggedIn || tableIdNavigator.length <= 1
+  const leaveTableDisabled = !authDetails.isLoggedIn || tableIdNavigator.length <= 1
   const leaveTable = index => {
     try {
       if (!leaveTableDisabled) {
@@ -126,7 +127,7 @@ export const TableEvents: React.FunctionComponent = observer(() => {
       </SafeAreaView>
     )
   }
-  if (store.isLoggedIn) {
+  if (authDetails.isLoggedIn) {
     return (
       <Tab.Navigator tabBar={props => <TabBar {...props} />}>
         {tableIdNavigator.map((id, index) => (
