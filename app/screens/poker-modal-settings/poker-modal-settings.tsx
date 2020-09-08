@@ -16,31 +16,64 @@ const initialListSwitchItems = [
   { title: 'Vibration', isSelected: false },
 ]
 
-const preFlops = [
-  { label: '2BB', value: 2.2 },
-  { label: '3BB', value: 3 },
-  { label: '6BB', value: 4 },
+const initialPreFlops = [
+  { label: '2BB', value: 2, isSelected: true },
+  { label: '3BB', value: 2, isSelected: false },
+  { label: '6BB', value: 2, isSelected: false },
 ]
 
-const postFlops = [
-  { label: '20%', value: 30 },
-  { label: '50%', value: 50 },
-  { label: '75%', value: 75 },
+const initialPostFlops = [
+  { label: '20%', value: 20, isSelected: true },
+  { label: '50%', value: 20, isSelected: false },
+  { label: '75%', value: 20, isSelected: false },
 ]
 
 export const PokerModalSettings: React.FunctionComponent = observer(() => {
   const saveEnabled = useRef(false)
   const store = useStores()
   const authDetails = store.AuthDetails
-  const [listSwitchItems, setListSwitchItems] = useState(initialListSwitchItems)
-  const [preFlop, setPreFlop] = useState(3)
 
-  const [postFlop, setPostFlop] = useState(50)
+  const [listSwitchItems, setListSwitchItems] = useState(initialListSwitchItems)
+  const [preFlop, setPreFlop] = useState(initialPreFlops)
+  const [postFlop, setPostFlop] = useState(initialPostFlops)
+
+  const [sliderPreFlopValue, setPreFlopSliderValue] = useState(2)
+  const [sliderPostFlopValue, setPostFlopSliderValue] = useState(20)
 
   const toggle = (index, value) => {
     const copyListSwitchItems = [...listSwitchItems]
     copyListSwitchItems[index].isSelected = value
     setListSwitchItems(copyListSwitchItems)
+  }
+
+  const setActivePreFlopButton = (index) => {
+    const copyPreFlop = preFlop.map((item) => { return { ...item, isSelected: false } })
+    copyPreFlop[index].isSelected = true
+    setPreFlop(copyPreFlop)
+  }
+
+  const setPreFlopValue = (value) => {
+    const copyPreFlop = preFlop.map((item) => {
+      if (item.isSelected) return { ...item, value: value }
+      else return item
+    })
+    setPreFlop(copyPreFlop)
+  }
+
+  const getPreFlopValue = () => {
+    const selectedItem = preFlop.find((item) => item.isSelected === true)
+    return selectedItem.value
+  }
+
+  const setActivePostFlopButton = (index) => {
+    console.warn(sliderPostFlopValue)
+    const copyPostFlop = postFlop.map((item) => { return { ...item, isSelected: false } })
+    copyPostFlop[index].isSelected = true
+    setPostFlop(copyPostFlop)
+  }
+
+  const setPostFlopValue = (value) => {
+    setPostFlopSliderValue(value)
   }
 
   const _renderListItem = ({ item, index }) => {
@@ -86,15 +119,15 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
           <Text style={styles.PreFlopText}> Preflop </Text>
 
           <View style={styles.SliderButtonsContainer}>
-            {preFlops.map((item, key) => (
+            {preFlop.map((item, index) => (
               <TouchableOpacity
                 activeOpacity={0.6}
-                key={key}
+                key={`button-${index}`}
                 style={[
                   styles.ButtonContainer,
-                  item.value === preFlop ? styles.BorderActiveColor : styles.BorderInActiveColor,
+                  item.isSelected ? styles.BorderActiveColor : styles.BorderInActiveColor,
                 ]}
-                onPress={() => item.value !== preFlop && setPreFlop(item.value)}
+                onPress={() => setActivePreFlopButton(index)}
               >
                 <Text style={styles.ButtonText}>{item.label}</Text>
               </TouchableOpacity>
@@ -105,7 +138,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
           <RangeSlider
             horizontal={true}
             type={'value'}
-            sliderMin={2}
+            // sliderMin={2} // problem with change slider value
             sliderMax={6}
             step={0.2}
             handleSize={20}
@@ -113,26 +146,24 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
             snapping={true}
             inActiveColor={colors.palette.blue}
             activeColor={colors.palette.darkGrey}
-            value={preFlop}
-            onValueChange={setPreFlop}
-            debounceDelay={50}
+            value={getPreFlopValue()}
+            onValueChange={setPreFlopValue}
+            debounceDelay={200}
           />
         </View>
         <View style={styles.FooterContainer}>
           <Text style={styles.PreFlopText}> Postflop </Text>
 
           <View style={styles.SliderButtonsContainer}>
-            {postFlops.map((item, key) => (
+            {postFlop.map((item, index) => (
               <TouchableOpacity
                 activeOpacity={0.6}
-                key={key}
+                key={`button-${index}`}
                 style={[
                   styles.ButtonContainer,
-                  item.value === postFlop ? styles.BorderActiveColor : styles.BorderInActiveColor,
+                  item.isSelected ? styles.BorderActiveColor : styles.BorderInActiveColor,
                 ]}
-                onPress={() => {
-                  item.value !== postFlop && setPostFlop(item.value)
-                }}
+                onPress={() => setActivePostFlopButton(index)}
               >
                 <Text style={styles.ButtonText}>{item.label}</Text>
               </TouchableOpacity>
@@ -143,16 +174,16 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
           <RangeSlider
             horizontal={true}
             type={'value'}
-            sliderMin={20}
+            // sliderMin={20}
             sliderMax={100}
-            value={postFlop}
+            value={sliderPostFlopValue}
             step={5}
             inActiveColor={colors.palette.blue}
             activeColor={colors.palette.darkGrey}
             handleSize={20}
             barWidth={10}
             snapping={true}
-            onValueChange={setPostFlop}
+            onValueChange={setPostFlopValue}
             debounceDelay={50}
           />
         </View>
