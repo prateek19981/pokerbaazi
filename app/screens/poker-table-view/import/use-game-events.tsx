@@ -36,7 +36,7 @@ export const useGameEvents = (index) => {
   // Make sure to set game table visibility
   //
   useFocusEffect(useCallback(() => {
-    table && table.setVisibility(true)
+    table && table.setVisible(true)
   }, [table]))
 
   // Get table events

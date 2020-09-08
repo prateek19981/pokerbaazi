@@ -319,7 +319,7 @@ export const pokerTableViewActions = self => {
     setTableLoading(false)
   })
 
-  const setVisibility = (isVisible: boolean) => {
+  const setVisible = (isVisible: boolean) => {
     if (isVisible !== self.isVisible) {
       self.isVisible = isVisible
       if (isVisible) {
@@ -327,6 +327,9 @@ export const pokerTableViewActions = self => {
         clearEventQueue()
       }
     }
+  }
+  const getVisible = () => {
+    return self.isVisible
   }
   return {
     init,
@@ -373,7 +376,8 @@ export const pokerTableViewActions = self => {
     setTableData,
     disconnectGameSocket,
     populateFieldsFromResponse,
-    setVisibility,
+    setVisible,
+    getVisible,
     addEventToQueue,
     getEventQueue,
     clearEventQueue,
