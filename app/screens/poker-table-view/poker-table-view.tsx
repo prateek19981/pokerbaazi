@@ -13,26 +13,29 @@ import { useGameBlocks } from './import/use-game-blocks'
 import { useGameTests } from './import/use-game-tests'
 
 export interface PokerTableViewProps {
-  index: number
+  tableTabIndex: number
 }
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
-  const { index } = props
+  const { tableTabIndex } = props
 
   const [ready, setReady] = useState(false)
   const [seats, setSeats] = useState(0)
 
-  const modals = useGameModals(ready, index)
-  const events = useGameEvents(ready, index)
-  const points = useGamePoints(ready, index)
-  const blocks = useGameBlocks(ready, index)
+  const modals = useGameModals(ready, tableTabIndex)
+  const events = useGameEvents(ready, tableTabIndex)
+  const points = useGamePoints(ready, tableTabIndex)
+  const blocks = useGameBlocks(ready, tableTabIndex)
 
   const store = useStores()
   const tests = useGameTests(ready, seats, points, modals, events, blocks)
 
   events.onTableReady((table) => {
     if (!ready) {
+
+      console.log('Inside events.onTableReady: ', tableTabIndex, table.roomSpecs.maxSize)
+
       // Update ready-state.
       setReady(true)
       setSeats(table.roomSpecs.maxSize)
@@ -44,6 +47,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // Pre-animate every component with zero duration.
       // This helps to avoid delay before first animation.
       points.shiftSeats(0, 0, 0)
+
     }
   })
 

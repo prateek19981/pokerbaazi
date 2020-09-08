@@ -31,38 +31,51 @@ export const useGameEvents = (ready, index) => {
 
   const store = useStores()
   const table = store.PokerTableMain.OpenTables[index]
+
   const eventsAttached = useRef(false)
   const onTableReadyCallback = useRef([])
   const onTableEventCallback = useRef([])
 
   useFocusEffect(useCallback(() => {
     table && table.setVisible(true)
-  }, [table]))
+  }, [])) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    const tableEvents = table && table.tableEventEmitter
+    table && table.setDomReady(true)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-    if (tableEvents && !eventsAttached.current) {
-      console.log('[DEBUG] Attaching events: ', JSON.stringify(table.roomSpecs))
-      eventsAttached.current = true
-      onTableReadyCallback.current.forEach(callback => callback(table))
-      animationEvents.forEach((event) => {
-        tableEvents.on(event, (params) => {
-          onTableEventCallback.current.forEach(callback => {
-            callback(table, event, params)
+  useEffect(() => {
+
+    if (table.isTableReady) {
+
+      const tableEvents = table && table.tableEventEmitter
+
+      if (tableEvents && !eventsAttached.current) {
+        // console.log('[DEBUG] Attaching events: ', JSON.stringify(table.roomSpecs))
+        eventsAttached.current = true
+        onTableReadyCallback.current.forEach(callback => callback(table))
+        animationEvents.forEach((event) => {
+          tableEvents.on(event, (params) => {
+            onTableEventCallback.current.forEach(callback => {
+              callback(table, event, params)
+            })
           })
         })
-      })
+      }
+
     }
 
-    if (eventsAttached.current) {
-      console.log('[DEBUG] Attaching events (REPEATED)')
-    }
+    // console.log('table.isTableReady: ', table.isTableReady)
 
-    return () => {
-      console.log('[DEBUG] Should detach events here...')
-    }
-  }, [table])
+    //
+    // if (eventsAttached.current) {
+    //   console.log('[DEBUG] Attaching events (REPEATED)')
+    // }
+    //
+    // return () => {
+    //   console.log('[DEBUG] Should detach events here...')
+    // }
+  }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return {
     onTableReady: (callback) => {

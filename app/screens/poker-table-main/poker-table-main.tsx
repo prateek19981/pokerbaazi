@@ -28,7 +28,7 @@ import Reanimated, {
 import { PokerTableView } from './../poker-table-view/poker-table-view'
 
 import { observer } from 'mobx-react-lite'
-import { IconCard } from '@components'
+import { IconCard, LobbyReconnectingLoader } from '@components'
 
 // import { LobbyReconnectingLoader } from '@components'
 // import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
@@ -138,16 +138,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       unsubscribe()
       store.PokerTableMain.resetGameTables()
     }
-  }, [])
+
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <View style={styles.Container}>
-      <StatusBar hidden={true} />
+      <StatusBar hidden={true}/>
 
-      {/* <LobbyReconnectingLoader visible={store.isTableLoading} message={'Initializing...'}/> */}
+      <LobbyReconnectingLoader visible={!store.PokerTableMain.areAllTablesReady} message={'Initializing...'}/>
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
-        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
+        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF}/>
       </TouchableOpacity>
 
       <TouchableOpacity
@@ -176,7 +177,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           {store.PokerTableMain.OpenTables.map((id, index) => {
             return (
               <Tab.Screen key={`table-${index}`} name={getTableName(index)}>
-                {() => <PokerTableView index={index} />}
+                {() => <PokerTableView tableTabIndex={index}/>}
               </Tab.Screen>
             )
           })}

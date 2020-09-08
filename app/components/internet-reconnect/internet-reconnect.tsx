@@ -1,6 +1,6 @@
 import * as React from 'react'
-import { memo, useState, useRef, useEffect } from 'react'
-import { ActivityIndicator, Image, Text, View, Animated, Easing } from 'react-native'
+import { memo } from 'react'
+import { ActivityIndicator, Image, Text, View } from 'react-native'
 
 import { styles } from './internet-reconnect.styles'
 import { colors, Icon } from '@theme'
@@ -17,6 +17,7 @@ export const LobbyReconnectingLoader: React.FunctionComponent<LobbyReconnectingL
       isVisible={visible}
       onBackdropPress={onPress}
       onModalHide={onPress}
+      animationDuration={200}
       showHeader={false}
       enableSwipe={false}
       inOutAnimation={'fade'}

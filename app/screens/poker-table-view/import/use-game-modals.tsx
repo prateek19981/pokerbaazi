@@ -14,7 +14,7 @@ export const useGameModals = function(ready, index) {
   const [isBuyInVisible, setBuyInVisible] = useState(false)
 
   const testBuyInModal = () => {
-    store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 7 })
+    store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 0 })
   }
 
   const testUserTurnModal = () => {
