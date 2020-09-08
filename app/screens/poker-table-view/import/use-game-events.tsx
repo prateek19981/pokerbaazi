@@ -27,37 +27,36 @@ import { useStores } from '@models'
 // animation-winner:start(time, winners) - winnerInfo
 // animation-winner:reset() - non-stop
 
-export const useGameEvents = index => {
+export const useGameEvents = (ready, index) => {
+
   const store = useStores()
   const table = store.PokerTableMain.OpenTables[index]
   const eventsAttached = useRef(false)
   const onTableReadyCallback = useRef([])
   const onTableEventCallback = useRef([])
 
-  useFocusEffect(
-    useCallback(() => {
-      table && table.setVisible(true)
-    }, [table]),
-  )
+  useFocusEffect(useCallback(() => {
+    table && table.setVisible(true)
+  }, [table]))
 
   useEffect(() => {
     const tableEvents = table && table.tableEventEmitter
 
     if (tableEvents && !eventsAttached.current) {
-      // console.log('[DEBUG] Attaching events: ', JSON.stringify(table.roomSpecs))
+      console.log('[DEBUG] Attaching events: ', JSON.stringify(table.roomSpecs))
+      eventsAttached.current = true
       onTableReadyCallback.current.forEach(callback => callback(table))
-      animationEvents.forEach(event => {
-        tableEvents.on(event, params => {
+      animationEvents.forEach((event) => {
+        tableEvents.on(event, (params) => {
           onTableEventCallback.current.forEach(callback => {
             callback(table, event, params)
           })
         })
       })
-      eventsAttached.current = true
     }
 
     if (eventsAttached.current) {
-      console.log('[DEBUG] Repeated useEffect for attaching events')
+      console.log('[DEBUG] Attaching events (REPEATED)')
     }
 
     return () => {
@@ -66,14 +65,14 @@ export const useGameEvents = index => {
   }, [table])
 
   return {
-    onTableReady: callback => {
+    onTableReady: (callback) => {
       if (eventsAttached.current) {
         callback(table)
       } else {
         onTableReadyCallback.current.push(callback)
       }
     },
-    onTableEvent: callback => {
+    onTableEvent: (callback) => {
       onTableEventCallback.current.push(callback)
     },
   }

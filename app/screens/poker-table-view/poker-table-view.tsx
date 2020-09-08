@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Image, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -9,8 +9,8 @@ import { styles } from './poker-table-view.styles'
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
 import { useGameEvents } from './import/use-game-events'
-import { useGameTests } from './import/use-game-tests'
 import { useGameBlocks } from './import/use-game-blocks'
+import { useGameTests } from './import/use-game-tests'
 
 export interface PokerTableViewProps {
   index: number
@@ -18,21 +18,24 @@ export interface PokerTableViewProps {
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
-  console.log('Re-rendering PokerTableView')
-
   const { index } = props
+
+  const [ready, setReady] = useState(false)
+
+  const modals = useGameModals(ready, index)
+  const events = useGameEvents(ready, index)
+  const points = useGamePoints(ready, index)
+  const blocks = useGameBlocks(ready, index)
+
   const store = useStores()
-
-  const modals = useGameModals(index)
-  const events = useGameEvents(index)
-  const points = useGamePoints()
-  const blocks = useGameBlocks()
-
-  const tests = useGameTests(points, modals, events)
+  const tests = useGameTests(ready, points, modals, events)
 
   events.onTableReady((table) => {
-    points.initialize(table.roomSpecs.maxSize, 500)
-    // blocks.initialize(points)
+    if (!ready) {
+      setReady(true)
+      points.initialize(table.roomSpecs.maxSize, 500)
+      blocks.initialize(points)
+    }
   })
 
   return (
@@ -40,10 +43,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       <View style={styles.TableContainer}>
 
-        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'}/>
+        <Image style={styles.TableBackground}
+          source={images.Desk}
+          fadeDuration={0}
+          resizeMode={'contain'}
+        />
 
         <View style={styles.Animations}>
-          {points.renderTestPoints()}
+          {ready && points.renderTestPoints()}
         </View>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
@@ -56,9 +63,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       </View>
 
-      {modals.renderModals()}
+      {ready && modals.renderModals()}
 
-      {tests.renderButtons()}
+      {ready && tests.renderButtons()}
 
     </View>
   )
