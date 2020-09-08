@@ -9,11 +9,12 @@ export const HomeCashGamesGroupsListModel = types
   .model('HomeCashGamesGroupsListModel')
   .extend(withEnvironment)
   .props({
-    list: types.array(HomeCashGamesListItemModel),
     filterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
+    list: types.array(HomeCashGamesListItemModel),
     isLoading: false,
     isTimeoutError: false,
   })
+  .volatile(self => ({}))
   .views(self => ({
     get filteredList() {
       const filteredListData = self.list.filter(item => {
