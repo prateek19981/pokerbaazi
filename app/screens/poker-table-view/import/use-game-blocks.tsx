@@ -8,10 +8,6 @@ export const useGameBlocks = (ready, index) => {
   const pointsRef = useRef(null)
 
   const renderGameBlocks = () => {
-    requestAnimationFrame(() => {
-      animationDealerRef.current.show(0, 5)
-    })
-
     return (
       <>
         <BlockDealer points={pointsRef.current} ref={animationDealerRef}/>
@@ -26,6 +22,7 @@ export const useGameBlocks = (ready, index) => {
   return {
     renderGameBlocks,
     initialize,
+    animationDealerRef,
   }
 
 }

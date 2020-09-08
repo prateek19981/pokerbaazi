@@ -21,6 +21,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const { index } = props
 
   const [ready, setReady] = useState(false)
+  const [seats, setSeats] = useState(0)
 
   const modals = useGameModals(ready, index)
   const events = useGameEvents(ready, index)
@@ -28,11 +29,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const blocks = useGameBlocks(ready, index)
 
   const store = useStores()
-  const tests = useGameTests(ready, points, modals, events)
+  const tests = useGameTests(ready, seats, points, modals, events, blocks)
 
   events.onTableReady((table) => {
     if (!ready) {
       setReady(true)
+      setSeats(table.roomSpecs.maxSize)
       points.initialize(table.roomSpecs.maxSize, 500)
       blocks.initialize(points)
     }

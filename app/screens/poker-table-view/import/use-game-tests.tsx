@@ -1,7 +1,26 @@
 import React from 'react'
-import { View } from 'react-native'
-import { styles } from '../poker-table-view.styles'
+import { StyleSheet, View, ViewStyle } from 'react-native'
 import { Button } from 'react-native-elements'
+
+const styles = StyleSheet.create({
+  TestsContainer: {
+    position: 'absolute',
+    bottom: 360,
+    left: 70,
+    right: 70,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  ButtonTest: {
+    width: 20,
+    height: 20,
+    marginBottom: 10,
+    marginHorizontal: 5,
+    padding: 0,
+  } as ViewStyle,
+})
 
 // Generate a new random value without repeating previous
 //
@@ -16,12 +35,13 @@ const random = (() => {
   }
 })()
 
-export const useGameTests = (ready, points, modals, events) => {
+export const useGameTests = (ready, seats, points, modals, events, blocks) => {
 
-  const testShiftSeats = () => points.shiftSeats(random('seat-shift', 0, 7), 0, 500)
-  const testShiftPoint = () => points.shiftPoint(random('seat-point', 0, 7), points.dealer[random('seat-point-id', 0, 1)])
+  const testShiftSeats = () => points.shiftSeats(random('seat-shift', 0, seats), 0, 500)
+  const testShiftPoint = () => points.shiftPoint(random('seat-point', 0, seats), points.dealer[random('seat-point-id', 0, 1)])
   const testBuyInModal = () => modals.testBuyInModal()
   const testUserTurnModal = () => modals.testUserTurnModal()
+  const testDealerShow = () => blocks.animationDealerRef.current.show(0, random('dealer-point', 0, seats))
 
   // events.onTableReady((table) => {
   //   console.log('Table: ', JSON.stringify(table.roomSpecs))
@@ -37,6 +57,7 @@ export const useGameTests = (ready, points, modals, events) => {
       <Button buttonStyle={styles.ButtonTest} onPress={testShiftPoint} title="2"/>
       <Button buttonStyle={styles.ButtonTest} onPress={testBuyInModal} title="3"/>
       <Button buttonStyle={styles.ButtonTest} onPress={testUserTurnModal} title="4"/>
+      <Button buttonStyle={styles.ButtonTest} onPress={testDealerShow} title="5"/>
     </View>
   )
 
