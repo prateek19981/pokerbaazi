@@ -4,7 +4,6 @@ import { observer } from 'mobx-react-lite'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import config from '@config'
 import { styles } from './guest-login-password.styles'
-// import { getUserPasswordByUsername, SECURE_STORAGE_USER_DATA } from '../../utils/store-user-data'
 import { validate } from '@utils'
 import { useStores } from '@models'
 import { Button } from 'react-native-elements'
@@ -33,7 +32,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
   const store = useStores()
   const authDetails = store.AuthDetails
   const navigation = useNavigation()
-  const { username } = route.params
+  const { username = '' } = route.params
   const [password, setPassword] = useState('')
   const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
   const [isLoading, setIsloading] = useState<boolean>(false)
@@ -80,8 +79,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
   useEffect(() => {
     if (config.IS_DEV) {
       (async () => {
-        const userPassword = await authDetails.getUserPasswordByUsername(username)
-        // console.log('getUserPasswordByUsername: ', userPassword)
+        const userPassword = await authDetails.getLastPassword(username)
         setPassword(userPassword || '')
         setErrorMsgForPassword('')
       })()

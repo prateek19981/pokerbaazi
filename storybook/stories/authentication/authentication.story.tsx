@@ -6,7 +6,6 @@ import { StyleSheet, Text, View, ViewStyle } from 'react-native'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView } from '@components'
 import { useStores } from '@models'
-// import { getLastUserDataAsync, SECURE_STORAGE_USER_DATA } from '../../../app/utils/store-user-data'
 import { validate } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -60,9 +59,10 @@ const Authentication: React.FunctionComponent = observer(() => {
 
   useEffect(() => {
     (async () => {
-      const userData = await authDetails.getLastUserDataAsync()
-      setEmailMobileUsername(userData.username || '')
-      setPassword(userData.password || '')
+      const username = await authDetails.getLastUsername()
+      const password = await authDetails.getLastPassword(username || '')
+      setEmailMobileUsername(username || '')
+      setPassword(password || '')
       setErrorMsgForEmailMobileUsername('')
       setErrorMsgForPassword('')
     })()

@@ -1,81 +1,57 @@
-import { flow, getEnv } from 'mobx-state-tree'
+import { flow, getEnv, getParent } from 'mobx-state-tree'
 import { Storage } from '@utils'
+import { RootStore } from '@models'
 
 interface InterfaceUserData {
   userId: string
   sessionId: string
-  username: string
-  password: string
   userName: string
   avatarNumber: number
   loyaltyLevelText: string
   realTotalBalance: number
 }
-const SECURE_STORAGE_USER_DATA = 'USER_DATA'
+const SECURE_STORAGE_USER_SESSION = 'USER_SESSION'
+const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
 const ASYNC_STORAGE_TABLE_SETTINGS = 'TABLE_SETTINGS'
 
-const getUserById = (loadedUserData, userId) => loadedUserData && loadedUserData.find(item => item.userId === userId)
-
-const updateUserSessionAsync = async (key: string, userId: string, newSessionId: string) => {
-  const userData = await Storage.load(key, true)
-  return userData && userData.map(item => (item.userId === userId ? { ...item, sessionId: newSessionId } : item))
+const saveUserSessionData = async (userId: string, sessionId: string, userName: string, avatarNumber: number, loyaltyLevelText: string, realTotalBalance: number) => {
+  const sessionData = { userId, sessionId, userName, avatarNumber, loyaltyLevelText, realTotalBalance }
+  const userData = await Storage.save(SECURE_STORAGE_USER_SESSION, sessionData, true)
 }
 
-const saveUserDataAsync = async (
-  key: string,
-  userId: string,
-  sessionId: string,
-  username: string,
-  password: string,
-  userName: string,
-  avatarNumber: number,
-  loyaltyLevelText: string,
-  realTotalBalance: number,
-) => {
-  const userData = { userId, sessionId, username, password, userName, avatarNumber, loyaltyLevelText, realTotalBalance }
-  const updatedData = (await updateUserSessionAsync(key, userId, sessionId)) || []
-  updatedData && updatedData.push(userData)
-  await Storage.save(key, updatedData, true)
+const getUserSessionData = async (): Promise<InterfaceUserData> => {
+  return await Storage.load(SECURE_STORAGE_USER_SESSION, true)
 }
 
-const removeLastUserDataAsync = async (key: string) => {
-  const loadedUserData = await Storage.load(key, true)
-
-  if (loadedUserData && loadedUserData.length >= 2) loadedUserData.splice(0, 1)
-
-  await Storage.save(key, loadedUserData, true)
+const clearUserSessionData = async () => {
+  return await Storage.remove(SECURE_STORAGE_USER_SESSION, true)
 }
 
-const getUserPasswordByUsername = async (username: string) => {
-  const loadedUserData = await Storage.load(SECURE_STORAGE_USER_DATA, true)
-  const user = loadedUserData && loadedUserData.find(item => item.username === username)
-
-  return user ? user.password : ''
+const saveCredentials = async (username: string, password: string) => {
+  const userCredentials = { username, password }
+  const credentialListFromStorage = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true) || []
+  const credentialListToSave = [userCredentials, ...credentialListFromStorage.filter(item => item.username.toLowerCase() !== username.toLowerCase())]
+  await Storage.save(SECURE_STORAGE_USER_CREDENTIALS, credentialListToSave, true)
 }
 
-const getLastUserDataAsync = async (): Promise<InterfaceUserData> => {
-  const DEFAULT_DATA = {
-    userId: null,
-    sessionId: null,
-    password: null,
-    username: null,
-    userName: null,
-    avatarNumber: null,
-    loyaltyLevelText: null,
-    realTotalBalance: null,
-  }
-  const loadedUserData = await Storage.load(SECURE_STORAGE_USER_DATA, true)
+const getLastUsername = async (): Promise<string> => {
+  const credentialListFromStorage = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)
+  return credentialListFromStorage && credentialListFromStorage[0] ? credentialListFromStorage[0].username : ''
+}
 
-  return loadedUserData ? loadedUserData[loadedUserData.length - 1] : DEFAULT_DATA
+const getLastPassword = async (username: string): Promise<string> => {
+  const credentialList = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)
+  const userCredentials = credentialList && credentialList.find(item => item.username.toLowerCase() === username.toLowerCase())
+  return userCredentials ? userCredentials.password : ''
 }
 
 export const authUserDataActions = (self) => ({
-  getUserById,
-  updateUserSessionAsync,
-  saveUserDataAsync,
-  removeLastUserDataAsync,
-  getUserPasswordByUsername,
-  getLastUserDataAsync,
+  saveUserSessionData,
+  getUserSessionData,
+  clearUserSessionData,
+  saveCredentials,
+  getLastUsername,
+  getLastPassword
 })
 
 const saveTableSettingsAsync = async (tableSettings: any) => {
@@ -96,6 +72,7 @@ export const authTableSettingsActions = (self) => ({
   saveTableSettingsAsync,
   loadTableSettingsAsync,
 })
+
 export const authActions = (self) => {
 
   const setLoginError = error => (self.loginError = error)
@@ -114,12 +91,10 @@ export const authActions = (self) => {
           self.avatarId = Number(loginSocketResponse.avatarNumber)
           self.userLevel = loginSocketResponse.loyaltyLevelText
           self.userBalance = Number(loginSocketResponse.realTotalBalance)
-          yield saveUserDataAsync(
-            SECURE_STORAGE_USER_DATA,
+          yield saveCredentials(username, password)
+          yield saveUserSessionData(
             userId.toString(),
             loginSocketResponse.sessionId.toString(),
-            username.toString(),
-            password.toString(),
             loginSocketResponse.userName.toString(),
             loginSocketResponse.avatarNumber,
             loginSocketResponse.loyaltyLevelText.toString(),
@@ -148,9 +123,9 @@ export const authActions = (self) => {
   })
 
   const check = flow(function* () {
-    const userData = yield getLastUserDataAsync()
-    const sessionId = userData.sessionId
-    const userId = userData.userId
+    const userData = yield getUserSessionData()
+    const sessionId = userData && userData.sessionId
+    const userId = userData && userData.userId
 
     if (sessionId && userId) {
       self.isAppLoaded = false
@@ -175,7 +150,7 @@ export const authActions = (self) => {
       }
 
       const errorListener = async () => {
-        await removeLastUserDataAsync(SECURE_STORAGE_USER_DATA)
+        await clearUserSessionData()
         self.isAppLoaded = true
         self.sessionId = ''
         self.userId = -1
@@ -190,9 +165,7 @@ export const authActions = (self) => {
 
       try {
         const socket = yield lobbyConnector.getSocket()
-
         lobbyConnector.listenerCount('logout') === 0 && lobbyConnector.once('logout', () => self.eject())
-
         if (socket.connected) listener()
         else yield errorListener()
       } catch (err) {
@@ -216,9 +189,7 @@ export const authActions = (self) => {
       const result = yield self.env.api.logout('')
       yield self.env.lobbyConnector.logout()
       if (result.kind === 'ok') {
-        yield removeLastUserDataAsync(SECURE_STORAGE_USER_DATA)
-        // TODO: Should call this on the OpenGameTable model. Commeting out to fix app.
-        // self.resetGameTables()
+        yield clearUserSessionData()
         getEnv(self).removeLobbyConnector()
       } else {
         self.setLoginError('error')
@@ -236,9 +207,8 @@ export const authActions = (self) => {
     self.isLoggedIn = false
     self.autoLogout = true
 
-    yield removeLastUserDataAsync(SECURE_STORAGE_USER_DATA)
-    // TODO: needs to be discussed.
-    // self.resetGameTables()
+    yield clearUserSessionData()
+    getParent<RootStore>(self).PokerTableMain.resetGameTables()
     getEnv(self).removeLobbyConnector()
   })
 
