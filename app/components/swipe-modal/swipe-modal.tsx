@@ -5,7 +5,6 @@ import { styles } from './swipe-modal.styles'
 import { Device } from '@utils'
 import { colors } from '@theme'
 import { SwipeModalProps } from './swipe-modal.props'
-import { SafeAreaView } from 'react-native-safe-area-context'
 
 export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   const {

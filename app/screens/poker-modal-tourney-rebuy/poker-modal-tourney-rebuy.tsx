@@ -7,7 +7,7 @@ import { colors, Icon } from '@theme'
 import { CardView } from '../../components'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { Button } from 'react-native-elements'
 
