@@ -15,12 +15,7 @@ async function gameRaiseAction(this: TableConnector, roomId, betAmount, gameType
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at gameRaiseAction: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 function betChips(res) {

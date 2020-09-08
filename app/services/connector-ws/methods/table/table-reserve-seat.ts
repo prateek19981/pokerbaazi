@@ -7,7 +7,7 @@ async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reser
   const request = {
     type: 'ReservedRequest',
     classObj: {
-      tableIndex: seatId,
+      tableIndex: -1,
       reserve: reserve,
       roomId: roomId,
       sessionId: session.SESSION_ID,
@@ -15,12 +15,7 @@ async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reser
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at reserveSeat: ', err)
-    return err
-  }
+  const response = await this._socket.emitAsync('request', request)
 }
 
 function reserveSeatResponseHandler(response) {
@@ -63,16 +58,14 @@ function autoPostBBResponseHandler(response) {
     }
   }
 
-  const res: any = {}
-
-  try {
-    res.autoPostBB = response.autoPostBB
-    res.showAutoPostBB = response.autoPostBBButtonClicked
-  } catch (err) {
-    console.error('Error at autoPostBBResponseHandler: ', err)
-    return err
+  return {
+    autoPostBB: response.autoPostBB,
+    showAutoPostBB: response.autoPostBBButtonClicked,
   }
-  return res
+}
+
+function playerStateChangeHandler(data) {
+  return { seatId: data.tableIndex, status: 4 }
 }
 
 export default {
@@ -86,6 +79,10 @@ export default {
     {
       processMethod: autoPostBBResponseHandler,
       mobxEventName: 'autoPostBigBlind',
+    },
+    {
+      processMethod: playerStateChangeHandler,
+      mobxEventName: 'playerStateChange',
     },
   ],
 }

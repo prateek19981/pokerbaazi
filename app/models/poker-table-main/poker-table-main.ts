@@ -83,9 +83,6 @@ export const PokerTableMainModel = types
   .extend(withRootStore)
   .extend(withEnvironment)
   .props({
-    // isTableLoading: true,
-    // isTableConnected: false,
-    // isTableDomReady: false,
     activeTableIndex: 0,
     OpenTables: types.optional(types.array(PokerTableViewModel), []),
   })

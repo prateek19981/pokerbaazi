@@ -1,13 +1,6 @@
 import { TableConnector } from '../../connector'
 
-async function autoReBuyUserChips(
-  this: TableConnector,
-  roomId,
-  gameType,
-  finalReBuy,
-  doubleReBuy,
-  leaveTourney,
-) {
+async function autoReBuyUserChips(this: TableConnector, roomId, gameType, finalReBuy, doubleReBuy, leaveTourney) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -23,12 +16,7 @@ async function autoReBuyUserChips(
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at autoReBuyUserChips: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 export default {

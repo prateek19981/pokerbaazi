@@ -15,12 +15,7 @@ async function sendChatMessage(this: TableConnector, roomId, message, gameType) 
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at sendChatMessage: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 function chatMessageResponseHandler(response) {
@@ -34,14 +29,10 @@ function chatMessageResponseHandler(response) {
   }
 
   const res = {}
-  try {
-    util.chatParams.map(ele => {
-      res[ele] = response[ele]
-    })
-  } catch (err) {
-    console.error('Error at chatMessageResponseHandler: ', err)
-    return err
-  }
+  util.chatParams.map(ele => {
+    res[ele] = response[ele]
+  })
+
   return res
 }
 

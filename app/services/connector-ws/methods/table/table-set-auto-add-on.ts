@@ -14,12 +14,7 @@ async function setAutoAddOn(this: TableConnector, roomId, addonTarget, gameType)
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at setAutoAddOn: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 export default {

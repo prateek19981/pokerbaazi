@@ -27,17 +27,18 @@ import { useStores } from '@models'
 // animation-winner:start(time, winners) - winnerInfo
 // animation-winner:reset() - non-stop
 
-export const useGameEvents = (index) => {
-
+export const useGameEvents = index => {
   const store = useStores()
   const table = store.PokerTableMain.OpenTables[index]
   const eventsAttached = useRef(false)
-  const onTableReadyCallback = useRef(null)
-  const onTableEventCallback = useRef(null)
+  const onTableReadyCallback = useRef([])
+  const onTableEventCallback = useRef([])
 
-  useFocusEffect(useCallback(() => {
-    table && table.setVisible(true)
-  }, [table]))
+  useFocusEffect(
+    useCallback(() => {
+      table && table.setVisible(true)
+    }, [table]),
+  )
 
   useEffect(() => {
     const tableEvents = table && table.tableEventEmitter
@@ -45,8 +46,8 @@ export const useGameEvents = (index) => {
     if (tableEvents && !eventsAttached.current) {
       // console.log('[DEBUG] Attaching events: ', JSON.stringify(table.roomSpecs))
       onTableReadyCallback.current.forEach(callback => callback(table))
-      animationEvents.forEach((event) => {
-        tableEvents.on(event, (params) => {
+      animationEvents.forEach(event => {
+        tableEvents.on(event, params => {
           onTableEventCallback.current.forEach(callback => {
             callback(table, event, params)
           })
@@ -65,14 +66,14 @@ export const useGameEvents = (index) => {
   }, [table])
 
   return {
-    onTableReady: (callback) => {
+    onTableReady: callback => {
       if (eventsAttached.current) {
         callback(table)
       } else {
         onTableReadyCallback.current.push(callback)
       }
     },
-    onTableEvent: (callback) => {
+    onTableEvent: callback => {
       onTableEventCallback.current.push(callback)
     },
   }

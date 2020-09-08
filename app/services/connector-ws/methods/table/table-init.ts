@@ -88,7 +88,7 @@ const getThemeEngineObject = response => {
   return { themeEngineDetails: res }
 }
 
-function getStaticBackCards(res) {
+const getStaticBackCards = res => {
   if (!res) return []
   const backCards = []
   for (const value in Object.values(res)) {
@@ -99,6 +99,20 @@ function getStaticBackCards(res) {
   return { seatIndices: backCards, numberOfCards: 2 }
 }
 
+const getTableChips = res => {
+  if (!res) return []
+  const chipsInfo = []
+  for (const value in Object.values(res)) {
+    if (res[value].betAmount && res[value].betAmount > 0) {
+      chipsInfo.push({
+        seatId: Number(res[value].tableIndex),
+        amount: res[value].betAmount,
+      })
+    }
+  }
+  return chipsInfo
+}
+
 function extractData(this: TableConnector, response) {
   const gameInitResponse = gameInitData(response)
   const seatInfo = util.getSeatInfo(response.spectators)
@@ -106,7 +120,7 @@ function extractData(this: TableConnector, response) {
   const roomSpecs = getRoomSpecs(response)
   const themeEngine = getThemeEngineObject(response.themeEngineObject)
   const tableCards = util.getUserCards(response.spectators.dealerCards)
-  const tableChips = util.getTableChips(response.spectators.details)
+  const tableChips = getTableChips(response.spectators.details)
 
   function getCaptions(details) {
     if (!details) return []
@@ -153,13 +167,8 @@ async function init(this: TableConnector, roomId, tournamentId, serverId, gameTy
     },
   }
 
-  try {
-    const response = await this._socket.emitAsync('request', request)
-    extractData.call(this, response.classObj)
-  } catch (err) {
-    console.error('Error at init: ', err)
-    return err
-  }
+  const response = await this._socket.emitAsync('request', request)
+  extractData.call(this, response.classObj)
 }
 
 export default {

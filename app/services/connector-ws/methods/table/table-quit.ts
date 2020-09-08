@@ -13,13 +13,8 @@ async function quit(this: TableConnector, roomId, gameType) {
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-    this.emit('quitTable', { isSuccess: true })
-  } catch (err) {
-    console.error('Error at quit: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
+  this.emit('quitTable', { isSuccess: true })
 }
 
 export default {

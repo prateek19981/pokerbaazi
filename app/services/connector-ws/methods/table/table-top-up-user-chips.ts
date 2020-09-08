@@ -14,12 +14,7 @@ async function topUpUserChips(this: TableConnector, roomId, topUpAmount, gameTyp
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at topUpUserChips: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 function topUpAvailabilityResponseHandler(response) {

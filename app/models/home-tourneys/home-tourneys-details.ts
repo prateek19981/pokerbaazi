@@ -101,9 +101,10 @@ export const HomeTourneysDetailsModel = types
   .actions(self => ({
     setData(data) {
       data &&
-      Object.keys(data).forEach(key => {
-        self[key] = data[key]
-      })
+        Object.keys(data).forEach(key => {
+          self[key] = data[key]
+        })
+
       if (self.isUserRegistered && self.tourneyStatus === 3) self.tourneyStatus = 10
       else if (self.isUserRegistered && self.tourneyStatus === 8) self.tourneyStatus = 11
       else if (self.isUserRegistered && self.tourneyStatus === 1) self.tourneyStatus = 12
@@ -130,17 +131,11 @@ export const HomeTourneysDetailsModel = types
         self.env.lobbyConnector && self.env.lobbyConnector.removeTourneyConnector(tourneyConnector)
       }
 
-      try {
-        self.isLoading = true
-        tourneyConnector.on('tournamentStakeDetails', stakeDetailsListener)
-        tourneyConnector.on('MainTourneyDetailsResponse', mainTourneyDetailsListener)
-        yield tourneyConnector.getSocket()
-        yield tourneyConnector.getDetails(tournamentId, serverId, gameType)
-      } catch (err) {
-        console.error('Error at getMainTourneyDetails: ', err)
-        self.isLoading = false
-        unsubscribe()
-      }
+      self.isLoading = true
+      tourneyConnector.once('tournamentStakeDetails', stakeDetailsListener)
+      tourneyConnector.once('MainTourneyDetailsResponse', mainTourneyDetailsListener)
+      yield tourneyConnector.getSocket()
+      yield tourneyConnector.getDetails(tournamentId, serverId, gameType)
 
       return unsubscribe
     }),
@@ -153,13 +148,8 @@ export const HomeTourneysDetailsModel = types
         tourneyConnector.removeListener('tourneyRegStatus', tourneyRegListener)
       }
 
-      try {
-        tourneyConnector.on('tourneyRegStatus', tourneyRegListener)
-        tourneyConnector.setUserRegistrationStatus(action, tournamentId, serverId, gameType)
-      } catch (err) {
-        console.error('Error at setTourneyRegistration: ', err)
-        tourneyConnector.removeListener('tourneyRegStatus', tourneyRegListener)
-      }
+      tourneyConnector.once('tourneyRegStatus', tourneyRegListener)
+      tourneyConnector.setUserRegistrationStatus(action, tournamentId, serverId, gameType)
     },
   }))
 

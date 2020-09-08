@@ -11,7 +11,7 @@
  */
 import './i18n'
 import React, { useEffect, useRef, useState } from 'react'
-import { AppState, YellowBox } from 'react-native'
+import { YellowBox } from 'react-native'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
@@ -71,41 +71,9 @@ const App: React.FunctionComponent = observer(() => {
     NAVIGATION_PERSISTENCE_KEY,
   )
 
-  const appState = useRef(AppState.currentState)
-
-  // TODO: Sourav, you keep writing business logic everywhere, but the place it should live.
-  // What should I say/do to stop you from doing this? -- Sergey
-
-  const _handleAppStateChange = async nextAppState => {
-    const { AuthDetails } = (await setupRootStore(setRootStore)) as RootStore
-    if (appState.current.match(/inactive|background/) && nextAppState === 'active') {
-      AuthDetails.setAppLoaded(false)
-      const lobbySocket = await rootStore.env.lobbyConnector.getSocket()
-      if (lobbySocket.connected) {
-        AuthDetails.setAppLoaded(true)
-        // Array.from(rootStore.PokerTableMain.OpenTables.keys()).map(async ele => {
-        //   const table = rootStore.PokerTableMain.OpenTables.get(ele)
-        //   table.setConnected(false)
-        //   const tableSocket = await table.tableConnector.getSocket()
-        //   if (tableSocket.connected) {
-        //     table.setConnected(true)
-        //   } else {
-        //     console.warn('Unable to connect socket for game table')
-        //   }
-        // })
-      } else {
-        console.warn('No connection')
-      }
-    } else if (nextAppState.match(/inactive|background/)) {
-      AuthDetails.setAppLoaded(false)
-    }
-
-    appState.current = nextAppState
-  }
-
   // Init #1: fonts, icons, theme and the root store
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       await initFonts()
       await initIcons()
       await initSounds()
@@ -113,12 +81,8 @@ const App: React.FunctionComponent = observer(() => {
       await setupRootStore(setRootStore)
     })()
 
-    // TODO: Respect the notation of init methods - check methods above
-    // TODO: Move that into the next useEffect, which is specifically dedicated to rootStore.
-    AppState.addEventListener('change', _handleAppStateChange)
-
     return () => {
-      AppState.removeEventListener('change', _handleAppStateChange)
+      rootStore && rootStore.removeAppStateListener()
     }
   }, [])
 
@@ -126,8 +90,9 @@ const App: React.FunctionComponent = observer(() => {
   useEffect(() => {
     if (AuthDetails) {
       AuthDetails.check()
+      rootStore.addAppStateListener()
     }
-  }, [AuthDetails])
+  }, [AuthDetails, rootStore])
 
   // Before we show the app, we have to wait for our state to be ready.
   // In the meantime, don't render anything. This will be the background

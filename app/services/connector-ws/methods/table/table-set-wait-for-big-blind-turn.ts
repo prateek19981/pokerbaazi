@@ -14,12 +14,7 @@ async function setWaitForBigBlindTurn(this: TableConnector, roomId, bbTarget, ga
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at setWaitForBigBlindTurn: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 export default {

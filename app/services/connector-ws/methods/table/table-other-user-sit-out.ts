@@ -1,5 +1,5 @@
 function sitOutAutoResponseHandler(data) {
-  return { seatId: data.seatId, status: 1 }
+  return { seatId: data.tableIndex, status: 3 }
 }
 
 export default {

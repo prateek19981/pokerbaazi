@@ -27,22 +27,6 @@ function getTableChips(response) {
   return resp
 }
 
-function actionTotalPotResponseHandler(response) {
-  if (!response) {
-    return {
-      totalPotAmount: -1,
-    }
-  }
-
-  const res: any = {}
-  try {
-    res.totalPotAmount = response.potAmount
-  } catch (err) {
-    console.error('Error at actionTotalPotResponseHandler', err)
-    return err
-  }
-  return res
-}
 const getNumberOfCards = (gameType: number) => {
   switch (gameType) {
     case 1:
@@ -115,7 +99,7 @@ export default {
       mobxEventName: 'dealCards',
     },
     {
-      processMethod: actionTotalPotResponseHandler,
+      processMethod: util.actionTotalPotResponseHandler,
       mobxEventName: 'totalPotInfo',
     },
     {

@@ -13,6 +13,9 @@ import config from '@config'
 
 import { Storage } from '@utils'
 import { AuthStoreModel } from './auth-store'
+import { setupRootStore } from './setup-root-store'
+import { AppState } from 'react-native'
+import { useRef } from 'react'
 
 const SECURE_STORAGE_USER_DATA = 'USER_DATA'
 const ASYNC_STORAGE_TABLE_SETTINGS = 'TABLE_SETTINGS'
@@ -97,6 +100,56 @@ const rootStoreUserDataActions = self => ({
   getLastUserDataAsync,
 })
 
+const rootStoreActions = self => {
+  let appState = AppState.currentState
+
+  const appStateListener = async nextAppState => {
+    if (appState.match(/inactive|background/) && nextAppState === 'active') {
+      self.AuthDetails.setAppLoaded(false)
+      const lobbySocket = await self.env.lobbyConnector.getSocket()
+
+      if (lobbySocket.connected) {
+        self.AuthDetails.setAppLoaded(true)
+
+        self.PokerTableMain.OpenTables.map(async table => {
+          table.setConnected(false)
+          const tableSocket = await table.tableConnector.getSocket()
+
+          if (tableSocket.connected) {
+            table.setConnected(true)
+          } else {
+            console.warn('Unable to connect socket for game table')
+          }
+        })
+      } else {
+        console.warn('No connection')
+      }
+    } else if (nextAppState.match(/inactive|background/)) {
+      self.AuthDetails.setAppLoaded(false)
+    }
+
+    appState = nextAppState
+  }
+
+  const addAppStateListener = () => {
+    AppState.addEventListener('change', async state => {
+      await self.appStateListener(state)
+    })
+  }
+
+  const removeAppStateListener = () => {
+    AppState.removeEventListener('change', async state => {
+      await self.appStateListener(state)
+    })
+  }
+
+  return {
+    appStateListener,
+    addAppStateListener,
+    removeAppStateListener,
+  }
+}
+
 const ActiveTableInfoModel = types.model('ActiveTableInfo', {
   tableId: types.string,
   tableIndex: types.number,
@@ -123,7 +176,6 @@ const rootStoreViews = self => ({
     if (self.autoLogout) return 'GuestAutoLogout'
     return config.IS_RELEASE ? 'GuestLoginUsername' : 'AppDebug'
   },
-
 })
 
 export const RootStoreModel = types
@@ -131,6 +183,7 @@ export const RootStoreModel = types
   .extend(withEnvironment)
   .props(rootStoreProps)
   .views(rootStoreViews)
+  .actions(rootStoreActions)
 
 export interface RootStore extends Instance<typeof RootStoreModel> {}
 
