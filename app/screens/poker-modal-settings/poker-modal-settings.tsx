@@ -5,6 +5,7 @@ import { RangeSlider, SwipeModal } from '@components'
 import { styles } from './poker-modal-settings.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+import { Storage } from '@utils'
 
 const initialListSwitchItems = [
   { title: 'Show Hand Strength', isSelected: false },
@@ -27,6 +28,8 @@ const initialPostFlops = [
   { label: '50%', value: 20, isSelected: false },
   { label: '75%', value: 20, isSelected: false },
 ]
+
+const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
 
 export const PokerModalSettings: React.FunctionComponent = observer(() => {
   const saveEnabled = useRef(false)
@@ -62,6 +65,30 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
     return selectedItem.value
   }
 
+  const loadModalSettingsAsync = useCallback(async () => {
+    try {
+      const loadedModalSettingsData = await Storage.load(ASYNC_STORAGE_MODAL_SETTINGS, false)
+      return loadedModalSettingsData || null
+    } catch (e) {
+      return null
+    }
+  }, [])
+
+  useEffect(() => {
+    loadModalSettingsAsync().then(data => {
+      if (data) {
+        setListSwitchItems(data.listSwitchItems)
+        setPreFlop(data.preFlop)
+        setPostFlop(data.postFlop)
+      }
+    })
+  }, [loadModalSettingsAsync])
+
+  const saveModalSettings = async () => {
+    const modalSettings = { listSwitchItems, preFlop, postFlop }
+    await Storage.save(ASYNC_STORAGE_MODAL_SETTINGS, modalSettings, false)
+  }
+
   const _renderListItem = ({ item, index }) => {
     return (
       <View style={styles.ItemContainer}>
@@ -76,10 +103,12 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
   return (
     <SwipeModal
       isVisible={!!store.PokerModals.showTableSettings}
-      onBackdropPress={() => {
+      onBackdropPress={async () => {
+        saveModalSettings()
         store.PokerModals.setShowTableSettings(false)
       }}
-      onModalHide={() => {
+      onModalHide={async () => {
+        saveModalSettings()
         store.PokerModals.setShowTableSettings(false)
       }}
       showHeader={false}
