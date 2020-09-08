@@ -27,13 +27,13 @@ import { useStores } from '@models'
 // animation-winner:start(time, winners) - winnerInfo
 // animation-winner:reset() - non-stop
 
-export const useGameEvents = (index) => {
+export const useGameEvents = (ready, index) => {
 
   const store = useStores()
   const table = store.PokerTableMain.OpenTables[index]
   const eventsAttached = useRef(false)
-  const onTableReadyCallback = useRef(null)
-  const onTableEventCallback = useRef(null)
+  const onTableReadyCallback = useRef([])
+  const onTableEventCallback = useRef([])
 
   useFocusEffect(useCallback(() => {
     table && table.setVisibility(true)
@@ -44,6 +44,7 @@ export const useGameEvents = (index) => {
 
     if (tableEvents && !eventsAttached.current) {
       // console.log('[DEBUG] Attaching events: ', JSON.stringify(table.roomSpecs))
+      eventsAttached.current = true
       onTableReadyCallback.current.forEach(callback => callback(table))
       animationEvents.forEach((event) => {
         tableEvents.on(event, (params) => {
@@ -52,7 +53,6 @@ export const useGameEvents = (index) => {
           })
         })
       })
-      eventsAttached.current = true
     }
 
     if (eventsAttached.current) {

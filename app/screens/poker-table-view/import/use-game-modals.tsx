@@ -5,7 +5,7 @@ import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-
 import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-action/poker-modal-player-raise-action'
 import { PokerModalTourneyRebuy } from './../../poker-modal-tourney-rebuy/poker-modal-tourney-rebuy'
 
-export const useGameModals = (index) => {
+export const useGameModals = (ready, index) => {
 
   const store = useStores()
 

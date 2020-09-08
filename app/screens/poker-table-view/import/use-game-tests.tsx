@@ -23,13 +23,13 @@ export const useGameTests = (points, modals, events) => {
   const testBuyInModal = () => modals.testBuyInModal()
   const testUserTurnModal = () => modals.testUserTurnModal()
 
-  events.onTableReady((table) => {
-    console.log('Table: ', JSON.stringify(table.roomSpecs))
-  })
-
-  events.onTableEvent((table, event, params) => {
-    console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
-  })
+  // events.onTableReady((table) => {
+  //   console.log('Table: ', JSON.stringify(table.roomSpecs))
+  // })
+  //
+  // events.onTableEvent((table, event, params) => {
+  //   console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+  // })
 
   const renderButtons = () => (
     <View style={styles.TestsContainer}>
