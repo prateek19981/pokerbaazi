@@ -6,14 +6,14 @@ import { styles } from './poker-modal-settings.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
-const data = [
-  'Show Hand Strength',
-  'Show Stack in BB',
-  'Show Rounded Chip Stack',
-  'Auto Table Switching',
-  'Muck Hand',
-  'Sounds',
-  'Vibration',
+const initialListSwitchItems = [
+  { title: 'Show Hand Strength', isSelected: false },
+  { title: 'Show Stack in BB', isSelected: false },
+  { title: 'Show Rounded Chip Stack', isSelected: false },
+  { title: 'Auto Table Switching', isSelected: false },
+  { title: 'Muck Hand', isSelected: false },
+  { title: 'Sounds', isSelected: false },
+  { title: 'Vibration', isSelected: false },
 ]
 
 const preFlops = [
@@ -30,56 +30,27 @@ const postFlops = [
 
 export const PokerModalSettings: React.FunctionComponent = observer(() => {
   const saveEnabled = useRef(false)
-  const buttons: any = data.reduce((a, v) => {
-    a[v] = useState(false)
-    return a
-  }, {})
   const store = useStores()
   const authDetails = store.AuthDetails
+  const [listSwitchItems, setListSwitchItems] = useState(initialListSwitchItems)
   const [preFlop, setPreFlop] = useState(3)
 
   const [postFlop, setPostFlop] = useState(50)
 
-  const storeTableSettingsHandler = useCallback(async () => {
-    const tableSettings: any = {}
-    data.forEach(value => {
-      tableSettings[value] = buttons[value][0]
-    })
-    tableSettings.preFlop = preFlop
-    tableSettings.postFlop = postFlop
-    await authDetails.saveTableSettingsAsync(tableSettings)
-  }, [buttons, preFlop, postFlop, authDetails])
-
-  useEffect(() => {
-    (async () => {
-      if (store.PokerModals.showTableSettings) {
-        saveEnabled.current = true
-        const tableSettings = await authDetails.loadTableSettingsAsync()
-        if (tableSettings) {
-          data.forEach(value => {
-            buttons[value] && buttons[value][1](tableSettings[value])
-          })
-          setPostFlop(tableSettings.postFlop)
-          setPreFlop(tableSettings.preFlop)
-        }
-      } else {
-        if (saveEnabled.current) {
-          saveEnabled.current = false
-          storeTableSettingsHandler()
-        }
-      }
-    })()
-  }, [authDetails, store.PokerModals.showTableSettings, buttons, storeTableSettingsHandler])
-
-  const toggle = item => {
-    buttons[item][1](!buttons[item][0])
+  const toggle = (index, value) => {
+    const copyListSwitchItems = [...listSwitchItems]
+    copyListSwitchItems[index].isSelected = value
+    setListSwitchItems(copyListSwitchItems)
   }
 
-  const _renderListItem = ({ item }) => {
+  const _renderListItem = ({ item, index }) => {
     return (
       <View style={styles.ItemContainer}>
-        <Text style={styles.ItemText}>{item}</Text>
-        <Switch value={buttons[item][0]} onValueChange={() => toggle(item)} />
+        <Text style={styles.ItemText}>{item.title}</Text>
+        <Switch
+          value={item.isSelected}
+          onValueChange={(value) => toggle(index, value)}
+        />
       </View>
     )
   }
@@ -103,7 +74,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
         <View style={styles.ContentContainer}>
           <FlatList
             scrollEnabled={false}
-            data={data}
+            data={listSwitchItems}
             renderItem={_renderListItem}
             keyExtractor={(item, index) => index.toString()}
           />
