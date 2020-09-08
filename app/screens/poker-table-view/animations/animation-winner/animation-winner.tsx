@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { forwardRef, memo, useImperativeHandle, useMemo, useState } from 'react'
-import { Animated, Image } from 'react-native'
+import { Animated, TextInput, Image } from 'react-native'
 import AnimationWinnerProps from './animation-winner.props'
 import { styles } from './animation-winner.styles'
 import { easing, hash } from '@utils'
@@ -11,6 +11,7 @@ const MAX_RANGE = 5000
 const DURATION = 5000
 
 const DEFAULT_PARTICLE_COUNT = 30
+const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 const Winner: React.FunctionComponent<any> = memo((props) => {
   const { particleCount = DEFAULT_PARTICLE_COUNT, visible, amount, point } = props
@@ -190,7 +191,9 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
     <>
       {particles}
       {background}
-      <Animated.Text
+      <AnimatedTextInput
+        ref={amount}
+        editable={false}
         style={[styles.Container, styles.AmountText,
           {
             opacity: fadeIn,
@@ -201,22 +204,22 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
               ...textAnimatedStyles
             ]
           }]}
-      >
-        { amount }
-      </Animated.Text>
+      />
     </>
   )
 })
 
 export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = memo(forwardRef((props, ref) => {
   const { points } = props
-  const [amounts, setAmounts] = useState([])
 
   const metadata = useMemo(() => points.winner.map(
     (point, id) => ({
       id,
       point,
       visible: new Animated.Value(0),
+      amount: {
+        current: null
+      }
     })), [points])
 
   const reset = () => {
@@ -224,19 +227,20 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
       if (meta.visible) {
         meta.visible.stopAnimation()
         meta.visible.setValue(0)
+        meta.amount.current &&
+        meta.amount.current.setNativeProps({ text: `0` })
       }
     })
-    setAmounts([])
   }
 
   const start = (time, winners) => {
     const anims = []
-    const newAmount = [...amounts]
     winners.forEach((winner, index) => {
       const meta = metadata[index]
       if (meta) {
         points.shiftPoint(winner.seatId, meta.point)
-        newAmount[meta.id] = winner.amount
+        meta.amount.current &&
+        meta.amount.current.setNativeProps({ text: `${winner.amount}` })
         if (time < DURATION) {
           meta.visible.setValue(MAX_RANGE * (time / DURATION))
           anims.push(
@@ -249,7 +253,6 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
         }
       }
     })
-    setAmounts(newAmount)
     requestAnimationFrame(() => {
       Animated.parallel(anims).start()
     })
@@ -257,20 +260,14 @@ export const AnimationWinner: React.FunctionComponent<AnimationWinnerProps> = me
 
   useImperativeHandle(ref, () => ({ start, reset }))
 
-  const components = useMemo(() => {
-    return metadata.map((meta) => {
-      const amount = amounts[meta.id]
-      return (
-        <Winner
-          key={meta.id}
-          point={meta.point}
-          visible={meta.visible}
-          amount={amount}
-        />
-      )
-
-    })
-  }, [metadata, amounts])
+  const components = metadata.map((meta) => (
+    <Winner
+      key={meta.id}
+      point={meta.point}
+      visible={meta.visible}
+      amount={meta.amount}
+    />
+  ))
 
   return (<>{components}</>)
 }))
