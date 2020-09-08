@@ -97,9 +97,6 @@ export const authTableSettingsActions = (self) => ({
   loadTableSettingsAsync,
 })
 export const authActions = (self) => {
-  const setData = (data: any) => {
-    Object.keys(data).forEach(key => (self[key] = data[key]))
-  }
 
   const setLoginError = error => (self.loginError = error)
 
@@ -137,14 +134,12 @@ export const authActions = (self) => {
           yield lobbyConnector.getSocket()
           lobbyConnector.listenerCount('logout') === 0 && lobbyConnector.once('logout', () => self.eject())
 
-          self.setData({
-            sessionId: loginSocketResponse.sessionId,
-            authToken,
-            userId,
-            loginError: '',
-            isLoggedIn: true,
-            autoLogout: false,
-          })
+          self.sessionId = loginSocketResponse.sessionId
+          self.authToken = authToken
+          self.userId = userId
+          self.loginError = ''
+          self.isLoggedIn = true
+          self.autoLogout = false
         }
       } else self.setLoginError('Login failed! Please try later.')
     } catch (err) {
@@ -158,7 +153,7 @@ export const authActions = (self) => {
     const userId = userData.userId
 
     if (sessionId && userId) {
-      self.setAppLoaded(false)
+      self.isAppLoaded = false
       const lobbyConnector = getEnv(self).getLobbyConnector({
         SESSION_ID: sessionId,
         USERNAME: '',
@@ -170,28 +165,24 @@ export const authActions = (self) => {
         self.avatarId = Number(userData.avatarNumber)
         self.userLevel = userData.loyaltyLevelText
         self.userBalance = Number(userData.realTotalBalance)
-        self.setData({
-          sessionId,
-          userId: +userId,
-          loginError: '',
-          isLoggedIn: true,
-          autoLogout: false,
-          isSessionVerified: true,
-        })
-        self.setAppLoaded(true)
+        self.sessionId = sessionId
+        self.userId = +userId
+        self.loginError = ''
+        self.isLoggedIn = true
+        self.autoLogout = false
+        self.isSessionVerified = true
+        self.isAppLoaded = true
       }
 
       const errorListener = async () => {
         await removeLastUserDataAsync(SECURE_STORAGE_USER_DATA)
-        self.setAppLoaded(true)
-        self.setData({
-          sessionId: '',
-          userId: -1,
-          loginError: '',
-          isLoggedIn: false,
-          autoLogout: false,
-          isSessionVerified: true,
-        })
+        self.isAppLoaded = true
+        self.sessionId = ''
+        self.userId = -1
+        self.loginError = ''
+        self.isLoggedIn = false
+        self.autoLogout = false
+        self.isSessionVerified = true
 
         lobbyConnector.closeSocket()
         getEnv(self).removeLobbyConnector()
@@ -213,15 +204,13 @@ export const authActions = (self) => {
   })
 
   const logout = flow(function* () {
-    self.setData({
-      sessionId: '',
-      authToken: '',
-      userId: -1,
-      loginError: '',
-      isLoggedIn: false,
-      autoLogout: false,
-      isSessionVerified: true,
-    })
+    self.sessionId = ''
+    self.authToken = ''
+    self.userId = -1
+    self.loginError = ''
+    self.isLoggedIn = false
+    self.autoLogout = false
+    self.isSessionVerified = true
 
     try {
       const result = yield self.env.api.logout('')
@@ -240,14 +229,12 @@ export const authActions = (self) => {
   })
 
   const eject = flow(function* () {
-    self.setData({
-      sessionId: '',
-      authToken: '',
-      userId: -1,
-      loginError: '',
-      isLoggedIn: false,
-      autoLogout: true,
-    })
+    self.sessionId = ''
+    self.authToken = ''
+    self.userId = -1
+    self.loginError = ''
+    self.isLoggedIn = false
+    self.autoLogout = true
 
     yield removeLastUserDataAsync(SECURE_STORAGE_USER_DATA)
     // TODO: needs to be discussed.
@@ -272,7 +259,6 @@ export const authActions = (self) => {
     check,
     logout,
     eject,
-    setData,
     setLoginError,
     setAppLoaded,
   }

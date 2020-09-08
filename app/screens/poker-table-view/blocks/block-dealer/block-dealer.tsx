@@ -54,12 +54,8 @@ export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(f
     const toggle = toggleRef.current <= 1 ? 0 : 3
     if (time < DURATION) {
       if (toggleRef.current !== toggle) {
-        dealer.setValue(
-          toggle <= 1
-            ? (time / DURATION)
-            : (toggle - (1 - (time / DURATION)))
-        )
         requestAnimationFrame(() => {
+          dealer.setValue(toggle <= 1 ? (time / DURATION) : (toggle - (1 - (time / DURATION))))
           Animated.timing(dealer, {
             toValue: toggle,
             duration: DURATION - time,

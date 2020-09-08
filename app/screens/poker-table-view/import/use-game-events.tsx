@@ -45,7 +45,7 @@ export const useGameEvents = (ready, index) => {
     const tableEvents = table && table.tableEventEmitter
 
     if (tableEvents && !eventsAttached.current) {
-      // console.log('[DEBUG] Attaching events: ', JSON.stringify(table.roomSpecs))
+      console.log('[DEBUG] Attaching events: ', JSON.stringify(table.roomSpecs))
       eventsAttached.current = true
       onTableReadyCallback.current.forEach(callback => callback(table))
       animationEvents.forEach(event => {
@@ -58,7 +58,7 @@ export const useGameEvents = (ready, index) => {
     }
 
     if (eventsAttached.current) {
-      console.log('[DEBUG] Repeated useEffect for attaching events')
+      console.log('[DEBUG] Attaching events (REPEATED)')
     }
 
     return () => {
