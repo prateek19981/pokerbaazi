@@ -54,25 +54,6 @@ export const authUserDataActions = (self) => ({
   getLastPassword
 })
 
-const saveTableSettingsAsync = async (tableSettings: any) => {
-  const updatedData = await Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
-  const isTableSettingsSame = JSON.stringify(updatedData) === JSON.stringify(tableSettings)
-  if (!isTableSettingsSame) {
-    updatedData && (tableSettings = Object.assign(updatedData, tableSettings))
-    await Storage.save(ASYNC_STORAGE_TABLE_SETTINGS, tableSettings, false)
-  }
-}
-
-const loadTableSettingsAsync = async () => {
-  const loadedTableSettingsData = await Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
-  return loadedTableSettingsData || null
-}
-
-export const authTableSettingsActions = (self) => ({
-  saveTableSettingsAsync,
-  loadTableSettingsAsync,
-})
-
 export const authActions = (self) => {
 
   const setLoginError = error => (self.loginError = error)
