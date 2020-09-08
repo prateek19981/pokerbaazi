@@ -114,7 +114,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   // const points = useMemo(() => useGamePoints(8, 500), [])
 
   const points = useMemo(() => {
-    const points = useGamePoints()
+    const points = useGamePoints(true, 0)
     points.initialize(8, 500)
     return points
   }, [])

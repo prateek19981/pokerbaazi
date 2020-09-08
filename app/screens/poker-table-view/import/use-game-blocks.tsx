@@ -1,22 +1,26 @@
-import React, { useMemo, useRef } from 'react'
+import React, { useRef } from 'react'
 import { BlockDealer } from '../blocks'
 
 export const useGameBlocks = (ready, index) => {
 
   const animationDealerRef = useRef(null)
 
-  const points = useRef(null)
+  const pointsRef = useRef(null)
 
-  const renderGameBlocks = useMemo(() => {
+  const renderGameBlocks = () => {
+    requestAnimationFrame(() => {
+      animationDealerRef.current.show(0, 5)
+    })
+
     return (
       <>
-        <BlockDealer points={points.current} ref={animationDealerRef}/>
+        <BlockDealer points={pointsRef.current} ref={animationDealerRef}/>
       </>
     )
-  }, [points])
+  }
 
   const initialize = (points) => {
-    points.current = points
+    pointsRef.current = points
   }
 
   return {

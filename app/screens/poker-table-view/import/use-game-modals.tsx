@@ -1,11 +1,9 @@
 import React, { useState } from 'react'
-import { Text } from 'react-native'
 import { useStores } from '@models'
 
 import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-modal-player-action'
 import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-action/poker-modal-player-raise-action'
 import { PokerModalTourneyRebuy } from './../../poker-modal-tourney-rebuy/poker-modal-tourney-rebuy'
-import { colors } from '@theme'
 
 export const useGameModals = function(ready, index) {
 
@@ -30,13 +28,6 @@ export const useGameModals = function(ready, index) {
 
   const renderModals = () => (
     <>
-
-      <Text style={{ position: 'absolute', left: '50%', top: '50%', color: colors.palette.whiteFF }}>
-        {ready ? 'Y' : 'N'}-
-        {isUserTurnVisible ? 'Y' : 'N'}-
-        {isUserRaiseVisible ? 'Y' : 'N'}-
-        {isBuyInVisible ? 'Y' : 'N'}
-      </Text>
 
       <PokerModalPlayerAction
         tableIndex={index}

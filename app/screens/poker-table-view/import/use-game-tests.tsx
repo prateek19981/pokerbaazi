@@ -26,7 +26,7 @@ export const useGameTests = (ready, points, modals, events) => {
   // events.onTableReady((table) => {
   //   console.log('Table: ', JSON.stringify(table.roomSpecs))
   // })
-  //
+
   // events.onTableEvent((table, event, params) => {
   //   console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
   // })

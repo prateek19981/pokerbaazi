@@ -51,6 +51,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
         <View style={styles.Animations}>
           {ready && points.renderTestPoints()}
+          {ready && blocks.renderGameBlocks()}
         </View>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
