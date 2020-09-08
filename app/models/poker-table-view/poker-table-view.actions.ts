@@ -25,8 +25,8 @@ export const pokerTableViewActions = self => {
     }
   }
 
-  const setSocketConnected = (value: boolean) => {
-    self.isSocketConnected = value
+  const setConnected = (value: boolean) => {
+    self.isConnected = value
   }
 
   const populateFieldsFromResponse = (identifier: string, data: any) => {
@@ -55,15 +55,15 @@ export const pokerTableViewActions = self => {
     tableConnector.on('leaveSeat', self.setUserSeatingInfo)
 
     tableConnector.on('disconnect', () => {
-      self.setSocketConnected(false)
+      self.setConnected(false)
     })
     tableConnector.on('connected', () => {
-      !self.isSocketConnected && self.setSocketConnected(true)
+      !self.isConnected && self.setConnected(true)
     })
   })
   const init = flow(function*() {
     const socket = yield tableConnector.getSocket()
-    self.setSocketConnected(socket.connected)
+    self.setConnected(socket.connected)
     yield tableConnector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
   })
 
@@ -294,8 +294,8 @@ export const pokerTableViewActions = self => {
     }
   }
 
-  const setTableLoading = loading => {
-    self.isTableLoading = loading
+  const setTableInitialized = initialized => {
+    self.isInitialized = initialized
   }
 
   const createGameTableConnection = flow(function*(
@@ -306,7 +306,7 @@ export const pokerTableViewActions = self => {
     gameType: number,
     index: number,
   ) {
-    setTableLoading(true)
+    setTableInitialized(false)
 
     const tableConnector = self.env.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
     const tableConnectorId = tableConnector ? tableConnector.getId() : null
@@ -316,8 +316,12 @@ export const pokerTableViewActions = self => {
       yield self.initializeGameTable()
     }
 
-    setTableLoading(false)
+    setTableInitialized(true)
   })
+
+  const setDomReady = (isDomReady) => {
+    self.isDomReady = isDomReady
+  }
 
   const setVisible = (isVisible: boolean) => {
     if (isVisible !== self.isVisible) {
@@ -370,9 +374,9 @@ export const pokerTableViewActions = self => {
     createGameTableConnection,
     initializeGameTable,
     setUserSeatingInfo,
-    setSocketConnected,
+    setConnected,
     removeGameTableConnection,
-    setTableLoading,
+    setTableInitialized,
     setTableData,
     disconnectGameSocket,
     populateFieldsFromResponse,
@@ -383,5 +387,6 @@ export const pokerTableViewActions = self => {
     clearEventQueue,
     getEventEmitter,
     executeEventQueue,
+    setDomReady
   }
 }

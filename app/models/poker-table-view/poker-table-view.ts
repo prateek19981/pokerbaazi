@@ -26,9 +26,24 @@ export const PokerTableViewModel = types
     index: -1,
 
     /**
-     * Whether game table is loaded or not.
+     * Whether game table is initialized or not.
      */
-    isTableLoading: true,
+    isInitialized: false,
+
+    /**
+     * Whether socket is connected or not.
+     */
+    isConnected: false,
+
+    /**
+     * Whether table DOM is ready or not.
+     */
+    isDomReady: false,
+
+    /**
+     * Is table visible on screen.
+     */
+    isVisible: false,
 
     /**
      * Whether the table is straddle type or not.
@@ -209,21 +224,6 @@ export const PokerTableViewModel = types
      * Message after topup is successfull.
      */
     topUpMessage: types.optional(types.maybeNull(types.string), ''),
-
-    /**
-     * Whether socket is connected or not.
-     */
-    isSocketConnected: false,
-
-    /**
-     * Whether table DOM is ready or not.
-     */
-    isTableDomReady: false,
-
-    /**
-     * Is table visible on screen.
-     */
-    isVisible: false,
 
     /**
      * Table animation pending events queue.

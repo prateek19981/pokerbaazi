@@ -85,10 +85,10 @@ const App: React.FunctionComponent = observer(() => {
         rootStore.setAppLoaded(true)
         // Array.from(rootStore.PokerTableMain.OpenTables.keys()).map(async ele => {
         //   const table = rootStore.PokerTableMain.OpenTables.get(ele)
-        //   table.setSocketConnected(false)
+        //   table.setConnected(false)
         //   const tableSocket = await table.tableConnector.getSocket()
         //   if (tableSocket.connected) {
-        //     table.setSocketConnected(true)
+        //     table.setConnected(true)
         //   } else {
         //     console.warn('Unable to connect socket for game table')
         //   }
