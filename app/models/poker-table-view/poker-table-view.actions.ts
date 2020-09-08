@@ -290,9 +290,7 @@ export const pokerTableViewActions = self => {
 
   const removeGameTableConnection = () => {
     if (self.env.lobbyConnector) {
-      console.log('self.identifier', self.identifier)
       const tableConnector = self.env.lobbyConnector.getTableConnectorById(self.identifier)
-      console.log('tableconnector', tableConnector)
       if (tableConnector) {
         tableConnector.removeAllListeners()
         self.disconnectGameSocket()
