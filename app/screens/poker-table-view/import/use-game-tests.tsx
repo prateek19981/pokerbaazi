@@ -6,8 +6,10 @@ const styles = StyleSheet.create({
   TestsContainer: {
     position: 'absolute',
     bottom: 360,
-    left: 70,
-    right: 70,
+    left: '50%',
+    width: 90,
+    marginLeft: -90 / 2,
+    flexWrap: 'wrap',
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -16,7 +18,7 @@ const styles = StyleSheet.create({
   ButtonTest: {
     width: 20,
     height: 20,
-    marginBottom: 10,
+    marginVertical: 5,
     marginHorizontal: 5,
     padding: 0,
   } as ViewStyle,

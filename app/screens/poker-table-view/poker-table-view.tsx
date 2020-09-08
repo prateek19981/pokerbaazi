@@ -33,10 +33,17 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   events.onTableReady((table) => {
     if (!ready) {
+      // Update ready-state.
       setReady(true)
       setSeats(table.roomSpecs.maxSize)
+
+      // Initialize points and blocks.
       points.initialize(table.roomSpecs.maxSize, 500)
       blocks.initialize(points)
+
+      // Pre-animate every component with zero duration.
+      // This helps to avoid delay before first animation.
+      points.shiftSeats(0, 0, 0)
     }
   })
 
