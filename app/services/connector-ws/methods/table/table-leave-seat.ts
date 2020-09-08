@@ -14,12 +14,8 @@ async function leaveSeat(this: TableConnector, roomId, seatId, isButtonTriggered
       gameType: gameType,
     },
   }
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at leaveSeat: ', err)
-    return err
-  }
+
+  await this._socket.emitAsync('request', request)
 }
 
 export function userStandActionResponseHandler(response) {
@@ -30,17 +26,13 @@ export function userStandActionResponseHandler(response) {
     }
   }
 
-  const res: any = {}
-  try {
-    res.seatId = response.tableIndex
-    res.isSeated = false
-    // res.isSeatLeft = true
-    // res.caption = 'Seat Left'
-  } catch (err) {
-    console.error('Error at userStandActionResponseHandler: ', err)
-    return err
+  // res.isSeatLeft = true
+  // res.caption = 'Seat Left'
+
+  return {
+    seatId: response.tableIndex,
+    isSeated: false,
   }
-  return res
 }
 
 export default {

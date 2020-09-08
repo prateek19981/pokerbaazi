@@ -18,13 +18,8 @@ async function setRunItTwice(this: TableConnector, roomId, runItTwice, gameType)
     },
   }
 
-  try {
-    const response = await this._socket.emitAsync('request', request)
-    this.emit('showRit', extractInfo(response))
-  } catch (err) {
-    console.error('Error at setRunItTwice: ', err)
-    return err
-  }
+  const response = await this._socket.emitAsync('request', request)
+  this.emit('showRit', extractInfo(response))
 }
 
 export default {

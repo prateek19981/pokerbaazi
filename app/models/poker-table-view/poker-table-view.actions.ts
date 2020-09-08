@@ -44,11 +44,7 @@ export const pokerTableViewActions = self => {
     tableConnector = self.tableConnector
     TABLE_METHODS.events.map((event: string) => {
       tableConnector.on(event, data => {
-        try {
-          self.populateFieldsFromResponse(event, data)
-        } catch (e) {
-          console.info('Error: ', e, ' at responseHandler in poker table view for event', event)
-        }
+        self.populateFieldsFromResponse(event, data)
       })
     })
 
@@ -61,6 +57,7 @@ export const pokerTableViewActions = self => {
       !self.isConnected && self.setConnected(true)
     })
   })
+
   const init = flow(function*() {
     const socket = yield tableConnector.getSocket()
     self.setConnected(socket.connected)
@@ -255,9 +252,11 @@ export const pokerTableViewActions = self => {
       eventEmitter.emit(event.eventType, event.eventData)
     })
   }
+
   const clearEventQueue = () => {
     self.eventQueue = []
   }
+
   const getEventEmitter = () => {
     if (self.tableConnector.listeners('lastUserTurnDetails').length === 0) {
       const eventHandler = data => {
@@ -319,7 +318,7 @@ export const pokerTableViewActions = self => {
     setTableInitialized(true)
   })
 
-  const setDomReady = (isDomReady) => {
+  const setDomReady = isDomReady => {
     self.isDomReady = isDomReady
   }
 
@@ -387,6 +386,6 @@ export const pokerTableViewActions = self => {
     clearEventQueue,
     getEventEmitter,
     executeEventQueue,
-    setDomReady
+    setDomReady,
   }
 }

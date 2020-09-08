@@ -15,12 +15,8 @@ async function userSitOut(this: TableConnector, roomId, sitOut, type, gameType) 
       gameType: gameType,
     },
   }
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at userSitOut: ', err)
-    return err
-  }
+
+  await this._socket.emitAsync('request', request)
 }
 
 function sitOutResponseHandler(response) {
@@ -35,15 +31,11 @@ function sitOutResponseHandler(response) {
   }
 
   const res = {}
-  try {
-    const checkBox = response.sitOutCheckBox
-    util.sitOutParams.map(ele => {
-      res[ele] = !!checkBox[ele]
-    })
-  } catch (err) {
-    console.error('Error at sitOutResponseHandler: ', err)
-    return err
-  }
+  const checkBox = response.sitOutCheckBox
+  util.sitOutParams.map(ele => {
+    res[ele] = !!checkBox[ele]
+  })
+
   return { sitOutMap: res }
 }
 

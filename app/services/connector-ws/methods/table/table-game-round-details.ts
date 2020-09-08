@@ -18,16 +18,12 @@ function autoPotInfoResponseHandler(response) {
       potAmountListRit: [],
     }
   }
-  const res: any = {}
-  try {
-    res.totalPotAmount = response.potAmount
-    res.potAmountList = getPotAmountList(response, 'notRit')
-    res.potAmountListRit = getPotAmountList(response, 'Rit')
-  } catch (err) {
-    console.error('Error at AutoPotInfoResponseHandler: ', err)
-    return err
+
+  return {
+    totalPotAmount: response.potAmount,
+    potAmountList: getPotAmountList(response, 'notRit'),
+    potAmountListRit: getPotAmountList(response, 'Rit'),
   }
-  return res
 }
 
 function handStrengthResponseHandler(response) {
@@ -50,70 +46,43 @@ function handStrengthResponseHandler(response) {
 
   const getUserCards = id => {
     let res: any = []
-    try {
-      for (const key in Object.keys(response.otherDetails)) {
-        if (response.otherDetails[key].userId === id) {
-          const splitCards = response.otherDetails[key].playersCards.split(',')
-          res = res.concat(util.splitCardsUtil(splitCards))
-        }
+    for (const key in Object.keys(response.otherDetails)) {
+      if (response.otherDetails[key].userId === id) {
+        const splitCards = response.otherDetails[key].playersCards.split(',')
+        res = res.concat(util.splitCardsUtil(splitCards))
       }
-    } catch (err) {
-      console.error('Error at getUserCards: ', err)
-      return err
     }
+
     return res
   }
 
   const handList = []
-  try {
-    const handListUserId = response.userId && response.userId.split('|')
-    handListUserId &&
-      handListUserId.map(id => {
-        handList.push({
-          userBestHand: {
-            userCards: getUserCards(id),
-            tableCards: response.dealerWinCards ? util.getBestHandOrTableCards('tableCards', response) : null,
-            bestHandCards: response.dealerCards ? util.getBestHandOrTableCards('bestHandCards', response) : null,
-            handRank: getHandRankAndInfo('handRank'),
-            handInfo: getHandRankAndInfo('handInfo'),
-          },
-        })
+  const handListUserId = response.userId && response.userId.split('|')
+  handListUserId &&
+    handListUserId.map(id => {
+      handList.push({
+        userBestHand: {
+          userCards: getUserCards(id),
+          tableCards: response.dealerWinCards ? util.getBestHandOrTableCards('tableCards', response) : null,
+          bestHandCards: response.dealerCards ? util.getBestHandOrTableCards('bestHandCards', response) : null,
+          handRank: getHandRankAndInfo('handRank'),
+          handInfo: getHandRankAndInfo('handInfo'),
+        },
       })
-  } catch (err) {
-    console.error('Error at handStrengthResponseHandler: ', err)
-    return err
-  }
+    })
 
   res.userBestHand = handList
   return res
 }
 
 function dealerCardsInfoResponseHandler(response) {
-  if (!response) {
-    return []
-  }
+  if (!response) return []
+
   let resp = []
-  try {
-    const splitCards = response.dealerCards.split(',')
-    const array = util.splitCardsUtil(splitCards)
-    resp = resp.concat(array)
-    // splitCards.map((ele, index) => {
-    //   if (index === 2) {
-    //     res.flop = resp
-    //     resp = []
-    //   }
-    //   if (index === 3) {
-    //     res.turn = resp
-    //     resp = []
-    //   }
-    //   if (index === 4) {
-    //     res.river = resp
-    //   }
-    // })
-  } catch (err) {
-    console.error('Error at dealerCardsInfoResponseHandler: ', err)
-    return err
-  }
+  const splitCards = response.dealerCards.split(',')
+  const array = util.splitCardsUtil(splitCards)
+  resp = resp.concat(array)
+
   return { cards: resp }
 }
 

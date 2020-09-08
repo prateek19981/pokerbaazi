@@ -44,14 +44,9 @@ async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoB
     },
   }
 
-  try {
-    const response = await this._socket.emitAsync('request', request)
-    this.emit('userJoinGame', getSeatInfo(response.classObj))
-    this.emit('joinedTableInfo', getTableJoinInfo(response.classObj))
-  } catch (err) {
-    console.error('Error at joinGame: ', err)
-    return err
-  }
+  const response = await this._socket.emitAsync('request', request)
+  this.emit('userJoinGame', getSeatInfo(response.classObj))
+  this.emit('joinedTableInfo', getTableJoinInfo(response.classObj))
 }
 
 function userJoinActionResponseHandler(data) {

@@ -14,12 +14,7 @@ async function joinWaitingList(this: TableConnector, roomId, add, gameType) {
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at joinWaitingList: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 function waitingListResponseHandler(response) {
@@ -31,19 +26,13 @@ function waitingListResponseHandler(response) {
       waitListSize: -1,
     }
   }
-  const res: any = {}
-  try {
-    res.userPosition = Number(response.waitListUsersPosition)
-      ? Object.keys(response.waitListUsersPosition)[0]
-      : null
-    res.userJoinedWaitingList = response.waitingListButton
-    res.showJoinWaitListButton = response.joinWaitListButton
-    res.waitListSize = Object.keys(response.waitListUsersPosition).length
-  } catch (err) {
-    console.error('Error at waitingListResponseHandler: ', err)
-    return err
+
+  return {
+    userPosition: Number(response.waitListUsersPosition) ? Object.keys(response.waitListUsersPosition)[0] : null,
+    userJoinedWaitingList: response.waitingListButton,
+    showJoinWaitListButton: response.joinWaitListButton,
+    waitListSize: Object.keys(response.waitListUsersPosition).length,
   }
-  return res
 }
 
 export default {

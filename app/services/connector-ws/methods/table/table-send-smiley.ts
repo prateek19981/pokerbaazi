@@ -14,12 +14,7 @@ async function sendSmiley(this: TableConnector, roomId, smileyId, gameType) {
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at sendSmiley: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 function smileyResponseHandler(response) {
@@ -30,15 +25,10 @@ function smileyResponseHandler(response) {
     }
   }
 
-  const res: any = {}
-  try {
-    res.smileyId = Number(response.smilyId)
-    res.smileySeatId = response.tableIndex
-  } catch (err) {
-    console.error('Error at smileyResponseHandler: ', err)
-    return err
+  return {
+    smileyId: Number(response.smilyId),
+    smileySeatId: response.tableIndex,
   }
-  return res
 }
 
 export default {

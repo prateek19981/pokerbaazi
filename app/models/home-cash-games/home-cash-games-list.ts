@@ -26,7 +26,6 @@ export const HomeCashGamesGroupsListModel = types
       self.filterDetails.sortList(filteredListData)
       return filteredListData
     },
-
   }))
   .actions(self => {
     const setList = list => {
@@ -59,16 +58,9 @@ export const HomeCashGamesGroupsListModel = types
         }
       }
 
-      try {
-        self.env.lobbyConnector.once('cashGameGroupListResponse', listener)
-        self.env.lobbyConnector.on('refreshCashGameGroup', listener)
-        yield fetch()
-      } catch (err) {
-        console.error('Error at getCashGameGroupList: ', err)
-        self.isTimeoutError = true
-        self.isLoading = false
-        unsubscribe()
-      }
+      self.env.lobbyConnector.once('cashGameGroupListResponse', listener)
+      self.env.lobbyConnector.on('refreshCashGameGroup', listener)
+      yield fetch()
 
       return unsubscribe
     })

@@ -1,15 +1,6 @@
 import { TableConnector } from '../../connector'
 
-async function updatePlayerNotes(
-  this: TableConnector,
-  userName,
-  roomId,
-  message,
-  color,
-  type,
-  gameType,
-  clickAction,
-) {
+async function updatePlayerNotes(this: TableConnector, userName, roomId, message, color, type, gameType, clickAction) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -28,12 +19,7 @@ async function updatePlayerNotes(
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at userPlayedTable: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 export function playerNotesResponseHandler(response) {
@@ -44,15 +30,10 @@ export function playerNotesResponseHandler(response) {
     }
   }
 
-  const res: any = {}
-  try {
-    res.notes = response.message
-    res.isSuccess = response.success
-  } catch (err) {
-    console.error('Error at updatePlayerNotes', err)
-    return err
+  return {
+    notes: response.message,
+    isSuccess: response.success,
   }
-  return res
 }
 
 export default {

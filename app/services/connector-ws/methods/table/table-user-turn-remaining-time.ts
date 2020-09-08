@@ -1,37 +1,4 @@
-export function timeRemainResponseHandler(response) {
-  if (!response) return null
-  const res: any = {}
-
-  function getUserTurnOptions() {
-    const actionList = response.showList
-    const showList: any = {}
-    showList.callAmount = response.callAmount
-    showList.fold = actionList.fold
-    showList.check = actionList.check
-    if (actionList.raised) {
-      showList.raised = { min: actionList.scrollMinVal, max: actionList.scrollMaxVal }
-    } else showList.raised = null
-    return showList
-  }
-
-  function getTimerName() {
-    if (response.extraTime) return 'ExtraTime'
-    else if (response.disconnectExtraTime) return 'DisconnectedTime'
-    else return 'TurnTime'
-  }
-
-  try {
-    res.seatId = response.tableIndex + ''
-    res.totalValue = response.totalTimerValue
-    res.timerName = getTimerName()
-    res.time = response.timeCounter
-    if (response.playing) res.userTurnOptions = getUserTurnOptions()
-  } catch (e) {
-    console.info('Error: ', e, ' at timeRemainResponseHandler')
-  }
-
-  return res
-}
+import * as util from '../../utils/util-functions'
 
 const userTurnResponseHandler = response => {
   if (!response) return {}
@@ -46,7 +13,7 @@ export default {
   triggerAction: 'TimeRemainResponse',
   responseHandlers: [
     {
-      processMethod: timeRemainResponseHandler,
+      processMethod: util.timeRemainResponseHandler,
       mobxEventName: 'showSpinner',
     },
     {

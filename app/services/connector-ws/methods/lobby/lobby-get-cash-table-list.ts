@@ -41,13 +41,8 @@ async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coin
     },
   }
 
-  try {
-    const response = await this._socket.emitAsync('request', request)
-    this.emit('cashGameTableListResponse', parseCashGameTableDetails(response))
-  } catch (err) {
-    console.error('Error at getCashGameTableList: ', err)
-    return err
-  }
+  const response = await this._socket.emitAsync('request', request)
+  this.emit('cashGameTableListResponse', parseCashGameTableDetails(response))
 }
 
 export default {

@@ -47,13 +47,8 @@ async function getUserStatistics(this: TableConnector, roomId, gameType) {
     },
   }
 
-  try {
-    const response = await this._socket.emitAsync('request', request)
-    this.emit('userStatistics', getUserStatisticsData(response.classObj))
-  } catch (err) {
-    console.error('Error at getUserStatistics: ', err)
-    return err
-  }
+  const response = await this._socket.emitAsync('request', request)
+  this.emit('userStatistics', getUserStatisticsData(response.classObj))
 }
 
 export default {

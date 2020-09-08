@@ -26,6 +26,7 @@ function getSuite(suite: string) {
 
 export function splitCardsUtil(splitCards) {
   if (!splitCards) return null
+
   const res = []
   splitCards.map(ele => {
     if (ele === 'card_back') {
@@ -45,33 +46,30 @@ export const getUserCards = data => {
   if (!data) return null
   const res: any = {}
   let resp = []
-  try {
-    const splitCards = data.split(',')
-    splitCards.map((ele, index) => {
-      if (ele === 'card_back') {
-        const cards = ele.split('_')
-        resp.push('CB') // CB = Card_BACK
-      } else {
-        const cards = ele.split('_')
-        const suite = getSuite(cards[0])
-        const rank = Number(cards[1]) > 10 ? inRank(cards[1]) : cards[1]
-        resp.push(rank + suite)
-        if (index === 2) {
-          res.flop = resp
-          resp = []
-        }
-        if (index === 3) {
-          res.turn = resp
-          resp = []
-        }
-        if (index === 4) {
-          res.river = resp
-        }
+
+  const splitCards = data.split(',')
+  splitCards.map((ele, index) => {
+    if (ele === 'card_back') {
+      const cards = ele.split('_')
+      resp.push('CB') // CB = Card_BACK
+    } else {
+      const cards = ele.split('_')
+      const suite = getSuite(cards[0])
+      const rank = Number(cards[1]) > 10 ? inRank(cards[1]) : cards[1]
+      resp.push(rank + suite)
+      if (index === 2) {
+        res.flop = resp
+        resp = []
       }
-    })
-  } catch (e) {
-    console.error(e)
-  }
+      if (index === 3) {
+        res.turn = resp
+        resp = []
+      }
+      if (index === 4) {
+        res.river = resp
+      }
+    }
+  })
 
   return { dealerCards: res }
 }
@@ -86,39 +84,15 @@ export const getDealer = res => {
   return null
 }
 
-export const getTableChips = res => {
-  if (!res) return []
-  const chipsInfo = []
-  for (const value in Object.values(res)) {
-    if (res[value].betAmount && res[value].betAmount > 0) {
-      chipsInfo.push({
-        seatId: Number(res[value].tableIndex),
-        amount: res[value].betAmount,
-      })
-    }
-  }
-  return chipsInfo
-}
-
-function compare(a, b) {
-  if (a.seatId < b.seatId) {
-    return -1
-  }
-  if (a.seatId > b.seatId) {
-    return 1
-  }
-  return 0
-}
-
 export const getSeatInfo = res => {
   res = res.details
   if (!res) return []
   const seatInfo = []
 
   function getCaption(res, status) {
-    if (status === 1) return 'WaitForBB'
+    if (status === 1) return 'waitingForBB'
     else if (status === 2) return 'disconnected'
-    else if (status === 3) return 'sitOut'
+    else if (status === 3) return 'sittingOut'
     return null
   }
 
@@ -136,7 +110,7 @@ export const getSeatInfo = res => {
     })
   }
 
-  return { seatInfoDataList: seatInfo.sort(compare) }
+  return { seatInfoDataList: seatInfo }
 }
 
 export function actionTotalPotResponseHandler(response) {
@@ -145,13 +119,10 @@ export function actionTotalPotResponseHandler(response) {
       totalPotAmount: -1,
     }
   }
-  const res: any = {}
-  try {
-    res.totalPotAmount = response.potAmount
-  } catch (e) {
-    console.error('Error at actionTotalPotResponseHandler', e)
+
+  return {
+    totalPotAmount: response.potAmount,
   }
-  return res
 }
 
 export function actionSeatResponseHandler(response) {
@@ -167,17 +138,15 @@ export function actionSeatResponseHandler(response) {
     }
   }
 
-  const res: any = {}
-  try {
-    res.seatId = response.tableIndex
-    res.lastUserTurnAction = response.actionPerformed
-    res.userChips = Number(response.tempBetBalance)
-    res.betAmount = response.betAmount
-    res.userName = response.userName
-  } catch (e) {
-    console.error('Error at actionSeatResponseHandler', e)
+  return {
+    currentUserActionInfo: {
+      seatId: response.tableIndex,
+      lastUserTurnAction: response.actionPerformed,
+      userChips: Number(response.tempBetBalance),
+      betAmount: response.betAmount,
+      userName: response.userName,
+    },
   }
-  return { currentUserActionInfo: res }
 }
 
 export function actionAdvanceResponseHandler(response) {
@@ -188,19 +157,14 @@ export function actionAdvanceResponseHandler(response) {
     }
   }
 
-  const res: any = {}
-  try {
-    res.advanceActionId = null
-    res.userTurnOptions = {}
-  } catch (e) {
-    console.error('Error at actionAdvanceResponseHandler', e)
+  return {
+    advanceActionId: null,
+    userTurnOptions: {},
   }
-  return res
 }
 
 export function timeRemainResponseHandler(response) {
   if (!response) return null
-  // If the user gets extra time that will also comes through TimerRemainResponse and in that response, param extraTime will be true
   const res: any = {}
 
   function getUserTurnOptions() {
@@ -221,30 +185,23 @@ export function timeRemainResponseHandler(response) {
     else return 'TurnTime'
   }
 
-  try {
-    res.seatId = response.tableIndex + ''
-    res.turnTime = response.totalTimerValue
-    res.timerName = getTimerName()
-    res.time = response.timeCounter
-    if (response.playing) res.userTurnOptions = getUserTurnOptions()
-  } catch (e) {
-    console.info('Error: ', e, ' at timeRemainResponseHandler')
-  }
+  res.seatId = response.tableIndex + ''
+  res.totalValue = response.totalTimerValue
+  res.timerName = getTimerName()
+  res.time = response.timeCounter
+  if (response.playing) res.userTurnOptions = getUserTurnOptions()
 
   return res
 }
 
 export const getBestHandOrTableCards = (identifier, response) => {
   let res = []
-  try {
-    const splitCards =
-      identifier === 'bestHandCards'
-        ? response.dealerWinCards && response.dealerWinCards.split(',')
-        : response.dealerCards && response.dealerCards.split(',')
-    const cards = splitCardsUtil(splitCards)
-    res = cards ? res.concat(cards) : null
-  } catch (e) {
-    console.error('Error at getBestHandOrTableCards for', identifier, ':', e)
-  }
+  const splitCards =
+    identifier === 'bestHandCards'
+      ? response.dealerWinCards && response.dealerWinCards.split(',')
+      : response.dealerCards && response.dealerCards.split(',')
+  const cards = splitCardsUtil(splitCards)
+  res = cards ? res.concat(cards) : null
+
   return res
 }

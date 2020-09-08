@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { Animated, Text, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors } from '@theme'
@@ -164,7 +164,7 @@ export interface PlayerPoints {
   dealer: AnimatedPoint[],
 }
 
-export const useGamePoints = (ready): PlayerPoints => {
+export const useGamePoints = (ready, index): PlayerPoints => {
 
   const PI = Math.PI
 
@@ -175,7 +175,9 @@ export const useGamePoints = (ready): PlayerPoints => {
     y: new Animated.Value(30),
   }
 
-  const result: PlayerPoints = {
+  const result = useRef([]).current
+
+  result[index] = {
 
     initialize: (numberOfSeats, numberOfPoints) => {},
     shiftSeats: (seatId, startTimeOffset, animationDuration) => {},
@@ -196,18 +198,18 @@ export const useGamePoints = (ready): PlayerPoints => {
 
   }
 
-  const playerImages = []
-  const playerBadges = []
-  const playerCards = []
-  const playerChips = []
-
-  const timing = []
-  const winner = []
-  const dealer = []
+  // const playerImages = []
+  // const playerBadges = []
+  // const playerCards = []
+  // const playerChips = []
+  //
+  // const timing = []
+  // const winner = []
+  // const dealer = []
 
   const initialize = (numberOfSeats = 8, numberOfPoints = 500) => {
 
-    console.log('Initializing use-game-points: ', numberOfSeats, numberOfPoints)
+    // console.log('Initializing use-game-points: ', numberOfSeats, numberOfPoints)
 
     const { points, layout } = getEllipsePoints(145, 140, 150, 140, 200, Device.tableHeight / 600, numberOfPoints)
     const pointsFactor = numberOfPoints / 1000
@@ -309,13 +311,13 @@ export const useGamePoints = (ready): PlayerPoints => {
         const playerChipsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerChipsAngle, PI / 180)), chipsDistanceFromImage))
         const playerChipsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerChipsAngle, PI / 180)), -chipsDistanceFromImage))
 
-        result.playerImages.push({ x: playerImageX, y: playerImageY })
-        result.playerBadges.push({ x: playerBadgeX, y: playerBadgeY })
-        result.playerCards.push({ x: playerCardsX, y: playerCardsY })
-        result.playerChips.push({ x: playerChipsX, y: playerChipsY })
+        result[index].playerImages.push({ x: playerImageX, y: playerImageY })
+        result[index].playerBadges.push({ x: playerBadgeX, y: playerBadgeY })
+        result[index].playerCards.push({ x: playerCardsX, y: playerCardsY })
+        result[index].playerChips.push({ x: playerChipsX, y: playerChipsY })
       }
 
-      result.shiftSeats = shiftSeats
+      result[index].shiftSeats = shiftSeats
     }
 
     const createFloatingPositions = () => {
@@ -376,84 +378,84 @@ export const useGamePoints = (ready): PlayerPoints => {
         }
       }
 
-      result.timing.push(points[0].point) // timing1
-      result.winner.push(points[1].point) // winner1
-      result.winner.push(points[2].point) // winner2
-      result.winner.push(points[3].point) // winner3
-      result.dealer.push(points[4].point) // dealer1
-      result.dealer.push(points[5].point) // dealer2
+      result[index].timing.push(points[0].point) // timing1
+      result[index].winner.push(points[1].point) // winner1
+      result[index].winner.push(points[2].point) // winner2
+      result[index].winner.push(points[3].point) // winner3
+      result[index].dealer.push(points[4].point) // dealer1
+      result[index].dealer.push(points[5].point) // dealer2
 
-      result.shiftPoint = shiftPoint
-    }
-
-    const renderTestPoints = function(this: PlayerPoints) {
-
-      console.log('renderTestPoints', this)
-
-      const baseStyle: ViewStyle = {
-        position: 'absolute',
-        width: 16 * Device.tableScale,
-        height: 16 * Device.tableScale,
-        borderRadius: 16 * Device.tableScale,
-        marginLeft: -8 * Device.tableScale + Device.tableWidth / 2,
-        marginTop: -8 * Device.tableScale + Device.tableHeight / 2,
-        backgroundColor: colors.palette.whiteFF,
-        alignItems: 'center',
-      }
-
-      const textStyle: TextStyle = {
-        lineHeight: 16,
-        fontSize: 12,
-        textAlign: 'center',
-      }
-
-      const colorMap = [
-        { color: '#cacfd2', points: this.playerImages },
-        { color: '#58d68d', points: this.playerBadges },
-        { color: '#dc7633', points: this.playerCards },
-        { color: '#5dade2', points: this.playerChips },
-        {
-          color: '#d4ac0d',
-          points: [
-            ...this.timing,
-            ...this.winner,
-            ...this.dealer,
-          ],
-        },
-      ]
-
-      const points = []
-
-      colorMap.map((group, i) =>
-        group.points.map((point, j) => points.push(
-          <Animated.View
-            key={`test-point-${i}-${j}`}
-            style={[baseStyle, {
-              backgroundColor: group.color,
-              transform: [
-                { translateX: point.x },
-                { translateY: point.y },
-              ],
-            }]}
-          >
-            <Text style={textStyle}>{j}</Text>
-          </Animated.View>),
-        ),
-      )
-
-      return <>{points}</>
-
+      result[index].shiftPoint = shiftPoint
     }
 
     createSeatBoundPositions()
 
     createFloatingPositions()
 
-    result.renderTestPoints = renderTestPoints
+  }
+
+  const renderTestPoints = function(this: PlayerPoints) {
+
+    // console.log('renderTestPoints')
+
+    const baseStyle: ViewStyle = {
+      position: 'absolute',
+      width: 16 * Device.tableScale,
+      height: 16 * Device.tableScale,
+      borderRadius: 16 * Device.tableScale,
+      marginLeft: -8 * Device.tableScale + Device.tableWidth / 2,
+      marginTop: -8 * Device.tableScale + Device.tableHeight / 2,
+      backgroundColor: colors.palette.whiteFF,
+      alignItems: 'center',
+    }
+
+    const textStyle: TextStyle = {
+      lineHeight: 16,
+      fontSize: 12,
+      textAlign: 'center',
+    }
+
+    const colorMap = [
+      { color: '#cacfd2', points: this.playerImages },
+      { color: '#58d68d', points: this.playerBadges },
+      { color: '#dc7633', points: this.playerCards },
+      { color: '#5dade2', points: this.playerChips },
+      {
+        color: '#d4ac0d',
+        points: [
+          ...this.timing,
+          ...this.winner,
+          ...this.dealer,
+        ],
+      },
+    ]
+
+    const points = []
+
+    colorMap.map((group, i) =>
+      group.points.map((point, j) => points.push(
+        <Animated.View
+          key={`test-point-${i}-${j}`}
+          style={[baseStyle, {
+            backgroundColor: group.color,
+            transform: [
+              { translateX: point.x },
+              { translateY: point.y },
+            ],
+          }]}
+        >
+          <Text style={textStyle}>{j}</Text>
+        </Animated.View>),
+      ),
+    )
+
+    return <>{points}</>
 
   }
 
-  result.initialize = initialize
+  result[index].initialize = initialize
 
-  return result
+  result[index].renderTestPoints = renderTestPoints
+
+  return result[index]
 }

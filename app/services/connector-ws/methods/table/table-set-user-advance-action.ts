@@ -15,12 +15,7 @@ async function setUserAdvanceAction(this: TableConnector, roomId, checkKey, betA
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at setUserAdvanceAction: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 export default {

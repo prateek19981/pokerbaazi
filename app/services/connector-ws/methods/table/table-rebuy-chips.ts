@@ -13,12 +13,7 @@ async function reBuyChips(this: TableConnector, roomId, gameType) {
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at reBuyChips: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 export default {

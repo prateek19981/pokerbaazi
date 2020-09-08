@@ -25,13 +25,8 @@ async function getUserTopUpAvailability(this: TableConnector, roomId, index, ove
     },
   }
 
-  try {
-    const response = await this._socket.emitAsync('request', request)
-    this.emit('topUpAvailability', getTopUpAvailabilityData(response.classObj))
-  } catch (err) {
-    console.error('Error at getUserTopUpAvailability: ', err)
-    return err
-  }
+  const response = await this._socket.emitAsync('request', request)
+  this.emit('topUpAvailability', getTopUpAvailabilityData(response.classObj))
 }
 
 export default {

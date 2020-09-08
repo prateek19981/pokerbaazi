@@ -14,26 +14,22 @@ function startGameResponseHandler(response) {
   const res: any = {}
   // res.straddleSeatId = -1
 
-  try {
-    for (const entries in Object.keys(response.details)) {
-      if (response.details[entries].d === true) {
-        res.dealerSeatId = response.details[entries].tableIndex
-      }
-      if (response.details[entries].sb === true) {
-        res.smallBlindSeatId = response.details[entries].tableIndex
-      }
-      if (response.details[entries].bb === true) {
-        res.bigBlindSeatId = response.details[entries].tableIndex
-      }
-      if (response.details[entries].straddle === true) {
-        res.straddleSeatId = response.details[entries].tableIndex
-      }
+  for (const entries in Object.keys(response.details)) {
+    if (response.details[entries].d === true) {
+      res.dealerSeatId = response.details[entries].tableIndex
     }
-    res.isPlaying = true
-  } catch (err) {
-    console.error('Error at startGameResponseHandler: ', err)
-    return err
+    if (response.details[entries].sb === true) {
+      res.smallBlindSeatId = response.details[entries].tableIndex
+    }
+    if (response.details[entries].bb === true) {
+      res.bigBlindSeatId = response.details[entries].tableIndex
+    }
+    if (response.details[entries].straddle === true) {
+      res.straddleSeatId = response.details[entries].tableIndex
+    }
   }
+  res.isPlaying = true
+
   return res
 }
 

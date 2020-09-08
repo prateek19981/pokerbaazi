@@ -14,13 +14,8 @@ async function setStraddle(this: TableConnector, roomId, straddle, gameType) {
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-    this.emit('straddle', { straddle: true })
-  } catch (err) {
-    console.error('Error at setStraddle: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
+  this.emit('straddle', { straddle: true })
 }
 
 export default {

@@ -14,12 +14,7 @@ async function reBuyAvailability(this: TableConnector, roomId, gameType, tableIn
     },
   }
 
-  try {
-    await this._socket.emitAsync('request', request)
-  } catch (err) {
-    console.error('Error at reBuyAvailability: ', err)
-    return err
-  }
+  await this._socket.emitAsync('request', request)
 }
 
 export default {
