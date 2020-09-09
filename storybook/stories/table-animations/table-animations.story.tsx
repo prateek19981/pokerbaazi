@@ -12,7 +12,7 @@ import {
   BlockTiming,
   BlockWinner,
 } from '../../../app/screens/poker-table-view/blocks'
-import { initPoints, useGamePoints } from '../../../app/screens/poker-table-view/import/use-game-points'
+import { setSeats, useGamePoints } from '../../../app/screens/poker-table-view/import/use-game-points'
 
 import { styles } from './table-animations.styles'
 import { Device } from '@utils'
@@ -91,23 +91,18 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
   const [ready, setReady] = useState(false)
   const [seats, setSeats] = useState(0)
+  const [cards, setCards] = useState(2) 
   const points = useGamePoints(ready, 1)
 
   useEffect(() => {
     if (!ready) {
 
-      // Initialize points and blocks.
-      // points.initialize(table.roomSpecs.maxSize, 500)
-      // blocks.initialize(points)
-      initPoints(points)
+      points.initialize(8, 500)
+      points.shiftSeats(0, 0, 0)
 
-      // Pre-animate every component with zero duration.
-      // This helps to avoid delay before first animation.
-      points.current.shiftSeats(0, 0, 0)
-
-      // Update ready-state.
       setReady(true)
       setSeats(8)
+      setCards(8)
 
     }
   }, [points, ready])
@@ -193,37 +188,37 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     <View style={styles.Container}>
       <View style={styles.Content}>
         <BlockDealCards
-          points={points.current}
+          points={points}
           numberOfSeats={8}
           numberOfCards={2}
           ref={ref => (dealCardsRef = ref)}
         />
         <BlockMoveChips
           ref={chipRef}
-          points={points.current}
+          points={points}
         />
         <BlockOpenCards ref={cardsBetRef}/>
         <BlockWinner
           ref={winnerRefs}
-          points={points.current}
+          points={points}
         />
         <BlockPlayerImage
           ref={playerImageRef}
-          points={points.current}
+          points={points}
           onPress={(seatId) => onChangeUser(0, seatId, userInfo)}
         />
         <BlockPlayerBadge
           ref={playerBadgeRef}
-          points={points.current}
+          points={points}
           onPress={(seatId) => onChangeUser(0, seatId, null)}
         />
         <BlockTiming
           ref={spinnerRef}
-          points={points.current}
+          points={points}
         />
         <BlockDealer
           ref={dealerRef}
-          points={points.current}
+          points={points}
         />
       </View>
       <View style={styles.Buttons}>
