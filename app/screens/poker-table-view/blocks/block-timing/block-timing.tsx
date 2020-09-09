@@ -116,7 +116,7 @@ export const BlockTiming: React.FunctionComponent<Props> = memo(forwardRef((prop
   const ten = (key) => Array(10).fill(0)
     .map((_, number) => (
       <View key={`${key}-${number}`} style={styles.TimerNumber}>
-        <Text style={styles.ProgressNumber} key={number} >{number}</Text>
+        <Text style={styles.TimerText} key={number} >{number}</Text>
       </View>
     ))
 

@@ -12,17 +12,11 @@ export const styles = StyleSheet.create({
     opacity: 0.4,
     position: 'absolute',
     width: 48,
+    zIndex: 1.2,
   } as ViewStyle,
 
-  ProgressNumber: {
-    color: colors.palette.white,
-    fontSize: 30,
-    fontWeight: '700',
-    position: 'absolute',
-    zIndex: 100,
-  } as TextStyle,
-
   SpinnerContainer: {
+    zIndex: 1.2,
     alignItems: 'center',
     borderRadius: seatAvatarRadius / 2,
     height: seatAvatarRadius,
@@ -39,13 +33,8 @@ export const styles = StyleSheet.create({
     width: 60,
     left: -30 * Device.tableScale + Device.tableWidth / 2,
     top: -30 * Device.tableScale + Device.tableHeight / 2,
+    zIndex: 1.2,
   } as ViewStyle,
-
-  ProgressContainer: {
-    position: 'absolute',
-    right: 5,
-    top: 70,
-  } as ImageStyle,
 
   ProgressImage: {
     height: 120,
@@ -62,12 +51,20 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
     borderRadius: seatAvatarRadius / 2,
     position: 'absolute',
-    left: -17 * Device.tableScale + Device.tableWidth / 2,
+    left: -13 * Device.tableScale + Device.tableWidth / 2,
     top: -15 * Device.tableScale + Device.tableHeight / 2,
+    zIndex: 1.3,
   },
   TimerNumber: {
     height: 30,
-    width: 20,
+    width: 13,
     justifyContent: 'center'
-  }
+  },
+  TimerText: {
+    color: colors.palette.white,
+    fontSize: 25,
+    fontWeight: '700',
+    position: 'absolute',
+    zIndex: 1.3,
+  } as TextStyle,
 })
