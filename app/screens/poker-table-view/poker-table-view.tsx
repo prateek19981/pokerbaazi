@@ -8,6 +8,10 @@ import { colors, Icon } from '@theme'
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
 
+import { useGameModals } from './import/use-game-modals'
+import { useGamePoints } from './import/use-game-points'
+import { useGameTests } from './import/use-game-tests'
+
 import {
   BlockDealCards,
   BlockDealer,
@@ -19,19 +23,21 @@ import {
   BlockWinner,
 } from './blocks'
 
-import { useGameModals } from './import/use-game-modals'
-import { useGamePoints } from './import/use-game-points'
-import { useGameTests } from './import/use-game-tests'
-
 export interface PokerTableViewProps {
   tableTabIndex: number
 }
+
+/**
+ * Game table initialization phases:
+ *
+ *   1.
+ */
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
   const { tableTabIndex } = props
 
-  const refs = {
+  const blocks = {
     dealCards: useRef(null),
     moveChips: useRef(null),
     openCards: useRef(null),
@@ -59,27 +65,27 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const onTableEvent = (event, params) => {
 
     // - seatInfo
-    // animation-deal-cards:dealCards(time, seatIndices, cards, user: {seatId, cards: []}) - dealCards
-    // animation-deal-cards:openCards(time, userPositionId, cards) - autoMuckCards + winnerInfo
-    // animation-deal-cards:removeCards(userPositionId) - leaveSeat
-    // animation-deal-cards:resetCards() - resetGameTable
-    // animation-dealer:show(time, seatId) - gameInitData
-    // animation-dealer:hide(time, callback) - always visible
-    // animation-move-chips:betChips(time, seats) - betChips
-    // animation-move-chips:collectChips(time) - collectTableChips
-    // animation-move-chips:winChips(time, seats, stackIndex) - winnerBalance or winnerInfo (seatId)
-    // animation-open-cards:openCards(time, cards) - revealCards
-    // animation-open-cards:highlightCards(time, cards) - winnerInfo:bestHandCards
-    // animation-open-cards:reset(time) - resetGameTable
-    // animation-player-badge:setUser(time, seatId, userInfo: { avatarId: number, avatarImage: string }) - userJoinGame
-    // animation-player-badge:setStatus(time, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') - playerStateChange
-    // animation-player-badge:setTurn(time, turn: 'call' | 'fold' | 'raise' | 'allin') - lastUserTurnDetails
-    // animation-player-image:setUser(time, userInfo: { avatarId: number, avatarImage: string }) - userJoinGame
-    // animation-player-image:setStatus(time, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') - playerStateChange
-    // animation-timing:showTiming(time, userPositionId, seconds) - showSpinner
-    // animation-timing:abort() - stopSpinner
-    // animation-winner:start(time, winners) - winnerInfo
-    // animation-winner:reset() - non-stop
+    // block-deal-cards:dealCards(time, seatIndices, cards, user: {seatId, cards: []}) - dealCards
+    // block-deal-cards:openCards(time, userPositionId, cards) - autoMuckCards + winnerInfo
+    // block-deal-cards:removeCards(userPositionId) - leaveSeat
+    // block-deal-cards:resetCards() - resetGameTable
+    // block-dealer:show(time, seatId) - gameInitData
+    // block-dealer:hide(time, callback) - always visible
+    // block-move-chips:betChips(time, seats) - betChips
+    // block-move-chips:collectChips(time) - collectTableChips
+    // block-move-chips:winChips(time, seats, stackIndex) - winnerBalance or winnerInfo (seatId)
+    // block-open-cards:openCards(time, cards) - revealCards
+    // block-open-cards:highlightCards(time, cards) - winnerInfo:bestHandCards
+    // block-open-cards:reset(time) - resetGameTable
+    // block-player-badge:setUser(time, seatId, userInfo: { avatarId: number, avatarImage: string }) - userJoinGame
+    // block-player-badge:setStatus(time, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') - playerStateChange
+    // block-player-badge:setTurn(time, turn: 'call' | 'fold' | 'raise' | 'allin') - lastUserTurnDetails
+    // block-player-image:setUser(time, userInfo: { avatarId: number, avatarImage: string }) - userJoinGame
+    // block-player-image:setStatus(time, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') - playerStateChange
+    // block-timing:showTiming(time, userPositionId, seconds) - showSpinner
+    // block-timing:abort() - stopSpinner
+    // block-winner:start(time, winners) - winnerInfo
+    // block-winner:reset() - non-stop
 
     console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
 
@@ -91,11 +97,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       const seatInfo = params.seatInfoDataList
 
       seatInfo.forEach((user) => {
-        refs.playerImage.current.setUser(null, user.seatId, user)
-        refs.playerBadge.current.setUser(null, user.seatId, user)
+        blocks.playerImage.current.setUser(null, user.seatId, user)
+        blocks.playerBadge.current.setUser(null, user.seatId, user)
       })
 
-      refs.dealCards.current.dealCards(null, seatIds, seatInfo)
+      blocks.dealCards.current.dealCards(null, seatIds, seatInfo)
 
     }
 
@@ -154,14 +160,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const renderGameBlocks = () => {
     return (
       <>
-        <BlockDealCards ref={refs.dealCards} points={points} numberOfSeats={seats} numberOfCards={cards}/>
-        <BlockDealer ref={refs.dealer} points={points}/>
-        <BlockMoveChips ref={refs.moveChips} points={points}/>
-        <BlockOpenCards ref={refs.openCards}/>
-        <BlockWinner ref={refs.winner} points={points}/>
-        <BlockPlayerImage ref={refs.playerImage} points={points} onPress={(key) => { }}/>
-        <BlockTiming ref={refs.timing} points={points}/>
-        <BlockPlayerBadge ref={refs.playerBadge} points={points}/>
+        <BlockMoveChips ref={blocks.moveChips} points={points}/>
+        <BlockOpenCards ref={blocks.openCards}/>
+        <BlockWinner ref={blocks.winner} points={points}/>
+        <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={(key) => { }}/>
+        <BlockTiming ref={blocks.timing} points={points}/>
+        <BlockPlayerBadge ref={blocks.playerBadge} points={points}/>
+        <BlockDealCards ref={blocks.dealCards} points={points} numberOfSeats={seats} numberOfCards={cards}/>
+        <BlockDealer ref={blocks.dealer} points={points}/>
       </>
     )
   }
