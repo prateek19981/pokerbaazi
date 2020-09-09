@@ -49,32 +49,39 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const onTableEvent = useCallback((event, params) => {
 
-    console.log('Calling onTableEvent()')
+    // console.log('Calling onTableEvent()')
 
     // - seatInfo
     // block-deal-cards:dealCards(time, seatIndices, cards, user: {seatId, cards: []}) - dealCards
     // block-deal-cards:openCards(time, userPositionId, cards) - autoMuckCards + winnerInfo
     // block-deal-cards:removeCards(userPositionId) - leaveSeat
     // block-deal-cards:resetCards() - resetGameTable
+
     // block-dealer:show(time, seatId) - gameInitData
     // block-dealer:hide(time, callback) - always visible
+
     // block-move-chips:betChips(time, seats) - betChips
     // block-move-chips:collectChips(time) - collectTableChips
     // block-move-chips:winChips(time, seats, stackIndex) - winnerBalance or winnerInfo (seatId)
+
     // block-open-cards:openCards(time, cards) - revealCards
     // block-open-cards:highlightCards(time, cards) - winnerInfo:bestHandCards
     // block-open-cards:reset(time) - resetGameTable
+
     // block-player-badge:setUser(time, seatId, userInfo: { avatarId: number, avatarImage: string }) - userJoinGame
     // block-player-badge:setStatus(time, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') - playerStateChange
     // block-player-badge:setTurn(time, turn: 'call' | 'fold' | 'raise' | 'allin') - lastUserTurnDetails
+
     // block-player-image:setUser(time, userInfo: { avatarId: number, avatarImage: string }) - userJoinGame
     // block-player-image:setStatus(time, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') - playerStateChange
+
     // block-timing:showTiming(time, userPositionId, seconds) - showSpinner
     // block-timing:abort() - stopSpinner
+
     // block-winner:start(time, winners) - winnerInfo
     // block-winner:reset() - non-stop
 
-    console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+    // console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
 
     const time = Date.now() - params.timestamp
 
@@ -84,12 +91,72 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       const seatInfo = params.seatInfoDataList
 
       seatInfo.forEach((user) => {
+        blocks.playerImage.current &&
         blocks.playerImage.current.setUser(null, user.seatId, user)
+        blocks.playerBadge.current &&
         blocks.playerBadge.current.setUser(null, user.seatId, user)
       })
 
-      blocks.dealCards.current.dealCards(null, seatIds, seatInfo)
+      blocks.dealCards.current &&
+      blocks.dealCards.current.dealCards(null, seatIds, 2)
+    }
 
+    if (event === 'winnerInfo') {
+      params.winnerInfo.forEach(winner => {
+        blocks.dealCards.current &&
+        blocks.dealCards.current.openCards(0, winner.seatId, winner.userCards)
+      })
+    }
+
+    if (event === 'leaveSeat') {
+      blocks.dealCards.current &&
+      blocks.dealCards.current.removeCards(0, params.seatId)
+    }
+    if (event === 'resetGameTable') {
+      blocks.dealCards.current &&
+      blocks.dealCards.current.resetCards()
+    }
+
+    if (event === 'dealCards') {
+      blocks.dealCards.current.dealCards(0, params.seatIndices, params.numberOfCards)
+    }
+
+    if (event === 'gameInitData') {
+      blocks.dealer.current &&
+      blocks.dealer.current.show(time, params.dealerSeatId)
+    }
+
+    if (event === 'userJoinGame') {
+      blocks.playerImage.current &&
+      blocks.playerImage.current.setUser(time, params.seatId, params)
+      blocks.playerBadge.current &&
+      blocks.playerBadge.current.setUser(time, params.seatId, params)
+    }
+
+    if (event === 'playerStateChange') {
+      blocks.playerImage.current &&
+      blocks.playerImage.current.setStatus(time, params.seatId, params.status)
+      blocks.playerBadge.current &&
+      blocks.playerBadge.current.setStatus(time, params.seatId, params.status)
+    }
+
+    if (event === 'lastUserTurnDetails') {
+      blocks.playerBadge.current &&
+      blocks.playerBadge.current.setTurn(time, params.seatId, params.lastUserTurnAction)
+    }
+
+    if (event === 'winnerInfo') {
+      blocks.winner.current &&
+      blocks.winner.current.start(time, params.winnerInfo)
+    }
+    if (event === 'showSpinner') {
+      blocks.timing.current &&
+      blocks.timing.current.show(time, params.seatId, params.time)
+    }
+
+    if (event === 'stopSpinner') {
+      blocks.timing.current &&
+      blocks.timing.current.hide()
     }
 
     switch (event) {
@@ -111,9 +178,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         break
       case 'resetGameTable':
         blocks.moveChips.current.reset()
+        blocks.openCards.current.reset(0)
         break
       case 'potInfo':
-        blocks.moveChips.current.updatePotsAmounts(0, params.potAmountList)
+        if (params.potAmountList) {
+          blocks.moveChips.current.updatePotsAmounts(0, params.potAmountList)
+        }
         break
       case 'totalPotInfo':
         if (params.totalPotAmount) {
@@ -122,6 +192,27 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         break
       case 'winnerInfo':
         blocks.moveChips.current.winChips(0, params.winnerInfo)
+
+        if (params.winnerInfo) {
+          const bestHandCards = []
+          params.winnerInfo.forEach(el => {
+            if (el.bestHandCards) {
+              el.bestHandCards.forEach(card => {
+                if (!bestHandCards.includes(card)) {
+                  bestHandCards.push(card)
+                }
+              })
+            }
+          })
+
+          blocks.openCards.current.highlightCards(0, bestHandCards)
+        }
+        break
+      case 'staticTableCards':
+        // blocks.openCards.current.openCards(null, params.cards)
+        break
+      case 'revealCards':
+        blocks.openCards.current.openCards(0, params.cards)
         break
       default:
         break
@@ -177,8 +268,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         <BlockTiming ref={blocks.timing} points={points}/>
         <BlockPlayerBadge ref={blocks.playerBadge} points={points}/>
         <BlockDealCards ref={blocks.dealCards} points={points}
-          numberOfSeats={table.numberOfSeats || 0}
-          numberOfCards={table.numberOfCards || 0}
+          numberOfSeats={table.numberOfSeats || 8}
+          numberOfCards={table.numberOfCards || 2}
         />
         <BlockDealer ref={blocks.dealer} points={points}/>
       </>

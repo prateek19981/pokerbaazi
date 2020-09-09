@@ -5,7 +5,7 @@ import { styles } from './block-timing.styles'
 import { PlayerPoints } from '../../import/use-game-points'
 
 interface Props {
-  ref?: Ref<{ showTiming: any, abort: any }>,
+  ref?: Ref<{ show: any, hide: any }>,
   points: PlayerPoints
   onShowAnimationStart?: () => void
   onShowAnimationEnd?: () => void
@@ -79,7 +79,7 @@ export const BlockTiming: React.FunctionComponent<Props> = memo(forwardRef((prop
     }
   }, [])
 
-  const abort = () => {
+  const hide = () => {
     anim.progress.setValue(0)
     anim.ms.setValue(0)
   }
@@ -89,11 +89,11 @@ export const BlockTiming: React.FunctionComponent<Props> = memo(forwardRef((prop
     points.shiftPoint(userPositionId, position)
   }
 
-  const showTiming = (time, userPositionId, seconds) => {
+  const show = (time, userPositionId, seconds) => {
     const DURATION = seconds * 1000
     onShowAnimationStart && onShowAnimationStart()
     if (userPositionId !== psitionId.current) {
-      abort()
+      hide()
       shiftPoint(userPositionId)
     } else {
       anim.progress.setValue(0.01)
@@ -112,14 +112,14 @@ export const BlockTiming: React.FunctionComponent<Props> = memo(forwardRef((prop
           easing: Easing.linear
         }).start(({ finished }) => {
           onShowAnimationEnd && onShowAnimationEnd()
-          finished && abort()
+          finished && hide()
         })
       })
     }
   }
 
   useImperativeHandle(ref, () => ({
-    abort, showTiming,
+    hide, show,
   }))
 
   const ten = (key) => Array(10).fill(0)
