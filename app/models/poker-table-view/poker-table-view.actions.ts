@@ -46,6 +46,7 @@ export const pokerTableViewActions = self => {
 
   const responseHandler = flow(function*() {
     tableConnector = self.tableConnector
+    self.getEventEmitter()
     TABLE_METHODS.events.map((event: string) => {
       tableConnector.on(event, data => {
         self.populateFieldsFromResponse(event, data)
@@ -236,28 +237,35 @@ export const pokerTableViewActions = self => {
     self.alreadyOpen = false
   }
 
-  const cleanEventQueue = () => {
+  const setSeatInfoReceived = (isSeatInfoReceived: boolean) => {
+    if (self.isSeatInfoReceived !== isSeatInfoReceived) {
+      self.isSeatInfoReceived = isSeatInfoReceived
+      if (isSeatInfoReceived) {
+        self.executeEventQueue()
+      }
+    }
+  }
+
+  const getEventQueue = () => {
     const currentTime = new Date().getTime()
     return self.eventQueue.filter(event => currentTime - event.eventData.timestamp < EVENT_MAX_AGE)
   }
 
   const addEventToQueue = (eventType: string, eventData?: any) => {
-    self.eventQueue = self.cleanEventQueue()
+    self.eventQueue = self.getEventQueue()
     eventData.timestamp = new Date().getTime()
     self.eventQueue.push({ eventType, eventData })
   }
 
-  const getEventQueue = () => {
-    return self.cleanEventQueue()
-  }
-
   const executeEventQueue = () => {
-    console.log('/*********************************************/')
-    console.log(`Event Queue [${self.roomId}]=> `, JSON.stringify(getEventQueue()))
-    console.log('/*********************************************/')
-    getEventQueue().forEach(event => {
-      eventEmitter.emit(event.eventType, event.eventData)
-    })
+    if (!self.shouldQueueEvents && self.isSeatInfoReceived) {
+      console.log('/*********************************************/')
+      console.log(`Event Queue [${self.roomId}]=> `, JSON.stringify(getEventQueue()))
+      console.log('/*********************************************/')
+      getEventQueue().forEach(event => {
+        eventEmitter.emit(event.eventType, event.eventData)
+      })
+    }
   }
 
   const clearEventQueue = () => {
@@ -268,10 +276,13 @@ export const pokerTableViewActions = self => {
     if (self.tableConnector.listeners('lastUserTurnDetails').length === 0) {
       const eventHandler = data => {
         data.timestamp = new Date().getTime()
-        if (self.isVisible) {
-          eventEmitter.emit(data.eventType, data)
-        } else {
+        if (self.shouldQueueEvents || !self.isSeatInfoReceived) {
           self.addEventToQueue(data.eventType, data)
+          if (data.eventType === 'seatInfo') {
+            self.setSeatInfoReceived(true)
+          }
+        } else {
+          eventEmitter.emit(data.eventType, data)
         }
       }
       animationEvents.forEach(eventType => {
@@ -327,17 +338,16 @@ export const pokerTableViewActions = self => {
     self.isDomReady = isDomReady
   }
 
-  const setVisible = (isVisible: boolean) => {
-    if (isVisible !== self.isVisible) {
-      self.isVisible = isVisible
-      if (isVisible) {
+  const setShouldQueueEvents = (shouldQueueEvents: boolean) => {
+    if (shouldQueueEvents !== self.shouldQueueEvents) {
+      self.shouldQueueEvents = shouldQueueEvents
+      if (!shouldQueueEvents) {
         executeEventQueue()
-        clearEventQueue()
       }
     }
   }
-  const getVisible = () => {
-    return self.isVisible
+  const getShouldQueueEvents = () => {
+    return self.shouldQueueEvents
   }
   return {
     init,
@@ -385,14 +395,14 @@ export const pokerTableViewActions = self => {
     setTableData,
     disconnectGameSocket,
     populateFieldsFromResponse,
-    setVisible,
-    getVisible,
+    setShouldQueueEvents,
+    getShouldQueueEvents,
     addEventToQueue,
     getEventQueue,
     clearEventQueue,
     getEventEmitter,
-    cleanEventQueue,
     executeEventQueue,
     setDomReady,
+    setSeatInfoReceived
   }
 }
