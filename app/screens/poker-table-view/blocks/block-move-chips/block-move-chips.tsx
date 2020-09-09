@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState, useCallback } from 'react'
-import { Animated, InteractionManager, View, Text } from 'react-native'
+import { Animated, InteractionManager, View, Text, Easing } from 'react-native'
 
 import { isNumber, interpolate, convertNumberToCommasKLC } from '@utils'
 import { styles, chipWidth, chipHeight, textWidth } from './block-move-chips.style'
@@ -134,15 +134,20 @@ const Chip: React.FunctionComponent<ChipProps> = memo((props: ChipProps) => {
   } = props
 
   const animatedCollectionStyles = useMemo(() => {
-    const animatedChipMoving = animatedValue.interpolate({
+    const _animatedValue = animatedValue.interpolate({
       inputRange: [chipsSteps.BET, chipsSteps.COLLECTION, chipsSteps.WIN],
       outputRange: [0, 1, 2],
       extrapolate: 'clamp'
     })
+    const animatedChipMoving = _animatedValue.interpolate({
+      inputRange: [0, 1, 2],
+      outputRange: [0, 1, 0],
+      extrapolate: 'clamp'
+    })
 
     return ({
-      opacity: animatedChipMoving.interpolate({
-        inputRange: [0, 0.7, 1.1, 2],
+      opacity: _animatedValue.interpolate({
+        inputRange: [0, 0.7, 1.2, 2],
         outputRange: [1, 0, 0, 1],
       }),
       transform: [
@@ -172,8 +177,8 @@ const Chip: React.FunctionComponent<ChipProps> = memo((props: ChipProps) => {
     })
 
     const opacity = animatedBet.interpolate({
-      inputRange: [0, 1, 2],
-      outputRange: [0, 1, 0],
+      inputRange: [0, 1],
+      outputRange: [0, 1],
       extrapolate: 'clamp'
     })
 
@@ -390,16 +395,15 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
           toValue,
           duration: toValue - time,
           useNativeDriver: true,
+          easing: Easing.out(Easing.ease)
         })
       ))).start(() => {
-        setChipsAmounts([...initialChips])
+        resetChips()
         animations.collect = null
         !!onCollectAnimationEnd && onCollectAnimationEnd()
       })
     } else {
-
-      // clear chips amount data
-      setChipsAmounts([...initialChips])
+      resetChips()
     }
   }
 
@@ -448,7 +452,9 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
   }
 
   const updatePotsAmounts = (time, newPots) => {
-    setPotsAmounts(newPots)
+    InteractionManager.runAfterInteractions(() => {
+      setPotsAmounts(newPots)
+    })
 
     animationRequests.clear('stack')
 
@@ -536,13 +542,11 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
         animations.pot = Animated.sequence(arr).start(() => {
           animations.pot = null
           animationRequests.clear('stack')
-          resetChips()
         })
       })
     } else {
       currentAnimatedPots.create.forEach(value => value.setValue(potsSteps.ACTIVE))
       currentAnimatedPots.remove.forEach(value => value.setValue(potsSteps.HIDDEN))
-      resetChips()
     }
   }
 

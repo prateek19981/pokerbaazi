@@ -111,9 +111,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         break
       case 'resetGameTable':
         blocks.moveChips.current.reset()
+        blocks.openCards.current.reset(0)
         break
       case 'potInfo':
-        blocks.moveChips.current.updatePotsAmounts(0, params.potAmountList)
+        if (params.potAmountList) {
+          blocks.moveChips.current.updatePotsAmounts(0, params.potAmountList)
+        }
         break
       case 'totalPotInfo':
         if (params.totalPotAmount) {
@@ -122,6 +125,27 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         break
       case 'winnerInfo':
         blocks.moveChips.current.winChips(0, params.winnerInfo)
+
+        if (params.winnerInfo) {
+          const bestHandCards = []
+          params.winnerInfo.forEach(el => {
+            if (el.bestHandCards) {
+              el.bestHandCards.forEach(card => {
+                if (!bestHandCards.includes(card)) {
+                  bestHandCards.push(card)
+                }
+              })
+            }
+          })
+
+          blocks.openCards.current.highlightCards(0, bestHandCards)
+        }
+        break
+      case 'staticTableCards':
+        // blocks.openCards.current.openCards(null, params.cards)
+        break
+      case 'revealCards':
+        blocks.openCards.current.openCards(0, params.cards)
         break
       default:
         break
