@@ -91,7 +91,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
   const [ready, setReady] = useState(false)
   const [seats, setSeats] = useState(0)
-  const [cards, setCards] = useState(2) 
+  const [cards, setCards] = useState(2)
   const points = useGamePoints(ready, 1)
 
   useEffect(() => {
