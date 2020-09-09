@@ -137,6 +137,7 @@ function extractData(this: TableConnector, response) {
 
   const userInitialCaption = getCaptions(response.spectators.details)
   // this.emit('initialBadges', userInitialCaption)
+  this.emit('seatInfo', seatInfo)
   if (response.timerResponse) {
     this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details))
   }
@@ -147,7 +148,6 @@ function extractData(this: TableConnector, response) {
   this.emit('roomSpecs', roomSpecs)
   this.emit('themeEngine', themeEngine)
   this.emit('gameInitData', gameInitResponse)
-  this.emit('seatInfo', seatInfo)
   this.emit('potInfo', potInfo)
   this.emit('showSpinner', util.timeRemainResponseHandler(response.timerResponse))
   return true

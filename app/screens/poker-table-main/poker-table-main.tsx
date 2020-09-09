@@ -112,7 +112,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const onActiveScreenChange = (activeScreens: number[]) => {
     store.PokerTableMain.OpenTables.forEach((table, index) => {
-      table.setVisible(activeScreens.includes(index))
+      table.setShouldQueueEvents(!activeScreens.includes(index))
     })
   }
 
@@ -140,7 +140,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
     return () => {
       unsubscribe()
-      store.PokerTableMain.activeTable && store.PokerTableMain.activeTable.setVisible(false)
+      store.PokerTableMain.activeTable && store.PokerTableMain.activeTable.setShouldQueueEvents(true)
       // store.PokerTableMain.resetGameTables()
     }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps

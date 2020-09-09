@@ -38,7 +38,7 @@ export const useGameEvents = (ready, index) => {
   useFocusEffect(
     useCallback(() => {
       store.PokerTableMain.setActiveGameTableIndex(index)
-      table && table.setVisible(true)
+      table && table.setShouldQueueEvents(false)
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []),
   )
