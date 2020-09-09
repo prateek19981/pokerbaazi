@@ -26,14 +26,14 @@ export const PokerTableViewModel = types
     index: -1,
 
     /**
-     * Whether game table is initialized or not.
-     */
-    isInitialized: false,
-
-    /**
      * Whether socket is connected or not.
      */
     isConnected: false,
+
+    /**
+     * Whether game table is initialized or not.
+     */
+    isInitialized: false,
 
     /**
      * Whether table DOM is ready or not.
