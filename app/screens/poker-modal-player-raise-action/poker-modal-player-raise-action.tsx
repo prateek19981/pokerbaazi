@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, TouchableWithoutFeedback, View } from 'react-native'
 import { colors } from '@theme'
 import { RangeSlider, SwipeModal } from '@components'
@@ -7,6 +7,9 @@ import { PokerModalPlayerRaiseActionProps } from './poker-modal-player-raise-act
 import { useStores } from '@models'
 import { Button, Input } from 'react-native-elements'
 import { observer } from 'mobx-react-lite'
+import { Storage } from '@utils'
+
+const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
 
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> =
   observer(props => {
@@ -14,9 +17,35 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const store = useStores()
     const gameTable = store.PokerTableMain.OpenTables[tableIndex]
     const raiseStep = gameTable ? gameTable.bigBlind || 1 : 1
+    const flopValue = gameTable ? gameTable.flopValue : 'preFlop'
     const [raiseValue, setRaiseValue] = useState(minValue)
     const [editEnabled, setEditEnabled] = useState(false)
+    const [buttonsData, setButtonsData] = useState([{ value: 2 }, { value: 2.5 }, { value: 3 }])
     const fadeValue = useRef(new Animated.Value(1)).current
+
+    // ------------ TODO: replace to mast data ----------- //
+    const loadModalSettingsAsync = useCallback(async () => {
+      try {
+        const loadedModalSettingsData = await Storage.load(ASYNC_STORAGE_MODAL_SETTINGS, false)
+        return loadedModalSettingsData || null
+      } catch (e) {
+        return null
+      }
+    }, [])
+
+    useEffect(() => {
+      loadModalSettingsAsync().then(data => {
+        if (data) {
+          const { preFlop, postFlop } = data
+          if (flopValue === 'preFlop') {
+            setButtonsData(preFlop)
+          } else {
+            setButtonsData(postFlop)
+          }
+        }
+      })
+    }, [loadModalSettingsAsync])
+    // ----------------------- //
 
     useEffect(() => {
       setRaiseValue(minValue)
@@ -75,21 +104,21 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
               <Animated.View style={styles.ButtonContainer}>
                 <View style={styles.RaiseMultipleContainer}>
                   <Button
-                    title="2x"
+                    title={`${buttonsData[0].value}${flopValue === 'preFlop' ? 'BB' : '%'}`}
                     containerStyle={styles.ButtonCommon}
                     buttonStyle={styles.ButtonRaiseCommon}
                     titleStyle={styles.TableButtonTitle}
                     onPress={onDoublePress}
                   />
                   <Button
-                    title={`2.5x`}
+                    title={`${buttonsData[1].value}${flopValue === 'preFlop' ? 'BB' : '%'}`}
                     containerStyle={styles.ButtonCommon}
                     buttonStyle={styles.ButtonRaiseCommon}
                     titleStyle={styles.TableButtonTitle}
                     onPress={onTwoAndHalfPress}
                   />
                   <Button
-                    title={`3x`}
+                    title={`${buttonsData[2].value}${flopValue === 'preFlop' ? 'BB' : '%'}`}
                     containerStyle={styles.ButtonCommon}
                     buttonStyle={styles.ButtonRaiseCommon}
                     titleStyle={styles.TableButtonTitle}
