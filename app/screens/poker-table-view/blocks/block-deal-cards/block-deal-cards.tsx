@@ -100,7 +100,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
   const [openCardList, setOpen] = useState([])
   const { current: dealing } = useRef<Animated.Value>(new Animated.Value(0))
   const { current: visibles } = useRef<Animated.Value>(new Animated.Value(1))
-  const endDealing = useRef<boolean>(false)
+  const dealingStatus = useRef<number>(0)
   const cardBack = ['CB', 'BK']
 
   const metadata = useMemo(() => Array(numberOfCards * numberOfSeats).fill(0).map((_, id) => {
@@ -121,7 +121,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
     const openList = []
     const closeValue = 0.5
     const openValue = 1
-    if (!endDealing.current) {
+    if (dealingStatus.current < 2) {
       console.log('[openCards] Cards not yet dealt')
       return null
     }
@@ -166,10 +166,56 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
     })
   }
 
+  const removeCards = (userPositionId) => {
+    const anims = []
+    if (dealingStatus.current < 2) {
+      console.log('[removeCards] Cards not yet dealt')
+      return null
+    }
+    metadata.forEach(meta => {
+      if (meta.seatID === userPositionId) {
+        anims.push(
+          Animated.timing(meta.visible, {
+            toValue: 0,
+            duration: RESET_DURATION,
+            useNativeDriver: true,
+          }),
+        )
+      }
+    })
+    Animated.parallel(anims).start()
+  }
+
+  const resetCards = () => {
+    const anims = []
+    metadata.forEach(meta => {
+      anims.push(
+        Animated.timing(meta.visible, {
+          toValue: 0,
+          duration: RESET_DURATION,
+          useNativeDriver: true,
+        }),
+      )
+    })
+    Animated.parallel(anims).start(() => {
+      dealingStatus.current = 0
+      dealing.setValue(0)
+      metadata.forEach(meta => {
+        meta.open.setValue(0)
+      })
+      setOpen([])
+    })
+  }
+
   const dealCards = (time, seatIndices, cards, user) => {
     const anims = []
     const cardsCount = seatIndices.length * numberOfCards
     const duration = DEALING_DURATION * cardsCount
+    if (dealingStatus.current !== 0) {
+      console.log('[dealCards] already been launched')
+      return null
+    }
+    dealingStatus.current = 1
     visibles.setValue(cardsCount)
     seatIndices.sort().forEach((seat, index) => {
       Array(cards).fill(0).map((_, card) => {
@@ -213,52 +259,11 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
     requestAnimationFrame(() => {
       Animated.parallel(anims).start(({ finished }) => {
         if (finished) {
-          endDealing.current = true
+          dealingStatus.current = 2
           const start = time > duration ? time - duration : 0
           finished && user && openCards(start, user.seatId, user.cards)
         }
       })
-    })
-  }
-
-  const removeCards = (userPositionId) => {
-    const anims = []
-    if (!endDealing.current) {
-      console.log('[removeCards] Cards not yet dealt')
-      return null
-    }
-    metadata.forEach(meta => {
-      if (meta.seatID === userPositionId) {
-        anims.push(
-          Animated.timing(meta.visible, {
-            toValue: 0,
-            duration: RESET_DURATION,
-            useNativeDriver: true,
-          }),
-        )
-      }
-    })
-    Animated.parallel(anims).start()
-  }
-
-  const resetCards = () => {
-    const anims = []
-    metadata.forEach(meta => {
-      anims.push(
-        Animated.timing(meta.visible, {
-          toValue: 0,
-          duration: RESET_DURATION,
-          useNativeDriver: true,
-        }),
-      )
-    })
-    Animated.parallel(anims).start(() => {
-      endDealing.current = false
-      dealing.setValue(0)
-      metadata.forEach(meta => {
-        meta.open.setValue(0)
-      })
-      setOpen([])
     })
   }
 
