@@ -437,7 +437,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
 
 }
 
-export const useGamePoints = (ready, index): MutableRefObject<PlayerPoints> => {
+export const useGamePoints = (ready, index): PlayerPoints => {
   const points = useRef<PlayerPoints>({
     initialize: (numberOfSeats = 8, numberOfPoints = 500) => {
       initialize(points, numberOfSeats, numberOfPoints)
