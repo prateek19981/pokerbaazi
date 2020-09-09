@@ -213,20 +213,21 @@ export const BlockOpenCards: React.FunctionComponent<Props> = memo(forwardRef((p
   }, [animatedValue, cards, onAnimationEnd, onAnimationStart, self])
 
   useEffect(() => {
-    if (isNumber(self.timeHighlighted) && self.timeHighlighted < HIGHLIGHT_DURATION) {
-      self.animationHighlighted = Animated.timing(animatedHighlight, {
-        toValue: 1,
-        duration: HIGHLIGHT_DURATION - self.timeHighlighted,
-        useNativeDriver: true,
-        easing: Easing.linear
-      }).start(() => {
-        self.animationHighlighted = null
-      })
-    } else {
-      animatedHighlight.setValue(1)
+    if (highlighted.length) {
+      if (isNumber(self.timeHighlighted) && self.timeHighlighted < HIGHLIGHT_DURATION) {
+        self.animationHighlighted = Animated.timing(animatedHighlight, {
+          toValue: 1,
+          duration: HIGHLIGHT_DURATION - self.timeHighlighted,
+          useNativeDriver: true,
+          easing: Easing.linear
+        }).start(() => {
+          self.animationHighlighted = null
+        })
+      } else {
+        animatedHighlight.setValue(1)
+      }
+      self.timeHighlighted = 0
     }
-
-    self.timeHighlighted = 0
   }, [animatedHighlight, highlighted, self])
 
   useImperativeHandle(ref, () => ({
