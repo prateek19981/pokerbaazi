@@ -91,6 +91,40 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     }
 
+    switch (event) {
+      case 'tableChips': {
+        const { eventType, timestamp, ...rest } = params
+        blocks.moveChips.current.betChips(0, Object.values(rest))
+        break
+      }
+      case 'betChips': {
+        const { eventType, timestamp, ...rest } = params
+        blocks.moveChips.current.betChips(0, [{
+          seatId: rest.seatId,
+          amount: rest.betAmount,
+        }])
+        break
+      }
+      case 'collectTableChips':
+        blocks.moveChips.current.collectChips(0)
+        break
+      case 'resetGameTable':
+        blocks.moveChips.current.reset()
+        break
+      case 'potInfo':
+        blocks.moveChips.current.updatePotsAmounts(0, params.potAmountList)
+        break
+      case 'totalPotInfo':
+        if (params.totalPotAmount) {
+          blocks.moveChips.current.updateTotalPotAmount(params.totalPotAmount)
+        }
+        break
+      case 'winnerInfo':
+        blocks.moveChips.current.winChips(0, params.winnerInfo)
+        break
+      default:
+        break
+    }
   }
 
   useFocusEffect(() => {

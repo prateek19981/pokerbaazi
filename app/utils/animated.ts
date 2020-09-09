@@ -4,6 +4,7 @@ const {
   subtract,
   multiply,
   divide,
+  add,
 } = Animated
 
 export const withFunction = (callback) => {
@@ -49,6 +50,23 @@ const easeOutBackInterpolations = withFunction((x) => {
 
   return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2)
 })
+
+export const interpolate = (animatedValue, {
+  inputRange: [inputFirst, inputSecond],
+  outputRange: [outputFirst, outputSecond],
+}) => add(
+  outputFirst,
+  multiply(
+    animatedValue,
+    divide(
+      subtract(
+        outputSecond,
+        outputFirst,
+      ),
+      inputSecond - inputFirst
+    )
+  )
+)
 
 export const easing = {
   outQuad: (animatedValue) => subtract(

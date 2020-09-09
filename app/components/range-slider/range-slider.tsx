@@ -45,8 +45,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
 
   const _onValueChange = debounceDelay && !!onValueChange ? debounce(onValueChange, debounceDelay) : onValueChange
 
-  const _roundDigits = Math.floor(_step.current) === _step.current ? 0 : _step.current.toString().split('.')[1].length
-
+  const _roundDigits = Math.floor(step) === step ? 0 : step.toString().split('.')[1].length
   if (sliderMin > sliderMax) {
     throw Error(`Maximum slider value (${sliderMax}) should be greater than minimum slider value (${sliderMin})`)
   }
@@ -352,7 +351,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
     _sliderMin.current = (sliderMin ? (disabled ? sliderMin - 1 : sliderMin) : sliderMin) || 0
     _sliderMax.current = sliderMax || _sliderMin.current + 1
 
-    _step.current = step ? normalizeValue(step) : 1
+    _step.current = step || 1
 
     pointToValueRatio.current = maxAnimationValue.current / (_sliderMax.current - _sliderMin.current)
     if (snapping) {
