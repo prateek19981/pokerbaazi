@@ -62,6 +62,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       setSeats(table.roomSpecs.maxSize)
       setCards(2) // TODO: Set real value
 
+      // To get number of deal cards -> table.roomSpecs.numberOfDealCards.
+
       // Initialize points and blocks.
       points.initialize(table.roomSpecs.maxSize, 500)
 
