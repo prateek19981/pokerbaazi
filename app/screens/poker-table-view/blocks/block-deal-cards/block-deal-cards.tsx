@@ -324,7 +324,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
         if (finished) {
           dealingStatus.current = 2
           const start = time > duration ? time - duration : 0
-          finished && user && openCards(start, user.seatId, user.cards)
+          finished && user && user.cards && openCards(start, user.seatId, user.cards)
         }
       })
     })

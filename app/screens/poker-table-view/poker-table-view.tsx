@@ -69,25 +69,32 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     // block-deal-cards:openCards(time, userPositionId, cards) - autoMuckCards + winnerInfo
     // block-deal-cards:removeCards(userPositionId) - leaveSeat
     // block-deal-cards:resetCards() - resetGameTable
+
     // block-dealer:show(time, seatId) - gameInitData
     // block-dealer:hide(time, callback) - always visible
+
     // block-move-chips:betChips(time, seats) - betChips
     // block-move-chips:collectChips(time) - collectTableChips
     // block-move-chips:winChips(time, seats, stackIndex) - winnerBalance or winnerInfo (seatId)
+
     // block-open-cards:openCards(time, cards) - revealCards
     // block-open-cards:highlightCards(time, cards) - winnerInfo:bestHandCards
     // block-open-cards:reset(time) - resetGameTable
+
     // block-player-badge:setUser(time, seatId, userInfo: { avatarId: number, avatarImage: string }) - userJoinGame
     // block-player-badge:setStatus(time, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') - playerStateChange
     // block-player-badge:setTurn(time, turn: 'call' | 'fold' | 'raise' | 'allin') - lastUserTurnDetails
+
     // block-player-image:setUser(time, userInfo: { avatarId: number, avatarImage: string }) - userJoinGame
     // block-player-image:setStatus(time, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') - playerStateChange
+
     // block-timing:showTiming(time, userPositionId, seconds) - showSpinner
     // block-timing:abort() - stopSpinner
+
     // block-winner:start(time, winners) - winnerInfo
     // block-winner:reset() - non-stop
 
-    console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+    // console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
 
     const time = Date.now() - params.timestamp
 
@@ -97,14 +104,82 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       const seatInfo = params.seatInfoDataList
 
       seatInfo.forEach((user) => {
+        blocks.playerImage.current &&
         blocks.playerImage.current.setUser(null, user.seatId, user)
+        blocks.playerBadge.current &&
         blocks.playerBadge.current.setUser(null, user.seatId, user)
       })
 
-      blocks.dealCards.current.dealCards(null, seatIds, seatInfo)
-
+      // blocks.dealCards.current.dealCards(null, seatIds, seatInfo)
     }
 
+    if (event === 'winnerInfo') {
+      params.winnerInfo.forEach(winner => {
+        blocks.dealCards.current &&
+        blocks.dealCards.current.openCards(time, winner.seatId, winner.userCards)
+      })
+    }
+    if (event === 'autoMuckCards') {
+      console.log('autoMuckCards =============', params)
+      // params.forEach(param => {
+      //   blocks.dealCards.current &&
+      //   blocks.dealCards.current.openCards(time, param.seatId, param.userCards)
+      // })
+    }
+    if (event === 'leaveSeat') {
+      blocks.dealCards.current &&
+      blocks.dealCards.current.removeCards(time, params.seatId)
+    }
+    if (event === 'resetGameTable') {
+      blocks.dealCards.current &&
+      blocks.dealCards.current.resetCards()
+    }
+
+    if (event === 'dealCards') {
+      blocks.dealCards.current.dealCards(time, params.seatIndices, params.numberOfCards, {
+        cards: params.userCards,
+        seatId: params.currentUserSeatId
+      })
+    }
+
+    if (event === 'gameInitData') {
+      blocks.dealer.current &&
+      blocks.dealer.current.show(time, params.dealerSeatId)
+    }
+
+    if (event === 'userJoinGame') {
+      blocks.playerImage.current &&
+      blocks.playerImage.current.setUser(time, params.seatId, params)
+      blocks.playerBadge.current &&
+      blocks.playerBadge.current.setUser(time, params.seatId, params)
+    }
+
+    if (event === 'playerStateChange') {
+      blocks.playerImage.current &&
+      blocks.playerImage.current.setStatus(time, params.seatId, params.status)
+      blocks.playerBadge.current &&
+      blocks.playerBadge.current.setStatus(time, params.seatId, params.status)
+    }
+
+    if (event === 'lastUserTurnDetails') {
+      blocks.playerBadge.current &&
+      blocks.playerBadge.current.setTurn(time, params.seatId, params.lastUserTurnAction)
+    }
+
+    if (event === 'winnerInfo') {
+      blocks.winner.current &&
+      blocks.winner.current.start(time, params.winnerInfo)
+    }
+
+    if (event === 'showSpinner') {
+      blocks.timing.current &&
+      blocks.timing.current.show(time, params.seatId, params.time)
+    }
+
+    if (event === 'stopSpinner') {
+      blocks.timing.current &&
+      blocks.timing.current.hide()
+    }
   }
 
   useFocusEffect(() => {

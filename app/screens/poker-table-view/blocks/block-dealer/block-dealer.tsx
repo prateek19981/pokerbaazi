@@ -6,7 +6,7 @@ import { PlayerPoints } from '../../import/use-game-points'
 
 interface AnimationDealerProps {
   ref?: Ref<{
-    show: (time: number, seats: number) => void
+    show: (time: number, seat: number) => void
     hide: (time: number, callback: any) => void
   }>,
   points: PlayerPoints
