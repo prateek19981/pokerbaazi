@@ -155,7 +155,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
           <RangeSlider
             horizontal={true}
             type={'value'}
-            // sliderMin={2} // problem with change slider value
+            sliderMin={2}
             sliderMax={6}
             step={0.2}
             handleSize={20}
@@ -191,7 +191,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
           <RangeSlider
             horizontal={true}
             type={'value'}
-            // sliderMin={20} // problem with change slider value
+            sliderMin={20}
             sliderMax={100}
             value={getSliderValue(postFlop)}
             step={5}
