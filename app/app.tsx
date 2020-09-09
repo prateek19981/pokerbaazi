@@ -117,7 +117,7 @@ const App: React.FunctionComponent = observer(() => {
             initialState={initialNavigationState}
             onStateChange={onNavigationStateChange}
           />
-          <LobbyReconnectingLoader visible={!rootStore.isAppReady} />
+          {/* <LobbyReconnectingLoader visible={!rootStore.isAppReady} /> */}
           <AppUpdate />
         </SafeAreaProvider>
       </RootStoreProvider>
