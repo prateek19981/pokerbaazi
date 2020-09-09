@@ -7,10 +7,16 @@ import { PlayerPoints } from '../../import/use-game-points'
 interface Props {
   ref?: Ref<{ showTiming: any }>,
   points: PlayerPoints
+  onShowAnimationStart?: () => void
+  onShowAnimationEnd?: () => void
 }
 
 export const BlockTiming: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
-  const { points } = props
+  const {
+    points,
+    onShowAnimationStart,
+    onShowAnimationEnd,
+  } = props
   const position = points.timing[0]
   const psitionId = useRef<number>(0)
 
@@ -85,7 +91,7 @@ export const BlockTiming: React.FunctionComponent<Props> = memo(forwardRef((prop
 
   const showTiming = (time, userPositionId, seconds) => {
     const DURATION = seconds * 1000
-
+    onShowAnimationStart && onShowAnimationStart()
     if (userPositionId !== psitionId.current) {
       abort()
       shiftPoint(userPositionId)
@@ -104,7 +110,10 @@ export const BlockTiming: React.FunctionComponent<Props> = memo(forwardRef((prop
           duration: DURATION - time,
           useNativeDriver: true,
           easing: Easing.linear
-        }).start(({ finished }) => finished && abort())
+        }).start(({ finished }) => {
+          onShowAnimationEnd && onShowAnimationEnd()
+          finished && abort()
+        })
       })
     }
   }
