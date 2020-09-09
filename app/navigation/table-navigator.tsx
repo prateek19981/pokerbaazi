@@ -1,8 +1,10 @@
 import React from 'react'
 import { Device } from '@utils'
+import { useStores } from '@models'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 
 import { PokerDrawer, PokerTableMain } from '../screens'
+import { useObserver } from 'mobx-react-lite'
 
 const screenWidth = Device.screenWidth
 
@@ -26,10 +28,14 @@ interface TableNavigatorProps {
 }
 export function TableNavigator(props: TableNavigatorProps) {
   const { route } = props
+  const store = useStores()
 
-  return (
+  return useObserver(() => (
     <Drawer.Navigator
       drawerStyle={drawerStyle}
+      screenOptions={{
+        swipeEnabled: !store.PokerModals.showTableSettings
+      }}
       drawerContentOptions={drawerContentOptions}
       drawerContent={props => <PokerDrawer {...props} />}
     >
@@ -37,5 +43,5 @@ export function TableNavigator(props: TableNavigatorProps) {
         {props => <PokerTableMain {...props} />}
       </Drawer.Screen>
     </Drawer.Navigator>
-  )
+  ))
 }

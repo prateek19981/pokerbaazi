@@ -33,7 +33,7 @@ import { IconCard } from '@components'
 // import { LobbyReconnectingLoader } from '@components'
 // import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
 // import { PokerModalOpponent } from './../poker-modal-opponent/poker-modal-opponent'
-// import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settings'
+import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settings'
 // import { PokerModalTheme } from './../poker-modal-theme/poker-modal-theme'
 // import { PokerModalTopup } from './../poker-modal-topup/poker-modal-topup'
 // import { PokerModalTourneyRebuy } from './../poker-modal-tourney-rebuy/poker-modal-tourney-rebuy'
@@ -187,6 +187,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           })}
         </Tab.Navigator>
       )}
+
+      <PokerModalSettings />
     </View>
   )
 })
