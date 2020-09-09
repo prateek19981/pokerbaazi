@@ -22,10 +22,6 @@ export const styles = StyleSheet.create({
     height: 10,
     left: ((-width + 30) / 2) * Device.tableScale + Device.tableWidth / 2,
     top: ((-height + 30) / 2) * Device.tableScale + Device.tableHeight / 2,
-    // left: 30,
-    // top: 30,
-    // marginLeft: -10,
-    // marginTop: -10,
     zIndex: 1
   } as ViewStyle,
   WinnerImage: {
@@ -34,7 +30,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: -30,
     width: 120,
-    zIndex: 3,
+    zIndex: 1,
   } as ImageStyle,
   WinnerImageAnim: {
     position: 'absolute',
@@ -42,7 +38,7 @@ export const styles = StyleSheet.create({
     top: (-30 - height / 2) * Device.tableScale + Device.tableHeight / 2,
     height: 120,
     width: 120,
-    zIndex: 3,
+    zIndex: 1,
   } as ImageStyle,
 
   AmountTextContainer: {
@@ -58,6 +54,6 @@ export const styles = StyleSheet.create({
     fontFamily: 'FiraSans-Medium',
     textAlign: 'center',
     fontSize: 16,
-    zIndex: 110,
+    zIndex: 4,
   } as TextStyle,
 })

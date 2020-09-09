@@ -133,7 +133,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
         <Animated.View style={[
           styles.Container,
           {
-            zIndex: 3,
+            zIndex: 1,
             opacity: fadeIn,
             transform: [
               { translateX: point.x },
