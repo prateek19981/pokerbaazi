@@ -224,8 +224,8 @@ const PlayerBadge: React.FunctionComponent<PlayerBadgeProps> = memo(forwardRef((
     setStatus
   }))
 
-  const userName = (user && user.userName) || undefined
-  const betAmount = (user && user.betAmount) || undefined
+  const userName = (user && user.userName) || ''
+  const betAmount = (user && user.betAmount) || 0
 
   const anim = useMemo(() => {
     const transform = [{ translateX: x }, { translateY: y }, { scale: self.value }]
