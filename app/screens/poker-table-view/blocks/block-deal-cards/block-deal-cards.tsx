@@ -66,28 +66,24 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(forwardRef((props, ref) 
     })
 
     return {
-      dealPoint: {
-        left: dealPoint.x,
-        top: dealPoint.y,
-      },
-      card: {
-        transform: [
-          { translateX },
-          { translateY },
-          { translateY: +10 },
-          { rotate },
-          { translateY: -10 },
-          { scale },
-        ],
-        opacity,
-      },
+      left: dealPoint.x,
+      top: dealPoint.y,
+      transform: [
+        { translateX },
+        { translateY },
+        { translateY: +10 },
+        { rotate },
+        { translateY: -10 },
+        { scale },
+      ],
+      opacity,
     }
   }, [id, visibles, dealing, visible, open, position.x, position.y, cardNumber, dealPoint.x, dealPoint.y])
 
   return (
     <>
-      <Animated.View style={[styles.Container, anim.dealPoint, styles.CardSmall, anim.card]}>
-        <IconCard style={styles.CardBig} card={face || 'BK'}/>
+      <Animated.View style={[styles.Container, anim]}>
+        <IconCard style={styles.Card} card={face || 'BK'}/>
       </Animated.View>
     </>
   )
