@@ -326,16 +326,20 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   useImperativeHandle(ref, () => ({
     setUser,
     setTurn,
-    setStatus
+    setStatus,
   }))
 
-  return (<>{points.playerBadges.map((point, key) => (
-    <PlayerBadge
-      key={key}
-      ref={(ref) => setRef(ref, key)}
-      point={point}
-      onPress={() => onPress && onPress(key)}
-    />
-  ))}</>)
+  return (
+    <>
+      {points.playerBadges.map((point, key) => (
+        <PlayerBadge
+          key={key}
+          ref={(ref) => setRef(ref, key)}
+          point={point}
+          onPress={() => onPress && onPress(key)}
+        />
+      ))}
+    </>
+  )
 
 }), () => true)

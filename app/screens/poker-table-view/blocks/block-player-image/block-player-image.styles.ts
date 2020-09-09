@@ -66,6 +66,13 @@ export const styles = StyleSheet.create({
     width: 35 * Device.tableScale,
     top: Device.tableHeight / 2 - ((35 / 2) * Device.tableScale),
     left: Device.tableWidth / 2 - ((35 / 2) * Device.tableScale),
+    borderWidth: 2 * Device.tableScale,
+    borderRadius: 35 * Device.tableScale,
+    borderColor: colors.palette.blue48,
+    backgroundColor: colors.palette.black0E,
+    justifyContent: 'center',
+    alignItems: 'center',
+
   },
   CrossContainer: {
     ...StyleSheet.absoluteFillObject,

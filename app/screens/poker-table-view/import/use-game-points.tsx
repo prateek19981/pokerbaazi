@@ -146,25 +146,26 @@ export interface AnimatedPoint {
 }
 
 export interface PlayerPoints {
-  // initialize: (numberOfSeats: number, numberOfPoints: number) => void,
-  shiftSeats: (seatId: number, startTimeOffset: number, animationDuration: number) => void,
-  shiftPoint: (seatId: number, point: AnimatedPoint) => void,
+  initialize: (numberOfSeats: number, numberOfPoints: number) => void,
 
-  renderTestPoints: () => JSX.Element,
+  shiftSeats?: (seatId: number, startTimeOffset: number, animationDuration: number) => void,
+  shiftPoint?: (seatId: number, point: AnimatedPoint) => void,
 
-  bank: AnimatedPoint,
+  renderTestPoints?: () => JSX.Element,
 
-  playerImages: AnimatedPoint[],
-  playerBadges: AnimatedPoint[],
-  playerCards: AnimatedPoint[],
-  playerChips: AnimatedPoint[],
+  bank?: AnimatedPoint,
 
-  timing: AnimatedPoint[],
-  winner: AnimatedPoint[],
-  dealer: AnimatedPoint[],
+  playerImages?: AnimatedPoint[],
+  playerBadges?: AnimatedPoint[],
+  playerCards?: AnimatedPoint[],
+  playerChips?: AnimatedPoint[],
+
+  timing?: AnimatedPoint[],
+  winner?: AnimatedPoint[],
+  dealer?: AnimatedPoint[],
 }
 
-export const initPoints = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats = 8, numberOfPoints = 500) {
+const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, numberOfPoints) {
 
   const PI = Math.PI
 
@@ -419,41 +420,28 @@ export const initPoints = function(ref: MutableRefObject<PlayerPoints>, numberOf
 
   }
 
-  ref.current = {
-    bank,
-    renderTestPoints,
-    ...createSeatBoundPositions(),
-    ...createFloatingPositions(),
-  }
+  const seatBoundPositions = createSeatBoundPositions()
+  const floatingPositions = createFloatingPositions()
+
+  ref.current.bank = bank
+  ref.current.renderTestPoints = renderTestPoints
+  ref.current.shiftSeats = seatBoundPositions.shiftSeats
+  ref.current.playerImages = seatBoundPositions.playerImages
+  ref.current.playerBadges = seatBoundPositions.playerBadges
+  ref.current.playerCards = seatBoundPositions.playerCards
+  ref.current.playerChips = seatBoundPositions.playerChips
+  ref.current.shiftPoint = floatingPositions.shiftPoint
+  ref.current.timing = floatingPositions.timing
+  ref.current.winner = floatingPositions.winner
+  ref.current.dealer = floatingPositions.dealer
 
 }
 
-export const useGamePoints = (ready, index): MutableRefObject<PlayerPoints> => {
-
-  const points = useRef<PlayerPoints>(null)
-
-  return points
+export const useGamePoints = (ready, index): PlayerPoints => {
+  const points = useRef<PlayerPoints>({
+    initialize: (numberOfSeats = 8, numberOfPoints = 500) => {
+      initialize(points, numberOfSeats, numberOfPoints)
+    },
+  })
+  return points.current
 }
-
-// const result = {
-//
-//   initialize: (numberOfSeats, numberOfPoints) => {},
-//   shiftSeats: (seatId, startTimeOffset, animationDuration) => {},
-//   shiftPoint: (seatId, point) => {},
-//
-//   renderTestPoints: () => <></>,
-//
-//   seatShift: Animated.Value,
-//
-//   bank: bank,
-//
-//   playerImages: [],
-//   playerBadges: [],
-//   playerCards: [],
-//   playerChips: [],
-//
-//   timing: [],
-//   winner: [],
-//   dealer: [],
-//
-// }

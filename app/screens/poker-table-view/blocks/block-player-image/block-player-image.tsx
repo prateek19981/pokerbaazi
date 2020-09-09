@@ -51,13 +51,13 @@ interface PlayerBadgeRef {
   setStatus: (time: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
 }
 
-interface AnimatedPlayerImageRef {
+interface BlockPlayerImageRef {
   setUser: (time: number, seatId: number, userInfo: UserInfo) => void
   setStatus: (time: number, seatId: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
 }
 
-interface Props {
-  ref: Ref<AnimatedPlayerImageRef>
+interface BlockPlayerImageProps {
+  ref: Ref<BlockPlayerImageRef>
   points: PlayerPoints,
   onPress?: (seatId: number) => void
 }
@@ -236,10 +236,9 @@ export const PlayerImage: React.FunctionComponent<{
   }, [animated.value, statuses, x, y])
 
   const crossImage = useMemo(() => (
-    <Animated.Image
-      style={[styles.Cross, anim.cross]}
-      source={seat}
-    />
+    <Animated.View style={[styles.Cross, anim.cross]}>
+      <Icon name={'addition'} size={18} color={colors.palette.whiteFF}/>
+    </Animated.View>
   ), [anim.cross])
 
   const backgroundImage = useMemo(() => (
@@ -311,7 +310,7 @@ export const PlayerImage: React.FunctionComponent<{
   )
 }), () => true)
 
-export const BlockPlayerImage: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<AnimatedPlayerImageRef>) => {
+export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = memo(forwardRef((props: BlockPlayerImageProps, ref: Ref<BlockPlayerImageRef>) => {
   const {
     points,
     onPress,
@@ -323,26 +322,25 @@ export const BlockPlayerImage: React.FunctionComponent<Props> = memo(forwardRef(
   }
 
   const setUser = (time, seatId, user) => {
-    usersRef.current[seatId] &&
-    usersRef.current[seatId].setUser(time, user)
+    usersRef.current[seatId] && usersRef.current[seatId].setUser(time, user)
   }
 
   const setStatus = (time, seatId, status) => {
-    usersRef.current[seatId] &&
-    usersRef.current[seatId].setStatus(time, status)
+    usersRef.current[seatId] && usersRef.current[seatId].setStatus(time, status)
   }
 
-  useImperativeHandle(ref, () => ({
-    setUser,
-    setStatus
-  }))
+  useImperativeHandle(ref, () => ({ setUser, setStatus }))
 
-  return (<>{points.playerImages.map((point, key) => (
-    <PlayerImage
-      key={key}
-      ref={(ref) => setRef(ref, key)}
-      point={point}
-      onPress={() => onPress(key)}
-    />
-  ))}</>)
+  return (
+    <>
+      {points.playerImages.map((point, key) => (
+        <PlayerImage
+          key={`player-image-${key}`}
+          ref={(ref) => setRef(ref, key)}
+          point={point}
+          onPress={() => onPress && onPress(key)}
+        />
+      ))}
+    </>
+  )
 }), () => true)
