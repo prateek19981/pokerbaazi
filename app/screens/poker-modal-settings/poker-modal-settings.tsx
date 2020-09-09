@@ -53,6 +53,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
   }
 
   const setSliderValue = (value, items, method) => {
+    console.warn('value', value)
     const copyItems = items.map((item, index) => {
       if (item.isSelected) return { ...item, value }
       else return item
@@ -95,6 +96,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
         <Text style={styles.ItemText}>{item.title}</Text>
         <Switch
           value={item.isSelected}
+          style={styles.SwitchStyle}
           onValueChange={(value) => toggle(index, value)}
         />
       </View>

@@ -91,7 +91,9 @@ export const pokerTableMainViews = self => ({
   },
 
   get activeTable(): PokerTableView {
-    return self.openTablesLength ? self.OpenTables[self.activeTableIndex] : null
+    return self.openTablesLength && self.openTablesLength > self.activeTableIndex
+      ? self.OpenTables[self.activeTableIndex]
+      : null
   },
 })
 

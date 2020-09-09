@@ -41,9 +41,14 @@ export const PokerTableViewModel = types
     isDomReady: false,
 
     /**
-     * Is table visible on screen.
+     * Should events added to queue.
      */
-    isVisible: false,
+    shouldQueueEvents: true,
+
+    /**
+     * Whether seat information is received or not.
+     */
+    isSeatInfoReceived: false,
 
     /**
      * Whether the table is straddle type or not.

@@ -81,6 +81,9 @@ export const styles = StyleSheet.create({
     width: 69,
     height: 24,
   },
+  SwitchStyle: {
+    transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }],
+  },
   ButtonText: {
     fontFamily: fonts.regular,
     fontSize: 14,
@@ -95,7 +98,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 10,
   },
   SliderContainerBottom: {
-    marginBottom: 10,
+    marginBottom: 50,
   },
   ItemContainer: {
     flexDirection: 'row',
