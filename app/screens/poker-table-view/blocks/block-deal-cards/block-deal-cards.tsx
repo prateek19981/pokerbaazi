@@ -107,6 +107,16 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
     points,
     numberOfSeats,
     numberOfCards,
+    onOpenAnimationStart,
+    onOpenAnimationEnd,
+    onHighlightAnimationStart,
+    onHighlightAnimationEnd,
+    onRemoveAnimationStart,
+    onRemoveAnimationEnd,
+    onResetAnimationStart,
+    onResetAnimationEnd,
+    onDealAnimationStart,
+    onDealAnimationEnd,
   } = props
 
   const [openCardList, setOpen] = useState([])
@@ -138,6 +148,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
       console.log('[openCards] Cards not yet dealt')
       return null
     }
+    onOpenAnimationStart && onOpenAnimationStart()
     cards.forEach((card, index) => {
       const id = (userPositionId + index * numberOfSeats)
       const meta = metadata[id]
@@ -174,7 +185,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
     Animated.parallel(closeList).start(() => {
       setOpen(newOpenList)
       requestAnimationFrame(() => {
-        Animated.parallel(openList).start()
+        Animated.parallel(openList).start(() => onOpenAnimationEnd && onOpenAnimationEnd())
       })
     })
   }
@@ -185,6 +196,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
       console.log('[openCards] Cards not yet dealt')
       return null
     }
+    onHighlightAnimationStart && onHighlightAnimationStart()
     cards.forEach((card, index) => {
       const id = (userPositionId + index * numberOfSeats)
       const meta = metadata[id]
@@ -206,7 +218,8 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
         }
       }
     })
-    Animated.parallel(anims).start()
+    Animated.parallel(anims)
+      .start(() => onHighlightAnimationEnd && onHighlightAnimationEnd())
   }
 
   const removeCards = (userPositionId) => {
@@ -215,6 +228,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
       console.log('[removeCards] Cards not yet dealt')
       return null
     }
+    onRemoveAnimationStart && onRemoveAnimationStart()
     metadata.forEach(meta => {
       if (meta.seatID === userPositionId) {
         anims.push(
@@ -226,11 +240,13 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
         )
       }
     })
-    Animated.parallel(anims).start()
+    Animated.parallel(anims)
+      .start(() => onRemoveAnimationEnd && onRemoveAnimationEnd())
   }
 
   const resetCards = () => {
     const anims = []
+    onResetAnimationStart && onResetAnimationStart()
     metadata.forEach(meta => {
       anims.push(
         Animated.timing(meta.visible, {
@@ -248,6 +264,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
         meta.open.setValue(0)
       })
       setOpen([])
+      onResetAnimationEnd && onResetAnimationEnd()
     })
   }
 
@@ -259,6 +276,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
       console.log('[dealCards] Cards have already been dealt')
       return null
     }
+    onDealAnimationStart && onDealAnimationStart()
     dealingStatus.current = 1
     visibles.setValue(cardsCount)
     seatIndices.sort().forEach((seat, index) => {
@@ -302,6 +320,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
     }
     requestAnimationFrame(() => {
       Animated.parallel(anims).start(({ finished }) => {
+        onDealAnimationEnd && onDealAnimationEnd()
         if (finished) {
           dealingStatus.current = 2
           const start = time > duration ? time - duration : 0
