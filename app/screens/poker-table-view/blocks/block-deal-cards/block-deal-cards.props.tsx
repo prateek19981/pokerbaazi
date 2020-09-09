@@ -12,7 +12,6 @@ export interface DealCardProps {
   visible: Animated.Value,
   seatID: number,
   cardNumber: number,
-  cardsCount: number,
   dealPoint?: {
     x: number
     y: number
