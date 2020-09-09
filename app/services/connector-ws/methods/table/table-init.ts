@@ -47,7 +47,7 @@ const gameInitData = response => {
       playerNotes: null,
       bigBlind: 0,
       smallBlind: 0,
-      maxSize: -1,
+      numberOfSeats: -1,
     }
   }
 
@@ -60,7 +60,7 @@ const gameInitData = response => {
   res.playerNotes = response.players
   res.bigBlind = response.bigBlind
   res.smallBlind = response.smallBlind
-  res.maxSize = response.maxPlayers
+  res.numberOfSeats = response.maxPlayers
 
   if (response.spectators.details) {
     for (const values in Object.values(response.spectators.details)) {
@@ -84,12 +84,12 @@ const getRoomSpecs = (response, gameType) => {
   // res.rake = response.rake
   return {
     roomSpecs: {
-      maxSize: response.maxPlayers,
+      numberOfSeats: response.maxPlayers,
       isAnonymous: response.anonymousTable,
       ritCheckBox: response.ritCheckBox,
       playerHandTime: response.playerHandTime,
       antiBankingTime: response.antiBankingTime,
-      numberOfDealCards: getNumberOfCards(gameType),
+      numberOfCards: getNumberOfCards(gameType),
     },
   }
 }

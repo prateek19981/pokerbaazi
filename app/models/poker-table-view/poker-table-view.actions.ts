@@ -56,7 +56,7 @@ export const pokerTableViewActions = self => {
     tableConnector.on('leaveSeat', self.setUserSeatingInfo)
 
     tableConnector.on('disconnect', () => {
-      self.setConnected(false)
+      self.isConnected && self.setConnected(false)
     })
     tableConnector.on('connected', () => {
       !self.isConnected && self.setConnected(true)
@@ -65,7 +65,7 @@ export const pokerTableViewActions = self => {
 
   const init = flow(function*() {
     const socket = yield tableConnector.getSocket()
-    self.setConnected(socket.connected)
+    self.isConnected !== socket.connected && self.setConnected(socket.connected)
     yield tableConnector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
   })
 
@@ -259,9 +259,9 @@ export const pokerTableViewActions = self => {
 
   const executeEventQueue = () => {
     if (!self.shouldQueueEvents && self.isSeatInfoReceived) {
-      // console.log('/*********************************************/')
-      // console.log(`Event Queue [${self.roomId}]=> `, JSON.stringify(getEventQueue()))
-      // console.log('/*********************************************/')
+      console.log('/*********************************************/')
+      console.log(`Event Queue [${self.roomId}]=> `, JSON.stringify(getEventQueue()))
+      console.log('/*********************************************/')
       getEventQueue().forEach(event => {
         eventEmitter.emit(event.eventType, event.eventData)
       })
@@ -334,6 +334,19 @@ export const pokerTableViewActions = self => {
     setTableInitialized(true)
   })
 
+  const attachEventHandler = (callback) => {
+    animationEvents.forEach(eventType => {
+      eventEmitter.on(eventType, params => callback(eventType, params))
+    })
+
+    // animationEvents.forEach(eventType => {
+    //   self.tableConnector.on(eventType, data => {
+    //     eventHandler({ ...data, eventType })
+    //   })
+    // })
+
+  }
+
   const setDomReady = isDomReady => {
     self.isDomReady = isDomReady
   }
@@ -403,6 +416,7 @@ export const pokerTableViewActions = self => {
     getEventEmitter,
     executeEventQueue,
     setDomReady,
-    setSeatInfoReceived
+    setSeatInfoReceived,
+    attachEventHandler,
   }
 }

@@ -19,14 +19,14 @@ const initialListSwitchItems = [
 
 const initialPreFlops = [
   { label: '2BB', value: 2, isSelected: true },
-  { label: '3BB', value: 2, isSelected: false },
-  { label: '6BB', value: 2, isSelected: false },
+  { label: '3BB', value: 3, isSelected: false },
+  { label: '6BB', value: 6, isSelected: false },
 ]
 
 const initialPostFlops = [
   { label: '20%', value: 20, isSelected: true },
-  { label: '50%', value: 20, isSelected: false },
-  { label: '75%', value: 20, isSelected: false },
+  { label: '50%', value: 50, isSelected: false },
+  { label: '75%', value: 75, isSelected: false },
 ]
 
 const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
@@ -52,13 +52,14 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
     method(copyItems)
   }
 
-  const setSliderValue = (value, items, method) => {
-    console.warn('value', value)
-    const copyItems = items.map((item, index) => {
-      if (item.isSelected) return { ...item, value }
-      else return item
+  const setSliderValue = (value, method) => {
+    method((state) => {
+      const updatedItems = state.map((item, index) => {
+        if (item.isSelected) return { ...item, value }
+        else return item
+      })
+      return updatedItems
     })
-    method(copyItems)
   }
 
   const getSliderValue = (items) => {
@@ -146,7 +147,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
                 ]}
                 onPress={() => setActiveButton(index, preFlop, setPreFlop)}
               >
-                <Text style={styles.ButtonText}>{item.label}</Text>
+                <Text style={styles.ButtonText}>{`${item.value}BB`}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -155,7 +156,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
           <RangeSlider
             horizontal={true}
             type={'value'}
-            // sliderMin={2} // problem with change slider value
+            sliderMin={2}
             sliderMax={6}
             step={0.2}
             handleSize={20}
@@ -164,7 +165,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
             inActiveColor={colors.palette.blue}
             activeColor={colors.palette.darkGrey}
             value={getSliderValue(preFlop)}
-            onValueChange={(value) => setSliderValue(value, preFlop, setPreFlop)}
+            onValueChange={(value) => setSliderValue(value, setPreFlop)}
             debounceDelay={700}
           />
         </View>
@@ -182,7 +183,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
                 ]}
                 onPress={() => setActiveButton(index, postFlop, setPostFlop)}
               >
-                <Text style={styles.ButtonText}>{item.label}</Text>
+                <Text style={styles.ButtonText}>{`${item.value}%`}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -191,7 +192,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
           <RangeSlider
             horizontal={true}
             type={'value'}
-            // sliderMin={20} // problem with change slider value
+            sliderMin={20}
             sliderMax={100}
             value={getSliderValue(postFlop)}
             step={5}
@@ -200,7 +201,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
             handleSize={20}
             barWidth={10}
             snapping={true}
-            onValueChange={(value) => setSliderValue(value, postFlop, setPostFlop)}
+            onValueChange={(value) => setSliderValue(value, setPostFlop)}
             debounceDelay={700}
           />
         </View>

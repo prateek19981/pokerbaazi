@@ -1,24 +1,46 @@
 import React from 'react'
 import { StyleSheet, View, ViewStyle } from 'react-native'
 import { Button } from 'react-native-elements'
+import { colors } from '@theme'
+// import { mockChipsEvents } from './mock-events'
+// import { useTestCase } from './use-game-tests-case'
 
 const styles = StyleSheet.create({
   TestButtonsContainer: {
     position: 'absolute',
-    bottom: 360,
+    bottom: 75,
     left: '50%',
-    width: 90,
-    marginLeft: -90 / 2,
+    width: 240,
+    marginLeft: -240 / 2,
     flexWrap: 'wrap',
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
 
-  TestButtonTest: {
+  TestsPlayerContainer: {
+    position: 'absolute',
+    bottom: 230,
+    left: 70,
+    right: 70,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  TestButton: {
     width: 20,
     height: 20,
     marginVertical: 5,
+    marginHorizontal: 5,
+    padding: 0,
+  } as ViewStyle,
+
+  TestPlayerButton: {
+    width: 20,
+    height: 20,
+    backgroundColor: colors.transparent,
+    marginBottom: 10,
     marginHorizontal: 5,
     padding: 0,
   } as ViewStyle,
@@ -37,22 +59,28 @@ const random = (() => {
   }
 })()
 
-export const useGameTests = (ready, seats, points, modals) => {
+export const useGameTests = (table, points, modals) => {
 
-  const testShiftSeats = () => points.shiftSeats(random('seat-shift', 0, seats), 0, 500)
-  const testShiftPoint = () => points.shiftPoint(random('seat-point', 0, seats), points.dealer[random('seat-point-id', 0, 1)])
+  const testShiftSeats = () => points.shiftSeats(random('seat-shift', 0, table.numberOfSeats), 0, 500)
+  const testShiftPoint = () => points.shiftPoint(random('seat-point', 0, table.numberOfSeats), points.dealer[random('seat-point-id', 0, 1)])
   const testBuyInModal = () => modals.testBuyInModal()
   const testUserTurnModal = () => modals.testUserTurnModal()
-  const testDealerShow = () => blocks.dealer.current.show(0, random('dealer-point', 0, seats))
 
   const renderButtons = () => (
-    <View style={styles.TestButtonsContainer}>
-      <Button buttonStyle={styles.TestButtonTest} onPress={testShiftSeats} title="1"/>
-      <Button buttonStyle={styles.TestButtonTest} onPress={testShiftPoint} title="2"/>
-      <Button buttonStyle={styles.TestButtonTest} onPress={testBuyInModal} title="3"/>
-      <Button buttonStyle={styles.TestButtonTest} onPress={testUserTurnModal} title="4"/>
-      <Button buttonStyle={styles.TestButtonTest} onPress={testDealerShow} title="5"/>
-    </View>
+    <>
+      <View style={styles.TestButtonsContainer}>
+        <Button buttonStyle={styles.TestButton} onPress={testShiftSeats} title="1"/>
+        <Button buttonStyle={styles.TestButton} onPress={testShiftPoint} title="2"/>
+        <Button buttonStyle={styles.TestButton} onPress={testBuyInModal} title="3"/>
+        <Button buttonStyle={styles.TestButton} onPress={testUserTurnModal} title="4"/>
+      </View>
+      {/* <View style={styles.TestsPlayerContainer}>
+        <Button buttonStyle={styles.TestPlayerButton} onPress={testCase.prev} title={'\u23EA'}/>
+        <Button buttonStyle={styles.TestPlayerButton} onPress={testCase.togglePlay} title={testCase.isPlaying ? '\u23F8' : '\u25B6'}/>
+        <Button buttonStyle={styles.TestPlayerButton} onPress={testCase.next} title={'\u23E9'}/>
+      </View> */}
+    </>
+
   )
 
   return {

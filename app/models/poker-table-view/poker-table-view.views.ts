@@ -6,7 +6,7 @@ export const pokerTableViews = self => ({
   },
 
   get isTableReady() {
-    return self.isInitialized && self.isConnected && self.isDomReady
+    return self.isConnected && self.isInitialized && self.isDomReady
   },
 
   get tableEventEmitter() {

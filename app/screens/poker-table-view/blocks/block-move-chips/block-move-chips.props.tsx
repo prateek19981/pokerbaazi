@@ -1,0 +1,42 @@
+import { Ref } from 'react'
+import { Animated } from 'react-native'
+
+import { PlayerPoints, AnimatedPoint } from '../../import/use-game-points'
+
+type AnimatedValue = Animated.AnimatedInterpolation | Animated.AnimatedValue
+
+export interface PotProps {
+  pointPot: AnimatedPoint
+  animatedValue?: AnimatedValue
+  amount: number | string
+}
+
+export interface ChipProps {
+  point?: AnimatedPoint
+  pointPot: AnimatedPoint
+  animatedValue?: AnimatedValue
+  amount: number | string
+}
+
+interface Seat {
+  seatId: number
+  amount: number
+}
+
+export interface MoveChipsProps {
+  ref?: Ref<{
+    betChips: (time: number, seats: Seat[]) => void
+    collectChips: (time: number) => void
+    winChips: (time: number, seats: Seat[]) => void
+    updatePotsAmounts: (time: number, amounts: number[]) => void
+    updateTotalPotAmount: (totalPotAmount: number) => void
+    reset: () => void
+  }>
+  points: PlayerPoints,
+  onCollectAnimationStart?: () => void
+  onCollectAnimationEnd?: () => void
+  onBetAnimationStart?: () => void
+  onBetAnimationEnd?: () => void
+  onWinAnimationStart?: () => void
+  onWinAnimationEnd?: () => void
+}
