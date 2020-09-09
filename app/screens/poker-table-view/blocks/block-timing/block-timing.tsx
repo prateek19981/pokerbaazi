@@ -5,7 +5,7 @@ import { styles } from './block-timing.styles'
 import { PlayerPoints } from '../../import/use-game-points'
 
 interface Props {
-  ref?: Ref<{ showTiming: any }>,
+  ref?: Ref<{ showTiming: any, abort: any }>,
   points: PlayerPoints
   onShowAnimationStart?: () => void
   onShowAnimationEnd?: () => void
