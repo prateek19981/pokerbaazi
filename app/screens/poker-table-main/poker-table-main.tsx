@@ -277,11 +277,18 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
             onPress={() => handleOpenTable(route)}
             style={styles.PokerTableTabsButton}
           >
-            <Image resizeMode={'contain'} source={tableTabsButton} style={styles.PokerTableTabsButtonImage} />
-            <Reanimated.Image
+            <Image
+              style={styles.PokerTableTabsButtonImage}
+              source={tableTabsButton}
+              fadeDuration={0}
               resizeMode={'contain'}
-              source={tableTabsButtonActive}
+            />
+
+            <Reanimated.Image
               style={[styles.PokerTableTabsButtonImage, { opacity }]}
+              source={tableTabsButtonActive}
+              fadeDuration={0}
+              resizeMode={'contain'}
             />
 
             {table.isUserTurn && (

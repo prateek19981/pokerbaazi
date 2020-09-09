@@ -210,7 +210,11 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
 })
 
 export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwardRef((props, ref) => {
-  const { points } = props
+  const {
+    points,
+    onStartAnimationStart,
+    onStartAnimationEnd,
+  } = props
 
   const metadata = useMemo(() => points.winner.map(
     (point, id) => ({
@@ -235,6 +239,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
 
   const start = (time, winners) => {
     const anims = []
+    onStartAnimationStart && onStartAnimationStart()
     winners.forEach((winner, index) => {
       const meta = metadata[index]
       if (meta) {
@@ -254,7 +259,8 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
       }
     })
     requestAnimationFrame(() => {
-      Animated.parallel(anims).start()
+      Animated.parallel(anims)
+        .start(() => onStartAnimationEnd && onStartAnimationEnd())
     })
   }
 

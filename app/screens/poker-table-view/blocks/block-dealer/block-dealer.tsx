@@ -10,12 +10,22 @@ interface AnimationDealerProps {
     hide: (time: number, callback: any) => void
   }>,
   points: PlayerPoints
+  onShowAnimationStart?: () => void
+  onShowAnimationEnd?: () => void
+  onHideAnimationStart?: () => void
+  onHideAnimationEnd?: () => void
 }
 
 const DURATION = 200
 
 export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(forwardRef((props: AnimationDealerProps, ref) => {
-  const { points } = props
+  const {
+    points,
+    onShowAnimationStart,
+    onShowAnimationEnd,
+    onHideAnimationStart,
+    onHideAnimationEnd,
+  } = props
   const toggleRef = useRef(0)
   const { current: dealer } = useRef<Animated.Value>(new Animated.Value(0))
 
@@ -36,6 +46,7 @@ export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(f
     const toggle = (toggleRef.current && 3 - toggleRef.current) || 1
     toggleRef.current = (toggleRef.current && 3 - toggleRef.current) || 1
     points.shiftPoint(seatId, points.dealer[toggle - 1])
+    onShowAnimationStart && onShowAnimationStart()
     if (time < DURATION) {
       requestAnimationFrame(() => {
         dealer.setValue(toggle - (1 - (time / DURATION)))
@@ -43,7 +54,7 @@ export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(f
           toValue: toggleRef.current,
           duration: DURATION - time,
           useNativeDriver: true,
-        }).start()
+        }).start(() => onShowAnimationEnd && onShowAnimationEnd())
       })
     } else {
       dealer.setValue(toggleRef.current)
@@ -52,6 +63,7 @@ export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(f
 
   const hide = (time) => {
     const toggle = toggleRef.current <= 1 ? 0 : 3
+    onHideAnimationStart && onHideAnimationStart()
     if (time < DURATION) {
       if (toggleRef.current !== toggle) {
         requestAnimationFrame(() => {
@@ -60,7 +72,7 @@ export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(f
             toValue: toggle,
             duration: DURATION - time,
             useNativeDriver: true,
-          }).start()
+          }).start(() => onHideAnimationEnd && onHideAnimationEnd())
         })
       }
     } else {

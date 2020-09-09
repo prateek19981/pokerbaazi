@@ -3,7 +3,7 @@ import { StyleSheet, View, ViewStyle } from 'react-native'
 import { Button } from 'react-native-elements'
 
 const styles = StyleSheet.create({
-  TestsContainer: {
+  TestButtonsContainer: {
     position: 'absolute',
     bottom: 360,
     left: '50%',
@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  ButtonTest: {
+  TestButtonTest: {
     width: 20,
     height: 20,
     marginVertical: 5,
@@ -37,7 +37,7 @@ const random = (() => {
   }
 })()
 
-export const useGameTests = (ready, seats, points, modals, events, blocks) => {
+export const useGameTests = (ready, seats, points, modals) => {
 
   const testShiftSeats = () => points.shiftSeats(random('seat-shift', 0, seats), 0, 500)
   const testShiftPoint = () => points.shiftPoint(random('seat-point', 0, seats), points.dealer[random('seat-point-id', 0, 1)])
@@ -45,21 +45,13 @@ export const useGameTests = (ready, seats, points, modals, events, blocks) => {
   const testUserTurnModal = () => modals.testUserTurnModal()
   const testDealerShow = () => blocks.dealer.current.show(0, random('dealer-point', 0, seats))
 
-  // events.onTableReady((table) => {
-  //   console.log('Table: ', JSON.stringify(table.roomSpecs))
-  // })
-
-  // events.onTableEvent((table, event, params) => {
-  //   console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
-  // })
-
   const renderButtons = () => (
-    <View style={styles.TestsContainer}>
-      <Button buttonStyle={styles.ButtonTest} onPress={testShiftSeats} title="1"/>
-      <Button buttonStyle={styles.ButtonTest} onPress={testShiftPoint} title="2"/>
-      <Button buttonStyle={styles.ButtonTest} onPress={testBuyInModal} title="3"/>
-      <Button buttonStyle={styles.ButtonTest} onPress={testUserTurnModal} title="4"/>
-      <Button buttonStyle={styles.ButtonTest} onPress={testDealerShow} title="5"/>
+    <View style={styles.TestButtonsContainer}>
+      <Button buttonStyle={styles.TestButtonTest} onPress={testShiftSeats} title="1"/>
+      <Button buttonStyle={styles.TestButtonTest} onPress={testShiftPoint} title="2"/>
+      <Button buttonStyle={styles.TestButtonTest} onPress={testBuyInModal} title="3"/>
+      <Button buttonStyle={styles.TestButtonTest} onPress={testUserTurnModal} title="4"/>
+      <Button buttonStyle={styles.TestButtonTest} onPress={testDealerShow} title="5"/>
     </View>
   )
 

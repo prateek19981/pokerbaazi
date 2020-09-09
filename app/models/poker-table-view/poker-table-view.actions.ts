@@ -240,9 +240,9 @@ export const pokerTableViewActions = self => {
   const setSeatInfoReceived = (isSeatInfoReceived: boolean) => {
     if (self.isSeatInfoReceived !== isSeatInfoReceived) {
       self.isSeatInfoReceived = isSeatInfoReceived
-      if (isSeatInfoReceived) {
-        self.executeEventQueue()
-      }
+      // if (isSeatInfoReceived) {
+      //   self.executeEventQueue()
+      // }
     }
   }
 
@@ -259,9 +259,9 @@ export const pokerTableViewActions = self => {
 
   const executeEventQueue = () => {
     if (!self.shouldQueueEvents && self.isSeatInfoReceived) {
-      console.log('/*********************************************/')
-      console.log(`Event Queue [${self.roomId}]=> `, JSON.stringify(getEventQueue()))
-      console.log('/*********************************************/')
+      // console.log('/*********************************************/')
+      // console.log(`Event Queue [${self.roomId}]=> `, JSON.stringify(getEventQueue()))
+      // console.log('/*********************************************/')
       getEventQueue().forEach(event => {
         eventEmitter.emit(event.eventType, event.eventData)
       })
@@ -341,9 +341,9 @@ export const pokerTableViewActions = self => {
   const setShouldQueueEvents = (shouldQueueEvents: boolean) => {
     if (shouldQueueEvents !== self.shouldQueueEvents) {
       self.shouldQueueEvents = shouldQueueEvents
-      if (!shouldQueueEvents) {
-        executeEventQueue()
-      }
+      // if (!shouldQueueEvents) {
+      //   executeEventQueue()
+      // }
     }
   }
   const getShouldQueueEvents = () => {

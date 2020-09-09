@@ -278,6 +278,15 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
+
+              <Button
+                title={'highlight'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => dealCardsRef.highlightCards(0, 1, ['3S', '4S'])}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+
               <Button
                 title={'Reset'}
                 titleStyle={styles.TableButtonTitle}

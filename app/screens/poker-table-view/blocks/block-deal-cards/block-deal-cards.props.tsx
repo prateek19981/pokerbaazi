@@ -10,25 +10,29 @@ export interface DealCardProps {
   face: string,
   dealing: Animated.Value,
   visible: Animated.Value,
+  highlight: Animated.Value,
   seatID: number,
   cardNumber: number,
-  dealPoint?: {
-    x: number
-    y: number
-  }
 }
 
 export interface DealCardsProps {
   ref?: Ref<{
     dealCards: any
     openCards: any
-    resetCards: any
+    resetCards: any,
+    highlightCards: any,
   }>
   numberOfSeats: number,
   numberOfCards: number,
   points: PlayerPoints,
-  dealPoint?: {
-    x: number
-    y: number
-  }
+  onOpenAnimationStart?: () => void
+  onOpenAnimationEnd?: () => void
+  onHighlightAnimationStart?: () => void
+  onHighlightAnimationEnd?: () => void
+  onRemoveAnimationStart?: () => void
+  onRemoveAnimationEnd?: () => void
+  onResetAnimationStart?: () => void
+  onResetAnimationEnd?: () => void
+  onDealAnimationStart?: () => void
+  onDealAnimationEnd?: () => void
 }
