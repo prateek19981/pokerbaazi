@@ -13,39 +13,14 @@ const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
 
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> =
   observer(props => {
-    const { tableIndex, visible, maxValue, minValue, duration, onCloseModal, onRaisePress } = props
+    const { tableIndex, tableSettingsData, visible, maxValue, minValue, duration, onCloseModal, onRaisePress } = props
     const store = useStores()
     const gameTable = store.PokerTableMain.OpenTables[tableIndex]
     const raiseStep = gameTable ? gameTable.bigBlind || 1 : 1
     const flopValue = gameTable ? gameTable.flopValue : 'preFlop'
     const [raiseValue, setRaiseValue] = useState(minValue)
     const [editEnabled, setEditEnabled] = useState(false)
-    const [buttonsData, setButtonsData] = useState([{ value: 2 }, { value: 2.5 }, { value: 3 }])
     const fadeValue = useRef(new Animated.Value(1)).current
-
-    // ------------ TODO: replace to mast data ----------- //
-    const loadModalSettingsAsync = useCallback(async () => {
-      try {
-        const loadedModalSettingsData = await Storage.load(ASYNC_STORAGE_MODAL_SETTINGS, false)
-        return loadedModalSettingsData || null
-      } catch (e) {
-        return null
-      }
-    }, [])
-
-    useEffect(() => {
-      loadModalSettingsAsync().then(data => {
-        if (data) {
-          const { preFlop, postFlop } = data
-          if (flopValue === 'preFlop') {
-            setButtonsData(preFlop)
-          } else {
-            setButtonsData(postFlop)
-          }
-        }
-      })
-    }, [loadModalSettingsAsync])
-    // ----------------------- //
 
     useEffect(() => {
       setRaiseValue(minValue)
@@ -86,6 +61,18 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         setRaiseValue(+text)
       }
     }
+
+    const getButtonTitle = (index, defaultTitle) => {
+      if (tableSettingsData) {
+        const { preFlop, postFlop } = tableSettingsData
+        if (flopValue === 'preFlop') {
+          return `${preFlop[index].value}BB`
+        }
+        return `${postFlop[index].value}%`
+      }
+      return `${defaultTitle}${flopValue === 'preFlop' ? 'BB' : '%'}`
+    }
+
     return (
       <SwipeModal
         enableSwipe={false}
@@ -104,21 +91,21 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
               <Animated.View style={styles.ButtonContainer}>
                 <View style={styles.RaiseMultipleContainer}>
                   <Button
-                    title={`${buttonsData[0].value}${flopValue === 'preFlop' ? 'BB' : '%'}`}
+                    title={getButtonTitle(0, 2)}
                     containerStyle={styles.ButtonCommon}
                     buttonStyle={styles.ButtonRaiseCommon}
                     titleStyle={styles.TableButtonTitle}
                     onPress={onDoublePress}
                   />
                   <Button
-                    title={`${buttonsData[1].value}${flopValue === 'preFlop' ? 'BB' : '%'}`}
+                    title={getButtonTitle(1, 2.5)}
                     containerStyle={styles.ButtonCommon}
                     buttonStyle={styles.ButtonRaiseCommon}
                     titleStyle={styles.TableButtonTitle}
                     onPress={onTwoAndHalfPress}
                   />
                   <Button
-                    title={`${buttonsData[2].value}${flopValue === 'preFlop' ? 'BB' : '%'}`}
+                    title={getButtonTitle(2, 3)}
                     containerStyle={styles.ButtonCommon}
                     buttonStyle={styles.ButtonRaiseCommon}
                     titleStyle={styles.TableButtonTitle}

@@ -6,4 +6,5 @@ export interface PokerModalPlayerRaiseActionProps {
   duration: number
   onCloseModal: () => void
   onRaisePress: () => void
+  tableSettingsData: { preFlop, postFlop }
 }
