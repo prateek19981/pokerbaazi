@@ -36,9 +36,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   events.onTableReady((table) => {
     if (!ready) {
 
+      console.log('table.roomSpecs: ', table.roomSpecs)
+
       // Initialize points and blocks.
       points.initialize(table.roomSpecs.maxSize, 500)
-      // blocks.initialize(points)
+      blocks.initialize(table.roomSpecs.maxSize, 2, points)
 
       // Pre-animate every component with zero duration.
       // This helps to avoid delay before first animation.
@@ -63,8 +65,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         />
 
         <View style={styles.Animations}>
-          {ready && points.renderTestPoints()}
-          {/* {ready && blocks.renderGameBlocks()} */}
+          {/* {ready && points.renderTestPoints()} */}
+          {ready && blocks.renderGameBlocks()}
         </View>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>

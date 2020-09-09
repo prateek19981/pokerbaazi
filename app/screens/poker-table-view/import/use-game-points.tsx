@@ -165,7 +165,7 @@ export interface PlayerPoints {
   dealer?: AnimatedPoint[],
 }
 
-const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats = 8, numberOfPoints = 500) {
+const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, numberOfPoints) {
 
   const PI = Math.PI
 
@@ -440,7 +440,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats =
 export const useGamePoints = (ready, index): MutableRefObject<PlayerPoints> => {
   const points = useRef<PlayerPoints>({
     initialize: (numberOfSeats = 8, numberOfPoints = 500) => {
-      return initialize(points, numberOfSeats, numberOfPoints)
+      initialize(points, numberOfSeats, numberOfPoints)
     },
   })
   return points.current

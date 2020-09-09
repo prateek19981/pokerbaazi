@@ -43,7 +43,7 @@ export const useGameTests = (ready, seats, points, modals, events, blocks) => {
   const testShiftPoint = () => points.shiftPoint(random('seat-point', 0, seats), points.dealer[random('seat-point-id', 0, 1)])
   const testBuyInModal = () => modals.testBuyInModal()
   const testUserTurnModal = () => modals.testUserTurnModal()
-  const testDealerShow = () => blocks.animationDealerRef.current.show(0, random('dealer-point', 0, seats))
+  const testDealerShow = () => blocks.dealer.current.show(0, random('dealer-point', 0, seats))
 
   // events.onTableReady((table) => {
   //   console.log('Table: ', JSON.stringify(table.roomSpecs))
