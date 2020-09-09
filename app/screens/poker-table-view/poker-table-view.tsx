@@ -6,7 +6,7 @@ import { colors, Icon } from '@theme'
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
 
-import { initPoints, useGamePoints } from './import/use-game-points'
+import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
 import { useGameEvents } from './import/use-game-events'
 import { useGameBlocks } from './import/use-game-blocks'
@@ -25,10 +25,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const modals = useGameModals(ready, tableTabIndex)
   const events = useGameEvents(ready, tableTabIndex)
-  // const points = useGamePoints(ready, tableTabIndex)
-  const blocks = useGameBlocks(ready, tableTabIndex)
-
   const points = useGamePoints(ready, tableTabIndex)
+  const blocks = useGameBlocks(ready, tableTabIndex)
 
   const store = useStores()
   const tests = useGameTests(ready, seats, points, modals, events, blocks)
@@ -39,13 +37,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     if (!ready) {
 
       // Initialize points and blocks.
-      // points.initialize(table.roomSpecs.maxSize, 500)
+      points.initialize(table.roomSpecs.maxSize, 500)
       // blocks.initialize(points)
-      initPoints(points)
 
       // Pre-animate every component with zero duration.
       // This helps to avoid delay before first animation.
-      points.current.shiftSeats(0, 0, 0)
+      points.shiftSeats(0, 0, 0)
 
       // Update ready-state.
       setReady(true)
@@ -66,7 +63,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         />
 
         <View style={styles.Animations}>
-          {ready && points.current.renderTestPoints()}
+          {ready && points.renderTestPoints()}
           {/* {ready && blocks.renderGameBlocks()} */}
         </View>
 
