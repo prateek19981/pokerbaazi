@@ -8,17 +8,17 @@ import { colors } from '@theme'
 const styles = StyleSheet.create({
   TestButtonsContainer: {
     position: 'absolute',
-    top: 340,
+    bottom: 75,
     left: '50%',
-    width: 90,
-    marginLeft: -90 / 2,
+    width: 240,
+    marginLeft: -240 / 2,
     flexWrap: 'wrap',
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
 
-  TestsContainer2: {
+  TestsPlayerContainer: {
     position: 'absolute',
     bottom: 230,
     left: 70,
@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  ButtonTest: {
+  TestButton: {
     width: 20,
     height: 20,
     marginVertical: 5,
@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     padding: 0,
   } as ViewStyle,
 
-  ButtonPlayer: {
+  TestPlayerButton: {
     width: 20,
     height: 20,
     backgroundColor: colors.transparent,
@@ -69,15 +69,15 @@ export const useGameTests = (table, points, modals) => {
   const renderButtons = () => (
     <>
       <View style={styles.TestButtonsContainer}>
-        <Button buttonStyle={styles.ButtonTest} onPress={testShiftSeats} title="1"/>
-        <Button buttonStyle={styles.ButtonTest} onPress={testShiftPoint} title="2"/>
-        <Button buttonStyle={styles.ButtonTest} onPress={testBuyInModal} title="3"/>
-        <Button buttonStyle={styles.ButtonTest} onPress={testUserTurnModal} title="4"/>
+        <Button buttonStyle={styles.TestButton} onPress={testShiftSeats} title="1"/>
+        <Button buttonStyle={styles.TestButton} onPress={testShiftPoint} title="2"/>
+        <Button buttonStyle={styles.TestButton} onPress={testBuyInModal} title="3"/>
+        <Button buttonStyle={styles.TestButton} onPress={testUserTurnModal} title="4"/>
       </View>
-      {/* <View style={styles.TestsContainer2}>
-        <Button buttonStyle={styles.ButtonPlayer} onPress={testCase.prev} title={'\u23EA'}/>
-        <Button buttonStyle={styles.ButtonPlayer} onPress={testCase.togglePlay} title={testCase.isPlaying ? '\u23F8' : '\u25B6'}/>
-        <Button buttonStyle={styles.ButtonPlayer} onPress={testCase.next} title={'\u23E9'}/>
+      {/* <View style={styles.TestsPlayerContainer}>
+        <Button buttonStyle={styles.TestPlayerButton} onPress={testCase.prev} title={'\u23EA'}/>
+        <Button buttonStyle={styles.TestPlayerButton} onPress={testCase.togglePlay} title={testCase.isPlaying ? '\u23F8' : '\u25B6'}/>
+        <Button buttonStyle={styles.TestPlayerButton} onPress={testCase.next} title={'\u23E9'}/>
       </View> */}
     </>
 
