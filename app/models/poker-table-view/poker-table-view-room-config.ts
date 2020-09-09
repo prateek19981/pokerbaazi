@@ -43,4 +43,9 @@ export const PokerTableViewRoomConfigModel = types.model('PokerTableViewRoomConf
    * Extra time allotted to a user.
    */
   extraTime: types.maybeNull(types.number),
+
+  /**
+   * Number of cards to be dealt.
+   */
+  numberOfDealCards: -1,
 })

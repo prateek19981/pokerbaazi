@@ -29,7 +29,7 @@ import { useStores } from '@models'
 
 export const useGameEvents = (ready, index) => {
   const store = useStores()
-  const table = store.PokerTableMain.OpenTables[index]
+  const table = store.PokerTableMain.getOpenTable(index)
 
   const eventsAttached = useRef(false)
   const onTableReadyCallback = useRef([])

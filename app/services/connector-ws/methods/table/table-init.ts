@@ -24,6 +24,17 @@ const getPotInfo = res => {
   return { ...potInfo }
 }
 
+const getNumberOfCards = (gameType: number) => {
+  switch (gameType) {
+    case 1:
+      return 2
+    case 2:
+      return 4
+    default:
+      return 5
+  }
+}
+
 const gameInitData = response => {
   if (!response) {
     return {
@@ -67,17 +78,20 @@ const gameInitData = response => {
   return res
 }
 
-const getRoomSpecs = response => {
+const getRoomSpecs = (response, gameType) => {
   if (!response) return null
-  const res: any = {}
   // res.ante = response.ante
   // res.rake = response.rake
-  res.maxSize = response.maxPlayers
-  res.isAnonymous = response.anonymousTable
-  res.ritCheckBox = response.ritCheckBox
-  res.playerHandTime = response.playerHandTime
-  res.antiBankingTime = response.antiBankingTime
-  return { roomSpecs: res }
+  return {
+    roomSpecs: {
+      maxSize: response.maxPlayers,
+      isAnonymous: response.anonymousTable,
+      ritCheckBox: response.ritCheckBox,
+      playerHandTime: response.playerHandTime,
+      antiBankingTime: response.antiBankingTime,
+      numberOfDealCards: getNumberOfCards(gameType),
+    },
+  }
 }
 
 const getThemeEngineObject = response => {
@@ -113,11 +127,11 @@ const getTableChips = res => {
   return chipsInfo
 }
 
-function extractData(this: TableConnector, response) {
+function extractData(this: TableConnector, response, gameType) {
   const gameInitResponse = gameInitData(response)
   const seatInfo = util.getSeatInfo(response.spectators)
   const potInfo = getPotInfo(response.timerResponse)
-  const roomSpecs = getRoomSpecs(response)
+  const roomSpecs = getRoomSpecs(response, gameType)
   const themeEngine = getThemeEngineObject(response.themeEngineObject)
   const tableCards = util.getUserCards(response.spectators.dealerCards)
   const tableChips = getTableChips(response.spectators.details)
@@ -168,7 +182,7 @@ async function init(this: TableConnector, roomId, tournamentId, serverId, gameTy
   }
 
   const response = await this._socket.emitAsync('request', request)
-  extractData.call(this, response.classObj)
+  extractData.call(this, response.classObj, gameType)
 }
 
 export default {
