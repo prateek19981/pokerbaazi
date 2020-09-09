@@ -33,13 +33,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const refs = {
     dealCards: useRef(null),
-    dealer: useRef(null),
     moveChips: useRef(null),
     openCards: useRef(null),
-    playerBadge: useRef(null),
     playerImage: useRef(null),
+    playerBadge: useRef(null),
     timing: useRef(null),
     winner: useRef(null),
+    dealer: useRef(null),
   }
 
   const [isEventsReady, setEventsReady] = useState(false)
@@ -56,39 +56,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const table = store.PokerTableMain.getOpenTable(tableTabIndex)
   const tests = useGameTests(isEventsReady, seats, points, modals)
 
-  const onTableReady = () => {
-
-    if (!isEventsReady) {
-
-      // Debug table connection and game events.
-      console.log('Table: ', JSON.stringify(table.roomSpecs))
-
-      // Update ready-state.
-      setEventsReady(true)
-      setSeats(table.roomSpecs.maxSize)
-      setCards(table.roomSpecs.numberOfDealCards)
-
-      // Initialize points and blocks.
-      points.initialize(table.roomSpecs.maxSize, 500)
-
-      // Pre-animate every varibale with zero duration.
-      // This helps to avoid delay before first animation.
-      points.shiftSeats(0, 0, 0)
-      points.shiftPoint(0, points.timing[0])
-      points.shiftPoint(0, points.winner[0])
-      points.shiftPoint(0, points.winner[1])
-      points.shiftPoint(0, points.winner[2])
-      points.shiftPoint(0, points.dealer[0])
-      points.shiftPoint(0, points.dealer[1])
-
-    }
-
-  }
-
   const onTableEvent = (event, params) => {
 
-    // Animation binding map:
-    //
     // - seatInfo
     // animation-deal-cards:dealCards(time, seatIndices, cards, user: {seatId, cards: []}) - dealCards
     // animation-deal-cards:openCards(time, userPositionId, cards) - autoMuckCards + winnerInfo
@@ -134,11 +103,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useFocusEffect(() => {
     store.PokerTableMain.setActiveGameTableIndex(tableTabIndex)
-    table && table.setShouldQueueEvents(false)
+    table.setShouldQueueEvents(false)
   })
 
   useEffect(() => {
-    table && table.setDomReady(true)
+    table.setDomReady(true)
     table.executeEventQueue()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -148,7 +117,30 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       setEventsAttached(true)
 
-      onTableReady()
+      if (!isEventsReady) {
+
+        // Debug table connection and game events.
+        console.log('Table: ', JSON.stringify(table.roomSpecs))
+
+        // Update ready-state.
+        setEventsReady(true)
+        setSeats(table.roomSpecs.maxSize)
+        setCards(table.roomSpecs.numberOfDealCards)
+
+        // Initialize points and blocks.
+        points.initialize(table.roomSpecs.maxSize, 500)
+
+        // Pre-animate every varibale with zero duration.
+        // This helps to avoid delay before first animation.
+        points.shiftSeats(0, 0, 0)
+        points.shiftPoint(0, points.timing[0])
+        points.shiftPoint(0, points.winner[0])
+        points.shiftPoint(0, points.winner[1])
+        points.shiftPoint(0, points.winner[2])
+        points.shiftPoint(0, points.dealer[0])
+        points.shiftPoint(0, points.dealer[1])
+
+      }
 
       animationEvents.forEach(event => {
         table.tableEventEmitter.on(event, params => {
@@ -179,7 +171,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       <View style={styles.TableContainer}>
 
-        <Image style={styles.TableBackground}
+        <Image
+          style={styles.TableBackground}
           source={images.Desk}
           fadeDuration={0}
           resizeMode={'contain'}
