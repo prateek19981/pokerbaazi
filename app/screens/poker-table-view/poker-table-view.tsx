@@ -110,7 +110,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         blocks.playerBadge.current.setUser(null, user.seatId, user)
       })
 
-      // blocks.dealCards.current.dealCards(null, seatIds, seatInfo)
+      blocks.dealCards.current &&
+      blocks.dealCards.current.dealCards(null, seatIds, 2)
     }
 
     if (event === 'winnerInfo') {
@@ -119,13 +120,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         blocks.dealCards.current.openCards(time, winner.seatId, winner.userCards)
       })
     }
-    if (event === 'autoMuckCards') {
-      console.log('autoMuckCards =============', params)
-      // params.forEach(param => {
-      //   blocks.dealCards.current &&
-      //   blocks.dealCards.current.openCards(time, param.seatId, param.userCards)
-      // })
-    }
+
     if (event === 'leaveSeat') {
       blocks.dealCards.current &&
       blocks.dealCards.current.removeCards(time, params.seatId)
