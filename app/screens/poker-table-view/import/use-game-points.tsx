@@ -205,7 +205,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
     const playerChips = []
 
     const shiftSeats = function(seatId, startTimeOffset, animationDuration = 500) {
-      const shift = seatId < numberOfSeats / 2 ? -seatId : numberOfSeats - seatId
+      const shiftSeatId = seatId % numberOfSeats
+      const shift = shiftSeatId < numberOfSeats / 2 ? -shiftSeatId : numberOfSeats - shiftSeatId
       animationDuration = Math.abs(shift) * animationDuration
       if (isNumber(startTimeOffset) && startTimeOffset <= animationDuration) {
 
