@@ -8,7 +8,7 @@ import { colors } from '@theme'
 const styles = StyleSheet.create({
   TestButtonsContainer: {
     position: 'absolute',
-    bottom: 360,
+    top: 340,
     left: '50%',
     width: 90,
     marginLeft: -90 / 2,

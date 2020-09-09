@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useCallback, useEffect, useRef } from 'react'
 import { Image, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -47,7 +47,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const modals = useGameModals(table.isDomReady, tableTabIndex)
   const tests = useGameTests(table, points, modals)
 
-  const onTableEvent = (event, params) => {
+  const onTableEvent = useCallback((event, params) => {
+
+    console.log('Calling onTableEvent()')
 
     // - seatInfo
     // block-deal-cards:dealCards(time, seatIndices, cards, user: {seatId, cards: []}) - dealCards
@@ -124,7 +126,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       default:
         break
     }
-  }
+  }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useFocusEffect(() => {
     store.PokerTableMain.setActiveGameTableIndex(tableTabIndex)
@@ -151,20 +153,21 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       points.shiftPoint(0, points.dealer[0])
       points.shiftPoint(0, points.dealer[1])
 
-      // animationEvents.forEach(event => {
-      //   table.tableEventEmitter.on(event, params => {
-      //     onTableEvent(event, params)
-      //   })
-      // })
-
       table.setDomReady(true)
-      table.executeEventQueue()
+      table.attachEventHandler(onTableEvent)
 
     }
 
   }, [table.isConnected, table.isInitialized]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const renderGameBlocks = () => {
+  useEffect(() => {
+    if (table.isTableReady) {
+      requestAnimationFrame(() => table.executeEventQueue())
+    }
+  }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const renderGameBlocks = useCallback(() => {
+    console.log('Calling renderGameBlocks()')
     return (
       <>
         <BlockMoveChips ref={blocks.moveChips} points={points}/>
@@ -173,14 +176,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={(key) => { }}/>
         <BlockTiming ref={blocks.timing} points={points}/>
         <BlockPlayerBadge ref={blocks.playerBadge} points={points}/>
-        <BlockDealCards ref={blocks.dealCards}
-          points={points}
+        <BlockDealCards ref={blocks.dealCards} points={points}
           numberOfSeats={table.numberOfSeats || 0}
-          numberOfCards={table.numberOfCards || 0}/>
+          numberOfCards={table.numberOfCards || 0}
+        />
         <BlockDealer ref={blocks.dealer} points={points}/>
       </>
     )
-  }
+  }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <View style={styles.Container}>
@@ -196,7 +199,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
         <View style={styles.Animations}>
           {table.isDomReady && renderGameBlocks()}
-          {table.isDomReady && points.renderTestPoints()}
+          {/* {table.isDomReady && points.renderTestPoints()} */}
         </View>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
