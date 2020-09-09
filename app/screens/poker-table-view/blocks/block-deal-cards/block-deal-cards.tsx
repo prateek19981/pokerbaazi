@@ -209,9 +209,9 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
       dealing.setValue(1)
     }
     requestAnimationFrame(() => {
-      Animated.parallel(anims).start(() => {
+      Animated.parallel(anims).start(({ finished }) => {
         const start = time > DEALING_DURATION ? time - DEALING_DURATION : 0
-        user && openCards(start, user.seatId, user.cards)
+        finished && user && openCards(start, user.seatId, user.cards)
       })
     })
   }
@@ -245,8 +245,8 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
     })
     Animated.parallel(anims).start(() => {
       dealing.setValue(0)
-      openCardList.forEach((_, cardID) => {
-        metadata[cardID].open.setValue(0)
+      metadata.forEach(meta => {
+        meta.open.setValue(0)
       })
       setOpen([])
     })
