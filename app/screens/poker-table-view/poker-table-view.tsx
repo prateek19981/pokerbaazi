@@ -1,15 +1,12 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Image, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
+import { useFocusEffect } from '@react-navigation/native'
+import { animationEvents } from '@services'
 import { colors, Icon } from '@theme'
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
-
-import { useGamePoints } from './import/use-game-points'
-import { useGameModals } from './import/use-game-modals'
-import { useGameEvents } from './import/use-game-events'
-import { useGameTests } from './import/use-game-tests'
 
 import {
   BlockDealCards,
@@ -22,6 +19,10 @@ import {
   BlockWinner,
 } from './blocks'
 
+import { useGameModals } from './import/use-game-modals'
+import { useGamePoints } from './import/use-game-points'
+import { useGameTests } from './import/use-game-tests'
+
 export interface PokerTableViewProps {
   tableTabIndex: number
 }
@@ -30,15 +31,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const { tableTabIndex } = props
 
-  const [ready, setReady] = useState(false)
-  const [seats, setSeats] = useState(0)
-  const [cards, setCards] = useState(2) // TODO: Set actual value from the table
-
-  const modals = useGameModals(ready, tableTabIndex)
-  const events = useGameEvents(ready, tableTabIndex)
-  const points = useGamePoints(ready, tableTabIndex)
-
-  const blocks = {
+  const refs = {
     dealCards: useRef(null),
     dealer: useRef(null),
     moveChips: useRef(null),
@@ -49,20 +42,31 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     winner: useRef(null),
   }
 
+  const [isEventsReady, setEventsReady] = useState(false)
+  const [isBlocksReady, setBlocksReady] = useState(false)
+  const [eventsAttached, setEventsAttached] = useState(false)
+
+  const [seats, setSeats] = useState(0)
+  const [cards, setCards] = useState(0)
+
+  const modals = useGameModals(isEventsReady, tableTabIndex)
+  const points = useGamePoints(isEventsReady, tableTabIndex)
+
   const store = useStores()
-  const tests = useGameTests(ready, seats, points, modals, events, blocks)
+  const table = store.PokerTableMain.getOpenTable(tableTabIndex)
+  const tests = useGameTests(isEventsReady, seats, points, modals)
 
-  // console.log('Rendering PokerTableView: ', tableTabIndex, points.playerImages.length)
+  const onTableReady = () => {
 
-  events.onTableReady((table) => {
-    if (!ready) {
+    if (!isEventsReady) {
+
+      // Debug table connection and game events.
+      console.log('Table: ', JSON.stringify(table.roomSpecs))
 
       // Update ready-state.
-      setReady(true)
+      setEventsReady(true)
       setSeats(table.roomSpecs.maxSize)
-      setCards(2) // TODO: Set real value
-
-      // To get number of deal cards -> table.roomSpecs.numberOfDealCards.
+      setCards(table.roomSpecs.numberOfDealCards)
 
       // Initialize points and blocks.
       points.initialize(table.roomSpecs.maxSize, 500)
@@ -78,7 +82,97 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       points.shiftPoint(0, points.dealer[1])
 
     }
+
+  }
+
+  const onTableEvent = (event, params) => {
+
+    // Animation binding map:
+    //
+    // - seatInfo
+    // animation-deal-cards:dealCards(time, seatIndices, cards, user: {seatId, cards: []}) - dealCards
+    // animation-deal-cards:openCards(time, userPositionId, cards) - autoMuckCards + winnerInfo
+    // animation-deal-cards:removeCards(userPositionId) - leaveSeat
+    // animation-deal-cards:resetCards() - resetGameTable
+    // animation-dealer:show(time, seatId) - gameInitData
+    // animation-dealer:hide(time, callback) - always visible
+    // animation-move-chips:betChips(time, seats) - betChips
+    // animation-move-chips:collectChips(time) - collectTableChips
+    // animation-move-chips:winChips(time, seats, stackIndex) - winnerBalance or winnerInfo (seatId)
+    // animation-open-cards:openCards(time, cards) - revealCards
+    // animation-open-cards:highlightCards(time, cards) - winnerInfo:bestHandCards
+    // animation-open-cards:reset(time) - resetGameTable
+    // animation-player-badge:setUser(time, seatId, userInfo: { avatarId: number, avatarImage: string }) - userJoinGame
+    // animation-player-badge:setStatus(time, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') - playerStateChange
+    // animation-player-badge:setTurn(time, turn: 'call' | 'fold' | 'raise' | 'allin') - lastUserTurnDetails
+    // animation-player-image:setUser(time, userInfo: { avatarId: number, avatarImage: string }) - userJoinGame
+    // animation-player-image:setStatus(time, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') - playerStateChange
+    // animation-timing:showTiming(time, userPositionId, seconds) - showSpinner
+    // animation-timing:abort() - stopSpinner
+    // animation-winner:start(time, winners) - winnerInfo
+    // animation-winner:reset() - non-stop
+
+    console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+
+    const time = Date.now() - params.timestamp
+
+    if (event === 'seatInfo') {
+
+      const seatIds = params.seatInfoDataList.map((user) => user.seatId)
+      const seatInfo = params.seatInfoDataList
+
+      seatInfo.forEach((user) => {
+        refs.playerImage.current.setUser(null, user.seatId, user)
+        refs.playerBadge.current.setUser(null, user.seatId, user)
+      })
+
+      refs.dealCards.current.dealCards(null, seatIds, seatInfo)
+
+    }
+
+  }
+
+  useFocusEffect(() => {
+    store.PokerTableMain.setActiveGameTableIndex(tableTabIndex)
+    table && table.setShouldQueueEvents(false)
   })
+
+  useEffect(() => {
+    table && table.setDomReady(true)
+    table.executeEventQueue()
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+
+    if (table.isTableReady && !eventsAttached) {
+
+      setEventsAttached(true)
+
+      onTableReady()
+
+      animationEvents.forEach(event => {
+        table.tableEventEmitter.on(event, params => {
+          onTableEvent(event, params)
+        })
+      })
+    }
+
+  }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const renderGameBlocks = () => {
+    return (
+      <>
+        <BlockDealCards ref={refs.dealCards} points={points} numberOfSeats={seats} numberOfCards={cards}/>
+        <BlockDealer ref={refs.dealer} points={points}/>
+        <BlockMoveChips ref={refs.moveChips} points={points}/>
+        <BlockOpenCards ref={refs.openCards}/>
+        <BlockWinner ref={refs.winner} points={points}/>
+        <BlockPlayerImage ref={refs.playerImage} points={points} onPress={(key) => { }}/>
+        <BlockTiming ref={refs.timing} points={points}/>
+        <BlockPlayerBadge ref={refs.playerBadge} points={points}/>
+      </>
+    )
+  }
 
   return (
     <View style={styles.Container}>
@@ -91,57 +185,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           resizeMode={'contain'}
         />
 
-        {ready ? (
-
-          <View style={styles.Animations}>
-
-            <BlockDealCards
-              ref={blocks.dealCards}
-              points={points}
-              numberOfSeats={seats}
-              numberOfCards={cards}
-            />
-
-            <BlockDealer
-              ref={blocks.dealer}
-              points={points}
-            />
-
-            <BlockMoveChips
-              ref={blocks.moveChips}
-              points={points}
-            />
-
-            <BlockOpenCards
-              ref={blocks.openCards}
-            />
-
-            <BlockWinner
-              ref={blocks.winner}
-              points={points}
-            />
-
-            <BlockPlayerImage
-              ref={blocks.playerImage}
-              points={points}
-              onPress={(key) => { }}
-            />
-
-            <BlockTiming
-              ref={blocks.timing}
-              points={points}
-            />
-
-            <BlockPlayerBadge
-              ref={blocks.playerBadge}
-              points={points}
-            />
-
-            {/* {ready && points.renderTestPoints()} */}
-
-          </View>
-
-        ) : null}
+        <View style={styles.Animations}>
+          {/* {ready && points.renderTestPoints()} */}
+          {isEventsReady && renderGameBlocks()}
+        </View>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
           <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
@@ -153,9 +200,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       </View>
 
-      {ready && modals.renderModals()}
+      {isEventsReady && modals.renderModals()}
 
-      {ready && tests.renderButtons()}
+      {isEventsReady && tests.renderButtons()}
 
     </View>
   )
