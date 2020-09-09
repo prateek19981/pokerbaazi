@@ -5,4 +5,6 @@ export default interface BlockWinnerProps {
   ref?: Ref<{ start: any, reset: any }>
   particleCount?: number,
   points: PlayerPoints,
+  onStartAnimationStart?: () => void
+  onStartAnimationEnd?: () => void
 }
