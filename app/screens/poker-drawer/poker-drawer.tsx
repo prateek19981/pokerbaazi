@@ -175,8 +175,8 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
                 >
                   <Text style={styles.MenuItemText}>- {stepAwayItems[key].title}</Text>
                   <CheckBox
-                    checkedIcon={<Icon name={'tick'} size={20} color={colors.palette.blue4A} />}
-                    uncheckedIcon={<Icon name={'tick'} size={20} color={colors.palette.gray5e} />}
+                    checkedIcon={<Icon name={'tick'} size={20} color={colors.palette.blue2F} />}
+                    uncheckedIcon={<Icon name={'tick'} size={20} color={colors.palette.grey57} />}
                     checked={isSelected}
                     onPress={() => updateStepAwayData(key, stepAwayItems[key].type, !isSelected)}
                     containerStyle={styles.CheckBoxContainerStyle}

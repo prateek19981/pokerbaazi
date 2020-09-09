@@ -25,12 +25,12 @@ storiesOf('Custom Icon Fonts Story', module).add('Custom Icon Fonts', () => (
         {IconObject.icons.map(icon => {
           return (
             <>
-            <Icon name={icon.icon.tags[0]} key={icon.icon.tags[0]} size={20} style={styles.icons} color={colors.palette.black}/>
-            <Text>{icon.icon.tags[0]}</Text>
+              <Icon name={icon.icon.tags[0]} key={icon.icon.tags[0]} size={20} style={styles.icons} color={colors.palette.black}/>
+              <Text>{icon.icon.tags[0]}</Text>
             </>
           )
         })}
-        </View>
+      </View>
     </UseCase>
   </Story>
 ))
