@@ -24,8 +24,15 @@ export const PokerModalGameTableStats: Component = observer(() => {
 
   useEffect(() => {
     if (store.PokerModals.showGameStats.isVisible) {
-      table.getProfitLossDetails()
-      if (table && table.isSeated) table.getUserStatistics()
+      (async () => {
+        await table.getProfitLossDetails()
+      })()
+
+      if (table && table.isSeated) {
+        (async () => {
+          await table.getUserStatistics()
+        })()
+      }
     }
   }, [table, store.PokerModals.showGameStats.isVisible])
 

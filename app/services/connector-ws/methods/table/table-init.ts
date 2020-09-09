@@ -40,8 +40,8 @@ const gameInitData = response => {
     return {
       dealerSeatId: -1,
       whoseTurnSeatId: -1,
-      dealerCards: null,
-      dealerCardsRit: null,
+      // dealerCards: null,
+      // dealerCardsRit: null,
       smallBlindSeatId: -1,
       bigBlindSeatId: -1,
       playerNotes: null,
@@ -55,8 +55,8 @@ const gameInitData = response => {
   res.tableId = response.roomId
   res.dealerSeatId = util.getDealer(response.spectators.details)
   res.gameId = response.tournamentId
-  res.dealerCards = util.getUserCards(response.spectators.dealerCards)
-  res.dealerCardsRit = util.getUserCards(response.spectators.dealerCardsRit)
+  // res.dealerCards = util.getUserCards(response.spectators.dealerCards)
+  // res.dealerCardsRit = util.getUserCards(response.spectators.dealerCardsRit)
   res.playerNotes = response.players
   res.bigBlind = response.bigBlind
   res.smallBlind = response.smallBlind
@@ -133,7 +133,11 @@ function extractData(this: TableConnector, response, gameType) {
   const potInfo = getPotInfo(response.timerResponse)
   const roomSpecs = getRoomSpecs(response, gameType)
   const themeEngine = getThemeEngineObject(response.themeEngineObject)
-  const tableCards = util.getUserCards(response.spectators.dealerCards)
+
+  const nonRitTableCards = util.splitCardsUtil(response.spectators.dealerCards) || []
+  const ritTableCards = util.splitCardsUtil(response.spectators.dealerCardsRit) || []
+  const allTableCards = ritTableCards.concat(ritTableCards)
+
   const tableChips = getTableChips(response.spectators.details)
 
   function getCaptions(details) {
@@ -149,14 +153,15 @@ function extractData(this: TableConnector, response, gameType) {
     return captionInfo
   }
 
-  const userInitialCaption = getCaptions(response.spectators.details)
+  // const userInitialCaption = getCaptions(response.spectators.details)
   // this.emit('initialBadges', userInitialCaption)
+
   this.emit('seatInfo', seatInfo)
   if (response.timerResponse) {
     this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details))
   }
   if (response.spectators.dealerCards) {
-    this.emit('staticTableCards', tableCards)
+    this.emit('staticTableCards', { cards: allTableCards })
   }
   this.emit('tableChips', tableChips)
   this.emit('roomSpecs', roomSpecs)

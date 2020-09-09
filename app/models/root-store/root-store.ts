@@ -80,7 +80,7 @@ const rootStoreActions = self => {
 
 const rootStoreViews = self => ({
   get isAppReady() {
-    return self.AuthDetails.isAppLoaded && self.PokerTableMain.areAllTablesReady
+    return self.AuthDetails.isAppLoaded
   },
 })
 

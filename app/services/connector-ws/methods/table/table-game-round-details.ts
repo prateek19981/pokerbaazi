@@ -48,8 +48,7 @@ function handStrengthResponseHandler(response) {
     let res: any = []
     for (const key in Object.keys(response.otherDetails)) {
       if (response.otherDetails[key].userId === id) {
-        const splitCards = response.otherDetails[key].playersCards.split(',')
-        res = res.concat(util.splitCardsUtil(splitCards))
+        res = res.concat(util.splitCardsUtil(response.otherDetails[key].playersCards))
       }
     }
 
@@ -79,8 +78,7 @@ function dealerCardsInfoResponseHandler(response) {
   if (!response) return []
 
   let resp = []
-  const splitCards = response.dealerCards.split(',')
-  const array = util.splitCardsUtil(splitCards)
+  const array = util.splitCardsUtil(response.dealerCards)
   resp = resp.concat(array)
 
   return { cards: resp }

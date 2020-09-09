@@ -13,6 +13,13 @@ export const pokerTableViewActions = self => {
   let tableConnector: TableConnector
   const eventEmitter = new EventEmitter.EventEmitter()
 
+  const reconnectTable = flow(function*() {
+    self.setConnected(false)
+    tableConnector = self.tableConnector
+    const socket = yield tableConnector.getSocket()
+    self.setConnected(true)
+  })
+
   const setTableIndex = index => {
     self.index = index
   }
@@ -326,7 +333,7 @@ export const pokerTableViewActions = self => {
     const tableConnector = self.env.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
     const tableConnectorId = tableConnector ? tableConnector.getId() : null
 
-    if (tableConnectorId) {
+    if (tableConnectorId && tableConnectorId !== self.identifier) {
       self.setTableData({ identifier: tableConnectorId, roomId, tournamentId, serverId, lobbyId, gameType, index })
       yield self.initializeGameTable()
     }
@@ -362,6 +369,7 @@ export const pokerTableViewActions = self => {
   const getShouldQueueEvents = () => {
     return self.shouldQueueEvents
   }
+
   return {
     init,
     joinWaitingList,
@@ -417,6 +425,7 @@ export const pokerTableViewActions = self => {
     executeEventQueue,
     setDomReady,
     setSeatInfoReceived,
+    reconnectTable,
     attachEventHandler,
   }
 }

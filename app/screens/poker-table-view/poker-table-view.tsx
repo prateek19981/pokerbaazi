@@ -27,7 +27,6 @@ export interface PokerTableViewProps {
 }
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
-
   const { tableTabIndex } = props
 
   const blocks = {

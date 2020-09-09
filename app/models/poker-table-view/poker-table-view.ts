@@ -234,6 +234,7 @@ export const PokerTableViewModel = types
      * Table animation pending events queue.
      */
     eventQueue: types.array(PokerTableViewAnimationEventModel),
+
     /**
      * Whether it is a pre-flop or post-flop.
      */

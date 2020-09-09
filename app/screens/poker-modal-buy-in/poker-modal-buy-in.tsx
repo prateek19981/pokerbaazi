@@ -1,6 +1,6 @@
 import React, { FunctionComponent as Component, useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { styles } from './poker-modal-tourney-rebuy.styles'
+import { styles } from './poker-modal-buy-in.styles'
 import { RangeSlider, SwipeModal } from '@components'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors, Icon } from '@theme'
@@ -25,7 +25,7 @@ const items = [
   },
 ]
 
-export const PokerModalTourneyRebuy: Component = observer(() => {
+export const PokerModalBuyIn: Component = observer(() => {
   const [sliderContent, setSliderContent] = useState('0')
   const [countDown, setCountDown] = useState(0)
   const [itemsList, setActiveItems] = useState(items)
@@ -36,8 +36,15 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
   const table = store.PokerTableMain.activeTable
-  const { minBuyIn = 20, maxBuyIn = 200, balance = 10000, reserveTimer = 15, smallBlind = 5, bigBlind = 10, reserveSeatActionMessage = '' } =
-    table || {}
+  const {
+    minBuyIn = 20,
+    maxBuyIn = 200,
+    balance = 10000,
+    reserveTimer = 15,
+    smallBlind = 5,
+    bigBlind = 10,
+    reserveSeatActionMessage = '',
+  } = table || {}
 
   const resetTimer = useCallback(() => {
     setCountDown(0)
@@ -90,7 +97,9 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
     if (!store.PokerModals.showBuyIn.isVisible) {
       resetTimer()
     } else {
-      table.reserveSeat(store.PokerModals.showBuyIn.seatId, true)
+      (async () => {
+        await table.reserveSeat(store.PokerModals.showBuyIn.seatId, true)
+      })()
     }
   }, [
     store.PokerTableMain.OpenTables,
@@ -103,11 +112,7 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
 
   const onPressBuyIn = async () => {
     try {
-      await table.joinGame(
-        store.PokerModals.showBuyIn.seatId,
-        +sliderContent,
-        itemsList[1].isActive,
-      )
+      await table.joinGame(store.PokerModals.showBuyIn.seatId, +sliderContent, itemsList[1].isActive)
       resetTimer()
     } catch (error) {
       console.error('Error at joinPlayerHandler: ', error)
@@ -127,7 +132,7 @@ export const PokerModalTourneyRebuy: Component = observer(() => {
       <View style={styles.Container}>
         {isLoading ? (
           <View style={[styles.Container, styles.LoaderContainer]}>
-            <ActivityIndicator size="large"/>
+            <ActivityIndicator size="large" />
           </View>
         ) : reserveTimer ? (
           <View>

@@ -32,6 +32,6 @@ export const styles = StyleSheet.create({
   Modal: {
     justifyContent: 'center',
     flex: 1,
-    backgroundColor: colors.palette.black50,
+    backgroundColor: colors.palette.black,
   },
 })

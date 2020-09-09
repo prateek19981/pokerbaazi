@@ -28,7 +28,7 @@ export function splitCardsUtil(splitCards) {
   if (!splitCards) return null
 
   const res = []
-  splitCards.map(ele => {
+  splitCards.split(',').forEach(ele => {
     if (ele === 'card_back') {
       const cards = ele.split('_')
       res.push('CB')
@@ -40,38 +40,6 @@ export function splitCardsUtil(splitCards) {
     }
   })
   return res
-}
-
-export const getUserCards = data => {
-  if (!data) return null
-  const res: any = {}
-  let resp = []
-
-  const splitCards = data.split(',')
-  splitCards.map((ele, index) => {
-    if (ele === 'card_back') {
-      const cards = ele.split('_')
-      resp.push('CB') // CB = Card_BACK
-    } else {
-      const cards = ele.split('_')
-      const suite = getSuite(cards[0])
-      const rank = Number(cards[1]) > 10 ? inRank(cards[1]) : cards[1]
-      resp.push(rank + suite)
-      if (index === 2) {
-        res.flop = resp
-        resp = []
-      }
-      if (index === 3) {
-        res.turn = resp
-        resp = []
-      }
-      if (index === 4) {
-        res.river = resp
-      }
-    }
-  })
-
-  return { dealerCards: res }
 }
 
 export const getDealer = res => {
@@ -97,7 +65,7 @@ export const getSeatInfo = res => {
   }
 
   for (const value in Object.values(res)) {
-    const cards = res[value].playersCards && res[value].playersCards.split(',')
+    const cards = res[value].playersCards
     seatInfo.push({
       seatId: Number(res[value].tableIndex),
       betAmount: res[value].tempBetBalance,
@@ -198,8 +166,8 @@ export const getBestHandOrTableCards = (identifier, response) => {
   let res = []
   const splitCards =
     identifier === 'bestHandCards'
-      ? response.dealerWinCards && response.dealerWinCards.split(',')
-      : response.dealerCards && response.dealerCards.split(',')
+      ? response.dealerWinCards && response.dealerWinCards
+      : response.dealerCards && response.dealerCards
   const cards = splitCardsUtil(splitCards)
   res = cards ? res.concat(cards) : null
 

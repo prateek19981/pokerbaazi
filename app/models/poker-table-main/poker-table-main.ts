@@ -18,6 +18,12 @@ export const pokerTableMainActions = self => {
     }
   }
 
+  const checkTableConnection = () => {
+    self.OpenTables.forEach(async table => {
+      await table.reconnectTable()
+    })
+  }
+
   const setActiveGameTableIndex = index => {
     self.activeTableIndex = index
   }
@@ -32,6 +38,8 @@ export const pokerTableMainActions = self => {
   const addTabsOnGameTable = () => {
     if (self.openTablesLength <= MAX_POKER_TABLE_MODEL) {
       self.OpenTables.push({})
+    } else {
+      console.warn('Already at maximum table models')
     }
   }
 
@@ -51,6 +59,7 @@ export const pokerTableMainActions = self => {
 
   return {
     resetGameTables,
+    checkTableConnection,
     setActiveGameTableIndex,
     addTabsOnGameTable,
     removeOpenTables,
@@ -75,7 +84,7 @@ const loadTableSettings = async () => {
 
 export const pokerTableMainViews = self => ({
   get areAllTablesReady() {
-    let allTablesReady = true
+    let allTablesReady = !!self.openTablesLength
     self.OpenTables.forEach((table: any) => {
       allTablesReady = table.isTableReady && allTablesReady
     })

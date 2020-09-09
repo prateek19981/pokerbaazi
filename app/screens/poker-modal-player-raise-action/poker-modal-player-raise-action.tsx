@@ -29,10 +29,11 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       if (maxValue && minValue === maxValue) setRaiseValue(maxValue)
     }, [minValue, maxValue])
 
-    const onRaiseRequest = () => {
-      // gameTable.gameRaiseAction(raiseValue) // TODO : Uncomment after debugging
+    const onRaiseRequest = async () => {
+      // await gameTable.gameRaiseAction(raiseValue) // TODO : Uncomment after debugging
       onRaisePress && onRaisePress()
     }
+
     const onSliderIncreasePress = () => {
       if (raiseValue + raiseStep <= maxValue) {
         setRaiseValue(raiseValue + raiseStep)
@@ -171,4 +172,5 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         </TouchableWithoutFeedback>
       </SwipeModal>
     )
-  })
+  },
+)

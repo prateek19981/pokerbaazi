@@ -52,8 +52,7 @@ const getSeatIndices = res => {
   for (const values in Object.values(res.details)) {
     indices.push(Number(res.details[values].tableIndex))
     if (res.playing) {
-      const splitCards = res.details[values].playersCards.split(',')
-      const userCards = splitCardsUtil(splitCards)
+      const userCards = splitCardsUtil(res.details[values].playersCards)
       if (userCards[0] !== 'CB') {
         cards = userCards
         seatId = res.details[values].tableIndex

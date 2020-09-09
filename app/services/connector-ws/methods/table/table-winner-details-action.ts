@@ -49,8 +49,7 @@ function winnerResponseHandler(response) {
     let res = []
     for (const key in Object.keys(response.otherDetails)) {
       if (response.otherDetails[key].userId === id) {
-        const splitCards = response.otherDetails[key].playersCards.split(',')
-        res = util.splitCardsUtil(splitCards)
+        res = util.splitCardsUtil(response.otherDetails[key].playersCards)
       }
     }
     return res
@@ -122,8 +121,7 @@ function autoMuckCards(response) {
       response.otherDetails[key].autoMuck === 0 &&
       winningUserIds.indexOf(response.otherDetails[key].userId + '') === -1
     ) {
-      const splitCards = response.otherDetails[key].playersCards.split(',')
-      res = util.splitCardsUtil(splitCards)
+      res = util.splitCardsUtil(response.otherDetails[key].playersCards)
       userCards.push({
         seatId: response.otherDetails[key].tableIndex,
         cards: res,
@@ -136,6 +134,10 @@ function autoMuckCards(response) {
 export default {
   triggerAction: 'WinnerResponse',
   responseHandlers: [
+    {
+      processMethod: null,
+      mobxEventName: 'collectTableChips',
+    },
     {
       processMethod: winnerBalanceHandler,
       mobxEventName: 'winnerBalance',

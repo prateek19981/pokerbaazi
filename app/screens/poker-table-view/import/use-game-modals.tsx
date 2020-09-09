@@ -3,14 +3,13 @@ import { useStores } from '@models'
 
 import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-modal-player-action'
 import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-action/poker-modal-player-raise-action'
-import { PokerModalTourneyRebuy } from './../../poker-modal-tourney-rebuy/poker-modal-tourney-rebuy'
+import { PokerModalBuyIn } from '../../poker-modal-buy-in/poker-modal-buy-in'
 import { View } from 'react-native'
 import { Storage } from '@utils'
 
 const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
 
 export const useGameModals = function(ready, index) {
-
   const store = useStores()
 
   const [isUserTurnVisible, setUserTurnVisible] = useState(false)
@@ -81,7 +80,7 @@ export const useGameModals = function(ready, index) {
         }}
       />
 
-      <PokerModalTourneyRebuy/>
+      <PokerModalBuyIn />
 
     </>
   )

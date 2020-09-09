@@ -11,35 +11,38 @@ export const PokerModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
   const gameTable = store.PokerTableMain.openTablesLength > tableIndex && store.PokerTableMain.getOpenTable(tableIndex)
   const opacity = useRef(new Animated.Value(0)).current
   const [isHidden, setIsHidden] = useState(false)
-  const showHideMainActionButtons = useCallback((show: boolean) => {
-    if (show) {
-      setIsHidden(false)
-    }
-    Animated.timing(opacity, {
-      toValue: show ? 1 : 0,
-      duration: duration,
-      easing: Easing.inOut(Easing.ease),
-      useNativeDriver: true,
-    }).start(() => {
-      if (!show) {
-        setIsHidden(true)
-        onCloseModal && onCloseModal()
+  const showHideMainActionButtons = useCallback(
+    (show: boolean) => {
+      if (show) {
+        setIsHidden(false)
       }
-    })
-  }, [duration, onCloseModal, opacity])
-  const onFoldPress = () => {
+      Animated.timing(opacity, {
+        toValue: show ? 1 : 0,
+        duration: duration,
+        easing: Easing.inOut(Easing.ease),
+        useNativeDriver: true,
+      }).start(() => {
+        if (!show) {
+          setIsHidden(true)
+          onCloseModal && onCloseModal()
+        }
+      })
+    },
+    [duration, onCloseModal, opacity],
+  )
+  const onFoldPress = async () => {
     showHideMainActionButtons(false)
-    // gameTable.gameFoldAction() // TODO : Uncomment after debugging
+    // await gameTable.gameFoldAction() // TODO : Uncomment after debugging
   }
 
-  const onCallPress = () => {
+  const onCallPress = async () => {
     showHideMainActionButtons(false)
-    // gameTable.gameCallAction() // TODO : Uncomment after debugging
+    // await gameTable.gameCallAction() // TODO : Uncomment after debugging
   }
 
-  const onCheckPress = () => {
+  const onCheckPress = async () => {
     showHideMainActionButtons(false)
-    // gameTable.gameCheckAction() // TODO : Uncomment after debugging
+    // await gameTable.gameCheckAction() // TODO : Uncomment after debugging
   }
 
   useEffect(() => {

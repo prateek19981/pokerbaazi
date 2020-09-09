@@ -1,4 +1,4 @@
-export interface PokerModalTourneyRebuyProps {
+export interface PokerModalBuyInProps {
   /**
    * User balance value
    */

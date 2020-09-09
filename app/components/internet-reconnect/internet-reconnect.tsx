@@ -10,14 +10,14 @@ import { SwipeModal } from '../swipe-modal/swipe-modal'
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
 export const LobbyReconnectingLoader: React.FunctionComponent<LobbyReconnectingLoaderProps> = memo(props => {
-  const { visible, message = 'Please wait...', onPress } = props
+  const { visible, message = 'Please wait...', animationDuration = 200, onPress } = props
 
   return (
     <SwipeModal
       isVisible={visible}
       onBackdropPress={onPress}
       onModalHide={onPress}
-      animationDuration={200}
+      animationDuration={animationDuration}
       showHeader={false}
       enableSwipe={false}
       inOutAnimation={'fade'}

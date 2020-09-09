@@ -32,7 +32,6 @@ export async function setupRootStore(callback = null) {
     const env = await createEnvironment()
 
     try {
-
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
 
       // console.log('dataFromStorage: ', dataFromStorage)
@@ -40,24 +39,20 @@ export async function setupRootStore(callback = null) {
       if (dataFromStorage) {
         dataFromStorage.AuthDetails.isSessionVerified = false
         dataFromStorage.AuthDetails.isLoggedIn = false
-        Array.from(dataFromStorage.GameTables.keys()).map(async ele => {
-          const tableSocket = await dataFromStorage.GameTables.get(ele).tableConnector.getSocket()
-          if (!tableSocket.connected) console.error('No connection for table: ', ele)
+        dataFromStorage.PokerTableMain.OpenTables.forEach(table => {
+          // TODO: Discuss if this is valid
+          table.isConnected = false
         })
       }
-
       // Load data from storage
       rootStore = RootStoreModel.create(dataFromStorage, env)
-
     } catch (e) {
-
       // If there's any problems loading, then let's at least fallback to
       // an empty state instead of crashing
       rootStore = RootStoreModel.create({}, env)
 
       // But please inform us what happened
       config.IS_DEV && console.tron.error(e.message, null)
-
     }
 
     if (config.IS_DEV) {

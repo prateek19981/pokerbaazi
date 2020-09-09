@@ -3,8 +3,7 @@ import * as util from '../../utils/util-functions'
 function flipCardActionResponseHandler(response) {
   const getFlipPlayerCards = data => {
     let flipCards = []
-    const splitCards = data.playersCards.split(',')
-    flipCards = flipCards.concat(util.splitCardsUtil(splitCards))
+    flipCards = flipCards.concat(util.splitCardsUtil(data.playersCards))
     return flipCards
   }
 
