@@ -244,6 +244,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
       )
     })
     Animated.parallel(anims).start(() => {
+
       dealing.setValue(0)
       metadata.forEach(meta => {
         meta.open.setValue(0)
