@@ -264,6 +264,10 @@ const PlayerBadge: React.FunctionComponent<PlayerBadgeProps> = memo(forwardRef((
     <>
       <Animated.View style={[
         styles.Container,
+        anim.transform
+      ]}/>
+      <Animated.View style={[
+        styles.Container,
         anim.transform,
         styles.BadgeContainer,
         anim.sitOutOpacity
