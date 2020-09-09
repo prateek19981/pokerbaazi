@@ -37,13 +37,12 @@ const random = (() => {
   }
 })()
 
-export const useGameTests = (ready, seats, points, modals) => {
+export const useGameTests = (table, points, modals) => {
 
-  const testShiftSeats = () => points.shiftSeats(random('seat-shift', 0, seats), 0, 500)
-  const testShiftPoint = () => points.shiftPoint(random('seat-point', 0, seats), points.dealer[random('seat-point-id', 0, 1)])
+  const testShiftSeats = () => points.shiftSeats(random('seat-shift', 0, table.numberOfSeats), 0, 500)
+  const testShiftPoint = () => points.shiftPoint(random('seat-point', 0, table.numberOfSeats), points.dealer[random('seat-point-id', 0, 1)])
   const testBuyInModal = () => modals.testBuyInModal()
   const testUserTurnModal = () => modals.testUserTurnModal()
-  const testDealerShow = () => blocks.dealer.current.show(0, random('dealer-point', 0, seats))
 
   const renderButtons = () => (
     <View style={styles.TestButtonsContainer}>
@@ -51,7 +50,6 @@ export const useGameTests = (ready, seats, points, modals) => {
       <Button buttonStyle={styles.TestButtonTest} onPress={testShiftPoint} title="2"/>
       <Button buttonStyle={styles.TestButtonTest} onPress={testBuyInModal} title="3"/>
       <Button buttonStyle={styles.TestButtonTest} onPress={testUserTurnModal} title="4"/>
-      <Button buttonStyle={styles.TestButtonTest} onPress={testDealerShow} title="5"/>
     </View>
   )
 

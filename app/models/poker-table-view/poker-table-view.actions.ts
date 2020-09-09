@@ -259,9 +259,9 @@ export const pokerTableViewActions = self => {
 
   const executeEventQueue = () => {
     if (!self.shouldQueueEvents && self.isSeatInfoReceived) {
-      // console.log('/*********************************************/')
-      // console.log(`Event Queue [${self.roomId}]=> `, JSON.stringify(getEventQueue()))
-      // console.log('/*********************************************/')
+      console.log('/*********************************************/')
+      console.log(`Event Queue [${self.roomId}]=> `, JSON.stringify(getEventQueue()))
+      console.log('/*********************************************/')
       getEventQueue().forEach(event => {
         eventEmitter.emit(event.eventType, event.eventData)
       })

@@ -17,7 +17,7 @@ export const PokerTableViewRoomConfigModel = types.model('PokerTableViewRoomConf
   /**
    * Max players that can sit on table configured by user.
    */
-  maxSize: types.maybeNull(types.number),
+  numberOfSeats: types.maybeNull(types.number),
 
   /**
    * Whether table is of anonymous type or not.
@@ -47,5 +47,5 @@ export const PokerTableViewRoomConfigModel = types.model('PokerTableViewRoomConf
   /**
    * Number of cards to be dealt.
    */
-  numberOfDealCards: -1,
+  numberOfCards: -1,
 })
