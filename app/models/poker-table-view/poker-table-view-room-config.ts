@@ -20,6 +20,11 @@ export const PokerTableViewRoomConfigModel = types.model('PokerTableViewRoomConf
   numberOfSeats: types.maybeNull(types.number),
 
   /**
+   * Number of cards to be dealt.
+   */
+  numberOfCards: types.maybeNull(types.number),
+
+  /**
    * Whether table is of anonymous type or not.
    */
   isAnonymous: types.maybeNull(types.number),
@@ -43,9 +48,4 @@ export const PokerTableViewRoomConfigModel = types.model('PokerTableViewRoomConf
    * Extra time allotted to a user.
    */
   extraTime: types.maybeNull(types.number),
-
-  /**
-   * Number of cards to be dealt.
-   */
-  numberOfCards: -1,
 })

@@ -69,10 +69,10 @@ export const useGameTests = (table, points, modals) => {
   const renderButtons = () => (
     <>
       <View style={styles.TestButtonsContainer}>
-        <Button buttonStyle={styles.TestButtonTest} onPress={testShiftSeats} title="1"/>
-        <Button buttonStyle={styles.TestButtonTest} onPress={testShiftPoint} title="2"/>
-        <Button buttonStyle={styles.TestButtonTest} onPress={testBuyInModal} title="3"/>
-        <Button buttonStyle={styles.TestButtonTest} onPress={testUserTurnModal} title="4"/>
+        <Button buttonStyle={styles.ButtonTest} onPress={testShiftSeats} title="1"/>
+        <Button buttonStyle={styles.ButtonTest} onPress={testShiftPoint} title="2"/>
+        <Button buttonStyle={styles.ButtonTest} onPress={testBuyInModal} title="3"/>
+        <Button buttonStyle={styles.ButtonTest} onPress={testUserTurnModal} title="4"/>
       </View>
       {/* <View style={styles.TestsContainer2}>
         <Button buttonStyle={styles.ButtonPlayer} onPress={testCase.prev} title={'\u23EA'}/>

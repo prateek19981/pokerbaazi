@@ -3,7 +3,6 @@ import { Image, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useFocusEffect } from '@react-navigation/native'
-import { animationEvents } from '@services'
 import { colors, Icon } from '@theme'
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
@@ -152,11 +151,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       points.shiftPoint(0, points.dealer[0])
       points.shiftPoint(0, points.dealer[1])
 
-      animationEvents.forEach(event => {
-        table.tableEventEmitter.on(event, params => {
-          onTableEvent(event, params)
-        })
-      })
+      // animationEvents.forEach(event => {
+      //   table.tableEventEmitter.on(event, params => {
+      //     onTableEvent(event, params)
+      //   })
+      // })
 
       table.setDomReady(true)
       table.executeEventQueue()
@@ -174,7 +173,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={(key) => { }}/>
         <BlockTiming ref={blocks.timing} points={points}/>
         <BlockPlayerBadge ref={blocks.playerBadge} points={points}/>
-        <BlockDealCards ref={blocks.dealCards} points={points} numberOfSeats={seats} numberOfCards={cards}/>
+        <BlockDealCards ref={blocks.dealCards}
+          points={points}
+          numberOfSeats={table.numberOfSeats || 0}
+          numberOfCards={table.numberOfCards || 0}/>
         <BlockDealer ref={blocks.dealer} points={points}/>
       </>
     )
