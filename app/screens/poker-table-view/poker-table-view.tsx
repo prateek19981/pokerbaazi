@@ -103,7 +103,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
     if (event === 'winnerInfo') {
       params.winnerInfo.forEach(winner => {
-       // console.log('openCards', winner)
+        // console.log('openCards', winner)
         blocks.dealCards.current &&
         blocks.dealCards.current.openCards(0, winner.seatId, winner.userCards)
       })
