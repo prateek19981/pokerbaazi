@@ -25,6 +25,15 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const [isVisible, setVisible] = useState(false)
     const [tableSettingsData, setTableSettingsData] = useState(null)
 
+    const {
+      loadTableSettings,
+      getRaisePresetLabels,
+      onRaisePresetPress,
+      onSliderIncrease,
+      onSliderDecrease,
+    } = store.PokerModals.getPokerTableSettings
+    const raisePresetLabels = getRaisePresetLabels(flopValue)
+
     const setData = useCallback(
       (minValue, maxValue) => {
         raiseData.minValue = minValue
@@ -128,27 +137,39 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
             {raiseData.maxValue && raiseData.minValue ? (
               <View style={styles.ButtonContainer}>
                 <View style={styles.RaiseMultipleContainer}>
-                  <Button
-                    title={getButtonTitle(0, 2)}
-                    containerStyle={styles.ButtonCommon}
-                    buttonStyle={styles.ButtonRaiseCommon}
-                    titleStyle={styles.TableButtonTitle}
-                    onPress={onDoublePress}
-                  />
-                  <Button
-                    title={getButtonTitle(1, 2.5)}
-                    containerStyle={styles.ButtonCommon}
-                    buttonStyle={styles.ButtonRaiseCommon}
-                    titleStyle={styles.TableButtonTitle}
-                    onPress={onTwoAndHalfPress}
-                  />
-                  <Button
-                    title={getButtonTitle(2, 3)}
-                    containerStyle={styles.ButtonCommon}
-                    buttonStyle={styles.ButtonRaiseCommon}
-                    titleStyle={styles.TableButtonTitle}
-                    onPress={onTriplePress}
-                  />
+                  {raisePresetLabels.map((label, index) => {
+                    return (
+                      <Button
+                        key={label}
+                        title={label}
+                        containerStyle={styles.ButtonCommon}
+                        buttonStyle={styles.ButtonRaiseCommon}
+                        titleStyle={styles.TableButtonTitle}
+                        onPress={() => onRaisePresetPress(index)}
+                      />
+                    )
+                  })}
+                  {/* <Button */}
+                  {/*  title={getButtonTitle(0, 2)} */}
+                  {/*  containerStyle={styles.ButtonCommon} */}
+                  {/*  buttonStyle={styles.ButtonRaiseCommon} */}
+                  {/*  titleStyle={styles.TableButtonTitle} */}
+                  {/*  onPress={onDoublePress} */}
+                  {/* /> */}
+                  {/* <Button */}
+                  {/*  title={getButtonTitle(1, 2.5)} */}
+                  {/*  containerStyle={styles.ButtonCommon} */}
+                  {/*  buttonStyle={styles.ButtonRaiseCommon} */}
+                  {/*  titleStyle={styles.TableButtonTitle} */}
+                  {/*  onPress={onTwoAndHalfPress} */}
+                  {/* /> */}
+                  {/* <Button */}
+                  {/*  title={getButtonTitle(2, 3)} */}
+                  {/*  containerStyle={styles.ButtonCommon} */}
+                  {/*  buttonStyle={styles.ButtonRaiseCommon} */}
+                  {/*  titleStyle={styles.TableButtonTitle} */}
+                  {/*  onPress={onTriplePress} */}
+                  {/* /> */}
                 </View>
                 <View style={styles.RaiseContainer}>
                   <View style={styles.SliderTextContainer}>

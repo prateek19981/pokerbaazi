@@ -9,20 +9,17 @@ export const PokerTableSettingsModel = types
   .props({
     raiseButtonsLabels: types.array(types.string),
     raiseLabel: 0,
-    preFlopLabels: types.array(types.number),
-    postFlopLabels: types.array(types.number),
+    preFlopLabels: types.optional(types.array(types.number), [2, 3, 6]),
+    postFlopLabels: types.optional(types.array(types.number), [20, 50, 75]),
     raisestep: 1,
   })
   .views(self => ({
-    get preFlopLabel() {
-      return self.preFlopLabels.map(ele => ele + 'BB')
+    getRaisePresetLabels(flop) {
+      if (flop === 'preFlop') return self.preFlopLabels.map(ele => ele + 'BB')
+      else return self.postFlopLabels.map(ele => ele + '%')
     },
 
-    get postFlopLabel() {
-      return self.postFlopLabels.map(ele => ele + '%')
-    },
-
-    get raiseLabelValue() {
+    get raiseValue() {
       return self.raiseLabel
     },
   }))
@@ -47,12 +44,31 @@ export const PokerTableSettingsModel = types
     })
 
     const getRaiseLabel = rangeMinMaxValue => {}
-    const getSliderValueFromRaiseValue = (rangeMinMaxValue, round) => {}
+    const getSliderValueFromRaiseValue = (rangeMinMaxValue, round, value) => {
+      const { min, max } = rangeMinMaxValue
+      const fixedMin = 0
+      const fixedMax = 1000
+
+      return ((max - min) / (fixedMax - fixedMin)) * (value - fixedMin) + min
+    }
     const getRaiseValueFromSliderValue = (rangeMinMaxValue, round) => {}
     const getRaisePresetLabels = () => {}
 
+    const onSliderIncrease = () => {
+      const table = getParent<RootStore>(self, 2).PokerTableMain.activeTable
+      self.raiseLabel += table.bigBlind
+    }
+
+    const onSliderDecrease = () => {
+      const table = getParent<RootStore>(self, 2).PokerTableMain.activeTable
+      self.raiseLabel -= table.bigBlind
+    }
+
+    const setRaiseValue = value => {
+      self.raiseLabel = value
+    }
     const onRaisePresetPress = index => {
-      const table = getParent<RootStore>(self, 3).PokerTableMain.activeTable
+      const table = getParent<RootStore>(self, 2).PokerTableMain.activeTable
       let raiseStep
       const preset = table.flopValue
       if (preset === 'preFlop') {
@@ -72,5 +88,8 @@ export const PokerTableSettingsModel = types
       getRaiseValueFromSliderValue,
       getRaisePresetLabels,
       onRaisePresetPress,
+      onSliderIncrease,
+      onSliderDecrease,
+      setRaiseValue,
     }
   })
