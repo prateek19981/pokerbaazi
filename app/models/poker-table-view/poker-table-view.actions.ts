@@ -17,6 +17,7 @@ export const pokerTableViewActions = self => {
     self.setConnected(false)
     tableConnector = self.tableConnector
     const socket = yield tableConnector.getSocket()
+    yield self.initializeGameTable()
     self.setConnected(true)
   })
 
@@ -304,6 +305,7 @@ export const pokerTableViewActions = self => {
   const initializeGameTable = flow(function*() {
     self.responseHandler()
     yield self.init()
+    self.setTableInitialized(true)
   })
 
   const removeGameTableConnection = () => {
@@ -329,6 +331,7 @@ export const pokerTableViewActions = self => {
     gameType: number,
     index: number,
   ) {
+
     setTableInitialized(false)
     const tableConnector = self.env.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
     const tableConnectorId = tableConnector ? tableConnector.getId() : null

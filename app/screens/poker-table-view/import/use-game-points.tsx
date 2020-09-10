@@ -443,6 +443,7 @@ export const useGamePoints = (ready, index): PlayerPoints => {
     initialize: (numberOfSeats = 8, numberOfPoints = 500) => {
       initialize(points, numberOfSeats, numberOfPoints)
     },
+    renderTestPoints: () => <></>,
   })
   return points.current
 }

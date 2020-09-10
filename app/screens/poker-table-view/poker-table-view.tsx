@@ -225,6 +225,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
 
+    // console.log('TESTING: ', table.isConnected, table.isInitialized, table.isDomReady)
+
     if (table.isConnected && table.isInitialized && !table.isDomReady) {
 
       // Debug table connection and game events.
@@ -248,7 +250,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     }
 
-  }, [table.isConnected, table.isInitialized]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [table.isConnected, table.isInitialized, table.isDomReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (table.isTableReady) {
@@ -257,7 +259,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const renderGameBlocks = useCallback(() => {
-    console.log('Calling renderGameBlocks()')
     return (
       <>
         <BlockMoveChips ref={blocks.moveChips} points={points}/>
@@ -288,8 +289,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         />
 
         <View style={styles.Animations}>
-          {table.isDomReady && renderGameBlocks()}
-          {/* {table.isDomReady && points.renderTestPoints()} */}
+          {table.isTableReady && renderGameBlocks()}
+          {/* {table.isTableReady && points.renderTestPoints()} */}
         </View>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
@@ -302,9 +303,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       </View>
 
-      {table.isDomReady && modals.renderModals()}
+      {table.isTableReady && modals.renderModals()}
 
-      {table.isDomReady && tests.renderButtons()}
+      {table.isTableReady && tests.renderButtons()}
 
     </View>
   )

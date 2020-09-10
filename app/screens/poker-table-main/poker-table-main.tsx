@@ -75,7 +75,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (store.PokerTableMain.openTablesLength === 1 && !store.PokerTableMain.areAllTablesReady) {
       blockerVisibleDuration.current = 0
     } else blockerVisibleDuration.current = 200
-  }, [store.PokerTableMain.areAllTablesReady])
+  }, [store.PokerTableMain.areAllTablesReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleJoinSimilarTable = async () => {
     if (store.PokerTableMain.openTablesLength < 3) {
@@ -91,7 +91,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       const similarTableData = await store.PokerTableMain.getOpenTable(OpenTableIndex - 1).getSimilarTable()
       if (similarTableData) {
-        store.PokerTableMain.getOpenTable(OpenTableIndex).createGameTableConnection(
+        await store.PokerTableMain.getOpenTable(OpenTableIndex).createGameTableConnection(
           similarTableData.roomId,
           similarTableData.tournamentId,
           similarTableData.serverId,
@@ -127,9 +127,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
-      (async () => {
+      return (async () => {
         await store.PokerTableMain.checkTableConnection()
-
         if (store.PokerTableMain.openTablesLength < 3) {
           await store.PokerTableMain.addTabsOnGameTable()
           const tableIndex = store.PokerTableMain.openTablesLength ? store.PokerTableMain.openTablesLength - 1 : 0
@@ -182,6 +181,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       {isFocused && (
         <Tab.Navigator
+          // timingConfig={{ duration: 1500 }}
           tabBar={props => (
             <PokerTableTabs
               {...props}

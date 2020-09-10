@@ -34,14 +34,13 @@ export async function setupRootStore(callback = null) {
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
 
-      // console.log('dataFromStorage: ', dataFromStorage)
-
       if (dataFromStorage) {
         dataFromStorage.AuthDetails.isSessionVerified = false
         dataFromStorage.AuthDetails.isLoggedIn = false
         dataFromStorage.PokerTableMain.OpenTables.forEach(table => {
-          // TODO: Discuss if this is valid
           table.isConnected = false
+          table.isInitialized = false
+          table.isDomReady = false
         })
       }
       // Load data from storage
