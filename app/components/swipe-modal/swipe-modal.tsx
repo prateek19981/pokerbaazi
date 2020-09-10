@@ -105,7 +105,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   }, [close, isVisible, onModalClosing, onModalOpening, open])
 
   return (
-    <Animated.View style={[styles.Container, { opacity, transform: [{ scale }] }]}>
+    <Animated.View style={[styles.Container, { opacity, transform: [{ scale }] }]} pointerEvents={!isVisible ? 'none' : 'box-none'}>
       <TouchableWithoutFeedback onPress={onBackdropPress || null}>
         <View style={[styles.ModalBackground, { backgroundColor: backdropColor }]} />
       </TouchableWithoutFeedback>

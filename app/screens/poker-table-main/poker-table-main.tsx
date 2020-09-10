@@ -66,12 +66,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     navigation.navigate(route.name)
   }
 
-  useEffect(() => {
-    if (store.PokerTableMain.openTablesLength === 1 && !store.PokerTableMain.areAllTablesReady) {
-      blockerVisibleDuration.current = 0
-    } else blockerVisibleDuration.current = 200
-  }, [store.PokerTableMain.areAllTablesReady]) // eslint-disable-line react-hooks/exhaustive-deps
-
   const handleJoinSimilarTable = async () => {
     if (store.PokerTableMain.openTablesLength < 3) {
       // store.PokerTableMain.setTableLoading(true)
@@ -153,8 +147,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       <StatusBar hidden={true} />
 
       <LobbyReconnectingLoader
-        visible={!store.PokerTableMain.areAllTablesReady}
-        animationDuration={blockerVisibleDuration.current}
+        type={'table'}
         message={'Initializing game table...'}
       />
 
