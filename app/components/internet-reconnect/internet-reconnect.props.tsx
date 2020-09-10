@@ -1,5 +1,5 @@
 export interface LobbyReconnectingLoaderProps {
-  visible: boolean
+  type?: 'app'|'table'
   message?: string
   onPress?: () => void
   animationDuration?: number
