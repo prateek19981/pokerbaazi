@@ -54,7 +54,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       (show: boolean) => {
         setVisible(show)
         if (show) {
-          loadModalSettingsAsync().then(data => {
+          store.PokerModals.getPokerTableSettings.loadTableSettings().then(data => {
             if (data) {
               const { preFlop, postFlop } = data
               setTableSettingsData({ preFlop, postFlop })
@@ -62,7 +62,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           })
         }
       },
-      [loadModalSettingsAsync],
+      [],
     )
 
     useImperativeHandle(ref, () => ({ start, setData }))
