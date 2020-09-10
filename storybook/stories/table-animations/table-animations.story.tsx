@@ -99,10 +99,16 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
       points.initialize(8, 500)
       points.shiftSeats(0, 0, 0)
+      points.shiftPoint(0, points.timing[0])
+      points.shiftPoint(1, points.winner[0])
+      points.shiftPoint(6, points.winner[1])
+      points.shiftPoint(1, points.winner[2])
+      points.shiftPoint(0, points.dealer[0])
+      points.shiftPoint(0, points.dealer[1])
 
-      setReady(true)
       setSeats(8)
       setCards(8)
+      setReady(true)
 
     }
   }, [points, ready])
