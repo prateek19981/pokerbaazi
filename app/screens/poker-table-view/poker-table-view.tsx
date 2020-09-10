@@ -85,7 +85,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     const time = Date.now() - params.timestamp
 
     if (event === 'seatInfo') {
-      const seatIds = params.seatInfoDataList.map((user) => user.seatId)
       const seatInfo = params.seatInfoDataList
 
       seatInfo.forEach((user) => {
@@ -102,7 +101,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       blocks.dealCards.current.dealCards(cardsCount * duration, Array.from(params.seatIndices), 2)
     }
     if (event === 'winnerInfo') {
-      console.log('winnerInfo', params)
+      // console.log('winnerInfo', params)
       params.winnerInfo.forEach(winner => {
         blocks.dealCards.current &&
         blocks.dealCards.current.openCards(0, winner.seatId, winner.userCards)
@@ -122,7 +121,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
 
     if (event === 'dealCards') {
-      console.log('dealCards')
       blocks.dealCards.current.dealCards(0, params.seatIndices, params.numberOfCards)
     }
 
@@ -146,7 +144,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         return null
       }
       const status = getCaption(params.status)
-      // console.log('playerStateChange', params.seatId, status, params)
       blocks.playerImage.current &&
       blocks.playerImage.current.setStatus(time, params.seatId, status)
       blocks.playerBadge.current &&
