@@ -15,6 +15,7 @@ export interface ChipProps {
   point?: AnimatedPoint
   pointPot: AnimatedPoint
   animatedValue?: AnimatedValue
+  animatedBump?: AnimatedValue
   amount: number | string
 }
 

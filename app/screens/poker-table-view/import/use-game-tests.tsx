@@ -74,11 +74,7 @@ export const useGameTests = (table, points, modals) => {
         <Button buttonStyle={styles.TestButton} onPress={testBuyInModal} title="3"/>
         <Button buttonStyle={styles.TestButton} onPress={testUserTurnModal} title="4"/>
       </View>
-      {/* <View style={styles.TestsPlayerContainer}>
-        <Button buttonStyle={styles.TestPlayerButton} onPress={testCase.prev} title={'\u23EA'}/>
-        <Button buttonStyle={styles.TestPlayerButton} onPress={testCase.togglePlay} title={testCase.isPlaying ? '\u23F8' : '\u25B6'}/>
-        <Button buttonStyle={styles.TestPlayerButton} onPress={testCase.next} title={'\u23E9'}/>
-      </View> */}
+
     </>
 
   )
