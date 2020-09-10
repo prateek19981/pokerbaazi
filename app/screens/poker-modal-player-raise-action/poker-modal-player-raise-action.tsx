@@ -43,20 +43,20 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       [raiseData],
     )
 
-    const loadModalSettingsAsync = useCallback(async () => {
-      try {
-        const loadedModalSettingsData = await Storage.load(ASYNC_STORAGE_MODAL_SETTINGS, false)
-        return loadedModalSettingsData || null
-      } catch (e) {
-        return null
-      }
-    }, [])
+    // const loadModalSettingsAsync = useCallback(async () => {
+    //   try {
+    //     const loadedModalSettingsData = await Storage.load(ASYNC_STORAGE_MODAL_SETTINGS, false)
+    //     return loadedModalSettingsData || null
+    //   } catch (e) {
+    //     return null
+    //   }
+    // }, [])
 
     const start = useCallback(
       (show: boolean) => {
         setVisible(show)
         if (show) {
-          loadModalSettingsAsync().then(data => {
+          store.PokerModals.getPokerTableSettings.loadTableSettings().then(data => {
             if (data) {
               const { preFlop, postFlop } = data
               setTableSettingsData({ preFlop, postFlop })
@@ -64,7 +64,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           })
         }
       },
-      [loadModalSettingsAsync],
+      [],
     )
 
     useImperativeHandle(ref, () => ({ start, setData }))

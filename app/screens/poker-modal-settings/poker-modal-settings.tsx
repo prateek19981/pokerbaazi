@@ -65,25 +65,15 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
     return selectedItem.value
   }
 
-  const loadModalSettingsAsync = useCallback(async () => {
-    try {
-      const loadedModalSettingsData = await store.PokerModals.getPokerTableSettings.loadTableSettings()
-      return loadedModalSettingsData || null
-    } catch (e) {
-      return null
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
   useEffect(() => {
-    loadModalSettingsAsync().then(data => {
+    store.PokerModals.getPokerTableSettings.loadTableSettings().then(data => {
       if (data) {
         setListSwitchItems(data.listSwitchItems)
         setPreFlop(data.preFlop)
         setPostFlop(data.postFlop)
       }
     })
-  }, [loadModalSettingsAsync])
+  }, [])
 
   const saveModalSettings = async () => {
     const tableSettings = { listSwitchItems, preFlop, postFlop }
