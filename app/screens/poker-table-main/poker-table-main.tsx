@@ -117,19 +117,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
       return (async () => {
-        await store.PokerTableMain.checkTableConnection()
-        if (store.PokerTableMain.openTablesLength < 3) {
-          await store.PokerTableMain.addTabsOnGameTable()
-          const tableIndex = store.PokerTableMain.openTablesLength ? store.PokerTableMain.openTablesLength - 1 : 0
-          await store.PokerTableMain.getOpenTable(tableIndex).createGameTableConnection(
-            roomId,
-            tournamentId,
-            serverId,
-            lobbyId,
-            gameType,
-            tableIndex,
-          )
-        }
+        await store.PokerTableMain.joinTable(roomId, tournamentId, serverId, lobbyId, gameType)
         // tableIndex && navigation.navigate(`Table-${store.PokerTableMain.openTablesLength - 1}`)
         setIsFocused(true)
       })()

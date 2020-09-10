@@ -14,11 +14,14 @@ export const pokerTableViewActions = self => {
   const eventEmitter = new EventEmitter.EventEmitter()
 
   const reconnectTable = flow(function*() {
-    self.setConnected(false)
     tableConnector = self.tableConnector
-    const socket = yield tableConnector.getSocket()
-    yield self.initializeGameTable()
-    self.setConnected(true)
+    const connectionState = tableConnector.getSocketConnectionState()
+    if (!connectionState) {
+      self.setConnected(false)
+      const socket = yield tableConnector.getSocket()
+      self.setConnected(true)
+      yield self.initializeGameTable()
+    }
   })
 
   const setTableIndex = index => {
@@ -37,8 +40,8 @@ export const pokerTableViewActions = self => {
     }
   }
 
-  const setConnected = (value: boolean) => {
-    self.isConnected = value
+  const setConnected = (isConnected: boolean) => {
+    self.isConnected = isConnected
   }
 
   const populateFieldsFromResponse = (identifier: string, data: any) => {
@@ -331,7 +334,6 @@ export const pokerTableViewActions = self => {
     gameType: number,
     index: number,
   ) {
-
     setTableInitialized(false)
     const tableConnector = self.env.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
     const tableConnectorId = tableConnector ? tableConnector.getId() : null
@@ -344,7 +346,7 @@ export const pokerTableViewActions = self => {
     setTableInitialized(true)
   })
 
-  const attachEventHandler = (callback) => {
+  const attachEventHandler = callback => {
     animationEvents.forEach(eventType => {
       eventEmitter.on(eventType, params => callback(eventType, params))
     })
@@ -354,7 +356,6 @@ export const pokerTableViewActions = self => {
     //     eventHandler({ ...data, eventType })
     //   })
     // })
-
   }
 
   const setDomReady = isDomReady => {
