@@ -47,10 +47,23 @@ export const PokerTableSettingsModel = types
       const { min, max } = rangeMinMaxValue
       const fixedMin = 0
       const fixedMax = 1000
+      //
+      // return ((max - min) / (fixedMax - fixedMin)) * (value - fixedMin) + min
 
-      return ((max - min) / (fixedMax - fixedMin)) * (value - fixedMin) + min
+      const percent = (value - min) / (max - min)
+      return percent * (fixedMax - fixedMin) + fixedMin
     }
-    const getRaiseValueFromSliderValue = (rangeMinMaxValue, round) => {}
+
+    const getRaiseValueFromSliderValue = (rangeMinMaxValue, round, value) => {
+      const { min, max } = rangeMinMaxValue
+      const fixedMin = 0
+      const fixedMax = 1000
+      //
+      // return ((max - min) / (fixedMax - fixedMin)) * (value - fixedMin) + min
+
+      const percent = (value - fixedMin) / (fixedMax - fixedMin)
+      return percent * (max - min) + min
+    }
 
     const onSliderIncrease = () => {
       const table = getParent<RootStore>(self, 2).PokerTableMain.activeTable

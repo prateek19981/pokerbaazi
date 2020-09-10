@@ -9,8 +9,6 @@ import { Button, Input } from 'react-native-elements'
 import { observer } from 'mobx-react-lite'
 import { Storage } from '@utils'
 
-const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
-
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> = memo(
   forwardRef((props, ref) => {
     const { tableIndex, onCloseModal } = props
@@ -45,7 +43,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const loadModalSettingsAsync = useCallback(async () => {
       try {
-        const loadedModalSettingsData = await Storage.load(ASYNC_STORAGE_MODAL_SETTINGS, false)
+        const loadedModalSettingsData = await loadTableSettings()
         return loadedModalSettingsData || null
       } catch (e) {
         return null
@@ -109,16 +107,16 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       }
     }
 
-    const getButtonTitle = (index, defaultTitle) => {
-      if (tableSettingsData) {
-        const { preFlop, postFlop } = tableSettingsData
-        if (flopValue === 'preFlop') {
-          return `${preFlop[index].value}BB`
-        }
-        return `${postFlop[index].value}%`
-      }
-      return `${defaultTitle}${flopValue === 'preFlop' ? 'BB' : '%'}`
-    }
+    // const getButtonTitle = (index, defaultTitle) => {
+    //   if (tableSettingsData) {
+    //     const { preFlop, postFlop } = tableSettingsData
+    //     if (flopValue === 'preFlop') {
+    //       return `${preFlop[index].value}BB`
+    //     }
+    //     return `${postFlop[index].value}%`
+    //   }
+    //   return `${defaultTitle}${flopValue === 'preFlop' ? 'BB' : '%'}`
+    // }
 
     return (
       <SwipeModal
