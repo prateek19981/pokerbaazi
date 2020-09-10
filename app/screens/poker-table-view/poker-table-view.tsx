@@ -117,6 +117,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     if (event === 'resetGameTable') {
       blocks.dealCards.current &&
       blocks.dealCards.current.resetCards()
+      points.playerImages.forEach((_, seatId) => {
+        blocks.playerImage.current.setStatus(time, seatId, 'null')
+        blocks.playerBadge.current.setStatus(time, seatId, 'null')
+        blocks.playerBadge.current.setTurn(time, seatId, 'null')
+      })
     }
 
     if (event === 'dealCards') {
