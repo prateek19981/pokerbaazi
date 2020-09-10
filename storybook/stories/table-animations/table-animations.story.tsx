@@ -129,11 +129,11 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   }
 
   const spinner = (time, userPositionId, seconds) => {
-    spinnerRef.current && spinnerRef.current.showTiming(time, userPositionId, seconds)
+    spinnerRef.current && spinnerRef.current.show(time, userPositionId, seconds)
   }
 
   const spinnerAbort = () => {
-    spinnerRef.current && spinnerRef.current.abort()
+    spinnerRef.current && spinnerRef.current.hide()
   }
 
   const dealerShow = (time, dealPositionId) => {

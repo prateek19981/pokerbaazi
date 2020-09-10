@@ -5,8 +5,9 @@ import { colors } from '@theme'
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
-    left: -7.5 * Device.tableScale + Device.tableWidth / 2,
+    left: -15 * Device.tableScale + Device.tableWidth / 2,
     top: -10 * Device.tableScale + Device.tableHeight / 2,
+    zIndex: 1.3,
   } as ViewStyle,
   Highlight: {
     marginLeft: -2,
