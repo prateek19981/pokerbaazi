@@ -95,18 +95,18 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         blocks.playerBadge.current &&
         blocks.playerBadge.current.setUser(null, user.seatId, user)
       })
-
-      blocks.dealCards.current &&
-      blocks.dealCards.current.dealCards(null, seatIds, 2)
     }
 
+    if (event === 'showStaticBackCards') {
+      // const cardsCount = params.seatIndices.length * params.numberOfCards
+      // blocks.dealCards.current.dealCards(0, params.seatIndices, params.numberOfCards)
+    }
     if (event === 'winnerInfo') {
       params.winnerInfo.forEach(winner => {
         blocks.dealCards.current &&
         blocks.dealCards.current.openCards(0, winner.seatId, winner.userCards)
       })
     }
-
     if (event === 'leaveSeat') {
       blocks.dealCards.current &&
       blocks.dealCards.current.removeCards(0, params.seatId)
@@ -117,6 +117,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
 
     if (event === 'dealCards') {
+      console.log('dealCards')
       blocks.dealCards.current.dealCards(0, params.seatIndices, params.numberOfCards)
     }
 
