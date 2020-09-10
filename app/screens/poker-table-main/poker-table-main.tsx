@@ -3,7 +3,6 @@ import { Alert, Image, StatusBar, Text, TouchableOpacity, View } from 'react-nat
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '@models'
 import uniq from 'lodash/uniq'
-import { Edge } from 'react-native-safe-area-context'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { styles } from './poker-table-main.styles'
 import { PokerTableMainProps, TabsProps } from './poker-table-main.props'
@@ -61,21 +60,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const getTableName = id => `Table-${id}`
 
-  let edges: Edge[] = ['top', 'right', 'left']
-  if (Device.isIOS) edges = ['right', 'bottom', 'left']
-  if (Device.isIphoneX) edges = ['top', 'right', 'bottom', 'left']
-
   const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
 
   const handleOpenTable = route => {
     navigation.navigate(route.name)
   }
-
-  useEffect(() => {
-    if (store.PokerTableMain.openTablesLength === 1 && !store.PokerTableMain.areAllTablesReady) {
-      blockerVisibleDuration.current = 0
-    } else blockerVisibleDuration.current = 200
-  }, [store.PokerTableMain.areAllTablesReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleJoinSimilarTable = async () => {
     if (store.PokerTableMain.openTablesLength < 3) {
@@ -158,8 +147,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       <StatusBar hidden={true} />
 
       <LobbyReconnectingLoader
-        visible={!store.PokerTableMain.areAllTablesReady}
-        animationDuration={blockerVisibleDuration.current}
+        type={'table'}
         message={'Initializing game table...'}
       />
 

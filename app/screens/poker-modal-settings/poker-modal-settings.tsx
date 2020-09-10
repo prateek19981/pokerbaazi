@@ -166,7 +166,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
             activeColor={colors.palette.darkGrey}
             value={getSliderValue(preFlop)}
             onValueChange={(value) => setSliderValue(value, setPreFlop)}
-            debounceDelay={700}
+            debounceDelay={16}
           />
         </View>
         <View style={styles.FooterContainer}>
@@ -202,7 +202,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
             barWidth={10}
             snapping={true}
             onValueChange={(value) => setSliderValue(value, setPostFlop)}
-            debounceDelay={700}
+            debounceDelay={16}
           />
         </View>
       </View>
