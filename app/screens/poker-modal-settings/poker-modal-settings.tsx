@@ -45,15 +45,13 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
   }
 
   const setActiveButton = (index, items, method) => {
-    const copyItems = items.map(item => {
-      return { ...item, isSelected: false }
-    })
+    const copyItems = items.map((item) => { return { ...item, isSelected: false } })
     copyItems[index].isSelected = true
     method(copyItems)
   }
 
   const setSliderValue = (value, method) => {
-    method(state => {
+    method((state) => {
       const updatedItems = state.map((item, index) => {
         if (item.isSelected) return { ...item, value }
         else return item
@@ -62,8 +60,8 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
     })
   }
 
-  const getSliderValue = items => {
-    const selectedItem = items.find(item => item.isSelected === true)
+  const getSliderValue = (items) => {
+    const selectedItem = items.find((item) => item.isSelected === true)
     return selectedItem.value
   }
 
@@ -96,7 +94,11 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
     return (
       <View style={styles.ItemContainer}>
         <Text style={styles.ItemText}>{item.title}</Text>
-        <Switch value={item.isSelected} style={styles.SwitchStyle} onValueChange={value => toggle(index, value)} />
+        <Switch
+          value={item.isSelected}
+          style={styles.SwitchStyle}
+          onValueChange={(value) => toggle(index, value)}
+        />
       </View>
     )
   }
@@ -108,7 +110,6 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
         store.PokerModals.setShowTableSettings(false)
       }}
       onModalHide={async () => {
-        console.log('here')
         await saveModalSettings()
         store.PokerModals.setShowTableSettings(false)
       }}
@@ -163,8 +164,8 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
             inActiveColor={colors.palette.blue}
             activeColor={colors.palette.darkGrey}
             value={getSliderValue(preFlop)}
-            onValueChange={value => setSliderValue(value, setPreFlop)}
-            debounceDelay={700}
+            onValueChange={(value) => setSliderValue(value, setPreFlop)}
+            debounceDelay={16}
           />
         </View>
         <View style={styles.FooterContainer}>
@@ -199,8 +200,8 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
             handleSize={20}
             barWidth={10}
             snapping={true}
-            onValueChange={value => setSliderValue(value, setPostFlop)}
-            debounceDelay={700}
+            onValueChange={(value) => setSliderValue(value, setPostFlop)}
+            debounceDelay={16}
           />
         </View>
       </View>

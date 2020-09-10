@@ -154,6 +154,7 @@ export const authActions = (self) => {
       }
     } else {
       self.isSessionVerified = true
+      self.isAppLoaded = true
     }
   })
 

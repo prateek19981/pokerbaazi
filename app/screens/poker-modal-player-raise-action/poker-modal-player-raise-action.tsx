@@ -197,6 +197,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       value={raiseValue}
                       containerStyle={styles.Slider}
                       onValueChange={setRaiseValue}
+                      debounceDelay={16}
                     />
                     <View style={styles.SliderButtonContainer}>
                       <Button
