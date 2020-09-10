@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Image, ScrollView, Switch, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
@@ -36,6 +36,7 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   const { isSeated, sitOutMap = {} } = table || {}
   const [itemsList, setActiveItems] = useState([])
   const [stepAwayItems, setStepAwayItems] = useState(InitialStepAwayItems)
+  const initialRender = useRef(true)
 
   const updateActiveItems = index => {
     const copyList = [...itemsList]
@@ -101,6 +102,11 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
       setActiveItems(itemsForCheckboxList)
     }
   }, [isOFC, isSeated, isTournament, table])
+
+  if (initialRender.current) {
+    initialRender.current = false
+    return null
+  }
 
   return (
     <SafeAreaView
