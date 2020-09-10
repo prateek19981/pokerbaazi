@@ -85,7 +85,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     const time = Date.now() - params.timestamp
 
     if (event === 'seatInfo') {
-
       const seatIds = params.seatInfoDataList.map((user) => user.seatId)
       const seatInfo = params.seatInfoDataList
 
@@ -98,12 +97,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
 
     if (event === 'showStaticBackCards') {
-      // const cardsCount = params.seatIndices.length * params.numberOfCards
-      // blocks.dealCards.current.dealCards(0, params.seatIndices, params.numberOfCards)
+      const duration = 200
+      const cardsCount = params.seatIndices.length * params.numberOfCards
+      blocks.dealCards.current.dealCards(cardsCount * duration, Array.from(params.seatIndices), 2)
     }
     if (event === 'winnerInfo') {
       params.winnerInfo.forEach(winner => {
-        // console.log('openCards', winner)
+        console.log('openCards', winner)
         blocks.dealCards.current &&
         blocks.dealCards.current.openCards(0, winner.seatId, winner.userCards)
       })
@@ -111,6 +111,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     if (event === 'leaveSeat') {
       blocks.dealCards.current &&
       blocks.dealCards.current.removeCards(0, params.seatId)
+      blocks.playerImage.current &&
+      blocks.playerImage.current.setUser(null, params.seatId, null)
+      blocks.playerBadge.current &&
+      blocks.playerBadge.current.setUser(null, params.seatId, null)
     }
     if (event === 'resetGameTable') {
       blocks.dealCards.current &&
@@ -119,7 +123,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     if (event === 'dealCards') {
       console.log('dealCards')
-      // Прилетают карты на fold
       blocks.dealCards.current.dealCards(0, params.seatIndices, params.numberOfCards)
     }
 
@@ -161,7 +164,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         blocks.playerBadge.current &&
         blocks.playerBadge.current.setStatus(time, info.seatId, 'fold')
         blocks.dealCards.current &&
-        blocks.dealCards.current.removeCards(time, info.seatId)
+        blocks.dealCards.current.removeCards(0, info.seatId)
       }
     }
 

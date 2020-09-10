@@ -257,7 +257,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'Dealt 50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.dealCards(1250, [1, 7, 3, 4, 5], 2, {
+                onPress={() => dealCardsRef.dealCards(1250, [0, 1, 7, 2, 6, 3, 4, 5], 2, {
                   seatId: 1,
                   cards: ['3S', '4S']
                 })}
@@ -267,7 +267,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'Open'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.openCards(0, 4, ['3S', '4S'])}
+                onPress={() => dealCardsRef.openCards(0, 0, ['3S', '4S'])}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
@@ -278,7 +278,13 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
-
+              <Button
+                title={'remove'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => dealCardsRef.removeCards(0, 3)}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
               <Button
                 title={'highlight'}
                 titleStyle={styles.TableButtonTitle}
