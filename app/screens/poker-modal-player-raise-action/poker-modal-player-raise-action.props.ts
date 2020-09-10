@@ -1,10 +1,7 @@
+import { Ref } from 'react'
+
 export interface PokerModalPlayerRaiseActionProps {
+  ref?: Ref<{ start: any, setData: any }>
   tableIndex: number
-  visible: boolean
-  maxValue: number
-  minValue: number
-  duration: number
   onCloseModal: () => void
-  onRaisePress: () => void
-  tableSettingsData: { preFlop, postFlop }
 }

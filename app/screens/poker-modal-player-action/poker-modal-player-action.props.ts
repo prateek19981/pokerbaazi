@@ -1,11 +1,7 @@
+import { Ref } from 'react'
+
 export interface ModalTablePlayerActionProps {
+  ref?: Ref<{ start: any, setData: any }>
   tableIndex: number
-  visible: boolean
-  callAmount: number
-  check: boolean
-  fold: boolean
-  raised: boolean
-  duration: number
   onRaisePress: () => void
-  onCloseModal: () => void
 }

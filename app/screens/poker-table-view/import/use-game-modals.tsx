@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useRef, useState } from 'react'
 import { useStores } from '@models'
 
 import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-modal-player-action'
@@ -12,72 +12,41 @@ const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
 export const useGameModals = function(ready, index) {
   const store = useStores()
 
-  const [isUserTurnVisible, setUserTurnVisible] = useState(false)
-  const [isUserRaiseVisible, setUserRaiseVisible] = useState(false)
   const [isBuyInVisible, setBuyInVisible] = useState(false)
-  const [tableSettingsData, setTableSettingsData] = useState(null)
-
-  const loadModalSettingsAsync = useCallback(async () => {
-    try {
-      const loadedModalSettingsData = await Storage.load(ASYNC_STORAGE_MODAL_SETTINGS, false)
-      return loadedModalSettingsData || null
-    } catch (e) {
-      return null
-    }
-  }, [])
+  const userActionMain = useRef(null)
+  const userActionRaise = useRef(null)
 
   const testBuyInModal = () => {
     store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 0 })
   }
 
-  const testUserTurnModal = () => {
-    if (isUserTurnVisible || isUserRaiseVisible) {
-      setUserTurnVisible(false)
-      setUserRaiseVisible(false)
-    } else {
-      setUserTurnVisible(true)
-      loadModalSettingsAsync().then(data => {
-        if (data) {
-          const { preFlop, postFlop } = data
-          setTableSettingsData({ preFlop, postFlop })
-        }
-      })
-    }
+  const shoMainActions = () => {
+    userActionRaise.current.start(false)
+    userActionMain.current.setData(250, true, false, true)
+    userActionMain.current.start(true)
   }
 
+  const showRaiseActions = () => {
+    userActionMain.current.start(false)
+    userActionRaise.current.setData(20, 200)
+    userActionRaise.current.start(true)
+  }
+
+  const testUserTurnModal = () => {
+    shoMainActions()
+  }
   const renderModals = () => (
     <>
-
       <PokerModalPlayerAction
+        ref={userActionMain}
         tableIndex={index}
-        visible={isUserTurnVisible}
-        callAmount={250}
-        check={false}
-        fold={true}
-        raised={true}
-        duration={0}
-        onRaisePress={() => {
-          setUserTurnVisible(false)
-          setUserRaiseVisible(true)
-        }}
-        onCloseModal={() => setUserTurnVisible(false)}
+        onRaisePress={showRaiseActions}
       />
 
       <PokerModalPlayerRaiseAction
+        ref={userActionRaise}
         tableIndex={index}
-        visible={isUserRaiseVisible}
-        maxValue={200}
-        minValue={20}
-        duration={0}
-        tableSettingsData={tableSettingsData}
-        onCloseModal={() => {
-          setUserRaiseVisible(false)
-          setUserTurnVisible(true)
-        }}
-        onRaisePress={() => {
-          setUserRaiseVisible(false)
-          setUserTurnVisible(false)
-        }}
+        onCloseModal={shoMainActions}
       />
 
       <PokerModalBuyIn />
