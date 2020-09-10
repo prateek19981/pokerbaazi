@@ -83,6 +83,10 @@ export function spectatorResponseHandler(response) {
   return res
 }
 
+const flopValueHandler = response => {
+  return { flopValue: 'preFlop' }
+}
+
 export default {
   triggerAction: 'SpectatorResponse',
   responseHandlers: [
@@ -105,6 +109,10 @@ export default {
     {
       processMethod: getTableChips,
       mobxEventName: 'tableChips',
+    },
+    {
+      processMethod: flopValueHandler,
+      mobxEventName: 'flopValue',
     },
   ],
 }

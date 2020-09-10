@@ -82,10 +82,8 @@ export const PokerTableSettingsModel = types
     return {
       saveTableSettings,
       loadTableSettings,
-      getRaiseLabel,
       getSliderValueFromRaiseValue,
       getRaiseValueFromSliderValue,
-      getRaisePresetLabels,
       onRaisePresetPress,
       onSliderIncrease,
       onSliderDecrease,
