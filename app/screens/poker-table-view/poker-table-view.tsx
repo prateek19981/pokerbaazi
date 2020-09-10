@@ -118,6 +118,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     if (event === 'dealCards') {
       console.log('dealCards')
+      // Прилетают карты на fold
       blocks.dealCards.current.dealCards(0, params.seatIndices, params.numberOfCards)
     }
 
@@ -134,15 +135,33 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
 
     if (event === 'playerStateChange') {
+      const getCaption = (status) => {
+        if (status === 1) return 'WaitForBB'
+        else if (status === 2) return 'disconnected'
+        else if (status === 3) return 'sitOut'
+        return null
+      }
+      const status = getCaption(params.status)
+      console.log('playerStateChange', params.seatId, status, params)
       blocks.playerImage.current &&
-      blocks.playerImage.current.setStatus(time, params.seatId, params.status)
+      blocks.playerImage.current.setStatus(time, params.seatId, status)
       blocks.playerBadge.current &&
-      blocks.playerBadge.current.setStatus(time, params.seatId, params.status)
+      blocks.playerBadge.current.setStatus(time, params.seatId, status)
     }
 
     if (event === 'lastUserTurnDetails') {
+      // Doesn't match the documentation!
+      const info = params.currentUserActionInfo || params
       blocks.playerBadge.current &&
-      blocks.playerBadge.current.setTurn(time, params.seatId, params.lastUserTurnAction)
+      blocks.playerBadge.current.setTurn(time, Number(info.seatId), info.lastUserTurnAction.toLowerCase())
+      if (info.lastUserTurnAction === 'Fold') {
+        blocks.playerImage.current &&
+        blocks.playerImage.current.setStatus(time, info.seatId, 'fold')
+        blocks.playerBadge.current &&
+        blocks.playerBadge.current.setStatus(time, info.seatId, 'fold')
+        blocks.dealCards.current &&
+        blocks.dealCards.current.removeCards(time, info.seatId)
+      }
     }
 
     if (event === 'winnerInfo') {
