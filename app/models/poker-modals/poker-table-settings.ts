@@ -43,7 +43,6 @@ export const PokerTableSettingsModel = types
       return loadedTableSettingsData || null
     })
 
-    const getRaiseLabel = rangeMinMaxValue => {}
     const getSliderValueFromRaiseValue = (rangeMinMaxValue, round, value) => {
       const { min, max } = rangeMinMaxValue
       const fixedMin = 0
@@ -52,7 +51,6 @@ export const PokerTableSettingsModel = types
       return ((max - min) / (fixedMax - fixedMin)) * (value - fixedMin) + min
     }
     const getRaiseValueFromSliderValue = (rangeMinMaxValue, round) => {}
-    const getRaisePresetLabels = () => {}
 
     const onSliderIncrease = () => {
       const table = getParent<RootStore>(self, 2).PokerTableMain.activeTable
@@ -67,6 +65,7 @@ export const PokerTableSettingsModel = types
     const setRaiseValue = value => {
       self.raiseLabel = value
     }
+
     const onRaisePresetPress = index => {
       const table = getParent<RootStore>(self, 2).PokerTableMain.activeTable
       let raiseStep
