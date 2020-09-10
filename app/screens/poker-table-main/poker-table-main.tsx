@@ -3,7 +3,6 @@ import { Alert, Image, StatusBar, Text, TouchableOpacity, View } from 'react-nat
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '@models'
 import uniq from 'lodash/uniq'
-import { Edge } from 'react-native-safe-area-context'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { styles } from './poker-table-main.styles'
 import { PokerTableMainProps, TabsProps } from './poker-table-main.props'
@@ -60,10 +59,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const blockerVisibleDuration = useRef(0)
 
   const getTableName = id => `Table-${id}`
-
-  let edges: Edge[] = ['top', 'right', 'left']
-  if (Device.isIOS) edges = ['right', 'bottom', 'left']
-  if (Device.isIphoneX) edges = ['top', 'right', 'bottom', 'left']
 
   const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
 

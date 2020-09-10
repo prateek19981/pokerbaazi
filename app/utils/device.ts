@@ -45,6 +45,11 @@ function getAspectRatio() {
     : screenWidth / screenHeight
 }
 
+function isIphoneX() {
+  // @ts-ignore
+  return isIOS && !Platform.isPad && !Platform.isTVOS && (screenHeight >= 812 || screenWidth >= 812)
+}
+
 function getOrientation(height: number, width: number) {
   return width < height ? orientations.PORTRAIT : orientations.LANDSCAPE
 }
@@ -52,8 +57,9 @@ function getOrientation(height: number, width: number) {
 function initializeTable() {
   const tableHeaderHeight = 60
   const tableFooterHeight = 60
+  const iphoneX = isIphoneX()
 
-  insetTop = initialWindowMetrics.insets.top
+  insetTop = iphoneX ? initialWindowMetrics.insets.top : 0
   insetBottom = isAndroid ? 0 : initialWindowMetrics.insets.bottom
 
   const availableHeight = screenHeight - insetTop - insetBottom - tableHeaderHeight - tableFooterHeight
@@ -129,10 +135,7 @@ export const Device = {
       : { left: 0, right: 0, bottom: 34, top: 44 }
   },
 
-  get isIphoneX() {
-    // @ts-ignore
-    return isIOS && !Platform.isPad && !Platform.isTVOS && (screenHeight >= 812 || screenWidth >= 812)
-  },
+  get isIphoneX() { return isIphoneX() },
 
   addDimensionsEventListener: (callback: any) => {
     Dimensions.addEventListener('change', callback)
