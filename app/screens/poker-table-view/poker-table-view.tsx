@@ -102,11 +102,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       blocks.dealCards.current.dealCards(cardsCount * duration, Array.from(params.seatIndices), 2)
     }
     if (event === 'winnerInfo') {
-      // console.log('winnerInfo', params)
-      params.winnerInfo.forEach(winner => {
-        blocks.dealCards.current &&
-        blocks.dealCards.current.openCards(0, winner.seatId, winner.userCards)
-      })
+      blocks.dealCards.current &&
+      blocks.dealCards.current.openCards(0, params.winnerInfo)
     }
     if (event === 'leaveSeat') {
       blocks.dealCards.current &&

@@ -253,34 +253,41 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'Deal Cards'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.dealCards(0, [1, 7, 3, 4, 5], 2, {
+                onPress={() => dealCardsRef.dealCards(0, [1, 7, 3, 4, 5], 2, [{
                   seatId: 1,
-                  cards: ['3S', '4S']
-                })}
+                  userCards: ['3S', '4S']
+                }])}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'Dealt 50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.dealCards(1250, [0, 1, 7, 2, 6, 3, 4, 5], 2, {
+                onPress={() => dealCardsRef.dealCards(1250, [0, 1, 7, 2, 6, 3, 4, 5], 2, [{
                   seatId: 1,
-                  cards: ['3S', '4S']
-                })}
+                  userCards: ['3S', '4S']
+                }])}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'Open'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.openCards(0, 0, ['3S', '4S'])}
+                onPress={() => dealCardsRef.openCards(0, [{
+                  seatId: 7,
+                  bestHandCards: ['3S'],
+                  userCards: ['3S', '4S']
+                }])}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'Open 50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.openCards(250, 7, ['3S', '4S'])}
+                onPress={() => dealCardsRef.openCards(250, [{
+                  seatId: 7,
+                  userCards: ['3S', '4S']
+                }])}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
@@ -288,13 +295,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title={'remove'}
                 titleStyle={styles.TableButtonTitle}
                 onPress={() => dealCardsRef.removeCards(0, 3)}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title={'highlight'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.highlightCards(0, 1, ['3S', '4S'])}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />

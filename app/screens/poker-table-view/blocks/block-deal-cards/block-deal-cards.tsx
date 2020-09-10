@@ -138,56 +138,87 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
     }
   }), [numberOfCards, numberOfSeats, points.playerCards])
 
-  const openCards = (time, userPositionId, cards) => {
+  const openCards = (time, opens = []) => {
     const newOpenList = [...openCardList]
     const closeList = []
     const openList = []
+    const highlights = []
     const closeValue = 0.5
     const openValue = 1
+
     if (dealingStatus.current < 2) {
       console.log('[openCards] Cards not yet dealt')
       return null
     }
-    onOpenAnimationStart && onOpenAnimationStart()
-    cards.forEach((card, index) => {
-      const id = (userPositionId + index * numberOfSeats)
-      const meta = metadata[id]
-      if (!meta || cardBack.includes(card)) {
-        return null
-      }
-      newOpenList[id] = card
-      if (time < CLOSE_DURATION) {
-        meta.open.setValue((time / CLOSE_DURATION) / closeValue)
-        closeList.push(
-          Animated.timing(meta.open, {
-            toValue: closeValue,
-            duration: CLOSE_DURATION - time,
-            useNativeDriver: true,
-          }),
-        )
-      } else {
-        meta.open.setValue(closeValue)
-      }
 
-      if (time < OPEN_DURATION) {
-        meta.open.setValue((time / OPEN_DURATION) / openValue)
-        openList.push(
-          Animated.timing(meta.open, {
-            toValue: openValue,
-            duration: OPEN_DURATION - time,
-            useNativeDriver: true,
-          }),
-        )
-      } else {
-        meta.open.setValue(openValue)
-      }
+    opens.forEach(({
+      seatId = 0,
+      bestHandCards = [],
+      userCards = []
+    }) => {
+      userCards.forEach((card, index) => {
+        const id = (seatId + index * numberOfSeats)
+        const meta = metadata[id]
+        if (!meta || cardBack.includes(card)) {
+          return null
+        }
+        newOpenList[id] = card
+        if (time < CLOSE_DURATION) {
+          meta.open.setValue((time / CLOSE_DURATION) / closeValue)
+          closeList.push(
+            Animated.timing(meta.open, {
+              toValue: closeValue,
+              duration: CLOSE_DURATION - time,
+              useNativeDriver: true,
+            }),
+          )
+        } else {
+          meta.open.setValue(closeValue)
+        }
+
+        if (bestHandCards.includes(card)) {
+          if (time < HIGHLIGHT_DURATION) {
+            if (time > 0) {
+              meta.highlight.setValue(time / HIGHLIGHT_DURATION)
+            }
+            highlights.push(
+              Animated.timing(meta.highlight, {
+                toValue: 1,
+                duration: HIGHLIGHT_DURATION - time,
+                useNativeDriver: true,
+                easing: Easing.linear
+              }),
+            )
+          } else {
+            meta.highlight.setValue(1)
+          }
+        }
+
+        if (time < OPEN_DURATION) {
+          meta.open.setValue((time / OPEN_DURATION) / openValue)
+          openList.push(
+            Animated.timing(meta.open, {
+              toValue: openValue,
+              duration: OPEN_DURATION - time,
+              useNativeDriver: true,
+            }),
+          )
+        } else {
+          meta.open.setValue(openValue)
+        }
+      })
     })
+
     Animated.parallel(closeList).start(() => {
       setOpen(newOpenList)
       requestAnimationFrame(() => {
-        Animated.parallel(openList).start(() => onOpenAnimationEnd && onOpenAnimationEnd())
+        Animated.parallel(openList).start(({ finished }) => {
+          onOpenAnimationEnd && onOpenAnimationEnd()
+          finished && Animated.parallel(highlights).start()
+        })
       })
     })
+
   }
 
   const highlightCards = (time, userPositionId, cards) => {
@@ -275,7 +306,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
     })
   }
 
-  const dealCards = (time, seatIndices, cards, user) => {
+  const dealCards = (time, seatIndices, cards, cardUser) => {
     if (dealingStatus.current !== 0) {
       console.log('[dealCards] Cards have already been dealt')
       return null
@@ -331,7 +362,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
         if (finished) {
           dealingStatus.current = 2
           const start = time > duration ? time - duration : 0
-          finished && user && user.cards && openCards(start, user.seatId, user.cards)
+          cardUser && openCards(start, cardUser)
         }
       })
     })
