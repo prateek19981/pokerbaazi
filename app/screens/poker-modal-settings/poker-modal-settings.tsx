@@ -29,8 +29,6 @@ const initialPostFlops = [
   { label: '75%', value: 75, isSelected: false },
 ]
 
-const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
-
 export const PokerModalSettings: React.FunctionComponent = observer(() => {
   const saveEnabled = useRef(false)
   const store = useStores()
@@ -47,13 +45,15 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
   }
 
   const setActiveButton = (index, items, method) => {
-    const copyItems = items.map((item) => { return { ...item, isSelected: false } })
+    const copyItems = items.map(item => {
+      return { ...item, isSelected: false }
+    })
     copyItems[index].isSelected = true
     method(copyItems)
   }
 
   const setSliderValue = (value, method) => {
-    method((state) => {
+    method(state => {
       const updatedItems = state.map((item, index) => {
         if (item.isSelected) return { ...item, value }
         else return item
@@ -62,18 +62,19 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
     })
   }
 
-  const getSliderValue = (items) => {
-    const selectedItem = items.find((item) => item.isSelected === true)
+  const getSliderValue = items => {
+    const selectedItem = items.find(item => item.isSelected === true)
     return selectedItem.value
   }
 
   const loadModalSettingsAsync = useCallback(async () => {
     try {
-      const loadedModalSettingsData = await Storage.load(ASYNC_STORAGE_MODAL_SETTINGS, false)
+      const loadedModalSettingsData = await store.PokerModals.getPokerTableSettings.loadTableSettings()
       return loadedModalSettingsData || null
     } catch (e) {
       return null
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
@@ -87,19 +88,15 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
   }, [loadModalSettingsAsync])
 
   const saveModalSettings = async () => {
-    const modalSettings = { listSwitchItems, preFlop, postFlop }
-    await Storage.save(ASYNC_STORAGE_MODAL_SETTINGS, modalSettings, false)
+    const tableSettings = { listSwitchItems, preFlop, postFlop }
+    await store.PokerModals.getPokerTableSettings.saveTableSettings(tableSettings)
   }
 
   const _renderListItem = ({ item, index }) => {
     return (
       <View style={styles.ItemContainer}>
         <Text style={styles.ItemText}>{item.title}</Text>
-        <Switch
-          value={item.isSelected}
-          style={styles.SwitchStyle}
-          onValueChange={(value) => toggle(index, value)}
-        />
+        <Switch value={item.isSelected} style={styles.SwitchStyle} onValueChange={value => toggle(index, value)} />
       </View>
     )
   }
@@ -107,11 +104,12 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
     <SwipeModal
       isVisible={!!store.PokerModals.showTableSettings}
       onBackdropPress={async () => {
-        saveModalSettings()
+        await saveModalSettings()
         store.PokerModals.setShowTableSettings(false)
       }}
       onModalHide={async () => {
-        saveModalSettings()
+        console.log('here')
+        await saveModalSettings()
         store.PokerModals.setShowTableSettings(false)
       }}
       showHeader={false}
@@ -165,7 +163,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
             inActiveColor={colors.palette.blue}
             activeColor={colors.palette.darkGrey}
             value={getSliderValue(preFlop)}
-            onValueChange={(value) => setSliderValue(value, setPreFlop)}
+            onValueChange={value => setSliderValue(value, setPreFlop)}
             debounceDelay={700}
           />
         </View>
@@ -201,7 +199,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
             handleSize={20}
             barWidth={10}
             snapping={true}
-            onValueChange={(value) => setSliderValue(value, setPostFlop)}
+            onValueChange={value => setSliderValue(value, setPostFlop)}
             debounceDelay={700}
           />
         </View>

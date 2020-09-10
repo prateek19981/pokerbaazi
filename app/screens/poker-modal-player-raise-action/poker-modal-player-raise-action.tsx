@@ -11,11 +11,11 @@ import { Storage } from '@utils'
 
 const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
 
-export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> =
-  memo(forwardRef((props, ref) => {
+export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> = memo(
+  forwardRef((props, ref) => {
     const { tableIndex, onCloseModal } = props
     const store = useStores()
-    const gameTable = store.PokerTableMain.OpenTables[tableIndex]
+    const gameTable = store.PokerTableMain.getOpenTable(tableIndex)
     const raiseStep = gameTable ? gameTable.bigBlind || 1 : 1
     const flopValue = gameTable ? gameTable.flopValue : 'preFlop'
     const [raiseValue, setRaiseValue] = useState(0)
@@ -25,11 +25,14 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const [isVisible, setVisible] = useState(false)
     const [tableSettingsData, setTableSettingsData] = useState(null)
 
-    const setData = useCallback((minValue, maxValue) => {
-      raiseData.minValue = minValue
-      raiseData.maxValue = maxValue
-      setRaiseValue(minValue)
-    }, [raiseData])
+    const setData = useCallback(
+      (minValue, maxValue) => {
+        raiseData.minValue = minValue
+        raiseData.maxValue = maxValue
+        setRaiseValue(minValue)
+      },
+      [raiseData],
+    )
 
     const loadModalSettingsAsync = useCallback(async () => {
       try {
@@ -40,17 +43,20 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       }
     }, [])
 
-    const start = useCallback((show: boolean) => {
-      setVisible(show)
-      if (show) {
-        loadModalSettingsAsync().then(data => {
-          if (data) {
-            const { preFlop, postFlop } = data
-            setTableSettingsData({ preFlop, postFlop })
-          }
-        })
-      }
-    }, [loadModalSettingsAsync])
+    const start = useCallback(
+      (show: boolean) => {
+        setVisible(show)
+        if (show) {
+          loadModalSettingsAsync().then(data => {
+            if (data) {
+              const { preFlop, postFlop } = data
+              setTableSettingsData({ preFlop, postFlop })
+            }
+          })
+        }
+      },
+      [loadModalSettingsAsync],
+    )
 
     useImperativeHandle(ref, () => ({ start, setData }))
 
@@ -69,18 +75,24 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         setRaiseValue(raiseValue - raiseStep)
       }
     }
+
     const onAllInPress = () => {
       setRaiseValue(raiseData.maxValue)
     }
+
     const onDoublePress = () => {
+      // store.PokerModals.getPokerTableSettings.onRaisePresetPress(preset, raisestep)
       setRaiseValue(raiseData.minValue * 2)
     }
+
     const onTwoAndHalfPress = () => {
       setRaiseValue(raiseData.minValue * 2.5)
     }
+
     const onTriplePress = () => {
       setRaiseValue(raiseData.minValue * 3)
     }
+
     const onChangeText = text => {
       const value = +text
       if (value >= raiseData.minValue && value <= raiseData.maxValue) {
@@ -197,5 +209,5 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         </TouchableWithoutFeedback>
       </SwipeModal>
     )
-  },
-  ))
+  }),
+)

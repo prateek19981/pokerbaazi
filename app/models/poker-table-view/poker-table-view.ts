@@ -239,6 +239,11 @@ export const PokerTableViewModel = types
      * Whether it is a pre-flop or post-flop.
      */
     flopValue: types.optional(types.enumeration(['preFlop', 'postFlop']), 'preFlop'),
+
+    /**
+     * Total pot amount on table.
+     */
+    totalPotAmount: 0,
   })
   .actions(pokerTableViewActions)
   .views(pokerTableViews)
