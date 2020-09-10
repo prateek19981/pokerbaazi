@@ -5,7 +5,7 @@ import { IconCard } from '@components'
 import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
 import { styles } from './block-deal-cards.styles'
 
-const DEALING_DURATION = 400
+const DEALING_DURATION = 200
 const OPEN_DURATION = 500
 const CLOSE_DURATION = 500
 const RESET_DURATION = 500
@@ -120,8 +120,8 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
   } = props
 
   const [openCardList, setOpen] = useState([])
-  const { current: dealing } = useRef<Animated.Value>(new Animated.Value(0))
-  const { current: visibles } = useRef<Animated.Value>(new Animated.Value(1))
+  const dealing = useRef<Animated.Value>(new Animated.Value(0)).current
+  const visibles = useRef<Animated.Value>(new Animated.Value(1)).current
   const dealingStatus = useRef<number>(0)
   const cardBack = ['CB', 'BK']
 
@@ -269,13 +269,13 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(forwardRef
   }
 
   const dealCards = (time, seatIndices, cards, user) => {
-    const anims = []
-    const cardsCount = seatIndices.length * numberOfCards
-    const duration = DEALING_DURATION * cardsCount
     if (dealingStatus.current !== 0) {
       console.log('[dealCards] Cards have already been dealt')
       return null
     }
+    const anims = []
+    const cardsCount = seatIndices.length * cards
+    const duration = DEALING_DURATION * cardsCount
     onDealAnimationStart && onDealAnimationStart()
     dealingStatus.current = 1
     visibles.setValue(cardsCount)
