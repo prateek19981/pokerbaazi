@@ -54,6 +54,7 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
     navigation.closeDrawer()
     if (store.PokerTableMain.openTablesLength === 1) navigation.navigate('LobbyNavigator')
     await table.removeGameTableConnection()
+    navigation.navigate(`Table-${store.PokerTableMain.openTablesLength - 1}`)
   }
 
   const onThemeSettingsPress = () => {
