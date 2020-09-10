@@ -14,7 +14,7 @@ import config from '@config'
 import { Storage } from '@utils'
 import { AuthStoreModel } from './auth-store'
 import { setupRootStore } from './setup-root-store'
-import { AppState } from 'react-native'
+import { AppState, AppStateStatus } from 'react-native'
 import { useRef } from 'react'
 
 const rootStoreProps = {
@@ -31,48 +31,71 @@ const rootStoreProps = {
 const rootStoreActions = self => {
   let appState = AppState.currentState
 
-  const appStateListener = async nextAppState => {
-    if (appState.match(/inactive|background/) && nextAppState === 'active') {
+  const checkTableConnections = flow(function*() {
+    self.PokerTableMain.OpenTables.forEach(async table => {
+      const tableConnector = table.tableConnector
+      const tableSocketState = tableConnector.getSocketConnectionState()
+      if (!tableSocketState) {
+        table.setConnected(false)
+        table.setTableInitialized(false)
+        table.setDomReady(false)
+        const tableSocket = await table.tableConnector.getSocket()
+
+        if (tableSocket.connected) {
+          table.setConnected(true)
+          table.responseHandler()
+          await table.init()
+          table.setTableInitialized(true)
+          table.setDomReady(true)
+        }
+      }
+    })
+  })
+
+  const lobbyConnections = flow(function*() {
+    const lobbyConnector = self.env.lobbyConnector
+    const lobbySocketState = lobbyConnector.getSocketConnectionState()
+
+    if (!lobbySocketState) {
       self.AuthDetails.setAppLoaded(false)
-      const lobbySocket = await self.env.lobbyConnector.getSocket()
+      const lobbySocket = lobbyConnector.getSocket()
 
       if (lobbySocket.connected) {
         self.AuthDetails.setAppLoaded(true)
-
-        self.PokerTableMain.OpenTables.map(async table => {
-          table.setConnected(false)
-          const tableSocket = await table.tableConnector.getSocket()
-
-          if (tableSocket.connected) {
-            table.setConnected(true)
-          } else {
-            console.warn('Unable to connect socket for game table')
-          }
-        })
-      } else {
-        console.warn('No connection')
+        yield self.checkTableConnections()
       }
+    } else {
+      self.AuthDetails.setAppLoaded(true)
+      yield self.checkTableConnections()
+    }
+  })
+
+  const appStateListener = flow(function*(nextAppState: AppStateStatus) {
+    if (appState.match(/inactive|background/) && nextAppState === 'active') {
+      yield self.lobbyConnections()
     } else if (nextAppState.match(/inactive|background/)) {
       self.AuthDetails.setAppLoaded(false)
     }
 
     appState = nextAppState
-  }
+  })
 
-  const addAppStateListener = () => {
+  const addAppStateListener = flow(function*() {
     AppState.addEventListener('change', async state => {
       await self.appStateListener(state)
     })
-  }
+  })
 
-  const removeAppStateListener = () => {
+  const removeAppStateListener = flow(function*() {
     AppState.removeEventListener('change', async state => {
       await self.appStateListener(state)
     })
-  }
+  })
 
   return {
     appStateListener,
+    lobbyConnections,
+    checkTableConnections,
     addAppStateListener,
     removeAppStateListener,
   }

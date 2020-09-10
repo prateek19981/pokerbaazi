@@ -65,6 +65,8 @@ export const getSeatInfo = res => {
   }
 
   for (const value in Object.values(res)) {
+    if (Number(res[value].tableIndex) === -1) continue
+
     const cards = res[value].playersCards
     seatInfo.push({
       seatId: Number(res[value].tableIndex),

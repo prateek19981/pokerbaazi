@@ -275,6 +275,7 @@ export class LobbyConnector extends BaseConnector {
       lobbyGetUserCashierDetails,
       lobbyUpdateGameSettings,
       lobbyTourneyRefreshList,
+      lobbyGetUserOpenTableList,
       lobbyLogout,
     ]
   }
@@ -291,7 +292,7 @@ export class LobbyConnector extends BaseConnector {
   }
 
   getSocketConnectionState(): boolean {
-    return this._socket.connected
+    return this._socket ? this._socket.connected : false
   }
 
   getTableConnectorById = tableKeyHash => {
@@ -472,6 +473,10 @@ export class TableConnector extends BaseConnector {
 
   remove() {
     this._lobbyConnector.removeTableConnector(this)
+  }
+
+  getSocketConnectionState(): boolean {
+    return this._socket ? this._socket.connected : false
   }
 }
 

@@ -95,6 +95,7 @@ function winnerResponseHandler(response) {
       winnersHandInfo: getWinType(),
     },
   })
+
   const winnerInformation = []
   winnerDataList.forEach(potWinnerDetails => {
     potWinnerDetails.winnerDetails.winnerList.forEach(user => {
