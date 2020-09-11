@@ -22,6 +22,7 @@ import {
   BlockTiming,
   BlockWinner,
 } from './blocks'
+import { AudioPlayer } from '@utils'
 
 export interface PokerTableViewProps {
   tableTabIndex: number
@@ -160,6 +161,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       }
 
       if (event === 'winnerInfo') {
+        AudioPlayer.playSound('win').catch()
         blocks.winner.current && blocks.winner.current.start(time, params.winnerInfo)
       }
       if (event === 'showSpinner') {
