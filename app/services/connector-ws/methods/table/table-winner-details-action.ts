@@ -101,7 +101,8 @@ function winnerResponseHandler(response) {
     potWinnerDetails.winnerDetails.winnerList.forEach(user => {
       winnerInformation.push({
         seatId: user.seatId,
-        amount: user.actualWinAmount,
+        profit: user.actualWinAmount,
+        totalWinAmount: user.winAmountFromPot,
         winnerHandInfo: potWinnerDetails.winnerDetails.winnersHandInfo,
         userCards: user.userBestHand.userCards && user.userBestHand.userCards,
         bestHandCards: user.userBestHand.bestHandCards && user.userBestHand.bestHandCards,
