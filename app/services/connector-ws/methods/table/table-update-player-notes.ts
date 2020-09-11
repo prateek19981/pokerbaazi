@@ -31,8 +31,7 @@ export function playerNotesResponseHandler(response) {
   }
 
   return {
-    notes: response.message,
-    isSuccess: response.success,
+    playerNotes: response.players,
   }
 }
 
