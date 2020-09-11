@@ -195,7 +195,6 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
   }
 
   const seatShift = new Animated.Value(0)
-  const seatIndex = new Animated.Value(0)
 
   const createSeatBoundPositions = () => {
 
@@ -303,6 +302,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
   const createFloatingPositions = () => {
 
     const createFloatingPosition = (dealer = false) => {
+      const seatIndex = new Animated.Value(0)
 
       const seatValue = Animated.add(seatShift, seatIndex).interpolate({
         inputRange: playerIndexInputRange,
@@ -327,7 +327,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
 
         const dealerRadiusScaleFromImage = seatValue.interpolate({
           inputRange: [0, 150, 270, 300, 350, 500, 650, 700, 730, 850, 999, 1150, 1270, 1300, 1350, 1500, 1650, 1700, 1730, 1850, 2000].map(v => v * pointsFactor),
-          outputRange: [1, 0.8, 0.8, 0.8, 1, 1, 1, 0.8, 0.8, 0.8, 1, 0.8, 0.8, 0.8, 1, 1, 1, 0.8, 0.8, 0.8, 1],
+          outputRange: [1, 1.2, 1.2, 1.2, 1, 1, 1, 1.2, 1.2, 1.2, 1, 1.2, 1.2, 1.2, 1, 1, 1, 1.2, 1.2, 1.2, 1],
         })
 
         seatX = Animated.add(seatX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerDealerAngle, PI / 180)), Animated.multiply(dealerRadiusScaleFromImage, dealerDistanceFromImage)))
@@ -367,6 +367,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
   const renderTestPoints = function(this: PlayerPoints) {
 
     const baseStyle: ViewStyle = {
+      zIndex: 100,
       position: 'absolute',
       width: 16 * Device.tableScale,
       height: 16 * Device.tableScale,

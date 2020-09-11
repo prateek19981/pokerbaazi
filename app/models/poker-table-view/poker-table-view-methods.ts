@@ -16,6 +16,7 @@ export const USER_TURN_DETAILS = 'userTurnDetails'
 export const FLOP_VALUE = 'flopValue'
 export const TOTAL_POT_INFO = 'totalPotInfo'
 export const UPDATE_PLAYER_NOTES = 'updatePlayerNotes'
+export const RESET_GAME_TABLE = 'resetGameTable'
 
 export const events = [
   ROOM_SPECS,
@@ -33,5 +34,6 @@ export const events = [
   DEAL_CARDS,
   FLOP_VALUE,
   TOTAL_POT_INFO,
-  UPDATE_PLAYER_NOTES
+  UPDATE_PLAYER_NOTES,
+  RESET_GAME_TABLE,
 ]

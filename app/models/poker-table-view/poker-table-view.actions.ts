@@ -87,6 +87,8 @@ export const pokerTableViewActions = self => {
 
   const reserveSeat = flow(function*(seatId: number, reserve: boolean) {
     self.showHideBuyIn = true
+    self.reserveTimer = 0
+    self.reserveSeatActionMessage = ''
     yield tableConnector.reserveSeat(self.roomId, seatId, self.gameType, reserve)
   })
 

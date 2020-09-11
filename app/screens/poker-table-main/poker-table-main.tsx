@@ -31,7 +31,10 @@ import { IconCard, LobbyReconnectingLoader } from '@components'
 // import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
 // import { PokerModalOpponent } from './../poker-modal-opponent/poker-modal-opponent'
 import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settings'
-import { PokerModalBuyIn, PokerModalGameTableStats, PokerModalOpponent } from '..'
+import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
+import { PokerModalBuyIn } from './../poker-modal-buy-in/poker-modal-buy-in'
+import { PokerModalOpponent } from './../poker-modal-opponent/poker-modal-opponent'
+
 // import { PokerModalTheme } from './../poker-modal-theme/poker-modal-theme'
 // import { PokerModalTopup } from './../poker-modal-topup/poker-modal-topup'
 // import { PokerModalTourneyRebuy } from './../poker-modal-tourney-rebuy/poker-modal-tourney-rebuy'
@@ -158,9 +161,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       <PokerModalBuyIn />
 
-      <PokerModalOpponent/>
+      <PokerModalOpponent />
 
-      <PokerModalGameTableStats/>
+      <PokerModalGameTableStats />
 
       <PokerModalSettings />
     </View>
@@ -225,10 +228,6 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
     ]
   }, [position])
 
-  const table =
-    store.PokerTableMain.openTablesLength - 1 >= state.index && (store.PokerTableMain.getOpenTable(state.index) || null)
-  const tableCards = table && table.userCards.length > 0 && table.userCards
-
   return (
     <View style={styles.PokerTableTabs}>
       {state.routes.map((route, index) => {
@@ -242,6 +241,10 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
               inputRange: range,
               outputRange: range.map(i => (i === index ? 1 : 0)),
             })
+
+        const table =
+          store.PokerTableMain.openTablesLength - 1 >= index && (store.PokerTableMain.getOpenTable(index) || null)
+        const tableCards = table && table.userCards.length > 0 && table.userCards
 
         return (
           <TouchableOpacity
@@ -265,7 +268,7 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
               resizeMode={'contain'}
             />
 
-            {table.isUserTurn && (
+            {table.tableTabTimer && table.index !== state.index && (
               <View style={styles.UserTurnNotification}>
                 <Text style={styles.Exclamation}>!</Text>
               </View>

@@ -22,6 +22,7 @@ import {
   BlockTiming,
   BlockWinner,
 } from './blocks'
+import { AudioPlayer } from '@utils'
 
 export interface PokerTableViewProps {
   tableTabIndex: number
@@ -29,7 +30,7 @@ export interface PokerTableViewProps {
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
   const { tableTabIndex } = props
-  const currentSeatInfo = useRef([]).current
+  const currentSeatInfo = useRef([])
 
   const blocks = {
     dealCards: useRef(null),
@@ -47,7 +48,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const points = useGamePoints(table.isDomReady, tableTabIndex)
   const modals = useGameModals(table.isDomReady, tableTabIndex)
   const tests = useGameTests(table, points, modals)
-  const testsCase = useGameTestCase(200)
+  const testsCase = useGameTestCase()
 
   const onTableEvent = useCallback(
     (event, params) => {
@@ -89,9 +90,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       const time = Date.now() - params.timestamp
       if (event === 'seatInfo') {
         const seatInfo = params.seatInfoDataList
-        currentSeatInfo.length = 0
+        currentSeatInfo.current.length = 0
         seatInfo.forEach(user => {
-          currentSeatInfo.push(user)
+          currentSeatInfo.current.push(user)
           blocks.playerImage.current && blocks.playerImage.current.setUser(null, user.seatId, user)
           blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, user.seatId, user)
         })
@@ -109,6 +110,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
         blocks.playerImage.current && blocks.playerImage.current.setUser(0, params.seatId, null)
         blocks.playerBadge.current && blocks.playerBadge.current.setUser(0, params.seatId, null)
+        currentSeatInfo.current = currentSeatInfo.current.filter(user => user.seatId !== params.seatId)
         // seatId
       }
       if (event === 'resetGameTable') {
@@ -131,6 +133,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       if (event === 'userJoinGame') {
         blocks.playerImage.current && blocks.playerImage.current.setUser(time, params.seatId, params)
         blocks.playerBadge.current && blocks.playerBadge.current.setUser(time, params.seatId, params)
+        currentSeatInfo.current.push(params)
       }
 
       if (event === 'playerStateChange') {
@@ -158,6 +161,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       }
 
       if (event === 'winnerInfo') {
+        AudioPlayer.playSound('win').catch()
         blocks.winner.current && blocks.winner.current.start(time, params.winnerInfo)
       }
       if (event === 'showSpinner') {
@@ -278,7 +282,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       //   seatId
       // })
     } else {
-      const seatInfo = currentSeatInfo.find(user => user.seatId === seatId)
+      const seatInfo = currentSeatInfo.current.find(user => user.seatId === seatId)
       if (!seatInfo) {
         if (!table.isSeated) {
           store.PokerModals.setShowBuyIn({
@@ -300,6 +304,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
 
   }
+
+  useEffect(() => {
+    if (table.isSeated && table.seatId >= 0) {
+      points.shiftSeats && points.shiftSeats(table.seatId, 0, 500)
+    }
+  }, [table.isSeated])
 
   const renderGameBlocks = useCallback(() => {
     return (
@@ -339,11 +349,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
       </View>
-
-      {table.isTableReady && modals.renderModals()}
-
       {table.isTableReady && tests.renderButtons()}
       {table.isTableReady && testsCase.renderButtons()}
+      {table.isTableReady && modals.renderModals()}
+
     </View>
   )
 })

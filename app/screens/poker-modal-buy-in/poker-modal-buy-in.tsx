@@ -37,12 +37,12 @@ export const PokerModalBuyIn: Component = observer(() => {
   const navigation = useNavigation()
   const table = store.PokerTableMain.activeTable
   const {
-    minBuyIn = 20,
-    maxBuyIn = 200,
-    balance = 10000,
-    reserveTimer = 15,
-    smallBlind = 5,
-    bigBlind = 10,
+    minBuyIn,
+    maxBuyIn,
+    balance,
+    reserveTimer,
+    smallBlind,
+    bigBlind,
     reserveSeatActionMessage = '',
   } = table || {}
 
@@ -55,7 +55,12 @@ export const PokerModalBuyIn: Component = observer(() => {
   const setSliderValue = (value: number) => {
     setSliderContent(value + '')
   }
-
+  const closeModal = async () => {
+    if (table && reserveTimer) {
+      resetTimer()
+      await table.reserveSeat(store.PokerModals.showBuyIn.seatId, false)
+    }
+  }
   const updateActiveItems = index => {
     const copyList = [...itemsList]
     copyList[index].isActive = !itemsList[index].isActive
@@ -72,6 +77,14 @@ export const PokerModalBuyIn: Component = observer(() => {
     }
   }
 
+  const onPressBuyIn = async () => {
+    try {
+      await table.joinGame(store.PokerModals.showBuyIn.seatId, +sliderContent, itemsList[1].isActive)
+      resetTimer()
+    } catch (error) {
+      console.error('Error at joinPlayerHandler: ', error)
+    }
+  }
   useEffect(() => {
     if (reserveTimer && !isLoading) {
       let countDown = reserveTimer
@@ -94,36 +107,27 @@ export const PokerModalBuyIn: Component = observer(() => {
   }, [reserveTimer, reserveSeatActionMessage, maxBuyIn])
 
   useEffect(() => {
-    if (!store.PokerModals.showBuyIn.isVisible) {
-      resetTimer()
-    } else {
-      (async () => {
+    (async () => {
+      if (store.PokerModals.showBuyIn.isVisible) {
+        setIsLoading(true)
         await table.reserveSeat(store.PokerModals.showBuyIn.seatId, true)
-      })()
-    }
-  }, [
-    store.PokerTableMain.OpenTables,
-    store.PokerModals.showBuyIn.isVisible,
-    store.PokerModals.showBuyIn.seatId,
-    store.PokerTableMain.activeTable,
-    resetTimer,
-    table,
-  ])
+      } else {
+        resetTimer()
+      }
+    })()
+  }, [store.PokerModals.showBuyIn.isVisible])
 
-  const onPressBuyIn = async () => {
-    try {
-      await table.joinGame(store.PokerModals.showBuyIn.seatId, +sliderContent, itemsList[1].isActive)
+  useEffect(() => {
+    return () => {
       resetTimer()
-    } catch (error) {
-      console.error('Error at joinPlayerHandler: ', error)
     }
-  }
+  }, [])
 
   return (
     <SwipeModal
       isVisible={store.PokerModals.showBuyIn.isVisible}
-      onBackdropPress={store.PokerModals.showBuyIn.isVisible && resetTimer}
-      onModalHide={store.PokerModals.showBuyIn.isVisible && resetTimer}
+      onBackdropPress={store.PokerModals.showBuyIn.isVisible && closeModal}
+      onModalHide={store.PokerModals.showBuyIn.isVisible && closeModal}
       showHeader={false}
       animationOffset={0}
       animationDuration={250}
