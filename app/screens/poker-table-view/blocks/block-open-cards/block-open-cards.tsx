@@ -213,14 +213,10 @@ export const BlockOpenCards: React.FunctionComponent<Props> = memo(forwardRef((p
       })
     } else {
       if (cards.length === 5) {
-        // AudioPlayer.playSound('river').catch()
         animatedValue.setValue(steps.RIVER)
       } else if (cards.length === 4) {
-        // AudioPlayer.playSound('turn').catch()
         animatedValue.setValue(steps.TURN)
       } else if (cards.length && cards.length <= 3) {
-        // AudioPlayer.playSound('flop').catch()
-        console.warn('flop')
         animatedValue.setValue(steps.FLOP)
       }
     }
