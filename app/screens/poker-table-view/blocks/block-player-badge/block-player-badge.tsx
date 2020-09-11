@@ -52,6 +52,7 @@ interface PlayerBadgeProps {
 
 const getBudgeStyle = (turn) => {
   if (turn) {
+    console.log(styles[upperFirst(turn)])
     return styles[upperFirst(turn)]
   }
 }
@@ -140,6 +141,7 @@ const PlayerBadge: React.FunctionComponent<PlayerBadgeProps> = memo(forwardRef((
     fold: new Animated.Value(0),
     raise: new Animated.Value(0),
     allin: new Animated.Value(0),
+    check: new Animated.Value(0),
   }).current
 
   const toggleUser = useCallback((newUser) => {
