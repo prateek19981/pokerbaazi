@@ -6,16 +6,17 @@ import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-ac
 import { PokerModalBuyIn } from '../../poker-modal-buy-in/poker-modal-buy-in'
 import { View } from 'react-native'
 import { Storage } from '@utils'
+import { PokerModalOpponent } from '@screens'
 
 const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
 
 export const useGameModals = function(ready, index) {
   const store = useStores()
 
-  // useEffect(() => {
-  //   const tableConnector = store.PokerTableMain.getOpenTable(index).tableConnector
-  //   tableConnector.on('showSpinner')
-  // }, [])
+  useEffect(() => {
+    // const tableConnector = store.PokerTableMain.getOpenTable(index).tableConnector
+    // tableConnector.on('showSpinner')
+  }, [])
 
   const [isBuyInVisible, setBuyInVisible] = useState(false)
   const userActionMain = useRef(null)
@@ -47,6 +48,8 @@ export const useGameModals = function(ready, index) {
       <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />
 
       <PokerModalBuyIn />
+
+      <PokerModalOpponent/>
     </>
   )
 

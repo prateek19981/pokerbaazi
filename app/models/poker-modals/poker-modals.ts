@@ -7,6 +7,11 @@ const OpponentModalModel = types.model('PlayersCount').props({
   seatId: -1,
   isOpponent: false,
   isVisible: false,
+  playerInfo: types.frozen({
+    userName: '',
+    level: '',
+    avatarId: 0
+  })
 })
 
 const BuyInModalModel = types.model('GamePokerModalsCommon').props({
@@ -44,6 +49,7 @@ export const PokerModalsModel = types
           seatId: value.seatId,
           isOpponent: value.isOpponent,
           isVisible: value.isVisible,
+          playerInfo: value.playerInfo
         }
       } else {
         self.showOpponentModal = {
@@ -51,6 +57,11 @@ export const PokerModalsModel = types
           seatId: -1,
           isOpponent: null,
           isVisible: false,
+          playerInfo: {
+            userName: '',
+            level: '',
+            avatarId: 0
+          }
         }
       }
     },
