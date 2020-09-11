@@ -312,16 +312,17 @@ export const pokerTableViewActions = self => {
     self.setTableInitialized(true)
   })
 
-  const removeGameTableConnection = () => {
+  const removeGameTableConnection = flow(function*() {
     if (self.env.lobbyConnector) {
       const tableConnector = self.env.lobbyConnector.getTableConnectorById(self.identifier)
       if (tableConnector) {
         tableConnector.removeAllListeners()
+        yield self.quit()
         self.disconnectGameSocket()
         getParent<PokerTableMain>(self, 2).removeOpenTables(self.index)
       }
     }
-  }
+  })
 
   const setTableInitialized = initialized => {
     self.isInitialized = initialized
