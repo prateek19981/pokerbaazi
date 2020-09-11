@@ -15,7 +15,7 @@ async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reser
     },
   }
 
-  const response = await this._socket.emitAsync('request', request)
+  await this._socket.emitAsync('request', request)
 }
 
 function reserveSeatResponseHandler(response) {
