@@ -341,11 +341,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
       </View>
-
-      {table.isTableReady && modals.renderModals()}
-
       {table.isTableReady && tests.renderButtons()}
       {table.isTableReady && testsCase.renderButtons()}
+      {table.isTableReady && modals.renderModals()}
+
     </View>
   )
 })
