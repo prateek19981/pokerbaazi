@@ -6,7 +6,7 @@ import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-ac
 import { PokerModalBuyIn } from '../../poker-modal-buy-in/poker-modal-buy-in'
 import { View } from 'react-native'
 import { Storage } from '@utils'
-import { PokerModalOpponent } from '@screens'
+import { PokerModalGameTableStats, PokerModalOpponent } from '@screens'
 
 const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
 
@@ -47,9 +47,6 @@ export const useGameModals = function(ready, index) {
 
       <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />
 
-      <PokerModalBuyIn />
-
-      <PokerModalOpponent/>
     </>
   )
 

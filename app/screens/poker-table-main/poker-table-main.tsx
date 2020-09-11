@@ -33,6 +33,7 @@ import { IconCard, LobbyReconnectingLoader } from '@components'
 // import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
 // import { PokerModalOpponent } from './../poker-modal-opponent/poker-modal-opponent'
 import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settings'
+import { PokerModalBuyIn, PokerModalGameTableStats, PokerModalOpponent } from '..'
 // import { PokerModalTheme } from './../poker-modal-theme/poker-modal-theme'
 // import { PokerModalTopup } from './../poker-modal-topup/poker-modal-topup'
 // import { PokerModalTourneyRebuy } from './../poker-modal-tourney-rebuy/poker-modal-tourney-rebuy'
@@ -50,16 +51,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const navigation = useNavigation()
 
   const [isConnected, setIsConnected] = useState(true)
-
   const [isCrossFadeAnim, triggerCrossFadeAnim] = useState<boolean>(true)
-  const [showOpponentModal, setShowOpponentModal] = useState(null)
-  const [showGameStats, setShowGameStats] = useState(false)
-  const [showTopup, setShowTopup] = useState(null)
-  const [showBuyIn, setShowBuyIn] = useState(null)
-  const blockerVisibleDuration = useRef(0)
-
   const getTableName = id => `Table-${id}`
-
   const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
 
   const handleOpenTable = route => {
@@ -93,18 +86,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       }
     }
   }
-
-  const showHidePlayerDetails = useRef((tableId = 0, seatId = -1, isOpponent = false) => {
-    if (tableId && (seatId || seatId === 0) && seatId !== -1) {
-      setShowOpponentModal({ tableId, seatId, isOpponent, isVisible: true })
-    } else {
-      setShowOpponentModal(null)
-    }
-  }).current
-
-  const showHideBuyIn = useCallback((seatId = -1, isVisible = false) => {
-    setShowBuyIn({ seatId, isVisible })
-  }, [])
 
   const onActiveScreenChange = (activeScreens: number[]) => {
     store.PokerTableMain.OpenTables.forEach((table, index) => {
@@ -176,6 +157,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           })}
         </Tab.Navigator>
       )}
+
+      <PokerModalBuyIn />
+
+      <PokerModalOpponent/>
+
+      <PokerModalGameTableStats/>
 
       <PokerModalSettings />
     </View>

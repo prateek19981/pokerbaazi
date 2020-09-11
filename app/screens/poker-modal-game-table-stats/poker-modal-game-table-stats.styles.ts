@@ -17,8 +17,9 @@ export const styles = StyleSheet.create({
   },
   HeaderContainer: {
     flexDirection: 'row',
-    marginVertical: 15,
+    marginVertical: 10,
     justifyContent: 'center',
+    alignItems: 'flex-start'
   },
   TopButtonIcon: {
     height: 20,
@@ -165,7 +166,7 @@ export const styles = StyleSheet.create({
     marginVertical: 5,
   },
   SVG: {
-    height: 140,
+    height: 120,
     width: 140,
     justifyContent: 'center',
     alignItems: 'center',
@@ -207,5 +208,24 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
     marginTop: 20,
     marginLeft: 40,
+  },
+  LoaderContainer: {
+    justifyContent: 'center',
+    position: 'absolute',
+    alignItems: 'center',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+  },
+  PlayerStatsContainer: {
+    height: 280,
+    justifyContent: 'center'
+  },
+  NoDataText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    textAlign: 'center',
   },
 })

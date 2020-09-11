@@ -1,10 +1,11 @@
-import React, { FunctionComponent as Component, useEffect } from 'react'
-import { FlatList, Image, Text, View } from 'react-native'
+import React, { FunctionComponent as Component, useEffect, useState } from 'react'
+import { ActivityIndicator, FlatList, Image, Text, View } from 'react-native'
 import { styles } from './poker-modal-game-table-stats.styles'
 import { observer } from 'mobx-react-lite'
-import { colors } from '@theme'
-import { useStores } from '@models'
+import { colors, initFonts, initIcons, initTheme } from '@theme'
+import { setupRootStore, useStores } from '@models'
 import { PieChart, SwipeModal } from '@components'
+import { initSounds } from '@utils'
 
 const stats = require('./assets/stats.png')
 
@@ -21,19 +22,19 @@ export const PokerModalGameTableStats: Component = observer(() => {
   const table = store.PokerTableMain.activeTable
   const userStats = table && table.userGameStatisticsDetails
   const profitLossData = table && table.userProfitList
+  const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    if (store.PokerModals.showGameStats.isVisible) {
-      (async () => {
+    (async () => {
+      if (table && store.PokerModals.showGameStats.isVisible) {
+        setIsLoading(true)
         await table.getProfitLossDetails()
-      })()
-
-      if (table && table.isSeated) {
-        (async () => {
+        if (table.isSeated) {
           await table.getUserStatistics()
-        })()
+        }
+        setIsLoading(false)
       }
-    }
+    })()
   }, [table, store.PokerModals.showGameStats.isVisible])
 
   const {
@@ -92,113 +93,127 @@ export const PokerModalGameTableStats: Component = observer(() => {
       animatedContainerStyle={styles.Container}
     >
       <View style={styles.BgContainer}>
-        <View style={styles.GameResultContainer}>
-          <View style={styles.HeaderContainer}>
-            <Image style={styles.TopButtonIcon} source={stats} />
-            <Text style={styles.HeaderText}>Game Results</Text>
+        {isLoading ? (
+          <View style={[styles.Container, styles.LoaderContainer]}>
+            <ActivityIndicator size="large"/>
           </View>
-          <View style={styles.AntiBankingTimeContainer}>
-            <Text style={styles.AntiBankingTimeText}>Anti Banking Time: 20 mins</Text>
-          </View>
-          <View style={styles.FlatListContainer}>
-            <View style={styles.ListHeaderContainer}>
-              <View style={styles.ContentPlayer}>
-                <Text style={styles.ListHeaderTextLeft}>Player</Text>
+        )
+          : (<>
+            <View style={styles.GameResultContainer}>
+              <View style={styles.HeaderContainer}>
+                <Image style={styles.TopButtonIcon} source={stats} />
+                <Text style={styles.HeaderText}>Game Results</Text>
               </View>
-              <View style={styles.PlayerBuyin}>
-                <Text style={styles.ListHeaderTextRight}>Buy-in</Text>
+              <View style={styles.AntiBankingTimeContainer}>
+                <Text style={styles.AntiBankingTimeText}>Anti Banking Time: 20 mins</Text>
               </View>
-              <View style={styles.PlayerBuyin}>
-                <Text style={styles.ListHeaderTextRight}>Winning</Text>
-              </View>
-            </View>
-            <FlatList
-              style={styles.FlatList}
-              data={profitLossData}
-              renderItem={_renderListItem}
-              overScrollMode={'never'}
-              bounces={false}
-              keyExtractor={item => item.userName}
-              ListEmptyComponent={() => (
-                <Text style={styles.EmptyGameResultLabel}> No user profit listing available.</Text>
-              )}
-              ItemSeparatorComponent={() => {
-                return <View style={styles.FlatListSeparator} />
-              }}
-            />
-          </View>
-        </View>
-        <View>
-          <View style={styles.HeaderContainer}>
-            <Text style={styles.HeaderText}>My Session Stats</Text>
-          </View>
-          <View>
-            <View style={styles.ListHeaderContainer}>
-              <View style={styles.ListHeader}>
-                <Text style={styles.HeaderText}>Flop Seen</Text>
-              </View>
-              <View style={styles.ListHeader}>
-                <Text style={styles.HeaderText}>Hands Won</Text>
+              <View style={styles.FlatListContainer}>
+                <View style={styles.ListHeaderContainer}>
+                  <View style={styles.ContentPlayer}>
+                    <Text style={styles.ListHeaderTextLeft}>Player</Text>
+                  </View>
+                  <View style={styles.PlayerBuyin}>
+                    <Text style={styles.ListHeaderTextRight}>Buy-in</Text>
+                  </View>
+                  <View style={styles.PlayerBuyin}>
+                    <Text style={styles.ListHeaderTextRight}>Winning</Text>
+                  </View>
+                </View>
+                <FlatList
+                  style={styles.FlatList}
+                  data={profitLossData}
+                  renderItem={_renderListItem}
+                  overScrollMode={'never'}
+                  bounces={false}
+                  keyExtractor={item => item.userName}
+                  ListEmptyComponent={() => (
+                    <Text style={styles.EmptyGameResultLabel}> No user profit listing available.</Text>
+                  )}
+                  ItemSeparatorComponent={() => {
+                    return <View style={styles.FlatListSeparator} />
+                  }}
+                />
               </View>
             </View>
-          </View>
-          <View style={styles.Session}>
-            <View style={styles.SVG}>
-              <PieChart
-                radius={35}
-                strokeWidth={5}
-                segmentPercents={[
-                  getPercent(flopSeenOnSB, flopSeen),
-                  getPercent(flopSeenOnBB, flopSeen),
-                  getPercent(flopSeenOther, flopSeen),
-                ]}
-                gaugeText={flopSeen || '-'}
-                segmentColors={[colors.palette.green8B, colors.palette.orange43, colors.palette.red4E]}
-                gaugeTextStyle={styles.GaugeText}
-              />
-            </View>
-            <View style={styles.SVG}>
-              <PieChart
-                radius={35}
-                strokeWidth={5}
-                segmentPercents={[getPercent(showDown, wonHands), getPercent(noShowDown, wonHands)]}
-                gaugeText={wonHands || '-'}
-                segmentColors={[colors.palette.orange43, colors.palette.green8B]}
-                gaugeTextStyle={styles.GaugeText}
-              />
-            </View>
-          </View>
+            <View>
+              <View style={styles.HeaderContainer}>
+                <Text style={styles.HeaderText}>My Session Stats</Text>
+              </View>
+              <View>
+                <View style={styles.ListHeaderContainer}>
+                  <View style={styles.ListHeader}>
+                    <Text style={styles.HeaderText}>Flop Seen</Text>
+                  </View>
+                  <View style={styles.ListHeader}>
+                    <Text style={styles.HeaderText}>Hands Won</Text>
+                  </View>
+                </View>
+              </View>
+              <View style={styles.PlayerStatsContainer}>
+                {
+                  table.isSeated
+                    ? (<>
+                      <View style={styles.Session}>
+                        <View style={styles.SVG}>
+                          <PieChart
+                            radius={35}
+                            strokeWidth={5}
+                            segmentPercents={[
+                              getPercent(flopSeenOnSB, flopSeen),
+                              getPercent(flopSeenOnBB, flopSeen),
+                              getPercent(flopSeenOther, flopSeen),
+                            ]}
+                            gaugeText={flopSeen || '-'}
+                            segmentColors={[colors.palette.green8B, colors.palette.orange43, colors.palette.red4E]}
+                            gaugeTextStyle={styles.GaugeText}
+                          />
+                        </View>
+                        <View style={styles.SVG}>
+                          <PieChart
+                            radius={35}
+                            strokeWidth={5}
+                            segmentPercents={[getPercent(showDown, wonHands), getPercent(noShowDown, wonHands)]}
+                            gaugeText={wonHands || '-'}
+                            segmentColors={[colors.palette.orange43, colors.palette.green8B]}
+                            gaugeTextStyle={styles.GaugeText}
+                          />
+                        </View>
+                      </View>
 
-          <View style={styles.CheckBox}>
-            <View style={styles.FlopSeenInfoContainer}>
-              <View style={styles.SB}>
-                <View style={styles.ContentSB} />
-                <Text style={styles.PieChartDiscriptionText}>On SB : {flopSeenOnBB || '-'}</Text>
-              </View>
-              <View style={styles.SB}>
-                <View style={styles.ContentBB} />
-                <Text style={styles.PieChartDiscriptionText}>On BB : {flopSeenOnSB || '-'}</Text>
-              </View>
-              <View style={styles.SB}>
-                <View style={styles.ContentOthers} />
-                <Text style={styles.PieChartDiscriptionText}>Others : {flopSeenOther || '-'}</Text>
+                      <View style={styles.CheckBox}>
+                        <View style={styles.FlopSeenInfoContainer}>
+                          <View style={styles.SB}>
+                            <View style={styles.ContentSB}/>
+                            <Text style={styles.PieChartDiscriptionText}>On SB : {flopSeenOnBB || '-'}</Text>
+                          </View>
+                          <View style={styles.SB}>
+                            <View style={styles.ContentBB}/>
+                            <Text style={styles.PieChartDiscriptionText}>On BB : {flopSeenOnSB || '-'}</Text>
+                          </View>
+                          <View style={styles.SB}>
+                            <View style={styles.ContentOthers}/>
+                            <Text style={styles.PieChartDiscriptionText}>Others : {flopSeenOther || '-'}</Text>
+                          </View>
+                        </View>
+                        <View style={styles.HandsWonInfoContainer}>
+                          <View style={styles.SB}>
+                            <View style={styles.ContentSB}/>
+                            <Text style={styles.PieChartDiscriptionText}>Showdown : {showDown || '-'}</Text>
+                          </View>
+                          <View style={styles.SB}>
+                            <View style={styles.ContentBB}/>
+                            <Text style={styles.PieChartDiscriptionText}>No Showdown : {noShowDown || '-'}</Text>
+                          </View>
+                        </View>
+                      </View>
+                      <View style={styles.HandsPlayed}>
+                        <Text style={styles.HandsPlayedText}>Hands Played : {numberOfPlayedHands || '-'}</Text>
+                      </View>
+                    </>) : <Text style={styles.NoDataText}>No session data available...</Text>
+                }
               </View>
             </View>
-            <View style={styles.HandsWonInfoContainer}>
-              <View style={styles.SB}>
-                <View style={styles.ContentSB} />
-                <Text style={styles.PieChartDiscriptionText}>Showdown : {showDown || '-'}</Text>
-              </View>
-              <View style={styles.SB}>
-                <View style={styles.ContentBB} />
-                <Text style={styles.PieChartDiscriptionText}>No Showdown : {noShowDown || '-'}</Text>
-              </View>
-            </View>
-          </View>
-          <View style={styles.HandsPlayed}>
-            <Text style={styles.HandsPlayedText}>Hands Played : {numberOfPlayedHands || '-'}</Text>
-          </View>
-        </View>
+          </>)}
       </View>
     </SwipeModal>
   )
