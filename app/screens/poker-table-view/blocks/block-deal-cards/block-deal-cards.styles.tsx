@@ -2,11 +2,14 @@ import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors } from '@theme'
 
+const cardHeight = 40 * Device.tableScale
+const cardWidth = 30 * Device.tableScale
+
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
-    left: -15 * Device.tableScale + Device.tableWidth / 2,
-    top: -10 * Device.tableScale + Device.tableHeight / 2,
+    left: Device.tableWidth / 2 - cardWidth / 2 - 2,
+    top: Device.tableHeight / 2 - cardHeight / 2,
     zIndex: 5,
   } as ViewStyle,
   Highlight: {
@@ -18,7 +21,7 @@ export const styles = StyleSheet.create({
     borderRadius: 5,
   },
   Card: {
-    height: 40 * Device.tableScale,
-    width: 30 * Device.tableScale,
+    height: cardHeight,
+    width: cardWidth,
   } as ViewStyle,
 })

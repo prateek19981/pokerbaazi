@@ -47,7 +47,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const points = useGamePoints(table.isDomReady, tableTabIndex)
   const modals = useGameModals(table.isDomReady, tableTabIndex)
   const tests = useGameTests(table, points, modals)
-  const testsCase = useGameTestCase(200)
+  const testsCase = useGameTestCase()
 
   const onTableEvent = useCallback(
     (event, params) => {

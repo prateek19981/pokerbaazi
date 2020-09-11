@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
   } as ViewStyle,
 })
 
-export const useGameTestCase = (delay = undefined) => {
+export const useGameTestCase = (defaultDelay = undefined) => {
   const self = useRef({
     timer: null,
     nextIndex: 0,
@@ -65,7 +65,7 @@ export const useGameTestCase = (delay = undefined) => {
 
       if (nextEvent) {
         const nextDelay = (nextEvent.params.timestamp || params.timestamp) - params.timestamp
-        runTimer(delay || nextDelay)
+        runTimer(defaultDelay || nextDelay)
       }
     }, delay)
   }
@@ -82,7 +82,7 @@ export const useGameTestCase = (delay = undefined) => {
       clearTimeout(self.timer)
       self.timer = null
     } else {
-      runTimer(delay)
+      runTimer(defaultDelay)
     }
   }
 

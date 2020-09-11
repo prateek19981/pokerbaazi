@@ -108,4 +108,4 @@ export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(f
     </>
   )
 
-}))
+}), () => true)
