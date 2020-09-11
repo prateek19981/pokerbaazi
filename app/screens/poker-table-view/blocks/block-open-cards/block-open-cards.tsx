@@ -14,7 +14,7 @@ import { Animated, Easing } from 'react-native'
 
 import Card from './components/card'
 import { distanceToTable, perspective, scaleRatio, size, steps, stepsReset, styles } from './block-open-cards.styles'
-import { Device, translateZ } from '@utils'
+import { Device, translateZ, AudioPlayer } from '@utils'
 
 const HIGHLIGHT_DURATION = 100
 
@@ -177,6 +177,16 @@ export const BlockOpenCards: React.FunctionComponent<Props> = memo(forwardRef((p
     setHighlighted(indexes)
   }
 
+  const playSound = (cardsLength) => {
+    if (cards.length === 5) {
+      AudioPlayer.playSound('river').catch()
+    } else if (cards.length === 4) {
+      AudioPlayer.playSound('turn').catch()
+    } else if (cards.length && cards.length <= 3) {
+      AudioPlayer.playSound('flop').catch()
+    }
+  }
+
   useEffect(() => {
     if (isNumber(self.time)) {
       const fromValue = getValue(self.prevCardsLength) + self.time
@@ -197,6 +207,7 @@ export const BlockOpenCards: React.FunctionComponent<Props> = memo(forwardRef((p
         useNativeDriver: true,
         easing: Easing.linear
       }).start(() => {
+        playSound(cards.length)
         self.animation = null
         !!onAnimationEnd && onAnimationEnd()
       })

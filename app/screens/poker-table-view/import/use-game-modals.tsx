@@ -30,7 +30,12 @@ export const useGameModals = function(ready, index) {
 
   const showMainActions = () => {
     userActionRaise.current.start(false)
-    userActionMain.current.setData(actionData.callAmount, actionData.check, actionData.fold, !!actionData.raised)
+    userActionMain.current.setData(
+      actionData.callAmount,
+      actionData.check,
+      actionData.fold,
+      !!actionData.raised
+    )
     userActionMain.current.start(true)
   }
 
@@ -62,14 +67,23 @@ export const useGameModals = function(ready, index) {
         }
       }
     }
-    if (table.isConnected && table.isInitialized) {
-      const tableConnector = table.tableConnector
-      tableConnector.on('showSpinner', userActionDataListener)
-      return () => {
-        tableConnector.removeAllListeners('showSpinner')
-      }
+    // if (table.isConnected && table.isInitialized) {
+    //   const tableConnector = table.tableConnector
+    //   tableConnector.on('showSpinner', userActionDataListener)
+    //   return () => {
+    //     tableConnector.removeAllListeners('showSpinner')
+    //   }
+    // }
+    const tableEventEmitter = table.tableEventEmitter
+    tableEventEmitter
+      .on('showSpinner', userActionDataListener)
+      .on('winnerInfo', hideUserActions)
+    return () => {
+      tableEventEmitter
+        .removeListener('showSpinner', userActionDataListener)
+        .removeListener('winnerInfo', hideUserActions)
     }
-  }, [table.isConnected, table.isInitialized])
+  }, [])
 
   const testUserTurnModal = () => {
     showMainActions()
