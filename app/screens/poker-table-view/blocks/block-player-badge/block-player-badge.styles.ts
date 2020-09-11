@@ -65,9 +65,9 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.red45,
     borderRadius: 3 * Device.tableScale,
     paddingHorizontal: 4 * Device.tableScale,
-    top: Device.tableHeight / 2 - (30 * Device.tableScale),
-    left: Device.tableWidth / 2 - (45 * Device.tableScale),
-    zIndex: 4,
+    top: Device.tableHeight / 2 - (15 * Device.tableScale),
+    left: Device.tableWidth / 2 - seatAvatarRadius / 2,
+    zIndex: 1.3,
   },
   Divider: {
     height: 2,

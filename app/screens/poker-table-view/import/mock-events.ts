@@ -1,24 +1,28 @@
-
 export const mockEvents = [
-  {
-    "event": "resetGameTable",
-    "params": {
-      "userCards": [],
-      "eventType": "resetGameTable",
-      "timestamp": 1599566730101
-    }
-  },
   {
     "event": "seatInfo",
     "params": {
       "seatInfoDataList": [
         {
-          "seatId": 0,
-          "betAmount": 245,
-          "userName": "krishna00000",
+          "seatId": 7,
+          "betAmount": 34.71,
+          "userName": "bang555",
           "caption": null,
-          "avatarId": 11,
-          "playerId": 1439740,
+          "avatarId": 1,
+          "playerId": 1292007,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 0,
+          "betAmount": 15.53,
+          "userName": "dk1db",
+          "caption": null,
+          "avatarId": 1,
+          "playerId": 1337476,
           "level": "SOLDIER",
           "cards": [
             "CB",
@@ -27,24 +31,11 @@ export const mockEvents = [
         },
         {
           "seatId": 1,
-          "betAmount": 186,
-          "userName": "deepaksahani",
+          "betAmount": 32.18,
+          "userName": "subham0326",
           "caption": null,
-          "avatarId": 25,
-          "playerId": 1046391,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 2,
-          "betAmount": 189.64,
-          "userName": "robet",
-          "caption": null,
-          "avatarId": 15,
-          "playerId": 1558680,
+          "avatarId": 1,
+          "playerId": 1556925,
           "level": "SOLDIER",
           "cards": [
             "CB",
@@ -53,24 +44,11 @@ export const mockEvents = [
         },
         {
           "seatId": 3,
-          "betAmount": 426,
-          "userName": "Gaurav7733",
+          "betAmount": 56.7,
+          "userName": "rahulmaurya2003",
           "caption": null,
-          "avatarId": 17,
-          "playerId": 1295771,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 4,
-          "betAmount": 1960.81,
-          "userName": "the049",
-          "caption": null,
-          "avatarId": 24,
-          "playerId": 20323,
+          "avatarId": 25,
+          "playerId": 1147486,
           "level": "SOLDIER",
           "cards": [
             "CB",
@@ -79,37 +57,11 @@ export const mockEvents = [
         },
         {
           "seatId": 5,
-          "betAmount": 190,
-          "userName": "radhakrishna123",
+          "betAmount": 142.11,
+          "userName": "sunilmeena55",
           "caption": null,
-          "avatarId": 1,
-          "playerId": 1560422,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 6,
-          "betAmount": 540.46,
-          "userName": "streetgamer",
-          "caption": null,
-          "avatarId": 17,
-          "playerId": 1038431,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 7,
-          "betAmount": 1346.06,
-          "userName": "sarthak2222",
-          "caption": null,
-          "avatarId": 22,
-          "playerId": 665386,
+          "avatarId": 18,
+          "playerId": 702387,
           "level": "SOLDIER",
           "cards": [
             "CB",
@@ -118,203 +70,82 @@ export const mockEvents = [
         }
       ],
       "eventType": "seatInfo",
-      "timestamp": 1599566731127
+      "timestamp": 1599746602101
+    }
+  },
+  {
+    "event": "leaveSeat",
+    "params": {
+      "seatId": 7,
+      "isSeated": false,
+      "eventType": "leaveSeat",
+      "timestamp": 1599746764476
     }
   },
   {
     "event": "gameInitData",
     "params": {
-      "dealerSeatId": 3,
-      "smallBlindSeatId": 4,
-      "bigBlindSeatId": 5,
+      "dealerSeatId": 5,
+      "smallBlindSeatId": 7,
+      "bigBlindSeatId": 0,
       "eventType": "gameInitData",
-      "timestamp": 1599566731132
+      "timestamp": 1599746602173
     }
   },
   {
     "event": "dealCards",
     "params": {
       "seatIndices": [
-        4,
-        5,
-        6,
         7,
         0,
         1,
-        2,
-        3
+        3,
+        5
       ],
       "numberOfCards": 2,
       "eventType": "dealCards",
-      "timestamp": 1599566731137
+      "timestamp": 1599746602174
     }
   },
   {
     "event": "totalPotInfo",
     "params": {
       "eventType": "totalPotInfo",
-      "timestamp": 1599566731138
+      "timestamp": 1599746602175
     }
   },
   {
     "event": "tableChips",
     "params": {
       "0": {
-        "seatId": 4,
-        "amount": 5
+        "seatId": 7,
+        "amount": 1
       },
       "1": {
-        "seatId": 5,
-        "amount": 10
+        "seatId": 0,
+        "amount": 2
       },
       "eventType": "tableChips",
-      "timestamp": 1599566731138
+      "timestamp": 1599746602175
     }
   },
   {
     "event": "showSpinner",
     "params": {
-      "seatId": "6",
+      "seatId": "1",
       "totalValue": 15,
       "timerName": "TurnTime",
       "time": 15,
       "eventType": "showSpinner",
-      "timestamp": 1599566732606
+      "timestamp": 1599746604286
     }
   },
   {
     "event": "totalPotInfo",
     "params": {
-      "totalPotAmount": 40,
+      "totalPotAmount": 5,
       "eventType": "totalPotInfo",
-      "timestamp": 1599566734710
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 6,
-        "lastUserTurnAction": "Raise",
-        "userChips": 515.46,
-        "betAmount": 25,
-        "userName": "streetgamer"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566734710
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566734711
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566734711
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 6,
-      "betAmount": 25,
-      "eventType": "betChips",
-      "timestamp": 1599566734711
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 7,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "sarthak2222"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566735112
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566735113
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566735113
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "0",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566735497
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 65,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566736553
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 0,
-        "lastUserTurnAction": "Call",
-        "userChips": 220,
-        "betAmount": 25,
-        "userName": "krishna00000"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566736553
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566736554
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566736554
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 0,
-      "betAmount": 25,
-      "eventType": "betChips",
-      "timestamp": 1599566736555
+      "timestamp": 1599746606267
     }
   },
   {
@@ -322,62 +153,13 @@ export const mockEvents = [
     "params": {
       "currentUserActionInfo": {
         "seatId": 1,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "deepaksahani"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566737985
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566737986
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566737986
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "2",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566738429
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 90,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566740752
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 2,
         "lastUserTurnAction": "Call",
-        "userChips": 164.64,
-        "betAmount": 25,
-        "userName": "robet"
+        "userChips": 30.18,
+        "betAmount": 2,
+        "userName": "subham0326"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566740752
+      "timestamp": 1599746606268
     }
   },
   {
@@ -386,23 +168,23 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599566740753
+      "timestamp": 1599746606268
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599566740753
+      "timestamp": 1599746606268
     }
   },
   {
     "event": "betChips",
     "params": {
-      "seatId": 2,
-      "betAmount": 25,
+      "seatId": 1,
+      "betAmount": 2,
       "eventType": "betChips",
-      "timestamp": 1599566740754
+      "timestamp": 1599746606268
     }
   },
   {
@@ -413,10 +195,10 @@ export const mockEvents = [
         "lastUserTurnAction": "Fold",
         "userChips": 0,
         "betAmount": null,
-        "userName": "Gaurav7733"
+        "userName": "rahulmaurya2003"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566740871
+      "timestamp": 1599746608110
     }
   },
   {
@@ -425,44 +207,14 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599566740872
+      "timestamp": 1599746608110
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599566740873
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 4,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "the049"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566740887
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566740887
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566740888
+      "timestamp": 1599746608111
     }
   },
   {
@@ -473,15 +225,15 @@ export const mockEvents = [
       "timerName": "TurnTime",
       "time": 15,
       "eventType": "showSpinner",
-      "timestamp": 1599566741366
+      "timestamp": 1599746609113
     }
   },
   {
     "event": "totalPotInfo",
     "params": {
-      "totalPotAmount": 105,
+      "totalPotAmount": 7,
       "eventType": "totalPotInfo",
-      "timestamp": 1599566751634
+      "timestamp": 1599746609648
     }
   },
   {
@@ -490,12 +242,12 @@ export const mockEvents = [
       "currentUserActionInfo": {
         "seatId": 5,
         "lastUserTurnAction": "Call",
-        "userChips": 175,
-        "betAmount": 25,
-        "userName": "radhakrishna123"
+        "userChips": 140.11,
+        "betAmount": 2,
+        "userName": "sunilmeena55"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566751635
+      "timestamp": 1599746609648
     }
   },
   {
@@ -504,54 +256,265 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599566751636
+      "timestamp": 1599746609649
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599566751636
+      "timestamp": 1599746609649
     }
   },
   {
     "event": "betChips",
     "params": {
       "seatId": 5,
-      "betAmount": 25,
+      "betAmount": 2,
       "eventType": "betChips",
-      "timestamp": 1599566751636
+      "timestamp": 1599746609649
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "7",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746611287
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 8,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746612513
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 7,
+        "lastUserTurnAction": "Call",
+        "userChips": 33.71,
+        "betAmount": 2,
+        "userName": "bang555"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746612514
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746612514
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746612514
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 7,
+      "betAmount": 2,
+      "eventType": "betChips",
+      "timestamp": 1599746612514
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 0,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "dk1db"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746614356
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746614356
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746614356
     }
   },
   {
     "event": "collectTableChips",
     "params": {
       "eventType": "collectTableChips",
-      "timestamp": 1599566752323
+      "timestamp": 1599746614359
     }
   },
   {
     "event": "potInfo",
     "params": {
-      "totalPotAmount": 105,
+      "totalPotAmount": 8,
       "potAmountList": [
-        105
+        8
       ],
       "potAmountListRit": null,
       "eventType": "potInfo",
-      "timestamp": 1599566752324
+      "timestamp": 1599746614360
     }
   },
   {
     "event": "revealCards",
     "params": {
       "cards": [
-        "10C",
-        "8D",
-        "7H"
+        "7D",
+        "9S",
+        "QH"
       ],
       "eventType": "revealCards",
-      "timestamp": 1599566752325
+      "timestamp": 1599746614361
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "7",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746615433
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 7,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "bang555"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746620212
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746620212
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746620213
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "0",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746621835
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 0,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "dk1db"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746622139
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746622140
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746622140
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 1,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "subham0326"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746623880
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746623880
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746623880
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "1",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746623942
     }
   },
   {
@@ -562,7 +525,7 @@ export const mockEvents = [
       "timerName": "TurnTime",
       "time": 15,
       "eventType": "showSpinner",
-      "timestamp": 1599566752732
+      "timestamp": 1599746626134
     }
   },
   {
@@ -573,10 +536,10 @@ export const mockEvents = [
         "lastUserTurnAction": "Check",
         "userChips": 0,
         "betAmount": null,
-        "userName": "radhakrishna123"
+        "userName": "sunilmeena55"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566760645
+      "timestamp": 1599746627464
     }
   },
   {
@@ -585,609 +548,46 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599566760645
+      "timestamp": 1599746627464
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599566760646
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "6",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566762050
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 147,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566764508
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 6,
-        "lastUserTurnAction": "Raise",
-        "userChips": 473.46,
-        "betAmount": 42,
-        "userName": "streetgamer"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566764508
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566764509
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566764509
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 6,
-      "betAmount": 42,
-      "eventType": "betChips",
-      "timestamp": 1599566764510
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "0",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566764918
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 189,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566768707
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 0,
-        "lastUserTurnAction": "Call",
-        "userChips": 178,
-        "betAmount": 42,
-        "userName": "krishna00000"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566768707
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566768708
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566768708
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 0,
-      "betAmount": 42,
-      "eventType": "betChips",
-      "timestamp": 1599566768709
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "2",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566769219
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 2,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "robet"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566770694
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566770694
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566770695
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "5",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566772086
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 231,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566781506
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 5,
-        "lastUserTurnAction": "Call",
-        "userChips": 133,
-        "betAmount": 42,
-        "userName": "radhakrishna123"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566781506
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566781507
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566781507
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 5,
-      "betAmount": 42,
-      "eventType": "betChips",
-      "timestamp": 1599566781507
+      "timestamp": 1599746627464
     }
   },
   {
     "event": "collectTableChips",
     "params": {
       "eventType": "collectTableChips",
-      "timestamp": 1599566782018
+      "timestamp": 1599746629171
     }
   },
   {
     "event": "potInfo",
     "params": {
-      "totalPotAmount": 231,
+      "totalPotAmount": 8,
       "potAmountList": [
-        231
+        8
       ],
       "potAmountListRit": null,
       "eventType": "potInfo",
-      "timestamp": 1599566782019
+      "timestamp": 1599746629172
     }
   },
   {
     "event": "revealCards",
     "params": {
       "cards": [
-        "10C",
-        "8D",
-        "7H",
-        "6H"
+        "7D",
+        "9S",
+        "QH",
+        "KD"
       ],
       "eventType": "revealCards",
-      "timestamp": 1599566782019
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "5",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566782427
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 271,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566793295
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 5,
-        "lastUserTurnAction": "Raise",
-        "userChips": 93,
-        "betAmount": 40,
-        "userName": "radhakrishna123"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566793296
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566793296
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566793297
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 5,
-      "betAmount": 40,
-      "eventType": "betChips",
-      "timestamp": 1599566793297
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "6",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566794818
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 6,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "streetgamer"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566795765
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566795766
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566795766
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "0",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566797603
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 0,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "krishna00000"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566798399
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566798399
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566798400
-    }
-  },
-  {
-    "event": "winnerBalance",
-    "params": {
-      "0": {
-        "seatId": 5,
-        "amount": 350.38
-      },
-      "eventType": "winnerBalance",
-      "timestamp": 1599566799123
-    }
-  },
-  {
-    "event": "winnerInfo",
-    "params": {
-      "rit": false,
-      "winnerInfo": [
-        {
-          "seatId": 5,
-          "amount": 150.38,
-          "userCards": [
-            "CB",
-            "CB"
-          ],
-          "bestHandCards": null
-        }
-      ],
-      "eventType": "winnerInfo",
-      "timestamp": 1599566799124
-    }
-  },
-  {
-    "event": "autoMuckCards",
-    "params": {
-      "eventType": "autoMuckCards",
-      "timestamp": 1599566799124
-    }
-  },
-  {
-    "event": "resetGameTable",
-    "params": {
-      "userCards": [],
-      "eventType": "resetGameTable",
-      "timestamp": 1599566803871
-    }
-  },
-  {
-    "event": "seatInfo",
-    "params": {
-      "seatInfoDataList": [
-        {
-          "seatId": 0,
-          "betAmount": 178,
-          "userName": "krishna00000",
-          "caption": null,
-          "avatarId": 11,
-          "playerId": 1439740,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 1,
-          "betAmount": 186,
-          "userName": "deepaksahani",
-          "caption": null,
-          "avatarId": 25,
-          "playerId": 1046391,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 2,
-          "betAmount": 164.64,
-          "userName": "robet",
-          "caption": null,
-          "avatarId": 15,
-          "playerId": 1558680,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 3,
-          "betAmount": 426,
-          "userName": "Gaurav7733",
-          "caption": null,
-          "avatarId": 17,
-          "playerId": 1295771,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 4,
-          "betAmount": 1960.81,
-          "userName": "the049",
-          "caption": null,
-          "avatarId": 24,
-          "playerId": 20323,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 5,
-          "betAmount": 345.38,
-          "userName": "radhakrishna123",
-          "caption": null,
-          "avatarId": 1,
-          "playerId": 1560422,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 6,
-          "betAmount": 463.46,
-          "userName": "streetgamer",
-          "caption": null,
-          "avatarId": 17,
-          "playerId": 1038431,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 7,
-          "betAmount": 1346.06,
-          "userName": "sarthak2222",
-          "caption": null,
-          "avatarId": 22,
-          "playerId": 665386,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        }
-      ],
-      "eventType": "seatInfo",
-      "timestamp": 1599566804890
-    }
-  },
-  {
-    "event": "gameInitData",
-    "params": {
-      "dealerSeatId": 4,
-      "smallBlindSeatId": 5,
-      "bigBlindSeatId": 6,
-      "eventType": "gameInitData",
-      "timestamp": 1599566804895
-    }
-  },
-  {
-    "event": "dealCards",
-    "params": {
-      "seatIndices": [
-        5,
-        6,
-        7,
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
-      "numberOfCards": 2,
-      "eventType": "dealCards",
-      "timestamp": 1599566804898
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566804899
-    }
-  },
-  {
-    "event": "tableChips",
-    "params": {
-      "0": {
-        "seatId": 5,
-        "amount": 5
-      },
-      "1": {
-        "seatId": 6,
-        "amount": 10
-      },
-      "eventType": "tableChips",
-      "timestamp": 1599566804901
+      "timestamp": 1599746629175
     }
   },
   {
@@ -1198,7 +598,7 @@ export const mockEvents = [
       "timerName": "TurnTime",
       "time": 15,
       "eventType": "showSpinner",
-      "timestamp": 1599566806493
+      "timestamp": 1599746630275
     }
   },
   {
@@ -1206,13 +606,13 @@ export const mockEvents = [
     "params": {
       "currentUserActionInfo": {
         "seatId": 7,
-        "lastUserTurnAction": "Fold",
+        "lastUserTurnAction": "Check",
         "userChips": 0,
         "betAmount": null,
-        "userName": "sarthak2222"
+        "userName": "bang555"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566808848
+      "timestamp": 1599746632921
     }
   },
   {
@@ -1221,14 +621,14 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599566808849
+      "timestamp": 1599746632922
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599566808849
+      "timestamp": 1599746632922
     }
   },
   {
@@ -1239,15 +639,7 @@ export const mockEvents = [
       "timerName": "TurnTime",
       "time": 15,
       "eventType": "showSpinner",
-      "timestamp": 1599566809331
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 25,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566811279
+      "timestamp": 1599746634530
     }
   },
   {
@@ -1255,13 +647,13 @@ export const mockEvents = [
     "params": {
       "currentUserActionInfo": {
         "seatId": 0,
-        "lastUserTurnAction": "Call",
-        "userChips": 168,
-        "betAmount": 10,
-        "userName": "krishna00000"
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "dk1db"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566811279
+      "timestamp": 1599746635349
     }
   },
   {
@@ -1270,23 +662,14 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599566811280
+      "timestamp": 1599746635349
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599566811281
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 0,
-      "betAmount": 10,
-      "eventType": "betChips",
-      "timestamp": 1599566811281
+      "timestamp": 1599746635349
     }
   },
   {
@@ -1297,15 +680,7 @@ export const mockEvents = [
       "timerName": "TurnTime",
       "time": 15,
       "eventType": "showSpinner",
-      "timestamp": 1599566812125
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 45,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566813859
+      "timestamp": 1599746636689
     }
   },
   {
@@ -1313,13 +688,13 @@ export const mockEvents = [
     "params": {
       "currentUserActionInfo": {
         "seatId": 1,
-        "lastUserTurnAction": "Raise",
-        "userChips": 166,
-        "betAmount": 20,
-        "userName": "deepaksahani"
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "subham0326"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566813860
+      "timestamp": 1599746636895
     }
   },
   {
@@ -1328,197 +703,25 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599566813861
+      "timestamp": 1599746636895
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599566813861
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 1,
-      "betAmount": 20,
-      "eventType": "betChips",
-      "timestamp": 1599566813861
+      "timestamp": 1599746636895
     }
   },
   {
     "event": "showSpinner",
     "params": {
-      "seatId": "2",
+      "seatId": "5",
       "totalValue": 15,
       "timerName": "TurnTime",
       "time": 15,
       "eventType": "showSpinner",
-      "timestamp": 1599566815008
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 65,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566815606
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 2,
-        "lastUserTurnAction": "Call",
-        "userChips": 144.64,
-        "betAmount": 20,
-        "userName": "robet"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566815607
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566815607
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566815608
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 2,
-      "betAmount": 20,
-      "eventType": "betChips",
-      "timestamp": 1599566815608
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "3",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566816445
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 85,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566817537
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 3,
-        "lastUserTurnAction": "Call",
-        "userChips": 406,
-        "betAmount": 20,
-        "userName": "Gaurav7733"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566817537
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566817538
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566817538
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 3,
-      "betAmount": 20,
-      "eventType": "betChips",
-      "timestamp": 1599566817539
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "4",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566819395
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 206,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566822354
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 4,
-        "lastUserTurnAction": "Raise",
-        "userChips": 1839.81,
-        "betAmount": 121,
-        "userName": "the049"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566822355
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566822355
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566822356
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 4,
-      "betAmount": 121,
-      "eventType": "betChips",
-      "timestamp": 1599566822356
+      "timestamp": 1599746638814
     }
   },
   {
@@ -1526,13 +729,13 @@ export const mockEvents = [
     "params": {
       "currentUserActionInfo": {
         "seatId": 5,
-        "lastUserTurnAction": "Fold",
+        "lastUserTurnAction": "Check",
         "userChips": 0,
         "betAmount": null,
-        "userName": "radhakrishna123"
+        "userName": "sunilmeena55"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566823163
+      "timestamp": 1599746639882
     }
   },
   {
@@ -1541,370 +744,257 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599566823163
+      "timestamp": 1599746639883
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599566823164
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "6",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566823626
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 6,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "streetgamer"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566826191
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566826191
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566826192
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 0,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "krishna00000"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566827587
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566827588
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566827588
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "1",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566827914
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "2",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566830859
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 2,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "robet"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566831396
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566831396
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566831397
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 3,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "Gaurav7733"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566831888
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566831888
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566831889
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "4",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566832297
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 437,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566832885
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 4,
-        "lastUserTurnAction": "Call",
-        "userChips": 1774.81,
-        "betAmount": 186,
-        "userName": "the049"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566832886
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566832887
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566832887
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 4,
-      "betAmount": 186,
-      "eventType": "betChips",
-      "timestamp": 1599566832888
+      "timestamp": 1599746639883
     }
   },
   {
     "event": "collectTableChips",
     "params": {
       "eventType": "collectTableChips",
-      "timestamp": 1599566833219
+      "timestamp": 1599746641873
     }
   },
   {
     "event": "potInfo",
     "params": {
-      "totalPotAmount": 437,
+      "totalPotAmount": 8,
       "potAmountList": [
-        437
+        8
       ],
       "potAmountListRit": null,
       "eventType": "potInfo",
-      "timestamp": 1599566833220
+      "timestamp": 1599746641873
     }
   },
   {
     "event": "revealCards",
     "params": {
       "cards": [
-        "2C",
-        "AS",
+        "7D",
+        "9S",
+        "QH",
+        "KD",
         "9D"
       ],
       "eventType": "revealCards",
-      "timestamp": 1599566833220
+      "timestamp": 1599746641877
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "7",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746642971
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 7,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "bang555"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746647827
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746647827
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746647827
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 0,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "dk1db"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746648251
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746648251
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746648251
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "1",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746649347
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 1,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "subham0326"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746650178
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746650178
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746650178
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "5",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746651448
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 5,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "sunilmeena55"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746652043
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746652043
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746652044
     }
   },
   {
     "event": "collectTableChips",
     "params": {
       "eventType": "collectTableChips",
-      "timestamp": 1599566834231
-    }
-  },
-  {
-    "event": "potInfo",
-    "params": {
-      "totalPotAmount": 437,
-      "potAmountList": [
-        437
-      ],
-      "potAmountListRit": null,
-      "eventType": "potInfo",
-      "timestamp": 1599566834231
-    }
-  },
-  {
-    "event": "revealCards",
-    "params": {
-      "cards": [
-        "2C",
-        "AS",
-        "9D",
-        "3H"
-      ],
-      "eventType": "revealCards",
-      "timestamp": 1599566834232
-    }
-  },
-  {
-    "event": "collectTableChips",
-    "params": {
-      "eventType": "collectTableChips",
-      "timestamp": 1599566835268
-    }
-  },
-  {
-    "event": "potInfo",
-    "params": {
-      "totalPotAmount": 437,
-      "potAmountList": [
-        437
-      ],
-      "potAmountListRit": null,
-      "eventType": "potInfo",
-      "timestamp": 1599566835269
-    }
-  },
-  {
-    "event": "revealCards",
-    "params": {
-      "cards": [
-        "2C",
-        "AS",
-        "9D",
-        "3H",
-        "7S"
-      ],
-      "eventType": "revealCards",
-      "timestamp": 1599566835269
+      "timestamp": 1599746653679
     }
   },
   {
     "event": "winnerBalance",
-    "params": {
-      "0": {
-        "seatId": 4,
-        "amount": 2186.03
-      },
-      "eventType": "winnerBalance",
-      "timestamp": 1599566836803
-    }
-  },
-  {
-    "event": "winnerInfo",
-    "params": {
-      "rit": false,
-      "winnerInfo": [
-        {
-          "seatId": 4,
-          "amount": 225.22,
-          "winnerHandInfo": "One pair",
-          "userCards": [
-            "AC",
-            "KC"
-          ],
-          "bestHandCards": [
-            "AS",
-            "9D",
-            "7S"
-          ]
-        }
-      ],
-      "eventType": "winnerInfo",
-      "timestamp": 1599566836803
-    }
-  },
-  {
-    "event": "autoMuckCards",
     "params": {
       "0": {
         "seatId": 1,
+        "amount": 37.71
+      },
+      "eventType": "winnerBalance",
+      "timestamp": 1599746653679
+    }
+  },
+  {
+    "event": "winnerInfo",
+    "params": {
+      "rit": false,
+      "winnerInfo": [
+        {
+          "seatId": 1,
+          "amount": 5.53,
+          "winnerHandInfo": "One pair",
+          "userCards": [
+            "10S",
+            "5S"
+          ],
+          "bestHandCards": [
+            "9S",
+            "QH",
+            "KD",
+            "9D"
+          ]
+        }
+      ],
+      "eventType": "winnerInfo",
+      "timestamp": 1599746653679
+    }
+  },
+  {
+    "event": "autoMuckCards",
+    "params": {
+      "0": {
+        "seatId": 7,
         "cards": [
-          "10S",
-          "KH"
+          "2S",
+          "8S"
         ]
       },
       "eventType": "autoMuckCards",
-      "timestamp": 1599566836804
+      "timestamp": 1599746653706
     }
   },
   {
@@ -1912,7 +1002,7 @@ export const mockEvents = [
     "params": {
       "userCards": [],
       "eventType": "resetGameTable",
-      "timestamp": 1599566842538
+      "timestamp": 1599746659368
     }
   },
   {
@@ -1921,11 +1011,11 @@ export const mockEvents = [
       "seatInfoDataList": [
         {
           "seatId": 0,
-          "betAmount": 168,
-          "userName": "krishna00000",
+          "betAmount": 14.53,
+          "userName": "dk1db",
           "caption": null,
-          "avatarId": 11,
-          "playerId": 1439740,
+          "avatarId": 1,
+          "playerId": 1337476,
           "level": "SOLDIER",
           "cards": [
             "CB",
@@ -1934,47 +1024,24 @@ export const mockEvents = [
         },
         {
           "seatId": 1,
-          "betAmount": 0,
-          "userName": "deepaksahani",
-          "caption": "sitOut",
+          "betAmount": 35.71,
+          "userName": "subham0326",
+          "caption": null,
+          "avatarId": 1,
+          "playerId": 1556925,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 3,
+          "betAmount": 56.7,
+          "userName": "rahulmaurya2003",
+          "caption": null,
           "avatarId": 25,
-          "playerId": 1046391,
-          "level": "SOLDIER",
-          "cards": null
-        },
-        {
-          "seatId": 2,
-          "betAmount": 144.64,
-          "userName": "robet",
-          "caption": null,
-          "avatarId": 15,
-          "playerId": 1558680,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 3,
-          "betAmount": 406,
-          "userName": "Gaurav7733",
-          "caption": null,
-          "avatarId": 17,
-          "playerId": 1295771,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 4,
-          "betAmount": 2186.03,
-          "userName": "the049",
-          "caption": null,
-          "avatarId": 24,
-          "playerId": 20323,
+          "playerId": 1147486,
           "level": "SOLDIER",
           "cards": [
             "CB",
@@ -1983,1577 +1050,11 @@ export const mockEvents = [
         },
         {
           "seatId": 5,
-          "betAmount": 345.38,
-          "userName": "radhakrishna123",
-          "caption": null,
-          "avatarId": 1,
-          "playerId": 1560422,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 6,
-          "betAmount": 458.46,
-          "userName": "streetgamer",
-          "caption": null,
-          "avatarId": 17,
-          "playerId": 1038431,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 7,
-          "betAmount": 1336.06,
-          "userName": "sarthak2222",
-          "caption": null,
-          "avatarId": 22,
-          "playerId": 665386,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        }
-      ],
-      "eventType": "seatInfo",
-      "timestamp": 1599566843546
-    }
-  },
-  {
-    "event": "gameInitData",
-    "params": {
-      "dealerSeatId": 5,
-      "smallBlindSeatId": 6,
-      "bigBlindSeatId": 7,
-      "eventType": "gameInitData",
-      "timestamp": 1599566843549
-    }
-  },
-  {
-    "event": "dealCards",
-    "params": {
-      "seatIndices": [
-        6,
-        7,
-        0,
-        2,
-        3,
-        4,
-        5
-      ],
-      "numberOfCards": 2,
-      "eventType": "dealCards",
-      "timestamp": 1599566843555
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566843555
-    }
-  },
-  {
-    "event": "tableChips",
-    "params": {
-      "0": {
-        "seatId": 6,
-        "amount": 5
-      },
-      "1": {
-        "seatId": 7,
-        "amount": 10
-      },
-      "eventType": "tableChips",
-      "timestamp": 1599566843556
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "0",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566845200
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 25,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566846899
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 0,
-        "lastUserTurnAction": "Call",
-        "userChips": 158,
-        "betAmount": 10,
-        "userName": "krishna00000"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566846900
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566846900
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566846901
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 0,
-      "betAmount": 10,
-      "eventType": "betChips",
-      "timestamp": 1599566846901
-    }
-  },
-  {
-    "event": "leaveSeat",
-    "params": {
-      "seatId": 1,
-      "isSeated": false,
-      "eventType": "leaveSeat",
-      "timestamp": 1599566847020
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "2",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566848068
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 2,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "robet"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566848270
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566848271
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566848271
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 3,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "Gaurav7733"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566848987
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566848987
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566848988
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 4,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "the049"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566848990
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566848991
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566848991
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "5",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566849501
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 35,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566856669
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 5,
-        "lastUserTurnAction": "Call",
-        "userChips": 335.38,
-        "betAmount": 10,
-        "userName": "radhakrishna123"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566856670
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566856670
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566856670
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 5,
-      "betAmount": 10,
-      "eventType": "betChips",
-      "timestamp": 1599566856671
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "6",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566857901
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 60,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566860355
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 6,
-        "lastUserTurnAction": "Raise",
-        "userChips": 433.46,
-        "betAmount": 30,
-        "userName": "streetgamer"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566860356
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566860356
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566860356
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 6,
-      "betAmount": 30,
-      "eventType": "betChips",
-      "timestamp": 1599566860357
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "7",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566860777
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "7",
-      "totalValue": 15,
-      "timerName": "ExtraTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566879504
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 7,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "sarthak2222"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566883396
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566883396
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566883397
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "0",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566883991
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 80,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566886365
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 0,
-        "lastUserTurnAction": "Call",
-        "userChips": 138,
-        "betAmount": 30,
-        "userName": "krishna00000"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566886366
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566886366
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566886366
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 0,
-      "betAmount": 30,
-      "eventType": "betChips",
-      "timestamp": 1599566886367
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "5",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566887491
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 100,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566897771
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 5,
-        "lastUserTurnAction": "Call",
-        "userChips": 315.38,
-        "betAmount": 30,
-        "userName": "radhakrishna123"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566897772
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566897773
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566897773
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 5,
-      "betAmount": 30,
-      "eventType": "betChips",
-      "timestamp": 1599566897774
-    }
-  },
-  {
-    "event": "collectTableChips",
-    "params": {
-      "eventType": "collectTableChips",
-      "timestamp": 1599566898313
-    }
-  },
-  {
-    "event": "potInfo",
-    "params": {
-      "totalPotAmount": 100,
-      "potAmountList": [
-        100
-      ],
-      "potAmountListRit": null,
-      "eventType": "potInfo",
-      "timestamp": 1599566898314
-    }
-  },
-  {
-    "event": "revealCards",
-    "params": {
-      "cards": [
-        "AC",
-        "KH",
-        "QS"
-      ],
-      "eventType": "revealCards",
-      "timestamp": 1599566898314
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "6",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566898755
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 180,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566909507
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 6,
-        "lastUserTurnAction": "Raise",
-        "userChips": 353.46,
-        "betAmount": 80,
-        "userName": "streetgamer"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566909508
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566909509
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566909509
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 6,
-      "betAmount": 80,
-      "eventType": "betChips",
-      "timestamp": 1599566909510
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "0",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566910055
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 0,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "krishna00000"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566912278
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566912279
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566912280
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 5,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "radhakrishna123"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566912492
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566912492
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566912493
-    }
-  },
-  {
-    "event": "winnerBalance",
-    "params": {
-      "0": {
-        "seatId": 6,
-        "amount": 527.56
-      },
-      "eventType": "winnerBalance",
-      "timestamp": 1599566913017
-    }
-  },
-  {
-    "event": "winnerInfo",
-    "params": {
-      "rit": false,
-      "winnerInfo": [
-        {
-          "seatId": 6,
-          "amount": 64.1,
-          "userCards": [
-            "CB",
-            "CB"
-          ],
-          "bestHandCards": null
-        }
-      ],
-      "eventType": "winnerInfo",
-      "timestamp": 1599566913018
-    }
-  },
-  {
-    "event": "autoMuckCards",
-    "params": {
-      "eventType": "autoMuckCards",
-      "timestamp": 1599566913018
-    }
-  },
-  {
-    "event": "resetGameTable",
-    "params": {
-      "userCards": [],
-      "eventType": "resetGameTable",
-      "timestamp": 1599566917735
-    }
-  },
-  {
-    "event": "seatInfo",
-    "params": {
-      "seatInfoDataList": [
-        {
-          "seatId": 0,
-          "betAmount": 128,
-          "userName": "krishna00000",
-          "caption": null,
-          "avatarId": 11,
-          "playerId": 1439740,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 2,
-          "betAmount": 144.64,
-          "userName": "robet",
-          "caption": null,
-          "avatarId": 15,
-          "playerId": 1558680,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 3,
-          "betAmount": 406,
-          "userName": "Gaurav7733",
-          "caption": null,
-          "avatarId": 17,
-          "playerId": 1295771,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 4,
-          "betAmount": 2186.03,
-          "userName": "the049",
-          "caption": null,
-          "avatarId": 24,
-          "playerId": 20323,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 5,
-          "betAmount": 315.38,
-          "userName": "radhakrishna123",
-          "caption": null,
-          "avatarId": 1,
-          "playerId": 1560422,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 6,
-          "betAmount": 527.56,
-          "userName": "streetgamer",
-          "caption": null,
-          "avatarId": 17,
-          "playerId": 1038431,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 7,
-          "betAmount": 1331.06,
-          "userName": "sarthak2222",
-          "caption": null,
-          "avatarId": 22,
-          "playerId": 665386,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        }
-      ],
-      "eventType": "seatInfo",
-      "timestamp": 1599566918771
-    }
-  },
-  {
-    "event": "gameInitData",
-    "params": {
-      "dealerSeatId": 6,
-      "smallBlindSeatId": 7,
-      "bigBlindSeatId": 0,
-      "eventType": "gameInitData",
-      "timestamp": 1599566918777
-    }
-  },
-  {
-    "event": "dealCards",
-    "params": {
-      "seatIndices": [
-        7,
-        0,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "numberOfCards": 2,
-      "eventType": "dealCards",
-      "timestamp": 1599566918781
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566918782
-    }
-  },
-  {
-    "event": "tableChips",
-    "params": {
-      "0": {
-        "seatId": 7,
-        "amount": 5
-      },
-      "1": {
-        "seatId": 0,
-        "amount": 10
-      },
-      "eventType": "tableChips",
-      "timestamp": 1599566918782
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "2",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566920302
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 25,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566928657
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 2,
-        "lastUserTurnAction": "Call",
-        "userChips": 134.64,
-        "betAmount": 10,
-        "userName": "robet"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566928657
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566928658
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566928658
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 2,
-      "betAmount": 10,
-      "eventType": "betChips",
-      "timestamp": 1599566928659
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 3,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "Gaurav7733"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566929194
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566929195
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566929196
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 4,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "the049"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566929198
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566929198
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566929199
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 5,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "radhakrishna123"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566929287
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566929288
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566929288
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 35,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566929290
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 6,
-        "lastUserTurnAction": "Call",
-        "userChips": 517.56,
-        "betAmount": 10,
-        "userName": "streetgamer"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566929290
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566929291
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566929291
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 6,
-      "betAmount": 10,
-      "eventType": "betChips",
-      "timestamp": 1599566929291
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "7",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566929680
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 40,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566935321
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 7,
-        "lastUserTurnAction": "Call",
-        "userChips": 1326.06,
-        "betAmount": 10,
-        "userName": "sarthak2222"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566935321
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566935322
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566935322
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 7,
-      "betAmount": 10,
-      "eventType": "betChips",
-      "timestamp": 1599566935322
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "0",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566935996
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 70,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566942119
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 0,
-        "lastUserTurnAction": "Raise",
-        "userChips": 98,
-        "betAmount": 40,
-        "userName": "krishna00000"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566942120
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566942121
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566942121
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 0,
-      "betAmount": 40,
-      "eventType": "betChips",
-      "timestamp": 1599566942122
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "2",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566943304
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 2,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "robet"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566947054
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566947055
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566947055
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 100,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566947175
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 6,
-        "lastUserTurnAction": "Call",
-        "userChips": 487.56,
-        "betAmount": 40,
-        "userName": "streetgamer"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566947176
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566947176
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566947176
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 6,
-      "betAmount": 40,
-      "eventType": "betChips",
-      "timestamp": 1599566947176
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "7",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566947615
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 7,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "sarthak2222"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566949306
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566949307
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566949307
-    }
-  },
-  {
-    "event": "collectTableChips",
-    "params": {
-      "eventType": "collectTableChips",
-      "timestamp": 1599566950160
-    }
-  },
-  {
-    "event": "potInfo",
-    "params": {
-      "totalPotAmount": 100,
-      "potAmountList": [
-        100
-      ],
-      "potAmountListRit": null,
-      "eventType": "potInfo",
-      "timestamp": 1599566950160
-    }
-  },
-  {
-    "event": "revealCards",
-    "params": {
-      "cards": [
-        "9C",
-        "2H",
-        "QH"
-      ],
-      "eventType": "revealCards",
-      "timestamp": 1599566950161
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "0",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566950507
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "6",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566957849
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 6,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "streetgamer"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566959523
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566959524
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566959524
-    }
-  },
-  {
-    "event": "userJoinGame",
-    "params": {
-      "seatId": 1,
-      "caption": "BB",
-      "userChips": null,
-      "betAmount": 1000,
-      "userName": "Somik1989",
-      "playerId": 1136858,
-      "avatarId": 18,
-      "cards": [
-        "CB"
-      ],
-      "eventType": "userJoinGame",
-      "timestamp": 1599566960459
-    }
-  },
-  {
-    "event": "winnerBalance",
-    "params": {
-      "0": {
-        "seatId": 0,
-        "amount": 192.1
-      },
-      "eventType": "winnerBalance",
-      "timestamp": 1599566960798
-    }
-  },
-  {
-    "event": "winnerInfo",
-    "params": {
-      "rit": false,
-      "winnerInfo": [
-        {
-          "seatId": 0,
-          "amount": 54.1,
-          "userCards": [
-            "CB",
-            "CB"
-          ],
-          "bestHandCards": null
-        }
-      ],
-      "eventType": "winnerInfo",
-      "timestamp": 1599566960798
-    }
-  },
-  {
-    "event": "autoMuckCards",
-    "params": {
-      "eventType": "autoMuckCards",
-      "timestamp": 1599566960799
-    }
-  },
-  {
-    "event": "resetGameTable",
-    "params": {
-      "userCards": [],
-      "eventType": "resetGameTable",
-      "timestamp": 1599566965523
-    }
-  },
-  {
-    "event": "seatInfo",
-    "params": {
-      "seatInfoDataList": [
-        {
-          "seatId": 0,
-          "betAmount": 187.1,
-          "userName": "krishna00000",
-          "caption": null,
-          "avatarId": 11,
-          "playerId": 1439740,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 1,
-          "betAmount": 990,
-          "userName": "Somik1989",
+          "betAmount": 140.11,
+          "userName": "sunilmeena55",
           "caption": null,
           "avatarId": 18,
-          "playerId": 1136858,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 2,
-          "betAmount": 134.64,
-          "userName": "robet",
-          "caption": null,
-          "avatarId": 15,
-          "playerId": 1558680,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 3,
-          "betAmount": 406,
-          "userName": "Gaurav7733",
-          "caption": null,
-          "avatarId": 17,
-          "playerId": 1295771,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 4,
-          "betAmount": 2186.03,
-          "userName": "the049",
-          "caption": null,
-          "avatarId": 24,
-          "playerId": 20323,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 5,
-          "betAmount": 315.38,
-          "userName": "radhakrishna123",
-          "caption": null,
-          "avatarId": 1,
-          "playerId": 1560422,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 6,
-          "betAmount": 487.56,
-          "userName": "streetgamer",
-          "caption": null,
-          "avatarId": 17,
-          "playerId": 1038431,
+          "playerId": 702387,
           "level": "SOLDIER",
           "cards": [
             "CB",
@@ -3562,11 +1063,11 @@ export const mockEvents = [
         },
         {
           "seatId": 7,
-          "betAmount": 1326.06,
-          "userName": "sarthak2222",
+          "betAmount": 33.71,
+          "userName": "bang555",
           "caption": null,
-          "avatarId": 22,
-          "playerId": 665386,
+          "avatarId": 1,
+          "playerId": 1292007,
           "level": "SOLDIER",
           "cards": [
             "CB",
@@ -3575,7 +1076,7 @@ export const mockEvents = [
         }
       ],
       "eventType": "seatInfo",
-      "timestamp": 1599566966553
+      "timestamp": 1599746660427
     }
   },
   {
@@ -3585,7 +1086,7 @@ export const mockEvents = [
       "smallBlindSeatId": 0,
       "bigBlindSeatId": 1,
       "eventType": "gameInitData",
-      "timestamp": 1599566966556
+      "timestamp": 1599746660491
     }
   },
   {
@@ -3594,23 +1095,20 @@ export const mockEvents = [
       "seatIndices": [
         0,
         1,
-        2,
         3,
-        4,
         5,
-        6,
         7
       ],
       "numberOfCards": 2,
       "eventType": "dealCards",
-      "timestamp": 1599566966562
+      "timestamp": 1599746660491
     }
   },
   {
     "event": "totalPotInfo",
     "params": {
       "eventType": "totalPotInfo",
-      "timestamp": 1599566966562
+      "timestamp": 1599746660495
     }
   },
   {
@@ -3618,1155 +1116,14 @@ export const mockEvents = [
     "params": {
       "0": {
         "seatId": 0,
-        "amount": 5
+        "amount": 1
       },
       "1": {
         "seatId": 1,
-        "amount": 10
+        "amount": 2
       },
       "eventType": "tableChips",
-      "timestamp": 1599566966562
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "2",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566968183
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 25,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566969765
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 2,
-        "lastUserTurnAction": "Call",
-        "userChips": 124.64,
-        "betAmount": 10,
-        "userName": "robet"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566969766
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566969766
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566969766
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 2,
-      "betAmount": 10,
-      "eventType": "betChips",
-      "timestamp": 1599566969767
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 3,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "Gaurav7733"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566970574
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566970574
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566970575
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "4",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566971050
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 4,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "the049"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566971562
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566971563
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566971563
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 5,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "radhakrishna123"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566972074
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566972075
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566972076
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 35,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566972077
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 6,
-        "lastUserTurnAction": "Call",
-        "userChips": 477.56,
-        "betAmount": 10,
-        "userName": "streetgamer"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566972078
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566972078
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566972079
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 6,
-      "betAmount": 10,
-      "eventType": "betChips",
-      "timestamp": 1599566972079
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "7",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566972484
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 7,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "sarthak2222"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566974327
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566974328
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566974328
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "0",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566975351
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 40,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566976477
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 0,
-        "lastUserTurnAction": "Call",
-        "userChips": 182.1,
-        "betAmount": 10,
-        "userName": "krishna00000"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566976478
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566976478
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566976479
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 0,
-      "betAmount": 10,
-      "eventType": "betChips",
-      "timestamp": 1599566976479
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "1",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566978321
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 1,
-        "lastUserTurnAction": "Check",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "Somik1989"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566978942
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566978943
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566978943
-    }
-  },
-  {
-    "event": "collectTableChips",
-    "params": {
-      "eventType": "collectTableChips",
-      "timestamp": 1599566979242
-    }
-  },
-  {
-    "event": "potInfo",
-    "params": {
-      "totalPotAmount": 40,
-      "potAmountList": [
-        40
-      ],
-      "potAmountListRit": null,
-      "eventType": "potInfo",
-      "timestamp": 1599566979243
-    }
-  },
-  {
-    "event": "revealCards",
-    "params": {
-      "cards": [
-        "AS",
-        "9H",
-        "10S"
-      ],
-      "eventType": "revealCards",
-      "timestamp": 1599566979243
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "0",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566979754
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 0,
-        "lastUserTurnAction": "Check",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "krishna00000"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566985839
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566985841
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566985841
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "1",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566987128
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 1,
-        "lastUserTurnAction": "Check",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "Somik1989"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566988151
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566988152
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566988153
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "2",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566990053
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 2,
-        "lastUserTurnAction": "Check",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "robet"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566990506
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566990507
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566990507
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 6,
-        "lastUserTurnAction": "Check",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "streetgamer"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566990917
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566990918
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566990918
-    }
-  },
-  {
-    "event": "collectTableChips",
-    "params": {
-      "eventType": "collectTableChips",
-      "timestamp": 1599566990920
-    }
-  },
-  {
-    "event": "potInfo",
-    "params": {
-      "totalPotAmount": 40,
-      "potAmountList": [
-        40
-      ],
-      "potAmountListRit": null,
-      "eventType": "potInfo",
-      "timestamp": 1599566990920
-    }
-  },
-  {
-    "event": "revealCards",
-    "params": {
-      "cards": [
-        "AS",
-        "9H",
-        "10S",
-        "JD"
-      ],
-      "eventType": "revealCards",
-      "timestamp": 1599566990921
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "0",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566991428
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 0,
-        "lastUserTurnAction": "Check",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "krishna00000"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566996019
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566996020
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566996020
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "1",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599566996752
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 80,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599566999703
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 1,
-        "lastUserTurnAction": "Raise",
-        "userChips": 950,
-        "betAmount": 40,
-        "userName": "Somik1989"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599566999704
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599566999704
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599566999705
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 1,
-      "betAmount": 40,
-      "eventType": "betChips",
-      "timestamp": 1599566999705
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "2",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599567001018
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 120,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599567005183
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 2,
-        "lastUserTurnAction": "Call",
-        "userChips": 84.64,
-        "betAmount": 40,
-        "userName": "robet"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567005183
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599567005184
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599567005184
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 2,
-      "betAmount": 40,
-      "eventType": "betChips",
-      "timestamp": 1599567005185
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 6,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "streetgamer"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567005968
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599567005969
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599567005969
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "0",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599567006379
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 160,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599567010259
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 0,
-        "lastUserTurnAction": "Call",
-        "userChips": 142.1,
-        "betAmount": 40,
-        "userName": "krishna00000"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567010260
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599567010260
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599567010261
-    }
-  },
-  {
-    "event": "betChips",
-    "params": {
-      "seatId": 0,
-      "betAmount": 40,
-      "eventType": "betChips",
-      "timestamp": 1599567010261
-    }
-  },
-  {
-    "event": "collectTableChips",
-    "params": {
-      "eventType": "collectTableChips",
-      "timestamp": 1599567010283
-    }
-  },
-  {
-    "event": "potInfo",
-    "params": {
-      "totalPotAmount": 160,
-      "potAmountList": [
-        160
-      ],
-      "potAmountListRit": null,
-      "eventType": "potInfo",
-      "timestamp": 1599567010284
-    }
-  },
-  {
-    "event": "revealCards",
-    "params": {
-      "cards": [
-        "AS",
-        "9H",
-        "10S",
-        "JD",
-        "AC"
-      ],
-      "eventType": "revealCards",
-      "timestamp": 1599567010284
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "0",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599567010732
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "1",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599567020160
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 1,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "Somik1989"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567021022
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599567021023
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599567021023
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "2",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599567021534
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 2,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "robet"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567031774
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599567031775
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599567031775
-    }
-  },
-  {
-    "event": "winnerBalance",
-    "params": {
-      "0": {
-        "seatId": 0,
-        "amount": 292.66
-      },
-      "eventType": "winnerBalance",
-      "timestamp": 1599567032928
-    }
-  },
-  {
-    "event": "winnerInfo",
-    "params": {
-      "rit": false,
-      "winnerInfo": [
-        {
-          "seatId": 0,
-          "amount": 100.56,
-          "userCards": [
-            "CB",
-            "CB"
-          ],
-          "bestHandCards": null
-        }
-      ],
-      "eventType": "winnerInfo",
-      "timestamp": 1599567032929
-    }
-  },
-  {
-    "event": "autoMuckCards",
-    "params": {
-      "eventType": "autoMuckCards",
-      "timestamp": 1599567032929
-    }
-  },
-  {
-    "event": "resetGameTable",
-    "params": {
-      "userCards": [],
-      "eventType": "resetGameTable",
-      "timestamp": 1599567037649
-    }
-  },
-  {
-    "event": "seatInfo",
-    "params": {
-      "seatInfoDataList": [
-        {
-          "seatId": 0,
-          "betAmount": 292.66,
-          "userName": "krishna00000",
-          "caption": null,
-          "avatarId": 11,
-          "playerId": 1439740,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 1,
-          "betAmount": 945,
-          "userName": "Somik1989",
-          "caption": null,
-          "avatarId": 18,
-          "playerId": 1136858,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 2,
-          "betAmount": 74.64,
-          "userName": "robet",
-          "caption": null,
-          "avatarId": 15,
-          "playerId": 1558680,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 3,
-          "betAmount": 406,
-          "userName": "Gaurav7733",
-          "caption": null,
-          "avatarId": 17,
-          "playerId": 1295771,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 4,
-          "betAmount": 2186.03,
-          "userName": "the049",
-          "caption": null,
-          "avatarId": 24,
-          "playerId": 20323,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 5,
-          "betAmount": 315.38,
-          "userName": "radhakrishna123",
-          "caption": null,
-          "avatarId": 1,
-          "playerId": 1560422,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 6,
-          "betAmount": 477.56,
-          "userName": "streetgamer",
-          "caption": null,
-          "avatarId": 17,
-          "playerId": 1038431,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 7,
-          "betAmount": 1326.06,
-          "userName": "sarthak2222",
-          "caption": null,
-          "avatarId": 22,
-          "playerId": 665386,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        }
-      ],
-      "eventType": "seatInfo",
-      "timestamp": 1599567038737
-    }
-  },
-  {
-    "event": "gameInitData",
-    "params": {
-      "dealerSeatId": 0,
-      "smallBlindSeatId": 1,
-      "bigBlindSeatId": 2,
-      "eventType": "gameInitData",
-      "timestamp": 1599567038740
-    }
-  },
-  {
-    "event": "dealCards",
-    "params": {
-      "seatIndices": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        0
-      ],
-      "numberOfCards": 2,
-      "eventType": "dealCards",
-      "timestamp": 1599567038745
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "eventType": "totalPotInfo",
-      "timestamp": 1599567038746
-    }
-  },
-  {
-    "event": "tableChips",
-    "params": {
-      "0": {
-        "seatId": 1,
-        "amount": 5
-      },
-      "1": {
-        "seatId": 2,
-        "amount": 10
-      },
-      "eventType": "tableChips",
-      "timestamp": 1599567038746
+      "timestamp": 1599746660495
     }
   },
   {
@@ -4777,7 +1134,7 @@ export const mockEvents = [
       "timerName": "TurnTime",
       "time": 15,
       "eventType": "showSpinner",
-      "timestamp": 1599567040242
+      "timestamp": 1599746662691
     }
   },
   {
@@ -4788,10 +1145,10 @@ export const mockEvents = [
         "lastUserTurnAction": "Fold",
         "userChips": 0,
         "betAmount": null,
-        "userName": "Gaurav7733"
+        "userName": "rahulmaurya2003"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567041501
+      "timestamp": 1599746662856
     }
   },
   {
@@ -4800,55 +1157,22 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599567041502
+      "timestamp": 1599746662856
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599567041502
+      "timestamp": 1599746662856
     }
   },
   {
-    "event": "showSpinner",
+    "event": "totalPotInfo",
     "params": {
-      "seatId": "4",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599567043118
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 4,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "the049"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567046075
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599567046075
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599567046076
+      "totalPotAmount": 5,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746664700
     }
   },
   {
@@ -4856,13 +1180,13 @@ export const mockEvents = [
     "params": {
       "currentUserActionInfo": {
         "seatId": 5,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "radhakrishna123"
+        "lastUserTurnAction": "Call",
+        "userChips": 138.11,
+        "betAmount": 2,
+        "userName": "sunilmeena55"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567047032
+      "timestamp": 1599746664701
     }
   },
   {
@@ -4871,72 +1195,34 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599567047033
+      "timestamp": 1599746664701
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599567047033
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "6",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599567047451
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 91,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599567050741
-    }
-  },
-  {
-    "event": "lastUserTurnDetails",
-    "params": {
-      "currentUserActionInfo": {
-        "seatId": 6,
-        "lastUserTurnAction": "Raise",
-        "userChips": 401.56,
-        "betAmount": 76,
-        "userName": "streetgamer"
-      },
-      "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567050742
-    }
-  },
-  {
-    "event": "advancePlayerAction",
-    "params": {
-      "advanceActionId": null,
-      "userTurnOptions": {},
-      "eventType": "advancePlayerAction",
-      "timestamp": 1599567050743
-    }
-  },
-  {
-    "event": "stopSpinner",
-    "params": {
-      "eventType": "stopSpinner",
-      "timestamp": 1599567050743
+      "timestamp": 1599746664701
     }
   },
   {
     "event": "betChips",
     "params": {
-      "seatId": 6,
-      "betAmount": 76,
+      "seatId": 5,
+      "betAmount": 2,
       "eventType": "betChips",
-      "timestamp": 1599567050744
+      "timestamp": 1599746664701
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "5",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746664739
     }
   },
   {
@@ -4947,10 +1233,10 @@ export const mockEvents = [
         "lastUserTurnAction": "Fold",
         "userChips": 0,
         "betAmount": null,
-        "userName": "sarthak2222"
+        "userName": "bang555"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567051333
+      "timestamp": 1599746665966
     }
   },
   {
@@ -4959,14 +1245,14 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599567051334
+      "timestamp": 1599746665966
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599567051334
+      "timestamp": 1599746665966
     }
   },
   {
@@ -4977,7 +1263,15 @@ export const mockEvents = [
       "timerName": "TurnTime",
       "time": 15,
       "eventType": "showSpinner",
-      "timestamp": 1599567051748
+      "timestamp": 1599746666843
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 6,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746667200
     }
   },
   {
@@ -4985,13 +1279,13 @@ export const mockEvents = [
     "params": {
       "currentUserActionInfo": {
         "seatId": 0,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "krishna00000"
+        "lastUserTurnAction": "Call",
+        "userChips": 13.53,
+        "betAmount": 2,
+        "userName": "dk1db"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567052979
+      "timestamp": 1599746667200
     }
   },
   {
@@ -5000,14 +1294,34 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599567052980
+      "timestamp": 1599746667200
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599567052980
+      "timestamp": 1599746667200
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 0,
+      "betAmount": 2,
+      "eventType": "betChips",
+      "timestamp": 1599746667201
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "1",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746669009
     }
   },
   {
@@ -5015,13 +1329,13 @@ export const mockEvents = [
     "params": {
       "currentUserActionInfo": {
         "seatId": 1,
-        "lastUserTurnAction": "Fold",
+        "lastUserTurnAction": "Check",
         "userChips": 0,
         "betAmount": null,
-        "userName": "Somik1989"
+        "userName": "subham0326"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567054203
+      "timestamp": 1599746669457
     }
   },
   {
@@ -5030,58 +1344,70 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599567054204
+      "timestamp": 1599746669457
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599567054204
+      "timestamp": 1599746669457
+    }
+  },
+  {
+    "event": "collectTableChips",
+    "params": {
+      "eventType": "collectTableChips",
+      "timestamp": 1599746669986
+    }
+  },
+  {
+    "event": "potInfo",
+    "params": {
+      "totalPotAmount": 6,
+      "potAmountList": [
+        6
+      ],
+      "potAmountListRit": null,
+      "eventType": "potInfo",
+      "timestamp": 1599746669988
+    }
+  },
+  {
+    "event": "revealCards",
+    "params": {
+      "cards": [
+        "8D",
+        "QD",
+        "9C"
+      ],
+      "eventType": "revealCards",
+      "timestamp": 1599746669988
     }
   },
   {
     "event": "showSpinner",
     "params": {
-      "seatId": "2",
+      "seatId": "0",
       "totalValue": 15,
       "timerName": "TurnTime",
       "time": 15,
       "eventType": "showSpinner",
-      "timestamp": 1599567054712
-    }
-  },
-  {
-    "event": "showSpinner",
-    "params": {
-      "seatId": "6",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599567057578
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "totalPotAmount": 174.28,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599567058249
+      "timestamp": 1599746671092
     }
   },
   {
     "event": "lastUserTurnDetails",
     "params": {
       "currentUserActionInfo": {
-        "seatId": 6,
-        "lastUserTurnAction": "Call",
-        "userChips": 392.92,
-        "betAmount": 84.64,
-        "userName": "streetgamer"
+        "seatId": 0,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "dk1db"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567058250
+      "timestamp": 1599746673959
     }
   },
   {
@@ -5090,336 +1416,85 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599567058250
+      "timestamp": 1599746673959
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599567058251
+      "timestamp": 1599746673959
     }
   },
   {
-    "event": "betChips",
+    "event": "showSpinner",
     "params": {
-      "seatId": 6,
-      "betAmount": 84.64,
-      "eventType": "betChips",
-      "timestamp": 1599567058251
+      "seatId": "1",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746675388
     }
   },
   {
-    "event": "collectTableChips",
+    "event": "lastUserTurnDetails",
     "params": {
-      "eventType": "collectTableChips",
-      "timestamp": 1599567058603
-    }
-  },
-  {
-    "event": "potInfo",
-    "params": {
-      "totalPotAmount": 174.28,
-      "potAmountList": [
-        174.28
-      ],
-      "potAmountListRit": null,
-      "eventType": "potInfo",
-      "timestamp": 1599567058604
-    }
-  },
-  {
-    "event": "revealCards",
-    "params": {
-      "cards": [
-        "QD",
-        "10H",
-        "2C"
-      ],
-      "eventType": "revealCards",
-      "timestamp": 1599567058605
-    }
-  },
-  {
-    "event": "collectTableChips",
-    "params": {
-      "eventType": "collectTableChips",
-      "timestamp": 1599567059627
-    }
-  },
-  {
-    "event": "potInfo",
-    "params": {
-      "totalPotAmount": 174.28,
-      "potAmountList": [
-        174.28
-      ],
-      "potAmountListRit": null,
-      "eventType": "potInfo",
-      "timestamp": 1599567059628
-    }
-  },
-  {
-    "event": "revealCards",
-    "params": {
-      "cards": [
-        "QD",
-        "10H",
-        "2C",
-        "AC"
-      ],
-      "eventType": "revealCards",
-      "timestamp": 1599567059628
-    }
-  },
-  {
-    "event": "collectTableChips",
-    "params": {
-      "eventType": "collectTableChips",
-      "timestamp": 1599567060651
-    }
-  },
-  {
-    "event": "potInfo",
-    "params": {
-      "totalPotAmount": 174.28,
-      "potAmountList": [
-        174.28
-      ],
-      "potAmountListRit": null,
-      "eventType": "potInfo",
-      "timestamp": 1599567060652
-    }
-  },
-  {
-    "event": "revealCards",
-    "params": {
-      "cards": [
-        "QD",
-        "10H",
-        "2C",
-        "AC",
-        "JH"
-      ],
-      "eventType": "revealCards",
-      "timestamp": 1599567060652
-    }
-  },
-  {
-    "event": "winnerBalance",
-    "params": {
-      "0": {
-        "seatId": 6,
-        "amount": 556.92
+      "currentUserActionInfo": {
+        "seatId": 1,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "subham0326"
       },
-      "eventType": "winnerBalance",
-      "timestamp": 1599567062397
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746676108
     }
   },
   {
-    "event": "winnerInfo",
+    "event": "advancePlayerAction",
     "params": {
-      "rit": false,
-      "winnerInfo": [
-        {
-          "seatId": 6,
-          "amount": 80,
-          "winnerHandInfo": "Straight",
-          "userCards": [
-            "AD",
-            "KD"
-          ],
-          "bestHandCards": [
-            "QD",
-            "10H",
-            "AC",
-            "JH"
-          ]
-        }
-      ],
-      "eventType": "winnerInfo",
-      "timestamp": 1599567062398
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746676108
     }
   },
   {
-    "event": "autoMuckCards",
+    "event": "stopSpinner",
     "params": {
-      "0": {
-        "seatId": 2,
-        "cards": [
-          "AS",
-          "9C"
-        ]
+      "eventType": "stopSpinner",
+      "timestamp": 1599746676108
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 5,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "sunilmeena55"
       },
-      "eventType": "autoMuckCards",
-      "timestamp": 1599567062398
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746677420
     }
   },
   {
-    "event": "resetGameTable",
+    "event": "advancePlayerAction",
     "params": {
-      "userCards": [],
-      "eventType": "resetGameTable",
-      "timestamp": 1599567068229
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746677420
     }
   },
   {
-    "event": "seatInfo",
+    "event": "stopSpinner",
     "params": {
-      "seatInfoDataList": [
-        {
-          "seatId": 0,
-          "betAmount": 292.66,
-          "userName": "krishna00000",
-          "caption": null,
-          "avatarId": 11,
-          "playerId": 1439740,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 1,
-          "betAmount": 945,
-          "userName": "Somik1989",
-          "caption": null,
-          "avatarId": 18,
-          "playerId": 1136858,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 2,
-          "betAmount": 0,
-          "userName": "robet",
-          "caption": "sitOut",
-          "avatarId": 15,
-          "playerId": 1558680,
-          "level": "SOLDIER",
-          "cards": null
-        },
-        {
-          "seatId": 3,
-          "betAmount": 401,
-          "userName": "Gaurav7733",
-          "caption": null,
-          "avatarId": 17,
-          "playerId": 1295771,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 4,
-          "betAmount": 2176.03,
-          "userName": "the049",
-          "caption": null,
-          "avatarId": 24,
-          "playerId": 20323,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 5,
-          "betAmount": 315.38,
-          "userName": "radhakrishna123",
-          "caption": null,
-          "avatarId": 1,
-          "playerId": 1560422,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 6,
-          "betAmount": 556.92,
-          "userName": "streetgamer",
-          "caption": null,
-          "avatarId": 17,
-          "playerId": 1038431,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        },
-        {
-          "seatId": 7,
-          "betAmount": 1326.06,
-          "userName": "sarthak2222",
-          "caption": null,
-          "avatarId": 22,
-          "playerId": 665386,
-          "level": "SOLDIER",
-          "cards": [
-            "CB",
-            "CB"
-          ]
-        }
-      ],
-      "eventType": "seatInfo",
-      "timestamp": 1599567069158
-    }
-  },
-  {
-    "event": "gameInitData",
-    "params": {
-      "dealerSeatId": 1,
-      "smallBlindSeatId": 3,
-      "bigBlindSeatId": 4,
-      "eventType": "gameInitData",
-      "timestamp": 1599567069164
-    }
-  },
-  {
-    "event": "dealCards",
-    "params": {
-      "seatIndices": [
-        3,
-        4,
-        5,
-        6,
-        7,
-        0,
-        1
-      ],
-      "numberOfCards": 2,
-      "eventType": "dealCards",
-      "timestamp": 1599567069166
-    }
-  },
-  {
-    "event": "totalPotInfo",
-    "params": {
-      "eventType": "totalPotInfo",
-      "timestamp": 1599567069168
-    }
-  },
-  {
-    "event": "tableChips",
-    "params": {
-      "0": {
-        "seatId": 3,
-        "amount": 5
-      },
-      "1": {
-        "seatId": 4,
-        "amount": 10
-      },
-      "eventType": "tableChips",
-      "timestamp": 1599567069169
+      "eventType": "stopSpinner",
+      "timestamp": 1599746677420
     }
   },
   {
@@ -5430,15 +1505,163 @@ export const mockEvents = [
       "timerName": "TurnTime",
       "time": 15,
       "eventType": "showSpinner",
-      "timestamp": 1599567070689
+      "timestamp": 1599746677425
+    }
+  },
+  {
+    "event": "collectTableChips",
+    "params": {
+      "eventType": "collectTableChips",
+      "timestamp": 1599746678574
+    }
+  },
+  {
+    "event": "potInfo",
+    "params": {
+      "totalPotAmount": 6,
+      "potAmountList": [
+        6
+      ],
+      "potAmountListRit": null,
+      "eventType": "potInfo",
+      "timestamp": 1599746678574
+    }
+  },
+  {
+    "event": "revealCards",
+    "params": {
+      "cards": [
+        "8D",
+        "QD",
+        "9C",
+        "6H"
+      ],
+      "eventType": "revealCards",
+      "timestamp": 1599746678578
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "0",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746679587
     }
   },
   {
     "event": "totalPotInfo",
     "params": {
-      "totalPotAmount": 25,
+      "totalPotAmount": 8,
       "eventType": "totalPotInfo",
-      "timestamp": 1599567080223
+      "timestamp": 1599746684604
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 0,
+        "lastUserTurnAction": "Raise",
+        "userChips": 11.53,
+        "betAmount": 2,
+        "userName": "dk1db"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746684604
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746684604
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746684604
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 0,
+      "betAmount": 2,
+      "eventType": "betChips",
+      "timestamp": 1599746684604
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "1",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746685934
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 10,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746686476
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 1,
+        "lastUserTurnAction": "Call",
+        "userChips": 33.71,
+        "betAmount": 2,
+        "userName": "subham0326"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746686476
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746686476
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746686476
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 1,
+      "betAmount": 2,
+      "eventType": "betChips",
+      "timestamp": 1599746686477
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 12,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746688085
     }
   },
   {
@@ -5447,12 +1670,12 @@ export const mockEvents = [
       "currentUserActionInfo": {
         "seatId": 5,
         "lastUserTurnAction": "Call",
-        "userChips": 305.38,
-        "betAmount": 10,
-        "userName": "radhakrishna123"
+        "userChips": 136.11,
+        "betAmount": 2,
+        "userName": "sunilmeena55"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567080223
+      "timestamp": 1599746688085
     }
   },
   {
@@ -5461,45 +1684,92 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599567080223
+      "timestamp": 1599746688085
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599567080224
+      "timestamp": 1599746688085
     }
   },
   {
     "event": "betChips",
     "params": {
       "seatId": 5,
-      "betAmount": 10,
+      "betAmount": 2,
       "eventType": "betChips",
-      "timestamp": 1599567080224
+      "timestamp": 1599746688085
     }
   },
   {
-    "event": "totalPotInfo",
+    "event": "showSpinner",
     "params": {
-      "totalPotAmount": 35,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599567080619
+      "seatId": "5",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746688099
+    }
+  },
+  {
+    "event": "collectTableChips",
+    "params": {
+      "eventType": "collectTableChips",
+      "timestamp": 1599746689041
+    }
+  },
+  {
+    "event": "potInfo",
+    "params": {
+      "totalPotAmount": 12,
+      "potAmountList": [
+        12
+      ],
+      "potAmountListRit": null,
+      "eventType": "potInfo",
+      "timestamp": 1599746689042
+    }
+  },
+  {
+    "event": "revealCards",
+    "params": {
+      "cards": [
+        "8D",
+        "QD",
+        "9C",
+        "6H",
+        "8C"
+      ],
+      "eventType": "revealCards",
+      "timestamp": 1599746689043
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "0",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746690145
     }
   },
   {
     "event": "lastUserTurnDetails",
     "params": {
       "currentUserActionInfo": {
-        "seatId": 6,
-        "lastUserTurnAction": "Call",
-        "userChips": 546.92,
-        "betAmount": 10,
-        "userName": "streetgamer"
+        "seatId": 0,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "dk1db"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567080620
+      "timestamp": 1599746694087
     }
   },
   {
@@ -5508,23 +1778,370 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599567080620
+      "timestamp": 1599746694087
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599567080621
+      "timestamp": 1599746694087
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 1,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "subham0326"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746696732
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746696733
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746696733
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "1",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746696734
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 5,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "sunilmeena55"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746698840
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746698840
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746698840
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "5",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746698842
+    }
+  },
+  {
+    "event": "collectTableChips",
+    "params": {
+      "eventType": "collectTableChips",
+      "timestamp": 1599746701093
+    }
+  },
+  {
+    "event": "winnerBalance",
+    "params": {
+      "0": {
+        "seatId": 5,
+        "amount": 141.76
+      },
+      "1": {
+        "seatId": 1,
+        "amount": 39.36
+      },
+      "eventType": "winnerBalance",
+      "timestamp": 1599746701094
+    }
+  },
+  {
+    "event": "winnerInfo",
+    "params": {
+      "rit": false,
+      "winnerInfo": [
+        {
+          "seatId": 5,
+          "amount": 1.65,
+          "winnerHandInfo": "One pair",
+          "userCards": [
+            "KD",
+            "JC"
+          ],
+          "bestHandCards": [
+            "8D",
+            "QD",
+            "8|diamondC",
+            "QD",
+            "8C"
+          ]
+        },
+        {
+          "seatId": 1,
+          "amount": 1.65,
+          "winnerHandInfo": "One pair",
+          "userCards": [
+            "KH",
+            "JH"
+          ],
+          "bestHandCards": [
+            "8D",
+            "QD",
+            "8|diamondC",
+            "QD",
+            "8C"
+          ]
+        }
+      ],
+      "eventType": "winnerInfo",
+      "timestamp": 1599746701094
+    }
+  },
+  {
+    "event": "autoMuckCards",
+    "params": {
+      "0": {
+        "seatId": 0,
+        "cards": [
+          "KC",
+          "7H"
+        ]
+      },
+      "eventType": "autoMuckCards",
+      "timestamp": 1599746701137
+    }
+  },
+  {
+    "event": "resetGameTable",
+    "params": {
+      "userCards": [],
+      "eventType": "resetGameTable",
+      "timestamp": 1599746706826
+    }
+  },
+  {
+    "event": "seatInfo",
+    "params": {
+      "seatInfoDataList": [
+        {
+          "seatId": 1,
+          "betAmount": 38.36,
+          "userName": "subham0326",
+          "caption": null,
+          "avatarId": 1,
+          "playerId": 1556925,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 3,
+          "betAmount": 54.7,
+          "userName": "rahulmaurya2003",
+          "caption": null,
+          "avatarId": 25,
+          "playerId": 1147486,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 5,
+          "betAmount": 141.76,
+          "userName": "sunilmeena55",
+          "caption": null,
+          "avatarId": 18,
+          "playerId": 702387,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 7,
+          "betAmount": 33.71,
+          "userName": "bang555",
+          "caption": null,
+          "avatarId": 1,
+          "playerId": 1292007,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 0,
+          "betAmount": 20,
+          "userName": "dk1db",
+          "caption": null,
+          "avatarId": 1,
+          "playerId": 1337476,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        }
+      ],
+      "eventType": "seatInfo",
+      "timestamp": 1599746708045
+    }
+  },
+  {
+    "event": "gameInitData",
+    "params": {
+      "dealerSeatId": 0,
+      "smallBlindSeatId": 1,
+      "bigBlindSeatId": 3,
+      "eventType": "gameInitData",
+      "timestamp": 1599746708186
+    }
+  },
+  {
+    "event": "dealCards",
+    "params": {
+      "seatIndices": [
+        1,
+        3,
+        5,
+        7,
+        0
+      ],
+      "numberOfCards": 2,
+      "eventType": "dealCards",
+      "timestamp": 1599746708186
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746708187
+    }
+  },
+  {
+    "event": "tableChips",
+    "params": {
+      "0": {
+        "seatId": 1,
+        "amount": 1
+      },
+      "1": {
+        "seatId": 3,
+        "amount": 2
+      },
+      "eventType": "tableChips",
+      "timestamp": 1599746708187
+    }
+  },
+  {
+    "event": "playerStateChange",
+    "params": {
+      "seatId": 6,
+      "status": 4,
+      "eventType": "playerStateChange",
+      "timestamp": 1599746708680
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "5",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746710037
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 5,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746710052
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 5,
+        "lastUserTurnAction": "Call",
+        "userChips": 139.76,
+        "betAmount": 2,
+        "userName": "sunilmeena55"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746710052
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746710052
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746710052
     }
   },
   {
     "event": "betChips",
     "params": {
-      "seatId": 6,
-      "betAmount": 10,
+      "seatId": 5,
+      "betAmount": 2,
       "eventType": "betChips",
-      "timestamp": 1599567080621
+      "timestamp": 1599746710053
     }
   },
   {
@@ -5535,7 +2152,15 @@ export const mockEvents = [
       "timerName": "TurnTime",
       "time": 15,
       "eventType": "showSpinner",
-      "timestamp": 1599567081084
+      "timestamp": 1599746712147
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 7,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746712814
     }
   },
   {
@@ -5543,13 +2168,13 @@ export const mockEvents = [
     "params": {
       "currentUserActionInfo": {
         "seatId": 7,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "sarthak2222"
+        "lastUserTurnAction": "Call",
+        "userChips": 31.71,
+        "betAmount": 2,
+        "userName": "bang555"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567087554
+      "timestamp": 1599746712815
     }
   },
   {
@@ -5558,14 +2183,40 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599567087555
+      "timestamp": 1599746712815
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599567087556
+      "timestamp": 1599746712815
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 7,
+      "betAmount": 2,
+      "eventType": "betChips",
+      "timestamp": 1599746712815
+    }
+  },
+  {
+    "event": "userJoinGame",
+    "params": {
+      "seatId": 6,
+      "caption": "BB",
+      "userChips": null,
+      "betAmount": 198,
+      "userName": "Praveendesa",
+      "playerId": 410692,
+      "avatarId": 9,
+      "cards": [
+        "CB"
+      ],
+      "eventType": "userJoinGame",
+      "timestamp": 1599746713174
     }
   },
   {
@@ -5576,10 +2227,10 @@ export const mockEvents = [
         "lastUserTurnAction": "Fold",
         "userChips": 0,
         "betAmount": null,
-        "userName": "krishna00000"
+        "userName": "dk1db"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567087992
+      "timestamp": 1599746713194
     }
   },
   {
@@ -5588,14 +2239,33 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599567087993
+      "timestamp": 1599746713194
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599567087993
+      "timestamp": 1599746713194
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "1",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746714264
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 8,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746715057
     }
   },
   {
@@ -5603,13 +2273,13 @@ export const mockEvents = [
     "params": {
       "currentUserActionInfo": {
         "seatId": 1,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "Somik1989"
+        "lastUserTurnAction": "Call",
+        "userChips": 37.36,
+        "betAmount": 2,
+        "userName": "subham0326"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567087995
+      "timestamp": 1599746715057
     }
   },
   {
@@ -5618,14 +2288,42 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599567087996
+      "timestamp": 1599746715057
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599567087996
+      "timestamp": 1599746715057
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 1,
+      "betAmount": 2,
+      "eventType": "betChips",
+      "timestamp": 1599746715057
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "3",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746716451
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 10,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746724909
     }
   },
   {
@@ -5633,13 +2331,13 @@ export const mockEvents = [
     "params": {
       "currentUserActionInfo": {
         "seatId": 3,
-        "lastUserTurnAction": "Fold",
-        "userChips": 0,
-        "betAmount": null,
-        "userName": "Gaurav7733"
+        "lastUserTurnAction": "Raise",
+        "userChips": 52.7,
+        "betAmount": 4,
+        "userName": "rahulmaurya2003"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567087998
+      "timestamp": 1599746724909
     }
   },
   {
@@ -5648,47 +2346,45 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599567087998
+      "timestamp": 1599746724909
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599567087999
+      "timestamp": 1599746724909
     }
   },
   {
-    "event": "showSpinner",
+    "event": "betChips",
     "params": {
-      "seatId": "4",
-      "totalValue": 15,
-      "timerName": "TurnTime",
-      "time": 15,
-      "eventType": "showSpinner",
-      "timestamp": 1599567088402
+      "seatId": 3,
+      "betAmount": 4,
+      "eventType": "betChips",
+      "timestamp": 1599746724909
     }
   },
   {
     "event": "totalPotInfo",
     "params": {
-      "totalPotAmount": 65,
+      "totalPotAmount": 12,
       "eventType": "totalPotInfo",
-      "timestamp": 1599567093794
+      "timestamp": 1599746726690
     }
   },
   {
     "event": "lastUserTurnDetails",
     "params": {
       "currentUserActionInfo": {
-        "seatId": 4,
-        "lastUserTurnAction": "Raise",
-        "userChips": 2146.03,
-        "betAmount": 40,
-        "userName": "the049"
+        "seatId": 5,
+        "lastUserTurnAction": "Call",
+        "userChips": 137.76,
+        "betAmount": 4,
+        "userName": "sunilmeena55"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567093794
+      "timestamp": 1599746726690
     }
   },
   {
@@ -5697,23 +2393,23 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599567093795
+      "timestamp": 1599746726690
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599567093795
+      "timestamp": 1599746726690
     }
   },
   {
     "event": "betChips",
     "params": {
-      "seatId": 4,
-      "betAmount": 40,
+      "seatId": 5,
+      "betAmount": 4,
       "eventType": "betChips",
-      "timestamp": 1599567093795
+      "timestamp": 1599746726690
     }
   },
   {
@@ -5724,29 +2420,40 @@ export const mockEvents = [
       "timerName": "TurnTime",
       "time": 15,
       "eventType": "showSpinner",
-      "timestamp": 1599567094751
+      "timestamp": 1599746726776
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "7",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746728943
     }
   },
   {
     "event": "totalPotInfo",
     "params": {
-      "totalPotAmount": 95,
+      "totalPotAmount": 14,
       "eventType": "totalPotInfo",
-      "timestamp": 1599567105005
+      "timestamp": 1599746729922
     }
   },
   {
     "event": "lastUserTurnDetails",
     "params": {
       "currentUserActionInfo": {
-        "seatId": 5,
+        "seatId": 7,
         "lastUserTurnAction": "Call",
-        "userChips": 275.38,
-        "betAmount": 40,
-        "userName": "radhakrishna123"
+        "userChips": 29.71,
+        "betAmount": 4,
+        "userName": "bang555"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567105006
+      "timestamp": 1599746729922
     }
   },
   {
@@ -5755,23 +2462,1024 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599567105006
+      "timestamp": 1599746729922
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599567105006
+      "timestamp": 1599746729922
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 7,
+      "betAmount": 4,
+      "eventType": "betChips",
+      "timestamp": 1599746729922
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "1",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746733142
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 16,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746733206
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 1,
+        "lastUserTurnAction": "Call",
+        "userChips": 35.36,
+        "betAmount": 4,
+        "userName": "subham0326"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746733206
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746733206
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746733206
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 1,
+      "betAmount": 4,
+      "eventType": "betChips",
+      "timestamp": 1599746733207
+    }
+  },
+  {
+    "event": "collectTableChips",
+    "params": {
+      "eventType": "collectTableChips",
+      "timestamp": 1599746734122
+    }
+  },
+  {
+    "event": "potInfo",
+    "params": {
+      "totalPotAmount": 16,
+      "potAmountList": [
+        16
+      ],
+      "potAmountListRit": null,
+      "eventType": "potInfo",
+      "timestamp": 1599746734124
+    }
+  },
+  {
+    "event": "revealCards",
+    "params": {
+      "cards": [
+        "7H",
+        "5S",
+        "10C"
+      ],
+      "eventType": "revealCards",
+      "timestamp": 1599746734124
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "1",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746735292
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 1,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "subham0326"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746737954
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746737954
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746737954
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "3",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746739798
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 24,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746740982
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 3,
+        "lastUserTurnAction": "Raise",
+        "userChips": 44.7,
+        "betAmount": 8,
+        "userName": "rahulmaurya2003"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746740982
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746740982
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746740982
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 3,
+      "betAmount": 8,
+      "eventType": "betChips",
+      "timestamp": 1599746740983
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "5",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746743974
+    }
+  },
+  {
+    "event": "playerStateChange",
+    "params": {
+      "seatId": 6,
+      "status": 1,
+      "eventType": "playerStateChange",
+      "timestamp": 1599746749611
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 5,
+        "lastUserTurnAction": "Fold",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "sunilmeena55"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746752495
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746752496
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746752496
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "7",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746754339
+    }
+  },
+  {
+    "event": "playerStateChange",
+    "params": {
+      "seatId": 4,
+      "status": 4,
+      "eventType": "playerStateChange",
+      "timestamp": 1599746756986
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 32,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746758844
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 7,
+        "lastUserTurnAction": "Call",
+        "userChips": 21.71,
+        "betAmount": 8,
+        "userName": "bang555"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746758845
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746758845
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746758845
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 7,
+      "betAmount": 8,
+      "eventType": "betChips",
+      "timestamp": 1599746758845
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 1,
+        "lastUserTurnAction": "Fold",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "subham0326"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746759663
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746759663
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746759663
+    }
+  },
+  {
+    "event": "collectTableChips",
+    "params": {
+      "eventType": "collectTableChips",
+      "timestamp": 1599746759664
+    }
+  },
+  {
+    "event": "potInfo",
+    "params": {
+      "totalPotAmount": 32,
+      "potAmountList": [
+        32
+      ],
+      "potAmountListRit": null,
+      "eventType": "potInfo",
+      "timestamp": 1599746759665
+    }
+  },
+  {
+    "event": "revealCards",
+    "params": {
+      "cards": [
+        "7H",
+        "5S",
+        "10C",
+        "9C"
+      ],
+      "eventType": "revealCards",
+      "timestamp": 1599746759665
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "3",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746760791
+    }
+  },
+  {
+    "event": "userJoinGame",
+    "params": {
+      "seatId": 4,
+      "caption": "BB",
+      "userChips": null,
+      "betAmount": 24,
+      "userName": "Jigmee23",
+      "playerId": 1548246,
+      "avatarId": 1,
+      "cards": [
+        "CB"
+      ],
+      "eventType": "userJoinGame",
+      "timestamp": 1599746763382
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 48,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746763990
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 3,
+        "lastUserTurnAction": "Raise",
+        "userChips": 28.7,
+        "betAmount": 16,
+        "userName": "rahulmaurya2003"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746763991
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746763991
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746763991
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 3,
+      "betAmount": 16,
+      "eventType": "betChips",
+      "timestamp": 1599746763991
+    }
+  },
+  {
+    "event": "leaveSeat",
+    "params": {
+      "seatId": 1,
+      "isSeated": false,
+      "eventType": "leaveSeat",
+      "timestamp": 1599746764476
+    }
+  },
+  {
+    "event": "playerStateChange",
+    "params": {
+      "seatId": 4,
+      "status": 1,
+      "eventType": "playerStateChange",
+      "timestamp": 1599746764885
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "7",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746767107
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 7,
+        "lastUserTurnAction": "Fold",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "bang555"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746769602
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746769602
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746769602
+    }
+  },
+  {
+    "event": "playerStateChange",
+    "params": {
+      "seatId": 1,
+      "status": 4,
+      "eventType": "playerStateChange",
+      "timestamp": 1599746771264
+    }
+  },
+  {
+    "event": "playerStateChange",
+    "params": {
+      "seatId": 4,
+      "status": 1,
+      "eventType": "playerStateChange",
+      "timestamp": 1599746771304
+    }
+  },
+  {
+    "event": "collectTableChips",
+    "params": {
+      "eventType": "collectTableChips",
+      "timestamp": 1599746771477
+    }
+  },
+  {
+    "event": "winnerBalance",
+    "params": {
+      "0": {
+        "seatId": 3,
+        "amount": 74.82
+      },
+      "eventType": "winnerBalance",
+      "timestamp": 1599746771477
+    }
+  },
+  {
+    "event": "winnerInfo",
+    "params": {
+      "rit": false,
+      "winnerInfo": [
+        {
+          "seatId": 3,
+          "amount": 18.12,
+          "userCards": [
+            "CB",
+            "CB"
+          ],
+          "bestHandCards": null
+        }
+      ],
+      "eventType": "winnerInfo",
+      "timestamp": 1599746771478
+    }
+  },
+  {
+    "event": "autoMuckCards",
+    "params": {
+      "eventType": "autoMuckCards",
+      "timestamp": 1599746771492
+    }
+  },
+  {
+    "event": "resetGameTable",
+    "params": {
+      "userCards": [],
+      "eventType": "resetGameTable",
+      "timestamp": 1599746776253
+    }
+  },
+  {
+    "event": "userJoinGame",
+    "params": {
+      "seatId": 1,
+      "caption": "BB",
+      "userChips": null,
+      "betAmount": 32,
+      "userName": "rahulgarain",
+      "playerId": 1171141,
+      "avatarId": 1,
+      "cards": [
+        "CB"
+      ],
+      "eventType": "userJoinGame",
+      "timestamp": 1599746777255
+    }
+  },
+  {
+    "event": "seatInfo",
+    "params": {
+      "seatInfoDataList": [
+        {
+          "seatId": 5,
+          "betAmount": 136.76,
+          "userName": "sunilmeena55",
+          "caption": null,
+          "avatarId": 18,
+          "playerId": 702387,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 6,
+          "betAmount": 196,
+          "userName": "Praveendesa",
+          "caption": null,
+          "avatarId": 9,
+          "playerId": 410692,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 7,
+          "betAmount": 21.71,
+          "userName": "bang555",
+          "caption": null,
+          "avatarId": 1,
+          "playerId": 1292007,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 0,
+          "betAmount": 20,
+          "userName": "dk1db",
+          "caption": null,
+          "avatarId": 1,
+          "playerId": 1337476,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 3,
+          "betAmount": 74.82,
+          "userName": "rahulmaurya2003",
+          "caption": null,
+          "avatarId": 25,
+          "playerId": 1147486,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 4,
+          "betAmount": 24,
+          "userName": "Jigmee23",
+          "caption": null,
+          "avatarId": 1,
+          "playerId": 1548246,
+          "level": "SOLDIER",
+          "cards": null
+        },
+        {
+          "seatId": 1,
+          "betAmount": 32,
+          "userName": "rahulgarain",
+          "caption": "waitingForBB",
+          "avatarId": 1,
+          "playerId": 1171141,
+          "level": "SOLDIER",
+          "cards": null
+        }
+      ],
+      "eventType": "seatInfo",
+      "timestamp": 1599746777270
+    }
+  },
+  {
+    "event": "gameInitData",
+    "params": {
+      "dealerSeatId": 3,
+      "smallBlindSeatId": 5,
+      "bigBlindSeatId": 6,
+      "eventType": "gameInitData",
+      "timestamp": 1599746777366
+    }
+  },
+  {
+    "event": "dealCards",
+    "params": {
+      "seatIndices": [
+        5,
+        6,
+        7,
+        0,
+        3
+      ],
+      "numberOfCards": 2,
+      "eventType": "dealCards",
+      "timestamp": 1599746777367
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746777369
+    }
+  },
+  {
+    "event": "tableChips",
+    "params": {
+      "0": {
+        "seatId": 5,
+        "amount": 1
+      },
+      "1": {
+        "seatId": 6,
+        "amount": 2
+      },
+      "eventType": "tableChips",
+      "timestamp": 1599746777369
+    }
+  },
+  {
+    "event": "playerStateChange",
+    "params": {
+      "seatId": 1,
+      "status": 1,
+      "eventType": "playerStateChange",
+      "timestamp": 1599746778610
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "7",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746779529
+    }
+  },
+  {
+    "event": "playerStateChange",
+    "params": {
+      "seatId": 2,
+      "status": 4,
+      "eventType": "playerStateChange",
+      "timestamp": 1599746779674
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 7,
+        "lastUserTurnAction": "Fold",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "bang555"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746780453
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746780453
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746780453
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "0",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746781612
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 0,
+        "lastUserTurnAction": "Fold",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "dk1db"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746781994
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746781995
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746781995
+    }
+  },
+  {
+    "event": "userJoinGame",
+    "params": {
+      "seatId": 2,
+      "caption": "BB",
+      "userChips": null,
+      "betAmount": 20,
+      "userName": "dgdg",
+      "playerId": 496812,
+      "avatarId": 1,
+      "cards": [
+        "CB"
+      ],
+      "eventType": "userJoinGame",
+      "timestamp": 1599746782048
+    }
+  },
+  {
+    "event": "playerStateChange",
+    "params": {
+      "seatId": 2,
+      "status": 1,
+      "eventType": "playerStateChange",
+      "timestamp": 1599746783215
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "3",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746783729
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 5,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746785348
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 3,
+        "lastUserTurnAction": "Call",
+        "userChips": 72.82,
+        "betAmount": 2,
+        "userName": "rahulmaurya2003"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746785348
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746785348
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746785349
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 3,
+      "betAmount": 2,
+      "eventType": "betChips",
+      "timestamp": 1599746785349
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "5",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746787955
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 6,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746788086
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 5,
+        "lastUserTurnAction": "Call",
+        "userChips": 135.76,
+        "betAmount": 2,
+        "userName": "sunilmeena55"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746788087
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746788087
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746788087
     }
   },
   {
     "event": "betChips",
     "params": {
       "seatId": 5,
-      "betAmount": 40,
+      "betAmount": 2,
       "eventType": "betChips",
-      "timestamp": 1599567105007
+      "timestamp": 1599746788087
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 6,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "Praveendesa"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746790010
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746790010
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746790010
     }
   },
   {
@@ -5782,29 +3490,63 @@ export const mockEvents = [
       "timerName": "TurnTime",
       "time": 15,
       "eventType": "showSpinner",
-      "timestamp": 1599567106116
+      "timestamp": 1599746790063
     }
   },
   {
-    "event": "totalPotInfo",
+    "event": "collectTableChips",
     "params": {
-      "totalPotAmount": 125,
-      "eventType": "totalPotInfo",
-      "timestamp": 1599567107843
+      "eventType": "collectTableChips",
+      "timestamp": 1599746791091
+    }
+  },
+  {
+    "event": "potInfo",
+    "params": {
+      "totalPotAmount": 6,
+      "potAmountList": [
+        6
+      ],
+      "potAmountListRit": null,
+      "eventType": "potInfo",
+      "timestamp": 1599746791093
+    }
+  },
+  {
+    "event": "revealCards",
+    "params": {
+      "cards": [
+        "AS",
+        "JH",
+        "2H"
+      ],
+      "eventType": "revealCards",
+      "timestamp": 1599746791093
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "5",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746792227
     }
   },
   {
     "event": "lastUserTurnDetails",
     "params": {
       "currentUserActionInfo": {
-        "seatId": 6,
-        "lastUserTurnAction": "Call",
-        "userChips": 516.92,
-        "betAmount": 40,
-        "userName": "streetgamer"
+        "seatId": 5,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "sunilmeena55"
       },
       "eventType": "lastUserTurnDetails",
-      "timestamp": 1599567107844
+      "timestamp": 1599746793936
     }
   },
   {
@@ -5813,42 +3555,277 @@ export const mockEvents = [
       "advanceActionId": null,
       "userTurnOptions": {},
       "eventType": "advancePlayerAction",
-      "timestamp": 1599567107844
+      "timestamp": 1599746793936
     }
   },
   {
     "event": "stopSpinner",
     "params": {
       "eventType": "stopSpinner",
-      "timestamp": 1599567107845
+      "timestamp": 1599746793936
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "6",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746796425
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 8,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746797193
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 6,
+        "lastUserTurnAction": "Raise",
+        "userChips": 194,
+        "betAmount": 2,
+        "userName": "Praveendesa"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746797193
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746797193
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746797193
     }
   },
   {
     "event": "betChips",
     "params": {
       "seatId": 6,
-      "betAmount": 40,
+      "betAmount": 2,
       "eventType": "betChips",
-      "timestamp": 1599567107845
+      "timestamp": 1599746797194
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "3",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746798602
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 16,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746800217
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 3,
+        "lastUserTurnAction": "Raise",
+        "userChips": 64.82,
+        "betAmount": 8,
+        "userName": "rahulmaurya2003"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746800218
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746800218
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746800218
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 3,
+      "betAmount": 8,
+      "eventType": "betChips",
+      "timestamp": 1599746800218
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "5",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746804309
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 5,
+        "lastUserTurnAction": "Fold",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "sunilmeena55"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746804373
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746804373
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746804373
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "6",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746806460
+    }
+  },
+  {
+    "event": "playerStateChange",
+    "params": {
+      "seatId": 6,
+      "status": 2,
+      "eventType": "playerStateChange",
+      "timestamp": 1599746814961
+    }
+  },
+  {
+    "event": "playerStateChange",
+    "params": {
+      "seatId": 6,
+      "status": 0,
+      "eventType": "playerStateChange",
+      "timestamp": 1599746820798
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "6",
+      "totalValue": 12,
+      "timerName": "TurnTime",
+      "time": 12,
+      "eventType": "showSpinner",
+      "timestamp": 1599746823928
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 22,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746826628
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 6,
+        "lastUserTurnAction": "Call",
+        "userChips": 188,
+        "betAmount": 8,
+        "userName": "Praveendesa"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746826629
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746826629
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746826629
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 6,
+      "betAmount": 8,
+      "eventType": "betChips",
+      "timestamp": 1599746826629
     }
   },
   {
     "event": "collectTableChips",
     "params": {
       "eventType": "collectTableChips",
-      "timestamp": 1599567108556
+      "timestamp": 1599746827076
     }
   },
   {
     "event": "potInfo",
     "params": {
-      "totalPotAmount": 125,
+      "totalPotAmount": 22,
       "potAmountList": [
-        125
+        22
       ],
       "potAmountListRit": null,
       "eventType": "potInfo",
-      "timestamp": 1599567108556
+      "timestamp": 1599746827077
     }
   },
   {
@@ -5856,33 +3833,624 @@ export const mockEvents = [
     "params": {
       "cards": [
         "AS",
-        "JD",
-        "QH"
+        "JH",
+        "2H",
+        "AC"
       ],
       "eventType": "revealCards",
-      "timestamp": 1599567108557
+      "timestamp": 1599746827078
     }
   },
   {
     "event": "showSpinner",
     "params": {
-      "seatId": "4",
+      "seatId": "6",
       "totalValue": 15,
       "timerName": "TurnTime",
       "time": 15,
       "eventType": "showSpinner",
-      "timestamp": 1599567108946
+      "timestamp": 1599746828177
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 6,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "Praveendesa"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746834313
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746834314
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746834314
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "3",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746835542
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 33,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746838102
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 3,
+        "lastUserTurnAction": "Raise",
+        "userChips": 53.82,
+        "betAmount": 11,
+        "userName": "rahulmaurya2003"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746838102
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746838102
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746838102
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 3,
+      "betAmount": 11,
+      "eventType": "betChips",
+      "timestamp": 1599746838102
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "6",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746839740
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 44,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746842248
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 6,
+        "lastUserTurnAction": "Call",
+        "userChips": 177,
+        "betAmount": 11,
+        "userName": "Praveendesa"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746842249
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746842249
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746842249
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 6,
+      "betAmount": 11,
+      "eventType": "betChips",
+      "timestamp": 1599746842249
+    }
+  },
+  {
+    "event": "collectTableChips",
+    "params": {
+      "eventType": "collectTableChips",
+      "timestamp": 1599746842915
+    }
+  },
+  {
+    "event": "potInfo",
+    "params": {
+      "totalPotAmount": 44,
+      "potAmountList": [
+        44
+      ],
+      "potAmountListRit": null,
+      "eventType": "potInfo",
+      "timestamp": 1599746842915
+    }
+  },
+  {
+    "event": "revealCards",
+    "params": {
+      "cards": [
+        "AS",
+        "JH",
+        "2H",
+        "AC",
+        "5H"
+      ],
+      "eventType": "revealCards",
+      "timestamp": 1599746842916
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "6",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746844215
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 6,
+        "lastUserTurnAction": "Check",
+        "userChips": 0,
+        "betAmount": null,
+        "userName": "Praveendesa"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746846910
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746846910
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746846910
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "3",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746848547
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 66,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746858698
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 3,
+        "lastUserTurnAction": "Raise",
+        "userChips": 31.82,
+        "betAmount": 22,
+        "userName": "rahulmaurya2003"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746858698
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746858699
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746858699
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 3,
+      "betAmount": 22,
+      "eventType": "betChips",
+      "timestamp": 1599746858699
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "6",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746859849
+    }
+  },
+  {
+    "event": "showSpinner",
+    "params": {
+      "seatId": "3",
+      "totalValue": 15,
+      "timerName": "TurnTime",
+      "time": 15,
+      "eventType": "showSpinner",
+      "timestamp": 1599746864104
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "totalPotAmount": 274.82,
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746868549
+    }
+  },
+  {
+    "event": "lastUserTurnDetails",
+    "params": {
+      "currentUserActionInfo": {
+        "seatId": 3,
+        "lastUserTurnAction": "Call",
+        "userChips": 0,
+        "betAmount": 53.82,
+        "userName": "rahulmaurya2003"
+      },
+      "eventType": "lastUserTurnDetails",
+      "timestamp": 1599746868550
+    }
+  },
+  {
+    "event": "advancePlayerAction",
+    "params": {
+      "advanceActionId": null,
+      "userTurnOptions": {},
+      "eventType": "advancePlayerAction",
+      "timestamp": 1599746868550
+    }
+  },
+  {
+    "event": "stopSpinner",
+    "params": {
+      "eventType": "stopSpinner",
+      "timestamp": 1599746868550
+    }
+  },
+  {
+    "event": "betChips",
+    "params": {
+      "seatId": 3,
+      "betAmount": 53.82,
+      "eventType": "betChips",
+      "timestamp": 1599746868550
+    }
+  },
+  {
+    "event": "playerStateChange",
+    "params": {
+      "seatId": 2,
+      "status": 1,
+      "eventType": "playerStateChange",
+      "timestamp": 1599746870128
+    }
+  },
+  {
+    "event": "playerStateChange",
+    "params": {
+      "seatId": 1,
+      "status": 1,
+      "eventType": "playerStateChange",
+      "timestamp": 1599746870426
+    }
+  },
+  {
+    "event": "playerStateChange",
+    "params": {
+      "seatId": 4,
+      "status": 1,
+      "eventType": "playerStateChange",
+      "timestamp": 1599746870427
+    }
+  },
+  {
+    "event": "collectTableChips",
+    "params": {
+      "eventType": "collectTableChips",
+      "timestamp": 1599746870613
+    }
+  },
+  {
+    "event": "winnerBalance",
+    "params": {
+      "0": {
+        "seatId": 3,
+        "amount": 142.7
+      },
+      "eventType": "winnerBalance",
+      "timestamp": 1599746870614
+    }
+  },
+  {
+    "event": "winnerInfo",
+    "params": {
+      "rit": false,
+      "winnerInfo": [
+        {
+          "seatId": 3,
+          "amount": 68.7,
+          "winnerHandInfo": "Full house",
+          "userCards": [
+            "2D",
+            "AD"
+          ],
+          "bestHandCards": [
+            "AS",
+            "2H",
+            "AC"
+          ]
+        }
+      ],
+      "eventType": "winnerInfo",
+      "timestamp": 1599746870615
+    }
+  },
+  {
+    "event": "autoMuckCards",
+    "params": {
+      "0": {
+        "seatId": 6,
+        "cards": [
+          "6H",
+          "AH"
+        ]
+      },
+      "eventType": "autoMuckCards",
+      "timestamp": 1599746870637
+    }
+  },
+  {
+    "event": "resetGameTable",
+    "params": {
+      "userCards": [],
+      "eventType": "resetGameTable",
+      "timestamp": 1599746876349
+    }
+  },
+  {
+    "event": "seatInfo",
+    "params": {
+      "seatInfoDataList": [
+        {
+          "seatId": 6,
+          "betAmount": 122.18,
+          "userName": "Praveendesa",
+          "caption": null,
+          "avatarId": 9,
+          "playerId": 410692,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 7,
+          "betAmount": 19.71,
+          "userName": "bang555",
+          "caption": null,
+          "avatarId": 1,
+          "playerId": 1292007,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 0,
+          "betAmount": 20,
+          "userName": "dk1db",
+          "caption": null,
+          "avatarId": 1,
+          "playerId": 1337476,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 1,
+          "betAmount": 30,
+          "userName": "rahulgarain",
+          "caption": null,
+          "avatarId": 1,
+          "playerId": 1171141,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 2,
+          "betAmount": 18,
+          "userName": "dgdg",
+          "caption": null,
+          "avatarId": 1,
+          "playerId": 496812,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 3,
+          "betAmount": 142.7,
+          "userName": "rahulmaurya2003",
+          "caption": null,
+          "avatarId": 25,
+          "playerId": 1147486,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 4,
+          "betAmount": 22,
+          "userName": "Jigmee23",
+          "caption": null,
+          "avatarId": 1,
+          "playerId": 1548246,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        },
+        {
+          "seatId": 5,
+          "betAmount": 135.76,
+          "userName": "sunilmeena55",
+          "caption": null,
+          "avatarId": 18,
+          "playerId": 702387,
+          "level": "SOLDIER",
+          "cards": [
+            "CB",
+            "CB"
+          ]
+        }
+      ],
+      "eventType": "seatInfo",
+      "timestamp": 1599746877414
+    }
+  },
+  {
+    "event": "gameInitData",
+    "params": {
+      "dealerSeatId": 5,
+      "smallBlindSeatId": 6,
+      "bigBlindSeatId": 7,
+      "eventType": "gameInitData",
+      "timestamp": 1599746877531
+    }
+  },
+  {
+    "event": "dealCards",
+    "params": {
+      "seatIndices": [
+        6,
+        7,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "numberOfCards": 2,
+      "eventType": "dealCards",
+      "timestamp": 1599746877531
+    }
+  },
+  {
+    "event": "totalPotInfo",
+    "params": {
+      "eventType": "totalPotInfo",
+      "timestamp": 1599746877532
+    }
+  },
+  {
+    "event": "tableChips",
+    "params": {
+      "0": {
+        "seatId": 6,
+        "amount": 1
+      },
+      "1": {
+        "seatId": 7,
+        "amount": 2
+      },
+      "eventType": "tableChips",
+      "timestamp": 1599746877532
     }
   }
 ]
-
-export const mockChipsEvents = mockEvents.filter(el => [
-  'tableChips',
-  'betChips',
-  'collectTableChips',
-  'resetGameTable',
-  'potInfo',
-  'totalPotInfo',
-  'winnerBalance',
-  'winnerInfo'
-].includes(el.event))

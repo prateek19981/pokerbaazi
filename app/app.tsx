@@ -82,16 +82,18 @@ const App: React.FunctionComponent = observer(() => {
       await setupRootStore(setRootStore)
     })()
 
-    return () => {
-      rootStore && rootStore.removeAppStateListener()
+    return async () => {
+      rootStore && (await rootStore.removeAppStateListener())
     }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Init #2: thigs that depend on the root store
   useEffect(() => {
     if (rootStore && rootStore.AuthDetails) {
-      rootStore.AuthDetails.check()
-      rootStore.addAppStateListener()
+      (async () => {
+        await rootStore.AuthDetails.check()
+        await rootStore.addAppStateListener()
+      })()
     }
   }, [rootStore])
 
@@ -117,8 +119,8 @@ const App: React.FunctionComponent = observer(() => {
             initialState={initialNavigationState}
             onStateChange={onNavigationStateChange}
           />
-          <LobbyReconnectingLoader type = {'app'}/>
-          <AppUpdate/>
+          <LobbyReconnectingLoader type={'app'} />
+          <AppUpdate />
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

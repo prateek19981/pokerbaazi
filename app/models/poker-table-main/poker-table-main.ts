@@ -18,11 +18,11 @@ export const pokerTableMainActions = self => {
     }
   }
 
-  const checkTableConnection = () => {
+  const checkTableConnection = flow(function*() {
     self.OpenTables.forEach(async table => {
       await table.reconnectTable()
     })
-  }
+  })
 
   const setActiveGameTableIndex = index => {
     self.activeTableIndex = index
@@ -43,9 +43,28 @@ export const pokerTableMainActions = self => {
     }
   }
 
+  const joinTable = flow(function*(
+    roomId: number,
+    tournamentId: number,
+    serverId: number,
+    lobbyId: number,
+    gameType: number,
+  ) {
+    yield self.checkTableConnection()
+    if (self.openTablesLength < 3) {
+      self.addTabsOnGameTable()
+      console.log('joinTable')
+      const tableIndex = self.openTablesLength ? self.openTablesLength - 1 : 0
+      yield self
+        .getOpenTable(tableIndex)
+        .createGameTableConnection(roomId, tournamentId, serverId, lobbyId, gameType, tableIndex)
+    }
+  })
+
   return {
     resetGameTables,
     checkTableConnection,
+    joinTable,
     setActiveGameTableIndex,
     addTabsOnGameTable,
     removeOpenTables,

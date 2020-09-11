@@ -99,10 +99,16 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
       points.initialize(8, 500)
       points.shiftSeats(0, 0, 0)
+      points.shiftPoint(0, points.timing[0])
+      points.shiftPoint(1, points.winner[0])
+      points.shiftPoint(6, points.winner[1])
+      points.shiftPoint(1, points.winner[2])
+      points.shiftPoint(0, points.dealer[0])
+      points.shiftPoint(0, points.dealer[1])
 
-      setReady(true)
       setSeats(8)
       setCards(8)
+      setReady(true)
 
     }
   }, [points, ready])
@@ -247,42 +253,48 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'Deal Cards'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.dealCards(0, [1, 7, 3, 4, 5], 2, {
+                onPress={() => dealCardsRef.dealCards(0, [1, 7, 3, 4, 5], 2, [{
                   seatId: 1,
-                  cards: ['3S', '4S']
-                })}
+                  userCards: ['3S', '4S']
+                }])}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'Dealt 50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.dealCards(1250, [1, 7, 3, 4, 5], 2, {
+                onPress={() => dealCardsRef.dealCards(1250, [0, 1, 7, 2, 6, 3, 4, 5], 2, [{
                   seatId: 1,
-                  cards: ['3S', '4S']
-                })}
+                  userCards: ['3S', '4S']
+                }])}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'Open'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.openCards(0, 4, ['3S', '4S'])}
+                onPress={() => dealCardsRef.openCards(0, [{
+                  seatId: 7,
+                  bestHandCards: ['3S'],
+                  userCards: ['3S', '4S']
+                }])}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'Open 50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.openCards(250, 7, ['3S', '4S'])}
+                onPress={() => dealCardsRef.openCards(250, [{
+                  seatId: 7,
+                  userCards: ['3S', '4S']
+                }])}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
-
               <Button
-                title={'highlight'}
+                title={'remove'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.highlightCards(0, 1, ['3S', '4S'])}
+                onPress={() => dealCardsRef.removeCards(0, 3)}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />

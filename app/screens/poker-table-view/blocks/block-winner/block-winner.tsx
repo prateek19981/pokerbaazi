@@ -119,7 +119,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
       extrapolate: 'clamp'
     }))
 
-    const translateY = Animated.multiply(animatedValue, 50)
+    const translateY = Animated.multiply(animatedValue, -50)
 
     return [
       { scale: animatedValue },
@@ -224,7 +224,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
       amount: {
         current: null
       }
-    })), [points])
+    })), [points.winner])
 
   const reset = () => {
     metadata.forEach((meta) => {

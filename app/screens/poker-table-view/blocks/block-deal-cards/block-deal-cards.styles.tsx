@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     left: -15 * Device.tableScale + Device.tableWidth / 2,
     top: -10 * Device.tableScale + Device.tableHeight / 2,
-    zIndex: 1.3,
+    zIndex: 5,
   } as ViewStyle,
   Highlight: {
     marginLeft: -2,

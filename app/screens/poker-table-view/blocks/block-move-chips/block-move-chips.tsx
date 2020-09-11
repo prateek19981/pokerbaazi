@@ -13,6 +13,11 @@ const chipsSteps = {
   WIN: 1150
 }
 
+const chipsBumpSteps = {
+  START: 0,
+  BUMP: 50,
+}
+
 const potsSteps = {
   HIDDEN: 0,
   ACTIVE: 200,
@@ -129,6 +134,7 @@ const Chip: React.FunctionComponent<ChipProps> = memo((props: ChipProps) => {
   const {
     point,
     pointPot,
+    animatedBump,
     animatedValue,
     amount,
   } = props
@@ -161,6 +167,13 @@ const Chip: React.FunctionComponent<ChipProps> = memo((props: ChipProps) => {
           translateY: interpolate(animatedChipMoving, {
             inputRange: [0, 1],
             outputRange: [point.y, pointPot.y],
+          }),
+        },
+        {
+          scale: animatedBump.interpolate({
+            inputRange: [chipsBumpSteps.START, chipsBumpSteps.BUMP],
+            outputRange: [1, 1.4],
+            extrapolate: 'clamp',
           }),
         },
       ],
@@ -308,6 +321,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
   const [chipsAmounts, setChipsAmounts] = useState(initialChips)
 
   const animatedChips = useRef(initialChips.map(() => new Value(0))).current
+  const animatedChipsBump = useRef(initialChips.map(() => new Value(0))).current
   const animatedPots = useRef(initialPots.map((_, i) =>
     new Value(i === 0 ? potsSteps.ACTIVE : potsSteps.HIDDEN))
   ).current
@@ -331,39 +345,77 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
   const betChips = (time, chips = []) => {
     const newAmounts = [...chipsAmounts]
 
-    const currentAnimatedChips = chips.map(({ seatId, amount }) => {
+    const currentChips = {
+      update: [],
+      create: []
+    }
+
+    chips.forEach(({ seatId, amount }) => {
+      if (chipsAmounts[seatId] && chipsAmounts[seatId] !== amount) {
+        currentChips.update.push(animatedChipsBump[seatId])
+      } else {
+        currentChips.create.push(animatedChips[seatId])
+      }
+
       newAmounts[seatId] = amount
-      return animatedChips[seatId]
     })
 
     setChipsAmounts(newAmounts)
 
-    animationRequests.clear('bet')
-
-    if (isNumber(time) && time < chipsSteps.BET) {
+    if (isNumber(time) && currentChips.update.length && time < chipsBumpSteps.BUMP * 2) {
       if (time) {
-        currentAnimatedChips.forEach(value => { value.setValue(time) })
+        currentChips.update.forEach(value => {
+          value.setValue(chipsBumpSteps.BUMP > time ? time : time - chipsBumpSteps.BUMP)
+        })
       }
-      animationRequests.create('bet', () => {
-        !!onBetAnimationStart && onBetAnimationStart()
-
-        animations.bet = Animated.parallel(currentAnimatedChips.map(value => (
-          Animated.timing(value, {
-            toValue: chipsSteps.BET,
-            duration: chipsSteps.BET - time,
-            useNativeDriver: true,
-          })
+      animationRequests.create('updateChips', () => {
+        Animated.parallel(currentChips.update.map(value => (
+          Animated.sequence([
+            Animated.timing(value, {
+              toValue: chipsBumpSteps.BUMP,
+              duration: chipsBumpSteps.BUMP - time > 0 ? chipsBumpSteps.BUMP - time : 0,
+              useNativeDriver: true,
+            }),
+            Animated.timing(value, {
+              toValue: chipsBumpSteps.START,
+              duration: time - chipsBumpSteps.BUMP < 0
+                ? chipsBumpSteps.BUMP * 2 - time : chipsBumpSteps.BUMP,
+              useNativeDriver: true,
+            })
+          ])
         ))).start(() => {
-          animationRequests.clear('bet')
-          animations.bet = null
-          !!onBetAnimationEnd && onBetAnimationEnd()
+          animationRequests.clear('updateChips')
         })
       })
-    } else {
-      currentAnimatedChips.forEach(value => {
-        value.setValue(chipsSteps.BET)
-      })
     }
+
+    if (currentChips.create.length) {
+      if (isNumber(time) && time < chipsSteps.BET) {
+        if (time) {
+          currentChips.create.forEach(value => { value.setValue(time) })
+        }
+        animationRequests.create('bet', () => {
+          !!onBetAnimationStart && onBetAnimationStart()
+
+          animations.bet = Animated.parallel(currentChips.create.map(value => (
+            Animated.timing(value, {
+              toValue: chipsSteps.BET,
+              duration: chipsSteps.BET - time,
+              useNativeDriver: true,
+            })
+          ))).start(() => {
+            animationRequests.clear('bet')
+            animations.bet = null
+            !!onBetAnimationEnd && onBetAnimationEnd()
+          })
+        })
+      } else {
+        currentChips.create.forEach(value => {
+          value.setValue(chipsSteps.BET)
+        })
+      }
+    }
+
   }
 
   const collectChips = (time) => {
@@ -375,13 +427,14 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
     const fromValue = chipsSteps.BET
     const toValue = chipsSteps.COLLECTION
 
+    const chips = []
+    chipsAmounts.forEach((amount, index) => {
+      if (amount) {
+        chips.push(animatedChips[index])
+      }
+    })
+
     if (isNumber(time) && time < toValue - fromValue) {
-      const chips = []
-      chipsAmounts.forEach((amount, index) => {
-        if (amount) {
-          chips.push(animatedChips[index])
-        }
-      })
 
       if (time) {
         chips.forEach((value) => {
@@ -398,12 +451,11 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
           easing: Easing.out(Easing.ease)
         })
       ))).start(() => {
-        resetChips()
         animations.collect = null
         !!onCollectAnimationEnd && onCollectAnimationEnd()
       })
     } else {
-      resetChips()
+      chips.forEach(value => value.setValue(toValue))
     }
   }
 
@@ -411,7 +463,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
     const newChipsAmounts = [...chipsAmounts]
 
     const currentAnimatedChips = chips.map(({ seatId, amount }) => {
-      newChipsAmounts[seatId] = amount
+      newChipsAmounts[seatId] = amount + chipsAmounts[seatId]
       return animatedChips[seatId]
     })
 
@@ -541,10 +593,12 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
 
         animations.pot = Animated.sequence(arr).start(() => {
           animations.pot = null
+          animatedChips.forEach(value => value.setValue(0))
           animationRequests.clear('stack')
         })
       })
     } else {
+      animatedChips.forEach(value => value.setValue(0))
       currentAnimatedPots.create.forEach(value => value.setValue(potsSteps.ACTIVE))
       currentAnimatedPots.remove.forEach(value => value.setValue(potsSteps.HIDDEN))
     }
@@ -636,6 +690,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
   const chipsComponents = useMemo(() => animatedChips.map((animatedValue, index) => {
     const point = userAnimatedPoints[index] || pointDefault
     const amount = chipsAmounts[index] || 0
+    const animatedBump = animatedChipsBump[index]
 
     return (
       <Chip
@@ -643,6 +698,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
         point={point}
         pointPot={bankAnimatedPoint}
         animatedValue={animatedValue}
+        animatedBump={animatedBump}
         amount={amount}
       />
     )

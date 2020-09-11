@@ -10,6 +10,7 @@ import { styles } from './poker-table-view.styles'
 import { useGameModals } from './import/use-game-modals'
 import { useGamePoints } from './import/use-game-points'
 import { useGameTests } from './import/use-game-tests'
+import { useGameTestCase } from './import/use-game-tests-case'
 
 import {
   BlockDealCards,
@@ -45,9 +46,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const points = useGamePoints(table.isDomReady, tableTabIndex)
   const modals = useGameModals(table.isDomReady, tableTabIndex)
   const tests = useGameTests(table, points, modals)
+  const testsCase = useGameTestCase(200)
 
   const onTableEvent = useCallback((event, params) => {
-
+    testsCase.eventListener(event, params)
     // console.log('Calling onTableEvent()')
 
     // - seatInfo
@@ -83,10 +85,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     // console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
 
     const time = Date.now() - params.timestamp
-
     if (event === 'seatInfo') {
-
-      const seatIds = params.seatInfoDataList.map((user) => user.seatId)
       const seatInfo = params.seatInfoDataList
 
       seatInfo.forEach((user) => {
@@ -98,28 +97,34 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
 
     if (event === 'showStaticBackCards') {
-      // const cardsCount = params.seatIndices.length * params.numberOfCards
-      // blocks.dealCards.current.dealCards(0, params.seatIndices, params.numberOfCards)
+      const duration = 200
+      const cardsCount = params.seatIndices.length * params.numberOfCards
+      blocks.dealCards.current.dealCards(cardsCount * duration, Array.from(params.seatIndices), 2)
     }
     if (event === 'winnerInfo') {
-      params.winnerInfo.forEach(winner => {
-        // console.log('openCards', winner)
-        blocks.dealCards.current &&
-        blocks.dealCards.current.openCards(0, winner.seatId, winner.userCards)
-      })
+      blocks.dealCards.current &&
+      blocks.dealCards.current.openCards(0, params.winnerInfo)
     }
     if (event === 'leaveSeat') {
       blocks.dealCards.current &&
       blocks.dealCards.current.removeCards(0, params.seatId)
+      blocks.playerImage.current &&
+      blocks.playerImage.current.setUser(0, params.seatId, null)
+      blocks.playerBadge.current &&
+      blocks.playerBadge.current.setUser(0, params.seatId, null)
+      // seatId
     }
     if (event === 'resetGameTable') {
       blocks.dealCards.current &&
       blocks.dealCards.current.resetCards()
+      points.playerImages.forEach((_, seatId) => {
+        blocks.playerImage.current.setStatus(time, seatId, 'none')
+        blocks.playerBadge.current.setStatus(time, seatId, 'none')
+        blocks.playerBadge.current.setTurn(time, seatId, 'none')
+      })
     }
 
     if (event === 'dealCards') {
-      console.log('dealCards')
-      // Прилетают карты на fold
       blocks.dealCards.current.dealCards(0, params.seatIndices, params.numberOfCards)
     }
 
@@ -143,7 +148,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         return null
       }
       const status = getCaption(params.status)
-      // console.log('playerStateChange', params.seatId, status, params)
       blocks.playerImage.current &&
       blocks.playerImage.current.setStatus(time, params.seatId, status)
       blocks.playerBadge.current &&
@@ -161,7 +165,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         blocks.playerBadge.current &&
         blocks.playerBadge.current.setStatus(time, info.seatId, 'fold')
         blocks.dealCards.current &&
-        blocks.dealCards.current.removeCards(time, info.seatId)
+        blocks.dealCards.current.removeCards(0, info.seatId)
       }
     }
 
@@ -229,7 +233,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         }
         break
       case 'staticTableCards':
-        // blocks.openCards.current.openCards(null, params.cards)
+        blocks.openCards.current.openCards(null, params.cards)
         break
       case 'revealCards':
         blocks.openCards.current.openCards(0, params.cards)
@@ -268,7 +272,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       table.setDomReady(true)
       table.attachEventHandler(onTableEvent)
-
+      // testsCase.addCallBack(onTableEvent)
     }
 
   }, [table.isConnected, table.isInitialized, table.isDomReady]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -327,6 +331,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       {table.isTableReady && modals.renderModals()}
 
       {table.isTableReady && tests.renderButtons()}
+      {table.isTableReady && testsCase.renderButtons()}
 
     </View>
   )
