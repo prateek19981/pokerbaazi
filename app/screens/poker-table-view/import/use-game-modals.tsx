@@ -66,10 +66,14 @@ export const useGameModals = function(ready, index) {
         }
       }
     }
-    const tableConnector = table.tableConnector
-    tableConnector.on('showSpinner', userActionDataListener)
+    const tableEventEmitter = table.tableEventEmitter
+    tableEventEmitter
+      .on('showSpinner', userActionDataListener)
+      .on('winnerInfo', hideUserActions)
     return () => {
-      tableConnector.removeAllListeners('showSpinner')
+      tableEventEmitter
+        .removeListener('showSpinner', userActionDataListener)
+        .removeListener('winnerInfo', hideUserActions)
     }
   }, [])
 

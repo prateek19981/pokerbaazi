@@ -304,8 +304,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }
 
   useEffect(() => {
-    if (table.isSeated) {
-      points.shiftSeats(table.seatId, 0, 500)
+    if (table.isSeated && table.seatId >= 0) {
+      points.shiftSeats && points.shiftSeats(table.seatId, 0, 500)
     }
   }, [table.isSeated])
 
