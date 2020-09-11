@@ -29,7 +29,7 @@ export interface PokerTableViewProps {
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
   const { tableTabIndex } = props
-  const currentSeatInfo = useRef([]).current
+  const currentSeatInfo = useRef([])
 
   const blocks = {
     dealCards: useRef(null),
@@ -89,9 +89,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       const time = Date.now() - params.timestamp
       if (event === 'seatInfo') {
         const seatInfo = params.seatInfoDataList
-        currentSeatInfo.length = 0
+        currentSeatInfo.current.length = 0
         seatInfo.forEach(user => {
-          currentSeatInfo.push(user)
+          currentSeatInfo.current.push(user)
           blocks.playerImage.current && blocks.playerImage.current.setUser(null, user.seatId, user)
           blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, user.seatId, user)
         })
@@ -109,6 +109,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
         blocks.playerImage.current && blocks.playerImage.current.setUser(0, params.seatId, null)
         blocks.playerBadge.current && blocks.playerBadge.current.setUser(0, params.seatId, null)
+        currentSeatInfo.current = currentSeatInfo.current.filter(user => user.seatId !== params.seatId)
         // seatId
       }
       if (event === 'resetGameTable') {
@@ -131,6 +132,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       if (event === 'userJoinGame') {
         blocks.playerImage.current && blocks.playerImage.current.setUser(time, params.seatId, params)
         blocks.playerBadge.current && blocks.playerBadge.current.setUser(time, params.seatId, params)
+        currentSeatInfo.current.push(params)
       }
 
       if (event === 'playerStateChange') {
@@ -278,7 +280,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       //   seatId
       // })
     } else {
-      const seatInfo = currentSeatInfo.find(user => user.seatId === seatId)
+      const seatInfo = currentSeatInfo.current.find(user => user.seatId === seatId)
       if (!seatInfo) {
         if (!table.isSeated) {
           store.PokerModals.setShowBuyIn({
