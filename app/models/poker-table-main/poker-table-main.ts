@@ -50,14 +50,22 @@ export const pokerTableMainActions = self => {
     lobbyId: number,
     gameType: number,
   ) {
+    let flag = true
     yield self.checkTableConnection()
     if (self.openTablesLength < 3) {
-      self.addTabsOnGameTable()
-      console.log('joinTable')
-      const tableIndex = self.openTablesLength ? self.openTablesLength - 1 : 0
-      yield self
-        .getOpenTable(tableIndex)
-        .createGameTableConnection(roomId, tournamentId, serverId, lobbyId, gameType, tableIndex)
+      for (let i = 0; i < self.openTablesLength; i++) {
+        if (self.getOpenTable(i).roomId === roomId) {
+          flag = false
+          break
+        }
+      }
+      if (flag) {
+        self.addTabsOnGameTable()
+        const tableIndex = self.openTablesLength ? self.openTablesLength - 1 : 0
+        yield self
+          .getOpenTable(tableIndex)
+          .createGameTableConnection(roomId, tournamentId, serverId, lobbyId, gameType, tableIndex)
+      }
     }
   })
 
