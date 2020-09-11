@@ -12,7 +12,7 @@ const DURATION = 5000
 
 const DEFAULT_PARTICLE_COUNT = 30
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
-
+const random = (min, max) => Math.round( min - 0.5 + Math.random() * (max - min + 1))
 const Winner: React.FunctionComponent<any> = memo((props) => {
   const { particleCount = DEFAULT_PARTICLE_COUNT, visible, amount, point } = props
 
@@ -50,12 +50,13 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
     })
   }), [visible])
 
+
   const particles = useMemo(() => {
     const result = []
     for (let i = 0; i < particleCount; i++) {
       const particleImage = images.stars[Math.floor(Math.random() * images.stars.length)]
-      const particleDelay = Math.random() * MAX_RANGE * 0.2
-      const particleInterval = Math.random() * MAX_RANGE * 0.8
+      const particleDelay = Math.random() * MAX_RANGE * 0.1
+      const particleInterval = random(MAX_RANGE * 0.1, MAX_RANGE * 0.9)
       const particleAngle = Math.random() * Math.PI * 2
       const particleMinRadius = Math.random() * 25
       const particleMaxRadius = Math.random() * 80
