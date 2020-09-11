@@ -23,9 +23,12 @@ export const PokerTableSettingsModel = types
   }))
   .views(self => ({
     getRaisePresetLabels() {
-      const flop = self.table.flopValue
-      if (flop === 'preFlop') return self.preFlopLabels.map(ele => ele + 'BB')
-      else return self.postFlopLabels.map(ele => ele + '%')
+      if (self.table) {
+        const flop = self.table.flopValue
+        if (flop === 'preFlop') return self.preFlopLabels.map(ele => ele + 'BB')
+        else return self.postFlopLabels.map(ele => ele + '%')
+      }
+      return []
     },
 
     get raiseValue() {

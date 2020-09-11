@@ -158,9 +158,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       <PokerModalBuyIn />
 
-      <PokerModalOpponent/>
+      <PokerModalOpponent />
 
-      <PokerModalGameTableStats/>
+      <PokerModalGameTableStats />
 
       <PokerModalSettings />
     </View>
@@ -225,10 +225,6 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
     ]
   }, [position])
 
-  const table =
-    store.PokerTableMain.openTablesLength - 1 >= state.index && (store.PokerTableMain.getOpenTable(state.index) || null)
-  const tableCards = table && table.userCards.length > 0 && table.userCards
-
   return (
     <View style={styles.PokerTableTabs}>
       {state.routes.map((route, index) => {
@@ -242,6 +238,10 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
               inputRange: range,
               outputRange: range.map(i => (i === index ? 1 : 0)),
             })
+
+        const table =
+          store.PokerTableMain.openTablesLength - 1 >= index && (store.PokerTableMain.getOpenTable(index) || null)
+        const tableCards = table && table.userCards.length > 0 && table.userCards
 
         return (
           <TouchableOpacity
@@ -265,7 +265,7 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
               resizeMode={'contain'}
             />
 
-            {table.isUserTurn && (
+            {table.tableTabTimer && table.index !== state.index && (
               <View style={styles.UserTurnNotification}>
                 <Text style={styles.Exclamation}>!</Text>
               </View>

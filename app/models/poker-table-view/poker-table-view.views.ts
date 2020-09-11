@@ -1,8 +1,9 @@
-// TODO: Rename this file
-
 export const pokerTableViews = self => ({
   get tableConnector() {
+    // if (self.roomId !== 0) {
     return self.env.lobbyConnector.getTableConnector(self.roomId, self.tournamentId, self.serverId, self.lobbyId)
+    // }
+    // return null
   },
 
   get isTableReady() {
