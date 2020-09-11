@@ -77,6 +77,14 @@ export const PokerModalBuyIn: Component = observer(() => {
     }
   }
 
+  const onPressBuyIn = async () => {
+    try {
+      await table.joinGame(store.PokerModals.showBuyIn.seatId, +sliderContent, itemsList[1].isActive)
+      resetTimer()
+    } catch (error) {
+      console.error('Error at joinPlayerHandler: ', error)
+    }
+  }
   useEffect(() => {
     if (reserveTimer && !isLoading) {
       let countDown = reserveTimer
@@ -109,14 +117,11 @@ export const PokerModalBuyIn: Component = observer(() => {
     })()
   }, [store.PokerModals.showBuyIn.isVisible])
 
-  const onPressBuyIn = async () => {
-    try {
-      await table.joinGame(store.PokerModals.showBuyIn.seatId, +sliderContent, itemsList[1].isActive)
+  useEffect(() => {
+    return () => {
       resetTimer()
-    } catch (error) {
-      console.error('Error at joinPlayerHandler: ', error)
     }
-  }
+  }, [])
 
   return (
     <SwipeModal
