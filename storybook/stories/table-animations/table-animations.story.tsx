@@ -74,7 +74,7 @@ const userInfo = {
 }
 
 const statuses = ['none', 'sitOut', 'disconnected', 'WaitForBB']
-const turns = ['none', 'call', 'fold', 'raise', 'allin']
+const turns = ['none', 'call', 'check', 'fold', 'raise', 'allin']
 
 storiesOf('Poker Story', module).add('Table Animations', () => {
   const chipRef = useRef(null)

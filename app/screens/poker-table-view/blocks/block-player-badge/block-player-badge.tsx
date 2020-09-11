@@ -66,6 +66,9 @@ const turnsData = [{
   title: 'Raise',
   value: 'raise',
 }, {
+  title: 'Check',
+  value: 'check',
+}, {
   title: 'All in',
   value: 'allin',
 }]
