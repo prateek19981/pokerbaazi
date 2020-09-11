@@ -123,9 +123,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     winnerRefs.current.start(
       0,
       [
-        { seatId: 1, amount: 100 },
-        { seatId: 2, amount: 200 },
-        { seatId: 4, amount: 400 },
+        { seatId: 1, profit: 100 },
+        // { seatId: 2, profit: 200 },
+        // { seatId: 4, profit: 400 },
       ]
     )
   }

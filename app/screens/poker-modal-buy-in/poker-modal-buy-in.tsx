@@ -97,7 +97,7 @@ export const PokerModalBuyIn: Component = observer(() => {
     if (!store.PokerModals.showBuyIn.isVisible) {
       resetTimer()
     } else {
-      ;(async () => {
+      (async () => {
         await table.reserveSeat(store.PokerModals.showBuyIn.seatId, true)
       })()
     }
