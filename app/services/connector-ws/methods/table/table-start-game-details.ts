@@ -63,6 +63,10 @@ const getSeatIndices = res => {
   return { seatIndices: indices, numberOfCards: getNumberOfCards(1), userCards: cards, currentUserSeatId: seatId }
 }
 
+const flopValueHandler = response => {
+  return { flopValue: 'preFlop' }
+}
+
 export default {
   triggerAction: 'StartGameResponse',
   responseHandlers: [
@@ -73,6 +77,10 @@ export default {
     {
       processMethod: getSeatIndices,
       mobxEventName: 'dealCards',
+    },
+    {
+      processMethod: flopValueHandler,
+      mobxEventName: 'flopValue',
     },
   ],
 }

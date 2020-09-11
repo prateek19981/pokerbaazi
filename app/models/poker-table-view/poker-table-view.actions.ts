@@ -48,6 +48,7 @@ export const pokerTableViewActions = self => {
     if (!data) return
     try {
       for (const [key, value] of Object.entries(data)) {
+        if (key === 'totalPotAmount' && !value) continue
         self[key] = value
       }
     } catch (err) {

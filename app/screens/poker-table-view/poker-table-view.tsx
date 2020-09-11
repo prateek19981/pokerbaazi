@@ -29,6 +29,7 @@ export interface PokerTableViewProps {
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
   const { tableTabIndex } = props
+  const currentSeatInfo = useRef([]).current
 
   const blocks = {
     dealCards: useRef(null),
@@ -88,8 +89,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       const time = Date.now() - params.timestamp
       if (event === 'seatInfo') {
         const seatInfo = params.seatInfoDataList
-
+        currentSeatInfo.length = 0
         seatInfo.forEach(user => {
+          currentSeatInfo.push(user)
           blocks.playerImage.current && blocks.playerImage.current.setUser(null, user.seatId, user)
           blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, user.seatId, user)
         })
@@ -266,6 +268,38 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       requestAnimationFrame(() => table.executeEventQueue())
     }
   }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
+  const onPlayerImagePress = (seatId) => {
+    if (seatId === table.seatId) {
+      console.log("Open User Modal")
+      // store.PokerModals.setShowOpponentModal({
+      //   tableId: table.roomId + '',
+      //   isOpponent: false,
+      //   isVisible: true,
+      //   seatId
+      // })
+    } else {
+      const seatInfo = currentSeatInfo.find(user => user.seatId === seatId)
+      if (!seatInfo) {
+        if (!table.isSeated) {
+          store.PokerModals.setShowBuyIn({
+            tableId: table.roomId,
+            isVisible: true,
+            seatId,
+
+          })
+        }
+      } else {
+        store.PokerModals.setShowOpponentModal({
+          tableId: table.roomId + '',
+          isOpponent: true,
+          isVisible: true,
+          playerInfo: seatInfo,
+          seatId
+        })
+      }
+    }
+
+  }
 
   const renderGameBlocks = useCallback(() => {
     return (
@@ -273,7 +307,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         <BlockMoveChips ref={blocks.moveChips} points={points} />
         <BlockOpenCards ref={blocks.openCards} />
         <BlockWinner ref={blocks.winner} points={points} />
-        <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={key => {}} />
+        <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} />
         <BlockTiming ref={blocks.timing} points={points} />
         <BlockPlayerBadge ref={blocks.playerBadge} points={points} />
         <BlockDealCards

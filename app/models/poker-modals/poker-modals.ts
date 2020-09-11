@@ -1,11 +1,17 @@
 import { types } from 'mobx-state-tree'
+import { PokerTableSettingsModel } from './poker-table-settings'
 
-const EmptyModel = types.model('EmptyModel').props(({}))
+const EmptyModel = types.model('EmptyModel').props({})
 const OpponentModalModel = types.model('PlayersCount').props({
   tableId: '',
   seatId: -1,
   isOpponent: false,
   isVisible: false,
+  playerInfo: types.frozen({
+    userName: '',
+    level: '',
+    avatarId: 0
+  })
 })
 
 const BuyInModalModel = types.model('GamePokerModalsCommon').props({
@@ -20,8 +26,9 @@ const GamePokerModalsCommonModel = types.model('GamePokerModalsCommon').props({
 })
 
 export const PokerModalsModel = types
-  .model('GamePokerModals')
+  .model('PokerModals')
   .props({
+    pokerTableSettings: types.optional(PokerTableSettingsModel, {}),
     showThemeSettings: types.maybeNull(EmptyModel),
     showTableSettings: types.maybeNull(EmptyModel),
     showTopup: types.maybeNull(EmptyModel),
@@ -29,8 +36,12 @@ export const PokerModalsModel = types
     showGameStats: types.optional(GamePokerModalsCommonModel, {}),
     showBuyIn: types.optional(BuyInModalModel, {}),
   })
+  .views(self => ({
+    get getPokerTableSettings() {
+      return self.pokerTableSettings
+    },
+  }))
   .actions(self => ({
-
     setShowOpponentModal(value) {
       if (value) {
         self.showOpponentModal = {
@@ -38,6 +49,7 @@ export const PokerModalsModel = types
           seatId: value.seatId,
           isOpponent: value.isOpponent,
           isVisible: value.isVisible,
+          playerInfo: value.playerInfo
         }
       } else {
         self.showOpponentModal = {
@@ -45,6 +57,11 @@ export const PokerModalsModel = types
           seatId: -1,
           isOpponent: null,
           isVisible: false,
+          playerInfo: {
+            userName: '',
+            level: '',
+            avatarId: 0
+          }
         }
       }
     },

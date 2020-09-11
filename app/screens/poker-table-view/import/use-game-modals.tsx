@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useStores } from '@models'
 
 import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-modal-player-action'
@@ -6,11 +6,17 @@ import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-ac
 import { PokerModalBuyIn } from '../../poker-modal-buy-in/poker-modal-buy-in'
 import { View } from 'react-native'
 import { Storage } from '@utils'
+import { PokerModalGameTableStats, PokerModalOpponent } from '@screens'
 
 const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
 
 export const useGameModals = function(ready, index) {
   const store = useStores()
+
+  useEffect(() => {
+    // const tableConnector = store.PokerTableMain.getOpenTable(index).tableConnector
+    // tableConnector.on('showSpinner')
+  }, [])
 
   const [isBuyInVisible, setBuyInVisible] = useState(false)
   const userActionMain = useRef(null)
@@ -20,7 +26,7 @@ export const useGameModals = function(ready, index) {
     store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 0 })
   }
 
-  const shoMainActions = () => {
+  const showMainActions = () => {
     userActionRaise.current.start(false)
     userActionMain.current.setData(250, true, false, true)
     userActionMain.current.start(true)
@@ -33,23 +39,13 @@ export const useGameModals = function(ready, index) {
   }
 
   const testUserTurnModal = () => {
-    shoMainActions()
+    showMainActions()
   }
   const renderModals = () => (
     <>
-      <PokerModalPlayerAction
-        ref={userActionMain}
-        tableIndex={index}
-        onRaisePress={showRaiseActions}
-      />
+      <PokerModalPlayerAction ref={userActionMain} tableIndex={index} onRaisePress={showRaiseActions} />
 
-      <PokerModalPlayerRaiseAction
-        ref={userActionRaise}
-        tableIndex={index}
-        onCloseModal={shoMainActions}
-      />
-
-      <PokerModalBuyIn />
+      <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />
 
     </>
   )
@@ -59,5 +55,4 @@ export const useGameModals = function(ready, index) {
     testUserTurnModal,
     renderModals,
   }
-
 }

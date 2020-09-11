@@ -50,7 +50,7 @@ export const PokerModalOpponent: Component = observer(() => {
   const [headerActive, setHeaderActive] = useState('stats')
   const [colorActive, setColorActive] = useState('0')
   const [inputPopup, setInputPopup] = useState(false)
-  const [playerNote, setPlayerNotes] = useState('')
+  const [playerNote, setPlayerNote] = useState('')
   const store = useStores()
 
   const [playerData, setPlayerData] = useState({
@@ -60,46 +60,43 @@ export const PokerModalOpponent: Component = observer(() => {
     isOpponent: false,
   })
 
-  const gameTable = store.PokerTableMain.activeTable
-  const playerNotes = gameTable && gameTable.playerNotes
+  const table = store.PokerTableMain.activeTable
+  const playerNotes = table && table.playerNotes
 
   const { userNickName, userLevelText, avatarId, isOpponent } = playerData
 
-  const opponentHandler = useCallback(() => {
-    if (playerNotes && playerNotes[userNickName]) {
-      setPlayerNotes(playerNotes[userNickName].message)
-      setColorActive(playerNotes[userNickName].color)
-    }
-  }, [playerNotes, userNickName])
-
   useEffect(() => {
-    // store.PokerModals.showOpponentModal.isOpponent && opponentHandler()
-    // if (store.PokerModals.showOpponentModal.isOpponent) {
-    //   const player =
-    //     gameTable && gameTable.seatInfoDataList.find(item => item.seatId === store.PokerModals.showOpponentModal.seatId)
-    //   setPlayerData({
-    //     userNickName: player && player.userName,
-    //     userLevelText: (player && player.level) || '-',
-    //     avatarId: player && player.avatarId,
-    //     isOpponent: store.PokerModals.showOpponentModal.isOpponent,
-    //   })
-    // }
+    if (store.PokerModals.showOpponentModal.isOpponent) {
+      const player = store.PokerModals.showOpponentModal.playerInfo
+      if (player) {
+        setPlayerData({
+          userNickName: player.userName,
+          userLevelText: (player.level) || '-',
+          avatarId: player.avatarId,
+          isOpponent: store.PokerModals.showOpponentModal.isOpponent,
+        })
+        if (playerNotes[player.userName]) {
+          setPlayerNote(playerNotes[player.userName].message)
+          setColorActive(playerNotes[player.userName].color)
+        }
+      }
+
+    }
   }, [
-    gameTable,
-    opponentHandler,
+    table,
     store.PokerModals.showOpponentModal.isOpponent,
     store.PokerModals.showOpponentModal.seatId,
   ])
 
   const colorActiveHandler = () => {
     const color = colorLiterals.find(item => item.colorId === colorActive)
-    gameTable && gameTable.updatePlayerNotes(userNickName, playerNote, 'add', color.colorId, 'ADD_PLAYER')
+    table && table.updatePlayerNotes(userNickName, playerNote, 'add', color.colorId, 'ADD_PLAYER')
     return color.colorActive.backgroundColor
   }
 
   const playerNotesHandler = () => {
     const color = colorLiterals.find(item => item.colorId === colorActive)
-    gameTable && gameTable.updatePlayerNotes(userNickName, playerNote, 'add', color.colorId, 'ADD_PLAYER')
+    table && table.updatePlayerNotes(userNickName, playerNote, 'add', color.colorId, 'ADD_PLAYER')
     setInputPopup(false)
   }
 
@@ -230,7 +227,7 @@ export const PokerModalOpponent: Component = observer(() => {
             style={[styles.Input, { color: colorActiveHandler() }]}
             placeholderTextColor={colors.palette.grey83}
             value={playerNote}
-            onChangeText={text => setPlayerNotes(text)}
+            onChangeText={setPlayerNote}
           />
         </TouchableOpacity>
         <Text style={styles.StaticNoteText}>Maximum characters allowed for notes is 250 characters</Text>
@@ -258,7 +255,7 @@ export const PokerModalOpponent: Component = observer(() => {
 
   const smileyHandler = (smileyId, index) => {
     lottiesRef[index].ref.current.play()
-    gameTable && gameTable.sendSmiley(smileyId)
+    table && table.sendSmiley(smileyId)
   }
 
   const renderItem = ({ item, index }) => (

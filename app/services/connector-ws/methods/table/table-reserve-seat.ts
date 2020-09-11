@@ -7,7 +7,7 @@ async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reser
   const request = {
     type: 'ReservedRequest',
     classObj: {
-      tableIndex: -1,
+      tableIndex: seatId,
       reserve: reserve,
       roomId: roomId,
       sessionId: session.SESSION_ID,

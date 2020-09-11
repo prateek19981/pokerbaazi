@@ -29,8 +29,6 @@ const initialPostFlops = [
   { label: '75%', value: 75, isSelected: false },
 ]
 
-const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
-
 export const PokerModalSettings: React.FunctionComponent = observer(() => {
   const saveEnabled = useRef(false)
   const store = useStores()
@@ -67,28 +65,19 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
     return selectedItem.value
   }
 
-  const loadModalSettingsAsync = useCallback(async () => {
-    try {
-      const loadedModalSettingsData = await Storage.load(ASYNC_STORAGE_MODAL_SETTINGS, false)
-      return loadedModalSettingsData || null
-    } catch (e) {
-      return null
-    }
-  }, [])
-
   useEffect(() => {
-    loadModalSettingsAsync().then(data => {
+    store.PokerModals.getPokerTableSettings.loadTableSettings().then(data => {
       if (data) {
         setListSwitchItems(data.listSwitchItems)
         setPreFlop(data.preFlop)
         setPostFlop(data.postFlop)
       }
     })
-  }, [loadModalSettingsAsync])
+  }, [])
 
   const saveModalSettings = async () => {
-    const modalSettings = { listSwitchItems, preFlop, postFlop }
-    await Storage.save(ASYNC_STORAGE_MODAL_SETTINGS, modalSettings, false)
+    const tableSettings = { listSwitchItems, preFlop, postFlop }
+    await store.PokerModals.getPokerTableSettings.saveTableSettings(tableSettings)
   }
 
   const _renderListItem = ({ item, index }) => {
@@ -107,11 +96,11 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
     <SwipeModal
       isVisible={!!store.PokerModals.showTableSettings}
       onBackdropPress={async () => {
-        saveModalSettings()
+        await saveModalSettings()
         store.PokerModals.setShowTableSettings(false)
       }}
       onModalHide={async () => {
-        saveModalSettings()
+        await saveModalSettings()
         store.PokerModals.setShowTableSettings(false)
       }}
       showHeader={false}

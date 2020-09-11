@@ -69,20 +69,6 @@ export const pokerTableMainActions = self => {
     }
   })
 
-  const saveTableSettings = async (tableSettings: any) => {
-    const updatedData = await Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
-    const isTableSettingsSame = JSON.stringify(updatedData) === JSON.stringify(tableSettings)
-    if (!isTableSettingsSame) {
-      updatedData && (tableSettings = Object.assign(updatedData, tableSettings))
-      await Storage.save(ASYNC_STORAGE_TABLE_SETTINGS, tableSettings, false)
-    }
-  }
-
-  const loadTableSettings = async () => {
-    const loadedTableSettingsData = await Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
-    return loadedTableSettingsData || null
-  }
-
   return {
     resetGameTables,
     checkTableConnection,
@@ -90,8 +76,6 @@ export const pokerTableMainActions = self => {
     setActiveGameTableIndex,
     addTabsOnGameTable,
     removeOpenTables,
-    saveTableSettings,
-    loadTableSettings,
   }
 }
 

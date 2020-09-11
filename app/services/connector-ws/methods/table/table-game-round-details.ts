@@ -84,6 +84,12 @@ function dealerCardsInfoResponseHandler(response) {
   return { cards: resp }
 }
 
+const flopValueHandler = response => {
+  if (!response) return { flopValue: 'preFlop' }
+
+  return { flopValue: 'postFlop' }
+}
+
 export default {
   triggerAction: 'RoundResponse',
   responseHandlers: [
@@ -102,6 +108,10 @@ export default {
     {
       processMethod: handStrengthResponseHandler,
       mobxEventName: 'handStrengthDetails',
+    },
+    {
+      processMethod: flopValueHandler,
+      mobxEventName: 'flopValue',
     },
   ],
 }
