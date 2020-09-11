@@ -4,6 +4,9 @@ import { RootStore } from '@models'
 
 const ASYNC_STORAGE_TABLE_SETTINGS = 'TABLE_SETTINGS'
 
+const fixedMin = 0
+const fixedMax = 1000
+
 export const PokerTableSettingsModel = types
   .model('PokerTableSettings')
   .props({
@@ -14,7 +17,13 @@ export const PokerTableSettingsModel = types
     raisestep: 1,
   })
   .views(self => ({
-    getRaisePresetLabels(flop) {
+    get table() {
+      return getParent<RootStore>(self, 2).PokerTableMain.activeTable
+    },
+  }))
+  .views(self => ({
+    getRaisePresetLabels() {
+      const flop = self.table.flopValue
       if (flop === 'preFlop') return self.preFlopLabels.map(ele => ele + 'BB')
       else return self.postFlopLabels.map(ele => ele + '%')
     },
@@ -43,52 +52,41 @@ export const PokerTableSettingsModel = types
       return loadedTableSettingsData || null
     })
 
-    const getSliderValueFromRaiseValue = (rangeMinMaxValue, round, value) => {
+    const getSliderValueFromRaiseValue = (rangeMinMaxValue, value) => {
       const { min, max } = rangeMinMaxValue
-      const fixedMin = 0
-      const fixedMax = 1000
-      //
-      // return ((max - min) / (fixedMax - fixedMin)) * (value - fixedMin) + min
 
-      const percent = (value - min) / (max - min)
-      return percent * (fixedMax - fixedMin) + fixedMin
+      const factor = fixedMax / (max - min)
+      return Math.ceil(factor * (value - min))
     }
 
-    const getRaiseValueFromSliderValue = (rangeMinMaxValue, round, value) => {
+    const getRaiseValueFromSliderValue = (rangeMinMaxValue, value) => {
       const { min, max } = rangeMinMaxValue
-      const fixedMin = 0
-      const fixedMax = 1000
-      //
-      // return ((max - min) / (fixedMax - fixedMin)) * (value - fixedMin) + min
 
-      const percent = (value - fixedMin) / (fixedMax - fixedMin)
-      return percent * (max - min) + min
+      const factor = (max - min) / fixedMax
+      return Math.ceil(factor * value + min)
     }
 
     const onSliderIncrease = () => {
-      const table = getParent<RootStore>(self, 2).PokerTableMain.activeTable
-      self.raiseLabel += table.bigBlind
+      self.raiseLabel = Math.ceil(self.raiseLabel + self.table.bigBlind)
     }
 
     const onSliderDecrease = () => {
-      const table = getParent<RootStore>(self, 2).PokerTableMain.activeTable
-      self.raiseLabel -= table.bigBlind
+      self.raiseLabel = Math.ceil(self.raiseLabel - self.table.bigBlind)
     }
 
     const setRaiseValue = value => {
-      self.raiseLabel = value
+      self.raiseLabel = Math.ceil(value)
     }
 
     const onRaisePresetPress = index => {
-      const table = getParent<RootStore>(self, 2).PokerTableMain.activeTable
       let raiseStep
-      const preset = table.flopValue
+      const preset = self.table.flopValue
       if (preset === 'preFlop') {
-        raiseStep = table.bigBlind
+        raiseStep = self.table.bigBlind
         self.raiseLabel = Math.ceil(self.preFlopLabels[index] * raiseStep)
       } else {
-        raiseStep = table.totalPotAmount
-        self.raiseLabel = Math.ceil(self.preFlopLabels[index] * raiseStep)
+        raiseStep = self.table.totalPotAmount
+        self.raiseLabel = Math.ceil((self.postFlopLabels[index] / 100) * raiseStep)
       }
     }
 

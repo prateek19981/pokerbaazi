@@ -14,6 +14,7 @@ export const TOP_UP_AVALABILITY = 'topUpAvailability'
 export const DEAL_CARDS = 'dealCards'
 export const USER_TURN_DETAILS = 'userTurnDetails'
 export const FLOP_VALUE = 'flopValue'
+export const TOTAL_POT_INFO = 'totalPotInfo'
 
 export const events = [
   ROOM_SPECS,
@@ -29,5 +30,6 @@ export const events = [
   TOP_UP_AVALABILITY,
   SITOUT,
   DEAL_CARDS,
-  FLOP_VALUE
+  FLOP_VALUE,
+  TOTAL_POT_INFO,
 ]
