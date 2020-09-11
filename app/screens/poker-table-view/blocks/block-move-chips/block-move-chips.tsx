@@ -319,6 +319,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
   const [totalPotAmount, setTotalPotAmount] = useState(0)
   const [potsAmounts, setPotsAmounts] = useState([0])
   const [chipsAmounts, setChipsAmounts] = useState(initialChips)
+  const totalChipsAmounts = useRef(initialChips.map(() => []))
 
   const animatedChips = useRef(initialChips.map(() => new Value(0))).current
   const animatedChipsBump = useRef(initialChips.map(() => new Value(0))).current
@@ -334,6 +335,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
   const resetPots = () => {
     animatedPots.forEach((value, i) => value.setValue(i === 0 ? potsSteps.ACTIVE : potsSteps.HIDDEN))
     setPotsAmounts([0])
+    totalChipsAmounts.current = initialChips.map(() => [])
   }
 
   const reset = () => {
@@ -357,6 +359,13 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
         currentChips.create.push(animatedChips[seatId])
       }
 
+      const seatAmounts = totalChipsAmounts.current[seatId]
+
+      if (!seatAmounts.length) {
+        seatAmounts.push(Number(amount))
+      } else {
+        seatAmounts[seatAmounts.length - 1] = Number(amount)
+      }
       newAmounts[seatId] = amount
     })
 
@@ -419,6 +428,10 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
   }
 
   const collectChips = (time) => {
+    totalChipsAmounts.current.forEach(seatAmounts => {
+      seatAmounts.push([])
+    })
+
     if (animations.collect) {
       animations.collect.stop()
       animations.collect = null
@@ -461,9 +474,12 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
 
   const winChips = (time, chips = []) => {
     const newChipsAmounts = [...chipsAmounts]
+    const currentAnimatedChips = chips.map(({ seatId, profit }) => {
+      const seatAmounts = totalChipsAmounts.current[seatId]
+      const userBet = Number(seatAmounts.reduce((prev, current) => Number(prev) + Number(current), 0))
 
-    const currentAnimatedChips = chips.map(({ seatId, totalWinAmount }) => {
-      newChipsAmounts[seatId] = totalWinAmount
+      newChipsAmounts[seatId] = Number(profit) + userBet
+
       return animatedChips[seatId]
     })
 
