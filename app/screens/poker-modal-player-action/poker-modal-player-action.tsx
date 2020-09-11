@@ -41,17 +41,17 @@ export const PokerModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
 
   const onFoldPress = async () => {
     start(false)
-    // await gameTable.gameFoldAction() // TODO : Uncomment after debugging
+    await gameTable.gameFoldAction()
   }
 
   const onCallPress = async () => {
     start(false)
-    // await gameTable.gameCallAction() // TODO : Uncomment after debugging
+    await gameTable.gameCallAction()
   }
 
   const onCheckPress = async () => {
     start(false)
-    // await gameTable.gameCheckAction() // TODO : Uncomment after debugging
+    await gameTable.gameCheckAction()
   }
   if (!actionData) return null
 

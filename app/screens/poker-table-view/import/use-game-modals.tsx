@@ -12,13 +12,15 @@ const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
 
 export const useGameModals = function(ready, index) {
   const store = useStores()
+  const table = store.PokerTableMain.getOpenTable(index)
 
-  useEffect(() => {
-    // const tableConnector = store.PokerTableMain.getOpenTable(index).tableConnector
-    // tableConnector.on('showSpinner')
-  }, [])
+  const actionData = useRef({
+    callAmount: 0,
+    check: false,
+    fold: false,
+    raised: { max: 0, min: 0 }
+  }).current
 
-  const [isBuyInVisible, setBuyInVisible] = useState(false)
   const userActionMain = useRef(null)
   const userActionRaise = useRef(null)
 
@@ -28,15 +30,51 @@ export const useGameModals = function(ready, index) {
 
   const showMainActions = () => {
     userActionRaise.current.start(false)
-    userActionMain.current.setData(250, true, false, true)
+    console.log(3, "userActionDataListener", actionData)
+    userActionMain.current.setData(
+      actionData.callAmount,
+      actionData.check,
+      actionData.fold,
+      !!actionData.raised
+    )
     userActionMain.current.start(true)
   }
 
   const showRaiseActions = () => {
+    const { min, max } = actionData.raised
     userActionMain.current.start(false)
-    userActionRaise.current.setData(20, 200)
+    userActionRaise.current.setData(min, max)
     userActionRaise.current.start(true)
   }
+
+  const hideUserActions = () => {
+    userActionMain.current.start(false)
+    userActionRaise.current.start(false)
+  }
+
+  useEffect(() => {
+    const userActionDataListener = (data) => {
+      if (data && userActionMain.current) {
+        console.log(1, "userActionDataListener", data, table.seatId)
+        const { seatId, userTurnOptions } = data
+        if (table.seatId === +seatId) {
+          console.log(2, "userActionDataListener", data, table.seatId)
+          actionData.callAmount = userTurnOptions.callAmount
+          actionData.check = userTurnOptions.check
+          actionData.fold = userTurnOptions.fold
+          actionData.raised = userTurnOptions.raised
+          showMainActions()
+        } else {
+          hideUserActions()
+        }
+      }
+    }
+    const tableConnector = table.tableConnector
+    tableConnector.on('showSpinner', userActionDataListener)
+    return () => {
+      tableConnector.removeAllListeners('showSpinner')
+    }
+  }, [])
 
   const testUserTurnModal = () => {
     showMainActions()
