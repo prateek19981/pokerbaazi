@@ -30,7 +30,6 @@ export const useGameModals = function(ready, index) {
 
   const showMainActions = () => {
     userActionRaise.current.start(false)
-    console.log(3, "userActionDataListener", actionData)
     userActionMain.current.setData(
       actionData.callAmount,
       actionData.check,
@@ -55,10 +54,8 @@ export const useGameModals = function(ready, index) {
   useEffect(() => {
     const userActionDataListener = (data) => {
       if (data && userActionMain.current) {
-        console.log(1, "userActionDataListener", data, table.seatId)
         const { seatId, userTurnOptions } = data
         if (table.seatId === +seatId) {
-          console.log(2, "userActionDataListener", data, table.seatId)
           actionData.callAmount = userTurnOptions.callAmount
           actionData.check = userTurnOptions.check
           actionData.fold = userTurnOptions.fold
