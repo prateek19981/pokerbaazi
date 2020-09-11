@@ -48,200 +48,187 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const tests = useGameTests(table, points, modals)
   const testsCase = useGameTestCase(200)
 
-  const onTableEvent = useCallback((event, params) => {
-    testsCase.eventListener(event, params)
-    // console.log('Calling onTableEvent()')
+  const onTableEvent = useCallback(
+    (event, params) => {
+      testsCase.eventListener(event, params)
+      // console.log('Calling onTableEvent()')
 
-    // - seatInfo
-    // block-deal-cards:dealCards(time, seatIndices, cards, user: {seatId, cards: []}) - dealCards
-    // block-deal-cards:openCards(time, userPositionId, cards) - autoMuckCards + winnerInfo
-    // block-deal-cards:removeCards(userPositionId) - leaveSeat
-    // block-deal-cards:resetCards() - resetGameTable
+      // - seatInfo
+      // block-deal-cards:dealCards(time, seatIndices, cards, user: {seatId, cards: []}) - dealCards
+      // block-deal-cards:openCards(time, userPositionId, cards) - autoMuckCards + winnerInfo
+      // block-deal-cards:removeCards(userPositionId) - leaveSeat
+      // block-deal-cards:resetCards() - resetGameTable
 
-    // block-dealer:show(time, seatId) - gameInitData
-    // block-dealer:hide(time, callback) - always visible
+      // block-dealer:show(time, seatId) - gameInitData
+      // block-dealer:hide(time, callback) - always visible
 
-    // block-move-chips:betChips(time, seats) - betChips
-    // block-move-chips:collectChips(time) - collectTableChips
-    // block-move-chips:winChips(time, seats, stackIndex) - winnerBalance or winnerInfo (seatId)
+      // block-move-chips:betChips(time, seats) - betChips
+      // block-move-chips:collectChips(time) - collectTableChips
+      // block-move-chips:winChips(time, seats, stackIndex) - winnerBalance or winnerInfo (seatId)
 
-    // block-open-cards:openCards(time, cards) - revealCards
-    // block-open-cards:highlightCards(time, cards) - winnerInfo:bestHandCards
-    // block-open-cards:reset(time) - resetGameTable
+      // block-open-cards:openCards(time, cards) - revealCards
+      // block-open-cards:highlightCards(time, cards) - winnerInfo:bestHandCards
+      // block-open-cards:reset(time) - resetGameTable
 
-    // block-player-badge:setUser(time, seatId, userInfo: { avatarId: number, avatarImage: string }) - userJoinGame
-    // block-player-badge:setStatus(time, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') - playerStateChange
-    // block-player-badge:setTurn(time, turn: 'call' | 'fold' | 'raise' | 'allin') - lastUserTurnDetails
+      // block-player-badge:setUser(time, seatId, userInfo: { avatarId: number, avatarImage: string }) - userJoinGame
+      // block-player-badge:setStatus(time, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') - playerStateChange
+      // block-player-badge:setTurn(time, turn: 'call' | 'fold' | 'raise' | 'allin') - lastUserTurnDetails
 
-    // block-player-image:setUser(time, userInfo: { avatarId: number, avatarImage: string }) - userJoinGame
-    // block-player-image:setStatus(time, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') - playerStateChange
+      // block-player-image:setUser(time, userInfo: { avatarId: number, avatarImage: string }) - userJoinGame
+      // block-player-image:setStatus(time, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') - playerStateChange
 
-    // block-timing:showTiming(time, userPositionId, seconds) - showSpinner
-    // block-timing:abort() - stopSpinner
+      // block-timing:showTiming(time, userPositionId, seconds) - showSpinner
+      // block-timing:abort() - stopSpinner
 
-    // block-winner:start(time, winners) - winnerInfo
-    // block-winner:reset() - non-stop
+      // block-winner:start(time, winners) - winnerInfo
+      // block-winner:reset() - non-stop
 
-    // console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+      // console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
 
-    const time = Date.now() - params.timestamp
-    if (event === 'seatInfo') {
-      const seatInfo = params.seatInfoDataList
+      const time = Date.now() - params.timestamp
+      if (event === 'seatInfo') {
+        const seatInfo = params.seatInfoDataList
 
-      seatInfo.forEach((user) => {
-        blocks.playerImage.current &&
-        blocks.playerImage.current.setUser(null, user.seatId, user)
+        seatInfo.forEach(user => {
+          blocks.playerImage.current && blocks.playerImage.current.setUser(null, user.seatId, user)
+          blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, user.seatId, user)
+        })
+      }
+
+      if (event === 'showStaticBackCards') {
+        const duration = 200
+        const cardsCount = params.seatIndices.length * params.numberOfCards
+        blocks.dealCards.current.dealCards(cardsCount * duration, Array.from(params.seatIndices), 2)
+      }
+      if (event === 'winnerInfo') {
+        blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.winnerInfo)
+      }
+      if (event === 'leaveSeat') {
+        blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
+        blocks.playerImage.current && blocks.playerImage.current.setUser(0, params.seatId, null)
+        blocks.playerBadge.current && blocks.playerBadge.current.setUser(0, params.seatId, null)
+        // seatId
+      }
+      if (event === 'resetGameTable') {
+        blocks.dealCards.current && blocks.dealCards.current.resetCards()
+        points.playerImages.forEach((_, seatId) => {
+          blocks.playerImage.current.setStatus(time, seatId, 'none')
+          blocks.playerBadge.current.setStatus(time, seatId, 'none')
+          blocks.playerBadge.current.setTurn(time, seatId, 'none')
+        })
+      }
+
+      if (event === 'dealCards') {
+        blocks.dealCards.current.dealCards(0, params.seatIndices, params.numberOfCards)
+      }
+
+      if (event === 'gameInitData') {
+        blocks.dealer.current && blocks.dealer.current.show(time, params.dealerSeatId)
+      }
+
+      if (event === 'userJoinGame') {
+        blocks.playerImage.current && blocks.playerImage.current.setUser(time, params.seatId, params)
+        blocks.playerBadge.current && blocks.playerBadge.current.setUser(time, params.seatId, params)
+      }
+
+      if (event === 'playerStateChange') {
+        const getCaption = status => {
+          if (status === 1) return 'WaitForBB'
+          else if (status === 2) return 'disconnected'
+          else if (status === 3) return 'sitOut'
+          return null
+        }
+        const status = getCaption(params.status)
+        blocks.playerImage.current && blocks.playerImage.current.setStatus(time, params.seatId, status)
+        blocks.playerBadge.current && blocks.playerBadge.current.setStatus(time, params.seatId, status)
+      }
+
+      if (event === 'lastUserTurnDetails') {
+        // Doesn't match the documentation!
+        const info = params.currentUserActionInfo || params
         blocks.playerBadge.current &&
-        blocks.playerBadge.current.setUser(null, user.seatId, user)
-      })
-    }
-
-    if (event === 'showStaticBackCards') {
-      const duration = 200
-      const cardsCount = params.seatIndices.length * params.numberOfCards
-      blocks.dealCards.current.dealCards(cardsCount * duration, Array.from(params.seatIndices), 2)
-    }
-    if (event === 'winnerInfo') {
-      blocks.dealCards.current &&
-      blocks.dealCards.current.openCards(0, params.winnerInfo)
-    }
-    if (event === 'leaveSeat') {
-      blocks.dealCards.current &&
-      blocks.dealCards.current.removeCards(0, params.seatId)
-      blocks.playerImage.current &&
-      blocks.playerImage.current.setUser(0, params.seatId, null)
-      blocks.playerBadge.current &&
-      blocks.playerBadge.current.setUser(0, params.seatId, null)
-      // seatId
-    }
-    if (event === 'resetGameTable') {
-      blocks.dealCards.current &&
-      blocks.dealCards.current.resetCards()
-      points.playerImages.forEach((_, seatId) => {
-        blocks.playerImage.current.setStatus(time, seatId, 'none')
-        blocks.playerBadge.current.setStatus(time, seatId, 'none')
-        blocks.playerBadge.current.setTurn(time, seatId, 'none')
-      })
-    }
-
-    if (event === 'dealCards') {
-      blocks.dealCards.current.dealCards(0, params.seatIndices, params.numberOfCards)
-    }
-
-    if (event === 'gameInitData') {
-      blocks.dealer.current &&
-      blocks.dealer.current.show(time, params.dealerSeatId)
-    }
-
-    if (event === 'userJoinGame') {
-      blocks.playerImage.current &&
-      blocks.playerImage.current.setUser(time, params.seatId, params)
-      blocks.playerBadge.current &&
-      blocks.playerBadge.current.setUser(time, params.seatId, params)
-    }
-
-    if (event === 'playerStateChange') {
-      const getCaption = (status) => {
-        if (status === 1) return 'WaitForBB'
-        else if (status === 2) return 'disconnected'
-        else if (status === 3) return 'sitOut'
-        return null
-      }
-      const status = getCaption(params.status)
-      blocks.playerImage.current &&
-      blocks.playerImage.current.setStatus(time, params.seatId, status)
-      blocks.playerBadge.current &&
-      blocks.playerBadge.current.setStatus(time, params.seatId, status)
-    }
-
-    if (event === 'lastUserTurnDetails') {
-      // Doesn't match the documentation!
-      const info = params.currentUserActionInfo || params
-      blocks.playerBadge.current &&
-      blocks.playerBadge.current.setTurn(time, Number(info.seatId), info.lastUserTurnAction.toLowerCase())
-      if (info.lastUserTurnAction === 'Fold') {
-        blocks.playerImage.current &&
-        blocks.playerImage.current.setStatus(time, info.seatId, 'fold')
-        blocks.playerBadge.current &&
-        blocks.playerBadge.current.setStatus(time, info.seatId, 'fold')
-        blocks.dealCards.current &&
-        blocks.dealCards.current.removeCards(0, info.seatId)
-      }
-    }
-
-    if (event === 'winnerInfo') {
-      blocks.winner.current &&
-      blocks.winner.current.start(time, params.winnerInfo)
-    }
-    if (event === 'showSpinner') {
-      blocks.timing.current &&
-      blocks.timing.current.show(time, params.seatId, params.time)
-    }
-
-    if (event === 'stopSpinner') {
-      blocks.timing.current &&
-      blocks.timing.current.hide()
-    }
-
-    switch (event) {
-      case 'tableChips': {
-        const { eventType, timestamp, ...rest } = params
-        blocks.moveChips.current.betChips(0, Object.values(rest))
-        break
-      }
-      case 'betChips': {
-        const { eventType, timestamp, ...rest } = params
-        blocks.moveChips.current.betChips(0, [{
-          seatId: rest.seatId,
-          amount: rest.betAmount,
-        }])
-        break
-      }
-      case 'collectTableChips':
-        blocks.moveChips.current.collectChips(0)
-        break
-      case 'resetGameTable':
-        blocks.moveChips.current.reset()
-        blocks.openCards.current.reset(0)
-        break
-      case 'potInfo':
-        if (params.potAmountList) {
-          blocks.moveChips.current.updatePotsAmounts(0, params.potAmountList)
+          blocks.playerBadge.current.setTurn(time, Number(info.seatId), info.lastUserTurnAction.toLowerCase())
+        if (info.lastUserTurnAction === 'Fold') {
+          blocks.playerImage.current && blocks.playerImage.current.setStatus(time, info.seatId, 'fold')
+          blocks.playerBadge.current && blocks.playerBadge.current.setStatus(time, info.seatId, 'fold')
+          blocks.dealCards.current && blocks.dealCards.current.removeCards(0, info.seatId)
         }
-        break
-      case 'totalPotInfo':
-        if (params.totalPotAmount) {
-          blocks.moveChips.current.updateTotalPotAmount(params.totalPotAmount)
-        }
-        break
-      case 'winnerInfo':
-        blocks.moveChips.current.winChips(0, params.winnerInfo)
+      }
 
-        if (params.winnerInfo) {
-          const bestHandCards = []
-          params.winnerInfo.forEach(el => {
-            if (el.bestHandCards) {
-              el.bestHandCards.forEach(card => {
-                if (!bestHandCards.includes(card)) {
-                  bestHandCards.push(card)
-                }
-              })
-            }
-          })
+      if (event === 'winnerInfo') {
+        blocks.winner.current && blocks.winner.current.start(time, params.winnerInfo)
+      }
+      if (event === 'showSpinner') {
+        blocks.timing.current && blocks.timing.current.show(time, params.seatId, params.time)
+      }
 
-          blocks.openCards.current.highlightCards(0, bestHandCards)
+      if (event === 'stopSpinner') {
+        blocks.timing.current && blocks.timing.current.hide()
+      }
+
+      switch (event) {
+        case 'tableChips': {
+          const { eventType, timestamp, ...rest } = params
+          blocks.moveChips.current.betChips(0, Object.values(rest))
+          break
         }
-        break
-      case 'staticTableCards':
-        blocks.openCards.current.openCards(null, params.cards)
-        break
-      case 'revealCards':
-        blocks.openCards.current.openCards(0, params.cards)
-        break
-      default:
-        break
-    }
-  }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
+        case 'betChips': {
+          const { eventType, timestamp, ...rest } = params
+          blocks.moveChips.current.betChips(0, [
+            {
+              seatId: rest.seatId,
+              amount: rest.betAmount,
+            },
+          ])
+          break
+        }
+        case 'collectTableChips':
+          blocks.moveChips.current.collectChips(0)
+          break
+        case 'resetGameTable':
+          blocks.moveChips.current.reset()
+          blocks.openCards.current.reset(0)
+          break
+        case 'potInfo':
+          if (params.potAmountList) {
+            blocks.moveChips.current.updatePotsAmounts(0, params.potAmountList)
+          }
+          break
+        case 'totalPotInfo':
+          if (params.totalPotAmount) {
+            blocks.moveChips.current.updateTotalPotAmount(params.totalPotAmount)
+          }
+          break
+        case 'winnerInfo':
+          blocks.moveChips.current.winChips(0, params.winnerInfo)
+
+          if (params.winnerInfo) {
+            const bestHandCards = []
+            params.winnerInfo.forEach(el => {
+              if (el.bestHandCards) {
+                el.bestHandCards.forEach(card => {
+                  if (!bestHandCards.includes(card)) {
+                    bestHandCards.push(card)
+                  }
+                })
+              }
+            })
+
+            blocks.openCards.current.highlightCards(0, bestHandCards)
+          }
+          break
+        case 'staticTableCards':
+          blocks.openCards.current.openCards(null, params.cards)
+          break
+        case 'revealCards':
+          blocks.openCards.current.openCards(0, params.cards)
+          break
+        default:
+          break
+      }
+    },
+    [table.isTableReady],
+  ) // eslint-disable-line react-hooks/exhaustive-deps
 
   useFocusEffect(() => {
     store.PokerTableMain.setActiveGameTableIndex(tableTabIndex)
@@ -249,11 +236,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   })
 
   useEffect(() => {
-
     // console.log('TESTING: ', table.isConnected, table.isInitialized, table.isDomReady)
 
     if (table.isConnected && table.isInitialized && !table.isDomReady) {
-
       // Debug table connection and game events.
       console.log('Table: ', JSON.stringify(table.roomSpecs))
 
@@ -274,7 +259,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       table.attachEventHandler(onTableEvent)
       // testsCase.addCallBack(onTableEvent)
     }
-
   }, [table.isConnected, table.isInitialized, table.isDomReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -286,32 +270,27 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const renderGameBlocks = useCallback(() => {
     return (
       <>
-        <BlockMoveChips ref={blocks.moveChips} points={points}/>
-        <BlockOpenCards ref={blocks.openCards}/>
-        <BlockWinner ref={blocks.winner} points={points}/>
-        <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={(key) => { }}/>
-        <BlockTiming ref={blocks.timing} points={points}/>
-        <BlockPlayerBadge ref={blocks.playerBadge} points={points}/>
-        <BlockDealCards ref={blocks.dealCards} points={points}
+        <BlockMoveChips ref={blocks.moveChips} points={points} />
+        <BlockOpenCards ref={blocks.openCards} />
+        <BlockWinner ref={blocks.winner} points={points} />
+        <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={key => {}} />
+        <BlockTiming ref={blocks.timing} points={points} />
+        <BlockPlayerBadge ref={blocks.playerBadge} points={points} />
+        <BlockDealCards
+          ref={blocks.dealCards}
+          points={points}
           numberOfSeats={table.numberOfSeats || 8}
           numberOfCards={table.numberOfCards || 2}
         />
-        <BlockDealer ref={blocks.dealer} points={points}/>
+        <BlockDealer ref={blocks.dealer} points={points} />
       </>
     )
   }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <View style={styles.Container}>
-
       <View style={styles.TableContainer}>
-
-        <Image
-          style={styles.TableBackground}
-          source={images.Desk}
-          fadeDuration={0}
-          resizeMode={'contain'}
-        />
+        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
 
         <View style={styles.Animations}>
           {table.isTableReady && renderGameBlocks()}
@@ -319,20 +298,18 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         </View>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
-          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
-          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
-
       </View>
 
       {table.isTableReady && modals.renderModals()}
 
       {table.isTableReady && tests.renderButtons()}
       {table.isTableReady && testsCase.renderButtons()}
-
     </View>
   )
 })

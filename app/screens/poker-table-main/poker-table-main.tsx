@@ -7,7 +7,6 @@ import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { styles } from './poker-table-main.styles'
 import { PokerTableMainProps, TabsProps } from './poker-table-main.props'
 import { colors, Icon } from '@theme'
-import { Device } from '@utils'
 
 import Reanimated, {
   abs,
@@ -28,7 +27,6 @@ import { PokerTableView } from './../poker-table-view/poker-table-view'
 
 import { observer } from 'mobx-react-lite'
 import { IconCard, LobbyReconnectingLoader } from '@components'
-
 // import { LobbyReconnectingLoader } from '@components'
 // import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
 // import { PokerModalOpponent } from './../poker-modal-opponent/poker-modal-opponent'
@@ -118,7 +116,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     const unsubscribe = navigation.addListener('focus', () => {
       return (async () => {
         await store.PokerTableMain.joinTable(roomId, tournamentId, serverId, lobbyId, gameType)
-        // tableIndex && navigation.navigate(`Table-${store.PokerTableMain.openTablesLength - 1}`)
+        // requestAnimationFrame(() => {
+        //   store.PokerTableMain.openTablesLength > 1 &&
+        //     navigation.navigate(`Table-${store.PokerTableMain.openTablesLength - 1}`)
+        // })
+
         setIsFocused(true)
       })()
     })
@@ -134,10 +136,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     <View style={styles.Container}>
       <StatusBar hidden={true} />
 
-      <LobbyReconnectingLoader
-        type={'table'}
-        message={'Initializing game table...'}
-      />
+      <LobbyReconnectingLoader type={'table'} message={'Initializing game table...'} />
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
@@ -147,7 +146,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         style={styles.TableTopMenuButtonStat}
         onPress={() =>
           store.PokerModals.setShowGameStats({
-            // tableId: store.PokerTableMain.activeGameTableInfo.tableId,
             isVisible: true,
           })
         }
@@ -254,9 +252,9 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
           range.length <= 1
             ? 1
             : Reanimated.interpolate(position, {
-              inputRange: range,
-              outputRange: range.map(i => (i === index ? 1 : 0)),
-            })
+                inputRange: range,
+                outputRange: range.map(i => (i === index ? 1 : 0)),
+              })
 
         return (
           <TouchableOpacity

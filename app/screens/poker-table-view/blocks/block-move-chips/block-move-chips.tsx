@@ -462,8 +462,8 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
   const winChips = (time, chips = []) => {
     const newChipsAmounts = [...chipsAmounts]
 
-    const currentAnimatedChips = chips.map(({ seatId, amount }) => {
-      newChipsAmounts[seatId] = amount + chipsAmounts[seatId]
+    const currentAnimatedChips = chips.map(({ seatId, totalWinAmount }) => {
+      newChipsAmounts[seatId] = totalWinAmount
       return animatedChips[seatId]
     })
 
@@ -593,12 +593,14 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(forw
 
         animations.pot = Animated.sequence(arr).start(() => {
           animations.pot = null
-          animatedChips.forEach(value => value.setValue(0))
+          resetChips()
+          // animatedChips.forEach(value => value.setValue(0))
           animationRequests.clear('stack')
         })
       })
     } else {
-      animatedChips.forEach(value => value.setValue(0))
+      resetChips()
+      // animatedChips.forEach(value => value.setValue(0))
       currentAnimatedPots.create.forEach(value => value.setValue(potsSteps.ACTIVE))
       currentAnimatedPots.remove.forEach(value => value.setValue(potsSteps.HIDDEN))
     }

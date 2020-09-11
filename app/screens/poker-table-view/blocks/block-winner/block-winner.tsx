@@ -245,7 +245,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
       if (meta) {
         points.shiftPoint(winner.seatId, meta.point)
         meta.amount.current &&
-        meta.amount.current.setNativeProps({ text: `${winner.amount}` })
+        meta.amount.current.setNativeProps({ text: `${winner.profit}` })
         if (time < DURATION) {
           meta.visible.setValue(MAX_RANGE * (time / DURATION))
           anims.push(
