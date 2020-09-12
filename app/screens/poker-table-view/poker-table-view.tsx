@@ -199,7 +199,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
             blocks.playerImage.current && blocks.playerImage.current.setStatus(0, info.seatId, 'none')
             blocks.playerBadge.current && blocks.playerBadge.current.setStatus(0, info.seatId, 'none')
             blocks.playerBadge.current && blocks.playerBadge.current.setTurn(0, info.seatId, 'none')
-          }, 500)
+          }, 1500)
         }
       }
 
