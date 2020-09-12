@@ -10,7 +10,6 @@ import { styles } from './poker-table-view.styles'
 import { useGameModals } from './import/use-game-modals'
 import { useGamePoints } from './import/use-game-points'
 import { useGameTests } from './import/use-game-tests'
-import { useGameTestCase } from './import/use-game-tests-case'
 
 import {
   BlockDealCards,
@@ -49,11 +48,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const points = useGamePoints(table.isDomReady, tableTabIndex)
   const modals = useGameModals(table.isDomReady, tableTabIndex)
   const tests = useGameTests(table, points, modals)
-  const testsCase = useGameTestCase()
+  // const testsCase = useGameTestCase()
 
   const onTableEvent = useCallback(
     (event, params) => {
-      testsCase.eventListener(event, params)
+      // testsCase.eventListener(event, params)
       // console.log('Calling onTableEvent()')
 
       // - seatInfo
@@ -182,6 +181,21 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       }
 
       if (event === 'lastUserTurnDetails') {
+
+        // "currentUserActionInfo": Object {
+        //   "betAmount": null,
+        //     "lastUserTurnAction": "Fold",
+        //     "seatId": 3,
+        //     "userChips": 0,
+        //     "userName": "powerplayer",
+        // },
+
+        // console.log('params: ', params.currentUserActionInfo)
+
+        // const userTurnInfo = params.currentUserActionInfo
+        // currentTurnInfo.current = currentTurnInfo.current.filter(item => item.seatId !== userTurnInfo.seatId)
+        // currentTurnInfo.current.push(userTurnInfo)
+
         // Doesn't match the documentation!
         const info = params.currentUserActionInfo || params
         blocks.playerBadge.current &&
@@ -190,6 +204,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           blocks.playerImage.current && blocks.playerImage.current.setStatus(time, info.seatId, 'fold')
           blocks.playerBadge.current && blocks.playerBadge.current.setStatus(time, info.seatId, 'fold')
           blocks.dealCards.current && blocks.dealCards.current.removeCards(0, info.seatId)
+        } else {
+          setTimeout(() => {
+            blocks.playerImage.current && blocks.playerImage.current.setStatus(0, info.seatId, 'none')
+            blocks.playerBadge.current && blocks.playerBadge.current.setStatus(0, info.seatId, 'none')
+            blocks.playerBadge.current && blocks.playerBadge.current.setTurn(0, info.seatId, 'none')
+          }, 1500)
         }
       }
 

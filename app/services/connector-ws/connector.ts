@@ -26,6 +26,7 @@ import tableGameCheckAction from './methods/table/table-game-check-action'
 import tableGameFoldAction from './methods/table/table-game-fold-action'
 import tableGamePlayerRejoinAction from './methods/table/table-game-player-rejoin-action'
 import tableGameRaiseAction from './methods/table/table-game-raise-action'
+import tableGameAllInAction from './methods/table/table-game-all-in-action'
 import tableGameRoundDetails from './methods/table/table-game-round-details'
 import tableGetGameHandHistory from './methods/table/table-get-game-hand-history'
 import tableGetProfitLossDetails from './methods/table/table-get-profit-loss-details'
@@ -440,6 +441,7 @@ export class TableConnector extends BaseConnector {
       tableGameCheckAction,
       tableGameFoldAction,
       tableGameRaiseAction,
+      tableGameAllInAction,
       tableJoinGame,
       tableJoinWaitingList,
       tableLeaveSeat,
