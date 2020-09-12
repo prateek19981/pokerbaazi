@@ -18,7 +18,7 @@ export const useGameModals = function(ready, index) {
     callAmount: 0,
     check: false,
     fold: false,
-    raised: { max: 0, min: 0 }
+    raised: { max: 0, min: 0 },
   }).current
 
   const userActionMain = useRef(null)
@@ -30,12 +30,7 @@ export const useGameModals = function(ready, index) {
 
   const showMainActions = () => {
     userActionRaise.current.start(false)
-    userActionMain.current.setData(
-      actionData.callAmount,
-      actionData.check,
-      actionData.fold,
-      !!actionData.raised
-    )
+    userActionMain.current.setData(actionData.callAmount, actionData.check, actionData.fold, !!actionData.raised)
     userActionMain.current.start(true)
   }
 
@@ -51,8 +46,9 @@ export const useGameModals = function(ready, index) {
     userActionRaise.current.start(false)
   }
 
+  // @ts-ignore
   useEffect(() => {
-    const userActionDataListener = (data) => {
+    const userActionDataListener = data => {
       if (data && userActionMain.current) {
         const { seatId, userTurnOptions } = data
         if (table.seatId === +seatId) {
@@ -66,16 +62,23 @@ export const useGameModals = function(ready, index) {
         }
       }
     }
-    const tableEventEmitter = table.tableEventEmitter
-    tableEventEmitter
-      .on('showSpinner', userActionDataListener)
-      .on('winnerInfo', hideUserActions)
-    return () => {
-      tableEventEmitter
-        .removeListener('showSpinner', userActionDataListener)
-        .removeListener('winnerInfo', hideUserActions)
+    // if (table.isConnected && table.isInitialized) {
+    //   const tableConnector = table.tableConnector
+    //   tableConnector.on('showSpinner', userActionDataListener)
+    //   return () => {
+    //     tableConnector.removeAllListeners('showSpinner')
+    //   }
+    // }
+    if (table.isConnected && table.isInitialized) {
+      const tableEventEmitter = table.tableEventEmitter
+      tableEventEmitter.on('showSpinner', userActionDataListener).on('winnerInfo', hideUserActions)
+      return () => {
+        tableEventEmitter
+          .removeListener('showSpinner', userActionDataListener)
+          .removeListener('winnerInfo', hideUserActions)
+      }
     }
-  }, [])
+  }, [table.isConnected, table.isInitialized])
 
   const testUserTurnModal = () => {
     showMainActions()
@@ -85,7 +88,6 @@ export const useGameModals = function(ready, index) {
       <PokerModalPlayerAction ref={userActionMain} tableIndex={index} onRaisePress={showRaiseActions} />
 
       <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />
-
     </>
   )
 
