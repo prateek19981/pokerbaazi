@@ -102,11 +102,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       }
       if (event === 'winnerInfo') {
         params.winnerInfo.forEach(winnerInfo => {
-          console.log(winnerInfo)
           const seatInfo = currentSeatInfo.current.find(user => user.seatId === winnerInfo.seatId)
           if (seatInfo) {
             blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, winnerInfo.seatId, Object.assign({}, seatInfo, {
-              betAmount: Number(seatInfo.totalWinAmount)
+              betAmount: Number(winnerInfo.totalWinAmount)
             }))
           }
         })
