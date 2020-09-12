@@ -52,7 +52,6 @@ interface PlayerBadgeProps {
 
 const getBudgeStyle = (turn) => {
   if (turn) {
-    console.log(styles[upperFirst(turn)])
     return styles[upperFirst(turn)]
   }
 }
@@ -305,7 +304,7 @@ const PlayerBadge: React.FunctionComponent<PlayerBadgeProps> = memo(forwardRef((
       />
     </>
   )
-}), () => true)
+}))
 
 export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps> = memo(forwardRef((props: AnimationPlayerBadgeProps, ref: Ref<AnimatedPlayerBadgeRef>) => {
   const {

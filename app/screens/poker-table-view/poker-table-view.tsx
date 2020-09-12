@@ -97,14 +97,35 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, user.seatId, user)
         })
       }
+      if (event === 'winnerInfo') {
+        params.winnerInfo.forEach(winnerInfo => {
+          const seatInfo = currentSeatInfo.current.find(user => user.seatId === winnerInfo.seatId)
+          if (seatInfo) {
+            blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, winnerInfo.seatId, Object.assign({}, seatInfo, {
+              betAmount: Number(winnerInfo.totalWinAmount)
+            }))
+          }
+        })
+      }
+      if (event === 'betChips') {
+        const { seatId, betAmount } = params
+        const seatInfo = currentSeatInfo.current.find(user => user.seatId === seatId)
+        if (seatInfo) {
+          console.log('betChips', params, seatInfo)
+          blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, seatId, {
+            ...seatInfo,
+            betAmount: Number(seatInfo.betAmount) - Number(betAmount)
+          })
+        }
+      }
 
       if (event === 'showStaticBackCards') {
         const duration = 200
         const cardsCount = params.seatIndices.length * params.numberOfCards
         blocks.dealCards.current.dealCards(cardsCount * duration, Array.from(params.seatIndices), 2)
       }
-      if (event === 'winnerInfo') {
-        blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.winnerInfo)
+      if (event === 'openCards') {
+        blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
       }
       if (event === 'leaveSeat') {
         blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
