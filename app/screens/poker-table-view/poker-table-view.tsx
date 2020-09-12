@@ -97,27 +97,27 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, user.seatId, user)
         })
       }
-      if (event === 'winnerInfo') {
-        params.winnerInfo.forEach(winnerInfo => {
-          const seatInfo = currentSeatInfo.current.find(user => user.seatId === winnerInfo.seatId)
-          if (seatInfo) {
-            blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, winnerInfo.seatId, Object.assign({}, seatInfo, {
-              betAmount: Number(winnerInfo.totalWinAmount)
-            }))
-          }
-        })
-      }
-      if (event === 'betChips') {
-        const { seatId, betAmount } = params
-        const seatInfo = currentSeatInfo.current.find(user => user.seatId === seatId)
-        if (seatInfo) {
-          console.log('betChips', params, seatInfo)
-          blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, seatId, {
-            ...seatInfo,
-            betAmount: Number(seatInfo.betAmount) - Number(betAmount)
-          })
-        }
-      }
+      // if (event === 'winnerInfo') {
+      //   params.winnerInfo.forEach(winnerInfo => {
+      //     const seatInfo = currentSeatInfo.current.find(user => user.seatId === winnerInfo.seatId)
+      //     if (seatInfo) {
+      //       blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, winnerInfo.seatId, Object.assign({}, seatInfo, {
+      //         betAmount: Number(seatInfo.betAmount) + Number(winnerInfo.profit)
+      //       }))
+      //     }
+      //   })
+      // }
+      // if (event === 'betChips') {
+      //   const { seatId, betAmount } = params
+      //   const seatInfo = currentSeatInfo.current.find(user => user.seatId === seatId)
+      //   if (seatInfo) {
+      //     console.log('betChips', params, seatInfo)
+      //     blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, seatId, {
+      //       ...seatInfo,
+      //       betAmount: Number(seatInfo.betAmount) - Number(betAmount)
+      //     })
+      //   }
+      // }
 
       if (event === 'showStaticBackCards') {
         const duration = 200
