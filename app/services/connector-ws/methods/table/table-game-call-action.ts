@@ -19,9 +19,11 @@ async function gameCallAction(this: TableConnector, roomId, gameType) {
 
 function betChips(res) {
   if (!res) return {}
+
   return {
     seatId: res.tableIndex,
     betAmount: res.betAmount,
+    balance: res.tempBetBalance,
   }
 }
 
