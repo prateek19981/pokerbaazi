@@ -31,6 +31,7 @@ export interface PokerTableViewProps {
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
   const { tableTabIndex } = props
   const currentSeatInfo = useRef([])
+  const seatInfo = useRef({})
 
   const blocks = {
     dealCards: useRef(null),
@@ -89,10 +90,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       const time = Date.now() - params.timestamp
       if (event === 'seatInfo') {
-        const seatInfo = params.seatInfoDataList
+        const info = params.seatInfoDataList
         currentSeatInfo.current.length = 0
-        seatInfo.forEach(user => {
+        seatInfo.current = {}
+        info.forEach(user => {
           currentSeatInfo.current.push(user)
+          seatInfo.current[user.seatId] = user
           blocks.playerImage.current && blocks.playerImage.current.setUser(null, user.seatId, user)
           blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, user.seatId, user)
         })
@@ -107,17 +110,20 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       //     }
       //   })
       // }
-      // if (event === 'betChips') {
-      //   const { seatId, betAmount } = params
-      //   const seatInfo = currentSeatInfo.current.find(user => user.seatId === seatId)
-      //   if (seatInfo) {
-      //     console.log('betChips', params, seatInfo)
-      //     blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, seatId, {
-      //       ...seatInfo,
-      //       betAmount: Number(seatInfo.betAmount) - Number(betAmount)
-      //     })
-      //   }
-      // }
+      if (event === 'betChips') {
+        const { seatId, betAmount, balance } = params
+        const user = seatInfo.current[seatId]
+        if (user) {
+          const amount = (user.amount !== undefined && user.amount) || user.betAmount
+          seatInfo.current[seatId] = Object.assign({}, user, {
+            amount,
+            betAmount: balance,
+            betChips: betAmount,
+          })
+          blocks.playerBadge.current &&
+          blocks.playerBadge.current.setUser(null, seatId, seatInfo.current[seatId])
+        }
+      }
 
       if (event === 'showStaticBackCards') {
         const duration = 200
@@ -132,6 +138,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         blocks.playerImage.current && blocks.playerImage.current.setUser(0, params.seatId, null)
         blocks.playerBadge.current && blocks.playerBadge.current.setUser(0, params.seatId, null)
         currentSeatInfo.current = currentSeatInfo.current.filter(user => user.seatId !== params.seatId)
+        if (params.seatId) {
+          delete seatInfo.current[params.seatId]
+        }
+
         // seatId
       }
       if (event === 'resetGameTable') {
@@ -155,6 +165,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         blocks.playerImage.current && blocks.playerImage.current.setUser(time, params.seatId, params)
         blocks.playerBadge.current && blocks.playerBadge.current.setUser(time, params.seatId, params)
         currentSeatInfo.current.push(params)
+        seatInfo.current[params.seatId] = params
       }
 
       if (event === 'playerStateChange') {

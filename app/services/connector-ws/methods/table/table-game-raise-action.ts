@@ -23,6 +23,7 @@ function betChips(res) {
   return {
     seatId: res.tableIndex,
     betAmount: res.betAmount,
+    balance: res.tempBetBalance,
   }
 }
 
