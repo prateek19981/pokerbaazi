@@ -62,20 +62,11 @@ export const useGameModals = function(ready, index) {
         }
       }
     }
-    // if (table.isConnected && table.isInitialized) {
-    //   const tableConnector = table.tableConnector
-    //   tableConnector.on('showSpinner', userActionDataListener)
-    //   return () => {
-    //     tableConnector.removeAllListeners('showSpinner')
-    //   }
-    // }
     if (table.isConnected && table.isInitialized) {
-      const tableEventEmitter = table.tableEventEmitter
-      tableEventEmitter.on('showSpinner', userActionDataListener).on('winnerInfo', hideUserActions)
+      const connector = table.tableConnector
+      connector.on('showSpinner', userActionDataListener).on('winnerInfo', hideUserActions)
       return () => {
-        tableEventEmitter
-          .removeListener('showSpinner', userActionDataListener)
-          .removeListener('winnerInfo', hideUserActions)
+        connector.removeListener('showSpinner', userActionDataListener).removeListener('winnerInfo', hideUserActions)
       }
     }
   }, [table.isConnected, table.isInitialized])

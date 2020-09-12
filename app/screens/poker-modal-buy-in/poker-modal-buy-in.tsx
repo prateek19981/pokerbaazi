@@ -46,15 +46,16 @@ export const PokerModalBuyIn: Component = observer(() => {
     reserveSeatActionMessage = '',
   } = table || {}
 
-  const resetTimer = useCallback(() => {
+  const resetTimer = useRef(() => {
     setCountDown(0)
     timer.current && clearInterval(timer.current)
     store.PokerModals.showBuyIn.isVisible && store.PokerModals.setShowBuyIn({ isVisible: false })
-  }, [store.PokerModals])
+  }).current
 
-  const setSliderValue = (value: number) => {
+  const setSliderValue = useRef((value: number) => {
     setSliderContent(value + '')
-  }
+  }).current
+
   const closeModal = async () => {
     if (table && reserveTimer) {
       resetTimer()
@@ -86,7 +87,7 @@ export const PokerModalBuyIn: Component = observer(() => {
     }
   }
   useEffect(() => {
-    if (reserveTimer && !isLoading) {
+    if (store.PokerModals.showBuyIn.isVisible && reserveTimer && !isLoading) {
       let countDown = reserveTimer
       setCountDown(countDown)
       timer.current = setInterval(() => {
@@ -115,13 +116,13 @@ export const PokerModalBuyIn: Component = observer(() => {
         resetTimer()
       }
     })()
-  }, [store.PokerModals.showBuyIn.isVisible])
+  }, [store.PokerModals.showBuyIn.isVisible, resetTimer])
 
   useEffect(() => {
     return () => {
       resetTimer()
     }
-  }, [])
+  }, [resetTimer])
 
   return (
     <SwipeModal

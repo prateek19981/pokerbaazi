@@ -173,7 +173,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         // Doesn't match the documentation!
         const info = params.currentUserActionInfo || params
         blocks.playerBadge.current &&
-          blocks.playerBadge.current.setTurn(time, Number(info.seatId), info.lastUserTurnAction.toLowerCase())
+        blocks.playerBadge.current.setTurn(time, Number(info.seatId), info.lastUserTurnAction.toLowerCase())
         if (info.lastUserTurnAction === 'Fold') {
           blocks.playerImage.current && blocks.playerImage.current.setStatus(time, info.seatId, 'fold')
           blocks.playerBadge.current && blocks.playerBadge.current.setStatus(time, info.seatId, 'fold')
@@ -254,8 +254,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           break
       }
     },
-    [table.isTableReady],
-  ) // eslint-disable-line react-hooks/exhaustive-deps
+    [table.isTableReady], // eslint-disable-line react-hooks/exhaustive-deps
+  )
 
   useFocusEffect(() => {
     store.PokerTableMain.setActiveGameTableIndex(tableTabIndex)
@@ -295,7 +295,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
   const onPlayerImagePress = (seatId) => {
     if (seatId === table.seatId) {
-      console.log("Open User Modal")
+      console.log('Open User Modal')
       // store.PokerModals.setShowOpponentModal({
       //   tableId: table.roomId + '',
       //   isOpponent: false,
@@ -319,7 +319,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           isOpponent: true,
           isVisible: true,
           playerInfo: seatInfo,
-          seatId
+          seatId,
         })
       }
     }
@@ -330,24 +330,25 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     if (table.isSeated && table.seatId >= 0) {
       points.shiftSeats && points.shiftSeats(table.seatId, 0, 500)
     }
-  }, [table.isSeated])
+  }, [table.isSeated], // eslint-disable-line react-hooks/exhaustive-deps
+  )
 
   const renderGameBlocks = useCallback(() => {
     return (
       <>
-        <BlockMoveChips ref={blocks.moveChips} points={points} />
-        <BlockOpenCards ref={blocks.openCards} />
-        <BlockWinner ref={blocks.winner} points={points} />
-        <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} />
-        <BlockTiming ref={blocks.timing} points={points} />
-        <BlockPlayerBadge ref={blocks.playerBadge} points={points} />
+        <BlockMoveChips ref={blocks.moveChips} points={points}/>
+        <BlockOpenCards ref={blocks.openCards}/>
+        <BlockWinner ref={blocks.winner} points={points}/>
+        <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress}/>
+        <BlockTiming ref={blocks.timing} points={points}/>
+        <BlockPlayerBadge ref={blocks.playerBadge} points={points}/>
         <BlockDealCards
           ref={blocks.dealCards}
           points={points}
           numberOfSeats={table.numberOfSeats || 8}
           numberOfCards={table.numberOfCards || 2}
         />
-        <BlockDealer ref={blocks.dealer} points={points} />
+        <BlockDealer ref={blocks.dealer} points={points}/>
       </>
     )
   }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -355,7 +356,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   return (
     <View style={styles.Container}>
       <View style={styles.TableContainer}>
-        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
+        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'}/>
 
         <View style={styles.Animations}>
           {table.isTableReady && renderGameBlocks()}
@@ -363,15 +364,17 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         </View>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
-          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
+          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
-          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
+          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
       </View>
-      {table.isTableReady && tests.renderButtons()}
-      {table.isTableReady && testsCase.renderButtons()}
+
+      {/* {table.isTableReady && tests.renderButtons()} */}
+      {/* {table.isTableReady && testsCase.renderButtons()} */}
+
       {table.isTableReady && modals.renderModals()}
 
     </View>

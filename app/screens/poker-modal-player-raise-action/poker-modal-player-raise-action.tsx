@@ -18,15 +18,13 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const [isVisible, setVisible] = useState(false)
     const [tableSettingsData, setTableSettingsData] = useState(null)
 
-    const { loadTableSettings } = store.PokerModals.getPokerTableSettings
+    const { loadTableSettings, setRaiseValue } = store.PokerModals.getPokerTableSettings
 
-    const setData = useCallback(
-      (minValue, maxValue) => {
-        raiseData.min = minValue
-        raiseData.max = maxValue
-      },
-      [raiseData],
-    )
+    const setData = useRef((minValue, maxValue) => {
+      raiseData.min = minValue
+      raiseData.max = maxValue
+      setRaiseValue(minValue)
+    }).current
 
     const loadModalSettingsAsync = useCallback(async () => {
       try {

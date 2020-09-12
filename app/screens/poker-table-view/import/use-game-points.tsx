@@ -185,7 +185,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
   const playerPointOutputRangeY = playerValueInputRange.map(v => points[(points.length + v) % points.length].y)
 
   const badgeDistanceFromImage = 20 * Device.tableScale
-  const cardsDistanceFromImage = 35 * Device.tableScale
+  const cardsDistanceFromImage = 30 * Device.tableScale
   const chipsDistanceFromImage = 75 * Device.tableScale
   const dealerDistanceFromImage = 50 * Device.tableScale
 
