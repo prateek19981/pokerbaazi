@@ -132,6 +132,29 @@ function autoMuckCards(response) {
   }
   return userCards
 }
+const openCards = (response) => {
+  const cards = []
+  const userCards = autoMuckCards(response)
+  const { winnerInfo } = winnerResponseHandler(response)
+
+  winnerInfo.forEach((info) => {
+    cards.push({
+      seatId: info.seatId,
+      userCards: info.userCards,
+      bestHandCards: info.bestHandCards,
+    })
+  })
+
+  userCards.forEach((info) => {
+    cards.push({
+      seatId: info.seatId,
+      userCards: info.cards,
+      bestHandCards: [],
+    })
+  })
+
+  return { cards }
+}
 
 export default {
   triggerAction: 'WinnerResponse',
@@ -151,6 +174,10 @@ export default {
     {
       processMethod: autoMuckCards,
       mobxEventName: 'autoMuckCards',
+    },
+    {
+      processMethod: openCards,
+      mobxEventName: 'openCards',
     },
   ],
 }

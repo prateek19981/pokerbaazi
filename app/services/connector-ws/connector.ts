@@ -135,6 +135,7 @@ export const animationEvents = [
   'leaveSeat',
   'revealCards',
   'userJoinGame',
+  'openCards'
 ]
 
 abstract class BaseConnector extends EventEmitter.EventEmitter {

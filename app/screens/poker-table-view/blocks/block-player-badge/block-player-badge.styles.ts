@@ -85,4 +85,7 @@ export const styles = StyleSheet.create({
   Call: {
     backgroundColor: colors.palette.green37,
   },
+  Check: {
+    backgroundColor: colors.palette.green37,
+  },
 })

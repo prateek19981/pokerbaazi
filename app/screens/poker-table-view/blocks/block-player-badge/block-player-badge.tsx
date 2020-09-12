@@ -66,6 +66,9 @@ const turnsData = [{
   title: 'Raise',
   value: 'raise',
 }, {
+  title: 'Check',
+  value: 'check',
+}, {
   title: 'All in',
   value: 'allin',
 }]
@@ -137,6 +140,7 @@ const PlayerBadge: React.FunctionComponent<PlayerBadgeProps> = memo(forwardRef((
     fold: new Animated.Value(0),
     raise: new Animated.Value(0),
     allin: new Animated.Value(0),
+    check: new Animated.Value(0),
   }).current
 
   const toggleUser = useCallback((newUser) => {
@@ -300,7 +304,7 @@ const PlayerBadge: React.FunctionComponent<PlayerBadgeProps> = memo(forwardRef((
       />
     </>
   )
-}), () => true)
+}))
 
 export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps> = memo(forwardRef((props: AnimationPlayerBadgeProps, ref: Ref<AnimatedPlayerBadgeRef>) => {
   const {
