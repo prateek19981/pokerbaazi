@@ -100,21 +100,25 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, user.seatId, user)
         })
       }
-      if (event === 'winnerInfo') {
-        params.winnerInfo.forEach(winnerInfo => {
-          const seatInfo = currentSeatInfo.current.find(user => user.seatId === winnerInfo.seatId)
-          if (seatInfo) {
-            blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, winnerInfo.seatId, Object.assign({}, seatInfo, {
-              betAmount: Number(winnerInfo.totalWinAmount)
-            }))
-          }
-        })
-      }
+      // if (event === 'winnerInfo') {
+      //   params.winnerInfo.forEach(winnerInfo => {
+      //     console.log(winnerInfo)
+      //     const info = seatInfo.current[winnerInfo.seatId]
+      //     if (info) {
+      //       const amount = info.amount !== undefined ? info.amount : info.betAmount
+      //       blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, winnerInfo.seatId, Object.assign({}, info, {
+      //         betAmount: amount + Number(winnerInfo.profit)
+      //       }))
+      //     }
+      //   })
+      // }
       if (event === 'betChips') {
         const { seatId, balance } = params
         const user = seatInfo.current[seatId]
         if (user) {
+          const amount = user.amount !== undefined ? user.amount : user.betAmount
           seatInfo.current[seatId] = Object.assign({}, user, {
+            amount,
             betAmount: balance,
           })
           blocks.playerBadge.current &&
