@@ -357,7 +357,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
 
     return {
       shiftPoint,
-      timing: points.slice(0, 1).map(item => item.point),
+      timing: points.slice(0, 2).map(item => item.point),
       winner: points.slice(1, 4).map(item => item.point),
       dealer: points.slice(4, 6).map(item => item.point),
     }
