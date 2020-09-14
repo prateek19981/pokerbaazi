@@ -27,7 +27,6 @@ const Ten: React.FunctionComponent<any> = memo((props) => {
   )
 })
 
-
 export const BlockTiming: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
   const {
     points,
