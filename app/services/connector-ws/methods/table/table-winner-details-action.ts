@@ -54,6 +54,15 @@ function winnerResponseHandler(response) {
     }
     return res
   }
+  const getBalance = (id, response) => {
+    let res = 0
+    for (const key in Object.keys(response.otherDetails)) {
+      if (response.otherDetails[key].userId === id) {
+        res = response.otherDetails[key].tempBetBalance
+      }
+    }
+    return res
+  }
 
   const getWinType = () => {
     if (!response.winType) return
@@ -71,9 +80,11 @@ function winnerResponseHandler(response) {
   const winningUserId = response.userId.split('|')
   winningUserId.map((id, index) => {
     const profit = getActualWinAmount()[index] ? getActualWinAmount()[index] : getActualWinAmount()[0]
+
     winnerList.push({
       seatId: getSeatId(Number(id)),
       userBestHand: {
+        userBalance: getBalance(Number(id), response),
         userCards: getUserCards(Number(id), response),
         tableCards: response.dealerWinCards ? util.getBestHandOrTableCards('tableCards', response) : null,
         bestHandCards: response.dealerCards ? util.getBestHandOrTableCards('bestHandCards', response) : null,
@@ -105,6 +116,7 @@ function winnerResponseHandler(response) {
         totalWinAmount: user.winAmountFromPot,
         winnerHandInfo: potWinnerDetails.winnerDetails.winnersHandInfo,
         userCards: user.userBestHand.userCards && user.userBestHand.userCards,
+        balance: user.userBestHand.userBalance && user.userBestHand.userBalance,
         bestHandCards: user.userBestHand.bestHandCards && user.userBestHand.bestHandCards,
       })
     })

@@ -69,27 +69,27 @@ export const pokerTableMainActions = self => {
     lobbyId: number,
     gameType: number,
   ) {
-    const flag = true
+    let flag = true
 
     // TODO BJ: Connection-related stuff should be an integral part of the respective table.
     yield self.checkTableConnection()
 
     // TODO BJ: Commenting this out, just to eliminate problems.
-    // if (self.openTablesLength < 3) {
-    //   for (let i = 0; i < self.openTablesLength; i++) {
-    //     if (self.getOpenTable(i).roomId === roomId) {
-    //       flag = false
-    //       break
-    //     }
-    //   }
-    //   if (flag) {
-    //     self.addTabsOnGameTable()
-    //     const tableIndex = self.openTablesLength ? self.openTablesLength - 1 : 0
-    //     yield self
-    //       .getOpenTable(tableIndex)
-    //       .createGameTableConnection(roomId, tournamentId, serverId, lobbyId, gameType, tableIndex)
-    //   }
-    // }
+    if (self.openTablesLength < 3) {
+      for (let i = 0; i < self.openTablesLength; i++) {
+        if (self.getOpenTable(i).roomId === roomId) {
+          flag = false
+          break
+        }
+      }
+      if (flag) {
+        self.addTabsOnGameTable()
+        const tableIndex = self.openTablesLength ? self.openTablesLength - 1 : 0
+        yield self
+          .getOpenTable(tableIndex)
+          .createGameTableConnection(roomId, tournamentId, serverId, lobbyId, gameType, tableIndex)
+      }
+    }
   })
 
   return {

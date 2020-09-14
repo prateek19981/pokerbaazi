@@ -100,18 +100,18 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, user.seatId, user)
         })
       }
-      // if (event === 'winnerInfo') {
-      //   params.winnerInfo.forEach(winnerInfo => {
-      //     console.log(winnerInfo)
-      //     const info = seatInfo.current[winnerInfo.seatId]
-      //     if (info) {
-      //       const amount = info.amount !== undefined ? info.amount : info.betAmount
-      //       blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, winnerInfo.seatId, Object.assign({}, info, {
-      //         betAmount: amount + Number(winnerInfo.profit)
-      //       }))
-      //     }
-      //   })
-      // }
+      if (event === 'winnerInfo') {
+        params.winnerInfo.forEach(winnerInfo => {
+          console.log(winnerInfo)
+          const info = seatInfo.current[winnerInfo.seatId]
+          if (info) {
+            blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, winnerInfo.seatId, Object.assign({}, info, {
+              betAmount: winnerInfo.balance
+            }))
+          }
+        })
+      }
+
       if (event === 'betChips') {
         const { seatId, balance } = params
         const user = seatInfo.current[seatId]
@@ -129,6 +129,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       if (event === 'showStaticBackCards') {
         const duration = 200
         const cardsCount = params.seatIndices.length * params.numberOfCards
+        console.log(
+          'showStaticBackCards',
+        )
         blocks.dealCards.current.dealCards(cardsCount * duration, Array.from(params.seatIndices), 2)
       }
       if (event === 'openCards') {
@@ -142,7 +145,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         if (params.seatId) {
           delete seatInfo.current[params.seatId]
         }
-
         // seatId
       }
       if (event === 'resetGameTable') {
