@@ -34,6 +34,7 @@ export async function setupRootStore(callback = null) {
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
 
+      // TODO BJ: Move this code inside the RootStore model, e.g. cleanAfterRestore
       if (dataFromStorage) {
         dataFromStorage.AuthDetails.isSessionVerified = false
         dataFromStorage.AuthDetails.isLoggedIn = false
@@ -56,7 +57,7 @@ export async function setupRootStore(callback = null) {
 
     if (config.IS_DEV) {
       //
-      // env.reactotron.setRootStore(rootStore, dataFromStorage)
+      env.reactotron.setRootStore(rootStore, dataFromStorage)
     }
 
     // Track changes & save to storage

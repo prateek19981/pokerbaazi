@@ -4,6 +4,7 @@ import { PokerTableViewUserProfitDetailsModel } from './poker-table-view-user-pr
 import { PokerTableViewUserGameStatisticsDetailsModel } from './poker-table-view-user-game-statistics'
 import { PokerTableViewTourneyMessageDetailsModel } from './poker-table-view-tourney-message-details'
 import { PokerTableViewSitOutDetailsModel } from './poker-table-view-sit-out-details'
+import { PokerTableViewAnimationEventModel } from './poker-table-view-animation-event'
 import * as TABLE_METHODS from './poker-table-view-methods'
 import { TableConnector } from '@services'
 import EventEmitter from 'events'
@@ -13,10 +14,17 @@ import { animationEvents } from './../../services/connector-ws/connector'
 // import { pokerTableViewActions } from './poker-table-view.actions'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
-import { PokerTableViewAnimationEventModel } from './poker-table-view-animation-event'
 
+// TODO BJ: For an inactive table we SHOULD CALL animation methods with time=null
+//   This will apply animation immediately, to it's last frame.
+
+// TODO BJ: Applying the same constant timeout to all queued events
+// TODO BJ: Make sure every animation has it's separate duration (in a table).
+//   If we don't, then our queue animation expiration will introduce inconsistencies.
+//   Keep all animation durations in a single place (maybe export from animation components).
 const EVENT_MAX_AGE = 50000 // In miliseconds
 
+// TODO BJ: Move this into poker-table-main.ts
 const MAX_GAME_TABLE_MODEL = 3
 
 const pokerTableViewActions = self => {
@@ -34,10 +42,12 @@ const pokerTableViewActions = self => {
     }
   })
 
+  // TODO BJ: Completely get rid of maintaining table index!
   const setTableIndex = index => {
     self.index = index
   }
 
+  // TODO BJ: Explicitly apply model changes, do not assume server will never misbehave.
   const setTableData = data => {
     for (const [key, value] of Object.entries(data)) self[key] = value
   }

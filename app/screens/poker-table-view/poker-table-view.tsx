@@ -50,6 +50,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const tests = useGameTests(table, points, modals)
   // const testsCase = useGameTestCase()
 
+  // TODO: Following should go into a separate file, ./import/use-game-events.tsx
   const onTableEvent = useCallback(
     (event, params) => {
       // testsCase.eventListener(event, params)
