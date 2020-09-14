@@ -1,8 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
-import { Storage } from '@utils'
-import { PokerTableView, PokerTableViewModel } from '../poker-table-view/poker-table-view'
+import { PokerTableView, PokerTableViewModel } from '../poker-tables/poker-table-view'
 
 const MAX_POKER_TABLE_MODEL = 3
 
@@ -18,6 +17,7 @@ export const pokerTableMainActions = self => {
     }
   }
 
+  // BJ: Connection management should be at the level of specific game table instance.
   const checkTableConnection = flow(function*() {
     self.OpenTables.forEach(async table => {
       await table.reconnectTable()

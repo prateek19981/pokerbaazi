@@ -1,4 +1,4 @@
-import { flow, getEnv, Instance, SnapshotOut, types } from 'mobx-state-tree'
+import { flow, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 
 import { HomeCashGamesGroupsListModel } from '../home-cash-games/home-cash-games-list'
@@ -7,15 +7,9 @@ import { HomeTourneysListModel } from '../home-tourneys/home-tourneys-list-list'
 import { HomeTourneysDetailsModel } from '../home-tourneys/home-tourneys-details'
 
 import { PokerModalsModel } from '../poker-modals/poker-modals'
-import { PokerTableMainModel } from '../poker-table-main/poker-table-main'
-
-import config from '@config'
-
-import { Storage } from '@utils'
+import { PokerTableMainModel } from '../poker-tables/poker-table-main'
 import { AuthStoreModel } from './auth-store'
-import { setupRootStore } from './setup-root-store'
 import { AppState, AppStateStatus } from 'react-native'
-import { useRef } from 'react'
 
 const rootStoreProps = {
   AuthDetails: types.optional(AuthStoreModel, {}),
