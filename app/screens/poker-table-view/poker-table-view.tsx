@@ -86,7 +86,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // block-winner:start(time, winners) - winnerInfo
       // block-winner:reset() - non-stop
 
-      // console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+      console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
 
       const time = Date.now() - params.timestamp
       if (event === 'seatInfo') {
