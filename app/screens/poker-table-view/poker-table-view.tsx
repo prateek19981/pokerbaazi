@@ -86,7 +86,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // block-winner:start(time, winners) - winnerInfo
       // block-winner:reset() - non-stop
 
-      console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+      // console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
 
       const time = Date.now() - params.timestamp
       if (event === 'seatInfo') {
@@ -96,13 +96,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         info.forEach(user => {
           currentSeatInfo.current.push(user)
           seatInfo.current[user.seatId] = user
-          blocks.playerImage.current && blocks.playerImage.current.setUser(null, user.seatId, user)
-          blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, user.seatId, user)
+          blocks.playerImage.current.setUser(null, user.seatId, user)
+          blocks.playerBadge.current.setUser(null, user.seatId, user)
         })
       }
       if (event === 'winnerInfo') {
         params.winnerInfo.forEach(winnerInfo => {
-          console.log(winnerInfo)
           const info = seatInfo.current[winnerInfo.seatId]
           if (info) {
             blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, winnerInfo.seatId, Object.assign({}, info, {
@@ -302,7 +301,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     if (table.isConnected && table.isInitialized && !table.isDomReady) {
       // Debug table connection and game events.
-      console.log('Table: ', JSON.stringify(table.roomSpecs))
+      // .log('Table: ', JSON.stringify(table.roomSpecs))
 
       // Initialize points and blocks.
       points.initialize(table.roomSpecs.numberOfSeats, 500)
@@ -321,6 +320,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       table.attachEventHandler(onTableEvent)
       // testsCase.addCallBack(onTableEvent)
     }
+    return () => {
+      console.log('un', tableTabIndex, table.isTableReady)
+      table.setDomReady(false)
+      table.cleanEventHandler()
+    }
   }, [table.isConnected, table.isInitialized, table.isDomReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -328,6 +332,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       requestAnimationFrame(() => table.executeEventQueue())
     }
   }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  console.log(tableTabIndex, table.isTableReady)
+
   const onPlayerImagePress = (seatId) => {
     if (seatId === table.seatId) {
       console.log('Open User Modal')
