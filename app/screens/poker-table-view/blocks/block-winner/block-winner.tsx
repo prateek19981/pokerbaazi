@@ -11,8 +11,22 @@ const MAX_RANGE = 5000
 const DURATION = 5000
 
 const DEFAULT_PARTICLE_COUNT = 30
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 const random = (min, max) => Math.round(min - 0.5 + Math.random() * (max - min + 1))
+
+function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentClass<P, S>) {
+  return forwardRef<React.Component<P, S>, P>((props, ref) => {
+    class Wrapper extends React.Component<P, S> {
+      render() {
+        return <Component {...this.props} ref={ref} />
+      }
+    }
+    const AnimatedWrapper = Animated.createAnimatedComponent(Wrapper)
+    return <AnimatedWrapper {...props} />
+  })
+}
+
+const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
+
 const Winner: React.FunctionComponent<any> = memo((props) => {
   const { particleCount = DEFAULT_PARTICLE_COUNT, visible, amount, point } = props
 
