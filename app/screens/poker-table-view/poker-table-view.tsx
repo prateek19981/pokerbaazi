@@ -91,6 +91,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       const time = Date.now() - params.timestamp
       if (event === 'seatInfo') {
         // console.log(event, params)
+        const getCaption = status => {
+          if (status === 'waitingForBB') return 'WaitForBB'
+          else if (status === 'disconnected') return 'disconnected'
+          else if (status === 'sittingOut') return 'sitOut'
+          return 'none'
+        }
+        const status = getCaption(params.caption)
         const info = params.seatInfoDataList
         currentSeatInfo.current.length = 0
         seatInfo.current = {}
@@ -99,6 +106,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           seatInfo.current[user.seatId] = user
           blocks.playerImage.current.setUser(null, user.seatId, user)
           blocks.playerBadge.current.setUser(null, user.seatId, user)
+          blocks.playerImage.current.setStatus(null, user.seatId, status)
+          blocks.playerBadge.current.setStatus(null, user.seatId, status)
+          blocks.playerBadge.current.setTurn(time, Number(user.seatId), status.toLowerCase())
         })
       }
       if (event === 'winnerInfo') {
