@@ -177,7 +177,7 @@ export const BlockOpenCards: React.FunctionComponent<Props> = memo(forwardRef((p
     setHighlighted(indexes)
   }
 
-  const playSound = (cardsLength) => {
+  const playSound = useCallback((cardsLength) => {
     if (cards.length === 5) {
       AudioPlayer.playSound('river').catch()
     } else if (cards.length === 4) {
@@ -185,7 +185,7 @@ export const BlockOpenCards: React.FunctionComponent<Props> = memo(forwardRef((p
     } else if (cards.length && cards.length <= 3) {
       AudioPlayer.playSound('flop').catch()
     }
-  }
+  }, [cards.length])
 
   useEffect(() => {
     if (isNumber(self.time)) {
@@ -221,7 +221,7 @@ export const BlockOpenCards: React.FunctionComponent<Props> = memo(forwardRef((p
       }
     }
     self.time = 0
-  }, [animatedValue, cards, onAnimationEnd, onAnimationStart, self])
+  }, [animatedValue, cards, onAnimationEnd, onAnimationStart, playSound, self])
 
   useEffect(() => {
     if (highlighted.length) {

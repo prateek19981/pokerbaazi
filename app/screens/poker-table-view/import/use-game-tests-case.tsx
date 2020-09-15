@@ -74,7 +74,7 @@ export const useGameTestCase = (defaultDelay = undefined) => {
     return () => {
       self.timer && clearTimeout(self.timer)
     }
-  }, [])
+  }, [self.timer])
 
   const togglePlay = () => {
     setPlaying(!isPlaying)

@@ -73,7 +73,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
         setPostFlop(data.postFlop)
       }
     })
-  }, [])
+  }, [store.PokerModals.getPokerTableSettings])
 
   const saveModalSettings = async () => {
     const tableSettings = { listSwitchItems, preFlop, postFlop }
