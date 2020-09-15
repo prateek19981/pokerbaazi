@@ -14,7 +14,14 @@ const SECURE_STORAGE_USER_SESSION = 'USER_SESSION'
 const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
 const ASYNC_STORAGE_TABLE_SETTINGS = 'TABLE_SETTINGS'
 
-const saveUserSessionData = async (userId: string, sessionId: string, userName: string, avatarNumber: number, loyaltyLevelText: string, realTotalBalance: number) => {
+const saveUserSessionData = async (
+  userId: string,
+  sessionId: string,
+  userName: string,
+  avatarNumber: number,
+  loyaltyLevelText: string,
+  realTotalBalance: number,
+) => {
   const sessionData = { userId, sessionId, userName, avatarNumber, loyaltyLevelText, realTotalBalance }
   const userData = await Storage.save(SECURE_STORAGE_USER_SESSION, sessionData, true)
 }
@@ -29,8 +36,11 @@ const clearUserSessionData = async () => {
 
 const saveCredentials = async (username: string, password: string) => {
   const userCredentials = { username, password }
-  const credentialListFromStorage = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true) || []
-  const credentialListToSave = [userCredentials, ...credentialListFromStorage.filter(item => item.username.toLowerCase() !== username.toLowerCase())]
+  const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)) || []
+  const credentialListToSave = [
+    userCredentials,
+    ...credentialListFromStorage.filter(item => item.username.toLowerCase() !== username.toLowerCase()),
+  ]
   await Storage.save(SECURE_STORAGE_USER_CREDENTIALS, credentialListToSave, true)
 }
 
@@ -41,24 +51,24 @@ const getLastUsername = async (): Promise<string> => {
 
 const getLastPassword = async (username: string): Promise<string> => {
   const credentialList = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)
-  const userCredentials = credentialList && credentialList.find(item => item.username.toLowerCase() === username.toLowerCase())
+  const userCredentials =
+    credentialList && credentialList.find(item => item.username.toLowerCase() === username.toLowerCase())
   return userCredentials ? userCredentials.password : ''
 }
 
-export const authUserDataActions = (self) => ({
+export const authUserDataActions = self => ({
   saveUserSessionData,
   getUserSessionData,
   clearUserSessionData,
   saveCredentials,
   getLastUsername,
-  getLastPassword
+  getLastPassword,
 })
 
-export const authActions = (self) => {
-
+export const authActions = self => {
   const setLoginError = error => (self.loginError = error)
 
-  const login = flow(function* (username, password) {
+  const login = flow(function*(username, password) {
     try {
       const result = yield self.env.api.login(username, password)
       if (result.kind === 'ok' && result.data) {
@@ -103,7 +113,21 @@ export const authActions = (self) => {
     }
   })
 
-  const check = flow(function* () {
+  const sessionCheckErrorListener = flow(function*(lobbyConnector) {
+    yield clearUserSessionData()
+    self.isAppLoaded = true
+    self.sessionId = ''
+    self.userId = -1
+    self.loginError = ''
+    self.isLoggedIn = false
+    self.autoLogout = false
+    self.isSessionVerified = true
+
+    lobbyConnector.closeSocket()
+    getEnv(self).removeLobbyConnector()
+  })
+
+  const check = flow(function*() {
     const userData = yield getUserSessionData()
     const sessionId = userData && userData.sessionId
     const userId = userData && userData.userId
@@ -130,27 +154,13 @@ export const authActions = (self) => {
         self.isAppLoaded = true
       }
 
-      const errorListener = async () => {
-        await clearUserSessionData()
-        self.isAppLoaded = true
-        self.sessionId = ''
-        self.userId = -1
-        self.loginError = ''
-        self.isLoggedIn = false
-        self.autoLogout = false
-        self.isSessionVerified = true
-
-        lobbyConnector.closeSocket()
-        getEnv(self).removeLobbyConnector()
-      }
-
       try {
         const socket = yield lobbyConnector.getSocket()
         lobbyConnector.listenerCount('logout') === 0 && lobbyConnector.once('logout', () => self.eject())
         if (socket.connected) listener()
-        else yield errorListener()
+        else yield self.sessionCheckErrorListener(lobbyConnector)
       } catch (err) {
-        yield errorListener()
+        yield self.sessionCheckErrorListener(lobbyConnector)
       }
     } else {
       self.isSessionVerified = true
@@ -158,7 +168,7 @@ export const authActions = (self) => {
     }
   })
 
-  const logout = flow(function* () {
+  const logout = flow(function*() {
     self.sessionId = ''
     self.authToken = ''
     self.userId = -1
@@ -181,7 +191,7 @@ export const authActions = (self) => {
     }
   })
 
-  const eject = flow(function* () {
+  const eject = flow(function*() {
     self.sessionId = ''
     self.authToken = ''
     self.userId = -1
@@ -211,6 +221,7 @@ export const authActions = (self) => {
     check,
     logout,
     eject,
+    sessionCheckErrorListener,
     setLoginError,
     setAppLoaded,
   }
