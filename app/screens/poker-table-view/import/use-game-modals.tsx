@@ -28,11 +28,11 @@ export const useGameModals = function(ready, index) {
     store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 0 })
   }
 
-  const showMainActions = () => {
+  const showMainActions = useCallback(() => {
     userActionRaise.current.start(false)
     userActionMain.current.setData(actionData.callAmount, actionData.check, actionData.fold, !!actionData.raised)
     userActionMain.current.start(true)
-  }
+  }, [actionData])
 
   const showRaiseActions = () => {
     const { min, max } = actionData.raised
@@ -69,7 +69,7 @@ export const useGameModals = function(ready, index) {
         connector.removeListener('showSpinner', userActionDataListener).removeListener('winnerInfo', hideUserActions)
       }
     }
-  }, [table.isConnected, table.isInitialized])
+  }, [actionData, showMainActions, table])
 
   const testUserTurnModal = () => {
     showMainActions()

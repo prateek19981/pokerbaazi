@@ -82,11 +82,7 @@ export const PokerModalOpponent: Component = observer(() => {
       }
 
     }
-  }, [
-    table,
-    store.PokerModals.showOpponentModal.isOpponent,
-    store.PokerModals.showOpponentModal.seatId,
-  ])
+  }, [table, store.PokerModals.showOpponentModal, playerNotes])
 
   const colorActiveHandler = () => {
     const color = colorLiterals.find(item => item.colorId === colorActive)

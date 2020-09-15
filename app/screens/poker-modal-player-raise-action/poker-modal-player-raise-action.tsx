@@ -33,7 +33,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       } catch (e) {
         return null
       }
-    }, [])
+    }, [loadTableSettings])
 
     const start = useCallback((show: boolean) => {
       setVisible(show)
@@ -45,7 +45,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           }
         })
       }
-    }, [])
+    }, [store.PokerModals.getPokerTableSettings])
 
     useImperativeHandle(ref, () => ({ start, setData }))
 

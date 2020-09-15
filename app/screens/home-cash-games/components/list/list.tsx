@@ -88,7 +88,7 @@ const ListComponent: React.FunctionComponent<HomeCashGamesListProps> = props => 
     return () => {
       clearList()
     }
-  }, [])
+  }, [clearList])
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {

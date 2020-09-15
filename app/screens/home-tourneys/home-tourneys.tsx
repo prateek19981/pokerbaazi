@@ -54,7 +54,7 @@ export const HomeTourneys: React.FunctionComponent<MainTourneyProps> = observer(
     return () => {
       clearList()
     }
-  }, [])
+  }, [clearList])
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {

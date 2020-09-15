@@ -98,14 +98,14 @@ export const PokerModalBuyIn: Component = observer(() => {
         }
       }, 1000)
     }
-  }, [isLoading, reserveTimer, resetTimer])
+  }, [isLoading, reserveTimer, resetTimer, store.PokerModals])
 
   useEffect(() => {
     if (reserveTimer || reserveSeatActionMessage) {
       setSliderValue(maxBuyIn)
       setIsLoading(false)
     }
-  }, [reserveTimer, reserveSeatActionMessage, maxBuyIn])
+  }, [reserveTimer, reserveSeatActionMessage, maxBuyIn, setSliderValue])
 
   useEffect(() => {
     (async () => {
@@ -116,7 +116,7 @@ export const PokerModalBuyIn: Component = observer(() => {
         resetTimer()
       }
     })()
-  }, [store.PokerModals.showBuyIn.isVisible, resetTimer])
+  }, [store.PokerModals.showBuyIn.isVisible, resetTimer, store.PokerModals, table])
 
   useEffect(() => {
     return () => {
