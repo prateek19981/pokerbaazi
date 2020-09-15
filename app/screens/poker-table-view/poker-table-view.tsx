@@ -321,7 +321,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // testsCase.addCallBack(onTableEvent)
     }
     return () => {
-      console.log('un', tableTabIndex, table.isTableReady)
       table.setDomReady(false)
       table.cleanEventHandler()
     }

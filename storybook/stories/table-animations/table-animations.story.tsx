@@ -124,8 +124,8 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       0,
       [
         { seatId: 1, profit: 100 },
-        // { seatId: 2, profit: 200 },
-        // { seatId: 4, profit: 400 },
+        { seatId: 2, profit: 200 },
+        { seatId: 4, profit: 400 },
       ]
     )
   }
