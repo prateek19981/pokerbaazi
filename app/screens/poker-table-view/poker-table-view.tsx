@@ -90,6 +90,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       const time = Date.now() - params.timestamp
       if (event === 'seatInfo') {
+        // console.log(event, params)
         const info = params.seatInfoDataList
         currentSeatInfo.current.length = 0
         seatInfo.current = {}
@@ -101,6 +102,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         })
       }
       if (event === 'winnerInfo') {
+        // console.log(event, params)
         params.winnerInfo.forEach(winnerInfo => {
           const info = seatInfo.current[winnerInfo.seatId]
           if (info) {
@@ -128,15 +130,15 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       if (event === 'showStaticBackCards') {
         const duration = 200
         const cardsCount = params.seatIndices.length * params.numberOfCards
-        console.log(
-          'showStaticBackCards',
-        )
+        // console.log(event, params)
         blocks.dealCards.current.dealCards(cardsCount * duration, Array.from(params.seatIndices), 2)
       }
       if (event === 'openCards') {
+        // console.log(event, params)
         blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
       }
       if (event === 'leaveSeat') {
+        // console.log(event, params)
         blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
         blocks.playerImage.current && blocks.playerImage.current.setUser(0, params.seatId, null)
         blocks.playerBadge.current && blocks.playerBadge.current.setUser(0, params.seatId, null)
@@ -156,7 +158,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       }
 
       if (event === 'dealCards') {
-        blocks.dealCards.current.dealCards(0, params.seatIndices, params.numberOfCards)
+        blocks.dealCards.current.dealCards(time, Array.from(params.seatIndices), params.numberOfCards)
       }
 
       if (event === 'gameInitData') {
@@ -331,8 +333,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       requestAnimationFrame(() => table.executeEventQueue())
     }
   }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  console.log(tableTabIndex, table.isTableReady)
 
   const onPlayerImagePress = (seatId) => {
     if (seatId === table.seatId) {
