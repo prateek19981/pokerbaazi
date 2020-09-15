@@ -86,23 +86,24 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // block-winner:start(time, winners) - winnerInfo
       // block-winner:reset() - non-stop
 
-      console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+      // console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
 
       const time = Date.now() - params.timestamp
       if (event === 'seatInfo') {
+        // console.log(event, params)
         const info = params.seatInfoDataList
         currentSeatInfo.current.length = 0
         seatInfo.current = {}
         info.forEach(user => {
           currentSeatInfo.current.push(user)
           seatInfo.current[user.seatId] = user
-          blocks.playerImage.current && blocks.playerImage.current.setUser(null, user.seatId, user)
-          blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, user.seatId, user)
+          blocks.playerImage.current.setUser(null, user.seatId, user)
+          blocks.playerBadge.current.setUser(null, user.seatId, user)
         })
       }
       if (event === 'winnerInfo') {
+        // console.log(event, params)
         params.winnerInfo.forEach(winnerInfo => {
-          console.log(winnerInfo)
           const info = seatInfo.current[winnerInfo.seatId]
           if (info) {
             blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, winnerInfo.seatId, Object.assign({}, info, {
@@ -129,15 +130,15 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       if (event === 'showStaticBackCards') {
         const duration = 200
         const cardsCount = params.seatIndices.length * params.numberOfCards
-        console.log(
-          'showStaticBackCards',
-        )
+        // console.log(event, params)
         blocks.dealCards.current.dealCards(cardsCount * duration, Array.from(params.seatIndices), 2)
       }
       if (event === 'openCards') {
+        // console.log(event, params)
         blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
       }
       if (event === 'leaveSeat') {
+        // console.log(event, params)
         blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
         blocks.playerImage.current && blocks.playerImage.current.setUser(0, params.seatId, null)
         blocks.playerBadge.current && blocks.playerBadge.current.setUser(0, params.seatId, null)
@@ -157,7 +158,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       }
 
       if (event === 'dealCards') {
-        blocks.dealCards.current.dealCards(0, params.seatIndices, params.numberOfCards)
+        blocks.dealCards.current.dealCards(time, Array.from(params.seatIndices), params.numberOfCards)
       }
 
       if (event === 'gameInitData') {
@@ -302,7 +303,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     if (table.isConnected && table.isInitialized && !table.isDomReady) {
       // Debug table connection and game events.
-      console.log('Table: ', JSON.stringify(table.roomSpecs))
+      // .log('Table: ', JSON.stringify(table.roomSpecs))
 
       // Initialize points and blocks.
       points.initialize(table.roomSpecs.numberOfSeats, 500)
@@ -321,6 +322,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       table.attachEventHandler(onTableEvent)
       // testsCase.addCallBack(onTableEvent)
     }
+    return () => {
+      table.setDomReady(false)
+      table.cleanEventHandler()
+    }
   }, [table.isConnected, table.isInitialized, table.isDomReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -328,6 +333,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       requestAnimationFrame(() => table.executeEventQueue())
     }
   }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
+
   const onPlayerImagePress = (seatId) => {
     if (seatId === table.seatId) {
       console.log('Open User Modal')
