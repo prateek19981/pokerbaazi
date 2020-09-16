@@ -10,8 +10,6 @@ import { TableConnector } from '@services'
 import EventEmitter from 'events'
 import { PokerTableMain } from '../poker-tables/poker-table-main'
 import { animationEvents } from './../../services/connector-ws/connector'
-// import { pokerTableViews } from './poker-table-view.views'
-// import { pokerTableViewActions } from './poker-table-view.actions'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 
@@ -23,9 +21,6 @@ import { withRootStore } from '../extensions/with-root-store'
 //   If we don't, then our queue animation expiration will introduce inconsistencies.
 //   Keep all animation durations in a single place (maybe export from animation components).
 const EVENT_MAX_AGE = 50000 // In miliseconds
-
-// TODO BJ: Move this into poker-table-main.ts
-const MAX_GAME_TABLE_MODEL = 3
 
 const pokerTableViewActions = self => {
   let tableConnector: TableConnector
@@ -41,16 +36,6 @@ const pokerTableViewActions = self => {
       yield self.initializeGameTable()
     }
   })
-
-  // TODO BJ: Completely get rid of maintaining table index!
-  const setTableIndex = index => {
-    self.index = index
-  }
-
-  // TODO BJ: Explicitly apply model changes, do not assume server will never misbehave.
-  const setTableData = data => {
-    for (const [key, value] of Object.entries(data)) self[key] = value
-  }
 
   const setUserSeatingInfo = data => {
     if (data.seatId === self.seatId) {
@@ -93,12 +78,6 @@ const pokerTableViewActions = self => {
     tableConnector.on('connected', () => {
       !self.isConnected && self.setConnected(true)
     })
-  })
-
-  const init = flow(function*() {
-    const socket = yield tableConnector.getSocket()
-    self.isConnected !== socket.connected && self.setConnected(socket.connected)
-    yield tableConnector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
   })
 
   const joinWaitingList = flow(function*(room: object, session: string, add: boolean) {
@@ -258,10 +237,9 @@ const pokerTableViewActions = self => {
         serverId: +res.serverId,
         lobbyId: res.lobbyId,
         gameType: res.gameType,
-        index: self.index + 1,
       }
     } else {
-      getParent<PokerTableMain>(self, 2).removeOpenTables(self.index + 1)
+      getParent<PokerTableMain>(self, 2).exitTable()
       return null
     }
   })
@@ -274,11 +252,12 @@ const pokerTableViewActions = self => {
   const setSeatInfoReceived = (isSeatInfoReceived: boolean) => {
     if (self.isSeatInfoReceived !== isSeatInfoReceived) {
       self.isSeatInfoReceived = isSeatInfoReceived
-      // if (isSeatInfoReceived) {
-      //   self.executeEventQueue()
-      // }
     }
   }
+
+  const checkTableConnection = flow(function*() {
+    self.reconnectTable()
+  })
 
   const getEventQueue = () => {
     const currentTime = new Date().getTime()
@@ -329,8 +308,11 @@ const pokerTableViewActions = self => {
   }
 
   const initializeGameTable = flow(function*() {
+    self.setTableInitialized(false)
     self.responseHandler()
-    yield self.init()
+    const socket = yield tableConnector.getSocket()
+    self.isConnected !== socket.connected && self.setConnected(socket.connected)
+    yield tableConnector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
     self.setTableInitialized(true)
   })
 
@@ -341,7 +323,7 @@ const pokerTableViewActions = self => {
         tableConnector.removeAllListeners()
         yield self.quit()
         self.disconnectGameSocket()
-        getParent<PokerTableMain>(self, 2).removeOpenTables(self.index)
+        getParent<PokerTableMain>(self, 2).exitTable()
       }
     }
   })
@@ -356,14 +338,19 @@ const pokerTableViewActions = self => {
     serverId: number,
     lobbyId: number,
     gameType: number,
-    index: number,
   ) {
     setTableInitialized(false)
     const tableConnector = self.env.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
     const tableConnectorId = tableConnector ? tableConnector.getId() : null
 
     if (tableConnectorId && tableConnectorId !== self.identifier) {
-      self.setTableData({ identifier: tableConnectorId, roomId, tournamentId, serverId, lobbyId, gameType, index })
+      self.identifier = tableConnectorId
+      self.tableConnectorId = tableConnectorId
+      self.roomId = roomId
+      self.tournamentId = tournamentId
+      self.serverId = serverId
+      self.lobbyId = lobbyId
+      self.gameType = gameType
       yield self.initializeGameTable()
     }
 
@@ -374,12 +361,6 @@ const pokerTableViewActions = self => {
     animationEvents.forEach(eventType => {
       eventEmitter.on(eventType, params => callback(eventType, params))
     })
-
-    // animationEvents.forEach(eventType => {
-    //   self.tableConnector.on(eventType, data => {
-    //     eventHandler({ ...data, eventType })
-    //   })
-    // })
   }
   const cleanEventHandler = callback => {
     eventEmitter.removeAllListeners()
@@ -392,9 +373,6 @@ const pokerTableViewActions = self => {
   const setShouldQueueEvents = (shouldQueueEvents: boolean) => {
     if (shouldQueueEvents !== self.shouldQueueEvents) {
       self.shouldQueueEvents = shouldQueueEvents
-      // if (!shouldQueueEvents) {
-      //   executeEventQueue()
-      // }
     }
   }
   const getShouldQueueEvents = () => {
@@ -402,7 +380,6 @@ const pokerTableViewActions = self => {
   }
 
   return {
-    init,
     joinWaitingList,
     cleanEventHandler,
     reserveSeat,
@@ -440,12 +417,10 @@ const pokerTableViewActions = self => {
     responseHandler,
     createGameTableConnection,
     initializeGameTable,
-    setTableIndex,
     setUserSeatingInfo,
     setConnected,
     removeGameTableConnection,
     setTableInitialized,
-    setTableData,
     disconnectGameSocket,
     populateFieldsFromResponse,
     setShouldQueueEvents,
@@ -467,11 +442,6 @@ const pokerTableProps = {
    * Unique identifier for a model.
    */
   identifier: 0,
-
-  /**
-   * Unique identifier for a model.
-   */
-  index: -1,
 
   /**
    * Whether socket is connected or not.
@@ -696,13 +666,11 @@ const pokerTableProps = {
 
 const pokerTableViews = self => ({
   get tableConnector() {
-    // if (self.roomId !== 0) {
     return self.env.lobbyConnector.getTableConnector(self.roomId, self.tournamentId, self.serverId, self.lobbyId)
-    // }
-    // return null
   },
 
   get isTableReady() {
+    console.log("isTableReady", self.isConnected, self.isInitialized, self.isDomReady)
     return self.isConnected && self.isInitialized && self.isDomReady
   },
 

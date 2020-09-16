@@ -33,18 +33,9 @@ export async function setupRootStore(callback = null) {
 
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
-
-      // TODO BJ: Move this code inside the RootStore model, e.g. cleanAfterRestore
-      if (dataFromStorage) {
-        dataFromStorage.AuthDetails.isSessionVerified = false
-        dataFromStorage.AuthDetails.isLoggedIn = false
-        dataFromStorage.PokerTableMain.OpenTables.forEach(table => {
-          table.isConnected = false
-          table.isInitialized = false
-          table.isDomReady = false
-        })
-      }
       // Load data from storage
+      // console.log("--------------*------------------*-----------------*-------------------")
+      // console.log("DATA_FROM_STORAGE", JSON.stringify(dataFromStorage))
       rootStore = RootStoreModel.create(dataFromStorage, env)
     } catch (e) {
       // If there's any problems loading, then let's at least fallback to
@@ -61,12 +52,32 @@ export async function setupRootStore(callback = null) {
     }
 
     // Track changes & save to storage
-    onSnapshot(rootStore, snapshot => Storage.save(ROOT_STATE_STORAGE_KEY, snapshot, false))
+    onSnapshot(rootStore, snapshot => {
+      // Cleaning data before saving to storage
+      const dataToSave = {
+        ...snapshot,
+        AuthDetails: {
+          ...snapshot.AuthDetails,
+          isSessionVerified: false,
+          isLoggedIn: false,
+        },
+        PokerTableMain: {
+          ...snapshot.PokerTableMain,
+          OpenTables: snapshot.PokerTableMain.OpenTables.map(table => ({
+            ...table,
+            isConnected: false,
+            isInitialized: false,
+            isDomReady: false,
+          }))
+        },
+        PokerModals: {}
+      }
+      Storage.save(ROOT_STATE_STORAGE_KEY, dataToSave, false)
+    })
 
     if (callback) {
       callback(rootStore)
     }
   }
-
   return rootStore
 }

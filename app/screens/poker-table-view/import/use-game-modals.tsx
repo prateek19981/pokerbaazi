@@ -12,7 +12,7 @@ const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
 
 export const useGameModals = function(ready, index) {
   const store = useStores()
-  const table = store.PokerTableMain.getOpenTable(index)
+  const table = store.PokerTableMain.getTable(index)
 
   const actionData = useRef({
     callAmount: 0,

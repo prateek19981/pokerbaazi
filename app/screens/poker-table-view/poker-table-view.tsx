@@ -44,12 +44,16 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }
 
   const store = useStores()
-  const table = store.PokerTableMain.getOpenTable(tableTabIndex)
-  const points = useGamePoints(table.isDomReady, tableTabIndex)
-  const modals = useGameModals(table.isDomReady, tableTabIndex)
+  const table = store.PokerTableMain.getTable(tableTabIndex)
+  const {
+    roomId, isConnected, isInitialized, isDomReady, isTableReady,
+    roomSpecs, isSeated, seatId, numberOfSeats, numberOfCards
+  } = table || {}
+
+  const points = useGamePoints(isDomReady, tableTabIndex)
+  const modals = useGameModals(isDomReady, tableTabIndex)
   const tests = useGameTests(table, points, modals)
   // const testsCase = useGameTestCase()
-
   // TODO: Following should go into a separate file, ./import/use-game-events.tsx
   const onTableEvent = useCallback(
     (event, params) => {
@@ -86,7 +90,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // block-winner:start(time, winners) - winnerInfo
       // block-winner:reset() - non-stop
 
-      // console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+      // console.log(`Event [${roomId}] [${event}]: `, JSON.stringify(params))
 
       const time = Date.now() - params.timestamp
       if (event === 'seatInfo') {
@@ -290,24 +294,54 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           break
       }
     },
-    [table.isTableReady], // eslint-disable-line react-hooks/exhaustive-deps
+    [isTableReady], // eslint-disable-line react-hooks/exhaustive-deps
   )
 
   useFocusEffect(() => {
-    store.PokerTableMain.setActiveGameTableIndex(tableTabIndex)
+    store.PokerTableMain.setActiveTable(store.PokerTableMain.getTable(tableTabIndex))
     table.setShouldQueueEvents(false)
   })
 
-  useEffect(() => {
-    // console.log('TESTING: ', table.isConnected, table.isInitialized, table.isDomReady)
+  const onPlayerImagePress = (seatIdPressed) => {
+    if (seatIdPressed === seatId) {
+      console.log('Open User Modal')
+      // store.PokerModals.setShowOpponentModal({
+      //   tableId: roomId + '',
+      //   isOpponent: false,
+      //   isVisible: true,
+      //   seatId
+      // })
+    } else {
+      const seatInfo = currentSeatInfo.current.find(user => user.seatId === seatIdPressed)
+      if (!seatInfo) {
+        if (!isSeated) {
+          store.PokerModals.setShowBuyIn({
+            tableId: roomId,
+            isVisible: true,
+            seatId,
 
-    if (table.isConnected && table.isInitialized && !table.isDomReady) {
+          })
+        }
+      } else {
+        store.PokerModals.setShowOpponentModal({
+          tableId: roomId + '',
+          isOpponent: true,
+          isVisible: true,
+          playerInfo: seatInfo,
+          seatId,
+        })
+      }
+    }
+  }
+
+  useEffect(() => {
+    if (isConnected && isInitialized && !isDomReady) {
       // Debug table connection and game events.
-      // .log('Table: ', JSON.stringify(table.roomSpecs))
+      // console.log('Table: ', JSON.stringify(roomSpecs))
+      // console.log('TESTING: ', isConnected, isInitialized, isDomReady)
 
       // Initialize points and blocks.
-      points.initialize(table.roomSpecs.numberOfSeats, 500)
-
+      points.initialize(roomSpecs.numberOfSeats, 500)
       // Pre-animate every varibale with zero duration.
       // This helps to avoid delay before first animation.
       points.shiftSeats(0, 0, 0)
@@ -322,57 +356,34 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       table.attachEventHandler(onTableEvent)
       // testsCase.addCallBack(onTableEvent)
     }
-    return () => {
-      table.setDomReady(false)
-      table.cleanEventHandler()
-    }
-  }, [table.isConnected, table.isInitialized, table.isDomReady]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isConnected, isInitialized, isDomReady])
 
   useEffect(() => {
-    if (table.isTableReady) {
+    if (isTableReady) {
       requestAnimationFrame(() => table.executeEventQueue())
     }
-  }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  const onPlayerImagePress = (seatId) => {
-    if (seatId === table.seatId) {
-      console.log('Open User Modal')
-      // store.PokerModals.setShowOpponentModal({
-      //   tableId: table.roomId + '',
-      //   isOpponent: false,
-      //   isVisible: true,
-      //   seatId
-      // })
-    } else {
-      const seatInfo = currentSeatInfo.current.find(user => user.seatId === seatId)
-      if (!seatInfo) {
-        if (!table.isSeated) {
-          store.PokerModals.setShowBuyIn({
-            tableId: table.roomId,
-            isVisible: true,
-            seatId,
-
-          })
-        }
-      } else {
-        store.PokerModals.setShowOpponentModal({
-          tableId: table.roomId + '',
-          isOpponent: true,
-          isVisible: true,
-          playerInfo: seatInfo,
-          seatId,
-        })
-      }
-    }
-
-  }
+  }, [isTableReady])
 
   useEffect(() => {
-    if (table.isSeated && table.seatId >= 0) {
-      points.shiftSeats && points.shiftSeats(table.seatId, 0, 500)
+    if (roomId && !isInitialized) {
+      table.initializeGameTable()
     }
-  }, [table.isSeated], // eslint-disable-line react-hooks/exhaustive-deps
-  )
+  }, [roomId])
+
+  useEffect(() => {
+    if (isSeated && seatId >= 0) {
+      points.shiftSeats && points.shiftSeats(seatId, 0, 500)
+    }
+  }, [isSeated])
+
+  useEffect(() => {
+    return () => {
+      return () => {
+        table.setDomReady(false)
+        table.cleanEventHandler()
+      }
+    }
+  }, [])
 
   const renderGameBlocks = useCallback(() => {
     return (
@@ -386,13 +397,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         <BlockDealCards
           ref={blocks.dealCards}
           points={points}
-          numberOfSeats={table.numberOfSeats || 8}
-          numberOfCards={table.numberOfCards || 2}
+          numberOfSeats={numberOfSeats || 8}
+          numberOfCards={numberOfCards || 2}
         />
         <BlockDealer ref={blocks.dealer} points={points}/>
       </>
     )
-  }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <View style={styles.Container}>
@@ -400,8 +411,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'}/>
 
         <View style={styles.Animations}>
-          {table.isTableReady && renderGameBlocks()}
-          {/* {table.isTableReady && points.renderTestPoints()} */}
+          {isTableReady && renderGameBlocks()}
+          {/* {isTableReady && points.renderTestPoints()} */}
         </View>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
@@ -413,10 +424,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         </TouchableOpacity>
       </View>
 
-      {/* {table.isTableReady && tests.renderButtons()} */}
-      {/* {table.isTableReady && testsCase.renderButtons()} */}
+      {/* {isTableReady && tests.renderButtons()} */}
+      {/* {isTableReady && testsCase.renderButtons()} */}
 
-      {table.isTableReady && modals.renderModals()}
+      {isTableReady && modals.renderModals()}
 
     </View>
   )

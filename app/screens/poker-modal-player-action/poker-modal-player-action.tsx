@@ -8,7 +8,7 @@ import { Button } from 'react-native-elements'
 export const PokerModalPlayerAction: React.FunctionComponent<ModalTablePlayerActionProps> = memo(forwardRef((props, ref) => {
   const { tableIndex, onRaisePress } = props
   const store = useStores()
-  const gameTable = store.PokerTableMain.openTablesLength > tableIndex && store.PokerTableMain.getOpenTable(tableIndex)
+  const gameTable = store.PokerTableMain.openTablesCount > tableIndex && store.PokerTableMain.getTable(tableIndex)
   const opacity = useRef(new Animated.Value(0)).current
   const [isHidden, setIsHidden] = useState(false)
   const [actionData, setActionData] = useState<any>(null)

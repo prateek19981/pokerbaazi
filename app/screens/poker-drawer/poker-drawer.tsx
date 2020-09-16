@@ -52,9 +52,9 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
 
   const exitTableHandler = async () => {
     navigation.closeDrawer()
-    if (store.PokerTableMain.openTablesLength === 1) navigation.navigate('LobbyNavigator')
+    if (store.PokerTableMain.openTablesCount === 1) navigation.navigate('LobbyNavigator')
 
-    if (store.PokerTableMain.openTablesLength !== 0) {
+    if (store.PokerTableMain.openTablesCount !== 0) {
       // navigation.navigate(`Table-${store.PokerTableMain.openTablesLength - 1}`)
     }
     await table.removeGameTableConnection()
