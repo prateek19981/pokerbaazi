@@ -16,7 +16,7 @@ function getUserJoinData(data) {
 
   return {
     seatId: data.tableIndex,
-    caption: null,
+    caption: 'WaitForBB',
     balance: data.tempBetBalance,
     userName: data.userName,
     playerId: data.userId,

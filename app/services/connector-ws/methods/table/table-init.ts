@@ -95,10 +95,11 @@ const getThemeEngineObject = response => {
 }
 
 const getStaticBackCards = (res, gameType) => {
-  if (!res) return []
+  if (!res) return {}
+
   const backCards = []
   for (const value in Object.values(res)) {
-    if (res[value].status !== 3 && res[value].status !== 2 && res[value].status !== 1) {
+    if (Number(res[value].status) === 0) {
       backCards.push(Number(res[value].tableIndex))
     }
   }

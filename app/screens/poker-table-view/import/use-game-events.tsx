@@ -87,8 +87,8 @@ export const useGameEvents = function(blocks, points, table) {
           if (status === 1) return 'WaitForBB'
           else if (status === 2) return 'disconnected'
           else if (status === 3) return 'sitOut'
-          // else if (status === 4) return 'Reserved'
-          return null
+          else if (status === 4) return 'Reserved'
+          return 'none'
         }
 
         const status = getCaption(params.status)
