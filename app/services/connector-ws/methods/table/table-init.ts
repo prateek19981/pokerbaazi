@@ -16,12 +16,17 @@ const params = [
 ]
 
 const getPotInfo = res => {
-  if (!res) return [{ totalPotAmount: null, potAmountList: [], potAmountListRit: null }]
-  const potInfo: any = {}
-  potInfo.totalPotAmount = res.totalPotAmount
-  potInfo.potAmountList = []
-  potInfo.potAmountListRit = null
-  return { ...potInfo }
+  if (!res) return {}
+
+  const nonRitPots = res.potBetOrder ? Object.values(res.potBetOrder) : []
+  const ritPots = res.potBetOrderRit ? Object.values(res.potBetOrderRit) : []
+
+  return { potAmountList: [...nonRitPots, ...ritPots] }
+}
+
+const getTotalPotInfo = res => {
+  if (!res) return {}
+  return { totalPotAmount: res.potAmount }
 }
 
 const getNumberOfCards = (gameType: number) => {
@@ -36,20 +41,7 @@ const getNumberOfCards = (gameType: number) => {
 }
 
 const gameInitData = response => {
-  if (!response) {
-    return {
-      dealerSeatId: -1,
-      whoseTurnSeatId: -1,
-      // dealerCards: null,
-      // dealerCardsRit: null,
-      smallBlindSeatId: -1,
-      bigBlindSeatId: -1,
-      playerNotes: null,
-      bigBlind: 0,
-      smallBlind: 0,
-      numberOfSeats: -1,
-    }
-  }
+  if (!response) return {}
 
   const res: any = {}
   res.tableId = response.roomId
@@ -102,7 +94,7 @@ const getThemeEngineObject = response => {
   return { themeEngineDetails: res }
 }
 
-const getStaticBackCards = res => {
+const getStaticBackCards = (res, gameType) => {
   if (!res) return []
   const backCards = []
   for (const value in Object.values(res)) {
@@ -110,12 +102,13 @@ const getStaticBackCards = res => {
       backCards.push(Number(res[value].tableIndex))
     }
   }
-  return { seatIndices: backCards, numberOfCards: 2 }
+  return { seatIndices: backCards, numberOfCards: getNumberOfCards(gameType) }
 }
 
 const getTableChips = res => {
   if (!res) return []
-  const chipsInfo = []
+
+  const chipsInfo: any = []
   for (const value in Object.values(res)) {
     if (res[value].betAmount && res[value].betAmount > 0) {
       chipsInfo.push({
@@ -124,13 +117,15 @@ const getTableChips = res => {
       })
     }
   }
+
   return chipsInfo
 }
 
-function extractData(this: TableConnector, response, gameType) {
+function getInitData(this: TableConnector, response, gameType) {
   const gameInitResponse = gameInitData(response)
   const seatInfo = util.getSeatInfo(response.spectators)
   const potInfo = getPotInfo(response.timerResponse)
+  const totalPotInfo = getTotalPotInfo(response.timerResponse)
   const roomSpecs = getRoomSpecs(response, gameType)
   const themeEngine = getThemeEngineObject(response.themeEngineObject)
 
@@ -158,7 +153,7 @@ function extractData(this: TableConnector, response, gameType) {
 
   this.emit('seatInfo', seatInfo)
   if (response.timerResponse) {
-    this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details))
+    this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, gameType))
   }
   if (response.spectators.dealerCards) {
     this.emit('staticTableCards', { cards: allTableCards })
@@ -168,6 +163,7 @@ function extractData(this: TableConnector, response, gameType) {
   this.emit('themeEngine', themeEngine)
   this.emit('gameInitData', gameInitResponse)
   this.emit('potInfo', potInfo)
+  this.emit('totalPotInfo', totalPotInfo)
   this.emit('showSpinner', util.timeRemainResponseHandler(response.timerResponse))
   return true
 }
@@ -187,7 +183,7 @@ async function init(this: TableConnector, roomId, tournamentId, serverId, gameTy
   }
 
   const response = await this._socket.emitAsync('request', request)
-  extractData.call(this, response.classObj, gameType)
+  getInitData.call(this, response.classObj, gameType)
 }
 
 export default {

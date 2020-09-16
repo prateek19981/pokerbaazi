@@ -8,7 +8,6 @@ const MAX_OPEN_TABLES = 3
 const ASYNC_STORAGE_TABLE_SETTINGS = 'TABLE_SETTINGS'
 
 export const pokerTableMainActions = self => {
-
   // TODO BJ: This is only getting called in eject method.
   //   Maybe we also need it in the logout action?
   //   Maybe we don't need this at all?

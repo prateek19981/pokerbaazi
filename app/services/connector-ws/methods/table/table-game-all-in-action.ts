@@ -13,7 +13,7 @@ export default {
   triggerAction: 'UserButtonActionResponse:AllIn',
   responseHandlers: [
     {
-      processMethod: util.actionTotalPotResponseHandler,
+      processMethod: util.getTotalPotInfo,
       mobxEventName: 'totalPotInfo',
     },
     {

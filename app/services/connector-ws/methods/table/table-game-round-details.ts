@@ -1,37 +1,15 @@
 import * as util from '../../utils/util-functions'
 
-function getPotAmountList(response, identifier) {
-  const potList = identifier === 'Rit' ? response.potBetOrderRit : response.potBetOrder
-  if (!potList) return null
-  const res = []
-  for (const key in potList) {
-    if (Object.prototype.hasOwnProperty.call(potList, key)) res.push(Number(potList[key]))
-  }
-  return res
-}
+function getPotInfo(response) {
+  if (!response) return {}
 
-function autoPotInfoResponseHandler(response) {
-  if (!response) {
-    return {
-      totalPotAmount: -1,
-      potAmountList: [],
-      potAmountListRit: [],
-    }
-  }
-
-  return {
-    totalPotAmount: response.potAmount,
-    potAmountList: getPotAmountList(response, 'notRit'),
-    potAmountListRit: getPotAmountList(response, 'Rit'),
-  }
+  const nonRitPots = response.potBetOrder ? Object.values(response.potBetOrder) : []
+  const ritPots = response.potBetOrderRit ? Object.values(response.potBetOrderRit) : []
+  return { potAmountList: [...nonRitPots, ...ritPots] }
 }
 
 function handStrengthResponseHandler(response) {
-  if (!response) {
-    return {
-      userBestHand: null,
-    }
-  }
+  if (!response) return {}
 
   const res: any = {}
 
@@ -98,7 +76,7 @@ export default {
       mobxEventName: 'collectTableChips',
     },
     {
-      processMethod: autoPotInfoResponseHandler,
+      processMethod: getPotInfo,
       mobxEventName: 'potInfo',
     },
     {

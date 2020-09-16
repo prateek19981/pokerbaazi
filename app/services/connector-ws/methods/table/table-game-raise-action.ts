@@ -33,7 +33,7 @@ export default {
   triggerAction: 'UserButtonActionResponse:Raise',
   responseHandlers: [
     {
-      processMethod: util.actionTotalPotResponseHandler,
+      processMethod: util.getTotalPotInfo,
       mobxEventName: 'totalPotInfo',
     },
     {
