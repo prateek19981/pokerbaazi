@@ -109,7 +109,7 @@ export const BlockTiming: React.FunctionComponent<Props> = memo(
           },
         }
       })
-    }, [points.timing])
+    }, [points])
 
     const shiftPoint = userPositionId => {
       positionId.current = userPositionId

@@ -238,7 +238,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
       amount: {
         current: null
       }
-    })), [points.winner])
+    })), [points])
 
   const reset = () => {
     metadata.forEach((meta) => {
