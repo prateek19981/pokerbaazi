@@ -18,7 +18,7 @@ async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reser
   await this._socket.emitAsync('request', request)
 }
 
-function reserveSeatResponseHandler(response) {
+function getReservedSeatDetails(response) {
   if (!response) {
     return {
       newUserReserveSeatId: -1,
@@ -31,26 +31,18 @@ function reserveSeatResponseHandler(response) {
     }
   }
 
-  const res: any = {}
-  res.newUserReserveSeatId = response.tableIndex
-  res.isReserved = !response.message
-
-  // function getMessage() {
-  //   if (!response.message) return null
-  //   const toLowercase = response.message.lowerCase()
-  //   return toLowercase.charAt(0).upperCase() + toLowercase.slice(1)
-  // }
-
-  res.reserveSeatActionMessage = response.message
-  res.balance = response.balance
-  res.reserveTimer = response.reservedTimer
-  res.minBuyIn = response.minBuyIn
-  res.maxBuyIn = response.maxBuyIn
-
-  return res
+  return {
+    newUserReserveSeatId: response.tableIndex,
+    isReserved: !response.message,
+    reserveSeatActionMessage: response.message,
+    balance: response.balance,
+    reserveTimer: response.reservedTimer,
+    minBuyIn: response.minBuyIn,
+    maxBuyIn: response.maxBuyIn,
+  }
 }
 
-function autoPostBBResponseHandler(response) {
+function getAutoPostBBDetails(response) {
   if (!response) {
     return {
       autoPostBB: null,
@@ -64,7 +56,7 @@ function autoPostBBResponseHandler(response) {
   }
 }
 
-function playerStateChangeHandler(data) {
+function getPlayerState(data) {
   return { seatId: data.tableIndex, status: 4 }
 }
 
@@ -73,15 +65,15 @@ export default {
   triggerAction: 'UserSeatActionResponse:reservedaction',
   responseHandlers: [
     {
-      processMethod: reserveSeatResponseHandler,
+      processMethod: getReservedSeatDetails,
       mobxEventName: 'reserveSeat',
     },
     {
-      processMethod: autoPostBBResponseHandler,
+      processMethod: getAutoPostBBDetails,
       mobxEventName: 'autoPostBigBlind',
     },
     {
-      processMethod: playerStateChangeHandler,
+      processMethod: getPlayerState,
       mobxEventName: 'playerStateChange',
     },
   ],

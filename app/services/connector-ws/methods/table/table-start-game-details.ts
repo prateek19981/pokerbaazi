@@ -1,6 +1,6 @@
 import { splitCardsUtil } from '../../utils/util-functions'
 
-function startGameResponseHandler(response) {
+function getInitData(response) {
   if (!response.details) {
     return {
       dealerSeatId: -1,
@@ -63,11 +63,11 @@ const getSeatIndices = res => {
   return { seatIndices: indices, numberOfCards: getNumberOfCards(1), userCards: cards, currentUserSeatId: seatId }
 }
 
-const flopValueHandler = () => {
+const getFlopValue = () => {
   return { flopValue: 'preFlop' }
 }
 
-const totalPotResponseHandler = response => {
+const getTotalPotInfo = response => {
   return { totalPotAmount: response.totalPotAmount }
 }
 
@@ -75,7 +75,7 @@ export default {
   triggerAction: 'StartGameResponse',
   responseHandlers: [
     {
-      processMethod: startGameResponseHandler,
+      processMethod: getInitData,
       mobxEventName: 'gameInitData',
     },
     {
@@ -83,11 +83,11 @@ export default {
       mobxEventName: 'dealCards',
     },
     {
-      processMethod: flopValueHandler,
+      processMethod: getFlopValue,
       mobxEventName: 'flopValue',
     },
     {
-      processMethod: totalPotResponseHandler,
+      processMethod: getTotalPotInfo,
       mobxEventName: 'totalPotInfo',
     },
   ],

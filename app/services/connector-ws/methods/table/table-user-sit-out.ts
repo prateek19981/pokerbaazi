@@ -20,7 +20,7 @@ async function userSitOut(this: TableConnector, roomId, sitOut, type, gameType) 
   await this._socket.emitAsync('request', request)
 }
 
-function sitOutResponseHandler(response) {
+function getSitOutDetails(response) {
   if (!response) {
     return {
       sitOutMap: sitOutParams.map(ele => ({
@@ -41,7 +41,7 @@ export default {
   triggerAction: 'SitOutResponse',
   responseHandlers: [
     {
-      processMethod: sitOutResponseHandler,
+      processMethod: getSitOutDetails,
       mobxEventName: 'sitOutDetails',
     },
   ],

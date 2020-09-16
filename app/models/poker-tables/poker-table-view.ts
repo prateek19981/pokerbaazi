@@ -366,7 +366,7 @@ const pokerTableViewActions = self => {
     gameType: number,
     index: number,
   ) {
-    setTableInitialized(false)
+    self.setTableInitialized(false)
     const tableConnector = self.env.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
     const tableConnectorId = tableConnector ? tableConnector.getId() : null
 
@@ -375,7 +375,7 @@ const pokerTableViewActions = self => {
       yield self.initializeGameTable()
     }
 
-    setTableInitialized(true)
+    self.setTableInitialized(true)
   })
 
   const attachEventHandler = callback => {

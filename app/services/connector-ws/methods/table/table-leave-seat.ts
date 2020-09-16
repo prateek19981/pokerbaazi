@@ -18,16 +18,8 @@ async function leaveSeat(this: TableConnector, roomId, seatId, isButtonTriggered
   await this._socket.emitAsync('request', request)
 }
 
-export function userStandActionResponseHandler(response) {
-  if (!response) {
-    return {
-      seatId: -1,
-      isSeated: true,
-    }
-  }
-
-  // res.isSeatLeft = true
-  // res.caption = 'Seat Left'
+export function getUserLeaveSeatDetails(response) {
+  if (!response) return {}
 
   return {
     seatId: response.tableIndex,
@@ -40,7 +32,7 @@ export default {
   triggerAction: 'UserStandActionResponse',
   responseHandlers: [
     {
-      processMethod: userStandActionResponseHandler,
+      processMethod: getUserLeaveSeatDetails,
       mobxEventName: 'leaveSeat',
     },
   ],

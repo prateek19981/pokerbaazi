@@ -77,8 +77,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       points.shiftPoint(0, points.dealer[0])
       points.shiftPoint(0, points.dealer[1])
 
-      table.setDomReady(true)
       table.attachEventHandler(onTableEvent)
+      table.setDomReady(true)
       // testsCase.addCallBack(onTableEvent)
     }
     return () => {
@@ -102,7 +102,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         seatId,
       })
     } else {
-      const seatInfo = table.getSeatInfoDataList.find(user => user.seatId === seatId)
+      const seatInfo = Object.values(table.getSeatInfoDataList).find((user: any) => user.seatId === seatId)
       if (!seatInfo) {
         if (!table.isSeated) {
           store.PokerModals.setShowBuyIn({
@@ -123,29 +123,31 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
   }
 
-  useEffect(() => {
-    if (table.isSeated && table.seatId >= 0) {
-      points.shiftSeats && points.shiftSeats(table.seatId, 0, 500)
-    }
-  }, [table.isSeated], // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(
+    () => {
+      if (table.isSeated && table.seatId >= 0) {
+        points.shiftSeats && points.shiftSeats(table.seatId, 0, 500)
+      }
+    },
+    [table.isSeated], // eslint-disable-line react-hooks/exhaustive-deps
   )
 
   const renderGameBlocks = useCallback(() => {
     return (
       <>
-        <BlockMoveChips ref={blocks.moveChips} points={points}/>
-        <BlockOpenCards ref={blocks.openCards}/>
-        <BlockWinner ref={blocks.winner} points={points}/>
-        <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress}/>
-        <BlockTiming ref={blocks.timing} points={points}/>
-        <BlockPlayerBadge ref={blocks.playerBadge} points={points}/>
+        <BlockMoveChips ref={blocks.moveChips} points={points} />
+        <BlockOpenCards ref={blocks.openCards} />
+        <BlockWinner ref={blocks.winner} points={points} />
+        <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} />
+        <BlockTiming ref={blocks.timing} points={points} />
+        <BlockPlayerBadge ref={blocks.playerBadge} points={points} />
         <BlockDealCards
           ref={blocks.dealCards}
           points={points}
           numberOfSeats={table.numberOfSeats || 8}
           numberOfCards={table.numberOfCards || 2}
         />
-        <BlockDealer ref={blocks.dealer} points={points}/>
+        <BlockDealer ref={blocks.dealer} points={points} />
       </>
     )
   }, [table.isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -153,7 +155,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   return (
     <View style={styles.Container}>
       <View style={styles.TableContainer}>
-        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'}/>
+        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
 
         <View style={styles.Animations}>
           {table.isTableReady && renderGameBlocks()}
@@ -161,11 +163,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         </View>
 
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
-          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
-          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
       </View>
 
@@ -173,7 +175,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       {/* {table.isTableReady && testsCase.renderButtons()} */}
 
       {table.isTableReady && modals.renderModals()}
-
     </View>
   )
 })

@@ -17,7 +17,7 @@ async function joinWaitingList(this: TableConnector, roomId, add, gameType) {
   await this._socket.emitAsync('request', request)
 }
 
-function waitingListResponseHandler(response) {
+function getWaitingList(response) {
   if (!response) {
     return {
       userPosition: -1,
@@ -40,7 +40,7 @@ export default {
   triggerAction: 'WaitingListResponse',
   responseHandlers: [
     {
-      processMethod: waitingListResponseHandler,
+      processMethod: getWaitingList,
       mobxEventName: 'waitListStatus',
     },
   ],
