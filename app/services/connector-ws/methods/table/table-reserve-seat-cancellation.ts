@@ -1,9 +1,17 @@
+const cancelReservedSeat = () => {
+  return {
+    newUserReserveSeatId: -1,
+    isReserved: null,
+    reserveSeatActionMessage: null,
+  }
+}
+
 export default {
   triggerAction: 'UserSeatActionResponse:reservedcancelaction',
   responseHandlers: [
     {
-      processMethod: null,
-      mobxEventName: 'reserveSeatCancellation',
+      processMethod: cancelReservedSeat,
+      mobxEventName: 'cancelReservedSeat',
     },
   ],
 }

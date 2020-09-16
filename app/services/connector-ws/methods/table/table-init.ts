@@ -42,8 +42,6 @@ const gameInitData = response => {
   res.tableId = response.roomId
   res.dealerSeatId = util.getDealer(response.spectators.details)
   res.gameId = response.tournamentId
-  // res.dealerCards = util.getUserCards(response.spectators.dealerCards)
-  // res.dealerCardsRit = util.getUserCards(response.spectators.dealerCardsRit)
   res.playerNotes = response.players
   res.bigBlind = response.bigBlind
   res.smallBlind = response.smallBlind
@@ -120,14 +118,14 @@ const getTableChips = res => {
 function getInitData(this: TableConnector, response, gameType) {
   const gameInitResponse = gameInitData(response)
   const seatInfo = util.getSeatInfo(response.spectators)
-  const potInfo = getPotInfo(response.timerResponse)
+  const potInfo = getPotInfo(response)
   const totalPotInfo = util.getTotalPotInfo(response.timerResponse)
   const roomSpecs = getRoomSpecs(response, gameType)
   const themeEngine = getThemeEngineObject(response.themeEngineObject)
 
-  const nonRitTableCards = util.splitCardsUtil(response.spectators.dealerCards) || []
-  const ritTableCards = util.splitCardsUtil(response.spectators.dealerCardsRit) || []
-  const allTableCards = ritTableCards.concat(ritTableCards)
+  const ritTableCards = util.splitCardsUtil(response.timerResponse.dealerCardsRit) || []
+  const nonRitTableCards = util.splitCardsUtil(response.timerResponse.dealerCards) || []
+  const allTableCards = ritTableCards.concat(nonRitTableCards)
 
   const tableChips = getTableChips(response.spectators.details)
 
@@ -143,9 +141,6 @@ function getInitData(this: TableConnector, response, gameType) {
     }
     return captionInfo
   }
-
-  // const userInitialCaption = getCaptions(response.spectators.details)
-  // this.emit('initialBadges', userInitialCaption)
 
   this.emit('seatInfo', seatInfo)
   if (response.timerResponse) {
