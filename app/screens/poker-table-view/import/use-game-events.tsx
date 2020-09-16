@@ -49,7 +49,6 @@ export const useGameEvents = function(blocks, points, table) {
           blocks.playerImage.current && blocks.playerImage.current.setUser(null, user.seatId, user)
           blocks.playerImage.current.setStatus(null, user.seatId, status)
 
-          blocks.playerBadge.current && blocks.playerBadge.current.show(null, user.seatId, user)
           if (status === 'fold') {
             blocks.dealCards.current && blocks.dealCards.current.removeCards(0, user.seatId)
           }
