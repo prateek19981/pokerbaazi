@@ -45,12 +45,11 @@ export const useGameEvents = function(blocks, points, table) {
 
         blocks.playerBadge.current && blocks.playerBadge.current.show(time, seatInfoDataList)
         blocks.playerImage.current && blocks.playerImage.current.show(time, seatInfoDataList)
-        seatInfoDataList.forEach((user: any) => {
-          console.log(user.caption)
-          if (user.caption === 'fold') {
-            blocks.dealCards.current && blocks.dealCards.current.removeCards(0, user.seatId)
-          }
-        })
+        // seatInfoDataList.forEach((user: any) => {
+        //   if (user.caption === 'fold') {
+        //     blocks.dealCards.current && blocks.dealCards.current.removeCards(0, user.seatId)
+        //   }
+        // })
 
       } else if (event === 'betChips') {
         blocks.playerBadge.current && blocks.playerBadge.current.balance([params])
