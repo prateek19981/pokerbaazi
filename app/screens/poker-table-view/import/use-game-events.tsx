@@ -164,7 +164,7 @@ export const useGameEvents = function(blocks, points, table) {
           }
           break
         case 'staticTableCards':
-          blocks.openCards.current.openCards(null, params.cards)
+          blocks.openCards.current.openCards(0, params.cards)
           break
         case 'revealCards':
           blocks.openCards.current.openCards(0, params.cards)
