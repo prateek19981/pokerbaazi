@@ -155,7 +155,32 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
   const onChangeUser = (time, seatId, user) => {
     playerImageRef.current.setUser(time, seatId, user)
-    playerBadgeRef.current.setUser(time, seatId, user)
+    playerBadgeRef.current.setUser(190, [
+      {
+        seatId: 1,
+        userName: 'User',
+        avatarId: 1325235,
+        avatarImage: null,
+        caption: 'call',
+        betAmount: 299,
+      },
+      {
+        seatId: 5,
+        userName: 'User',
+        avatarId: 1325235,
+        avatarImage: null,
+        caption: 'call',
+        betAmount: 299,
+      },
+      {
+        seatId: 3,
+        userName: 'User',
+        avatarId: 1325235,
+        avatarImage: null,
+        caption: 'call',
+        betAmount: 299,
+      }
+    ])
   }
 
   const onChangeStatus = (time, seatId) => {
@@ -165,7 +190,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       const nextIndex = index + 1 >= statuses.length ? 0 : index + 1
       const status = statuses[nextIndex]
       playerImageRef.current.setStatus(time, seatId, status)
-      playerBadgeRef.current.setStatus(time, seatId, status)
+      playerBadgeRef.current.setStatus(time, 1, status)
 
       const turn = status === 'fold' ? 'fold' : 'none'
       playerBadgeRef.current.setTurn(time, seatId, turn)
