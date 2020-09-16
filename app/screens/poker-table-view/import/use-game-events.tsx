@@ -41,15 +41,12 @@ export const useGameEvents = function(blocks, points, table) {
 
       const time = Date.now() - params.timestamp
       if (event === 'seatInfo') {
-        const seatInfoDataList = params.seatInfoDataList
+        const seatInfoDataList = Object.values(params.seatInfoDataList)
 
-        blocks.playerBadge.current && blocks.playerBadge.current.show(time, Object.values(seatInfoDataList))
-        Object.values(seatInfoDataList).forEach((user: any) => {
-          const status = user.caption
-          blocks.playerImage.current && blocks.playerImage.current.setUser(null, user.seatId, user)
-          blocks.playerImage.current.setStatus(null, user.seatId, status)
-
-          if (status === 'fold') {
+        blocks.playerBadge.current && blocks.playerBadge.current.show(time, seatInfoDataList)
+        blocks.playerImage.current && blocks.playerImage.current.show(time, seatInfoDataList)
+        seatInfoDataList.forEach((user: any) => {
+          if (user.caption === 'fold') {
             blocks.dealCards.current && blocks.dealCards.current.removeCards(0, user.seatId)
           }
         })
@@ -65,19 +62,16 @@ export const useGameEvents = function(blocks, points, table) {
         blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
       } else if (event === 'leaveSeat') {
         blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
-        blocks.playerImage.current && blocks.playerImage.current.setUser(0, params.seatId, null)
+        blocks.playerImage.current && blocks.playerImage.current.hide(time, params.seatId)
         blocks.playerBadge.current && blocks.playerBadge.current.hide(time, params.seatId)
       } else if (event === 'resetGameTable') {
         blocks.dealCards.current && blocks.dealCards.current.resetCards()
-        points.playerImages.forEach((_, seatId) => {
-          blocks.playerImage.current.setStatus(time, seatId, 'none')
-        })
       } else if (event === 'dealCards') {
         blocks.dealCards.current.dealCards(time, Array.from(params.seatIndices), params.numberOfCards)
       } else if (event === 'gameInitData') {
         blocks.dealer.current && blocks.dealer.current.show(time, params.dealerSeatId)
       } else if (event === 'userJoinGame') {
-        blocks.playerImage.current && blocks.playerImage.current.setUser(time, params.seatId, params)
+        blocks.playerImage.current && blocks.playerImage.current.show(time, [params])
         blocks.playerBadge.current && blocks.playerBadge.current.show(time, [params])
       } else if (event === 'playerStateChange') {
         const getCaption = status => {
@@ -89,13 +83,13 @@ export const useGameEvents = function(blocks, points, table) {
         }
 
         const status = getCaption(params.status)
-        blocks.playerImage.current && blocks.playerImage.current.setStatus(time, params.seatId, status)
+        blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, status)
         blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
       } else if (event === 'lastUserTurnDetails') {
         // Doesn't match the documentation!
         blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, params.lastUserTurnAction)
         if (params.lastUserTurnAction === 'fold') {
-          blocks.playerImage.current && blocks.playerImage.current.setStatus(time, params.seatId, 'fold')
+          blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, 'fold')
           blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, 'fold')
           blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
         }

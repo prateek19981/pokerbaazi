@@ -211,14 +211,15 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const newUsers = [...users]
     const meta = metadate[seatId]
     if (meta) {
-      newUsers[seatId] = undefined
-      setUsers(newUsers)
       requestAnimationFrame(() => {
         timing(meta.value, {
           time,
           toValue: 0,
           duration: 200,
-        }).start()
+        }).start(() => {
+          newUsers[seatId] = undefined
+          setUsers(newUsers)
+        })
       })
     }
   }

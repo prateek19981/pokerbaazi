@@ -157,20 +157,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
   }
 
-  const userHide = (time, seatId) => {
+  const userHide = (time) => {
     playerBadgeRef.current.hide(0, 1)
+    playerImageRef.current.hide(0, 1)
   }
 
   const userShow = (time) => {
-    playerImageRef.current.setUser(time, 1, {
+    playerImageRef.current.show(0, [{
       seatId: 1,
       userName: 'User',
       avatarId: 1325235,
       avatarImage: null,
       caption: 'call',
       balance: 299,
-    })
-    playerBadgeRef.current.show(2828, [
+    }])
+    playerBadgeRef.current.show(0, [
       {
         seatId: 1,
         userName: 'User',
@@ -204,7 +205,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     if (index !== -1) {
       const nextIndex = index + 1 >= statuses.length ? 0 : index + 1
       const status = statuses[nextIndex]
-      playerImageRef.current.setStatus(time, seatId, status)
+      playerImageRef.current.status(time, seatId, status)
       playerBadgeRef.current.status(time, 1, status)
 
       const turn = status === 'fold' ? 'fold' : 'none'
@@ -221,7 +222,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       const turn = turns[nextIndex]
 
       const status = turn === 'fold' ? 'fold' : 'none'
-      playerImageRef.current.setStatus(time, seatId, status)
+      playerImageRef.current.status(time, seatId, status)
       playerBadgeRef.current.turn(time, seatId, turn)
       self.turn = turn
     }
@@ -253,7 +254,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <BlockPlayerBadge
           ref={playerBadgeRef}
           points={points}
-          onPress={(user) => userHide(0, user.seatId)}
+          onPress={(user) => userHide(0)}
         />
         <BlockTiming
           ref={spinnerRef}
@@ -476,14 +477,14 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             <View style={styles.Column}>
               <Button
                 title="Toggle Status"
-                onPress={() => onChangeStatus(0, 4)}
+                onPress={() => onChangeStatus(0, 1)}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="Toggle Action"
-                onPress={() => onChangeTurn(0, 4)}
+                onPress={() => onChangeTurn(0, 1)}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}

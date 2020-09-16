@@ -1,0 +1,21 @@
+import React, { Ref } from 'react'
+import { PlayerPoints } from '../../import/use-game-points'
+
+export interface UserInfo {
+    seatId: number
+    userName: string
+    betAmount: number
+    caption: string
+}
+
+export interface BlockPlayerImageRef {
+    show: (time: number, userInfo: UserInfo[]) => void
+    hide: (time: number, seatId: number) => void
+    status: (time: number, seatId: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
+}
+
+export interface BlockPlayerImageProps {
+    ref: Ref<BlockPlayerImageRef>
+    points: PlayerPoints
+    onPress?: (userInfo: UserInfo) => void
+}
