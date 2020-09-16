@@ -168,16 +168,16 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       avatarId: 1325235,
       avatarImage: null,
       caption: 'call',
-      betAmount: 299,
+      balance: 299,
     })
-    playerBadgeRef.current.show(0, [
+    playerBadgeRef.current.show(2828, [
       {
         seatId: 1,
         userName: 'User',
         avatarId: 1325235,
         avatarImage: null,
         caption: 'call',
-        betAmount: 299,
+        balance: 299,
       },
       {
         seatId: 5,
@@ -185,7 +185,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         avatarId: 1325235,
         avatarImage: null,
         caption: 'call',
-        betAmount: 299,
+        balance: 299,
       },
       {
         seatId: 3,
@@ -193,7 +193,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         avatarId: 1325235,
         avatarImage: null,
         caption: 'call',
-        betAmount: 299,
+        balance: 299,
       }
     ])
   }
@@ -503,9 +503,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 containerStyle={styles.ButtonContainer}
               />
               <Button
-                title="amount"
-                onPress={() => playerBadgeRef.current.amount([
-                  { seatId: 1, amount: 100 }
+                title="balance"
+                onPress={() => playerBadgeRef.current.balance([
+                  { seatId: 1, balance: 100 }
                 ])}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}

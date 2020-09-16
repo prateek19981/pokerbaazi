@@ -71,8 +71,6 @@ export const useGameEvents = function(blocks, points, table) {
         blocks.dealCards.current && blocks.dealCards.current.resetCards()
         points.playerImages.forEach((_, seatId) => {
           blocks.playerImage.current.setStatus(time, seatId, 'none')
-          // blocks.playerBadge.current.status(time, seatId, 'none')
-          // blocks.playerBadge.current.turn(time, seatId, 'none')
         })
       } else if (event === 'dealCards') {
         blocks.dealCards.current.dealCards(time, Array.from(params.seatIndices), params.numberOfCards)
@@ -100,10 +98,6 @@ export const useGameEvents = function(blocks, points, table) {
           blocks.playerImage.current && blocks.playerImage.current.setStatus(time, params.seatId, 'fold')
           blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, 'fold')
           blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
-        } else {
-          setTimeout(() => {
-            blocks.playerBadge.current && blocks.playerBadge.current.turn(0, params.seatId, 'none')
-          }, 1500)
         }
       } else if (event === 'winnerInfo') {
         AudioPlayer.playSound('win').catch()
