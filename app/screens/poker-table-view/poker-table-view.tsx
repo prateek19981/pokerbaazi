@@ -82,8 +82,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // testsCase.addCallBack(onTableEvent)
     }
     return () => {
-      table.setDomReady(false)
-      table.cleanEventHandler()
+      // table.setDomReady(false)
+      // table.cleanEventHandler()
     }
   }, [table.isConnected, table.isInitialized, table.isDomReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
