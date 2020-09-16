@@ -42,19 +42,16 @@ export const useGameEvents = function(blocks, points, table) {
       const time = Date.now() - params.timestamp
       if (event === 'seatInfo') {
         const seatInfoDataList = params.seatInfoDataList
-        const getCaption = status => {
-          if (status === 'waitingForBB') return 'WaitForBB'
-          else if (status === 'disconnected') return 'disconnected'
-          else if (status === 'sittingOut') return 'sitOut'
-          return 'none'
-        }
         Object.values(seatInfoDataList).forEach((user: any) => {
-          const status = getCaption(user.caption)
+          const status = user.caption
           blocks.playerImage.current && blocks.playerImage.current.setUser(null, user.seatId, user)
           blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, user.seatId, user)
           blocks.playerImage.current.setStatus(null, user.seatId, status)
           blocks.playerBadge.current.setStatus(null, user.seatId, status)
-          blocks.playerBadge.current.setTurn(time, Number(user.seatId), status.toLowerCase())
+          blocks.playerBadge.current.setTurn(time, Number(user.seatId), status)
+          if (status === 'fold') {
+            blocks.dealCards.current && blocks.dealCards.current.removeCards(0, user.seatId)
+          }
         })
       } else if (event === 'betChips') {
         const { seatId, balance, betAmount } = params
@@ -98,8 +95,8 @@ export const useGameEvents = function(blocks, points, table) {
           if (status === 1) return 'WaitForBB'
           else if (status === 2) return 'disconnected'
           else if (status === 3) return 'sitOut'
-          // else if (status === 4) return 'Reserved'
-          return null
+          else if (status === 4) return 'Reserved'
+          return 'none'
         }
 
         const status = getCaption(params.status)

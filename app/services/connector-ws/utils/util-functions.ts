@@ -54,11 +54,13 @@ export const getSeatInfo = response => {
   if (!response) return {}
   const seatInfo = {}
 
-  function getCaption(status) {
-    if (status === 1) return 'waitingForBB'
-    else if (status === 2) return 'disconnected'
-    else if (status === 3) return 'sittingOut'
-    return null
+  function getCaption(user) {
+    if (user.status === 1) return 'WaitForBB'
+    else if (user.status === 2) return 'disconnected'
+    else if (user.isSitOut) return 'sitOut'
+    else if (user.userFold) return 'fold'
+    else if (user.userAction) return user.userAction.toLowerCase()
+    return 'none'
   }
 
   for (const user in Object.values(response)) {
@@ -71,7 +73,7 @@ export const getSeatInfo = response => {
       seatId,
       balance: response[user].tempBetBalance,
       userName: response[user].userName,
-      caption: response[user].userAction === null ? getCaption(response[user].status) : response[user].userAction,
+      caption: getCaption(response[user]),
       avatarId: response[user].avatarNumber,
       playerId: response[user].userId,
       level: response[user].tierLevelName,
