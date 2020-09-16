@@ -49,7 +49,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     sitOut,
   } = props
   const userName = (user && user.userName) || ''
-  const betAmount = (user && user.betAmount) || 0
+  const balance = (user && user.balance) || 0
 
   const anim = useMemo(() => {
     const scale = value
@@ -125,7 +125,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
           style={styles.Divider}
         />
         <Text style={styles.BadgeMoney}>
-          {convertNumberToCommasKLC(betAmount)}
+          {convertNumberToCommasKLC(balance)}
         </Text>
       </Animated.View>
       { badges }
@@ -167,15 +167,19 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       if (meta) {
         newUsers[user.seatId] = user
         const turn = meta.turns[user.caption]
+        const prev = meta.turns[meta.turn]
+
         if (user.caption === 'sitOut') {
           meta.sitOut.setValue(1)
           meta.status = user.caption
+        } else {
+          meta.sitOut.setValue(0)
+          meta.status = 'none'
         }
+        meta.turn = turn || 'none'
+        turn && turn.setValue(1)
+        prev && prev.setValue(0)
 
-        if (turn) {
-          meta.turn = turn
-          turn.setValue(1)
-        }
         anims.push(
           timing(meta.value, {
             time,
@@ -250,19 +254,17 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const amount = (amounts = []) => {
+  const balance = (amounts = []) => {
     const newUser = [...users]
-    amounts.forEach(({ seatId, amount }) => {
+    amounts.forEach(({ seatId, balance }) => {
       if (newUser[seatId]) {
-        newUser[seatId] = Object.assign({}, newUser[seatId], {
-          betAmount: amount
-        })
+        newUser[seatId] = Object.assign({}, newUser[seatId], { balance })
       }
     })
     setUsers(newUser)
   }
 
-  useImperativeHandle(ref, () => ({ hide, show, turn, status, amount }))
+  useImperativeHandle(ref, () => ({ hide, show, turn, status, balance }))
 
   return (
     <>

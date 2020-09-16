@@ -42,33 +42,22 @@ export const useGameEvents = function(blocks, points, table) {
       const time = Date.now() - params.timestamp
       if (event === 'seatInfo') {
         const seatInfoDataList = params.seatInfoDataList
-        const getCaption = status => {
-          if (status === 'waitingForBB') return 'WaitForBB'
-          else if (status === 'disconnected') return 'disconnected'
-          else if (status === 'sittingOut') return 'sitOut'
-          return 'none'
-        }
-        Object.values(seatInfoDataList).forEach((user: any) => {
-          const status = getCaption(user.caption)
-          blocks.playerImage.current && blocks.playerImage.current.setUser(null, user.seatId, user)
-          blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, user.seatId, user)
-          blocks.playerImage.current.setStatus(null, user.seatId, status)
-          blocks.playerBadge.current.setStatus(null, user.seatId, status)
-          blocks.playerBadge.current.setTurn(time, Number(user.seatId), status.toLowerCase())
-        })
-      } else if (event === 'betChips') {
-        const { seatId, balance, betAmount } = params
-        const seatInfoDataList = table.seatInfoDataList
-        const user = seatInfoDataList[seatId]
 
-        if (user) {
-          // TODO: Why we need to make a copy of object ?
-          const userInfo = Object.assign({}, user, {
-            balance,
-            betAmount,
-          })
-          blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, seatId, userInfo)
-        }
+        blocks.playerBadge.current && blocks.playerBadge.current.show(time, Object.values(seatInfoDataList))
+        Object.values(seatInfoDataList).forEach((user: any) => {
+          const status = user.caption
+          blocks.playerImage.current && blocks.playerImage.current.setUser(null, user.seatId, user)
+          blocks.playerImage.current.setStatus(null, user.seatId, status)
+
+          blocks.playerBadge.current && blocks.playerBadge.current.show(null, user.seatId, user)
+          if (status === 'fold') {
+            blocks.dealCards.current && blocks.dealCards.current.removeCards(0, user.seatId)
+          }
+        })
+
+      } else if (event === 'betChips') {
+        blocks.playerBadge.current && blocks.playerBadge.current.balance([params])
+
       } else if (event === 'showStaticBackCards') {
         const duration = 200
         const cardsCount = params.seatIndices.length * params.numberOfCards
@@ -78,13 +67,13 @@ export const useGameEvents = function(blocks, points, table) {
       } else if (event === 'leaveSeat') {
         blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
         blocks.playerImage.current && blocks.playerImage.current.setUser(0, params.seatId, null)
-        blocks.playerBadge.current && blocks.playerBadge.current.setUser(0, params.seatId, null)
+        blocks.playerBadge.current && blocks.playerBadge.current.hide(time, params.seatId)
       } else if (event === 'resetGameTable') {
         blocks.dealCards.current && blocks.dealCards.current.resetCards()
         points.playerImages.forEach((_, seatId) => {
           blocks.playerImage.current.setStatus(time, seatId, 'none')
-          blocks.playerBadge.current.setStatus(time, seatId, 'none')
-          blocks.playerBadge.current.setTurn(time, seatId, 'none')
+          // blocks.playerBadge.current.status(time, seatId, 'none')
+          // blocks.playerBadge.current.turn(time, seatId, 'none')
         })
       } else if (event === 'dealCards') {
         blocks.dealCards.current.dealCards(time, Array.from(params.seatIndices), params.numberOfCards)
@@ -92,7 +81,7 @@ export const useGameEvents = function(blocks, points, table) {
         blocks.dealer.current && blocks.dealer.current.show(time, params.dealerSeatId)
       } else if (event === 'userJoinGame') {
         blocks.playerImage.current && blocks.playerImage.current.setUser(time, params.seatId, params)
-        blocks.playerBadge.current && blocks.playerBadge.current.setUser(time, params.seatId, params)
+        blocks.playerBadge.current && blocks.playerBadge.current.show(time, [params])
       } else if (event === 'playerStateChange') {
         const getCaption = status => {
           if (status === 1) return 'WaitForBB'
@@ -104,34 +93,24 @@ export const useGameEvents = function(blocks, points, table) {
 
         const status = getCaption(params.status)
         blocks.playerImage.current && blocks.playerImage.current.setStatus(time, params.seatId, status)
-        blocks.playerBadge.current && blocks.playerBadge.current.setStatus(time, params.seatId, status)
+        blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
       } else if (event === 'lastUserTurnDetails') {
         // Doesn't match the documentation!
-        blocks.playerBadge.current && blocks.playerBadge.current.setTurn(time, params.seatId, params.lastUserTurnAction)
+        blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, params.lastUserTurnAction)
         if (params.lastUserTurnAction === 'fold') {
           blocks.playerImage.current && blocks.playerImage.current.setStatus(time, params.seatId, 'fold')
-          blocks.playerBadge.current && blocks.playerBadge.current.setStatus(time, params.seatId, 'fold')
+          blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, 'fold')
           blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
         } else {
           setTimeout(() => {
-            blocks.playerBadge.current && blocks.playerBadge.current.setTurn(0, params.seatId, 'none')
+            blocks.playerBadge.current && blocks.playerBadge.current.turn(0, params.seatId, 'none')
           }, 1500)
         }
       } else if (event === 'winnerInfo') {
         AudioPlayer.playSound('win').catch()
         blocks.winner.current && blocks.winner.current.start(time, params.winnerInfo)
+        blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo)
 
-        const seatInfoDataList = table.seatInfoDataList
-        params.winnerInfo.forEach(winner => {
-          const user = seatInfoDataList[winner.seatId]
-
-          if (user) {
-            const userInfo = Object.assign({}, user, {
-              balance: winner.balance,
-            })
-            blocks.playerBadge.current && blocks.playerBadge.current.setUser(null, winner.seatId, userInfo)
-          }
-        })
       } else if (event === 'showSpinner') {
         blocks.timing.current && blocks.timing.current.show(time, params.seatId, params.time)
       } else if (event === 'stopSpinner') {
