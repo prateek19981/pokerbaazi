@@ -63,8 +63,12 @@ const getSeatIndices = res => {
   return { seatIndices: indices, numberOfCards: getNumberOfCards(1), userCards: cards, currentUserSeatId: seatId }
 }
 
-const flopValueHandler = response => {
+const flopValueHandler = () => {
   return { flopValue: 'preFlop' }
+}
+
+const totalPotResponseHandler = response => {
+  return { totalPotAmount: response.totalPotAmount }
 }
 
 export default {
@@ -81,6 +85,10 @@ export default {
     {
       processMethod: flopValueHandler,
       mobxEventName: 'flopValue',
+    },
+    {
+      processMethod: totalPotResponseHandler,
+      mobxEventName: 'totalPotInfo',
     },
   ],
 }

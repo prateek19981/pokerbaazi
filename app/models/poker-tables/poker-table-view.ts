@@ -52,12 +52,17 @@ const pokerTableViewActions = self => {
     for (const [key, value] of Object.entries(data)) self[key] = value
   }
 
-  const setUserSeatingInfo = data => {
+  const leaveSeatHandler = data => {
     if (data.seatId === self.seatId) {
       self.isPlaying = false
       self.isSeated = false
       self.seatId = -1
     }
+
+    self.seatInfoDataList = Object.values(self.seatInfoDataList).filter((seat: any) => seat.seatId !== data.seatId)
+  }
+  const joinSeatHandler = data => {
+    self.seatInfoDataList = { ...self.seatInfoDataList, [data.seatId]: data }
   }
 
   const setConnected = (isConnected: boolean) => {
@@ -66,6 +71,7 @@ const pokerTableViewActions = self => {
 
   const populateFieldsFromResponse = (identifier: string, data: any) => {
     if (!data) return
+
     try {
       for (const [key, value] of Object.entries(data)) {
         if (key === 'totalPotAmount' && !value) continue
@@ -76,7 +82,7 @@ const pokerTableViewActions = self => {
     }
   }
 
-  const responseHandler = flow(function*() {
+  const responseHandler = () => {
     tableConnector = self.tableConnector
     self.getEventEmitter()
     TABLE_METHODS.events.map((event: string) => {
@@ -85,7 +91,8 @@ const pokerTableViewActions = self => {
       })
     })
 
-    tableConnector.on('leaveSeat', self.setUserSeatingInfo)
+    tableConnector.on('leaveSeat', self.leaveSeatHandler)
+    tableConnector.on('joinGame', self.joinSeatHandler)
 
     tableConnector.on('disconnect', () => {
       self.isConnected && self.setConnected(false)
@@ -93,7 +100,7 @@ const pokerTableViewActions = self => {
     tableConnector.on('connected', () => {
       !self.isConnected && self.setConnected(true)
     })
-  })
+  }
 
   const init = flow(function*() {
     const socket = yield tableConnector.getSocket()
@@ -299,6 +306,7 @@ const pokerTableViewActions = self => {
       getEventQueue().forEach(event => {
         eventEmitter.emit(event.eventType, event.eventData)
       })
+      self.clearEventQueue()
     }
   }
 
@@ -440,10 +448,11 @@ const pokerTableViewActions = self => {
     responseHandler,
     createGameTableConnection,
     initializeGameTable,
-    setTableIndex,
-    setUserSeatingInfo,
-    setConnected,
     removeGameTableConnection,
+    setTableIndex,
+    leaveSeatHandler,
+    joinSeatHandler,
+    setConnected,
     setTableInitialized,
     setTableData,
     disconnectGameSocket,
@@ -692,6 +701,11 @@ const pokerTableProps = {
    * Total pot amount on table.
    */
   totalPotAmount: 0,
+
+  /**
+   * All details of user sitting on table.
+   */
+  seatInfoDataList: types.frozen(),
 }
 
 const pokerTableViews = self => ({
@@ -716,6 +730,10 @@ const pokerTableViews = self => ({
 
   get tableTabTimer() {
     return self.seatId === self.currentTurnSeatId
+  },
+
+  get getSeatInfoDataList() {
+    return self.seatInfoDataList
   },
 })
 

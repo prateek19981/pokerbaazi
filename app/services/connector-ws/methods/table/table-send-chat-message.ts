@@ -1,4 +1,3 @@
-import * as util from '../../utils/util-functions'
 import { TableConnector } from '../../connector'
 
 async function sendChatMessage(this: TableConnector, roomId, message, gameType) {
@@ -28,12 +27,12 @@ function chatMessageResponseHandler(response) {
     }
   }
 
-  const res = {}
-  util.chatParams.map(ele => {
-    res[ele] = response[ele]
-  })
-
-  return res
+  return {
+    userName: response.userName,
+    message: response.message,
+    chatBubble: response.chatBubble,
+    avatarNumber: response.avatarNumber,
+  }
 }
 
 export default {

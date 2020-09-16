@@ -34,6 +34,7 @@ interface AnimatedPlayerBadgeRef {
   setStatus: (time: number, seatId: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
   setTurn: (time: number, seatId: number, turn: 'call' | 'fold' | 'raise' | 'allin') => void
 }
+
 interface PlayerBadgeRef {
   setUser: (time: number, userInfo: UserInfo) => void
   setStatus: (time: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
@@ -42,17 +43,17 @@ interface PlayerBadgeRef {
 
 interface AnimationPlayerBadgeProps {
   ref: Ref<AnimatedPlayerBadgeRef>
-  points: PlayerPoints,
+  points: PlayerPoints
   onPress?: (seatId: number) => void
 }
 
 interface PlayerBadgeProps {
   ref: Ref<PlayerBadgeRef>
-  point: AnimatedPoint,
+  point: AnimatedPoint
   onPress?: (event: GestureResponderEvent) => void
 }
 
-const getBudgeStyle = (turn) => {
+const getBudgeStyle = turn => {
   if (turn) {
     return styles[upperFirst(turn)]
   }
