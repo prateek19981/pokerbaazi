@@ -1,57 +1,20 @@
 import React, {
   forwardRef,
   memo,
-  Ref,
-  Fragment,
-  useCallback,
-  useEffect,
   useImperativeHandle,
   useMemo,
-  useRef,
   useState,
+  useCallback
 } from 'react'
-import { Animated, GestureResponderEvent, Image, Text, TouchableOpacity } from 'react-native'
-import { convertNumberToCommasKLC, Device } from '@utils'
-import { timing } from './timing'
+import { Animated, Image, Text, TouchableOpacity } from 'react-native'
+import { convertNumberToCommasKLC, timing, Device } from '@utils'
 import { styles } from './block-player-badge.styles'
-
-import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
+import { AnimationPlayerBadgeProps, AnimatedPlayerBadgeRef } from './block-player-badge.props'
 
 const divider = require('./assets/divider.png')
 
 const upperFirst = (str: string) => str.charAt(0).toUpperCase() + str.slice(1)
-const isNumber = num => typeof num === 'number'
-
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
-
-interface UserInfo {
-  userName: string
-  betAmount: number
-}
-
-interface AnimatedPlayerBadgeRef {
-  setUser: (time: number, seatId: number, userInfo: UserInfo) => void
-  setStatus: (time: number, seatId: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
-  setTurn: (time: number, seatId: number, turn: 'call' | 'fold' | 'raise' | 'allin') => void
-}
-
-interface PlayerBadgeRef {
-  setUser: (time: number, userInfo: UserInfo) => void
-  setStatus: (time: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
-  setTurn: (time: number, turn: 'call' | 'fold' | 'raise' | 'allin') => void
-}
-
-interface AnimationPlayerBadgeProps {
-  ref: Ref<AnimatedPlayerBadgeRef>
-  points: PlayerPoints
-  onPress?: (seatId: number) => void
-}
-
-interface PlayerBadgeProps {
-  ref: Ref<PlayerBadgeRef>
-  point: AnimatedPoint
-  onPress?: (event: GestureResponderEvent) => void
-}
 
 const getBudgeStyle = turn => {
   if (turn) {
@@ -134,7 +97,12 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
       </Animated.View>
     )
 
-  }), [])
+  }), [anim.transform, turns])
+
+  const onPressHandler = useCallback(() => {
+    onPress && onPress(user)
+  }, [onPress, user])
+
   return (
     <>
       <Animated.View style={[styles.Container, anim.container]}/>
@@ -163,7 +131,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
       { badges }
       <AnimatedTouchableOpacity
         activeOpacity={1}
-        onPress={onPress}
+        onPress={onPressHandler}
         style={[styles.Touchable, anim.touchable]}
       />
     </>
@@ -180,7 +148,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const metadate = useMemo(() => points.playerBadges.map(point => {
     const value = new Animated.Value(0)
     const sitOut = new Animated.Value(0)
-    // Упростить !
     const turns = {
       call: new Animated.Value(0),
       fold: new Animated.Value(0),
@@ -191,15 +158,24 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     return { point, value, sitOut, turns, turn: 'none', status: 'none' }
   }), [points.playerBadges])
 
-  // rename setUser -> show
-  const setUser = (time, userList = []) => {
+  const show = (time, userList = []) => {
+    const duration = 100
     const newUsers = [...users]
     const anims = []
     userList.forEach(user => {
       const meta = metadate[user.seatId]
       if (meta) {
         newUsers[user.seatId] = user
-        const duration = 100
+        const turn = meta.turns[user.caption]
+        if (user.caption === 'sitOut') {
+          meta.sitOut.setValue(1)
+          meta.status = user.caption
+        }
+
+        if (turn) {
+          meta.turn = turn
+          turn.setValue(1)
+        }
         anims.push(
           timing(meta.value, {
             time,
@@ -215,8 +191,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     })
   }
 
-  // rename setTurn -> turn
-  const setTurn = (time, seatId, turn) => {
+  const turn = (time, seatId, turn) => {
     const duration = 200
     const meta = metadate[seatId]
     if (meta) {
@@ -226,14 +201,13 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       const current = meta.turns[turn]
       const prev = meta.turns[meta.turn]
       meta.turn = turn
-
       const animations = [
-        current && timing(current, {
+        current !== undefined && timing(current, {
           time,
           toValue: 1,
           duration,
         }),
-        prev && timing(prev, {
+        prev !== undefined && timing(prev, {
           time,
           toValue: 0,
           duration,
@@ -246,8 +220,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const setStatus = (time, seatId, status) => {
-    const duration = 200
+  const status = (time, seatId, status) => {
     const meta = metadate[seatId]
     if (meta) {
       if (status === 'sitOut' || meta.status === 'sitOut') {
@@ -257,30 +230,53 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
           timing(meta.sitOut, {
             time,
             toValue,
-            duration,
+            duration: 200,
           }).start()
         })
       }
     }
   }
 
-  useImperativeHandle(ref, () => ({
-    setUser,
-    setTurn,
-    setStatus,
-  }))
+  const hide = (time, seatId) => {
+    const meta = metadate[seatId]
+    if (meta) {
+      requestAnimationFrame(() => {
+        timing(meta.value, {
+          time,
+          toValue: 0,
+          duration: 200,
+        }).start()
+      })
+    }
+  }
+
+  const amount = (amounts = []) => {
+    const newUser = [...users]
+    amounts.forEach(({ seatId, amount }) => {
+      if (newUser[seatId]) {
+        newUser[seatId] = Object.assign({}, newUser[seatId], {
+          betAmount: amount
+        })
+      }
+    })
+    setUsers(newUser)
+  }
+
+  useImperativeHandle(ref, () => ({ hide, show, turn, status, amount }))
 
   return (
     <>
       {metadate.map((meta, key) => {
+        const user = users[key]
         return (
           <PlayerBadge
             key={key}
-            user={users[key]}
+            user={user}
             sitOut={meta.sitOut}
             turns={meta.turns}
             value={meta.value}
             point={meta.point}
+            onPress={onPress}
           />
         )
       })}
