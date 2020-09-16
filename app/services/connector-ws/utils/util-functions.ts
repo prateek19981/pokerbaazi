@@ -85,38 +85,26 @@ export const getSeatInfo = response => {
 }
 
 export function getTotalPotInfo(response) {
-  if (!response) {
-    return {
-      totalPotAmount: -1,
-    }
-  }
+  if (!response) return {}
 
   return {
     totalPotAmount: response.potAmount,
   }
 }
 
-export function actionSeatResponseHandler(response) {
-  if (!response) {
-    return {
-      seatId: -1,
-      lastUserTurnAction: null,
-      userChips: -1,
-      betAmount: -1,
-      userName: null,
-    }
-  }
+export function getUserActionDetails(response) {
+  if (!response) return {}
 
   return {
     seatId: Number(response.tableIndex),
     lastUserTurnAction: response.actionPerformed.toLowerCase(),
-    userChips: Number(response.tempBetBalance),
+    balance: Number(response.tempBetBalance),
     betAmount: response.betAmount,
     userName: response.userName,
   }
 }
 
-export function actionAdvanceResponseHandler(response) {
+export function getAdvanceActionDetails(response) {
   if (!response) {
     return {
       advanceActionId: null,
@@ -130,7 +118,7 @@ export function actionAdvanceResponseHandler(response) {
   }
 }
 
-export function timeRemainResponseHandler(response) {
+export function getRemainingTime(response) {
   if (!response) return null
   const res: any = {}
 
@@ -171,4 +159,14 @@ export const getBestHandOrTableCards = (identifier, response) => {
   res = cards ? res.concat(cards) : null
 
   return res
+}
+
+export const getBetChips = res => {
+  if (!res) return {}
+
+  return {
+    seatId: res.tableIndex,
+    betAmount: res.betAmount,
+    balance: res.tempBetBalance,
+  }
 }

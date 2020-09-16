@@ -121,7 +121,6 @@ async function getDetails(this: TourneyConnector, tournamentId, serverId, gameTy
   this.emit('MainTourneyDetailsResponse', MainTourneyDetailsResponseHandler(response))
 }
 
-// namespace ws/serverId:TournamentIdTD
 export default {
   requestMethod: getDetails,
   triggerAction: 'TournamentDetailsResponse',

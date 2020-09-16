@@ -22,13 +22,8 @@ async function updatePlayerNotes(this: TableConnector, userName, roomId, message
   await this._socket.emitAsync('request', request)
 }
 
-export function playerNotesResponseHandler(response) {
-  if (!response) {
-    return {
-      notes: null,
-      isSuccess: null,
-    }
-  }
+export function getPlayerNotes(response) {
+  if (!response) return {}
 
   return {
     playerNotes: response.players,
@@ -40,7 +35,7 @@ export default {
   triggerAction: 'PlayerNotesResponse',
   responseHandlers: [
     {
-      processMethod: playerNotesResponseHandler,
+      processMethod: getPlayerNotes,
       mobxEventName: 'updatePlayerNotes',
     },
   ],

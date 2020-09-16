@@ -24,11 +24,6 @@ const getPotInfo = res => {
   return { potAmountList: [...nonRitPots, ...ritPots] }
 }
 
-const getTotalPotInfo = res => {
-  if (!res) return {}
-  return { totalPotAmount: res.potAmount }
-}
-
 const getNumberOfCards = (gameType: number) => {
   switch (gameType) {
     case 1:
@@ -71,7 +66,7 @@ const gameInitData = response => {
 }
 
 const getRoomSpecs = (response, gameType) => {
-  if (!response) return null
+  if (!response) return {}
   // res.ante = response.ante
   // res.rake = response.rake
   return {
@@ -126,7 +121,7 @@ function getInitData(this: TableConnector, response, gameType) {
   const gameInitResponse = gameInitData(response)
   const seatInfo = util.getSeatInfo(response.spectators)
   const potInfo = getPotInfo(response.timerResponse)
-  const totalPotInfo = getTotalPotInfo(response.timerResponse)
+  const totalPotInfo = util.getTotalPotInfo(response.timerResponse)
   const roomSpecs = getRoomSpecs(response, gameType)
   const themeEngine = getThemeEngineObject(response.themeEngineObject)
 
@@ -165,7 +160,7 @@ function getInitData(this: TableConnector, response, gameType) {
   this.emit('gameInitData', gameInitResponse)
   this.emit('potInfo', potInfo)
   this.emit('totalPotInfo', totalPotInfo)
-  this.emit('showSpinner', util.timeRemainResponseHandler(response.timerResponse))
+  this.emit('showSpinner', util.getRemainingTime(response.timerResponse))
   return true
 }
 

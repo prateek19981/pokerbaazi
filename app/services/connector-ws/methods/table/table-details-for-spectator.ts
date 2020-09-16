@@ -5,7 +5,7 @@ function getTableChips(response) {
     return []
   }
 
-  const resp: any = []
+  const blindsSeatId: any = []
   const bbId: any = {}
   const sbId: any = {}
 
@@ -14,13 +14,13 @@ function getTableChips(response) {
       if (response.details[values].sb === true) {
         sbId.seatId = Number(response.details[values].tableIndex)
         sbId.amount = Number(response.details[values].betAmount)
-        resp.push(sbId)
+        blindsSeatId.push(sbId)
       }
 
       if (response.details[values].bb === true) {
         bbId.seatId = Number(response.details[values].tableIndex)
         bbId.amount = Number(response.details[values].betAmount)
-        resp.push(bbId)
+        blindsSeatId.push(bbId)
       }
     }
   } else {
@@ -29,7 +29,7 @@ function getTableChips(response) {
     bbId.seatId = null
     bbId.amount = 0
   }
-  return resp
+  return blindsSeatId
 }
 
 const getNumberOfCards = (gameType: number) => {
@@ -54,23 +54,10 @@ const getSeatIndices = res => {
 }
 
 export function getInitData(response) {
-  if (!response) {
-    return {
-      dealerSeatId: -1,
-      // whoseTurnSeatId: -1,
-      // dealerCards: null,
-      // dealerCardsRit: null,
-      smallBlindSeatId: -1,
-      bigBlindSeatId: -1,
-    }
-  }
+  if (!response) return {}
 
   const res: any = {}
-  // res.tableId = response.roomId
   res.dealerSeatId = util.getDealer(response.details)
-  // res.gameId = response.tournamentId
-  // res.dealerCards = util.getUserCards(response.dealerCards)
-  // res.dealerCardsRit = util.getUserCards(response.dealerCardsRit)
 
   if (response.details) {
     for (const values in Object.values(response.details)) {

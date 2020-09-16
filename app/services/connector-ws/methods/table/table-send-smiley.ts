@@ -17,7 +17,7 @@ async function sendSmiley(this: TableConnector, roomId, smileyId, gameType) {
   await this._socket.emitAsync('request', request)
 }
 
-function smileyResponseHandler(response) {
+function getSmileyDetails(response) {
   if (!response) {
     return {
       smileyId: -1,
@@ -36,7 +36,7 @@ export default {
   triggerAction: 'SmileyResponse',
   responseHandlers: [
     {
-      processMethod: smileyResponseHandler,
+      processMethod: getSmileyDetails,
       mobxEventName: 'showSmiley',
     },
   ],

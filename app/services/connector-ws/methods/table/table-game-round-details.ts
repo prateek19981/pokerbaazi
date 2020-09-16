@@ -8,7 +8,7 @@ function getPotInfo(response) {
   return { potAmountList: [...nonRitPots, ...ritPots] }
 }
 
-function handStrengthResponseHandler(response) {
+function getHandStrengthDetails(response) {
   if (!response) return {}
 
   const res: any = {}
@@ -52,7 +52,7 @@ function handStrengthResponseHandler(response) {
   return res
 }
 
-function dealerCardsInfoResponseHandler(response) {
+function getDealerCardsDetails(response) {
   if (!response) return []
 
   let resp = []
@@ -62,7 +62,7 @@ function dealerCardsInfoResponseHandler(response) {
   return { cards: resp }
 }
 
-const flopValueHandler = response => {
+const getFlopValue = response => {
   if (!response) return { flopValue: 'preFlop' }
 
   return { flopValue: 'postFlop' }
@@ -80,15 +80,15 @@ export default {
       mobxEventName: 'potInfo',
     },
     {
-      processMethod: dealerCardsInfoResponseHandler,
+      processMethod: getDealerCardsDetails,
       mobxEventName: 'revealCards',
     },
     {
-      processMethod: handStrengthResponseHandler,
+      processMethod: getHandStrengthDetails,
       mobxEventName: 'handStrengthDetails',
     },
     {
-      processMethod: flopValueHandler,
+      processMethod: getFlopValue,
       mobxEventName: 'flopValue',
     },
   ],

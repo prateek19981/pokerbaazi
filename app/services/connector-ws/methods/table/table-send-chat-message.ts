@@ -17,15 +17,8 @@ async function sendChatMessage(this: TableConnector, roomId, message, gameType) 
   await this._socket.emitAsync('request', request)
 }
 
-function chatMessageResponseHandler(response) {
-  if (!response) {
-    return {
-      userName: null,
-      message: null,
-      chatBubble: null,
-      avatarNumber: -1,
-    }
-  }
+function chatMessageDetails(response) {
+  if (!response) return {}
 
   return {
     userName: response.userName,
@@ -40,7 +33,7 @@ export default {
   triggerAction: 'ChatMessageResponse',
   responseHandlers: [
     {
-      processMethod: chatMessageResponseHandler,
+      processMethod: chatMessageDetails,
       mobxEventName: 'showChatMessage',
     },
   ],

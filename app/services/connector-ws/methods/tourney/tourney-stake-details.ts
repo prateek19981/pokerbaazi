@@ -1,13 +1,15 @@
-const tournamentStakeResponseHandler = response => {
+const getTourneyStakeDetails = response => {
   const data = response.tournamentStakeLevel
 
-  const res: any = {}
+  const res: any = {
+    rebuyInCount: response.rebuyCount,
+    rebuyEndLevel: response.rebuyEndLevel,
+    addonAvailable: !!response.addonAvailable,
+    lateRegAvailable: !!response.lateRegAvailabl,
+    paidPlayers: response.playersPerTable,
+  }
   data && (res.stakeDetails = Object.values(data))
-  res.rebuyInCount = response.rebuyCount
-  res.rebuyEndLevel = response.rebuyEndLevel
-  res.addonAvailable = !!response.addonAvailable
-  res.lateRegAvailable = !!response.lateRegAvailable
-  res.paidPlayers = response.playersPerTable
+
   return res
 }
 
@@ -15,7 +17,7 @@ export default {
   triggerAction: 'TournamentInfoResponse',
   responseHandlers: [
     {
-      processMethod: tournamentStakeResponseHandler,
+      processMethod: getTourneyStakeDetails,
       mobxEventName: 'tournamentStakeDetails',
     },
   ],

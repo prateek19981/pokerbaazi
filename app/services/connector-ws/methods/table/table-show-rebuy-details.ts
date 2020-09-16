@@ -1,4 +1,4 @@
-const rebuyHandler = response => {
+const getRebuyDetails = response => {
   if (!response) return {}
 
   return {
@@ -19,7 +19,7 @@ export default {
   triggerAction: 'RebuyAutoButtonResponse',
   responseHandlers: [
     {
-      processMethod: rebuyHandler,
+      processMethod: getRebuyDetails,
       mobxEventName: 'showReBuyDetails',
     },
   ],

@@ -1,19 +1,9 @@
 import { TableConnector } from '../../connector'
 
 const extractInfo = response => {
-  if (!response) {
-    return [
-      {
-        showCardNo1: null,
-        showCardNo2: null,
-      },
-    ]
-  }
-  const res = []
-  res.push(response.showCardNo1)
-  res.push(response.showCardNo2)
+  if (!response) return []
 
-  return res
+  return [response.showCardNo1, response.showCardNo2]
 }
 
 async function setUserShowCard(this: TableConnector, roomId, showCardNo1, showCardNo2, gameType) {

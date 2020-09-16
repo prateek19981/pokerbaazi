@@ -1,11 +1,11 @@
 import * as util from '../../utils/util-functions'
 
-function winnerBalanceHandler(res) {
-  if (!res) {
-    return []
-  }
+function getWinnerBalance(res) {
+  if (!res) return []
+
   const indices = res.tableIndex && res.tableIndex.split('|')
   const seatInfo = []
+
   if (indices) {
     for (const value in Object.values(res.otherDetails)) {
       if (indices.indexOf(res.otherDetails[value].tableIndex + '') !== -1) {
@@ -16,16 +16,12 @@ function winnerBalanceHandler(res) {
       }
     }
   }
+
   return seatInfo
 }
 
-function winnerResponseHandler(response) {
-  if (!response) {
-    return {
-      rit: null,
-      winnerInfo: [],
-    }
-  }
+function getWinnerDetails(response) {
+  if (!response) return {}
 
   const getHandRankAndInfo = identifier => {
     if (!response.winType) return ''
@@ -126,7 +122,7 @@ function winnerResponseHandler(response) {
   return { rit: response.runItTwice, winnerInfo: winnerInformation }
 }
 
-function autoMuckCards(response) {
+function getAutoMuckCards(response) {
   if (!response) return []
   const winningUserIds = response.userId ? response.userId.split('|') : -1
   const userCards = []
@@ -145,10 +141,10 @@ function autoMuckCards(response) {
   }
   return userCards
 }
-const openCards = response => {
+const getOpenCards = response => {
   const cards = []
-  const userCards = autoMuckCards(response)
-  const { winnerInfo } = winnerResponseHandler(response)
+  const userCards = getAutoMuckCards(response)
+  const { winnerInfo } = getWinnerDetails(response)
 
   winnerInfo.forEach(info => {
     cards.push({
@@ -177,19 +173,19 @@ export default {
       mobxEventName: 'collectTableChips',
     },
     {
-      processMethod: winnerBalanceHandler,
+      processMethod: getWinnerBalance,
       mobxEventName: 'winnerBalance',
     },
     {
-      processMethod: winnerResponseHandler,
+      processMethod: getWinnerDetails,
       mobxEventName: 'winnerInfo',
     },
     {
-      processMethod: autoMuckCards,
+      processMethod: getAutoMuckCards,
       mobxEventName: 'autoMuckCards',
     },
     {
-      processMethod: openCards,
+      processMethod: getOpenCards,
       mobxEventName: 'openCards',
     },
   ],
