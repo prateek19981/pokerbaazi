@@ -8,7 +8,7 @@ import React, {
   useRef,
 } from 'react'
 import { Animated, Image, Text, Easing, TouchableOpacity } from 'react-native'
-import { convertNumberToCommasKLC, timing, useRequestAnimationFrames, Device } from '@utils'
+import { convertNumberToCommasKLC, timingAnimation, useAnimatedValue, useRequestAnimationFrames, Device } from '@utils'
 import { styles } from './block-player-badge.styles'
 import { AnimationPlayerBadgeProps, AnimatedPlayerBadgeRef } from './block-player-badge.props'
 
@@ -161,7 +161,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   } = props
   const [users, setUsers] = useState([])
   const animationRequests = useRequestAnimationFrames()
-  const visibleAll = useRef(new Animated.Value(0)).current
+  const visibleAll = useAnimatedValue(0)
   const metadate = useMemo(() => points.playerBadges.map(point => {
     const visible = new Animated.Value(0)
     const sitOut = new Animated.Value(0)
@@ -187,13 +187,13 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       const prev = meta.turns[meta.turn]
       meta.turn = turn
       const animations = [
-        current !== undefined && timing(current, {
+        current !== undefined && timingAnimation(current, {
           time,
           toValue,
           duration: 2000,
           easing: Easing.linear,
         }),
-        prev !== undefined && timing(prev, {
+        prev !== undefined && timingAnimation(prev, {
           time,
           toValue: 1,
           duration: 200,
@@ -218,7 +218,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         const toValue = (status === 'sitOut' && 1) || (meta.status === 'sitOut' && 0)
         meta.status = status
         animationRequests.create('status', () => {
-          timing(meta.sitOut, {
+          timingAnimation(meta.sitOut, {
             time,
             toValue,
             duration: 200,
@@ -239,7 +239,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       status(time, seatId, 'none')
       onHideAnimationStart && onHideAnimationStart()
       animationRequests.create('hide', () => {
-        timing(meta.visible, {
+        timingAnimation(meta.visible, {
           time,
           toValue: 0,
           duration: 200,
@@ -263,7 +263,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       newUsers[user.seatId] = users
       setUsers(newUsers)
       animationRequests.create('show', () => {
-        timing(meta.visible, {
+        timingAnimation(meta.visible, {
           time,
           toValue: 1,
           duration: 200,
@@ -289,7 +289,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     })
     setUsers(newUsers)
     animationRequests.create('init', () => {
-      timing(visibleAll, {
+      timingAnimation(visibleAll, {
         time,
         toValue: 1,
         duration: 200

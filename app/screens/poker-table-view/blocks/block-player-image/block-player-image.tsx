@@ -11,7 +11,7 @@ import React, {
 import { Animated, ImageStyle, Easing, Text, TouchableOpacity } from 'react-native'
 
 import { colors, Icon } from '@theme'
-import { Device, useRequestAnimationFrames, timing } from '@utils'
+import { Device, useRequestAnimationFrames, useAnimatedValue, timingAnimation } from '@utils'
 import { IconAvatar } from '@components'
 import { scaleAvatar, styles } from './block-player-image.styles'
 import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
@@ -206,7 +206,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     } = props
     const [users, setUsers] = useState([])
     const animationRequests = useRequestAnimationFrames()
-    const visibleAll = useRef(new Animated.Value(0)).current
+    const visibleAll = useAnimatedValue(0)
 
     const metadate = useMemo(() => points.playerImages.map(point => {
       const visible = new Animated.Value(0)
@@ -231,13 +231,13 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         const prev = meta.status[meta.statusName]
         meta.statusName = statusName
         const animations = [
-          current !== undefined && timing(current, {
+          current !== undefined && timingAnimation(current, {
             time,
             toValue: 1,
             duration: 200,
             easing: Easing.linear,
           }),
-          prev !== undefined && timing(prev, {
+          prev !== undefined && timingAnimation(prev, {
             time,
             toValue: 0,
             duration: 200,
@@ -266,7 +266,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       })
       setUsers(newUsers)
       animationRequests.create('init', () => {
-        timing(visibleAll, {
+        timingAnimation(visibleAll, {
           time,
           toValue: 1,
           duration: 100
@@ -285,7 +285,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         newUsers[user.seatId] = users
         setUsers(newUsers)
         animationRequests.create('show', () => {
-          timing(meta.visible, {
+          timingAnimation(meta.visible, {
             time,
             toValue: 1,
             duration: 200,
@@ -303,7 +303,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       if (meta) {
         onHideAnimationStart && onHideAnimationStart()
         animationRequests.create('hide', () => {
-          timing(meta.visible, {
+          timingAnimation(meta.visible, {
             time,
             toValue: 0,
             duration: 200,

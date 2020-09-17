@@ -85,16 +85,6 @@ export const easing = {
     animatedValue.interpolate(easeOutCubicInterpolations)
 }
 
-interface TimingAnimationConfig {
-  time: number,
-  toValue: number;
-  duration: number;
-  delay?: number;
-  isInteraction?: boolean;
-  easing?: (value: number) => number;
-  useNativeDriver?: boolean;
-}
-
 const isUndefined = val => val === undefined
 
 export const useRequestAnimationFrames = () => {
@@ -141,12 +131,29 @@ export const useAnimatedValue = initialValue => {
   return ref.current
 }
 
-export const timing = (
+interface TimingAnimationConfig {
+  time: number,
+  toValue: number;
+  duration: number;
+  delay?: number;
+  isInteraction?: boolean;
+  easing?: (value: number) => number;
+  useNativeDriver?: boolean;
+  break?: boolean;
+}
+
+export const timingAnimation = (
   value: Animated.Value,
   config: TimingAnimationConfig
 ) => {
   if (isUndefined(config.useNativeDriver)) {
     config.useNativeDriver = true
+  }
+  if (isUndefined(config.useNativeDriver)) {
+    config.useNativeDriver = true
+  }
+  if (isUndefined(config.break)) {
+    config.break = false
   }
 
   if (config.time < config.duration) {
@@ -159,7 +166,9 @@ export const timing = (
     return {
       stop() {},
       start (callback?: ({ finished: boolean }) => void) {
-        value.setValue(config.toValue)
+        if (!config.break) {
+          value.setValue(config.toValue)
+        }
         // eslint-disable-next-line standard/no-callback-literal
         callback && callback({ finished: true })
       }

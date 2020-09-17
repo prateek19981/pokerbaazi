@@ -3,7 +3,7 @@ import { forwardRef, memo, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Image, TextInput } from 'react-native'
 import BlockWinnerProps from './block-winner.props'
 import { styles } from './block-winner.styles'
-import { easing, hash, timing, useAnimatedValue, useRequestAnimationFrames } from '@utils'
+import { easing, hash, timingAnimation, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 import images from './block-winner.images'
 
 const MIN_RANGE = 0
@@ -266,25 +266,17 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
     })
 
     animationRequests.create('start', () => {
-      timing(progress, {
+      timingAnimation(progress, {
         time,
         toValue: 1,
-        duration: DURATION
+        duration: DURATION,
+        break: true
       }).start(({ finished }) => {
         animationRequests.clear('start')
         onStartAnimationEnd && onStartAnimationEnd()
         finished && reset()
       })
     })
-    // if (time < DURATION) {
-    //   progress.setValue(MAX_RANGE * (time / DURATION))
-    //   Animated.timing(progress, {
-    //     toValue: MAX_RANGE,
-    //     duration: Math.max(DURATION - time, 0),
-    //     useNativeDriver: true,
-    //   }).start(() => onStartAnimationEnd && onStartAnimationEnd())
-    // }
-
   }
 
   useImperativeHandle(ref, () => ({ start, reset }))
