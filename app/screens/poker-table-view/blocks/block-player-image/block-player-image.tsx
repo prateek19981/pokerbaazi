@@ -2,8 +2,6 @@ import React, {
   forwardRef,
   memo,
   Ref,
-  useCallback,
-  useEffect,
   useImperativeHandle,
   useMemo,
   useState,
@@ -11,7 +9,7 @@ import React, {
 import { Animated, ImageStyle, Easing, Text, TouchableOpacity } from 'react-native'
 
 import { colors, Icon } from '@theme'
-import { Device, timing } from '@utils'
+import { Device, useRequestAnimationFrames, timing } from '@utils'
 import { IconAvatar } from '@components'
 import { scaleAvatar, styles } from './block-player-image.styles'
 import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
@@ -185,8 +183,18 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
 
 export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = memo(
   forwardRef((props: BlockPlayerImageProps, ref: Ref<BlockPlayerImageRef>) => {
-    const { points, onPress } = props
+    const {
+      points,
+      onPress,
+      onStatusAnimationStart,
+      onStatusAnimationEnd,
+      onHideAnimationStart,
+      onHideAnimationEnd,
+      onShowAnimationStart,
+      onShowAnimationEnd,
+    } = props
     const [users, setUsers] = useState([])
+    const animationRequests = useRequestAnimationFrames()
 
     const metadate = useMemo(() => points.playerImages.map(point => {
       const value = new Animated.Value(0)
@@ -206,6 +214,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         if (meta.statusName === statusName) {
           return
         }
+        onStatusAnimationStart && onStatusAnimationStart()
         const current = meta.status[statusName]
         const prev = meta.status[meta.statusName]
         meta.statusName = statusName
@@ -223,8 +232,11 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
             easing: Easing.linear,
           })
         ]
-        requestAnimationFrame(() => {
-          Animated.parallel(animations).start()
+        animationRequests.create('status', () => {
+          Animated.parallel(animations).start(() => {
+            animationRequests.clear('status')
+            onStatusAnimationEnd && onStatusAnimationEnd()
+          })
         })
       }
     }
@@ -232,6 +244,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     const show = (time, userList = []) => {
       const newUsers = [...users]
       const anims = []
+      onShowAnimationStart && onShowAnimationStart()
       userList.forEach(user => {
         const meta = metadate[user.seatId]
         if (meta) {
@@ -248,8 +261,11 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         }
       })
       setUsers(newUsers)
-      requestAnimationFrame(() => {
-        Animated.parallel(anims).start()
+      animationRequests.create('show', () => {
+        Animated.parallel(anims).start(() => {
+          animationRequests.clear('show')
+          onShowAnimationEnd && onShowAnimationEnd()
+        })
       })
     }
 
@@ -257,7 +273,8 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       const newUsers = [...users]
       const meta = metadate[seatId]
       if (meta) {
-        requestAnimationFrame(() => {
+        onHideAnimationStart && onHideAnimationStart()
+        animationRequests.create('hide', () => {
           timing(meta.value, {
             time,
             toValue: 0,
@@ -265,6 +282,8 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
           }).start(() => {
             newUsers[seatId] = undefined
             setUsers(newUsers)
+            animationRequests.clear('hide')
+            onHideAnimationEnd && onHideAnimationEnd()
           })
         })
       }

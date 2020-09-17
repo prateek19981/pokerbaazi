@@ -20,4 +20,12 @@ export interface AnimationPlayerBadgeProps {
     ref: Ref<AnimatedPlayerBadgeRef>
     points: PlayerPoints
     onPress?: (userInfo: UserInfo) => void
+    onTurnAnimationStart?: () => void
+    onTurnAnimationEnd?: () => void
+    onStatusAnimationStart?: () => void
+    onStatusAnimationEnd?: () => void
+    onHideAnimationStart?: () => void
+    onHideAnimationEnd?: () => void
+    onShowAnimationStart?: () => void
+    onShowAnimationEnd?: () => void
 }

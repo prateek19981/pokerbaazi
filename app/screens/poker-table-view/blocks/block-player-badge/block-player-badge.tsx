@@ -4,10 +4,10 @@ import React, {
   useImperativeHandle,
   useMemo,
   useState,
-  useCallback, useEffect
+  useCallback,
 } from 'react'
 import { Animated, Image, Text, Easing, TouchableOpacity } from 'react-native'
-import { convertNumberToCommasKLC, timing, Device } from '@utils'
+import { convertNumberToCommasKLC, timing, useRequestAnimationFrames, Device } from '@utils'
 import { styles } from './block-player-badge.styles'
 import { AnimationPlayerBadgeProps, AnimatedPlayerBadgeRef } from './block-player-badge.props'
 
@@ -145,8 +145,17 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const {
     points,
     onPress,
+    onTurnAnimationStart,
+    onTurnAnimationEnd,
+    onStatusAnimationStart,
+    onStatusAnimationEnd,
+    onHideAnimationStart,
+    onHideAnimationEnd,
+    onShowAnimationStart,
+    onShowAnimationEnd,
   } = props
   const [users, setUsers] = useState([])
+  const animationRequests = useRequestAnimationFrames()
 
   const metadate = useMemo(() => points.playerBadges.map(point => {
     const value = new Animated.Value(0)
@@ -168,25 +177,31 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       if (meta.turn === turn) {
         return
       }
+      onTurnAnimationStart && onTurnAnimationStart()
       const current = meta.turns[turn]
       const prev = meta.turns[meta.turn]
       meta.turn = turn
-
-      requestAnimationFrame(() => {
+      const animations = [
         current !== undefined && timing(current, {
           time,
           toValue,
           duration: 2000,
           easing: Easing.linear,
-        }).start()
+        }),
         prev !== undefined && timing(prev, {
           time,
           toValue: 1,
           duration: 200,
           easing: Easing.linear,
-        }).start(() => prev.setValue(0))
+        })
+      ]
+      animationRequests.create('turn', () => {
+        Animated.parallel(animations).start(() => {
+          prev !== undefined && prev.setValue(0)
+          animationRequests.clear('turn')
+          onTurnAnimationEnd && onTurnAnimationEnd()
+        })
       })
-
     }
   }
 
@@ -194,14 +209,18 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const meta = metadate[seatId]
     if (meta) {
       if (status === 'sitOut' || meta.status === 'sitOut') {
+        onStatusAnimationStart && onStatusAnimationStart()
         const toValue = (status === 'sitOut' && 1) || (meta.status === 'sitOut' && 0)
         meta.status = status
-        requestAnimationFrame(() => {
+        animationRequests.create('status', () => {
           timing(meta.sitOut, {
             time,
             toValue,
             duration: 200,
-          }).start()
+          }).start(() => {
+            animationRequests.clear('status')
+            onStatusAnimationEnd && onStatusAnimationEnd()
+          })
         })
       }
     }
@@ -211,9 +230,10 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const newUsers = [...users]
     const meta = metadate[seatId]
     if (meta) {
-      requestAnimationFrame(() => {
-        turn(time, seatId, 'none')
-        status(time, seatId, 'none')
+      turn(time, seatId, 'none')
+      status(time, seatId, 'none')
+      onHideAnimationStart && onHideAnimationStart()
+      animationRequests.create('hide', () => {
         timing(meta.value, {
           time,
           toValue: 0,
@@ -221,6 +241,8 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         }).start(() => {
           newUsers[seatId] = undefined
           setUsers(newUsers)
+          animationRequests.clear('hide')
+          onHideAnimationEnd && onHideAnimationEnd()
         })
       })
     }
@@ -230,7 +252,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const duration = 100
     const newUsers = [...users]
     const anims = []
-
+    onShowAnimationStart && onShowAnimationStart()
     userList.forEach(user => {
       const meta = metadate[user.seatId]
       if (meta) {
@@ -248,8 +270,11 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       }
     })
     setUsers(newUsers)
-    requestAnimationFrame(() => {
-      Animated.parallel(anims).start()
+    animationRequests.create('show', () => {
+      Animated.parallel(anims).start(() => {
+        animationRequests.clear('show')
+        onShowAnimationEnd && onShowAnimationEnd()
+      })
     })
   }
 

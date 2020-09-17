@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef } from 'react'
 import { Animated } from 'react-native'
 
 const {
@@ -95,6 +96,42 @@ interface TimingAnimationConfig {
 }
 
 const isUndefined = val => val === undefined
+
+export const useRequestAnimationFrames = () => {
+  const requests = useRef({}).current
+
+  useEffect(() => {
+    return () => {
+      const arrRequests = Object.keys(requests)
+
+      if (arrRequests.length) {
+        arrRequests.forEach(key => {
+          cancelAnimationFrame(requests[key])
+        })
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const clear = useCallback(name => {
+    if (requests[name]) {
+      cancelAnimationFrame(requests[name])
+      requests[name] = null
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const create = useCallback((name, cb) => {
+    requests[name] = requestAnimationFrame(cb)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  return {
+    clear,
+    create,
+  }
+}
 
 export const timing = (
   value: Animated.Value,

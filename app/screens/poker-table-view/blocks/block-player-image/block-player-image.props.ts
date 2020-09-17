@@ -18,4 +18,10 @@ export interface BlockPlayerImageProps {
     ref: Ref<BlockPlayerImageRef>
     points: PlayerPoints
     onPress?: (userInfo: UserInfo) => void
+    onStatusAnimationStart?: () => void
+    onStatusAnimationEnd?: () => void
+    onHideAnimationStart?: () => void
+    onHideAnimationEnd?: () => void
+    onShowAnimationStart?: () => void
+    onShowAnimationEnd?: () => void
 }
