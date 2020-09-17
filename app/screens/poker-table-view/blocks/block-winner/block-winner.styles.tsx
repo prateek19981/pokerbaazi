@@ -25,19 +25,19 @@ export const styles = StyleSheet.create({
     zIndex: 1
   } as ViewStyle,
   WinnerImage: {
-    height: 120,
-    left: -30,
+    height: 120 * Device.tableScale,
+    left: -30 * Device.tableScale,
     position: 'absolute',
-    top: -30,
-    width: 120,
+    top: -30 * Device.tableScale,
+    width: 120 * Device.tableScale,
     zIndex: 1,
   } as ImageStyle,
   WinnerImageAnim: {
     position: 'absolute',
     left: (-30 - width / 2) * Device.tableScale + Device.tableWidth / 2,
     top: (-30 - height / 2) * Device.tableScale + Device.tableHeight / 2,
-    height: 120,
-    width: 120,
+    height: 120 * Device.tableScale,
+    width: 120 * Device.tableScale,
     zIndex: 1,
   } as ImageStyle,
 

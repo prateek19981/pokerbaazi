@@ -123,8 +123,8 @@ function getInitData(this: TableConnector, response, gameType) {
   const roomSpecs = getRoomSpecs(response, gameType)
   const themeEngine = getThemeEngineObject(response.themeEngineObject)
 
-  const ritTableCards = util.splitCardsUtil(response.timerResponse.dealerCardsRit) || []
-  const nonRitTableCards = util.splitCardsUtil(response.timerResponse.dealerCards) || []
+  const ritTableCards = (response.timerResponse && util.splitCardsUtil(response.timerResponse.dealerCardsRit)) || []
+  const nonRitTableCards = (response.timerResponse && util.splitCardsUtil(response.timerResponse.dealerCards)) || []
   const allTableCards = ritTableCards.concat(nonRitTableCards)
 
   const tableChips = getTableChips(response.spectators.details)

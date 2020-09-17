@@ -59,8 +59,11 @@ const pokerTableViewActions = self => {
       self.seatId = -1
     }
 
-    self.seatInfoDataList = Object.values(self.seatInfoDataList).filter((seat: any) => seat.seatId !== data.seatId)
+    const seatInfoDataList = self.seatInfoDataList
+    delete seatInfoDataList[data.seatId]
+    self.seatInfoDataList = seatInfoDataList
   }
+
   const joinSeatHandler = data => {
     self.seatInfoDataList = { ...self.seatInfoDataList, [data.seatId]: data }
   }
