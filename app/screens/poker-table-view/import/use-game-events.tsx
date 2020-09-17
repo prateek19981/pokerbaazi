@@ -70,7 +70,6 @@ export const useGameEvents = function(blocks, points, table) {
       } else if (event === 'gameInitData') {
         blocks.dealer.current && blocks.dealer.current.show(time, params.dealerSeatId)
       } else if (event === 'userJoinGame') {
-        console.log(event, params)
         blocks.playerImage.current && blocks.playerImage.current.show(time, params)
         blocks.playerBadge.current && blocks.playerBadge.current.show(time, params)
       } else if (event === 'playerStateChange') {
