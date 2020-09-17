@@ -692,11 +692,7 @@ const pokerTableViews = self => ({
 
   get tableTabTimer() {
     return self.seatId === self.currentTurnSeatId
-  },
-
-  get getSeatInfoDataList() {
-    return self.seatInfoDataList
-  },
+  }
 })
 
 export const PokerTableViewModel = types

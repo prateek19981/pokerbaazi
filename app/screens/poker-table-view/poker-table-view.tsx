@@ -84,10 +84,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       table.setDomReady(true)
       // testsCase.addCallBack(onTableEvent)
     }
-    return () => {
-      // table.setDomReady(false)
-      // table.cleanEventHandler()
-    }
   }, [table.isConnected, table.isInitialized, table.isDomReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -102,16 +98,16 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         tableId: table.roomId + '',
         isOpponent: false,
         isVisible: true,
-        seatId,
+        seatIdPressed,
       })
     } else {
-      const seatInfo = Object.values(table.getSeatInfoDataList).find((user: any) => user.seatId === seatIdPressed)
+      const seatInfo = Object.values(table.seatInfoDataList).find((user: any) => user.seatId === seatIdPressed)
       if (!seatInfo) {
         if (!isSeated) {
           store.PokerModals.setShowBuyIn({
             tableId: roomId,
             isVisible: true,
-            seatId,
+            seatId: seatIdPressed,
           })
         }
       } else {
@@ -120,7 +116,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           isOpponent: true,
           isVisible: true,
           playerInfo: seatInfo,
-          seatId,
+          seatId: seatIdPressed,
         })
       }
     }
