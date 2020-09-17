@@ -260,7 +260,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       turn(time, user.seatId, user.caption)
       status(time, user.seatId, user.caption)
       onShowAnimationStart && onShowAnimationStart()
-      newUsers[user.seatId] = users
+      newUsers[user.seatId] = user
       setUsers(newUsers)
       animationRequests.create('show', () => {
         timingAnimation(meta.visible, {

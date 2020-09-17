@@ -161,8 +161,20 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     playerBadgeRef.current.hide(0, 1)
     playerImageRef.current.hide(0, 1)
   }
+  const userShow = () => {
+    const users = {
+      seatId: 1,
+      userName: 'User Show',
+      avatarId: 1325235,
+      avatarImage: null,
+      caption: 'call',
+      balance: 300,
+    }
+    playerImageRef.current.show(0, users)
+    playerBadgeRef.current.show(0, users)
+  }
 
-  const userShow = (time) => {
+  const userInit = () => {
     const users = [
       {
         seatId: 1,
@@ -243,12 +255,12 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <BlockPlayerImage
           ref={playerImageRef}
           points={points}
-          onPress={(seatId) => onChangeUser(0, seatId, userInfo)}
+          onPress={(user) => console.log(user)}
         />
         <BlockPlayerBadge
           ref={playerBadgeRef}
           points={points}
-          onPress={(user) => userHide(0)}
+          onPress={(user) => console.log(user)}
         />
         <BlockTiming
           ref={spinnerRef}
@@ -485,14 +497,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               />
               <Button
                 title="Take Seat"
-                onPress={() => userShow(0)}
+                onPress={() => userInit()}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="Leave Seat"
-                onPress={() => userHide(0, 4)}
+                onPress={() => userHide(0)}
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="show"
+                onPress={() => userShow()}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}

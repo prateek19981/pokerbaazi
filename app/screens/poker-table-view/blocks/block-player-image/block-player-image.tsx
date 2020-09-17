@@ -280,7 +280,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       const meta = metadate[user.seatId]
       if (meta) {
         onShowAnimationStart && onShowAnimationStart()
-        newUsers[user.seatId] = users
+        newUsers[user.seatId] = user
         setUsers(newUsers)
         animationRequests.create('show', () => {
           timingAnimation(meta.visible, {
