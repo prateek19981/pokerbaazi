@@ -13,6 +13,7 @@ const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
 export const useGameModals = function(ready, index) {
   const store = useStores()
   const table = store.PokerTableMain.getTable(index)
+  const { isConnected, isInitialized, tableConnector } = table
 
   const actionData = useRef({
     callAmount: 0,
@@ -24,52 +25,58 @@ export const useGameModals = function(ready, index) {
   const userActionMain = useRef(null)
   const userActionRaise = useRef(null)
 
-  const testBuyInModal = () => {
+  const testBuyInModal = useRef(() => {
     store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 0 })
-  }
+  }).current
 
-  const showMainActions = useCallback(() => {
+  const showMainActions = useRef(() => {
     userActionRaise.current.start(false)
     userActionMain.current.setData(actionData.callAmount, actionData.check, actionData.fold, !!actionData.raised)
     userActionMain.current.start(true)
-  }, [actionData])
+  }).current
 
-  const showRaiseActions = () => {
+  const showRaiseActions = useRef(() => {
     const { min, max } = actionData.raised
     userActionMain.current.start(false)
     userActionRaise.current.setData(min, max)
     userActionRaise.current.start(true)
-  }
+  }).current
 
-  const hideUserActions = () => {
+  const hideUserActions = useRef(() => {
     userActionMain.current.start(false)
     userActionRaise.current.start(false)
-  }
+  }).current
 
-  // @ts-ignore
+  const userActionDataListener = useRef(data => {
+    if (data && userActionMain.current) {
+      const { seatId, userTurnOptions } = data
+      if (table.seatId === +seatId) {
+        actionData.callAmount = userTurnOptions.callAmount
+        actionData.check = userTurnOptions.check
+        actionData.fold = userTurnOptions.fold
+        actionData.raised = userTurnOptions.raised
+        showMainActions()
+      } else {
+        hideUserActions()
+      }
+    }
+  }).current
+
   useEffect(() => {
-    const userActionDataListener = data => {
-      if (data && userActionMain.current) {
-        const { seatId, userTurnOptions } = data
-        if (table.seatId === +seatId) {
-          actionData.callAmount = userTurnOptions.callAmount
-          actionData.check = userTurnOptions.check
-          actionData.fold = userTurnOptions.fold
-          actionData.raised = userTurnOptions.raised
-          showMainActions()
-        } else {
-          hideUserActions()
-        }
-      }
+    if (isConnected && isInitialized && tableConnector) {
+      tableConnector
+        .on('showSpinner', userActionDataListener)
+        .on('winnerInfo', hideUserActions)
     }
-    if (table.isConnected && table.isInitialized) {
-      const connector = table.tableConnector
-      connector.on('showSpinner', userActionDataListener).on('winnerInfo', hideUserActions)
-      return () => {
-        connector.removeListener('showSpinner', userActionDataListener).removeListener('winnerInfo', hideUserActions)
-      }
+  }, [isConnected, isInitialized, tableConnector])
+
+  useEffect(() => {
+    return () => {
+      tableConnector
+        .removeListener('showSpinner', userActionDataListener)
+        .removeListener('winnerInfo', hideUserActions)
     }
-  }, [actionData, showMainActions, table])
+  }, [])
 
   const testUserTurnModal = () => {
     showMainActions()
