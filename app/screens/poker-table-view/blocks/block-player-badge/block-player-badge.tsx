@@ -195,7 +195,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         }),
         prev !== undefined && timingAnimation(prev, {
           time,
-          toValue: 1,
           duration: 200,
           easing: Easing.linear,
         })

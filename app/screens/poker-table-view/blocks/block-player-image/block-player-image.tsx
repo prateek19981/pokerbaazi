@@ -233,13 +233,12 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         const animations = [
           current !== undefined && timingAnimation(current, {
             time,
-            toValue: 1,
             duration: 200,
             easing: Easing.linear,
           }),
           prev !== undefined && timingAnimation(prev, {
             time,
-            toValue: 0,
+            up: false,
             duration: 200,
             easing: Easing.linear,
           })
@@ -268,7 +267,6 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       animationRequests.create('init', () => {
         timingAnimation(visibleAll, {
           time,
-          toValue: 1,
           duration: 100
         }).start(() => {
           animationRequests.clear('init')
@@ -287,7 +285,6 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         animationRequests.create('show', () => {
           timingAnimation(meta.visible, {
             time,
-            toValue: 1,
             duration: 200,
           }).start(() => {
             animationRequests.clear('show')
@@ -305,7 +302,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         animationRequests.create('hide', () => {
           timingAnimation(meta.visible, {
             time,
-            toValue: 0,
+            up: false,
             duration: 200,
           }).start(() => {
             newUsers[seatId] = undefined

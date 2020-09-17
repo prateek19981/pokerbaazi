@@ -268,7 +268,6 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
     animationRequests.create('start', () => {
       timingAnimation(progress, {
         time,
-        toValue: 1,
         duration: DURATION,
         break: true
       }).start(({ finished }) => {

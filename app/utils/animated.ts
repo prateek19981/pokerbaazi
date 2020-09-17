@@ -133,19 +133,26 @@ export const useAnimatedValue = initialValue => {
 
 interface TimingAnimationConfig {
   time: number,
-  toValue: number;
+  toValue?: number;
   duration: number;
   delay?: number;
   isInteraction?: boolean;
   easing?: (value: number) => number;
   useNativeDriver?: boolean;
   break?: boolean;
+  up?: boolean;
 }
 
 export const timingAnimation = (
   value: Animated.Value,
   config: TimingAnimationConfig
 ) => {
+  if (isUndefined(config.up)) {
+    config.up = !(config.toValue && config.toValue === 0)
+  }
+  if (isUndefined(config.toValue)) {
+    config.toValue = config.up ? 1 : 0
+  }
   if (isUndefined(config.useNativeDriver)) {
     config.useNativeDriver = true
   }
@@ -158,10 +165,19 @@ export const timingAnimation = (
 
   if (config.time < config.duration) {
     if (config.time > 0) {
-      value.setValue(config.time / config.duration)
+      const passed = (config.time / config.duration)
+      const start = config.up ? passed : (1 - passed)
+      value.setValue(start)
     }
     config.duration = config.duration - config.time
-    return Animated.timing(value, config)
+    return Animated.timing(value, {
+      toValue: config.toValue,
+      duration: config.duration,
+      delay: config.delay,
+      easing: config.easing,
+      isInteraction: config.isInteraction,
+      useNativeDriver: config.useNativeDriver,
+    })
   } else {
     return {
       stop() {},
