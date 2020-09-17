@@ -1,11 +1,21 @@
-import React, { forwardRef, memo, Ref, Fragment, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
+import React, {
+  forwardRef,
+  memo,
+  Ref,
+  Fragment,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+} from 'react'
 import { Animated, Easing, Image, TextInput, Text, View } from 'react-native'
 import images from './block-timing.images'
 import { styles } from './block-timing.styles'
 import { PlayerPoints } from '../../import/use-game-points'
 
 interface Props {
-  ref?: Ref<{ show: any, hide: any }>,
+  ref?: Ref<{ show: any; hide: any }>
   points: PlayerPoints
   onShowAnimationStart?: () => void
   onShowAnimationEnd?: () => void
@@ -13,187 +23,176 @@ interface Props {
 
 const wrap = -30
 
-const Ten: React.FunctionComponent<any> = memo((props) => {
+const Ten: React.FunctionComponent<any> = memo(props => {
   return (
     <Animated.View style={props.style}>
-      { Array(10).fill(0)
+      {Array(10)
+        .fill(0)
         .map((_, number) => (
           <View key={`Ten-${number}`} style={styles.TimerNumber}>
-            <Text style={styles.TimerText} key={number} >{number}</Text>
+            <Text style={styles.TimerText} key={number}>
+              {number}
+            </Text>
           </View>
-        ))
-      }
+        ))}
     </Animated.View>
   )
 })
 
-export const BlockTiming: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref) => {
-  const {
-    points,
-    onShowAnimationStart,
-    onShowAnimationEnd,
-  } = props
+export const BlockTiming: React.FunctionComponent<Props> = memo(
+  forwardRef((props: Props, ref) => {
+    const { points, onShowAnimationStart, onShowAnimationEnd } = props
 
-  const toggleRef = useRef(0)
-  const psitionId = useRef<number>(0)
+    const toggleRef = useRef(0)
+    const positionId = useRef<number>(0)
 
-  const metadata = useMemo(() => {
-    return points.timing.map((point) => {
-      const ms = new Animated.Value(0)
-      const abort = new Animated.Value(0)
-      const progress = new Animated.Value(0)
+    const metadata = useMemo(() => {
+      return points.timing.map(point => {
+        const ms = new Animated.Value(0)
+        const abort = new Animated.Value(0)
+        const progress = new Animated.Value(0)
 
-      const timeline = Animated.multiply(ms, progress)
-      const seconds = Animated.subtract(Animated.divide(ms, 1000), Animated.divide(timeline, 1000))
+        const timeline = Animated.multiply(ms, progress)
+        const seconds = Animated.subtract(Animated.divide(ms, 1000), Animated.divide(timeline, 1000))
 
-      const s1 = Animated.multiply(wrap, Animated.divide(Animated.subtract(seconds, Animated.modulo(seconds, 10)), 10))
-      const s2 = Animated.multiply(wrap, Animated.subtract(Animated.modulo(seconds, 10), Animated.modulo(seconds, 1)))
+        const s1 = Animated.multiply(
+          wrap,
+          Animated.divide(Animated.subtract(seconds, Animated.modulo(seconds, 10)), 10),
+        )
+        const s2 = Animated.multiply(wrap, Animated.subtract(Animated.modulo(seconds, 10), Animated.modulo(seconds, 1)))
 
-      const rotate = Animated.modulo(timeline, 1000).interpolate({
-        inputRange: [0, 1000],
-        outputRange: ["0deg", "360deg"]
+        const rotate = Animated.modulo(timeline, 1000).interpolate({
+          inputRange: [0, 1000],
+          outputRange: ['0deg', '360deg'],
+        })
+        const start = timeline.interpolate({
+          inputRange: [0, 100],
+          outputRange: [0, 1],
+          extrapolate: 'clamp',
+        })
+
+        const end = Animated.subtract(ms, timeline).interpolate({
+          inputRange: [0, 500],
+          outputRange: [0, 1],
+          extrapolate: 'clamp',
+        })
+
+        const opacity = Animated.multiply(Animated.multiply(start, end), Animated.subtract(1, abort)).interpolate({
+          inputRange: [0, 1],
+          outputRange: [0, 1],
+        })
+
+        const scale = end.interpolate({
+          inputRange: [0, 1],
+          outputRange: [3, 1],
+          extrapolate: 'clamp',
+        })
+
+        return {
+          ms,
+          abort,
+          point,
+          progress,
+          s1: {
+            transform: [{ translateY: s1 }],
+          },
+          s2: {
+            transform: [{ translateY: s2 }],
+          },
+          container: {
+            opacity,
+            transform: [{ translateX: point.x }, { translateY: point.y }, { scale }],
+          },
+          progressContainer: {
+            opacity,
+            transform: [{ translateX: point.x }, { translateY: point.y }, { rotate }, { scale }],
+          },
+        }
       })
-      const start = timeline.interpolate({
-        inputRange: [0, 100],
-        outputRange: [0, 1],
-        extrapolate: 'clamp',
-      })
+    }, [points.timing])
 
-      const end = Animated.subtract(ms, timeline).interpolate({
-        inputRange: [0, 500],
-        outputRange: [0, 1],
-        extrapolate: 'clamp',
-      })
-
-      const opacity = Animated.multiply(Animated.multiply(start, end), Animated.subtract(1, abort)).interpolate({
-        inputRange: [0, 1],
-        outputRange: [0, 1],
-      })
-
-      const scale = end.interpolate({
-        inputRange: [0, 1],
-        outputRange: [3, 1],
-        extrapolate: 'clamp'
-      })
-
-      return {
-        ms,
-        abort,
-        point,
-        progress,
-        s1: {
-          transform: [
-            { translateY: s1 },
-          ]
-        },
-        s2: {
-          transform: [
-            { translateY: s2 },
-          ]
-        },
-        container: {
-          opacity,
-          transform: [
-            { translateX: point.x },
-            { translateY: point.y },
-            { scale },
-          ]
-        },
-        progressContainer: {
-          opacity,
-          transform: [
-            { translateX: point.x },
-            { translateY: point.y },
-            { rotate },
-            { scale },
-          ]
-        },
+    const shiftPoint = userPositionId => {
+      positionId.current = userPositionId
+      const meta = metadata[toggleRef.current]
+      if (meta) {
+        points.shiftPoint(userPositionId, meta.point)
       }
-
-    })
-  }, [points.timing])
-
-  const shiftPoint = (userPositionId) => {
-    psitionId.current = userPositionId
-    const meta = metadata[toggleRef.current]
-    if (meta) {
-      points.shiftPoint(userPositionId, meta.point)
-    }
-  }
-
-  const hide = () => {
-    const meta = metadata[toggleRef.current]
-    if (meta) {
-      Animated.timing(meta.abort, {
-        toValue: 1,
-        duration: 500,
-        useNativeDriver: true,
-        easing: Easing.linear
-      }).start(() => {
-        meta.progress.setValue(0)
-        meta.ms.setValue(0)
-        meta.abort.setValue(0)
-      })
-    }
-  }
-
-  const show = (time, userPositionId, seconds) => {
-    const DURATION = seconds * 1000
-    onShowAnimationStart && onShowAnimationStart()
-    if (userPositionId !== psitionId.current) {
-      hide()
-      toggleRef.current = 1 - toggleRef.current
-      shiftPoint(userPositionId)
-    } else {
-      metadata[toggleRef.current] &&
-      metadata[toggleRef.current].progress.setValue(0.01)
     }
 
-    const meta = metadata[toggleRef.current]
-    if (meta) {
-      if (time < DURATION) {
-        requestAnimationFrame(() => {
-          meta.ms.setValue(DURATION)
-          if (time > 0) {
-            meta.progress.setValue(time / DURATION)
-          }
-          Animated.timing(meta.progress, {
-            toValue: 1,
-            duration: DURATION - time,
-            useNativeDriver: true,
-            easing: Easing.linear
-          }).start(({ finished }) => {
-            onShowAnimationEnd && onShowAnimationEnd()
-            finished && hide()
-          })
+    const hide = () => {
+      const meta = metadata[toggleRef.current]
+      if (meta) {
+        Animated.timing(meta.abort, {
+          toValue: 1,
+          duration: 500,
+          useNativeDriver: true,
+          easing: Easing.linear,
+        }).start(() => {
+          meta.progress.setValue(0)
+          meta.ms.setValue(0)
+          meta.abort.setValue(0)
         })
       }
     }
 
-  }
+    const show = (time, userPositionId, seconds) => {
+      const DURATION = seconds * 1000
+      onShowAnimationStart && onShowAnimationStart()
+      if (userPositionId !== positionId.current) {
+        hide()
+        toggleRef.current = 1 - toggleRef.current
+        shiftPoint(userPositionId)
+      } else {
+        metadata[toggleRef.current] && metadata[toggleRef.current].progress.setValue(0.01)
+      }
 
-  useImperativeHandle(ref, () => ({
-    hide, show,
-  }))
+      const meta = metadata[toggleRef.current]
+      if (meta) {
+        if (time < DURATION) {
+          requestAnimationFrame(() => {
+            meta.ms.setValue(DURATION)
+            if (time > 0) {
+              meta.progress.setValue(time / DURATION)
+            }
+            Animated.timing(meta.progress, {
+              toValue: 1,
+              duration: DURATION - time,
+              useNativeDriver: true,
+              easing: Easing.linear,
+            }).start(({ finished }) => {
+              onShowAnimationEnd && onShowAnimationEnd()
+              finished && hide()
+            })
+          })
+        }
+      }
+    }
 
-  const components = metadata.map((meta, key) => {
-    return (
-      <Fragment key={key}>
-        <Animated.View style={[styles.SpinnerContainer, meta.container]}>
-          <View style={styles.AvatarFilter}/>
-        </Animated.View>
+    useImperativeHandle(ref, () => ({
+      hide,
+      show,
+    }))
 
-        <Animated.View style={[styles.TimerContainer, meta.container]}>
-          <Ten style={meta.s1}/>
-          <Ten style={meta.s2}/>
-        </Animated.View>
+    const components = metadata.map((meta, key) => {
+      return (
+        <Fragment key={key}>
+          <Animated.View style={[styles.SpinnerContainer, meta.container]}>
+            <View style={styles.AvatarFilter} />
+          </Animated.View>
 
-        <Animated.View style={[styles.Progress, meta.progressContainer]}>
-          <Image source={images.progress} style={styles.ProgressImage} resizeMode={'contain'}/>
-          <Image source={images.progressGlow} style={styles.ProgressImage} resizeMode={'contain'}/>
-        </Animated.View>
-      </Fragment>
-    )
-  })
-  return (<>{components}</>)
-}), (prevProps, nextProps) => true)
+          <Animated.View style={[styles.TimerContainer, meta.container]}>
+            <Ten style={meta.s1} />
+            <Ten style={meta.s2} />
+          </Animated.View>
+
+          <Animated.View style={[styles.Progress, meta.progressContainer]}>
+            <Image source={images.progress} style={styles.ProgressImage} resizeMode={'contain'} />
+            <Image source={images.progressGlow} style={styles.ProgressImage} resizeMode={'contain'} />
+          </Animated.View>
+        </Fragment>
+      )
+    })
+    return <>{components}</>
+  }),
+  (prevProps, nextProps) => true,
+)

@@ -1,37 +1,15 @@
 import * as util from '../../utils/util-functions'
 
-function getPotAmountList(response, identifier) {
-  const potList = identifier === 'Rit' ? response.potBetOrderRit : response.potBetOrder
-  if (!potList) return null
-  const res = []
-  for (const key in potList) {
-    if (Object.prototype.hasOwnProperty.call(potList, key)) res.push(Number(potList[key]))
-  }
-  return res
+function getPotInfo(response) {
+  if (!response) return {}
+
+  const nonRitPots = response.potBetOrder ? Object.values(response.potBetOrder) : []
+  const ritPots = response.potBetOrderRit ? Object.values(response.potBetOrderRit) : []
+  return { potAmountList: [...nonRitPots, ...ritPots] }
 }
 
-function autoPotInfoResponseHandler(response) {
-  if (!response) {
-    return {
-      totalPotAmount: -1,
-      potAmountList: [],
-      potAmountListRit: [],
-    }
-  }
-
-  return {
-    totalPotAmount: response.potAmount,
-    potAmountList: getPotAmountList(response, 'notRit'),
-    potAmountListRit: getPotAmountList(response, 'Rit'),
-  }
-}
-
-function handStrengthResponseHandler(response) {
-  if (!response) {
-    return {
-      userBestHand: null,
-    }
-  }
+function getHandStrengthDetails(response) {
+  if (!response) return {}
 
   const res: any = {}
 
@@ -74,7 +52,7 @@ function handStrengthResponseHandler(response) {
   return res
 }
 
-function dealerCardsInfoResponseHandler(response) {
+function getDealerCardsDetails(response) {
   if (!response) return []
 
   let resp = []
@@ -84,7 +62,7 @@ function dealerCardsInfoResponseHandler(response) {
   return { cards: resp }
 }
 
-const flopValueHandler = response => {
+const getFlopValue = response => {
   if (!response) return { flopValue: 'preFlop' }
 
   return { flopValue: 'postFlop' }
@@ -98,19 +76,19 @@ export default {
       mobxEventName: 'collectTableChips',
     },
     {
-      processMethod: autoPotInfoResponseHandler,
+      processMethod: getPotInfo,
       mobxEventName: 'potInfo',
     },
     {
-      processMethod: dealerCardsInfoResponseHandler,
+      processMethod: getDealerCardsDetails,
       mobxEventName: 'revealCards',
     },
     {
-      processMethod: handStrengthResponseHandler,
+      processMethod: getHandStrengthDetails,
       mobxEventName: 'handStrengthDetails',
     },
     {
-      processMethod: flopValueHandler,
+      processMethod: getFlopValue,
       mobxEventName: 'flopValue',
     },
   ],

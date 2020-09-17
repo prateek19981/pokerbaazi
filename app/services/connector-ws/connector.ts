@@ -63,6 +63,7 @@ import tableUserSitOut from './methods/table/table-user-sit-out'
 import tableOtherUserSitOut from './methods/table/table-other-user-sit-out'
 import tableUserTurnRemainingTime from './methods/table/table-user-turn-remaining-time'
 import tableWinnerDetailsAction from './methods/table/table-winner-details-action'
+import tableBlockUserOnTable from './methods/table/table-block-user-on-table'
 
 import tourneyGetDetails from './methods/tourney/tourney-get-details'
 import tourneyMessages from './methods/tourney/tourney-messages'
@@ -135,7 +136,7 @@ export const animationEvents = [
   'leaveSeat',
   'revealCards',
   'userJoinGame',
-  'openCards'
+  'openCards',
 ]
 
 abstract class BaseConnector extends EventEmitter.EventEmitter {
@@ -454,6 +455,7 @@ export class TableConnector extends BaseConnector {
       tableUserSitOut,
       tableOtherUserSitOut,
       tableWinnerDetailsAction,
+      tableBlockUserOnTable,
     ]
   }
 

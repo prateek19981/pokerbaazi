@@ -1,23 +1,7 @@
 import { LobbyConnector } from '../../connector'
 
-function updateGameSettingsResponseHandler(response) {
-  if (!response) {
-    return {
-      userId: null,
-      avatarImage: null,
-      soundType: null,
-      backGroundType: null,
-      tableType: null,
-      backCardType: null,
-      frontCardType: null,
-      showBBDetails: null,
-      showHandStrength: null,
-      showTableSwitching: null,
-      seatPreference: null,
-      autoMuck: null,
-      updatePlayerNotes: null,
-    }
-  }
+function getGameSettings(response) {
+  if (!response) return {}
 
   function getGameSettingsParams() {
     return [
@@ -78,7 +62,7 @@ export default {
   triggerAction: 'ThemeEngineResponse',
   responseHandlers: [
     {
-      processMethod: updateGameSettingsResponseHandler,
+      processMethod: getGameSettings,
       mobxEventName: 'updatedGameSettings',
     },
   ],

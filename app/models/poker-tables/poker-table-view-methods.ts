@@ -17,6 +17,8 @@ export const FLOP_VALUE = 'flopValue'
 export const TOTAL_POT_INFO = 'totalPotInfo'
 export const UPDATE_PLAYER_NOTES = 'updatePlayerNotes'
 export const RESET_GAME_TABLE = 'resetGameTable'
+export const SEAT_INFO = 'seatInfo'
+export const CANCEL_RESERVED_SEAT = 'cancelReservedSeat'
 
 export const events = [
   ROOM_SPECS,
@@ -36,4 +38,6 @@ export const events = [
   TOTAL_POT_INFO,
   UPDATE_PLAYER_NOTES,
   RESET_GAME_TABLE,
+  SEAT_INFO,
+  CANCEL_RESERVED_SEAT,
 ]

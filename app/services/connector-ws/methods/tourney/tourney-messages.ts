@@ -1,4 +1,4 @@
-const tourneyMessageHandler = data => {
+const getTourneyMessage = data => {
   return {
     tournamentMessageDetails: {
       remainingMinutes: data.remainingMinutes,
@@ -15,7 +15,7 @@ export default {
   triggerAction: 'TournamentMessageResponse',
   responseHandlers: [
     {
-      processMethod: tourneyMessageHandler,
+      processMethod: getTourneyMessage,
       mobxEventName: 'tourneyMessage',
     },
   ],

@@ -1,4 +1,4 @@
-function refreshTourneyListHandler(data) {
+function getRefreshedTourneyList(data) {
   const res = []
   const details = data.roomRefreshList
   for (const value of Object.values(details)) {
@@ -19,7 +19,7 @@ export default {
   triggerAction: 'TournamentRoomRefreshResponse',
   responseHandlers: [
     {
-      processMethod: refreshTourneyListHandler,
+      processMethod: getRefreshedTourneyList,
       mobxEventName: 'refreshTourneyList',
     },
   ],

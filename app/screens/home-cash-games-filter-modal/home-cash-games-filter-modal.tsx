@@ -101,9 +101,12 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
     })
   }, [])
 
-  const onSelectedRangeChange = useCallback(value => {
-    updateValue('buyInRange', value)
-  }, [updateValue])
+  const onSelectedRangeChange = useCallback(
+    value => {
+      updateValue('buyInRange', value)
+    },
+    [updateValue],
+  )
 
   const renderFirstFilterSection = () => {
     return (
@@ -114,8 +117,8 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
               <CheckBox
                 title={el.label}
                 textStyle={styles.SelectionTitle}
-                checkedIcon={<Icon name={'radio-checked'} size={20} color={colors.palette.blue04}/>}
-                uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.blue04}/>}
+                checkedIcon={<Icon name={'radio-checked'} size={20} color={colors.palette.blue04} />}
+                uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.blue04} />}
                 checkedColor={colors.palette.blue04}
                 uncheckedColor={colors.palette.blue04}
                 checked={el.label === form.sortBy}
@@ -133,7 +136,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
     return (
       <View style={styles.CheckboxFilterContainer}>
         {blindsFilterValues.map((title, index) => {
-          const key = (title).toLowerCase()
+          const key = title.toLowerCase()
           const isSelected = form.blinds[key]
           const textStyle = StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])
           return (
@@ -144,8 +147,8 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
               onPress={() => updateValue('blinds', !isSelected, key)}
             >
               <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04}/>}
-                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04} />}
+                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04} />}
                 checked={isSelected}
                 onPress={() => updateValue('blinds', !isSelected, key)}
                 containerStyle={styles.CheckBoxContainerStyle}
@@ -163,7 +166,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
     return (
       <View style={styles.CheckboxFilterContainer}>
         {gameTypeFilterValues.map((title, index) => {
-          const key = toLower(title)
+          const key = title.toLowerCase()
           const isSelected = form.gameType[key]
           const textStyle = StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])
           return (
@@ -174,8 +177,8 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
               onPress={() => updateValue('gameType', !isSelected, key)}
             >
               <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04}/>}
-                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04}/>}
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04} />}
+                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04} />}
                 checked={isSelected}
                 onPress={() => updateValue('gameType', !isSelected, key)}
                 containerStyle={styles.CheckBoxContainerStyle}
@@ -218,7 +221,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
             <Text style={styles.BuyInLabel}>Min BuyIn</Text>
           </View>
         </View>
-        <View style={styles.EmptyContainer}/>
+        <View style={styles.EmptyContainer} />
       </View>
     )
   }
@@ -247,12 +250,12 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
       return sections[currentSection].render()
     }
 
-    return <View/>
+    return <View />
   }
 
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
-      <Icon name={'header-cross'} size={28} color={colors.palette.white}/>
+      <Icon name={'header-cross'} size={28} color={colors.palette.white} />
     </TouchableOpacity>
   )
 
@@ -271,10 +274,10 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
-        <View style={{ flex: 1 }}/>
+        <View style={{ flex: 1 }} />
       </TouchableWithoutFeedback>
       <View style={styles.CloseButtonContainer}>
-        <View style={styles.CloseHandleContainer}/>
+        <View style={styles.CloseHandleContainer} />
       </View>
       <View style={styles.ContentContainer}>
         <Header
@@ -339,7 +342,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
                     {index === 0 && form.sortBy}
                     {(index === 1 || index === 2) && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
                     {index === 3 &&
-                    getMoneyValue(form.buyInRange.minBuyIn, 0) + ' - ' + getMoneyValue(form.buyInRange.maxBuyIn, 0)}
+                      getMoneyValue(form.buyInRange.minBuyIn, 0) + ' - ' + getMoneyValue(form.buyInRange.maxBuyIn, 0)}
                   </Animated.Text>
                 </TouchableOpacity>
               )

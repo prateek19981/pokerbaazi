@@ -1,6 +1,6 @@
 import { TourneyConnector } from '../../connector'
 
-function registrationResponseHandler(response) {
+function getRegistrationDetails(response) {
   if (response.classObj.action === 'TournamentRegResponse') {
     return { isRegistered: response.classObj.success, message: response.classObj.message }
   } else return { isRegistered: !response.classObj.success, message: response.classObj.message }
@@ -22,10 +22,9 @@ async function setUserRegistrationStatus(this: TourneyConnector, action, tournam
   }
 
   const response = await this._socket.emitAsync('request', request)
-  this.emit('tourneyRegStatus', registrationResponseHandler(response))
+  this.emit('tourneyRegStatus', getRegistrationDetails(response))
 }
 
-// namespace ws/serverId:TournamentIdTD
 export default {
   requestMethod: setUserRegistrationStatus,
 }

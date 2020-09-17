@@ -6,10 +6,6 @@ import { PokerTableView, PokerTableViewModel } from '../poker-tables/poker-table
 const MAX_OPEN_TABLES = 3
 
 export const pokerTableMainActions = self => {
-
-  // TODO BJ: Tabs is a presentation layer, not a business logic.
-  // TODO BJ: This should become a part of the relative method - openTable() - previously joinSimilarTable
-
   const addNewTable = () => {
     if (self.canJoinTable) {
       self.OpenTables.push({ })

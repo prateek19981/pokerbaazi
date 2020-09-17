@@ -154,8 +154,48 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const spinnerAnimationEndCallback = () => console.log('spinner end')
 
   const onChangeUser = (time, seatId, user) => {
-    playerImageRef.current.setUser(time, seatId, user)
-    playerBadgeRef.current.setUser(time, seatId, user)
+
+  }
+
+  const userHide = (time, seatId) => {
+    playerBadgeRef.current.hide(0, 1)
+  }
+
+  const userShow = (time) => {
+    playerImageRef.current.setUser(time, 1, {
+      seatId: 1,
+      userName: 'User',
+      avatarId: 1325235,
+      avatarImage: null,
+      caption: 'call',
+      balance: 299,
+    })
+    playerBadgeRef.current.show(2828, [
+      {
+        seatId: 1,
+        userName: 'User',
+        avatarId: 1325235,
+        avatarImage: null,
+        caption: 'call',
+        balance: 299,
+      },
+      {
+        seatId: 5,
+        userName: 'User',
+        avatarId: 1325235,
+        avatarImage: null,
+        caption: 'call',
+        balance: 299,
+      },
+      {
+        seatId: 3,
+        userName: 'User',
+        avatarId: 1325235,
+        avatarImage: null,
+        caption: 'call',
+        balance: 299,
+      }
+    ])
   }
 
   const onChangeStatus = (time, seatId) => {
@@ -165,10 +205,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       const nextIndex = index + 1 >= statuses.length ? 0 : index + 1
       const status = statuses[nextIndex]
       playerImageRef.current.setStatus(time, seatId, status)
-      playerBadgeRef.current.setStatus(time, seatId, status)
+      playerBadgeRef.current.status(time, 1, status)
 
       const turn = status === 'fold' ? 'fold' : 'none'
-      playerBadgeRef.current.setTurn(time, seatId, turn)
+      playerBadgeRef.current.turn(time, seatId, turn)
       self.status = status
     }
   }
@@ -180,12 +220,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       const nextIndex = index + 1 >= turns.length ? 0 : index + 1
       const turn = turns[nextIndex]
 
-      playerBadgeRef.current.setTurn(0, seatId, turn)
-
       const status = turn === 'fold' ? 'fold' : 'none'
-
       playerImageRef.current.setStatus(time, seatId, status)
-      playerBadgeRef.current.setStatus(time, seatId, status)
+      playerBadgeRef.current.turn(time, seatId, turn)
       self.turn = turn
     }
   }
@@ -216,7 +253,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <BlockPlayerBadge
           ref={playerBadgeRef}
           points={points}
-          onPress={(seatId) => onChangeUser(0, seatId, null)}
+          onPress={(user) => userHide(0, user.seatId)}
         />
         <BlockTiming
           ref={spinnerRef}
@@ -453,14 +490,23 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               />
               <Button
                 title="Take Seat"
-                onPress={() => onChangeUser(0, 4, userInfo)}
+                onPress={() => userShow(0)}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="Leave Seat"
-                onPress={() => onChangeUser(0, 4, null)}
+                onPress={() => userHide(0, 4)}
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="balance"
+                onPress={() => playerBadgeRef.current.balance([
+                  { seatId: 1, balance: 100 }
+                ])}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}

@@ -1,20 +1,16 @@
-export const sitOutParams = ['sitOutAll', 'sitOutTourney', 'sitOutNextHand', 'sitOutNextBB', 'sitOutCash']
-
-export const chatParams = ['userName', 'message', 'chatBubble', 'avatarNumber']
-
 /**
- * Function to convert number to suite rank of card
- * @param num
+ * Function to convert number to suite rank of card.
+ * @param rank
  */
-export const inRank = (num: string) => {
-  if (num === '11') return 'J'
-  else if (num === '12') return 'Q'
-  else if (num === '13') return 'K'
+export const getRank = (rank: string) => {
+  if (rank === '11') return 'J'
+  else if (rank === '12') return 'Q'
+  else if (rank === '13') return 'K'
   else return 'A'
 }
 
 /**
- * Function to convert rank to identifier
+ * Function to convert rank to a rank identifier.
  * @param suite
  */
 function getSuite(suite: string) {
@@ -35,7 +31,7 @@ export function splitCardsUtil(splitCards) {
     } else {
       const cards = ele.split('_')
       const suite = getSuite(cards[0])
-      const rank = Number(cards[1]) > 10 ? inRank(cards[1]) : cards[1]
+      const rank = Number(cards[1]) > 10 ? getRank(cards[1]) : cards[1]
       res.push(rank + suite)
     }
   })
@@ -52,74 +48,63 @@ export const getDealer = res => {
   return null
 }
 
-export const getSeatInfo = res => {
-  res = res.details
-  if (!res) return []
-  const seatInfo = []
+export const getSeatInfo = response => {
+  response = response.details
 
-  function getCaption(res, status) {
-    if (status === 1) return 'waitingForBB'
-    else if (status === 2) return 'disconnected'
-    else if (status === 3) return 'sittingOut'
-    return null
+  if (!response) return {}
+  const seatInfo = {}
+
+  function getCaption(user) {
+    if (user.status === 1) return 'WaitForBB'
+    else if (user.status === 2) return 'disconnected'
+    else if (user.isSitOut) return 'sitOut'
+    else if (user.userFold) return 'fold'
+    else if (user.userAction) return user.userAction.toLowerCase()
+    return 'none'
   }
 
-  for (const value in Object.values(res)) {
-    if (Number(res[value].tableIndex) === -1) continue
+  for (const user in Object.values(response)) {
+    const seatId = Number(response[user].tableIndex)
 
-    const cards = res[value].playersCards
-    seatInfo.push({
-      seatId: Number(res[value].tableIndex),
-      betAmount: res[value].tempBetBalance,
-      userName: res[value].userName,
-      caption: res[value].userAction === null ? getCaption(res[value], res[value].status) : res[value].userAction,
-      avatarId: res[value].avatarNumber,
-      playerId: res[value].userId,
-      level: res[value].tierLevelName,
+    if (seatId === -1) continue
+
+    const cards = response[user].playersCards
+    seatInfo[seatId] = {
+      seatId,
+      balance: response[user].tempBetBalance,
+      userName: response[user].userName,
+      caption: getCaption(response[user]),
+      avatarId: response[user].avatarNumber,
+      playerId: response[user].userId,
+      level: response[user].tierLevelName,
       cards: splitCardsUtil(cards),
-    })
+    }
   }
 
   return { seatInfoDataList: seatInfo }
 }
 
-export function actionTotalPotResponseHandler(response) {
-  if (!response) {
-    return {
-      totalPotAmount: -1,
-    }
-  }
+export function getTotalPotInfo(response) {
+  if (!response) return {}
 
   return {
     totalPotAmount: response.potAmount,
   }
 }
 
-export function actionSeatResponseHandler(response) {
-  if (!response) {
-    return {
-      currentUserActionInfo: {
-        seatId: -1,
-        lastUserTurnAction: null,
-        userChips: -1,
-        betAmount: -1,
-        userName: null,
-      },
-    }
-  }
+export function getUserActionDetails(response) {
+  if (!response) return {}
 
   return {
-    currentUserActionInfo: {
-      seatId: response.tableIndex,
-      lastUserTurnAction: response.actionPerformed,
-      userChips: Number(response.tempBetBalance),
-      betAmount: response.betAmount,
-      userName: response.userName,
-    },
+    seatId: Number(response.tableIndex),
+    lastUserTurnAction: response.actionPerformed.toLowerCase(),
+    balance: Number(response.tempBetBalance),
+    betAmount: response.betAmount,
+    userName: response.userName,
   }
 }
 
-export function actionAdvanceResponseHandler(response) {
+export function getAdvanceActionDetails(response) {
   if (!response) {
     return {
       advanceActionId: null,
@@ -133,7 +118,7 @@ export function actionAdvanceResponseHandler(response) {
   }
 }
 
-export function timeRemainResponseHandler(response) {
+export function getRemainingTime(response) {
   if (!response) return null
   const res: any = {}
 
@@ -174,4 +159,14 @@ export const getBestHandOrTableCards = (identifier, response) => {
   res = cards ? res.concat(cards) : null
 
   return res
+}
+
+export const getBetChips = res => {
+  if (!res) return {}
+
+  return {
+    seatId: res.tableIndex,
+    betAmount: res.betAmount,
+    balance: res.tempBetBalance,
+  }
 }

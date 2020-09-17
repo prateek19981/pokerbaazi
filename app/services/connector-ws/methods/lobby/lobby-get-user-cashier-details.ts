@@ -1,22 +1,9 @@
 import { LobbyConnector } from '../../connector'
 
-function cashierDetailsResponseHandler(response) {
-  if (!response) {
-    return {
-      realTotalBalance: null,
-      realWinBalance: null,
-      realPromoBalance: null,
-      realDepositBalance: null,
-      rewardPointsPromoBalance: null,
-      commissionWinBalance: null,
-      fppTotalBalance: null,
-      loyaltyLevelNumber: null,
-      loyaltyLevelName: null,
-      playMoneyTotalBalance: null,
-    }
-  }
+function getCashierDetails(response) {
+  if (!response) return {}
 
-  function getCashierDetailsResponseParams() {
+  function getCashierDetailsParams() {
     return [
       'realTotalBalance',
       'realWinBalance',
@@ -30,7 +17,7 @@ function cashierDetailsResponseHandler(response) {
   }
 
   const res: any = {}
-  getCashierDetailsResponseParams().map(ele => {
+  getCashierDetailsParams().map(ele => {
     res[ele] = response[ele]
   })
   res.loyaltyLevelName = response.loyaltyLevelText
@@ -59,7 +46,7 @@ export default {
   triggerAction: 'BalanceRefreshResponse',
   responseHandlers: [
     {
-      processMethod: cashierDetailsResponseHandler,
+      processMethod: getCashierDetails,
       mobxEventName: 'cashierDetails',
     },
   ],

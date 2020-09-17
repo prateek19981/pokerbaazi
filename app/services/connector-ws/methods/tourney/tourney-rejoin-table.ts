@@ -19,7 +19,6 @@ async function reJoinTable(this: TourneyConnector, tournamentId, serverId, gameT
   this.emit('tourneyReJoinTableResponse', response)
 }
 
-// namespace ws/serverId:TournamentIdTD
 export default {
   requestMethod: reJoinTable,
 }

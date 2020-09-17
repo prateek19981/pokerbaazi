@@ -1,4 +1,4 @@
-const resetHandler = () => {
+const resetGameTable = () => {
   return { userCards: [] }
 }
 
@@ -6,7 +6,7 @@ export default {
   triggerAction: 'ResetResponse',
   responseHandlers: [
     {
-      processMethod: resetHandler,
+      processMethod: resetGameTable,
       mobxEventName: 'resetGameTable',
     },
   ],

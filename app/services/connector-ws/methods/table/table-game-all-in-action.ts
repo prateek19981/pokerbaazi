@@ -1,27 +1,19 @@
 import * as util from '../../utils/util-functions'
 import { TableConnector } from '../../connector'
 
-function betChips(res) {
-  if (!res) return {}
-  return {
-    seatId: res.tableIndex,
-    betAmount: res.betAmount,
-  }
-}
-
 export default {
   triggerAction: 'UserButtonActionResponse:AllIn',
   responseHandlers: [
     {
-      processMethod: util.actionTotalPotResponseHandler,
+      processMethod: util.getTotalPotInfo,
       mobxEventName: 'totalPotInfo',
     },
     {
-      processMethod: util.actionSeatResponseHandler,
+      processMethod: util.getUserActionDetails,
       mobxEventName: 'lastUserTurnDetails',
     },
     {
-      processMethod: util.actionAdvanceResponseHandler,
+      processMethod: util.getAdvanceActionDetails,
       mobxEventName: 'advancePlayerAction',
     },
     {
@@ -29,7 +21,7 @@ export default {
       mobxEventName: 'stopSpinner',
     },
     {
-      processMethod: betChips,
+      processMethod: util.getBetChips,
       mobxEventName: 'betChips',
     },
   ],

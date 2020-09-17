@@ -1,5 +1,6 @@
-import * as util from '../../utils/util-functions'
 import { TableConnector } from '../../connector'
+
+const sitOutParams = ['sitOutAll', 'sitOutTourney', 'sitOutNextHand', 'sitOutNextBB', 'sitOutCash']
 
 async function userSitOut(this: TableConnector, roomId, sitOut, type, gameType) {
   const lobbyConnector = this.getLobbyConnector()
@@ -19,24 +20,20 @@ async function userSitOut(this: TableConnector, roomId, sitOut, type, gameType) 
   await this._socket.emitAsync('request', request)
 }
 
-function sitOutResponseHandler(response) {
+function getSitOutDetails(response) {
   if (!response) {
     return {
-      sitOutAll: null,
-      sitOutTourney: null,
-      sitOutNextHand: null,
-      sitOutNextBB: null,
-      sitOutCash: null,
+      sitOutMap: sitOutParams.map(ele => ({
+        [ele]: null,
+      })),
     }
   }
 
-  const res = {}
-  const checkBox = response.sitOutCheckBox
-  util.sitOutParams.map(ele => {
-    res[ele] = !!checkBox[ele]
-  })
-
-  return { sitOutMap: res }
+  return {
+    sitOutMap: sitOutParams.map(ele => ({
+      [ele]: !!response.sitOutCheckBox[ele],
+    })),
+  }
 }
 
 export default {
@@ -44,7 +41,7 @@ export default {
   triggerAction: 'SitOutResponse',
   responseHandlers: [
     {
-      processMethod: sitOutResponseHandler,
+      processMethod: getSitOutDetails,
       mobxEventName: 'sitOutDetails',
     },
   ],

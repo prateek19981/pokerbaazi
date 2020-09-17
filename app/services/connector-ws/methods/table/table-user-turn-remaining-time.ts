@@ -1,6 +1,6 @@
 import * as util from '../../utils/util-functions'
 
-const userTurnResponseHandler = response => {
+const getUserTurnDetails = response => {
   if (!response) return {}
 
   return {
@@ -13,11 +13,11 @@ export default {
   triggerAction: 'TimeRemainResponse',
   responseHandlers: [
     {
-      processMethod: util.timeRemainResponseHandler,
+      processMethod: util.getRemainingTime,
       mobxEventName: 'showSpinner',
     },
     {
-      processMethod: userTurnResponseHandler,
+      processMethod: getUserTurnDetails,
       mobxEventName: 'userTurnDetails',
     },
   ],

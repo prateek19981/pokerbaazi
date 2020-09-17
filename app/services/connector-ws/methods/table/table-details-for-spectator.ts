@@ -4,27 +4,32 @@ function getTableChips(response) {
   if (!response) {
     return []
   }
-  const resp: any = []
+
+  const blindsSeatId: any = []
   const bbId: any = {}
   const sbId: any = {}
+
   if (response.details) {
     for (const values in Object.values(response.details)) {
       if (response.details[values].sb === true) {
         sbId.seatId = Number(response.details[values].tableIndex)
         sbId.amount = Number(response.details[values].betAmount)
-        resp.push(sbId)
+        blindsSeatId.push(sbId)
       }
+
       if (response.details[values].bb === true) {
         bbId.seatId = Number(response.details[values].tableIndex)
         bbId.amount = Number(response.details[values].betAmount)
-        resp.push(bbId)
+        blindsSeatId.push(bbId)
       }
     }
   } else {
     sbId.seatId = null
+    sbId.amount = 0
     bbId.seatId = null
+    bbId.amount = 0
   }
-  return resp
+  return blindsSeatId
 }
 
 const getNumberOfCards = (gameType: number) => {
@@ -48,24 +53,11 @@ const getSeatIndices = res => {
   return { seatIndices: indices, numberOfCards: getNumberOfCards(1) }
 }
 
-export function spectatorResponseHandler(response) {
-  if (!response) {
-    return {
-      dealerSeatId: -1,
-      // whoseTurnSeatId: -1,
-      // dealerCards: null,
-      // dealerCardsRit: null,
-      smallBlindSeatId: -1,
-      bigBlindSeatId: -1,
-    }
-  }
+export function getInitData(response) {
+  if (!response) return {}
 
   const res: any = {}
-  // res.tableId = response.roomId
   res.dealerSeatId = util.getDealer(response.details)
-  // res.gameId = response.tournamentId
-  // res.dealerCards = util.getUserCards(response.dealerCards)
-  // res.dealerCardsRit = util.getUserCards(response.dealerCardsRit)
 
   if (response.details) {
     for (const values in Object.values(response.details)) {
@@ -87,6 +79,10 @@ const flopValueHandler = response => {
   return { flopValue: 'preFlop' }
 }
 
+const getTotalPotInfo = response => {
+  return { totalPotAmount: response.totalPotAmount }
+}
+
 export default {
   triggerAction: 'SpectatorResponse',
   responseHandlers: [
@@ -95,7 +91,7 @@ export default {
       mobxEventName: 'seatInfo',
     },
     {
-      processMethod: spectatorResponseHandler,
+      processMethod: getInitData,
       mobxEventName: 'gameInitData',
     },
     {
@@ -103,7 +99,7 @@ export default {
       mobxEventName: 'dealCards',
     },
     {
-      processMethod: util.actionTotalPotResponseHandler,
+      processMethod: getTotalPotInfo,
       mobxEventName: 'totalPotInfo',
     },
     {

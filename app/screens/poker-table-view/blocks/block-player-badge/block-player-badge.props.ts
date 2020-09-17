@@ -1,0 +1,23 @@
+import React, { Ref } from 'react'
+import { PlayerPoints } from '../../import/use-game-points'
+
+export interface UserInfo {
+    seatId: number
+    userName: string
+    betAmount: number
+    caption: string
+}
+
+export interface AnimatedPlayerBadgeRef {
+    hide: (time: number, seatId: number) => void
+    show: (time: number, userInfo: UserInfo) => void
+    status: (time: number, seatId: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
+    turn: (time: number, seatId: number, turn: 'call' | 'fold' | 'raise' | 'allin') => void
+    balance: (amounts: { seatId: number, betAmount: number }[]) => void
+}
+
+export interface AnimationPlayerBadgeProps {
+    ref: Ref<AnimatedPlayerBadgeRef>
+    points: PlayerPoints
+    onPress?: (userInfo: UserInfo) => void
+}

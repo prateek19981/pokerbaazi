@@ -18,30 +18,20 @@ async function gameRaiseAction(this: TableConnector, roomId, betAmount, gameType
   await this._socket.emitAsync('request', request)
 }
 
-function betChips(res) {
-  if (!res) return {}
-
-  return {
-    seatId: res.tableIndex,
-    betAmount: res.betAmount,
-    balance: res.tempBetBalance,
-  }
-}
-
 export default {
   requestMethod: gameRaiseAction,
   triggerAction: 'UserButtonActionResponse:Raise',
   responseHandlers: [
     {
-      processMethod: util.actionTotalPotResponseHandler,
+      processMethod: util.getTotalPotInfo,
       mobxEventName: 'totalPotInfo',
     },
     {
-      processMethod: util.actionSeatResponseHandler,
+      processMethod: util.getUserActionDetails,
       mobxEventName: 'lastUserTurnDetails',
     },
     {
-      processMethod: util.actionAdvanceResponseHandler,
+      processMethod: util.getAdvanceActionDetails,
       mobxEventName: 'advancePlayerAction',
     },
     {
@@ -49,7 +39,7 @@ export default {
       mobxEventName: 'stopSpinner',
     },
     {
-      processMethod: betChips,
+      processMethod: util.getBetChips,
       mobxEventName: 'betChips',
     },
   ],

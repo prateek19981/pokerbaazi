@@ -28,13 +28,8 @@ async function setWaitForBigBlindState(
   await this._socket.emitAsync('request', request)
 }
 
-function waitBBStateResponseHandler(response) {
-  if (!response) {
-    return {
-      autoPostBB: null,
-      showAutoPostBB: null,
-    }
-  }
+function getBlindState(response) {
+  if (!response) return {}
 
   return {
     autoPostBB: response.status === 1,
@@ -42,8 +37,9 @@ function waitBBStateResponseHandler(response) {
   }
 }
 
-function playerStateChangeHandler(data) {
-  return { seatId: data.tableIndex, status: data.status }
+function getPlayerState(data) {
+  //  status = -2 because it will result in no badge on UI. Need to do this because server send us unnecessary WaitBBStateResponse response
+  return { seatId: data.tableIndex, status: data.status ? -2 : 1 }
 }
 
 export default {
@@ -51,11 +47,11 @@ export default {
   triggerAction: 'WaitBBStateResponse',
   responseHandlers: [
     {
-      processMethod: waitBBStateResponseHandler,
+      processMethod: getBlindState,
       mobxEventName: 'autoPostBB',
     },
     {
-      processMethod: playerStateChangeHandler,
+      processMethod: getPlayerState,
       mobxEventName: 'playerStateChange',
     },
   ],

@@ -1,4 +1,3 @@
-import * as util from '../../utils/util-functions'
 import { TableConnector } from '../../connector'
 
 async function sendChatMessage(this: TableConnector, roomId, message, gameType) {
@@ -18,22 +17,15 @@ async function sendChatMessage(this: TableConnector, roomId, message, gameType) 
   await this._socket.emitAsync('request', request)
 }
 
-function chatMessageResponseHandler(response) {
-  if (!response) {
-    return {
-      userName: null,
-      message: null,
-      chatBubble: null,
-      avatarNumber: -1,
-    }
+function chatMessageDetails(response) {
+  if (!response) return {}
+
+  return {
+    userName: response.userName,
+    message: response.message,
+    chatBubble: response.chatBubble,
+    avatarNumber: response.avatarNumber,
   }
-
-  const res = {}
-  util.chatParams.map(ele => {
-    res[ele] = response[ele]
-  })
-
-  return res
 }
 
 export default {
@@ -41,7 +33,7 @@ export default {
   triggerAction: 'ChatMessageResponse',
   responseHandlers: [
     {
-      processMethod: chatMessageResponseHandler,
+      processMethod: chatMessageDetails,
       mobxEventName: 'showChatMessage',
     },
   ],

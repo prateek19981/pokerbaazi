@@ -11,21 +11,19 @@ const getTableJoinInfo = response => {
   }
 }
 
-const getSeatInfo = response => {
-  if (response) {
-    return {
-      seatId: response.tableIndex,
-      caption: '',
-      userChips: response.balance,
-      betAmount: response.tempBetBalance,
-      userName: response.userName,
-      avatarId: response.avatarNumber,
-      playerId: response.userId,
-      level: response.tierLevelName,
-      cards: null,
-    }
+function getUserJoinData(data) {
+  if (!data) return {}
+
+  return {
+    seatId: data.tableIndex,
+    caption: 'WaitForBB',
+    balance: data.tempBetBalance,
+    userName: data.userName,
+    playerId: data.userId,
+    avatarId: data.avatarNumber,
+    level: data.tierLevelName,
+    cards: null,
   }
-  return {}
 }
 
 async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoBuyIn, gameType) {
@@ -45,23 +43,9 @@ async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoB
   }
 
   const response = await this._socket.emitAsync('request', request)
-  this.emit('userJoinGame', getSeatInfo(response.classObj))
+
+  this.emit('userJoinGame', getUserJoinData(response.classObj))
   this.emit('joinedTableInfo', getTableJoinInfo(response.classObj))
-}
-
-function userJoinActionResponseHandler(data) {
-  if (!data) return {}
-
-  return {
-    seatId: data.tableIndex,
-    caption: 'BB', // TODO: Fix caption here
-    userChips: null,
-    betAmount: data.tempBetBalance,
-    userName: data.userName,
-    playerId: data.userId,
-    avatarId: data.avatarNumber,
-    cards: ['CB'],
-  }
 }
 
 export default {
@@ -69,7 +53,7 @@ export default {
   triggerAction: 'UserJoinActionResponse',
   responseHandlers: [
     {
-      processMethod: userJoinActionResponseHandler,
+      processMethod: getUserJoinData,
       mobxEventName: 'userJoinGame',
     },
   ],

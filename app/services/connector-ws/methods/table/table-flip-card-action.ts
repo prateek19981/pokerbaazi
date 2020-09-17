@@ -1,6 +1,6 @@
 import * as util from '../../utils/util-functions'
 
-function flipCardActionResponseHandler(response) {
+function getFlipCardsDetails(response) {
   const getFlipPlayerCards = data => {
     let flipCards = []
     flipCards = flipCards.concat(util.splitCardsUtil(data.playersCards))
@@ -22,7 +22,7 @@ export default {
   triggerAction: 'FlipCardResponse',
   responseHandlers: [
     {
-      processMethod: flipCardActionResponseHandler,
+      processMethod: getFlipCardsDetails,
       mobxEventName: 'flipCardAction',
     },
   ],

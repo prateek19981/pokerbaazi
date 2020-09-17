@@ -22,11 +22,11 @@ export default {
   triggerAction: 'UserButtonActionResponse:Check',
   responseHandlers: [
     {
-      processMethod: util.actionSeatResponseHandler,
+      processMethod: util.getUserActionDetails,
       mobxEventName: 'lastUserTurnDetails',
     },
     {
-      processMethod: util.actionAdvanceResponseHandler,
+      processMethod: util.getAdvanceActionDetails,
       mobxEventName: 'advancePlayerAction',
     },
     {

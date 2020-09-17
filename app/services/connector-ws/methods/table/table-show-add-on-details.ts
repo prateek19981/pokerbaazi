@@ -1,4 +1,4 @@
-const addOnLoadHandler = response => {
+const getAddOnDetails = response => {
   if (!response) return {}
   return {
     addon: response.addon,
@@ -16,7 +16,7 @@ export default {
   triggerAction: 'AddonAutoButtonShowHideResponse',
   responseHandlers: [
     {
-      processMethod: addOnLoadHandler,
+      processMethod: getAddOnDetails,
       mobxEventName: 'showAddOnDetails',
     },
   ],

@@ -23,6 +23,7 @@ const parseCashGameTableDetails = data => {
         lobbyId: data.classObj.lobbyId,
       })
   })
+
   return result
 }
 

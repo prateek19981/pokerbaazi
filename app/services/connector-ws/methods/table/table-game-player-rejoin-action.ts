@@ -1,12 +1,12 @@
-function playerRejoinResponseHandler(data) {
-  return { seatId: data.seatId, status: 0 }
+function getPlayerState(data) {
+  return { seatId: data.seatId, status: 1 }
 }
 
 export default {
   triggerAction: 'backAction',
   responseHandlers: [
     {
-      processMethod: playerRejoinResponseHandler,
+      processMethod: getPlayerState,
       mobxEventName: 'playerStateChange',
     },
   ],
