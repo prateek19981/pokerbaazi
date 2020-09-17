@@ -101,7 +101,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const dealing = useAnimatedValue(0)
     const visibles = useAnimatedValue(1)
     const dealingStatus = useRef<number>(0)
-    const cardBack = ['CB', 'BK']
 
     const seats = useMemo(() => Array(numberOfSeats).fill(0).map(() => ({
       open: new Animated.Value(0),
@@ -142,7 +141,16 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       onOpenAnimationStart && onOpenAnimationStart()
       opens.forEach(({ seatId, bestHandCards = [], userCards = [] }) => {
         const seat = seats[seatId]
-        if (seat) {
+        const cards = userCards.filter((card, index) => {
+          const id = seatId + index * numberOfSeats
+          const meta = metadata[id]
+          if (!meta || card === 'CB') {
+            return false
+          }
+          newOpenList[id] = card
+          return true
+        })
+        if (seat && cards.length > 0) {
           closeList.push(
             timingAnimation(seat.open, {
               time,
@@ -158,22 +166,14 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             })
           )
         }
-
-        userCards.forEach((card, index) => {
-          const id = seatId + index * numberOfSeats
-          const meta = metadata[id]
-          if (!meta || cardBack.includes(card)) {
-            return null
-          }
-          newOpenList[id] = card
-        })
       })
       animationRequests.create('openCards', () => {
         Animated.parallel(closeList).start(() => {
           animationRequests.clear('openCards')
           setOpen(newOpenList)
-          requestAnimationFrame(() => {
+          animationRequests.create('openCardsList', () => {
             Animated.parallel(openList).start(({ finished }) => {
+              animationRequests.clear('openCardsList')
               onOpenAnimationEnd && onOpenAnimationEnd()
               finished && Animated.parallel(highlights).start()
             })
@@ -259,11 +259,8 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       onDealAnimationStart && onDealAnimationStart()
       dealingStatus.current = 1
       visibles.setValue(cardsCount)
-      const indices = seatIndices.sort()
-      indices.sort().forEach((seat) => {
+      seatIndices.sort().forEach((seat, index) => {
         seats[seat] && seats[seat].visible.setValue(1)
-      })
-      indices.sort().forEach((seat, index) => {
         Array(cards)
           .fill(0)
           .map((_, card) => {
