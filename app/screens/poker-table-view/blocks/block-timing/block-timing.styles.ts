@@ -28,9 +28,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Progress: {
-    height: 60,
+    height: 60 * Device.tableScale,
     position: 'absolute',
-    width: 60,
+    width: 60 * Device.tableScale,
     left: -30 * Device.tableScale + Device.tableWidth / 2,
     top: -30 * Device.tableScale + Device.tableHeight / 2,
     zIndex: 1.2,
