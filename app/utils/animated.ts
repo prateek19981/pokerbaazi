@@ -132,7 +132,7 @@ export const useAnimatedValue = initialValue => {
 }
 
 interface TimingAnimationConfig {
-  time: number,
+  time?: number,
   toValue?: number;
   duration: number;
   delay?: number;
@@ -147,6 +147,9 @@ export const timingAnimation = (
   value: Animated.Value,
   config: TimingAnimationConfig
 ) => {
+  if (isUndefined(config.time)) {
+    config.time = 0
+  }
   if (isUndefined(config.up)) {
     config.up = !(config.toValue && config.toValue === 0)
   }

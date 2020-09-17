@@ -3,23 +3,15 @@ import React, {
   memo,
   Ref,
   Fragment,
-  useCallback,
-  useEffect,
   useImperativeHandle,
   useMemo,
   useRef,
 } from 'react'
-import { Animated, Easing, Image, TextInput, Text, View } from 'react-native'
+import { Animated, Easing, Image, Text, View } from 'react-native'
 import images from './block-timing.images'
 import { styles } from './block-timing.styles'
-import { PlayerPoints } from '../../import/use-game-points'
-
-interface Props {
-  ref?: Ref<{ show: any; hide: any }>
-  points: PlayerPoints
-  onShowAnimationStart?: () => void
-  onShowAnimationEnd?: () => void
-}
+import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
+import { timingAnimation, useRequestAnimationFrames } from '@utils'
 
 const wrap = -30
 
@@ -39,12 +31,13 @@ const Ten: React.FunctionComponent<any> = memo(props => {
   )
 })
 
-export const BlockTiming: React.FunctionComponent<Props> = memo(
-  forwardRef((props: Props, ref) => {
+export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
+  forwardRef((props: BlockTimingProps, ref: Ref<BlockTimingRef>) => {
     const { points, onShowAnimationStart, onShowAnimationEnd } = props
 
     const toggleRef = useRef(0)
     const positionId = useRef<number>(0)
+    const animationRequests = useRequestAnimationFrames()
 
     const metadata = useMemo(() => {
       return points.timing.map(point => {
@@ -122,15 +115,18 @@ export const BlockTiming: React.FunctionComponent<Props> = memo(
     const hide = () => {
       const meta = metadata[toggleRef.current]
       if (meta) {
-        Animated.timing(meta.abort, {
-          toValue: 1,
-          duration: 500,
-          useNativeDriver: true,
-          easing: Easing.linear,
-        }).start(() => {
-          meta.progress.setValue(0)
-          meta.ms.setValue(0)
-          meta.abort.setValue(0)
+        animationRequests.create('hide', () => {
+          timingAnimation(meta.abort, {
+            duration: 500,
+            useNativeDriver: true,
+            easing: Easing.linear,
+            break: true
+          }).start(() => {
+            animationRequests.clear('hide')
+            meta.progress.setValue(0)
+            meta.ms.setValue(0)
+            meta.abort.setValue(0)
+          })
         })
       }
     }
@@ -148,23 +144,19 @@ export const BlockTiming: React.FunctionComponent<Props> = memo(
 
       const meta = metadata[toggleRef.current]
       if (meta) {
-        if (time < DURATION) {
-          requestAnimationFrame(() => {
-            meta.ms.setValue(DURATION)
-            if (time > 0) {
-              meta.progress.setValue(time / DURATION)
-            }
-            Animated.timing(meta.progress, {
-              toValue: 1,
-              duration: DURATION - time,
-              useNativeDriver: true,
-              easing: Easing.linear,
-            }).start(({ finished }) => {
-              onShowAnimationEnd && onShowAnimationEnd()
-              finished && hide()
-            })
+        animationRequests.create('show', () => {
+          meta.ms.setValue(DURATION)
+          timingAnimation(meta.progress, {
+            time,
+            break: true,
+            duration: DURATION,
+            easing: Easing.linear,
+          }).start(({ finished }) => {
+            animationRequests.clear('show')
+            onShowAnimationEnd && onShowAnimationEnd()
+            finished && hide()
           })
-        }
+        })
       }
     }
 

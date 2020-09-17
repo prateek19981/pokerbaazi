@@ -1,7 +1,7 @@
 import * as React from 'react'
-import { forwardRef, memo, useImperativeHandle, useMemo, useRef } from 'react'
+import { forwardRef, memo, useImperativeHandle, useMemo, Ref } from 'react'
 import { Animated, Image, TextInput } from 'react-native'
-import BlockWinnerProps from './block-winner.props'
+import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
 import { easing, hash, timingAnimation, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 import images from './block-winner.images'
@@ -223,7 +223,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
   )
 })
 
-export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwardRef((props, ref) => {
+export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwardRef((props: BlockWinnerProps, ref: Ref<BlockWinnerRef>) => {
   const {
     points,
     onStartAnimationStart,
