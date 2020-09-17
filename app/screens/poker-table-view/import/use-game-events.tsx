@@ -44,7 +44,7 @@ export const useGameEvents = function(blocks, points, table) {
         const seatInfoDataList = Object.values(params.seatInfoDataList)
 
         blocks.playerBadge.current && blocks.playerBadge.current.show(time, seatInfoDataList)
-        blocks.playerImage.current && blocks.playerImage.current.show(time, seatInfoDataList)
+        blocks.playerImage.current && blocks.playerImage.current.init(time, seatInfoDataList)
         // seatInfoDataList.forEach((user: any) => {
         //   if (user.caption === 'fold') {
         //     blocks.dealCards.current && blocks.dealCards.current.removeCards(0, user.seatId)

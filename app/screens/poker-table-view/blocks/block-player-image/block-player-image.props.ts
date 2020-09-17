@@ -9,7 +9,8 @@ export interface UserInfo {
 }
 
 export interface BlockPlayerImageRef {
-    show: (time: number, userInfo: UserInfo[]) => void
+    init: (time: number, userInfo: UserInfo[]) => void
+    show: (time: number, userInfo: UserInfo) => void
     hide: (time: number, seatId: number) => void
     status: (time: number, seatId: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
 }
@@ -18,6 +19,8 @@ export interface BlockPlayerImageProps {
     ref: Ref<BlockPlayerImageRef>
     points: PlayerPoints
     onPress?: (userInfo: UserInfo) => void
+    onInitAnimationStart?: () => void
+    onInitAnimationEnd?: () => void
     onStatusAnimationStart?: () => void
     onStatusAnimationEnd?: () => void
     onHideAnimationStart?: () => void

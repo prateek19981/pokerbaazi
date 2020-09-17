@@ -4,6 +4,7 @@ import React, {
   Ref,
   useImperativeHandle,
   useMemo,
+  useRef,
   useState,
 } from 'react'
 import { Animated, ImageStyle, Easing, Text, TouchableOpacity } from 'react-native'
@@ -42,26 +43,27 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
   const {
     user,
     onPress,
-    value,
     point,
-    status
+    status,
+    visible,
+    visibleAll
   } = props
   const anim = useMemo(() => {
-    const visible = value.interpolate({
+    const isVisible = Animated.multiply(visibleAll, visible).interpolate({
       inputRange: [0, 0.01, 1],
       outputRange: [0, 0.05, 1],
     })
     const transform = [{ translateX: point.x }, { translateY: point.y }]
 
     return {
-      visible,
+      visible: isVisible,
       transform: {
         transform,
       },
       avatar: ({
         transform,
         opacity: Animated.multiply(
-          visible,
+          isVisible,
           status.sitOut.interpolate({
             inputRange: [0, 1],
             outputRange: [1, 0.5],
@@ -70,14 +72,14 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         ),
       } as unknown) as ImageStyle,
       background: {
-        opacity: value.interpolate({
+        opacity: isVisible.interpolate({
           inputRange: [0, 0.01, 1],
           outputRange: [0, 0.05, 1],
         }),
         transform: [
           ...transform,
           {
-            scale: value.interpolate({
+            scale: isVisible.interpolate({
               inputRange: [0, 1],
               outputRange: [scaleAvatar, 1],
             }),
@@ -85,7 +87,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         ],
       },
       cross: {
-        opacity: invert(value),
+        opacity: invert(isVisible),
         transform,
       },
       blackout: {
@@ -102,7 +104,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         ),
       },
     }
-  }, [point.x, point.y, status, value])
+  }, [point, status, visible, visibleAll])
 
   const crossImage = useMemo(
     () => (
@@ -186,6 +188,8 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     const {
       points,
       onPress,
+      onInitAnimationStart,
+      onInitAnimationEnd,
       onStatusAnimationStart,
       onStatusAnimationEnd,
       onHideAnimationStart,
@@ -195,9 +199,10 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     } = props
     const [users, setUsers] = useState([])
     const animationRequests = useRequestAnimationFrames()
+    const visibleAll = useRef(new Animated.Value(0)).current
 
     const metadate = useMemo(() => points.playerImages.map(point => {
-      const value = new Animated.Value(0)
+      const visible = new Animated.Value(0)
       const status = {
         sitOut: new Animated.Value(0),
         disconnected: new Animated.Value(0),
@@ -205,7 +210,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         fold: new Animated.Value(0),
         Reserved: new Animated.Value(0),
       }
-      return { point, value, status, statusName: 'none' }
+      return { point, visible, status, statusName: 'none' }
     }), [points])
 
     const status = (time, seatId, statusName) => {
@@ -241,32 +246,48 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       }
     }
 
-    const show = (time, userList = []) => {
+    const init = (time, userList = []) => {
       const newUsers = [...users]
-      const anims = []
-      onShowAnimationStart && onShowAnimationStart()
+      onInitAnimationStart && onInitAnimationStart()
       userList.forEach(user => {
         const meta = metadate[user.seatId]
         if (meta) {
           newUsers[user.seatId] = user
-          const _time = users[user.seatId] ? 0 : time
-          status(_time, user.seatId, user.caption)
-          anims.push(
-            timing(meta.value, {
-              time: _time,
-              toValue: 1,
-              duration: 100,
-            })
-          )
+          status(time, user.seatId, user.caption)
+          meta.visible.setValue(1)
         }
       })
       setUsers(newUsers)
-      animationRequests.create('show', () => {
-        Animated.parallel(anims).start(() => {
-          animationRequests.clear('show')
-          onShowAnimationEnd && onShowAnimationEnd()
+      animationRequests.create('init', () => {
+        timing(visibleAll, {
+          time,
+          toValue: 1,
+          duration: 100
+        }).start(() => {
+          animationRequests.clear('init')
+          onInitAnimationEnd && onInitAnimationEnd()
         })
       })
+    }
+
+    const show = (time, user) => {
+      const newUsers = [...users]
+      const meta = metadate[user.seatId]
+      if (meta) {
+        onShowAnimationStart && onShowAnimationStart()
+        newUsers[user.seatId] = users
+        setUsers(newUsers)
+        animationRequests.create('show', () => {
+          timing(meta.visible, {
+            time,
+            toValue: 1,
+            duration: 200,
+          }).start(() => {
+            animationRequests.clear('show')
+            onShowAnimationEnd && onShowAnimationEnd()
+          })
+        })
+      }
     }
 
     const hide = (time, seatId) => {
@@ -275,7 +296,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       if (meta) {
         onHideAnimationStart && onHideAnimationStart()
         animationRequests.create('hide', () => {
-          timing(meta.value, {
+          timing(meta.visible, {
             time,
             toValue: 0,
             duration: 200,
@@ -289,13 +310,14 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       }
     }
 
-    useImperativeHandle(ref, () => ({ show, hide, status }))
+    useImperativeHandle(ref, () => ({ init, show, hide, status }))
 
     return (
       <>
         {metadate.map((meta, key) => (
           <PlayerImage
-            value={meta.value}
+            visibleAll={visibleAll}
+            visible={meta.visible}
             key={`player-image-${key}`}
             point={meta.point}
             user={users[key]}

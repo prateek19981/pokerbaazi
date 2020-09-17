@@ -5,11 +5,11 @@ import { IconCard } from '@components'
 import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
 import { styles } from './block-deal-cards.styles'
 
-const DEALING_DURATION = 200
-const OPEN_DURATION = 500
-const CLOSE_DURATION = 500
-const RESET_DURATION = 500
-const ACTIVE_DURATION = 500
+const DEALING_DURATION = 150
+const OPEN_DURATION = 250
+const CLOSE_DURATION = 250
+const RESET_DURATION = 250
+const ACTIVE_DURATION = 250
 const HIGHLIGHT_DURATION = 200
 
 const CardDeal: FunctionComponent<DealCardProps> = memo(

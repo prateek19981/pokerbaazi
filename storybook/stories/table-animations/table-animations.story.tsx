@@ -163,15 +163,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   }
 
   const userShow = (time) => {
-    playerImageRef.current.show(0, [{
-      seatId: 1,
-      userName: 'User',
-      avatarId: 1325235,
-      avatarImage: null,
-      caption: 'call',
-      balance: 299,
-    }])
-    playerBadgeRef.current.show(0, [
+    const users = [
       {
         seatId: 1,
         userName: 'User',
@@ -196,7 +188,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         caption: 'call',
         balance: 299,
       }
-    ])
+    ]
+    playerImageRef.current.init(0, users)
+    playerBadgeRef.current.init(0, users)
   }
 
   const onChangeStatus = (time, seatId) => {

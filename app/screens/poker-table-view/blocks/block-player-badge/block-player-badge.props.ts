@@ -9,8 +9,9 @@ export interface UserInfo {
 }
 
 export interface AnimatedPlayerBadgeRef {
-    hide: (time: number, seatId: number) => void
+    init: (time: number, userInfo: UserInfo[]) => void
     show: (time: number, userInfo: UserInfo) => void
+    hide: (time: number, seatId: number) => void
     status: (time: number, seatId: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
     turn: (time: number, seatId: number, turn: 'call' | 'fold' | 'raise' | 'allin') => void
     balance: (amounts: { seatId: number, betAmount: number }[]) => void
@@ -20,6 +21,8 @@ export interface AnimationPlayerBadgeProps {
     ref: Ref<AnimatedPlayerBadgeRef>
     points: PlayerPoints
     onPress?: (userInfo: UserInfo) => void
+    onInitAnimationStart?: () => void
+    onInitAnimationEnd?: () => void
     onTurnAnimationStart?: () => void
     onTurnAnimationEnd?: () => void
     onStatusAnimationStart?: () => void
