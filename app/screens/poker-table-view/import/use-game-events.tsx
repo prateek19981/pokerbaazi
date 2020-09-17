@@ -53,10 +53,8 @@ export const useGameEvents = function(blocks, points, table) {
             blocks.dealCards.current && blocks.dealCards.current.removeCards(0, user.seatId)
           }
         })
-
       } else if (event === 'betChips') {
         blocks.playerBadge.current && blocks.playerBadge.current.balance([params])
-
       } else if (event === 'showStaticBackCards') {
         const duration = 200
         const cardsCount = params.seatIndices.length * params.numberOfCards
@@ -103,7 +101,6 @@ export const useGameEvents = function(blocks, points, table) {
         AudioPlayer.playSound('win').catch()
         blocks.winner.current && blocks.winner.current.start(time, params.winnerInfo)
         blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo)
-
       } else if (event === 'showSpinner') {
         blocks.timing.current && blocks.timing.current.show(time, params.seatId, params.time)
       } else if (event === 'stopSpinner') {
