@@ -2,7 +2,7 @@ import * as React from 'react'
 import { forwardRef, FunctionComponent, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing } from 'react-native'
 import { IconCard } from '@components'
-import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
+import { DealCardsProps } from './block-deal-cards.props'
 import { styles } from './block-deal-cards.styles'
 import { useRequestAnimationFrames, useAnimatedValue, timingAnimation } from '@utils'
 
