@@ -72,7 +72,7 @@ export const useGameModals = function(ready, index) {
 
   useEffect(() => {
     return () => {
-      tableConnector
+      tableConnector && tableConnector
         .removeListener('showSpinner', userActionDataListener)
         .removeListener('winnerInfo', hideUserActions)
     }
