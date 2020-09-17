@@ -236,10 +236,11 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         const meta = metadate[user.seatId]
         if (meta) {
           newUsers[user.seatId] = user
-          status(time, user.seatId, user.caption)
+          const _time = users[user.seatId] ? 0 : time
+          status(_time, user.seatId, user.caption)
           anims.push(
             timing(meta.value, {
-              time,
+              time: _time,
               toValue: 1,
               duration: 100,
             })

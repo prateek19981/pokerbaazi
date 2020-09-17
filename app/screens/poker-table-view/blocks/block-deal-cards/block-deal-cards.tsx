@@ -262,6 +262,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
     const resetCards = () => {
       const anims = []
+      dealingStatus.current = 0
       onResetAnimationStart && onResetAnimationStart()
       metadata.forEach(meta => {
         anims.push(
@@ -273,7 +274,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         )
       })
       Animated.parallel(anims).start(() => {
-        dealingStatus.current = 0
         dealing.setValue(0)
         metadata.forEach(meta => {
           meta.highlight.setValue(0)

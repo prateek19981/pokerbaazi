@@ -86,7 +86,6 @@ export const useGameEvents = function(blocks, points, table) {
         blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, status)
         blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
       } else if (event === 'lastUserTurnDetails') {
-        // Doesn't match the documentation!
         blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, params.lastUserTurnAction)
         if (params.lastUserTurnAction === 'fold') {
           blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, 'fold')

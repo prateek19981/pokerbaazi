@@ -223,7 +223,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
       const status = turn === 'fold' ? 'fold' : 'none'
       playerImageRef.current.status(time, seatId, status)
-      playerBadgeRef.current.turn(time, seatId, turn)
+      playerBadgeRef.current.turn(0, seatId, turn)
       self.turn = turn
     }
   }

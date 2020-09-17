@@ -212,6 +212,8 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const meta = metadate[seatId]
     if (meta) {
       requestAnimationFrame(() => {
+        turn(time, seatId, 'none')
+        status(time, seatId, 'none')
         timing(meta.value, {
           time,
           toValue: 0,
@@ -233,11 +235,12 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       const meta = metadate[user.seatId]
       if (meta) {
         newUsers[user.seatId] = user
-        turn(time, user.seatId, user.caption)
-        status(time, user.seatId, user.caption)
+        const _time = users[user.seatId] ? 0 : time
+        turn(_time, user.seatId, user.caption)
+        status(_time, user.seatId, user.caption)
         anims.push(
           timing(meta.value, {
-            time,
+            time: _time,
             toValue: 1,
             duration,
           })
@@ -261,9 +264,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   }
 
   useImperativeHandle(ref, () => ({ hide, show, turn, status, balance }))
-  useEffect(() => {
-    return () => setUsers([])
-  }, [])
+
   return (
     <>
       {metadate.map((meta, key) => {
