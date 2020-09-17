@@ -139,7 +139,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         return null
       }
       onOpenAnimationStart && onOpenAnimationStart()
-      opens.forEach(({ seatId, bestHandCards = [], userCards = [] }) => {
+      opens.forEach(({ seatId, userCards = [] }) => {
         const seat = seats[seatId]
         const cards = userCards.filter((card, index) => {
           const id = seatId + index * numberOfSeats
@@ -150,6 +150,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           newOpenList[id] = card
           return true
         })
+
         if (seat && cards.length > 0) {
           closeList.push(
             timingAnimation(seat.open, {
