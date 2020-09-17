@@ -86,6 +86,7 @@ export const easing = {
 }
 
 const isUndefined = val => val === undefined
+const isNumber = num => typeof num === 'number'
 
 export const useRequestAnimationFrames = () => {
   const requests = useRef({}).current
@@ -132,7 +133,7 @@ export const useAnimatedValue = initialValue => {
 }
 
 interface TimingAnimationConfig {
-  time?: number,
+  time?: number | null,
   toValue?: number;
   duration: number;
   delay?: number;
@@ -166,12 +167,13 @@ export const timingAnimation = (
     config.break = false
   }
 
-  if (config.time < config.duration) {
+  if (isNumber(config.time) && config.time < config.duration) {
     if (config.time > 0) {
       const passed = (config.time / config.duration)
       const start = config.up ? passed : (1 - passed)
       value.setValue(start)
     }
+
     config.duration = config.duration - config.time
     return Animated.timing(value, {
       toValue: config.toValue,

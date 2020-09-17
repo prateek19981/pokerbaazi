@@ -14,7 +14,8 @@ import { Animated, Easing } from 'react-native'
 
 import Card from './components/card'
 import { distanceToTable, perspective, scaleRatio, size, steps, stepsReset, styles } from './block-open-cards.styles'
-import { Device, translateZ, AudioPlayer } from '@utils'
+import { Device, translateZ, AudioPlayer, useRequestAnimationFrames, useAnimatedValue, timingAnimation } from '@utils'
+import { OpenCardsRef, OpenCardsProps } from './block-open-cards.props'
 
 const HIGHLIGHT_DURATION = 100
 
@@ -37,27 +38,6 @@ const {
   multiply
 } = Animated
 
-const isNumber = num => typeof num === 'number'
-
-interface OpenCardsRef{
-  openCards: (time: number, cards: string[]) => void
-  highlightCards: (time: number, cards: string[]) => void
-  reset: (time?: number) => void
-}
-
-interface Point{
-  x: number
-  y: number
-}
-interface Props {
-  ref: Ref<OpenCardsRef>
-  onAnimationStart?: () => void
-  onAnimationEnd?: () => void
-  pointInitial?: Point
-  pointOpened?: Point
-  marginX?: number
-}
-
 const getValue = (cardsLength) => {
   let value = 0
 
@@ -76,10 +56,12 @@ const getValue = (cardsLength) => {
   return value
 }
 
-export const BlockOpenCards: React.FunctionComponent<Props> = memo(forwardRef((props: Props, ref: Ref<OpenCardsRef>) => {
+export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forwardRef((props: OpenCardsProps, ref: Ref<OpenCardsRef>) => {
   const {
     onAnimationStart,
     onAnimationEnd,
+    onHighlightAnimationStart,
+    onHighlightAnimationEnd,
     pointInitial = _pointInitial,
     pointOpened = _pointOpened,
     marginX = 3,
@@ -89,9 +71,10 @@ export const BlockOpenCards: React.FunctionComponent<Props> = memo(forwardRef((p
   const [cards, setCards] = useState([])
   const [highlighted, setHighlighted] = useState([])
 
-  const animatedHighlight = useRef(new Animated.Value(0)).current
-  const animatedValue = useRef(new Animated.Value(steps.START)).current
-  const animatedValueReset = useRef(new Animated.Value(stepsReset.START)).current
+  const animatedHighlight = useAnimatedValue(0)
+  const animatedValue = useAnimatedValue(steps.START)
+  const animatedValueReset = useAnimatedValue(stepsReset.START)
+  const animationRequests = useRequestAnimationFrames()
 
   const { x, y } = useMemo(() => ({
     x: {
@@ -123,30 +106,28 @@ export const BlockOpenCards: React.FunctionComponent<Props> = memo(forwardRef((p
     }
   }), [animatedValue, cardsTemplate])
 
-  const self = useRef({
-    prevCardsLength: 0,
-    time: 0,
-    timeHighlighted: 0,
-    animation: null,
-    animationHighlighted: null
-  }).current
+  const cleanup = () => {
+    animatedValue.setValue(steps.START)
+    animatedValueReset.setValue(stepsReset.START)
+    setCards([])
+    setHighlighted([])
+  }
+
+  const playSound = useCallback(() => {
+    if (cards.length === 5) {
+      AudioPlayer.playSound('river').catch()
+    } else if (cards.length === 4) {
+      AudioPlayer.playSound('turn').catch()
+    } else if (cards.length && cards.length <= 3) {
+      AudioPlayer.playSound('flop').catch()
+    }
+  }, [cards.length])
 
   const reset = (time = 0) => {
-    const cleanup = () => {
-      animatedValue.setValue(steps.START)
-      animatedValueReset.setValue(stepsReset.START)
-
-      self.prevCardsLength = 0
-      setCards([])
-      setHighlighted([])
-    }
-
     if (time < stepsReset.END) {
-
       if (time) {
         animatedValueReset.setValue(time)
       }
-
       Animated.timing(animatedValueReset, {
         toValue: stepsReset.END,
         duration: stepsReset.END - time,
@@ -157,13 +138,34 @@ export const BlockOpenCards: React.FunctionComponent<Props> = memo(forwardRef((p
     }
   }
 
-  const openCards = (time, newCards) => {
-    self.prevCardsLength = cards.length
-    self.time = time
+  const open = (time, newCards) => {
+    const fromValue = getValue(cards.length) + time
     setCards(newCards)
+    !!onAnimationStart && onAnimationStart()
+    animationRequests.create('openCards', () => {
+      const toValue = getValue(newCards.length)
+      const duration = toValue - fromValue
+      if (steps.END > duration) {
+        if (time > 0) {
+          animatedValue.setValue(fromValue)
+        }
+        Animated.timing(animatedValue, {
+          toValue,
+          duration,
+          easing: Easing.linear,
+          useNativeDriver: true,
+        }).start(() => {
+          animationRequests.clear('openCards')
+          !!onAnimationEnd && onAnimationEnd()
+          playSound()
+        })
+      } else {
+        animatedValue.setValue(toValue)
+      }
+    })
   }
 
-  const highlightCards = (time, bestHandCards) => {
+  const highlight = (time, bestHandCards) => {
     const indexes = []
 
     bestHandCards.forEach(bestHandCard => {
@@ -172,78 +174,26 @@ export const BlockOpenCards: React.FunctionComponent<Props> = memo(forwardRef((p
         indexes.push(index)
       }
     })
-
-    self.timeHighlighted = time
     setHighlighted(indexes)
-  }
-
-  const playSound = useCallback((cardsLength) => {
-    if (cards.length === 5) {
-      AudioPlayer.playSound('river').catch()
-    } else if (cards.length === 4) {
-      AudioPlayer.playSound('turn').catch()
-    } else if (cards.length && cards.length <= 3) {
-      AudioPlayer.playSound('flop').catch()
-    }
-  }, [cards.length])
-
-  useEffect(() => {
-    if (isNumber(self.time)) {
-      const fromValue = getValue(self.prevCardsLength) + self.time
-      const toValue = getValue(cards.length)
-
-      if (self.animation) {
-        self.animation.stop()
-        self.animation = null
-      } else if (self.time) {
-        animatedValue.setValue(fromValue)
-      }
-
-      !!onAnimationStart && onAnimationStart()
-
-      self.animation = Animated.timing(animatedValue, {
-        toValue: toValue,
-        duration: toValue - fromValue,
-        useNativeDriver: true,
-        easing: Easing.linear
-      }).start(() => {
-        playSound(cards.length)
-        self.animation = null
-        !!onAnimationEnd && onAnimationEnd()
-      })
-    } else {
-      if (cards.length === 5) {
-        animatedValue.setValue(steps.RIVER)
-      } else if (cards.length === 4) {
-        animatedValue.setValue(steps.TURN)
-      } else if (cards.length && cards.length <= 3) {
-        animatedValue.setValue(steps.FLOP)
-      }
-    }
-    self.time = 0
-  }, [animatedValue, cards, onAnimationEnd, onAnimationStart, playSound, self])
-
-  useEffect(() => {
-    if (highlighted.length) {
-      if (isNumber(self.timeHighlighted) && self.timeHighlighted < HIGHLIGHT_DURATION) {
-        self.animationHighlighted = Animated.timing(animatedHighlight, {
+    animationRequests.create('highlightCards', () => {
+      if (indexes.length) {
+        !!onHighlightAnimationStart && onHighlightAnimationStart()
+        timingAnimation(animatedHighlight, {
+          time,
           toValue: 1,
-          duration: HIGHLIGHT_DURATION - self.timeHighlighted,
-          useNativeDriver: true,
+          duration: HIGHLIGHT_DURATION,
           easing: Easing.linear
         }).start(() => {
-          self.animationHighlighted = null
+          animationRequests.clear('highlightCards')
+          !!onHighlightAnimationEnd && onHighlightAnimationEnd()
         })
-      } else {
-        animatedHighlight.setValue(1)
       }
-      self.timeHighlighted = 0
-    }
-  }, [animatedHighlight, highlighted, self])
+    })
+  }
 
   useImperativeHandle(ref, () => ({
-    openCards,
-    highlightCards,
+    open,
+    highlight,
     reset,
   }))
 

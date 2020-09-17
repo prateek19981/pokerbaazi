@@ -151,14 +151,14 @@ export const useGameEvents = function(blocks, points, table) {
               }
             })
 
-            blocks.openCards.current.highlightCards(0, bestHandCards)
+            blocks.openCards.current.highlight(0, bestHandCards)
           }
           break
         case 'staticTableCards':
-          blocks.openCards.current.openCards(0, params.cards)
+          blocks.openCards.current.open(0, params.cards)
           break
         case 'revealCards':
-          blocks.openCards.current.openCards(0, params.cards)
+          blocks.openCards.current.open(0, params.cards)
           break
         default:
           break

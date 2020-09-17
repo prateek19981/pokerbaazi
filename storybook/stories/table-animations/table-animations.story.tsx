@@ -428,28 +428,28 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="Flop"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.openCards(0, cardsArr.slice(0, 3))}
+                onPress={() => cardsBetRef.current.open(0, cardsArr.slice(0, 3))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="Turn"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.openCards(0, cardsArr.slice(0, 4))}
+                onPress={() => cardsBetRef.current.open(0, cardsArr.slice(0, 4))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="River"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.openCards(0, cardsArr)}
+                onPress={() => cardsBetRef.current.open(0, cardsArr)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="Highlight"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.highlightCards(0, cardsArr.slice(1, 3))}
+                onPress={() => cardsBetRef.current.highlight(0, cardsArr.slice(1, 3))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
