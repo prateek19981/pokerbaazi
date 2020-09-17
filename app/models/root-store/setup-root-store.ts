@@ -63,12 +63,14 @@ export async function setupRootStore(callback = null) {
         },
         PokerTableMain: {
           ...snapshot.PokerTableMain,
-          OpenTables: snapshot.PokerTableMain.OpenTables.map(table => ({
-            ...table,
-            isConnected: false,
-            isInitialized: false,
-            isDomReady: false,
-          }))
+          OpenTables: snapshot.PokerTableMain.OpenTables
+            .filter(table => table.roomId)
+            .map(table => ({
+              ...table,
+              isConnected: false,
+              isInitialized: false,
+              isDomReady: false,
+            }))
         },
         PokerModals: {}
       }

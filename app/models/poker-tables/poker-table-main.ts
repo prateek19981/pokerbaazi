@@ -1,4 +1,4 @@
-import { flow, Instance, types } from 'mobx-state-tree'
+import { detach, flow, Instance, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableView, PokerTableViewModel } from '../poker-tables/poker-table-view'
@@ -24,8 +24,7 @@ export const pokerTableMainActions = self => {
     const existingTable = self.OpenTables.find(table => table.roomId === roomId)
     if (!existingTable && self.canJoinTable) {
       self.addNewTable()
-      yield self
-        .OpenTables[self.OpenTables.length - 1]
+      self.OpenTables[self.OpenTables.length - 1]
         .createGameTableConnection(roomId, tournamentId, serverId, lobbyId, gameType)
     }
   })
@@ -50,11 +49,11 @@ export const pokerTableMainActions = self => {
     return self.activeTable
   }
 
-  const exitTable = () => {
+  const exitTable = flow(function*() {
     const table = self.activeTable
-    table.disconnectGameSocket()
-    self.OpenTables.remove(table)
-  }
+    yield table.removeGameTableConnection()
+    detach(table)
+  })
 
   return {
     openTable,

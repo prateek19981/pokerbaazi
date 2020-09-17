@@ -54,17 +54,16 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }
 
   const handleJoinSimilarTable = async () => {
-    if (store.PokerTableMain.openTablesCount < 3) {
+    const tabsCount = store.PokerTableMain.openTablesCount
+    if (tabsCount < 3) {
       store.PokerTableMain.addNewTable()
       requestAnimationFrame(() => {
-        if (store.PokerTableMain.openTablesCount > 1 && store.PokerTableMain.openTablesCount <= 3) {
-          navigation.navigate(`Table-${store.PokerTableMain.openTablesCount - 1}`)
-        }
+        navigation.navigate(`Table-${tabsCount}`)
       })
 
-      const similarTableData = await store.PokerTableMain.getTable(store.PokerTableMain.openTablesCount - 2).getSimilarTable()
+      const similarTableData = await store.PokerTableMain.getTable(tabsCount - 1).getSimilarTable()
       if (similarTableData) {
-        await store.PokerTableMain.getTable(store.PokerTableMain.openTablesCount - 1).createGameTableConnection(
+        store.PokerTableMain.getTable(tabsCount).createGameTableConnection(
           similarTableData.roomId,
           similarTableData.tournamentId,
           similarTableData.serverId,

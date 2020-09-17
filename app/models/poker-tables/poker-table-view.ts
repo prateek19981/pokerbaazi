@@ -1,4 +1,4 @@
-import { flow, getParent, Instance, types } from 'mobx-state-tree'
+import { destroy, detach, flow, getParent, Instance, types } from 'mobx-state-tree'
 import { PokerTableViewRoomConfigModel } from './poker-table-view-room-config'
 import { PokerTableViewUserProfitDetailsModel } from './poker-table-view-user-profit-details'
 import { PokerTableViewUserGameStatisticsDetailsModel } from './poker-table-view-user-game-statistics'
@@ -26,15 +26,32 @@ const pokerTableViewActions = self => {
   let tableConnector: TableConnector
   const eventEmitter = new EventEmitter.EventEmitter()
 
-  const reconnectTable = flow(function*() {
-    tableConnector = self.tableConnector
-    const connectionState = tableConnector.getSocketConnectionState()
-    if (!connectionState) {
-      self.setConnected(false)
-      const socket = yield tableConnector.getSocket()
-      self.setConnected(true)
-      yield self.initializeGameTable()
+  // TODO :rename
+  const createGameTableConnection = (
+    roomId: number,
+    tournamentId: number,
+    serverId: number,
+    lobbyId: number,
+    gameType: number,
+  ) => {
+    if (roomId !== self.roomId) {
+      self.roomId = roomId
+      self.tournamentId = tournamentId
+      self.serverId = serverId
+      self.lobbyId = lobbyId
+      self.gameType = gameType
     }
+  }
+
+  const initializeGameTable = flow(function*() {
+    tableConnector = self.env.lobbyConnector.getTableConnector(self.roomId, self.tournamentId, self.serverId, self.lobbyId)
+    const tableConnectorId = tableConnector ? tableConnector.getId() : null
+    self.responseHandler()
+    const socket = yield tableConnector.getSocket()
+    yield tableConnector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
+    self.isConnected = socket.connected
+    self.identifier = tableConnectorId
+    self.isInitialized = true
   })
 
   const leaveSeatHandler = data => {
@@ -262,10 +279,6 @@ const pokerTableViewActions = self => {
     }
   }
 
-  const checkTableConnection = flow(function*() {
-    self.reconnectTable()
-  })
-
   const getEventQueue = () => {
     const currentTime = new Date().getTime()
     return self.eventQueue.filter(event => currentTime - event.eventData.timestamp < EVENT_MAX_AGE)
@@ -315,50 +328,17 @@ const pokerTableViewActions = self => {
     return eventEmitter
   }
 
-  const initializeGameTable = flow(function*() {
-    self.setTableInitialized(false)
-    self.responseHandler()
-    const socket = yield tableConnector.getSocket()
-    self.isConnected !== socket.connected && self.setConnected(socket.connected)
-    yield tableConnector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
-    self.setTableInitialized(true)
-  })
-
   const removeGameTableConnection = flow(function*() {
-    if (self.env.lobbyConnector) {
-      const tableConnector = self.env.lobbyConnector.getTableConnectorById(self.identifier)
-      if (tableConnector) {
-        tableConnector.removeAllListeners()
-        yield self.quit()
-        self.disconnectGameSocket()
-        getParent<PokerTableMain>(self, 2).exitTable()
-      }
+    if (tableConnector) {
+      tableConnector.removeAllListeners()
+      yield self.quit()
+      self.disconnectGameSocket()
     }
   })
 
   const setTableInitialized = initialized => {
     self.isInitialized = initialized
   }
-
-  const createGameTableConnection = flow(function*(
-    roomId: number,
-    tournamentId: number,
-    serverId: number,
-    lobbyId: number,
-    gameType: number,
-  ) {
-    const tableConnector = self.env.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
-    const tableConnectorId = tableConnector ? tableConnector.getId() : null
-    if (tableConnectorId && tableConnectorId !== self.identifier) {
-      self.identifier = tableConnectorId
-      self.tableConnectorId = tableConnectorId
-      self.roomId = roomId
-      self.tournamentId = tournamentId
-      self.serverId = serverId
-      self.lobbyId = lobbyId
-      self.gameType = gameType
-    }
-  })
 
   const attachEventHandler = callback => {
     animationEvents.forEach(eventType => {
@@ -436,7 +416,6 @@ const pokerTableViewActions = self => {
     executeEventQueue,
     setDomReady,
     setSeatInfoReceived,
-    reconnectTable,
     attachEventHandler,
   }
 }
