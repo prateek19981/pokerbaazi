@@ -133,6 +133,14 @@ export const useRequestAnimationFrames = () => {
   }
 }
 
+export const useAnimatedValue = initialValue => {
+  const ref = useRef(null)
+  if (ref.current === null) {
+    ref.current = new Animated.Value(initialValue)
+  }
+  return ref.current
+}
+
 export const timing = (
   value: Animated.Value,
   config: TimingAnimationConfig

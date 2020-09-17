@@ -6,6 +6,7 @@ import React, {
   useMemo,
   useRef,
   useState,
+  useCallback,
 } from 'react'
 import { Animated, ImageStyle, Easing, Text, TouchableOpacity } from 'react-native'
 
@@ -106,6 +107,12 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     }
   }, [point, status, visible, visibleAll])
 
+  const onPressHandler = useCallback(() => {
+    onPress && onPress(user)
+  }, [onPress, user])
+
+  /* Render
+  ------------------------ */
   const crossImage = useMemo(
     () => (
       <Animated.View style={[styles.Cross, anim.cross]}>
@@ -177,7 +184,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
       <AnimatedTouchableOpacity
         activeOpacity={1}
         style={[styles.Container, styles.Touchable, anim.transform]}
-        onPress={onPress}
+        onPress={onPressHandler}
       />
     </>
   )
