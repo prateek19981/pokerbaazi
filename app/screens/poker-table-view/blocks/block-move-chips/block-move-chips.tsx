@@ -11,7 +11,7 @@ import React, {
 } from 'react'
 import { Animated, InteractionManager, View, Text, Easing } from 'react-native'
 
-import { isNumber, interpolate, convertNumberToCommasKLC } from '@utils'
+import { isNumber, interpolate, useRequestAnimationFrames, convertNumberToCommasKLC } from '@utils'
 import { styles, chipWidth, chipHeight, textWidth } from './block-move-chips.style'
 import ChipIcon from './assets/chip.svg'
 import { PotProps, ChipProps, MoveChipsProps } from './block-move-chips.props'
@@ -45,42 +45,6 @@ const getPotInfo = i => {
   const section = Math.floor(i / maxSectionStacks)
   const row = Math.floor((i - section * maxSectionStacks) / maxRowStacks) + section * maxRowStacks
   return { section, row }
-}
-
-const useRequestAnimationFrames = () => {
-  const requests = useRef({}).current
-
-  useEffect(() => {
-    return () => {
-      const arrRequests = Object.keys(requests)
-
-      if (arrRequests.length) {
-        arrRequests.forEach(key => {
-          cancelAnimationFrame(requests[key])
-        })
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  const clear = useCallback(name => {
-    if (requests[name]) {
-      cancelAnimationFrame(requests[name])
-      requests[name] = null
-    }
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  const create = useCallback((name, cb) => {
-    requests[name] = requestAnimationFrame(cb)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  return {
-    clear,
-    create,
-  }
 }
 
 const Pot: React.FunctionComponent<PotProps> = memo(

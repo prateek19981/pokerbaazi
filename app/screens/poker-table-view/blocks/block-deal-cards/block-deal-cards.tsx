@@ -4,6 +4,7 @@ import { Animated, Easing } from 'react-native'
 import { IconCard } from '@components'
 import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
 import { styles } from './block-deal-cards.styles'
+import { useRequestAnimationFrames, useAnimatedValue, timingAnimation } from '@utils'
 
 const DEALING_DURATION = 150
 const OPEN_DURATION = 250
@@ -98,9 +99,10 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       onDealAnimationEnd,
     } = props
 
+    const animationRequests = useRequestAnimationFrames()
     const [openCardList, setOpen] = useState([])
-    const dealing = useRef<Animated.Value>(new Animated.Value(0)).current
-    const visibles = useRef<Animated.Value>(new Animated.Value(1)).current
+    const dealing = useAnimatedValue(0)
+    const visibles = useAnimatedValue(1)
     const dealingStatus = useRef<number>(0)
     const cardBack = ['CB', 'BK']
 
@@ -135,7 +137,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         console.log('[openCards] Cards not yet dealt')
         return null
       }
-
+      onOpenAnimationStart && onOpenAnimationStart()
       opens.forEach(({ seatId = 0, bestHandCards = [], userCards = [] }) => {
         userCards.forEach((card, index) => {
           const id = seatId + index * numberOfSeats
@@ -144,58 +146,42 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             return null
           }
           newOpenList[id] = card
-          if (time < CLOSE_DURATION) {
-            meta.open.setValue(time / CLOSE_DURATION / closeValue)
-            closeList.push(
-              Animated.timing(meta.open, {
-                toValue: closeValue,
-                duration: CLOSE_DURATION - time,
-                useNativeDriver: true,
-              }),
-            )
-          } else {
-            meta.open.setValue(closeValue)
-          }
+          closeList.push(
+            timingAnimation(meta.open, {
+              time,
+              toValue: closeValue,
+              duration: CLOSE_DURATION,
+            }),
+          )
 
           if (bestHandCards.includes(card)) {
-            if (time < HIGHLIGHT_DURATION) {
-              if (time > 0) {
-                meta.highlight.setValue(time / HIGHLIGHT_DURATION)
-              }
-              highlights.push(
-                Animated.timing(meta.highlight, {
-                  toValue: 1,
-                  duration: HIGHLIGHT_DURATION - time,
-                  useNativeDriver: true,
-                  easing: Easing.linear,
-                }),
-              )
-            } else {
-              meta.highlight.setValue(1)
-            }
+            highlights.push(
+              timingAnimation(meta.highlight, {
+                time,
+                duration: HIGHLIGHT_DURATION,
+                easing: Easing.linear,
+              })
+            )
           }
 
-          if (time < OPEN_DURATION) {
-            meta.open.setValue(time / OPEN_DURATION / openValue)
-            openList.push(
-              Animated.timing(meta.open, {
-                toValue: openValue,
-                duration: OPEN_DURATION - time,
-                useNativeDriver: true,
-              }),
-            )
-          } else {
-            meta.open.setValue(openValue)
-          }
+          openList.push(
+            timingAnimation(meta.open, {
+              time,
+              toValue: openValue,
+              duration: OPEN_DURATION
+            }),
+          )
         })
       })
-
-      Animated.parallel(closeList).start(() => {
-        setOpen(newOpenList)
-        requestAnimationFrame(() => {
-          Animated.parallel(openList).start(({ finished }) => {
-            onOpenAnimationEnd && onOpenAnimationEnd()
-            finished && Animated.parallel(highlights).start()
+      animationRequests.create('openCards', () => {
+        Animated.parallel(closeList).start(() => {
+          animationRequests.clear('openCards')
+          setOpen(newOpenList)
+          requestAnimationFrame(() => {
+            Animated.parallel(openList).start(({ finished }) => {
+              onOpenAnimationEnd && onOpenAnimationEnd()
+              finished && Animated.parallel(highlights).start()
+            })
           })
         })
       })
@@ -212,21 +198,13 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         const id = userPositionId + index * numberOfSeats
         const meta = metadata[id]
         if (meta) {
-          if (time < HIGHLIGHT_DURATION) {
-            if (time > 0) {
-              meta.highlight.setValue(time / HIGHLIGHT_DURATION)
-            }
-            anims.push(
-              Animated.timing(meta.highlight, {
-                toValue: 1,
-                duration: HIGHLIGHT_DURATION - time,
-                useNativeDriver: true,
-                easing: Easing.linear,
-              }),
-            )
-          } else {
-            meta.highlight.setValue(1)
-          }
+          anims.push(
+            timingAnimation(meta.highlight, {
+              time,
+              duration: HIGHLIGHT_DURATION,
+              easing: Easing.linear,
+            }),
+          )
         }
       })
       Animated.parallel(anims).start(() => onHighlightAnimationEnd && onHighlightAnimationEnd())
@@ -241,20 +219,13 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       onRemoveAnimationStart && onRemoveAnimationStart()
       metadata.forEach(meta => {
         if (meta.seatID === Number(userPositionId)) {
-          if (time < RESET_DURATION) {
-            if (time > 0) {
-              meta.visible.setValue(time / RESET_DURATION)
-            }
-            anims.push(
-              Animated.timing(meta.visible, {
-                toValue: 0,
-                duration: RESET_DURATION,
-                useNativeDriver: true,
-              }),
-            )
-          } else {
-            meta.visible.setValue(0)
-          }
+          anims.push(
+            timingAnimation(meta.visible, {
+              time,
+              up: false,
+              duration: RESET_DURATION
+            }),
+          )
         }
       })
       Animated.parallel(anims).start(() => onRemoveAnimationEnd && onRemoveAnimationEnd())
@@ -266,21 +237,23 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       onResetAnimationStart && onResetAnimationStart()
       metadata.forEach(meta => {
         anims.push(
-          Animated.timing(meta.visible, {
-            toValue: 0,
+          timingAnimation(meta.visible, {
+            up: false,
             duration: RESET_DURATION,
-            useNativeDriver: true,
           }),
         )
       })
-      Animated.parallel(anims).start(() => {
-        dealing.setValue(0)
-        metadata.forEach(meta => {
-          meta.highlight.setValue(0)
-          meta.open.setValue(0)
+      animationRequests.create('resetCards', () => {
+        Animated.parallel(anims).start(() => {
+          animationRequests.clear('resetCards')
+          dealing.setValue(0)
+          metadata.forEach(meta => {
+            meta.highlight.setValue(0)
+            meta.open.setValue(0)
+          })
+          setOpen([])
+          onResetAnimationEnd && onResetAnimationEnd()
         })
-        setOpen([])
-        onResetAnimationEnd && onResetAnimationEnd()
       })
     }
 
@@ -304,41 +277,26 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             const meta = metadata[id]
             if (meta) {
               meta.id.setValue(index + card * seatIndices.length)
-              if (time < ACTIVE_DURATION) {
-                if (time > 0) {
-                  dealing.setValue(time / ACTIVE_DURATION)
-                }
-                anims.push(
-                  Animated.timing(meta.visible, {
-                    toValue: 1,
-                    duration: ACTIVE_DURATION - time,
-                    useNativeDriver: true,
-                    easing: Easing.linear,
-                  }),
-                )
-              } else {
-                meta.visible.setValue(1)
-              }
+              anims.push(
+                timingAnimation(meta.visible, {
+                  duration: ACTIVE_DURATION,
+                  easing: Easing.linear,
+                }),
+              )
             }
           })
       })
-      if (time < duration) {
-        if (time > 0) {
-          dealing.setValue(time / duration)
-        }
-        anims.push(
-          Animated.timing(dealing, {
-            toValue: 1,
-            duration: duration - time,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          }),
-        )
-      } else {
-        dealing.setValue(1)
-      }
-      requestAnimationFrame(() => {
+
+      anims.push(
+        timingAnimation(dealing, {
+          duration,
+          easing: Easing.linear,
+        })
+      )
+
+      animationRequests.create('dealCards', () => {
         Animated.parallel(anims).start(({ finished }) => {
+          animationRequests.clear('dealCards')
           onDealAnimationEnd && onDealAnimationEnd()
           if (finished) {
             dealingStatus.current = 2
