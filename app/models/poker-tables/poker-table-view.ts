@@ -339,10 +339,8 @@ const pokerTableViewActions = self => {
     lobbyId: number,
     gameType: number,
   ) {
-    setTableInitialized(false)
     const tableConnector = self.env.lobbyConnector.getTableConnector(roomId, tournamentId, serverId, lobbyId)
     const tableConnectorId = tableConnector ? tableConnector.getId() : null
-
     if (tableConnectorId && tableConnectorId !== self.identifier) {
       self.identifier = tableConnectorId
       self.tableConnectorId = tableConnectorId
@@ -351,10 +349,7 @@ const pokerTableViewActions = self => {
       self.serverId = serverId
       self.lobbyId = lobbyId
       self.gameType = gameType
-      yield self.initializeGameTable()
     }
-
-    setTableInitialized(true)
   })
 
   const attachEventHandler = callback => {
@@ -670,7 +665,6 @@ const pokerTableViews = self => ({
   },
 
   get isTableReady() {
-    console.log("isTableReady", self.isConnected, self.isInitialized, self.isDomReady)
     return self.isConnected && self.isInitialized && self.isDomReady
   },
 

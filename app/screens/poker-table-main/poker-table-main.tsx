@@ -55,7 +55,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const handleJoinSimilarTable = async () => {
     if (store.PokerTableMain.openTablesCount < 3) {
-      // store.PokerTableMain.setTableLoading(true)
       store.PokerTableMain.addNewTable()
       requestAnimationFrame(() => {
         if (store.PokerTableMain.openTablesCount > 1 && store.PokerTableMain.openTablesCount <= 3) {

@@ -378,10 +378,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
     return () => {
-      return () => {
-        table.setDomReady(false)
-        table.cleanEventHandler()
-      }
+      table.setDomReady(false)
+      table.cleanEventHandler()
     }
   }, [])
 
