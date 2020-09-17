@@ -64,7 +64,7 @@ export const useGameEvents = function(blocks, points, table) {
       } else if (event === 'leaveSeat') {
         blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
         blocks.playerImage.current && blocks.playerImage.current.setUser(0, params.seatId, null)
-        blocks.playerBadge.current && blocks.playerBadge.current.hide(time, params.seatId)
+        blocks.playerBadge.current && blocks.playerBadge.current.hide(0, params.seatId)
       } else if (event === 'resetGameTable') {
         blocks.dealCards.current && blocks.dealCards.current.resetCards()
         points.playerImages.forEach((_, seatId) => {
@@ -165,6 +165,9 @@ export const useGameEvents = function(blocks, points, table) {
           break
         case 'revealCards':
           blocks.openCards.current.openCards(0, params.cards)
+          break
+        case 'showRebuy':
+          console.log('showRebuy', { params })
           break
         default:
           break
