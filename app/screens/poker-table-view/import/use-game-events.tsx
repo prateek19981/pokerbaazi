@@ -43,7 +43,7 @@ export const useGameEvents = function(blocks, points, table) {
       if (event === 'seatInfo') {
         const seatInfoDataList = Object.values(params.seatInfoDataList)
 
-        blocks.playerBadge.current && blocks.playerBadge.current.show(time, seatInfoDataList)
+        blocks.playerBadge.current && blocks.playerBadge.current.init(time, seatInfoDataList)
         blocks.playerImage.current && blocks.playerImage.current.init(time, seatInfoDataList)
         // seatInfoDataList.forEach((user: any) => {
         //   if (user.caption === 'fold') {
@@ -70,8 +70,8 @@ export const useGameEvents = function(blocks, points, table) {
       } else if (event === 'gameInitData') {
         blocks.dealer.current && blocks.dealer.current.show(time, params.dealerSeatId)
       } else if (event === 'userJoinGame') {
-        blocks.playerImage.current && blocks.playerImage.current.show(time, [params])
-        blocks.playerBadge.current && blocks.playerBadge.current.show(time, [params])
+        blocks.playerImage.current && blocks.playerImage.current.show(time, params)
+        blocks.playerBadge.current && blocks.playerBadge.current.show(time, params)
       } else if (event === 'playerStateChange') {
         const getCaption = status => {
           if (status === 1) return 'WaitForBB'
