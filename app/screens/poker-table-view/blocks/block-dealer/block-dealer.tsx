@@ -2,24 +2,12 @@ import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } fr
 import { Animated } from 'react-native'
 import images from './assets'
 import { styles } from './block-dealer.styles'
-import { PlayerPoints } from '../../import/use-game-points'
+import { AnimationDealerProps, AnimationDealerRef } from './block-dealer.props'
 import { useRequestAnimationFrames, useAnimatedValue } from '@utils'
-
-interface AnimationDealerProps {
-  ref?: Ref<{
-    show: (time: number, seat: number) => void
-    hide: (time: number, callback: any) => void
-  }>,
-  points: PlayerPoints
-  onShowAnimationStart?: () => void
-  onShowAnimationEnd?: () => void
-  onHideAnimationStart?: () => void
-  onHideAnimationEnd?: () => void
-}
 
 const DURATION = 200
 
-export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(forwardRef((props: AnimationDealerProps, ref) => {
+export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(forwardRef((props: AnimationDealerProps, ref: Ref<AnimationDealerRef>) => {
   const {
     points,
     onShowAnimationStart,
