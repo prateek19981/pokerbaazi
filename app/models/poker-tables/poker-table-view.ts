@@ -361,7 +361,7 @@ const pokerTableViewActions = self => {
       eventEmitter.on(eventType, params => callback(eventType, params))
     })
   }
-  const cleanEventHandler = callback => {
+  const cleanEventHandler = () => {
     eventEmitter.removeAllListeners()
   }
 
