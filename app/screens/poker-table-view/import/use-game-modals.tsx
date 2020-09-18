@@ -6,7 +6,7 @@ import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-ac
 import { PokerModalBuyIn } from '../../poker-modal-buy-in/poker-modal-buy-in'
 import { View } from 'react-native'
 import { Storage } from '@utils'
-import { PokerModalGameTableStats, PokerModalOpponent } from '@screens'
+import { PokerModalCommon, PokerModalGameTableStats, PokerModalOpponent } from '@screens'
 
 const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
 
@@ -64,17 +64,16 @@ export const useGameModals = function(ready, index) {
 
   useEffect(() => {
     if (isConnected && isInitialized && tableConnector) {
-      tableConnector
-        .on('showSpinner', userActionDataListener)
-        .on('winnerInfo', hideUserActions)
+      tableConnector.on('showSpinner', userActionDataListener).on('winnerInfo', hideUserActions)
     }
   }, [isConnected, isInitialized, tableConnector])
 
   useEffect(() => {
     return () => {
-      tableConnector && tableConnector
-        .removeListener('showSpinner', userActionDataListener)
-        .removeListener('winnerInfo', hideUserActions)
+      tableConnector &&
+        tableConnector
+          .removeListener('showSpinner', userActionDataListener)
+          .removeListener('winnerInfo', hideUserActions)
     }
   }, [])
 
@@ -86,6 +85,20 @@ export const useGameModals = function(ready, index) {
       <PokerModalPlayerAction ref={userActionMain} tableIndex={index} onRaisePress={showRaiseActions} />
 
       <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />
+
+      {/* <PokerModalCommon */}
+      {/*  visible={true} */}
+      {/*  showCommonPopup={{ */}
+      {/*    buttons: [ */}
+      {/*      { label: 'Top-up', handler: () => {} }, */}
+      {/*      { label: 'Buy chips', handler: () => {} }, */}
+      {/*      { label: 'Leave seat', handler: () => {} }, */}
+      {/*    ], */}
+      {/*    description: 'You need to add more chips to the table in order to continue.', */}
+      {/*    header: 'Rebuy', */}
+      {/*  }} */}
+      {/*  onCloseModal={() => {}} */}
+      {/* /> */}
     </>
   )
 

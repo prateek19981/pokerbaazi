@@ -50,7 +50,6 @@ export const useGameEvents = function(blocks, points, table) {
         //     blocks.dealCards.current && blocks.dealCards.current.removeCards(0, user.seatId)
         //   }
         // })
-
       } else if (event === 'betChips') {
         blocks.playerBadge.current && blocks.playerBadge.current.balance([params])
       } else if (event === 'showStaticBackCards') {
@@ -160,6 +159,9 @@ export const useGameEvents = function(blocks, points, table) {
         case 'revealCards':
           blocks.openCards.current.open(0, params.cards)
           break
+        // case 'showRebuy':
+        //   console.log('showRebuy', { params })
+        //   break
         default:
           break
       }
