@@ -95,7 +95,7 @@ export const useGameEvents = function(blocks, points, table) {
         blocks.winner.current && blocks.winner.current.start(time, params.winnerInfo)
         blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo)
       } else if (event === 'showSpinner') {
-        blocks.timing.current && blocks.timing.current.show(time, params.seatId, params.time)
+        blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
       } else if (event === 'stopSpinner') {
         blocks.timing.current && blocks.timing.current.hide()
       }
