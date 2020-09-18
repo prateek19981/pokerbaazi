@@ -2,26 +2,22 @@ import React, {
   forwardRef,
   memo,
   Ref,
-  useCallback,
-  useEffect,
   useImperativeHandle,
   useMemo,
   useRef,
   useState,
+  useCallback,
 } from 'react'
-import { Animated, GestureResponderEvent, ImageStyle, Text, TouchableOpacity } from 'react-native'
+import { Animated, ImageStyle, Easing, Text, TouchableOpacity } from 'react-native'
 
 import { colors, Icon } from '@theme'
-import { Device } from '@utils'
+import { Device, useRequestAnimationFrames, useAnimatedValue, timingAnimation } from '@utils'
 import { IconAvatar } from '@components'
-
 import { scaleAvatar, styles } from './block-player-image.styles'
-import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
+import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
 
 const sunFlare = require('./assets/sun-flare.png')
 const seat = require('./assets/seat.png')
-
-const isNumber = num => typeof num === 'number'
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
@@ -37,28 +33,6 @@ const getAvatarIcon = themeEngineObject => {
   return name
 }
 
-const { divide, add } = Animated
-interface UserInfo {
-  avatarId: number
-  avatarImage: string
-}
-
-interface PlayerBadgeRef {
-  setUser: (time: number, userInfo: UserInfo) => void
-  setStatus: (time: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
-}
-
-interface BlockPlayerImageRef {
-  setUser: (time: number, seatId: number, userInfo: UserInfo) => void
-  setStatus: (time: number, seatId: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
-}
-
-interface BlockPlayerImageProps {
-  ref: Ref<BlockPlayerImageRef>
-  points: PlayerPoints
-  onPress?: (seatId: number) => void
-}
-
 const invert = animatedValue =>
   animatedValue.interpolate({
     inputRange: [0, 1],
@@ -66,297 +40,293 @@ const invert = animatedValue =>
     extrapolate: 'clamp',
   })
 
-export const PlayerImage: React.FunctionComponent<{
-  ref: Ref<PlayerBadgeRef>
-  point: AnimatedPoint
-  onPress?: (event: GestureResponderEvent) => void
-}> = memo(
-  forwardRef((props, ref) => {
-    const { point, onPress } = props
-    const { x, y } = point
-    const [user, setUser] = useState(null)
+export const PlayerImage: React.FunctionComponent<any> = memo(props => {
+  const {
+    user,
+    onPress,
+    point,
+    status,
+    visible,
+    visibleAll
+  } = props
+  const anim = useMemo(() => {
+    const isVisible = Animated.multiply(visibleAll, visible).interpolate({
+      inputRange: [0, 0.01, 1],
+      outputRange: [0, 0.05, 1],
+    })
+    const transform = [{ translateX: point.x }, { translateY: point.y }]
 
-    const self = useRef({
-      prevStatus: 'none',
-    }).current
-
-    const animated = useRef({
-      value: new Animated.Value(0),
-      time: 0,
-    }).current
-
-    const statuses = useRef({
-      sitOut: new Animated.Value(0),
-      disconnected: new Animated.Value(0),
-      WaitForBB: new Animated.Value(0),
-      fold: new Animated.Value(0),
-      Reserved: new Animated.Value(0),
-    }).current
-
-    const setStatus = useCallback(
-      (time, newStatus) => {
-        if (self.prevStatus === newStatus) {
-          return
-        }
-
-        const statusValue = statuses[newStatus]
-        const prevStatusValue = statuses[self.prevStatus]
-
-        self.prevStatus = newStatus
-
-        if (isNumber(time)) {
-          const duration = time < 200 ? 200 - time : 0
-          const animations = []
-
-          if (statusValue) {
-            animations.push(
-              Animated.timing(statusValue, {
-                toValue: 1,
-                duration,
-                useNativeDriver: true,
-              }),
-            )
-          }
-
-          if (prevStatusValue) {
-            animations.push(
-              Animated.timing(prevStatusValue, {
-                toValue: 0,
-                duration,
-                useNativeDriver: true,
-              }),
-            )
-          }
-
-          Animated.parallel(animations).start()
-        } else {
-          statusValue.setValue(1)
-          if (prevStatusValue) {
-            prevStatusValue.setValue(0)
-          }
-        }
+    return {
+      visible: isVisible,
+      transform: {
+        transform,
       },
-      [self, statuses],
-    )
-
-    const toggleUser = useCallback(
-      newUser => {
-        const toValue = newUser ? 1 : 0
-
-        const removeUser = () => {
-          if (!newUser) {
-            setUser(newUser)
-          }
-        }
-
-        if (isNumber(animated.time)) {
-          const duration = animated.time < 100 ? 100 - animated.time : 0
-
-          Animated.timing(animated.value, {
-            toValue,
-            duration,
-            useNativeDriver: true,
-          }).start(removeUser)
-        } else {
-          animated.value.setValue(toValue)
-          removeUser()
-        }
-        animated.time = 0
-      },
-      [animated],
-    )
-
-    const onChangeUser = useCallback(
-      (time, newUser) => {
-        animated.time = time
-
-        if (!newUser) {
-          toggleUser(newUser)
-        } else {
-          setUser(newUser)
-        }
-      },
-      [animated, toggleUser],
-    )
-
-    useEffect(() => {
-      if (user) {
-        toggleUser(user)
-      }
-    }, [toggleUser, user])
-
-    useImperativeHandle(ref, () => ({
-      setUser: onChangeUser,
-      setStatus,
-    }))
-
-    const anim = useMemo(() => {
-      const visible = animated.value.interpolate({
-        inputRange: [0, 0.01, 1],
-        outputRange: [0, 0.05, 1],
-      })
-      const transform = [{ translateX: x }, { translateY: y }]
-
-      return {
-        visible,
-        transform: {
-          transform,
-        },
-        avatar: ({
-          transform,
-          opacity: Animated.multiply(
-            visible,
-            statuses.sitOut.interpolate({
+      avatar: ({
+        transform,
+        opacity: Animated.multiply(
+          isVisible,
+          status.sitOut.interpolate({
+            inputRange: [0, 1],
+            outputRange: [1, 0.5],
+            extrapolate: 'clamp',
+          }),
+        ),
+      } as unknown) as ImageStyle,
+      background: {
+        opacity: isVisible.interpolate({
+          inputRange: [0, 0.01, 1],
+          outputRange: [0, 0.05, 1],
+        }),
+        transform: [
+          ...transform,
+          {
+            scale: isVisible.interpolate({
               inputRange: [0, 1],
-              outputRange: [1, 0.5],
+              outputRange: [scaleAvatar, 1],
+            }),
+          },
+        ],
+      },
+      cross: {
+        opacity: invert(isVisible),
+        transform,
+      },
+      blackout: {
+        transform,
+        opacity: Animated.multiply(
+          visible,
+          Object.values(status)
+            .reduce((prev, c) => (prev ? Animated.add(prev, c) : c), null)
+            .interpolate({
+              inputRange: [0, 1],
+              outputRange: [0, 0.5],
               extrapolate: 'clamp',
             }),
-          ),
-        } as unknown) as ImageStyle,
-        background: {
-          opacity: animated.value.interpolate({
-            inputRange: [0, 0.01, 1],
-            outputRange: [0, 0.05, 1],
-          }),
-          transform: [
-            ...transform,
-            {
-              scale: animated.value.interpolate({
-                inputRange: [0, 1],
-                outputRange: [scaleAvatar, 1],
-              }),
-            },
-          ],
-        },
-        cross: {
-          opacity: invert(animated.value),
-          transform,
-        },
-        blackout: {
-          transform,
-          opacity: Animated.multiply(
-            visible,
-            Object.values(statuses)
-              .reduce((prev, c) => (prev ? add(prev, c) : c), null)
-              .interpolate({
-                inputRange: [0, 1],
-                outputRange: [0, 0.5],
-                extrapolate: 'clamp',
-              }),
-          ),
-        },
-      }
-    }, [animated.value, statuses, x, y])
+        ),
+      },
+    }
+  }, [point, status, visible, visibleAll])
 
-    const crossImage = useMemo(
-      () => (
-        <Animated.View style={[styles.Cross, anim.cross]}>
-          <Icon name={'addition'} size={18} color={colors.palette.whiteFF} />
-        </Animated.View>
-      ),
-      [anim.cross],
-    )
+  const onPressHandler = useCallback(() => {
+    onPress && onPress(user)
+  }, [onPress, user])
 
-    const backgroundImage = useMemo(
-      () => (
-        <Animated.Image
-          defaultSource={Device.isIOS ? sunFlare : null}
-          source={sunFlare}
-          style={[styles.Container, styles.AvatarContainer, anim.background]}
-        />
-      ),
-      [anim.background],
-    )
+  /* Render
+  ------------------------ */
+  const crossImage = useMemo(
+    () => (
+      <Animated.View style={[styles.Cross, anim.cross]}>
+        <Icon name={'addition'} size={18} color={colors.palette.whiteFF} />
+      </Animated.View>
+    ),
+    [anim.cross],
+  )
 
-    const blackout = useMemo(() => <Animated.View style={[styles.AvatarInner, styles.Blackout, anim.blackout]} />, [
-      anim.blackout,
-    ])
-
-    const restStatuses = useMemo(
-      () => (
-        <>
-          <Animated.View
-            style={[
-              styles.Container,
-              styles.StatusContainer,
-              anim.transform,
-              { opacity: Animated.multiply(anim.visible, statuses.sitOut) },
-            ]}
-          >
-            <Icon name={'table-sit-out-state'} size={22} color={colors.palette.white} style={styles.UserSitOut} />
-            <Text style={styles.Caption}>Sitting Out</Text>
-          </Animated.View>
-          <Animated.View
-            style={[
-              styles.Container,
-              styles.StatusContainer,
-              anim.transform,
-              { opacity: Animated.multiply(anim.visible, statuses.disconnected) },
-            ]}
-          >
-            <Icon name={'table-disconnected-state'} size={22} color={colors.palette.white} style={styles.UserSitOut} />
-            <Text style={styles.Caption}>Disconnect</Text>
-          </Animated.View>
-          <Animated.Text
-            style={[
-              styles.Caption,
-              styles.StatusWaitForBB,
-              anim.transform,
-              { opacity: Animated.multiply(anim.visible, statuses.WaitForBB) },
-            ]}
-          >
-            Wait For BB
-          </Animated.Text>
-        </>
-      ),
-      [anim.transform, anim.visible, statuses.WaitForBB, statuses.disconnected, statuses.sitOut],
-    )
-
-    return (
+  const backgroundImage = useMemo(
+    () => (
+      <Animated.Image
+        defaultSource={Device.isIOS ? sunFlare : null}
+        source={sunFlare}
+        style={[styles.Container, styles.AvatarContainer, anim.background]}
+      />
+    ),
+    [anim.background],
+  )
+  const blackout = useMemo(() => <Animated.View style={[styles.AvatarInner, styles.Blackout, anim.blackout]} />, [
+    anim.blackout,
+  ])
+  const statuses = useMemo(
+    () => (
       <>
-        {crossImage}
-        {backgroundImage}
-        <IconAvatar animated={true} icon={getAvatarIcon(user)} style={[styles.AvatarInner, anim.avatar]} />
-        {blackout}
-        {restStatuses}
-        <AnimatedTouchableOpacity
-          activeOpacity={1}
-          style={[styles.Container, styles.Touchable, anim.transform]}
-          onPress={onPress}
-        />
+        <Animated.View
+          style={[
+            styles.Container,
+            styles.StatusContainer,
+            anim.transform,
+            { opacity: Animated.multiply(anim.visible, status.sitOut) },
+          ]}
+        >
+          <Icon name={'table-sit-out-state'} size={22} color={colors.palette.white} style={styles.UserSitOut} />
+          <Text style={styles.Caption}>Sitting Out</Text>
+        </Animated.View>
+        <Animated.View
+          style={[
+            styles.Container,
+            styles.StatusContainer,
+            anim.transform,
+            { opacity: Animated.multiply(anim.visible, status.disconnected) },
+          ]}
+        >
+          <Icon name={'table-disconnected-state'} size={22} color={colors.palette.white} style={styles.UserSitOut} />
+          <Text style={styles.Caption}>Disconnect</Text>
+        </Animated.View>
+        <Animated.Text
+          style={[
+            styles.Caption,
+            styles.StatusWaitForBB,
+            anim.transform,
+            { opacity: Animated.multiply(anim.visible, status.WaitForBB) },
+          ]}
+        >
+          Wait For BB
+        </Animated.Text>
       </>
-    )
-  }),
-  () => true,
-)
+    ),
+    [anim.transform, anim.visible, status.WaitForBB, status.disconnected, status.sitOut],
+  )
+  return (
+    <>
+      {crossImage}
+      {backgroundImage}
+      <IconAvatar animated={true} icon={getAvatarIcon(user)} style={[styles.AvatarInner, anim.avatar]} />
+      {blackout}
+      {statuses}
+      <AnimatedTouchableOpacity
+        activeOpacity={1}
+        style={[styles.Container, styles.Touchable, anim.transform]}
+        onPress={onPressHandler}
+      />
+    </>
+  )
+})
 
 export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = memo(
   forwardRef((props: BlockPlayerImageProps, ref: Ref<BlockPlayerImageRef>) => {
-    const { points, onPress } = props
+    const {
+      points,
+      onPress,
+      onInitAnimationStart,
+      onInitAnimationEnd,
+      onStatusAnimationStart,
+      onStatusAnimationEnd,
+      onHideAnimationStart,
+      onHideAnimationEnd,
+      onShowAnimationStart,
+      onShowAnimationEnd,
+    } = props
+    const [users, setUsers] = useState([])
+    const animationRequests = useRequestAnimationFrames()
+    const visibleAll = useAnimatedValue(0)
 
-    const usersRef = useRef([])
-    const setRef = (ref, key) => {
-      usersRef.current[key] = ref
+    const metadate = useMemo(() => points.playerImages.map(point => {
+      const visible = new Animated.Value(0)
+      const status = {
+        sitOut: new Animated.Value(0),
+        disconnected: new Animated.Value(0),
+        WaitForBB: new Animated.Value(0),
+        fold: new Animated.Value(0),
+        Reserved: new Animated.Value(0),
+      }
+      return { point, visible, status, statusName: 'none' }
+    }), [points])
+
+    const status = (time, seatId, statusName) => {
+      const meta = metadate[seatId]
+      if (meta) {
+        if (meta.statusName === statusName) {
+          return
+        }
+        onStatusAnimationStart && onStatusAnimationStart()
+        const current = meta.status[statusName]
+        const prev = meta.status[meta.statusName]
+        meta.statusName = statusName
+        const animations = [
+          current !== undefined && timingAnimation(current, {
+            time,
+            duration: 200,
+            easing: Easing.linear,
+          }),
+          prev !== undefined && timingAnimation(prev, {
+            time,
+            up: false,
+            duration: 200,
+            easing: Easing.linear,
+          })
+        ]
+        animationRequests.create('status', () => {
+          Animated.parallel(animations).start(() => {
+            animationRequests.clear('status')
+            onStatusAnimationEnd && onStatusAnimationEnd()
+          })
+        })
+      }
     }
 
-    const setUser = (time, seatId, user) => {
-      usersRef.current[seatId] && usersRef.current[seatId].setUser(time, user)
+    const init = (time, userList = []) => {
+      const newUsers = [...users]
+      onInitAnimationStart && onInitAnimationStart()
+      userList.forEach(user => {
+        const meta = metadate[user.seatId]
+        if (meta) {
+          newUsers[user.seatId] = user
+          status(time, user.seatId, user.caption)
+          meta.visible.setValue(1)
+        }
+      })
+      setUsers(newUsers)
+      animationRequests.create('init', () => {
+        timingAnimation(visibleAll, {
+          time,
+          duration: 100
+        }).start(() => {
+          animationRequests.clear('init')
+          onInitAnimationEnd && onInitAnimationEnd()
+        })
+      })
     }
 
-    const setStatus = (time, seatId, status) => {
-      usersRef.current[seatId] && usersRef.current[seatId].setStatus(time, status)
+    const show = (time, user) => {
+      const newUsers = [...users]
+      const meta = metadate[user.seatId]
+      if (meta) {
+        onShowAnimationStart && onShowAnimationStart()
+        newUsers[user.seatId] = user
+        setUsers(newUsers)
+        animationRequests.create('show', () => {
+          timingAnimation(meta.visible, {
+            time,
+            duration: 200,
+          }).start(() => {
+            animationRequests.clear('show')
+            onShowAnimationEnd && onShowAnimationEnd()
+          })
+        })
+      }
     }
 
-    useImperativeHandle(ref, () => ({ setUser, setStatus }))
+    const hide = (time, seatId) => {
+      const newUsers = [...users]
+      const meta = metadate[seatId]
+      if (meta) {
+        onHideAnimationStart && onHideAnimationStart()
+        animationRequests.create('hide', () => {
+          timingAnimation(meta.visible, {
+            time,
+            up: false,
+            duration: 200,
+          }).start(() => {
+            newUsers[seatId] = undefined
+            setUsers(newUsers)
+            animationRequests.clear('hide')
+            onHideAnimationEnd && onHideAnimationEnd()
+          })
+        })
+      }
+    }
+
+    useImperativeHandle(ref, () => ({ init, show, hide, status }))
 
     return (
       <>
-        {points.playerImages.map((point, key) => (
+        {metadate.map((meta, key) => (
           <PlayerImage
+            visibleAll={visibleAll}
+            visible={meta.visible}
             key={`player-image-${key}`}
-            ref={ref => setRef(ref, key)}
-            point={point}
-            onPress={() => onPress && onPress(key)}
+            point={meta.point}
+            user={users[key]}
+            status={meta.status}
+            onPress={onPress}
           />
         ))}
       </>

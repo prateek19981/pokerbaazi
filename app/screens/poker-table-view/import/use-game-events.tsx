@@ -37,26 +37,22 @@ export const useGameEvents = function(blocks, points, table) {
       // block-winner:start(time, winners) - winnerInfo
       // block-winner:reset() - non-stop
 
-      // console.log(`Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+      console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
 
       const time = Date.now() - params.timestamp
       if (event === 'seatInfo') {
-        const seatInfoDataList = params.seatInfoDataList
+        const seatInfoDataList = Object.values(params.seatInfoDataList)
 
-        blocks.playerBadge.current && blocks.playerBadge.current.show(time, Object.values(seatInfoDataList))
-        Object.values(seatInfoDataList).forEach((user: any) => {
-          const status = user.caption
-          blocks.playerImage.current && blocks.playerImage.current.setUser(null, user.seatId, user)
-          blocks.playerImage.current.setStatus(null, user.seatId, status)
-
-          if (status === 'fold') {
-            blocks.dealCards.current && blocks.dealCards.current.removeCards(0, user.seatId)
-          }
-        })
+        blocks.playerBadge.current && blocks.playerBadge.current.init(time, seatInfoDataList)
+        blocks.playerImage.current && blocks.playerImage.current.init(time, seatInfoDataList)
+        // seatInfoDataList.forEach((user: any) => {
+        //   if (user.caption === 'fold') {
+        //     blocks.dealCards.current && blocks.dealCards.current.removeCards(0, user.seatId)
+        //   }
+        // })
 
       } else if (event === 'betChips') {
         blocks.playerBadge.current && blocks.playerBadge.current.balance([params])
-
       } else if (event === 'showStaticBackCards') {
         const duration = 200
         const cardsCount = params.seatIndices.length * params.numberOfCards
@@ -65,20 +61,17 @@ export const useGameEvents = function(blocks, points, table) {
         blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
       } else if (event === 'leaveSeat') {
         blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
-        blocks.playerImage.current && blocks.playerImage.current.setUser(0, params.seatId, null)
+        blocks.playerImage.current && blocks.playerImage.current.hide(time, params.seatId)
         blocks.playerBadge.current && blocks.playerBadge.current.hide(time, params.seatId)
       } else if (event === 'resetGameTable') {
         blocks.dealCards.current && blocks.dealCards.current.resetCards()
-        points.playerImages.forEach((_, seatId) => {
-          blocks.playerImage.current.setStatus(time, seatId, 'none')
-        })
       } else if (event === 'dealCards') {
         blocks.dealCards.current.dealCards(time, Array.from(params.seatIndices), params.numberOfCards)
       } else if (event === 'gameInitData') {
         blocks.dealer.current && blocks.dealer.current.show(time, params.dealerSeatId)
       } else if (event === 'userJoinGame') {
-        blocks.playerImage.current && blocks.playerImage.current.setUser(time, params.seatId, params)
-        blocks.playerBadge.current && blocks.playerBadge.current.show(time, [params])
+        blocks.playerImage.current && blocks.playerImage.current.show(time, params)
+        blocks.playerBadge.current && blocks.playerBadge.current.show(time, params)
       } else if (event === 'playerStateChange') {
         const getCaption = status => {
           if (status === 1) return 'WaitForBB'
@@ -89,13 +82,12 @@ export const useGameEvents = function(blocks, points, table) {
         }
 
         const status = getCaption(params.status)
-        blocks.playerImage.current && blocks.playerImage.current.setStatus(time, params.seatId, status)
+        blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, status)
         blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
       } else if (event === 'lastUserTurnDetails') {
-        // Doesn't match the documentation!
         blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, params.lastUserTurnAction)
         if (params.lastUserTurnAction === 'fold') {
-          blocks.playerImage.current && blocks.playerImage.current.setStatus(time, params.seatId, 'fold')
+          blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, 'fold')
           blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, 'fold')
           blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
         }
@@ -103,7 +95,6 @@ export const useGameEvents = function(blocks, points, table) {
         AudioPlayer.playSound('win').catch()
         blocks.winner.current && blocks.winner.current.start(time, params.winnerInfo)
         blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo)
-
       } else if (event === 'showSpinner') {
         blocks.timing.current && blocks.timing.current.show(time, params.seatId, params.time)
       } else if (event === 'stopSpinner') {
@@ -160,14 +151,14 @@ export const useGameEvents = function(blocks, points, table) {
               }
             })
 
-            blocks.openCards.current.highlightCards(0, bestHandCards)
+            blocks.openCards.current.highlight(0, bestHandCards)
           }
           break
         case 'staticTableCards':
-          blocks.openCards.current.openCards(0, params.cards)
+          blocks.openCards.current.open(0, params.cards)
           break
         case 'revealCards':
-          blocks.openCards.current.openCards(0, params.cards)
+          blocks.openCards.current.open(0, params.cards)
           break
         default:
           break

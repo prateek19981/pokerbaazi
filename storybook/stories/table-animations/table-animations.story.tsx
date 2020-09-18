@@ -157,20 +157,25 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
   }
 
-  const userHide = (time, seatId) => {
+  const userHide = (time) => {
     playerBadgeRef.current.hide(0, 1)
+    playerImageRef.current.hide(0, 1)
   }
-
-  const userShow = (time) => {
-    playerImageRef.current.setUser(time, 1, {
+  const userShow = () => {
+    const users = {
       seatId: 1,
-      userName: 'User',
+      userName: 'User Show',
       avatarId: 1325235,
       avatarImage: null,
       caption: 'call',
-      balance: 299,
-    })
-    playerBadgeRef.current.show(2828, [
+      balance: 300,
+    }
+    playerImageRef.current.show(0, users)
+    playerBadgeRef.current.show(0, users)
+  }
+
+  const userInit = () => {
+    const users = [
       {
         seatId: 1,
         userName: 'User',
@@ -195,7 +200,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         caption: 'call',
         balance: 299,
       }
-    ])
+    ]
+    playerImageRef.current.init(0, users)
+    playerBadgeRef.current.init(0, users)
   }
 
   const onChangeStatus = (time, seatId) => {
@@ -204,7 +211,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     if (index !== -1) {
       const nextIndex = index + 1 >= statuses.length ? 0 : index + 1
       const status = statuses[nextIndex]
-      playerImageRef.current.setStatus(time, seatId, status)
+      playerImageRef.current.status(time, seatId, status)
       playerBadgeRef.current.status(time, 1, status)
 
       const turn = status === 'fold' ? 'fold' : 'none'
@@ -221,8 +228,8 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       const turn = turns[nextIndex]
 
       const status = turn === 'fold' ? 'fold' : 'none'
-      playerImageRef.current.setStatus(time, seatId, status)
-      playerBadgeRef.current.turn(time, seatId, turn)
+      playerImageRef.current.status(time, seatId, status)
+      playerBadgeRef.current.turn(0, seatId, turn)
       self.turn = turn
     }
   }
@@ -248,12 +255,12 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <BlockPlayerImage
           ref={playerImageRef}
           points={points}
-          onPress={(seatId) => onChangeUser(0, seatId, userInfo)}
+          onPress={(user) => console.log(user)}
         />
         <BlockPlayerBadge
           ref={playerBadgeRef}
           points={points}
-          onPress={(user) => userHide(0, user.seatId)}
+          onPress={(user) => console.log(user)}
         />
         <BlockTiming
           ref={spinnerRef}
@@ -421,28 +428,28 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="Flop"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.openCards(0, cardsArr.slice(0, 3))}
+                onPress={() => cardsBetRef.current.open(0, cardsArr.slice(0, 3))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="Turn"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.openCards(0, cardsArr.slice(0, 4))}
+                onPress={() => cardsBetRef.current.open(0, cardsArr.slice(0, 4))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="River"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.openCards(0, cardsArr)}
+                onPress={() => cardsBetRef.current.open(0, cardsArr)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="Highlight"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.highlightCards(0, cardsArr.slice(1, 3))}
+                onPress={() => cardsBetRef.current.highlight(0, cardsArr.slice(1, 3))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
@@ -476,28 +483,35 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             <View style={styles.Column}>
               <Button
                 title="Toggle Status"
-                onPress={() => onChangeStatus(0, 4)}
+                onPress={() => onChangeStatus(0, 1)}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="Toggle Action"
-                onPress={() => onChangeTurn(0, 4)}
+                onPress={() => onChangeTurn(0, 1)}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="Take Seat"
-                onPress={() => userShow(0)}
+                onPress={() => userInit()}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="Leave Seat"
-                onPress={() => userHide(0, 4)}
+                onPress={() => userHide(0)}
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="show"
+                onPress={() => userShow()}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}

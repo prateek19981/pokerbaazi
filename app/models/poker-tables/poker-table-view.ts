@@ -1,4 +1,4 @@
-import { destroy, detach, flow, getParent, Instance, types } from 'mobx-state-tree'
+import { flow, getParent, Instance, types } from 'mobx-state-tree'
 import { PokerTableViewRoomConfigModel } from './poker-table-view-room-config'
 import { PokerTableViewUserProfitDetailsModel } from './poker-table-view-user-profit-details'
 import { PokerTableViewUserGameStatisticsDetailsModel } from './poker-table-view-user-game-statistics'
@@ -63,7 +63,9 @@ const pokerTableViewActions = self => {
       self.isSeated = false
       self.seatId = -1
     }
-    self.seatInfoDataList = Object.values(self.seatInfoDataList).filter((seat: any) => seat.seatId !== data.seatId)
+    const seatInfoDataList = self.seatInfoDataList
+    delete seatInfoDataList[data.seatId]
+    self.seatInfoDataList = seatInfoDataList
   }
 
   const onJoinSeat = data => {

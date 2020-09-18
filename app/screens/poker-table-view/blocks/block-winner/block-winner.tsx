@@ -1,9 +1,9 @@
 import * as React from 'react'
-import { forwardRef, memo, useImperativeHandle, useMemo, useState } from 'react'
+import { forwardRef, memo, useImperativeHandle, useMemo, Ref } from 'react'
 import { Animated, Image, TextInput } from 'react-native'
-import BlockWinnerProps from './block-winner.props'
+import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
-import { easing, hash } from '@utils'
+import { easing, hash, timingAnimation, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 import images from './block-winner.images'
 
 const MIN_RANGE = 0
@@ -28,8 +28,8 @@ function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentCl
 const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
 
 const Winner: React.FunctionComponent<any> = memo((props) => {
-  const { particleCount = DEFAULT_PARTICLE_COUNT, visible, amount, point } = props
-
+  const { particleCount = DEFAULT_PARTICLE_COUNT, visible, amount, progress, point } = props
+  const timeline = useMemo(() => Animated.multiply(MAX_RANGE, Animated.multiply(progress, visible)), [progress, visible])
   const {
     streaksBottomRotate,
     streaksTopScale,
@@ -38,31 +38,31 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
     fadeInParticles,
     scale,
   } = useMemo(() => ({
-    streaksBottomRotate: visible.interpolate({
+    streaksBottomRotate: timeline.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE],
       outputRange: ['0deg', '-50deg'],
     }),
-    streaksTopScale: visible.interpolate({
+    streaksTopScale: timeline.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [0, 0.9, 1, 0.9, 1.15, 0],
     }),
-    streaksBottomScale: visible.interpolate({
+    streaksBottomScale: timeline.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [1, 0.9, 1.15, 1.1, 0.9, 1],
     }),
-    fadeIn: visible.interpolate({
+    fadeIn: timeline.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [0, 1, 1, 0]
     }),
-    fadeInParticles: visible.interpolate({
+    fadeInParticles: timeline.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [0, 1, 1, 0]
     }),
-    scale: visible.interpolate({
+    scale: timeline.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [0.7, 1, 1, 0.7]
     })
-  }), [visible])
+  }), [timeline])
 
   const particles = useMemo(() => {
     const result = []
@@ -80,7 +80,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
       const endX = Math.cos(particleAngle) * particleMaxRadius + randomDeviation
       const endY = Math.sin(particleAngle) * particleMaxRadius + randomDeviation
 
-      const particlePosition = Animated.modulo(Animated.diffClamp(Animated.subtract(visible, particleDelay), MIN_RANGE, MAX_RANGE),
+      const particlePosition = Animated.modulo(Animated.diffClamp(Animated.subtract(timeline, particleDelay), MIN_RANGE, MAX_RANGE),
         particleInterval)
       const particlePositionX = particlePosition.interpolate({
         inputRange: [0, particleInterval],
@@ -124,10 +124,10 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
       ]} source={particleImage} />)
     }
     return result
-  }, [visible, fadeInParticles, particleCount, point.x, point.y])
+  }, [particleCount, timeline, point.x, point.y, fadeInParticles])
 
   const textAnimatedStyles = useMemo(() => {
-    const animatedValue = easing.outCubic(visible.interpolate({
+    const animatedValue = easing.outCubic(timeline.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [0, 1, 1, 0],
       extrapolate: 'clamp'
@@ -139,7 +139,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
       { scale: animatedValue },
       { translateY }
     ]
-  }, [visible])
+  }, [timeline])
 
   const background = useMemo(() => {
     return (
@@ -223,13 +223,14 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
   )
 })
 
-export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwardRef((props, ref) => {
+export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwardRef((props: BlockWinnerProps, ref: Ref<BlockWinnerRef>) => {
   const {
     points,
     onStartAnimationStart,
     onStartAnimationEnd,
   } = props
-
+  const progress = useAnimatedValue(0)
+  const animationRequests = useRequestAnimationFrames()
   const metadata = useMemo(() => points.winner.map(
     (point, id) => ({
       id,
@@ -238,9 +239,10 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
       amount: {
         current: null
       }
-    })), [points.winner])
+    })), [points])
 
   const reset = () => {
+    progress.setValue(0)
     metadata.forEach((meta) => {
       if (meta.visible) {
         meta.visible.stopAnimation()
@@ -252,7 +254,6 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
   }
 
   const start = (time, winners) => {
-    const anims = []
     onStartAnimationStart && onStartAnimationStart()
     winners.forEach((winner, index) => {
       const meta = metadata[index]
@@ -260,21 +261,20 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
         points.shiftPoint(winner.seatId, meta.point)
         meta.amount.current &&
         meta.amount.current.setNativeProps({ text: `${winner.profit}` })
-        if (time < DURATION) {
-          meta.visible.setValue(MAX_RANGE * (time / DURATION))
-          anims.push(
-            Animated.timing(meta.visible, {
-              toValue: MAX_RANGE,
-              duration: Math.max(DURATION - time, 0),
-              useNativeDriver: true,
-            }),
-          )
-        }
+        meta.visible.setValue(1)
       }
     })
-    requestAnimationFrame(() => {
-      Animated.parallel(anims)
-        .start(() => onStartAnimationEnd && onStartAnimationEnd())
+
+    animationRequests.create('start', () => {
+      timingAnimation(progress, {
+        time,
+        duration: DURATION,
+        break: true
+      }).start(({ finished }) => {
+        animationRequests.clear('start')
+        onStartAnimationEnd && onStartAnimationEnd()
+        finished && reset()
+      })
     })
   }
 
@@ -284,6 +284,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
     <Winner
       key={meta.id}
       point={meta.point}
+      progress={progress}
       visible={meta.visible}
       amount={meta.amount}
     />

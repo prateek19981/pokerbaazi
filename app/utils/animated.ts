@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef } from 'react'
 import { Animated } from 'react-native'
 
 const {
@@ -84,37 +85,111 @@ export const easing = {
     animatedValue.interpolate(easeOutCubicInterpolations)
 }
 
+const isUndefined = val => val === undefined
+const isNumber = num => typeof num === 'number'
+
+export const useRequestAnimationFrames = () => {
+  const requests = useRef({}).current
+
+  useEffect(() => {
+    return () => {
+      const arrRequests = Object.keys(requests)
+
+      if (arrRequests.length) {
+        arrRequests.forEach(key => {
+          cancelAnimationFrame(requests[key])
+        })
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const clear = useCallback(name => {
+    if (requests[name]) {
+      cancelAnimationFrame(requests[name])
+      requests[name] = null
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const create = useCallback((name, cb) => {
+    requests[name] = requestAnimationFrame(cb)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  return {
+    clear,
+    create,
+  }
+}
+
+export const useAnimatedValue = initialValue => {
+  const ref = useRef(null)
+  if (ref.current === null) {
+    ref.current = new Animated.Value(initialValue)
+  }
+  return ref.current
+}
+
 interface TimingAnimationConfig {
-  time: number,
-  toValue: number;
+  time?: number | null,
+  toValue?: number;
   duration: number;
   delay?: number;
   isInteraction?: boolean;
   easing?: (value: number) => number;
   useNativeDriver?: boolean;
+  break?: boolean;
+  up?: boolean;
 }
 
-const isUndefined = val => val === undefined
-
-export const timing = (
+export const timingAnimation = (
   value: Animated.Value,
   config: TimingAnimationConfig
 ) => {
+  if (isUndefined(config.time)) {
+    config.time = 0
+  }
+  if (isUndefined(config.up)) {
+    config.up = !(config.toValue && config.toValue === 0)
+  }
+  if (isUndefined(config.toValue)) {
+    config.toValue = config.up ? 1 : 0
+  }
   if (isUndefined(config.useNativeDriver)) {
     config.useNativeDriver = true
   }
+  if (isUndefined(config.useNativeDriver)) {
+    config.useNativeDriver = true
+  }
+  if (isUndefined(config.break)) {
+    config.break = false
+  }
 
-  if (config.time < config.duration) {
+  if (isNumber(config.time) && config.time < config.duration) {
     if (config.time > 0) {
-      value.setValue(config.time / config.duration)
+      const passed = (config.time / config.duration)
+      const start = config.up ? passed : (1 - passed)
+      value.setValue(start)
     }
+
     config.duration = config.duration - config.time
-    return Animated.timing(value, config)
+    return Animated.timing(value, {
+      toValue: config.toValue,
+      duration: config.duration,
+      delay: config.delay,
+      easing: config.easing,
+      isInteraction: config.isInteraction,
+      useNativeDriver: config.useNativeDriver,
+    })
   } else {
     return {
       stop() {},
       start (callback?: ({ finished: boolean }) => void) {
-        value.setValue(config.toValue)
+        if (!config.break) {
+          value.setValue(config.toValue)
+        }
         // eslint-disable-next-line standard/no-callback-literal
         callback && callback({ finished: true })
       }

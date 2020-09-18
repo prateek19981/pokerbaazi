@@ -2,23 +2,12 @@ import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } fr
 import { Animated } from 'react-native'
 import images from './assets'
 import { styles } from './block-dealer.styles'
-import { PlayerPoints } from '../../import/use-game-points'
-
-interface AnimationDealerProps {
-  ref?: Ref<{
-    show: (time: number, seat: number) => void
-    hide: (time: number, callback: any) => void
-  }>,
-  points: PlayerPoints
-  onShowAnimationStart?: () => void
-  onShowAnimationEnd?: () => void
-  onHideAnimationStart?: () => void
-  onHideAnimationEnd?: () => void
-}
+import { AnimationDealerProps, AnimationDealerRef } from './block-dealer.props'
+import { useRequestAnimationFrames, useAnimatedValue } from '@utils'
 
 const DURATION = 200
 
-export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(forwardRef((props: AnimationDealerProps, ref) => {
+export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(forwardRef((props: AnimationDealerProps, ref: Ref<AnimationDealerRef>) => {
   const {
     points,
     onShowAnimationStart,
@@ -27,7 +16,8 @@ export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(f
     onHideAnimationEnd,
   } = props
   const toggleRef = useRef(0)
-  const { current: dealer } = useRef<Animated.Value>(new Animated.Value(0))
+  const dealer = useAnimatedValue(0)
+  const animationRequests = useRequestAnimationFrames()
 
   const opacitys = useMemo(() => {
     return [
@@ -43,18 +33,20 @@ export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(f
   }, [dealer])
 
   const show = (time, seatId) => {
-    const toggle = (toggleRef.current && 3 - toggleRef.current) || 1
     toggleRef.current = (toggleRef.current && 3 - toggleRef.current) || 1
-    points.shiftPoint(seatId, points.dealer[toggle - 1])
+    points.shiftPoint(seatId, points.dealer[toggleRef.current - 1])
     onShowAnimationStart && onShowAnimationStart()
     if (time < DURATION) {
-      requestAnimationFrame(() => {
-        dealer.setValue(toggle - (1 - (time / DURATION)))
+      animationRequests.create('show', () => {
+        dealer.setValue(toggleRef.current - (1 - (time / DURATION)))
         Animated.timing(dealer, {
           toValue: toggleRef.current,
           duration: DURATION - time,
           useNativeDriver: true,
-        }).start(() => onShowAnimationEnd && onShowAnimationEnd())
+        }).start(() => {
+          animationRequests.clear('status')
+          onShowAnimationEnd && onShowAnimationEnd()
+        })
       })
     } else {
       dealer.setValue(toggleRef.current)
@@ -66,13 +58,16 @@ export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(f
     onHideAnimationStart && onHideAnimationStart()
     if (time < DURATION) {
       if (toggleRef.current !== toggle) {
-        requestAnimationFrame(() => {
+        animationRequests.create('hide', () => {
           dealer.setValue(toggle <= 1 ? (time / DURATION) : (toggle - (1 - (time / DURATION))))
           Animated.timing(dealer, {
             toValue: toggle,
             duration: DURATION - time,
             useNativeDriver: true,
-          }).start(() => onHideAnimationEnd && onHideAnimationEnd())
+          }).start(() => {
+            animationRequests.clear('status')
+            onHideAnimationEnd && onHideAnimationEnd()
+          })
         })
       }
     } else {
