@@ -12,7 +12,7 @@ import {
   BlockTiming,
   BlockWinner,
 } from '../../../app/screens/poker-table-view/blocks'
-import { setSeats, useGamePoints } from '../../../app/screens/poker-table-view/import/use-game-points'
+import { useGamePoints } from '../../../app/screens/poker-table-view/import/use-game-points'
 
 import { styles } from './table-animations.styles'
 import { Device } from '@utils'
