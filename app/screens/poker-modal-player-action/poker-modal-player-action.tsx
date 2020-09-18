@@ -5,98 +5,101 @@ import { ModalTablePlayerActionProps } from './poker-modal-player-action.props'
 import { useStores } from '@models'
 import { Button } from 'react-native-elements'
 
-export const PokerModalPlayerAction: React.FunctionComponent<ModalTablePlayerActionProps> = memo(forwardRef((props, ref) => {
-  const { tableIndex, onRaisePress } = props
-  const store = useStores()
-  const gameTable = store.PokerTableMain.openTablesCount > tableIndex && store.PokerTableMain.getTable(tableIndex)
-  const opacity = useRef(new Animated.Value(0)).current
-  const [isHidden, setIsHidden] = useState(false)
-  const [actionData, setActionData] = useState<any>(null)
+export const PokerModalPlayerAction: React.FunctionComponent<ModalTablePlayerActionProps> = memo(
+  forwardRef((props, ref) => {
+    const { tableIndex, onRaisePress } = props
+    const store = useStores()
+    const gameTable = store.PokerTableMain.openTablesCount > tableIndex && store.PokerTableMain.getTable(tableIndex)
+    const opacity = useRef(new Animated.Value(0)).current
+    const [isHidden, setIsHidden] = useState(false)
+    const [actionData, setActionData] = useState<any>(null)
 
-  const start = useCallback(
-    (show: boolean) => {
-      if (show) {
-        setIsHidden(false)
-      }
-      Animated.timing(opacity, {
-        toValue: show ? 1 : 0,
-        duration: 50,
-        easing: Easing.inOut(Easing.ease),
-        useNativeDriver: true,
-      }).start(() => {
-        if (!show) {
-          setIsHidden(true)
-          setActionData(null)
+    const start = useCallback(
+      (show: boolean) => {
+        if (show) {
+          setIsHidden(false)
         }
-      })
-    },
-    [opacity],
-  )
+        Animated.timing(opacity, {
+          toValue: show ? 1 : 0,
+          duration: 50,
+          easing: Easing.inOut(Easing.ease),
+          useNativeDriver: true,
+        }).start(() => {
+          if (!show) {
+            setIsHidden(true)
+            setActionData(null)
+          }
+        })
+      },
+      [opacity],
+    )
 
-  const setData = useCallback((callAmount, check, fold, raised) => {
-    setActionData({ callAmount, check, fold, raised })
-  }, [])
+    const setData = useCallback((callAmount, check, fold, raised) => {
+      setActionData({ callAmount, check, fold, raised })
+    }, [])
 
-  useImperativeHandle(ref, () => ({ start, setData }))
+    useImperativeHandle(ref, () => ({ start, setData }))
 
-  const onFoldPress = async () => {
-    start(false)
-    await gameTable.gameFoldAction()
-  }
+    const onFoldPress = async () => {
+      start(false)
+      await gameTable.gameFoldAction()
+    }
 
-  const onCallPress = async () => {
-    start(false)
-    await gameTable.gameCallAction()
-  }
+    const onCallPress = async () => {
+      start(false)
+      await gameTable.gameCallAction()
+    }
 
-  const onCheckPress = async () => {
-    start(false)
-    await gameTable.gameCheckAction()
-  }
-  if (!actionData) return null
+    const onCheckPress = async () => {
+      start(false)
+      await gameTable.gameCheckAction()
+    }
 
-  return (
-    <View style={[styles.Container, isHidden && { display: 'none' }]}>
-      <Animated.View style={[styles.ButtonContainer, { opacity }]}>
-        <View style={styles.ButtonSubContainer}>
-          {actionData.fold ? (
+    if (!actionData) return null
+
+    return (
+      <View style={[styles.Container, isHidden && { display: 'none' }]}>
+        <Animated.View style={[styles.ButtonContainer, { opacity }]}>
+          <View style={styles.ButtonSubContainer}>
+            {actionData.fold ? (
+              <Button
+                title="Fold"
+                containerStyle={styles.ButtonCommon}
+                buttonStyle={styles.ButtonFold}
+                titleStyle={styles.TableButtonTitle}
+                onPress={onFoldPress}
+              />
+            ) : null}
+            {actionData.callAmount ? (
+              <Button
+                title={`Call ${actionData.callAmount}`}
+                containerStyle={styles.ButtonCommon}
+                buttonStyle={styles.ButtonCall}
+                titleStyle={styles.TableButtonTitle}
+                onPress={onCallPress}
+              />
+            ) : null}
+            {actionData.check ? (
+              <Button
+                title={`Check`}
+                containerStyle={styles.ButtonCommon}
+                buttonStyle={styles.ButtonCall}
+                titleStyle={styles.TableButtonTitle}
+                onPress={onCheckPress}
+              />
+            ) : null}
+          </View>
+          {actionData.raised ? (
             <Button
-              title="Fold"
+              title="Raise"
               containerStyle={styles.ButtonCommon}
-              buttonStyle={styles.ButtonFold}
+              buttonStyle={styles.ButtonRaise}
               titleStyle={styles.TableButtonTitle}
-              onPress={onFoldPress}
+              onPress={onRaisePress}
             />
           ) : null}
-          {actionData.callAmount ? (
-            <Button
-              title={`Call ${actionData.callAmount}`}
-              containerStyle={styles.ButtonCommon}
-              buttonStyle={styles.ButtonCall}
-              titleStyle={styles.TableButtonTitle}
-              onPress={onCallPress}
-            />
-          ) : null}
-          {actionData.check ? (
-            <Button
-              title={`Check`}
-              containerStyle={styles.ButtonCommon}
-              buttonStyle={styles.ButtonCall}
-              titleStyle={styles.TableButtonTitle}
-              onPress={onCheckPress}
-            />
-          ) : null}
-        </View>
-        {actionData.raised ? (
-          <Button
-            title="Raise"
-            containerStyle={styles.ButtonCommon}
-            buttonStyle={styles.ButtonRaise}
-            titleStyle={styles.TableButtonTitle}
-            onPress={onRaisePress}
-          />
-        ) : null}
-      </Animated.View>
-    </View>
-  )
-}))
+        </Animated.View>
+      </View>
+    )
+  }),
+)

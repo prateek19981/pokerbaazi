@@ -4,10 +4,10 @@ export interface ModalCommonProps {
    */
   showButtons?: Array<string>
 
-  /**
-   * Visibility of popup.
-   */
-  visible: boolean
+  // /**
+  //  * Visibility of popup.
+  //  */
+  // visible: boolean
 
   /**
    * Function for text and button handler with label.

@@ -1,37 +1,5 @@
 import * as util from '../../utils/util-functions'
 
-function getTableChips(response) {
-  if (!response) {
-    return []
-  }
-
-  const blindsSeatId: any = []
-  const bbId: any = {}
-  const sbId: any = {}
-
-  if (response.details) {
-    for (const values in Object.values(response.details)) {
-      if (response.details[values].sb === true) {
-        sbId.seatId = Number(response.details[values].tableIndex)
-        sbId.amount = Number(response.details[values].betAmount)
-        blindsSeatId.push(sbId)
-      }
-
-      if (response.details[values].bb === true) {
-        bbId.seatId = Number(response.details[values].tableIndex)
-        bbId.amount = Number(response.details[values].betAmount)
-        blindsSeatId.push(bbId)
-      }
-    }
-  } else {
-    sbId.seatId = null
-    sbId.amount = 0
-    bbId.seatId = null
-    bbId.amount = 0
-  }
-  return blindsSeatId
-}
-
 const getNumberOfCards = (gameType: number) => {
   switch (gameType) {
     case 1:
@@ -53,7 +21,7 @@ const getSeatIndices = res => {
   return { seatIndices: indices, numberOfCards: getNumberOfCards(1) }
 }
 
-export function getInitData(response) {
+function getInitData(response) {
   if (!response) return {}
 
   const res: any = {}
@@ -103,11 +71,11 @@ export default {
       mobxEventName: 'totalPotInfo',
     },
     {
-      processMethod: getTableChips,
+      processMethod: util.getTableChips,
       mobxEventName: 'tableChips',
     },
     {
-      processMethod: flopValueHandler,
+      processMethod: util.flopValueHandler,
       mobxEventName: 'flopValue',
     },
   ],

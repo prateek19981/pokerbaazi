@@ -68,7 +68,7 @@ const pokerTableViewActions = self => {
       self.isSeated = false
       self.seatId = -1
     }
-    const seatInfoDataList = self.seatInfoDataList
+    const seatInfoDataList = { ...self.seatInfoDataList }
     delete seatInfoDataList[data.seatId]
     self.seatInfoDataList = seatInfoDataList
   }
@@ -100,7 +100,7 @@ const pokerTableViewActions = self => {
     })
 
     tableConnector.on('leaveSeat', self.onLeaveSeat)
-    tableConnector.on('joinGame', self.onJoinSeat)
+    tableConnector.on('userJoinGame', self.onJoinSeat)
 
     tableConnector.on('disconnect', () => {
       self.isConnected && self.setConnected(false)

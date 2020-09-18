@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 24,
   },
 
-  OkButtonContainer: {
+  buttonContainer: {
     backgroundColor: colors.palette.black46,
     // flex: 1,
     // borderRadius: 5,

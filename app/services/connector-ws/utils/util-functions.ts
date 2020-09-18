@@ -63,7 +63,7 @@ export const getSeatInfo = response => {
     return 'none'
   }
 
-  for (const user in Object.values(response)) {
+  for (const user in response) {
     const seatId = Number(response[user].tableIndex)
 
     if (seatId === -1) continue
@@ -82,6 +82,42 @@ export const getSeatInfo = response => {
   }
 
   return { seatInfoDataList: seatInfo }
+}
+
+export function getTableChips(response) {
+  if (!response) {
+    return []
+  }
+
+  const blindsSeatId: any = []
+  const bbId: any = {}
+  const sbId: any = {}
+
+  if (response.details) {
+    for (const values in Object.values(response.details)) {
+      if (response.details[values].sb === true) {
+        sbId.seatId = Number(response.details[values].tableIndex)
+        sbId.amount = Number(response.details[values].betAmount)
+        blindsSeatId.push(sbId)
+      }
+
+      if (response.details[values].bb === true) {
+        bbId.seatId = Number(response.details[values].tableIndex)
+        bbId.amount = Number(response.details[values].betAmount)
+        blindsSeatId.push(bbId)
+      }
+    }
+  } else {
+    sbId.seatId = null
+    sbId.amount = 0
+    bbId.seatId = null
+    bbId.amount = 0
+  }
+  return blindsSeatId
+}
+
+export const flopValueHandler = response => {
+  return { flopValue: 'preFlop' }
 }
 
 export function getTotalPotInfo(response) {
