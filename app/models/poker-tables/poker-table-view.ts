@@ -20,7 +20,7 @@ import { withRootStore } from '../extensions/with-root-store'
 // TODO BJ: Make sure every animation has it's separate duration (in a table).
 //   If we don't, then our queue animation expiration will introduce inconsistencies.
 //   Keep all animation durations in a single place (maybe export from animation components).
-const EVENT_MAX_AGE = 50000 // In miliseconds
+const EVENT_MAX_AGE = 5000 // In miliseconds
 
 const pokerTableViewActions = self => {
   let tableConnector: TableConnector
@@ -281,19 +281,25 @@ const pokerTableViewActions = self => {
   }
 
   const getEventQueue = () => {
-    const currentTime = new Date().getTime()
-    return self.eventQueue.filter(event => currentTime - event.eventData.timestamp < EVENT_MAX_AGE)
+    const currentTime = Date.now()
+    return self.eventQueue.map(event => ({
+      ...event,
+      eventData: {
+        ...event.eventData,
+        timestamp: currentTime - event.eventData.timestamp < EVENT_MAX_AGE ? event.eventData.timestamp : null
+      }
+    }))
   }
 
   const addEventToQueue = (eventType: string, eventData?: any) => {
-    self.eventQueue = self.getEventQueue()
-    eventData.timestamp = new Date().getTime()
+    eventData.timestamp = Date.now()
     self.eventQueue.push({ eventType, eventData })
   }
 
   const executeEventQueue = () => {
-    if (!self.shouldQueueEvents && self.isSeatInfoReceived) {
+    if (self.isTableReady && !self.shouldQueueEvents && self.isSeatInfoReceived) {
       // console.log('/*********************************************/')
+      // console.log(Date.now())
       // console.log(`Event Queue [${self.roomId}]=> `, JSON.stringify(getEventQueue()))
       // console.log('/*********************************************/')
       getEventQueue().forEach(event => {
@@ -311,12 +317,16 @@ const pokerTableViewActions = self => {
     if (self.tableConnector.listeners('lastUserTurnDetails').length === 0) {
       const eventHandler = data => {
         data.timestamp = new Date().getTime()
-        if (self.shouldQueueEvents || !self.isSeatInfoReceived) {
+        if (self.shouldQueueEvents || !self.isTableReady || !self.isSeatInfoReceived) {
+          // console.log('/*****************************ADDED TO EVENT QUEUE*****************************************/')
+          // console.log(data.eventType, JSON.stringify(data))
           self.addEventToQueue(data.eventType, data)
           if (data.eventType === 'seatInfo') {
             self.setSeatInfoReceived(true)
           }
         } else {
+          // console.log('/*****************************EVENT EMIT*****************************************/')
+          // console.log(data.eventType, JSON.stringify(data))
           eventEmitter.emit(data.eventType, data)
         }
       }
