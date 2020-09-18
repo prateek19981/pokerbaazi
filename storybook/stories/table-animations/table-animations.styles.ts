@@ -1,10 +1,11 @@
-import { StyleSheet } from 'react-native'
+import { ImageStyle, StyleSheet } from 'react-native'
 import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    borderBottomColor: colors.palette.black1A,
+    backgroundColor: colors.palette.black1A,
+    borderBottomColor: colors.palette.cyan01,
     borderBottomWidth: 1,
   },
   Content: {
@@ -22,6 +23,10 @@ export const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: colors.palette.black
   },
+  TableBackground: {
+    width: '100%',
+    height: '100%',
+  } as ImageStyle,
   Button: {
     paddingTop: 2,
     paddingBottom: 2,
