@@ -20,7 +20,7 @@ export interface AnimatedPlayerBadgeRef {
 export interface AnimationPlayerBadgeProps {
     ref: Ref<AnimatedPlayerBadgeRef>
     points: PlayerPoints
-    onPress?: (userInfo: UserInfo) => void
+    onPress?: (seatId: number) => void
     onInitAnimationStart?: () => void
     onInitAnimationEnd?: () => void
     onTurnAnimationStart?: () => void

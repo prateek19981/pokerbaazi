@@ -43,6 +43,7 @@ const invert = animatedValue =>
 export const PlayerImage: React.FunctionComponent<any> = memo(props => {
   const {
     user,
+    seatId,
     onPress,
     point,
     status,
@@ -108,8 +109,8 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
   }, [point, status, visible, visibleAll])
 
   const onPressHandler = useCallback(() => {
-    onPress && onPress(user)
-  }, [onPress, user])
+    onPress && onPress(seatId)
+  }, [onPress, seatId])
 
   /* Render
   ------------------------ */
@@ -320,6 +321,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       <>
         {metadate.map((meta, key) => (
           <PlayerImage
+            seatId={key}
             visibleAll={visibleAll}
             visible={meta.visible}
             key={`player-image-${key}`}
