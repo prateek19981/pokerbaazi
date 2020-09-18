@@ -1,4 +1,4 @@
-import { splitCardsUtil } from '../../utils/util-functions'
+import * as util from '../../utils/util-functions'
 
 function getInitData(response) {
   if (!response.details) {
@@ -12,7 +12,6 @@ function getInitData(response) {
   }
 
   const res: any = {}
-  // res.straddleSeatId = -1
 
   for (const entries in Object.keys(response.details)) {
     if (response.details[entries].d === true) {
@@ -30,6 +29,7 @@ function getInitData(response) {
   }
   res.isPlaying = true
 
+  console.log(res)
   return res
 }
 
@@ -52,7 +52,7 @@ const getSeatIndices = res => {
   for (const values in Object.values(res.details)) {
     indices.push(Number(res.details[values].tableIndex))
     if (res.playing) {
-      const userCards = splitCardsUtil(res.details[values].playersCards)
+      const userCards = util.splitCardsUtil(res.details[values].playersCards)
       if (userCards[0] !== 'CB') {
         cards = userCards
         seatId = res.details[values].tableIndex
@@ -63,10 +63,6 @@ const getSeatIndices = res => {
   return { seatIndices: indices, numberOfCards: getNumberOfCards(1), userCards: cards, currentUserSeatId: seatId }
 }
 
-const getFlopValue = () => {
-  return { flopValue: 'preFlop' }
-}
-
 const getTotalPotInfo = response => {
   return { totalPotAmount: response.totalPotAmount }
 }
@@ -74,6 +70,10 @@ const getTotalPotInfo = response => {
 export default {
   triggerAction: 'StartGameResponse',
   responseHandlers: [
+    {
+      processMethod: util.getSeatInfo,
+      mobxEventName: 'seatInfo',
+    },
     {
       processMethod: getInitData,
       mobxEventName: 'gameInitData',
@@ -83,12 +83,16 @@ export default {
       mobxEventName: 'dealCards',
     },
     {
-      processMethod: getFlopValue,
-      mobxEventName: 'flopValue',
-    },
-    {
       processMethod: getTotalPotInfo,
       mobxEventName: 'totalPotInfo',
+    },
+    {
+      processMethod: util.getTableChips,
+      mobxEventName: 'tableChips',
+    },
+    {
+      processMethod: util.flopValueHandler,
+      mobxEventName: 'flopValue',
     },
   ],
 }

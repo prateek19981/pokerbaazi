@@ -1,21 +1,21 @@
 export interface ModalCommonProps {
   /**
-   * Array of buttons
+   * Array of buttons.
    */
   showButtons?: Array<string>
 
-  /**
-   * Visibility of popup
-   */
-  visible: boolean
+  // /**
+  //  * Visibility of popup.
+  //  */
+  // visible: boolean
 
   /**
-   * Function for text and button handler with label
+   * Function for text and button handler with label.
    */
-  showCommonPopup: { buttons: { label: string; handler: () => void }[]; text?: string }
+  showCommonPopup: { buttons: { label: string; handler: () => void }[]; header: string; description: string }
 
   /**
-   * Close modal callback
+   * Close modal callback.
    */
   onCloseModal: () => void
 }

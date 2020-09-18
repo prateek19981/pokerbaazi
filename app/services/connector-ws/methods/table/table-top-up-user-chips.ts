@@ -22,8 +22,9 @@ function getTopUpAvailability(response) {
 
   return {
     addedChips: response.addedChip,
-    currentTableAmount: response.currentTableAmount,
+    balance: response.currentTableAmount,
     topUpMessage: response.message,
+    seatId: Number(response.tableIndex),
   }
 }
 

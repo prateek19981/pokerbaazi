@@ -43,7 +43,12 @@ const pokerTableViewActions = self => {
   }
 
   const initialize = flow(function*() {
-    tableConnector = self.env.lobbyConnector.getTableConnector(self.roomId, self.tournamentId, self.serverId, self.lobbyId)
+    tableConnector = self.env.lobbyConnector.getTableConnector(
+      self.roomId,
+      self.tournamentId,
+      self.serverId,
+      self.lobbyId,
+    )
     const tableConnectorId = tableConnector ? tableConnector.getId() : null
     self.setupResponseHandler()
     const socket = yield tableConnector.getSocket()
@@ -63,7 +68,7 @@ const pokerTableViewActions = self => {
       self.isSeated = false
       self.seatId = -1
     }
-    const seatInfoDataList = self.seatInfoDataList
+    const seatInfoDataList = { ...self.seatInfoDataList }
     delete seatInfoDataList[data.seatId]
     self.seatInfoDataList = seatInfoDataList
   }
@@ -95,7 +100,7 @@ const pokerTableViewActions = self => {
     })
 
     tableConnector.on('leaveSeat', self.onLeaveSeat)
-    tableConnector.on('joinGame', self.onJoinSeat)
+    tableConnector.on('userJoinGame', self.onJoinSeat)
 
     tableConnector.on('disconnect', () => {
       self.isConnected && self.setConnected(false)
@@ -286,8 +291,8 @@ const pokerTableViewActions = self => {
       ...event,
       eventData: {
         ...event.eventData,
-        timestamp: currentTime - event.eventData.timestamp < EVENT_MAX_AGE ? event.eventData.timestamp : null
-      }
+        timestamp: currentTime - event.eventData.timestamp < EVENT_MAX_AGE ? event.eventData.timestamp : null,
+      },
     }))
   }
 
@@ -356,7 +361,7 @@ const pokerTableViewActions = self => {
       eventEmitter.on(eventType, params => callback(eventType, params))
     })
   }
-  const cleanEventHandler = callback => {
+  const cleanEventHandler = () => {
     eventEmitter.removeAllListeners()
   }
 
@@ -685,7 +690,7 @@ const pokerTableViews = self => ({
 
   get tableTabTimer() {
     return self.seatId === self.currentTurnSeatId
-  }
+  },
 })
 
 export const PokerTableViewModel = types
