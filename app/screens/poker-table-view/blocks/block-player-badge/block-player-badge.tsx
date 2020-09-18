@@ -1,13 +1,15 @@
 import React, {
+  Ref,
   forwardRef,
   memo,
   useImperativeHandle,
   useMemo,
   useState,
-  useCallback, useEffect
+  useCallback,
+  useRef,
 } from 'react'
 import { Animated, Image, Text, Easing, TouchableOpacity } from 'react-native'
-import { convertNumberToCommasKLC, timing, Device } from '@utils'
+import { convertNumberToCommasKLC, timingAnimation, useAnimatedValue, useRequestAnimationFrames, Device } from '@utils'
 import { styles } from './block-player-badge.styles'
 import { AnimationPlayerBadgeProps, AnimatedPlayerBadgeRef } from './block-player-badge.props'
 
@@ -44,21 +46,23 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     user,
     turns,
     onPress,
-    value,
+    visible,
     point,
     sitOut,
+    visibleAll,
   } = props
   const userName = (user && user.userName) || ''
   const balance = (user && user.balance) || 0
 
   const anim = useMemo(() => {
-    const scale = value
+    const isVisible = Animated.multiply(visibleAll, visible)
+
     const transform: any = [
       { translateX: point.x },
       { translateY: point.y },
     ]
     const container = {
-      transform: transform.concat([{ scale }])
+      transform: transform.concat([{ scale: isVisible }])
     }
     const status = {
       opacity: sitOut.interpolate({
@@ -68,7 +72,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
       })
     }
     const touchable = {
-      opacity: value,
+      opacity: isVisible,
       transform
     }
     return {
@@ -77,7 +81,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
       container,
       status,
     }
-  }, [point.x, point.y, sitOut, value])
+  }, [point.x, point.y, sitOut, visibleAll, visible])
 
   const badges = useMemo(() => turnsData.map(({ title, value, autoclose }) => {
     const animatedValue = turns[value].interpolate({
@@ -145,11 +149,22 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const {
     points,
     onPress,
+    onInitAnimationStart,
+    onInitAnimationEnd,
+    onTurnAnimationStart,
+    onTurnAnimationEnd,
+    onStatusAnimationStart,
+    onStatusAnimationEnd,
+    onHideAnimationStart,
+    onHideAnimationEnd,
+    onShowAnimationStart,
+    onShowAnimationEnd,
   } = props
   const [users, setUsers] = useState([])
-
+  const animationRequests = useRequestAnimationFrames()
+  const visibleAll = useAnimatedValue(0)
   const metadate = useMemo(() => points.playerBadges.map(point => {
-    const value = new Animated.Value(0)
+    const visible = new Animated.Value(0)
     const sitOut = new Animated.Value(0)
     const turns = {
       call: new Animated.Value(0),
@@ -158,7 +173,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       allin: new Animated.Value(0),
       check: new Animated.Value(0),
     }
-    return { point, value, sitOut, turns, turn: 'none', status: 'none' }
+    return { point, visible, sitOut, turns, turn: 'none', status: 'none' }
   }), [points])
 
   const turn = (time, seatId, turn) => {
@@ -168,25 +183,30 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       if (meta.turn === turn) {
         return
       }
+      onTurnAnimationStart && onTurnAnimationStart()
       const current = meta.turns[turn]
       const prev = meta.turns[meta.turn]
       meta.turn = turn
-
-      requestAnimationFrame(() => {
-        current !== undefined && timing(current, {
+      const animations = [
+        current !== undefined && timingAnimation(current, {
           time,
           toValue,
           duration: 2000,
           easing: Easing.linear,
-        }).start()
-        prev !== undefined && timing(prev, {
+        }),
+        prev !== undefined && timingAnimation(prev, {
           time,
-          toValue: 1,
           duration: 200,
           easing: Easing.linear,
-        }).start(() => prev.setValue(0))
+        })
+      ]
+      animationRequests.create('turn', () => {
+        Animated.parallel(animations).start(() => {
+          prev !== undefined && prev.setValue(0)
+          animationRequests.clear('turn')
+          onTurnAnimationEnd && onTurnAnimationEnd()
+        })
       })
-
     }
   }
 
@@ -194,14 +214,18 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const meta = metadate[seatId]
     if (meta) {
       if (status === 'sitOut' || meta.status === 'sitOut') {
+        onStatusAnimationStart && onStatusAnimationStart()
         const toValue = (status === 'sitOut' && 1) || (meta.status === 'sitOut' && 0)
         meta.status = status
-        requestAnimationFrame(() => {
-          timing(meta.sitOut, {
+        animationRequests.create('status', () => {
+          timingAnimation(meta.sitOut, {
             time,
             toValue,
             duration: 200,
-          }).start()
+          }).start(() => {
+            animationRequests.clear('status')
+            onStatusAnimationEnd && onStatusAnimationEnd()
+          })
         })
       }
     }
@@ -211,41 +235,68 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const newUsers = [...users]
     const meta = metadate[seatId]
     if (meta) {
-      newUsers[seatId] = undefined
-      setUsers(newUsers)
-      requestAnimationFrame(() => {
-        timing(meta.value, {
+      turn(time, seatId, 'none')
+      status(time, seatId, 'none')
+      onHideAnimationStart && onHideAnimationStart()
+      animationRequests.create('hide', () => {
+        timingAnimation(meta.visible, {
           time,
           toValue: 0,
           duration: 200,
-        }).start()
+        }).start(() => {
+          newUsers[seatId] = undefined
+          setUsers(newUsers)
+          animationRequests.clear('hide')
+          onHideAnimationEnd && onHideAnimationEnd()
+        })
       })
     }
   }
 
-  const show = (time, userList = []) => {
-    const duration = 100
+  const show = (time, user) => {
     const newUsers = [...users]
-    const anims = []
+    const meta = metadate[user.seatId]
+    if (meta) {
+      turn(time, user.seatId, user.caption)
+      status(time, user.seatId, user.caption)
+      onShowAnimationStart && onShowAnimationStart()
+      newUsers[user.seatId] = user
+      setUsers(newUsers)
+      animationRequests.create('show', () => {
+        timingAnimation(meta.visible, {
+          time,
+          toValue: 1,
+          duration: 200,
+        }).start(() => {
+          animationRequests.clear('show')
+          onShowAnimationEnd && onShowAnimationEnd()
+        })
+      })
+    }
+  }
 
+  const init = (time, userList = []) => {
+    const newUsers = [...users]
+    onInitAnimationStart && onInitAnimationStart()
     userList.forEach(user => {
       const meta = metadate[user.seatId]
       if (meta) {
         newUsers[user.seatId] = user
         turn(time, user.seatId, user.caption)
         status(time, user.seatId, user.caption)
-        anims.push(
-          timing(meta.value, {
-            time,
-            toValue: 1,
-            duration,
-          })
-        )
+        meta.visible.setValue(1)
       }
     })
     setUsers(newUsers)
-    requestAnimationFrame(() => {
-      Animated.parallel(anims).start()
+    animationRequests.create('init', () => {
+      timingAnimation(visibleAll, {
+        time,
+        toValue: 1,
+        duration: 200
+      }).start(() => {
+        animationRequests.clear('init')
+        onInitAnimationEnd && onInitAnimationEnd()
+      })
     })
   }
 
@@ -259,10 +310,8 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     setUsers(newUser)
   }
 
-  useImperativeHandle(ref, () => ({ hide, show, turn, status, balance }))
-  useEffect(() => {
-    return () => setUsers([])
-  }, [])
+  useImperativeHandle(ref, () => ({ hide, init, show, turn, status, balance }))
+
   return (
     <>
       {metadate.map((meta, key) => {
@@ -273,7 +322,8 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
             user={user}
             sitOut={meta.sitOut}
             turns={meta.turns}
-            value={meta.value}
+            visible={meta.visible}
+            visibleAll={visibleAll}
             point={meta.point}
             onPress={onPress}
           />

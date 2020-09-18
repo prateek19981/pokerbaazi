@@ -154,7 +154,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
     if (roomId && !isInitialized) {
-      table.initializeGameTable()
+      table.initialize()
     }
   }, [roomId])
 

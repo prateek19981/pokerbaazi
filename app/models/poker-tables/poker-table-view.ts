@@ -1,4 +1,4 @@
-import { destroy, detach, flow, getParent, Instance, types } from 'mobx-state-tree'
+import { flow, getParent, Instance, types } from 'mobx-state-tree'
 import { PokerTableViewRoomConfigModel } from './poker-table-view-room-config'
 import { PokerTableViewUserProfitDetailsModel } from './poker-table-view-user-profit-details'
 import { PokerTableViewUserGameStatisticsDetailsModel } from './poker-table-view-user-game-statistics'
@@ -26,8 +26,7 @@ const pokerTableViewActions = self => {
   let tableConnector: TableConnector
   const eventEmitter = new EventEmitter.EventEmitter()
 
-  // TODO :rename
-  const createGameTableConnection = (
+  const setInitialData = (
     roomId: number,
     tournamentId: number,
     serverId: number,
@@ -43,10 +42,10 @@ const pokerTableViewActions = self => {
     }
   }
 
-  const initializeGameTable = flow(function*() {
+  const initialize = flow(function*() {
     tableConnector = self.env.lobbyConnector.getTableConnector(self.roomId, self.tournamentId, self.serverId, self.lobbyId)
     const tableConnectorId = tableConnector ? tableConnector.getId() : null
-    self.responseHandler()
+    self.setupResponseHandler()
     const socket = yield tableConnector.getSocket()
     yield tableConnector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
     self.isConnected = socket.connected
@@ -54,24 +53,23 @@ const pokerTableViewActions = self => {
     self.isInitialized = true
   })
 
-  const leaveSeatHandler = data => {
+  const setConnected = (isConnected: boolean) => {
+    self.isConnected = isConnected
+  }
+
+  const onLeaveSeat = data => {
     if (data.seatId === self.seatId) {
       self.isPlaying = false
       self.isSeated = false
       self.seatId = -1
     }
-
     const seatInfoDataList = self.seatInfoDataList
     delete seatInfoDataList[data.seatId]
     self.seatInfoDataList = seatInfoDataList
   }
 
-  const joinSeatHandler = data => {
+  const onJoinSeat = data => {
     self.seatInfoDataList = { ...self.seatInfoDataList, [data.seatId]: data }
-  }
-
-  const setConnected = (isConnected: boolean) => {
-    self.isConnected = isConnected
   }
 
   const populateFieldsFromResponse = (identifier: string, data: any) => {
@@ -87,7 +85,7 @@ const pokerTableViewActions = self => {
     }
   }
 
-  const responseHandler = () => {
+  const setupResponseHandler = () => {
     tableConnector = self.tableConnector
     self.getEventEmitter()
     TABLE_METHODS.events.map((event: string) => {
@@ -96,8 +94,8 @@ const pokerTableViewActions = self => {
       })
     })
 
-    tableConnector.on('leaveSeat', self.leaveSeatHandler)
-    tableConnector.on('joinGame', self.joinSeatHandler)
+    tableConnector.on('leaveSeat', self.onLeaveSeat)
+    tableConnector.on('joinGame', self.onJoinSeat)
 
     tableConnector.on('disconnect', () => {
       self.isConnected && self.setConnected(false)
@@ -331,7 +329,7 @@ const pokerTableViewActions = self => {
     return eventEmitter
   }
 
-  const removeGameTableConnection = flow(function*() {
+  const removeConnection = flow(function*() {
     if (tableConnector) {
       tableConnector.removeAllListeners()
       yield self.quit()
@@ -366,6 +364,8 @@ const pokerTableViewActions = self => {
   }
 
   return {
+    setInitialData,
+    initialize,
     joinWaitingList,
     cleanEventHandler,
     reserveSeat,
@@ -400,12 +400,10 @@ const pokerTableViewActions = self => {
     setAutoReBuy,
     setWaitForBigBlindTurn,
     getSimilarTable,
-    responseHandler,
-    createGameTableConnection,
-    initializeGameTable,
-    removeGameTableConnection,
-    leaveSeatHandler,
-    joinSeatHandler,
+    setupResponseHandler,
+    removeConnection,
+    onLeaveSeat,
+    onJoinSeat,
     setConnected,
     setTableInitialized,
     disconnectGameSocket,
@@ -657,7 +655,10 @@ const pokerTableProps = {
 
 const pokerTableViews = self => ({
   get tableConnector() {
-    return self.env.lobbyConnector.getTableConnector(self.roomId, self.tournamentId, self.serverId, self.lobbyId)
+    if (self.roomId) {
+      return self.env.lobbyConnector.getTableConnector(self.roomId, self.tournamentId, self.serverId, self.lobbyId)
+    }
+    return null
   },
 
   get isTableReady() {

@@ -25,21 +25,18 @@ export const pokerTableMainActions = self => {
     if (!existingTable && self.canJoinTable) {
       self.addNewTable()
       self.OpenTables[self.OpenTables.length - 1]
-        .createGameTableConnection(roomId, tournamentId, serverId, lobbyId, gameType)
+        .setInitialData(roomId, tournamentId, serverId, lobbyId, gameType)
     }
   })
 
-  // TODO BJ: This is only getting called in eject method.
-  //   Maybe we also need it in the logout action?
-  //   Maybe we don't need this at all?
-  const resetGameTables = () => {
+  const removeGameTables = flow(function*() {
     if (self.OpenTables.length) {
-      self.OpenTables.forEach(table => {
-        table.removeGameTableConnection()
-      })
-      self.OpenTables = []
+      for (let i = 0; i < self.OpenTables.length; i++) {
+        yield self.OpenTables[i].removeConnection()
+      }
+      detach(self.OpenTables)
     }
-  }
+  })
 
   const setActiveTable = table => {
     self.activeTableId = table.identifier
@@ -51,7 +48,7 @@ export const pokerTableMainActions = self => {
 
   const exitTable = flow(function*() {
     const table = self.activeTable
-    yield table.removeGameTableConnection()
+    yield table.removeConnection()
     detach(table)
   })
 
@@ -61,7 +58,7 @@ export const pokerTableMainActions = self => {
     exitTable,
     setActiveTable,
     getActiveTable,
-    resetGameTables,
+    removeGameTables,
   }
 }
 

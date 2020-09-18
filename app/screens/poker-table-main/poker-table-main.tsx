@@ -64,13 +64,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       const similarTableData = await store.PokerTableMain.getTable(tabsCount - 1).getSimilarTable()
       if (similarTableData) {
-        store.PokerTableMain.getTable(tabsCount).createGameTableConnection(
+        store.PokerTableMain.getTable(tabsCount).setInitialData(
           similarTableData.roomId,
           similarTableData.tournamentId,
           similarTableData.serverId,
           similarTableData.lobbyId,
           similarTableData.gameType,
-          similarTableData.index,
         )
       } else {
         Alert.alert('No similar table found!')

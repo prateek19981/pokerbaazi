@@ -37,7 +37,7 @@ const rootStoreActions = self => {
 
         if (tableSocket.connected) {
           table.setConnected(true)
-          table.initializeGameTable()
+          table.initialize()
           table.setDomReady(true)
         }
       }
