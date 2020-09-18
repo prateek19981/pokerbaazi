@@ -86,19 +86,19 @@ export const useGameModals = function(ready, index) {
 
       <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />
 
-      <PokerModalCommon
-        visible={true}
-        showCommonPopup={{
-          buttons: [
-            { label: 'Top-up', handler: () => {} },
-            { label: 'Buy chips', handler: () => {} },
-            { label: 'Leave seat', handler: () => {} },
-          ],
-          description: 'You need to add more chips to the table in order to continue.',
-          header: 'Rebuy',
-        }}
-        onCloseModal={() => {}}
-      />
+      {/* <PokerModalCommon */}
+      {/*  visible={true} */}
+      {/*  showCommonPopup={{ */}
+      {/*    buttons: [ */}
+      {/*      { label: 'Top-up', handler: () => {} }, */}
+      {/*      { label: 'Buy chips', handler: () => {} }, */}
+      {/*      { label: 'Leave seat', handler: () => {} }, */}
+      {/*    ], */}
+      {/*    description: 'You need to add more chips to the table in order to continue.', */}
+      {/*    header: 'Rebuy', */}
+      {/*  }} */}
+      {/*  onCloseModal={() => {}} */}
+      {/* /> */}
     </>
   )
 

@@ -155,7 +155,7 @@ function getInitData(this: TableConnector, response, gameType) {
   this.emit('gameInitData', gameInitResponse)
   this.emit('potInfo', potInfo)
   this.emit('totalPotInfo', totalPotInfo)
-  this.emit('showSpinner', util.getRemainingTime(response.timerResponse))
+  response.timerResponse && this.emit('showSpinner', util.getRemainingTime(response.timerResponse))
   return true
 }
 

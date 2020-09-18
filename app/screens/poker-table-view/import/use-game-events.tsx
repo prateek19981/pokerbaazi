@@ -50,7 +50,6 @@ export const useGameEvents = function(blocks, points, table) {
         //     blocks.dealCards.current && blocks.dealCards.current.removeCards(0, user.seatId)
         //   }
         // })
-
       } else if (event === 'betChips') {
         blocks.playerBadge.current && blocks.playerBadge.current.balance([params])
       } else if (event === 'showStaticBackCards') {
