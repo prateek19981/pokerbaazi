@@ -119,9 +119,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const winnerRefs = useRef(null)
   const winnerAnimationStarted = () => console.log('winner started')
   const winnerAnimationFinished = () => console.log('winner finished')
-  const startAllAnimations = () => {
+  const startAllAnimations = (time) => {
     winnerRefs.current.start(
-      0,
+      time,
       [
         { seatId: 1, profit: 100 },
         { seatId: 2, profit: 200 },
@@ -234,6 +234,22 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     }
   }
 
+  const chipsBet = (time) => {
+    chipRef.current.betChips(time, [{
+      seatId: 1,
+      amount: 100,
+    }, {
+      seatId: 5,
+      amount: 1000,
+    }, {
+      seatId: 3,
+      amount: 1000,
+    }, {
+      seatId: 0,
+      amount: 1000,
+    }])
+  }
+
   return ready && (
     <View style={styles.Container}>
       <View style={styles.Content}>
@@ -277,10 +293,24 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           <UseCase text="Should play winner animation">
             <View style={styles.Column}>
               <Button
-                title="Winner"
+                title="Winner null"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => startAllAnimations()}
+                onPress={() => startAllAnimations(null)}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="Winner 0"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => startAllAnimations(0)}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="Winner 50%"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => startAllAnimations(2500)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
@@ -352,32 +382,37 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               />
             </View>
           </UseCase>
-          <UseCase text={'Should play chips bet animation'}>
-            <View style={styles.Column}>
+          <UseCase style={{ paddingHorizontal: 10 }} text={'Should play chips bet animation'}>
+            <ScrollView
+              showsHorizontalScrollIndicator={false}
+              horizontal={true}
+            >
               <Button
-                title="Chips Bet"
+                title="Chips Bet null"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => chipRef.current.betChips(0, [{
-                  seatId: 1,
-                  amount: 100,
-                }, {
-                  seatId: 5,
-                  amount: 1000,
-                }, {
-                  seatId: 3,
-                  amount: 1000,
-                }, {
-                  seatId: 0,
-                  amount: 1000,
-                }])}
+                onPress={() => chipsBet(null)}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="Chips Bet 0"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => chipsBet(0)}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="Chips Bet 50%"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => chipsBet(75)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="Update stacks"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => chipRef.current.updateStacks(0, [2000, 1100])}
+                onPress={() => chipRef.current.updatePotsAmounts(0, [2000, 1100])}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
@@ -393,11 +428,8 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 buttonStyle={styles.Button}
                 onPress={() => chipRef.current.winChips(0, [{
                   seatId: 3,
-                  amount: 700,
-                }, {
-                  seatId: 0,
-                  amount: 400,
-                }], 1)}
+                  winAmount: 700,
+                }])}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
@@ -406,10 +438,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 buttonStyle={styles.Button}
                 onPress={() => chipRef.current.winChips(0, [{
                   seatId: 1,
-                  amount: 300,
+                  winAmount: 300,
                 }, {
-                  userPositionId: 5,
-                  amount: 1700,
+                  seatId: 5,
+                  winAmount: 1700,
                 }], 0)}
                 containerStyle={styles.ButtonContainer}
               />
@@ -420,7 +452,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 onPress={() => chipRef.current.reset()}
                 containerStyle={styles.ButtonContainer}
               />
-            </View>
+            </ScrollView>
           </UseCase>
           <UseCase text={'Should play card animation'}>
             <View style={styles.Column}>
