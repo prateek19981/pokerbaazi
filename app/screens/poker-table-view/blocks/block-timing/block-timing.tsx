@@ -131,7 +131,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       }
     }
 
-    const show = (time, userPositionId, seconds) => {
+    const show = (time = 0, userPositionId = 0, seconds = 0) => {
       const DURATION = seconds * 1000
       onShowAnimationStart && onShowAnimationStart()
       if (userPositionId !== positionId.current) {
