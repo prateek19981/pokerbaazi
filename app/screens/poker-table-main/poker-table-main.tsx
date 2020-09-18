@@ -27,17 +27,10 @@ import { PokerTableView } from './../poker-table-view/poker-table-view'
 
 import { observer } from 'mobx-react-lite'
 import { IconCard, LobbyReconnectingLoader } from '@components'
-// import { LobbyReconnectingLoader } from '@components'
-// import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
-// import { PokerModalOpponent } from './../poker-modal-opponent/poker-modal-opponent'
 import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settings'
 import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
 import { PokerModalBuyIn } from './../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerModalOpponent } from './../poker-modal-opponent/poker-modal-opponent'
-
-// import { PokerModalTheme } from './../poker-modal-theme/poker-modal-theme'
-// import { PokerModalTopup } from './../poker-modal-topup/poker-modal-topup'
-// import { PokerModalTourneyRebuy } from './../poker-modal-tourney-rebuy/poker-modal-tourney-rebuy'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -61,26 +54,21 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }
 
   const handleJoinSimilarTable = async () => {
-    if (store.PokerTableMain.openTablesLength < 3) {
-      // store.PokerTableMain.setTableLoading(true)
-      store.PokerTableMain.addTabsOnGameTable()
+    const tabsCount = store.PokerTableMain.openTablesCount
+    if (tabsCount < 3) {
+      store.PokerTableMain.addNewTable()
       requestAnimationFrame(() => {
-        if (store.PokerTableMain.openTablesLength > 1 && store.PokerTableMain.openTablesLength <= 3) {
-          navigation.navigate(`Table-${store.PokerTableMain.openTablesLength - 1}`)
-        }
+        navigation.navigate(`Table-${tabsCount}`)
       })
 
-      const OpenTableIndex = store.PokerTableMain.openTablesLength - 1
-
-      const similarTableData = await store.PokerTableMain.getOpenTable(OpenTableIndex - 1).getSimilarTable()
+      const similarTableData = await store.PokerTableMain.getTable(tabsCount - 1).getSimilarTable()
       if (similarTableData) {
-        await store.PokerTableMain.getOpenTable(OpenTableIndex).createGameTableConnection(
+        store.PokerTableMain.getTable(tabsCount).setInitialData(
           similarTableData.roomId,
           similarTableData.tournamentId,
           similarTableData.serverId,
           similarTableData.lobbyId,
           similarTableData.gameType,
-          similarTableData.index,
         )
       } else {
         Alert.alert('No similar table found!')
@@ -97,16 +85,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const [isFocused, setIsFocused] = useState<boolean>(false)
 
   useEffect(() => {
-    const unsubscribe = navigation.addListener('focus', () => {
-      return (async () => {
-        await store.PokerTableMain.joinTable(roomId, tournamentId, serverId, lobbyId, gameType)
-        // requestAnimationFrame(() => {
-        //   store.PokerTableMain.openTablesLength > 1 &&
-        //     navigation.navigate(`Table-${store.PokerTableMain.openTablesLength - 1}`)
-        // })
+    const unsubscribe = navigation.addListener('focus', async () => {
+      await store.PokerTableMain.openTable(roomId, tournamentId, serverId, lobbyId, gameType)
+      // requestAnimationFrame(() => {
+      //   store.PokerTableMain.openTablesCount > 1 &&
+      //     navigation.navigate(`Table-${store.PokerTableMain.openTablesCount - 1}`)
+      // })
 
-        setIsFocused(true)
-      })()
+      setIsFocused(true)
     })
 
     return () => {
@@ -139,7 +125,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       {isFocused && (
         <Tab.Navigator
-          // timingConfig={{ duration: 1500 }}
           tabBar={props => (
             <PokerTableTabs
               {...props}
@@ -243,7 +228,7 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
             })
 
         const table =
-          store.PokerTableMain.openTablesLength - 1 >= index && (store.PokerTableMain.getOpenTable(index) || null)
+          store.PokerTableMain.openTablesCount - 1 >= index && (store.PokerTableMain.getTable(index) || null)
         const tableCards = table && table.userCards.length > 0 && table.userCards
 
         return (

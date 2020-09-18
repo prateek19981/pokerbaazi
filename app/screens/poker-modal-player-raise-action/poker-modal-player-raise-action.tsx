@@ -52,7 +52,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     return useObserver(() => {
       const { tableIndex, onCloseModal } = props
 
-      const gameTable = store.PokerTableMain.getOpenTable(tableIndex)
+      const gameTable = store.PokerTableMain.getTable(tableIndex)
       const raiseStep = gameTable ? gameTable.bigBlind || 1 : 1
 
       const {

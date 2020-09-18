@@ -16,7 +16,7 @@ export const LobbyReconnectingLoader: React.FunctionComponent<LobbyReconnectingL
   const store = useStores()
   const _visible = type === 'app' ? !store.isAppReady : store.isAppReady && !store.PokerTableMain.areAllTablesReady
   const _animationDuration = (type === 'app' && store.PokerTableMain.activeTable && !store.PokerTableMain.activeTable.shouldQueueEvents) ? 0
-    : (type === 'table' && store.PokerTableMain.openTablesLength === 1 && !store.PokerTableMain.areAllTablesReady) ? 0 : animationDuration
+    : (type === 'table' && store.PokerTableMain.openTablesCount === 1 && !store.PokerTableMain.areAllTablesReady) ? 0 : animationDuration
 
   return (
     <SwipeModal

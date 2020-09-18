@@ -24,6 +24,32 @@ export async function createEnvironment() {
 
 let rootStore: RootStore
 
+const setupInitialData = (data) => {
+  // Cleaning data before loading to MST
+  return {
+    ...data,
+    AuthDetails: {
+      ...data.AuthDetails,
+      isSessionVerified: false,
+      isLoggedIn: false,
+    },
+    PokerTableMain: {
+      ...data.PokerTableMain,
+      OpenTables: data.PokerTableMain.OpenTables
+        .filter(table => table.roomId)
+        .map(table => ({
+          ...table,
+          isConnected: false,
+          isInitialized: false,
+          isDomReady: false,
+          shouldQueueEvents: true,
+          isSeatInfoReceived: false
+        }))
+    },
+    PokerModals: {}
+  }
+
+}
 export async function setupRootStore(callback = null) {
   if (!rootStore) {
     let dataFromStorage
@@ -33,19 +59,8 @@ export async function setupRootStore(callback = null) {
 
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
-
-      // TODO BJ: Move this code inside the RootStore model, e.g. cleanAfterRestore
-      if (dataFromStorage) {
-        dataFromStorage.AuthDetails.isSessionVerified = false
-        dataFromStorage.AuthDetails.isLoggedIn = false
-        dataFromStorage.PokerTableMain.OpenTables.forEach(table => {
-          table.isConnected = false
-          table.isInitialized = false
-          table.isDomReady = false
-        })
-      }
       // Load data from storage
-      rootStore = RootStoreModel.create(dataFromStorage, env)
+      rootStore = RootStoreModel.create(setupInitialData(dataFromStorage), env)
     } catch (e) {
       // If there's any problems loading, then let's at least fallback to
       // an empty state instead of crashing
@@ -67,6 +82,5 @@ export async function setupRootStore(callback = null) {
       callback(rootStore)
     }
   }
-
   return rootStore
 }

@@ -182,6 +182,7 @@ export const authActions = self => {
       yield self.env.lobbyConnector.logout()
       if (result.kind === 'ok') {
         yield clearUserSessionData()
+        yield getParent<RootStore>(self).PokerTableMain.removeGameTables()
         getEnv(self).removeLobbyConnector()
       } else {
         self.setLoginError('error')
@@ -200,7 +201,7 @@ export const authActions = self => {
     self.autoLogout = true
 
     yield clearUserSessionData()
-    getParent<RootStore>(self).PokerTableMain.resetGameTables()
+    yield getParent<RootStore>(self).PokerTableMain.removeGameTables()
     getEnv(self).removeLobbyConnector()
   })
 
