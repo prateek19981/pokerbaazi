@@ -46,7 +46,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const table = store.PokerTableMain.getTable(tableTabIndex)
   const {
     roomId, isConnected, isInitialized, isDomReady, isTableReady,
-    roomSpecs, isSeated, seatId, numberOfSeats, numberOfCards
+    roomSpecs, isSeated, seatId, numberOfSeats, numberOfCards,
+    shouldQueueEvents
   } = table || {}
 
   const points = useGamePoints(isDomReady, tableTabIndex)
@@ -87,10 +88,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [table.isConnected, table.isInitialized, table.isDomReady]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (isTableReady) {
+    if (isTableReady && !shouldQueueEvents) {
       requestAnimationFrame(() => table.executeEventQueue())
     }
-  }, [isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isTableReady, shouldQueueEvents])
 
   const onPlayerImagePress = seatIdPressed => {
     if (seatIdPressed === seatId) {
@@ -145,12 +146,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // testsCase.addCallBack(onTableEvent)
     }
   }, [isConnected, isInitialized, isDomReady])
-
-  useEffect(() => {
-    if (isTableReady) {
-      requestAnimationFrame(() => table.executeEventQueue())
-    }
-  }, [isTableReady])
 
   useEffect(() => {
     if (roomId && !isInitialized) {

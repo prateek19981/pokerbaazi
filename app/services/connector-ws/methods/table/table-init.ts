@@ -119,7 +119,7 @@ function getInitData(this: TableConnector, response, gameType) {
   const gameInitResponse = gameInitData(response)
   const seatInfo = util.getSeatInfo(response.spectators)
   const potInfo = getPotInfo(response)
-  const totalPotInfo = util.getTotalPotInfo(response.timerResponse)
+  const totalPotInfo = util.getTotalPotInfo(response)
   const roomSpecs = getRoomSpecs(response, gameType)
   const themeEngine = getThemeEngineObject(response.themeEngineObject)
 

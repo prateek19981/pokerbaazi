@@ -39,7 +39,7 @@ export const useGameEvents = function(blocks, points, table) {
 
       console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
 
-      const time = Date.now() - params.timestamp
+      const time = params.timestamp ? Date.now() - params.timestamp : null
       if (event === 'seatInfo') {
         const seatInfoDataList = Object.values(params.seatInfoDataList)
 

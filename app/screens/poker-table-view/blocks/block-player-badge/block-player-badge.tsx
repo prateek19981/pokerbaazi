@@ -50,6 +50,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     point,
     sitOut,
     visibleAll,
+    seatId,
   } = props
   const userName = (user && user.userName) || ''
   const balance = (user && user.balance) || 0
@@ -83,7 +84,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     }
   }, [point.x, point.y, sitOut, visibleAll, visible])
 
-  const badges = useMemo(() => turnsData.map(({ title, value, autoclose }) => {
+  const badges = useMemo(() => turnsData.map(({ title, value }) => {
     const animatedValue = turns[value].interpolate({
       inputRange: [0, 0.1, 0.9, 1],
       outputRange: [0, 1, 1, 0],
@@ -107,8 +108,8 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
   }), [anim.transform, turns])
 
   const onPressHandler = useCallback(() => {
-    onPress && onPress(user)
-  }, [onPress, user])
+    onPress && onPress(seatId)
+  }, [onPress, seatId])
 
   return (
     <>
@@ -320,6 +321,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
           <PlayerBadge
             key={key}
             user={user}
+            seatId={key}
             sitOut={meta.sitOut}
             turns={meta.turns}
             visible={meta.visible}

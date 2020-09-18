@@ -24,6 +24,32 @@ export async function createEnvironment() {
 
 let rootStore: RootStore
 
+const setupInitialData = (data) => {
+  // Cleaning data before loading to MST
+  return {
+    ...data,
+    AuthDetails: {
+      ...data.AuthDetails,
+      isSessionVerified: false,
+      isLoggedIn: false,
+    },
+    PokerTableMain: {
+      ...data.PokerTableMain,
+      OpenTables: data.PokerTableMain.OpenTables
+        .filter(table => table.roomId)
+        .map(table => ({
+          ...table,
+          isConnected: false,
+          isInitialized: false,
+          isDomReady: false,
+          shouldQueueEvents: true,
+          isSeatInfoReceived: false
+        }))
+    },
+    PokerModals: {}
+  }
+
+}
 export async function setupRootStore(callback = null) {
   if (!rootStore) {
     let dataFromStorage
@@ -34,9 +60,7 @@ export async function setupRootStore(callback = null) {
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
       // Load data from storage
-      // console.log("--------------*------------------*-----------------*-------------------")
-      // console.log("DATA_FROM_STORAGE", JSON.stringify(dataFromStorage))
-      rootStore = RootStoreModel.create(dataFromStorage, env)
+      rootStore = RootStoreModel.create(setupInitialData(dataFromStorage), env)
     } catch (e) {
       // If there's any problems loading, then let's at least fallback to
       // an empty state instead of crashing
@@ -52,30 +76,7 @@ export async function setupRootStore(callback = null) {
     }
 
     // Track changes & save to storage
-    onSnapshot(rootStore, snapshot => {
-      // Cleaning data before saving to storage
-      const dataToSave = {
-        ...snapshot,
-        AuthDetails: {
-          ...snapshot.AuthDetails,
-          isSessionVerified: false,
-          isLoggedIn: false,
-        },
-        PokerTableMain: {
-          ...snapshot.PokerTableMain,
-          OpenTables: snapshot.PokerTableMain.OpenTables
-            .filter(table => table.roomId)
-            .map(table => ({
-              ...table,
-              isConnected: false,
-              isInitialized: false,
-              isDomReady: false,
-            }))
-        },
-        PokerModals: {}
-      }
-      Storage.save(ROOT_STATE_STORAGE_KEY, dataToSave, false)
-    })
+    onSnapshot(rootStore, snapshot => Storage.save(ROOT_STATE_STORAGE_KEY, snapshot, false))
 
     if (callback) {
       callback(rootStore)
