@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useRef, useEffect } from 'react'
-import { Animated, ScrollView, View } from 'react-native'
+import { Animated, Image, ScrollView, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Button } from 'react-native-elements'
 import {
@@ -17,6 +17,7 @@ import { useGamePoints } from '../../../app/screens/poker-table-view/import/use-
 import { styles } from './table-animations.styles'
 import { Device } from '@utils'
 import { UseCase } from '../../views'
+import { images } from '../../../app/screens/poker-table-view/poker-table-view.images'
 
 export const bankPosition = {
   x: new Animated.Value(0),
@@ -263,6 +264,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   return ready && (
     <View style={styles.Container}>
       <View style={styles.Content}>
+        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
         <BlockDealCards
           points={points}
           numberOfSeats={8}
