@@ -31,6 +31,7 @@ import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settin
 import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
 import { PokerModalBuyIn } from './../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerModalOpponent } from './../poker-modal-opponent/poker-modal-opponent'
+import { PokerModalTopup } from '..'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -152,6 +153,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       <PokerModalGameTableStats />
 
       <PokerModalSettings />
+
+      <PokerModalTopup />
     </View>
   )
 })
@@ -224,9 +227,9 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
           range.length <= 1
             ? 1
             : Reanimated.interpolate(position, {
-              inputRange: range,
-              outputRange: range.map(i => (i === index ? 1 : 0)),
-            })
+                inputRange: range,
+                outputRange: range.map(i => (i === index ? 1 : 0)),
+              })
 
         const table =
           store.PokerTableMain.openTablesCount - 1 >= index && (store.PokerTableMain.getTable(index) || null)

@@ -64,17 +64,13 @@ export const useGameModals = function(ready, index) {
 
   useEffect(() => {
     if (isConnected && isInitialized && tableConnector) {
-      tableConnector
-        .on('showSpinner', userActionDataListener)
-        .on('winnerInfo', hideUserActions)
+      tableConnector.on('showSpinner', userActionDataListener).on('winnerInfo', hideUserActions)
     }
   }, [isConnected, isInitialized, tableConnector])
 
   useEffect(() => {
     return () => {
-      tableConnector
-        .removeListener('showSpinner', userActionDataListener)
-        .removeListener('winnerInfo', hideUserActions)
+      tableConnector.removeListener('showSpinner', userActionDataListener).removeListener('winnerInfo', hideUserActions)
     }
   }, [])
 
