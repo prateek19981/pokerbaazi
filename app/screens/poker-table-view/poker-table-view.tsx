@@ -56,43 +56,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const onTableEvent = useGameEvents(blocks, points, table)
   // const testsCase = useGameTestCase()
 
-  useFocusEffect(() => {
-    store.PokerTableMain.setActiveTable(store.PokerTableMain.getTable(tableTabIndex))
-    table.setShouldQueueEvents(false)
-  })
-
-  useEffect(() => {
-    // console.log('TESTING: ', table.isConnected, table.isInitialized, table.isDomReady)
-
-    if (table.isConnected && table.isInitialized && !table.isDomReady) {
-      // Debug table connection and game events.
-      // .log('Table: ', JSON.stringify(table.roomSpecs))
-
-      // Initialize points and blocks.
-      points.initialize(table.roomSpecs.numberOfSeats, 500)
-
-      // Pre-animate every varibale with zero duration.
-      // This helps to avoid delay before first animation.
-      points.shiftSeats(0, 0, 0)
-      points.shiftPoint(0, points.timing[0])
-      points.shiftPoint(0, points.winner[0])
-      points.shiftPoint(0, points.winner[1])
-      points.shiftPoint(0, points.winner[2])
-      points.shiftPoint(0, points.dealer[0])
-      points.shiftPoint(0, points.dealer[1])
-
-      table.attachEventHandler(onTableEvent)
-      table.setDomReady(true)
-      // testsCase.addCallBack(onTableEvent)
-    }
-  }, [table.isConnected, table.isInitialized, table.isDomReady]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
-    if (isTableReady && !shouldQueueEvents) {
-      requestAnimationFrame(() => table.executeEventQueue())
-    }
-  }, [isTableReady, shouldQueueEvents])
-
   const onPlayerImagePress = seatIdPressed => {
     if (seatIdPressed === seatId) {
       store.PokerModals.setShowOpponentModal({
@@ -123,6 +86,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
   }
 
+  useFocusEffect(() => {
+    store.PokerTableMain.setActiveTable(store.PokerTableMain.getTable(tableTabIndex))
+    table.setShouldQueueEvents(false)
+  })
+
   useEffect(() => {
     if (isConnected && isInitialized && !isDomReady) {
       // Debug table connection and game events.
@@ -141,11 +109,17 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       points.shiftPoint(0, points.dealer[0])
       points.shiftPoint(0, points.dealer[1])
 
-      table.setDomReady(true)
       table.attachEventHandler(onTableEvent)
+      table.setDomReady(true)
       // testsCase.addCallBack(onTableEvent)
     }
   }, [isConnected, isInitialized, isDomReady])
+
+  useEffect(() => {
+    if (isTableReady && !shouldQueueEvents) {
+      requestAnimationFrame(() => table.executeEventQueue())
+    }
+  }, [isTableReady, shouldQueueEvents])
 
   useEffect(() => {
     if (roomId && !isInitialized) {
