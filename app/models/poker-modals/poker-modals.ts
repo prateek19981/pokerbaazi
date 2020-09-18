@@ -2,7 +2,8 @@ import { types } from 'mobx-state-tree'
 import { PokerTableSettingsModel } from './poker-table-settings'
 
 const EmptyModel = types.model('EmptyModel').props({})
-const OpponentModalModel = types.model('PlayersCount').props({
+
+const OpponentModalModel = types.model('OpponentModal').props({
   tableId: '',
   seatId: -1,
   isOpponent: false,
@@ -14,9 +15,13 @@ const OpponentModalModel = types.model('PlayersCount').props({
   }),
 })
 
-const BuyInModalModel = types.model('GamePokerModalsCommon').props({
+const BuyInModalModel = types.model('BuyInModal').props({
   tableId: '',
   seatId: -1,
+  isVisible: false,
+})
+
+const CommonModalModel = types.model('CommonModal').props({
   isVisible: false,
 })
 
@@ -35,6 +40,7 @@ export const PokerModalsModel = types
     showOpponentModal: types.optional(OpponentModalModel, {}),
     showGameStats: types.optional(GamePokerModalsCommonModel, {}),
     showBuyIn: types.optional(BuyInModalModel, {}),
+    showCommonModal: types.optional(CommonModalModel, {}),
   })
   .views(self => ({
     get getPokerTableSettings() {
@@ -90,6 +96,12 @@ export const PokerModalsModel = types
         tableId: value && value.tableId + '',
         isVisible: value && value.isVisible,
         seatId: value && value.seatId,
+      }
+    },
+
+    setCommonModal(value) {
+      self.showCommonModal = {
+        isVisible: value,
       }
     },
   }))

@@ -72,9 +72,9 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
     store.PokerModals.setShowThemeSettings(true)
   }
 
-  const leaveSeatHandler = () => {
+  const leaveSeatHandler = async () => {
     navigation.closeDrawer()
-    table.leaveSeat()
+    await table.leaveSeat()
   }
 
   const onTableSettingsPress = () => {

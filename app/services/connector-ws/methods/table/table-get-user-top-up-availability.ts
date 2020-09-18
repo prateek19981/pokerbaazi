@@ -32,4 +32,10 @@ async function getUserTopUpAvailability(this: TableConnector, roomId, index, ove
 export default {
   requestMethod: getUserTopUpAvailability,
   triggerAction: 'topUpLoadResponse',
+  responseHandlers: [
+    {
+      processMethod: getTopUpAvailabilityData,
+      mobxEventName: 'topUpAvailability',
+    },
+  ],
 }

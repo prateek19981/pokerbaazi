@@ -9,6 +9,7 @@ import { Storage } from '@utils'
 import { PokerModalCommon, PokerModalGameTableStats, PokerModalOpponent } from '@screens'
 
 const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
+const rebuyModalDescription = 'You need to add more chips to the table in order to continue.'
 
 export const useGameModals = function(ready, index) {
   const store = useStores()
@@ -62,9 +63,31 @@ export const useGameModals = function(ready, index) {
     }
   }).current
 
+  const leaveSeatAction = async () => {
+    store.PokerModals.setCommonModal(false)
+    await table.leaveSeat()
+  }
+
+  const topUpAction = () => {
+    store.PokerModals.setCommonModal(false)
+    store.PokerModals.setShowTopup(true)
+  }
+
+  const showRebuyAction = () => {
+    console.log('showRebuyAction')
+    store.PokerModals.setCommonModal(true)
+  }
+
+  const onCloseRebuy = () => {
+    store.PokerModals.setCommonModal(false)
+  }
+
   useEffect(() => {
     if (isConnected && isInitialized && tableConnector) {
-      tableConnector.on('showSpinner', userActionDataListener).on('winnerInfo', hideUserActions)
+      tableConnector
+        .on('showSpinner', userActionDataListener)
+        .on('winnerInfo', hideUserActions)
+        .on('showRebuy', showRebuyAction)
     }
   }, [isConnected, isInitialized, tableConnector])
 
@@ -80,6 +103,7 @@ export const useGameModals = function(ready, index) {
   const testUserTurnModal = () => {
     showMainActions()
   }
+
   const renderModals = () => (
     <>
       <PokerModalPlayerAction ref={userActionMain} tableIndex={index} onRaisePress={showRaiseActions} />
@@ -87,17 +111,16 @@ export const useGameModals = function(ready, index) {
       <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />
 
       {/* <PokerModalCommon */}
-      {/*  visible={true} */}
       {/*  showCommonPopup={{ */}
       {/*    buttons: [ */}
-      {/*      { label: 'Top-up', handler: () => {} }, */}
+      {/*      { label: 'Top-up', handler: topUpAction }, */}
       {/*      { label: 'Buy chips', handler: () => {} }, */}
-      {/*      { label: 'Leave seat', handler: () => {} }, */}
+      {/*      { label: 'Leave seat', handler: leaveSeatAction }, */}
       {/*    ], */}
-      {/*    description: 'You need to add more chips to the table in order to continue.', */}
+      {/*    description: rebuyModalDescription, */}
       {/*    header: 'Rebuy', */}
       {/*  }} */}
-      {/*  onCloseModal={() => {}} */}
+      {/*  onCloseModal={onCloseRebuy} */}
       {/* /> */}
     </>
   )

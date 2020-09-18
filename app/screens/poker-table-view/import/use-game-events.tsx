@@ -159,9 +159,10 @@ export const useGameEvents = function(blocks, points, table) {
         case 'revealCards':
           blocks.openCards.current.open(0, params.cards)
           break
-        // case 'showRebuy':
-        //   console.log('showRebuy', { params })
-        //   break
+        case 'topUpDetails':
+          console.log('topUpDetails', { params })
+          blocks.playerBadge.current && blocks.playerBadge.current.balance(params.balance)
+          break
         default:
           break
       }
