@@ -17,7 +17,20 @@ async function burstPopUp(this: TableConnector, roomId, gameType) {
   this.emit('burstPopUpResponse', response)
 }
 
+const getRebuyDetails = response => {
+  return {
+    visible: !!response.showPopup,
+    time: response.remainingTime,
+  }
+}
+
 export default {
   requestMethod: burstPopUp,
   triggerAction: 'burstPopUpResponse',
+  responseHandlers: [
+    {
+      processMethod: getRebuyDetails,
+      mobxEventName: 'showRebuy',
+    },
+  ],
 }

@@ -7,15 +7,16 @@ export const styles = StyleSheet.create({
     height: '100%',
     justifyContent: 'center',
   },
+
   Container: {
     backgroundColor: colors.palette.black18,
     borderColor: colors.palette.black1A,
-    height: 274,
-    // width: '100%',
-    alignSelf: 'center',
+    // flex: 1,
     marginHorizontal: 40,
-    borderRadius: 4
+    borderRadius: 4,
+    // alignItems: 'center',
   },
+
   HeaderText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
@@ -23,6 +24,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginVertical: 10,
   },
+
   ContentText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
@@ -31,27 +33,32 @@ export const styles = StyleSheet.create({
     marginVertical: 20,
     marginHorizontal: 24,
   },
+
   OkButtonContainer: {
     backgroundColor: colors.palette.black46,
-    borderRadius: 5,
+    // flex: 1,
+    // borderRadius: 5,
     width: 80,
-    height: 40,
-    marginHorizontal: 5,
+    // height: 40,
+    // marginHorizontal: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
+
   ButtonText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 14,
-    textAlign: 'center',
-    marginVertical: 10,
+    // textAlign: 'center',
+    // marginVertical: 10,
   },
+
   ContentContainer: {
     flexDirection: 'row',
-    bottom: 24,
     height: 40,
-    position: 'absolute',
-    width: '90%',
     marginHorizontal: '5%',
-    justifyContent: 'center',
+    justifyContent: 'space-around',
+    marginVertical: 10,
+    // alignItems: 'center',
   },
 })

@@ -55,7 +55,7 @@ export const getSeatInfo = response => {
   const seatInfo = {}
 
   function getCaption(user) {
-    if (user.status === 1) return 'WaitForBB'
+    if (user.status === 1 || user.status === -1) return 'WaitForBB'
     else if (user.status === 2) return 'disconnected'
     else if (user.isSitOut) return 'sitOut'
     else if (user.userFold) return 'fold'

@@ -43,7 +43,12 @@ const pokerTableViewActions = self => {
   }
 
   const initialize = flow(function*() {
-    tableConnector = self.env.lobbyConnector.getTableConnector(self.roomId, self.tournamentId, self.serverId, self.lobbyId)
+    tableConnector = self.env.lobbyConnector.getTableConnector(
+      self.roomId,
+      self.tournamentId,
+      self.serverId,
+      self.lobbyId,
+    )
     const tableConnectorId = tableConnector ? tableConnector.getId() : null
     self.setupResponseHandler()
     const socket = yield tableConnector.getSocket()
@@ -286,8 +291,8 @@ const pokerTableViewActions = self => {
       ...event,
       eventData: {
         ...event.eventData,
-        timestamp: currentTime - event.eventData.timestamp < EVENT_MAX_AGE ? event.eventData.timestamp : null
-      }
+        timestamp: currentTime - event.eventData.timestamp < EVENT_MAX_AGE ? event.eventData.timestamp : null,
+      },
     }))
   }
 
@@ -685,7 +690,7 @@ const pokerTableViews = self => ({
 
   get tableTabTimer() {
     return self.seatId === self.currentTurnSeatId
-  }
+  },
 })
 
 export const PokerTableViewModel = types
