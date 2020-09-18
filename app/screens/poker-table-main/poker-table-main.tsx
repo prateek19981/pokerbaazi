@@ -226,9 +226,9 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
           range.length <= 1
             ? 1
             : Reanimated.interpolate(position, {
-                inputRange: range,
-                outputRange: range.map(i => (i === index ? 1 : 0)),
-              })
+              inputRange: range,
+              outputRange: range.map(i => (i === index ? 1 : 0)),
+            })
 
         const table =
           store.PokerTableMain.openTablesCount - 1 >= index && (store.PokerTableMain.getTable(index) || null)

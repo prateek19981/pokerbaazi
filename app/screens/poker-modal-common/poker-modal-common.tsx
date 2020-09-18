@@ -6,14 +6,15 @@ import { SwipeModal } from '@components'
 
 export const PokerModalCommon: Component<ModalCommonProps> = memo(props => {
   const { visible, showCommonPopup, onCloseModal } = props
+  const { header, description, buttons } = showCommonPopup
   return (
     <SwipeModal isVisible={visible} onBackdropPress={onCloseModal} onModalHide={onCloseModal} showHeader={false}>
       <View style={styles.Container}>
-        <Text style={styles.HeaderText}>PopupHeader</Text>
-        <Text style={styles.ContentText}>{showCommonPopup.text}</Text>
+        <Text style={styles.HeaderText}>{header}</Text>
+        <Text style={styles.ContentText}>{description}</Text>
         <View style={styles.ContentContainer}>
-          {showCommonPopup.buttons.map((item, index) => (
-            <TouchableOpacity key={index} style={styles.OkButtonContainer} onPress={item.handler}>
+          {buttons.map((item, index) => (
+            <TouchableOpacity key={index} activeOpacity={0.6} style={styles.OkButtonContainer} onPress={item.handler}>
               <Text style={styles.ButtonText}>{item.label}</Text>
             </TouchableOpacity>
           ))}
