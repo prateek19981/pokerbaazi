@@ -24,17 +24,23 @@ export function splitCardsUtil(splitCards) {
   if (!splitCards) return null
 
   const res = []
-  splitCards.split(',').forEach(ele => {
-    if (ele === 'card_back') {
-      const cards = ele.split('_')
-      res.push('CB')
-    } else {
-      const cards = ele.split('_')
-      const suite = getSuite(cards[0])
-      const rank = Number(cards[1]) > 10 ? getRank(cards[1]) : cards[1]
-      res.push(rank + suite)
-    }
-  })
+
+  splitCards
+    .split('~')
+    .toString()
+    .split(',')
+    .forEach(ele => {
+      if (ele === 'card_back') {
+        res.push('CB')
+      } else if (ele === '0' || ele === '1') {
+      } else {
+        const cards = ele.split('_')
+        const suite = getSuite(cards[0])
+        const rank = Number(cards[1]) > 10 ? getRank(cards[1]) : cards[1]
+        res.push(rank + suite)
+      }
+    })
+
   return res
 }
 

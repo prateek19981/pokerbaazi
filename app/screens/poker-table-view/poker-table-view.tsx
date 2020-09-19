@@ -45,9 +45,17 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const store = useStores()
   const table = store.PokerTableMain.getTable(tableTabIndex)
   const {
-    roomId, isConnected, isInitialized, isDomReady, isTableReady,
-    roomSpecs, isSeated, seatId, numberOfSeats, numberOfCards,
-    shouldQueueEvents
+    roomId,
+    isConnected,
+    isInitialized,
+    isDomReady,
+    isTableReady,
+    roomSpecs,
+    isSeated,
+    seatId,
+    numberOfSeats,
+    numberOfCards,
+    shouldQueueEvents,
   } = table || {}
 
   const points = useGamePoints(isDomReady, tableTabIndex)
@@ -76,7 +84,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         }
       } else {
         store.PokerModals.setShowOpponentModal({
-          tableId: roomId + '',
+          tableId: roomId,
           isOpponent: true,
           isVisible: true,
           playerInfo: seatInfo,
@@ -127,13 +135,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
   }, [roomId])
 
-  useEffect(
-    () => {
-      if (isSeated && seatId >= 0) {
-        points.shiftSeats && points.shiftSeats(seatId, 0, 500)
-      }
-    },
-    [isSeated])
+  useEffect(() => {
+    if (isSeated && seatId >= 0) {
+      points.shiftSeats && points.shiftSeats(seatId, 0, 500)
+    }
+  }, [isSeated])
 
   useEffect(() => {
     return () => {

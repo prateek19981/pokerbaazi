@@ -37,7 +37,7 @@ export const useGameEvents = function(blocks, points, table) {
       // block-winner:start(time, winners) - winnerInfo
       // block-winner:reset() - non-stop
 
-      console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+      // console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
 
       const time = params.timestamp ? Date.now() - params.timestamp : null
       if (event === 'seatInfo') {

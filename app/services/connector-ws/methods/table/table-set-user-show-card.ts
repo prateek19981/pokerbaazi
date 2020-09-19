@@ -1,9 +1,9 @@
 import { TableConnector } from '../../connector'
 
-const extractInfo = response => {
+const getUserShowCardsDetails = response => {
   if (!response) return []
 
-  return [response.showCardNo1, response.showCardNo2]
+  return [response.showCardNo1, response.showCardNo2, response.showCardNo3, response.showCardNo4, response.showCardNo5]
 }
 
 async function setUserShowCard(this: TableConnector, roomId, showCardNo1, showCardNo2, gameType) {
@@ -22,7 +22,7 @@ async function setUserShowCard(this: TableConnector, roomId, showCardNo1, showCa
   }
 
   const response = await this._socket.emitAsync('request', request)
-  this.emit('showCards', extractInfo(response.classObj))
+  this.emit('showCards', getUserShowCardsDetails(response.classObj))
 }
 
 export default {

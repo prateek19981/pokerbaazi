@@ -1,9 +1,9 @@
 function getPlayerState(data) {
-  return { seatId: data.seatId, status: 1 }
+  return { seatId: Number(data.tableIndex), status: 1 }
 }
 
 export default {
-  triggerAction: 'backAction',
+  triggerAction: 'UserSeatActionResponse:backAction',
   responseHandlers: [
     {
       processMethod: getPlayerState,

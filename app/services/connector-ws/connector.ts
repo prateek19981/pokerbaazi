@@ -18,7 +18,7 @@ import lobbyTourneyRefreshList from './methods/lobby/lobby-refresh-tourney-list'
 
 import tableAddOnUserChips from './methods/table/table-add-on-user-chips'
 import tableAutoReBuyUserChips from './methods/table/table-auto-rebuy-user-chips'
-import tableBurstPopUp from './methods/table/table-burst-pop-up'
+import tableShowNoBalancePopUp from './methods/table/table-show-no-balance-pop-up'
 import tableDetailsForSpectators from './methods/table/table-details-for-spectator'
 import tableFlipCardAction from './methods/table/table-flip-card-action'
 import tableGameCallAction from './methods/table/table-game-call-action'
@@ -389,7 +389,7 @@ export class LobbyConnector extends BaseConnector {
 export class TableConnector extends BaseConnector {
   addOnUserChips = tableAddOnUserChips.requestMethod
   autoReBuyUserChips = tableAutoReBuyUserChips.requestMethod
-  burstPopUp = tableBurstPopUp.requestMethod
+  showNoBalancePopUp = tableShowNoBalancePopUp.requestMethod
   gameCallAction = tableGameCallAction.requestMethod
   gameCheckAction = tableGameCheckAction.requestMethod
   gameFoldAction = tableGameFoldAction.requestMethod
@@ -472,6 +472,7 @@ export class TableConnector extends BaseConnector {
       tableOtherUserSitOut,
       tableWinnerDetailsAction,
       tableBlockUserOnTable,
+      tableShowNoBalancePopUp,
     ]
   }
 

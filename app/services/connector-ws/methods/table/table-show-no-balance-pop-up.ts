@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 
-async function burstPopUp(this: TableConnector, roomId, gameType) {
+async function showNoBalancePopUp(this: TableConnector, roomId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -14,10 +14,10 @@ async function burstPopUp(this: TableConnector, roomId, gameType) {
   }
 
   const response = await this._socket.emitAsync('request', request)
-  this.emit('burstPopUpResponse', response)
+  this.emit('showRebuy', response)
 }
 
-const getRebuyDetails = response => {
+const getNoBalancePopUpDetails = response => {
   return {
     visible: !!response.showPopup,
     time: response.remainingTime,
@@ -25,11 +25,11 @@ const getRebuyDetails = response => {
 }
 
 export default {
-  requestMethod: burstPopUp,
-  triggerAction: 'burstPopUpResponse',
+  requestMethod: showNoBalancePopUp,
+  triggerAction: 'BurstPopupResponse',
   responseHandlers: [
     {
-      processMethod: getRebuyDetails,
+      processMethod: getNoBalancePopUpDetails,
       mobxEventName: 'showRebuy',
     },
   ],

@@ -21,7 +21,6 @@ async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reser
 function getReservedSeatDetails(response) {
   if (!response) {
     return {
-      newUserReserveSeatId: -1,
       isReserved: null,
       reserveSeatActionMessage: null,
       balance: -1,
@@ -32,7 +31,6 @@ function getReservedSeatDetails(response) {
   }
 
   return {
-    newUserReserveSeatId: response.tableIndex,
     isReserved: !response.message,
     reserveSeatActionMessage: response.message,
     balance: response.balance,

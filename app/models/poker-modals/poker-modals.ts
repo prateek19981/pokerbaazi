@@ -79,6 +79,10 @@ export const PokerModalsModel = types
       }
     },
 
+    setHideOpponentModal({ isVisible }) {
+      self.showOpponentModal.isVisible = isVisible
+    },
+
     setShowThemeSettings(value) {
       self.showThemeSettings = value ? {} : null
     },

@@ -118,6 +118,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TabCards: {
-    width: 18,
+    width: 16,
+    marginHorizontal: 2,
   } as ViewStyle,
 })

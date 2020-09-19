@@ -29,7 +29,6 @@ function getInitData(response) {
   }
   res.isPlaying = true
 
-  console.log(res)
   return res
 }
 

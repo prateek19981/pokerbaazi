@@ -6,12 +6,12 @@ import { SwipeModal } from '@components'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 
-export const PokerModalCommon: Component<ModalCommonProps> = observer(props => {
-  const { showCommonPopup, onCloseModal } = props
+const PokerModal: Component<ModalCommonProps> = observer(props => {
+  const { showCommonPopup, onCloseModal, tableId } = props
   const { header, description, buttons } = showCommonPopup.current
 
   const store = useStores()
-  const isVisible = store.PokerModals.showCommonModal.isVisible
+  const isVisible = store.PokerModals.showCommonModal.isVisible(tableId)
 
   return (
     <SwipeModal isVisible={isVisible} onBackdropPress={onCloseModal} onModalHide={onCloseModal} showHeader={false}>
@@ -29,3 +29,5 @@ export const PokerModalCommon: Component<ModalCommonProps> = observer(props => {
     </SwipeModal>
   )
 })
+
+export const PokerModalCommon = memo(PokerModal)

@@ -96,7 +96,7 @@ export const useGameModals = function(ready, index) {
       tableConnector
         .on('showSpinner', userActionDataListener)
         .on('winnerInfo', hideUserActions)
-        // .on('showRebuy', showCommonModal)
+        .on('showRebuy', showCommonModal)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isConnected, isInitialized, tableConnector])
@@ -107,6 +107,7 @@ export const useGameModals = function(ready, index) {
         tableConnector
           .removeListener('showSpinner', userActionDataListener)
           .removeListener('winnerInfo', hideUserActions)
+          .removeListener('showRebuy', showCommonModal)
     }
   }, [])
 
@@ -120,7 +121,7 @@ export const useGameModals = function(ready, index) {
 
       <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />
 
-      {/* <PokerModalCommon showCommonPopup={commonModalData} onCloseModal={closeCommonModal} /> */}
+      <PokerModalCommon showCommonPopup={commonModalData} onCloseModal={closeCommonModal} tableId={table.tableId} />
     </>
   )
 

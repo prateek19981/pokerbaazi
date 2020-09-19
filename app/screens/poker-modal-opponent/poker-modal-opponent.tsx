@@ -7,37 +7,107 @@ import Preset from './poker-modal-opponent.presets'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
 
 const colorTickGameTable = require('./assets/color-tick-game-table.png')
 const sunFlare = require('./assets/sun-flare.png')
 
 const colorLiterals = [
-  {
-    colorActive: styles.YellowBg,
-    colorId: '0',
-  },
-  {
-    colorActive: styles.OrangeBg,
-    colorId: '1',
-  },
-  {
-    colorActive: styles.RedBg,
-    colorId: '2',
-  },
-  {
-    colorActive: styles.PinkBg,
-    colorId: '3',
-  },
-  {
-    colorActive: styles.BlueBg,
-    colorId: '4',
-  },
-  {
-    colorActive: styles.TurquoiseBg,
-    colorId: '5',
-  },
+  colors.palette.yellowE3,
+  colors.palette.orange23,
+  colors.palette.red45,
+  colors.palette.pink87,
+  colors.palette.blueBF,
+  colors.palette.turquoiseBF,
 ]
+
+const tourneyProgress = () => (
+  <View style={styles.TourneyProgressView}>
+    <View style={styles.SeparateProgressView}>
+      <Text style={styles.ProgressTextOrange}>ITM - 18%</Text>
+      <Text style={styles.ProgressText}>% of Tourneys played</Text>
+    </View>
+    <View style={styles.SeparateProgressView}>
+      <Text style={styles.ProgressTextBlue}>FT - 50%</Text>
+      <Text style={styles.ProgressText}>% of ITM</Text>
+    </View>
+    <View style={styles.SeparateProgressView}>
+      <Text style={styles.ProgressTextGreen}>SHIP - 2%</Text>
+      <Text style={styles.ProgressText}>% of Ft</Text>
+    </View>
+  </View>
+)
+
+const cashGameProgress = () => (
+  <View style={styles.ProgressBarContainer}>
+    <Text style={styles.OrangeProgressBarText}>WATS</Text>
+    <Progress.Bar
+      progress={0.18}
+      color={colors.palette.yellow42}
+      borderColor={colors.palette.black}
+      unfilledColor={colors.palette.blueE3}
+      width={257}
+    />
+    <Text style={styles.BlueProgressBarText}>WSD</Text>
+    <View style={styles.PercentageContainer}>
+      <Text style={styles.OrangePercentageText}>18%</Text>
+      <Text style={styles.BluePercentageText}>72%</Text>
+    </View>
+  </View>
+)
+
+const firstStatisticsRow = () => (
+  <View style={styles.FirstRowStatView}>
+    <View style={styles.SeparateStatView}>
+      <Text style={styles.PercentageText}>74%</Text>
+      <Text style={styles.CategoryText}>VPIP</Text>
+    </View>
+    <View style={styles.Separator} />
+
+    <View style={styles.SeparateStatView}>
+      <Text style={styles.PercentageText}>58%</Text>
+      <Text style={styles.CategoryText}>PFR</Text>
+    </View>
+    <View style={styles.Separator} />
+
+    <View style={styles.SeparateStatView}>
+      <Text style={styles.PercentageText}>46%</Text>
+      <Text style={styles.CategoryText}>3-Bet</Text>
+    </View>
+    <View style={styles.Separator} />
+
+    <View style={styles.SeparateStatView}>
+      <Text style={styles.PercentageText}>3%</Text>
+      <Text style={styles.CategoryText}>Fold to 3-Bet</Text>
+    </View>
+  </View>
+)
+
+const secondStatisticRow = () => (
+  <View style={styles.SecondRowStatView}>
+    <View style={styles.SeparateStatView}>
+      <Text style={styles.PercentageText}>74%</Text>
+      <Text style={styles.CategoryText}>C-Bet</Text>
+    </View>
+    <View style={styles.Separator} />
+
+    <View style={styles.SeparateStatView}>
+      <Text style={styles.PercentageText}>58%</Text>
+      <Text style={styles.CategoryText}>Fold to C-Bet</Text>
+    </View>
+    <View style={styles.Separator} />
+
+    <View style={styles.SeparateStatView}>
+      <Text style={styles.PercentageText}>46%</Text>
+      <Text style={styles.CategoryText}>Steal</Text>
+    </View>
+    <View style={styles.Separator} />
+
+    <View style={styles.SeparateStatView}>
+      <Text style={styles.PercentageText}>3%</Text>
+      <Text style={styles.CategoryText}>Check/Raise</Text>
+    </View>
+  </View>
+)
 
 const getAvatarIcon = avatarId => {
   if (avatarId) {
@@ -46,156 +116,69 @@ const getAvatarIcon = avatarId => {
 }
 
 export const PokerModalOpponent: Component = observer(() => {
-  const navigation = useNavigation()
   const [headerActive, setHeaderActive] = useState('stats')
-  const [colorActive, setColorActive] = useState('0')
+  const [colorActive, setColorActive] = useState(colors.palette.yellowE3)
   const [inputPopup, setInputPopup] = useState(false)
   const [playerNote, setPlayerNote] = useState('')
   const store = useStores()
 
-  const [playerData, setPlayerData] = useState({
-    userNickName: '-',
-    userLevelText: '-',
-    avatarId: 0,
-    isOpponent: false,
-  })
-
   const table = store.PokerTableMain.activeTable
   const playerNotes = table && table.playerNotes
 
-  const { userNickName, userLevelText, avatarId, isOpponent } = playerData
+  const { playerInfo, isOpponent, isVisible } = store.PokerModals.showOpponentModal
+  const { userName, level, avatarId } = playerInfo
 
-  useEffect(() => {
-    if (store.PokerModals.showOpponentModal.isOpponent) {
-      const player = store.PokerModals.showOpponentModal.playerInfo
-      if (player) {
-        setPlayerData({
-          userNickName: player.userName,
-          userLevelText: (player.level) || '-',
-          avatarId: player.avatarId,
-          isOpponent: store.PokerModals.showOpponentModal.isOpponent,
-        })
-        if (playerNotes[player.userName]) {
-          setPlayerNote(playerNotes[player.userName].message)
-          setColorActive(playerNotes[player.userName].color)
-        }
-      }
-
-    }
-  }, [table, store.PokerModals.showOpponentModal, playerNotes])
-
-  const colorActiveHandler = () => {
-    const color = colorLiterals.find(item => item.colorId === colorActive)
-    table && table.updatePlayerNotes(userNickName, playerNote, 'add', color.colorId, 'ADD_PLAYER')
-    return color.colorActive.backgroundColor
-  }
+  // const colorActiveHandler = () => {
+  //   // const color = Object.values(colorLiterals).find(item => item.colorId === colorActive)
+  //   // table && table.updatePlayerNotes(userName, playerNote, 'add', colorActive, 'ADD_PLAYER')
+  //   return colorActive
+  // }
 
   const playerNotesHandler = () => {
-    const color = colorLiterals.find(item => item.colorId === colorActive)
-    table && table.updatePlayerNotes(userNickName, playerNote, 'add', color.colorId, 'ADD_PLAYER')
+    table && table.updatePlayerNotes(userName, playerNote, 'add', colorActive, 'ADD_PLAYER')
     setInputPopup(false)
   }
 
-  const tourneyProgress = () => (
-    <View style={styles.TourneyProgressView}>
-      <View style={styles.SeparateProgressView}>
-        <Text style={styles.ProgressTextOrange}>ITM - 18%</Text>
-        <Text style={styles.ProgressText}>% of Tourneys played</Text>
-      </View>
-      <View style={styles.SeparateProgressView}>
-        <Text style={styles.ProgressTextBlue}>FT - 50%</Text>
-        <Text style={styles.ProgressText}>% of ITM</Text>
-      </View>
-      <View style={styles.SeparateProgressView}>
-        <Text style={styles.ProgressTextGreen}>SHIP - 2%</Text>
-        <Text style={styles.ProgressText}>% of Ft</Text>
-      </View>
-    </View>
-  )
+  const setPlayerNoteHandler = () => {
+    if (playerNotes) {
+      const player = store.PokerModals.showOpponentModal.playerInfo
+      if (player) {
+        const userName = playerNotes[player.userName]
+        if (userName) {
+          const message = userName.message
+          const notesColor = userName.color
+          setPlayerNote(message)
+          notesColor === '0' ? setColorActive(colors.palette.whiteFF) : setColorActive(notesColor)
+        } else {
+          setPlayerNote('')
+        }
+      } else {
+        setPlayerNote('')
+      }
+    }
+  }
 
-  const cashGameProgress = () => (
-    <View style={styles.ProgressBarContainer}>
-      <Text style={styles.OrangeProgressBarText}>WATS</Text>
-      <Progress.Bar
-        progress={0.18}
-        color={colors.palette.yellow42}
-        borderColor={colors.palette.black}
-        unfilledColor={colors.palette.blueE3}
-        width={257}
-      />
-      <Text style={styles.BlueProgressBarText}>WSD</Text>
-      <View style={styles.PercentageContainer}>
-        <Text style={styles.OrangePercentageText}>18%</Text>
-        <Text style={styles.BluePercentageText}>72%</Text>
-      </View>
-    </View>
-  )
+  useEffect(() => {
+    isVisible && setPlayerNoteHandler()
+  }, [isVisible])
 
-  const firstStatisticsRow = () => (
-    <View style={styles.FirstRowStatView}>
-      <View style={styles.SeparateStatView}>
-        <Text style={styles.PercentageText}>74%</Text>
-        <Text style={styles.CategoryText}>VPIP</Text>
-      </View>
-      <View style={styles.Separator} />
-
-      <View style={styles.SeparateStatView}>
-        <Text style={styles.PercentageText}>58%</Text>
-        <Text style={styles.CategoryText}>PFR</Text>
-      </View>
-      <View style={styles.Separator} />
-
-      <View style={styles.SeparateStatView}>
-        <Text style={styles.PercentageText}>46%</Text>
-        <Text style={styles.CategoryText}>3-Bet</Text>
-      </View>
-      <View style={styles.Separator} />
-
-      <View style={styles.SeparateStatView}>
-        <Text style={styles.PercentageText}>3%</Text>
-        <Text style={styles.CategoryText}>Fold to 3-Bet</Text>
-      </View>
-    </View>
-  )
-
-  const secondStatisticRow = () => (
-    <View style={styles.SecondRowStatView}>
-      <View style={styles.SeparateStatView}>
-        <Text style={styles.PercentageText}>74%</Text>
-        <Text style={styles.CategoryText}>C-Bet</Text>
-      </View>
-      <View style={styles.Separator} />
-
-      <View style={styles.SeparateStatView}>
-        <Text style={styles.PercentageText}>58%</Text>
-        <Text style={styles.CategoryText}>Fold to C-Bet</Text>
-      </View>
-      <View style={styles.Separator} />
-
-      <View style={styles.SeparateStatView}>
-        <Text style={styles.PercentageText}>46%</Text>
-        <Text style={styles.CategoryText}>Steal</Text>
-      </View>
-      <View style={styles.Separator} />
-
-      <View style={styles.SeparateStatView}>
-        <Text style={styles.PercentageText}>3%</Text>
-        <Text style={styles.CategoryText}>Check/Raise</Text>
-      </View>
-    </View>
-  )
+  // useEffect(() => {
+  //   if (store.PokerModals.showOpponentModal.isOpponent) {
+  //     setPlayerNoteHandler()
+  //   }
+  // }, [table, store.PokerModals.showOpponentModal, playerNotes])
 
   const colorTag = () => (
     <View style={styles.ColorContainer}>
-      {colorLiterals.map((item, index) => {
+      {colorLiterals.map((colour, index) => {
         return (
           <TouchableOpacity
-            key={item.colorId}
-            onPress={() => setColorActive(item.colorId)}
+            key={colour}
+            onPress={() => setColorActive(colour)}
             activeOpacity={1}
-            style={[styles.ColorTag, item.colorActive]}
+            style={[styles.ColorTag, { backgroundColor: colour }]}
           >
-            {colorActive === item.colorId ? <Image source={colorTickGameTable} /> : null}
+            {colorActive === colour ? <Image source={colorTickGameTable} /> : null}
           </TouchableOpacity>
         )
       })}
@@ -212,15 +195,15 @@ export const PokerModalOpponent: Component = observer(() => {
     >
       <View style={styles.NotesInputContainer}>
         <View style={styles.NotesHeader}>
-          <Text style={styles.UserDetailText}>{userNickName}</Text>
+          <Text style={styles.UserDetailText}>{userName}</Text>
         </View>
-        <TouchableOpacity activeOpacity={1} style={styles.NotesTextInput}>
+        <TouchableOpacity activeOpacity={1} style={styles.NotesTextInput} onPress={() => setPlayerNoteHandler()}>
           <TextInput
             multiline={true}
             autoFocus={true}
             maxLength={250}
             placeholder={'Type here for player notes'}
-            style={[styles.Input, { color: colorActiveHandler() }]}
+            style={[styles.Input, { color: colorActive }]}
             placeholderTextColor={colors.palette.grey83}
             value={playerNote}
             onChangeText={setPlayerNote}
@@ -272,12 +255,12 @@ export const PokerModalOpponent: Component = observer(() => {
 
   return inputPopup !== true ? (
     <SwipeModal
-      isVisible={store.PokerModals.showOpponentModal.isVisible}
+      isVisible={isVisible}
       onBackdropPress={() => {
-        store.PokerModals.setShowOpponentModal({ isVisible: false })
+        store.PokerModals.setHideOpponentModal({ isVisible: false })
       }}
       onModalHide={() => {
-        store.PokerModals.setShowOpponentModal({ isVisible: false })
+        store.PokerModals.setHideOpponentModal({ isVisible: false })
       }}
       showHeader={false}
     >
@@ -292,7 +275,7 @@ export const PokerModalOpponent: Component = observer(() => {
             </View>
             <View style={styles.UserDetailView}>
               <Text style={styles.UserDetailText}>
-                {userNickName} <Text style={styles.UserGroupText}>({userLevelText})</Text>
+                {userName} <Text style={styles.UserGroupText}>({level})</Text>
               </Text>
               <View style={styles.DeviceDetailContainer}>
                 <Text style={styles.UserDetailText}>New Delhi</Text>
@@ -301,6 +284,7 @@ export const PokerModalOpponent: Component = observer(() => {
             </View>
           </View>
         </View>
+
         {/* TODO: Need to uncomment once we have data from server */}
         {/* <View style={styles.StatisticHeader}> */}
         {/*  <TouchableOpacity */}

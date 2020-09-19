@@ -1,21 +1,14 @@
 import * as util from '../../utils/util-functions'
 
 function getFlipCardsDetails(response) {
-  const getFlipPlayerCards = data => {
-    let flipCards = []
-    flipCards = flipCards.concat(util.splitCardsUtil(data.playersCards))
-    return flipCards
-  }
+  if (!response || !response.flipPlayerCards) return {}
 
-  const res = []
-  if (response.flipcards) {
-    for (const key in Object.keys(response.flipCards)) {
-      res.push({
-        [key]: getFlipPlayerCards(response.flipCards[key]),
-      })
+  return Object.values(response.flipPlayerCards).map((user: any) => {
+    return {
+      cards: util.splitCardsUtil(user.playersCards),
+      seatId: Number(user.tableIndex),
     }
-  }
-  return res
+  })
 }
 
 export default {

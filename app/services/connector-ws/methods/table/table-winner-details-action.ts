@@ -20,6 +20,15 @@ function getWinnerBalance(res) {
   return seatInfo
 }
 
+const getSeatId = (playerId, response) => {
+  for (const value in response.otherDetails) {
+    if (playerId === response.otherDetails[value].userId) {
+      return response.otherDetails[value].tableIndex
+    }
+  }
+  return -1
+}
+
 function getWinnerDetails(response) {
   if (!response) return {}
 
@@ -30,15 +39,6 @@ function getWinnerDetails(response) {
       const split = response.winType.split('|')
       return identifier === 'handRank' ? split[0] : split[1]
     }
-  }
-
-  const getSeatId = playerId => {
-    for (const value in Object.values(response.otherDetails)) {
-      if (playerId === response.otherDetails[value].userId) {
-        return response.otherDetails[value].tableIndex
-      }
-    }
-    return -1
   }
 
   const getUserCards = (id, response) => {
@@ -77,7 +77,7 @@ function getWinnerDetails(response) {
   const winningUserId = response.userId.split('|')
   winningUserId.map((id, index) => {
     const profit = getActualWinAmount()[index] ? getActualWinAmount()[index] : getActualWinAmount()[0]
-    const seatId = getSeatId(Number(id))
+    const seatId = getSeatId(Number(id), response)
     winnerList.push({
       seatId,
       balance: getUserBalance(seatId),
@@ -139,12 +139,23 @@ function getAutoMuckCards(response) {
       })
     }
   }
+
   return userCards
 }
+
+const getUserShowCards = response => {
+  if (!response.showCardDetails) return null
+
+  return Object.entries(response.showCardDetails).map(user => {
+    return { cards: util.splitCardsUtil(user[1]), seatId: getSeatId(Number(user[0]), response) }
+  })
+}
+
 const getOpenCards = response => {
   const cards = []
   const userCards = getAutoMuckCards(response)
   const { winnerInfo } = getWinnerDetails(response)
+  const showCards = getUserShowCards(response)
 
   winnerInfo.forEach(info => {
     cards.push({
@@ -161,6 +172,15 @@ const getOpenCards = response => {
       bestHandCards: [],
     })
   })
+
+  showCards &&
+    showCards.forEach(info => {
+      cards.push({
+        seatId: info.seatId,
+        userCards: info.cards,
+        bestHandCards: [],
+      })
+    })
 
   return { cards }
 }
