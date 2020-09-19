@@ -73,14 +73,10 @@ const pokerTableViewActions = self => {
 
   const populateFieldsFromResponse = (identifier: string, data: any) => {
     if (!data) return
-
-    try {
-      for (const [key, value] of Object.entries(data)) {
-        if (key === 'totalPotAmount' && !value) continue
-        self[key] = value
-      }
-    } catch (err) {
-      console.error('Error while populating fields with identifier: ' + identifier + ' in poker table view model', err)
+    if (identifier === 'topUpDetails' && !self.isSeated) return
+    for (const [key, value] of Object.entries(data)) {
+      if (key === 'totalPotAmount' && !value) continue
+      self[key] = value
     }
   }
 
