@@ -43,8 +43,8 @@ export const useGameEvents = function(blocks, points, table) {
       if (event === 'seatInfo') {
         const seatInfoDataList = Object.values(params.seatInfoDataList)
 
-        blocks.playerBadge.current && blocks.playerBadge.current.init(time, seatInfoDataList)
-        blocks.playerImage.current && blocks.playerImage.current.init(time, seatInfoDataList)
+        blocks.playerBadge.current && blocks.playerBadge.current.init(null, seatInfoDataList)
+        blocks.playerImage.current && blocks.playerImage.current.init(null, seatInfoDataList)
         // seatInfoDataList.forEach((user: any) => {
         //   if (user.caption === 'fold') {
         //     blocks.dealCards.current && blocks.dealCards.current.removeCards(0, user.seatId)
@@ -95,7 +95,7 @@ export const useGameEvents = function(blocks, points, table) {
         blocks.winner.current && blocks.winner.current.start(time, params.winnerInfo)
         blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo)
       } else if (event === 'showSpinner') {
-        blocks.timing.current && blocks.timing.current.show(time, params.seatId, params.time)
+        blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
       } else if (event === 'stopSpinner') {
         blocks.timing.current && blocks.timing.current.hide()
       }

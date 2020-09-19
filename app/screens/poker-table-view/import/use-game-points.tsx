@@ -171,7 +171,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
 
   const bank: AnimatedPoint = {
     x: new Animated.Value(0),
-    y: new Animated.Value(-60),
+    y: new Animated.Value(0),
   }
 
   const { points, layout } = getEllipsePoints(145, 140, 150, 140, 200, Device.tableHeight / 600, numberOfPoints)
