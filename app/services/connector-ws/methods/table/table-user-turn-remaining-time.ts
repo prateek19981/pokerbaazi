@@ -5,7 +5,8 @@ const getUserTurnDetails = response => {
 
   return {
     currentTurnSeatId: response.tableIndex,
-    timerCounter: response.timeCounter,
+    // TODO: Check usuages
+    // timerCounter: response.timeCounter,
   }
 }
 

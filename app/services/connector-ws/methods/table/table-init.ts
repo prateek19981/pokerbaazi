@@ -40,6 +40,9 @@ const gameInitData = response => {
 
   const res: any = {}
   res.tableId = response.roomId
+  res.seatId = response.tableIndex
+  res.isSeated = response.playerInGame
+  res.isPlaying = response.playing
   res.dealerSeatId = util.getDealer(response.spectators.details)
   res.gameId = response.tournamentId
   res.playerNotes = response.players

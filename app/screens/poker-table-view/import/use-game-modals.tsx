@@ -63,32 +63,42 @@ export const useGameModals = function(ready, index) {
     }
   }).current
 
+  const closeCommonModal = () => {
+    store.PokerModals.hideCommonModal(table.tableId)
+  }
+
   const leaveSeatAction = async () => {
-    store.PokerModals.setCommonModal(false)
+    closeCommonModal()
     await table.leaveSeat()
   }
 
   const topUpAction = () => {
-    store.PokerModals.setCommonModal(false)
+    closeCommonModal()
     store.PokerModals.setShowTopup(true)
   }
 
-  const showRebuyAction = () => {
-    console.log('showRebuyAction')
-    store.PokerModals.setCommonModal(true)
+  const showCommonModal = () => {
+    store.PokerModals.setCommonModal(table.tableId)
   }
 
-  const onCloseRebuy = () => {
-    store.PokerModals.setCommonModal(false)
-  }
+  const commonModalData = useRef({
+    buttons: [
+      { label: 'Top-up', handler: topUpAction },
+      { label: 'Buy chips', handler: closeCommonModal },
+      { label: 'Leave seat', handler: leaveSeatAction },
+    ],
+    description: rebuyModalDescription,
+    header: 'Rebuy',
+  })
 
   useEffect(() => {
     if (isConnected && isInitialized && tableConnector) {
       tableConnector
         .on('showSpinner', userActionDataListener)
         .on('winnerInfo', hideUserActions)
-        .on('showRebuy', showRebuyAction)
+        // .on('showRebuy', showCommonModal)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isConnected, isInitialized, tableConnector])
 
   useEffect(() => {
@@ -110,18 +120,7 @@ export const useGameModals = function(ready, index) {
 
       <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />
 
-      {/* <PokerModalCommon */}
-      {/*  showCommonPopup={{ */}
-      {/*    buttons: [ */}
-      {/*      { label: 'Top-up', handler: topUpAction }, */}
-      {/*      { label: 'Buy chips', handler: () => {} }, */}
-      {/*      { label: 'Leave seat', handler: leaveSeatAction }, */}
-      {/*    ], */}
-      {/*    description: rebuyModalDescription, */}
-      {/*    header: 'Rebuy', */}
-      {/*  }} */}
-      {/*  onCloseModal={onCloseRebuy} */}
-      {/* /> */}
+      {/* <PokerModalCommon showCommonPopup={commonModalData} onCloseModal={closeCommonModal} /> */}
     </>
   )
 
