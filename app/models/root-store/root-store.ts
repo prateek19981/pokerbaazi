@@ -26,49 +26,23 @@ const rootStoreActions = self => {
   let appState = AppState.currentState
 
   const checkTableConnections = flow(function*() {
-    self.PokerTableMain.OpenTables.forEach(async table => {
-      const tableConnector = table.tableConnector
-      const tableSocketState = tableConnector.getSocketConnectionState()
-      if (!tableSocketState) {
-        table.setConnected(false)
-        table.setTableInitialized(false)
-        table.setDomReady(false)
-        const tableSocket = await table.tableConnector.getSocket()
-
-        if (tableSocket.connected) {
-          table.setConnected(true)
-          table.initialize()
-          table.setDomReady(true)
-        }
-      }
-    })
+    self.PokerTableMain.OpenTables.forEach(async table => { table.initialize() })
   })
 
   const lobbyConnections = flow(function*() {
+    self.AuthDetails.setAppLoaded(false)
     const lobbyConnector = self.env.lobbyConnector
-    const lobbySocketState = lobbyConnector.getSocketConnectionState()
-
-    if (!lobbySocketState) {
-      self.AuthDetails.setAppLoaded(false)
-      const lobbySocket = lobbyConnector.getSocket()
-
-      if (lobbySocket.connected) {
-        self.AuthDetails.setAppLoaded(true)
-        yield self.checkTableConnections()
-      }
-    } else {
-      self.AuthDetails.setAppLoaded(true)
-      yield self.checkTableConnections()
-    }
+    const lobbySocket = lobbyConnector.getSocket()
+    self.AuthDetails.setAppLoaded(lobbySocket.connected)
   })
 
   const appStateListener = flow(function*(nextAppState: AppStateStatus) {
     if (appState.match(/inactive|background/) && nextAppState === 'active') {
       yield self.lobbyConnections()
+      yield self.checkTableConnections()
     } else if (nextAppState.match(/inactive|background/)) {
       self.AuthDetails.setAppLoaded(false)
     }
-
     appState = nextAppState
   })
 
