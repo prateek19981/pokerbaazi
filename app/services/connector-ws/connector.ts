@@ -88,8 +88,11 @@ const getUserAgent = () =>
 const SOCKET_PARAMS = {
   transports: ['websocket'],
   multiplex: false,
-  reconnection: false,
-  reconnectionAttempts: 5,
+  reconnection: true, // whether to reconnect automatically
+  reconnectionAttempts: 20, // number of reconnection attempts before giving up
+  reconnectionDelay: 1000, // how long to initially wait before attempting a new reconnection
+  reconnectionDelayMax: 5000, // maximum amount of time to wait between reconnection attempts. Each attempt increases the reconnection delay by 2x along with a randomization factor
+  randomizationFactor: 0.5,
 
   extraHeaders: {
     'User-Agent': getUserAgent(),
@@ -145,6 +148,8 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   _socket: SocketClient
 
+  reconnectInterval = null
+
   constructor(config: ConnectorConfig) {
     super()
     this._config = config
@@ -158,15 +163,25 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     return []
   }
 
+  reconnectSocket() {
+    this.reconnectInterval = setInterval(() => {
+      console.log('reconnect_attempt')
+      this._socket.SocketClient.connect()
+    }, 1000)
+  }
+
   openSocket(url, params): SocketClient {
     return new Promise((resolve, reject) => {
       if (!this._socket || !this._socket.connected) {
         const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
+        // socket.on('reconnecting', (data) => console.log('reconnecting', data))
+        // socket.on('reconnect_attempt', (data) => console.log('reconnect_attempt', data))
+        // socket.on('reconnect_failed', (data) => console.log('reconnect_failed', data))
+        socket.on('reconnect', (data) => this.emit('reconnect'))
         socket.on('error', err => reject(err))
-        socket.on('disconnect', reason => {
-          this.emit('disconnect')
-        })
+        socket.on('disconnect', reason => this.emit('disconnect'))
         socket.on('connect', () => {
+          clearInterval(this.reconnectInterval)
           this.emit('connected')
           socket.on('response', data => this.handleAutoResponse(data))
           socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {

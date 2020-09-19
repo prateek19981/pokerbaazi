@@ -51,6 +51,13 @@ const pokerTableViewActions = self => {
     self.isInitialized = true
   })
 
+  const reInitialize = flow(function*() {
+    const socket = yield tableConnector.getSocket()
+    yield tableConnector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
+    self.isConnected = socket.connected
+    self.isInitialized = true
+  })
+
   const setConnected = (isConnected: boolean) => {
     self.isConnected = isConnected
   }
@@ -97,6 +104,9 @@ const pokerTableViewActions = self => {
     })
     tableConnector.on('connected', () => {
       !self.isConnected && self.setConnected(true)
+    })
+    tableConnector.on('reconnect', () => {
+      self.reInitialize()
     })
   }
 
@@ -378,6 +388,7 @@ const pokerTableViewActions = self => {
   return {
     setInitialData,
     initialize,
+    reInitialize,
     joinWaitingList,
     cleanEventHandler,
     reserveSeat,
