@@ -30,7 +30,7 @@ const _pointInitial = {
 }
 
 const _pointOpened = {
-  y: center.y + 20,
+  y: center.y - 20,
   x: center.x,
 }
 
@@ -113,15 +113,15 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
     setHighlighted([])
   }
 
-  const playSound = useCallback(() => {
-    if (cards.length === 5) {
+  const playSound = useCallback((count) => {
+    if (count === 5) {
       AudioPlayer.playSound('river').catch()
-    } else if (cards.length === 4) {
+    } else if (count === 4) {
       AudioPlayer.playSound('turn').catch()
-    } else if (cards.length && cards.length <= 3) {
+    } else if (count && count <= 3) {
       AudioPlayer.playSound('flop').catch()
     }
-  }, [cards.length])
+  }, [])
 
   const reset = (time = 0) => {
     if (time < stepsReset.END) {
@@ -157,7 +157,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
         }).start(() => {
           animationRequests.clear('openCards')
           !!onAnimationEnd && onAnimationEnd()
-          playSound()
+          playSound(newCards.length)
         })
       } else {
         animatedValue.setValue(toValue)

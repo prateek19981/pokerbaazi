@@ -36,7 +36,7 @@ const potsSteps = {
 
 const { add, Value } = Animated
 
-const maxSectionStacks = 7
+const maxSectionStacks = 9
 const maxRowStacks = 3
 
 const margin = 4
