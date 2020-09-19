@@ -13,13 +13,6 @@ import { animationEvents } from './../../services/connector-ws/connector'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 
-// TODO BJ: For an inactive table we SHOULD CALL animation methods with time=null
-//   This will apply animation immediately, to it's last frame.
-
-// TODO BJ: Applying the same constant timeout to all queued events
-// TODO BJ: Make sure every animation has it's separate duration (in a table).
-//   If we don't, then our queue animation expiration will introduce inconsistencies.
-//   Keep all animation durations in a single place (maybe export from animation components).
 const EVENT_MAX_AGE = 5000 // In miliseconds
 
 const pokerTableViewActions = self => {
@@ -298,6 +291,13 @@ const pokerTableViewActions = self => {
   }
 
   const addEventToQueue = (eventType: string, eventData?: any) => {
+    self.eventQueue = getEventQueue().filter(event => {
+      if (!event.eventData.timestamp) {
+        eventEmitter.emit(event.eventType, event.eventData)
+        return false
+      }
+      return true
+    })
     eventData.timestamp = Date.now()
     self.eventQueue.push({ eventType, eventData })
   }
