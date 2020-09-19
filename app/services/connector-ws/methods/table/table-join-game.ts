@@ -5,7 +5,6 @@ const getTableJoinInfo = response => {
 
   return {
     seatId: response.tableIndex,
-    buyInAmount: response.tempBetBalance,
     isSeated: true,
     ritCheckBox: response.ritCheckBox,
   }

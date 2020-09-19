@@ -165,4 +165,15 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     margin: 0,
   },
+  AvailabilityMessageContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  AvailabilityMessage: {
+    color: colors.palette.white,
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    textAlign: 'center',
+  },
 })

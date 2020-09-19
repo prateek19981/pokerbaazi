@@ -18,7 +18,7 @@ export const PokerModalTopup: Component = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const table = store.PokerTableMain.activeTable
-  const { topUpLoad, balance, minBuyIn, maxBuyIn, bigBlind } = table || {}
+  const { topUpLoad, balance, minBuyIn, maxBuyIn, bigBlind, topUpAvailabilityMessage } = table || {}
   const [sliderContent, setSliderContent] = useState(minBuyIn || 0)
 
   useEffect(() => {
@@ -45,6 +45,11 @@ export const PokerModalTopup: Component = observer(() => {
       }
     }
   }
+
+  useEffect(() => {
+    minBuyIn && setSliderContent(minBuyIn)
+  }, [minBuyIn])
+
   useEffect(() => {
     if (store.PokerModals.showTopup && table) {
       table.getUserTopUpAvailability(table.seatId)
@@ -65,78 +70,84 @@ export const PokerModalTopup: Component = observer(() => {
     >
       <View style={styles.Container}>
         {!isLoading ? (
-          <View>
-            <View style={styles.Header}>
-              <View style={styles.Nodge} />
-              <View style={styles.TitleContainer}>
-                <Image source={chips} />
-                <Text style={styles.Title}>
-                  {minBuyIn}/{maxBuyIn}
-                  (NLH)
-                </Text>
-              </View>
-            </View>
-            <View style={styles.ContentContainer}>
-              <View style={styles.AddCashBalanceContainer}>
-                <View style={styles.BalanceContainer}>
-                  <Text style={styles.Balance}>Balance : </Text>
-                  <Text style={[styles.Balance, styles.fs17]}>{convertNumberToCommasKLC(balance)}</Text>
+          topUpLoad ? (
+            <View>
+              <View style={styles.Header}>
+                <View style={styles.Nodge} />
+                <View style={styles.TitleContainer}>
+                  <Image source={chips} />
+                  <Text style={styles.Title}>
+                    {minBuyIn}/{maxBuyIn}
+                    (NLH)
+                  </Text>
                 </View>
-                <View style={styles.AddCashContainer}>
-                  <TouchableOpacity
-                    activeOpacity={0.3}
-                    style={styles.AddCashButton}
-                    onPress={() => {
-                      store.PokerModals.showTopup && store.PokerModals.setShowTopup(false)
-                      navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
+              </View>
+              <View style={styles.ContentContainer}>
+                <View style={styles.AddCashBalanceContainer}>
+                  <View style={styles.BalanceContainer}>
+                    <Text style={styles.Balance}>Balance : </Text>
+                    <Text style={[styles.Balance, styles.fs17]}>{convertNumberToCommasKLC(balance)}</Text>
+                  </View>
+                  <View style={styles.AddCashContainer}>
+                    <TouchableOpacity
+                      activeOpacity={0.3}
+                      style={styles.AddCashButton}
+                      onPress={() => {
+                        store.PokerModals.showTopup && store.PokerModals.setShowTopup(false)
+                        navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
+                      }}
+                    >
+                      <Text style={styles.SmallText}>ADD CASH</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+                <View style={styles.TopUpContainer}>
+                  <Text style={styles.TopUpText}>Top-up to</Text>
+                  <TextInput
+                    style={styles.TopUpInput}
+                    onChangeText={text => changeText(text)}
+                    keyboardType="number-pad"
+                    maxLength={5}
+                    returnKeyType={'done'}
+                    value={sliderContent.toString()}
+                  />
+                </View>
+                <View style={styles.SliderContainer}>
+                  <RangeSlider
+                    horizontal={true}
+                    type={'value'}
+                    sliderMin={minBuyIn}
+                    sliderMax={maxBuyIn}
+                    step={bigBlind}
+                    handleSize={20}
+                    barWidth={10}
+                    snapping={true}
+                    activeColor={colors.palette.black27}
+                    inActiveColor={colors.palette.yellow42}
+                    value={sliderContent}
+                    onValueChange={(value: any) => {
+                      setSliderValue(value)
                     }}
-                  >
-                    <Text style={styles.SmallText}>ADD CASH</Text>
+                    debounceDelay={50}
+                  />
+                  <View style={styles.BuyInLabelContainer}>
+                    <Text style={styles.BuyInLabel}>{minBuyIn}</Text>
+                    <Text style={styles.BuyInLabel}>{maxBuyIn}</Text>
+                  </View>
+                </View>
+
+                <View style={styles.TopUpButtonContainer}>
+                  <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={onPressTopUp}>
+                    <Text style={styles.TopUpButtonText}>Top-up</Text>
                   </TouchableOpacity>
                 </View>
               </View>
-              <View style={styles.TopUpContainer}>
-                <Text style={styles.TopUpText}>Top-up to</Text>
-                <TextInput
-                  style={styles.TopUpInput}
-                  onChangeText={text => changeText(text)}
-                  keyboardType="number-pad"
-                  maxLength={5}
-                  returnKeyType={'done'}
-                  value={sliderContent.toString()}
-                />
-              </View>
-              <View style={styles.SliderContainer}>
-                <RangeSlider
-                  horizontal={true}
-                  type={'value'}
-                  sliderMin={minBuyIn}
-                  sliderMax={maxBuyIn}
-                  step={bigBlind}
-                  handleSize={20}
-                  barWidth={10}
-                  snapping={true}
-                  activeColor={colors.palette.black27}
-                  inActiveColor={colors.palette.yellow42}
-                  value={sliderContent}
-                  onValueChange={(value: any) => {
-                    setSliderValue(value)
-                  }}
-                  debounceDelay={50}
-                />
-                <View style={styles.BuyInLabelContainer}>
-                  <Text style={styles.BuyInLabel}>{minBuyIn}</Text>
-                  <Text style={styles.BuyInLabel}>{maxBuyIn}</Text>
-                </View>
-              </View>
-
-              <View style={styles.TopUpButtonContainer}>
-                <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={onPressTopUp}>
-                  <Text style={styles.TopUpButtonText}>Top-up</Text>
-                </TouchableOpacity>
-              </View>
             </View>
-          </View>
+          ) : (
+            <View style={styles.AvailabilityMessageContainer}>
+              <Text style={styles.AvailabilityMessage}>{topUpAvailabilityMessage}</Text>
+            </View>
+          )
         ) : (
           <View style={styles.LoaderContainer}>
             <ActivityIndicator size="large" />
