@@ -18,7 +18,7 @@ export const PokerModalTopup: Component = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const table = store.PokerTableMain.activeTable
-  const { topUpLoad, balance, minBuyIn, maxBuyIn, bigBlind, topUpAvailabilityMessage } = table || {}
+  const { topUpLoad, balance, minBuyIn, maxBuyIn, bigBlind, topUpAvailabilityMessage, topUpMessageStatus } = table || {}
   const [sliderContent, setSliderContent] = useState(minBuyIn || 0)
 
   useEffect(() => {
@@ -52,9 +52,13 @@ export const PokerModalTopup: Component = observer(() => {
 
   useEffect(() => {
     if (store.PokerModals.showTopup && table) {
-      table.getUserTopUpAvailability(table.seatId)
+      table.getUserTopUpAvailability(0)
     }
   }, [table, store.PokerModals.showTopup])
+
+  const overrideTopUp = () => {
+    table.getUserTopUpAvailability(1)
+  }
 
   return (
     <SwipeModal
@@ -146,6 +150,26 @@ export const PokerModalTopup: Component = observer(() => {
           ) : (
             <View style={styles.AvailabilityMessageContainer}>
               <Text style={styles.AvailabilityMessage}>{topUpAvailabilityMessage}</Text>
+              {topUpMessageStatus === 103 ? (
+                <View style={styles.TopUpButtonsContainer}>
+                  <TouchableOpacity
+                    activeOpacity={0.6}
+                    onPress={overrideTopUp}
+                    style={[styles.TopUpButton, { width: 150 }]}
+                  >
+                    <Text style={styles.TopUpButtonText}>Top-up</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    activeOpacity={0.6}
+                    onPress={() => {
+                      store.PokerModals.setShowTopup(false)
+                    }}
+                    style={[styles.TopUpButton, { width: 150 }]}
+                  >
+                    <Text style={styles.TopUpButtonText}>Cancel</Text>
+                  </TouchableOpacity>
+                </View>
+              ) : null}
             </View>
           )
         ) : (

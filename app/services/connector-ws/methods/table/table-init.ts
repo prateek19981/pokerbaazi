@@ -125,6 +125,7 @@ function getInitData(this: TableConnector, response, gameType) {
   const totalPotInfo = util.getTotalPotInfo(response)
   const roomSpecs = getRoomSpecs(response, gameType)
   const themeEngine = getThemeEngineObject(response.themeEngineObject)
+  const playerState = { seatId: Number(response.tableIndex), status: 0 }
 
   const ritTableCards = (response.timerResponse && util.splitCardsUtil(response.timerResponse.dealerCardsRit)) || []
   const nonRitTableCards = (response.timerResponse && util.splitCardsUtil(response.timerResponse.dealerCards)) || []
@@ -149,15 +150,19 @@ function getInitData(this: TableConnector, response, gameType) {
   if (response.timerResponse) {
     this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, gameType))
   }
+
   if (response.spectators.dealerCards) {
     this.emit('staticTableCards', { cards: allTableCards })
   }
+
   this.emit('tableChips', tableChips)
   this.emit('roomSpecs', roomSpecs)
   this.emit('themeEngine', themeEngine)
   this.emit('gameInitData', gameInitResponse)
   this.emit('potInfo', potInfo)
   this.emit('totalPotInfo', totalPotInfo)
+
+  response.playerInGame && this.emit('playerStateChange', playerState)
   response.timerResponse && this.emit('showSpinner', util.getRemainingTime(response.timerResponse))
   return true
 }

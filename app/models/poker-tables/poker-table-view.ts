@@ -145,8 +145,8 @@ const pokerTableViewActions = self => {
     yield tableConnector.sendSmiley(self.roomId, smileyId, self.gameType)
   })
 
-  const getUserTopUpAvailability = flow(function*(seatId: number) {
-    yield tableConnector.getUserTopUpAvailability(self.roomId, seatId, 0, self.gameType)
+  const getUserTopUpAvailability = flow(function*(override: number) {
+    yield tableConnector.getUserTopUpAvailability(self.roomId, self.seatId, override, self.gameType)
   })
 
   const topUpUserChips = flow(function*(topUpAmount: number) {
@@ -676,6 +676,16 @@ const pokerTableVolatile = self => ({
    * All details of user sitting on table.
    */
   seatInfoDataList: {},
+
+  /**
+   * Total pot amount on table.
+   */
+  totalPotAmount: 0,
+
+  /**
+   * Status of top up of user.
+   */
+  topUpMessageStatus: 0,
 })
 
 export const PokerTableViewModel = types

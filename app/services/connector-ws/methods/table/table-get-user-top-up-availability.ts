@@ -7,6 +7,9 @@ const getTopUpAvailabilityData = response => {
     balance: response.balance,
     topUpLoad: response.topupLoad,
     topUpAvailabilityMessage: response.message,
+    minBuyIn: response.minimumBuyIn,
+    maxBuyIn: response.maximumBuyIn,
+    topUpMessageStatus: response.header,
   }
 }
 

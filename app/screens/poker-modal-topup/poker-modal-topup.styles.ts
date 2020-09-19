@@ -168,12 +168,19 @@ export const styles = StyleSheet.create({
   AvailabilityMessageContainer: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
+    marginHorizontal: 5,
   },
   AvailabilityMessage: {
     color: colors.palette.white,
     fontSize: 16,
     fontFamily: fonts.regular,
     textAlign: 'center',
+    lineHeight: 21,
+  },
+  TopUpButtonsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    marginVertical: 10,
   },
 })
