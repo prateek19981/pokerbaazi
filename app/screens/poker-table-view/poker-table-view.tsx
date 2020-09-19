@@ -122,7 +122,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [isTableReady, shouldQueueEvents])
 
   useEffect(() => {
-    if (roomId && !isInitialized) {
+    if (roomId) {
       table.initialize()
     }
   }, [roomId])
