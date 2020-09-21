@@ -86,7 +86,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     zIndex: 1.2
   },
-  StatusWaitForBB: {
+  Status: {
     zIndex: 1.2,
     position: 'absolute',
     top: Device.tableHeight / 2 - (-10 * Device.tableScale),
