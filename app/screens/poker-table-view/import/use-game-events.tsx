@@ -96,6 +96,9 @@ export const useGameEvents = function(blocks, points, table) {
         blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo)
       } else if (event === 'showSpinner') {
         blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
+        if (params.timeName === 'ExtraTimer') {
+          blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'extraTimer')
+        }
       } else if (event === 'stopSpinner') {
         blocks.timing.current && blocks.timing.current.hide()
       }

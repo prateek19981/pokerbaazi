@@ -39,6 +39,18 @@ const turnsData = [{
 }, {
   title: 'All in',
   value: 'allin',
+}, {
+  title: 'Extra Timer',
+  value: 'extraTimer',
+  black: true
+}, {
+  title: 'Disconnect Time',
+  value: 'disconnectTime',
+  black: true
+}, {
+  title: 'Waiting for Blind',
+  value: 'waitingForBlind',
+  black: true
 }]
 
 const PlayerBadge: React.FunctionComponent<any> = memo(props => {
@@ -84,7 +96,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     }
   }, [point.x, point.y, sitOut, visibleAll, visible])
 
-  const badges = useMemo(() => turnsData.map(({ title, value }) => {
+  const badges = useMemo(() => turnsData.map(({ title, value, black }) => {
     const animatedValue = turns[value].interpolate({
       inputRange: [0, 0.1, 0.9, 1],
       outputRange: [0, 1, 1, 0],
@@ -93,15 +105,15 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
       <Animated.View
         key={value}
         style={[
-          styles.LastTurnBudge,
-          getBudgeStyle(value),
+          black ? styles.BudgeBlack : styles.LastTurnBudge,
+          black && getBudgeStyle(value),
           {
             opacity: animatedValue,
             transform: anim.transform.concat([{ scale: animatedValue }])
           }
         ]}
       >
-        <Text style={styles.LastTurnBadgeText}>{title}</Text>
+        <Text style={black ? styles.BudgeBlackText : styles.LastTurnBadgeText}>{title}</Text>
       </Animated.View>
     )
 
@@ -173,6 +185,9 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       raise: new Animated.Value(0),
       allin: new Animated.Value(0),
       check: new Animated.Value(0),
+      extraTimer: new Animated.Value(0),
+      disconnectTime: new Animated.Value(0),
+      waitingForBlind: new Animated.Value(0),
     }
     return { point, visible, sitOut, turns, turn: 'none', status: 'none' }
   }), [points])
