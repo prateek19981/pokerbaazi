@@ -6,7 +6,7 @@ import { CardView, LoadProgress } from '../../../../components'
 
 import { useStores } from '@models'
 import { getMoneyValue } from '../../../../utils/currency'
-import { getDateDiff } from '../../../../utils/date'
+import { getDateDiffInMiliseconds, getFormattedDate } from '../../../../utils/date'
 
 import { styles } from './details.styles'
 import { colors, Icon } from '@theme'
@@ -31,12 +31,12 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   const isLoading = store.HomeTourneysDetails.isLoading
 
   const tourneyStartTime = store.HomeTourneysDetails.tourneyStartTime
-  const [remainsDays, remainsHours, remainsMins] = getDateDiff(tourneyStartTime, Date.now())
-
+  const timeDifference = getDateDiffInMiliseconds(Date.now(), tourneyStartTime)
+  const [remainsDays, remainsHours, remainsMins] = store.HomeTourneysDetails.tourneyStartTime
+    ? getFormattedDate(timeDifference * (timeDifference > 0 ? 1 : -1)) : []
   const reBuyInCount = MainTourneyDetails.rebuyInCount === 9999 ? 'Unlimited' : MainTourneyDetails.rebuyInCount
   const timeHeading = MainTourneyDetails.tourneyStatus === (0 || 1) ? 'Starting in' : 'Running since'
   const lateRegEndTime = MainTourneyDetails.lateRegEndTime
-
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       setMount(true)
@@ -44,7 +44,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
 
     return () => task.cancel()
   }, [])
-
   const renderTime = () => (
     <CardView style={styles.TimeContainer}>
       <View style={styles.TimeContentContainer}>
