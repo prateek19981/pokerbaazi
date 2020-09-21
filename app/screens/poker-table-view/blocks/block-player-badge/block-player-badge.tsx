@@ -106,7 +106,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
         key={value}
         style={[
           black ? styles.BudgeBlack : styles.LastTurnBudge,
-          black && getBudgeStyle(value),
+          !black && getBudgeStyle(value),
           {
             opacity: animatedValue,
             transform: anim.transform.concat([{ scale: animatedValue }])
