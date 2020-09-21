@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react'
+import { useCallback } from 'react'
 import { AudioPlayer } from '@utils'
 
 export const useGameEvents = function(blocks, points, table) {
@@ -96,6 +96,9 @@ export const useGameEvents = function(blocks, points, table) {
         blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo)
       } else if (event === 'showSpinner') {
         blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
+        if (params.timeName === 'ExtraTimer') {
+          blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'extraTimer')
+        }
       } else if (event === 'stopSpinner') {
         blocks.timing.current && blocks.timing.current.hide()
       }
@@ -160,7 +163,7 @@ export const useGameEvents = function(blocks, points, table) {
           blocks.openCards.current.open(0, params.cards)
           break
         case 'topUpDetails':
-          console.log('topUpDetails', { params })
+          // console.log('topUpDetails', { params })
           blocks.playerBadge.current && blocks.playerBadge.current.balance(params.balance)
           break
         default:

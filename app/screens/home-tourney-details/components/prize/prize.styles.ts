@@ -1,6 +1,7 @@
 import { ImageStyle, PixelRatio, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { where } from 'ramda'
 
 const screenWidth = Device.screenWidth
 const screenHeight = Device.screenHeight
@@ -126,6 +127,9 @@ export const styles = StyleSheet.create({
 
   IconHeaderStyle: {
     marginLeft: 5,
+    marginRight: 5,
+    height: 19,
+    width: 19,
   },
 
   HeaderRankAndPrizeContainer: {
