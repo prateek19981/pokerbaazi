@@ -57,6 +57,13 @@ export const initSounds = async () => {
     turn: require('../screens/poker-table-view/assets/sound-turn.mp3'),
     river: require('../screens/poker-table-view/assets/sound-river.mp3'),
     win: require('../screens/poker-table-view/assets/sound-win.mp3'),
+    check: require('../screens/poker-table-view/assets/sound-check.mp3'),
+    betChips: require('../screens/poker-table-view/assets/sound-chip-bet.mp3'),
+    collectionChips: require('../screens/poker-table-view/assets/sound-chip-collection.mp3'),
+    fold: require('../screens/poker-table-view/assets/sound-fold.mp3'),
+    playerTurn: require('../screens/poker-table-view/assets/sound-player-turn.mp3'),
+    timeEnding: require('../screens/poker-table-view/assets/sound-time-ending.mp3'),
+    winnerChip: require('../screens/poker-table-view/assets/sound-winner-chip.mp3'),
   })
 }
 
