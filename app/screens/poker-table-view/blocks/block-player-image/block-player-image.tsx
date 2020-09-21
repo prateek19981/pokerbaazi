@@ -164,7 +164,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         <Animated.Text
           style={[
             styles.Caption,
-            styles.StatusWaitForBB,
+            styles.Status,
             anim.transform,
             { opacity: Animated.multiply(anim.visible, status.WaitForBB) },
           ]}
@@ -173,7 +173,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         </Animated.Text>
       </>
     ),
-    [anim.transform, anim.visible, status.WaitForBB, status.disconnected, status.sitOut],
+    [anim.transform, anim.visible, status],
   )
   return (
     <>
@@ -217,6 +217,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         WaitForBB: new Animated.Value(0),
         fold: new Animated.Value(0),
         Reserved: new Animated.Value(0),
+        extraTimer: new Animated.Value(0),
       }
       return { point, visible, status, statusName: 'none' }
     }), [points])

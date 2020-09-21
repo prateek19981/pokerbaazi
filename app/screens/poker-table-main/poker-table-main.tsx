@@ -32,7 +32,7 @@ import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settin
 import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
 import { PokerModalBuyIn } from './../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerModalOpponent } from './../poker-modal-opponent/poker-modal-opponent'
-import { PokerModalTopup } from '..'
+import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
 
 const Tab = createMaterialTopTabNavigator()
 

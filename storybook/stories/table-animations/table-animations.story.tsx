@@ -74,8 +74,8 @@ const userInfo = {
   betAmount: 299,
 }
 
-const statuses = ['none', 'sitOut', 'disconnected', 'WaitForBB']
-const turns = ['none', 'call', 'check', 'fold', 'raise', 'allin']
+const statuses = ['sitOut', 'disconnected', 'WaitForBB', 'none']
+const turns = ['call', 'check', 'fold', 'raise', 'allin', 'extraTimer', 'disconnectTime', 'waitingForBlind', 'none']
 
 storiesOf('Poker Story', module).add('Table Animations', () => {
   const chipRef = useRef(null)
@@ -124,7 +124,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     winnerRefs.current.start(
       time,
       [
-        { seatId: 1, profit: 100 },
+        { seatId: 1, profit: 1000 },
         { seatId: 2, profit: 200 },
         { seatId: 4, profit: 400 },
       ]

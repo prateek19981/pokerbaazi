@@ -60,12 +60,29 @@ export const styles = StyleSheet.create({
     fontFamily: 'FiraSans-Regular',
     fontSize: 10 * Device.tableScale,
   },
+  BudgeCenter: {
+
+  },
+  BudgeBlack: {
+    position: 'absolute',
+    backgroundColor: colors.palette.black50,
+    top: Device.tableHeight / 2 - (11 * Device.tableScale),
+    left: Device.tableWidth / 2 - seatAvatarRadius / 2,
+    width: 64 * Device.tableScale,
+    alignItems: 'center',
+    zIndex: 1.3,
+  },
+  BudgeBlackText: {
+    color: colors.palette.white,
+    fontFamily: 'FiraSans-Regular',
+    fontSize: 8 * Device.tableScale,
+  },
   LastTurnBudge: {
     position: 'absolute',
     backgroundColor: colors.palette.red45,
     borderRadius: 3 * Device.tableScale,
     paddingHorizontal: 4 * Device.tableScale,
-    top: Device.tableHeight / 2 - (15 * Device.tableScale),
+    top: Device.tableHeight / 2 - (14 * Device.tableScale),
     left: Device.tableWidth / 2 - seatAvatarRadius / 2,
     zIndex: 1.3,
   },

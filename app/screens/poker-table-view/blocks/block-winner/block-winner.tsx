@@ -3,7 +3,7 @@ import { forwardRef, memo, useImperativeHandle, useMemo, Ref } from 'react'
 import { Animated, Image, TextInput } from 'react-native'
 import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
-import { easing, hash, timingAnimation, useAnimatedValue, useRequestAnimationFrames } from '@utils'
+import { easing, hash, addKLCToNumber, timingAnimation, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 import images from './block-winner.images'
 
 const MIN_RANGE = 0
@@ -260,7 +260,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
       if (meta) {
         points.shiftPoint(winner.seatId, meta.point)
         meta.amount.current &&
-        meta.amount.current.setNativeProps({ text: `${winner.profit}` })
+        meta.amount.current.setNativeProps({ text: `+${addKLCToNumber(winner.profit)}` })
         meta.visible.setValue(1)
       }
     })
