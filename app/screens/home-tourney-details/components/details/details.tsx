@@ -94,7 +94,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
       </View>
     </CardView>
   )
-
   return (
     <View style={styles.Container}>
       {(isLoading || !isMount) && <LoadProgress />}
@@ -120,7 +119,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
               <View style={styles.ContainerItemsFlexEnd}>
                 <View style={styles.RowContainerCentered}>
                   <Image source={userIcon} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>{MainTourneyDetails.playerEntriesList.length}</Text>
+                  <Text style={styles.TextHeadline}>{MainTourneyDetails.entrants}</Text>
                 </View>
                 <Text style={styles.TextMinion}>{MainTourneyDetails.reEntries} Re-entries</Text>
               </View>
