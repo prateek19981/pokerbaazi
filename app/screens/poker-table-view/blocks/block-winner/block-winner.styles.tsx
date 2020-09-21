@@ -53,7 +53,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.yellowE3,
     fontFamily: 'FiraSans-Medium',
     textAlign: 'center',
-    fontSize: 16,
+    fontSize: 16 * Device.tableScale,
     zIndex: 4,
   } as TextStyle,
 })

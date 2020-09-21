@@ -97,7 +97,8 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     } = props
 
     const animationRequests = useRequestAnimationFrames()
-    const [openCardList, setOpen] = useState([])
+    const [cardsUsers, setCardUsers] = useState([])
+    const [cardsCurrentUser, setCardsCurrentUser] = useState([])
     const dealing = useAnimatedValue(0)
     const visibles = useAnimatedValue(1)
     const dealingStatus = useRef<number>(0)
@@ -106,6 +107,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       open: new Animated.Value(0),
       visible: new Animated.Value(0),
       highlight: new Animated.Value(0),
+      isCurrenUser: new Animated.Value(0),
     })), [numberOfSeats])
 
     const metadata = useMemo(
@@ -126,20 +128,17 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       [numberOfCards, numberOfSeats, points.playerCards, seats],
     )
 
-    const openCards = (time, opens = []) => {
-      const newOpenList = [...openCardList]
-      const closeList = []
-      const openList = []
-      const highlights = []
-      const closeValue = 0.5
-      const openValue = 1
+    const openCards = (time, cards = [], isCurrenUser = false) => {
+      const closeAnims = []
+      const openAnims = []
+      const opens = [...(isCurrenUser ? cardsCurrentUser : cardsUsers)]
 
       if (dealingStatus.current < 2) {
         console.log('[openCards] Cards not yet dealt')
         return null
       }
       onOpenAnimationStart && onOpenAnimationStart()
-      opens.forEach(({ seatId, userCards = [] }) => {
+      cards.forEach(({ seatId, userCards = [] }) => {
         const seat = seats[seatId]
         const cards = userCards.filter((card, index) => {
           const id = seatId + index * numberOfSeats
@@ -147,36 +146,36 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           if (!meta || card === 'CB') {
             return false
           }
-          newOpenList[id] = card
+          opens[id] = card
           return true
         })
 
         if (seat && cards.length > 0) {
-          closeList.push(
+          seat.isCurrenUser.setValue(1)
+          closeAnims.push(
             timingAnimation(seat.open, {
               time,
-              toValue: closeValue,
+              toValue: 0.5,
               duration: CLOSE_DURATION,
             }),
           )
-          openList.push(
+          openAnims.push(
             timingAnimation(seat.open, {
               time,
-              toValue: openValue,
+              toValue: 1,
               duration: OPEN_DURATION
             })
           )
         }
       })
       animationRequests.create('openCards', () => {
-        Animated.parallel(closeList).start(() => {
+        Animated.parallel(closeAnims).start(() => {
           animationRequests.clear('openCards')
-          setOpen(newOpenList)
+          isCurrenUser ? setCardsCurrentUser(opens) : setCardUsers(opens)
           animationRequests.create('openCardsList', () => {
-            Animated.parallel(openList).start(({ finished }) => {
+            Animated.parallel(openAnims).start(() => {
               animationRequests.clear('openCardsList')
               onOpenAnimationEnd && onOpenAnimationEnd()
-              finished && Animated.parallel(highlights).start()
             })
           })
         })
@@ -243,7 +242,8 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             meta.highlight.setValue(0)
             meta.open.setValue(0)
           })
-          setOpen([])
+          setCardUsers([])
+          setCardsCurrentUser([])
           onResetAnimationEnd && onResetAnimationEnd()
         })
       })
@@ -284,7 +284,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           if (finished) {
             dealingStatus.current = 2
             const start = time > duration ? time - duration : 0
-            cardUser && openCards(start, cardUser)
+            cardUser && openCards(start, cardUser, true)
           }
         })
       })
@@ -295,7 +295,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const components = useMemo(
       () =>
         metadata.map((meta, key) => {
-          const cardFace = openCardList[key]
+          const cardFace = cardsCurrentUser[key] || cardsUsers[key]
           return (
             <CardDeal
               id={meta.id}
@@ -310,7 +310,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             />
           )
         }),
-      [metadata, openCardList, visibles, dealing],
+      [metadata, cardsCurrentUser, cardsUsers, visibles, dealing],
     )
 
     return <>{components}</>
