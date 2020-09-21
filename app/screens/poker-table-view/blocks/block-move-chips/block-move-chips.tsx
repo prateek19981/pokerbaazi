@@ -652,7 +652,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
           const amount = potsAmounts[index] || 0
           const potAnimatedPoint = potsPositions[index]
 
-          return amount ? (
+          return amount > 0 ? (
             <Pot key={index} pointPot={potAnimatedPoint} animatedValue={animatedValue} amount={amount} />
           ) : null
         }),
