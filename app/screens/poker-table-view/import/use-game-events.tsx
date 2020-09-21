@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react'
+import { useCallback } from 'react'
 import { AudioPlayer } from '@utils'
 
 export const useGameEvents = function(blocks, points, table) {
@@ -163,7 +163,7 @@ export const useGameEvents = function(blocks, points, table) {
           blocks.openCards.current.open(0, params.cards)
           break
         case 'topUpDetails':
-          console.log('topUpDetails', { params })
+          // console.log('topUpDetails', { params })
           blocks.playerBadge.current && blocks.playerBadge.current.balance(params.balance)
           break
         default:

@@ -165,7 +165,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   reconnectSocket() {
     this.reconnectInterval = setInterval(() => {
-      console.log('reconnect_attempt')
+      // console.log('reconnect_attempt')
       this._socket.SocketClient.connect()
     }, 1000)
   }

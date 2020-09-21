@@ -4,7 +4,7 @@ import { Animated, Easing } from 'react-native'
 import { IconCard } from '@components'
 import { DealCardsProps } from './block-deal-cards.props'
 import { styles } from './block-deal-cards.styles'
-import { useRequestAnimationFrames, useAnimatedValue, timingAnimation } from '@utils'
+import { timingAnimation, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 
 const DEALING_DURATION = 150
 const OPEN_DURATION = 250
@@ -134,7 +134,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       const opens = [...(isCurrenUser ? cardsCurrentUser : cardsUsers)]
 
       if (dealingStatus.current < 2) {
-        console.log('[openCards] Cards not yet dealt')
+        // console.log('[openCards] Cards not yet dealt')
         return null
       }
       onOpenAnimationStart && onOpenAnimationStart()
@@ -185,7 +185,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const highlightCards = (time, seatId) => {
       const seat = seats[seatId]
       if (dealingStatus.current < 2) {
-        console.log('[openCards] Cards not yet dealt')
+        // console.log('[openCards] Cards not yet dealt')
         return null
       }
       onHighlightAnimationStart && onHighlightAnimationStart()
@@ -204,7 +204,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const removeCards = (time, seatId) => {
       const seat = seats[seatId]
       if (dealingStatus.current < 2) {
-        console.log('[removeCards] Cards not yet dealt')
+        // console.log('[removeCards] Cards not yet dealt')
         return null
       }
       onRemoveAnimationStart && onRemoveAnimationStart()
@@ -251,7 +251,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
     const dealCards = (time, seatIndices, cards, cardUser) => {
       if (dealingStatus.current !== 0) {
-        console.log('[dealCards] Cards have already been dealt')
+        // console.log('[dealCards] Cards have already been dealt')
         return null
       }
       const cardsCount = seatIndices.length * cards
