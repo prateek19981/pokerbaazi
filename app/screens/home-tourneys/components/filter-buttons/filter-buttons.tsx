@@ -19,8 +19,15 @@ const names = {
   knockOut: 'Knockout',
   winTheButtons: 'Win The Buttons',
   liveTournaments: 'Live Tournaments',
+  lateRegistration: 'Late Registration',
+  upcoming: 'Upcoming',
+  started: 'Started',
+  finished: 'Finished',
+  hideSatellites: 'Hide Satellites',
 }
-const filters = ['Texas', 'PLO', 'freezeOut', 'reEntry', 'reBuyAddOn', 'timeBomb', 'multiFight', 'knockOut', 'winTheButtons', 'liveTournaments']
+const filters = ['Texas', 'PLO', 'freezeOut', 'reEntry', 'reBuyAddOn', 'timeBomb', 'multiFight', 'knockOut', 'winTheButtons', 'liveTournaments',
+  'lateRegistration', 'upcoming', 'started', 'finished', 'hideSatellites',
+]
 
 export interface FilterButtonsProps {
   filterDetails: any
@@ -43,7 +50,9 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
   const getFilterPrams = (filter) => {
     const isGameType = filter === 'Texas' || filter === 'PLO'
-    const id = isGameType ? 'gameType' : 'format'
+    const isCategory = filter === 'lateRegistration' || filter === 'upcoming' ||
+      filter === 'started' || filter === 'finished' || filter === 'hideSatellites'
+    const id = isGameType ? 'gameType' : isCategory ? 'category' : 'format'
     const key = isGameType ? (filter).toLowerCase() : filter
     const value = !!filterOfTourney[id][key]
 
