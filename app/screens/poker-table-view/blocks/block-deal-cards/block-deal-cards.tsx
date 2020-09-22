@@ -13,14 +13,14 @@ const RESET_DURATION = 250
 const HIGHLIGHT_DURATION = 200
 
 const CardDeal: FunctionComponent<any> = memo(props => {
-  const { id, seat, visibles, position, face, dealing, numberOfCards, cardNumber } = props
+  const { id, seat, visibleToggle, visibleCount, position, face, dealing, numberOfCards, cardNumber } = props
 
   const marging = 12.5 * Device.tableScale
   const center = ((marging * numberOfCards) / 2) + (cardWidth - marging)
 
   const anim = useMemo(() => {
-    const from = Animated.divide(id, visibles)
-    const to = Animated.divide(Animated.add(id, 1), visibles)
+    const from = Animated.divide(id, visibleCount)
+    const to = Animated.divide(Animated.add(id, 1), visibleCount)
     const move = Animated.divide(Animated.subtract(dealing, from), Animated.subtract(to, from)).interpolate({
       inputRange: [0, 1],
       outputRange: [0, 1],
@@ -33,8 +33,10 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     })
 
     const isOpen = Animated.multiply(seat.visible, Animated.multiply(moveEnd, seat.open))
+    const isVisible = Animated.multiply(seat.visible, visibleToggle)
     const notCurrenUser = Animated.subtract(1, seat.isCurrenUser)
 
+    const translateY = Animated.add(Animated.multiply(move, position.y), 0)
     const translateX = Animated.subtract(
       Animated.multiply(move, position.x),
       Animated.multiply(isOpen,
@@ -45,10 +47,8 @@ const CardDeal: FunctionComponent<any> = memo(props => {
       )
     )
 
-    const translateY = Animated.add(Animated.multiply(move, position.y), 0)
-    const angle = Animated.multiply(move, Animated.subtract(1, isOpen))
     const opacity = Animated.multiply(
-      Animated.multiply(seat.visible, move),
+      Animated.multiply(isVisible, move),
       isOpen.interpolate({
         inputRange: [0, 0.5, 1],
         outputRange: [1, 0, 1],
@@ -56,12 +56,16 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     )
 
     const deg = cardNumber * 15
+    const angle = Animated.multiply(move, Animated.subtract(1, isOpen))
     const rotate = angle.interpolate({
       inputRange: [0, 1],
       outputRange: ['0deg', `${deg}deg`],
     })
 
-    const scale = Animated.subtract(isOpen, Animated.multiply(notCurrenUser, 0.1)).interpolate({
+    const scale = Animated.subtract(
+      isOpen,
+      Animated.multiply(notCurrenUser, 0.1)
+    ).interpolate({
       inputRange: [0, 0.5, 1],
       outputRange: [0.3, 0, 1],
     })
@@ -80,7 +84,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
         opacity,
       },
     }
-  }, [id, visibles, dealing, seat, position, center, cardNumber])
+  }, [id, visibleCount, dealing, seat, position, center, cardNumber])
 
   return (
     <>
@@ -114,7 +118,8 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const [cardsUsers, setCardUsers] = useState([])
     const [cardsCurrentUser, setCardsCurrentUser] = useState([])
     const dealing = useAnimatedValue(0)
-    const visibles = useAnimatedValue(1)
+    const visibleToggle = useAnimatedValue(0)
+    const visibleCount = useAnimatedValue(1)
     const dealingStatus = useRef<number>(0)
 
     const seats = useMemo(() => Array(numberOfSeats).fill(0).map(() => ({
@@ -243,18 +248,23 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       dealingStatus.current = 0
       onResetAnimationStart && onResetAnimationStart()
 
-      const anims = seats.map((seat) => timingAnimation(seat.visible, {
-        up: false,
-        duration: RESET_DURATION
-      }))
+      // const anims = seats.map((seat) => timingAnimation(seat.visible, {
+      //   up: false,
+      //   duration: RESET_DURATION
+      // }))
 
       animationRequests.create('resetCards', () => {
-        Animated.parallel(anims).start(() => {
+      // Animated.parallel(anims)
+        timingAnimation(visibleToggle, {
+          up: false,
+          duration: RESET_DURATION
+        }).start(() => {
           animationRequests.clear('resetCards')
           dealing.setValue(0)
-          seats.forEach(meta => {
-            meta.highlight.setValue(0)
-            meta.open.setValue(0)
+          seats.forEach(seat => {
+            seat.visible.setValue(0)
+            seat.highlight.setValue(0)
+            seat.open.setValue(0)
           })
           setCardUsers([])
           setCardsCurrentUser([])
@@ -273,7 +283,8 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
       onDealAnimationStart && onDealAnimationStart()
       dealingStatus.current = 1
-      visibles.setValue(cardsCount)
+      visibleCount.setValue(cardsCount)
+      visibleToggle.setValue(1)
       seatIndices.sort().forEach((seat, index) => {
         seats[seat] && seats[seat].visible.setValue(1)
         Array(cards)
@@ -314,7 +325,8 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             <CardDeal
               id={meta.id}
               seat={meta.seat}
-              visibles={visibles}
+              visibleToggle={visibleToggle}
+              visibleCount={visibleCount}
               dealing={dealing}
               seatID={meta.seatID}
               numberOfCards={numberOfCards}
@@ -325,7 +337,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             />
           )
         }),
-      [metadata, cardsCurrentUser, cardsUsers, visibles, dealing, numberOfCards],
+      [metadata, cardsCurrentUser, cardsUsers, visibleCount, dealing, numberOfCards],
     )
 
     return <>{components}</>
