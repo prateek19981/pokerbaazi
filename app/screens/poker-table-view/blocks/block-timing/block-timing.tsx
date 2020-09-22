@@ -11,7 +11,7 @@ import { Animated, Easing, Image, Text, View } from 'react-native'
 import images from './block-timing.images'
 import { styles } from './block-timing.styles'
 import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
-import { timingAnimation, useRequestAnimationFrames } from '@utils'
+import { AudioPlayer, timingAnimation, useRequestAnimationFrames } from '@utils'
 
 const wrap = -30
 
@@ -143,6 +143,13 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       }
 
       const meta = metadata[toggleRef.current]
+      const soundListener = meta.progress.addListener(({ value }) => {
+        if (value > 0.8) {
+          meta.progress.removeListener(soundListener)
+          AudioPlayer.playSound('timeEnding').catch()
+        }
+      })
+
       if (meta) {
         animationRequests.create('show', () => {
           meta.ms.setValue(DURATION)
@@ -154,7 +161,10 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           }).start(({ finished }) => {
             animationRequests.clear('show')
             onShowAnimationEnd && onShowAnimationEnd()
-            finished && hide()
+            if (finished) {
+              meta.progress.removeListener(soundListener)
+              hide()
+            }
           })
         })
       }
