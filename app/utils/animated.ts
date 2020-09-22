@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { Animated } from 'react-native'
+import { Animated, Easing } from 'react-native'
 
 const {
   subtract,
@@ -157,8 +157,8 @@ export const timingAnimation = (
   if (isUndefined(config.toValue)) {
     config.toValue = config.up ? 1 : 0
   }
-  if (isUndefined(config.useNativeDriver)) {
-    config.useNativeDriver = true
+  if (isUndefined(config.easing)) {
+    config.easing = Easing.linear
   }
   if (isUndefined(config.useNativeDriver)) {
     config.useNativeDriver = true

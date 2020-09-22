@@ -1,25 +1,34 @@
 import * as React from 'react'
-import { forwardRef, memo, useImperativeHandle, useMemo, Ref } from 'react'
-import { Animated, Image, TextInput } from 'react-native'
+import { forwardRef, memo, Ref, useImperativeHandle, useMemo } from 'react'
+import { Animated, Easing, Image, TextInput } from 'react-native'
 import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
-import { easing, hash, addKLCToNumber, timingAnimation, useAnimatedValue, useRequestAnimationFrames } from '@utils'
+import {
+  addKLCToNumber,
+  Device,
+  easing,
+  hash,
+  timingAnimation,
+  useAnimatedValue,
+  useRequestAnimationFrames,
+} from '@utils'
 import images from './block-winner.images'
 
 const MIN_RANGE = 0
-const MAX_RANGE = 5000
-const DURATION = 5000
+const MAX_RANGE = 2000
+const DURATION = 2000
 
-const DEFAULT_PARTICLE_COUNT = 30
+const DEFAULT_PARTICLE_COUNT = 10
 const random = (min, max) => Math.round(min - 0.5 + Math.random() * (max - min + 1))
 
 function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentClass<P, S>) {
   return forwardRef<React.Component<P, S>, P>((props, ref) => {
     class Wrapper extends React.Component<P, S> {
       render() {
-        return <Component {...this.props} ref={ref} />
+        return <Component {...this.props} ref={ref}/>
       }
     }
+
     const AnimatedWrapper = Animated.createAnimatedComponent(Wrapper)
     return <AnimatedWrapper {...props} />
   })
@@ -31,6 +40,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
   const { particleCount = DEFAULT_PARTICLE_COUNT, visible, amount, progress, point } = props
   const timeline = useMemo(() => Animated.multiply(MAX_RANGE, Animated.multiply(progress, visible)), [progress, visible])
   const {
+    streaksTopRotate,
     streaksBottomRotate,
     streaksTopScale,
     streaksBottomScale,
@@ -38,47 +48,55 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
     fadeInParticles,
     scale,
   } = useMemo(() => ({
+    streaksTopRotate: timeline.interpolate({
+      inputRange: [MIN_RANGE, MAX_RANGE],
+      outputRange: ['0deg', '120deg'],
+    }),
     streaksBottomRotate: timeline.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE],
-      outputRange: ['0deg', '-50deg'],
+      outputRange: ['0deg', '-45deg'],
     }),
     streaksTopScale: timeline.interpolate({
-      inputRange: [MIN_RANGE, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.9, MAX_RANGE],
-      outputRange: [0, 0.9, 1, 0.9, 1.15, 0],
+      // inputRange: [MIN_RANGE, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.8, MAX_RANGE],
+      // outputRange: [0, 1.25, 0.85, 1.15, 0.85, 0],
+      inputRange: [MIN_RANGE, MAX_RANGE * 0.5, MAX_RANGE],
+      outputRange: [0.65, 1.15, 0.65],
     }),
     streaksBottomScale: timeline.interpolate({
-      inputRange: [MIN_RANGE, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.9, MAX_RANGE],
-      outputRange: [1, 0.9, 1.15, 1.1, 0.9, 1],
+      // inputRange: [MIN_RANGE, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.9, MAX_RANGE],
+      // outputRange: [1, 0.9, 1.15, 1.1, 0.9, 1],
+      inputRange: [MIN_RANGE, MAX_RANGE * 0.5, MAX_RANGE],
+      outputRange: [0.65, 1, 0.65],
     }),
     fadeIn: timeline.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
-      outputRange: [0, 1, 1, 0]
+      outputRange: [0, 1, 1, 0],
     }),
     fadeInParticles: timeline.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
-      outputRange: [0, 1, 1, 0]
+      outputRange: [0, 1, 1, 0],
     }),
     scale: timeline.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
-      outputRange: [0.7, 1, 1, 0.7]
-    })
+      outputRange: [0.7, 1, 1, 0.7],
+    }),
   }), [timeline])
 
   const particles = useMemo(() => {
     const result = []
     for (let i = 0; i < particleCount; i++) {
       const particleImage = images.stars[Math.floor(Math.random() * images.stars.length)]
-      const particleDelay = Math.random() * MAX_RANGE * 0.1
-      const particleInterval = random(MAX_RANGE * 0.1, MAX_RANGE * 0.9)
-      const particleAngle = Math.random() * Math.PI * 2
-      const particleMinRadius = Math.random() * 25
-      const particleMaxRadius = Math.random() * 80
-      const startX = 5
-      const startY = 5
-      const deviationValues = [-35, 35]
-      const randomDeviation = deviationValues[Math.floor(Math.random() * (deviationValues.length))]
-      const endX = Math.cos(particleAngle) * particleMaxRadius + randomDeviation
-      const endY = Math.sin(particleAngle) * particleMaxRadius + randomDeviation
+      const particleDelay = Math.random() * MAX_RANGE * 0.75
+      const particleInterval = random(MAX_RANGE * 0.25, MAX_RANGE)
+      const particleAngle = Math.PI * 2 * (i + 1) / particleCount // + Math.random() * Math.PI / 16 - Math.PI / 8
+      const particleMinRadius = 10 // Math.random() * 20
+      const particleMaxRadius = 40 + Math.random() * 20
+      const startX = Math.cos(particleAngle) * particleMinRadius * Device.tableScale
+      const startY = Math.sin(particleAngle) * particleMinRadius * Device.tableScale
+      // const deviationValues = [-35, 35]
+      // const randomDeviation = deviationValues[Math.floor(Math.random() * (deviationValues.length))]
+      const endX = Math.cos(particleAngle) * particleMaxRadius * Device.tableScale
+      const endY = Math.sin(particleAngle) * particleMaxRadius * Device.tableScale
 
       const particlePosition = Animated.modulo(Animated.diffClamp(Animated.subtract(timeline, particleDelay), MIN_RANGE, MAX_RANGE),
         particleInterval)
@@ -90,38 +108,46 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
         inputRange: [0, particleInterval],
         outputRange: [startY, endY],
       })
-
-      const blinking = particlePosition.interpolate({
+      const scale = particlePosition.interpolate({
         inputRange: [0, particleInterval * 0.5, particleInterval],
-        outputRange: [0, 1, 0]
+        outputRange: [0, 1 + Math.random() * 1.75, 0],
+      })
+      const opacity = particlePosition.interpolate({
+        inputRange: [0, particleInterval * 0.5, particleInterval],
+        outputRange: [0, 1, 0],
+      })
+      const rotate = particlePosition.interpolate({
+        inputRange: [0, particleInterval],
+        outputRange: ['0deg', (Math.random() > 0.5 ? 1 : -1) * (Math.random() * 360) + 'deg'],
       })
 
       const animatedStyles = {
         transform: [
-          { translateX: point.x },
-          { translateY: point.y },
-          { translateX: particlePositionX },
-          { translateY: particlePositionY },
-          { scale: blinking }
+          { translateX: Animated.add(point.x, particlePositionX) },
+          { translateY: Animated.add(point.y, particlePositionY) },
+          // { translateX:  },
+          // { translateY:  },
+          { rotate: rotate },
+          { scale: scale },
         ],
-        opacity: Animated.multiply(fadeInParticles, blinking)
+        opacity: Animated.multiply(fadeInParticles, opacity),
       }
 
       const key = hash(
         particleDelay +
-          '-' +
-          particleInterval +
-          '-' +
-          particleAngle +
-          '-' +
-          particleMinRadius +
-          '-' +
-          particleMaxRadius,
+        '-' +
+        particleInterval +
+        '-' +
+        particleAngle +
+        '-' +
+        particleMinRadius +
+        '-' +
+        particleMaxRadius,
       )
 
       result.push(<Animated.Image key={key} style={[
-        styles.Particle, animatedStyles
-      ]} source={particleImage} />)
+        styles.Particle, animatedStyles,
+      ]} source={particleImage}/>)
     }
     return result
   }, [particleCount, timeline, point.x, point.y, fadeInParticles])
@@ -130,14 +156,14 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
     const animatedValue = easing.outCubic(timeline.interpolate({
       inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
       outputRange: [0, 1, 1, 0],
-      extrapolate: 'clamp'
+      extrapolate: 'clamp',
     }))
 
     const translateY = Animated.multiply(animatedValue, -50)
 
     return [
       { scale: animatedValue },
-      { translateY }
+      { translateY },
     ]
   }, [timeline])
 
@@ -153,18 +179,18 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
               { translateX: point.x },
               { translateY: point.y },
               { scale: scale },
-            ]
+            ],
           }]}>
-          <Image
-            source={images.winnerBottomGlow}
-            style={styles.WinnerImage}
-            resizeMode={'contain'}
-          />
-          <Image
-            source={images.winnerMidGlow}
-            style={styles.WinnerImage}
-            resizeMode={'contain'}
-          />
+          {/* <Image */}
+          {/*  source={images.winnerBottomGlow} */}
+          {/*  style={styles.WinnerImage} */}
+          {/*  resizeMode={'contain'} */}
+          {/* /> */}
+          {/* <Image */}
+          {/*  source={images.winnerMidGlow} */}
+          {/*  style={styles.WinnerImage} */}
+          {/*  resizeMode={'contain'} */}
+          {/* /> */}
           <Image
             source={images.winnerTopGlow}
             style={styles.WinnerImage}
@@ -180,7 +206,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
                 { translateX: point.x },
                 { translateY: point.y },
                 { rotate: streaksBottomRotate },
-                { scale: streaksBottomScale }]
+                { scale: streaksBottomScale }],
             }]}
           resizeMode={'contain'}
         />
@@ -191,9 +217,9 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
             transform: [
               { translateX: point.x },
               { translateY: point.y },
-              { rotate: streaksBottomRotate },
-              { scale: streaksTopScale }
-            ]
+              { rotate: streaksTopRotate },
+              { scale: streaksTopScale },
+            ],
           }]}
           resizeMode={'contain'}
         />
@@ -208,15 +234,15 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
       <AnimatedTextInput
         ref={amount}
         editable={false}
-        style={[styles.Container, styles.AmountText,
+        style={[styles.Container, styles.AmountText, // @ts-ignore
           {
             opacity: fadeIn,
             transform: [
               { translateX: point.x },
               { translateY: point.y },
               { scale: scale },
-              ...textAnimatedStyles
-            ]
+              ...textAnimatedStyles,
+            ],
           }]}
       />
     </>
@@ -245,8 +271,8 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
       point,
       visible: new Animated.Value(0),
       amount: {
-        current: null
-      }
+        current: null,
+      },
     })), [points])
 
   const reset = () => {
@@ -277,7 +303,9 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
       timingAnimation(progress, {
         time,
         duration: DURATION,
-        break: true
+        break: true,
+        easing: Easing.linear,
+        // easing: time === 0 ? Easing.inOut(Easing.ease) : Easing.out(Easing.ease)
       }).start(({ finished }) => {
         animationRequests.clear('start')
         onStartAnimationEnd && onStartAnimationEnd()
