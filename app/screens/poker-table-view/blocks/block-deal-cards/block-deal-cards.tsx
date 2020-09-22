@@ -247,14 +247,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const resetCards = () => {
       dealingStatus.current = 0
       onResetAnimationStart && onResetAnimationStart()
-
-      // const anims = seats.map((seat) => timingAnimation(seat.visible, {
-      //   up: false,
-      //   duration: RESET_DURATION
-      // }))
-
       animationRequests.create('resetCards', () => {
-      // Animated.parallel(anims)
         timingAnimation(visibleToggle, {
           up: false,
           duration: RESET_DURATION
