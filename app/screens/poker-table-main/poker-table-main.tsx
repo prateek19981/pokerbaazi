@@ -4,6 +4,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { useStores } from '@models'
 import uniq from 'lodash/uniq'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
+import { useKeepAwake } from 'expo-keep-awake'
 import { styles } from './poker-table-main.styles'
 import { PokerTableMainProps, TabsProps } from './poker-table-main.props'
 import { colors, Icon } from '@theme'
@@ -31,7 +32,7 @@ import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settin
 import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
 import { PokerModalBuyIn } from './../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerModalOpponent } from './../poker-modal-opponent/poker-modal-opponent'
-import { PokerModalTopup } from '..'
+import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -40,7 +41,7 @@ const tableTabsButtonActive = require('./assets/table-switch-glow.png')
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
   const { route } = props
-
+  useKeepAwake()
   const { roomId, serverId, tournamentId, gameType, lobbyId } = route.params
   const store = useStores()
   const navigation = useNavigation()

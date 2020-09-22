@@ -1,12 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { useStores } from '@models'
 
 import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-modal-player-action'
 import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-action/poker-modal-player-raise-action'
-import { PokerModalBuyIn } from '../../poker-modal-buy-in/poker-modal-buy-in'
-import { View } from 'react-native'
-import { Storage } from '@utils'
-import { PokerModalCommon, PokerModalGameTableStats, PokerModalOpponent } from '@screens'
+// import { PokerModalCommon, PokerModalGameTableStats, PokerModalOpponent } from '@screens'
+import { PokerModalCommon } from '../../poker-modal-common/poker-modal-common'
 
 const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
 const rebuyModalDescription = 'You need to add more chips to the table in order to continue.'

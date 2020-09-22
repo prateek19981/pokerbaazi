@@ -6,6 +6,7 @@ import { Tooltip } from 'react-native-elements'
 import { IconHeader, InternetError } from '../../components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
 
 import { FilterButtons, List } from './components'
 import { styles } from './home-cash-games.styles'
@@ -47,6 +48,7 @@ const dropDownData = [
 
 export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
   const [isShowReconnectingLoader] = useState(false)
+  const navigation = useNavigation()
   const store = useStores()
 
   const { isTimeoutError } = store.HomeCashGamesGroups
@@ -66,6 +68,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
     <>
       <IconHeader icon="header-wallet"
         color={colors.palette.white}
+        onPress={() => navigation.navigate('Cashier')}
         size={24}
         style={[styles.TableRoundButton, styles.IconWallet]}/>
       <Tooltip

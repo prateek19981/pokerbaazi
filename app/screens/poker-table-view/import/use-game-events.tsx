@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react'
+import { useCallback } from 'react'
 import { AudioPlayer } from '@utils'
 
 export const useGameEvents = function(blocks, points, table) {
@@ -85,13 +85,26 @@ export const useGameEvents = function(blocks, points, table) {
         blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
       } else if (event === 'lastUserTurnDetails') {
         blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, params.lastUserTurnAction)
+        switch (params.lastUserTurnAction) {
+          case 'call': { break }
+          case 'fold': {
+            AudioPlayer.playSound('fold').catch()
+            break
+          }
+          case 'raise': { break }
+          case 'check': {
+            AudioPlayer.playSound('check').catch()
+            break
+          }
+          case 'allin': { break }
+        }
         if (params.lastUserTurnAction === 'fold') {
           blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, 'fold')
           blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, 'fold')
           blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
         }
       } else if (event === 'winnerInfo') {
-        AudioPlayer.playSound('win').catch()
+        AudioPlayer.playSound('winnerChip').catch()
         blocks.winner.current && blocks.winner.current.start(time, params.winnerInfo)
         blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo)
       } else if (event === 'showSpinner') {
@@ -113,6 +126,7 @@ export const useGameEvents = function(blocks, points, table) {
         }
         case 'betChips': {
           const { eventType, timestamp, ...rest } = params
+          AudioPlayer.playSound('betChips').catch()
           blocks.moveChips.current.betChips(0, [
             {
               seatId: rest.seatId,
@@ -122,6 +136,7 @@ export const useGameEvents = function(blocks, points, table) {
           break
         }
         case 'collectTableChips':
+          AudioPlayer.playSound('collectionChips').catch()
           blocks.moveChips.current.collectChips(0)
           break
         case 'resetGameTable':
@@ -163,7 +178,7 @@ export const useGameEvents = function(blocks, points, table) {
           blocks.openCards.current.open(0, params.cards)
           break
         case 'topUpDetails':
-          console.log('topUpDetails', { params })
+          // console.log('topUpDetails', { params })
           blocks.playerBadge.current && blocks.playerBadge.current.balance(params.balance)
           break
         default:

@@ -139,7 +139,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
       }
     } catch (err) {
       // skip this screen if err ?
-      console.log('err', err)
+      console.error('err', err)
     }
   }, [startFadeIn, startFadeOut])
 

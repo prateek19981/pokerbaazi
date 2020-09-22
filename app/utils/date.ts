@@ -14,18 +14,13 @@ const getInFormat = (value, format) => {
   return [v, value - v * formats[format]]
 }
 
-export const getDateDiff = (firstDate, secondDate) => {
-  const first = new Date(firstDate)
-  const second = new Date(secondDate)
-  const diff = second.valueOf() - first.valueOf()
+export const getDateDiffInMiliseconds = (firstDate, secondDate) => {
+  return new Date(secondDate).valueOf() - new Date(firstDate).valueOf()
+}
 
-  if (diff < 0 || !diff) {
-    return [0, 0, 0]
-  }
-
-  const [days, restMs] = getInFormat(diff, 'day')
+export const getFormattedDate = (timeInMilis) => {
+  const [days, restMs] = getInFormat(timeInMilis, 'day')
   const [hours, resMs2] = getInFormat(restMs, 'hour')
   const [minutes] = getInFormat(resMs2, 'min')
-
   return [days, hours, minutes]
 }
