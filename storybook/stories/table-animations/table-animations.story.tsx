@@ -394,11 +394,8 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               />
             </View>
           </UseCase>
-          <UseCase style={{ paddingHorizontal: 10 }} text={'Should play chips bet animation'}>
-            <ScrollView
-              showsHorizontalScrollIndicator={false}
-              horizontal={true}
-            >
+          <UseCase text={'Should play chips bet animation'}>
+            <>
               <Button
                 title="Chips Bet null"
                 titleStyle={styles.TableButtonTitle}
@@ -488,13 +485,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 onPress={() => chipRef.current.reset()}
                 containerStyle={styles.ButtonContainer}
               />
-            </ScrollView>
+            </>
           </UseCase>
-          <UseCase style={{ paddingHorizontal: 10 }} text={'Should play card animation'}>
-            <ScrollView
-              horizontal={true}
-              showsHorizontalScrollIndicator={false}
-            >
+          <UseCase text={'Should play card animation'}>
+            <>
               <Button
                 title="Flop null"
                 titleStyle={styles.TableButtonTitle}
@@ -572,7 +566,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 onPress={() => cardsBetRef.current.reset()}
                 containerStyle={styles.ButtonContainer}
               />
-            </ScrollView>
+            </>
           </UseCase>
           <UseCase text={'Should play spinner animation'}>
             <View style={styles.Column}>
@@ -606,11 +600,8 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               />
             </View>
           </UseCase>
-          <UseCase style={{ paddingHorizontal: 10 }} text={'Should play player animation'}>
-            <ScrollView
-              horizontal={true}
-              showsHorizontalScrollIndicator={false}
-            >
+          <UseCase text={'Should play player animation'}>
+            <>
               <Button
                 title="Toggle Status"
                 onPress={() => onChangeStatus(0, 1)}
@@ -683,13 +674,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
-            </ScrollView>
+            </>
           </UseCase>
-          <UseCase style={{ paddingHorizontal: 10 }} text={'Should play dealer animation'}>
-            <ScrollView
-              horizontal={true}
-              showsHorizontalScrollIndicator={false}
-            >
+          <UseCase text={'Should play dealer animation'}>
+            <>
               <Button
                 title="Dealer Show null"
                 onPress={() => dealerShow(null, Math.round(Math.random() * 7))}
@@ -718,7 +706,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
-            </ScrollView>
+            </>
           </UseCase>
         </ScrollView>
       </View>
