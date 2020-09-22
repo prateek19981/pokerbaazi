@@ -203,22 +203,20 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
         </View>
         <View style={styles.SliderContainer}>
           <View style={styles.SliderContentContainer}>
-            <Text style={styles.BuyInLabel}>Max BuyIn</Text>
+            <Text style={styles.BuyInLabel}>Min BuyIn</Text>
             <RangeSlider
               horizontal={false}
               type={'range'}
               sliderMin={filter.buyInRange.minBuyIn}
               sliderMax={filter.buyInRange.maxBuyIn}
-              step={1000}
               valueMin={form.buyInRange.minBuyIn}
               valueMax={form.buyInRange.maxBuyIn}
               handleSize={20}
               barWidth={10}
-              snapping={true}
               containerStyle={styles.Slider}
               onSelectedRangeChange={onSelectedRangeChange}
             />
-            <Text style={styles.BuyInLabel}>Min BuyIn</Text>
+            <Text style={styles.BuyInLabel}>Max BuyIn</Text>
           </View>
         </View>
         <View style={styles.EmptyContainer} />
