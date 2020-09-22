@@ -28,8 +28,9 @@ export const styles = StyleSheet.create({
     height: '100%',
   } as ImageStyle,
   Button: {
-    paddingTop: 2,
-    paddingBottom: 2,
+    marginVertical: 3,
+    paddingTop: 5,
+    paddingBottom: 5,
     paddingLeft: 5,
     paddingRight: 5,
   },
