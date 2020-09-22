@@ -1,17 +1,8 @@
-import React, {
-  forwardRef,
-  memo,
-  Ref,
-  useImperativeHandle,
-  useMemo,
-  useRef,
-  useState,
-  useCallback,
-} from 'react'
-import { Animated, ImageStyle, Easing, Text, TouchableOpacity } from 'react-native'
+import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useState } from 'react'
+import { Animated, Easing, ImageStyle, Text, TouchableOpacity } from 'react-native'
 
 import { colors, Icon } from '@theme'
-import { Device, useRequestAnimationFrames, useAnimatedValue, timingAnimation } from '@utils'
+import { Device, timingAnimation, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 import { IconAvatar } from '@components'
 import { scaleAvatar, styles } from './block-player-image.styles'
 import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
@@ -98,6 +89,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
           visible,
           Object.values(status)
             .reduce((prev, c) => (prev ? Animated.add(prev, c) : c), null)
+            // @ts-ignore
             .interpolate({
               inputRange: [0, 1],
               outputRange: [0, 0.5],
@@ -235,13 +227,13 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         const animations = [
           current !== undefined && timingAnimation(current, {
             time,
-            duration: 200,
+            duration: 150,
             easing: Easing.linear,
           }),
           prev !== undefined && timingAnimation(prev, {
             time,
             up: false,
-            duration: 200,
+            duration: 150,
             easing: Easing.linear,
           })
         ]
@@ -269,7 +261,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       animationRequests.create('init', () => {
         timingAnimation(visibleAll, {
           time,
-          duration: 100
+          duration: 150,
         }).start(() => {
           animationRequests.clear('init')
           onInitAnimationEnd && onInitAnimationEnd()
@@ -287,7 +279,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         animationRequests.create('show', () => {
           timingAnimation(meta.visible, {
             time,
-            duration: 200,
+            duration: 150,
           }).start(() => {
             animationRequests.clear('show')
             onShowAnimationEnd && onShowAnimationEnd()
@@ -305,7 +297,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
           timingAnimation(meta.visible, {
             time,
             up: false,
-            duration: 200,
+            duration: 150,
           }).start(() => {
             newUsers[seatId] = undefined
             setUsers(newUsers)

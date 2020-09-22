@@ -1,24 +1,15 @@
-import React, {
-  Ref,
-  forwardRef,
-  memo,
-  useImperativeHandle,
-  useMemo,
-  useState,
-  useCallback,
-  useRef,
-} from 'react'
-import { Animated, Image, Text, Easing, TouchableOpacity } from 'react-native'
+import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useState } from 'react'
+import { Animated, Easing, Image, Text, TouchableOpacity } from 'react-native'
 import {
+  AudioPlayer,
   convertNumberToCommasKLC,
+  Device,
   timingAnimation,
   useAnimatedValue,
   useRequestAnimationFrames,
-  Device,
-  AudioPlayer,
 } from '@utils'
 import { styles } from './block-player-badge.styles'
-import { AnimationPlayerBadgeProps, AnimatedPlayerBadgeRef } from './block-player-badge.props'
+import { AnimatedPlayerBadgeRef, AnimationPlayerBadgeProps } from './block-player-badge.props'
 
 const divider = require('./assets/divider.png')
 
@@ -234,7 +225,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         }),
         prev !== undefined && timingAnimation(prev, {
           time,
-          duration: 200,
+          duration: 150,
           easing: Easing.linear,
         })
       ]
@@ -259,7 +250,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
           timingAnimation(meta.sitOut, {
             time,
             toValue,
-            duration: 200,
+            duration: 150,
           }).start(() => {
             animationRequests.clear('status')
             onStatusAnimationEnd && onStatusAnimationEnd()
@@ -280,7 +271,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         timingAnimation(meta.visible, {
           time,
           toValue: 0,
-          duration: 200,
+          duration: 150,
         }).start(() => {
           newUsers[seatId] = undefined
           setUsers(newUsers)
@@ -304,7 +295,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         timingAnimation(meta.visible, {
           time,
           toValue: 1,
-          duration: 200,
+          duration: 150,
         }).start(() => {
           animationRequests.clear('show')
           onShowAnimationEnd && onShowAnimationEnd()
@@ -330,7 +321,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       timingAnimation(visibleAll, {
         time,
         toValue: 1,
-        duration: 200
+        duration: 150,
       }).start(() => {
         animationRequests.clear('init')
         onInitAnimationEnd && onInitAnimationEnd()
