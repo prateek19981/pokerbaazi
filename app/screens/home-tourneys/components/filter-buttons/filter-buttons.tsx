@@ -113,13 +113,8 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   return (
     <View style={styles.Container}>
       <View style={styles.ContentContainer}>
-        <ScrollView
+        <View
           style={styles.ScrollViewContainer}
-          contentContainerStyle={styles.FilterPanelContentContainer}
-          horizontal={true}
-          bounces={false}
-          overScrollMode={'always'}
-          showsHorizontalScrollIndicator={false}
         >
           <AnimatedButton
             key={'button-Filter'}
@@ -131,7 +126,12 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
             numberOfFilters={totalFilterCount}
             onPress={() => navigation.navigate('HomeTourneyFilterModal')}
           />
-          <ScrollView horizontal>
+          <ScrollView
+            horizontal={true}
+            bounces={false}
+            overScrollMode={'always'}
+            showsHorizontalScrollIndicator={false}
+          >
             {filters.map((title, index) => {
               const animatedValue = buttons[index]
 
@@ -148,7 +148,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
               )
             })}
           </ScrollView>
-        </ScrollView>
+        </View>
       </View>
     </View>
   )
