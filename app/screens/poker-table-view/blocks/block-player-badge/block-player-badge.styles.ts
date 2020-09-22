@@ -2,16 +2,18 @@ import { StyleSheet } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
-export const AVATAR_BASE_RADIUS = 60
-const seatAvatarRadius = AVATAR_BASE_RADIUS * Device.tableScale
+// export const AVATAR_BASE_RADIUS = 60
+// const seatAvatarRadius = AVATAR_BASE_RADIUS * Device.tableScale
+const containerHeight = 32 * Device.tableScale
+const containerWidth = 64 * Device.tableScale
 
 export const styles = StyleSheet.create({
   Touchable: {
     position: 'absolute',
     top: Device.tableHeight / 2,
-    left: Device.tableWidth / 2 - seatAvatarRadius / 2,
-    height: 32 * Device.tableScale,
-    width: 64 * Device.tableScale,
+    left: Device.tableWidth / 2 - containerWidth / 2,
+    height: containerHeight,
+    width: containerWidth,
     zIndex: 3.5,
     backgroundColor: colors.transparent,
   },
@@ -19,10 +21,10 @@ export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
     top: Device.tableHeight / 2,
-    left: Device.tableWidth / 2 - seatAvatarRadius / 2,
+    left: Device.tableWidth / 2 - containerWidth / 2,
     backgroundColor: colors.palette.black,
-    height: 32 * Device.tableScale,
-    width: 64 * Device.tableScale,
+    height: containerHeight,
+    width: containerWidth,
     borderRadius: 4 * Device.tableScale,
     opacity: 0.85,
   },
@@ -67,8 +69,8 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     backgroundColor: colors.palette.black50,
     top: Device.tableHeight / 2 - (11 * Device.tableScale),
-    left: Device.tableWidth / 2 - seatAvatarRadius / 2,
-    width: 64 * Device.tableScale,
+    left: Device.tableWidth / 2 - containerWidth / 2,
+    width: containerWidth,
     alignItems: 'center',
     zIndex: 1.3,
   },
@@ -83,7 +85,7 @@ export const styles = StyleSheet.create({
     borderRadius: 3 * Device.tableScale,
     paddingHorizontal: 4 * Device.tableScale,
     top: Device.tableHeight / 2 - (14 * Device.tableScale),
-    left: Device.tableWidth / 2 - seatAvatarRadius / 2,
+    left: Device.tableWidth / 2 - containerWidth / 2,
     zIndex: 1.3,
   },
   Divider: {
