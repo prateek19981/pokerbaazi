@@ -32,7 +32,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
       outputRange: [0, 0, 1],
     })
 
-    const isOpen = Animated.multiply(seat.visible, Animated.multiply(moveEnd, seat.open))
+    const isOpen = Animated.multiply(moveEnd, seat.open)
     const isVisible = Animated.multiply(seat.visible, visibleToggle)
     const notCurrenUser = Animated.subtract(1, seat.isCurrenUser)
 
