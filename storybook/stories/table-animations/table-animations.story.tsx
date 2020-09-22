@@ -19,43 +19,6 @@ import { Device } from '@utils'
 import { UseCase } from '../../views'
 import { images } from '../../../app/screens/poker-table-view/poker-table-view.images'
 
-export const bankPosition = {
-  x: new Animated.Value(0),
-  y: new Animated.Value(-100),
-}
-
-export const userPositions = [
-  { x: new Animated.Value(122), y: new Animated.Value(135) },
-  { x: new Animated.Value(-27), y: new Animated.Value(210) },
-  { x: new Animated.Value(-118), y: new Animated.Value(135) },
-  { x: new Animated.Value(-118), y: new Animated.Value(10) },
-  { x: new Animated.Value(-118), y: new Animated.Value(-148) },
-  { x: new Animated.Value(30), y: new Animated.Value(-253) },
-  { x: new Animated.Value(122), y: new Animated.Value(-148) },
-  { x: new Animated.Value(122), y: new Animated.Value(10) },
-]
-
-export const seats = [
-  { x: new Animated.Value(122), y: new Animated.Value(135) },
-  { x: new Animated.Value(-27), y: new Animated.Value(210) },
-  { x: new Animated.Value(-118), y: new Animated.Value(135) },
-  { x: new Animated.Value(-118), y: new Animated.Value(10) },
-  { x: new Animated.Value(-118), y: new Animated.Value(-148) },
-  { x: new Animated.Value(30), y: new Animated.Value(-253) },
-  { x: new Animated.Value(122), y: new Animated.Value(-148) },
-  { x: new Animated.Value(122), y: new Animated.Value(10) },
-]
-const dealCards = [
-  { userPositionId: 5, cards: ['BK', 'BK'] },
-  { userPositionId: 7, cards: ['BK', 'BK'] },
-  { userPositionId: 2, cards: ['BK', 'BK'] },
-  { userPositionId: 3, cards: ['3S', '3S'] },
-  // { userPositionId: 6, cards: ['BK', 'BK'] },
-  { userPositionId: 4, cards: ['BK', 'BK'] },
-  { userPositionId: 1, cards: ['BK', 'BK'] },
-  { userPositionId: 0, cards: ['BK', 'BK'] },
-]
-
 const cardsArr = [
   '3S', '4S', 'QH', 'AH', '8H'
   // { card: '3S' },
@@ -67,15 +30,24 @@ const cardsArr = [
 
 const userInfo = {
   seatId: 1,
-  userName: 'User',
+  userName: 'User Show',
   avatarId: 1325235,
   avatarImage: null,
   caption: 'call',
-  betAmount: 299,
+  balance: 300,
 }
+
+const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
+
+// const seatIds = Array(random(3, 7)).fill(0).map(() => random(0, 7))
+const seatIds = [3, 5, 0, 6, 1, 4, 7]
+const users = seatIds.map((seatId) => Object.assign({}, userInfo, { seatId }))
 
 const statuses = ['sitOut', 'disconnected', 'WaitForBB', 'none']
 const turns = ['call', 'check', 'fold', 'raise', 'allin', 'extraTimer', 'disconnectTime', 'waitingForBlind', 'none']
+
+const numberOfSeats = 8
+const numberOfCards = 2
 
 storiesOf('Poker Story', module).add('Table Animations', () => {
   const chipRef = useRef(null)
@@ -154,54 +126,18 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const spinnerAnimationStartCallBack = () => console.log('spinner start')
   const spinnerAnimationEndCallback = () => console.log('spinner end')
 
-  const onChangeUser = (time, seatId, user) => {
-
-  }
+  const onChangeUser = (time, seatId, user) => {}
 
   const userHide = (time) => {
-    playerBadgeRef.current.hide(0, 1)
-    playerImageRef.current.hide(0, 1)
+    playerBadgeRef.current.hide(0, seatIds[0])
+    playerImageRef.current.hide(0, seatIds[0])
   }
   const userShow = () => {
-    const users = {
-      seatId: 1,
-      userName: 'User Show',
-      avatarId: 1325235,
-      avatarImage: null,
-      caption: 'call',
-      balance: 300,
-    }
-    playerImageRef.current.show(0, users)
-    playerBadgeRef.current.show(0, users)
+    playerImageRef.current.show(0, users[0])
+    playerBadgeRef.current.show(0, users[0])
   }
 
   const userInit = (time) => {
-    const users = [
-      {
-        seatId: 1,
-        userName: 'User',
-        avatarId: 1325235,
-        avatarImage: null,
-        caption: 'call',
-        balance: 299,
-      },
-      {
-        seatId: 5,
-        userName: 'User',
-        avatarId: 1325235,
-        avatarImage: null,
-        caption: 'call',
-        balance: 299,
-      },
-      {
-        seatId: 3,
-        userName: 'User',
-        avatarId: 1325235,
-        avatarImage: null,
-        caption: 'call',
-        balance: 299,
-      }
-    ]
     playerImageRef.current.init(time, users)
     playerBadgeRef.current.init(time, users)
   }
@@ -267,8 +203,8 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
         <BlockDealCards
           points={points}
-          numberOfSeats={8}
-          numberOfCards={2}
+          numberOfSeats={numberOfSeats}
+          numberOfCards={numberOfCards}
           ref={ref => (dealCardsRef = ref)}
         />
         <BlockMoveChips
@@ -339,8 +275,8 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'Deal Cards'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.dealCards(0, [1, 7, 3, 4, 5], 2, [{
-                  seatId: 1,
+                onPress={() => dealCardsRef.dealCards(0, seatIds, numberOfCards, [{
+                  seatId: seatIds[1],
                   userCards: ['3S', '4S']
                 }])}
                 buttonStyle={styles.Button}
@@ -349,8 +285,8 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'Dealt 50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.dealCards(1250, [0, 1, 7, 2, 6, 3, 4, 5], 2, [{
-                  seatId: 1,
+                onPress={() => dealCardsRef.dealCards(1250, seatIds, numberOfCards, [{
+                  seatId: seatIds[1],
                   userCards: ['3S', '4S']
                 }])}
                 buttonStyle={styles.Button}
@@ -360,7 +296,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title={'Open'}
                 titleStyle={styles.TableButtonTitle}
                 onPress={() => dealCardsRef.openCards(0, [{
-                  seatId: 7,
+                  seatId: 3,
                   bestHandCards: ['3S'],
                   userCards: ['3S', '4S']
                 }])}
@@ -371,7 +307,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title={'Open 50%'}
                 titleStyle={styles.TableButtonTitle}
                 onPress={() => dealCardsRef.openCards(250, [{
-                  seatId: 7,
+                  seatId: 3,
                   userCards: ['3S', '4S']
                 }])}
                 buttonStyle={styles.Button}
@@ -677,7 +613,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title="balance"
                 onPress={() => playerBadgeRef.current.balance([
-                  { seatId: 1, balance: 100 }
+                  { seatId: seatIds[1], balance: 100 }
                 ])}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}

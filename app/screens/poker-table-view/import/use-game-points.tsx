@@ -184,7 +184,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
   const playerPointOutputRangeX = playerValueInputRange.map(v => points[(points.length + v) % points.length].x)
   const playerPointOutputRangeY = playerValueInputRange.map(v => points[(points.length + v) % points.length].y)
 
-  const badgeDistanceFromImage = 20 * Device.tableScale
+  const badgeDistanceFromImage = 22 * Device.tableScale
   const cardsDistanceFromImage = 30 * Device.tableScale
   const chipsDistanceFromImage = 75 * Device.tableScale
   const dealerDistanceFromImage = 50 * Device.tableScale
@@ -270,9 +270,10 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
         inputRange: [0, 500, 650, 850, 999, 1500, 1650, 1850].map(v => v * pointsFactor),
         outputRange: [-180, -180, 0, 0, 180, 180, 360, 360],
       })
-      const playerCardsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))
-      const playerCardsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))
 
+      // const playerCardsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))
+      const playerCardsX = Animated.add(playerImageX, cardsDistanceFromImage)
+      const playerCardsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))
       // Player chips
       //
       const playerChipsAngle = seatValue.interpolate({
