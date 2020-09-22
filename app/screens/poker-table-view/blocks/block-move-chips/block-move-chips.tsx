@@ -354,6 +354,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
             })
           }
           animationRequests.create('bet', () => {
+            if (time === 0) { AudioPlayer.playSound('betChips').catch() }
             !!onBetAnimationStart && onBetAnimationStart()
 
             animations.bet = Animated.parallel(
@@ -404,7 +405,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
             value.setValue(fromValue + time)
           })
         }
-
+        if (time === 0) { AudioPlayer.playSound('collectionChips').catch() }
         !!onCollectAnimationStart && onCollectAnimationStart()
         animations.collect = Animated.parallel(
           chips.map(value =>
@@ -449,6 +450,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
           value.setValue(chipsSteps.COLLECTION + time)
         })
 
+        if (time === 0) { AudioPlayer.playSound('winnerChip').catch() }
         animationRequests.create('win', () => {
           !!onWinAnimationStart && onWinAnimationStart()
           animations.win = Animated.parallel(
@@ -461,7 +463,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
             ),
           ).start(() => {
             animationRequests.clear('bet')
-            AudioPlayer.playSound('win').catch()
+            if (time === 0) { AudioPlayer.playSound('win').catch() }
             animations.win = null
             !!onWinAnimationEnd && onWinAnimationEnd()
           })
