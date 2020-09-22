@@ -222,6 +222,14 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
     </>
   )
 })
+const addKLC = (value: number) => {
+  const result = value.toString()
+  const len = result.length
+  if (len > 4) {
+    return addKLCToNumber(value)
+  }
+  return result
+}
 
 export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwardRef((props: BlockWinnerProps, ref: Ref<BlockWinnerRef>) => {
   const {
@@ -260,7 +268,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
       if (meta) {
         points.shiftPoint(winner.seatId, meta.point)
         meta.amount.current &&
-        meta.amount.current.setNativeProps({ text: `+${addKLCToNumber(winner.profit)}` })
+        meta.amount.current.setNativeProps({ text: `+${addKLC(winner.profit)}` })
         meta.visible.setValue(1)
       }
     })
