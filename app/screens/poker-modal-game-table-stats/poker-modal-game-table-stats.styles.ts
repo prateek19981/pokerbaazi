@@ -8,6 +8,7 @@ export const styles = StyleSheet.create({
   Container: { flex: 1, width: Device.screenWidth * 0.8, alignSelf: 'flex-end' },
   BgContainer: {
     flex: 1,
+    paddingTop: Device.insetTop,
     backgroundColor: colors.palette.blue112,
     borderColor: colors.palette.black13,
     justifyContent: 'space-between',
