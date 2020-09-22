@@ -124,7 +124,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
   }, [])
 
   const reset = (time = 0) => {
-    if (time < stepsReset.END) {
+    if (isNumber(time) && time < stepsReset.END) {
       if (time) {
         animatedValueReset.setValue(time)
       }
