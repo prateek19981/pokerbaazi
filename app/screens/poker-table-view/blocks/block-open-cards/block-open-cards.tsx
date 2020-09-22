@@ -14,7 +14,7 @@ import { Animated, Easing } from 'react-native'
 
 import Card from './components/card'
 import { distanceToTable, perspective, scaleRatio, size, steps, stepsReset, styles } from './block-open-cards.styles'
-import { Device, translateZ, AudioPlayer, useRequestAnimationFrames, useAnimatedValue, timingAnimation } from '@utils'
+import { Device, translateZ, AudioPlayer, useRequestAnimationFrames, useAnimatedValue, isNumber, timingAnimation } from '@utils'
 import { OpenCardsRef, OpenCardsProps } from './block-open-cards.props'
 
 const HIGHLIGHT_DURATION = 100
@@ -145,7 +145,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
     animationRequests.create('openCards', () => {
       const toValue = getValue(newCards.length)
       const duration = toValue - fromValue
-      if (steps.END > duration) {
+      if (isNumber(time) && steps.END > duration) {
         if (time > 0) {
           animatedValue.setValue(fromValue)
         }
