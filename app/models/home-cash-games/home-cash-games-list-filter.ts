@@ -19,7 +19,7 @@ export const defaultFilterValues = {
   sortBy: SortByEnum.PLAYERS_HIGH_TO_LOW,
   gameType: { texas: false, plo: false, counter: 0 },
   blinds: { low: false, mid: false, high: false, counter: 0 },
-  buyInRange: { minBuyIn: 0, maxBuyIn: 300000 },
+  buyInRange: { minBuyIn: 0, maxBuyIn: 500000 },
   totalFilterCount: 0,
 }
 
@@ -134,8 +134,8 @@ export const HomeCashGamesListFilterModel = types
     }
 
     const setBuyInRange = list => {
-      let maxBuyIn = 0
-      let minBuyIn = Number.MAX_VALUE
+      let maxBuyIn = 50000
+      let minBuyIn = 20
       list.map(ele => {
         ele.minBuyIn > maxBuyIn && (maxBuyIn = ele.minBuyIn)
         ele.minBuyIn < minBuyIn && (minBuyIn = ele.minBuyIn)

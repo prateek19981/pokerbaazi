@@ -58,7 +58,6 @@ export const HomeTourneysDetailsModel = types
   .model('MainTourneyDetails')
   .extend(withEnvironment)
   .props({
-    isLoading: false,
     playerEntriesList: types.optional(types.array(TourneyPlayerEntryModel), []),
     tableList: types.optional(types.array(TourneyTableModel), []),
     satelliteTourneyList: types.optional(types.array(ParentTourneyModel), []),
@@ -66,6 +65,9 @@ export const HomeTourneysDetailsModel = types
     stakeDetails: types.optional(types.array(StakeDetailsModel), []),
     parentTourneyDetails: types.optional(types.array(ParentTourneyModel), []),
     winnerList: types.optional(types.maybeNull(types.array(WinnerListModel)), []),
+  })
+  .volatile(self => ({
+    isLoading: false,
     description: '',
     prizeAmount: 0,
     reEntries: 0,
@@ -85,8 +87,8 @@ export const HomeTourneysDetailsModel = types
     tourneyStartTime: '',
     isUserRegistered: false,
     lateRegEndLevel: 0,
-    rebuyInCount: types.optional(types.maybeNull(types.number), 0),
-    rebuyEndLevel: types.optional(types.maybeNull(types.number), 0),
+    rebuyInCount: 0,
+    rebuyEndLevel: 0,
     addonAvailable: false,
     lateRegAvailable: false,
     nextLevelIn: 0,
@@ -98,8 +100,7 @@ export const HomeTourneysDetailsModel = types
     isBounty: false,
     playersEliminated: 0,
     bountyCollected: 0,
-  })
-
+  }))
   .actions(self => ({
     setData(data) {
       data &&

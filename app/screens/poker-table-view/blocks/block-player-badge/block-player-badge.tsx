@@ -9,7 +9,14 @@ import React, {
   useRef,
 } from 'react'
 import { Animated, Image, Text, Easing, TouchableOpacity } from 'react-native'
-import { convertNumberToCommasKLC, timingAnimation, useAnimatedValue, useRequestAnimationFrames, Device } from '@utils'
+import {
+  convertNumberToCommasKLC,
+  timingAnimation,
+  useAnimatedValue,
+  useRequestAnimationFrames,
+  Device,
+  AudioPlayer,
+} from '@utils'
 import { styles } from './block-player-badge.styles'
 import { AnimationPlayerBadgeProps, AnimatedPlayerBadgeRef } from './block-player-badge.props'
 
@@ -198,6 +205,21 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     if (meta) {
       if (meta.turn === turn) {
         return
+      }
+      if (time === 0) {
+        switch (turn) {
+          case 'call': { break }
+          case 'fold': {
+            AudioPlayer.playSound('fold').catch()
+            break
+          }
+          case 'raise': { break }
+          case 'check': {
+            AudioPlayer.playSound('check').catch()
+            break
+          }
+          case 'allin': { break }
+        }
       }
       onTurnAnimationStart && onTurnAnimationStart()
       const current = meta.turns[turn]

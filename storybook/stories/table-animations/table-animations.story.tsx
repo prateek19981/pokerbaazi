@@ -239,422 +239,395 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <ScrollView
         >
           <UseCase text="Should play winner animation">
-            <View style={styles.Column}>
-              <Button
-                title="Winner null"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => startAllAnimations(null)}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Winner 0"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => startAllAnimations(0)}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Winner 50%"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => startAllAnimations(2500)}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Reset"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => winnerReset()}
-                containerStyle={styles.ButtonContainer}
-              />
-            </View>
+            <Button
+              title="Winner null"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => startAllAnimations(null)}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Winner 0"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => startAllAnimations(0)}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Winner 50%"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => startAllAnimations(2500)}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Reset"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => winnerReset()}
+              containerStyle={styles.ButtonContainer}
+            />
           </UseCase>
           <UseCase text="Should play deal cards animation">
-            <View style={styles.Column}>
-              <Button
-                title={'Deal Cards'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.dealCards(0, seatIds, numberOfCards, [{
-                  seatId: seatIds[1],
-                  userCards: ['3S', '4S']
-                }])}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title={'Dealt 50%'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.dealCards(1250, seatIds, numberOfCards, [{
-                  seatId: seatIds[1],
-                  userCards: ['3S', '4S']
-                }])}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title={'Open'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.openCards(0, [{
-                  seatId: 3,
-                  bestHandCards: ['3S'],
-                  userCards: ['3S', '4S']
-                }])}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title={'Open 50%'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.openCards(250, [{
-                  seatId: 3,
-                  userCards: ['3S', '4S']
-                }])}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title={'remove'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.removeCards(0, 3)}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-
-              <Button
-                title={'Reset'}
-                titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.resetCards(0)}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-            </View>
+            <Button
+              title={'Deal Cards'}
+              titleStyle={styles.TableButtonTitle}
+              onPress={() => dealCardsRef.dealCards(0, seatIds, numberOfCards, [{
+                seatId: seatIds[1],
+                userCards: ['3S', '4S']
+              }])}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title={'Dealt 50%'}
+              titleStyle={styles.TableButtonTitle}
+              onPress={() => dealCardsRef.dealCards(1250, seatIds, numberOfCards, [{
+                seatId: seatIds[1],
+                userCards: ['3S', '4S']
+              }])}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title={'Open'}
+              titleStyle={styles.TableButtonTitle}
+              onPress={() => dealCardsRef.openCards(0, [{
+                seatId: 3,
+                bestHandCards: ['3S'],
+                userCards: ['3S', '4S']
+              }])}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title={'Open 50%'}
+              titleStyle={styles.TableButtonTitle}
+              onPress={() => dealCardsRef.openCards(250, [{
+                seatId: 3,
+                userCards: ['3S', '4S']
+              }])}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title={'remove'}
+              titleStyle={styles.TableButtonTitle}
+              onPress={() => dealCardsRef.removeCards(0, 3)}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title={'Reset'}
+              titleStyle={styles.TableButtonTitle}
+              onPress={() => dealCardsRef.resetCards(0)}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
           </UseCase>
-          <UseCase style={{ paddingHorizontal: 10 }} text={'Should play chips bet animation'}>
-            <ScrollView
-              showsHorizontalScrollIndicator={false}
-              horizontal={true}
-            >
-              <Button
-                title="Chips Bet null"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => chipsBet(null)}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Chips Bet 0"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => chipsBet(0)}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Chips Bet 50%"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => chipsBet(75)}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Update stacks"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => chipRef.current.updatePotsAmounts(0,
-                  Array(14).fill(0).map(() => Math.round(Math.random() * 1000))
-                )}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Chips Collect null"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => chipRef.current.collectChips(null, [2000, 1100])}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Chips Collect 0"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => chipRef.current.collectChips(0, [2000, 1100])}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Chips Collect 50%"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => chipRef.current.collectChips(325, [2000, 1100])}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Win 1"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => chipRef.current.winChips(0, [{
-                  seatId: 3,
-                  winAmount: 700,
-                }])}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Win 2 null"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => chipsWin(null)}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Win 2 0"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => chipsWin(0)}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Win 2 50%"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => chipsWin(575)}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Reset"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => chipRef.current.reset()}
-                containerStyle={styles.ButtonContainer}
-              />
-            </ScrollView>
+          <UseCase text={'Should play chips bet animation'}>
+            <Button
+              title="Chips Bet null"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => chipsBet(null)}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Chips Bet 0"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => chipsBet(0)}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Chips Bet 50%"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => chipsBet(75)}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Update stacks"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => chipRef.current.updatePotsAmounts(0,
+                Array(14).fill(0).map(() => Math.round(Math.random() * 1000))
+              )}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Chips Collect null"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => chipRef.current.collectChips(null, [2000, 1100])}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Chips Collect 0"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => chipRef.current.collectChips(0, [2000, 1100])}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Chips Collect 50%"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => chipRef.current.collectChips(325, [2000, 1100])}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Win 1"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => chipRef.current.winChips(0, [{
+                seatId: 3,
+                winAmount: 700,
+              }])}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Win 2 null"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => chipsWin(null)}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Win 2 0"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => chipsWin(0)}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Win 2 50%"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => chipsWin(575)}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Reset"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => chipRef.current.reset()}
+              containerStyle={styles.ButtonContainer}
+            />
           </UseCase>
-          <UseCase style={{ paddingHorizontal: 10 }} text={'Should play card animation'}>
-            <ScrollView
-              horizontal={true}
-              showsHorizontalScrollIndicator={false}
-            >
-              <Button
-                title="Flop null"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(null, cardsArr.slice(0, 3))}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Flop 0"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(0, cardsArr.slice(0, 3))}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Flop 50%"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(625, cardsArr.slice(0, 3))}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Turn null"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(null, cardsArr.slice(0, 4))}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Turn 0"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(0, cardsArr.slice(0, 4))}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Turn 50%"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(1250, cardsArr.slice(0, 4))}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="River null"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(null, cardsArr)}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="River 0"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(0, cardsArr)}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="River 50%"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(1875, cardsArr)}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Highlight"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.highlight(0, cardsArr.slice(1, 3))}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Reset"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.reset()}
-                containerStyle={styles.ButtonContainer}
-              />
-            </ScrollView>
+          <UseCase text={'Should play card animation'}>
+            <Button
+              title="Flop null"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => cardsBetRef.current.open(null, cardsArr.slice(0, 3))}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Flop 0"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => cardsBetRef.current.open(0, cardsArr.slice(0, 3))}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Flop 50%"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => cardsBetRef.current.open(625, cardsArr.slice(0, 3))}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Turn null"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => cardsBetRef.current.open(null, cardsArr.slice(0, 4))}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Turn 0"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => cardsBetRef.current.open(0, cardsArr.slice(0, 4))}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Turn 50%"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => cardsBetRef.current.open(1250, cardsArr.slice(0, 4))}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="River null"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => cardsBetRef.current.open(null, cardsArr)}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="River 0"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => cardsBetRef.current.open(0, cardsArr)}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="River 50%"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => cardsBetRef.current.open(1875, cardsArr)}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Highlight"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => cardsBetRef.current.highlight(0, cardsArr.slice(1, 3))}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Reset"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => cardsBetRef.current.reset()}
+              containerStyle={styles.ButtonContainer}
+            />
           </UseCase>
           <UseCase text={'Should play spinner animation'}>
-            <View style={styles.Column}>
-              <Button
-                title="Timing null"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => spinner(null, Math.round(Math.random() * 7), 12)}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Timing 0"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => spinner(0, Math.round(Math.random() * 7), 12)}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Timing 50%"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => spinner(6000, Math.round(Math.random() * 7), 12)}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Reset"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => spinnerAbort()}
-                containerStyle={styles.ButtonContainer}
-              />
-            </View>
+            <Button
+              title="Timing null"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => spinner(null, Math.round(Math.random() * 7), 12)}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Timing 0"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => spinner(0, Math.round(Math.random() * 7), 12)}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Timing 50%"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => spinner(6000, Math.round(Math.random() * 7), 12)}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Reset"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => spinnerAbort()}
+              containerStyle={styles.ButtonContainer}
+            />
           </UseCase>
-          <UseCase style={{ paddingHorizontal: 10 }} text={'Should play player animation'}>
-            <ScrollView
-              horizontal={true}
-              showsHorizontalScrollIndicator={false}
-            >
-              <Button
-                title="Toggle Status"
-                onPress={() => onChangeStatus(0, 1)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Toggle Action"
-                onPress={() => onChangeTurn(0, 1)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Take Seat null"
-                onPress={() => userInit(null)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Take Seat 0"
-                onPress={() => userInit(0)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Take Seat 50%"
-                onPress={() => userInit(100)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Leave Seat null"
-                onPress={() => userHide(null)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Leave Seat 0"
-                onPress={() => userHide(0)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Leave Seat 50%"
-                onPress={() => userHide(100)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="show"
-                onPress={() => userShow()}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="balance"
-                onPress={() => playerBadgeRef.current.balance([
-                  { seatId: seatIds[1], balance: 100 }
-                ])}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-            </ScrollView>
+          <UseCase text={'Should play player animation'}>
+            <Button
+              title="Toggle Status"
+              onPress={() => onChangeStatus(0, 1)}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Toggle Action"
+              onPress={() => onChangeTurn(0, 1)}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Take Seat null"
+              onPress={() => userInit(null)}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Take Seat 0"
+              onPress={() => userInit(0)}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Take Seat 50%"
+              onPress={() => userInit(100)}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Leave Seat null"
+              onPress={() => userHide(null)}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Leave Seat 0"
+              onPress={() => userHide(0)}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Leave Seat 50%"
+              onPress={() => userHide(100)}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="show"
+              onPress={() => userShow()}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="balance"
+              onPress={() => playerBadgeRef.current.balance([
+                { seatId: seatIds[1], balance: 100 }
+              ])}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
           </UseCase>
-          <UseCase style={{ paddingHorizontal: 10 }} text={'Should play dealer animation'}>
-            <ScrollView
-              horizontal={true}
-              showsHorizontalScrollIndicator={false}
-            >
-              <Button
-                title="Dealer Show null"
-                onPress={() => dealerShow(null, Math.round(Math.random() * 7))}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Dealer Show 0"
-                onPress={() => dealerShow(0, Math.round(Math.random() * 7))}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Dealer Show 50%"
-                onPress={() => dealerShow(100, Math.round(Math.random() * 7))}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Dealer Hide"
-                onPress={() => dealerHide(0)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-            </ScrollView>
+          <UseCase text={'Should play dealer animation'}>
+            <Button
+              title="Dealer Show null"
+              onPress={() => dealerShow(null, Math.round(Math.random() * 7))}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Dealer Show 0"
+              onPress={() => dealerShow(0, Math.round(Math.random() * 7))}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Dealer Show 50%"
+              onPress={() => dealerShow(100, Math.round(Math.random() * 7))}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Dealer Hide"
+              onPress={() => dealerHide(0)}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
           </UseCase>
         </ScrollView>
       </View>
