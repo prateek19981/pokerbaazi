@@ -61,7 +61,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
       outputRange: ['0deg', `${deg}deg`],
     })
 
-    const scale = isOpen.interpolate({
+    const scale = Animated.subtract(isOpen, Animated.multiply(notCurrenUser, 0.1)).interpolate({
       inputRange: [0, 0.5, 1],
       outputRange: [0.4, 0, 1],
     })
