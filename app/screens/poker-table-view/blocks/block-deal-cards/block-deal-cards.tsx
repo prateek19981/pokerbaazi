@@ -63,7 +63,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
 
     const scale = Animated.subtract(isOpen, Animated.multiply(notCurrenUser, 0.1)).interpolate({
       inputRange: [0, 0.5, 1],
-      outputRange: [0.4, 0, 1],
+      outputRange: [0.3, 0, 1],
     })
 
     return {

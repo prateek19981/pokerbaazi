@@ -23,6 +23,7 @@ export const styles = StyleSheet.create({
   Card: {
     height: cardHeight,
     width: cardWidth,
-    aspectRatio: cardWidth/cardHeight,
+    aspectRatio: cardWidth / cardHeight,
+    borderWidth: 2 * Device.tableScale
   } as ViewStyle,
 })
