@@ -36,16 +36,6 @@ const setupInitialData = data => {
     PokerTableMain: {
       ...data.PokerTableMain,
       OpenTables: data.PokerTableMain.OpenTables.filter(table => table.roomId),
-      // .map(table => ({
-      //   ...table,
-      //   // isConnected: false,
-      //   // isInitialized: false,
-      //   // isDomReady: false,
-      //   // shouldQueueEvents: true,
-      //   // isSeatInfoReceived: false,
-      //   // isSeated: false,
-      //   // isPlaying: false,
-      // })),
     },
     PokerModals: {},
   }
