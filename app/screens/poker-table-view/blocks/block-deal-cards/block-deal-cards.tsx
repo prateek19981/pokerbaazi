@@ -3,8 +3,8 @@ import { forwardRef, FunctionComponent, memo, useImperativeHandle, useMemo, useR
 import { Animated, Easing } from 'react-native'
 import { IconCard } from '@components'
 import { DealCardsProps } from './block-deal-cards.props'
-import { styles } from './block-deal-cards.styles'
-import { useRequestAnimationFrames, useAnimatedValue, timingAnimation } from '@utils'
+import { styles, cardWidth } from './block-deal-cards.styles'
+import { useRequestAnimationFrames, useAnimatedValue, Device, timingAnimation } from '@utils'
 import AnimatedMath from 'react-native-animated-math'
 const DEALING_DURATION = 150
 const OPEN_DURATION = 250
@@ -15,8 +15,8 @@ const HIGHLIGHT_DURATION = 200
 const CardDeal: FunctionComponent<any> = memo(props => {
   const { id, seat, visibles, position, face, dealing, numberOfCards, cardNumber } = props
 
-  const marging = 12.5
-  const center = ((marging * numberOfCards) / 2) + (35 - marging)
+  const marging = 12.5 * Device.tableScale
+  const center = ((marging * numberOfCards) / 2) + (cardWidth - marging)
 
   const anim = useMemo(() => {
     const from = Animated.divide(id, visibles)
