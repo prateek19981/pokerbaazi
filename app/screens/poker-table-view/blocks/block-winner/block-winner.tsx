@@ -1,9 +1,9 @@
 import * as React from 'react'
-import { forwardRef, memo, useImperativeHandle, useMemo, Ref } from 'react'
+import { forwardRef, memo, useImperativeHandle, useMemo, Ref, useRef } from 'react'
 import { Animated, Image, TextInput } from 'react-native'
 import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
-import { easing, hash, addKLCToNumber, timingAnimation, useAnimatedValue, useRequestAnimationFrames } from '@utils'
+import { easing, hash, addKLCToNumber, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 import images from './block-winner.images'
 
 const MIN_RANGE = 0
@@ -237,6 +237,11 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
     onStartAnimationStart,
     onStartAnimationEnd,
   } = props
+
+  const animations = useRef({
+    start: null
+  }).current
+
   const progress = useAnimatedValue(0)
   const animationRequests = useRequestAnimationFrames()
   const metadata = useMemo(() => points.winner.map(
@@ -259,10 +264,16 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
         meta.amount.current.setNativeProps({ text: `0` })
       }
     })
+    if (animations.start) {
+      animations.start.stop()
+      animations.start = null
+      animationRequests.clear('start')
+    }
   }
 
   const start = (time, winners) => {
     onStartAnimationStart && onStartAnimationStart()
+    animations.start && reset()
     winners.forEach((winner, index) => {
       const meta = metadata[index]
       if (meta) {
@@ -274,15 +285,20 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
     })
 
     animationRequests.create('start', () => {
-      timingAnimation(progress, {
-        time,
-        duration: DURATION,
-        break: true
-      }).start(({ finished }) => {
-        animationRequests.clear('start')
-        onStartAnimationEnd && onStartAnimationEnd()
-        finished && reset()
-      })
+      if (isNumber(time) && time < DURATION) {
+        progress.setValue(time / DURATION)
+        animations.start = Animated.timing(progress, {
+          toValue: 1,
+          duration: DURATION - time,
+          useNativeDriver: true
+        })
+        animations.start.start(({ finished }) => {
+          animations.start = null
+          animationRequests.clear('start')
+          onStartAnimationEnd && onStartAnimationEnd()
+          finished && reset()
+        })
+      }
     })
   }
 

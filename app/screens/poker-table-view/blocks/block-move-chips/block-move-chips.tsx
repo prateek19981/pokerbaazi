@@ -514,7 +514,8 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
             toValue: 1,
             duration: chipsSteps.WIN - time,
             useNativeDriver: true,
-          }).start(() => {
+          })
+          animations.win.start(() => {
             animationRequests.clear('bet')
             time === 0 && AudioPlayer.playSound('win').catch()
             animations.win = null
