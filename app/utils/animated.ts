@@ -89,7 +89,6 @@ export const useRequestAnimationFrames = () => {
         })
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const clear = useCallback(name => {
@@ -98,12 +97,10 @@ export const useRequestAnimationFrames = () => {
       requests[name] = null
     }
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const create = useCallback((name, cb) => {
     requests[name] = requestAnimationFrame(cb)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return {

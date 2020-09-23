@@ -15,7 +15,15 @@ import { YellowBox } from 'react-native'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
-import { Device, initImages, initSounds, setRootNavigation, Storage, useBackButtonHandler, useNavigationPersistence } from '@utils'
+import {
+  Device,
+  initImages,
+  initSounds,
+  setRootNavigation,
+  Storage,
+  useBackButtonHandler,
+  useNavigationPersistence,
+} from '@utils'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { AppNavigator, canExit } from '@navigation'
 import { RootStore, RootStoreProvider, setupRootStore } from '@models'
@@ -86,7 +94,7 @@ const App: React.FunctionComponent = observer(() => {
     return async () => {
       rootStore && (await rootStore.removeAppStateListener())
     }
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [])
 
   // Init #2: thigs that depend on the root store
   useEffect(() => {
