@@ -116,7 +116,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
     const animationRequests = useRequestAnimationFrames()
     const [cardsUsers, setCardUsers] = useState([])
- 
+
     const dealing = useAnimatedValue(0)
     const visibleToggle = useAnimatedValue(0)
     const visibleCount = useAnimatedValue(1)
