@@ -11,7 +11,7 @@ export const HomeCashGamesGroupsListModel = types
   .props({
     filterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
     list: types.array(HomeCashGamesListItemModel),
-    isLoading: false,
+    isLoading: true,
     isTimeoutError: false,
   })
   .volatile(self => ({
