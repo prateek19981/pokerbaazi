@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 const seatAvatarRadius = 60
@@ -61,9 +61,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'center'
   },
   TimerText: {
+    fontFamily: fonts.regular,
     color: colors.palette.white,
     fontSize: 25,
-    fontWeight: '700',
+    fontWeight: 'normal',
     position: 'absolute',
     zIndex: 1.3,
   } as TextStyle,
