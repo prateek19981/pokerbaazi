@@ -94,6 +94,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
+
   PlayerActionButtonContainer: {
     position: 'absolute',
     top: 0,
@@ -101,4 +102,12 @@ export const styles = StyleSheet.create({
     left: 0,
     right: 0,
   },
+
+  ModalsContainer: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+  }
 })
