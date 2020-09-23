@@ -46,7 +46,7 @@ const turnsData = [{
   value: 'allin',
 }, {
   title: 'Extra Timer',
-  value: 'extraTimer',
+  value: 'extraTime',
   black: true
 }, {
   title: 'Disconnect Time',
@@ -190,7 +190,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       raise: new Animated.Value(0),
       allin: new Animated.Value(0),
       check: new Animated.Value(0),
-      extraTimer: new Animated.Value(0),
+      extraTime: new Animated.Value(0),
       disconnectTime: new Animated.Value(0),
       waitingForBlind: new Animated.Value(0),
     }

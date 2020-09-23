@@ -116,12 +116,12 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
     const animationRequests = useRequestAnimationFrames()
     const [cardsUsers, setCardUsers] = useState([])
-    const [cardsCurrentUser, setCardsCurrentUser] = useState([])
+ 
     const dealing = useAnimatedValue(0)
     const visibleToggle = useAnimatedValue(0)
     const visibleCount = useAnimatedValue(1)
     const dealingStatus = useRef<number>(0)
-    const isOpen = cardId => !!(cardsCurrentUser[cardId] || cardsUsers[cardId])
+    const isOpen = cardId => !!(cardsUsers[cardId])
 
     const seats = useMemo(() => Array(numberOfSeats).fill(0).map(() => ({
       open: new Animated.Value(0),
@@ -148,10 +148,21 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       [numberOfCards, numberOfSeats, points.playerCards, seats],
     )
 
+    const cardUsersMerge = (cards) => {
+      InteractionManager.runAfterInteractions(() => {
+        setCardUsers(oldCards => {
+          const newCards = [...oldCards]
+          cards.forEach((card, id) => {
+            newCards[id] = card
+          })
+          return newCards
+        })
+      })
+    }
     const openCards = (time, cards = [], isCurrentUser = false) => {
       const closeAnims = []
       const openAnims = []
-      const opens = [...(isCurrentUser ? cardsCurrentUser : cardsUsers)]
+      const opens = [...cardsUsers]
       if (dealingStatus.current < 2) {
         // console.log('[openCards] Cards not yet dealt')
         return null
@@ -206,7 +217,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
       const _open = () => {
         InteractionManager.runAfterInteractions(() => {
-          isCurrentUser ? setCardsCurrentUser(opens) : setCardUsers(opens)
+          cardUsersMerge(opens)
         })
         animationRequests.create('openCardsList', () => {
           Animated.parallel(openAnims).start(() => {
@@ -302,7 +313,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             seat.open.setValue(0)
           })
           setCardUsers([])
-          setCardsCurrentUser([])
           onResetAnimationEnd && onResetAnimationEnd()
         })
       })
@@ -361,7 +371,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const components = useMemo(
       () =>
         metadata.map((meta, key) => {
-          const cardFace = cardsCurrentUser[key] || cardsUsers[key]
+          const cardFace = cardsUsers[key]
           return (
             <CardDeal
               id={meta.id}
@@ -378,7 +388,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             />
           )
         }),
-      [metadata, cardsCurrentUser, cardsUsers, visibleCount, dealing, numberOfCards],
+      [metadata, cardsUsers, visibleCount, dealing, numberOfCards],
     )
 
     return <>{components}</>

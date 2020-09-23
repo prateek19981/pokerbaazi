@@ -213,7 +213,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         WaitForBB: new Animated.Value(0),
         fold: new Animated.Value(0),
         // Reserved: new Animated.Value(0),
-        // extraTimer: new Animated.Value(0),
+        // extraTime: new Animated.Value(0),
       }
       return { point, visible, status, statusName: 'none' }
     }), [points])

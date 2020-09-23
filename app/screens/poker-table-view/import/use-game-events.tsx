@@ -3,7 +3,7 @@ import { useCallback } from 'react'
 export const useGameEvents = (blocks, points, table) => useCallback((event, params) => {
 
   const time = params.timestamp ? Date.now() - params.timestamp : null
-
+  console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
   switch (event) {
 
     case 'seatInfo': {
@@ -13,12 +13,6 @@ export const useGameEvents = (blocks, points, table) => useCallback((event, para
       blocks.playerImage.current && blocks.playerImage.current.init(null, seatInfoDataList)
       break
 
-      // seatInfoDataList.forEach((user: any) => {
-      //   if (user.caption === 'fold') {
-      //     blocks.dealCards.current && blocks.dealCards.current.removeCards(0, user.seatId)
-      //   }
-      // })
-
     }
 
     case 'showStaticBackCards': {
@@ -27,12 +21,12 @@ export const useGameEvents = (blocks, points, table) => useCallback((event, para
 
     }
 
-    case 'openCards': {
+    // case 'openCards': {
 
-      blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
-      break
+    //   blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
+    //   break
 
-    }
+    // }
 
     case 'leaveSeat': {
 
@@ -109,9 +103,9 @@ export const useGameEvents = (blocks, points, table) => useCallback((event, para
     case 'showSpinner': {
 
       blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
-      if (params.timeName === 'ExtraTimer') {
+      if (params.timeName === 'ExtraTime') {
 
-        blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'extraTimer')
+        blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'extraTime')
       }
       break
 

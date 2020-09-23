@@ -43,7 +43,7 @@ const seatIds = [3, 5, 0, 6, 1, 4, 7]
 const users = seatIds.map((seatId) => Object.assign({}, userInfo, { seatId }))
 
 const statuses = ['sitOut', 'disconnected', 'WaitForBB', 'none']
-const turns = ['call', 'check', 'fold', 'raise', 'allin', 'extraTimer', 'disconnectTime', 'waitingForBlind', 'none']
+const turns = ['call', 'check', 'fold', 'raise', 'allin', 'extraTime', 'disconnectTime', 'waitingForBlind', 'none']
 
 const numberOfSeats = 8
 const numberOfCards = 2
