@@ -539,27 +539,29 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             />
           </UseCase>
           <UseCase text={'Should play spinner animation'}>
-            <Button
-              title="Timing null"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => spinner(null, Math.round(Math.random() * 7), 12)}
-              containerStyle={styles.ButtonContainer}
-            />
-            <Button
-              title="Timing 0"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => spinner(0, Math.round(Math.random() * 7), 12)}
-              containerStyle={styles.ButtonContainer}
-            />
-            <Button
-              title="Timing 50%"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => spinner(6000, Math.round(Math.random() * 7), 12)}
-              containerStyle={styles.ButtonContainer}
-            />
+            <View style={styles.Column}>
+              <Button
+                title="Timing"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => spinner(0, Math.round(Math.random() * 7), 12)}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="50%"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => spinner(6000, Math.round(Math.random() * 7), 12)}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="null"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => spinner(null, Math.round(Math.random() * 7), 12)}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
             <Button
               title="Reset"
               titleStyle={styles.TableButtonTitle}
@@ -567,6 +569,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               onPress={() => spinnerAbort()}
               containerStyle={styles.ButtonContainer}
             />
+
           </UseCase>
           <UseCase text={'Should play player animation'}>
             <View style={styles.Column}>
