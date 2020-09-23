@@ -4,7 +4,7 @@ import { Animated, Easing } from 'react-native'
 import { IconCard } from '@components'
 import { DealCardsProps } from './block-deal-cards.props'
 import { styles, cardWidth } from './block-deal-cards.styles'
-import { useRequestAnimationFrames, useAnimatedValue, Device, timingAnimation } from '@utils'
+import { useRequestAnimationFrames, useAnimatedValue, Device, isNumber, timingAnimation } from '@utils'
 
 const DEALING_DURATION = 150
 const OPEN_DURATION = 250
@@ -266,7 +266,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       })
     }
 
-    const dealCards = (time, seatIndices, cards, cardUser) => {
+    const dealCards = (time, seatIndices, cards, cardUser = []) => {
       if (dealingStatus.current !== 0) {
         // console.log('[dealCards] Cards have already been dealt')
         return null
@@ -301,8 +301,10 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           onDealAnimationEnd && onDealAnimationEnd()
           if (finished) {
             dealingStatus.current = 2
-            const start = time > duration ? time - duration : 0
-            cardUser && openCards(start, cardUser, true)
+            const start = isNumber(time) ? (
+              time > duration ? time - duration : 0
+            ) : time
+            cardUser.length > 0 && openCards(start, cardUser, true)
           }
         })
       })

@@ -52,9 +52,21 @@ export const useGameEvents = function(blocks, points, table) {
       } else if (event === 'betChips') {
         blocks.playerBadge.current && blocks.playerBadge.current.balance([params])
       } else if (event === 'showStaticBackCards') {
-        const duration = 200
-        const cardsCount = params.seatIndices.length * params.numberOfCards
-        blocks.dealCards.current.dealCards(cardsCount * duration, Array.from(params.seatIndices), params.numberOfCards)
+        blocks.dealCards.current.dealCards(null, Array.from(params.seatIndices), params.numberOfCards)
+      } else if (event === 'dealCards') {
+        const userCards = []
+        if (params.currentUserSeatId && params.userCard) {
+          userCards.push({
+            userCards: Array.from(params.userCards),
+            seatId: params.currentUserSeatId
+          })
+        }
+        blocks.dealCards.current.dealCards(
+          time,
+          Array.from(params.seatIndices),
+          params.numberOfCards,
+          userCards
+        )
       } else if (event === 'openCards') {
         blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
       } else if (event === 'leaveSeat') {
@@ -63,8 +75,6 @@ export const useGameEvents = function(blocks, points, table) {
         blocks.playerBadge.current && blocks.playerBadge.current.hide(time, params.seatId)
       } else if (event === 'resetGameTable') {
         blocks.dealCards.current && blocks.dealCards.current.resetCards()
-      } else if (event === 'dealCards') {
-        blocks.dealCards.current.dealCards(time, Array.from(params.seatIndices), params.numberOfCards)
       } else if (event === 'gameInitData') {
         blocks.dealer.current && blocks.dealer.current.show(time, params.dealerSeatId)
       } else if (event === 'userJoinGame') {
