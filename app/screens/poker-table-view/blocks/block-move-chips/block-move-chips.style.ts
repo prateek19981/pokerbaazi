@@ -37,6 +37,13 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black25,
     height: chipHeight,
   },
+  TextContainer: {
+    paddingLeft: imageSize,
+  },
+  ChipInd: {
+    marginTop: 2,
+    marginLeft: 2,
+  },
   Background: {
     position: 'absolute',
     width: chipWidth + imageMarginLeft,
