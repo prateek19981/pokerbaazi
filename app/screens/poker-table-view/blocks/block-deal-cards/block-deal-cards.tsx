@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { forwardRef, FunctionComponent, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Easing } from 'react-native'
+import { Animated, InteractionManager, Easing } from 'react-native'
 import { IconCard } from '@components'
 import { DealCardsProps } from './block-deal-cards.props'
 import { styles, cardWidth } from './block-deal-cards.styles'
@@ -8,15 +8,15 @@ import { useRequestAnimationFrames, useAnimatedValue, Device, isNumber, timingAn
 
 const DEALING_DURATION = 150
 const OPEN_DURATION = 250
-const CLOSE_DURATION = 250
+const CLOSE_DURATION = 150
 const RESET_DURATION = 250
 const HIGHLIGHT_DURATION = 200
 
 const CardDeal: FunctionComponent<any> = memo(props => {
   const { id, seat, visibleToggle, visibleCount, position, face, dealing, numberOfCards, cardNumber } = props
 
-  const marging = 12.5 * Device.tableScale
-  const center = ((marging * numberOfCards) / 2) + (cardWidth - marging)
+  const margins = 12.5 * Device.tableScale
+  const center = ((margins * numberOfCards) / 2) + (cardWidth - margins)
 
   const anim = useMemo(() => {
     const from = Animated.divide(id, visibleCount)
@@ -34,15 +34,15 @@ const CardDeal: FunctionComponent<any> = memo(props => {
 
     const isOpen = Animated.multiply(moveEnd, seat.open)
     const isVisible = Animated.multiply(seat.visible, visibleToggle)
-    const notCurrenUser = Animated.subtract(1, seat.isCurrenUser)
+    const notCurrentUser = Animated.subtract(1, seat.isCurrentUser)
 
     const translateY = Animated.add(Animated.multiply(move, position.y), 0)
     const translateX = Animated.subtract(
       Animated.multiply(move, position.x),
       Animated.multiply(isOpen,
         Animated.subtract(
-          Animated.multiply(notCurrenUser, center),
-          cardNumber * marging
+          Animated.multiply(notCurrentUser, center),
+          cardNumber * margins
         )
       )
     )
@@ -64,7 +64,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
 
     const scale = Animated.subtract(
       isOpen,
-      Animated.multiply(notCurrenUser, 0.1)
+      Animated.multiply(notCurrentUser, 0.1)
     ).interpolate({
       inputRange: [0, 0.5, 1],
       outputRange: [0.3, 0, 1],
@@ -121,12 +121,13 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const visibleToggle = useAnimatedValue(0)
     const visibleCount = useAnimatedValue(1)
     const dealingStatus = useRef<number>(0)
+    const isOpen = cardId => !!(cardsCurrentUser[cardId] || cardsUsers[cardId])
 
     const seats = useMemo(() => Array(numberOfSeats).fill(0).map(() => ({
       open: new Animated.Value(0),
       visible: new Animated.Value(0),
       highlight: new Animated.Value(0),
-      isCurrenUser: new Animated.Value(0),
+      isCurrentUser: new Animated.Value(0),
     })), [numberOfSeats])
 
     const metadata = useMemo(
@@ -147,58 +148,83 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       [numberOfCards, numberOfSeats, points.playerCards, seats],
     )
 
-    const openCards = (time, cards = [], isCurrenUser = false) => {
+    const openCards = (time, cards = [], isCurrentUser = false) => {
       const closeAnims = []
       const openAnims = []
-      const opens = [...(isCurrenUser ? cardsCurrentUser : cardsUsers)]
-
+      const opens = [...(isCurrentUser ? cardsCurrentUser : cardsUsers)]
       if (dealingStatus.current < 2) {
         // console.log('[openCards] Cards not yet dealt')
         return null
       }
-      onOpenAnimationStart && onOpenAnimationStart()
+
       cards.forEach(({ seatId, userCards = [] }) => {
         const seat = seats[seatId]
         const cards = userCards.filter((card, index) => {
           const id = seatId + index * numberOfSeats
           const meta = metadata[id]
-          if (!meta || card === 'CB') {
+          if (!meta || card === 'CB' || isOpen(id)) {
             return false
           }
+
           opens[id] = card
           return true
         })
 
         if (seat && cards.length > 0) {
-          isCurrenUser && seat.isCurrenUser.setValue(1)
-          closeAnims.push(
-            timingAnimation(seat.open, {
-              time,
-              toValue: 0.5,
-              duration: CLOSE_DURATION,
-            }),
-          )
-          openAnims.push(
-            timingAnimation(seat.open, {
-              time,
-              toValue: 1,
-              duration: OPEN_DURATION
-            })
-          )
+          isCurrentUser && seat.isCurrentUser.setValue(1)
+          if (isNumber(time) && time < CLOSE_DURATION) {
+            time > 0 && seat.open.setValue(time / CLOSE_DURATION / 0.5)
+            closeAnims.push(
+              Animated.timing(seat.open, {
+                toValue: 0.5,
+                duration: CLOSE_DURATION - time,
+                useNativeDriver: true,
+                easing: Easing.linear,
+              }),
+            )
+          } else {
+            seat.open.setValue(0.5)
+          }
+
+          const duration = OPEN_DURATION + (CLOSE_DURATION - time)
+
+          if (isNumber(time) && time < duration) {
+            time > 0 && seat.open.setValue(time / duration)
+            openAnims.push(
+              Animated.timing(seat.open, {
+                toValue: 1,
+                duration: duration - time,
+                useNativeDriver: true,
+                easing: Easing.linear,
+              })
+            )
+          } else {
+            seat.open.setValue(1)
+          }
         }
       })
-      animationRequests.create('openCards', () => {
-        Animated.parallel(closeAnims).start(() => {
-          animationRequests.clear('openCards')
-          isCurrenUser ? setCardsCurrentUser(opens) : setCardUsers(opens)
-          animationRequests.create('openCardsList', () => {
-            Animated.parallel(openAnims).start(() => {
-              animationRequests.clear('openCardsList')
-              onOpenAnimationEnd && onOpenAnimationEnd()
-            })
+
+      const _open = () => {
+        InteractionManager.runAfterInteractions(() => {
+          isCurrentUser ? setCardsCurrentUser(opens) : setCardUsers(opens)
+        })
+        animationRequests.create('openCardsList', () => {
+          Animated.parallel(openAnims).start(() => {
+            animationRequests.clear('openCardsList')
+            onOpenAnimationEnd && onOpenAnimationEnd()
           })
         })
-      })
+      }
+
+      if (closeAnims.length) {
+        Animated.parallel(closeAnims)
+          .start(() => {
+            animationRequests.clear('openCards')
+            _open()
+          })
+      } else {
+        _open()
+      }
     }
 
     const highlightCards = (time, seatId) => {
@@ -207,17 +233,23 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         // console.log('[openCards] Cards not yet dealt')
         return null
       }
-      onHighlightAnimationStart && onHighlightAnimationStart()
       if (!seat) {
         return null
       }
-      animationRequests.create('status', () => {
-        timingAnimation(seat.highlight, {
-          time,
-          duration: HIGHLIGHT_DURATION,
-          easing: Easing.linear,
-        }).start(() => onHighlightAnimationEnd && onHighlightAnimationEnd())
-      })
+      if (isNumber(time) && time < HIGHLIGHT_DURATION) {
+        onHighlightAnimationStart && onHighlightAnimationStart()
+        animationRequests.create('status', () => {
+          time > 0 && seat.highlight.setValue(time / HIGHLIGHT_DURATION)
+          Animated.timing(seat.highlight, {
+            toValue: 1,
+            duration: HIGHLIGHT_DURATION - time,
+            useNativeDriver: true,
+            easing: Easing.linear,
+          }).start(() => onHighlightAnimationEnd && onHighlightAnimationEnd())
+        })
+      } else {
+        seat.highlight.setValue(1)
+      }
     }
 
     const removeCards = (time, seatId) => {
@@ -226,31 +258,41 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         // console.log('[removeCards] Cards not yet dealt')
         return null
       }
-      onRemoveAnimationStart && onRemoveAnimationStart()
       if (!seats[seatId]) {
         return null
       }
-      animationRequests.create('removeCards', () => {
-        timingAnimation(seat.visible, {
-          time,
-          up: false,
-          duration: RESET_DURATION
-        }).start(() => {
-          animationRequests.clear('removeCards')
-          seat.highlight.setValue(0)
-          seat.open.setValue(0)
-          onRemoveAnimationEnd && onRemoveAnimationEnd()
+      if (isNumber(time) && time < RESET_DURATION) {
+        onRemoveAnimationStart && onRemoveAnimationStart()
+        animationRequests.create('removeCards', () => {
+          const start = 1 - (time / RESET_DURATION)
+          time > 0 && seat.visible.setValue(start)
+
+          Animated.timing(seat.visible, {
+            toValue: 0,
+            duration: RESET_DURATION - time,
+            useNativeDriver: true,
+            easing: Easing.linear,
+          }).start(() => {
+            animationRequests.clear('removeCards')
+            seat.highlight.setValue(0)
+            seat.open.setValue(0)
+            onRemoveAnimationEnd && onRemoveAnimationEnd()
+          })
         })
-      })
+      } else {
+        seat.visible.setValue(0)
+      }
     }
 
     const resetCards = () => {
       dealingStatus.current = 0
       onResetAnimationStart && onResetAnimationStart()
       animationRequests.create('resetCards', () => {
-        timingAnimation(visibleToggle, {
-          up: false,
-          duration: RESET_DURATION
+        Animated.timing(visibleToggle, {
+          toValue: 0,
+          duration: RESET_DURATION,
+          useNativeDriver: true,
+          easing: Easing.linear
         }).start(() => {
           animationRequests.clear('resetCards')
           dealing.setValue(0)
@@ -273,8 +315,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       }
       const cardsCount = seatIndices.length * cards
       const duration = DEALING_DURATION * cardsCount
-
-      onDealAnimationStart && onDealAnimationStart()
       dealingStatus.current = 1
       visibleCount.setValue(cardsCount)
       visibleToggle.setValue(1)
@@ -290,24 +330,30 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             }
           })
       })
-
-      animationRequests.create('dealCards', () => {
-        timingAnimation(dealing, {
-          time,
-          duration,
-          easing: Easing.linear,
-        }).start(({ finished }) => {
-          animationRequests.clear('dealCards')
-          onDealAnimationEnd && onDealAnimationEnd()
-          if (finished) {
-            dealingStatus.current = 2
-            const start = isNumber(time) ? (
-              time > duration ? time - duration : 0
-            ) : time
-            cardUser.length > 0 && openCards(start, cardUser, true)
-          }
+      if (isNumber(time) && time < duration) {
+        animationRequests.create('dealCards', () => {
+          onDealAnimationStart && onDealAnimationStart()
+          Animated.timing(dealing, {
+            toValue: 1,
+            duration: duration - time,
+            useNativeDriver: true,
+            easing: Easing.linear,
+          }).start(({ finished }) => {
+            animationRequests.clear('dealCards')
+            onDealAnimationEnd && onDealAnimationEnd()
+            if (finished) {
+              dealingStatus.current = 2
+              const start = isNumber(time) ? (
+                time > duration ? time - duration : 0
+              ) : time
+              cardUser.length > 0 && openCards(start, cardUser, true)
+            }
+          })
         })
-      })
+      } else {
+        dealingStatus.current = 2
+        dealing.setValue(1)
+      }
     }
 
     useImperativeHandle(ref, () => ({ dealCards, openCards, removeCards, resetCards, highlightCards }))

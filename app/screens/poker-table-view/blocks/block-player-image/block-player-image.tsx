@@ -8,16 +8,20 @@ import React, {
   useState,
   useCallback,
 } from 'react'
-import { Animated, ImageStyle, Easing, Text, TouchableOpacity } from 'react-native'
+import { Animated, ImageStyle, InteractionManager, Easing, Text, TouchableOpacity } from 'react-native'
 
 import { colors, Icon } from '@theme'
-import { Device, useRequestAnimationFrames, useAnimatedValue, timingAnimation } from '@utils'
+import { Device, useRequestAnimationFrames, useAnimatedValue, isNumber } from '@utils'
 import { IconAvatar } from '@components'
 import { scaleAvatar, styles } from './block-player-image.styles'
 import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
 
 const sunFlare = require('./assets/sun-flare.png')
 const seat = require('./assets/seat.png')
+
+const DURATION_STATUS = 200
+const DURATION_SHOW = 200
+const DURATION_HIDE = 200
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
@@ -209,21 +213,21 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     const animationRequests = useRequestAnimationFrames()
     const visibleAll = useAnimatedValue(0)
 
-    const metadate = useMemo(() => points.playerImages.map(point => {
+    const metadata = useMemo(() => points.playerImages.map(point => {
       const visible = new Animated.Value(0)
       const status = {
         sitOut: new Animated.Value(0),
         disconnected: new Animated.Value(0),
         WaitForBB: new Animated.Value(0),
         fold: new Animated.Value(0),
-        Reserved: new Animated.Value(0),
-        extraTimer: new Animated.Value(0),
+        // Reserved: new Animated.Value(0),
+        // extraTimer: new Animated.Value(0),
       }
       return { point, visible, status, statusName: 'none' }
     }), [points])
 
     const status = (time, seatId, statusName) => {
-      const meta = metadate[seatId]
+      const meta = metadata[seatId]
       if (meta) {
         if (meta.statusName === statusName) {
           return
@@ -232,87 +236,123 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         const current = meta.status[statusName]
         const prev = meta.status[meta.statusName]
         meta.statusName = statusName
-        const animations = [
-          current !== undefined && timingAnimation(current, {
-            time,
-            duration: 200,
-            easing: Easing.linear,
-          }),
-          prev !== undefined && timingAnimation(prev, {
-            time,
-            up: false,
-            duration: 200,
-            easing: Easing.linear,
+
+        if (isNumber(time) && time < DURATION_STATUS) {
+          if (time > 0) {
+            current && current.setValue(time / DURATION_STATUS)
+            prev && prev.setValue(time / DURATION_STATUS)
+          }
+          const toggle = [
+            current && Animated.timing(current, {
+              toValue: 1,
+              duration: DURATION_STATUS - time,
+              easing: Easing.linear,
+              useNativeDriver: true
+            }),
+            prev && Animated.timing(prev, {
+              toValue: 0,
+              duration: DURATION_STATUS - time,
+              useNativeDriver: true,
+              easing: Easing.linear
+            }),
+          ]
+          animationRequests.create('status', () => {
+            Animated.parallel(toggle).start(() => {
+              animationRequests.clear('status')
+              onStatusAnimationEnd && onStatusAnimationEnd()
+            })
           })
-        ]
-        animationRequests.create('status', () => {
-          Animated.parallel(animations).start(() => {
-            animationRequests.clear('status')
-            onStatusAnimationEnd && onStatusAnimationEnd()
-          })
-        })
+        } else {
+          current && current.setValue(1)
+          prev && prev.setValue(0)
+        }
       }
     }
 
     const init = (time, userList = []) => {
       const newUsers = [...users]
-      onInitAnimationStart && onInitAnimationStart()
       userList.forEach(user => {
-        const meta = metadate[user.seatId]
+        const meta = metadata[user.seatId]
         if (meta) {
           newUsers[user.seatId] = user
           status(time, user.seatId, user.caption)
           meta.visible.setValue(1)
         }
       })
-      setUsers(newUsers)
-      animationRequests.create('init', () => {
-        timingAnimation(visibleAll, {
-          time,
-          duration: 100
-        }).start(() => {
-          animationRequests.clear('init')
-          onInitAnimationEnd && onInitAnimationEnd()
-        })
+      InteractionManager.runAfterInteractions(() => {
+        setUsers(newUsers)
       })
+      if (isNumber(time) && time < DURATION_SHOW) {
+        onInitAnimationStart && onInitAnimationStart()
+        time > 0 && visibleAll.setValue(time / DURATION_SHOW)
+        animationRequests.create('init', () => {
+          Animated.timing(visibleAll, {
+            toValue: 1,
+            duration: DURATION_SHOW - time,
+            useNativeDriver: true,
+            easing: Easing.linear,
+          }).start(() => {
+            animationRequests.clear('init')
+            onInitAnimationEnd && onInitAnimationEnd()
+          })
+        })
+      } else {
+        visibleAll.setValue(1)
+      }
     }
 
     const show = (time, user) => {
       const newUsers = [...users]
-      const meta = metadate[user.seatId]
+      const meta = metadata[user.seatId]
       if (meta) {
         onShowAnimationStart && onShowAnimationStart()
         newUsers[user.seatId] = user
-        setUsers(newUsers)
-        animationRequests.create('show', () => {
-          timingAnimation(meta.visible, {
-            time,
-            duration: 200,
-          }).start(() => {
-            animationRequests.clear('show')
-            onShowAnimationEnd && onShowAnimationEnd()
-          })
+        InteractionManager.runAfterInteractions(() => {
+          setUsers(newUsers)
         })
+        if (isNumber(time) && time < DURATION_SHOW) {
+          animationRequests.create('show', () => {
+            time > 0 && meta.visible.setValue(time / DURATION_SHOW)
+            Animated.timing(meta.visible, {
+              toValue: 1,
+              duration: DURATION_SHOW - time,
+              useNativeDriver: true,
+              easing: Easing.linear,
+            }).start(() => {
+              animationRequests.clear('show')
+              onShowAnimationEnd && onShowAnimationEnd()
+            })
+          })
+        } else {
+          meta.visible.setValue(1)
+        }
       }
     }
 
     const hide = (time, seatId) => {
       const newUsers = [...users]
-      const meta = metadate[seatId]
+      const meta = metadata[seatId]
       if (meta) {
-        onHideAnimationStart && onHideAnimationStart()
-        animationRequests.create('hide', () => {
-          timingAnimation(meta.visible, {
-            time,
-            up: false,
-            duration: 200,
-          }).start(() => {
-            newUsers[seatId] = undefined
-            setUsers(newUsers)
-            animationRequests.clear('hide')
-            onHideAnimationEnd && onHideAnimationEnd()
+        if (isNumber(time) && time < DURATION_HIDE) {
+          const start = 1 - (time / DURATION_HIDE)
+          time > 0 && meta.visible.setValue(start)
+          onHideAnimationStart && onHideAnimationStart()
+          animationRequests.create('hide', () => {
+            Animated.timing(meta.visible, {
+              toValue: 0,
+              duration: DURATION_HIDE - time,
+              useNativeDriver: true,
+              easing: Easing.linear,
+            }).start(() => {
+              newUsers[seatId] = undefined
+              setUsers(newUsers)
+              animationRequests.clear('hide')
+              onHideAnimationEnd && onHideAnimationEnd()
+            })
           })
-        })
+        } else {
+          meta.visible.setValue(0)
+        }
       }
     }
 
@@ -320,7 +360,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
 
     return (
       <>
-        {metadate.map((meta, key) => (
+        {metadata.map((meta, key) => (
           <PlayerImage
             seatId={key}
             visibleAll={visibleAll}

@@ -286,7 +286,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
 
     animationRequests.create('start', () => {
       if (isNumber(time) && time < DURATION) {
-        progress.setValue(time / DURATION)
+        time > 0 && progress.setValue(time / DURATION)
         animations.start = Animated.timing(progress, {
           toValue: 1,
           duration: DURATION - time,

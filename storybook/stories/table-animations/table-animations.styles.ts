@@ -14,8 +14,8 @@ export const styles = StyleSheet.create({
   Column: {
     flexDirection: 'row',
     // paddingLeft: 0,
-    // flex: 1,
-    justifyContent: 'center',
+    flex: 1,
+    // justifyContent: 'center',
   },
   Buttons: {
     // flex: 1,
@@ -35,6 +35,7 @@ export const styles = StyleSheet.create({
     paddingRight: 5,
   },
   ButtonContainer: {
+    flex: 1,
     marginHorizontal: 4,
     marginVertical: 2
   },

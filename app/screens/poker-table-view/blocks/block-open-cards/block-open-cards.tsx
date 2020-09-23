@@ -10,11 +10,11 @@ import React, {
   useState,
 } from 'react'
 
-import { Animated, Easing } from 'react-native'
+import { Animated, InteractionManager, Easing } from 'react-native'
 
 import Card from './components/card'
 import { distanceToTable, perspective, scaleRatio, size, steps, stepsReset, styles } from './block-open-cards.styles'
-import { Device, translateZ, AudioPlayer, useRequestAnimationFrames, useAnimatedValue, isNumber, timingAnimation } from '@utils'
+import { Device, translateZ, AudioPlayer, useRequestAnimationFrames, useAnimatedValue, isNumber } from '@utils'
 import { OpenCardsRef, OpenCardsProps } from './block-open-cards.props'
 
 const HIGHLIGHT_DURATION = 100
@@ -109,8 +109,10 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
   const cleanup = () => {
     animatedValue.setValue(steps.START)
     animatedValueReset.setValue(stepsReset.START)
-    setCards([])
-    setHighlighted([])
+    InteractionManager.runAfterInteractions(() => {
+      setCards([])
+      setHighlighted([])
+    })
   }
 
   const playSound = useCallback((count) => {
@@ -140,12 +142,14 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
 
   const open = (time, newCards) => {
     const fromValue = getValue(cards.length) + time
-    setCards(newCards)
-    !!onAnimationStart && onAnimationStart()
+    InteractionManager.runAfterInteractions(() => {
+      setCards(newCards)
+    })
     animationRequests.create('openCards', () => {
       const toValue = getValue(newCards.length)
       const duration = toValue - fromValue
       if (isNumber(time) && steps.END > duration) {
+        !!onAnimationStart && onAnimationStart()
         if (time > 0) {
           animatedValue.setValue(fromValue)
         }
@@ -167,28 +171,35 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
 
   const highlight = (time, bestHandCards) => {
     const indexes = []
-
     bestHandCards.forEach(bestHandCard => {
       const index = cards.findIndex((card) => card === bestHandCard)
       if (index !== -1) {
         indexes.push(index)
       }
     })
-    setHighlighted(indexes)
-    animationRequests.create('highlightCards', () => {
-      if (indexes.length) {
+    InteractionManager.runAfterInteractions(() => {
+      setHighlighted(indexes)
+    })
+    if (!indexes.length) {
+      return null
+    }
+    if (isNumber(time) && time < HIGHLIGHT_DURATION) {
+      time > 0 && animatedHighlight.setValue(time / HIGHLIGHT_DURATION)
+      animationRequests.create('highlightCards', () => {
         !!onHighlightAnimationStart && onHighlightAnimationStart()
-        timingAnimation(animatedHighlight, {
-          time,
+        Animated.timing(animatedHighlight, {
           toValue: 1,
-          duration: HIGHLIGHT_DURATION,
-          easing: Easing.linear
+          duration: HIGHLIGHT_DURATION - time,
+          useNativeDriver: true,
+          easing: Easing.linear,
         }).start(() => {
           animationRequests.clear('highlightCards')
           !!onHighlightAnimationEnd && onHighlightAnimationEnd()
         })
-      }
-    })
+      })
+    } else {
+      animatedHighlight.setValue(1)
+    }
   }
 
   useImperativeHandle(ref, () => ({

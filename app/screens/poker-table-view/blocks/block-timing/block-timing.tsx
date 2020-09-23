@@ -11,9 +11,10 @@ import { Animated, Easing, Image, Text, View } from 'react-native'
 import images from './block-timing.images'
 import { styles } from './block-timing.styles'
 import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
-import { AudioPlayer, timingAnimation, useRequestAnimationFrames } from '@utils'
+import { AudioPlayer, isNumber, useRequestAnimationFrames } from '@utils'
 
 const wrap = -30
+const DURATION_HIDE = 500
 
 const Ten: React.FunctionComponent<any> = memo(props => {
   return (
@@ -116,11 +117,11 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       const meta = metadata[toggleRef.current]
       if (meta) {
         animationRequests.create('hide', () => {
-          timingAnimation(meta.abort, {
-            duration: 500,
+          Animated.timing(meta.abort, {
+            toValue: 1,
+            duration: DURATION_HIDE,
             useNativeDriver: true,
             easing: Easing.linear,
-            break: true
           }).start(() => {
             animationRequests.clear('hide')
             meta.progress.setValue(0)
@@ -153,19 +154,24 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       if (meta) {
         animationRequests.create('show', () => {
           meta.ms.setValue(DURATION)
-          timingAnimation(meta.progress, {
-            time,
-            break: true,
-            duration: DURATION,
-            easing: Easing.linear,
-          }).start(({ finished }) => {
-            animationRequests.clear('show')
-            onShowAnimationEnd && onShowAnimationEnd()
-            if (finished) {
-              meta.progress.removeListener(soundListener)
-              hide()
-            }
-          })
+          if (isNumber(time) && time < DURATION) {
+            time > 0 && meta.progress.setValue(time / DURATION)
+            Animated.timing(meta.progress, {
+              toValue: 1,
+              duration: DURATION,
+              useNativeDriver: true,
+              easing: Easing.linear,
+            }).start(({ finished }) => {
+              animationRequests.clear('show')
+              onShowAnimationEnd && onShowAnimationEnd()
+              if (finished) {
+                meta.progress.removeListener(soundListener)
+                hide()
+              }
+            })
+          } else {
+            meta.progress.setValue(0)
+          }
         })
       }
     }
