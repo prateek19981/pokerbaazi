@@ -228,6 +228,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       }
 
       if (closeAnims.length) {
+        onOpenAnimationStart && onOpenAnimationStart()
         Animated.parallel(closeAnims)
           .start(() => {
             animationRequests.clear('openCards')
