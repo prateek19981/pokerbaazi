@@ -244,7 +244,7 @@ const addKLC = (value: number) => {
   const result = value.toString()
   const len = result.length
   if (len > 4) {
-    return addKLCToNumber(Number(`${value}`.replace('.', ',')))
+    return addKLCToNumber(value)
   }
   return result
 }
