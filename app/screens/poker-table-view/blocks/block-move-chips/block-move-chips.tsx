@@ -49,7 +49,8 @@ const getPotInfo = i => {
 
 const Pot: React.FunctionComponent<PotProps> = memo(
   (props: PotProps) => {
-    const { pointPot, animatedValue, amount,
+    const {
+      pointPot, animatedValue, amount,
       pointWin,
       move,
       isMove
@@ -150,7 +151,7 @@ const Chip: React.FunctionComponent<ChipProps> = memo(
         outputRange: [0, 1, 0],
         extrapolate: 'clamp',
       })
-  
+
       return {
         opacity: _animatedValue.interpolate({
           inputRange: [0, 0.7, 1.2, 2],
