@@ -97,7 +97,8 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
             activeOpacity={buttonActiveOpacity}
             style={styles.SatellitesButton}
             disabled={!MainTourneyDetails.satelliteTourneyCount}
-            onPress={() => console.warn('navigation to Satellites')}
+            onPress={() => navigation.navigate('TourneySatelliteListing')}
+
           >
             <View style={styles.SatellitesContainer}>
               <Image source={satellitesIcon} style={styles.SatellitesIconStyle} />
