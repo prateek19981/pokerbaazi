@@ -289,7 +289,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               buttonStyle={styles.Button}
               containerStyle={styles.ButtonContainer}
             />
-             <Button
+            <Button
               title={'Dealt null'}
               titleStyle={styles.TableButtonTitle}
               onPress={() => dealCardsRef.dealCards(null, seatIds, numberOfCards, [{
