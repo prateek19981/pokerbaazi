@@ -9,12 +9,13 @@ import { InternetError } from '../../../../components/internet-error/internet-er
 import { LoadProgress } from '../../../../components/load-progress/load-progress'
 import { useIsFocused } from '@react-navigation/native'
 import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
 export interface TabSatellitesProps {
   navigation: any
 }
 
-export const TabSatellites: React.FunctionComponent<TabSatellitesProps> = (props) => {
+export const TabSatellites: React.FunctionComponent<TabSatellitesProps> = observer((props) => {
   const isFocused = useIsFocused()
   const [pullToRefresh, setPullToRefresh] = useState(false)
   const [count, toggleItemVisiblity] = useState(0)
@@ -51,4 +52,4 @@ export const TabSatellites: React.FunctionComponent<TabSatellitesProps> = (props
       )}
     </View>
   )
-}
+})

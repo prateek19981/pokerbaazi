@@ -10,7 +10,7 @@ export const HomeCashGamesTablesListModel = types
   .props({
     list: types.array(HomeCashGamesTablesItemModel),
     filterDetails: types.optional(HomeCashGamesTablesFilterModel, defaultFilterValues),
-    isLoading: false,
+    isLoading: true,
   })
   .views(self => ({
     get filteredList() {

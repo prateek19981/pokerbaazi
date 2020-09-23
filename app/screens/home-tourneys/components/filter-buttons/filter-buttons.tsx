@@ -9,23 +9,24 @@ import { styles } from './filter-buttons.styles'
 import { AnimatedButton } from './animated-button'
 
 const names = {
-  Texas: 'Texas',
-  PLO: 'PLO',
-  freezeOut: 'Freeze-Out',
-  reEntry: 'Re-Entry',
-  reBuyAddOn: 'Rebuy+Addon',
-  timeBomb: 'Time Bomb',
-  multiFight: 'Multi Fight',
-  knockOut: 'Knockout',
-  winTheButtons: 'Win The Buttons',
-  liveTournaments: 'Live Tournaments',
+  // Texas: 'Texas', // may be this filters will be need in future
+  // PLO: 'PLO',
+  // freezeOut: 'Freeze-Out',
+  // reEntry: 'Re-Entry',
+  // reBuyAddOn: 'Rebuy+Addon',
+  // timeBomb: 'Time Bomb',
+  // multiFight: 'Multi Fight',
+  // knockOut: 'Knockout',
+  // winTheButtons: 'Win The Buttons',
+  // liveTournaments: 'Live Tournaments',
   lateRegistration: 'Late Registration',
   upcoming: 'Upcoming',
   started: 'Started',
   finished: 'Finished',
   hideSatellites: 'Hide Satellites',
 }
-const filters = ['Texas', 'PLO', 'freezeOut', 'reEntry', 'reBuyAddOn', 'timeBomb', 'multiFight', 'knockOut', 'winTheButtons', 'liveTournaments',
+const filters = [
+  // 'Texas', 'PLO', 'freezeOut', 'reEntry', 'reBuyAddOn', 'timeBomb', 'multiFight', 'knockOut', 'winTheButtons', 'liveTournaments',
   'lateRegistration', 'upcoming', 'started', 'finished', 'hideSatellites',
 ]
 
@@ -113,13 +114,8 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   return (
     <View style={styles.Container}>
       <View style={styles.ContentContainer}>
-        <ScrollView
+        <View
           style={styles.ScrollViewContainer}
-          contentContainerStyle={styles.FilterPanelContentContainer}
-          horizontal={true}
-          bounces={false}
-          overScrollMode={'always'}
-          showsHorizontalScrollIndicator={false}
         >
           <AnimatedButton
             key={'button-Filter'}
@@ -131,7 +127,12 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
             numberOfFilters={totalFilterCount}
             onPress={() => navigation.navigate('HomeTourneyFilterModal')}
           />
-          <ScrollView horizontal>
+          <ScrollView
+            horizontal={true}
+            bounces={false}
+            overScrollMode={'always'}
+            showsHorizontalScrollIndicator={false}
+          >
             {filters.map((title, index) => {
               const animatedValue = buttons[index]
 
@@ -148,7 +149,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
               )
             })}
           </ScrollView>
-        </ScrollView>
+        </View>
       </View>
     </View>
   )

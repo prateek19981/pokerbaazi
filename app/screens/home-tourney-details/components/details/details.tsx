@@ -10,6 +10,7 @@ import { getDateDiffInMiliseconds, getFormattedDate } from '../../../../utils/da
 
 import { styles } from './details.styles'
 import { colors, Icon } from '@theme'
+import { ListItem } from '../../../home-tourneys/components'
 
 const moneyIcon = require('../../assets/money.png')
 const gobletIcon = require('../../assets/goblet.png')
@@ -180,7 +181,19 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
               </View>
             </CardView>
             {MainTourneyDetails.parentTourneyDetails.length > 0 && (
-              <TouchableOpacity activeOpacity={buttonActiveOpacity} style={styles.FirstBottomButton}>
+              <TouchableOpacity
+                onPress={() => {
+                  navigation.navigate('HomeTourneyDetails', {
+                    item: {
+                      status: MainTourneyDetails.parentTourneyDetails[0].tourneyStatus,
+                      tournamentId: MainTourneyDetails.parentTourneyDetails[0].tourneyId,
+                      serverId: MainTourneyDetails.parentTourneyDetails[0].serverId,
+                      serverURL: MainTourneyDetails.parentTourneyDetails[0].serverURL,
+                      name: MainTourneyDetails.parentTourneyDetails[0].tourneyName,
+                    },
+                  })
+                }}
+                activeOpacity={buttonActiveOpacity} style={styles.FirstBottomButton}>
                 <View style={styles.FirstBottomButtonContentContainer}>
                   <Text style={styles.LinkText}>
                     Satellite to {MainTourneyDetails.parentTourneyDetails[0].tourneyName}

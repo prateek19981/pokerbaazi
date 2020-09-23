@@ -37,6 +37,7 @@ import {
   HomeTourneyDetailsModal,
   HomeTourneyFilterModal,
   HomeTourneys,
+  TourneySatelliteListing,
   PokerModalAddon,
   PokerModalCommon,
   PokerModalGameTableStats,
@@ -99,6 +100,7 @@ export type RootParamList = {
   HomeNavigationModal: undefined
   HomeOpenFace: undefined
   HomeTourneyDetails: undefined
+  TourneySatelliteListing: undefined
   HomeTourneys: undefined
   HomeTourneyBlindsModal: undefined
   HomeTourneyFilterModal: undefined
@@ -191,6 +193,8 @@ const RootStack = observer(() => {
           <Stack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={baseModalConfig} />
           <Stack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={baseModalConfig} />
           <Stack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails} />
+          <Stack.Screen name="TourneySatelliteListing" component={TourneySatelliteListing} />
+
           <Stack.Screen
             name="HomeTourneyDetailsModal"
             component={HomeTourneyDetailsModal}

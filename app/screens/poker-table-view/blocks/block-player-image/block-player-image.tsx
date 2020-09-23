@@ -1,13 +1,4 @@
-import React, {
-  forwardRef,
-  memo,
-  Ref,
-  useImperativeHandle,
-  useMemo,
-  useRef,
-  useState,
-  useCallback,
-} from 'react'
+import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useState } from 'react'
 import { Animated, ImageStyle, InteractionManager, Easing, Text, TouchableOpacity } from 'react-native'
 
 import { colors, Icon } from '@theme'
@@ -19,9 +10,9 @@ import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image
 const sunFlare = require('./assets/sun-flare.png')
 const seat = require('./assets/seat.png')
 
-const DURATION_STATUS = 200
-const DURATION_SHOW = 200
-const DURATION_HIDE = 200
+const DURATION_STATUS = 150
+const DURATION_SHOW = 150
+const DURATION_HIDE = 150
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
@@ -102,6 +93,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
           visible,
           Object.values(status)
             .reduce((prev, c) => (prev ? Animated.add(prev, c) : c), null)
+            // @ts-ignore
             .interpolate({
               inputRange: [0, 1],
               outputRange: [0, 0.5],
@@ -345,7 +337,9 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
               easing: Easing.linear,
             }).start(() => {
               newUsers[seatId] = undefined
-              setUsers(newUsers)
+              InteractionManager.runAfterInteractions(() => {
+                setUsers(newUsers)
+              })
               animationRequests.clear('hide')
               onHideAnimationEnd && onHideAnimationEnd()
             })

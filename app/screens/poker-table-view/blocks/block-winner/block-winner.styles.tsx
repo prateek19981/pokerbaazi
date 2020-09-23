@@ -20,9 +20,9 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: 10,
     height: 10,
-    left: ((-width + 30) / 2) * Device.tableScale + Device.tableWidth / 2,
-    top: ((-height + 30) / 2) * Device.tableScale + Device.tableHeight / 2,
-    zIndex: 1
+    left: (-10 / 2) * Device.tableScale + Device.tableWidth / 2,
+    top: (-10 / 2) * Device.tableScale + Device.tableHeight / 2,
+    zIndex: 1,
   } as ViewStyle,
   WinnerImage: {
     height: 120 * Device.tableScale,

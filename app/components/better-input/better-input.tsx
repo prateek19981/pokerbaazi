@@ -36,7 +36,6 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   const [secureEntry, setSecureEntry] = useState(secureTextEntry)
   const animatedValue = useRef(new Animated.Value(isFocused ? 1 : 0)).current
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const animatedConfig = {
     duration: 100,
     easing: Easing.ease,

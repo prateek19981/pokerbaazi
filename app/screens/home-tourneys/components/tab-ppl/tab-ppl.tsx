@@ -10,19 +10,20 @@ import { MainTourneysList } from '../../components/list/list'
 
 import { useIsFocused } from '@react-navigation/native'
 import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
 export interface TabPplProps {
   navigation: any
 }
 
-export const TabPpl: React.FunctionComponent<TabPplProps> = (props) => {
+export const TabPpl: React.FunctionComponent<TabPplProps> = observer((props) => {
   const isFocused = useIsFocused()
   const [pullToRefresh, setPullToRefresh] = useState(false)
   const [count, toggleItemVisiblity] = useState(0)
 
   const store = useStores()
   const tourney = store.HomeTourneysList
-  const { isLoading, plsList, fetch, isTimeoutError } = tourney
+  const { isLoading, nlpList, fetch, isTimeoutError } = tourney
 
   useEffect(() => {
     if (isFocused) {
@@ -44,7 +45,7 @@ export const TabPpl: React.FunctionComponent<TabPplProps> = (props) => {
         <LoadProgress visible={true}/>
       ) : (
         <MainTourneysList
-          tourneyList={plsList}
+          tourneyList={nlpList}
           getTourneyList={fetch}
           setPullToRefresh={setPullToRefresh}
           pullToRefresh={pullToRefresh}
@@ -52,4 +53,4 @@ export const TabPpl: React.FunctionComponent<TabPplProps> = (props) => {
       )}
     </View>
   )
-}
+})

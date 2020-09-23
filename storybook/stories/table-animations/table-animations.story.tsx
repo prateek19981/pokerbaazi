@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useRef, useEffect } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Animated, Image, ScrollView, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Button } from 'react-native-elements'
@@ -15,7 +15,6 @@ import {
 import { useGamePoints } from '../../../app/screens/poker-table-view/import/use-game-points'
 
 import { styles } from './table-animations.styles'
-import { Device } from '@utils'
 import { UseCase } from '../../views'
 import { images } from '../../../app/screens/poker-table-view/poker-table-view.images'
 
@@ -257,7 +256,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               title="Winner 50%"
               titleStyle={styles.TableButtonTitle}
               buttonStyle={styles.Button}
-              onPress={() => startAllAnimations(2500)}
+              onPress={() => startAllAnimations(1000)}
               containerStyle={styles.ButtonContainer}
             />
             <Button

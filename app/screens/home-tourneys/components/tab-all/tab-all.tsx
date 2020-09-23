@@ -23,7 +23,7 @@ export const TabAll: React.FunctionComponent<LobbyExploreScreenProps> = observer
   const [pullToRefresh, setPullToRefresh] = useState(false)
   const store = useStores()
   const tourney = store.HomeTourneysList
-  const { isLoading, filterDetails, list, filteredList, fetch, isTimeoutError } = tourney
+  const { isLoading, filteredList, fetch, isTimeoutError } = tourney
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {

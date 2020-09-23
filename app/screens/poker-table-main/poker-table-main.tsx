@@ -102,7 +102,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       store.PokerTableMain.activeTable && store.PokerTableMain.activeTable.setShouldQueueEvents(true)
       // store.PokerTableMain.resetGameTables()
     }
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [])
 
   return (
     <View style={styles.Container}>
@@ -127,6 +127,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       {isFocused && (
         <Tab.Navigator
+          sceneContainerStyle={{ backgroundColor: colors.palette.black1A }}
           tabBar={props => (
             <PokerTableTabs
               {...props}

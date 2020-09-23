@@ -10,12 +10,13 @@ import { InternetError } from '../../../../components/internet-error/internet-er
 import { LoadProgress } from '../../../../components/load-progress/load-progress'
 import { useIsFocused } from '@react-navigation/native'
 import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
 export interface TabNpsProps {
   navigation: any
 }
 
-export const TabNps: React.FunctionComponent<TabNpsProps> = (props) => {
+export const TabNps: React.FunctionComponent<TabNpsProps> = observer((props) => {
   // const { store } = useStores()
   const isFocused = useIsFocused()
   const [pullToRefresh, setPullToRefresh] = useState(false)
@@ -23,7 +24,7 @@ export const TabNps: React.FunctionComponent<TabNpsProps> = (props) => {
 
   const store = useStores()
   const tourney = store.HomeTourneysList
-  const { isLoading, npsList, fetch, isTimeoutError } = tourney
+  const { isLoading, plsList, fetch, isTimeoutError } = tourney
 
   useEffect(() => {
     if (isFocused) {
@@ -45,7 +46,7 @@ export const TabNps: React.FunctionComponent<TabNpsProps> = (props) => {
         <LoadProgress visible={true}/>
       ) : (
         <MainTourneysList
-          tourneyList={npsList}
+          tourneyList={plsList}
           getTourneyList={fetch}
           setPullToRefresh={setPullToRefresh}
           pullToRefresh={pullToRefresh}
@@ -53,4 +54,4 @@ export const TabNps: React.FunctionComponent<TabNpsProps> = (props) => {
       )}
     </View>
   )
-}
+})

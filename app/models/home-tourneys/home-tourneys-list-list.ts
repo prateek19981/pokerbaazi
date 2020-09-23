@@ -32,19 +32,40 @@ export const HomeTourneysListModel = types
     },
 
     get satelliteList() {
-      return self.list.filter(item => {
+      const filteredList = self.list.filter(item => {
+        let isAllowed = true
+        if (isAllowed) isAllowed = self.filterDetails.getGameTypeFilteredResult(item)
+        if (isAllowed) isAllowed = self.filterDetails.getFormatFilteredResult(item)
+        if (isAllowed) isAllowed = self.filterDetails.getCategoryFilteredResult(item)
+        return isAllowed
+      })
+      return filteredList.filter(item => {
         return item.type.includes(tourneyType.satellite)
       })
     },
 
     get plsList() {
-      return self.list.filter(item => {
+      const filteredList = self.list.filter(item => {
+        let isAllowed = true
+        if (isAllowed) isAllowed = self.filterDetails.getGameTypeFilteredResult(item)
+        if (isAllowed) isAllowed = self.filterDetails.getFormatFilteredResult(item)
+        if (isAllowed) isAllowed = self.filterDetails.getCategoryFilteredResult(item)
+        return isAllowed
+      })
+      return filteredList.filter(item => {
         return item.type.includes(tourneyType.special1)
       })
     },
 
     get nlpList() {
-      return self.list.filter(item => {
+      const filteredList = self.list.filter(item => {
+        let isAllowed = true
+        if (isAllowed) isAllowed = self.filterDetails.getGameTypeFilteredResult(item)
+        if (isAllowed) isAllowed = self.filterDetails.getFormatFilteredResult(item)
+        if (isAllowed) isAllowed = self.filterDetails.getCategoryFilteredResult(item)
+        return isAllowed
+      })
+      return filteredList.filter(item => {
         return item.type.includes(tourneyType.special2)
       })
     },

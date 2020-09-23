@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { Animated } from 'react-native'
+import { Animated, Easing } from 'react-native'
 
 const {
   subtract,
@@ -21,36 +21,24 @@ export const withFunction = (callback) => {
 const sinInterpolations = withFunction((value) => Math.sin(Math.PI * value))
 const cosInterpolations = withFunction((value) => Math.cos(Math.PI * value))
 
-export const sin = (animatedValue) =>
-  animatedValue.interpolate(sinInterpolations)
-
-export const cos = (animatedValue) =>
-  animatedValue.interpolate(cosInterpolations)
+export const sin = (animatedValue) => animatedValue.interpolate(sinInterpolations)
+export const cos = (animatedValue) => animatedValue.interpolate(cosInterpolations)
 
 export const getY = (H, value) => multiply(H, sin(value))
 export const getX = (H, value) => multiply(H, cos(value))
 
-export const translateZ = (perspective, H) => divide(
-  perspective,
-  subtract(
-    perspective,
-    H
-  ),
-)
-
-export const getTransXValue = (H, value) => subtract(
-  H,
-  getX(H, value)
-)
+export const translateZ = (perspective, H) => divide(perspective, subtract(perspective, H))
+export const getTransXValue = (H, value) => subtract(H, getX(H, value))
 
 const easeOutCubicInterpolations = withFunction((x) => 1 - Math.pow(1 - x, 3))
 const easeOutExpoInterpolations = withFunction((x) => x === 1 ? 1 : 1 - Math.pow(2, -10 * x))
-const easeOutBackInterpolations = withFunction((x) => {
-  const c1 = 1.70158
-  const c3 = c1 + 1
+const easeOutBackInterpolations = withFunction((x, c = 1.7) => 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2))
 
-  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2)
-})
+// {
+//   const c1 = 1.70158
+//   const c3 = c1 + 1
+//   return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2)
+// })
 
 export const interpolate = (animatedValue, {
   inputRange: [inputFirst, inputSecond],
@@ -101,7 +89,6 @@ export const useRequestAnimationFrames = () => {
         })
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const clear = useCallback(name => {
@@ -110,12 +97,10 @@ export const useRequestAnimationFrames = () => {
       requests[name] = null
     }
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const create = useCallback((name, cb) => {
     requests[name] = requestAnimationFrame(cb)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return {

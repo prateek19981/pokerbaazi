@@ -1,24 +1,16 @@
-import React, {
-  Ref,
-  forwardRef,
-  memo,
-  useImperativeHandle,
-  useMemo,
-  useState,
-  useCallback,
-  useRef,
-} from 'react'
+import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useState } from 'react'
 import { Animated, Image, InteractionManager, Text, Easing, TouchableOpacity } from 'react-native'
 import {
+  AudioPlayer,
   convertNumberToCommasKLC,
+  Device,
+  isNumber,
   useAnimatedValue,
   useRequestAnimationFrames,
-  Device,
-  AudioPlayer,
-  isNumber,
 } from '@utils'
+
 import { styles } from './block-player-badge.styles'
-import { AnimationPlayerBadgeProps, AnimatedPlayerBadgeRef } from './block-player-badge.props'
+import { AnimatedPlayerBadgeRef, AnimationPlayerBadgeProps } from './block-player-badge.props'
 
 const divider = require('./assets/divider.png')
 
@@ -31,9 +23,9 @@ const getBudgeStyle = turn => {
   }
 }
 
-const DURATION_STATUS = 200
-const DURATION_SHOW = 200
-const DURATION_HIDE = 200
+const DURATION_STATUS = 150
+const DURATION_SHOW = 150
+const DURATION_HIDE = 150
 const DURATION_TURN_SHOW = 3000
 const DURATION_TURN_HIDE = 200
 

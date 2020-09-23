@@ -1,12 +1,4 @@
-import React, {
-  forwardRef,
-  memo,
-  Ref,
-  Fragment,
-  useImperativeHandle,
-  useMemo,
-  useRef,
-} from 'react'
+import React, { forwardRef, Fragment, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Easing, Image, Text, View } from 'react-native'
 import images from './block-timing.images'
 import { styles } from './block-timing.styles'
