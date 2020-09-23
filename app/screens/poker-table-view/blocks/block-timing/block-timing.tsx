@@ -150,7 +150,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
             time > 0 && meta.progress.setValue(time / DURATION)
             Animated.timing(meta.progress, {
               toValue: 1,
-              duration: DURATION,
+              duration: DURATION - time,
               useNativeDriver: true,
               easing: Easing.linear,
             }).start(({ finished }) => {
