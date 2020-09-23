@@ -288,11 +288,19 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
       animationRequests.clear('start')
     }
   }
+  const uniq = (a, key) => {
+    const seen = {}
+    return a.filter(function(item) {
+      const target = item[key]
+      return Object.prototype.hasOwnProperty.call(seen, target) ? false : (seen[target] = true)
+    })
+  }
 
   const start = (time, winners) => {
     onStartAnimationStart && onStartAnimationStart()
     animations.start && reset()
-    winners.forEach((winner, index) => {
+
+    uniq(winners, 'seatId').forEach((winner, index) => {
       const meta = metadata[index]
       if (meta) {
         points.shiftPoint(winner.seatId, meta.point)
