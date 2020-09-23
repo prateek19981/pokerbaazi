@@ -127,6 +127,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       {isFocused && (
         <Tab.Navigator
+          sceneContainerStyle={{ backgroundColor: colors.palette.black1A }}
           tabBar={props => (
             <PokerTableTabs
               {...props}
