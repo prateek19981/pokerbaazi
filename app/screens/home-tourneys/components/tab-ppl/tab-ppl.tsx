@@ -22,7 +22,7 @@ export const TabPpl: React.FunctionComponent<TabPplProps> = (props) => {
 
   const store = useStores()
   const tourney = store.HomeTourneysList
-  const { isLoading, plsList, fetch, isTimeoutError } = tourney
+  const { isLoading, nlpList, fetch, isTimeoutError } = tourney
 
   useEffect(() => {
     if (isFocused) {
@@ -44,7 +44,7 @@ export const TabPpl: React.FunctionComponent<TabPplProps> = (props) => {
         <LoadProgress visible={true}/>
       ) : (
         <MainTourneysList
-          tourneyList={plsList}
+          tourneyList={nlpList}
           getTourneyList={fetch}
           setPullToRefresh={setPullToRefresh}
           pullToRefresh={pullToRefresh}
