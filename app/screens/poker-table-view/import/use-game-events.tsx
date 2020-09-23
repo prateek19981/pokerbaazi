@@ -212,5 +212,5 @@ export const useGameEvents = (blocks, points, table) => useCallback((event, para
       break
   }
 },
-[table.isTableReady], // eslint-disable-line react-hooks/exhaustive-deps
+[table.isTableReady],
 )

@@ -1,20 +1,10 @@
-import React, {
-  forwardRef,
-  memo,
-  Ref,
-  useEffect,
-  useImperativeHandle,
-  useMemo,
-  useRef,
-  useState,
-  useCallback,
-} from 'react'
-import { Animated, InteractionManager, View, Text, Easing } from 'react-native'
+import React, { forwardRef, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { Animated, Easing, InteractionManager, Text, View } from 'react-native'
 
-import { isNumber, interpolate, useRequestAnimationFrames, convertNumberToCommasKLC, AudioPlayer } from '@utils'
-import { styles, chipWidth, chipHeight, textWidth } from './block-move-chips.style'
+import { AudioPlayer, convertNumberToCommasKLC, interpolate, isNumber, useRequestAnimationFrames } from '@utils'
+import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
 import ChipIcon from './assets/chip.svg'
-import { PotProps, ChipProps, MoveChipsProps } from './block-move-chips.props'
+import { ChipProps, MoveChipsProps, PotProps } from './block-move-chips.props'
 
 const chipsSteps = {
   START: 0,
@@ -70,7 +60,6 @@ const Pot: React.FunctionComponent<PotProps> = memo(
           },
         ],
       }),
-      // eslint-disable-next-line react-hooks/exhaustive-deps
       [],
     )
 
@@ -136,7 +125,6 @@ const Chip: React.FunctionComponent<ChipProps> = memo(
           },
         ],
       }
-      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
     const animatedBetStyle = useMemo(() => {
@@ -208,7 +196,6 @@ const Chip: React.FunctionComponent<ChipProps> = memo(
           ],
         },
       }
-      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
     const backgroundAndImage = useMemo(
@@ -219,7 +206,6 @@ const Chip: React.FunctionComponent<ChipProps> = memo(
             <ChipIcon />
           </Animated.View>
         </>
-        // eslint-disable-next-line react-hooks/exhaustive-deps
       ),
       [],
     )
@@ -659,7 +645,6 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
             <Pot key={index} pointPot={potAnimatedPoint} animatedValue={animatedValue} amount={amount} />
           ) : null
         }),
-      // eslint-disable-next-line react-hooks/exhaustive-deps
       [potsAmounts],
     )
 
@@ -680,7 +665,6 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
               amount={amount}
             />
           )
-          // eslint-disable-next-line react-hooks/exhaustive-deps
         }),
       [chipsAmounts],
     )

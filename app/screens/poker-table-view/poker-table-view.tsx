@@ -21,7 +21,6 @@ import {
   BlockTiming,
   BlockWinner,
 } from './blocks'
-import { AudioPlayer } from '@utils'
 import { useGameEvents } from './import/use-game-events'
 
 export interface PokerTableViewProps {
@@ -166,7 +165,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         <BlockDealer ref={blocks.dealer} points={points} />
       </>
     )
-  }, [isTableReady]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isTableReady])
 
   return (
     <View style={styles.Container}>

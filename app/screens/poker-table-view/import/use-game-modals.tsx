@@ -96,7 +96,6 @@ export const useGameModals = function(ready, index) {
         .on('winnerInfo', hideUserActions)
         .on('showRebuy', showCommonModal)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isConnected, isInitialized, tableConnector])
 
   useEffect(() => {
