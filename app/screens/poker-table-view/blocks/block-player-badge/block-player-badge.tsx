@@ -251,7 +251,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
           })
         })
       } else {
-        current && current.setValue(1)
+        current && turn === 'fold' && current.setValue(1)
         prev && prev.setValue(0)
       }
     }
