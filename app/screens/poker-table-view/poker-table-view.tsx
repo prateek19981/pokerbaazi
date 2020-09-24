@@ -42,7 +42,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     dealer: useRef(null),
   }
 
-  let timerRef = useRef(null)
+  const timerRef = useRef(null)
 
   const store = useStores()
   const table = store.PokerTableMain.getTable(tableTabIndex)
