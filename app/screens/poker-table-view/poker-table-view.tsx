@@ -108,7 +108,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       points.initialize(roomSpecs.numberOfSeats, 500)
       // Pre-animate every varibale with zero duration.
       // This helps to avoid delay before first animation.
-      points.shiftSeats(0, 0, 0)
+      points.shiftSeats(seatId > -1 ? seatId : 0, 0, 0)
       points.shiftPoint(0, points.timing[0])
       points.shiftPoint(0, points.winner[0])
       points.shiftPoint(0, points.winner[1])

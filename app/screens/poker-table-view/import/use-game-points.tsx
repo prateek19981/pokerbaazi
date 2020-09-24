@@ -208,10 +208,14 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
       const shiftSeatId = seatId % numberOfSeats
       const shift = shiftSeatId < numberOfSeats / 2 ? -shiftSeatId : numberOfSeats - shiftSeatId
       animationDuration = Math.abs(shift) * animationDuration
-      if (isNumber(startTimeOffset) && startTimeOffset <= animationDuration) {
+      if (isNumber(startTimeOffset) && startTimeOffset < animationDuration) {
 
         if (startTimeOffset > 0) {
-          seatShift.setValue(shift * startTimeOffset / animationDuration)
+          Animated.timing(seatShift, {
+            toValue: shift * startTimeOffset / animationDuration,
+            duration: 0,
+            useNativeDriver: true,
+          }).start()
         }
 
         // This animation is also interesting
@@ -233,7 +237,12 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
 
       } else {
         // console.log('Jumping to: ', seatId, shift)
-        seatShift.setValue(shift)
+        Animated.timing(seatShift, {
+          toValue: shift,
+          duration: 0,
+          useNativeDriver: true,
+        }).start()
+        // seatShift.setValue(shift)
       }
     }
 
