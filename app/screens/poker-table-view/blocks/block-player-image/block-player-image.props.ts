@@ -11,6 +11,7 @@ export interface UserInfo {
 export interface BlockPlayerImageRef {
     init: (time: number, userInfo: UserInfo[]) => void
     show: (time: number, userInfo: UserInfo) => void
+    clean: (time: number) => void
     hide: (time: number, seatId: number) => void
     status: (time: number, seatId: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
 }
