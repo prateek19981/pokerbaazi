@@ -6,7 +6,6 @@ export const useGameEvents = (blocks, points, table) => useCallback((event, para
   // console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
   switch (event) {
     case 'flipCardAction': {
-      console.log(event, params)
       blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
       break
     }
