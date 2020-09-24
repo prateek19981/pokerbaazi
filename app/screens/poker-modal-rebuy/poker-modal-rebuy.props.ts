@@ -16,8 +16,4 @@ export interface PokerModalRebuyProps {
 
   onCloseModal: () => void
 
-  /**
-   * Table identifier to send request.
-   */
-  index: number
 }

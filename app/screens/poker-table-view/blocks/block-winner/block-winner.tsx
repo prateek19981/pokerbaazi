@@ -1,17 +1,9 @@
 import * as React from 'react'
-import { forwardRef, memo, Ref, useImperativeHandle, useMemo } from 'react'
-import { Animated, Easing, Image, TextInput } from 'react-native'
+import { forwardRef, memo, useImperativeHandle, useMemo, Ref, useRef } from 'react'
+import { Animated, Image, TextInput } from 'react-native'
 import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
-import {
-  addKLCToNumber,
-  Device,
-  easing,
-  hash,
-  timingAnimation,
-  useAnimatedValue,
-  useRequestAnimationFrames,
-} from '@utils'
+import { easing, Device, hash, addKLCToNumber, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 import images from './block-winner.images'
 
 const MIN_RANGE = 0
@@ -263,6 +255,11 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
     onStartAnimationStart,
     onStartAnimationEnd,
   } = props
+
+  const animations = useRef({
+    start: null
+  }).current
+
   const progress = useAnimatedValue(0)
   const animationRequests = useRequestAnimationFrames()
   const metadata = useMemo(() => points.winner.map(
@@ -285,11 +282,25 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
         meta.amount.current.setNativeProps({ text: `0` })
       }
     })
+    if (animations.start) {
+      animations.start.stop()
+      animations.start = null
+      animationRequests.clear('start')
+    }
+  }
+  const uniq = (a, key) => {
+    const seen = {}
+    return a.filter(function(item) {
+      const target = item[key]
+      return Object.prototype.hasOwnProperty.call(seen, target) ? false : (seen[target] = true)
+    })
   }
 
   const start = (time, winners) => {
     onStartAnimationStart && onStartAnimationStart()
-    winners.forEach((winner, index) => {
+    animations.start && reset()
+
+    uniq(winners, 'seatId').forEach((winner, index) => {
       const meta = metadata[index]
       if (meta) {
         points.shiftPoint(winner.seatId, meta.point)
@@ -300,17 +311,20 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
     })
 
     animationRequests.create('start', () => {
-      timingAnimation(progress, {
-        time,
-        duration: DURATION,
-        break: true,
-        easing: Easing.linear,
-        // easing: time === 0 ? Easing.inOut(Easing.ease) : Easing.out(Easing.ease)
-      }).start(({ finished }) => {
-        animationRequests.clear('start')
-        onStartAnimationEnd && onStartAnimationEnd()
-        finished && reset()
-      })
+      if (isNumber(time) && time < DURATION) {
+        time > 0 && progress.setValue(time / DURATION)
+        animations.start = Animated.timing(progress, {
+          toValue: 1,
+          duration: DURATION - time,
+          useNativeDriver: true
+        })
+        animations.start.start(({ finished }) => {
+          animations.start = null
+          animationRequests.clear('start')
+          onStartAnimationEnd && onStartAnimationEnd()
+          finished && reset()
+        })
+      }
     })
   }
 

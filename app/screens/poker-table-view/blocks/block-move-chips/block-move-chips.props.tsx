@@ -9,6 +9,9 @@ export interface PotProps {
   pointPot: AnimatedPoint
   animatedValue?: AnimatedValue
   amount: number | string
+  pointWin: AnimatedPoint
+  move: AnimatedValue
+  isMove: AnimatedValue
 }
 
 export interface ChipProps {

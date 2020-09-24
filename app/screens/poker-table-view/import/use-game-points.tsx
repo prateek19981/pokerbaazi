@@ -163,6 +163,7 @@ export interface PlayerPoints {
   timing?: AnimatedPoint[],
   winner?: AnimatedPoint[],
   dealer?: AnimatedPoint[],
+  pots?: AnimatedPoint[],
 }
 
 const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, numberOfPoints) {
@@ -349,7 +350,11 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
       createFloatingPosition(false), // winner3
       createFloatingPosition(true), // dealer1
       createFloatingPosition(true), // dealer2
-    ]
+    ].concat(
+      new Array(14)
+        .fill(0)
+        .map(() => createFloatingPosition(false))
+    )
 
     const shiftPoint = function(seatId, point) {
       const item = points.find(el => el.point === point)
@@ -361,6 +366,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
       timing: points.slice(0, 2).map(item => item.point),
       winner: points.slice(1, 4).map(item => item.point),
       dealer: points.slice(4, 6).map(item => item.point),
+      pots: points.slice(6, 20).map(item => item.point),
     }
 
   }
@@ -437,7 +443,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
   ref.current.timing = floatingPositions.timing
   ref.current.winner = floatingPositions.winner
   ref.current.dealer = floatingPositions.dealer
-
+  ref.current.pots = floatingPositions.pots
 }
 
 export const useGamePoints = (ready, index): PlayerPoints => {

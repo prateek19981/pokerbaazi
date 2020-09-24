@@ -3,7 +3,7 @@ import { Animated } from 'react-native'
 import images from './assets'
 import { styles } from './block-dealer.styles'
 import { AnimationDealerProps, AnimationDealerRef } from './block-dealer.props'
-import { useRequestAnimationFrames, useAnimatedValue } from '@utils'
+import { useRequestAnimationFrames, isNumber, useAnimatedValue } from '@utils'
 
 const DURATION = 200
 
@@ -36,7 +36,7 @@ export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(f
     toggleRef.current = (toggleRef.current && 3 - toggleRef.current) || 1
     points.shiftPoint(seatId, points.dealer[toggleRef.current - 1])
     onShowAnimationStart && onShowAnimationStart()
-    if (time < DURATION) {
+    if (isNumber(time) && time < DURATION) {
       animationRequests.create('show', () => {
         dealer.setValue(toggleRef.current - (1 - (time / DURATION)))
         Animated.timing(dealer, {
@@ -56,10 +56,14 @@ export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(f
   const hide = (time) => {
     const toggle = toggleRef.current <= 1 ? 0 : 3
     onHideAnimationStart && onHideAnimationStart()
-    if (time < DURATION) {
+    if (isNumber(time) && time < DURATION) {
       if (toggleRef.current !== toggle) {
         animationRequests.create('hide', () => {
-          dealer.setValue(toggle <= 1 ? (time / DURATION) : (toggle - (1 - (time / DURATION))))
+          dealer.setValue(
+            toggle <= 1
+              ? (time / DURATION)
+              : (toggle - (1 - (time / DURATION)))
+          )
           Animated.timing(dealer, {
             toValue: toggle,
             duration: DURATION - time,

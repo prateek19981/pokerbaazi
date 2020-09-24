@@ -18,8 +18,7 @@ import {
   PokerModalTheme,
   PokerModalTopup,
   PokerModalTourneyBreak,
-  PokerModalBuyIn,
-  // TableModalTourney
+  PokerModalBuyIn, PokerModalTourney,
 } from '@screens'
 import { Story } from '../../views'
 import { LobbyReconnectingLoader } from '@components'
@@ -30,54 +29,36 @@ interface TableModalsProps {
 }
 
 export const TableModals: Component<TableModalsProps> = observer(props => {
-  const [showOpponentPopup, setOpponentPopup] = useState(false)
-  const [showSelfPopup, setSelfPopup] = useState(false)
-  const [showTopupPopup, setTopupPopup] = useState(false)
-  const [showRebuyPopup, setRebuyPopup] = useState(false)
+  const store = useStores()
+
+  const authDetails = store.AuthDetails
+  const pokerTable = store.PokerTableMain.OpenTables.length && store.PokerTableMain.getTable(0)
+  const { roomId, isInitialized, isConnected, isDomReady } = pokerTable || {}
+
   const [showBreakPopup, setBreakPopup] = useState(false)
   const [showAddonPopup, setAddonPopup] = useState(false)
   const [showBlindPopup, setBlindPopup] = useState(false)
   const [showItmPopup, setItmPopup] = useState(false)
   const [showBountyPopup, setBountyPopup] = useState(false)
   const [showDoubleRebuyPopup, setDoubleRebuyPopup] = useState(false)
-  const [showThemePopup, setThemePopup] = useState(false)
   const [showCommonPopup, setCommonPopup] = useState(false)
   const [showMiniLobbyPopup, setMiniLobbyPopup] = useState(false)
-  const [showTableSettingsPopup, setTableSettingsPopup] = useState(false)
-  const [showGameStats, setGameStats] = useState(false)
   const [spectatorModalsDisabled, setSpectatorModalsDisabled] = useState<boolean>(false)
-  const [playerButtonDisabled, setPlayerButtonDisabled] = useState<boolean>(false)
-  const [tableLoaded, setTableLoaded] = useState<boolean>(false)
-  const [statsDisabled, setStatsDisabled] = useState<boolean>(true)
   const [showPlayerMainAction, setPlayerMainAction] = useState<boolean>(false)
   const [showPlayerRaiseAction, setPlayerRaiseAction] = useState<boolean>(false)
-  const [showReconnectModal, setReconnectModal] = useState<boolean>(false)
 
-  const store = useStores()
-  const authDetails = store.AuthDetails
-  const pokerTable = store.PokerTableMain.getTable(0)
-  const { roomId, isInitialized } = pokerTable || {}
-
-  const toggleGameStats = useRef(value => setGameStats(value)).current
-
-  const opponentIcon = () => {
-    if (pokerTable && pokerTable.seatInfoDataList.length) {
-      return 'avatar-' + (pokerTable.seatInfoDataList[0].avatarId % 8)
-    } else return 'avatar-0'
-  }
-
+  const currentGroupIndex = useRef(0)
   const unsubscribeTableGroupData = useRef(null)
   const unsubscribeTableListData = useRef(null)
+  const userActionMain = useRef(null)
+  const userActionRaise = useRef(null)
 
   useEffect(() => {
-    // console.log(0, unsubscribeTableGroupData)
     (async () => {
       if (unsubscribeTableGroupData.current && !store.HomeCashGamesGroups.isLoading) {
         unsubscribeTableGroupData.current()
-        const group = store.HomeCashGamesGroups.filteredList[0]
+        const group = store.HomeCashGamesGroups.filteredList[currentGroupIndex.current]
         unsubscribeTableListData.current = await store.HomeCashGamesTables.getCashGameTableList(group.gameId, 1, group.coinType, group.bigBlind)
-        //     console.log(1, store.HomeCashGamesGroups.filteredList[0])
-
       }
     })()
 
@@ -88,10 +69,16 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
       if (unsubscribeTableListData.current && !store.HomeCashGamesTables.isLoading) {
         unsubscribeTableListData.current()
         const tableDetails = store.HomeCashGamesTables.filteredList.find(table => table.currentPlayersCount && (table.maxPlayersCount > table.currentPlayersCount))
-        store.PokerTableMain.addNewTable()
-        const pokerTable = store.PokerTableMain.getTable(0)
-        pokerTable.setInitialData(tableDetails.roomId, tableDetails.tournamentId, tableDetails.serverId, tableDetails.lobbyId, tableDetails.gameType)
-        await pokerTable.initialize()
+        if (tableDetails) {
+          store.PokerTableMain.addNewTable()
+          const pokerTable = store.PokerTableMain.getTable(0)
+          pokerTable.setInitialData(tableDetails.roomId, tableDetails.tournamentId, tableDetails.serverId, tableDetails.lobbyId, tableDetails.gameType)
+          await pokerTable.initialize()
+        } else {
+          currentGroupIndex.current++
+          const group = store.HomeCashGamesGroups.filteredList[currentGroupIndex.current]
+          unsubscribeTableListData.current = await store.HomeCashGamesTables.getCashGameTableList(group.gameId, 1, group.coinType, group.bigBlind)
+        }
       }
     })()
   }, [store.HomeCashGamesTables.isLoading])
@@ -99,16 +86,28 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
   useEffect(() => {
     if (authDetails.isLoggedIn) {
       (async () => {
-        unsubscribeTableGroupData.current = await store.HomeCashGamesGroups.subscribe()
+        if (pokerTable) {
+          pokerTable.initialize()
+        } else {
+          unsubscribeTableGroupData.current = await store.HomeCashGamesGroups.subscribe()
+        }
       })()
     }
-  }, [pokerTable, store, authDetails])
+  }, [authDetails])
 
   useEffect(() => {
     return async () => {
       store.PokerTableMain.removeGameTables()
     }
   }, [])
+
+  useEffect(() => {
+    if (isInitialized && isConnected && !isDomReady) {
+      store.PokerTableMain.setActiveTable(pokerTable)
+      pokerTable.setDomReady(true)
+    }
+
+  }, [isInitialized, isConnected, isDomReady])
 
   const logoutHandler = async () => {
     if (authDetails.isLoggedIn) {
@@ -148,7 +147,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
   }
 
   const triggerSelfModal = () => {
-    const seatInfo: any = pokerTable.seatInfoDataList[pokerTable.seatId]
+    const seatInfo: any = Object.values(pokerTable.seatInfoDataList)[0]
     if (seatInfo) {
       store.PokerModals.setShowOpponentModal({
         tableId: pokerTable.roomId + '',
@@ -190,11 +189,14 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
   }
 
   const triggerThemeModal = () => {
-    setThemePopup(true)
+    store.PokerModals.setShowThemeSettings(true)
   }
 
   const triggerCommonPopup = () => {
-    setCommonPopup(true)
+    store.PokerModals.setCommonModal(roomId)
+  }
+  const hideCommonPopup = () => {
+    store.PokerModals.hideCommonModal(roomId)
   }
 
   const triggerMiniLobbyModal = () => {
@@ -202,19 +204,52 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
   }
 
   const triggerSettingsModal = () => {
-    setTableSettingsPopup(true)
+    store.PokerModals.setShowTableSettings(true)
   }
 
   const triggerGameStatsModal = () => {
-    setGameStats(true)
+    store.PokerModals.setShowGameStats({
+      tableId: roomId,
+      isVisible: true,
+    })
+  }
+  const showMainActions = useRef(() => {
+    userActionRaise.current.start(false)
+    userActionMain.current.setData(150, false, true, true)
+    userActionMain.current.start(true)
+  }).current
+
+  const showRaiseActions = useRef(() => {
+    userActionMain.current.start(false)
+    userActionRaise.current.setData(20, 100)
+    userActionRaise.current.start(true)
+  }).current
+
+  const hideUserActions = useRef(() => {
+    userActionMain.current.start(false)
+    userActionRaise.current.start(false)
+  }).current
+
+  const togglePlayerActionModal = (show) => {
+    if (show) {
+      showMainActions()
+    } else {
+      hideUserActions()
+    }
+  }
+  const toggleReconnectModal = (show) => {
+    pokerTable.setConnected(!show)
   }
 
-  const togglePlayerActionModal = () => {
-    setPlayerMainAction(!showPlayerMainAction)
-  }
-  const toggleReconnectModal = () => {
-    setReconnectModal(true)
-  }
+  const commonModalData = useRef({
+    buttons: [
+      { label: 'Top-up', handler: hideCommonPopup },
+      { label: 'Buy chips', handler: hideCommonPopup },
+      { label: 'Leave seat', handler: hideCommonPopup },
+    ],
+    description: 'You need to add more chips to the table in order to continue.',
+    header: 'Rebuy',
+  })
 
   const rendeModals = () => {
     return (
@@ -223,87 +258,44 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
         <PokerModalTopup/>
         <PokerModalBuyIn/>
         <PokerModalAddon visible={showAddonPopup} onCloseModal={() => setAddonPopup(false)} tableId={roomId}/>
-        <PokerModalRebuy
-          index={0}
-          routeKey="Double Re-buy"
-          visible={showDoubleRebuyPopup}
-          onCloseModal={() => setDoubleRebuyPopup(false)}
-        />
+        <PokerModalRebuy routeKey="Double Re-buy" visible={showDoubleRebuyPopup} onCloseModal={() => setDoubleRebuyPopup(false)}/>
         <PokerModalTourneyBreak
           addOnBreak={false}
           visible={showBreakPopup}
           onCloseModal={() => setBreakPopup(false)}
           tableId={roomId}
         />
-        {/* <TableModalTourney */}
-        {/*  titleKey="Blind" */}
-        {/*  blindStructure="Money" */}
-        {/*  visible={showBlindPopup} */}
-        {/*  onCloseModal={() => setBlindPopup(false)} */}
-        {/*  tableId={roomId} */}
-        {/* /> */}
-        {/* <TableModalTourney */}
-        {/*  titleKey="ITM" */}
-        {/*  descriptiveText="LessThanEqualThree" */}
-        {/*  visible={showItmPopup} */}
-        {/*  onCloseModal={() => setItmPopup(false)} */}
-        {/*  tableId={roomId} */}
-        {/* /> */}
-        {/* <TableModalBounty */}
-        {/*  titleKey="Bounty" */}
-        {/*  // titleKey="Winner" */}
-        {/*  tourneyBounty={true} */}
-        {/*  visible={showBountyPopup} */}
-        {/*  place={3} */}
-        {/*  onCloseModal={() => setBountyPopup(false)} */}
-        {/*  tableId={roomId} */}
-        {/* /> */}
-
+        <PokerModalTourney
+          titleKey="Blind"
+          blindStructure="Money"
+          visible={showBlindPopup}
+          onCloseModal={() => setBlindPopup(false)}
+          tableId={roomId}
+        />
+        <PokerModalTourney
+          titleKey="ITM"
+          descriptiveText="LessThanEqualThree"
+          visible={showItmPopup}
+          onCloseModal={() => setItmPopup(false)}
+          tableId={roomId}
+        />
+        <PokerModalBounty
+          titleKey="Bounty"
+          // titleKey="Winner"
+          tourneyBounty={true}
+          visible={showBountyPopup}
+          place={3}
+          onCloseModal={() => setBountyPopup(false)}
+          tableId={roomId}
+        />
         <PokerModalTheme />
-
-        {/* <PokerModalCommon */}
-        {/*  onCloseModal={() => setCommonPopup(false)} */}
-        {/*  visible={showCommonPopup} */}
-        {/*  showCommonPopup={{ */}
-        {/*    // buttons: [ */}
-        {/*    //   { */}
-        {/*    //     label: 'Okay', */}
-        {/*    //     handler: () => setCommonPopup(false), */}
-        {/*    //   }, */}
-        {/*    //   { */}
-        {/*    //     label: 'Cancel', */}
-        {/*    //     handler: () => setCommonPopup(false), */}
-        {/*    //   }, */}
-        {/*    //   { */}
-        {/*    //     label: 'Done', */}
-        {/*    //     handler: () => setCommonPopup(false), */}
-        {/*    //   }, */}
-        {/*    // ], */}
-        {/*    header: */}
-        {/*        'This is the body of the popup alert. This can stretch to 2 lines. Let’s make sure the content doesn’t go abov 3 lines maximum. Adding some extra text to accommodate 4 lines in this content.', */}
-        {/*    description: */}
-        {/*        'This is the body of the popup alert. This can stretch to 2 lines. Let’s make sure the content doesn’t go abov 3 lines maximum. Adding some extra text to accommodate 4 lines in this content.', */}
-        {/*  }} */}
-        {/* /> */}
+        <PokerModalCommon showCommonPopup={commonModalData} onCloseModal={hideCommonPopup} tableId={roomId} />
         <PokerModalMiniTourney visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)}/>
         <PokerModalSettings/>
         <PokerModalGameTableStats/>
-        {/* <PokerModalPlayerAction */}
-        {/*  tableIndex={2} */}
-        {/*  key={'PokerModalPlayerAction'} */}
-        {/*  onRaisePress={() => { */}
-        {/*    setPlayerRaiseAction(true) */}
-        {/*    setPlayerMainAction(false) */}
-        {/*  }} */}
-        {/* /> */}
-        {/* <PokerModalPlayerRaiseAction */}
-        {/*  tableIndex={2} */}
-        {/*  onCloseModal={() => { */}
-        {/*    setPlayerRaiseAction(false) */}
-        {/*    setPlayerMainAction(true) */}
-        {/*  }} */}
-        {/* /> */}
-        <LobbyReconnectingLoader/>
+        <PokerModalPlayerAction ref={userActionMain} tableIndex={0} onRaisePress={showRaiseActions} />
+        <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={0} onCloseModal={showMainActions} />
+        <LobbyReconnectingLoader type={'table'} onPress ={() => toggleReconnectModal(false)}/>
       </View>
     )
   }
@@ -312,8 +304,8 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
       <View style={styles.Table}>
         <View style={styles.MarkupContainer}>
           <Button title="Opponent" containerStyle={styles.MarkupButton} onPress={triggerOpponentModal}/>
-          <Button title="Self" containerStyle={styles.MarkupButton} onPress={triggerSelfModal} disabled={!pokerTable.isSeated}/>
-          <Button title="Topup" containerStyle={styles.MarkupButton} onPress={triggerTopupModal} disabled={!pokerTable.isSeated}/>
+          <Button title="Self" containerStyle={styles.MarkupButton} onPress={triggerSelfModal}/>
+          <Button title="Topup" containerStyle={styles.MarkupButton} onPress={triggerTopupModal} />
           <Button title="Buy-in" containerStyle={styles.MarkupButton} onPress={triggerBuyInModal} disabled={pokerTable.isSeated}/>
           <Button title="Addon" containerStyle={styles.MarkupButton} onPress={triggerAddonModal} disabled={spectatorModalsDisabled}/>
           <Button title="Double Rebuy" containerStyle={styles.MarkupButton} onPress={triggerDoubleRebuyModal} disabled={spectatorModalsDisabled}/>
@@ -323,9 +315,9 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
           <Button title="Bounty" containerStyle={styles.MarkupButton} onPress={toggleTourneyBountyModal}/>
           <Button title="Theme" containerStyle={styles.MarkupButton} onPress={triggerThemeModal}/>
           <Button title="Common Popup" containerStyle={styles.MarkupButton} onPress={triggerCommonPopup}/>
-          <Button title="Mini Lobby" containerStyle={styles.MarkupButton} onPress={triggerMiniLobbyModal}/>
+          {/* <Button title="Mini Lobby" containerStyle={styles.MarkupButton} onPress={triggerMiniLobbyModal}/> */}
           <Button title="Settings" containerStyle={styles.MarkupButton} onPress={triggerSettingsModal}/>
-          <Button title="Player Actions" containerStyle={styles.MarkupButton} onPress={togglePlayerActionModal} disabled={!pokerTable.isSeated}/>
+          <Button title="Player Actions" containerStyle={styles.MarkupButton} onPress={togglePlayerActionModal}/>
           <Button title="Reconnect" containerStyle={styles.MarkupButton} onPress={toggleReconnectModal}/>
           <Button title="Game Stats" containerStyle={styles.MarkupButton} onPress={triggerGameStatsModal}/>
         </View>

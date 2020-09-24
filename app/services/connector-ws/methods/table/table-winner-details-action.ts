@@ -123,7 +123,7 @@ function getWinnerDetails(response) {
 }
 
 function getAutoMuckCards(response) {
-  if (!response) return []
+  if (!response) return { userCards: [] }
   const winningUserIds = response.userId ? response.userId.split('|') : -1
   const userCards = []
   for (const key in Object.keys(response.otherDetails)) {
@@ -135,12 +135,12 @@ function getAutoMuckCards(response) {
       res = util.splitCardsUtil(response.otherDetails[key].playersCards)
       userCards.push({
         seatId: response.otherDetails[key].tableIndex,
-        cards: res,
+        userCards: res,
       })
     }
   }
 
-  return userCards
+  return { userCards }
 }
 
 const getUserShowCards = response => {
@@ -153,7 +153,7 @@ const getUserShowCards = response => {
 
 const getOpenCards = response => {
   const cards = []
-  const userCards = getAutoMuckCards(response)
+  const { userCards } = getAutoMuckCards(response)
   const { winnerInfo } = getWinnerDetails(response)
   const showCards = getUserShowCards(response)
 
@@ -168,7 +168,7 @@ const getOpenCards = response => {
   userCards.forEach(info => {
     cards.push({
       seatId: info.seatId,
-      userCards: info.cards,
+      userCards: info.userCards,
       bestHandCards: [],
     })
   })

@@ -1,13 +1,14 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useState } from 'react'
-import { Animated, Easing, Image, Text, TouchableOpacity } from 'react-native'
+import { Animated, Image, InteractionManager, Text, Easing, TouchableOpacity } from 'react-native'
 import {
   AudioPlayer,
   convertNumberToCommasKLC,
   Device,
-  timingAnimation,
+  isNumber,
   useAnimatedValue,
   useRequestAnimationFrames,
 } from '@utils'
+
 import { styles } from './block-player-badge.styles'
 import { AnimatedPlayerBadgeRef, AnimationPlayerBadgeProps } from './block-player-badge.props'
 
@@ -21,6 +22,12 @@ const getBudgeStyle = turn => {
     return styles[upperFirst(turn)]
   }
 }
+
+const DURATION_STATUS = 150
+const DURATION_SHOW = 150
+const DURATION_HIDE = 150
+const DURATION_TURN_SHOW = 3000
+const DURATION_TURN_HIDE = 200
 
 const turnsData = [{
   title: 'Call',
@@ -39,7 +46,7 @@ const turnsData = [{
   value: 'allin',
 }, {
   title: 'Extra Timer',
-  value: 'extraTimer',
+  value: 'extraTime',
   black: true
 }, {
   title: 'Disconnect Time',
@@ -174,7 +181,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const [users, setUsers] = useState([])
   const animationRequests = useRequestAnimationFrames()
   const visibleAll = useAnimatedValue(0)
-  const metadate = useMemo(() => points.playerBadges.map(point => {
+  const metadata = useMemo(() => points.playerBadges.map(point => {
     const visible = new Animated.Value(0)
     const sitOut = new Animated.Value(0)
     const turns = {
@@ -183,7 +190,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       raise: new Animated.Value(0),
       allin: new Animated.Value(0),
       check: new Animated.Value(0),
-      extraTimer: new Animated.Value(0),
+      extraTime: new Animated.Value(0),
       disconnectTime: new Animated.Value(0),
       waitingForBlind: new Animated.Value(0),
     }
@@ -192,115 +199,153 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
 
   const turn = (time, seatId, turn) => {
     const toValue = turn === 'fold' ? 0.8 : 1
-    const meta = metadate[seatId]
+    const meta = metadata[seatId]
     if (meta) {
       if (meta.turn === turn) {
         return
       }
-      if (time === 0) {
-        switch (turn) {
-          case 'call': { break }
-          case 'fold': {
-            AudioPlayer.playSound('fold').catch()
-            break
-          }
-          case 'raise': { break }
-          case 'check': {
-            AudioPlayer.playSound('check').catch()
-            break
-          }
-          case 'allin': { break }
-        }
-      }
-      onTurnAnimationStart && onTurnAnimationStart()
       const current = meta.turns[turn]
       const prev = meta.turns[meta.turn]
       meta.turn = turn
-      const animations = [
-        current !== undefined && timingAnimation(current, {
-          time,
-          toValue,
-          duration: 3000,
-          easing: Easing.linear,
-        }),
-        prev !== undefined && timingAnimation(prev, {
-          time,
-          duration: 50,
-          easing: Easing.linear,
+
+      if (isNumber(time) && time < DURATION_TURN_SHOW) {
+        onTurnAnimationStart && onTurnAnimationStart()
+        if (time === 0) {
+          switch (turn) {
+            case 'call': { break }
+            case 'fold': {
+              AudioPlayer.playSound('fold').catch()
+              break
+            }
+            case 'raise': { break }
+            case 'check': {
+              AudioPlayer.playSound('check').catch()
+              break
+            }
+            case 'allin': { break }
+          }
+        }
+        if (time > 0) {
+          current && current.setValue(time / DURATION_TURN_SHOW)
+          prev && prev.setValue(time / DURATION_TURN_HIDE)
+        }
+        const toggle = [
+          current && Animated.timing(current, {
+            toValue,
+            duration: DURATION_TURN_SHOW - time,
+            easing: Easing.linear,
+            useNativeDriver: true
+          }),
+          prev && Animated.timing(prev, {
+            toValue: 1,
+            duration: DURATION_TURN_HIDE - time,
+            useNativeDriver: true,
+            easing: Easing.linear
+          }),
+        ]
+        animationRequests.create('turn', () => {
+          Animated.parallel(toggle).start(() => {
+            prev !== undefined && prev.setValue(0)
+            animationRequests.clear('turn')
+            onTurnAnimationEnd && onTurnAnimationEnd()
+          })
         })
-      ]
-      animationRequests.create('turn', () => {
-        Animated.parallel(animations).start(() => {
-          prev !== undefined && prev.setValue(0)
-          animationRequests.clear('turn')
-          onTurnAnimationEnd && onTurnAnimationEnd()
-        })
-      })
+      } else {
+        current && turn === 'fold' && current.setValue(1)
+        prev && prev.setValue(0)
+      }
     }
   }
 
   const status = (time, seatId, status) => {
-    const meta = metadate[seatId]
+    const meta = metadata[seatId]
     if (meta) {
       if (status === 'sitOut' || meta.status === 'sitOut') {
         onStatusAnimationStart && onStatusAnimationStart()
         const toValue = (status === 'sitOut' && 1) || (meta.status === 'sitOut' && 0)
         meta.status = status
-        animationRequests.create('status', () => {
-          timingAnimation(meta.sitOut, {
-            time,
-            toValue,
-            duration: 150,
-          }).start(() => {
-            animationRequests.clear('status')
-            onStatusAnimationEnd && onStatusAnimationEnd()
+        if (isNumber(time) && time < DURATION_STATUS) {
+          animationRequests.create('status', () => {
+            if (time > 0) {
+              const passed = (time / DURATION_STATUS)
+              const start = toValue > 0 ? passed : (1 - passed)
+              meta.sitOut.setValue(start)
+            }
+            Animated.timing(meta.sitOut, {
+              toValue,
+              duration: DURATION_STATUS - time,
+              useNativeDriver: true,
+              easing: Easing.linear,
+            }).start(() => {
+              animationRequests.clear('status')
+              onStatusAnimationEnd && onStatusAnimationEnd()
+            })
           })
-        })
+        } else {
+          meta.sitOut.setValue(toValue)
+        }
       }
     }
   }
 
   const hide = (time, seatId) => {
     const newUsers = [...users]
-    const meta = metadate[seatId]
+    const meta = metadata[seatId]
     if (meta) {
       turn(time, seatId, 'none')
       status(time, seatId, 'none')
-      onHideAnimationStart && onHideAnimationStart()
-      animationRequests.create('hide', () => {
-        timingAnimation(meta.visible, {
-          time,
-          toValue: 0,
-          duration: 150,
-        }).start(() => {
-          newUsers[seatId] = undefined
-          setUsers(newUsers)
-          animationRequests.clear('hide')
-          onHideAnimationEnd && onHideAnimationEnd()
+      if (isNumber(time) && time < DURATION_HIDE) {
+        onHideAnimationStart && onHideAnimationStart()
+        animationRequests.create('hide', () => {
+          const start = 1 - (time / DURATION_HIDE)
+          time > 0 && meta.visible.setValue(start)
+          Animated.timing(meta.visible, {
+            toValue: 0,
+            duration: DURATION_HIDE - time,
+            useNativeDriver: true,
+            easing: Easing.linear,
+          }).start(() => {
+            newUsers[seatId] = undefined
+            InteractionManager.runAfterInteractions(() => {
+              setUsers(newUsers)
+            })
+            animationRequests.clear('hide')
+            onHideAnimationEnd && onHideAnimationEnd()
+          })
         })
-      })
+      } else {
+        meta.visible.setValue(0)
+      }
+
     }
   }
 
   const show = (time, user) => {
     const newUsers = [...users]
-    const meta = metadate[user.seatId]
+    const meta = metadata[user.seatId]
     if (meta) {
       turn(time, user.seatId, user.caption)
       status(time, user.seatId, user.caption)
-      onShowAnimationStart && onShowAnimationStart()
       newUsers[user.seatId] = user
-      setUsers(newUsers)
-      animationRequests.create('show', () => {
-        timingAnimation(meta.visible, {
-          time,
-          toValue: 1,
-          duration: 150,
-        }).start(() => {
-          animationRequests.clear('show')
-          onShowAnimationEnd && onShowAnimationEnd()
-        })
+      InteractionManager.runAfterInteractions(() => {
+        setUsers(newUsers)
       })
+      if (isNumber(time) && time < DURATION_SHOW) {
+        animationRequests.create('show', () => {
+          time > 0 && meta.visible.setValue(time / DURATION_SHOW)
+          Animated.timing(meta.visible, {
+            toValue: 1,
+            duration: DURATION_SHOW - time,
+            useNativeDriver: true,
+            easing: Easing.linear,
+          }).start(() => {
+            animationRequests.clear('show')
+            onShowAnimationEnd && onShowAnimationEnd()
+          })
+        })
+      } else {
+        meta.visible.setValue(1)
+      }
     }
   }
 
@@ -308,7 +353,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const newUsers = [...users]
     onInitAnimationStart && onInitAnimationStart()
     userList.forEach(user => {
-      const meta = metadate[user.seatId]
+      const meta = metadata[user.seatId]
       if (meta) {
         newUsers[user.seatId] = user
         turn(time, user.seatId, user.caption)
@@ -316,17 +361,26 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         meta.visible.setValue(1)
       }
     })
-    setUsers(newUsers)
-    animationRequests.create('init', () => {
-      timingAnimation(visibleAll, {
-        time,
-        toValue: 1,
-        duration: 150,
-      }).start(() => {
-        animationRequests.clear('init')
-        onInitAnimationEnd && onInitAnimationEnd()
-      })
+    InteractionManager.runAfterInteractions(() => {
+      setUsers(newUsers)
     })
+    if (isNumber(time) && time < DURATION_SHOW) {
+      onInitAnimationStart && onInitAnimationStart()
+      time > 0 && visibleAll.setValue(time / DURATION_SHOW)
+      animationRequests.create('init', () => {
+        Animated.timing(visibleAll, {
+          toValue: 1,
+          duration: DURATION_SHOW - time,
+          useNativeDriver: true,
+          easing: Easing.linear,
+        }).start(() => {
+          animationRequests.clear('init')
+          onInitAnimationEnd && onInitAnimationEnd()
+        })
+      })
+    } else {
+      visibleAll.setValue(1)
+    }
   }
 
   const balance = (amounts = []) => {
@@ -336,14 +390,16 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         newUser[seatId] = Object.assign({}, newUser[seatId], { balance })
       }
     })
-    setUsers(newUser)
+    InteractionManager.runAfterInteractions(() => {
+      setUsers(newUser)
+    })
   }
 
   useImperativeHandle(ref, () => ({ hide, init, show, turn, status, balance }))
 
   return (
     <>
-      {metadate.map((meta, key) => {
+      {metadata.map((meta, key) => {
         const user = users[key]
         return (
           <PlayerBadge
