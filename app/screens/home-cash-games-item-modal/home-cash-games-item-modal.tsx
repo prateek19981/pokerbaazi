@@ -62,6 +62,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const getCashGameTableList = store.HomeCashGamesTables.getCashGameTableList
 
   const badgeColors = item && item.gameId && Presets[item.gameId]
+  const gameVariant = item ? getGameVariant(item.gameId) : ' '
   const scrollViewRef = React.useRef(null)
 
   const buttons = useRef(arrFilters.map(({ key }) => new Animated.Value(filters[key] ? 1 : 0))).current
@@ -104,7 +105,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const getCenterComponent = () => (
     <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>{`${item && getGameVariant(item.gameId).toUpperCase()}`}</Text>
+      <Text style={styles.TitleText}>{`${gameVariant.toUpperCase()}`}</Text>
     </View>
   )
 
@@ -129,6 +130,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               tournamentId: item.tournamentId,
               gameType: item.gameType,
               lobbyId: lobbyId.cashGames,
+              gameVariant: `${gameVariant.toUpperCase()}`,
             })
             store.HomeCashGamesTables.clearList()
           }, 0)

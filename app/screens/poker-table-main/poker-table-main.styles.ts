@@ -76,6 +76,14 @@ export const styles = StyleSheet.create({
     paddingLeft: 6,
   },
 
+  TabsButtonTitleWithCards: {
+    position: 'absolute',
+    lineHeight: 76 * Device.tableScale,
+    color: colors.palette.whiteFF,
+    fontSize: 12 * Device.tableScale,
+    paddingLeft: 6,
+  },
+
   PokerTableTabsButtonJoinTitle: {
     lineHeight: 10 * Device.tableScale,
     color: colors.palette.whiteFF,

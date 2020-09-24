@@ -42,7 +42,7 @@ const tableTabsButtonActive = require('./assets/table-switch-glow.png')
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
   const { route } = props
   useKeepAwake()
-  const { roomId, serverId, tournamentId, gameType, lobbyId } = route.params
+  const { roomId, serverId, tournamentId, gameType, lobbyId, gameVariant } = route.params
   const store = useStores()
   const navigation = useNavigation()
 
@@ -134,6 +134,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
               handleOpenTable={handleOpenTable}
               handleJoinSimilarTable={handleJoinSimilarTable}
               onActiveScreenChange={onActiveScreenChange}
+              gameVariant={gameVariant}
             />
           )}
         >
@@ -161,7 +162,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 })
 
 const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
-  const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange } = props
+  const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, gameVariant } = props
   const store = useStores()
   const screensCount = useRef(0)
   const updateTabStatus = useCallback(
@@ -269,9 +270,10 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
                 {tableCards.map(item => (
                   <IconCard key={item} card={item} style={styles.TabCards} />
                 ))}
+                <Text style={styles.TabsButtonTitleWithCards}>{`${gameVariant}`}</Text>
               </View>
             ) : (
-              <Text style={styles.PokerTableTabsButtonTitle}>{`Table ${index + 1}`}</Text>
+              <Text style={styles.PokerTableTabsButtonTitle}>{`${gameVariant}`}</Text>
             )}
           </TouchableOpacity>
         )
