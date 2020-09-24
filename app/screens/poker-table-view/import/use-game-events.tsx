@@ -1,6 +1,17 @@
 import { useCallback } from 'react'
+import { AudioPlayer } from '@utils'
 
-export const useGameEvents = (blocks, points, table) => useCallback((event, params) => {
+const playSoundRevealCards = (count) => {
+  if (count === 5) {
+    AudioPlayer.playSound('river').catch()
+  } else if (count === 4) {
+    AudioPlayer.playSound('turn').catch()
+  } else if (count && count <= 3) {
+    AudioPlayer.playSound('flop').catch()
+  }
+}
+
+export const useGameEvents = (blocks, points, table, isFocused) => useCallback((event, params) => {
 
   const time = params.timestamp ? Date.now() - params.timestamp : null
   // console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
@@ -90,6 +101,20 @@ export const useGameEvents = (blocks, points, table) => useCallback((event, para
 
     case 'lastUserTurnDetails': {
 
+      switch (params.lastUserTurnAction) {
+        case 'call': { break }
+        case 'fold': {
+          isFocused && table.isTableReady && AudioPlayer.playSound('fold').catch()
+          break
+        }
+        case 'raise': { break }
+        case 'check': {
+          isFocused && table.isTableReady && AudioPlayer.playSound('check').catch()
+          break
+        }
+        case 'allin': { break }
+      }
+
       blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, params.lastUserTurnAction)
       if (params.lastUserTurnAction === 'fold') {
         blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, 'fold')
@@ -104,7 +129,7 @@ export const useGameEvents = (blocks, points, table) => useCallback((event, para
 
       blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
       if (params.timeName === 'ExtraTime') {
-
+        AudioPlayer.playSound('timeEnding').catch()
         blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'extraTime')
       }
       break
@@ -136,6 +161,7 @@ export const useGameEvents = (blocks, points, table) => useCallback((event, para
           amount: rest.betAmount,
         },
       ])
+      isFocused && table.isTableReady && AudioPlayer.playSound('betChips').catch()
       break
 
     }
@@ -143,6 +169,7 @@ export const useGameEvents = (blocks, points, table) => useCallback((event, para
     case 'collectTableChips': {
 
       blocks.moveChips.current.collectChips(0)
+      isFocused && table.isTableReady && AudioPlayer.playSound('collectionChips').catch()
       break
 
     }
@@ -180,6 +207,8 @@ export const useGameEvents = (blocks, points, table) => useCallback((event, para
       blocks.winner.current && blocks.winner.current.start(time, params.winnerInfo)
       blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo)
       blocks.moveChips.current && blocks.moveChips.current.winChips(0, params.winnerInfo)
+      // AudioPlayer.playSound('winnerChip').catch()
+      isFocused && table.isTableReady && AudioPlayer.playSound('win').catch()
 
       if (params.winnerInfo) {
         const bestHandCards = []
@@ -204,7 +233,11 @@ export const useGameEvents = (blocks, points, table) => useCallback((event, para
     }
 
     case 'revealCards': {
-      blocks.openCards.current && blocks.openCards.current.open(0, params.cards)
+      if (blocks.openCards.current) {
+        isFocused && table.isTableReady && playSoundRevealCards(params.cards.length)
+        blocks.openCards.current.open(0, params.cards)
+      }
+      // blocks.openCards.current && blocks.openCards.current.open(0, params.cards)
       break
     }
 

@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing, InteractionManager, Text, View } from 'react-native'
 
-import { AudioPlayer, convertNumberToCommasKLC, interpolate, isNumber, useRequestAnimationFrames } from '@utils'
+import { convertNumberToCommasKLC, interpolate, isNumber, useRequestAnimationFrames } from '@utils'
 import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
 import ChipIcon from './assets/chip.svg'
 import { ChipProps, MoveChipsProps, PotProps } from './block-move-chips.props'
@@ -403,7 +403,6 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
             })
           }
           animationRequests.create('bet', () => {
-            if (time === 0) { AudioPlayer.playSound('betChips').catch() }
             !!onBetAnimationStart && onBetAnimationStart()
 
             animations.bet = Animated.parallel(
@@ -454,7 +453,6 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
             value.setValue(fromValue + time)
           })
         }
-        if (time === 0) { AudioPlayer.playSound('collectionChips').catch() }
         !!onCollectAnimationStart && onCollectAnimationStart()
         animations.collect = Animated.parallel(
           chips.map(value =>
@@ -494,7 +492,6 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       })
       if (isNumber(time) && time < chipsSteps.WIN) {
         time > 0 && metadata.movePots.setValue(time / chipsSteps.WIN)
-        time === 0 && AudioPlayer.playSound('winnerChip').catch()
         animationRequests.create('win', () => {
           !!onWinAnimationStart && onWinAnimationStart()
           animations.win = Animated.timing(metadata.movePots, {
@@ -504,7 +501,6 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
           })
           animations.win.start(() => {
             animationRequests.clear('bet')
-            time === 0 && AudioPlayer.playSound('win').catch()
             animations.win = null
             !!onWinAnimationEnd && onWinAnimationEnd()
           })
