@@ -42,6 +42,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     dealer: useRef(null),
   }
 
+  let timerRef = useRef(null)
+
   const store = useStores()
   const table = store.PokerTableMain.getTable(tableTabIndex)
   const {
@@ -61,7 +63,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const points = useGamePoints(isDomReady, tableTabIndex)
   const modals = useGameModals(isDomReady, tableTabIndex)
   const tests = useGameTests(table, points, modals)
-  const onTableEvent = useGameEvents(blocks, points, table, isFocused)
+  const onTableEvent = useGameEvents(blocks, points, table, isFocused, timerRef)
   // const testsCase = useGameTestCase()
 
   const onPlayerImagePress = seatIdPressed => {
