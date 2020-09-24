@@ -70,18 +70,18 @@ export const styles = StyleSheet.create({
   },
 
   PokerTableTabsButtonTitle: {
-    lineHeight: 76 * Device.tableScale,
+    height: 26 * Device.tableScale,
+    lineHeight: 30 * Device.tableScale,
     color: colors.palette.whiteFF,
     fontSize: 12 * Device.tableScale,
-    paddingLeft: 6,
   },
 
   TabsButtonTitleWithCards: {
     position: 'absolute',
-    lineHeight: 76 * Device.tableScale,
+    height: 26 * Device.tableScale,
+    lineHeight: 30 * Device.tableScale,
     color: colors.palette.whiteFF,
     fontSize: 12 * Device.tableScale,
-    paddingLeft: 6,
   },
 
   PokerTableTabsButtonJoinTitle: {
@@ -95,7 +95,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.whiteFF,
     lineHeight: 14 * Device.tableScale,
     fontSize: 14 * Device.tableScale,
-    paddingLeft: 6,
   },
 
   Exclamation: {
