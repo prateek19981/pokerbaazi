@@ -9,7 +9,7 @@ import { SwipeModal } from '@components'
 import { observer } from 'mobx-react-lite'
 
 export const PokerModalRebuy: Component<PokerModalRebuyProps> = observer(props => {
-  const { visible, onCloseModal, routeKey, index } = props
+  const { visible, onCloseModal, routeKey } = props
   const [progressPercents, setProgressPercents] = useState(100)
   const store = useStores()
   const authDetails = store.AuthDetails

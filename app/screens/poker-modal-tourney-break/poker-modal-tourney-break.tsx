@@ -22,18 +22,6 @@ export const PokerModalTourneyBreak: Component<ModalTournamentBreakProps> = memo
   const timerInSec =
     (timerValues % 60).toString().length === 1 ? '0' + (timerValues % 60).toString() : (timerValues % 60).toString()
 
-  useEffect(() => {
-    if (visible) {
-      setTimerValues(breakTime * 60)
-    } else {
-      clearInterval(timerInterval.current)
-    }
-  }, [breakTime, visible])
-  useEffect(() => {
-    return () => {
-      clearInterval(timerInterval.current)
-    }
-  }, [])
   const changeTimerValue = () => {
     let value = breakTime * 60 * 2
     let hideColon = false
@@ -61,6 +49,20 @@ export const PokerModalTourneyBreak: Component<ModalTournamentBreakProps> = memo
     setTimerValues(breakTime * 60)
   }
 
+  useEffect(() => {
+    if (visible) {
+      setTimerValues(breakTime * 60)
+      changeTimerValue()
+    } else {
+      clearInterval(timerInterval.current)
+    }
+  }, [breakTime, visible])
+  useEffect(() => {
+    return () => {
+      clearInterval(timerInterval.current)
+    }
+  }, [])
+
   return useObserver(() => (
     <SwipeModal
       isVisible={props.visible}
@@ -73,7 +75,6 @@ export const PokerModalTourneyBreak: Component<ModalTournamentBreakProps> = memo
         timeReset()
       }}
       showHeader={false}
-      onModalOpening={changeTimerValue}
       containerStyle={styles.Modal}
     >
       <View
