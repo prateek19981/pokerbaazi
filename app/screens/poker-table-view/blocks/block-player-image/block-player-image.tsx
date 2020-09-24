@@ -13,6 +13,7 @@ const seat = require('./assets/seat.png')
 const DURATION_STATUS = 150
 const DURATION_SHOW = 150
 const DURATION_HIDE = 150
+const DURATION_CLEAN = 150
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
@@ -43,7 +44,8 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     point,
     status,
     visible,
-    visibleAll
+    visibleAll,
+    visibleAction
   } = props
   const anim = useMemo(() => {
     const isVisible = Animated.multiply(visibleAll, visible).interpolate({
@@ -51,9 +53,10 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
       outputRange: [0, 0.05, 1],
     })
     const transform = [{ translateX: point.x }, { translateY: point.y }]
-
+    const isAction = Animated.multiply(isVisible, visibleAction)
     return {
       visible: isVisible,
+      isAction,
       transform: {
         transform,
       },
@@ -61,7 +64,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         transform,
         opacity: Animated.multiply(
           isVisible,
-          status.sitOut.interpolate({
+          Animated.multiply(isAction, status.sitOut).interpolate({
             inputRange: [0, 1],
             outputRange: [1, 0.5],
             extrapolate: 'clamp',
@@ -90,7 +93,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
       blackout: {
         transform,
         opacity: Animated.multiply(
-          visible,
+          Animated.multiply(visibleAction, visible),
           Object.values(status)
             .reduce((prev, c) => (prev ? Animated.add(prev, c) : c), null)
             // @ts-ignore
@@ -140,7 +143,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
             styles.Container,
             styles.StatusContainer,
             anim.transform,
-            { opacity: Animated.multiply(anim.visible, status.sitOut) },
+            { opacity: Animated.multiply(anim.isAction, status.sitOut) },
           ]}
         >
           <Icon name={'table-sit-out-state'} size={22} color={colors.palette.white} style={styles.UserSitOut} />
@@ -151,7 +154,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
             styles.Container,
             styles.StatusContainer,
             anim.transform,
-            { opacity: Animated.multiply(anim.visible, status.disconnected) },
+            { opacity: Animated.multiply(anim.isAction, status.disconnected) },
           ]}
         >
           <Icon name={'table-disconnected-state'} size={22} color={colors.palette.white} style={styles.UserSitOut} />
@@ -162,14 +165,14 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
             styles.Caption,
             styles.Status,
             anim.transform,
-            { opacity: Animated.multiply(anim.visible, status.WaitForBB) },
+            { opacity: Animated.multiply(anim.isAction, status.WaitForBB) },
           ]}
         >
           Wait For BB
         </Animated.Text>
       </>
     ),
-    [anim.transform, anim.visible, status],
+    [anim, status],
   )
   return (
     <>
@@ -204,6 +207,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     const [users, setUsers] = useState([])
     const animationRequests = useRequestAnimationFrames()
     const visibleAll = useAnimatedValue(0)
+    const visibleAction = useAnimatedValue(0)
 
     const metadata = useMemo(() => points.playerImages.map(point => {
       const visible = new Animated.Value(0)
@@ -219,6 +223,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     }), [points])
 
     const status = (time, seatId, statusName) => {
+      console.log(statusName)
       const meta = metadata[seatId]
       if (meta) {
         if (meta.statusName === statusName) {
@@ -261,8 +266,36 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       }
     }
 
+    const resetAction = () => {
+      metadata.forEach((_, seatId) => {
+        status(null, seatId, 'none')
+      })
+    }
+
+    const clean = (time) => {
+      if (isNumber(time) && time < DURATION_CLEAN) {
+        animationRequests.create('hide', () => {
+          const start = 1 - (time / DURATION_CLEAN)
+          time > 0 && visibleAction.setValue(start)
+          Animated.timing(visibleAction, {
+            toValue: 0,
+            duration: DURATION_CLEAN - time,
+            useNativeDriver: true,
+            easing: Easing.linear,
+          }).start(() => {
+            resetAction()
+            animationRequests.clear('clean')
+            onHideAnimationEnd && onHideAnimationEnd()
+          })
+        })
+      } else {
+        resetAction()
+      }
+    }
+
     const init = (time, userList = []) => {
       const newUsers = [...users]
+      visibleAction.setValue(1)
       userList.forEach(user => {
         const meta = metadata[user.seatId]
         if (meta) {
@@ -350,7 +383,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       }
     }
 
-    useImperativeHandle(ref, () => ({ init, show, hide, status }))
+    useImperativeHandle(ref, () => ({ init, show, hide, status, clean }))
 
     return (
       <>
@@ -358,6 +391,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
           <PlayerImage
             seatId={key}
             visibleAll={visibleAll}
+            visibleAction={visibleAction}
             visible={meta.visible}
             key={`player-image-${key}`}
             point={meta.point}

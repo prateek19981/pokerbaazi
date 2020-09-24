@@ -152,6 +152,9 @@ export const useGameEvents = (blocks, points, table) => useCallback((event, para
       blocks.dealCards.current && blocks.dealCards.current.resetCards()
       blocks.moveChips.current && blocks.moveChips.current.reset()
       blocks.openCards.current && blocks.openCards.current.reset(0)
+
+      blocks.playerImage.current && blocks.playerImage.current.clean(time)
+      blocks.playerBadge.current && blocks.playerBadge.current.clean(time)
       break
 
     }

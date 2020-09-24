@@ -169,6 +169,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       self.turn = turn
     }
   }
+  const cleanStatus = (time) => {
+    playerImageRef.current.clean(time)
+    playerBadgeRef.current.clean(time)
+  }
 
   const chipsBet = (time) => {
     chipRef.current.betChips(time, [{
@@ -683,6 +687,29 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title="null"
                 onPress={() => onChangeTurn(null, 1)}
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
+            <View style={styles.Column}>
+              <Button
+                title="clean"
+                onPress={() => cleanStatus(0)}
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="50%"
+                onPress={() => cleanStatus(75)}
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="null"
+                onPress={() => cleanStatus(null)}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
