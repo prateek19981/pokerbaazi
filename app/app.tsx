@@ -26,7 +26,7 @@ import {
 } from '@utils'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { AppNavigator, canExit } from '@navigation'
-import { RootStore, RootStoreProvider, setupRootStore } from '@models'
+import { initStore, RootStore, RootStoreProvider } from '@models'
 import * as SplashScreen from 'expo-splash-screen'
 import { AppUpdate } from '@screens'
 
@@ -88,12 +88,8 @@ const App: React.FunctionComponent = observer(() => {
       await initSounds()
       await initImages()
       await initTheme(setRootTheme)
-      await setupRootStore(setRootStore)
+      await initStore(setRootStore)
     })()
-
-    return async () => {
-      rootStore && (await rootStore.removeAppStateListener())
-    }
   }, [])
 
   // Init #2: thigs that depend on the root store
@@ -101,16 +97,20 @@ const App: React.FunctionComponent = observer(() => {
     if (rootStore && rootStore.AuthDetails) {
       (async () => {
         await rootStore.AuthDetails.check()
-        await rootStore.addAppStateListener()
+        await rootStore.attachAppStateListener()
       })()
+      return async () => {
+        rootStore && await rootStore.detachAppStateListener()
+      }
     }
+    return undefined
   }, [rootStore])
 
   // Before we show the app, we have to wait for our state to be ready.
   // In the meantime, don't render anything. This will be the background
   // color set in native by rootView's background color. You can replace
   // with your own loading component if you wish.
-  if (!rootTheme || !rootStore || !rootStore.AuthDetails || !rootStore.AuthDetails.isSessionVerified) return null
+  if (!rootTheme || !rootStore || !rootStore.isSessionVerified) return null
 
   // On Android we use immersive mode, where action bar won't show. Veriable
   // initialWindowMetrics knows nothing about immersive mode and still thinks

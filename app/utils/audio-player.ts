@@ -1,5 +1,6 @@
 import { Audio } from 'expo-av'
 import { Asset } from 'expo-asset'
+import { Device } from '../utils/device'
 
 const assets: { [name: string]: Promise<void> | Asset } = {}
 const sounds: Audio.Sound[] = []
@@ -67,9 +68,17 @@ export const initSounds = async () => {
   })
 }
 
-export const AudioPlayer = {
+// This is a temporary fix for crashed on Android
+// See https://moonshinetechnology.atlassian.net/browse/PB-1419
+// See https://github.com/expo/expo/issues/5376
+export const AudioPlayer = Device.isIOS ? {
   loadSound,
   unloadSounds,
   loadSounds,
   playSound,
+} : {
+  loadSound: () => {},
+  unloadSounds: () => {},
+  loadSounds: () => {},
+  playSound: () => {},
 }

@@ -40,7 +40,7 @@ const setupInitialData = data => {
     PokerModals: {},
   }
 }
-export async function setupRootStore(callback = null) {
+export async function initStore(callback = null) {
   if (!rootStore) {
     let dataFromStorage
 
