@@ -77,8 +77,8 @@ export const AudioPlayer = Device.isIOS ? {
   loadSounds,
   playSound,
 } : {
-  loadSound: () => {},
-  unloadSounds: () => {},
-  loadSounds: () => {},
-  playSound: () => {},
+  loadSound: async () => {},
+  unloadSounds: async () => {},
+  loadSounds: async () => new Promise((resolve) => { resolve(null) }),
+  playSound: async () => {},
 }
