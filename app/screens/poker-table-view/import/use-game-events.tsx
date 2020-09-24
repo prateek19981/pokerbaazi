@@ -21,12 +21,12 @@ export const useGameEvents = (blocks, points, table) => useCallback((event, para
 
     }
 
-    // case 'openCards': {
+    case 'openCards': {
 
-    //   blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
-    //   break
+      blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
+      break
 
-    // }
+    }
 
     case 'leaveSeat': {
 

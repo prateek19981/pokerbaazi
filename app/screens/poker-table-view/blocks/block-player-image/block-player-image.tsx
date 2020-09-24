@@ -223,7 +223,6 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     }), [points])
 
     const status = (time, seatId, statusName) => {
-      console.log(statusName)
       const meta = metadata[seatId]
       if (meta) {
         if (meta.statusName === statusName) {

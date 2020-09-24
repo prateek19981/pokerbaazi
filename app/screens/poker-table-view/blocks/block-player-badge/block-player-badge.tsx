@@ -204,7 +204,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   }), [points])
 
   const turn = (time, seatId, turn) => {
-    const toValue = turn === 'fold' ? 0.8 : 1
     const meta = metadata[seatId]
     if (meta) {
       if (meta.turn === turn) {
@@ -237,13 +236,13 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         }
         const toggle = [
           current && Animated.timing(current, {
-            toValue,
+            toValue: 1,
             duration: DURATION_TURN_SHOW - time,
             easing: Easing.linear,
             useNativeDriver: true
           }),
           prev && Animated.timing(prev, {
-            toValue: 1,
+            toValue: 0,
             duration: DURATION_TURN_HIDE - time,
             useNativeDriver: true,
             easing: Easing.linear
@@ -251,7 +250,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         ]
         animationRequests.create('turn', () => {
           Animated.parallel(toggle).start(() => {
-            prev !== undefined && prev.setValue(0)
             animationRequests.clear('turn')
             onTurnAnimationEnd && onTurnAnimationEnd()
           })
@@ -363,6 +361,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         setUsers(newUsers)
       })
       if (isNumber(time) && time < DURATION_SHOW) {
+        onShowAnimationStart && onShowAnimationStart()
         animationRequests.create('show', () => {
           time > 0 && meta.visible.setValue(time / DURATION_SHOW)
           Animated.timing(meta.visible, {
