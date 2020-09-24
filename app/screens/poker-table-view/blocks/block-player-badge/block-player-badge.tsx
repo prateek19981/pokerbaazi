@@ -1,7 +1,6 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useState } from 'react'
 import { Animated, Image, InteractionManager, Text, Easing, TouchableOpacity } from 'react-native'
 import {
-  AudioPlayer,
   convertNumberToCommasKLC,
   Device,
   isNumber,
@@ -215,21 +214,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
 
       if (isNumber(time) && time < DURATION_TURN_SHOW) {
         onTurnAnimationStart && onTurnAnimationStart()
-        if (time === 0) {
-          switch (turn) {
-            case 'call': { break }
-            case 'fold': {
-              AudioPlayer.playSound('fold').catch()
-              break
-            }
-            case 'raise': { break }
-            case 'check': {
-              AudioPlayer.playSound('check').catch()
-              break
-            }
-            case 'allin': { break }
-          }
-        }
         if (time > 0) {
           current && current.setValue(time / DURATION_TURN_SHOW)
           prev && prev.setValue(time / DURATION_TURN_HIDE)
