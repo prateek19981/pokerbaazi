@@ -6,6 +6,7 @@ export interface PokerTableMainProps {
       tournamentId?: number
       gameType?: number
       lobbyId?: number
+      gameVariant?: string
     }
   }
 }
@@ -17,4 +18,5 @@ export interface TabsProps {
   handleOpenTable?: (route: any) => void
   handleJoinSimilarTable?: () => void
   onActiveScreenChange?: (activeScreens: number[]) => void
+  gameVariant?: string
 }
