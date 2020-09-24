@@ -25,10 +25,11 @@ import { useGameEvents } from './import/use-game-events'
 
 export interface PokerTableViewProps {
   tableTabIndex: number
+  isFocused: boolean
 }
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
-  const { tableTabIndex } = props
+  const { tableTabIndex, isFocused } = props
 
   const blocks = {
     dealCards: useRef(null),
@@ -60,7 +61,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const points = useGamePoints(isDomReady, tableTabIndex)
   const modals = useGameModals(isDomReady, tableTabIndex)
   const tests = useGameTests(table, points, modals)
-  const onTableEvent = useGameEvents(blocks, points, table)
+  const onTableEvent = useGameEvents(blocks, points, table, isFocused)
   // const testsCase = useGameTestCase()
 
   const onPlayerImagePress = seatIdPressed => {
