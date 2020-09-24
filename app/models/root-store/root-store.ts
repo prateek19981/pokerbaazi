@@ -37,22 +37,28 @@ const rootStoreActions = self => {
   })
 
   const appStateListener = flow(function*(nextAppState: AppStateStatus) {
-    if (appState.match(/inactive|background/) && nextAppState === 'active') {
+
+    // NOTE: Following code has been check to work consistently across iOS/Android.
+
+    if (appState !== 'active' && nextAppState === 'active') {
       yield self.lobbyConnections()
       yield self.checkTableConnections()
-    } else if (nextAppState.match(/inactive|background/)) {
+    }
+
+    if (appState === 'active' && nextAppState !== 'active') {
       self.AuthDetails.setAppLoaded(false)
     }
+
     appState = nextAppState
   })
 
-  const addAppStateListener = flow(function*() {
+  const attachAppStateListener = flow(function*() {
     AppState.addEventListener('change', async state => {
       await self.appStateListener(state)
     })
   })
 
-  const removeAppStateListener = flow(function*() {
+  const detachAppStateListener = flow(function*() {
     AppState.removeEventListener('change', async state => {
       await self.appStateListener(state)
     })
@@ -62,14 +68,17 @@ const rootStoreActions = self => {
     appStateListener,
     lobbyConnections,
     checkTableConnections,
-    addAppStateListener,
-    removeAppStateListener,
+    attachAppStateListener,
+    detachAppStateListener,
   }
 }
 
 const rootStoreViews = self => ({
   get isAppReady() {
-    return self.AuthDetails.isAppLoaded
+    return self.AuthDetails && self.AuthDetails.isAppLoaded
+  },
+  get isSessionVerified() {
+    return self.AuthDetails && self.AuthDetails.isSessionVerified
   },
 })
 

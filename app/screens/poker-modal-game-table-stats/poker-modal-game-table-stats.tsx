@@ -2,10 +2,9 @@ import React, { FunctionComponent as Component, useEffect, useState } from 'reac
 import { ActivityIndicator, FlatList, Image, Text, View } from 'react-native'
 import { styles } from './poker-modal-game-table-stats.styles'
 import { observer } from 'mobx-react-lite'
-import { colors, initFonts, initIcons, initTheme } from '@theme'
-import { setupRootStore, useStores } from '@models'
+import { colors } from '@theme'
+import { useStores } from '@models'
 import { PieChart, SwipeModal } from '@components'
-import { initSounds } from '@utils'
 
 const stats = require('./assets/stats.png')
 
