@@ -14,7 +14,6 @@ const playSoundRevealCards = (count) => {
 export const useGameEvents = (blocks, points, table, isFocused) => useCallback((event, params) => {
 
   const time = params.timestamp ? Date.now() - params.timestamp : null
-  let timerTimeEnding = null
   // console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
   switch (event) {
 
@@ -129,18 +128,8 @@ export const useGameEvents = (blocks, points, table, isFocused) => useCallback((
     case 'showSpinner': {
 
       blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
-      // let timer = params.time
-      // timerTimeEnding = setInterval(() => {
-      //   if (timer === 2) {
-      //     console.log('------------enter-------')
-      //     clearInterval(timerTimeEnding)
-      //   }
-      //   console.log('timer', timer)
-      //   timer--
-      // }, 1000)
-      // timerTimeEnding = setTimeout(() => AudioPlayer.playSound('timeEnding').catch(), (params.time * 0.8 * 1000))
       if (params.timeName === 'ExtraTime') {
-
+        AudioPlayer.playSound('timeEnding').catch()
         blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'extraTime')
       }
       break
@@ -150,7 +139,6 @@ export const useGameEvents = (blocks, points, table, isFocused) => useCallback((
     case 'stopSpinner': {
 
       blocks.timing.current && blocks.timing.current.hide()
-      // clearInterval(timerTimeEnding)
       break
 
     }
