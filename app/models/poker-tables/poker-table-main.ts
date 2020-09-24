@@ -1,11 +1,16 @@
 import { detach, flow, Instance, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
-import { PokerTableView, PokerTableViewModel } from '../poker-tables/poker-table-view'
+import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 
 const MAX_OPEN_TABLES = 3
 
 export const pokerTableMainActions = self => {
+
+  const checkTableConnections = flow(function*() {
+    self.OpenTables.forEach(async table => { table.initialize() })
+  })
+
   const addNewTable = () => {
     if (self.canJoinTable) {
       self.OpenTables.push({ })
@@ -53,6 +58,7 @@ export const pokerTableMainActions = self => {
   })
 
   return {
+    checkTableConnections,
     openTable,
     addNewTable,
     exitTable,

@@ -79,6 +79,6 @@ export const AudioPlayer = Device.isIOS ? {
 } : {
   loadSound: () => {},
   unloadSounds: () => {},
-  loadSounds: () => {},
+  loadSounds: () => Promise.resolve(true),
   playSound: () => {},
 }

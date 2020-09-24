@@ -25,24 +25,13 @@ const rootStoreProps = {
 const rootStoreActions = self => {
   let appState = AppState.currentState
 
-  const checkTableConnections = flow(function*() {
-    self.PokerTableMain.OpenTables.forEach(async table => { table.initialize() })
-  })
-
-  const lobbyConnections = flow(function*() {
-    self.AuthDetails.setAppLoaded(false)
-    const lobbyConnector = self.env.lobbyConnector
-    const lobbySocket = lobbyConnector.getSocket()
-    self.AuthDetails.setAppLoaded(lobbySocket.connected)
-  })
-
   const appStateListener = flow(function*(nextAppState: AppStateStatus) {
 
     // NOTE: Following code has been check to work consistently across iOS/Android.
 
     if (appState !== 'active' && nextAppState === 'active') {
-      yield self.lobbyConnections()
-      yield self.checkTableConnections()
+      yield self.AuthDetails.check()
+      yield self.PokerTableMain.checkTableConnections()
     }
 
     if (appState === 'active' && nextAppState !== 'active') {
@@ -66,8 +55,8 @@ const rootStoreActions = self => {
 
   return {
     appStateListener,
-    lobbyConnections,
-    checkTableConnections,
+    // checkLobbyConnection,
+    // checkTableConnections,
     attachAppStateListener,
     detachAppStateListener,
   }
