@@ -73,7 +73,7 @@ export const styles = StyleSheet.create({
     width: Device.tableWidth,
     height: Device.tableHeight,
     marginTop: Device.tableShift,
-    padding: 20, // Use this to control the size of a table image
+    // padding: 20, // Use this to control the size of a table image
   } as ViewStyle,
 
   TableBackground: {

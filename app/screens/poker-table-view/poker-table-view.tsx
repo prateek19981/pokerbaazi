@@ -189,7 +189,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       {/* {isTableReady && tests.renderButtons()} */}
       {/* {isTableReady && testsCase.renderButtons()} */}
 
-      {isTableReady && modals.renderModals()}
+      {modals.modals}
     </View>
   )
 })

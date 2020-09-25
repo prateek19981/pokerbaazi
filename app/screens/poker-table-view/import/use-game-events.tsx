@@ -204,7 +204,8 @@ export const useGameEvents = (blocks, points, table, isFocused) => {
         blocks.winner.current && blocks.winner.current.start(time, params.winnerInfo)
         blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo)
         blocks.moveChips.current && blocks.moveChips.current.winChips(0, params.winnerInfo)
-        // AudioPlayer.playSound('winnerChip').catch()
+
+        // isFocused && table.isTableReady && AudioPlayer.playSound('winnerChip').catch()
         isFocused && table.isTableReady && AudioPlayer.playSound('win').catch()
 
         if (params.winnerInfo) {
