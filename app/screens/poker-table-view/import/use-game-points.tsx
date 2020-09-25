@@ -175,7 +175,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
     y: new Animated.Value(0),
   }
 
-  const { points, layout } = getEllipsePoints(145, 140, 150, 140, 200, Device.tableHeight / 600, numberOfPoints)
+  const { points, layout } = getEllipsePoints(145, 160, 150, 150, 200, Device.tableHeight / 600, numberOfPoints)
   const pointsFactor = numberOfPoints / 1000
 
   const playerPoints = layout[numberOfSeats]
@@ -287,11 +287,15 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
       // Player chips
       //
       const playerChipsAngle = seatValue.interpolate({
-        inputRange: [0, 150, 350, 500, 650, 850, 999, 1150, 1350, 1500, 1650, 1850, 2000].map(v => v * pointsFactor),
-        outputRange: [270, 180, 180, 90, 0, 0, -90, -180, -180, -270, -360, -360, 270],
+        inputRange: [0, 150, 270, 300, 350, 500, 650, 700, 730, 850, 999, 1150, 1270, 1300, 1350, 1500, 1650, 1700, 1730, 1850, 2000].map(v => v * pointsFactor),
+        outputRange: [0, 0, 0, 0, 0, 90, 20, 0, 340, 30, -90, -210, -160, 0, -200, 0, 0, 0, 0, 0, 0],
       })
+      // old points // const playerChipsAngle = seatValue.interpolate({
+      //   inputRange: [0, 150, 350, 500, 650, 850, 999, 1150, 1350, 1500, 1650, 1850, 2000].map(v => v * pointsFactor),
+      //   outputRange: [270, 180, 180, 90, 0, 0, -90, -180, -180, -270, -360, -360, 270],
+      // })
       const playerChipsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerChipsAngle, PI / 180)), chipsDistanceFromImage))
-      const playerChipsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerChipsAngle, PI / 180)), -chipsDistanceFromImage))
+      const playerChipsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerChipsAngle, PI / 180)), -chipsDistanceFromImage + 10))
 
       playerImages.push({ x: playerImageX, y: playerImageY })
       playerBadges.push({ x: playerBadgeX, y: playerBadgeY })
