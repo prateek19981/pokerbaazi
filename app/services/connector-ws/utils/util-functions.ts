@@ -44,14 +44,16 @@ export function splitCardsUtil(splitCards) {
   return res
 }
 
-export const getDealer = res => {
+export const getDealerSeatId = res => {
   if (!res) return []
   for (const values in Object.values(res)) {
     if (res[values].d === true) {
       return Number(res[values].tableIndex)
     }
   }
-  return null
+  // Shouldn't return null
+  // See https://moonshinetechnology.atlassian.net/browse/PB-1456
+  return 0
 }
 
 export const getSeatInfo = response => {
