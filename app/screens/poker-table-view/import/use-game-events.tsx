@@ -14,7 +14,7 @@ const playSoundRevealCards = (count) => {
 export const useGameEvents = (blocks, points, table, isFocused, timerRef) => useCallback((event, params) => {
 
   const time = params.timestamp ? Date.now() - params.timestamp : null
-  // console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+  console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
   switch (event) {
 
     case 'seatInfo': {

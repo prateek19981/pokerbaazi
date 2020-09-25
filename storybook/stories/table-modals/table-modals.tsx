@@ -52,6 +52,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
   const unsubscribeTableListData = useRef(null)
   const userActionMain = useRef(null)
   const userActionRaise = useRef(null)
+  const userActionVisible = useRef(false)
 
   useEffect(() => {
     (async () => {
@@ -214,29 +215,33 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
     })
   }
   const showMainActions = useRef(() => {
-    userActionRaise.current.start(false)
+    userActionRaise.current.hide()
     userActionMain.current.setData(150, false, true, true)
-    userActionMain.current.start(true)
+    userActionMain.current.show()
   }).current
 
   const showRaiseActions = useRef(() => {
-    userActionMain.current.start(false)
+    userActionMain.current.hide()
     userActionRaise.current.setData(20, 100)
-    userActionRaise.current.start(true)
+    userActionRaise.current.show()
   }).current
 
   const hideUserActions = useRef(() => {
-    userActionMain.current.start(false)
-    userActionRaise.current.start(false)
+    userActionMain.current.hide()
+    userActionRaise.current.hide()
+    userActionVisible.current = false
   }).current
 
-  const togglePlayerActionModal = (show) => {
-    if (show) {
+  const togglePlayerActionModal = useRef(() => {
+    if (!userActionVisible.current) {
       showMainActions()
+      userActionVisible.current = true
     } else {
       hideUserActions()
+      userActionVisible.current = false
     }
-  }
+  }).current
+
   const toggleReconnectModal = (show) => {
     pokerTable.setConnected(!show)
   }

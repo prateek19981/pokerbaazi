@@ -33,12 +33,17 @@ export const PokerModalPlayerAction: React.FunctionComponent<ModalTablePlayerAct
       },
       [opacity],
     )
-
+    const show = useRef(() => {
+      start(true)
+    }).current
+    const hide = useRef(() => {
+      start(false)
+    }).current
     const setData = useCallback((callAmount, check, fold, raised) => {
       setActionData({ callAmount, check, fold, raised })
     }, [])
 
-    useImperativeHandle(ref, () => ({ start, setData }))
+    useImperativeHandle(ref, () => ({ show, hide, setData }))
 
     const onFoldPress = async () => {
       start(false)

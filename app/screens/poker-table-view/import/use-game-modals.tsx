@@ -3,7 +3,7 @@ import { useStores } from '@models'
 
 import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-modal-player-action'
 import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-action/poker-modal-player-raise-action'
-// import { PokerModalCommon, PokerModalGameTableStats, PokerModalOpponent } from '@screens'
+import { PokerModalPlayerAdvanceAction } from './../../poker-modal-player-advance-action/poker-modal-player-advance-action'
 import { PokerModalCommon } from '../../poker-modal-common/poker-modal-common'
 
 const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
@@ -23,27 +23,28 @@ export const useGameModals = function(ready, index) {
 
   const userActionMain = useRef(null)
   const userActionRaise = useRef(null)
+  const userActionAdvance = useRef(null)
 
   const testBuyInModal = useRef(() => {
     store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 0 })
   }).current
 
   const showMainActions = useRef(() => {
-    userActionRaise.current.start(false)
+    userActionRaise.current.hide()
     userActionMain.current.setData(actionData.callAmount, actionData.check, actionData.fold, !!actionData.raised)
-    userActionMain.current.start(true)
+    userActionMain.current.show()
   }).current
 
   const showRaiseActions = useRef(() => {
     const { min, max } = actionData.raised
-    userActionMain.current.start(false)
+    userActionMain.current.hide()
     userActionRaise.current.setData(min, max)
-    userActionRaise.current.start(true)
+    userActionRaise.current.show()
   }).current
 
   const hideUserActions = useRef(() => {
-    userActionMain.current.start(false)
-    userActionRaise.current.start(false)
+    userActionMain.current.hide()
+    userActionRaise.current.hide()
   }).current
 
   const userActionDataListener = useRef(data => {
@@ -59,6 +60,14 @@ export const useGameModals = function(ready, index) {
         hideUserActions()
       }
     }
+  }).current
+
+  const showAdvanceActions = useRef(data => {
+    userActionAdvance.current.show()
+
+  }).current
+  const hideAdvanceActions = useRef(() => {
+    userActionAdvance.current.hide()
   }).current
 
   const closeCommonModal = () => {
@@ -95,6 +104,7 @@ export const useGameModals = function(ready, index) {
         .on('showSpinner', userActionDataListener)
         .on('winnerInfo', hideUserActions)
         .on('showRebuy', showCommonModal)
+        .on('advancePlayerAction', showAdvanceActions)
     }
   }, [isConnected, isInitialized, tableConnector])
 
@@ -105,6 +115,7 @@ export const useGameModals = function(ready, index) {
           .removeListener('showSpinner', userActionDataListener)
           .removeListener('winnerInfo', hideUserActions)
           .removeListener('showRebuy', showCommonModal)
+          .removeListener('advancePlayerAction', showAdvanceActions)
     }
   }, [])
 
@@ -117,6 +128,8 @@ export const useGameModals = function(ready, index) {
       <PokerModalPlayerAction ref={userActionMain} tableIndex={index} onRaisePress={showRaiseActions} />
 
       <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />
+
+      {/* <PokerModalPlayerAdvanceAction ref={userActionAdvance} tableIndex={index} onCloseModal={showMainActions} /> */}
 
       <PokerModalCommon showCommonPopup={commonModalData} onCloseModal={closeCommonModal} tableId={table.tableId} />
     </>
