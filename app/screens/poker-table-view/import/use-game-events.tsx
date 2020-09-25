@@ -1,16 +1,6 @@
 import { useCallback, useRef } from 'react'
 import { AudioPlayer } from '@utils'
 
-const playSoundRevealCards = (count) => {
-  if (count === 5) {
-    AudioPlayer.playSound('river').catch()
-  } else if (count === 4) {
-    AudioPlayer.playSound('turn').catch()
-  } else if (count && count <= 3) {
-    AudioPlayer.playSound('flop').catch()
-  }
-}
-
 export const useGameEvents = (blocks, points, table, isFocused) => {
 
   const timerRef = useRef(null)
@@ -241,7 +231,17 @@ export const useGameEvents = (blocks, points, table, isFocused) => {
 
       case 'revealCards': {
         if (blocks.openCards.current) {
-          isFocused && table.isTableReady && playSoundRevealCards(params.cards.length)
+          const numberOfCards = params.cards.length
+          if (isFocused && table.isTableReady) {
+            if (numberOfCards === 5) {
+              AudioPlayer.playSound('river').catch()
+            } else if (numberOfCards === 4) {
+              AudioPlayer.playSound('turn').catch()
+            } else if (numberOfCards >= 0) {
+              AudioPlayer.playSound('flop').catch()
+            }
+          }
+
           blocks.openCards.current.open(0, params.cards)
         }
         // blocks.openCards.current && blocks.openCards.current.open(0, params.cards)

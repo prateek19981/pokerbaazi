@@ -110,9 +110,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       // Initialize points and blocks.
       points.initialize(roomSpecs.numberOfSeats, 500)
+
+      // Set player seat rotation.
+      points.shiftSeats(seatId > -1 ? seatId : 0, 0, 0)
+
       // Pre-animate every varibale with zero duration.
       // This helps to avoid delay before first animation.
-      points.shiftSeats(seatId > -1 ? seatId : 0, 0, 0)
       points.shiftPoint(0, points.timing[0])
       points.shiftPoint(0, points.winner[0])
       points.shiftPoint(0, points.winner[1])
@@ -128,7 +131,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
     if (isTableReady && !shouldQueueEvents) {
-      requestAnimationFrame(() => table.executeEventQueue())
+      // requestAnimationFrame(() => table.executeEventQueue())
+      table.executeEventQueue()
     }
   }, [isTableReady, shouldQueueEvents])
 
@@ -139,7 +143,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [isSeated])
 
   useFocusEffect(() => {
-    store.PokerTableMain.setActiveTable(store.PokerTableMain.getTable(tableTabIndex))
+    store.PokerTableMain.setActiveTable(table)
     table.setShouldQueueEvents(false)
   })
 
