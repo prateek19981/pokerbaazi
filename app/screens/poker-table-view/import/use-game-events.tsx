@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react'
+import { useCallback } from 'react'
 import { AudioPlayer } from '@utils'
 
 const playSoundRevealCards = (count) => {
@@ -129,7 +129,7 @@ export const useGameEvents = (blocks, points, table, isFocused, timerRef) => use
 
       blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
       // console.warn((Number(params.time) - 2) * 1000)
-      // timerRef.current = setTimeout(() => AudioPlayer.playSound('timeEnding').catch(), (Number(params.time) - 2) * 1000)
+      timerRef.current = setTimeout(() => AudioPlayer.playSound('timeEnding').catch(), (Number(params.time) - 2) * 1000)
       if (params.timeName === 'ExtraTime') {
         AudioPlayer.playSound('timeEnding').catch()
         blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'extraTime')
@@ -140,7 +140,7 @@ export const useGameEvents = (blocks, points, table, isFocused, timerRef) => use
 
     case 'stopSpinner': {
 
-      // clearInterval(timerRef.current)
+      clearInterval(timerRef.current)
       blocks.timing.current && blocks.timing.current.hide()
       break
 
