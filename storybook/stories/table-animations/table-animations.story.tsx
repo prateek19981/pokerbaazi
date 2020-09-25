@@ -735,7 +735,8 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             />
             <Button
               title="Dealer Show 0"
-              onPress={() => dealerShow(0, Math.round(Math.random() * 7))}
+              // onPress={() => dealerShow(0, Math.round(Math.random() * 7))}
+              onPress={() => dealerShow(0, 2)}
               titleStyle={styles.TableButtonTitle}
               buttonStyle={styles.Button}
               containerStyle={styles.ButtonContainer}
