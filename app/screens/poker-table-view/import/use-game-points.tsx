@@ -175,7 +175,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
     y: new Animated.Value(0),
   }
 
-  const { points, layout } = getEllipsePoints(145, 160, 150, 150, 200, Device.tableHeight / 600, numberOfPoints)
+  const { points, layout } = getEllipsePoints(160, 160, 165, 150, 200, Device.tableHeight / 600, numberOfPoints)
   const pointsFactor = numberOfPoints / 1000
 
   const playerPoints = layout[numberOfSeats]
@@ -186,7 +186,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
   const playerPointOutputRangeY = playerValueInputRange.map(v => points[(points.length + v) % points.length].y)
 
   const badgeDistanceFromImage = 22 * Device.tableScale
-  const cardsDistanceFromImage = 30 * Device.tableScale
+  const cardsDistanceFromImage = 22 * Device.tableScale
   const chipsDistanceFromImage = 75 * Device.tableScale
   const dealerDistanceFromImage = 50 * Device.tableScale
 
@@ -288,7 +288,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
       //
       const playerChipsAngle = seatValue.interpolate({
         inputRange: [0, 150, 270, 300, 350, 500, 650, 700, 730, 850, 999, 1150, 1270, 1300, 1350, 1500, 1650, 1700, 1730, 1850, 2000].map(v => v * pointsFactor),
-        outputRange: [0, 0, 0, 0, 0, 90, 20, 0, 340, 30, -90, -210, -160, 0, -200, 0, 0, 0, 0, 0, 0],
+        outputRange: [0, 0, 0, 0, 0, 90, 15, 0, 365, 20, -90, -210, -160, 0, -200, 0, 0, 0, 0, 0, 0],
       })
       // old points // const playerChipsAngle = seatValue.interpolate({
       //   inputRange: [0, 150, 350, 500, 650, 850, 999, 1150, 1350, 1500, 1650, 1850, 2000].map(v => v * pointsFactor),
