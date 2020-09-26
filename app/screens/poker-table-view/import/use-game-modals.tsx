@@ -21,6 +21,10 @@ export const useGameModals = function(ready, index) {
     raised: { max: 0, min: 0 },
   }).current
 
+  const currentStatus = useRef({
+    betAmount: 0,
+    isFolded: false,
+  }).current
   const userActionMain = useRef(null)
   const userActionRaise = useRef(null)
   const userActionAdvance = useRef(null)
@@ -30,6 +34,7 @@ export const useGameModals = function(ready, index) {
   }).current
 
   const showMainActions = useRef(() => {
+    userActionAdvance.current.hide()
     userActionRaise.current.hide()
     userActionMain.current.setData(actionData.callAmount, actionData.check, actionData.fold, !!actionData.raised)
     userActionMain.current.show()
@@ -45,6 +50,7 @@ export const useGameModals = function(ready, index) {
   const hideUserActions = useRef(() => {
     userActionMain.current.hide()
     userActionRaise.current.hide()
+    userActionAdvance.current.hide()
   }).current
 
   const userActionDataListener = useRef(data => {
@@ -63,11 +69,32 @@ export const useGameModals = function(ready, index) {
   }).current
 
   const showAdvanceActions = useRef(data => {
-    userActionAdvance.current.show()
-
+    const { userAdvanceTurnOptions } = data
+    userAdvanceTurnOptions.currentBetAmount = currentStatus.betAmount
+    if (table.isPlaying && !currentStatus.isFolded && table.seatId !== +userAdvanceTurnOptions.seatId) {
+      userActionAdvance.current.setData(userAdvanceTurnOptions)
+      userActionAdvance.current.show()
+    } else {
+      userActionAdvance.current.hide()
+    }
   }).current
+
   const hideAdvanceActions = useRef(() => {
     userActionAdvance.current.hide()
+  }).current
+
+  const updateCurrentStatus = useRef((data) => {
+    if (data.seatId === table.seatId) {
+      currentStatus.betAmount = data.betAmount
+      currentStatus.isFolded = data.lastUserTurnAction === 'fold'
+    }
+  }).current
+
+  const setCurrentStatus = useRef((data) => {
+    const userData = data.seatInfoDataList[table.seatId]
+    if (userData) {
+      currentStatus.isFolded = userData.caption === 'fold'
+    }
   }).current
 
   const closeCommonModal = () => {
@@ -105,6 +132,8 @@ export const useGameModals = function(ready, index) {
         .on('winnerInfo', hideUserActions)
         .on('showRebuy', showCommonModal)
         .on('advancePlayerAction', showAdvanceActions)
+        .on('lastUserTurnDetails', updateCurrentStatus)
+        .on('seatInfo', setCurrentStatus)
     }
   }, [isConnected, isInitialized, tableConnector])
 
@@ -116,6 +145,8 @@ export const useGameModals = function(ready, index) {
           .removeListener('winnerInfo', hideUserActions)
           .removeListener('showRebuy', showCommonModal)
           .removeListener('advancePlayerAction', showAdvanceActions)
+          .removeListener('lastUserTurnDetails', updateCurrentStatus)
+          .removeListener('seatInfo', setCurrentStatus)
     }
   }, [])
 
@@ -129,7 +160,7 @@ export const useGameModals = function(ready, index) {
 
       <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />
 
-      {/* <PokerModalPlayerAdvanceAction ref={userActionAdvance} tableIndex={index} onCloseModal={showMainActions} /> */}
+      <PokerModalPlayerAdvanceAction ref={userActionAdvance} tableIndex={index} onCloseModal={hideAdvanceActions} />
 
       <PokerModalCommon showCommonPopup={commonModalData} onCloseModal={closeCommonModal} tableId={table.tableId} />
     </>

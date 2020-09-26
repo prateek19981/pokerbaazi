@@ -147,16 +147,19 @@ export function getUserActionDetails(response) {
 }
 
 export function getAdvanceActionDetails(response) {
-  if (!response) {
+  const { showList, roundMaxBet, tableIndex: seatId } = response || {}
+  if (!showList) {
     return {
-      advanceActionId: null,
-      userTurnOptions: {},
+      // advanceActionId: null,
+      userAdvanceTurnOptions: {},
     }
   }
-
+  // console.log(response.userId, "-------------------------------->>>>>>>>>>>>><<<<<<<<<<<<-------------------------------")
+  // console.log("getAdvanceActionDetails", JSON.stringify(response))
+  const { call, fold, advancedBetDetails } = showList
   return {
-    advanceActionId: null,
-    userTurnOptions: {},
+    // advanceActionId: null,
+    userAdvanceTurnOptions: { roundMaxBet, call, fold, advancedBetDetails, seatId }
   }
 }
 

@@ -18,7 +18,9 @@ import {
   PokerModalTheme,
   PokerModalTopup,
   PokerModalTourneyBreak,
-  PokerModalBuyIn, PokerModalTourney,
+  PokerModalBuyIn,
+  PokerModalTourney,
+  PokerModalPlayerAdvanceAction,
 } from '@screens'
 import { Story } from '../../views'
 import { LobbyReconnectingLoader } from '@components'
@@ -52,7 +54,9 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
   const unsubscribeTableListData = useRef(null)
   const userActionMain = useRef(null)
   const userActionRaise = useRef(null)
+  const userActionAdvance = useRef(null)
   const userActionVisible = useRef(false)
+  const userAdvanceActionVisible = useRef(false)
 
   useEffect(() => {
     (async () => {
@@ -242,6 +246,17 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
     }
   }).current
 
+  const togglePlayerAdvanceActionModal = useRef(() => {
+    if (!userAdvanceActionVisible.current) {
+      userActionAdvance.current.setData(1250, false, true, true)
+      userActionAdvance.current.show()
+      userAdvanceActionVisible.current = true
+    } else {
+      userActionAdvance.current.hide()
+      userAdvanceActionVisible.current = false
+    }
+  }).current
+
   const toggleReconnectModal = (show) => {
     pokerTable.setConnected(!show)
   }
@@ -300,6 +315,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
         <PokerModalGameTableStats/>
         <PokerModalPlayerAction ref={userActionMain} tableIndex={0} onRaisePress={showRaiseActions} />
         <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={0} onCloseModal={showMainActions} />
+        <PokerModalPlayerAdvanceAction ref={userActionAdvance} tableIndex={0} onCloseModal={togglePlayerAdvanceActionModal} />
         <LobbyReconnectingLoader type={'table'} onPress ={() => toggleReconnectModal(false)}/>
       </View>
     )
@@ -323,6 +339,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
           {/* <Button title="Mini Lobby" containerStyle={styles.MarkupButton} onPress={triggerMiniLobbyModal}/> */}
           <Button title="Settings" containerStyle={styles.MarkupButton} onPress={triggerSettingsModal}/>
           <Button title="Player Actions" containerStyle={styles.MarkupButton} onPress={togglePlayerActionModal}/>
+          <Button title="Advance Actions" containerStyle={styles.MarkupButton} onPress={togglePlayerAdvanceActionModal}/>
           <Button title="Reconnect" containerStyle={styles.MarkupButton} onPress={toggleReconnectModal}/>
           <Button title="Game Stats" containerStyle={styles.MarkupButton} onPress={triggerGameStatsModal}/>
         </View>
