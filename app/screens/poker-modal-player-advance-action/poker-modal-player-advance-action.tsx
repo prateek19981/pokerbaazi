@@ -88,7 +88,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<ModalTablePl
             <CheckButtonGlow
               key={button.key}
               isChecked={button.key === selectedKey}
-              title={button.title}
+              title={button.title + `${' ' + button.amount || ''}`}
               onPress={() => advanceActionRequest(button)} />
           ))}
         </Animated.View>
