@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import { useStores } from '@models'
 
 import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-modal-player-action'
@@ -154,8 +154,9 @@ export const useGameModals = function(ready, index) {
     showMainActions()
   }
 
-  const renderModals = () => (
+  const modals = useMemo(() => (
     <>
+      {console.log('Prerendering modals')}
       <PokerModalPlayerAction ref={userActionMain} tableIndex={index} onRaisePress={showRaiseActions} />
 
       <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />
@@ -164,11 +165,11 @@ export const useGameModals = function(ready, index) {
 
       <PokerModalCommon showCommonPopup={commonModalData} onCloseModal={closeCommonModal} tableId={table.tableId} />
     </>
-  )
+  ), [])
 
   return {
     testBuyInModal,
     testUserTurnModal,
-    renderModals,
+    modals,
   }
 }

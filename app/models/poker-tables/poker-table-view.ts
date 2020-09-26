@@ -1,10 +1,5 @@
 import { flow, getParent, Instance, types } from 'mobx-state-tree'
-import { PokerTableViewRoomConfigModel } from './poker-table-view-room-config'
-import { PokerTableViewUserProfitDetailsModel } from './poker-table-view-user-profit-details'
-import { PokerTableViewUserGameStatisticsDetailsModel } from './poker-table-view-user-game-statistics'
 import { PokerTableViewTourneyMessageDetailsModel } from './poker-table-view-tourney-message-details'
-import { PokerTableViewSitOutDetailsModel } from './poker-table-view-sit-out-details'
-import { PokerTableViewAnimationEventModel } from './poker-table-view-animation-event'
 import * as TABLE_METHODS from './poker-table-view-methods'
 import { TableConnector } from '@services'
 import EventEmitter from 'events'
@@ -326,7 +321,7 @@ const pokerTableViewActions = self => {
   }
 
   const getEventEmitter = () => {
-    if (self.tableConnector.listeners('lastUserTurnDetails').length === 0) {
+    if (self.tableConnector && self.tableConnector.listeners('lastUserTurnDetails').length === 0) {
       const eventHandler = data => {
         data.timestamp = new Date().getTime()
         if (self.shouldQueueEvents || !self.isTableReady || !self.isSeatInfoReceived) {
