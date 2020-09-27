@@ -237,6 +237,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           ref={dealerRef}
           points={points}
         />
+        {/* {points && points.renderTestPoints()} */}
       </View>
       <View style={styles.Buttons}>
         <ScrollView
@@ -726,27 +727,29 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             />
           </UseCase>
           <UseCase text={'Should play dealer animation'}>
-            <Button
-              title="Dealer Show null"
-              onPress={() => dealerShow(null, Math.round(Math.random() * 7))}
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              containerStyle={styles.ButtonContainer}
-            />
-            <Button
-              title="Dealer Show 0"
-              onPress={() => dealerShow(0, Math.round(Math.random() * 7))}
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              containerStyle={styles.ButtonContainer}
-            />
-            <Button
-              title="Dealer Show 50%"
-              onPress={() => dealerShow(100, Math.round(Math.random() * 7))}
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              containerStyle={styles.ButtonContainer}
-            />
+            <View style={styles.Column}>
+              <Button
+                title="Dealer Show"
+                onPress={() => dealerShow(0, Math.round(Math.random() * 7))}
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="50%"
+                onPress={() => dealerShow(100, Math.round(Math.random() * 7))}
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="null"
+                onPress={() => dealerShow(null, Math.round(Math.random() * 7))}
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
             <Button
               title="Dealer Hide"
               onPress={() => dealerHide(0)}
