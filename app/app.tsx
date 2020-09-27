@@ -11,7 +11,8 @@
  */
 import './i18n'
 import React, { useEffect, useRef, useState } from 'react'
-import { YellowBox } from 'react-native'
+// @ts-ignore
+import { LogBox } from 'react-native'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
@@ -27,11 +28,8 @@ import {
 import { initFonts, initIcons, initTheme } from '@theme'
 import { AppNavigator, canExit } from '@navigation'
 import { initStore, RootStore, RootStoreProvider } from '@models'
-import * as SplashScreen from 'expo-splash-screen'
+// import * as SplashScreen from 'expo-splash-screen'
 import { AppUpdate } from '@screens'
-
-// See: https://github.com/mobxjs/mobx-react-lite/#observer-batching
-import 'mobx-react-lite/batchingForReactNative'
 
 // This puts screens in a native ViewController or Activity. If you want fully native
 // stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
@@ -42,13 +40,17 @@ import { observer } from 'mobx-react-lite'
 import { LobbyReconnectingLoader } from '@components'
 
 enableScreens()
-;(async () => await SplashScreen.preventAutoHideAsync())()
 
-YellowBox.ignoreWarnings([
+// See https://github.com/expo/expo/issues/10263
+//
+// ;(async () => await SplashScreen.preventAutoHideAsync())()
+
+LogBox.ignoreLogs([
   'componentWillMount is deprecated',
   'componentWillReceiveProps is deprecated',
   'Require cycle:',
   'Require cycle are allowed,',
+  'Cannot update a component from inside the function body of a different component.',
 ])
 
 export const NAVIGATION_PERSISTENCE_KEY = 'NAVIGATION_STATE'

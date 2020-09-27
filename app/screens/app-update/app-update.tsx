@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Image, Text } from 'react-native'
-import * as SplashScreen from 'expo-splash-screen'
+// import * as SplashScreen from 'expo-splash-screen'
 import { timing } from '@theme'
 import isFunction from 'lodash/isFunction'
 import { LOGO_TRANSLATE_Y, styles } from './app-update.styles'
@@ -130,7 +130,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const checkForUpdate = useCallback(async () => {
     try {
       const info = await update.checkForUpdate()
-      await SplashScreen.hideAsync()
+      // await SplashScreen.hideAsync()
       if (info) {
         setInfo(info)
         startFadeIn()

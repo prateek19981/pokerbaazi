@@ -176,19 +176,37 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
   const chipsBet = (time) => {
     chipRef.current.betChips(time, [{
-      seatId: 1,
+      seatId: 0,
       amount: 100,
     }, {
-      seatId: 5,
+      seatId: 1,
+      amount: 1000,
+    }, {
+      seatId: 2,
       amount: 1000,
     }, {
       seatId: 3,
       amount: 1000,
     }, {
-      seatId: 0,
+      seatId: 4,
+      amount: 100,
+    }, {
+      seatId: 5,
+      amount: 1000,
+    }, {
+      seatId: 6,
+      amount: 1000,
+    }, {
+      seatId: 7,
       amount: 1000,
     }])
   }
+
+  // setTimeout(() => {
+  //   chipsBet(0)
+  //   userInit(0)
+  // }
+  // , 2000)
 
   const chipsWin = (time) => {
     chipRef.current.winChips(time, [{

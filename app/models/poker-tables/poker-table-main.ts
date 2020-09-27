@@ -96,7 +96,7 @@ export const PokerTableMainModel = types
   .extend(withEnvironment)
   .props({
     activeTableId: 0,
-    OpenTables: types.optional(types.array(PokerTableViewModel), []),
+    OpenTables: types.array(PokerTableViewModel),
   })
   .views(pokerTableMainViews)
   .actions(pokerTableMainActions)

@@ -17,7 +17,7 @@
 #import <CodePush/CodePush.h>
 #import <RNBranch/RNBranch.h>
 
-#if DEBUG
+#if FB_SONARKIT_ENABLED
 #import <FlipperKit/FlipperClient.h>
 #import <FlipperKitLayoutPlugin/FlipperKitLayoutPlugin.h>
 #import <FlipperKitUserDefaultsPlugin/FKUserDefaultsPlugin.h>
@@ -52,7 +52,7 @@ static void InitializeFlipper(UIApplication *application) {
     [FIRApp configure];
   }
 
-  #if DEBUG
+  #if FB_SONARKIT_ENABLED
     InitializeFlipper(application);
   #endif
   

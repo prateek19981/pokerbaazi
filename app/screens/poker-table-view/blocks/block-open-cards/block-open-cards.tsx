@@ -14,7 +14,7 @@ import { Animated, InteractionManager, Easing } from 'react-native'
 
 import Card from './components/card'
 import { distanceToTable, perspective, scaleRatio, size, steps, stepsReset, styles } from './block-open-cards.styles'
-import { Device, translateZ, AudioPlayer, useRequestAnimationFrames, useAnimatedValue, isNumber } from '@utils'
+import { Device, translateZ, useRequestAnimationFrames, useAnimatedValue, isNumber } from '@utils'
 import { OpenCardsRef, OpenCardsProps } from './block-open-cards.props'
 
 const HIGHLIGHT_DURATION = 100
@@ -30,7 +30,7 @@ const _pointInitial = {
 }
 
 const _pointOpened = {
-  y: center.y - 20,
+  y: center.y - 30,
   x: center.x,
 }
 
@@ -115,15 +115,15 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
     })
   }
 
-  const playSound = useCallback((count) => {
-    if (count === 5) {
-      AudioPlayer.playSound('river').catch()
-    } else if (count === 4) {
-      AudioPlayer.playSound('turn').catch()
-    } else if (count && count <= 3) {
-      AudioPlayer.playSound('flop').catch()
-    }
-  }, [])
+  // const playSound = useCallback((count) => {
+  //   if (count === 5) {
+  //     AudioPlayer.playSound('river').catch()
+  //   } else if (count === 4) {
+  //     AudioPlayer.playSound('turn').catch()
+  //   } else if (count && count <= 3) {
+  //     AudioPlayer.playSound('flop').catch()
+  //   }
+  // }, [])
 
   const reset = (time = 0) => {
     if (isNumber(time) && time < stepsReset.END) {
@@ -161,7 +161,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
         }).start(() => {
           animationRequests.clear('openCards')
           !!onAnimationEnd && onAnimationEnd()
-          playSound(newCards.length)
+          // playSound(newCards.length)
         })
       } else {
         animatedValue.setValue(toValue)

@@ -17,7 +17,7 @@ async function setWaitForBigBlindState(
     type: 'WaitBBStateRequest',
     classObj: {
       tableIndex: tableIndex,
-      status: status,
+      status: status ? 1 : 0,
       autoPostBBCheckBox: isAutoPost,
       roomId: roomId,
       sessionId: session.SESSION_ID,
