@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import { styles } from './poker-modal-player-advance-action.styles'
-import { ModalTablePlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
+import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
 import { useStores } from '@models'
 import { Button } from 'react-native-elements'
 import { CheckButtonGlow } from '@components'
@@ -15,7 +15,7 @@ const ADVANCE_OPTIONS = {
   CALL_ANY: { key: 6, title: 'Call Any', amount: 0, isSelected: false },
 }
 
-export const PokerModalPlayerAdvanceAction: React.FunctionComponent<ModalTablePlayerAdvanceActionProps> = memo(
+export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPlayerAdvanceActionProps> = memo(
   forwardRef((props, ref) => {
     const { tableIndex, onCloseModal } = props
     const store = useStores()
@@ -88,7 +88,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<ModalTablePl
             <CheckButtonGlow
               key={button.key}
               isChecked={button.key === selectedKey}
-              title={button.title + `${' ' + button.amount || ''}`}
+              title={button.title + `${button.amount ? ' ' + button.amount : ''}`}
               onPress={() => advanceActionRequest(button)} />
           ))}
         </Animated.View>

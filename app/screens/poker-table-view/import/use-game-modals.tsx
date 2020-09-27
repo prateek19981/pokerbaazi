@@ -5,6 +5,7 @@ import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-
 import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-action/poker-modal-player-raise-action'
 import { PokerModalPlayerAdvanceAction } from './../../poker-modal-player-advance-action/poker-modal-player-advance-action'
 import { PokerModalCommon } from '../../poker-modal-common/poker-modal-common'
+import { PokerModalPlayerPostBlinds } from '../../poker-modal-player-post-blinds/poker-modal-player-post-blinds'
 
 const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
 const rebuyModalDescription = 'You need to add more chips to the table in order to continue.'
@@ -12,7 +13,7 @@ const rebuyModalDescription = 'You need to add more chips to the table in order 
 export const useGameModals = function(ready, index) {
   const store = useStores()
   const table = store.PokerTableMain.getTable(index)
-  const { isConnected, isInitialized, tableConnector } = table
+  const { isConnected, isInitialized, tableConnector, isSeated, isPlaying } = table
 
   const actionData = useRef({
     callAmount: 0,
@@ -21,10 +22,10 @@ export const useGameModals = function(ready, index) {
     raised: { max: 0, min: 0 },
   }).current
 
-  const currentStatus = useRef({
-    betAmount: 0,
-    isFolded: false,
-  }).current
+  const currentStatus = useRef({ betAmount: 0, isFolded: false, playersCount: 0 }).current
+  const postBlindStatus = useRef(false)
+
+  const userPostBlinds = useRef(null)
   const userActionMain = useRef(null)
   const userActionRaise = useRef(null)
   const userActionAdvance = useRef(null)
@@ -48,6 +49,7 @@ export const useGameModals = function(ready, index) {
   }).current
 
   const hideUserActions = useRef(() => {
+
     userActionMain.current.hide()
     userActionRaise.current.hide()
     userActionAdvance.current.hide()
@@ -94,6 +96,26 @@ export const useGameModals = function(ready, index) {
     const userData = data.seatInfoDataList[table.seatId]
     if (userData) {
       currentStatus.isFolded = userData.caption === 'fold'
+      currentStatus.playersCount = Object.keys(data.seatInfoDataList.length).length
+    }
+  }).current
+
+  const showPostBlinds = useRef(() => {
+    userPostBlinds.current.show()
+  }).current
+
+  const hidePostBlinds = useRef(() => {
+    userPostBlinds.current.hide()
+  }).current
+
+  const onPostBlindStatusChange = useRef((status) => {
+    postBlindStatus.current = status
+  }).current
+
+  const onWinnerInfo = useRef(() => {
+    hideUserActions()
+    if (postBlindStatus.current) {
+      table.setWaitForBigBlindTurn(postBlindStatus.current)
     }
   }).current
 
@@ -126,10 +148,18 @@ export const useGameModals = function(ready, index) {
   })
 
   useEffect(() => {
+    if (isSeated && !isPlaying) {
+      showPostBlinds()
+    } else {
+      hidePostBlinds()
+    }
+  }, [isSeated, isPlaying])
+
+  useEffect(() => {
     if (isConnected && isInitialized && tableConnector) {
       tableConnector
         .on('showSpinner', userActionDataListener)
-        .on('winnerInfo', hideUserActions)
+        .on('winnerInfo', onWinnerInfo)
         .on('showRebuy', showCommonModal)
         .on('advancePlayerAction', showAdvanceActions)
         .on('lastUserTurnDetails', updateCurrentStatus)
@@ -142,7 +172,7 @@ export const useGameModals = function(ready, index) {
       tableConnector &&
         tableConnector
           .removeListener('showSpinner', userActionDataListener)
-          .removeListener('winnerInfo', hideUserActions)
+          .removeListener('winnerInfo', onWinnerInfo)
           .removeListener('showRebuy', showCommonModal)
           .removeListener('advancePlayerAction', showAdvanceActions)
           .removeListener('lastUserTurnDetails', updateCurrentStatus)
@@ -157,6 +187,9 @@ export const useGameModals = function(ready, index) {
   const modals = useMemo(() => (
     <>
       {console.log('Prerendering modals')}
+
+      <PokerModalPlayerPostBlinds ref={userPostBlinds} tableIndex={index} onStateChange={onPostBlindStatusChange}/>
+
       <PokerModalPlayerAction ref={userActionMain} tableIndex={index} onRaisePress={showRaiseActions} />
 
       <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />

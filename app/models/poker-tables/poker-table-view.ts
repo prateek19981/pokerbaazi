@@ -152,13 +152,13 @@ const pokerTableViewActions = self => {
     yield tableConnector.setRunItTwice(self.roomId, runItTwice, self.gameType)
   })
 
-  const setWaitForBigBlindState = flow(function*(isAutoPost: boolean, status: string, seatId: number) {
+  const setWaitForBigBlindState = flow(function*(isAutoPost: boolean, status: boolean) {
     yield tableConnector.setWaitForBigBlindState(
       self.roomId,
       self.tournamentId,
       self.serverId,
       status,
-      seatId,
+      self.seatId,
       isAutoPost,
       self.gameType,
     )
@@ -248,8 +248,8 @@ const pokerTableViewActions = self => {
     yield tableConnector.setAutoReBuy(self.roomId, seatId, self.gameType)
   })
 
-  const setWaitForBigBlindTurn = flow(function*(seatId) {
-    yield tableConnector.setWaitForBigBlindTurn(self.roomId, seatId, self.gameType)
+  const setWaitForBigBlindTurn = flow(function*(bbTarget) {
+    yield tableConnector.setWaitForBigBlindTurn(self.roomId, bbTarget, self.gameType)
   })
 
   const getSimilarTable = flow(function*() {

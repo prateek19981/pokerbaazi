@@ -7,7 +7,7 @@ async function setWaitForBigBlindTurn(this: TableConnector, roomId, bbTarget, ga
   const request = {
     type: 'BBTargetRequest',
     classObj: {
-      bbTarget: bbTarget,
+      bbTarget: bbTarget ? 1 : 0,
       roomId: roomId,
       sessionId: session.SESSION_ID,
       gameType: gameType,

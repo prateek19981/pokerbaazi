@@ -1,11 +1,11 @@
 import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import { styles } from './poker-modal-player-action.styles'
-import { ModalTablePlayerActionProps } from './poker-modal-player-action.props'
+import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
 import { useStores } from '@models'
 import { Button } from 'react-native-elements'
 
-export const PokerModalPlayerAction: React.FunctionComponent<ModalTablePlayerActionProps> = memo(
+export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
     const { tableIndex, onRaisePress } = props
     const store = useStores()
