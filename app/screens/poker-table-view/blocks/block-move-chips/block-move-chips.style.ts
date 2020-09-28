@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: totalPotTextWidth,
     left: Device.tableWidth / 2 - totalPotTextWidth / 2,
-    top: Device.tableHeight / 2 - 110,
+    top: Device.tableHeight / 2 - 105,
   },
   Container: {
     position: 'absolute',

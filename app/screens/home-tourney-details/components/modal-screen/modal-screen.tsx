@@ -7,7 +7,6 @@ import { useStores } from '@models'
 import { Device } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
-import { props } from 'ramda'
 
 const buyInSource = require('./assets/buy-in/buy-in.png')
 
@@ -35,7 +34,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
   const balance = authDetails.userBalance
   const { isRegistered, buyIn, setTourneyRegistration } = store.HomeTourneysDetails
 
-  console.log(route.params.item.tournamentId)
+  // console.log(route.params.item.tournamentId)
   const isBalance = balance >= buyIn
 
   const close = () => {
@@ -55,14 +54,14 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
 
   }
   useEffect(() => {
-    console.log("1", store.HomeTourneysDetails.isRegistrationDone)
-    console.log("3", store.HomeTourneysDetails.isRegistered)
+    // console.log("1", store.HomeTourneysDetails.isRegistrationDone)
+    // console.log("3", store.HomeTourneysDetails.isRegistered)
 
     if (!store.HomeTourneysDetails.isRegistrationDone) {
       if (!store.HomeTourneysDetails.isRegistered) {
         Alert.alert('Registration failed')
       } else {
-        console.log("closed called")
+        // console.log("closed called")
         close()
       }
     }

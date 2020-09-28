@@ -1,4 +1,4 @@
-import { applySnapshot, flow, getSnapshot, Instance, types } from 'mobx-state-tree'
+import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 // import { Tourneys } from '../tourneys'
 
@@ -146,13 +146,13 @@ export const HomeTourneysDetailsModel = types
       yield tourneyConnector.getSocket()
       yield tourneyConnector.getDetails(tournamentId, serverId, gameType)
 
-      console.log("1", tournamentId, serverId, serverURL)
+      // console.log("1", tournamentId, serverId, serverURL)
 
       return unsubscribe
     }),
 
     clearData() {
-      console.log('cler data')
+      // console.log('cler data')
       self.setData(initialState)
       // self.satelliteTourneyCount = 0
     },
@@ -164,7 +164,7 @@ export const HomeTourneysDetailsModel = types
 
       const tourneyRegListener = data => {
         self.setRegStatus(data)
-        console.log("reg data", data)
+        // console.log("reg data", data)
 
       }
 

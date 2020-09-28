@@ -186,8 +186,6 @@ export const useGameModals = function(ready, index) {
 
   const modals = useMemo(() => (
     <>
-      {console.log('Prerendering modals')}
-
       <PokerModalPlayerPostBlinds ref={userPostBlinds} tableIndex={index} onStateChange={onPostBlindStatusChange}/>
 
       <PokerModalPlayerAction ref={userActionMain} tableIndex={index} onRaisePress={showRaiseActions} />

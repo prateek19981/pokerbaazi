@@ -22,8 +22,6 @@ export interface DealCardsProps {
     resetCards: any,
     highlightCards: any,
   }>
-  numberOfSeats: number,
-  numberOfCards: number,
   points: PlayerPoints,
   onOpenAnimationStart?: () => void
   onOpenAnimationEnd?: () => void
