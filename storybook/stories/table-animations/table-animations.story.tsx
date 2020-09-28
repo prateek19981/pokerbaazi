@@ -392,27 +392,52 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             />
           </UseCase>
           <UseCase text={'Should play chips bet animation'}>
-            <Button
-              title="Chips Bet null"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => chipsBet(null)}
-              containerStyle={styles.ButtonContainer}
-            />
-            <Button
-              title="Chips Bet 0"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => chipsBet(0)}
-              containerStyle={styles.ButtonContainer}
-            />
-            <Button
-              title="Chips Bet 50%"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => chipsBet(75)}
-              containerStyle={styles.ButtonContainer}
-            />
+            <View style={styles.Column}>
+              <Button
+                title="Chips Bet"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => chipsBet(0)}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="50%"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => chipsBet(75)}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="null"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => chipsBet(null)}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
+            <View style={styles.Column}>
+              <Button
+                title="Chips Collect"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => chipRef.current.collectChips(0, [2000, 1100])}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="50%"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => chipRef.current.collectChips(325, [2000, 1100])}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="null"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => chipRef.current.collectChips(null, [2000, 1100])}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
             <Button
               title="Update stacks"
               titleStyle={styles.TableButtonTitle}
@@ -422,58 +447,41 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               )}
               containerStyle={styles.ButtonContainer}
             />
-            <Button
-              title="Chips Collect null"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => chipRef.current.collectChips(null, [2000, 1100])}
-              containerStyle={styles.ButtonContainer}
-            />
-            <Button
-              title="Chips Collect 0"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => chipRef.current.collectChips(0, [2000, 1100])}
-              containerStyle={styles.ButtonContainer}
-            />
-            <Button
-              title="Chips Collect 50%"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => chipRef.current.collectChips(325, [2000, 1100])}
-              containerStyle={styles.ButtonContainer}
-            />
-            <Button
-              title="Win 1"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => chipRef.current.winChips(0, [{
-                seatId: 3,
-                winAmount: 700,
-              }])}
-              containerStyle={styles.ButtonContainer}
-            />
-            <Button
-              title="Win 2 null"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => chipsWin(null)}
-              containerStyle={styles.ButtonContainer}
-            />
-            <Button
-              title="Win 2 0"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => chipsWin(0)}
-              containerStyle={styles.ButtonContainer}
-            />
-            <Button
-              title="Win 2 50%"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => chipsWin(575)}
-              containerStyle={styles.ButtonContainer}
-            />
+            <View style={styles.Column}>
+              <Button
+                title="Win 1"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => chipRef.current.winChips(0, [{
+                  seatId: 3,
+                  winAmount: 700,
+                }])}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="Win 2 null"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => chipsWin(null)}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
+            <View style={styles.Column}>
+              <Button
+                title="Win 2 0"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => chipsWin(0)}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="Win 2 50%"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => chipsWin(575)}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
             <Button
               title="Reset"
               titleStyle={styles.TableButtonTitle}
