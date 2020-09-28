@@ -54,7 +54,7 @@ const pokerTableViewActions = self => {
   })
 
   const setConnected = (isConnected: boolean) => {
-    self.isConnected = isConnected
+    if (self.isConnected !== isConnected) { self.isConnected = isConnected }
   }
 
   const onLeaveSeat = data => {
@@ -83,8 +83,9 @@ const pokerTableViewActions = self => {
   }
 
   const setupResponseHandler = () => {
-    tableConnector = self.tableConnector
+    const tableConnector = self.tableConnector
     self.getEventEmitter()
+
     TABLE_METHODS.events.map((event: string) => {
       tableConnector.on(event, data => {
         self.populateFieldsFromResponse(event, data)
@@ -93,16 +94,9 @@ const pokerTableViewActions = self => {
 
     tableConnector.on('leaveSeat', self.onLeaveSeat)
     tableConnector.on('userJoinGame', self.onJoinSeat)
-
-    tableConnector.on('disconnect', () => {
-      self.isConnected && self.setConnected(false)
-    })
-    tableConnector.on('connected', () => {
-      !self.isConnected && self.setConnected(true)
-    })
-    tableConnector.on('reconnect', () => {
-      self.reInitialize()
-    })
+    tableConnector.on('disconnect', () => self.setConnected(false))
+    tableConnector.on('connected', () => self.setConnected(true))
+    tableConnector.on('reconnect', () => self.reInitialize())
   }
 
   const joinWaitingList = flow(function*(room: object, session: string, add: boolean) {
@@ -445,6 +439,10 @@ const pokerTableViews = self => ({
       return self.env.lobbyConnector.getTableConnector(self.roomId, self.tournamentId, self.serverId, self.lobbyId)
     }
     return null
+  },
+
+  get isTableActive() {
+    return self.rootStore.PokerTableMain.getActiveTable() === self
   },
 
   get isTableReady() {

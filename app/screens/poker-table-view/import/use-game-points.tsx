@@ -146,7 +146,7 @@ export interface AnimatedPoint {
 }
 
 export interface PlayerPoints {
-  initialize: (numberOfSeats: number, numberOfPoints: number) => void,
+  initialize: (numberOfSeats: number, numberOfCards: number, numberOfPoints: number) => void,
 
   shiftSeats?: (seatId: number, startTimeOffset: number, animationDuration: number) => void,
   shiftPoint?: (seatId: number, point: AnimatedPoint) => void,
@@ -154,6 +154,8 @@ export interface PlayerPoints {
   renderTestPoints?: () => JSX.Element,
 
   bank?: AnimatedPoint,
+  numberOfSeats?: number,
+  numberOfCards?: number,
 
   playerImages?: AnimatedPoint[],
   playerBadges?: AnimatedPoint[],
@@ -166,7 +168,7 @@ export interface PlayerPoints {
   pots?: AnimatedPoint[],
 }
 
-const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, numberOfPoints) {
+const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: number, numberOfCards: number, numberOfPoints: number) {
 
   const PI = Math.PI
 
@@ -448,6 +450,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
   const floatingPositions = createFloatingPositions()
 
   ref.current.bank = bank
+  ref.current.numberOfSeats = numberOfSeats
+  ref.current.numberOfCards = numberOfCards
   ref.current.renderTestPoints = renderTestPoints
   ref.current.shiftSeats = seatBoundPositions.shiftSeats
   ref.current.playerImages = seatBoundPositions.playerImages
@@ -463,8 +467,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
 
 export const useGamePoints = (ready, index): PlayerPoints => {
   const points = useRef<PlayerPoints>({
-    initialize: (numberOfSeats = 8, numberOfPoints = 500) => {
-      initialize(points, numberOfSeats, numberOfPoints)
+    initialize: (numberOfSeats = 8, numberOfCards = 5, numberOfPoints = 500) => {
+      initialize(points, numberOfSeats, numberOfCards, numberOfPoints)
     },
     renderTestPoints: () => <></>,
   })

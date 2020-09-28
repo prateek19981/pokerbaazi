@@ -1,13 +1,14 @@
 import { useCallback, useRef } from 'react'
 import { AudioPlayer } from '@utils'
 
-export const useGameEvents = (blocks, points, table, isFocused) => {
+export const useGameEvents = (blocks, points, table) => {
 
   const timerRef = useRef(null)
 
   const play = useCallback((sound: string) => {
-    isFocused && table.isTableReady && AudioPlayer.playSound(sound).catch()
-  }, [isFocused, table.isTableReady])
+    if (table.isTableReady && table.isTableActive) { console.log('Playing sound: ', sound, table.roomId) }
+    table.isTableReady && table.isTableActive && AudioPlayer.playSound(sound).catch()
+  }, [table])
 
   return useCallback((event, params) => {
 
