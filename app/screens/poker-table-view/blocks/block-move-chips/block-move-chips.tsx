@@ -37,6 +37,7 @@ const maxSectionStacks = 9
 const maxRowStacks = 3
 
 const margin = 4
+const horizontalMargin = 12
 
 const getPotInfo = i => {
   const section = Math.floor(i / maxSectionStacks)
@@ -673,7 +674,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
         rows[row].push(i)
       })
 
-      const chipsWidthWithMargin = chipWidth + margin
+      const chipsWidthWithMargin = chipWidth + horizontalMargin
       const columnPositions = [
         [0, chipsWidthWithMargin / 2, chipsWidthWithMargin],
         [-chipsWidthWithMargin / 2, chipsWidthWithMargin / 2, 0],
