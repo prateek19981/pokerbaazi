@@ -29,7 +29,7 @@ export * from './home-tourney-details/components/modal-screen/modal-screen'
 export * from './home-tourneys/home-tourneys'
 export * from './home-navigation-modal/home-navigation-modal'
 export * from './home-open-face/home-open-face'
-export * from './tourney-sattelite-listing/tourney-sattelite-listing'
+export * from './home-tourney-sattelites/home-tourney-sattelites'
 
 export * from './cashier-main/cashier-main'
 export * from './cashier-add-cash/cashier-add-cash'

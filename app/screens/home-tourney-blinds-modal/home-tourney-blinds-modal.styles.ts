@@ -53,6 +53,13 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.palette.greyA7,
   } as ViewStyle,
+
+  HeaderBlind: {
+    flexDirection: 'row',
+    borderBottomWidth: 1,
+    backgroundColor: colors.palette.white,
+    borderBottomColor: colors.palette.greyA7,
+  } as ViewStyle,
   TitleText: {
     fontSize: 16,
     fontFamily: fonts.medium,

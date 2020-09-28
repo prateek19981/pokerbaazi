@@ -60,10 +60,9 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   const open = useCallback(() => {
     scale.setValue(1)
     setShowModal(true)
-    Animated.timing(horizontal ? gestureX : gestureY, {
-      toValue: 0,
-      duration: fadeInDuration || animationDuration,
-      easing: Easing.inOut(Easing.ease),
+    Animated.spring(horizontal ? gestureX : gestureY, {
+      toValue: 1.5,
+      friction: 4,
       useNativeDriver: true,
     }).start()
   }, [animationDuration, fadeInDuration, gestureX, gestureY, horizontal, scale])

@@ -68,12 +68,6 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
   }
 
   useEffect(() => {
-    return () => {
-      tourney.clearData()
-    }
-  }, [tourney])
-
-  useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
       console.log(tourney.satelliteTourneyList)
     })
@@ -117,7 +111,7 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
 
         data={satelliteTourneyList}
         renderItem={ _renderListItem}
-
+        keyExtractor={(item, index) => index.toString()}
       />
     </View>
   )
