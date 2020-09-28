@@ -7,11 +7,23 @@ import { useStores } from '@models'
 import { Device } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
+import { props } from 'ramda'
 
 const buyInSource = require('./assets/buy-in/buy-in.png')
 
 export interface ModalScreenProps {
-  route: any
+  route: {
+    params: {
+      item: {
+        status: number
+        tournamentId: number
+        serverId: string
+        gameType: number
+        serverURL: string
+        name: string
+      }
+    }
+  }
 }
 
 export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = observer(({ route }) => {
@@ -23,21 +35,39 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
   const balance = authDetails.userBalance
   const { isRegistered, buyIn, setTourneyRegistration } = store.HomeTourneysDetails
 
+  console.log(route.params.item.tournamentId)
   const isBalance = balance >= buyIn
 
   const close = () => {
-    setModalVisible(false)
+    // setModalVisible(false)
+    navigation.goBack()
   }
+
+  const getServerId = serverId => {
+    const [first] = serverId.split('.')
+
+    return +first[first.length - 1]
+  }
+
   const register = async () => {
-    const { tournamentId, serverId, gameType, serverURL } = route.params
     const action = isRegistered ? 'REGISTER' : 'UNREGISTER'
-    unsubscribe.current = await setTourneyRegistration(action, tournamentId, serverId, gameType, serverURL)
-    if (!store.HomeTourneysDetails.isRegistered) {
-      Alert.alert('Registration failed')
-    } else {
-      close()
-    }
+    unsubscribe.current = await setTourneyRegistration(action, route.params.item.tournamentId, getServerId(route.params.item.serverId), route.params.item.gameType, route.params.item.serverURL)
+
   }
+  useEffect(() => {
+    console.log("1", store.HomeTourneysDetails.isRegistrationDone)
+    console.log("3", store.HomeTourneysDetails.isRegistered)
+
+    if (!store.HomeTourneysDetails.isRegistrationDone) {
+      if (!store.HomeTourneysDetails.isRegistered) {
+        Alert.alert('Registration failed')
+      } else {
+        console.log("closed called")
+        close()
+      }
+    }
+  }, [store.HomeTourneysDetails.isRegistrationDone])
+
   useEffect(() => {
     unsubscribe.current && unsubscribe.current()
   }, [])

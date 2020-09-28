@@ -1,5 +1,5 @@
 import React, { forwardRef, Ref, useCallback, useImperativeHandle, useState } from 'react'
-import { Image, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Image, Text, TouchableOpacity, View } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
 // import { TouchableOpacity } from 'react-native-gesture-handler'
 import { CardView } from '../../../../components'
@@ -77,7 +77,6 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
           activeOpacity={activeOpacityBtn}
           disabled={!enabled}
           style={[styles.ToolTipIconContainer, (!showImage && styles.ToolTipIconContainerCorrection)]}
-          onPress={actionMethod}
           hitSlop={styles.HitSlop}
         >
           {getToolTipIcon(preset, showImage)}
