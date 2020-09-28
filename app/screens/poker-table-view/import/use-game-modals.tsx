@@ -13,7 +13,7 @@ const rebuyModalDescription = 'You need to add more chips to the table in order 
 export const useGameModals = function(ready, index) {
   const store = useStores()
   const table = store.PokerTableMain.getTable(index)
-  const { isConnected, isInitialized, tableConnector, isSeated, isPlaying } = table
+  const { isConnected, isInitialized, tableConnector, isSeated, isPlaying, seatInfoDataList } = table
 
   const actionData = useRef({
     callAmount: 0,
@@ -92,14 +92,6 @@ export const useGameModals = function(ready, index) {
     }
   }).current
 
-  const setCurrentStatus = useRef((data) => {
-    const userData = data.seatInfoDataList[table.seatId]
-    if (userData) {
-      currentStatus.isFolded = userData.caption === 'fold'
-      currentStatus.playersCount = Object.keys(data.seatInfoDataList.length).length
-    }
-  }).current
-
   const showPostBlinds = useRef(() => {
     userPostBlinds.current.show()
   }).current
@@ -156,6 +148,14 @@ export const useGameModals = function(ready, index) {
   }, [isSeated, isPlaying])
 
   useEffect(() => {
+    const userData = seatInfoDataList[table.seatId]
+    if (userData) {
+      currentStatus.isFolded = userData.caption === 'fold'
+    }
+    currentStatus.playersCount = Object.keys(seatInfoDataList).length
+  }, [seatInfoDataList])
+
+  useEffect(() => {
     if (isConnected && isInitialized && tableConnector) {
       tableConnector
         .on('showSpinner', userActionDataListener)
@@ -163,7 +163,6 @@ export const useGameModals = function(ready, index) {
         .on('showRebuy', showCommonModal)
         .on('advancePlayerAction', showAdvanceActions)
         .on('lastUserTurnDetails', updateCurrentStatus)
-        .on('seatInfo', setCurrentStatus)
     }
   }, [isConnected, isInitialized, tableConnector])
 
@@ -176,7 +175,6 @@ export const useGameModals = function(ready, index) {
           .removeListener('showRebuy', showCommonModal)
           .removeListener('advancePlayerAction', showAdvanceActions)
           .removeListener('lastUserTurnDetails', updateCurrentStatus)
-          .removeListener('seatInfo', setCurrentStatus)
     }
   }, [])
 
