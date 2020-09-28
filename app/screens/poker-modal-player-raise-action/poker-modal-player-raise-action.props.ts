@@ -1,7 +1,7 @@
 import { Ref } from 'react'
 
 export interface PokerModalPlayerRaiseActionProps {
-  ref?: Ref<{ start: any, setData: any }>
+  ref?: Ref<{ show: any, hide: any, setData: any }>
   tableIndex: number
   onCloseModal: () => void
 }

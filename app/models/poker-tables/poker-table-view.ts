@@ -1,10 +1,5 @@
 import { flow, getParent, Instance, types } from 'mobx-state-tree'
-import { PokerTableViewRoomConfigModel } from './poker-table-view-room-config'
-import { PokerTableViewUserProfitDetailsModel } from './poker-table-view-user-profit-details'
-import { PokerTableViewUserGameStatisticsDetailsModel } from './poker-table-view-user-game-statistics'
 import { PokerTableViewTourneyMessageDetailsModel } from './poker-table-view-tourney-message-details'
-import { PokerTableViewSitOutDetailsModel } from './poker-table-view-sit-out-details'
-import { PokerTableViewAnimationEventModel } from './poker-table-view-animation-event'
 import * as TABLE_METHODS from './poker-table-view-methods'
 import { TableConnector } from '@services'
 import EventEmitter from 'events'
@@ -157,13 +152,13 @@ const pokerTableViewActions = self => {
     yield tableConnector.setRunItTwice(self.roomId, runItTwice, self.gameType)
   })
 
-  const setWaitForBigBlindState = flow(function*(isAutoPost: boolean, status: string, seatId: number) {
+  const setWaitForBigBlindState = flow(function*(isAutoPost: boolean, status: boolean) {
     yield tableConnector.setWaitForBigBlindState(
       self.roomId,
       self.tournamentId,
       self.serverId,
       status,
-      seatId,
+      self.seatId,
       isAutoPost,
       self.gameType,
     )
@@ -253,8 +248,8 @@ const pokerTableViewActions = self => {
     yield tableConnector.setAutoReBuy(self.roomId, seatId, self.gameType)
   })
 
-  const setWaitForBigBlindTurn = flow(function*(seatId) {
-    yield tableConnector.setWaitForBigBlindTurn(self.roomId, seatId, self.gameType)
+  const setWaitForBigBlindTurn = flow(function*(bbTarget) {
+    yield tableConnector.setWaitForBigBlindTurn(self.roomId, bbTarget, self.gameType)
   })
 
   const getSimilarTable = flow(function*() {
@@ -326,7 +321,7 @@ const pokerTableViewActions = self => {
   }
 
   const getEventEmitter = () => {
-    if (self.tableConnector.listeners('lastUserTurnDetails').length === 0) {
+    if (self.tableConnector && self.tableConnector.listeners('lastUserTurnDetails').length === 0) {
       const eventHandler = data => {
         data.timestamp = new Date().getTime()
         if (self.shouldQueueEvents || !self.isTableReady || !self.isSeatInfoReceived) {

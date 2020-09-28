@@ -47,7 +47,15 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       }
     }, [store.PokerModals.getPokerTableSettings])
 
-    useImperativeHandle(ref, () => ({ start, setData }))
+    const show = useRef(() => {
+      start(true)
+    }).current
+
+    const hide = useRef(() => {
+      start(false)
+    }).current
+
+    useImperativeHandle(ref, () => ({ show, hide, setData }))
 
     return useObserver(() => {
       const { tableIndex, onCloseModal } = props
@@ -192,5 +200,5 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         </SwipeModal>
       )
     })
-  }),
+  })
 )

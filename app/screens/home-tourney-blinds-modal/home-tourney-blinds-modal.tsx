@@ -60,7 +60,7 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
   )
 
   const renderTableHeader = () => (
-    <View style={styles.Header}>
+    <View style={styles.HeaderBlind}>
       <View style={styles.Column}>
         <Text style={styles.Minion}> Level</Text>
       </View>
@@ -95,6 +95,7 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
             scrollEnabled={true}
             overScrollMode={'always'}
             renderItem={item => renderTableItem(item)}
+            stickyHeaderIndices={[0]}
             keyExtractor={(item, index) => `blind-${index}`}
             ListHeaderComponent={renderTableHeader}
             ListEmptyComponent={() => (

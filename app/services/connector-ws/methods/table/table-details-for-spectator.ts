@@ -25,7 +25,7 @@ function getInitData(response) {
   if (!response) return {}
 
   const res: any = {}
-  res.dealerSeatId = util.getDealer(response.details)
+  res.dealerSeatId = util.getDealerSeatId(response.details)
 
   if (response.details) {
     for (const values in Object.values(response.details)) {

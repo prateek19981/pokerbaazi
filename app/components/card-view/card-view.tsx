@@ -52,7 +52,9 @@ export const RenderCardViewWithAnimation: React.FunctionComponent<CardViewProps>
         onPressIn={shadowInActive}
         onPressOut={shadowActive}
       >
+
         {children}
+
       </TouchableOpacity>
     </Animated.View>
   )

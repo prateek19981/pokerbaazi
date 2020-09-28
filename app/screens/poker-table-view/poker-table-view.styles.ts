@@ -43,7 +43,7 @@ export const styles = StyleSheet.create({
 
   ButtonHand: {
     position: 'absolute',
-    bottom: 20 * Device.tableScale,
+    bottom: Device.tableScale,
     left: 20 * Device.tableScale,
     height: 40 * Device.tableScale,
     width: 40 * Device.tableScale,
@@ -57,7 +57,7 @@ export const styles = StyleSheet.create({
 
   ButtonChat: {
     position: 'absolute',
-    bottom: 20 * Device.tableScale,
+    bottom: Device.tableScale,
     right: 20 * Device.tableScale,
     height: 40 * Device.tableScale,
     width: 40 * Device.tableScale,
@@ -73,7 +73,7 @@ export const styles = StyleSheet.create({
     width: Device.tableWidth,
     height: Device.tableHeight,
     marginTop: Device.tableShift,
-    padding: 20, // Use this to control the size of a table image
+    // padding: 20, // Use this to control the size of a table image
   } as ViewStyle,
 
   TableBackground: {
