@@ -114,11 +114,8 @@ export const useGameModals = function(ready, index) {
 
   const modals = useMemo(() => (
     <>
-      {console.log('Prerendering modals')}
       <PokerModalPlayerAction ref={userActionMain} tableIndex={index} onRaisePress={showRaiseActions} />
-
       <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />
-
       <PokerModalCommon showCommonPopup={commonModalData} onCloseModal={closeCommonModal} tableId={table.tableId} />
     </>
   ), [])
