@@ -31,6 +31,7 @@ export const AuthStoreModel = types
     userLevel: 'Bronze',
     playersCount: types.optional(PlayersCountModel, {}),
   })
+  .extend(withRootStore)
   .views(authViews)
   .actions(authActions)
   .actions(authUserDataActions)

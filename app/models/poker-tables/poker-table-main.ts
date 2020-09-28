@@ -7,6 +7,21 @@ const MAX_OPEN_TABLES = 3
 
 export const pokerTableMainActions = self => {
 
+  const attachDataListeners = () => {
+    self.env.lobbyConnector.once('userOpenTableList', (tables) => {
+      if (tables && tables.length) {
+        tables.forEach(table => {
+          self.openTable(table.tableId, table.tournamentId, +table.serverId, table.lobbyId, table.gameType)
+        })
+      }
+      self.env.lobbyConnector.emit('openGameTables')
+    })
+  }
+
+  const getUserOpenTableList = () => {
+    self.env.lobbyConnector.getUserOpenTableList(1)
+  }
+
   const checkTableConnections = flow(function*() {
     self.OpenTables.forEach(async table => { table.initialize() })
   })
@@ -58,6 +73,8 @@ export const pokerTableMainActions = self => {
   })
 
   return {
+    attachDataListeners,
+    getUserOpenTableList,
     checkTableConnections,
     openTable,
     addNewTable,

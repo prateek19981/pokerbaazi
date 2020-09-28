@@ -192,7 +192,8 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
                     try {
                       resolve(JSON.parse(data))
                     } catch (err) {
-                      reject(new Error(`Error at ${request.type}: ${err}`))
+                      resolve(true)
+                      // reject(new Error(`Error at ${request.type}: ${err} : ${data}`))
                     }
                   }
                 })

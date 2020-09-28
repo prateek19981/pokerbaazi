@@ -106,6 +106,8 @@ export const authActions = self => {
           self.loginError = ''
           self.isLoggedIn = true
           self.autoLogout = false
+          self.rootStore.PokerTableMain.attachDataListeners()
+          self.rootStore.PokerTableMain.getUserOpenTableList()
         }
       } else self.setLoginError('Login failed! Please try later.')
     } catch (err) {
