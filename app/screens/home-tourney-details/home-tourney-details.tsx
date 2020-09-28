@@ -53,7 +53,7 @@ const getServerId = serverId => {
 export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item } = props.route.params
 
-  console.log(item)
+  // console.log(item)
 
   const navigation = useNavigation()
   const store = useStores()
@@ -65,7 +65,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const buttonDetails = Presets[status] && Presets[status]
 
-  console.log(MainTourneyDetails.satelliteTourneyCount)
+  // console.log(MainTourneyDetails.satelliteTourneyCount)
   useEffect(() => {
     return () => {
       MainTourneyDetails.clearData()
