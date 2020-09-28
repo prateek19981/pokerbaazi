@@ -21,5 +21,9 @@ export default {
       processMethod: getUserTurnDetails,
       mobxEventName: 'userTurnDetails',
     },
+    {
+      processMethod: util.getAdvanceActionDetails,
+      mobxEventName: 'advancePlayerAction',
+    },
   ],
 }

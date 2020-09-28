@@ -256,6 +256,8 @@ export const PokerModalOpponent: Component = observer(() => {
   return inputPopup !== true ? (
     <SwipeModal
       isVisible={isVisible}
+      animationOffset={400}
+      animationDuration={400}
       onBackdropPress={() => {
         store.PokerModals.setHideOpponentModal({ isVisible: false })
       }}
@@ -321,7 +323,7 @@ export const PokerModalOpponent: Component = observer(() => {
         {isOpponent ? (
           <View>
             <View style={styles.NotesHeader}>
-              <Text style={styles.UserDetailText}>Player Notes</Text>
+              <Text style={styles.UserDetailText}>̰Player Notes</Text>
             </View>
             <View style={styles.NotesContainer}>
               <TouchableOpacity onPress={() => setInputPopup(true)} activeOpacity={1} style={styles.NotesInput}>
