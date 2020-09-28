@@ -3,7 +3,14 @@ import { Animated, Easing, InteractionManager, Text, View } from 'react-native'
 
 import { convertNumberToCommasKLC, interpolate, isNumber, useRequestAnimationFrames } from '@utils'
 import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
+
 import ChipIcon from './assets/chip.svg'
+import ChipBlueIcon from './assets/chip-blue.svg'
+import ChipMaroonIcon from './assets/chip-maroon.svg'
+import ChipPinkIcon from './assets/chip-pink.svg'
+import ChipPurpleIcon from './assets/chip-purple.svg'
+import ChipYellowIcon from './assets/chip-yellow.svg'
+
 import { ChipProps, MoveChipsProps, PotProps } from './block-move-chips.props'
 
 const chipsSteps = {
@@ -30,11 +37,28 @@ const maxSectionStacks = 9
 const maxRowStacks = 3
 
 const margin = 4
+const horizontalMargin = 12
 
 const getPotInfo = i => {
   const section = Math.floor(i / maxSectionStacks)
   const row = Math.floor((i - section * maxSectionStacks) / maxRowStacks) + section * maxRowStacks
   return { section, row }
+}
+
+const renderChipIcon = (index, potsCount) => {
+  if (potsCount > 1) {
+    switch (index) {
+      case 0: return (<ChipYellowIcon/>)
+      case 1: return (<ChipIcon/>)
+      case 2: return (<ChipPurpleIcon/>)
+      case 3: return (<ChipPinkIcon/>)
+      case 4: return (<ChipMaroonIcon/>)
+      case 5: return (<ChipBlueIcon/>)
+      default: return (<ChipIcon/>)
+    }
+  } else {
+    return (<ChipIcon/>)
+  }
 }
 
 const Pot: React.FunctionComponent<PotProps> = memo(
@@ -43,7 +67,9 @@ const Pot: React.FunctionComponent<PotProps> = memo(
       pointPot, animatedValue, amount,
       pointWin,
       move,
-      isMove
+      isMove,
+      index,
+      potsCount,
     } = props
 
     const animatedStyles = useMemo(
@@ -105,7 +131,7 @@ const Pot: React.FunctionComponent<PotProps> = memo(
           styles.Image,
           styles.ChipInd
         ]}>
-          <ChipIcon />
+          {renderChipIcon(index, potsCount)}
         </Animated.View>
       ),
       [],
@@ -648,7 +674,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
         rows[row].push(i)
       })
 
-      const chipsWidthWithMargin = chipWidth + margin
+      const chipsWidthWithMargin = chipWidth + horizontalMargin
       const columnPositions = [
         [0, chipsWidthWithMargin / 2, chipsWidthWithMargin],
         [-chipsWidthWithMargin / 2, chipsWidthWithMargin / 2, 0],
@@ -693,6 +719,8 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
           return amount > 0 ? (
             <Pot
               key={index}
+              index={index}
+              potsCount={potsAmounts.length}
               pointWin={meta.pointWin}
               isMove={meta.isMove}
               move={metadata.movePots}
@@ -728,7 +756,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
     return (
       <>
-        <Animated.Text style={styles.TextTotalPot}>Total Pot {totalPotAmount}</Animated.Text>
+        <Animated.Text style={styles.TextTotalPot}>Pot: {totalPotAmount}</Animated.Text>
         {potsComponents}
         {chipsComponents}
       </>
