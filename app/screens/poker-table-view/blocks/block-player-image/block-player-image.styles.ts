@@ -2,7 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
-export const AVATAR_BASE_RADIUS = 60
+export const AVATAR_BASE_RADIUS = 57
 
 const seatAvatarRadius = AVATAR_BASE_RADIUS * Device.tableScale
 export const scaleAvatar = 40 * Device.tableScale / seatAvatarRadius
