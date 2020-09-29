@@ -183,4 +183,4 @@ declare class Sound {
   isPlaying(): boolean
 }
 
- 
+export = Sound
