@@ -2,7 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
-export const AVATAR_BASE_RADIUS = 57
+export const AVATAR_BASE_RADIUS = 62
 
 const seatAvatarRadius = AVATAR_BASE_RADIUS * Device.tableScale
 export const scaleAvatar = 40 * Device.tableScale / seatAvatarRadius
@@ -14,8 +14,8 @@ export const styles = StyleSheet.create({
     left: Device.tableWidth / 2 - seatAvatarRadius / 2,
   },
   Touchable: {
-    height: 48 * Device.tableScale,
-    width: 48 * Device.tableScale,
+    height: 52 * Device.tableScale,
+    width: 52 * Device.tableScale,
     zIndex: 3,
   },
   AvatarContainer: {
@@ -28,21 +28,21 @@ export const styles = StyleSheet.create({
     zIndex: 1,
   },
   AvatarImage: {
-    height: 48 * Device.tableScale,
+    height: 52 * Device.tableScale,
     opacity: 0.7,
-    width: 48 * Device.tableScale,
+    width: 52 * Device.tableScale,
   },
   AvatarInner: {
     zIndex: 1.1,
     alignItems: 'center',
     backgroundColor: colors.palette.black1A,
-    borderRadius: (48 / 2) * Device.tableScale,
-    height: 48 * Device.tableScale,
+    borderRadius: (50 / 2) * Device.tableScale,
+    height: 52 * Device.tableScale,
     justifyContent: 'center',
-    width: 48 * Device.tableScale,
+    width: 52 * Device.tableScale,
     position: 'absolute',
-    top: Device.tableHeight / 2 - ((48 / 2) * Device.tableScale),
-    left: Device.tableWidth / 2 - ((48 / 2) * Device.tableScale),
+    top: Device.tableHeight / 2 - ((52 / 2) * Device.tableScale),
+    left: Device.tableWidth / 2 - ((52 / 2) * Device.tableScale),
   },
 
   UserSitOut: {

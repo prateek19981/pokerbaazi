@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: Device.tableHeight / 2,
     left: Device.tableWidth / 2 - containerWidth / 2,
-    backgroundColor: colors.palette.black,
+    backgroundColor: colors.palette.black1,
     height: containerHeight,
     width: containerWidth,
     borderRadius: 4 * Device.tableScale,
