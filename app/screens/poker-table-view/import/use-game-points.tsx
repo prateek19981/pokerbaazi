@@ -134,8 +134,8 @@ const getEllipsePoints = (a1: number, b1: number, a2: number, b2: number, distan
       4: [halfPoint, Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor)],
       5: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor), Math.round(300 * pointsFactor)],
       6: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor), Math.round(300 * pointsFactor)],
-      7: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 270 * pointsFactor), Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor), Math.round(270 * pointsFactor), Math.round(350 * pointsFactor)],
-      8: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 270 * pointsFactor), Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor), Math.round(270 * pointsFactor), Math.round(350 * pointsFactor)],
+      7: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
+      8: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
     },
   }
 }
