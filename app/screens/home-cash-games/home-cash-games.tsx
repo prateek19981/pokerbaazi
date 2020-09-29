@@ -53,6 +53,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
 
   const { isTimeoutError } = store.HomeCashGamesGroups
 
+  // console.log(store.HomeCashGamesGroups)
+
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title }, index) => (

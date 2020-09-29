@@ -1,14 +1,21 @@
 import { useCallback, useRef } from 'react'
 import { AudioPlayer } from '@utils'
 
-export const useGameEvents = (blocks, points, table, isFocused) => {
+export const useGameEvents = (blocks, points, table) => {
 
   const timerRef = useRef(null)
+
+  const play = useCallback((sound: string) => {
+    if (table.isTableReady && table.isTableActive) { console.log('Playing sound: ', sound, table.roomId) }
+    table.isTableReady && table.isTableActive && AudioPlayer.playSound(sound).catch()
+  }, [table])
 
   return useCallback((event, params) => {
 
     const time = params.timestamp ? Date.now() - params.timestamp : null
-    console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+
+    // console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+
     switch (event) {
 
       case 'seatInfo': {
@@ -98,12 +105,12 @@ export const useGameEvents = (blocks, points, table, isFocused) => {
         switch (params.lastUserTurnAction) {
           case 'call': { break }
           case 'fold': {
-            isFocused && table.isTableReady && AudioPlayer.playSound('fold').catch()
+            play('fold')
             break
           }
           case 'raise': { break }
           case 'check': {
-            isFocused && table.isTableReady && AudioPlayer.playSound('check').catch()
+            play('check')
             break
           }
           case 'allin': { break }
@@ -123,18 +130,22 @@ export const useGameEvents = (blocks, points, table, isFocused) => {
 
         blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
         // console.warn((Number(params.time) - 2) * 1000)
-        timerRef.current = setTimeout(() => AudioPlayer.playSound('timeEnding').catch(), (Number(params.time) - 3) * 1000)
+
+        timerRef.current = setTimeout(() => {
+          play('timeEnding')
+        }, (Number(params.time) - 3) * 1000)
+
         if (params.timeName === 'ExtraTime') {
-          AudioPlayer.playSound('timeEnding').catch()
           blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'extraTime')
         }
+
         break
 
       }
 
       case 'stopSpinner': {
 
-        clearInterval(timerRef.current)
+        clearTimeout(timerRef.current)
         blocks.timing.current && blocks.timing.current.hide()
         break
 
@@ -158,7 +169,7 @@ export const useGameEvents = (blocks, points, table, isFocused) => {
             amount: rest.betAmount,
           },
         ])
-        isFocused && table.isTableReady && AudioPlayer.playSound('betChips').catch()
+        play('betChips')
         break
 
       }
@@ -166,7 +177,7 @@ export const useGameEvents = (blocks, points, table, isFocused) => {
       case 'collectTableChips': {
 
         blocks.moveChips.current.collectChips(0)
-        isFocused && table.isTableReady && AudioPlayer.playSound('collectionChips').catch()
+        play('collectionChips')
         break
 
       }
@@ -205,8 +216,8 @@ export const useGameEvents = (blocks, points, table, isFocused) => {
         blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo)
         blocks.moveChips.current && blocks.moveChips.current.winChips(0, params.winnerInfo)
 
-        // isFocused && table.isTableReady && AudioPlayer.playSound('winnerChip').catch()
-        isFocused && table.isTableReady && AudioPlayer.playSound('win').catch()
+        // isFocused && play&& AudioPlayer.playSound('
+        play('win')
 
         if (params.winnerInfo) {
           const bestHandCards = []
@@ -233,15 +244,10 @@ export const useGameEvents = (blocks, points, table, isFocused) => {
       case 'revealCards': {
         if (blocks.openCards.current) {
           const numberOfCards = params.cards.length
-          if (isFocused && table.isTableReady) {
-            if (numberOfCards === 5) {
-              AudioPlayer.playSound('river').catch()
-            } else if (numberOfCards === 4) {
-              AudioPlayer.playSound('turn').catch()
-            } else if (numberOfCards >= 0) {
-              AudioPlayer.playSound('flop').catch()
-            }
-          }
+
+          if (numberOfCards === 5) play('river')
+          else if (numberOfCards === 4) play('turn')
+          else if (numberOfCards >= 0) play('flop')
 
           blocks.openCards.current.open(0, params.cards)
         }
