@@ -8,14 +8,16 @@ const MAX_OPEN_TABLES = 3
 export const pokerTableMainActions = self => {
 
   const attachDataListeners = () => {
-    self.env.lobbyConnector.once('userOpenTableList', (tables) => {
-      if (tables && tables.length) {
-        tables.forEach(table => {
-          self.openTable(table.tableId, table.tournamentId, +table.serverId, table.lobbyId, table.gameType)
-        })
-      }
+    const autoLoadTables = (tables) => {
+      tables.forEach(table => {
+        self.openTable(table.tableId, table.tournamentId, +table.serverId, table.lobbyId, table.gameType, table.serverURL)
+      })
       self.env.lobbyConnector.emit('openGameTables')
-    })
+    }
+
+    self.env.lobbyConnector
+      .once('userOpenTableList', autoLoadTables)
+      .on('userTourneyTableList', autoLoadTables)
   }
 
   const getUserOpenTableList = () => {
@@ -40,12 +42,13 @@ export const pokerTableMainActions = self => {
     serverId: number,
     lobbyId: number,
     gameType: number,
+    serverURL?: string,
   ) {
     const existingTable = self.OpenTables.find(table => table.roomId === roomId)
     if (!existingTable && self.canJoinTable) {
       self.addNewTable()
       self.OpenTables[self.OpenTables.length - 1]
-        .setInitialData(roomId, tournamentId, serverId, lobbyId, gameType)
+        .setInitialData(roomId, tournamentId, serverId, lobbyId, gameType, serverURL)
     }
   })
 

@@ -119,6 +119,7 @@ const getTableChips = res => {
 }
 
 function getInitData(this: TableConnector, response, gameType) {
+  if (!response) return true
   const gameInitResponse = gameInitData(response)
   const seatInfo = util.getSeatInfo(response.spectators)
   const potInfo = getPotInfo(response)
