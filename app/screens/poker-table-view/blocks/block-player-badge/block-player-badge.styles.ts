@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
     height: containerHeight,
     width: containerWidth,
     borderRadius: 4 * Device.tableScale,
-    opacity: 0.85,
+    opacity: 1,
   },
   BadgeContainer: {
     alignItems: 'center',
@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
   },
 
   BadgeMoney: {
-    color: colors.palette.yellow8D,
+    color: colors.palette.yellow0B,
     fontSize: 12 * Device.tableScale,
     lineHeight: 14 * Device.tableScale,
   },
