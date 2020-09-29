@@ -1,14 +1,15 @@
 import * as util from '../../utils/util-functions'
 
 function getFlipCardsDetails(response) {
-  if (!response || !response.flipPlayerCards) return {}
+  if (!response || !response.flipPlayerCards) return { cards: [] }
 
-  return Object.values(response.flipPlayerCards).map((user: any) => {
+  const cards = Object.values(response.flipPlayerCards).map((user: any) => {
     return {
-      cards: util.splitCardsUtil(user.playersCards),
+      userCards: util.splitCardsUtil(user.playersCards),
       seatId: Number(user.tableIndex),
     }
   })
+  return { cards }
 }
 
 export default {

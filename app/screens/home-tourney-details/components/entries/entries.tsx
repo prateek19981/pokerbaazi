@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { FlatList, Image, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -13,7 +13,23 @@ export interface EntriesScreenProps {}
 
 export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() => {
   const store = useStores()
+  const auth = store.AuthDetails
+  const userName = auth.userNickname
   const playerEntriesList = store.HomeTourneysDetails.playerEntriesList
+  let isElementFound = false
+  let selectedItem
+
+  useEffect(() => {
+
+    playerEntriesList.map(element => {
+
+      if (element.userName === userName) {
+        selectedItem = element
+        isElementFound = true
+      }
+    })
+
+  })
 
   const renderItem = useCallback(item => {
     return (
@@ -49,6 +65,24 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
     )
   }
 
+  const renderFooter = () => {
+    // eslint-disable-next-line no-unused-expressions
+    <View style={styles.ItemContainer}>
+      <CardView style={styles.CardContainer}>
+        <View style={styles.FistItemRowContent}>
+          <Text style={styles.TextParagraph}>{selectedItem.rank}</Text>
+        </View>
+        <View style={styles.SecondItemRowContent}>
+          <Text style={styles.TextPrimary}>{selectedItem.userName || `${'User'} ${selectedItem.rank}`} </Text>
+        </View>
+        <View style={styles.ThirdItemRowContent}>
+          <Image source={gamesChipIcon} style={styles.GamesChipIconStyle} />
+          <Text style={styles.TextPrimaryBlack}>{getMoneyValue(selectedItem.walletAmount)}</Text>
+        </View>
+      </CardView>
+    </View>
+  }
+
   return (
     <View style={styles.Container}>
       <FlatList
@@ -63,6 +97,8 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
           </View>
         }
       />
+      {isElementFound && renderFooter()}
+
     </View>
   )
 })

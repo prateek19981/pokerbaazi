@@ -1,10 +1,5 @@
 import { flow, getParent, Instance, types } from 'mobx-state-tree'
-import { PokerTableViewRoomConfigModel } from './poker-table-view-room-config'
-import { PokerTableViewUserProfitDetailsModel } from './poker-table-view-user-profit-details'
-import { PokerTableViewUserGameStatisticsDetailsModel } from './poker-table-view-user-game-statistics'
 import { PokerTableViewTourneyMessageDetailsModel } from './poker-table-view-tourney-message-details'
-import { PokerTableViewSitOutDetailsModel } from './poker-table-view-sit-out-details'
-import { PokerTableViewAnimationEventModel } from './poker-table-view-animation-event'
 import * as TABLE_METHODS from './poker-table-view-methods'
 import { TableConnector } from '@services'
 import EventEmitter from 'events'
@@ -43,7 +38,7 @@ const pokerTableViewActions = self => {
       self.lobbyId,
     )
     const tableConnectorId = tableConnector ? tableConnector.getId() : null
-    self.setupResponseHandler()
+    self.setupResponseHandler(tableConnector)
     const socket = yield tableConnector.getSocket()
     yield tableConnector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
     self.isConnected = socket.connected
@@ -59,7 +54,7 @@ const pokerTableViewActions = self => {
   })
 
   const setConnected = (isConnected: boolean) => {
-    self.isConnected = isConnected
+    if (self.isConnected !== isConnected) { self.isConnected = isConnected }
   }
 
   const onLeaveSeat = data => {
@@ -87,9 +82,9 @@ const pokerTableViewActions = self => {
     }
   }
 
-  const setupResponseHandler = () => {
-    tableConnector = self.tableConnector
+  const setupResponseHandler = (tableConnector) => {
     self.getEventEmitter()
+
     TABLE_METHODS.events.map((event: string) => {
       tableConnector.on(event, data => {
         self.populateFieldsFromResponse(event, data)
@@ -98,16 +93,9 @@ const pokerTableViewActions = self => {
 
     tableConnector.on('leaveSeat', self.onLeaveSeat)
     tableConnector.on('userJoinGame', self.onJoinSeat)
-
-    tableConnector.on('disconnect', () => {
-      self.isConnected && self.setConnected(false)
-    })
-    tableConnector.on('connected', () => {
-      !self.isConnected && self.setConnected(true)
-    })
-    tableConnector.on('reconnect', () => {
-      self.reInitialize()
-    })
+    tableConnector.on('disconnect', () => self.setConnected(false))
+    tableConnector.on('connected', () => self.setConnected(true))
+    tableConnector.on('reconnect', () => self.reInitialize())
   }
 
   const joinWaitingList = flow(function*(room: object, session: string, add: boolean) {
@@ -157,13 +145,13 @@ const pokerTableViewActions = self => {
     yield tableConnector.setRunItTwice(self.roomId, runItTwice, self.gameType)
   })
 
-  const setWaitForBigBlindState = flow(function*(isAutoPost: boolean, status: string, seatId: number) {
+  const setWaitForBigBlindState = flow(function*(isAutoPost: boolean, status: boolean) {
     yield tableConnector.setWaitForBigBlindState(
       self.roomId,
       self.tournamentId,
       self.serverId,
       status,
-      seatId,
+      self.seatId,
       isAutoPost,
       self.gameType,
     )
@@ -253,8 +241,8 @@ const pokerTableViewActions = self => {
     yield tableConnector.setAutoReBuy(self.roomId, seatId, self.gameType)
   })
 
-  const setWaitForBigBlindTurn = flow(function*(seatId) {
-    yield tableConnector.setWaitForBigBlindTurn(self.roomId, seatId, self.gameType)
+  const setWaitForBigBlindTurn = flow(function*(bbTarget) {
+    yield tableConnector.setWaitForBigBlindTurn(self.roomId, bbTarget, self.gameType)
   })
 
   const getSimilarTable = flow(function*() {
@@ -326,7 +314,7 @@ const pokerTableViewActions = self => {
   }
 
   const getEventEmitter = () => {
-    if (self.tableConnector.listeners('lastUserTurnDetails').length === 0) {
+    if (self.tableConnector && self.tableConnector.listeners('lastUserTurnDetails').length === 0) {
       const eventHandler = data => {
         data.timestamp = new Date().getTime()
         if (self.shouldQueueEvents || !self.isTableReady || !self.isSeatInfoReceived) {
@@ -452,13 +440,17 @@ const pokerTableViews = self => ({
     return null
   },
 
+  get isTableActive() {
+    return self.rootStore && self.rootStore.PokerTableMain && self.rootStore.PokerTableMain.getActiveTable() === self
+  },
+
   get isTableReady() {
     return self.isConnected && self.isInitialized && self.isDomReady
   },
 
-  get tableEventEmitter() {
-    return self.getEventEmitter()
-  },
+  // get tableEventEmitter() {
+  //   return self.getEventEmitter()
+  // },
 
   get tableTabCards() {
     return self.userCards

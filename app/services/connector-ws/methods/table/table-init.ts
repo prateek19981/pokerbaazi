@@ -43,7 +43,7 @@ const gameInitData = response => {
   res.seatId = response.tableIndex
   res.isSeated = response.playerInGame
   res.isPlaying = response.playing
-  res.dealerSeatId = util.getDealer(response.spectators.details)
+  res.dealerSeatId = util.getDealerSeatId(response.spectators.details)
   res.gameId = response.tournamentId
   res.playerNotes = response.players
   res.bigBlind = response.bigBlind
@@ -95,7 +95,8 @@ const getStaticBackCards = (res, gameType) => {
 
   const backCards = []
   for (const value in Object.values(res)) {
-    if (Number(res[value].status) === 0) {
+    const user = res[value]
+    if (Number(user.status) === 0 && !user.userFold && !user.isSitOut) {
       backCards.push(Number(res[value].tableIndex))
     }
   }

@@ -1,9 +1,9 @@
 import * as React from 'react'
 import { useEffect, useRef, useState } from 'react'
-import { InteractionManager, View, FlatList } from 'react-native'
+import { FlatList, View } from 'react-native'
 
 import { observer } from 'mobx-react-lite'
-import { InternetError, LoadProgress, ScreenHeader } from '../../components'
+import { ScreenHeader } from '../../components'
 
 import { styles } from './home-tourneys.styles'
 
@@ -11,8 +11,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { Device } from '@utils'
 
 import { useStores } from '@models'
-import { prop } from 'ramda'
-import { ListItem, MainTourneysList } from '../home-tourneys/components'
+import { ListItem } from '../home-tourneys/components'
 import { useNavigation } from '@react-navigation/native'
 
 const Tab = createMaterialTopTabNavigator()
@@ -68,18 +67,12 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
   }
 
   useEffect(() => {
-    return () => {
-      tourney.clearData()
-    }
-  }, [tourney])
-
-  useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(async () => {
-      console.log(tourney.satelliteTourneyList)
-    })
+    // const task = InteractionManager.runAfterInteractions(async () => {
+    //   console.log(tourney.satelliteTourneyList)
+    // })
 
     return () => {
-      task.cancel()
+      // task.cancel()
       if (unsubscribe.current) {
         unsubscribe.current()
       }
@@ -117,7 +110,7 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
 
         data={satelliteTourneyList}
         renderItem={ _renderListItem}
-
+        keyExtractor={(item, index) => index.toString()}
       />
     </View>
   )

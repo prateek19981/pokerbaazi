@@ -53,6 +53,8 @@ const getServerId = serverId => {
 export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item } = props.route.params
 
+  // console.log(item)
+
   const navigation = useNavigation()
   const store = useStores()
   const unsubscribe = useRef(null)
@@ -63,11 +65,12 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const buttonDetails = Presets[status] && Presets[status]
 
+  // console.log(MainTourneyDetails.satelliteTourneyCount)
   useEffect(() => {
     return () => {
       MainTourneyDetails.clearData()
     }
-  }, [MainTourneyDetails])
+  }, [])
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
@@ -110,7 +113,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
               <TouchableOpacity
                 activeOpacity={buttonActiveOpacity}
                 style={styles.ButtonTriggerTable}
-                onPress={() => navigation.navigate('HomeTourneyDetailsModal')}
+                onPress={() => navigation.navigate('HomeTourneyDetailsModal', { item: item })}
               >
                 <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
                 <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />

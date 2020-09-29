@@ -1,7 +1,43 @@
-import { applySnapshot, flow, getSnapshot, Instance, types } from 'mobx-state-tree'
+import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 // import { Tourneys } from '../tourneys'
 
+const initialState = {
+  isLoading: false,
+  description: '',
+  prizeAmount: 0,
+  reEntries: 0,
+  status: 0,
+  buyIn: 0,
+  startingStake: 0,
+  averageStake: 0,
+  smallestStake: 0,
+  largestStake: 0,
+  breakIn: 0,
+  isRegistrationDone: true,
+  currentLevel: '',
+  lateRegEndTime: 0,
+  regStartTime: '',
+  regButtonType: 0,
+  satelliteTourneyCount: 0,
+  isRegistered: false,
+  tourneyStartTime: '',
+  isUserRegistered: false,
+  lateRegEndLevel: 0,
+  rebuyInCount: 0,
+  rebuyEndLevel: 0,
+  addonAvailable: false,
+  lateRegAvailable: false,
+  nextLevelIn: 0,
+  tourneyStatus: 0,
+  tourneyName: '',
+  paidPlayers: 0,
+  nextLevel: '',
+  entrants: 0,
+  isBounty: false,
+  playersEliminated: 0,
+  bountyCollected: 0,
+}
 export const ParentTourneyModel = types.model('ParentTourney').props({
   tourneyPlayerCount: types.number,
   tourneyWinAmount: types.number,
@@ -52,8 +88,6 @@ export const WinnerListModel = types.model('WinnerList').props({
   winAmount: types.string,
 })
 
-let initialState
-
 export const HomeTourneysDetailsModel = types
   .model('MainTourneyDetails')
   .extend(withEnvironment)
@@ -66,41 +100,7 @@ export const HomeTourneysDetailsModel = types
     parentTourneyDetails: types.optional(types.array(ParentTourneyModel), []),
     winnerList: types.optional(types.maybeNull(types.array(WinnerListModel)), []),
   })
-  .volatile(self => ({
-    isLoading: false,
-    description: '',
-    prizeAmount: 0,
-    reEntries: 0,
-    status: 0,
-    buyIn: 0,
-    startingStake: 0,
-    averageStake: 0,
-    smallestStake: 0,
-    largestStake: 0,
-    breakIn: 0,
-    currentLevel: '',
-    lateRegEndTime: 0,
-    regStartTime: '',
-    regButtonType: 0,
-    satelliteTourneyCount: 0,
-    isRegistered: false,
-    tourneyStartTime: '',
-    isUserRegistered: false,
-    lateRegEndLevel: 0,
-    rebuyInCount: 0,
-    rebuyEndLevel: 0,
-    addonAvailable: false,
-    lateRegAvailable: false,
-    nextLevelIn: 0,
-    tourneyStatus: 0,
-    tourneyName: '',
-    paidPlayers: 0,
-    nextLevel: '',
-    entrants: 0,
-    isBounty: false,
-    playersEliminated: 0,
-    bountyCollected: 0,
-  }))
+  .volatile(self => (initialState))
   .actions(self => ({
     setData(data) {
       data &&
@@ -115,15 +115,13 @@ export const HomeTourneysDetailsModel = types
     },
     setRegStatus(data) {
       self.isRegistered = data.isRegistered
+      self.isRegistrationDone = false
     },
 
     afterCreate() {
-      initialState = getSnapshot(self)
+      // initialState = getSnapshot(self)
     },
 
-    clearData() {
-      applySnapshot(self, initialState)
-    },
   }))
   .actions(self => ({
     subscribe: flow(function*(tournamentId, serverId, gameType, serverURL) {
@@ -148,14 +146,26 @@ export const HomeTourneysDetailsModel = types
       yield tourneyConnector.getSocket()
       yield tourneyConnector.getDetails(tournamentId, serverId, gameType)
 
+      // console.log("1", tournamentId, serverId, serverURL)
+
       return unsubscribe
     }),
+
+    clearData() {
+      // console.log('cler data')
+      self.setData(initialState)
+      // self.satelliteTourneyCount = 0
+    },
 
     setTourneyRegistration(action, tournamentId, serverId, gameType, serverURL) {
       const tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverURL)
 
+      self.isRegistrationDone = true
+
       const tourneyRegListener = data => {
         self.setRegStatus(data)
+        // console.log("reg data", data)
+
       }
 
       tourneyConnector.once('tourneyRegStatus', tourneyRegListener)

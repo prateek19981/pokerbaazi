@@ -1,3 +1,5 @@
+import { moderateScale } from 'react-native-size-matters'
+
 export const formatCurrency = (amount: number) => {
   return String(amount).replace(/(\d)(?=(\d\d)+\d$)/g, '$1,')
 }
@@ -66,3 +68,5 @@ export const getTime = (timestamp) => {
   }
   return `${hours}:${minutes}`
 }
+
+export const normalizeText = (number, factor = 0.25) => moderateScale(number, factor)

@@ -13,6 +13,7 @@ const getNumberOfCards = (gameType: number) => {
 
 const getSeatIndices = res => {
   const indices = []
+
   for (const values in Object.values(res.details)) {
     if (res.details[values].status === 0) {
       indices.push(Number(res.details[values].tableIndex))
@@ -25,7 +26,7 @@ function getInitData(response) {
   if (!response) return {}
 
   const res: any = {}
-  res.dealerSeatId = util.getDealer(response.details)
+  res.dealerSeatId = util.getDealerSeatId(response.details)
 
   if (response.details) {
     for (const values in Object.values(response.details)) {
