@@ -8,7 +8,7 @@ const MAX_OPEN_TABLES = 3
 export const pokerTableMainActions = self => {
 
   const checkTableConnections = flow(function*() {
-    self.OpenTables.forEach(async table => { table.initialize() })
+    self.OpenTables.forEach(async table => table.initialize())
   })
 
   const addNewTable = () => {
@@ -26,7 +26,13 @@ export const pokerTableMainActions = self => {
     lobbyId: number,
     gameType: number,
   ) {
-    const existingTable = self.OpenTables.find(table => table.roomId === roomId)
+    const existingTable = self.OpenTables.find((table) =>
+      table.roomId === roomId &&
+      table.tournamentId === tournamentId &&
+      table.serverId === serverId &&
+      table.lobbyId === lobbyId &&
+      table.gameType === gameType
+    )
     if (!existingTable && self.canJoinTable) {
       self.addNewTable()
       self.OpenTables[self.OpenTables.length - 1]
