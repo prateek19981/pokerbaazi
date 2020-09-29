@@ -21,7 +21,9 @@ module.exports = api => {
     aliases['@react-native-firebase/messaging'] = './typings/firebase.d.ts'
     aliases['react-native-code-push'] = './typings/react-native-code-push.d.ts'
     aliases['react-native-fs'] = './typings/react-native-fs.d.ts'
-  }
+    aliases['react-native-sound'] = './typings/react-native-sound.d'
+    aliases['react-native-video'] = './typings/react-native-video.d'
+  } 
 
   const plugins = [
     ['@babel/plugin-proposal-decorators', { legacy: true }],
@@ -29,9 +31,9 @@ module.exports = api => {
     ['module-resolver', { alias: aliases }],
   ]
 
-  if (!config.IS_DEV) {
-    plugins.push(['transform-remove-console'])
-  }
+  // if (!config.IS_DEV) {
+  //   plugins.push(['transform-remove-console'])
+  // }
 
   return {
     presets: ['module:metro-react-native-babel-preset'],

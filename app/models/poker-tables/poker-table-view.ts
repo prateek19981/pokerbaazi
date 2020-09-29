@@ -38,7 +38,7 @@ const pokerTableViewActions = self => {
       self.lobbyId,
     )
     const tableConnectorId = tableConnector ? tableConnector.getId() : null
-    self.setupResponseHandler()
+    self.setupResponseHandler(tableConnector)
     const socket = yield tableConnector.getSocket()
     yield tableConnector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
     self.isConnected = socket.connected
@@ -82,8 +82,7 @@ const pokerTableViewActions = self => {
     }
   }
 
-  const setupResponseHandler = () => {
-    const tableConnector = self.tableConnector
+  const setupResponseHandler = (tableConnector) => {
     self.getEventEmitter()
 
     TABLE_METHODS.events.map((event: string) => {
@@ -442,16 +441,16 @@ const pokerTableViews = self => ({
   },
 
   get isTableActive() {
-    return self.rootStore.PokerTableMain.getActiveTable() === self
+    return self.rootStore && self.rootStore.PokerTableMain && self.rootStore.PokerTableMain.getActiveTable() === self
   },
 
   get isTableReady() {
     return self.isConnected && self.isInitialized && self.isDomReady
   },
 
-  get tableEventEmitter() {
-    return self.getEventEmitter()
-  },
+  // get tableEventEmitter() {
+  //   return self.getEventEmitter()
+  // },
 
   get tableTabCards() {
     return self.userCards

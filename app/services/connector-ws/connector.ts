@@ -141,6 +141,7 @@ export const animationEvents = [
   'userJoinGame',
   'openCards',
   'showRebuy',
+  'flipCardAction'
 ]
 
 abstract class BaseConnector extends EventEmitter.EventEmitter {

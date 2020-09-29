@@ -17,6 +17,12 @@ export const useGameEvents = (blocks, points, table) => {
     // console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
 
     switch (event) {
+      case 'flipCardAction': {
+
+        blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
+        break
+
+      }
 
       case 'seatInfo': {
 
@@ -96,6 +102,7 @@ export const useGameEvents = (blocks, points, table) => {
         const status = getCaption(params.status)
         blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, status)
         blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
+        blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, status)
         break
 
       }
