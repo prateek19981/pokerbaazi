@@ -76,7 +76,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
         source={{ uri: 'http://d23dyxeqlo5psv.cloudfront.net/big_buck_bunny.mp4' }}
       />
     </UseCase>
- 
+
     <UseCase text="Should support horizontal sliders" style={styles.HorizontalSliders}>
       <RangeSlider
         activeColor={colors.palette.blue}

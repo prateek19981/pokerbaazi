@@ -49,14 +49,14 @@ const playSound = async (id: string): Promise<Audio.Sound | Sound | void> => {
       } else {
         const sound = new Sound(assets[id], (error) => {
           if (error) {
-            console.log('[Sound] failed to load the sound', error);
-            return;
+            console.log('[Sound] failed to load the sound', error)
+            return
           }
           sound.play()
         })
         return sound
       }
-      
+
     } else {
       console.error('Audio was not found: ', id)
     }
