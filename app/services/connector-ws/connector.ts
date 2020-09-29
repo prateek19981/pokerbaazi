@@ -9,6 +9,7 @@ import lobbyGetRegisteredTourneyList from './methods/lobby/lobby-get-registered-
 import lobbyGetTableGroupList from './methods/lobby/lobby-get-table-group-list'
 import lobbyGetUserCashierDetails from './methods/lobby/lobby-get-user-cashier-details'
 import lobbyGetUserOpenTableList from './methods/lobby/lobby-get-user-open-table-list'
+import lobbyGetUserTourneyTableList from './methods/lobby/lobby-get-user-tourney-table-list'
 import lobbyRejoinTourneyTable from './methods/lobby/lobby-rejoin-tourney-table'
 import lobbyGetSimilarTable from './methods/lobby/lobby-get-similar-table'
 import lobbyRefreshCashGameList from './methods/lobby/lobby-refresh-cash-game-list'
@@ -290,6 +291,7 @@ export class LobbyConnector extends BaseConnector {
       lobbyUpdateGameSettings,
       lobbyTourneyRefreshList,
       lobbyGetUserOpenTableList,
+      lobbyGetUserTourneyTableList,
       lobbyLogout,
     ]
   }
@@ -313,7 +315,7 @@ export class LobbyConnector extends BaseConnector {
     return this._tableConnectors.get(tableKeyHash)
   }
 
-  getTableConnector = (roomId, tournamentId, serverId, lobbyId) => {
+  getTableConnector = (roomId, tournamentId, serverId, lobbyId, serverURL) => {
     const tableKeyHash = hash(`table-${roomId}-${tournamentId}-${serverId}-${lobbyId}`)
     if (this._tableConnectors.get(tableKeyHash)) {
       return this._tableConnectors.get(tableKeyHash)
@@ -324,7 +326,7 @@ export class LobbyConnector extends BaseConnector {
     }
 
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    const connector = new TableConnector(this.getConfig(), this, roomId, tournamentId, serverId, lobbyId)
+    const connector = new TableConnector(this.getConfig(), this, roomId, tournamentId, serverId, lobbyId, serverURL)
     this._tableConnectors.set(connector.getId(), connector)
     return connector
   }
@@ -421,14 +423,17 @@ export class TableConnector extends BaseConnector {
   private readonly _tournamentId: string
   private readonly _serverId: string
   private readonly _lobbyId: number
+  private readonly _serverURL: string
 
-  constructor(config, lobbyConnector, roomId, tournamentId, serverId, lobbyId) {
+  constructor(config, lobbyConnector, roomId, tournamentId, serverId, lobbyId, serverURL?) {
     super(config)
     this._lobbyConnector = lobbyConnector
     this._roomId = roomId
     this._tournamentId = tournamentId
     this._serverId = serverId
     this._lobbyId = lobbyId
+    this._serverURL = serverURL
+    console.log('constructor', roomId, tournamentId, serverId, lobbyId, serverURL)
   }
 
   getLobbyConnector(): LobbyConnector {
@@ -477,8 +482,9 @@ export class TableConnector extends BaseConnector {
       ...SOCKET_PARAMS,
       query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID },
     }
-    const url =
-      config.OLD_TABLE +
+    const url = this._serverURL
+      ? 'wss://' + this._serverURL + '/ws/' + `${this._serverId}:${this._tournamentId}T${this._roomId}`
+      : config.OLD_TABLE +
       '/ws/' +
       (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tournamentId}T${this._roomId}`)
     return this.openSocket(url, params)

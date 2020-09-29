@@ -35,7 +35,7 @@ const setupInitialData = data => {
     },
     PokerTableMain: {
       ...data.PokerTableMain,
-      OpenTables: data.PokerTableMain.OpenTables.filter(table => table.roomId),
+      OpenTables: [],
     },
     PokerModals: {},
   }
