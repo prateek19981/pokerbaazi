@@ -91,19 +91,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useEffect(() => {
 
     (async () => {
-      await store.PokerTableMain.openTable(roomId, tournamentId, serverId, lobbyId, gameType)
-
-      // requestAnimationFrame(() => {
-      //   store.PokerTableMain.openTablesCount > 1 &&
-      //     navigation.navigate(`Table-${store.PokerTableMain.openTablesCount - 1}`)
-      // })
-
+      try {
+        await store.PokerTableMain.openTable(roomId, tournamentId, serverId, lobbyId, gameType)
+      } catch (err) {
+        console.warn('Error opening table: ', err)
+      }
     })()
 
     return () => {
       store.PokerTableMain.activeTable && store.PokerTableMain.activeTable.setShouldQueueEvents(true)
-      // store.PokerTableMain.resetGameTables()
     }
+
   }, [])
 
   return (

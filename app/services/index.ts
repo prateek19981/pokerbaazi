@@ -1,5 +1,5 @@
 export * from './api'
-export * from './connector-sfs'
+// export * from './connector-sfs'
 export * from './connector-ws'
 export * from './fcm'
 export * from './notification'

@@ -69,7 +69,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   useEffect(() => {
     if (!ready) {
 
-      points.initialize(8, 500)
+      points.initialize(8, 2, 500)
       points.shiftSeats(0, 0, 0)
       points.shiftPoint(0, points.timing[0])
       points.shiftPoint(1, points.winner[0])
@@ -228,8 +228,8 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
         <BlockDealCards
           points={points}
-          numberOfSeats={numberOfSeats}
-          numberOfCards={numberOfCards}
+          // numberOfSeats={numberOfSeats}
+          // numberOfCards={numberOfCards}
           ref={ref => (dealCardsRef = ref)}
         />
         <BlockMoveChips

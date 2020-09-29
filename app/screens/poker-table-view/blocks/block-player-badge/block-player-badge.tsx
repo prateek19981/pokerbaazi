@@ -87,7 +87,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     const status = {
       opacity: Animated.multiply(isVisibleAction, sitOut).interpolate({
         inputRange: [0, 1],
-        outputRange: [0.85, 0.5],
+        outputRange: [1, 0.5],
         extrapolate: 'clamp',
       })
     }
