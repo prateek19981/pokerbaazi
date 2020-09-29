@@ -4,7 +4,7 @@ import { Button } from 'react-native-elements'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { colors } from '@theme'
-import { CardView, LottieView, PieChart, RangeSlider } from '@components'
+import { CardView, LottieView, PieChart, Video, RangeSlider } from '@components'
 import { AudioPlayer } from '@utils'
 
 import WheelLottie from './assets/lottie.json'
@@ -64,6 +64,19 @@ storiesOf('Poker Story', module).add('All Components', () => (
         <Button title="Win" onPress={() => AudioPlayer.playSound('win')} containerStyle={styles.AudioButton} />
       </View>
     </UseCase>
+    <UseCase text="Video play">
+      <Video
+        rate={1.0}
+        volume={1.0}
+        isMuted={false}
+        resizeMode="cover"
+        shouldPlay
+        isLooping
+        style={{ width: 300, height: 300 }}
+        source={{ uri: 'http://d23dyxeqlo5psv.cloudfront.net/big_buck_bunny.mp4' }}
+      />
+    </UseCase>
+ 
     <UseCase text="Should support horizontal sliders" style={styles.HorizontalSliders}>
       <RangeSlider
         activeColor={colors.palette.blue}

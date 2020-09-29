@@ -1,6 +1,7 @@
 import { Audio } from 'expo-av'
 import { Asset } from 'expo-asset'
-import { Device } from '../utils/device'
+import Sound from 'react-native-sound'
+import config from "@config"
 
 const assets: { [name: string]: Promise<void> | Asset } = {}
 const sounds: Audio.Sound[] = []
@@ -37,13 +38,25 @@ const loadSounds = async (sounds: { [sound: string]: string | number }) => {
   await Promise.all(keys.map(id => loadSound(id, sounds[id])))
 }
 
-const playSound = async (id: string): Promise<Audio.Sound | void> => {
+const playSound = async (id: string): Promise<Audio.Sound | Sound | void> => {
   try {
     if (assets[id]) {
-      const sound: Audio.Sound = new Audio.Sound()
-      await sound.loadAsync(assets[id] as Asset, { shouldPlay: true })
-      sounds.push(sound)
-      return sound
+      if (config.IS_DEV) {
+        const sound: Audio.Sound = new Audio.Sound()
+        await sound.loadAsync(assets[id] as Asset, { shouldPlay: true })
+        sounds.push(sound)
+        return sound
+      } else {
+        const sound = new Sound(assets[id], (error) => {
+          if (error) {
+            console.log('[Sound] failed to load the sound', error);
+            return;
+          }
+          sound.play()
+        })
+        return sound
+      }
+      
     } else {
       console.error('Audio was not found: ', id)
     }
@@ -68,17 +81,9 @@ export const initSounds = async () => {
   })
 }
 
-// This is a temporary fix for crashed on Android
-// See https://moonshinetechnology.atlassian.net/browse/PB-1419
-// See https://github.com/expo/expo/issues/5376
-export const AudioPlayer = Device.isIOS ? {
+export const AudioPlayer = {
   loadSound,
   unloadSounds,
   loadSounds,
   playSound,
-} : {
-  loadSound: async () => {},
-  unloadSounds: async () => {},
-  loadSounds: async () => new Promise((resolve) => { resolve(null) }),
-  playSound: async () => {},
 }
