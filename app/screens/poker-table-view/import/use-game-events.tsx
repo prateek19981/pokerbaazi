@@ -102,6 +102,7 @@ export const useGameEvents = (blocks, points, table) => {
         const status = getCaption(params.status)
         blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, status)
         blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
+        blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, status)
         break
 
       }

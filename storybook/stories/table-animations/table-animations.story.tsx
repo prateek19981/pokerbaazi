@@ -42,8 +42,8 @@ const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
 const seatIds = [3, 5, 0, 6, 1, 4, 7]
 const users = seatIds.map((seatId) => Object.assign({}, userInfo, { seatId }))
 
-const statuses = ['sitOut', 'disconnected', 'WaitForBB', 'none']
-const turns = ['call', 'check', 'fold', 'raise', 'allin', 'extraTime', 'disconnectTime', 'waitingForBlind', 'none']
+const statuses = ['sitOut', 'none']
+const turns = ['call', 'check', 'fold', 'raise', 'allin', 'extraTime', 'disconnected', 'WaitForBB', 'none']
 
 const numberOfSeats = 8
 const numberOfCards = 2
@@ -141,7 +141,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     playerBadgeRef.current.init(time, users)
   }
 
-  const onChangeStatus = (time, seatId) => {
+  const onChangeStatus = (time) => {
+    const seatId = seatIds[Math.round(Math.random() * seatIds.length)]
+
     const index = statuses.findIndex(el => el === self.status)
 
     if (index !== -1) {
@@ -156,7 +158,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     }
   }
 
-  const onChangeTurn = (time, seatId) => {
+  const onChangeTurn = (time) => {
+    const seatId = seatIds[Math.round(Math.random() * seatIds.length)]
+
     const index = turns.findIndex(el => el === self.turn)
 
     if (index !== -1) {
@@ -443,7 +447,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               titleStyle={styles.TableButtonTitle}
               buttonStyle={styles.Button}
               onPress={() => chipRef.current.updatePotsAmounts(0,
-                Array(6).fill(0).map(() => Math.round(Math.random() * 1000))
+                Array(14).fill(0).map(() => Math.round(Math.random() * 1000))
               )}
               containerStyle={styles.ButtonContainer}
             />
