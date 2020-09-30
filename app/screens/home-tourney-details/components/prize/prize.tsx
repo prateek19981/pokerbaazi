@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { FlatList, Image, Text, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { observer } from 'mobx-react-lite'
@@ -37,12 +37,30 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   const winnerList = store.HomeTourneysDetails.winnerList
 
   const prizeAmount = store.HomeTourneysDetails.prizeAmount
-
+  const auth = store.AuthDetails
+  const userName = auth.userNickname
   const isWinnerList = !!winnerList && !!winnerList.length
   const list = isWinnerList ? winnerList : prizeList
   const isAllItemsVisible = list && list.length < 6
 
+  let isElementFound = false
+  let selectedItem = {}
+
+
+
+  useEffect(() => {
+
+    winnerList.map(element => {
+      if (element.playerName === userName) {
+        selectedItem = element
+        isElementFound = true
+      }
+    })
+
+  })
+
   const renderItem = useCallback(
+
     item => {
       const { position, title, money, percents } = getItemData(item, isWinnerList)
 
@@ -116,10 +134,10 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   const renderListFooter = () => {
     const lastItem = last(list)
 
-    if (!lastItem || isAllItemsVisible) {
+    if (!isElementFound || isAllItemsVisible) {
       return undefined
     }
-    const { position, title, money, percents } = getItemData(lastItem, isWinnerList)
+    const { position, title, money, percents } = getItemData(selectedItem, isWinnerList)
 
     return (
       <View style={styles.ListFooterContainer}>

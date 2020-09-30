@@ -29,6 +29,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
     const customProps = Presets[preset]
     const [enabled, setEnabled] = useState(true)
 
+    const [info , showInfo] = useState(false)
     const enable = () => setEnabled(true)
 
     const disable = () => setEnabled(false)
@@ -40,6 +41,13 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
       }
     })
 
+    const setInfo = () => {
+      if (info) {
+        showInfo(false)
+      } else {
+        showInfo(true)
+      }
+    }
     const _onViewTapped = useCallback(() => {
       !!onViewTapped && onViewTapped(preset)
     }, [onViewTapped, preset])
@@ -64,10 +72,10 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
       <CardView
         shadowRatio={2}
         style={[styles.Container, { backgroundColor: customProps.backgroundColor }]}
-        onPress={_onViewTapped}
         isShowAnimation={true}
+        onPress={_onViewTapped}
       >
-        {toolTip && enabled && (
+        {info && enabled && (
           <CardView style={[styles.ToolTip, (!showImage && styles.ToolTipCorrection)]}>
             <Text style={styles.ToolTipText}>{customProps.tooolTipText}</Text>
             <View style={styles.Triangle}/>
@@ -76,6 +84,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
         <TouchableOpacity
           activeOpacity={activeOpacityBtn}
           disabled={!enabled}
+          onPress={() => setInfo()}
           style={[styles.ToolTipIconContainer, (!showImage && styles.ToolTipIconContainerCorrection)]}
           hitSlop={styles.HitSlop}
         >
@@ -135,7 +144,6 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
             <View style={styles.EyeButton}>
               <TouchableOpacity
                 activeOpacity={activeOpacityBtn}
-                onPress={(_onViewTapped)}
               >
                 <View style={styles.IconContainer}>
                   <Icon name={'eye-blink-icon'} size={16} color={colors.palette.white}/>
