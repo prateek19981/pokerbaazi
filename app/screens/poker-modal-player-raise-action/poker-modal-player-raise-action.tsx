@@ -7,7 +7,7 @@ import { PokerModalPlayerRaiseActionProps } from './poker-modal-player-raise-act
 import { useStores } from '@models'
 import { Button, Input } from 'react-native-elements'
 import { useObserver } from 'mobx-react-lite'
-import { Storage } from '@utils'
+import { AudioPlayer, Storage } from '@utils'
 
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> = memo(
   forwardRef((props, ref) => {
@@ -94,6 +94,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       }
 
       const onSliderValueChange = value => {
+        AudioPlayer.playSound('raiseBar').catch()
         setRaiseValue(getRaiseValueFromSliderValue(raiseData, value))
       }
 
