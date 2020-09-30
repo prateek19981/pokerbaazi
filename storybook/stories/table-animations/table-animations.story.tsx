@@ -206,21 +206,12 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     }])
   }
 
-  setTimeout(() => {
-    chipsBet(0)
-    userInit(0)
-    dealerShow(0, 5)
-  }
-  , 2000)
-
-  const startDealChip = () => {
-    let i = 0
-    const interval = setInterval(() => {
-      dealerShow(0, i)
-      i++
-      if (i === 8) clearInterval(interval)
-    }, 1500)
-  }
+  // setTimeout(() => {
+  //   chipsBet(0)
+  //   userInit(0)
+  //   dealerShow(0, 6)
+  // }
+  // , 2000)
 
   const chipsWin = (time) => {
     chipRef.current.winChips(time, [{
@@ -770,8 +761,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             <View style={styles.Column}>
               <Button
                 title="Dealer Show"
-                // onPress={() => dealerShow(0, Math.round(Math.random() * 7))}
-                onPress={startDealChip}
+                onPress={() => dealerShow(0, Math.round(Math.random() * 7))}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
