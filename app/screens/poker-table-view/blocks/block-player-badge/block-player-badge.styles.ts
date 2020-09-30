@@ -70,7 +70,7 @@ export const styles = StyleSheet.create({
   BudgeBlack: {
     position: 'absolute',
     backgroundColor: colors.palette.black50,
-    top: Device.tableHeight / 2 - (14 * Device.tableScale),
+    top: Device.tableHeight / 2 - (13 * Device.tableScale),
     left: Device.tableWidth / 2 - containerWidth / 2,
     width: containerWidth,
     alignItems: 'center',
@@ -87,7 +87,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.red45,
     borderRadius: 3 * Device.tableScale,
     paddingHorizontal: 0,
-    top: Device.tableHeight / 2 - (17 * Device.tableScale),
+    top: Device.tableHeight / 2 - (16 * Device.tableScale),
     left: Device.tableWidth / 2 - containerWidth / 2,
     zIndex: 1.3,
   },
