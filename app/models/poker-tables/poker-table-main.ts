@@ -130,7 +130,7 @@ const pokerTableMainViews = self => ({
     return self.openTables.find(table => table.identifier === self.activeTableId)
   },
   getTable(index) {
-    return self.openTables[index]
+    return self.openTables[index] || null
   },
 })
 

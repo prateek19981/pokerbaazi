@@ -232,9 +232,8 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
               outputRange: range.map(i => (i === index ? 1 : 0)),
             })
 
-        const table =
-          store.PokerTables.openTablesCount - 1 >= index && (store.PokerTables.getTable(index) || null)
-        const tableCards = table && table.userCards.length > 0 && table.userCards
+        const table = store.PokerTables.getTable(index)
+        const cards = table && table.userCards.length > 0 ? table.userCards : null
 
         return (
           <TouchableOpacity
@@ -264,9 +263,9 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
               </View>
             )}
 
-            {tableCards && table.isPlaying ? (
+            {cards && table.isPlaying ? (
               <View style={styles.TabCardsContainer}>
-                {tableCards.map(item => (
+                {cards.map(item => (
                   <IconCard key={item} card={item} style={styles.TabCards} />
                 ))}
               </View>
