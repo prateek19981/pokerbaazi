@@ -658,6 +658,7 @@ const pokerTableVolatile = self => ({
    * Seat id of user whose turn is there.
    */
   currentTurnSeatId: -2,
+
   /**
    * Messages details we get in between tournament games.
    */
