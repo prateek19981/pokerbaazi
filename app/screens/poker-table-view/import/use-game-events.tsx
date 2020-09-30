@@ -71,7 +71,7 @@ export const useGameEvents = (blocks, points, table) => {
           params.numberOfCards,
           userCards
         )
-        arraySeatIndices.forEach(() => play('cardsDeal'))
+        arraySeatIndices.forEach(() => setTimeout(() => play('cardsDeal'), 150))
         break
 
       }
