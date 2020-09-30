@@ -106,8 +106,8 @@ export const authActions = self => {
           self.loginError = ''
           self.isLoggedIn = true
           self.autoLogout = false
-          self.rootStore.PokerTableMain.attachDataListeners()
-          self.rootStore.PokerTableMain.getUserOpenTableList()
+          self.rootStore.PokerTables.attachDataListeners()
+          self.rootStore.PokerTables.getUserOpenTableList()
         }
       } else self.setLoginError('Login failed! Please try later.')
     } catch (err) {
@@ -184,7 +184,7 @@ export const authActions = self => {
       yield self.env.lobbyConnector.logout()
       if (result.kind === 'ok') {
         yield clearUserSessionData()
-        yield getParent<RootStore>(self).PokerTableMain.removeGameTables()
+        yield getParent<RootStore>(self).PokerTables.removeGameTables()
         getEnv(self).removeLobbyConnector()
       } else {
         self.setLoginError('error')
@@ -203,7 +203,7 @@ export const authActions = self => {
     self.autoLogout = true
 
     yield clearUserSessionData()
-    yield getParent<RootStore>(self).PokerTableMain.removeGameTables()
+    yield getParent<RootStore>(self).PokerTables.removeGameTables()
     getEnv(self).removeLobbyConnector()
   })
 

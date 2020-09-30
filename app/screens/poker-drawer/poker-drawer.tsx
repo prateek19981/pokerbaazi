@@ -27,7 +27,7 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   const { navigation } = props
   const store = useStores()
   const authDetails = store.AuthDetails
-  const table = store.PokerTableMain.activeTable
+  const table = store.PokerTables.activeTable
   const [isShowDropDown, triggerDropDown] = useState(false)
   const isTournament = false
   const isOFC = false
@@ -43,9 +43,9 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   }
 
   const cleanTableEventHandlers = () => {
-    const openTablesLength = store.PokerTableMain.openTablesCount
+    const openTablesLength = store.PokerTables.openTablesCount
     for (let i = 0; i < openTablesLength; i++) {
-      const table = store.PokerTableMain.getTable(i)
+      const table = store.PokerTables.getTable(i)
       table.cleanEventHandler()
       table.setDomReady(false)
     }
@@ -62,8 +62,8 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   const exitTableHandler = async () => {
     navigation.closeDrawer()
     requestAnimationFrame(async () => {
-      if (store.PokerTableMain.openTablesCount === 1) navigation.navigate('LobbyNavigator')
-      await store.PokerTableMain.exitTable()
+      if (store.PokerTables.openTablesCount === 1) navigation.navigate('LobbyNavigator')
+      await store.PokerTables.exitTable()
     })
   }
 

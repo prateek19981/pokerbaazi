@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, TouchableWithoutFeedback, View } from 'react-native'
 import { colors } from '@theme'
 import { RangeSlider, SwipeModal } from '@components'
@@ -7,7 +7,7 @@ import { PokerModalPlayerRaiseActionProps } from './poker-modal-player-raise-act
 import { useStores } from '@models'
 import { Button, Input } from 'react-native-elements'
 import { useObserver } from 'mobx-react-lite'
-import { AudioPlayer, Storage } from '@utils'
+import { AudioPlayer } from '@utils'
 
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> = memo(
   forwardRef((props, ref) => {
@@ -60,7 +60,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     return useObserver(() => {
       const { tableIndex, onCloseModal } = props
 
-      const gameTable = store.PokerTableMain.getTable(tableIndex)
+      const gameTable = store.PokerTables.getTable(tableIndex)
       const raiseStep = gameTable ? gameTable.bigBlind || 1 : 1
 
       const {

@@ -46,7 +46,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }
 
   const store = useStores()
-  const table = store.PokerTableMain.getTable(tableTabIndex)
+  const table = store.PokerTables.getTable(tableTabIndex)
   const {
     roomId,
     isConnected,
@@ -145,7 +145,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [isSeated])
 
   useFocusEffect(() => {
-    store.PokerTableMain.setActiveTable(table)
+    store.PokerTables.setActiveTable(table)
     table.setShouldQueueEvents(false)
   })
 

@@ -433,7 +433,7 @@ export class TableConnector extends BaseConnector {
     this._serverId = serverId
     this._lobbyId = lobbyId
     this._serverURL = serverURL
-    console.log('constructor', roomId, tournamentId, serverId, lobbyId, serverURL)
+    // console.log('constructor', roomId, tournamentId, serverId, lobbyId, serverURL)
   }
 
   getLobbyConnector(): LobbyConnector {

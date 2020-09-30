@@ -12,7 +12,7 @@ const rebuyModalDescription = 'You need to add more chips to the table in order 
 
 export const useGameModals = function(ready, index) {
   const store = useStores()
-  const table = store.PokerTableMain.getTable(index)
+  const table = store.PokerTables.getTable(index)
   const { isConnected, isInitialized, tableConnector, isSeated, isPlaying, seatInfoDataList } = table
 
   const actionData = useRef({

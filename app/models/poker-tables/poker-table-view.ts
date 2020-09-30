@@ -35,6 +35,7 @@ const pokerTableViewActions = self => {
 
   const initialize = flow(function*() {
     self.setupResponseHandler(connector)
+    self.getEventEmitter()
     const socket = yield connector.getSocket()
     yield connector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
     self.isConnected = socket.connected
@@ -81,8 +82,6 @@ const pokerTableViewActions = self => {
   }
 
   const setupResponseHandler = (connector) => {
-    self.getEventEmitter()
-
     TABLE_METHODS.events.map((event: string) => {
       connector.on(event, data => {
         self.populateFieldsFromResponse(event, data)
@@ -439,7 +438,7 @@ const pokerTableViews = self => ({
   },
 
   get isTableActive() {
-    return self.rootStore && self.rootStore.PokerTableMain && self.rootStore.PokerTableMain.getActiveTable() === self
+    return self.rootStore && self.rootStore.PokerTableMain && self.rootStore.PokerTables.getActiveTable() === self
   },
 
   get isTableReady() {

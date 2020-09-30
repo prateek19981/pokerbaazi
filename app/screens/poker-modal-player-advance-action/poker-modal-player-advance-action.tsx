@@ -1,9 +1,8 @@
-import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import { styles } from './poker-modal-player-advance-action.styles'
 import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
 import { useStores } from '@models'
-import { Button } from 'react-native-elements'
 import { CheckButtonGlow } from '@components'
 
 const ADVANCE_OPTIONS = {
@@ -19,7 +18,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   forwardRef((props, ref) => {
     const { tableIndex, onCloseModal } = props
     const store = useStores()
-    const table = store.PokerTableMain.openTablesCount > tableIndex && store.PokerTableMain.getTable(tableIndex)
+    const table = store.PokerTables.openTablesCount > tableIndex && store.PokerTables.getTable(tableIndex)
     const opacity = useRef(new Animated.Value(0)).current
     const [isHidden, setIsHidden] = useState(false)
     const advanceOptions = useRef(ADVANCE_OPTIONS).current

@@ -6,7 +6,7 @@ export const useGameEvents = (blocks, points, table) => {
   const timerRef = useRef(null)
 
   const play = useCallback((sound: string) => {
-    if (table.isTableReady && table.isTableActive) { console.log('Playing sound: ', sound, table.roomId) }
+    // if (table.isTableReady && table.isTableActive) { console.log('Playing sound: ', sound, table.roomId) }
     table.isTableReady && table.isTableActive && AudioPlayer.playSound(sound).catch()
   }, [table])
 
