@@ -39,7 +39,7 @@ const userInfo = {
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
 
 // const seatIds = Array(random(3, 7)).fill(0).map(() => random(0, 7))
-const seatIds = [3, 5, 0, 6, 1, 4, 7]
+const seatIds = [3, 5, 0, 6, 1, 4, 7, 2]
 const users = seatIds.map((seatId) => Object.assign({}, userInfo, { seatId }))
 
 const statuses = ['sitOut', 'none']
