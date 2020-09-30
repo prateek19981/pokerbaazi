@@ -433,7 +433,6 @@ export class TableConnector extends BaseConnector {
     this._serverId = serverId
     this._lobbyId = lobbyId
     this._serverURL = serverURL
-    console.log('constructor', roomId, tournamentId, serverId, lobbyId, serverURL)
   }
 
   getLobbyConnector(): LobbyConnector {
@@ -482,11 +481,8 @@ export class TableConnector extends BaseConnector {
       ...SOCKET_PARAMS,
       query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID },
     }
-    const url = this._serverURL
-      ? 'wss://' + this._serverURL + '/ws/' + `${this._serverId}:${this._tournamentId}T${this._roomId}`
-      : config.OLD_TABLE +
-      '/ws/' +
-      (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tournamentId}T${this._roomId}`)
+    const url = (this._serverURL ? 'wss://' + this._serverURL : config.OLD_TABLE) +
+      '/ws/' + (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tournamentId}T${this._roomId}`)
     return this.openSocket(url, params)
   }
 
