@@ -120,12 +120,13 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingLeft: 6,
+    paddingHorizontal: 4,
     paddingTop: 4,
   } as ViewStyle,
 
   TabCards: {
-    width: 16,
-    marginHorizontal: 2,
+    width: 16 * Device.tableScale,
+    borderRadius: 2 * Device.tableScale,
+    marginHorizontal: 1.5 * Device.tableScale,
   } as ViewStyle,
 })

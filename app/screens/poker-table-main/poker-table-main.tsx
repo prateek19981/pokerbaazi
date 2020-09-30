@@ -269,7 +269,6 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
                 {tableCards.map(item => (
                   <IconCard key={item} card={item} style={styles.TabCards} />
                 ))}
-                <Text style={styles.TabsButtonTitleWithCards}>{`${gameVariant}`}</Text>
               </View>
             ) : (
               <Text style={styles.PokerTableTabsButtonTitle}>{`${gameVariant}`}</Text>
