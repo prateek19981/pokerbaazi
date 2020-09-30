@@ -430,19 +430,27 @@ const pokerTableViewActions = self => {
 }
 
 const pokerTableViews = self => ({
+
   get connector() {
-    if (self.roomId) {
-      return self.env.lobbyConnector.getTableConnector(self.roomId, self.tournamentId, self.serverId, self.lobbyId, self.serverURL)
-    }
-    return null
+    return !self.roomId ? null : self.env.lobbyConnector.getTableConnector(
+      self.roomId,
+      self.tournamentId,
+      self.serverId,
+      self.lobbyId,
+      self.serverURL
+    )
   },
 
   get isTableActive() {
-    return self.rootStore && self.rootStore.PokerTableMain && self.rootStore.PokerTables.getActiveTable() === self
+    return self.rootStore.PokerTables.getActiveTable() === self
   },
 
   get isTableReady() {
     return self.isConnected && self.isInitialized && self.isDomReady
+  },
+
+  get shouldPlaySounds() {
+    return self.isTableActive && self.rootStore.PokerTables.areAllTablesReady
   },
 
   // get tableEventEmitter() {
