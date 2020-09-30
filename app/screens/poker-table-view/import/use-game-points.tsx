@@ -349,13 +349,13 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
         const playerDealerAngle = seatValue.interpolate({
           inputRange: [0, 150, 270, 300, 350, 500, 650, 700, 730, 850, 999, 1150, 1270, 1300, 1350, 1500, 1650, 1700, 1730, 1850, 2000].map(v => v * pointsFactor),
           // old points // outputRange: [160, 240, 260, 130, 130, 200, 420, 440, 280, 300, 520, 600, 620, 460, 490, 560, 780, 800, 640, 660, 160],
-          outputRange: [160, 240, 260, 130, 230, 190, 410, 440, 410, 360, 520, 530, 495, 460, 510, 560, 780, 800, 640, 660, 160],
+          outputRange: [160, 240, 260, 130, 230, 190, 420, 440, 425, 300, 495, 295, 495, 460, 485, 560, 780, 800, 640, 660, 160],
         })
 
         const dealerRadiusScaleFromImage = seatValue.interpolate({
           inputRange: [0, 150, 270, 300, 350, 500, 650, 700, 730, 850, 999, 1150, 1270, 1300, 1350, 1500, 1650, 1700, 1730, 1850, 2000].map(v => v * pointsFactor),
           // old points // outputRange: [1, 1.2, 1.2, 1.2, 1, 1, 1, 1.2, 1.2, 1.2, 1, 1.2, 1.2, 1.2, 1, 1, 1, 1.2, 1.2, 1.2, 1],
-          outputRange: [1, 1.2, 1.2, 1.2, 1, 1, 1.4, 1.2, 1.4, 1, 1, 1, 1.3, 1.2, 1.2, 1, 1, 1.2, 1.2, 1.2, 1],
+          outputRange: [1, 1.2, 1.2, 1.2, 1, 1, 1.5, 1.2, 1.5, 1, 1.4, 1, 1.3, 1.2, 1.5, 1, 1, 1.2, 1.2, 1.2, 1],
         })
 
         seatX = Animated.add(seatX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerDealerAngle, PI / 180)), Animated.multiply(dealerRadiusScaleFromImage, dealerDistanceFromImage)))

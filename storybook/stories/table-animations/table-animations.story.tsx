@@ -39,7 +39,7 @@ const userInfo = {
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
 
 // const seatIds = Array(random(3, 7)).fill(0).map(() => random(0, 7))
-const seatIds = [3, 5, 0, 6, 1, 4, 7]
+const seatIds = [3, 5, 0, 6, 1, 4, 7, 2]
 const users = seatIds.map((seatId) => Object.assign({}, userInfo, { seatId }))
 
 const statuses = ['sitOut', 'none']
@@ -206,12 +206,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     }])
   }
 
-  // setTimeout(() => {
-  //   chipsBet(0)
-  //   userInit(0)
-  //   dealerShow(0, 6)
-  // }
-  // , 2000)
+  setTimeout(() => {
+    chipsBet(0)
+    userInit(0)
+    dealerShow(0, 6)
+  }
+  , 2000)
+
+  const startDealChip = () => {
+    let i = 0
+    const interval = setInterval(() => {
+      dealerShow(0, i)
+      i++
+      if (i === 8) clearInterval(interval)
+    }, 1500)
+  }
 
   const chipsWin = (time) => {
     chipRef.current.winChips(time, [{
@@ -761,7 +770,8 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             <View style={styles.Column}>
               <Button
                 title="Dealer Show"
-                onPress={() => dealerShow(0, Math.round(Math.random() * 7))}
+                // onPress={() => dealerShow(0, Math.round(Math.random() * 7))}
+                onPress={startDealChip}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
