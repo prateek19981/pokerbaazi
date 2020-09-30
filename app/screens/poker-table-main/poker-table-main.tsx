@@ -83,7 +83,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }
 
   const onActiveScreenChange = (activeScreens: number[]) => {
-    store.PokerTables.OpenTables.forEach((table, index) => {
+    store.PokerTables.openTables.forEach((table, index) => {
       table.setShouldQueueEvents(!activeScreens.includes(index))
     })
   }
@@ -127,7 +127,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
-      {store.PokerTables.OpenTables.length > 0 && (
+      {store.PokerTables.openTables.length > 0 && (
         <Tab.Navigator
           sceneContainerStyle={{ backgroundColor: colors.palette.black1A }}
           tabBar={props => (
@@ -140,7 +140,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             />
           )}
         >
-          {store.PokerTables.OpenTables.map((id, index) => {
+          {store.PokerTables.openTables.map((id, index) => {
             return (
               <Tab.Screen key={`table-${index}`} name={getTableName(index)}>
                 {() => <PokerTableView tableTabIndex={index} /* isFocused={isFocused} */ />}

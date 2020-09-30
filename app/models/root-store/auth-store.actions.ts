@@ -66,7 +66,10 @@ export const authUserDataActions = self => ({
 })
 
 export const authActions = self => {
-  const setLoginError = error => (self.loginError = error)
+
+  const setLoginError = (error) => {
+    self.loginError = error
+  }
 
   const login = flow(function*(username, password) {
     try {
