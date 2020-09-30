@@ -65,6 +65,23 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const buttonDetails = Presets[status] && Presets[status]
 
+  const onButtonPress = () => {
+    const connector = MainTourneyDetails.getTourneyConnector(item.tournamentId, getServerId(item.serverId), item.serverURL)
+
+    switch (status) {
+      case 3: {
+        connector.once('observeTable', (table) => {
+          console.log(table)
+          navigation.navigate('TableNavigator', table)
+        })
+        MainTourneyDetails.observeTable()
+        break
+      }
+      default:
+        navigation.navigate('HomeTourneyDetailsModal', { item })
+    }
+
+  }
   // console.log(MainTourneyDetails.satelliteTourneyCount)
   useEffect(() => {
     return () => {
@@ -113,7 +130,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
               <TouchableOpacity
                 activeOpacity={buttonActiveOpacity}
                 style={styles.ButtonTriggerTable}
-                onPress={() => navigation.navigate('HomeTourneyDetailsModal', { item: item })}
+                onPress={onButtonPress}
               >
                 <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
                 <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />

@@ -42,7 +42,7 @@ const tableTabsButtonActive = require('./assets/table-switch-glow.png')
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
   const { route } = props
   useKeepAwake()
-  const { roomId, serverId, tournamentId, gameType, lobbyId, gameVariant } = route.params || {}
+  const { roomId, serverId, tournamentId, gameType, lobbyId, gameVariant, serverURL } = route.params || {}
   const store = useStores()
   const navigation = useNavigation()
 
@@ -93,7 +93,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (roomId) {
       (async () => {
         try {
-          await store.PokerTableMain.openTable(roomId, tournamentId, serverId, lobbyId, gameType)
+          await store.PokerTableMain.openTable(roomId, tournamentId, serverId, lobbyId, gameType, serverURL)
         } catch (err) {
           console.warn('Error opening table: ', err)
         }

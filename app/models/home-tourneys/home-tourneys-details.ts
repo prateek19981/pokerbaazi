@@ -1,5 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
+import { TourneyConnector } from '@services'
+import { getGameVariant } from '../../utils/game'
 // import { Tourneys } from '../tourneys'
 
 const initialState = {
@@ -102,30 +104,28 @@ export const HomeTourneysDetailsModel = types
   })
   .volatile(self => (initialState))
   .actions(self => ({
-    setData(data) {
-      data &&
-        Object.keys(data).forEach(key => {
-          self[key] = data[key]
-        })
+    setData: (data) => {
+      data && Object.keys(data).forEach(key => { self[key] = data[key] })
 
       if (self.isUserRegistered && self.tourneyStatus === 3) self.tourneyStatus = 10
       else if (self.isUserRegistered && self.tourneyStatus === 8) self.tourneyStatus = 11
       else if (self.isUserRegistered && self.tourneyStatus === 1) self.tourneyStatus = 12
       self.isLoading = false
-    },
-    setRegStatus(data) {
+    }
+  }))
+  .actions(self => {
+    let tourneyConnector: TourneyConnector
+
+    const setRegStatus = (data) => {
       self.isRegistered = data.isRegistered
       self.isRegistrationDone = false
-    },
+    }
 
-    afterCreate() {
+    const afterCreate = () => {
       // initialState = getSnapshot(self)
-    },
-
-  }))
-  .actions(self => ({
-    subscribe: flow(function*(tournamentId, serverId, gameType, serverURL) {
-      const tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverURL)
+    }
+    const subscribe = flow(function*(tournamentId, serverId, gameType, serverURL) {
+      tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverURL)
       const stakeDetailsListener = data => {
         self.setData(data)
       }
@@ -149,23 +149,16 @@ export const HomeTourneysDetailsModel = types
       // console.log("1", tournamentId, serverId, serverURL)
 
       return unsubscribe
-    }),
+    })
 
-    clearData() {
-      // console.log('cler data')
-      self.setData(initialState)
-      // self.satelliteTourneyCount = 0
-    },
-
-    setTourneyRegistration(action, tournamentId, serverId, gameType, serverURL) {
-      const tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverURL)
+    const setTourneyRegistration = (action, tournamentId, serverId, gameType, serverURL) => {
+      tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverURL)
 
       self.isRegistrationDone = true
 
       const tourneyRegListener = data => {
-        self.setRegStatus(data)
+        setRegStatus(data)
         // console.log("reg data", data)
-
       }
 
       tourneyConnector.once('tourneyRegStatus', tourneyRegListener)
@@ -176,7 +169,35 @@ export const HomeTourneysDetailsModel = types
       }
 
       return unsubscribe
-    },
-  }))
+    }
+
+    const observeTable = flow(function*() {
+      const tables = self.tableList.filter(table => table.playerCount)
+      const table = tables[Math.floor(Math.random() * tables.length)]
+      if (table) {
+        const response = yield tourneyConnector.spectateTable(table.tableId, 2)
+        const { id: roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameId } = response
+        tourneyConnector.emit('observeTable', { roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameVariant: getGameVariant(gameId) })
+      }
+    })
+
+    const clearData = () => {
+      // console.log('cler data')
+      self.setData(initialState)
+      // self.satelliteTourneyCount = 0
+    }
+    const getTourneyConnector = (tournamentId, serverId, serverURL) => {
+      return self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverURL)
+    }
+    return {
+      setRegStatus,
+      afterCreate,
+      clearData,
+      subscribe,
+      observeTable,
+      setTourneyRegistration,
+      getTourneyConnector
+    }
+  })
 
 export interface MainTourneyDetails extends Instance<typeof HomeTourneysDetailsModel> {}
