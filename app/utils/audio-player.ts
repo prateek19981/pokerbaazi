@@ -1,7 +1,7 @@
 import { Audio } from 'expo-av'
 import { Asset } from 'expo-asset'
 import Sound from 'react-native-sound'
-import config from "@config"
+import config from '@config'
 
 const assets: { [name: string]: Promise<void> | Asset } = {}
 const sounds: Audio.Sound[] = []
@@ -49,7 +49,7 @@ const playSound = async (id: string): Promise<Audio.Sound | Sound | void> => {
       } else {
         const sound = new Sound(assets[id], (error) => {
           if (error) {
-            console.log('[Sound] failed to load the sound', error)
+            console.error(`Failed to load sound: ${id}`, error)
             return
           }
           sound.play()
