@@ -36,8 +36,8 @@ import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
 
 const Tab = createMaterialTopTabNavigator()
 
-const tableTabsButton = require('./assets/table-switch-no-glow.png')
-const tableTabsButtonActive = require('./assets/table-switch-glow.png')
+const tableTabsButtonNormal = require('./assets/table-switch-normal.png')
+const tableTabsButtonActive = require('./assets/table-switch-active.png')
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
   const { route } = props
@@ -246,7 +246,7 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
           >
             <Image
               style={styles.PokerTableTabsButtonImage}
-              source={tableTabsButton}
+              source={tableTabsButtonNormal}
               fadeDuration={0}
               resizeMode={'contain'}
             />
@@ -279,7 +279,7 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
 
       {state.routes.length < 3 && (
         <TouchableOpacity style={styles.PokerTableTabsButton} onPress={handleJoinSimilarTable}>
-          <Image resizeMode={'contain'} source={tableTabsButton} style={styles.PokerTableTabsButtonImage} />
+          <Image resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
           <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
           <Text style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</Text>
         </TouchableOpacity>

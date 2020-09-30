@@ -18,7 +18,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   forwardRef((props, ref) => {
     const { tableIndex, onCloseModal } = props
     const store = useStores()
-    const table = store.PokerTables.openTablesCount > tableIndex && store.PokerTables.getTable(tableIndex)
+    const table = store.PokerTables.getTable(tableIndex)
     const opacity = useRef(new Animated.Value(0)).current
     const [isHidden, setIsHidden] = useState(false)
     const advanceOptions = useRef(ADVANCE_OPTIONS).current

@@ -12,6 +12,14 @@ const pokerTableMainProps = {
 
 const pokerTableMainActions = self => {
 
+  const cleanTableEventHandlers = () => {
+    for (let i = 0; i < self.openTables.length; i++) {
+      const table = self.openTables[i]
+      table.cleanEventHandler()
+      table.setDomReady(false)
+    }
+  }
+
   const attachDataListeners = () => {
     const autoLoadTables = (tables) => {
       tables.forEach(table => {
@@ -88,6 +96,7 @@ const pokerTableMainActions = self => {
   })
 
   return {
+    cleanTableEventHandlers,
     attachDataListeners,
     getUserOpenTableList,
     checkTableConnections,

@@ -42,28 +42,20 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
     setActiveItems(copyList)
   }
 
-  const cleanTableEventHandlers = () => {
-    const openTablesLength = store.PokerTables.openTablesCount
-    for (let i = 0; i < openTablesLength; i++) {
-      const table = store.PokerTables.getTable(i)
-      table.cleanEventHandler()
-      table.setDomReady(false)
-    }
-  }
-
   const onPressNavigateToScreen = (screen = null, params = {}) => {
     navigation.closeDrawer()
     requestAnimationFrame(() => {
       screen && navigation.navigate(screen, params)
-      cleanTableEventHandlers()
+      store.PokerTables.cleanTableEventHandlers()
     })
   }
 
   const exitTableHandler = async () => {
     navigation.closeDrawer()
     requestAnimationFrame(async () => {
-      if (store.PokerTables.openTablesCount === 1) navigation.navigate('LobbyNavigator')
       await store.PokerTables.exitTable()
+      if (!store.PokerTables.hasOpenTables)
+        navigation.navigate('LobbyNavigator')
     })
   }
 

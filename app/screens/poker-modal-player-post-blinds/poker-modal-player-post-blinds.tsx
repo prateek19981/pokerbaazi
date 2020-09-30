@@ -9,7 +9,7 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
   forwardRef((props, ref) => {
     const { tableIndex, onCloseModal, onStateChange } = props
     const store = useStores()
-    const table = store.PokerTables.openTablesCount > tableIndex && store.PokerTables.getTable(tableIndex)
+    const table = store.PokerTables.getTable(tableIndex)
     const opacity = useRef(new Animated.Value(0)).current
     const [isHidden, setIsHidden] = useState(false)
     const [isChecked, setChecked] = useState(false)

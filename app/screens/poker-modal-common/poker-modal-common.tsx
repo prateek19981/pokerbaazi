@@ -11,7 +11,7 @@ const PokerModal: Component<ModalCommonProps> = observer(props => {
   const { header, description, buttons } = showCommonPopup.current
 
   const store = useStores()
-  const table = store.PokerTables.openTablesCount > tableIndex && store.PokerTables.getTable(tableIndex)
+  const table = store.PokerTables.getTable(tableIndex)
   const isVisible = store.PokerModals.showCommonModal.isVisible(table.tableId)
 
   return (
