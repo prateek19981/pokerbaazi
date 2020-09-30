@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef } from 'react'
 import { Alert, Image, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '@models'
@@ -41,13 +41,10 @@ const tableTabsButtonActive = require('./assets/table-switch-active.png')
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
   const { route } = props
-  useKeepAwake()
   const { roomId, serverId, tournamentId, gameType, lobbyId, gameVariant } = route.params || {}
   const store = useStores()
   const navigation = useNavigation()
 
-  const [isConnected, setIsConnected] = useState(true)
-  const [isCrossFadeAnim, triggerCrossFadeAnim] = useState<boolean>(true)
   const getTableName = id => `Table-${id}`
   const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
 
@@ -58,8 +55,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }
 
   const handleJoinTable = async () => {
-    const tabsCount = store.PokerTables.openTablesCount
-    if (tabsCount < 3) {
+
+    if (store.PokerTables.canJoinTables) {
+      const tabsCount = store.PokerTables.openTablesCount
       store.PokerTables.addNewTable()
 
       const similarTableData = await store.PokerTables.getTable(tabsCount - 1).getSimilarTable()
@@ -87,6 +85,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       table.setShouldQueueEvents(!activeScreens.includes(index))
     })
   }
+
+  useKeepAwake()
 
   useEffect(() => {
 

@@ -9,7 +9,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
   forwardRef((props, ref) => {
     const { tableIndex, onRaisePress } = props
     const store = useStores()
-    const gameTable = store.PokerTables.openTablesCount > tableIndex && store.PokerTables.getTable(tableIndex)
+    const table = store.PokerTables.getTable(tableIndex)
     const opacity = useRef(new Animated.Value(0)).current
     const [isHidden, setIsHidden] = useState(false)
     const [actionData, setActionData] = useState<any>(null)
@@ -47,17 +47,17 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     const onFoldPress = async () => {
       start(false)
-      await gameTable.gameFoldAction()
+      await table.gameFoldAction()
     }
 
     const onCallPress = async () => {
       start(false)
-      await gameTable.gameCallAction()
+      await table.gameCallAction()
     }
 
     const onCheckPress = async () => {
       start(false)
-      await gameTable.gameCheckAction()
+      await table.gameCheckAction()
     }
 
     if (!actionData) return null
