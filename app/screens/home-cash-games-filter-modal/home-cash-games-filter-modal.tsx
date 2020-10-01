@@ -13,7 +13,7 @@ import { useStores } from '@models'
 
 import { MENU_ITEM_HEIGHT, styles } from './home-cash-games-filter-modal.styles'
 import { HomeCashGamesFilterModalProps } from './home-cash-games-filter-modal.props'
-import { Device, getMoneyValue } from '@utils'
+import { Device, addKLCToNumber } from '@utils'
 
 const _blindsFilterValues = ['Low', 'Mid', 'High']
 const _gameTypeFilterValues = ['Texas', 'PLO']
@@ -198,7 +198,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
         <View style={styles.BuyInValuesContainer}>
           <Text style={styles.BuyInTitle}>Buy In</Text>
           <Text style={styles.BuyInRange}>
-            {getMoneyValue(form.buyInRange.minBuyIn, 0)} - {getMoneyValue(form.buyInRange.maxBuyIn, 0)}
+            {addKLCToNumber(form.buyInRange.minBuyIn, 0)} - {addKLCToNumber(form.buyInRange.maxBuyIn, 0)}
           </Text>
         </View>
         <View style={styles.SliderContainer}>
@@ -340,7 +340,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
                     {index === 0 && form.sortBy}
                     {(index === 1 || index === 2) && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
                     {index === 3 &&
-                      getMoneyValue(form.buyInRange.minBuyIn, 0) + ' - ' + getMoneyValue(form.buyInRange.maxBuyIn, 0)}
+                    addKLCToNumber(form.buyInRange.minBuyIn, 0) + ' - ' + addKLCToNumber(form.buyInRange.maxBuyIn, 0)}
                   </Animated.Text>
                 </TouchableOpacity>
               )

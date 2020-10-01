@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 
 import { styles } from './entries.styles'
 import { useStores } from '@models'
-import { getMoneyValue } from '../../../../utils/currency'
+import { addKLCToNumber } from '@utils'
 import { CardView } from '../../../../components'
 
 const gamesChipIcon = require('../../assets/games-сhip.png')
@@ -43,7 +43,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
           </View>
           <View style={styles.ThirdItemRowContent}>
             <Image source={gamesChipIcon} style={styles.GamesChipIconStyle} />
-            <Text style={styles.TextPrimaryBlack}>{getMoneyValue(item.walletAmount)}</Text>
+            <Text style={styles.TextPrimaryBlack}>{addKLCToNumber(item.walletAmount, 2)}</Text>
           </View>
         </CardView>
       </View>
@@ -77,7 +77,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
         </View>
         <View style={styles.ThirdItemRowContent}>
           <Image source={gamesChipIcon} style={styles.GamesChipIconStyle} />
-          <Text style={styles.TextPrimaryBlack}>{getMoneyValue(selectedItem.walletAmount)}</Text>
+          <Text style={styles.TextPrimaryBlack}>{addKLCToNumber(selectedItem.walletAmount, 2)}</Text>
         </View>
       </CardView>
     </View>

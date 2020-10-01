@@ -5,7 +5,7 @@ import { useObserver } from 'mobx-react-lite'
 import { colors, Icon } from '@theme'
 import { GameTableTournamentHeaderProps } from './tourney-header.props'
 import { useStores } from '@models'
-import { getMoneyValue } from '@utils'
+import { addKLCToNumber } from '@utils'
 
 const cup = require('./assets/cup.png')
 
@@ -52,7 +52,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props =>
               <View style={styles.PrizeAmtContainer}>
                 <Image source={cup} />
                 <Text style={[styles.Contents, styles.ContentValue]}>
-                  {getMoneyValue(MainTourneyDetails.prizeAmount)}
+                  {addKLCToNumber(MainTourneyDetails.prizeAmount,2)}
                 </Text>
               </View>
               <View style={styles.EntrantsContainer}>
