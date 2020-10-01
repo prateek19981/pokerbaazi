@@ -15,7 +15,7 @@ export const useGameEvents = (blocks, points, table) => {
 
     const time = params.timestamp ? Date.now() - params.timestamp : null
 
-    console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+    // console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
 
     switch (event) {
       case 'flipCardAction': {
@@ -232,7 +232,7 @@ export const useGameEvents = (blocks, points, table) => {
         blocks.winner.current && blocks.winner.current.start(time, params.winnerInfo)
         blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo)
         blocks.moveChips.current && blocks.moveChips.current.winChips(0, params.winnerInfo)
-
+        blocks.dealCards.current && blocks.dealCards.current.highlightCards(0, params.winnerInfo)
         // isFocused && play&& AudioPlayer.playSound('
         play('win')
 
