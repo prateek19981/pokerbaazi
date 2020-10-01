@@ -157,8 +157,8 @@ export const authActions = self => {
         self.autoLogout = false
         self.isSessionVerified = true
         self.isAppLoaded = true
-        self.rootStore.PokerTableMain.attachDataListeners()
-        self.rootStore.PokerTableMain.getUserOpenTableList()
+        self.rootStore.PokerTables.attachDataListeners()
+        self.rootStore.PokerTables.getUserOpenTableList()
       }
 
       try {
