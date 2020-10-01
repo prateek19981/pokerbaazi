@@ -2,6 +2,7 @@ import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { TourneyConnector } from '@services'
 import { getGameVariant } from '../../utils/game'
+import { Alert } from 'react-native'
 // import { Tourneys } from '../tourneys'
 
 const initialState = {
@@ -169,12 +170,16 @@ export const HomeTourneysDetailsModel = types
     }
 
     const observeTable = flow(function*() {
-      const tables = self.tableList.filter(table => table.playerCount && (table.playerCount <= 8))
+      const tables = self.tableList.filter(table => table.playerCount)
       const table = tables[Math.floor(Math.random() * tables.length)]
       if (table) {
         const response = yield tourneyConnector.spectateTable(table.tableId, 2)
-        const { id: roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameId } = response
-        tourneyConnector.emit('observeTable', { roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameVariant: getGameVariant(gameId) })
+        const { id: roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameId, maxPlayers } = response || {}
+        if (maxPlayers && maxPlayers <= 8) {
+          tourneyConnector.emit('observeTable', { roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameVariant: getGameVariant(gameId) })
+        } else {
+          Alert.alert("No Table found!")
+        }
       }
     })
 
