@@ -46,8 +46,6 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   let isElementFound = false
   let selectedItem = {}
 
-
-
   useEffect(() => {
 
     winnerList.map(element => {

@@ -29,7 +29,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
     const customProps = Presets[preset]
     const [enabled, setEnabled] = useState(true)
 
-    const [info , showInfo] = useState(false)
+    const [info, showInfo] = useState(false)
     const enable = () => setEnabled(true)
 
     const disable = () => setEnabled(false)
