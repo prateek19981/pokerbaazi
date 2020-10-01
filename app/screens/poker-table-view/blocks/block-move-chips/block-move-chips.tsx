@@ -33,7 +33,7 @@ const potsSteps = {
 
 const { add, Value } = Animated
 
-const maxSectionStacks = 9
+const maxSectionStacks = 7
 const maxRowStacks = 3
 
 const margin = 4
@@ -61,28 +61,24 @@ const renderChipIcon = (index, potsCount) => {
   }
 }
 
-const Pot: React.FunctionComponent<PotProps> = memo(
-  (props: PotProps) => {
+const Pot: React.FunctionComponent<any> = memo(
+  (props) => {
     const {
-      pointPot, animatedValue, amount,
-      pointWin,
-      move,
+      animatedValue,
+      amount,
       isMove,
+      point,
+      notMove,
       index,
       potsCount,
+      isTwain,
     } = props
 
     const animatedStyles = useMemo(
       () => {
-        const _move = Animated.multiply(isMove, move)
-        const moveX = Animated.multiply(_move, Animated.subtract(pointWin.x, pointPot.x))
-        const moveY = Animated.multiply(_move, Animated.subtract(pointWin.y, pointPot.y))
-        const translateX = Animated.add(pointPot.x, moveX)
-        const translateY = Animated.add(pointPot.y, moveY)
-
         const opacity = Animated.multiply(
-          _move.interpolate({
-            inputRange: [0.9, 1],
+          isMove.interpolate({
+            inputRange: [0.95, 1],
             outputRange: [1, 0],
             extrapolate: 'clamp',
           }),
@@ -92,44 +88,71 @@ const Pot: React.FunctionComponent<PotProps> = memo(
             extrapolate: 'clamp',
           })
         )
-        const transform = [
-          { translateX },
-          { translateY },
-          {
-            scale: animatedValue.interpolate({
-              inputRange: [potsSteps.HIDDEN, potsSteps.ACTIVE, potsSteps.BUMP],
-              outputRange: [0, 1, 1.4],
-              extrapolate: 'clamp',
-            }),
-          },
-        ]
+
+        const scale = animatedValue.interpolate({
+          inputRange: [potsSteps.HIDDEN, potsSteps.ACTIVE, potsSteps.BUMP],
+          outputRange: [0, 1, 1.4],
+          extrapolate: 'clamp',
+        })
+
         return {
-          Container: {
+          chip: {
             opacity,
-            transform
+            transform: [
+              {
+                translateX: Animated.subtract(point.x,
+                  Animated.multiply(notMove, (textWidth) / 2)
+                )
+              },
+              { translateY: point.y },
+              { scale }
+            ]
           },
-          background: {
-            opacity: Animated.multiply(opacity, _move.interpolate({
-              inputRange: [0, 0.05],
+          container: {
+            opacity: Animated.multiply(opacity, isMove.interpolate({
+              inputRange: [0, 0.5],
               outputRange: [1, 0],
               extrapolate: 'clamp',
             })),
-            transform
+            transform: [
+              { translateX: point.x },
+              { translateY: point.y },
+              { scale }
+            ]
+          },
+          background: {
+            opacity: Animated.multiply(
+              Animated.add(
+                Animated.multiply(isTwain, 0.4),
+                opacity.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [0, 0.4],
+                  extrapolate: 'clamp',
+                })
+              ),
+              isMove.interpolate({
+                inputRange: [0, 0.5],
+                outputRange: [1, 0],
+                extrapolate: 'clamp',
+              })
+            ),
+            transform: [
+              { translateX: point.x },
+              { translateY: point.y },
+              { scale }
+            ]
           }
         }
       },
       // eslint-disable-next-line react-hooks/exhaustive-deps
       [],
     )
-
     const image = useMemo(
       () => (
         <Animated.View style={[
-          styles.Container,
-          styles.ChipContainer,
-          animatedStyles.Container,
+          styles.WinContainer,
+          animatedStyles.chip,
           styles.Image,
-          styles.ChipInd
         ]}>
           {renderChipIcon(index, potsCount)}
         </Animated.View>
@@ -140,9 +163,13 @@ const Pot: React.FunctionComponent<PotProps> = memo(
     return (<>
       <Animated.View style={[
         styles.Container,
-        styles.ChipContainer,
-        styles.TextContainer,
+        styles.PotContainer,
         animatedStyles.background
+      ]}/>
+      <Animated.View style={[
+        styles.Container,
+        styles.TextContainer,
+        animatedStyles.container
       ]}>
         <Text style={styles.Text}>{`${convertNumberToCommasKLC(amount)}  `}</Text>
       </Animated.View>
@@ -337,13 +364,20 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       pots: initialPots.map((_, i) => ({
         pointWin: points.pots[i],
         visible: new Value(i === 0 ? potsSteps.ACTIVE : potsSteps.HIDDEN),
-        isMove: new Value(0)
-      }))
+        isMove: new Value(0),
+      })),
+      wins: {
+        move: new Value(0),
+        twain: new Value(0),
+        chips: points.playerImages.map((seat ,id) => ({
+          id,
+          visible: new Value(0),
+          // bank: [new Value(0), new Value(0)],
+          seat
+        }))
+      },
 
     }).current
-
-    // const animatedMovePots = useRef(
-    //   initialPots.map(() => new Value(0))).current
 
     const resetChips = () => {
       animatedChips.forEach(value => value.setValue(0))
@@ -353,8 +387,11 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     const resetPots = () => {
       metadata.movePots.setValue(0)
       metadata.pots.forEach((meta, i) => {
-        meta.isMove.setValue(0)
         meta.visible.setValue(i === 0 ? potsSteps.ACTIVE : potsSteps.HIDDEN)
+      })
+      metadata.wins.move.setValue(0)
+      metadata.wins.chips.forEach((meta, i) => {
+        meta.visible.setValue(0)
       })
       setPotsAmounts([0])
       totalChipsAmounts.current = initialChips.map(() => [])
@@ -499,40 +536,28 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     }
 
     const winChips = (time, chips = []) => {
-      const newChipsAmounts = [...chipsAmounts]
-      if (animations.win) {
-        animations.win.stop()
-        animations.win = null
-        animationRequests.clear('win')
-      }
-      chips.forEach(({ seatId, profit, winAmount }, index) => {
-        const meta = metadata.pots[index]
+      const DURATION = 2000
+
+      chips.forEach(({ seatId, profit, winAmount }) => {
+        const meta = metadata.wins.chips[Number(seatId)]
         if (meta) {
-          meta.isMove.setValue(1)
-          newChipsAmounts[seatId] = winAmount
-          points.shiftPoint(seatId, potsAnimatedPoints[index])
+          meta.visible.setValue(1)
         }
       })
-      InteractionManager.runAfterInteractions(() => {
-        setChipsAmounts(newChipsAmounts)
-      })
-      if (isNumber(time) && time < chipsSteps.WIN) {
-        time > 0 && metadata.movePots.setValue(time / chipsSteps.WIN)
-        animationRequests.create('win', () => {
-          !!onWinAnimationStart && onWinAnimationStart()
-          animations.win = Animated.timing(metadata.movePots, {
+      if (isNumber(time) && time < DURATION) {
+        time > 0 && metadata.wins.move.setValue(time / DURATION)
+        animationRequests.create('winChips', () => {
+          Animated.timing(metadata.wins.move, {
             toValue: 1,
-            duration: chipsSteps.WIN - time,
+            duration: DURATION - time,
             useNativeDriver: true,
-          })
-          animations.win.start(() => {
-            animationRequests.clear('bet')
-            animations.win = null
-            !!onWinAnimationEnd && onWinAnimationEnd()
+            easing: Easing.linear
+          }).start(() => {
+            animationRequests.clear('winChips')
           })
         })
       } else {
-        metadata.movePots.setValue(1)
+        metadata.wins.move.setValue(1)
       }
     }
 
@@ -650,8 +675,25 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       })
     }
 
+    const bank = () => {
+      Animated.timing(metadata.wins.twain, {
+        toValue: 1,
+        duration: 2000,
+        useNativeDriver: true,
+        easing: Easing.linear
+      }).start(() => {
+        Animated.timing(metadata.wins.twain, {
+          toValue: 0,
+          duration: 2000,
+          useNativeDriver: true,
+          easing: Easing.linear
+        }).start()
+      })
+    }
+
     useImperativeHandle(ref, () => {
       return {
+        bank,
         betChips,
         collectChips,
         winChips,
@@ -675,14 +717,30 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       })
 
       const chipsWidthWithMargin = chipWidth + horizontalMargin
-      const columnPositions = [
+      const columnGrid = [
         [0, chipsWidthWithMargin / 2, chipsWidthWithMargin],
         [-chipsWidthWithMargin / 2, chipsWidthWithMargin / 2, 0],
         [-chipsWidthWithMargin, 0, chipsWidthWithMargin],
       ]
 
+      const notTwain = Animated.subtract(1, metadata.wins.twain)
+      const move = metadata.wins.move.interpolate({
+        inputRange: [0, 0.25],
+        outputRange: [0, 1],
+        extrapolate: 'clamp',
+      })
+      const notMove = Animated.subtract(1, move)
+      const moveTwain = metadata.wins.move.interpolate({
+        inputRange: [0.25, 0.5],
+        outputRange: [0, 1],
+        extrapolate: 'clamp',
+      })
+      const notMoveTwain = Animated.subtract(1, moveTwain)
+
       return metadata.pots.map((meta, i) => {
         const { row } = getPotInfo(i)
+        const winMove = row >= 3 ? moveTwain : move
+        const notWinMove = row >= 3 ? notMoveTwain : notMove
         const columns = rows[row]
 
         const indexColumn = columns.findIndex(el => i === el)
@@ -692,39 +750,95 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
             outputRange: [0, 1],
             extrapolate: 'clamp',
           })
-
           return prev ? add(prev, animatedPot || 0) : animatedPot
         }, 0)
 
-        const offsetY = row * (chipHeight + margin)
-        const offsetX = totalItemsColumn.interpolate({
-          inputRange: [1, 2, 3],
-          outputRange: columnPositions.map((positions, i) => positions[indexColumn]),
-          extrapolate: 'clamp',
-        })
+        const offsetY = Animated.multiply(
+          notWinMove,
+          add(
+            Animated.multiply(notTwain, row * (chipHeight + margin)),
+            Animated.multiply(metadata.wins.twain, row >= 3 ? chipHeight + margin : 0)
+          )
+        )
+
+        const offsetX = Animated.multiply(notWinMove,
+          add(
+            add(
+              totalItemsColumn,
+              Animated.multiply(metadata.wins.twain, 3)
+            ).interpolate({
+              inputRange: [1, 2, 3],
+              outputRange: columnGrid.map(positions => positions[indexColumn]),
+              extrapolate: 'clamp',
+            }),
+            Animated.multiply(metadata.wins.twain, (row % 3) * margin)
+          ))
 
         return {
-          y: add(bankAnimatedPoint.y, offsetY),
-          x: add(bankAnimatedPoint.x, offsetX),
+          winMove,
+          notWinMove,
+          notTwain,
+          isTwain: metadata.wins.twain,
+          point: {
+            x: add(bankAnimatedPoint.x, offsetX),
+            y: add(bankAnimatedPoint.y, offsetY),
+          }
         }
       })
     }, [metadata, bankAnimatedPoint])
+
+    const winComponents = useMemo(
+      () => {
+        return metadata.wins.chips.map(meta => {
+          const move = Animated.multiply(meta.visible, metadata.wins.move).interpolate({
+            inputRange: [0.25, 0.5],
+            outputRange: [0, 1],
+            extrapolate: 'clamp',
+          })
+          const opacity = move.interpolate({
+            inputRange: [0, 0.2],
+            outputRange: [0, 1],
+            extrapolate: 'clamp',
+          })
+
+          const translateX = add(bankAnimatedPoint.x, Animated.multiply(move, Animated.subtract(meta.seat.x, bankAnimatedPoint.x)))
+          const translateY = add(bankAnimatedPoint.y, Animated.multiply(move, Animated.subtract(meta.seat.y, bankAnimatedPoint.y)))
+
+          return (
+            <Animated.View
+              key={`winChips-${meta.id}`}
+              style={[
+                styles.WinContainer, {
+                  opacity,
+                  transform: [
+                    { translateX },
+                    { translateY }
+                  ]
+                }
+              ]}
+            >
+              <ChipIcon/>
+            </Animated.View>
+          )
+        })
+      }, [])
 
     const potsComponents = useMemo(
       () =>
         metadata.pots.map((meta, index) => {
           const amount = potsAmounts[index] || 0
-          const potAnimatedPoint = potsPositions[index]
+          const { point, notTwain, isTwain, notWinMove, winMove } = potsPositions[index]
 
           return amount > 0 ? (
             <Pot
               key={index}
               index={index}
               potsCount={potsAmounts.length}
-              pointWin={meta.pointWin}
-              isMove={meta.isMove}
-              move={metadata.movePots}
-              pointPot={potAnimatedPoint}
+              point={point}
+              isMove={winMove}
+              notMove={notWinMove}
+              notTwain={notTwain}
+              isTwain={isTwain}
               animatedValue={meta.visible}
               amount={amount}
             />
@@ -757,6 +871,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     return (
       <>
         <Animated.Text style={styles.TextTotalPot}>Pot: {totalPotAmount}</Animated.Text>
+        {winComponents}
         {potsComponents}
         {chipsComponents}
       </>
