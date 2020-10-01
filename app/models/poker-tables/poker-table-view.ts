@@ -35,6 +35,7 @@ const pokerTableViewActions = self => {
 
   const initialize = flow(function*() {
     self.setupResponseHandler(connector)
+    self.getEventEmitter()
     const socket = yield connector.getSocket()
     yield connector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
     self.isConnected = socket.connected
@@ -81,8 +82,6 @@ const pokerTableViewActions = self => {
   }
 
   const setupResponseHandler = (connector) => {
-    self.getEventEmitter()
-
     TABLE_METHODS.events.map((event: string) => {
       connector.on(event, data => {
         self.populateFieldsFromResponse(event, data)
@@ -431,19 +430,27 @@ const pokerTableViewActions = self => {
 }
 
 const pokerTableViews = self => ({
+
   get connector() {
-    if (self.roomId) {
-      return self.env.lobbyConnector.getTableConnector(self.roomId, self.tournamentId, self.serverId, self.lobbyId, self.serverURL)
-    }
-    return null
+    return !self.roomId ? null : self.env.lobbyConnector.getTableConnector(
+      self.roomId,
+      self.tournamentId,
+      self.serverId,
+      self.lobbyId,
+      self.serverURL
+    )
   },
 
   get isTableActive() {
-    return self.rootStore && self.rootStore.PokerTableMain && self.rootStore.PokerTableMain.getActiveTable() === self
+    return self.rootStore.PokerTables.getActiveTable() === self
   },
 
   get isTableReady() {
     return self.isConnected && self.isInitialized && self.isDomReady
+  },
+
+  get shouldPlaySounds() {
+    return self.isTableActive && self.rootStore.PokerTables.areAllTablesReady
   },
 
   // get tableEventEmitter() {
@@ -659,6 +666,7 @@ const pokerTableVolatile = self => ({
    * Seat id of user whose turn is there.
    */
   currentTurnSeatId: -2,
+
   /**
    * Messages details we get in between tournament games.
    */

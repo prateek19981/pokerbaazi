@@ -15,7 +15,7 @@ type BasePathType = string
 
 type CallbackType = (error: any) => void
 
-declare class Sound {
+class Sound {
   static MAIN_BUNDLE: string
   static DOCUMENT: string
   static LIBRARY: string

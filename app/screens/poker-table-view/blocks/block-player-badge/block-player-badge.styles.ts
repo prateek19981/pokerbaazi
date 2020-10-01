@@ -61,6 +61,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: 'FiraSans-Regular',
     fontSize: 10 * Device.tableScale,
+    paddingHorizontal: 4 * Device.tableScale,
+    lineHeight: (10 * Device.tableScale) * 1.4,
   },
   BudgeCenter: {
 
@@ -68,7 +70,7 @@ export const styles = StyleSheet.create({
   BudgeBlack: {
     position: 'absolute',
     backgroundColor: colors.palette.black50,
-    top: Device.tableHeight / 2 - (11 * Device.tableScale),
+    top: Device.tableHeight / 2 - (13 * Device.tableScale),
     left: Device.tableWidth / 2 - containerWidth / 2,
     width: containerWidth,
     alignItems: 'center',
@@ -78,13 +80,14 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: 'FiraSans-Regular',
     fontSize: 8 * Device.tableScale,
+    lineHeight: (8 * Device.tableScale) * 1.4,
   },
   LastTurnBudge: {
     position: 'absolute',
     backgroundColor: colors.palette.red45,
     borderRadius: 3 * Device.tableScale,
-    paddingHorizontal: 4 * Device.tableScale,
-    top: Device.tableHeight / 2 - (14 * Device.tableScale),
+    paddingHorizontal: 0,
+    top: Device.tableHeight / 2 - (16 * Device.tableScale),
     left: Device.tableWidth / 2 - containerWidth / 2,
     zIndex: 1.3,
   },

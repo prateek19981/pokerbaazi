@@ -12,7 +12,7 @@ const rebuyModalDescription = 'You need to add more chips to the table in order 
 
 export const useGameModals = function(ready, index) {
   const store = useStores()
-  const table = store.PokerTableMain.getTable(index)
+  const table = store.PokerTables.getTable(index)
   const { isConnected, isInitialized, tableConnector, isSeated, isPlaying, seatInfoDataList } = table
 
   const actionData = useRef({
@@ -185,14 +185,10 @@ export const useGameModals = function(ready, index) {
   const modals = useMemo(() => (
     <>
       <PokerModalPlayerPostBlinds ref={userPostBlinds} tableIndex={index} onStateChange={onPostBlindStatusChange}/>
-
       <PokerModalPlayerAction ref={userActionMain} tableIndex={index} onRaisePress={showRaiseActions} />
-
       <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />
-
       <PokerModalPlayerAdvanceAction ref={userActionAdvance} tableIndex={index} onCloseModal={hideAdvanceActions} />
-
-      <PokerModalCommon showCommonPopup={commonModalData} onCloseModal={closeCommonModal} tableId={table.tableId} />
+      <PokerModalCommon showCommonPopup={commonModalData} tableIndex={index} onCloseModal={closeCommonModal} />
     </>
   ), [])
 

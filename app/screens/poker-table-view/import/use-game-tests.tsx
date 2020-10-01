@@ -2,8 +2,6 @@ import React from 'react'
 import { StyleSheet, View, ViewStyle } from 'react-native'
 import { Button } from 'react-native-elements'
 import { colors } from '@theme'
-// import { mockChipsEvents } from './mock-events'
-// import { useTestCase } from './use-game-tests-case'
 
 const styles = StyleSheet.create({
   TestButtonsContainer: {
