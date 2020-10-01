@@ -242,10 +242,10 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       if (dealingStatus.current < 2) {
         return null
       }
-      cards.forEach(({ seatId, userCards = [], winCards = [] }) => {
+      cards.forEach(({ seatId, userCards = [], winCards }) => {
         const seat = seats[seatId]
         userCards.forEach(card => {
-          if (seat && winCards.indexOf(card)) {
+          if (seat && winCards && winCards.length > 0 && winCards.indexOf(card)) {
             !!seat.highlight && seat.highlight.setValue(1)
           }
         })
