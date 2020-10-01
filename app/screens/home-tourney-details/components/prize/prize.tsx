@@ -7,7 +7,7 @@ import last from 'lodash/last'
 import { ITEM_HEIGHT, ITEM_WIDTH, styles } from './prize.styles'
 import { colors, Icon } from '../../../../../app/theme'
 import { useStores } from '@models'
-import { getMoneyValue } from '../../../../utils/currency'
+import { addKLCToNumber } from '@utils'
 
 import { CardView } from '../../../../components'
 
@@ -61,7 +61,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             </View>
             <View style={styles.ThirdItemRowContent}>
               <Image source={moneyIcon} style={styles.MoneyIconStyle} />
-              <Text style={styles.TextPrimaryBlack}>{`${getMoneyValue(+money)}  ${percents}`}</Text>
+              <Text style={styles.TextPrimaryBlack}>{`${addKLCToNumber(+money, 2)}  ${percents}`}</Text>
             </View>
           </CardView>
         </View>
@@ -78,7 +78,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             <View style={styles.ContainerCentered}>
               <View style={styles.RowContainerCentered}>
                 <Image source={gobletIcon} style={styles.IconHeaderStyle} />
-                <Text style={styles.TextHeadline}>{getMoneyValue(prizeAmount)}</Text>
+                <Text style={styles.TextHeadline}>{addKLCToNumber(prizeAmount, 2)}</Text>
                 {/* <Image source={starIcon} style={styles.IconHeaderStyle}/> */}
               </View>
             </View>
@@ -138,7 +138,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             <Text style={styles.QueensBoulevardText}>{title}</Text>
             <Image source={moneyIcon} style={styles.MoneyIconStyle} />
             <Text style={styles.LinearGradientText}>
-              {getMoneyValue(+money)} {percents}
+              {addKLCToNumber(+money, 2)} {percents}
             </Text>
           </View>
         </View>

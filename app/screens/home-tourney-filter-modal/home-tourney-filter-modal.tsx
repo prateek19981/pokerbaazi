@@ -10,7 +10,7 @@ import cloneDeep from 'lodash/cloneDeep'
 import { RangeSlider } from '../../components/range-slider/range-slider'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { Device, getMoneyValue } from '@utils'
+import { Device, addKLCToNumber } from '@utils'
 
 import { MENU_ITEM_HEIGHT, styles } from './home-tourney-filter-modal.styles'
 import { HomeTourneyFilterModalProps } from './home-tourney-filter-modal.props'
@@ -220,7 +220,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
         <View style={styles.BuyInValuesContainer}>
           <Text style={styles.BuyInTitle}>Buy In</Text>
           <Text style={styles.BuyInRange}>
-            {getMoneyValue(form.buyIn.minBuyIn, 0)} - {getMoneyValue(form.buyIn.maxBuyIn, 0)}
+            {addKLCToNumber(form.buyIn.minBuyIn, 0)} - {addKLCToNumber(form.buyIn.maxBuyIn, 0)}
           </Text>
         </View>
         <View style={styles.SliderContainer}>
@@ -363,8 +363,8 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
               const isCurrentSection = currentSection === index
               const { modelKey } = sections[index]
               const numSelectedFilters = getNumSelectedFilters(modelKey)
-              const minBuyIn = getMoneyValue(form.buyIn.minBuyIn, 0)
-              const maxBuyIn = getMoneyValue(form.buyIn.maxBuyIn, 0)
+              const minBuyIn = addKLCToNumber(form.buyIn.minBuyIn, 0)
+              const maxBuyIn = addKLCToNumber(form.buyIn.maxBuyIn, 0)
 
               return (
                 <TouchableOpacity

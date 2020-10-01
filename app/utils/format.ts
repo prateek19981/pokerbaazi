@@ -1,4 +1,5 @@
 import { moderateScale } from 'react-native-size-matters'
+import { toRound } from './number'
 
 export const formatCurrency = (amount: number) => {
   return String(amount).replace(/(\d)(?=(\d\d)+\d$)/g, '$1,')
@@ -20,15 +21,20 @@ export const addCommasToNumber = (value: number) => {
   return others.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree
 }
 
-export const addKLCToNumber = (value: number) => {
-  let result = value.toString()
-  const len = value.toString().length
-  if (len === 4 || len === 5) result = Math.round((Math.abs(Number(value)) / 1.0e3) * 100) / 100 + 'K'
-  else if (len === 6 || len === 7) result = Math.round((Math.abs(Number(value)) / 1.0e5) * 100) / 100 + 'L'
-  // else result = Math.round((Math.abs(Number(value)) / 1.0e7) * 100) / 100 + 'Cr'
-  if (result === '100K') result = '1L'
-  else if (result === '100L') result = '1Cr'
-  return result
+const NumberRange = [
+  { unit: 'Cr', limit: 10000000 },
+  { unit: 'K', limit: 1000 },
+  { unit: 'K', limit: 1000 }
+]
+
+export const addKLCToNumber = (value: number, afterDot = 0) => {
+  if (typeof value !== 'number') return 0
+  for (let i = 0; i < NumberRange.length; i++) {
+    if (value >= NumberRange[i].limit) {
+      return toRound(value / NumberRange[i].limit, afterDot) + NumberRange[i].unit
+    }
+  }
+  return value
 }
 
 export const convertNumberToCommasKLC = (value, forceKLC = false, forceComma = false, forceRound = false) => {
