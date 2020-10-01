@@ -195,12 +195,12 @@ export const HomeTourneysFilterModel = types
 
       return (
         (self.format.freezeOut && !item.isRebuy) ||
-        (self.format.reEntry && item.isRebuy && item.isAddon) ||
+        (self.format.reEntry && item.isAddon) ||
         (self.format.reBuyAddOn && item.isRebuy && item.isAddon) ||
         (self.format.timeBomb && item.timerTournament && !item.parentTournamentId) ||
         (self.format.multiFight && item.multiDay === 2) ||
         (self.format.knockOut && item.bountyTournament) ||
-        (self.format.winTheButtons && item.winTheButton) ||
+        (self.format.winTheButtons && item.winTheButtons) ||
         (self.format.liveTournaments && item.activeTournament)
       )
     },
