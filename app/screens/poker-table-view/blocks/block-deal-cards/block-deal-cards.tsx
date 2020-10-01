@@ -16,7 +16,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
   const { id, seat, visibleToggle, visibleCount, position, face, dealing, numberOfCards, cardNumber } = props
 
   const margins = 12.5 * Device.tableScale
-  const center = ((margins * numberOfCards) / 2) + (cardWidth - margins)
+  const center = ((margins * numberOfCards) / 2) + 16
 
   const anim = useMemo(() => {
     const from = Animated.divide(id, visibleCount)
@@ -320,6 +320,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       }
       const cardsCount = seatIndices.length * cards
       const duration = DEALING_DURATION * cardsCount
+      console.log( seatIndices, cards)
       dealingStatus.current = 1
       visibleCount.setValue(cardsCount)
       visibleToggle.setValue(1)

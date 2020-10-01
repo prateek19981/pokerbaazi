@@ -2,8 +2,8 @@ import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors } from '@theme'
 
+export const cardWidth = 34 * Device.tableScale
 export const cardHeight = 50 * Device.tableScale
-export const cardWidth = 35 * Device.tableScale
 
 export const styles = StyleSheet.create({
   Container: {
