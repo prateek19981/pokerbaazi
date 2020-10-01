@@ -43,10 +43,8 @@ function MainTourneyDetailsResponseHandler(response) {
 
   MainTourneyDetails.nextLevelIn && (res.nextLevelIn = MainTourneyDetails.nextLevelIn)
 
-  const tableList = data.tournamentTablesList
-
-  tableList &&
-    (res.tableList = tableList.map(el => ({
+  data.tournamentTablesList &&
+    (res.tableList = data.tournamentTablesList.map(el => ({
       playerCount: el.currentPlayersCount,
       status: el.status,
       maxStake: el.largestStake,

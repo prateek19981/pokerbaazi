@@ -107,15 +107,12 @@ const getTableChips = res => {
   if (!res) return []
 
   const chipsInfo: any = []
-  for (const value in Object.values(res)) {
-    if (res[value].betAmount && res[value].betAmount > 0) {
-      chipsInfo.push({
-        seatId: Number(res[value].tableIndex),
-        amount: res[value].betAmount,
-      })
+  Object.keys(res).forEach(key => {
+    chipsInfo[key] = {
+      seatId: +res[key].tableIndex,
+      amount: +res[key].betAmount,
     }
-  }
-
+  })
   return chipsInfo
 }
 

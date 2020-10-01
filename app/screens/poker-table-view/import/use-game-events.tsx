@@ -6,8 +6,9 @@ export const useGameEvents = (blocks, points, table) => {
   const timerRef = useRef(null)
 
   const play = useCallback((sound: string) => {
-    if (table.isTableReady && table.isTableActive) { console.log('Playing sound: ', sound, table.roomId) }
-    table.isTableReady && table.isTableActive && AudioPlayer.playSound(sound).catch()
+    // if (table.shouldPlaySounds)
+    //   console.log('Playing sound: ', sound, table.roomId)
+    table.shouldPlaySounds && AudioPlayer.playSound(sound).catch()
   }, [table])
 
   return useCallback((event, params) => {
@@ -64,12 +65,14 @@ export const useGameEvents = (blocks, points, table) => {
             seatId: params.currentUserSeatId
           })
         }
+        const arraySeatIndices = Array.from(params.seatIndices)
         blocks.dealCards.current && blocks.dealCards.current.dealCards(
           time,
-          Array.from(params.seatIndices),
+          arraySeatIndices,
           params.numberOfCards,
           userCards
         )
+        arraySeatIndices.forEach(() => setTimeout(() => play('cardsDeal'), 150))
         break
 
       }
@@ -110,12 +113,18 @@ export const useGameEvents = (blocks, points, table) => {
       case 'lastUserTurnDetails': {
 
         switch (params.lastUserTurnAction) {
-          case 'call': { break }
+          case 'call': {
+            play('call')
+            break
+          }
           case 'fold': {
             play('fold')
             break
           }
-          case 'raise': { break }
+          case 'raise': {
+            play('raise')
+            break
+          }
           case 'check': {
             play('check')
             break

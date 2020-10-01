@@ -162,7 +162,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       const openAnims = []
       const opens = [...cardsUsers]
       if (dealingStatus.current < 2) {
-        // console.log('[openCards] Cards not yet dealt')
         return null
       }
 
@@ -240,7 +239,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const highlightCards = (time, seatId) => {
       const seat = seats[seatId]
       if (dealingStatus.current < 2) {
-        // console.log('[openCards] Cards not yet dealt')
         return null
       }
       if (!seat) {
@@ -265,7 +263,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const removeCards = (time, seatId) => {
       const seat = seats[seatId]
       if (dealingStatus.current < 2) {
-        // console.log('[removeCards] Cards not yet dealt')
         return null
       }
       if (!seats[seatId]) {
@@ -319,7 +316,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
     const dealCards = (time, seatIndices, cards, cardUser = []) => {
       if (dealingStatus.current !== 0) {
-        // console.log('[dealCards] Cards have already been dealt')
         return null
       }
       const cardsCount = seatIndices.length * cards

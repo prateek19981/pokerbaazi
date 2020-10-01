@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, memo, useCallback, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent as Component, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { styles } from './table-modals.styles'
@@ -7,20 +7,20 @@ import { useStores } from '@models'
 import {
   PokerModalAddon,
   PokerModalBounty,
+  PokerModalBuyIn,
   PokerModalCommon,
   PokerModalGameTableStats,
   PokerModalMiniTourney,
   PokerModalOpponent,
   PokerModalPlayerAction,
+  PokerModalPlayerAdvanceAction,
   PokerModalPlayerRaiseAction,
   PokerModalRebuy,
   PokerModalSettings,
   PokerModalTheme,
   PokerModalTopup,
-  PokerModalTourneyBreak,
-  PokerModalBuyIn,
   PokerModalTourney,
-  PokerModalPlayerAdvanceAction,
+  PokerModalTourneyBreak,
 } from '@screens'
 import { Story } from '../../views'
 import { LobbyReconnectingLoader } from '@components'
@@ -34,7 +34,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
   const store = useStores()
 
   const authDetails = store.AuthDetails
-  const pokerTable = store.PokerTableMain.OpenTables.length && store.PokerTableMain.getTable(0)
+  const pokerTable = store.PokerTables.openTables.length && store.PokerTables.getTable(0)
   const { roomId, isInitialized, isConnected, isDomReady } = pokerTable || {}
 
   const [showBreakPopup, setBreakPopup] = useState(false)
@@ -75,8 +75,8 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
         unsubscribeTableListData.current()
         const tableDetails = store.HomeCashGamesTables.filteredList.find(table => table.currentPlayersCount && (table.maxPlayersCount > table.currentPlayersCount))
         if (tableDetails) {
-          store.PokerTableMain.addNewTable()
-          const pokerTable = store.PokerTableMain.getTable(0)
+          store.PokerTables.addNewTable()
+          const pokerTable = store.PokerTables.getTable(0)
           pokerTable.setInitialData(tableDetails.roomId, tableDetails.tournamentId, tableDetails.serverId, tableDetails.lobbyId, tableDetails.gameType)
           await pokerTable.initialize()
         } else {
@@ -102,13 +102,13 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
 
   useEffect(() => {
     return async () => {
-      store.PokerTableMain.removeGameTables()
+      store.PokerTables.removeGameTables()
     }
   }, [])
 
   useEffect(() => {
     if (isInitialized && isConnected && !isDomReady) {
-      store.PokerTableMain.setActiveTable(pokerTable)
+      store.PokerTables.setActiveTable(pokerTable)
       pokerTable.setDomReady(true)
     }
 
@@ -309,7 +309,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
           tableId={roomId}
         />
         <PokerModalTheme />
-        <PokerModalCommon showCommonPopup={commonModalData} onCloseModal={hideCommonPopup} tableId={roomId} />
+        <PokerModalCommon showCommonPopup={commonModalData} onCloseModal={hideCommonPopup} tableIndex={0} />
         <PokerModalMiniTourney visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)}/>
         <PokerModalSettings/>
         <PokerModalGameTableStats/>

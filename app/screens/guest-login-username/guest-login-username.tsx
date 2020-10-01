@@ -60,12 +60,10 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   // )
 
   useEffect(() => {
-    if (config.IS_DEV) {
-      (async () => {
-        const username = await authDetails.getLastUsername()
-        setEmailMobileUsername(username || '')
-      })()
-    }
+    (async () => {
+      const username = await authDetails.getLastUsername()
+      setEmailMobileUsername(username || '')
+    })()
     return () => {
     }
   }, [authDetails])

@@ -39,7 +39,7 @@ export const HomeTourneysListModel = types
         if (isAllowed) isAllowed = self.filterDetails.getCategoryFilteredResult(item)
         return isAllowed
       })
-      return filteredList.filter(item => {
+      return filteredList.sort((a, b) => a.startTime - b.startTime).filter(item => {
         return item.type.includes(tourneyType.satellite)
       })
     },
@@ -52,7 +52,7 @@ export const HomeTourneysListModel = types
         if (isAllowed) isAllowed = self.filterDetails.getCategoryFilteredResult(item)
         return isAllowed
       })
-      return filteredList.filter(item => {
+      return filteredList.sort((a, b) => a.startTime - b.startTime).filter(item => {
         return item.type.includes(tourneyType.special1)
       })
     },
@@ -65,7 +65,7 @@ export const HomeTourneysListModel = types
         if (isAllowed) isAllowed = self.filterDetails.getCategoryFilteredResult(item)
         return isAllowed
       })
-      return filteredList.filter(item => {
+      return filteredList.sort((a, b) => a.startTime - b.startTime).filter(item => {
         return item.type.includes(tourneyType.special2)
       })
     },

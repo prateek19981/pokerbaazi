@@ -12,8 +12,8 @@ const rebuyModalDescription = 'You need to add more chips to the table in order 
 
 export const useGameModals = function(ready, index) {
   const store = useStores()
-  const table = store.PokerTableMain.getTable(index)
-  const { isConnected, isInitialized, tableConnector, isSeated, isPlaying, seatInfoDataList } = table
+  const table = store.PokerTables.getTable(index)
+  const { isConnected, isInitialized, connector, isSeated, isPlaying, seatInfoDataList } = table
 
   const actionData = useRef({
     callAmount: 0,
@@ -35,54 +35,37 @@ export const useGameModals = function(ready, index) {
   }).current
 
   const showMainActions = useRef(() => {
-    userActionAdvance.current.hide()
-    userActionRaise.current.hide()
-    userActionMain.current.setData(actionData.callAmount, actionData.check, actionData.fold, !!actionData.raised)
-    userActionMain.current.show()
+    userActionAdvance.current && userActionAdvance.current.hide()
+    userActionRaise.current && userActionRaise.current.hide()
+    userActionMain.current && userActionMain.current.setData(actionData.callAmount, actionData.check, actionData.fold, !!actionData.raised)
+    userActionMain.current && userActionMain.current.show()
   }).current
 
   const showRaiseActions = useRef(() => {
     const { min, max } = actionData.raised
-    userActionMain.current.hide()
-    userActionRaise.current.setData(min, max)
-    userActionRaise.current.show()
+    userActionMain.current && userActionMain.current.hide()
+    userActionRaise.current && userActionRaise.current.setData(min, max)
+    userActionRaise.current && userActionRaise.current.show()
   }).current
 
   const hideUserActions = useRef(() => {
-
-    userActionMain.current.hide()
-    userActionRaise.current.hide()
-    userActionAdvance.current.hide()
-  }).current
-
-  const userActionDataListener = useRef(data => {
-    if (data && userActionMain.current) {
-      const { seatId, userTurnOptions } = data
-      if (table.seatId === +seatId) {
-        actionData.callAmount = userTurnOptions.callAmount
-        actionData.check = userTurnOptions.check
-        actionData.fold = userTurnOptions.fold
-        actionData.raised = userTurnOptions.raised
-        showMainActions()
-      } else {
-        hideUserActions()
-      }
-    }
+    userActionMain.current && userActionMain.current.hide()
+    userActionRaise.current && userActionRaise.current.hide()
   }).current
 
   const showAdvanceActions = useRef(data => {
     const { userAdvanceTurnOptions } = data
     userAdvanceTurnOptions.currentBetAmount = currentStatus.betAmount
     if (table.isPlaying && !currentStatus.isFolded && table.seatId !== +userAdvanceTurnOptions.seatId) {
-      userActionAdvance.current.setData(userAdvanceTurnOptions)
-      userActionAdvance.current.show()
+      userActionAdvance.current && userActionAdvance.current.setData(userAdvanceTurnOptions)
+      userActionAdvance.current && userActionAdvance.current.show()
     } else {
-      userActionAdvance.current.hide()
+      userActionAdvance.current && userActionAdvance.current.hide()
     }
   }).current
 
   const hideAdvanceActions = useRef(() => {
-    userActionAdvance.current.hide()
+    userActionAdvance.current && userActionAdvance.current.hide()
   }).current
 
   const updateCurrentStatus = useRef((data) => {
@@ -93,19 +76,40 @@ export const useGameModals = function(ready, index) {
   }).current
 
   const showPostBlinds = useRef(() => {
-    userPostBlinds.current.show()
+    userPostBlinds.current && userPostBlinds.current.show()
   }).current
 
   const hidePostBlinds = useRef(() => {
-    userPostBlinds.current.hide()
+    userPostBlinds.current && userPostBlinds.current.hide()
   }).current
 
   const onPostBlindStatusChange = useRef((status) => {
     postBlindStatus.current = status
   }).current
 
-  const onWinnerInfo = useRef(() => {
+  const hideAllModals = useRef(() => {
     hideUserActions()
+    hideAdvanceActions()
+    hidePostBlinds()
+  }).current
+
+  const userActionDataListener = useRef(data => {
+    if (data && userActionMain.current) {
+      const { seatId, userTurnOptions } = data
+      if (userTurnOptions && table.seatId === +seatId) {
+        actionData.callAmount = userTurnOptions.callAmount
+        actionData.check = userTurnOptions.check
+        actionData.fold = userTurnOptions.fold
+        actionData.raised = userTurnOptions.raised
+        hideAdvanceActions()
+        showMainActions()
+      } else {
+        hideUserActions()
+      }
+    }
+  }).current
+  const onWinnerInfo = useRef(() => {
+    hideAllModals()
     if (postBlindStatus.current) {
       table.setWaitForBigBlindTurn(postBlindStatus.current)
     }
@@ -156,25 +160,24 @@ export const useGameModals = function(ready, index) {
   }, [seatInfoDataList])
 
   useEffect(() => {
-    if (isConnected && isInitialized && tableConnector) {
-      tableConnector
+    if (isConnected && isInitialized && connector) {
+      connector
         .on('showSpinner', userActionDataListener)
         .on('winnerInfo', onWinnerInfo)
         .on('showRebuy', showCommonModal)
         .on('advancePlayerAction', showAdvanceActions)
         .on('lastUserTurnDetails', updateCurrentStatus)
     }
-  }, [isConnected, isInitialized, tableConnector])
+  }, [isConnected, isInitialized, connector])
 
   useEffect(() => {
     return () => {
-      tableConnector &&
-        tableConnector
-          .removeListener('showSpinner', userActionDataListener)
-          .removeListener('winnerInfo', onWinnerInfo)
-          .removeListener('showRebuy', showCommonModal)
-          .removeListener('advancePlayerAction', showAdvanceActions)
-          .removeListener('lastUserTurnDetails', updateCurrentStatus)
+      connector && connector
+        .removeListener('showSpinner', userActionDataListener)
+        .removeListener('winnerInfo', onWinnerInfo)
+        .removeListener('showRebuy', showCommonModal)
+        .removeListener('advancePlayerAction', showAdvanceActions)
+        .removeListener('lastUserTurnDetails', updateCurrentStatus)
     }
   }, [])
 
@@ -185,14 +188,10 @@ export const useGameModals = function(ready, index) {
   const modals = useMemo(() => (
     <>
       <PokerModalPlayerPostBlinds ref={userPostBlinds} tableIndex={index} onStateChange={onPostBlindStatusChange}/>
-
       <PokerModalPlayerAction ref={userActionMain} tableIndex={index} onRaisePress={showRaiseActions} />
-
       <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />
-
       <PokerModalPlayerAdvanceAction ref={userActionAdvance} tableIndex={index} onCloseModal={hideAdvanceActions} />
-
-      <PokerModalCommon showCommonPopup={commonModalData} onCloseModal={closeCommonModal} tableId={table.tableId} />
+      <PokerModalCommon showCommonPopup={commonModalData} tableIndex={index} onCloseModal={closeCommonModal} />
     </>
   ), [])
 

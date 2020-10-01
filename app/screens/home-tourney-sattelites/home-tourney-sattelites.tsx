@@ -67,10 +67,6 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
   }
 
   useEffect(() => {
-    // const task = InteractionManager.runAfterInteractions(async () => {
-    //   console.log(tourney.satelliteTourneyList)
-    // })
-
     return () => {
       // task.cancel()
       if (unsubscribe.current) {

@@ -35,6 +35,7 @@ const pokerTableViewActions = self => {
 
   const initialize = flow(function*() {
     self.setupResponseHandler(connector)
+    self.getEventEmitter()
     const socket = yield connector.getSocket()
     yield connector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
     self.isConnected = socket.connected
@@ -81,8 +82,6 @@ const pokerTableViewActions = self => {
   }
 
   const setupResponseHandler = (connector) => {
-    self.getEventEmitter()
-
     TABLE_METHODS.events.map((event: string) => {
       connector.on(event, data => {
         self.populateFieldsFromResponse(event, data)
@@ -296,10 +295,6 @@ const pokerTableViewActions = self => {
 
   const executeEventQueue = () => {
     if (self.isTableReady && !self.shouldQueueEvents && self.isSeatInfoReceived) {
-      // console.log('/*********************************************/')
-      // console.log(Date.now())
-      // console.log(`Event Queue [${self.roomId}]=> `, JSON.stringify(getEventQueue()))
-      // console.log('/*********************************************/')
       getEventQueue().forEach(event => {
         eventEmitter.emit(event.eventType, event.eventData)
       })
@@ -316,15 +311,11 @@ const pokerTableViewActions = self => {
       const eventHandler = data => {
         data.timestamp = new Date().getTime()
         if (self.shouldQueueEvents || !self.isTableReady || !self.isSeatInfoReceived) {
-          // console.log('/*****************************ADDED TO EVENT QUEUE*****************************************/')
-          // console.log(data.eventType, JSON.stringify(data))
           self.addEventToQueue(data.eventType, data)
           if (data.eventType === 'seatInfo') {
             self.setSeatInfoReceived(true)
           }
         } else {
-          // console.log('/*****************************EVENT EMIT*****************************************/')
-          // console.log(data.eventType, JSON.stringify(data))
           eventEmitter.emit(data.eventType, data)
         }
       }
@@ -431,19 +422,27 @@ const pokerTableViewActions = self => {
 }
 
 const pokerTableViews = self => ({
+
   get connector() {
-    if (self.roomId) {
-      return self.env.lobbyConnector.getTableConnector(self.roomId, self.tournamentId, self.serverId, self.lobbyId, self.serverURL)
-    }
-    return null
+    return !self.roomId ? null : self.env.lobbyConnector.getTableConnector(
+      self.roomId,
+      self.tournamentId,
+      self.serverId,
+      self.lobbyId,
+      self.serverURL
+    )
   },
 
   get isTableActive() {
-    return self.rootStore && self.rootStore.PokerTableMain && self.rootStore.PokerTableMain.getActiveTable() === self
+    return self.rootStore.PokerTables && (self.rootStore.PokerTables.getActiveTable() === self)
   },
 
   get isTableReady() {
     return self.isConnected && self.isInitialized && self.isDomReady
+  },
+
+  get shouldPlaySounds() {
+    return self.isTableActive && self.rootStore.PokerTables.areAllTablesReady
   },
 
   // get tableEventEmitter() {
@@ -659,6 +658,7 @@ const pokerTableVolatile = self => ({
    * Seat id of user whose turn is there.
    */
   currentTurnSeatId: -2,
+
   /**
    * Messages details we get in between tournament games.
    */

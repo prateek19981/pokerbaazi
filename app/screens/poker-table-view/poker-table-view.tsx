@@ -46,7 +46,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }
 
   const store = useStores()
-  const table = store.PokerTableMain.getTable(tableTabIndex)
+  const table = store.PokerTables.getTable(tableTabIndex)
   const {
     roomId,
     isConnected,
@@ -96,12 +96,15 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }
 
   useEffect(() => {
-    table.initialize()
     return () => {
       table.setDomReady(false)
       table.cleanEventHandler()
     }
   }, [])
+
+  useEffect(() => {
+    roomId && table.initialize()
+  }, [roomId])
 
   useEffect(() => {
     if (isConnected && isInitialized && !isDomReady) {
@@ -145,7 +148,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [isSeated])
 
   useFocusEffect(() => {
-    store.PokerTableMain.setActiveTable(table)
+    store.PokerTables.setActiveTable(table)
     table.setShouldQueueEvents(false)
   })
 

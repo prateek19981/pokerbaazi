@@ -1,16 +1,15 @@
-import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import { styles } from './poker-modal-player-post-blinds.styles'
 import { PokerModalPlayerPostBlindsProps } from './poker-modal-player-post-blinds.props'
 import { useStores } from '@models'
-import { Button } from 'react-native-elements'
 import { CheckButtonGlow } from '@components'
 
 export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlayerPostBlindsProps> = memo(
   forwardRef((props, ref) => {
     const { tableIndex, onCloseModal, onStateChange } = props
     const store = useStores()
-    const table = store.PokerTableMain.openTablesCount > tableIndex && store.PokerTableMain.getTable(tableIndex)
+    const table = store.PokerTables.getTable(tableIndex)
     const opacity = useRef(new Animated.Value(0)).current
     const [isHidden, setIsHidden] = useState(false)
     const [isChecked, setChecked] = useState(false)

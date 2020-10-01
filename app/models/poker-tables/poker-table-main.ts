@@ -3,9 +3,22 @@ import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 
-const MAX_OPEN_TABLES = 3
+export const MAX_OPEN_TABLES = 3
 
-export const pokerTableMainActions = self => {
+const pokerTableMainProps = {
+  activeTableId: 0,
+  openTables: types.array(PokerTableViewModel),
+}
+
+const pokerTableMainActions = self => {
+
+  const cleanTableEventHandlers = () => {
+    for (let i = 0; i < self.openTables.length; i++) {
+      const table = self.openTables[i]
+      table.cleanEventHandler()
+      table.setDomReady(false)
+    }
+  }
 
   const attachDataListeners = () => {
     const autoLoadTables = (tables) => {
@@ -25,12 +38,12 @@ export const pokerTableMainActions = self => {
   }
 
   const checkTableConnections = flow(function*() {
-    self.OpenTables.forEach(async table => table.initialize())
+    self.openTables.forEach(async table => table.initialize())
   })
 
   const addNewTable = () => {
-    if (self.canJoinTable) {
-      self.OpenTables.push({ })
+    if (self.canJoinTables) {
+      self.openTables.push({ })
     } else {
       console.warn('Already at maximum table models')
     }
@@ -44,26 +57,27 @@ export const pokerTableMainActions = self => {
     gameType: number,
     serverURL?: string,
   ) {
-    const existingTable = self.OpenTables.find((table) =>
-      table.roomId === roomId &&
-      table.tournamentId === tournamentId &&
-      table.serverId === serverId &&
-      table.lobbyId === lobbyId &&
-      table.gameType === gameType
-    )
-    if (!existingTable && self.canJoinTable) {
+    const existingTable = self.openTables.find((table) => table.roomId === roomId)
+    // const existingTable = self.openTables.find((table) =>
+    //   table.roomId === roomId &&
+    //   table.tournamentId === tournamentId &&
+    //   table.serverId === serverId &&
+    //   table.lobbyId === lobbyId &&
+    //   table.gameType === gameType
+    // )
+    if (!existingTable && self.canJoinTables) {
       self.addNewTable()
-      self.OpenTables[self.OpenTables.length - 1]
+      self.openTables[self.openTables.length - 1]
         .setInitialData(roomId, tournamentId, serverId, lobbyId, gameType, serverURL)
     }
   })
 
   const removeGameTables = flow(function*() {
-    if (self.OpenTables.length) {
-      for (let i = 0; i < self.OpenTables.length; i++) {
-        yield self.OpenTables[i].removeConnection()
+    if (self.openTables.length) {
+      for (let i = 0; i < self.openTables.length; i++) {
+        yield self.openTables[i].removeConnection()
       }
-      detach(self.OpenTables)
+      detach(self.openTables)
     }
   })
 
@@ -82,6 +96,7 @@ export const pokerTableMainActions = self => {
   })
 
   return {
+    cleanTableEventHandlers,
     attachDataListeners,
     getUserOpenTableList,
     checkTableConnections,
@@ -94,36 +109,36 @@ export const pokerTableMainActions = self => {
   }
 }
 
-export const pokerTableMainViews = self => ({
+const pokerTableMainViews = self => ({
   get areAllTablesReady() {
-    let allTablesReady = !!self.OpenTables.length
-    self.OpenTables.forEach((table: any) => {
+    let allTablesReady = !!self.openTables.length
+    self.openTables.forEach((table: any) => {
       allTablesReady = table.isTableReady && allTablesReady
     })
     return allTablesReady
   },
   get openTablesCount() {
-    return self.OpenTables.length
+    return self.openTables.length
   },
-  get canJoinTable() {
-    return self.OpenTables.length < MAX_OPEN_TABLES
+  get canJoinTables() {
+    return self.openTables.length < MAX_OPEN_TABLES
+  },
+  get hasOpenTables() {
+    return self.openTables.length > 0
   },
   get activeTable() {
-    return self.OpenTables.find(table => table.identifier === self.activeTableId)
+    return self.openTables.find(table => table.identifier === self.activeTableId)
   },
   getTable(index) {
-    return self.OpenTables[index]
-  }
+    return self.openTables[index] || null
+  },
 })
 
 export const PokerTableMainModel = types
   .model('OpenGameTable')
   .extend(withRootStore)
   .extend(withEnvironment)
-  .props({
-    activeTableId: 0,
-    OpenTables: types.array(PokerTableViewModel),
-  })
+  .props(pokerTableMainProps)
   .views(pokerTableMainViews)
   .actions(pokerTableMainActions)
 

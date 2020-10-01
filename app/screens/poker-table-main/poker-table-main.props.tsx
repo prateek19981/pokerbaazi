@@ -7,6 +7,7 @@ export interface PokerTableMainProps {
       gameType?: number
       lobbyId?: number
       gameVariant?: string
+      serverURL?: string
     }
   }
 }

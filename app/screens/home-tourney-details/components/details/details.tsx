@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { CardView, LoadProgress } from '../../../../components'
 
 import { useStores } from '@models'
-import { getMoneyValue } from '../../../../utils/currency'
+import { addKLCToNumber } from '@utils'
 import { getDateDiffInMiliseconds, getFormattedDate } from '../../../../utils/date'
 
 import { styles } from './details.styles'
@@ -112,7 +112,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
               <View style={styles.ContainerItemsCenter}>
                 <View style={styles.RowContainerCentered}>
                   <Image source={gobletIcon} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>{getMoneyValue(MainTourneyDetails.prizeAmount)}</Text>
+                  <Text style={styles.TextHeadline}>{addKLCToNumber(MainTourneyDetails.prizeAmount, 2)}</Text>
                 </View>
                 <Text style={styles.TextMinion}>Prize</Text>
               </View>

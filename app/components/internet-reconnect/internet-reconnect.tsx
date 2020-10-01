@@ -1,5 +1,4 @@
 import * as React from 'react'
-import { memo, useEffect } from 'react'
 import { ActivityIndicator, Image, Text, View } from 'react-native'
 
 import { styles } from './internet-reconnect.styles'
@@ -14,9 +13,11 @@ const logoIcon = require('./assets/pokerbaazi-logo.png')
 export const LobbyReconnectingLoader: React.FunctionComponent<LobbyReconnectingLoaderProps> = observer((props) => {
   const { type = 'app', message = 'Please wait...', animationDuration = 200, onPress } = props
   const store = useStores()
-  const _visible = type === 'app' ? !store.isAppReady : store.isAppReady && !store.PokerTableMain.areAllTablesReady
-  const _animationDuration = (type === 'app' && store.PokerTableMain.activeTable && !store.PokerTableMain.activeTable.shouldQueueEvents) ? 0
-    : (type === 'table' && store.PokerTableMain.openTablesCount === 1 && !store.PokerTableMain.areAllTablesReady) ? 0 : animationDuration
+  const _visible = type === 'app' ? !store.isAppReady : store.isAppReady && !store.PokerTables.areAllTablesReady
+  const _animationDuration =
+    (type === 'app' && store.PokerTables.activeTable && !store.PokerTables.activeTable.shouldQueueEvents) ? 0
+      : (type === 'table' && !store.PokerTables.areAllTablesReady) ? 0
+        : animationDuration
 
   return (
     <SwipeModal

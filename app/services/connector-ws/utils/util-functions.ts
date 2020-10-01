@@ -156,11 +156,8 @@ export function getAdvanceActionDetails(response) {
       userAdvanceTurnOptions: {},
     }
   }
-  // console.log(response.userId, "-------------------------------->>>>>>>>>>>>><<<<<<<<<<<<-------------------------------")
-  // console.log("getAdvanceActionDetails", JSON.stringify(response))
   const { call, fold, advancedBetDetails } = showList
   return {
-    // advanceActionId: null,
     userAdvanceTurnOptions: { roundMaxBet, call, fold, advancedBetDetails, seatId }
   }
 }
