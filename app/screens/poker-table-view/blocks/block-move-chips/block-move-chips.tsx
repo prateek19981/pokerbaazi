@@ -40,7 +40,7 @@ const getPotInfo = i => {
 }
 
 const getChipType = index => {
-  switch (index) {
+  switch (index % 6) {
     case 0: return IconChipTypes.Yellow
     case 1: return IconChipTypes.Default
     case 2: return IconChipTypes.Purple
@@ -141,7 +141,7 @@ const Pot: React.FunctionComponent<any> = memo(
       () => (
         <IconChip
           animated={true}
-          type={getChipType(index)}
+          type={getChipType(potsCount < 2 ? 1 : index)}
           style={[
             styles.WinContainer,
             animatedStyles.chip,
