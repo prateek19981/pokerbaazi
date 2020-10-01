@@ -38,6 +38,9 @@ export const TabNps: React.FunctionComponent<TabNpsProps> = observer((props) => 
     return unsubscribe
   }, [count, isFocused, props.navigation])
 
+  // const list = plsList.sort((a, b) => a.startTime - b.startTime)
+  // const sortedList = plsList.sort((a, b) => a.regStartTime - b.regStartTime)
+
   return (
     <View style={styles.ContentContainer}>
       {isTimeoutError ? (
