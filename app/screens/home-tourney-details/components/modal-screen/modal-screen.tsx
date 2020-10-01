@@ -34,11 +34,9 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
   const balance = authDetails.userBalance
   const { isRegistered, buyIn, setTourneyRegistration } = store.HomeTourneysDetails
 
-  // console.log(route.params.item.tournamentId)
   const isBalance = balance >= buyIn
 
   const close = () => {
-    // setModalVisible(false)
     navigation.goBack()
   }
 
@@ -54,14 +52,10 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
 
   }
   useEffect(() => {
-    // console.log("1", store.HomeTourneysDetails.isRegistrationDone)
-    // console.log("3", store.HomeTourneysDetails.isRegistered)
-
     if (!store.HomeTourneysDetails.isRegistrationDone) {
       if (!store.HomeTourneysDetails.isRegistered) {
         Alert.alert('Registration failed')
       } else {
-        // console.log("closed called")
         close()
       }
     }

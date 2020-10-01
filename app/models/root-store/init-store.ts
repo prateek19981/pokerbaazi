@@ -33,7 +33,7 @@ const setupInitialData = data => {
       isSessionVerified: false,
       isLoggedIn: false,
     },
-    PokerTableMain: {
+    PokerTables: {
       ...data.PokerTableMain,
       openTables: [],
     },

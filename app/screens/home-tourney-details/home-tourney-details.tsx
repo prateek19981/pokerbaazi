@@ -53,8 +53,6 @@ const getServerId = serverId => {
 export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item } = props.route.params
 
-  // console.log(item)
-
   const navigation = useNavigation()
   const store = useStores()
   const unsubscribe = useRef(null)
@@ -71,7 +69,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     switch (status) {
       case 3: {
         connector.once('observeTable', (table) => {
-          console.log(table)
           navigation.navigate('TableNavigator', table)
         })
         MainTourneyDetails.observeTable()
@@ -82,7 +79,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     }
 
   }
-  // console.log(MainTourneyDetails.satelliteTourneyCount)
   useEffect(() => {
     return () => {
       MainTourneyDetails.clearData()

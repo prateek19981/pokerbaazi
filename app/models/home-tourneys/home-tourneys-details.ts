@@ -146,8 +146,6 @@ export const HomeTourneysDetailsModel = types
       yield tourneyConnector.getSocket()
       yield tourneyConnector.getDetails(tournamentId, serverId, gameType)
 
-      // console.log("1", tournamentId, serverId, serverURL)
-
       return unsubscribe
     })
 
@@ -158,7 +156,6 @@ export const HomeTourneysDetailsModel = types
 
       const tourneyRegListener = data => {
         setRegStatus(data)
-        // console.log("reg data", data)
       }
 
       tourneyConnector.once('tourneyRegStatus', tourneyRegListener)
@@ -172,7 +169,7 @@ export const HomeTourneysDetailsModel = types
     }
 
     const observeTable = flow(function*() {
-      const tables = self.tableList.filter(table => table.playerCount)
+      const tables = self.tableList.filter(table => table.playerCount && (table.playerCount <= 8))
       const table = tables[Math.floor(Math.random() * tables.length)]
       if (table) {
         const response = yield tourneyConnector.spectateTable(table.tableId, 2)
@@ -182,9 +179,7 @@ export const HomeTourneysDetailsModel = types
     })
 
     const clearData = () => {
-      // console.log('cler data')
       self.setData(initialState)
-      // self.satelliteTourneyCount = 0
     }
     const getTourneyConnector = (tournamentId, serverId, serverURL) => {
       return self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverURL)

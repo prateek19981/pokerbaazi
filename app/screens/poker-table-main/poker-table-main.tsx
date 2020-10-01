@@ -184,7 +184,6 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
         result.push(limit(value))
       }
 
-      // console.log('Tab status changed: ', JSON.stringify(result))
       onActiveScreenChange && onActiveScreenChange(result)
     },
     [onActiveScreenChange],

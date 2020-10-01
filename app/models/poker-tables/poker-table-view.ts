@@ -295,10 +295,6 @@ const pokerTableViewActions = self => {
 
   const executeEventQueue = () => {
     if (self.isTableReady && !self.shouldQueueEvents && self.isSeatInfoReceived) {
-      // console.log('/*********************************************/')
-      // console.log(Date.now())
-      // console.log(`Event Queue [${self.roomId}]=> `, JSON.stringify(getEventQueue()))
-      // console.log('/*********************************************/')
       getEventQueue().forEach(event => {
         eventEmitter.emit(event.eventType, event.eventData)
       })
@@ -315,15 +311,11 @@ const pokerTableViewActions = self => {
       const eventHandler = data => {
         data.timestamp = new Date().getTime()
         if (self.shouldQueueEvents || !self.isTableReady || !self.isSeatInfoReceived) {
-          // console.log('/*****************************ADDED TO EVENT QUEUE*****************************************/')
-          // console.log(data.eventType, JSON.stringify(data))
           self.addEventToQueue(data.eventType, data)
           if (data.eventType === 'seatInfo') {
             self.setSeatInfoReceived(true)
           }
         } else {
-          // console.log('/*****************************EVENT EMIT*****************************************/')
-          // console.log(data.eventType, JSON.stringify(data))
           eventEmitter.emit(data.eventType, data)
         }
       }

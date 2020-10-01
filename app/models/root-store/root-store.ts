@@ -68,6 +68,9 @@ const rootStoreViews = self => ({
   get isSessionVerified() {
     return self.AuthDetails && self.AuthDetails.isSessionVerified
   },
+  get lobbyConnector() {
+    return self.AuthDetails.lobbyConnector
+  }
 })
 
 export const RootStoreModel = types
