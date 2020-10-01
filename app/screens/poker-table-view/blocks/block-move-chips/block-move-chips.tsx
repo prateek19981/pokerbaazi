@@ -4,13 +4,8 @@ import { Animated, Easing, InteractionManager, Text, View } from 'react-native'
 import { convertNumberToCommasKLC, interpolate, isNumber, useRequestAnimationFrames } from '@utils'
 import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
 import { IconChip, IconChipTypes } from "@components"
-// import ChipBlueIcon from './assets/chip-blue.svg'
-// import ChipMaroonIcon from './assets/chip-maroon.svg'
-// import ChipPinkIcon from './assets/chip-pink.svg'
-// import ChipPurpleIcon from './assets/chip-purple.svg'
-// import ChipYellowIcon from './assets/chip-yellow.svg'
 
-import { ChipProps, MoveChipsProps, PotProps } from './block-move-chips.props'
+import { ChipProps, MoveChipsProps } from './block-move-chips.props'
 
 const chipsSteps = {
   START: 0,
@@ -44,7 +39,7 @@ const getPotInfo = i => {
   return { section, row }
 }
 
-const getChipType = (index,) => {
+const getChipType = index => {
   switch (index) {
     case 0: return IconChipTypes.Yellow
     case 1: return IconChipTypes.Default
