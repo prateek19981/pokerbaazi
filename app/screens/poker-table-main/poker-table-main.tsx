@@ -94,6 +94,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       (async () => {
         try {
           await store.PokerTables.openTable(roomId, tournamentId, serverId, lobbyId, gameType, serverURL)
+          const tableIndex = store.PokerTables.openTables.findIndex(table => table.roomId === roomId)
+          if (tableIndex >= 0) handleOpenTable({ name: getTableName(tableIndex) })
         } catch (err) {
           console.warn('Error opening table: ', err)
         }

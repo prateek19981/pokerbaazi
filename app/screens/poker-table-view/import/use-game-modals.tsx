@@ -35,37 +35,37 @@ export const useGameModals = function(ready, index) {
   }).current
 
   const showMainActions = useRef(() => {
-    userActionAdvance.current.hide()
-    userActionRaise.current.hide()
-    userActionMain.current.setData(actionData.callAmount, actionData.check, actionData.fold, !!actionData.raised)
-    userActionMain.current.show()
+    userActionAdvance.current && userActionAdvance.current.hide()
+    userActionRaise.current && userActionRaise.current.hide()
+    userActionMain.current && userActionMain.current.setData(actionData.callAmount, actionData.check, actionData.fold, !!actionData.raised)
+    userActionMain.current && userActionMain.current.show()
   }).current
 
   const showRaiseActions = useRef(() => {
     const { min, max } = actionData.raised
-    userActionMain.current.hide()
-    userActionRaise.current.setData(min, max)
-    userActionRaise.current.show()
+    userActionMain.current && userActionMain.current.hide()
+    userActionRaise.current && userActionRaise.current.setData(min, max)
+    userActionRaise.current && userActionRaise.current.show()
   }).current
 
   const hideUserActions = useRef(() => {
-    userActionMain.current.hide()
-    userActionRaise.current.hide()
+    userActionMain.current && userActionMain.current.hide()
+    userActionRaise.current && userActionRaise.current.hide()
   }).current
 
   const showAdvanceActions = useRef(data => {
     const { userAdvanceTurnOptions } = data
     userAdvanceTurnOptions.currentBetAmount = currentStatus.betAmount
     if (table.isPlaying && !currentStatus.isFolded && table.seatId !== +userAdvanceTurnOptions.seatId) {
-      userActionAdvance.current.setData(userAdvanceTurnOptions)
-      userActionAdvance.current.show()
+      userActionAdvance.current && userActionAdvance.current.setData(userAdvanceTurnOptions)
+      userActionAdvance.current && userActionAdvance.current.show()
     } else {
-      userActionAdvance.current.hide()
+      userActionAdvance.current && userActionAdvance.current.hide()
     }
   }).current
 
   const hideAdvanceActions = useRef(() => {
-    userActionAdvance.current.hide()
+    userActionAdvance.current && userActionAdvance.current.hide()
   }).current
 
   const updateCurrentStatus = useRef((data) => {
@@ -76,11 +76,11 @@ export const useGameModals = function(ready, index) {
   }).current
 
   const showPostBlinds = useRef(() => {
-    userPostBlinds.current.show()
+    userPostBlinds.current && userPostBlinds.current.show()
   }).current
 
   const hidePostBlinds = useRef(() => {
-    userPostBlinds.current.hide()
+    userPostBlinds.current && userPostBlinds.current.hide()
   }).current
 
   const onPostBlindStatusChange = useRef((status) => {
