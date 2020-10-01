@@ -107,6 +107,7 @@ export const useGameEvents = (blocks, points, table) => {
         blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, status)
         blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
         blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, status)
+        blocks.playerImage.current && blocks.playerImage.current.turn(time, params.seatId, status)
         break
 
       }
@@ -134,6 +135,7 @@ export const useGameEvents = (blocks, points, table) => {
         }
 
         blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, params.lastUserTurnAction)
+        blocks.playerImage.current && blocks.playerImage.current.turn(time, params.seatId, params.lastUserTurnAction)
         if (params.lastUserTurnAction === 'fold') {
           blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, 'fold')
           blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, 'fold')
@@ -152,8 +154,11 @@ export const useGameEvents = (blocks, points, table) => {
           play('timeEnding')
         }, (Number(params.time) - 3) * 1000)
 
-        if (params.timeName === 'ExtraTime') {
+        if (params.timerName === 'ExtraTime') {
           blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'extraTime')
+        }
+        if (params.timerName === 'DisconnectedTime') {
+          blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'disconnected')
         }
 
         break

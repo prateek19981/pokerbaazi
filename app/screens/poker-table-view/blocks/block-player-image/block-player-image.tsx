@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useState } from 'react'
-import { Animated, ImageStyle, InteractionManager, Easing, Text, TouchableOpacity } from 'react-native'
+import { Animated, ImageStyle, InteractionManager, Easing, Text, TouchableOpacity, useRef } from 'react-native'
 
 import { colors, Icon } from '@theme'
 import { Device, useRequestAnimationFrames, useAnimatedValue, isNumber } from '@utils'
@@ -45,15 +45,23 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     status,
     visible,
     visibleAll,
-    visibleAction
+    visibleAction,
+    bump
   } = props
   const anim = useMemo(() => {
     const isVisible = Animated.multiply(visibleAll, visible).interpolate({
       inputRange: [0, 0.01, 1],
       outputRange: [0, 0.05, 1],
     })
-    const transform = [{ translateX: point.x }, { translateY: point.y }]
+
     const isAction = Animated.multiply(isVisible, visibleAction)
+    const scale = bump.interpolate({
+      inputRange: [0, 0.5, 1],
+      outputRange: [1, 1.4, 1],
+      extrapolate: 'clamp',
+    })
+
+    const transform = [{ translateX: point.x }, { translateY: point.y }, { scale }]
     return {
       visible: isVisible,
       isAction,
@@ -211,6 +219,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
 
     const metadata = useMemo(() => points.playerImages.map(point => {
       const visible = new Animated.Value(0)
+      const bump = new Animated.Value(0)
       const status = {
         sitOut: new Animated.Value(0),
         // disconnected: new Animated.Value(0),
@@ -219,7 +228,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         // Reserved: new Animated.Value(0),
         // extraTime: new Animated.Value(0),
       }
-      return { point, visible, status, statusName: 'none' }
+      return { point, visible, status, bump, statusName: 'none' }
     }), [points])
 
     const status = (time, seatId, statusName) => {
@@ -382,7 +391,27 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       }
     }
 
-    useImperativeHandle(ref, () => ({ init, show, hide, status, clean }))
+    const turn = (time, seatId) => {
+      const meta = metadata[seatId]
+      const DURATION = 150
+      if (meta && isNumber(time) && time < DURATION) {
+        time > 0 && meta.bump.setValue(time / DURATION_SHOW)
+        animationRequests.create('turn', () => {
+          Animated.timing(meta.bump, {
+            toValue: 1,
+            duration: DURATION - time,
+            easing: Easing.linear,
+            useNativeDriver: true
+          }).start(() => {
+            animationRequests.clear('turn')
+            meta.bump.setValue(0)
+          })
+        })
+
+      }
+    }
+
+    useImperativeHandle(ref, () => ({ init, show, hide, status, turn, clean }))
 
     return (
       <>
@@ -396,6 +425,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
             point={meta.point}
             user={users[key]}
             status={meta.status}
+            bump={meta.bump}
             onPress={onPress}
           />
         ))}
