@@ -3,13 +3,12 @@ import { Animated, Easing, InteractionManager, Text, View } from 'react-native'
 
 import { convertNumberToCommasKLC, interpolate, isNumber, useRequestAnimationFrames } from '@utils'
 import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
-
-import ChipIcon from './assets/chip.svg'
-import ChipBlueIcon from './assets/chip-blue.svg'
-import ChipMaroonIcon from './assets/chip-maroon.svg'
-import ChipPinkIcon from './assets/chip-pink.svg'
-import ChipPurpleIcon from './assets/chip-purple.svg'
-import ChipYellowIcon from './assets/chip-yellow.svg'
+import { IconChip, IconChipTypes } from "@components"
+// import ChipBlueIcon from './assets/chip-blue.svg'
+// import ChipMaroonIcon from './assets/chip-maroon.svg'
+// import ChipPinkIcon from './assets/chip-pink.svg'
+// import ChipPurpleIcon from './assets/chip-purple.svg'
+// import ChipYellowIcon from './assets/chip-yellow.svg'
 
 import { ChipProps, MoveChipsProps, PotProps } from './block-move-chips.props'
 
@@ -45,19 +44,15 @@ const getPotInfo = i => {
   return { section, row }
 }
 
-const renderChipIcon = (index, potsCount) => {
-  if (potsCount > 1) {
-    switch (index) {
-      case 0: return (<ChipYellowIcon/>)
-      case 1: return (<ChipIcon/>)
-      case 2: return (<ChipPurpleIcon/>)
-      case 3: return (<ChipPinkIcon/>)
-      case 4: return (<ChipMaroonIcon/>)
-      case 5: return (<ChipBlueIcon/>)
-      default: return (<ChipIcon/>)
-    }
-  } else {
-    return (<ChipIcon/>)
+const getChipType = (index,) => {
+  switch (index) {
+    case 0: return IconChipTypes.Yellow
+    case 1: return IconChipTypes.Default
+    case 2: return IconChipTypes.Purple
+    case 3: return IconChipTypes.Pink
+    case 4: return IconChipTypes.Maroon
+    case 5: return IconChipTypes.Blue
+    default: return IconChipTypes.Default
   }
 }
 
@@ -149,13 +144,15 @@ const Pot: React.FunctionComponent<any> = memo(
     )
     const image = useMemo(
       () => (
-        <Animated.View style={[
-          styles.WinContainer,
-          animatedStyles.chip,
-          styles.Image,
-        ]}>
-          {renderChipIcon(index, potsCount)}
-        </Animated.View>
+        <IconChip
+          animated={true}
+          type={getChipType(index)}
+          style={[
+            styles.WinContainer,
+            animatedStyles.chip,
+            styles.Image,
+          ]}
+        />
       ),
       [],
     )
@@ -299,9 +296,10 @@ const Chip: React.FunctionComponent<ChipProps> = memo(
       () => (
         <>
           <Animated.View style={[styles.ChipContainer, styles.Background, animatedBetStyle.background]} />
-          <Animated.View style={[styles.Image, animatedBetStyle.image]}>
-            <ChipIcon />
-          </Animated.View>
+          <IconChip
+            animated={true}
+            style={[styles.Image, animatedBetStyle.image]}
+          />
         </>
       ),
       [],
@@ -369,7 +367,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       wins: {
         move: new Value(0),
         twain: new Value(0),
-        chips: points.playerImages.map((seat ,id) => ({
+        chips: points.playerImages.map((seat, id) => ({
           id,
           visible: new Value(0),
           // bank: [new Value(0), new Value(0)],
@@ -805,7 +803,8 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
           const translateY = add(bankAnimatedPoint.y, Animated.multiply(move, Animated.subtract(meta.seat.y, bankAnimatedPoint.y)))
 
           return (
-            <Animated.View
+            <IconChip
+              animated={true}
               key={`winChips-${meta.id}`}
               style={[
                 styles.WinContainer, {
@@ -816,9 +815,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
                   ]
                 }
               ]}
-            >
-              <ChipIcon/>
-            </Animated.View>
+            />
           )
         })
       }, [])
