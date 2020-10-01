@@ -96,12 +96,15 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }
 
   useEffect(() => {
-    table.initialize()
     return () => {
       table.setDomReady(false)
       table.cleanEventHandler()
     }
   }, [])
+
+  useEffect(() => {
+    roomId && table.initialize()
+  }, [roomId])
 
   useEffect(() => {
     if (isConnected && isInitialized && !isDomReady) {
