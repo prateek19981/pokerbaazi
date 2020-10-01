@@ -129,7 +129,6 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
           />
           <ScrollView
             horizontal={true}
-            bounces={false}
             overScrollMode={'always'}
             showsHorizontalScrollIndicator={false}
           >
