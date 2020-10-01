@@ -18,6 +18,18 @@ export const getDateDiffInMiliseconds = (firstDate, secondDate) => {
   return new Date(secondDate).valueOf() - new Date(firstDate).valueOf()
 }
 
+export const checkUpcomingTorney = (item) => {
+  const nowTime = new Date().getHours()
+  const torneyTime = new Date(item.startTime).getHours()
+
+  const nowDay = new Date().getDay()
+  const torneyDay = new Date(item.startTime).getDay()
+
+  const nowMonth = new Date().getMonth()
+  const torneyMonth = new Date(item.startTime).getMonth()
+  return ((torneyTime - nowTime > 2) && (nowDay <= torneyDay) && (nowMonth <= torneyMonth))
+}
+
 export const getFormattedDate = (timeInMilis) => {
   const [days, restMs] = getInFormat(timeInMilis, 'day')
   const [hours, resMs2] = getInFormat(restMs, 'hour')

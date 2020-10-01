@@ -13,10 +13,14 @@ export enum lobbyType {
 }
 
 export enum tourneyType {
-  all,
-  satellite,
-  special1,
-  special2,
+  // all,
+  // satellite,
+  // special1,
+  // special2,
+  all = 1,
+  satellite = 2,
+  special1 = 3,
+  special2 = 4,
 }
 
 export enum tourneyStatus {
