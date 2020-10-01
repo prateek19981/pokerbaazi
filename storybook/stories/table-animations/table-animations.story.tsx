@@ -266,27 +266,30 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <ScrollView
         >
           <UseCase text="Should play winner animation">
-            <Button
-              title="Winner null"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => startAllAnimations(null)}
-              containerStyle={styles.ButtonContainer}
-            />
-            <Button
-              title="Winner 0"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => startAllAnimations(0)}
-              containerStyle={styles.ButtonContainer}
-            />
-            <Button
-              title="Winner 50%"
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              onPress={() => startAllAnimations(1000)}
-              containerStyle={styles.ButtonContainer}
-            />
+            <View style={styles.Column}>
+              <Button
+                title="Winner"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => startAllAnimations(0)}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="50%"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => startAllAnimations(1000)}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="null"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => startAllAnimations(null)}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
+
             <Button
               title="Reset"
               titleStyle={styles.TableButtonTitle}
