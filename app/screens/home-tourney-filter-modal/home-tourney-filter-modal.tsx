@@ -308,10 +308,10 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
       render: renderThirdFilterSection,
       modelKey: 'gameType',
     },
-    {
-      render: renderForthFilterSection,
-      modelKey: 'buyIn',
-    },
+    // {
+    //   render: renderForthFilterSection,
+    //   modelKey: 'buyIn',
+    // },
     {
       render: renderFifthFilterSection,
       modelKey: 'category',
@@ -395,10 +395,10 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
 
                   <Animated.Text style={styles.SelectedFilterValue}>
                     {index === 0 && form.sortBy}
-                    {(index === 1 || index === 2 || index === 4) && numSelectedFilters
+                    {numSelectedFilters
                       ? `${numSelectedFilters} Selected`
                       : ''}
-                    {index === 3 && minBuyIn + ' - ' + maxBuyIn}
+                    {/* {index === 3 && minBuyIn + ' - ' + maxBuyIn} */}
                   </Animated.Text>
                 </TouchableOpacity>
               )

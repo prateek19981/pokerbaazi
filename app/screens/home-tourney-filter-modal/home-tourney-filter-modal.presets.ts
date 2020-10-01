@@ -61,7 +61,7 @@ export const _categoryFilterValues = [
   },
 ]
 
-export const _gameTypeFilterValues = ['Texas', 'PLO']
+export const _gameTypeFilterValues = ['PLO', 'Texas']
 export const _sortByValues = [
   { label: 'Time: Ascending', value: SortByEnum.TIME_ASCENDING },
   { label: 'Time: Descending', value: SortByEnum.TIME_DESCENDING },
@@ -69,4 +69,10 @@ export const _sortByValues = [
   { label: 'Buy-in: High to Low', value: SortByEnum.BUY_IN_HIGH_TO_LOW },
   { label: 'Prize: High to Low', value: SortByEnum.PRIZE_HIGH_TO_LOW },
 ]
-export const _filterOptions = ['Sort By', 'Format', 'Game Type', 'Buy In', 'Category']
+export const _filterOptions = [
+  'Sort By',
+  'Format',
+  'Game Type',
+  // 'Buy In',
+  'Category',
+]
