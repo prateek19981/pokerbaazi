@@ -398,7 +398,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
                     {numSelectedFilters
                       ? `${numSelectedFilters} Selected`
                       : ''}
-                    {/*{index === 3 && minBuyIn + ' - ' + maxBuyIn}*/}
+                    {/* {index === 3 && minBuyIn + ' - ' + maxBuyIn} */}
                   </Animated.Text>
                 </TouchableOpacity>
               )
