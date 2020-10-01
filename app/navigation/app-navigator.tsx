@@ -167,9 +167,9 @@ const RootStack = observer(() => {
 
       {!authDetails.isLoggedIn ? (
         <>
-          <Stack.Screen name="GuestAutoLogout" component={GuestAutoLogout} />
           <Stack.Screen name="GuestLoginUsername" component={GuestLoginUsername} />
           <Stack.Screen name="GuestLoginPassword" component={GuestLoginPassword} />
+          <Stack.Screen name="GuestAutoLogout" component={GuestAutoLogout} />
           <Stack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword} />
           <Stack.Screen name="GuestRegister" component={GuestRegister} />
           <Stack.Screen name="GuestRegisterInvite" component={GuestRegisterInvite} />
