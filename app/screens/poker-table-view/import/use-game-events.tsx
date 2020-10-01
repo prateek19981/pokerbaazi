@@ -15,7 +15,7 @@ export const useGameEvents = (blocks, points, table) => {
 
     const time = params.timestamp ? Date.now() - params.timestamp : null
 
-    // console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+    console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
 
     switch (event) {
       case 'flipCardAction': {
@@ -59,13 +59,14 @@ export const useGameEvents = (blocks, points, table) => {
       case 'dealCards': {
 
         const userCards = []
-        if (params.currentUserSeatId && params.userCard) {
+        if (params.currentUserSeatId && params.userCards && params.userCards.length > 0) {
           userCards.push({
             userCards: Array.from(params.userCards),
             seatId: params.currentUserSeatId
           })
         }
         const arraySeatIndices = Array.from(params.seatIndices)
+
         blocks.dealCards.current && blocks.dealCards.current.dealCards(
           time,
           arraySeatIndices,
