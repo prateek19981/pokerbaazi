@@ -40,13 +40,14 @@ const getPotInfo = i => {
 }
 
 const getChipType = index => {
-  switch (index % 6) {
+  switch (index % 7) {
     case 0: return IconChipTypes.Yellow
     case 1: return IconChipTypes.Default
     case 2: return IconChipTypes.Purple
     case 3: return IconChipTypes.Pink
     case 4: return IconChipTypes.Maroon
     case 5: return IconChipTypes.Blue
+    case 6: return IconChipTypes.Default
     default: return IconChipTypes.Default
   }
 }
