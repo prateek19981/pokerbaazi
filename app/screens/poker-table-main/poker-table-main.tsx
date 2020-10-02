@@ -45,8 +45,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const store = useStores()
   const navigation = useNavigation()
 
-  // const getTableName = id => `Table-${id}`
   const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
+  const toggleStats = () => store.PokerModals.setShowGameStats({ isVisible: true })
 
   const handleOpenTable = async (route) => {
     requestAnimationFrame(() => {
@@ -55,36 +55,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }
 
   const handleJoinTable = async () => {
-
-    const joinedTable = await store.PokerTables.joinTable()
-
-    if (joinedTable) {
-      // console.log('joinedTable: ', joinedTable.id)
+    const table = await store.PokerTables.joinTable()
+    if (table) {
       requestAnimationFrame(() => {
-        navigation.navigate(joinedTable.id)
+        navigation.navigate(table.id)
       })
     } else {
       Alert.alert('No similar table found!')
     }
-
-    // if (store.PokerTables.canJoinTables) {
-    //   const tabsCount = store.PokerTables.openTablesCount
-    //
-    //   // store.PokerTables.addNewTable()
-    //   store.PokerTables.openTables.push({ })
-    //
-    //   const similarTableData = await store.PokerTables.getTable(tabsCount - 1).getSimilarTable()
-    //   if (similarTableData) {
-    //     store.PokerTables.getTable(tabsCount).setInitialData(
-    //       similarTableData.roomId,
-    //       similarTableData.tournamentId,
-    //       similarTableData.serverId,
-    //       similarTableData.lobbyId,
-    //       similarTableData.gameType,
-    //     )
-    //
-    //   }
-    // }
   }
 
   const onActiveScreenChange = (activeScreens: number[]) => {
@@ -96,24 +74,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useKeepAwake()
 
   useEffect(() => {
-
-    // if (roomId) {
-
     (async () => {
-      // try {
       await store.PokerTables.openTable(roomId, tournamentId, serverId, lobbyId, gameType, serverUrl)
       const table = store.PokerTables.openTables.find(table => table.roomId === roomId)
       if (table) handleOpenTable({ name: table.id })
-      // } catch (err) {
-      //   console.warn('Error opening table: ', err)
-      // }
     })()
-
-    // }
     return () => {
       store.PokerTables.activeTable && store.PokerTables.activeTable.setShouldQueueEvents(true)
     }
-
   }, [])
 
   return (
@@ -127,18 +95,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
-      <TouchableOpacity
-        style={styles.TableTopMenuButtonStat}
-        onPress={() =>
-          store.PokerModals.setShowGameStats({
-            isVisible: true,
-          })
-        }
-      >
+      <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={() => toggleStats()}>
         <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
-      {store.PokerTables.openTables.length > 0 && (
+      {store.PokerTables.hasOpenTables && (
         <Tab.Navigator
           sceneContainerStyle={{ backgroundColor: colors.palette.black1A }}
           tabBar={props => (
@@ -151,13 +112,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             />
           )}
         >
-          {store.PokerTables.openTables.map((table, index) => {
-            return (
-              <Tab.Screen key={table.id} name={table.id}>
-                {() => <PokerTableView tableTabIndex={index} /* isFocused={isFocused} */ />}
-              </Tab.Screen>
-            )
-          })}
+          {store.PokerTables.openTables.map((table, index) => (
+            <Tab.Screen key={table.id} name={table.id}>
+              {() => <PokerTableView tableTabIndex={index} />}
+            </Tab.Screen>
+          ))}
         </Tab.Navigator>
       )}
 
@@ -230,17 +189,15 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
 
   return (
     <View style={styles.PokerTableTabs}>
+
       {state.routes.map((route, index) => {
         const isFocused = state.index === index
         const range = state.routes.map((_, i) => i)
 
-        const opacity =
-          range.length <= 1
-            ? 1
-            : Reanimated.interpolate(position, {
-              inputRange: range,
-              outputRange: range.map(i => (i === index ? 1 : 0)),
-            })
+        const opacity = range.length <= 1 ? 1 : Reanimated.interpolate(position, {
+          inputRange: range,
+          outputRange: range.map(i => (i === index ? 1 : 0)),
+        })
 
         const table = store.PokerTables.getTable(index)
         const cards = table && table.userCards.length > 0 ? table.userCards : null
@@ -286,13 +243,14 @@ const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
         )
       })}
 
-      {state.routes.length < 3 && (
+      {store.PokerTables.canJoinTables && (
         <TouchableOpacity style={styles.PokerTableTabsButton} onPress={handleJoinSimilarTable}>
           <Image resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
           <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
           <Text style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</Text>
         </TouchableOpacity>
       )}
+
     </View>
   )
 })
