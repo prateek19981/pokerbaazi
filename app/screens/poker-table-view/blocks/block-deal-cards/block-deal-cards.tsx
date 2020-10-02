@@ -142,6 +142,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
               id: new Animated.Value(0),
               cardNumber: Math.floor(id / points.numberOfSeats),
               position: points.playerCards[seatID],
+
             }
           })
       },
@@ -167,7 +168,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         return null
       }
 
-      cards.forEach(({ seatId, userCards = []}) => {
+      cards.forEach(({ seatId, userCards = [] }) => {
         const seat = seats[seatId]
         const cards = userCards.filter((card, index) => {
           const id = seatId + index * points.numberOfSeats

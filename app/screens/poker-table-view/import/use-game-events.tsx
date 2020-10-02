@@ -219,7 +219,7 @@ export const useGameEvents = (blocks, points, table) => {
       case 'potInfo': {
 
         if (params.potAmountList) {
-          blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(0, params.potAmountList)
+          blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(params.isInitial ? null : 0, params.potAmountList)
         }
         break
 

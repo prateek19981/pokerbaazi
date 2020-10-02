@@ -21,7 +21,7 @@ const getPotInfo = res => {
   const nonRitPots = res.potBetOrder ? Object.values(res.potBetOrder) : []
   const ritPots = res.potBetOrderRit ? Object.values(res.potBetOrderRit) : []
 
-  return { potAmountList: [...nonRitPots, ...ritPots] }
+  return { isInitial: true, potAmountList: [...nonRitPots, ...ritPots] }
 }
 
 const getNumberOfCards = (gameType: number) => {
@@ -108,9 +108,11 @@ const getTableChips = res => {
 
   const chipsInfo: any = []
   Object.keys(res).forEach(key => {
-    chipsInfo[key] = {
-      seatId: +res[key].tableIndex,
-      amount: +res[key].betAmount,
+    if (+res[key].betAmount) {
+      chipsInfo[key] = {
+        seatId: +res[key].tableIndex,
+        amount: +res[key].betAmount,
+      }
     }
   })
   return chipsInfo
@@ -154,12 +156,12 @@ function getInitData(this: TableConnector, response, gameType) {
     this.emit('staticTableCards', { cards: allTableCards })
   }
 
-  this.emit('tableChips', tableChips)
   this.emit('roomSpecs', roomSpecs)
   this.emit('themeEngine', themeEngine)
   this.emit('gameInitData', gameInitResponse)
   this.emit('potInfo', potInfo)
   this.emit('totalPotInfo', totalPotInfo)
+  this.emit('tableChips', tableChips)
 
   response.playerInGame && this.emit('playerStateChange', playerState)
   response.timerResponse && this.emit('showSpinner', util.getRemainingTime(response.timerResponse))
