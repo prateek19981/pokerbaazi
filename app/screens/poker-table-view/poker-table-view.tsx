@@ -171,24 +171,18 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     <View style={styles.Container}>
       <View style={styles.TableContainer}>
         <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
-
         <View style={styles.Animations}>
           {animations}
           {/* {isTableReady && points.renderTestPoints()} */}
         </View>
-
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
           <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
-
         <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
           <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
       </View>
-
       {/* {isTableReady && tests.renderButtons()} */}
-      {/* {isTableReady && testsCase.renderButtons()} */}
-
       {modals.modals}
     </View>
   )

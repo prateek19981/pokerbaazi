@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useRef } from 'react'
-import { TabsProps } from './poker-table-main.props'
+import { TabsProps } from './poker-table-tabs.props'
+import { styles } from './poker-table-tabs.styles'
+
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import Reanimated, {
@@ -19,7 +21,6 @@ import Reanimated, {
 import uniq from 'lodash/uniq'
 
 import { Image, Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './poker-table-main.styles'
 import { IconCard } from '@components'
 import { colors, Icon } from '@theme'
 
