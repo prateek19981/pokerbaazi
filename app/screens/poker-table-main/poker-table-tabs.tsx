@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef } from 'react'
 import { TabsProps } from './poker-table-tabs.props'
 import { styles } from './poker-table-tabs.styles'
+import { PokerTableView } from './../../models/poker-tables/poker-table-view'
 
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -87,24 +88,20 @@ export const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props
   return (
     <View style={styles.PokerTableTabs}>
 
-      {state.routes.map((route, index) => {
+      {store.PokerTables.openTables.map((table: PokerTableView, index: number) => {
         const isFocused = state.index === index
-        const range = state.routes.map((_, i) => i)
+        const range = store.PokerTables.openTables.map((_, i) => i)
 
         const opacity = range.length <= 1 ? 1 : Reanimated.interpolate(position, {
-          inputRange: range,
-          outputRange: range.map(i => (i === index ? 1 : 0)),
+          inputRange: range, outputRange: range.map(i => (i === index ? 1 : 0)),
         })
-
-        const table = store.PokerTables.getTable(index)
-        const cards = table && table.userCards.length > 0 ? table.userCards : null
 
         return (
           <TouchableOpacity
-            key={`tab-${index}`}
+            key={table.id}
             activeOpacity={1}
             disabled={isFocused}
-            onPress={() => handleOpenTable(route)}
+            onPress={() => handleOpenTable(table)}
             style={styles.PokerTableTabsButton}
           >
             <Image
@@ -121,15 +118,15 @@ export const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props
               resizeMode={'contain'}
             />
 
-            {table.tableTabTimer && table.index !== state.index && (
+            {table.tableTabTimer && (
               <View style={styles.UserTurnNotification}>
                 <Text style={styles.Exclamation}>!</Text>
               </View>
             )}
 
-            {cards && table.isPlaying ? (
+            {table.isPlaying ? (
               <View style={styles.TabCardsContainer}>
-                {cards.map(item => (
+                {table.tableTabCards.map(item => (
                   <IconCard key={item} card={item} style={styles.TabCards} />
                 ))}
               </View>

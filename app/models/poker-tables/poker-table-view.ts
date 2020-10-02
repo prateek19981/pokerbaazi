@@ -10,27 +10,8 @@ import { withRootStore } from '../extensions/with-root-store'
 const EVENT_MAX_AGE = 5000 // In miliseconds
 
 const pokerTableViewActions = self => {
-  // let connector: TableConnector
-  const eventEmitter = new EventEmitter.EventEmitter()
 
-  // const setInitialData = (
-  //   roomId: number,
-  //   tournamentId: number,
-  //   serverId: number,
-  //   lobbyId: number,
-  //   gameType: number,
-  //   serverUrl?: string,
-  // ) => {
-  //   if (roomId !== self.roomId) {
-  //     self.roomId = roomId
-  //     self.tournamentId = tournamentId
-  //     self.serverId = serverId
-  //     self.lobbyId = lobbyId
-  //     self.gameType = gameType
-  //     self.serverUrl = serverUrl
-  //   }
-  //   // connector = self.connector
-  // }
+  const eventEmitter = new EventEmitter.EventEmitter()
 
   const initialize = flow(function*() {
     self.setupResponseHandler(self.connector)
@@ -54,6 +35,10 @@ const pokerTableViewActions = self => {
     }
   }
 
+  const onJoinSeat = data => {
+    self.seatInfoDataList = { ...self.seatInfoDataList, [data.seatId]: data }
+  }
+
   const onLeaveSeat = data => {
     if (data.seatId === self.seatId) {
       self.isPlaying = false
@@ -64,10 +49,6 @@ const pokerTableViewActions = self => {
     const seatInfoDataList = { ...self.seatInfoDataList }
     delete seatInfoDataList[data.seatId]
     self.seatInfoDataList = seatInfoDataList
-  }
-
-  const onJoinSeat = data => {
-    self.seatInfoDataList = { ...self.seatInfoDataList, [data.seatId]: data }
   }
 
   const populateFieldsFromResponse = (identifier: string, data: any) => {
@@ -240,11 +221,6 @@ const pokerTableViewActions = self => {
     yield self.connector.setWaitForBigBlindTurn(self.roomId, bbTarget, self.gameType)
   })
 
-  const disconnectGameSocket = () => {
-    self.env.lobbyConnector.removeTableConnector(self.connector)
-    self.alreadyOpen = false
-  }
-
   const setSeatInfoReceived = (isSeatInfoReceived: boolean) => {
     if (self.isSeatInfoReceived !== isSeatInfoReceived) {
       self.isSeatInfoReceived = isSeatInfoReceived
@@ -311,9 +287,12 @@ const pokerTableViewActions = self => {
 
   const removeConnection = flow(function*() {
     if (self.connector) {
-      self.connector.removeAllListeners()
       yield self.quit()
-      self.disconnectGameSocket()
+      self.connector.removeAllListeners()
+      // self.disconnectGameSocket()
+      self.env.lobbyConnector.removeTableConnector(self.connector)
+      self.alreadyOpen = false
+
     }
   })
 
@@ -386,7 +365,7 @@ const pokerTableViewActions = self => {
     onJoinSeat,
     setConnected,
     setTableInitialized,
-    disconnectGameSocket,
+    // disconnectGameSocket,
     populateFieldsFromResponse,
     setShouldQueueEvents,
     getShouldQueueEvents,
@@ -413,12 +392,8 @@ const pokerTableViews = self => ({
     )
   },
 
-  get id() {
-    return 'table-' + self.connector.getId()
-  },
-
   get isTableActive() {
-    return self.rootStore.PokerTables && (self.rootStore.PokerTables.getActiveTable() === self)
+    return self.rootStore.PokerTables.getActiveTable() === self
   },
 
   get isTableReady() {
@@ -440,224 +415,52 @@ const pokerTableViews = self => ({
 })
 
 const pokerTableProps = {
-
-  /**
-   * Room id.
-   */
-  roomId: 0,
-
-  /**
-   * Tournament id.
-   */
-  tournamentId: 0,
-
-  /**
-   * Server id.
-   */
-  serverId: 0,
-
-  /**
-   * Lobby id.
-   */
-  lobbyId: 0,
-
-  /**
-   * Game type.
-   */
-  gameType: 0,
-
-  /**
-   * Server URL.
-   */
-  serverUrl: '',
-
+  id: types.identifier,
+  roomId: types.integer,
+  tournamentId: types.integer,
+  serverId: types.integer,
+  lobbyId: types.integer,
+  gameType: types.integer,
+  serverUrl: types.maybe(types.string),
 }
 
 const pokerTableVolatile = self => ({
-
-  /**
-   * Whether socket is connected or not.
-   */
   isConnected: false,
-
-  /**
-   * Whether game table is initialized or not.
-   */
   isInitialized: false,
-
-  /**
-   * Whether table DOM is ready or not.
-   */
   isDomReady: false,
-
-  /**
-   * Should events added to queue.
-   */
   shouldQueueEvents: true,
-
-  /**
-   * Whether seat information is received or not.
-   */
   isSeatInfoReceived: false,
-
-  /**
-   * Whether the table is straddle type or not.
-   */
   straddle: false,
-
-  /**
-   * Whether the table is RIT or not.
-   */
   rit: false,
-
-  /**
-   * Details of table.
-   */
   roomSpecs: {},
-
-  /**
-   * Player notes for self player.
-   */
   playerNotes: types.frozen(),
-
-  /**
-   * Small Blind value of a table.
-   */
   smallBlind: 0,
-
-  /**
-   * Big Blind value of a table.
-   */
   bigBlind: 0,
-
-  /**
-   * A flag to check whether seat is reserved or not.
-   */
   isReserved: false,
-
-  /**
-   * Message on reserving seat.
-   */
   reserveSeatActionMessage: '',
-
-  /**
-   * Balance of the user.
-   */
   balance: 0,
-
-  /**
-   * Timer to reserve seat.
-   */
   reserveTimer: 0,
-
-  /**
-   * Seat id of user whose turn is there.
-   */
   whoseTurnSeatId: 0,
-
-  /**
-   * Minimum buy in of a table.
-   */
   minBuyIn: 0,
-
-  /**
-   * Maximum buy in of a table.
-   */
   maxBuyIn: 0,
-
-  /**
-   * Details of user profit.
-   */
   userProfitList: [],
-
-  /**
-   * User statistics of current playing games.
-   */
   userGameStatisticsDetails: {},
-
-  /**
-   * Seat id of user.
-   */
   seatId: -1,
-
-  /**
-   * Flag whether user is on the table or not.
-   */
   isSeated: false,
-
-  /**
-   * Whether RIT checkbox is checked or not.
-   */
   ritCheckBox: false,
-
-  /**
-   * Whether user wants to top up its account or not.
-   */
   topUpLoad: false,
-
-  /**
-   * Message regarding top up availability.
-   */
   topUpAvailabilityMessage: '',
-
-  /**
-   * Details of all sit out options for user.
-   */
   sitOutMap: {},
-
-  /**
-   * Whether user is playing or not.
-   */
   isPlaying: false,
-
-  /**
-   * Chips user has added.
-   */
   addedChips: 0,
-
-  /**
-   * Message after topup is successfull.
-   */
   topUpMessage: '',
-
-  /**
-   * Table animation pending events queue.
-   */
   eventQueue: [],
-
-  /**
-   * All details of user sitting on table.
-   */
   seatInfoDataList: {},
-
-  /**
-   * Total pot amount on table.
-   */
   totalPotAmount: 0,
-
-  /**
-   * Status of top up of user.
-   */
   topUpMessageStatus: 0,
-
-  /**
-   * Seat id of user whose turn is there.
-   */
   currentTurnSeatId: -2,
-
-  /**
-   * Messages details we get in between tournament games.
-   */
   tournamentMessageDetails: types.optional(PokerTableViewTourneyMessageDetailsModel, {}),
-
-  /**
-   * Cards to show on user avatar.
-   */
-  userCards: types.optional(types.array(types.string), []),
-
-  /**
-   * Whether it is a pre-flop or post-flop.
-   */
+  userCards: types.array(types.string),
   flopValue: types.optional(types.enumeration(['preFlop', 'postFlop']), 'preFlop'),
 })
 

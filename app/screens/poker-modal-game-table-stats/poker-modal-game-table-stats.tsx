@@ -19,7 +19,7 @@ export const PokerModalGameTableStats: Component = observer(() => {
   const store = useStores()
   const authDetails = store.AuthDetails
   const userName = authDetails.userNickname
-  const table = store.PokerTables.activeTable
+  const table = store.PokerTables.getActiveTable()
   const userStats = table && table.userGameStatisticsDetails
   const profitLossData = table && table.userProfitList
   const [isLoading, setIsLoading] = useState(true)

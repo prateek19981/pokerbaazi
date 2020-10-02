@@ -18,7 +18,7 @@ export const PokerTableSettingsModel = types
   })
   .views(self => ({
     get table() {
-      return getParent<RootStore>(self, 2).PokerTables.activeTable
+      return getParent<RootStore>(self, 2).PokerTables.getActiveTable()
     },
   }))
   .views(self => ({

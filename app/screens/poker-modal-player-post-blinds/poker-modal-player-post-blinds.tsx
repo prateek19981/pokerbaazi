@@ -5,60 +5,59 @@ import { PokerModalPlayerPostBlindsProps } from './poker-modal-player-post-blind
 import { useStores } from '@models'
 import { CheckButtonGlow } from '@components'
 
-export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlayerPostBlindsProps> = memo(
-  forwardRef((props, ref) => {
-    const { tableIndex, onCloseModal, onStateChange } = props
-    const store = useStores()
-    const table = store.PokerTables.getTable(tableIndex)
-    const opacity = useRef(new Animated.Value(0)).current
-    const [isHidden, setIsHidden] = useState(false)
-    const [isChecked, setChecked] = useState(false)
+export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlayerPostBlindsProps> = memo(forwardRef((props, ref) => {
+  const { table, onCloseModal, onStateChange } = props
+  const store = useStores()
+  // const table = store.PokerTables.getTable(tableIndex)
+  const opacity = useRef(new Animated.Value(0)).current
+  const [isHidden, setIsHidden] = useState(false)
+  const [isChecked, setChecked] = useState(false)
 
-    const start = useCallback(
-      (show: boolean) => {
-        if (show) {
-          setIsHidden(false)
+  const start = useCallback(
+    (show: boolean) => {
+      if (show) {
+        setIsHidden(false)
+      }
+      Animated.timing(opacity, {
+        toValue: show ? 1 : 0,
+        duration: 50,
+        easing: Easing.inOut(Easing.ease),
+        useNativeDriver: true,
+      }).start(() => {
+        if (!show) {
+          setIsHidden(true)
+          setChecked(false)
         }
-        Animated.timing(opacity, {
-          toValue: show ? 1 : 0,
-          duration: 50,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: true,
-        }).start(() => {
-          if (!show) {
-            setIsHidden(true)
-            setChecked(false)
-          }
-        })
-      },
-      [opacity],
-    )
-    const show = useRef(() => {
-      start(true)
-    }).current
+      })
+    },
+    [opacity],
+  )
+  const show = useRef(() => {
+    start(true)
+  }).current
 
-    const hide = useRef(() => {
-      start(false)
-    }).current
+  const hide = useRef(() => {
+    start(false)
+  }).current
 
-    useImperativeHandle(ref, () => ({ show, hide }))
+  useImperativeHandle(ref, () => ({ show, hide }))
 
-    const onPostBlindPress = useCallback(() => {
-      table.setWaitForBigBlindState(true, !isChecked)
-      onStateChange && onStateChange(!isChecked)
-      setChecked(!isChecked)
-    }, [isChecked])
+  const onPostBlindPress = useCallback(() => {
+    table.setWaitForBigBlindState(true, !isChecked)
+    onStateChange && onStateChange(!isChecked)
+    setChecked(!isChecked)
+  }, [isChecked])
 
-    return (
-      <View style={[styles.Container, isHidden && { display: 'none' }]}>
-        <Animated.View style={[styles.ButtonContainer, { opacity }]}>
-          <CheckButtonGlow
-            containerStyle={styles.Button}
-            isChecked={isChecked}
-            title={'Post Blinds'}
-            onPress={onPostBlindPress} />
-        </Animated.View>
-      </View>
-    )
-  }),
+  return (
+    <View style={[styles.Container, isHidden && { display: 'none' }]}>
+      <Animated.View style={[styles.ButtonContainer, { opacity }]}>
+        <CheckButtonGlow
+          containerStyle={styles.Button}
+          isChecked={isChecked}
+          title={'Post Blinds'}
+          onPress={onPostBlindPress} />
+      </Animated.View>
+    </View>
+  )
+}),
 )

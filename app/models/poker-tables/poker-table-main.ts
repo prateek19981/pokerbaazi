@@ -6,7 +6,7 @@ import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 export const MAX_OPEN_TABLES = 3
 
 const pokerTableMainProps = {
-  activeTableId: 0,
+  activeTable: types.maybe(types.reference(PokerTableViewModel)),
   openTables: types.array(PokerTableViewModel),
 }
 
@@ -22,9 +22,7 @@ const pokerTableMainActions = self => {
 
   const attachDataListeners = () => {
     const autoLoadTables = (tables) => {
-      tables.forEach(table => {
-        self.openTable(table.tableId, table.tournamentId, +table.serverId, table.lobbyId, table.gameType, table.serverUrl)
-      })
+      tables.forEach(table => self.openTable(table))
       self.env.lobbyConnector.emit('openGameTables')
     }
 
@@ -41,66 +39,51 @@ const pokerTableMainActions = self => {
     self.openTables.forEach(async table => table.initialize())
   })
 
+  const openTable = flow(function*(tableInfo: any) {
+    const existingTable = self.openTables.find((table) => table.roomId === tableInfo.roomId)
+    if (existingTable) return existingTable
+    if (self.canJoinTables) {
+      const openTable = PokerTableViewModel.create(tableInfo)
+      self.openTables.push(openTable)
+      self.activeTable = openTable
+      return openTable
+    }
+    return null
+  })
+
   const joinTable = flow(function*() {
     if (self.canJoinTables) {
-      const similarTableData = yield self.env.lobbyConnector.getSimilarTable(
-        self.activeTable.roomId,
-        self.activeTable.gameType,
-        self.activeTable.lobbyId
-      )
-      if (similarTableData) {
-        const similarTableModel = PokerTableViewModel.create({
-          roomId: similarTableData.id,
-          tournamentId: similarTableData.tournamentId,
-          serverId: +similarTableData.serverId,
-          lobbyId: similarTableData.lobbyId,
-          gameType: similarTableData.gameType,
-        })
-        self.openTables.push(similarTableModel)
-        return similarTableModel
+      const similarTableInfo = yield self.env.lobbyConnector.getSimilarTable(self.activeTable)
+      if (similarTableInfo) {
+        const similarTable = PokerTableViewModel.create(similarTableInfo)
+        self.openTables.push(similarTable)
+        self.activeTable = similarTable
+        return similarTable
       }
     }
     return null
   })
 
-  const openTable = flow(function*(
-    roomId: number,
-    tournamentId: number,
-    serverId: number,
-    lobbyId: number,
-    gameType: number,
-    serverUrl?: string,
-  ) {
-    const existingTable = self.openTables.find((table) => table.roomId === roomId)
-    // const existingTable = self.openTables.find((table) =>
-    //   table.roomId === roomId &&
-    //   table.tournamentId === tournamentId &&
-    //   table.serverId === serverId &&
-    //   table.lobbyId === lobbyId &&
-    //   table.gameType === gameType
-    // )
-    if (existingTable) {
-      return existingTable
-    }
-    if (!existingTable && self.canJoinTables) {
-      const openTableModel = PokerTableViewModel.create({
-        roomId,
-        tournamentId,
-        serverId,
-        lobbyId,
-        gameType,
-        serverUrl,
-      })
-      self.openTables.push(openTableModel)
-      return openTableModel
-    }
-    return null
-  })
-
   const exitTable = flow(function*() {
+
+    console.log('self.openTables.length: ', self.openTables.length)
+    console.log('self.activeTable: ', self.activeTable && self.activeTable.id)
     const table = self.activeTable
     yield table.removeConnection()
-    detach(table)
+
+    const activeTableIndex = self.openTables.findIndex((item) => item.id === table.id)
+
+    console.log('activeTableIndex: ', activeTableIndex)
+
+    self.openTables = self.openTables.splice(activeTableIndex, 1)
+
+    console.log('self.openTables.length: ', self.openTables.length)
+    console.log('assigning active table: ', self.openTables[self.openTables.length - 1])
+    self.activeTable = self.openTables[self.openTables.length - 1]
+    console.log('OK')
+    console.log('self.activeTable: ', self.activeTable && self.activeTable.id)
+
+    // detach(table)
   })
 
   // Is called upon logout and eject from AuthStore.
@@ -114,7 +97,7 @@ const pokerTableMainActions = self => {
   })
 
   const setActiveTable = table => {
-    self.activeTableId = table.identifier
+    self.activeTable = table
   }
 
   const getActiveTable = () => {
@@ -127,7 +110,6 @@ const pokerTableMainActions = self => {
     getUserOpenTableList,
     checkTableConnections,
     openTable,
-    // addNewTable,
     joinTable,
     exitTable,
     setActiveTable,
@@ -140,26 +122,15 @@ const pokerTableMainViews = self => ({
   get areAllTablesReady() {
     let allTablesReady = !!self.openTables.length
     self.openTables.forEach((table: any) => {
-      allTablesReady = table.isTableReady && allTablesReady
+      allTablesReady = allTablesReady && table.isTableReady
     })
     return allTablesReady
   },
-  // get openTablesCount() {
-  //   return self.openTables.length
-  // },
   get canJoinTables() {
     return self.openTables.length < MAX_OPEN_TABLES
   },
   get hasOpenTables() {
     return self.openTables.length > 0
-  },
-  get activeTable() {
-    // console.log('self.activeTableId: ', self.activeTableId)
-    // return self.openTables.find(table => table.id === self.activeTableId)
-    return self.openTables.find((table, index) => index === self.activeTableId)
-  },
-  getTable(index) {
-    return self.openTables[index] || null
   },
 })
 

@@ -35,6 +35,7 @@ const setupInitialData = data => {
     },
     PokerTables: {
       ...data.PokerTables,
+      activeTable: null,
       openTables: [],
     },
     PokerModals: {},

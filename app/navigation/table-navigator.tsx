@@ -15,6 +15,7 @@ const drawerStyle = {
 const drawerContentOptions = {}
 
 const Drawer = createDrawerNavigator()
+
 interface TableNavigatorProps {
   route: {
     params: {
@@ -26,6 +27,7 @@ interface TableNavigatorProps {
     }
   }
 }
+
 export function TableNavigator(props: TableNavigatorProps) {
   const { route } = props
   const store = useStores()

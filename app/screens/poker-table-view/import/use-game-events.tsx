@@ -1,7 +1,7 @@
 import { useCallback, useRef } from 'react'
 import { AudioPlayer } from '@utils'
 
-export const useGameEvents = (blocks, points, table) => {
+export const useGameEvents = (table, blocks, points) => {
 
   const timerRef = useRef(null)
 

@@ -35,7 +35,7 @@ export const PokerModalBuyIn: Component = observer(() => {
   const timer = useRef(null)
   const store = useStores()
   const navigation = useNavigation()
-  const table = store.PokerTables.activeTable
+  const table = store.PokerTables.getActiveTable()
   const { minBuyIn, maxBuyIn, balance, reserveTimer, smallBlind, bigBlind, reserveSeatActionMessage = '' } = table || {}
 
   const resetTimer = useRef(() => {

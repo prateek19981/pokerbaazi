@@ -126,12 +126,16 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           navigation.goBack()
           setTimeout(() => {
             navigation.navigate('TableNavigator', {
-              roomId: item.roomId,
-              serverId: item.serverId,
-              tournamentId: item.tournamentId,
-              gameType: item.gameType,
-              lobbyId: lobbyId.cashGames,
-              gameVariant: `${gameVariant.toUpperCase()}`,
+              tableInfo: {
+                id: item.id,
+                roomId: item.roomId,
+                serverId: item.serverId,
+                tournamentId: item.tournamentId,
+                gameType: item.gameType,
+                lobbyId: lobbyId.cashGames,
+                gameVariant: `${gameVariant.toUpperCase()}`,
+                serverUrl: '',
+              }
             })
             store.HomeCashGamesTables.clearList()
           }, 0)

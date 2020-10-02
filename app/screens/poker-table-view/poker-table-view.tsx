@@ -7,9 +7,9 @@ import { colors, Icon } from '@theme'
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
 
+import { useGameEvents } from './import/use-game-events'
 import { useGameModals } from './import/use-game-modals'
 import { useGamePoints } from './import/use-game-points'
-import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
 
 import {
@@ -28,11 +28,13 @@ const PERIMETER_POINTS_COUNT = 500
 const SHIFT_SEATS_DURATION = 500
 
 export interface PokerTableViewProps {
-  tableTabIndex: number
+  // tableTabIndex: number
+  table: any
 }
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
-  const { tableTabIndex } = props
+  // const { tableTabIndex } = props
+  const { table } = props
 
   const blocks = {
     dealCards: useRef(null),
@@ -46,7 +48,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }
 
   const store = useStores()
-  const table = store.PokerTables.getTable(tableTabIndex)
+  // const table = store.PokerTables.getTable(tableTabIndex)
   const {
     roomId,
     isConnected,
@@ -59,11 +61,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     shouldQueueEvents,
   } = table || {}
 
-  const points = useGamePoints(isDomReady, tableTabIndex)
-  const modals = useGameModals(isDomReady, tableTabIndex)
+  const points = useGamePoints(table, isDomReady)
+  const modals = useGameModals(table, isDomReady)
   const tests = useGameTests(table, points, modals)
-  const onTableEvent = useGameEvents(blocks, points, table)
-  // const testsCase = useGameTestCase()
+
+  const onTableEvent = useGameEvents(table, blocks, points)
 
   const onPlayerImagePress = seatIdPressed => {
     if (seatIdPressed === seatId) {

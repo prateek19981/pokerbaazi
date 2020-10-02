@@ -22,17 +22,18 @@ import { PokerTableTabs } from './poker-table-tabs'
 const Tab = createMaterialTopTabNavigator()
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
+
   const { route } = props
-  const { roomId, serverId, tournamentId, gameType, lobbyId, gameVariant, serverUrl } = route.params || {}
+  const tableInfo = route.params.tableInfo || {}
   const store = useStores()
   const navigation = useNavigation()
 
   const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
   const toggleStats = () => store.PokerModals.setShowGameStats({ isVisible: true })
 
-  const handleOpenTable = async (route) => {
+  const handleOpenTable = async (table) => {
     requestAnimationFrame(() => {
-      navigation.navigate(route.name)
+      navigation.navigate(table.id)
     })
   }
 
@@ -57,12 +58,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     (async () => {
-      await store.PokerTables.openTable(roomId, tournamentId, serverId, lobbyId, gameType, serverUrl)
-      const table = store.PokerTables.openTables.find(table => table.roomId === roomId)
-      if (table) handleOpenTable({ name: table.id })
+      const table = await store.PokerTables.openTable(tableInfo)
+      // store.PokerTables.openTables.find(table => table.roomId === roomId)
+      if (table) handleOpenTable(table)
     })()
     return () => {
-      store.PokerTables.activeTable && store.PokerTables.activeTable.setShouldQueueEvents(true)
+      store.PokerTables.getActiveTable().setShouldQueueEvents(true)
     }
   }, [])
 
@@ -90,13 +91,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
               handleOpenTable={handleOpenTable}
               handleJoinSimilarTable={handleJoinTable}
               onActiveScreenChange={onActiveScreenChange}
-              gameVariant={gameVariant}
+              gameVariant={tableInfo.gameVariant}
             />
           )}
         >
           {store.PokerTables.openTables.map((table, index) => (
             <Tab.Screen key={table.id} name={table.id}>
-              {() => <PokerTableView tableTabIndex={index} />}
+              {() => <PokerTableView table={table} />}
             </Tab.Screen>
           ))}
         </Tab.Navigator>
@@ -110,4 +111,5 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
     </View>
   )
+
 })

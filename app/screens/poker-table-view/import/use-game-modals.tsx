@@ -10,9 +10,9 @@ import { PokerModalPlayerPostBlinds } from '../../poker-modal-player-post-blinds
 const ASYNC_STORAGE_MODAL_SETTINGS = 'ASYNC_STORAGE_MODAL_SETTINGS'
 const rebuyModalDescription = 'You need to add more chips to the table in order to continue.'
 
-export const useGameModals = function(ready, index) {
+export const useGameModals = function(table, isDomReady) {
   const store = useStores()
-  const table = store.PokerTables.getTable(index)
+  // const table = store.PokerTables.getTable(index)
   const { isConnected, isInitialized, connector, isSeated, isPlaying, seatInfoDataList } = table
 
   const actionData = useRef({
@@ -187,11 +187,11 @@ export const useGameModals = function(ready, index) {
 
   const modals = useMemo(() => (
     <>
-      <PokerModalPlayerPostBlinds ref={userPostBlinds} tableIndex={index} onStateChange={onPostBlindStatusChange}/>
-      <PokerModalPlayerAction ref={userActionMain} tableIndex={index} onRaisePress={showRaiseActions} />
-      <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={index} onCloseModal={showMainActions} />
-      <PokerModalPlayerAdvanceAction ref={userActionAdvance} tableIndex={index} onCloseModal={hideAdvanceActions} />
-      <PokerModalCommon showCommonPopup={commonModalData} tableIndex={index} onCloseModal={closeCommonModal} />
+      <PokerModalPlayerPostBlinds ref={userPostBlinds} table={table} onStateChange={onPostBlindStatusChange}/>
+      <PokerModalPlayerAction ref={userActionMain} table={table} onRaisePress={showRaiseActions} />
+      <PokerModalPlayerRaiseAction ref={userActionRaise} table={table} onCloseModal={showMainActions} />
+      <PokerModalPlayerAdvanceAction ref={userActionAdvance} table={table} onCloseModal={hideAdvanceActions} />
+      <PokerModalCommon showCommonPopup={commonModalData} table={table} onCloseModal={closeCommonModal} />
     </>
   ), [])
 
