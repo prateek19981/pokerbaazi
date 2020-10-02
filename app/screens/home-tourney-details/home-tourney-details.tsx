@@ -37,7 +37,7 @@ export interface CashGamesModalProps {
         tournamentId: number
         serverId: string
         gameType: number
-        serverURL: string
+        serverUrl: string
         name: string
       }
     }
@@ -64,7 +64,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const buttonDetails = Presets[status] && Presets[status]
 
   const onButtonPress = () => {
-    const connector = MainTourneyDetails.getTourneyConnector(item.tournamentId, getServerId(item.serverId), item.serverURL)
+    const connector = MainTourneyDetails.getTourneyConnector(item.tournamentId, getServerId(item.serverId), item.serverUrl)
 
     switch (status) {
       case 3: {
@@ -91,7 +91,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         item.tournamentId,
         getServerId(item.serverId),
         item.gameType,
-        item.serverURL,
+        item.serverUrl,
       )
     })
 
@@ -101,7 +101,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         unsubscribe.current()
       }
     }
-  }, [item.gameType, item.serverId, item.serverURL, item.tournamentId, subscribe])
+  }, [item.gameType, item.serverId, item.serverUrl, item.tournamentId, subscribe])
 
   const renderIcon = source => <Image source={source} style={styles.LargeIcon} />
 

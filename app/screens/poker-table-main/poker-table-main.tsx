@@ -41,11 +41,11 @@ const tableTabsButtonActive = require('./assets/table-switch-active.png')
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
   const { route } = props
-  const { roomId, serverId, tournamentId, gameType, lobbyId, gameVariant, serverURL } = route.params || {}
+  const { roomId, serverId, tournamentId, gameType, lobbyId, gameVariant, serverUrl } = route.params || {}
   const store = useStores()
   const navigation = useNavigation()
 
-  const getTableName = id => `Table-${id}`
+  // const getTableName = id => `Table-${id}`
   const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
 
   const handleOpenTable = async (route) => {
@@ -56,28 +56,35 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const handleJoinTable = async () => {
 
-    if (store.PokerTables.canJoinTables) {
-      const tabsCount = store.PokerTables.openTablesCount
-      store.PokerTables.addNewTable()
+    const joinedTable = await store.PokerTables.joinTable()
 
-      const similarTableData = await store.PokerTables.getTable(tabsCount - 1).getSimilarTable()
-      if (similarTableData) {
-        store.PokerTables.getTable(tabsCount).setInitialData(
-          similarTableData.roomId,
-          similarTableData.tournamentId,
-          similarTableData.serverId,
-          similarTableData.lobbyId,
-          similarTableData.gameType,
-        )
-
-        requestAnimationFrame(() => {
-          navigation.navigate(`Table-${tabsCount}`)
-        })
-
-      } else {
-        Alert.alert('No similar table found!')
-      }
+    if (joinedTable) {
+      // console.log('joinedTable: ', joinedTable.id)
+      requestAnimationFrame(() => {
+        navigation.navigate(joinedTable.id)
+      })
+    } else {
+      Alert.alert('No similar table found!')
     }
+
+    // if (store.PokerTables.canJoinTables) {
+    //   const tabsCount = store.PokerTables.openTablesCount
+    //
+    //   // store.PokerTables.addNewTable()
+    //   store.PokerTables.openTables.push({ })
+    //
+    //   const similarTableData = await store.PokerTables.getTable(tabsCount - 1).getSimilarTable()
+    //   if (similarTableData) {
+    //     store.PokerTables.getTable(tabsCount).setInitialData(
+    //       similarTableData.roomId,
+    //       similarTableData.tournamentId,
+    //       similarTableData.serverId,
+    //       similarTableData.lobbyId,
+    //       similarTableData.gameType,
+    //     )
+    //
+    //   }
+    // }
   }
 
   const onActiveScreenChange = (activeScreens: number[]) => {
@@ -90,17 +97,19 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
 
-    if (roomId) {
-      (async () => {
-        try {
-          await store.PokerTables.openTable(roomId, tournamentId, serverId, lobbyId, gameType, serverURL)
-          const tableIndex = store.PokerTables.openTables.findIndex(table => table.roomId === roomId)
-          if (tableIndex >= 0) handleOpenTable({ name: getTableName(tableIndex) })
-        } catch (err) {
-          console.warn('Error opening table: ', err)
-        }
-      })()
-    }
+    // if (roomId) {
+
+    (async () => {
+      // try {
+      await store.PokerTables.openTable(roomId, tournamentId, serverId, lobbyId, gameType, serverUrl)
+      const table = store.PokerTables.openTables.find(table => table.roomId === roomId)
+      if (table) handleOpenTable({ name: table.id })
+      // } catch (err) {
+      //   console.warn('Error opening table: ', err)
+      // }
+    })()
+
+    // }
     return () => {
       store.PokerTables.activeTable && store.PokerTables.activeTable.setShouldQueueEvents(true)
     }
@@ -142,9 +151,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             />
           )}
         >
-          {store.PokerTables.openTables.map((id, index) => {
+          {store.PokerTables.openTables.map((table, index) => {
             return (
-              <Tab.Screen key={`table-${index}`} name={getTableName(index)}>
+              <Tab.Screen key={table.id} name={table.id}>
                 {() => <PokerTableView tableTabIndex={index} /* isFocused={isFocused} */ />}
               </Tab.Screen>
             )

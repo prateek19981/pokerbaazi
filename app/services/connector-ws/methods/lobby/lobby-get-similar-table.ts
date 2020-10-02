@@ -16,6 +16,7 @@ async function getSimilarTable(this: LobbyConnector, roomId, gameType, lobbyId) 
   }
 
   const response = await this._socket.emitAsync('request', request)
+
   return response.classObj.tableDetailsObj
 }
 

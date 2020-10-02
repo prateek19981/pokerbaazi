@@ -321,9 +321,9 @@ export class LobbyConnector extends BaseConnector {
       return this._tableConnectors.get(tableKeyHash)
     }
 
-    if (this._tableConnectors.size >= MAX_TABLE_CONNECTIONS) {
-      return console.warn(`Already created a maximum of ${MAX_TABLE_CONNECTIONS} table connections`)
-    }
+    // if (this._tableConnectors.size >= MAX_TABLE_CONNECTIONS) {
+    //   return console.warn(`Already created a maximum of ${MAX_TABLE_CONNECTIONS} table connections`)
+    // }
 
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
     const connector = new TableConnector(this.getConfig(), this, roomId, tournamentId, serverId, lobbyId, serverURL)
@@ -340,9 +340,9 @@ export class LobbyConnector extends BaseConnector {
   }
 
   getTourneyConnector = (tournamentId, serverId, serverURL) => {
-    if (this._tourneyConnectors.size >= MAX_TOURNEY_CONNECTIONS) {
-      return console.warn(`Already created a maximum of ${MAX_TOURNEY_CONNECTIONS} tourney connections`)
-    }
+    // if (this._tourneyConnectors.size >= MAX_TOURNEY_CONNECTIONS) {
+    //   return console.warn(`Already created a maximum of ${MAX_TOURNEY_CONNECTIONS} tourney connections`)
+    // }
     const tourneyKeyHash = hash(`tourney-${tournamentId}-${serverId}`)
 
     if (this._tourneyConnectors.get(tourneyKeyHash)) {

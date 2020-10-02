@@ -1,9 +1,8 @@
-import { flow, getParent, Instance, types } from 'mobx-state-tree'
+import { flow, Instance, types } from 'mobx-state-tree'
 import { PokerTableViewTourneyMessageDetailsModel } from './poker-table-view-tourney-message-details'
 import * as TABLE_METHODS from './poker-table-view-methods'
 import { TableConnector } from '@services'
 import EventEmitter from 'events'
-import { PokerTableMain } from '../poker-tables/poker-table-main'
 import { animationEvents } from './../../services/connector-ws/connector'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -11,41 +10,40 @@ import { withRootStore } from '../extensions/with-root-store'
 const EVENT_MAX_AGE = 5000 // In miliseconds
 
 const pokerTableViewActions = self => {
-  let connector: TableConnector
+  // let connector: TableConnector
   const eventEmitter = new EventEmitter.EventEmitter()
 
-  const setInitialData = (
-    roomId: number,
-    tournamentId: number,
-    serverId: number,
-    lobbyId: number,
-    gameType: number,
-    serverURL?: string,
-  ) => {
-    if (roomId !== self.roomId) {
-      self.roomId = roomId
-      self.tournamentId = tournamentId
-      self.serverId = serverId
-      self.lobbyId = lobbyId
-      self.gameType = gameType
-      self.serverURL = serverURL
-    }
-    connector = self.connector
-  }
+  // const setInitialData = (
+  //   roomId: number,
+  //   tournamentId: number,
+  //   serverId: number,
+  //   lobbyId: number,
+  //   gameType: number,
+  //   serverUrl?: string,
+  // ) => {
+  //   if (roomId !== self.roomId) {
+  //     self.roomId = roomId
+  //     self.tournamentId = tournamentId
+  //     self.serverId = serverId
+  //     self.lobbyId = lobbyId
+  //     self.gameType = gameType
+  //     self.serverUrl = serverUrl
+  //   }
+  //   // connector = self.connector
+  // }
 
   const initialize = flow(function*() {
-    self.setupResponseHandler(connector)
+    self.setupResponseHandler(self.connector)
     self.getEventEmitter()
-    const socket = yield connector.getSocket()
-    yield connector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
+    const socket = yield self.connector.getSocket()
+    yield self.connector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
     self.isConnected = socket.connected
-    self.identifier = connector ? connector.getId() : null
     self.isInitialized = true
   })
 
   const reInitialize = flow(function*() {
-    const socket = yield connector.getSocket()
-    yield connector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
+    const socket = yield self.connector.getSocket()
+    yield self.connector.init(self.roomId, self.tournamentId, self.serverId, self.gameType)
     self.isConnected = socket.connected
     self.isInitialized = true
   })
@@ -96,54 +94,54 @@ const pokerTableViewActions = self => {
   }
 
   const joinWaitingList = flow(function*(room: object, session: string, add: boolean) {
-    yield connector.joinWaitingList(self.roomId, add, self.gameType)
+    yield self.connector.joinWaitingList(self.roomId, add, self.gameType)
   })
 
   const reserveSeat = flow(function*(seatId: number, reserve: boolean) {
     self.showHideBuyIn = true
     self.reserveTimer = 0
     self.reserveSeatActionMessage = ''
-    yield connector.reserveSeat(self.roomId, seatId, self.gameType, reserve)
+    yield self.connector.reserveSeat(self.roomId, seatId, self.gameType, reserve)
   })
 
   const joinGame = flow(function*(seatId: number, buyInAmount: number, autoBuyIn: boolean) {
-    yield connector.joinGame(self.roomId, seatId, buyInAmount, autoBuyIn, self.gameType)
+    yield self.connector.joinGame(self.roomId, seatId, buyInAmount, autoBuyIn, self.gameType)
   })
 
   const getUserStatistics = flow(function*() {
-    yield connector.getUserStatistics(self.roomId, self.gameType)
+    yield self.connector.getUserStatistics(self.roomId, self.gameType)
   })
 
   const getProfitLossDetails = flow(function*() {
-    yield connector.getProfitLossDetails(self.roomId, self.gameType)
+    yield self.connector.getProfitLossDetails(self.roomId, self.gameType)
   })
 
   const setUserAdvanceAction = flow(function*(checkKey: number, betAmount: number) {
-    yield connector.setUserAdvanceAction(self.roomId, checkKey, betAmount, self.gameType)
+    yield self.connector.setUserAdvanceAction(self.roomId, checkKey, betAmount, self.gameType)
   })
 
   const sendChatMessage = flow(function*(message: string) {
-    yield connector.sendChatMessage(self.roomId, message, self.gameType)
+    yield self.connector.sendChatMessage(self.roomId, message, self.gameType)
   })
 
   const sendSmiley = flow(function*(smileyId: number) {
-    yield connector.sendSmiley(self.roomId, smileyId, self.gameType)
+    yield self.connector.sendSmiley(self.roomId, smileyId, self.gameType)
   })
 
   const getUserTopUpAvailability = flow(function*(override: number) {
-    yield connector.getUserTopUpAvailability(self.roomId, self.seatId, override, self.gameType)
+    yield self.connector.getUserTopUpAvailability(self.roomId, self.seatId, override, self.gameType)
   })
 
   const topUpUserChips = flow(function*(topUpAmount: number) {
-    yield connector.topUpUserChips(self.roomId, topUpAmount, self.gameType)
+    yield self.connector.topUpUserChips(self.roomId, topUpAmount, self.gameType)
   })
 
   const setRunItTwice = flow(function* setRunItTwice(runItTwice: boolean) {
-    yield connector.setRunItTwice(self.roomId, runItTwice, self.gameType)
+    yield self.connector.setRunItTwice(self.roomId, runItTwice, self.gameType)
   })
 
   const setWaitForBigBlindState = flow(function*(isAutoPost: boolean, status: boolean) {
-    yield connector.setWaitForBigBlindState(
+    yield self.connector.setWaitForBigBlindState(
       self.roomId,
       self.tournamentId,
       self.serverId,
@@ -155,7 +153,7 @@ const pokerTableViewActions = self => {
   })
 
   const userSitOut = flow(function*(doSitOut: boolean, sitOutType: number) {
-    yield connector.userSitOut(self.roomId, doSitOut, sitOutType, self.gameType)
+    yield self.connector.userSitOut(self.roomId, doSitOut, sitOutType, self.gameType)
   })
 
   const updatePlayerNotes = flow(function*(
@@ -165,102 +163,85 @@ const pokerTableViewActions = self => {
     color: string,
     clickAction: string,
   ) {
-    yield connector.updatePlayerNotes(userName, self.roomId, message, color, type, self.gameType, clickAction)
+    yield self.connector.updatePlayerNotes(userName, self.roomId, message, color, type, self.gameType, clickAction)
   })
 
   const setUserShowCard = flow(function*(showCardNo1: number, showCardNo2: number) {
-    yield connector.setUserShowCard(self.roomId, showCardNo1, showCardNo2, self.gameType)
+    yield self.connector.setUserShowCard(self.roomId, showCardNo1, showCardNo2, self.gameType)
   })
 
   const setStraddle = flow(function*(straddle: boolean) {
-    yield connector.setStraddle(self.roomId, straddle, self.gameType)
+    yield self.connector.setStraddle(self.roomId, straddle, self.gameType)
   })
 
   const leaveSeat = flow(function*() {
-    yield connector.leaveSeat(self.roomId, self.seatId, 1, self.gameType)
+    yield self.connector.leaveSeat(self.roomId, self.seatId, 1, self.gameType)
     self.isSeated = false
     self.isPlaying = false
   })
 
   const quit = flow(function*() {
-    yield connector.quit(self.roomId, self.gameType)
+    yield self.connector.quit(self.roomId, self.gameType)
   })
 
   const gameCallAction = flow(function*() {
-    yield connector.gameCallAction(self.roomId, self.gameType)
+    yield self.connector.gameCallAction(self.roomId, self.gameType)
   })
 
   const gameCheckAction = flow(function*() {
-    yield connector.gameCheckAction(self.roomId, self.gameType)
+    yield self.connector.gameCheckAction(self.roomId, self.gameType)
   })
 
   const gameRaiseAction = flow(function*(betAmount: number) {
-    yield connector.gameRaiseAction(self.roomId, betAmount, self.gameType)
+    yield self.connector.gameRaiseAction(self.roomId, betAmount, self.gameType)
   })
 
   const gameFoldAction = flow(function*() {
-    yield connector.gameFoldAction(self.roomId, self.gameType)
+    yield self.connector.gameFoldAction(self.roomId, self.gameType)
   })
 
   const addOnUserChips = flow(function*() {
-    yield connector.addOnUserChips(self.roomId, self.gameType)
+    yield self.connector.addOnUserChips(self.roomId, self.gameType)
   })
 
   const reBuyAvailability = flow(function*(seatId) {
-    yield connector.reBuyAvailability(self.roomId, self.gameType, seatId)
+    yield self.connector.reBuyAvailability(self.roomId, self.gameType, seatId)
   })
 
   const setAutoAddOn = flow(function*(seatId) {
-    yield connector.setAutoAddOn(self.roomId, seatId, self.gameType)
+    yield self.connector.setAutoAddOn(self.roomId, seatId, self.gameType)
   })
 
   const autoReBuyUserChips = flow(function*(finalReBuy, doubleReBuy, leaveTourney) {
-    yield connector.autoReBuyUserChips(self.roomId, self.gameType, finalReBuy, doubleReBuy, leaveTourney)
+    yield self.connector.autoReBuyUserChips(self.roomId, self.gameType, finalReBuy, doubleReBuy, leaveTourney)
   })
 
   const burstPopUp = flow(function*() {
-    yield connector.showNoBalancePopUp(self.roomId, self.gameType)
+    yield self.connector.showNoBalancePopUp(self.roomId, self.gameType)
   })
 
   const getGameHandHistory = flow(function*() {
-    yield connector.getGameHandHistory(self.roomId, self.gameType)
+    yield self.connector.getGameHandHistory(self.roomId, self.gameType)
   })
 
   const getUserAddOnAvailability = flow(function*(seatId) {
-    yield connector.getUserAddOnAvailability(self.roomId, seatId, self.gameType)
+    yield self.connector.getUserAddOnAvailability(self.roomId, seatId, self.gameType)
   })
 
   const reBuyChips = flow(function*() {
-    yield connector.reBuyChips(self.roomId, self.gameType)
+    yield self.connector.reBuyChips(self.roomId, self.gameType)
   })
 
   const setAutoReBuy = flow(function*(seatId) {
-    yield connector.setAutoReBuy(self.roomId, seatId, self.gameType)
+    yield self.connector.setAutoReBuy(self.roomId, seatId, self.gameType)
   })
 
   const setWaitForBigBlindTurn = flow(function*(bbTarget) {
-    yield connector.setWaitForBigBlindTurn(self.roomId, bbTarget, self.gameType)
-  })
-
-  const getSimilarTable = flow(function*() {
-    const res = yield self.env.lobbyConnector.getSimilarTable(self.roomId, self.gameType, self.lobbyId)
-
-    if (res) {
-      return {
-        roomId: res.id,
-        tournamentId: res.tournamentId,
-        serverId: +res.serverId,
-        lobbyId: res.lobbyId,
-        gameType: res.gameType,
-      }
-    } else {
-      getParent<PokerTableMain>(self, 2).exitTable()
-      return null
-    }
+    yield self.connector.setWaitForBigBlindTurn(self.roomId, bbTarget, self.gameType)
   })
 
   const disconnectGameSocket = () => {
-    self.env.lobbyConnector.removeTableConnector(connector)
+    self.env.lobbyConnector.removeTableConnector(self.connector)
     self.alreadyOpen = false
   }
 
@@ -307,7 +288,7 @@ const pokerTableViewActions = self => {
   }
 
   const getEventEmitter = () => {
-    if (connector && connector.listeners('lastUserTurnDetails').length === 0) {
+    if (self.connector && self.connector.listeners('lastUserTurnDetails').length === 0) {
       const eventHandler = data => {
         data.timestamp = new Date().getTime()
         if (self.shouldQueueEvents || !self.isTableReady || !self.isSeatInfoReceived) {
@@ -320,7 +301,7 @@ const pokerTableViewActions = self => {
         }
       }
       animationEvents.forEach(eventType => {
-        connector.on(eventType, data => {
+        self.connector.on(eventType, data => {
           eventHandler({ ...data, eventType })
         })
       })
@@ -329,8 +310,8 @@ const pokerTableViewActions = self => {
   }
 
   const removeConnection = flow(function*() {
-    if (connector) {
-      connector.removeAllListeners()
+    if (self.connector) {
+      self.connector.removeAllListeners()
       yield self.quit()
       self.disconnectGameSocket()
     }
@@ -363,7 +344,7 @@ const pokerTableViewActions = self => {
   }
 
   return {
-    setInitialData,
+    // setInitialData,
     initialize,
     reInitialize,
     joinWaitingList,
@@ -399,7 +380,6 @@ const pokerTableViewActions = self => {
     reBuyChips,
     setAutoReBuy,
     setWaitForBigBlindTurn,
-    getSimilarTable,
     setupResponseHandler,
     removeConnection,
     onLeaveSeat,
@@ -423,14 +403,18 @@ const pokerTableViewActions = self => {
 
 const pokerTableViews = self => ({
 
-  get connector() {
-    return !self.roomId ? null : self.env.lobbyConnector.getTableConnector(
+  get connector(): TableConnector {
+    return self.env.lobbyConnector.getTableConnector(
       self.roomId,
       self.tournamentId,
       self.serverId,
       self.lobbyId,
-      self.serverURL
+      self.serverUrl,
     )
+  },
+
+  get id() {
+    return 'table-' + self.connector.getId()
   },
 
   get isTableActive() {
@@ -445,10 +429,6 @@ const pokerTableViews = self => ({
     return self.isTableActive && self.rootStore.PokerTables.areAllTablesReady
   },
 
-  // get tableEventEmitter() {
-  //   return self.getEventEmitter()
-  // },
-
   get tableTabCards() {
     return self.userCards
   },
@@ -456,13 +436,10 @@ const pokerTableViews = self => ({
   get tableTabTimer() {
     return self.seatId === self.currentTurnSeatId
   },
+
 })
 
-const pokerTableVolatile = self => ({
-  /**
-   * Unique identifier for a model.
-   */
-  identifier: 0,
+const pokerTableProps = {
 
   /**
    * Room id.
@@ -488,6 +465,15 @@ const pokerTableVolatile = self => ({
    * Game type.
    */
   gameType: 0,
+
+  /**
+   * Server URL.
+   */
+  serverUrl: '',
+
+}
+
+const pokerTableVolatile = self => ({
 
   /**
    * Whether socket is connected or not.
@@ -679,6 +665,7 @@ export const PokerTableViewModel = types
   .model('PokerTableView')
   .extend(withEnvironment)
   .extend(withRootStore)
+  .props(pokerTableProps)
   .volatile(pokerTableVolatile)
   .actions(pokerTableViewActions)
   .views(pokerTableViews)
