@@ -5,7 +5,7 @@ import { useObserver } from 'mobx-react-lite'
 import { colors, Icon } from '@theme'
 import { GameTableTournamentHeaderProps } from './tourney-header.props'
 import { useStores } from '@models'
-import { addKLCToNumber } from '@utils'
+import { convertNumberToCommasKLC } from '@utils'
 
 const cup = require('./assets/cup.png')
 
@@ -29,7 +29,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props =>
             <View style={[styles.InnerContainer, styles.InnerLevel]}>
               <View style={styles.LevelContainer}>
                 <Text style={styles.InnerHeader}>Level {level}</Text>
-                <Text style={styles.Contents}>{MainTourneyDetails.currentLevel || '-'}</Text>
+                <Text style={styles.Contents}>{MainTourneyDetails.currentLevel ? convertNumberToCommasKLC(MainTourneyDetails.currentLevel.split("/")[0], true, false, true) + "/" + convertNumberToCommasKLC(MainTourneyDetails.currentLevel.split("/")[1], true, false, true) : '-'}</Text>
               </View>
               <View style={styles.BlindsContainer}>
                 <Text style={styles.InnerHeader}>Blinds up in</Text>
@@ -41,7 +41,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props =>
               </View>
               <View style={styles.NextLevelContainer}>
                 <Text style={styles.InnerHeader}>Next Level</Text>
-                <Text style={styles.Contents}>{MainTourneyDetails.nextLevel ? MainTourneyDetails.nextLevel : '-'}</Text>
+                <Text style={styles.Contents}>{MainTourneyDetails.nextLevel ? convertNumberToCommasKLC(MainTourneyDetails.nextLevel.split("/")[0], true, false, true) + "/" + convertNumberToCommasKLC(MainTourneyDetails.nextLevel.split("/")[1], true, false, true) : '-'}</Text>
               </View>
             </View>
             <View style={[styles.InnerContainer, styles.MiddleRowContainer]}>
@@ -52,7 +52,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props =>
               <View style={styles.PrizeAmtContainer}>
                 <Image source={cup} />
                 <Text style={[styles.Contents, styles.ContentValue]}>
-                  {addKLCToNumber(MainTourneyDetails.prizeAmount, 2)}
+                  {convertNumberToCommasKLC(MainTourneyDetails.prizeAmount, true, false, true)}
                 </Text>
               </View>
               <View style={styles.EntrantsContainer}>
@@ -89,15 +89,15 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props =>
           <View style={[styles.InnerContainer, styles.PD8]}>
             <View style={styles.EntrantsContainer}>
               <Text style={styles.InnerHeader}>Largest</Text>
-              <Text style={styles.Contents}>{MainTourneyDetails.largestStake || '-'}</Text>
+              <Text style={styles.Contents}>{MainTourneyDetails.largestStake ? convertNumberToCommasKLC(MainTourneyDetails.largestStake, true, false, true) : '-'}</Text>
             </View>
             <View style={styles.LateRegContainer}>
               <Text style={styles.InnerHeader}>Average</Text>
-              <Text style={styles.Contents}>{MainTourneyDetails.averageStake || '-'}</Text>
+              <Text style={styles.Contents}>{MainTourneyDetails.averageStake ? convertNumberToCommasKLC(MainTourneyDetails.averageStake, true, false, true) : '-'}</Text>
             </View>
             <View style={styles.EntrantsContainer}>
               <Text style={styles.InnerHeader}>Smallest</Text>
-              <Text style={styles.Contents}>{MainTourneyDetails.smallestStake || '-'}</Text>
+              <Text style={styles.Contents}>{MainTourneyDetails.smallestStake ? convertNumberToCommasKLC(MainTourneyDetails.smallestStake, true, false, true) : '-'}</Text>
             </View>
           </View>
         </View>
@@ -109,7 +109,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props =>
             </View>
             <View style={styles.EntrantsContainer}>
               <Text style={styles.InnerHeader}>Bounty Collected</Text>
-              <Text style={styles.Contents}>{MainTourneyDetails.bountyCollected}</Text>
+              <Text style={styles.Contents}>{convertNumberToCommasKLC(MainTourneyDetails.bountyCollected, true, false, true)}</Text>
             </View>
           </View>
         )}

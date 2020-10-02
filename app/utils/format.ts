@@ -27,14 +27,26 @@ const NumberRange = [
   { unit: 'K', limit: 1000 }
 ]
 
-export const addKLCToNumber = (value: number, afterDot = 0) => {
-  if (typeof value !== 'number') return 0
-  for (let i = 0; i < NumberRange.length; i++) {
-    if (value >= NumberRange[i].limit) {
-      return toRound(value / NumberRange[i].limit, afterDot) + NumberRange[i].unit
-    }
+export const addKLCToNumber = (value, afterDot = 0) => {
+
+  let res = value
+  const len = value.toString().length
+  if (len === 4 || len === 5) {
+    res = (Math.abs(Number(value)) / 1.0e3).toFixed(2)
+    res = (Math.round(res * 100) / 100) + "K"
+  } else if (len === 6 || len === 7) {
+    res = (Math.abs(Number(value)) / 1.0e5).toFixed(2)
+    res = (Math.round(res * 100) / 100) + "L"
+  } else {
+    res = (Math.abs(Number(value)) / 1.0e7).toFixed(2)
+    res = (Math.round(res * 100) / 100) + "Cr"
   }
-  return value
+  if (res === "100K" || res === "100.00K") {
+    res = "1L"
+  } else if (res === "100L" || res === "100.00L") {
+    res = "1Cr"
+  }
+  return res
 }
 
 export const convertNumberToCommasKLC = (value, forceKLC = false, forceComma = false, forceRound = false) => {

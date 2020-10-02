@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { CardView, LoadProgress } from '../../../../components'
 
 import { useStores } from '@models'
-import { addKLCToNumber } from '@utils'
+import { convertNumberToCommasKLC } from '@utils'
 import { getDateDiffInMiliseconds, getFormattedDate } from '../../../../utils/date'
 
 import { styles } from './details.styles'
@@ -36,8 +36,32 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   const [remainsDays, remainsHours, remainsMins] = store.HomeTourneysDetails.tourneyStartTime
     ? getFormattedDate(timeDifference * (timeDifference > 0 ? 1 : -1)) : []
   const reBuyInCount = MainTourneyDetails.rebuyInCount === 9999 ? 'Unlimited' : MainTourneyDetails.rebuyInCount
-  const timeHeading = MainTourneyDetails.tourneyStatus === (0 || 1) ? 'Starting in' : 'Running since'
   const lateRegEndTime = MainTourneyDetails.lateRegEndTime
+  const currentLevelFormatted = (MainTourneyDetails.currentLevel) ? convertNumberToCommasKLC(MainTourneyDetails.currentLevel.split("/")[0], true, false, true) + "/" + convertNumberToCommasKLC(MainTourneyDetails.currentLevel.split("/")[1], true, false, true) : '-'
+  const blindsUp = MainTourneyDetails.nextLevelIn > 0 ? MainTourneyDetails.nextLevelIn : MainTourneyDetails.stakeDetails[0].levelPeriod
+  const currentLevelLabel = MainTourneyDetails.tourneyStatus === (0 || 1) ? 'Starting Level' : 'Current Level'
+  const currentLevelValue = MainTourneyDetails.tourneyStatus === (0 || 1) ? convertNumberToCommasKLC(MainTourneyDetails.stakeDetails[0].smallBlind, true, false, true) + "/" + convertNumberToCommasKLC(MainTourneyDetails.stakeDetails[0].bigBlind, true, false, true) : currentLevelFormatted
+  // 0 or 1 registering
+  // 2 seating
+  // 3 started
+  // 5 finished
+  // 8 late reg
+  let lateRegValue = "-"
+  let timeHeading = "Finished since"
+  let lateRegAvailable = false
+  if (MainTourneyDetails.tourneyStatus === 0 || MainTourneyDetails.tourneyStatus === 1) {
+    lateRegValue = MainTourneyDetails.lateRegEndTime > 0 ? MainTourneyDetails.lateRegEndTime + 'm' : 'Not available'
+    lateRegAvailable = MainTourneyDetails.lateRegEndTime > 0
+    timeHeading = 'Starting in'
+  } else if (MainTourneyDetails.tourneyStatus === 2 || MainTourneyDetails.tourneyStatus === 8) {
+    lateRegValue = MainTourneyDetails.lateRegEndTime > 0 ? MainTourneyDetails.lateRegEndTime + 'm' : '-'
+    lateRegAvailable = MainTourneyDetails.lateRegEndTime > 0
+    timeHeading = 'Running since'
+  } else if (MainTourneyDetails.tourneyStatus === 3) {
+    lateRegValue = 'Closed'
+    lateRegAvailable = false
+    timeHeading = 'Running since'
+  }
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       setMount(true)
@@ -64,7 +88,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
           </View>
         </View>
         <View style={styles.TimeBottomContainer}>
-          {MainTourneyDetails.lateRegAvailable && (
+          {lateRegAvailable && (
             <>
               <View style={styles.TimeCircleRed} />
               <Text style={styles.TimeTitle}>
@@ -76,19 +100,19 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
       </View>
       <View style={styles.RowContainer}>
         <View style={styles.TimeSecondItem}>
-          <Text style={styles.TextMinion}>Current Level</Text>
-          <Text style={styles.TextParagraph}>{MainTourneyDetails.currentLevel || 0}</Text>
+          <Text style={styles.TextMinion}>{currentLevelLabel}</Text>
+          <Text style={styles.TextParagraph}>{currentLevelValue}</Text>
         </View>
         <View style={styles.TimeSecondItem}>
           <Text style={styles.TextMinion}>Blinds Up</Text>
           <Text style={styles.TextParagraph}>
-            {MainTourneyDetails.nextLevelIn > 0 ? MainTourneyDetails.nextLevelIn : '-'} min
+            {blindsUp} min
           </Text>
         </View>
         <View style={styles.TimeSecondItem}>
           <Text style={styles.TextMinion}>Late Registration</Text>
           <Text style={styles.TextParagraph}>
-            Level {MainTourneyDetails.lateRegEndLevel > 0 ? MainTourneyDetails.lateRegEndLevel : '-'}
+            {lateRegValue}
           </Text>
         </View>
       </View>
@@ -105,14 +129,14 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
               <View style={styles.ContainerItemsFlexStart}>
                 <View style={styles.RowContainerCentered}>
                   <Image source={moneyIcon} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>{MainTourneyDetails.buyIn}</Text>
+                  <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(Number(MainTourneyDetails.buyIn), true, false, true)}</Text>
                 </View>
                 <Text style={styles.TextMinion}>Buy in</Text>
               </View>
               <View style={styles.ContainerItemsCenter}>
                 <View style={styles.RowContainerCentered}>
                   <Image source={gobletIcon} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>{addKLCToNumber(MainTourneyDetails.prizeAmount, 2)}</Text>
+                  <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(MainTourneyDetails.prizeAmount, true, false, true)}</Text>
                 </View>
                 <Text style={styles.TextMinion}>Prize</Text>
               </View>
@@ -138,11 +162,11 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
               </View>
               <View style={styles.RowContainer}>
                 <View style={styles.ContainerItemsFlexEnd}>
-                  <Text style={styles.TextParagraph}>{MainTourneyDetails.startingStake}</Text>
+                  <Text style={styles.TextParagraph}>{convertNumberToCommasKLC(MainTourneyDetails.startingStake, true, false, true)}</Text>
                 </View>
                 <View style={styles.InsertView} />
                 <View style={styles.ContainerItemsFlexStart}>
-                  <Text style={styles.TextParagraph}>{MainTourneyDetails.averageStake || '-'}</Text>
+                  <Text style={styles.TextParagraph}>{convertNumberToCommasKLC(MainTourneyDetails.averageStake, true, false, true) || '-'}</Text>
                 </View>
               </View>
               <View style={styles.BreakInContainer}>
