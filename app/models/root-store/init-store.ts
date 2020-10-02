@@ -34,7 +34,7 @@ const setupInitialData = data => {
       isLoggedIn: false,
     },
     PokerTables: {
-      ...data.PokerTableMain,
+      ...data.PokerTables,
       openTables: [],
     },
     PokerModals: {},

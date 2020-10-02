@@ -41,29 +41,14 @@ const pokerTableMainActions = self => {
     self.openTables.forEach(async table => table.initialize())
   })
 
-  const addNewTable = () => {
-    if (self.canJoinTables) {
-      self.openTables.push({ })
-    } else {
-      console.warn('Already at maximum table models')
-    }
-  }
-
   const joinTable = flow(function*() {
-
-    console.log('self.canJoinTables: ', self.canJoinTables)
-    console.log('self.activeTable: ', self.activeTable)
-
     if (self.canJoinTables) {
-
       const similarTableData = yield self.env.lobbyConnector.getSimilarTable(
         self.activeTable.roomId,
         self.activeTable.gameType,
         self.activeTable.lobbyId
       )
-
       if (similarTableData) {
-
         const similarTableModel = PokerTableViewModel.create({
           roomId: similarTableData.id,
           tournamentId: similarTableData.tournamentId,
@@ -71,14 +56,10 @@ const pokerTableMainActions = self => {
           lobbyId: similarTableData.lobbyId,
           gameType: similarTableData.gameType,
         })
-
         self.openTables.push(similarTableModel)
-
         return similarTableModel
-
       }
     }
-
     return null
   })
 
@@ -91,7 +72,6 @@ const pokerTableMainActions = self => {
     serverUrl?: string,
   ) {
     const existingTable = self.openTables.find((table) => table.roomId === roomId)
-
     // const existingTable = self.openTables.find((table) =>
     //   table.roomId === roomId &&
     //   table.tournamentId === tournamentId &&
@@ -99,11 +79,9 @@ const pokerTableMainActions = self => {
     //   table.lobbyId === lobbyId &&
     //   table.gameType === gameType
     // )
-
     if (existingTable) {
       return existingTable
     }
-
     if (!existingTable && self.canJoinTables) {
       const openTableModel = PokerTableViewModel.create({
         roomId,
@@ -113,12 +91,9 @@ const pokerTableMainActions = self => {
         gameType,
         serverUrl,
       })
-
       self.openTables.push(openTableModel)
-
       return openTableModel
     }
-
     return null
   })
 
@@ -152,7 +127,7 @@ const pokerTableMainActions = self => {
     getUserOpenTableList,
     checkTableConnections,
     openTable,
-    addNewTable,
+    // addNewTable,
     joinTable,
     exitTable,
     setActiveTable,
