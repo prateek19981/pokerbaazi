@@ -142,6 +142,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
               id: new Animated.Value(0),
               cardNumber: Math.floor(id / points.numberOfSeats),
               position: points.playerCards[seatID],
+
             }
           })
       },
