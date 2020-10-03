@@ -54,6 +54,7 @@ enum lobbyId {
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
+  const { gameId } = item || {}
   const store = useStores()
   const navigation = useNavigation()
 
@@ -62,8 +63,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const loading = store.HomeCashGamesTables.isLoading
   const getCashGameTableList = store.HomeCashGamesTables.getCashGameTableList
 
-  const badgeColors = item && item.gameId && Presets[item.gameId]
-  const gameVariant = item ? getGameVariant(item.gameId) : ' '
+  const badgeColors = gameId && Presets[gameId]
+  const gameVariant = gameId ? getGameVariant(gameId) : ' '
   const scrollViewRef = React.useRef(null)
 
   const buttons = useRef(arrFilters.map(({ key }) => new Animated.Value(filters[key] ? 1 : 0))).current
@@ -133,8 +134,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
                 tournamentId: item.tournamentId,
                 gameType: item.gameType,
                 lobbyId: lobbyId.cashGames,
-                gameVariant: `${gameVariant.toUpperCase()}`,
                 serverUrl: '',
+                gameId
               }
             })
             store.HomeCashGamesTables.clearList()

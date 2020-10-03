@@ -29,7 +29,7 @@ const tableTabsButtonNormal = require('./assets/table-switch-normal.png')
 const tableTabsButtonActive = require('./assets/table-switch-active.png')
 
 export const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
-  const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, gameVariant } = props
+  const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange } = props
   const store = useStores()
   const screensCount = useRef(0)
   const updateTabStatus = useCallback(
@@ -131,7 +131,7 @@ export const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props
                 ))}
               </View>
             ) : (
-              <Text style={styles.PokerTableTabsButtonTitle}>{`${gameVariant}`}</Text>
+              <Text style={styles.PokerTableTabsButtonTitle}>{table.gameVariant}</Text>
             )}
           </TouchableOpacity>
         )

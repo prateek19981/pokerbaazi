@@ -127,7 +127,7 @@ const App: React.FunctionComponent = observer(() => {
         <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
           <AppNavigator
             ref={navigationRef}
-            initialState={initialNavigationState}
+            // initialState={initialNavigationState}
             onStateChange={onNavigationStateChange}
           />
           <LobbyReconnectingLoader type={'app'} />

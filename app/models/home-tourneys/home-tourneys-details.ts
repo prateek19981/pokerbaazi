@@ -176,7 +176,7 @@ export const HomeTourneysDetailsModel = types
         const response = yield tourneyConnector.spectateTable(table.tableId, 2)
         const { id: roomId, serverId, tournamentId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = response || {}
         if (maxPlayers && maxPlayers <= 8) {
-          tourneyConnector.emit('observeTable', { roomId, serverId, tournamentId, gameType, lobbyId, serverUrl, gameVariant: getGameVariant(gameId) })
+          tourneyConnector.emit('observeTable', { roomId, serverId, tournamentId, gameType, lobbyId, serverUrl, gameId })
         } else {
           Alert.alert("No Table found!")
         }

@@ -24,7 +24,7 @@ const Tab = createMaterialTopTabNavigator()
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
 
   const { route } = props
-  const tableInfo = route.params.tableInfo || {}
+  const tableInfo = (route.params && route.params.tableInfo) || {}
   const store = useStores()
   const navigation = useNavigation()
 
@@ -58,9 +58,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     (async () => {
-      const table = await store.PokerTables.openTable(tableInfo)
-      // store.PokerTables.openTables.find(table => table.roomId === roomId)
-      if (table) handleOpenTable(table)
+      if (Object.keys(tableInfo).length) {
+        const table = await store.PokerTables.openTable(tableInfo)
+        // store.PokerTables.openTables.find(table => table.roomId === roomId)
+        if (table) handleOpenTable(table)
+      }
     })()
     return () => {
       store.PokerTables.getActiveTable().setShouldQueueEvents(true)
@@ -91,7 +93,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
               handleOpenTable={handleOpenTable}
               handleJoinSimilarTable={handleJoinTable}
               onActiveScreenChange={onActiveScreenChange}
-              gameVariant={tableInfo.gameVariant}
             />
           )}
         >

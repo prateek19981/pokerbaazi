@@ -16,8 +16,20 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
 }
 
 const userOpenTableListHandler = response => {
+  if (response && response.tableDetails) {
+    return response.tableDetails.map(table => ({
+      id: table.tableId + '',
+      roomId: table.tableId,
+      gameId: table.gameId,
+      tournamentId: table.tournamentId,
+      serverId: +table.serverId,
+      lobbyId: table.lobbyId,
+      gameType: table.gameType,
+      serverUrl: table.serverURL,
+    }))
+  }
   if (!response) return null
-  return response.tableDetails
+  return null
 }
 
 export default {

@@ -6,6 +6,7 @@ import EventEmitter from 'events'
 import { animationEvents } from './../../services/connector-ws/connector'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
+import { getGameVariant } from '../../utils/game'
 
 const EVENT_MAX_AGE = 5000 // In miliseconds
 
@@ -412,11 +413,16 @@ const pokerTableViews = self => ({
     return self.seatId === self.currentTurnSeatId
   },
 
+  get gameVariant() {
+    return getGameVariant(self.gameId).toUpperCase()
+  }
+
 })
 
 const pokerTableProps = {
   id: types.identifier,
   roomId: types.integer,
+  gameId: types.integer,
   tournamentId: types.integer,
   serverId: types.integer,
   lobbyId: types.integer,
@@ -460,7 +466,7 @@ const pokerTableVolatile = self => ({
   topUpMessageStatus: 0,
   currentTurnSeatId: -2,
   tournamentMessageDetails: types.optional(PokerTableViewTourneyMessageDetailsModel, {}),
-  userCards: types.array(types.string),
+  userCards: [],
   flopValue: types.optional(types.enumeration(['preFlop', 'postFlop']), 'preFlop'),
 })
 

@@ -44,7 +44,7 @@ const gameInitData = response => {
   res.isSeated = response.playerInGame
   res.isPlaying = response.playing
   res.dealerSeatId = util.getDealerSeatId(response.spectators.details)
-  res.gameId = response.tournamentId
+  res.gameId = response.gameId
   res.playerNotes = response.players
   res.bigBlind = response.bigBlind
   res.smallBlind = response.smallBlind
