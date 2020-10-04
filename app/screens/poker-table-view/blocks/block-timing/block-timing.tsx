@@ -67,7 +67,11 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           inputRange: [0, 1],
           outputRange: [0, 1],
         })
-
+        const bamp = timeline.interpolate({
+          inputRange: [0, 75, 150],
+          outputRange: [1, 1.4, 1],
+          extrapolate: 'clamp',
+        })
         const scale = end.interpolate({
           inputRange: [0, 1],
           outputRange: [3, 1],
@@ -87,11 +91,11 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           },
           container: {
             opacity,
-            transform: [{ translateX: point.x }, { translateY: point.y }, { scale }],
+            transform: [{ translateX: point.x }, { translateY: point.y }, { scale: bamp }, { scale }],
           },
           progressContainer: {
             opacity,
-            transform: [{ translateX: point.x }, { translateY: point.y }, { rotate }, { scale }],
+            transform: [{ translateX: point.x }, { translateY: point.y }, { rotate }, { scale: bamp }, { scale }],
           },
         }
       })
