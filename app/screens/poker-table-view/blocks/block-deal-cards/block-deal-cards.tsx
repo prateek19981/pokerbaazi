@@ -167,7 +167,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         return null
       }
 
-      cards.forEach(({ seatId, userCards = []}) => {
+      cards.forEach(({ seatId, userCards = [] }) => {
         const seat = seats[seatId]
         const cards = userCards.filter((card, index) => {
           const id = seatId + index * points.numberOfSeats

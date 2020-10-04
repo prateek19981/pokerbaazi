@@ -73,7 +73,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       points.shiftPoint(0, points.dealer[0])
       points.shiftPoint(0, points.dealer[1])
 
- 
       setReady(true)
 
     }
