@@ -144,9 +144,6 @@ export const useGameEvents = (table, blocks, points) => {
       }
 
       case 'showSpinner': {
-        blocks.playerImage.current && blocks.playerImage.current.bump(time, params.seatId)
-        blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
-        // console.warn((Number(params.time) - 2) * 1000)
 
         timerRef.current = setTimeout(() => {
           play('timeEnding')
@@ -154,10 +151,13 @@ export const useGameEvents = (table, blocks, points) => {
 
         if (params.timerName === 'ExtraTime') {
           blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'extraTime')
+        } else {
+          blocks.playerImage.current && blocks.playerImage.current.bump(time, params.seatId)
         }
         if (params.timerName === 'DisconnectedTime') {
           blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'disconnected')
         }
+        blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
 
         break
 
