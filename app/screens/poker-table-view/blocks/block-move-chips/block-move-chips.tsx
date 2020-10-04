@@ -349,9 +349,6 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
     const animatedChips = useRef(initialChips.map(() => new Value(0))).current
     const animatedChipsBump = useRef(initialChips.map(() => new Value(0))).current
-    // const animatedPots = useRef(
-    //   initialPots.map((_, i) => new Value(i === 0 ? potsSteps.ACTIVE : potsSteps.HIDDEN))
-    // ).current
 
     const metadata = useRef({
       movePots: new Value(0),
@@ -749,23 +746,17 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
         const offsetY = Animated.multiply(
           notWinMove,
-          add(
-            Animated.multiply(notTwain, row * (chipHeight + margin)),
-            Animated.multiply(metadata.wins.twain, row >= 3 ? chipHeight + margin : 0)
-          )
+          (row % 3) * (chipHeight + margin)
         )
 
         const offsetX = Animated.multiply(notWinMove,
           add(
-            add(
-              totalItemsColumn,
-              Animated.multiply(metadata.wins.twain, 3)
-            ).interpolate({
+            totalItemsColumn.interpolate({
               inputRange: [1, 2, 3],
               outputRange: columnGrid.map(positions => positions[indexColumn]),
               extrapolate: 'clamp',
             }),
-            Animated.multiply(metadata.wins.twain, (row % 3) * margin)
+            Math.floor(i / 7) * margin
           ))
 
         return {

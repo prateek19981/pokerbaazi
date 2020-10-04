@@ -445,7 +445,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               titleStyle={styles.TableButtonTitle}
               buttonStyle={styles.Button}
               onPress={() => chipRef.current.updatePotsAmounts(0,
-                Array(14).fill(0).map(() => Math.round(Math.random() * 1000))
+                Array(13).fill(0).map(() => Math.round(Math.random() * 1000))
               )}
               containerStyle={styles.ButtonContainer}
             />
