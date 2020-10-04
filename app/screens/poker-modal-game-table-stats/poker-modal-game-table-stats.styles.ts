@@ -30,7 +30,7 @@ export const styles = StyleSheet.create({
   HeaderText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 16,
+    fontSize: 18,
     textAlign: 'center',
   },
   AntiBankingTimeContainer: {
@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
   AntiBankingTimeText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 10,
+    fontSize: 11,
     lineHeight: 12,
   },
   ListHeaderContainer: {
@@ -52,16 +52,23 @@ export const styles = StyleSheet.create({
   ListHeaderTextLeft: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 16,
+    fontSize: 13,
     textAlign: 'left',
-    marginLeft: 5,
+    marginLeft: 0,
   },
   ListHeaderTextRight: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 16,
-    textAlign: 'center',
+    fontSize: 13,
+    textAlign: 'right',
     marginLeft: 5,
+  },
+  ListHeaderTextCenter: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 13,
+    textAlign: 'center',
+    marginLeft: 0,
   },
   EmptyGameResultLabel: {
     textAlign: 'center',
@@ -77,21 +84,24 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
   ContentItem: {
     flex: 1,
-    marginVertical: 5,
+    marginVertical: 10,
     width: '50%',
+    height: 20,
+    lineHeight: 20,
   },
   ContentBuyin: {
     flex: 1,
-    marginVertical: 5,
-    width: '25%',
+    marginVertical: 10,
+    height: 20,
+    lineHeight: 20,
   },
   ContentListItemText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 12,
-    lineHeight: 14,
+    fontSize: 13,
+    lineHeight: 20,
     textAlign: 'left',
-    marginLeft: 5,
+    width: 130,
   },
   ContentTextForMe: {
     color: colors.palette.yellow85,
@@ -99,16 +109,20 @@ export const styles = StyleSheet.create({
   ContentListCenterItemText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 12,
-    lineHeight: 14,
-    textAlign: 'center',
+    fontSize: 13,
+    lineHeight: 20,
+    textAlign: 'right',
   },
   ContentListRightItemText: {
-    color: colors.palette.white,
+    color: colors.palette.green11B,
     fontFamily: fonts.regular,
-    fontSize: 12,
-    lineHeight: 14,
-    textAlign: 'center',
+    fontSize: 13,
+    lineHeight: 20,
+    textAlign: 'right',
+    marginRight: 10,
+  },
+  ContentListRightItemTextRed: {
+    color: colors.palette.redE85,
   },
   PieChartDiscriptionText: {
     color: colors.palette.white,
@@ -135,17 +149,17 @@ export const styles = StyleSheet.create({
   },
   ContentPlayer: {
     flex: 1,
-    marginVertical: 5,
+    marginVertical: 8,
     width: '50%',
     justifyContent: 'flex-start',
   },
   PlayerBuyin: {
     flex: 1,
-    marginVertical: 5,
+    marginVertical: 8,
     width: '20%',
   },
   FlatList: {
-    marginVertical: 10,
+    marginVertical: 0,
     flex: 1,
   },
   FlatListContainer: {
@@ -153,12 +167,12 @@ export const styles = StyleSheet.create({
   },
   FlatListSeparator: {
     width: '100%',
-    height: 1,
+    height: 0.5,
     backgroundColor: colors.palette.black45,
   },
   ListHeader: {
     flex: 1,
-    marginVertical: 5,
+    marginVertical: 8,
   },
   Session: {
     flexDirection: 'row',
@@ -220,7 +234,7 @@ export const styles = StyleSheet.create({
     right: 0,
   },
   PlayerStatsContainer: {
-    height: 280,
+    height: 310,
     justifyContent: 'center'
   },
   NoDataText: {

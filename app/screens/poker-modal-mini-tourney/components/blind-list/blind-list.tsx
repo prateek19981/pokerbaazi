@@ -2,7 +2,7 @@ import React, { FunctionComponent as Component } from 'react'
 import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './blind-list.styles'
 import { useStores } from '@models'
-import { addKLCToNumber } from '@utils'
+import { convertNumberToCommasKLC } from '@utils'
 import { useObserver } from 'mobx-react-lite'
 
 export interface GameTableBlindListProps {
@@ -12,14 +12,6 @@ export const BlindList: Component<GameTableBlindListProps> = () => {
   const store = useStores()
   const stakeDetails = store.HomeTourneysDetails.stakeDetails
 
-  const addKLC = (value: number) => {
-    const result = value.toString()
-    const len = result.length
-    if (len > 4) {
-      return addKLCToNumber(value)
-    }
-    return result
-  }
   const ListHeader = () => {
     return (
       <View style={styles.ListHeader}>
@@ -34,12 +26,12 @@ export const BlindList: Component<GameTableBlindListProps> = () => {
   const renderItems = ({ item }) => {
     return (
       <TouchableOpacity activeOpacity={1} style={styles.SubContainer}>
-        <Text style={[styles.LevelLabel, styles.TACenter]}>{addKLC(item.level)}</Text>
+        <Text style={[styles.LevelLabel, styles.TACenter]}>{item.level}</Text>
         <Text style={styles.SmallBlindLabel}>
-          {addKLC(item.smallBlind)} / {addKLC(item.bigBlind)}
+          {convertNumberToCommasKLC(item.smallBlind, true, false, true)} / {convertNumberToCommasKLC(item.bigBlind, true, false, true)}
         </Text>
-        <Text style={styles.AnteLabel}>{addKLC(item.ante)}</Text>
-        <Text style={styles.PeriodLabel}>{addKLC(item.levelPeriod)}</Text>
+        <Text style={styles.AnteLabel}>{convertNumberToCommasKLC(item.ante, true, false, true)}</Text>
+        <Text style={styles.PeriodLabel}>{item.levelPeriod}</Text>
       </TouchableOpacity>
     )
   }

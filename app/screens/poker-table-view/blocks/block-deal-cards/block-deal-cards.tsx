@@ -3,7 +3,7 @@ import { forwardRef, FunctionComponent, memo, useImperativeHandle, useMemo, useR
 import { Animated, Easing, InteractionManager } from 'react-native'
 import { IconCard } from '@components'
 import { DealCardsProps } from './block-deal-cards.props'
-import { cardWidth, styles } from './block-deal-cards.styles'
+import { styles } from './block-deal-cards.styles'
 import { Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 
 const DEALING_DURATION = 150
@@ -142,6 +142,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
               id: new Animated.Value(0),
               cardNumber: Math.floor(id / points.numberOfSeats),
               position: points.playerCards[seatID],
+
             }
           })
       },

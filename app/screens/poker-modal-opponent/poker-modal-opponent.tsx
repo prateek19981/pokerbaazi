@@ -122,7 +122,7 @@ export const PokerModalOpponent: Component = observer(() => {
   const [playerNote, setPlayerNote] = useState('')
   const store = useStores()
 
-  const table = store.PokerTables.activeTable
+  const table = store.PokerTables.getActiveTable()
   const playerNotes = table && table.playerNotes
 
   const { playerInfo, isOpponent, isVisible } = store.PokerModals.showOpponentModal

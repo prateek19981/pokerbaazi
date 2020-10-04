@@ -3,7 +3,7 @@ import { FunctionComponent } from 'react'
 import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './home-tourney-blinds-modal.styles'
-import { addKLCToNumber, Device } from '@utils'
+import { convertNumberToCommasKLC, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
@@ -18,15 +18,6 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
   const store = useStores()
   const stakeDetails = store.HomeTourneysDetails.stakeDetails
   const navigation = useNavigation()
-
-  const addKLC = (value: number) => {
-    const result = value.toString()
-    const len = result.length
-    if (len > 4) {
-      return addKLCToNumber(value)
-    }
-    return result
-  }
 
   const getLeftComponent = () => (
     <TouchableOpacity style={{ height: 55 }} onPress={() => navigation.goBack()}>
@@ -43,18 +34,18 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
   const renderTableItem = ({ item }) => (
     <View style={[styles.Row, { height: 50 }]}>
       <View style={styles.Column}>
-        <Text style={styles.Paragraph}> {addKLC(item.level)}</Text>
+        <Text style={styles.Paragraph}> {item.level}</Text>
       </View>
       <View style={styles.Column}>
         <Text style={styles.Paragraph}>
-          {addKLC(item.smallBlind)} / {addKLC(item.bigBlind)}
+          {convertNumberToCommasKLC(item.smallBlind, true, false, true)} / {convertNumberToCommasKLC(item.bigBlind, true, false, true)}
         </Text>
       </View>
       <View style={styles.Column}>
-        <Text style={styles.Paragraph}> {addKLC(item.ante)}</Text>
+        <Text style={styles.Paragraph}> {convertNumberToCommasKLC(item.ante, true, false, true)}</Text>
       </View>
       <View style={styles.Column}>
-        <Text style={styles.Paragraph}> {addKLC(item.levelPeriod)}</Text>
+        <Text style={styles.Paragraph}> {item.levelPeriod}m</Text>
       </View>
     </View>
   )

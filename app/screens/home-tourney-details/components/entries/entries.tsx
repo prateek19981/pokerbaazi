@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 
 import { styles } from './entries.styles'
 import { useStores } from '@models'
-import { addKLCToNumber } from '@utils'
+import { convertNumberToCommasKLC } from '@utils'
 import { CardView } from '../../../../components'
 
 const gamesChipIcon = require('../../assets/games-сhip.png')
@@ -43,7 +43,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
           </View>
           <View style={styles.ThirdItemRowContent}>
             <Image source={gamesChipIcon} style={styles.GamesChipIconStyle} />
-            <Text style={styles.TextPrimaryBlack}>{addKLCToNumber(item.walletAmount, 2)}</Text>
+            <Text style={styles.TextPrimaryBlack}>{convertNumberToCommasKLC(item.walletAmount, false, false, true)}</Text>
           </View>
         </CardView>
       </View>
@@ -77,7 +77,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
         </View>
         <View style={styles.ThirdItemRowContent}>
           <Image source={gamesChipIcon} style={styles.GamesChipIconStyle} />
-          <Text style={styles.TextPrimaryBlack}>{addKLCToNumber(selectedItem.walletAmount, 2)}</Text>
+          <Text style={styles.TextPrimaryBlack}>{convertNumberToCommasKLC(selectedItem.walletAmount, false, false, true)}</Text>
         </View>
       </CardView>
     </View>
@@ -93,7 +93,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
         contentContainerStyle={styles.FlatListContentContainer}
         ListEmptyComponent={
           <View style={styles.EmptyList}>
-            <Text style={styles.TextPrimaryBlack}>There is no entries</Text>
+            <Text style={styles.TextPrimaryBlack}>No participants yet</Text>
           </View>
         }
       />

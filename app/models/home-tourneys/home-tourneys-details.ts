@@ -49,7 +49,7 @@ export const ParentTourneyModel = types.model('ParentTourney').props({
   entryFee: types.number,
   tourneyName: types.string,
   tourneyStartTime: types.number,
-  serverURL: types.string,
+  serverUrl: types.string,
   serverId: types.string,
   tourneyId: types.number,
 })
@@ -125,8 +125,8 @@ export const HomeTourneysDetailsModel = types
     const afterCreate = () => {
       // initialState = getSnapshot(self)
     }
-    const subscribe = flow(function*(tournamentId, serverId, gameType, serverURL) {
-      tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverURL)
+    const subscribe = flow(function*(tournamentId, serverId, gameType, serverUrl) {
+      tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
       const stakeDetailsListener = data => {
         self.setData(data)
       }
@@ -150,8 +150,8 @@ export const HomeTourneysDetailsModel = types
       return unsubscribe
     })
 
-    const setTourneyRegistration = (action, tournamentId, serverId, gameType, serverURL) => {
-      tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverURL)
+    const setTourneyRegistration = (action, tournamentId, serverId, gameType, serverUrl) => {
+      tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
 
       self.isRegistrationDone = true
 
@@ -174,9 +174,9 @@ export const HomeTourneysDetailsModel = types
       const table = tables[Math.floor(Math.random() * tables.length)]
       if (table) {
         const response = yield tourneyConnector.spectateTable(table.tableId, 2)
-        const { id: roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameId, maxPlayers } = response || {}
+        const { id: roomId, serverId, tournamentId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = response || {}
         if (maxPlayers && maxPlayers <= 8) {
-          tourneyConnector.emit('observeTable', { roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameVariant: getGameVariant(gameId) })
+          tourneyConnector.emit('observeTable', { roomId, serverId, tournamentId, gameType, lobbyId, serverUrl, gameId })
         } else {
           Alert.alert("No Table found!")
         }
@@ -186,8 +186,8 @@ export const HomeTourneysDetailsModel = types
     const clearData = () => {
       self.setData(initialState)
     }
-    const getTourneyConnector = (tournamentId, serverId, serverURL) => {
-      return self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverURL)
+    const getTourneyConnector = (tournamentId, serverId, serverUrl) => {
+      return self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
     }
     return {
       setRegStatus,

@@ -15,7 +15,7 @@ export const LobbyReconnectingLoader: React.FunctionComponent<LobbyReconnectingL
   const store = useStores()
   const _visible = type === 'app' ? !store.isAppReady : store.isAppReady && !store.PokerTables.areAllTablesReady
   const _animationDuration =
-    (type === 'app' && store.PokerTables.activeTable && !store.PokerTables.activeTable.shouldQueueEvents) ? 0
+    (type === 'app' && store.PokerTables.getActiveTable() && !store.PokerTables.getActiveTable().shouldQueueEvents) ? 0
       : (type === 'table' && !store.PokerTables.areAllTablesReady) ? 0
         : animationDuration
 

@@ -5,6 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { PieChart, SwipeModal } from '@components'
+import { convertNumberToCommasKLC } from '@utils'
 
 const stats = require('./assets/stats.png')
 
@@ -18,7 +19,7 @@ export const PokerModalGameTableStats: Component = observer(() => {
   const store = useStores()
   const authDetails = store.AuthDetails
   const userName = authDetails.userNickname
-  const table = store.PokerTables.activeTable
+  const table = store.PokerTables.getActiveTable()
   const userStats = table && table.userGameStatisticsDetails
   const profitLossData = table && table.userProfitList
   const [isLoading, setIsLoading] = useState(true)
@@ -62,16 +63,20 @@ export const PokerModalGameTableStats: Component = observer(() => {
         </View>
         <View style={styles.ContentBuyin}>
           {item.userName === userName ? (
-            <Text style={[styles.ContentListCenterItemText, styles.ContentTextForMe]}>{item.buyIn}</Text>
+            <Text style={[styles.ContentListCenterItemText, styles.ContentTextForMe]}>{convertNumberToCommasKLC(item.buyIn, true, false, true)}</Text>
           ) : (
-            <Text style={styles.ContentListCenterItemText}>{item.buyIn}</Text>
+            <Text style={styles.ContentListCenterItemText}>{convertNumberToCommasKLC(item.buyIn, true, false, true)}</Text>
           )}
         </View>
         <View style={styles.ContentBuyin}>
           {item.userName === userName ? (
-            <Text style={[styles.ContentListRightItemText, styles.ContentTextForMe]}>{item.profit}</Text>
+            <Text style={[styles.ContentListRightItemText, styles.ContentTextForMe]}>{(item.profit <= 0) ? '' : '+'}{convertNumberToCommasKLC(item.profit, true, false, true)}</Text>
           ) : (
-            <Text style={styles.ContentListRightItemText}>{item.profit}</Text>
+            (item.profit <= 0) ? (
+              <Text style={[styles.ContentListRightItemText, styles.ContentListRightItemTextRed]}>{convertNumberToCommasKLC(item.profit, true, false, true)}</Text>
+            ) : (
+              <Text style={styles.ContentListRightItemText}>+{convertNumberToCommasKLC(item.profit, true, false, true)}</Text>
+            )
           )}
         </View>
       </View>
@@ -116,7 +121,7 @@ export const PokerModalGameTableStats: Component = observer(() => {
                     <Text style={styles.ListHeaderTextRight}>Buy-in</Text>
                   </View>
                   <View style={styles.PlayerBuyin}>
-                    <Text style={styles.ListHeaderTextRight}>Winning</Text>
+                    <Text style={styles.ListHeaderTextRight}>Winnings</Text>
                   </View>
                 </View>
                 <FlatList
@@ -124,10 +129,10 @@ export const PokerModalGameTableStats: Component = observer(() => {
                   data={profitLossData}
                   renderItem={_renderListItem}
                   overScrollMode={'never'}
-                  bounces={false}
+                  bounces={true}
                   keyExtractor={item => item.userName}
                   ListEmptyComponent={() => (
-                    <Text style={styles.EmptyGameResultLabel}> No user profit listing available.</Text>
+                    <Text style={styles.EmptyGameResultLabel}> No statistics available</Text>
                   )}
                   ItemSeparatorComponent={() => {
                     return <View style={styles.FlatListSeparator} />
@@ -142,10 +147,10 @@ export const PokerModalGameTableStats: Component = observer(() => {
               <View>
                 <View style={styles.ListHeaderContainer}>
                   <View style={styles.ListHeader}>
-                    <Text style={styles.HeaderText}>Flop Seen</Text>
+                    <Text style={styles.ListHeaderTextCenter}>Flop Seen</Text>
                   </View>
                   <View style={styles.ListHeader}>
-                    <Text style={styles.HeaderText}>Hands Won</Text>
+                    <Text style={styles.ListHeaderTextCenter}>Hands Won</Text>
                   </View>
                 </View>
               </View>

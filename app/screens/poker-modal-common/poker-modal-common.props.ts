@@ -19,5 +19,6 @@ export interface ModalCommonProps {
   /**
    * Table index of the pop up.
    */
-  tableIndex: number
+  // tableIndex: number
+  table: any
 }

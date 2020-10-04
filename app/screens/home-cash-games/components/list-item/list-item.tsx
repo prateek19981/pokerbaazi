@@ -62,7 +62,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = props => {
                 />
                 <Text style={styles.ContentValue}>
                   {item && playersCount}
-                  {item && playersCount > 0 && '+'}
+                  {item && playersCount > 0}
                 </Text>
                 <Text style={styles.ContentText}>Playing</Text>
               </View>

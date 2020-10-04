@@ -17,7 +17,7 @@ import { SwipeModal } from '@components'
 const tournamentId = 411670
 const serverId = 3
 const gameType = 2
-const serverURL = 'prodtour3.pokerbaazi.com:80'
+const serverUrl = 'prodtour3.pokerbaazi.com:80'
 
 export const PokerModalMiniTourney: Component<PokerModalMiniTourneyProps> = memo(props => {
   const { visible, onCloseModal } = props
@@ -30,7 +30,7 @@ export const PokerModalMiniTourney: Component<PokerModalMiniTourneyProps> = memo
   useFocusEffect(() => {
     if (props.visible) {
       const task = InteractionManager.runAfterInteractions(async () => {
-        unsubscribe.current = await subscribe(tournamentId, serverId, gameType, serverURL)
+        unsubscribe.current = await subscribe(tournamentId, serverId, gameType, serverUrl)
       })
 
       return () => {
