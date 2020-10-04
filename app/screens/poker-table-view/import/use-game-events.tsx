@@ -107,7 +107,6 @@ export const useGameEvents = (table, blocks, points) => {
         blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, status)
         blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
         blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, status)
-        blocks.playerImage.current && blocks.playerImage.current.turn(time, params.seatId, status)
         break
 
       }
@@ -135,7 +134,6 @@ export const useGameEvents = (table, blocks, points) => {
         }
 
         blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, params.lastUserTurnAction)
-        blocks.playerImage.current && blocks.playerImage.current.turn(time, params.seatId, params.lastUserTurnAction)
         if (params.lastUserTurnAction === 'fold') {
           blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, 'fold')
           blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, 'fold')
@@ -146,7 +144,7 @@ export const useGameEvents = (table, blocks, points) => {
       }
 
       case 'showSpinner': {
-
+        blocks.playerImage.current && blocks.playerImage.current.bump(time, params.seatId)
         blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
         // console.warn((Number(params.time) - 2) * 1000)
 

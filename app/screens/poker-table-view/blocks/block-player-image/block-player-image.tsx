@@ -391,7 +391,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       }
     }
 
-    const turn = (time, seatId) => {
+    const bump = (time, seatId) => {
       const meta = metadata[seatId]
       const DURATION = 150
       if (meta && isNumber(time) && time < DURATION) {
@@ -411,7 +411,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       }
     }
 
-    useImperativeHandle(ref, () => ({ init, show, hide, status, turn, clean }))
+    useImperativeHandle(ref, () => ({ init, show, hide, status, bump, clean }))
 
     return (
       <>
