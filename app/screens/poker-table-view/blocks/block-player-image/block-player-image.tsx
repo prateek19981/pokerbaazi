@@ -1,8 +1,8 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useState } from 'react'
-import { Animated, ImageStyle, InteractionManager, Easing, Text, TouchableOpacity, useRef } from 'react-native'
+import { Animated, Easing, ImageStyle, InteractionManager, Text, TouchableOpacity } from 'react-native'
 
 import { colors, Icon } from '@theme'
-import { Device, useRequestAnimationFrames, useAnimatedValue, isNumber } from '@utils'
+import { Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 import { IconAvatar } from '@components'
 import { scaleAvatar, styles } from './block-player-image.styles'
 import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
@@ -395,12 +395,12 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       const meta = metadata[seatId]
       const DURATION = 150
       if (meta && isNumber(time) && time < DURATION) {
-        time > 0 && meta.bump.setValue(time / DURATION_SHOW)
+        time > 0 && meta.bump.setValue(time / DURATION)
         animationRequests.create('turn', () => {
           Animated.timing(meta.bump, {
             toValue: 1,
             duration: DURATION - time,
-            easing: Easing.linear,
+            easing: Easing.inOut(Easing.ease),
             useNativeDriver: true
           }).start(() => {
             animationRequests.clear('turn')

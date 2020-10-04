@@ -1,12 +1,6 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Image, InteractionManager, Text, Easing, TouchableOpacity } from 'react-native'
-import {
-  convertNumberToCommasKLC,
-  Device,
-  isNumber,
-  useAnimatedValue,
-  useRequestAnimationFrames,
-} from '@utils'
+import { Animated, Easing, Image, InteractionManager, Text, TouchableOpacity } from 'react-native'
+import { convertNumberToCommasKLC, Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 
 import { styles } from './block-player-badge.styles'
 import { AnimatedPlayerBadgeRef, AnimationPlayerBadgeProps } from './block-player-badge.props'
@@ -73,6 +67,8 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
   const userName = (user && user.userName) || ''
   const balance = (user && user.balance) || 0
 
+  // console.log(userName)
+
   const anim = useMemo(() => {
     const isVisible = Animated.multiply(visibleAll, visible)
     const isVisibleAction = Animated.multiply(isVisible, visibleAction)
@@ -114,7 +110,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
       <Animated.View
         key={value}
         style={[
-          black ? styles.BudgeBlack : styles.LastTurnBudge,
+          black ? styles.BadgeBlack : styles.LastTurnBadge,
           !black && getBudgeStyle(value),
           {
             opacity: animatedValue,
@@ -122,7 +118,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
           }
         ]}
       >
-        <Text style={black ? styles.BudgeBlackText : styles.LastTurnBadgeText}>{title}</Text>
+        <Text style={black ? styles.BadgeBlackText : styles.LastTurnBadgeText}>{title}</Text>
       </Animated.View>
     )
 

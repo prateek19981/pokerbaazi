@@ -76,7 +76,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
         transform: [{ translateX }, { translateY }, { translateY: +10 }, { rotate }, { translateY: -10 }, { scale }],
         opacity: isHighlight.interpolate({
           inputRange: [0, 1],
-          outputRange: [0, 0.7],
+          outputRange: [0, 1],
           extrapolate: 'clamp',
         }),
       },

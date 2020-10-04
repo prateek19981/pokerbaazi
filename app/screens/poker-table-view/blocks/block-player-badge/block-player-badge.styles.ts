@@ -8,6 +8,7 @@ const containerHeight = 32 * Device.tableScale
 const containerWidth = 64 * Device.tableScale
 
 export const styles = StyleSheet.create({
+
   Touchable: {
     position: 'absolute',
     top: Device.tableHeight / 2,
@@ -28,6 +29,7 @@ export const styles = StyleSheet.create({
     borderRadius: 4 * Device.tableScale,
     opacity: 1,
   },
+
   BadgeContainer: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -41,22 +43,26 @@ export const styles = StyleSheet.create({
     fontSize: 12 * Device.tableScale,
     lineHeight: 14 * Device.tableScale,
   },
+
   BadgeTitle: {
+    marginHorizontal: 3 * Device.tableScale,
     color: colors.palette.white,
     fontSize: 10 * Device.tableScale,
     lineHeight: 12 * Device.tableScale,
   },
+
   BadgeWrapper: {
     alignItems: 'flex-start',
     backgroundColor: colors.transparent,
     bottom: 50 * Device.tableScale,
-    height: 60,
+    height: 60 * Device.tableScale,
     justifyContent: 'flex-end',
-    left: -5,
+    left: -5 * Device.tableScale,
     position: 'absolute',
-    width: 60,
+    width: 60 * Device.tableScale,
     zIndex: 300,
   },
+
   LastTurnBadgeText: {
     color: colors.palette.white,
     fontFamily: 'FiraSans-Regular',
@@ -64,10 +70,10 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 4 * Device.tableScale,
     lineHeight: (10 * Device.tableScale) * 1.4,
   },
-  BudgeCenter: {
 
-  },
-  BudgeBlack: {
+  BadgeCenter: {},
+
+  BadgeBlack: {
     position: 'absolute',
     backgroundColor: colors.palette.black50,
     top: Device.tableHeight / 2 - (13 * Device.tableScale),
@@ -76,38 +82,32 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     zIndex: 1.3,
   },
-  BudgeBlackText: {
+
+  BadgeBlackText: {
     color: colors.palette.white,
     fontFamily: 'FiraSans-Regular',
     fontSize: 8 * Device.tableScale,
     lineHeight: (8 * Device.tableScale) * 1.4,
   },
-  LastTurnBudge: {
+
+  LastTurnBadge: {
     position: 'absolute',
     backgroundColor: colors.palette.red45,
     borderRadius: 3 * Device.tableScale,
     paddingHorizontal: 0,
-    top: Device.tableHeight / 2 - (16 * Device.tableScale),
+    top: Device.tableHeight / 2 - 16 * Device.tableScale,
     left: Device.tableWidth / 2 - containerWidth / 2,
-    zIndex: 1.3,
+    zIndex: 6,
   },
+
   Divider: {
     height: 2,
     width: '80%'
   },
-  Allin: {
-    backgroundColor: colors.palette.redAE,
-  },
-  Raise: {
-    backgroundColor: colors.palette.orange20,
-  },
-  Fold: {
-    backgroundColor: colors.palette.orange20,
-  },
-  Call: {
-    backgroundColor: colors.palette.green37,
-  },
-  Check: {
-    backgroundColor: colors.palette.green37,
-  },
+
+  Allin: { backgroundColor: colors.palette.redAE },
+  Raise: { backgroundColor: colors.palette.orange20 },
+  Fold: { backgroundColor: colors.palette.orange20 },
+  Call: { backgroundColor: colors.palette.green37 },
+  Check: { backgroundColor: colors.palette.green37 },
 })

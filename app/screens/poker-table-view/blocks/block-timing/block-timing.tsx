@@ -6,7 +6,7 @@ import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
 import { isNumber, useRequestAnimationFrames } from '@utils'
 
 const wrap = -30
-const DURATION_HIDE = 500
+const DURATION_HIDE = 150
 
 const Ten: React.FunctionComponent<any> = memo(props => {
   return (
@@ -172,7 +172,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       return (
         <Fragment key={key}>
           <Animated.View style={[styles.SpinnerContainer, meta.container]}>
-            <View style={styles.AvatarFilter} />
+            <View style={styles.SpinnerOverlay} />
           </Animated.View>
 
           <Animated.View style={[styles.TimerContainer, meta.container]}>
@@ -181,8 +181,8 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           </Animated.View>
 
           <Animated.View style={[styles.Progress, meta.progressContainer]}>
-            <Image source={images.progress} style={styles.ProgressImage} resizeMode={'contain'} />
-            <Image source={images.progressGlow} style={styles.ProgressImage} resizeMode={'contain'} />
+            <Image style={styles.ProgressImage} resizeMode={'contain'} source={images.progress} />
+            {/* <Image style={styles.ProgressImage} resizeMode={'contain'} source={images.progressGlow} /> */}
           </Animated.View>
         </Fragment>
       )
