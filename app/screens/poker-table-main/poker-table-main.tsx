@@ -27,6 +27,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const tableInfo = (route.params && route.params.tableInfo) || {}
   const store = useStores()
   const navigation = useNavigation()
+  const _visible = store.isAppReady && !store.PokerTableMain.areAllTablesReady
+  const _animationDuration = store.PokerTableMain.openTablesCount === 1 && !store.PokerTableMain.areAllTablesReady ? 0 : 200
 
   const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
   const toggleStats = () => store.PokerModals.setShowGameStats({ isVisible: true })
@@ -74,7 +76,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       <StatusBar hidden={true} />
 
-      <LobbyReconnectingLoader type={'table'} message={'Initializing game table...'} />
+      <LobbyReconnectingLoader message={'Initializing game table...'} animationDuration={_animationDuration} visible={_visible}/>
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
