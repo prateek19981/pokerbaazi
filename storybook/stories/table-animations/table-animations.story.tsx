@@ -559,7 +559,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               title="Highlight"
               titleStyle={styles.TableButtonTitle}
               buttonStyle={styles.Button}
-              onPress={() => cardsBetRef.current.highlight(0, cardsArr.slice(1, 3))}
+              onPress={() => cardsBetRef.current.highlight(0, cardsArr.slice(3, 5))}
               containerStyle={styles.ButtonContainer}
             />
             <Button
