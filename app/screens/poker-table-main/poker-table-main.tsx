@@ -22,7 +22,6 @@ import { PokerTableTabs } from './poker-table-tabs'
 const Tab = createMaterialTopTabNavigator()
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
-
   const { route } = props
   const tableInfo = (route.params && route.params.tableInfo) || {}
   const store = useStores()
@@ -33,7 +32,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
   const toggleStats = () => store.PokerModals.setShowGameStats({ isVisible: true })
 
-  const handleOpenTable = async (table) => {
+  const handleOpenTable = async table => {
     requestAnimationFrame(() => {
       navigation.navigate(table.id)
     })
@@ -75,10 +74,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   return (
     <View style={styles.Container}>
-
       <StatusBar hidden={true} />
 
-      <LobbyReconnectingLoader message={'Initializing game table...'} animationDuration={_animationDuration} visible={_visible}/>
+      <LobbyReconnectingLoader
+        message={'Initializing game table...'}
+        animationDuration={_animationDuration}
+        visible={_visible}
+      />
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
@@ -113,8 +115,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       <PokerModalGameTableStats />
       <PokerModalSettings />
       <PokerModalTopup />
-
     </View>
   )
-
 })

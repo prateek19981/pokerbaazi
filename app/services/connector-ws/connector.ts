@@ -142,7 +142,7 @@ export const animationEvents = [
   'userJoinGame',
   'openCards',
   'showRebuy',
-  'flipCardAction'
+  'flipCardAction',
 ]
 
 abstract class BaseConnector extends EventEmitter.EventEmitter {
@@ -172,7 +172,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
         // socket.on('reconnecting', (data) => console.log('reconnecting', data))
         // socket.on('reconnect_attempt', (data) => console.log('reconnect_attempt', data))
         // socket.on('reconnect_failed', (data) => console.log('reconnect_failed', data))
-        socket.on('reconnect', (data) => this.emit('reconnect'))
+        socket.on('reconnect', data => this.emit('reconnect'))
         socket.on('error', err => reject(err))
         socket.on('disconnect', reason => this.emit('disconnect'))
         socket.on('connect', () => {
@@ -481,8 +481,10 @@ export class TableConnector extends BaseConnector {
       ...SOCKET_PARAMS,
       query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID },
     }
-    const url = (this._serverURL ? 'wss://' + this._serverURL : config.OLD_TABLE) +
-      '/ws/' + (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tournamentId}T${this._roomId}`)
+    const url =
+      (this._serverURL ? 'wss://' + this._serverURL : config.OLD_TABLE) +
+      '/ws/' +
+      (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tournamentId}T${this._roomId}`)
     return this.openSocket(url, params)
   }
 
