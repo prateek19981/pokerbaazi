@@ -22,7 +22,7 @@ async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
 
   return {
     ...table,
-    id: 'table-' + hash(`${table.roomId}-${table.tournamentId}-${table.serverId}-${table.lobbyId}`),
+    id: 'table-' + hash(`${table.id}-${table.tournamentId}-${table.serverId}-${table.lobbyId}`),
     roomId: table.id,
     tournamentId: table.tournamentId,
     serverId: +table.serverId,

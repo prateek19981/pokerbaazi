@@ -394,7 +394,7 @@ const pokerTableViews = self => ({
   },
 
   get isTableActive() {
-    return self.rootStore.PokerTables.getActiveTable() === self
+    return self.rootStore.PokerTables && (self.rootStore.PokerTables.activeTable === self)
   },
 
   get isTableReady() {
