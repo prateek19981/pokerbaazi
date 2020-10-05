@@ -27,7 +27,7 @@ import {
 } from '@utils'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { AppNavigator, canExit } from '@navigation'
-import { initStore, RootStore, RootStoreProvider } from '@models'
+import { initStore, RootStore, RootStoreProvider, useStores } from '@models'
 // import * as SplashScreen from 'expo-splash-screen'
 import { AppUpdate } from '@screens'
 
@@ -38,6 +38,7 @@ import { enableScreens } from 'react-native-screens'
 import * as SecureStore from 'expo-secure-store'
 import { observer } from 'mobx-react-lite'
 import { LobbyReconnectingLoader } from '@components'
+import { type } from 'ramda'
 
 enableScreens()
 
@@ -76,11 +77,16 @@ const App: React.FunctionComponent = observer(() => {
   // const { AuthDetails } = rootStore || {}
   setRootNavigation(navigationRef)
   useBackButtonHandler(navigationRef, canExit)
+  const store = useStores()
+  let _animationDuration
+  let _visible
+
 
   const { initialNavigationState, onNavigationStateChange } = useNavigationPersistence(
     Storage,
     NAVIGATION_PERSISTENCE_KEY,
   )
+
 
   // Init #1: fonts, icons, theme and the root store
   useEffect(() => {
@@ -96,6 +102,8 @@ const App: React.FunctionComponent = observer(() => {
 
   // Init #2: thigs that depend on the root store
   useEffect(() => {
+    _visible = !store.isAppReady
+    _animationDuration = 0
     if (rootStore && rootStore.AuthDetails) {
       (async () => {
         await rootStore.AuthDetails.check()
@@ -130,7 +138,7 @@ const App: React.FunctionComponent = observer(() => {
             initialState={initialNavigationState}
             onStateChange={onNavigationStateChange}
           />
-          <LobbyReconnectingLoader type={'app'} />
+          <LobbyReconnectingLoader animationDuration={_animationDuration} visible={_visible} />
           <AppUpdate />
         </SafeAreaProvider>
       </RootStoreProvider>

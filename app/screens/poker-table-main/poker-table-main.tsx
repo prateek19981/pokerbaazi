@@ -45,6 +45,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const { roomId, serverId, tournamentId, gameType, lobbyId, gameVariant } = route.params
   const store = useStores()
   const navigation = useNavigation()
+  const _visible = store.isAppReady && !store.PokerTableMain.areAllTablesReady
+  const _animationDuration = store.PokerTableMain.openTablesCount === 1 && !store.PokerTableMain.areAllTablesReady ? 0 : 200
 
   const [isConnected, setIsConnected] = useState(true)
   const [isCrossFadeAnim, triggerCrossFadeAnim] = useState<boolean>(true)
@@ -108,7 +110,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     <View style={styles.Container}>
       <StatusBar hidden={true} />
 
-      <LobbyReconnectingLoader type={'table'} message={'Initializing game table...'} />
+      <LobbyReconnectingLoader message={'Initializing game table...'} animationDuration={_animationDuration} visible={_visible}/>
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />

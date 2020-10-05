@@ -48,13 +48,14 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
 
   useEffect(() => {
 
-    winnerList.map(element => {
-      if (element.playerName === userName) {
-        selectedItem = element
-        isElementFound = true
-      }
-    })
-
+    if (isWinnerList) {
+      winnerList.map(element => {
+        if (element.playerName === userName) {
+          selectedItem = element
+          isElementFound = true
+        }
+      })
+    }
   })
 
   const renderItem = useCallback(
