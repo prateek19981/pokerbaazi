@@ -49,7 +49,7 @@ export const ParentTourneyModel = types.model('ParentTourney').props({
   entryFee: types.number,
   tourneyName: types.string,
   tourneyStartTime: types.number,
-  serverUrl: types.string,
+  serverURL: types.string,
   serverId: types.string,
   tourneyId: types.number,
 })
@@ -103,21 +103,24 @@ export const HomeTourneysDetailsModel = types
     parentTourneyDetails: types.optional(types.array(ParentTourneyModel), []),
     winnerList: types.optional(types.maybeNull(types.array(WinnerListModel)), []),
   })
-  .volatile(self => (initialState))
+  .volatile(self => initialState)
   .actions(self => ({
-    setData: (data) => {
-      data && Object.keys(data).forEach(key => { self[key] = data[key] })
+    setData: data => {
+      data &&
+        Object.keys(data).forEach(key => {
+          self[key] = data[key]
+        })
 
       if (self.isUserRegistered && self.tourneyStatus === 3) self.tourneyStatus = 10
       else if (self.isUserRegistered && self.tourneyStatus === 8) self.tourneyStatus = 11
       else if (self.isUserRegistered && self.tourneyStatus === 1) self.tourneyStatus = 12
       self.isLoading = false
-    }
+    },
   }))
   .actions(self => {
     let tourneyConnector: TourneyConnector
 
-    const setRegStatus = (data) => {
+    const setRegStatus = data => {
       self.isRegistered = data.isRegistered
       self.isRegistrationDone = false
     }
@@ -176,9 +179,17 @@ export const HomeTourneysDetailsModel = types
         const response = yield tourneyConnector.spectateTable(table.tableId, 2)
         const { id: roomId, serverId, tournamentId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = response || {}
         if (maxPlayers && maxPlayers <= 8) {
-          tourneyConnector.emit('observeTable', { roomId, serverId, tournamentId, gameType, lobbyId, serverUrl, gameId })
+          tourneyConnector.emit('observeTable', {
+            roomId,
+            serverId,
+            tournamentId,
+            gameType,
+            lobbyId,
+            serverUrl,
+            gameId,
+          })
         } else {
-          Alert.alert("No Table found!")
+          Alert.alert('No Table found!')
         }
       }
     })
@@ -196,7 +207,7 @@ export const HomeTourneysDetailsModel = types
       subscribe,
       observeTable,
       setTourneyRegistration,
-      getTourneyConnector
+      getTourneyConnector,
     }
   })
 

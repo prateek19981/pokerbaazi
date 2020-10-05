@@ -22,7 +22,6 @@ export interface TourneySatteliteListingProps {
 
 const customProps = {
   title: 'Satellites',
-
 }
 
 export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteListingProps> = observer(props => {
@@ -59,7 +58,7 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
               status: item.tourneyStatus,
               tournamentId: item.tourneyId,
               serverId: item.serverId,
-              serverUrl: item.serverUrl,
+              serverURL: item.serverURL,
               name: item.tourneyName,
             },
           })
@@ -105,9 +104,8 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
       />
 
       <FlatList
-
         data={satelliteTourneyList}
-        renderItem={ _renderListItem}
+        renderItem={_renderListItem}
         keyExtractor={(item, index) => index.toString()}
       />
     </View>
