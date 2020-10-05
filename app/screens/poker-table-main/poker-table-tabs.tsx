@@ -127,7 +127,7 @@ export const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props
             {table.tableTabCards && table.tableTabCards.length ? (
               <View style={styles.TabCardsContainer}>
                 {table.tableTabCards.map(item => (
-                  <IconCard key={item} card={item} style={styles.TabCards} />
+                  <IconCard key={item} card={item} deck={'tab'} style={styles.TabCards} />
                 ))}
               </View>
             ) : (
