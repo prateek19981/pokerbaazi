@@ -20,15 +20,18 @@ async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
 
   const table = response.classObj.tableDetailsObj
 
-  return {
-    ...table,
-    id: 'table-' + hash(`${table.id}-${table.tournamentId}-${table.serverId}-${table.lobbyId}`),
-    roomId: table.id,
-    tournamentId: table.tournamentId,
-    serverId: +table.serverId,
-    lobbyId: table.lobbyId,
-    gameType: table.gameType,
-  }
+  return table
+    ? {
+      ...table,
+      id: 'table-' + hash(`${table.id}-${table.tournamentId}-${table.serverId}-${table.lobbyId}`),
+      roomId: table.id,
+      tournamentId: table.tournamentId,
+      serverId: +table.serverId,
+      lobbyId: table.lobbyId,
+      gameType: table.gameType,
+      serverUrl: table.serverURL,
+    }
+    : null
 }
 
 export default {

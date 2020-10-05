@@ -136,10 +136,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
     if (isTableReady && !shouldQueueEvents) {
-
       // requestAnimationFrame(() => table.executeEventQueue())
       table.executeEventQueue()
-
     }
   }, [isTableReady, shouldQueueEvents])
 
@@ -155,17 +153,19 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   })
 
   const animations = useMemo(() => {
-    return isTableReady && (
-      <>
-        <BlockMoveChips ref={blocks.moveChips} points={points} />
-        <BlockOpenCards ref={blocks.openCards} />
-        <BlockWinner ref={blocks.winner} points={points} />
-        <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} />
-        <BlockTiming ref={blocks.timing} points={points} />
-        <BlockPlayerBadge ref={blocks.playerBadge} points={points} />
-        <BlockDealCards ref={blocks.dealCards} points={points} />
-        <BlockDealer ref={blocks.dealer} points={points} />
-      </>
+    return (
+      isTableReady && (
+        <>
+          <BlockMoveChips ref={blocks.moveChips} points={points} />
+          <BlockOpenCards ref={blocks.openCards} />
+          <BlockWinner ref={blocks.winner} points={points} />
+          <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} />
+          <BlockTiming ref={blocks.timing} points={points} />
+          <BlockPlayerBadge ref={blocks.playerBadge} points={points} />
+          <BlockDealCards ref={blocks.dealCards} points={points} />
+          <BlockDealer ref={blocks.dealer} points={points} />
+        </>
+      )
     )
   }, [isTableReady])
 
