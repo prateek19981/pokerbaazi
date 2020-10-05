@@ -134,7 +134,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
                 tournamentId: item.tournamentId,
                 gameType: item.gameType,
                 lobbyId: lobbyId.cashGames,
-                serverUrl: '',
+                serverURL: item.serverURL,
                 gameId
               }
             })
