@@ -68,14 +68,14 @@ export const styles = StyleSheet.create({
     fontFamily: 'FiraSans-Regular',
     fontSize: 10 * Device.tableScale,
     paddingHorizontal: 4 * Device.tableScale,
-    lineHeight: (10 * Device.tableScale) * 1.4,
+    lineHeight: (9 * Device.tableScale) * 1.4,
   },
 
   BadgeCenter: {},
 
   BadgeBlack: {
     position: 'absolute',
-    backgroundColor: colors.palette.black50,
+    backgroundColor: colors.palette.black75,
     top: Device.tableHeight / 2 - (13 * Device.tableScale),
     left: Device.tableWidth / 2 - containerWidth / 2,
     width: containerWidth,
@@ -93,9 +93,9 @@ export const styles = StyleSheet.create({
   LastTurnBadge: {
     position: 'absolute',
     backgroundColor: colors.palette.red45,
-    borderRadius: 3 * Device.tableScale,
+    borderRadius: 2 * Device.tableScale,
     paddingHorizontal: 0,
-    top: Device.tableHeight / 2 - 16 * Device.tableScale,
+    top: Device.tableHeight / 2 - 14 * Device.tableScale,
     left: Device.tableWidth / 2 - containerWidth / 2,
     zIndex: 6,
   },
@@ -105,9 +105,9 @@ export const styles = StyleSheet.create({
     width: '80%'
   },
 
-  Allin: { backgroundColor: colors.palette.redAE },
-  Raise: { backgroundColor: colors.palette.orange20 },
-  Fold: { backgroundColor: colors.palette.orange20 },
-  Call: { backgroundColor: colors.palette.green37 },
-  Check: { backgroundColor: colors.palette.green37 },
+  Allin: { backgroundColor: colors.palette.redA8 },
+  Raise: { backgroundColor: colors.palette.orangeD3 },
+  Fold: { backgroundColor: colors.palette.grey4D },
+  Call: { backgroundColor: colors.palette.green4C },
+  Check: { backgroundColor: colors.palette.green4C },
 })
