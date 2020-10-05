@@ -88,7 +88,6 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
       authDetails.loginError.length && authDetails.setLoginError('')
     }
   }, [authDetails, username])
-
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Password'}/>
@@ -121,7 +120,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
                     title="LOGIN"
                     type="solid"
                     raised={true}
-                    disabled={!password || !!authDetails.loginError || !!errorMsgForPassword || isLoading}
+                    disabled={!password || !!errorMsgForPassword || isLoading}
                     buttonStyle={styles.NextButtonContainer}
                     titleStyle={styles.NextText}
                     onPress={onSubmit}
