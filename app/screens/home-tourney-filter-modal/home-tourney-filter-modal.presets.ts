@@ -33,10 +33,10 @@ export const _formatFilterValues = [
     key: 'winTheButtons',
     title: 'Win The Buttons',
   },
-  {
-    key: 'liveTournaments',
-    title: 'Live Tournaments',
-  },
+  // { // This field is not present in the web application
+  //   key: 'liveTournaments',
+  //   title: 'Live Tournaments',
+  // },
 ]
 export const _categoryFilterValues = [
   {
