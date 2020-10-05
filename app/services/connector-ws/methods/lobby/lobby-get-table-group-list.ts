@@ -38,7 +38,7 @@ export function parseTourneyGroupListData(data) {
         regStartTime: details.regStartTime,
         regEndTime: details.regEndTime,
         serverURL: details.serverURL,
-        serverId: details.serverURL,
+        serverId: details.serverId,
         lobbyId: details.lobbyId,
         gameId: details.gameId,
         coinType: details.coinType,
