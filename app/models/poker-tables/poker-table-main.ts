@@ -54,7 +54,6 @@ const pokerTableMainActions = self => {
   const joinTable = flow(function*() {
     if (self.canJoinTables) {
       const similarTableInfo = yield self.env.lobbyConnector.getSimilarTable(self.openTables[self.openTables.length - 1])
-      console.log(similarTableInfo)
       if (similarTableInfo) {
         const similarTable = PokerTableViewModel.create(similarTableInfo)
         self.openTables.push(similarTable)
