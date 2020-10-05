@@ -67,7 +67,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       }
     })()
     return () => {
-      store.PokerTables.getActiveTable().setShouldQueueEvents(true)
+      if (store.PokerTables.activeTable) {
+        store.PokerTables.activeTable.setShouldQueueEvents(true)
+      }
     }
   }, [])
 

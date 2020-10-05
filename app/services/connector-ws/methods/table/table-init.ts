@@ -173,13 +173,8 @@ function getInitData(this: TableConnector, response, gameType) {
   }
 
   this.emit('seatInfo', seatInfo)
-  if (response.timerResponse) {
-    this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, gameType))
-  }
-
-  if (response.spectators.dealerCards) {
-    this.emit('staticTableCards', { cards: allTableCards })
-  }
+  response.timerResponse && this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, gameType))
+  response.spectators.dealerCards && this.emit('staticTableCards', { cards: allTableCards })
 
   this.emit('roomSpecs', roomSpecs)
   this.emit('themeEngine', themeEngine)
@@ -187,7 +182,7 @@ function getInitData(this: TableConnector, response, gameType) {
   this.emit('potInfo', potInfo)
   this.emit('totalPotInfo', totalPotInfo)
   this.emit('tableChips', tableChips)
-  this.emit('dealCards', dealCards)
+  dealCards.seatIndices.length && this.emit('dealCards', dealCards)
 
   response.playerInGame && this.emit('playerStateChange', playerState)
   response.timerResponse && this.emit('showSpinner', util.getRemainingTime(response.timerResponse))
