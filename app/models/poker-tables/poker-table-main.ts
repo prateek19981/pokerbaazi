@@ -66,24 +66,24 @@ const pokerTableMainActions = self => {
 
   const exitTable = flow(function*() {
 
-    console.log('self.openTables.length: ', self.openTables.length)
-    console.log('self.activeTable: ', self.activeTable && self.activeTable.id)
+    // console.log('self.openTables.length: ', self.openTables.length)
+    // console.log('self.activeTable: ', self.activeTable && self.activeTable.id)
     const table = self.activeTable
     yield table.removeConnection()
+    detach(table)
 
-    const activeTableIndex = self.openTables.findIndex((item) => item.id === table.id)
+    // const activeTableIndex = self.openTables.findIndex((item) => item.id === table.id)
 
-    console.log('activeTableIndex: ', activeTableIndex)
+    // console.log('activeTableIndex: ', activeTableIndex)
 
-    self.openTables = self.openTables.splice(activeTableIndex, 1)
+    // self.openTables = self.openTables.splice(activeTableIndex, 1)
 
-    console.log('self.openTables.length: ', self.openTables.length)
-    console.log('assigning active table: ', self.openTables[self.openTables.length - 1])
+    // console.log('self.openTables.length: ', self.openTables.length)
+    // console.log('assigning active table: ', self.openTables[self.openTables.length - 1])
     self.activeTable = self.openTables[self.openTables.length - 1]
-    console.log('OK')
-    console.log('self.activeTable: ', self.activeTable && self.activeTable.id)
+    // console.log('OK')
+    // console.log('self.activeTable: ', self.activeTable && self.activeTable.id)
 
-    // detach(table)
   })
 
   // Is called upon logout and eject from AuthStore.

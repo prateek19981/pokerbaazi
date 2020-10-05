@@ -386,7 +386,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
               numberOfCards={points.numberOfCards}
               cardNumber={meta.cardNumber}
               position={meta.position}
-              highlight={meta.highlight}
               highlightAll={highlightAll}
               face={cardFace}
               key={`CardDeal-${key}`}
