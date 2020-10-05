@@ -81,12 +81,10 @@ const App: React.FunctionComponent = observer(() => {
   let _animationDuration
   let _visible
 
-
   const { initialNavigationState, onNavigationStateChange } = useNavigationPersistence(
     Storage,
     NAVIGATION_PERSISTENCE_KEY,
   )
-
 
   // Init #1: fonts, icons, theme and the root store
   useEffect(() => {
