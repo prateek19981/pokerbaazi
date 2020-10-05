@@ -113,13 +113,14 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
             activeOpacity={buttonActiveOpacity}
             style={styles.SatellitesButton}
             disabled={!MainTourneyDetails.satelliteTourneyCount}
-            onPress={() => navigation.navigate('TourneySatelliteListing')}
+            onPress={() =>
+              navigation.navigate('TourneySatelliteListing')}
 
           >
-            <View style={styles.SatellitesContainer}>
+            {MainTourneyDetails.satelliteTourneyCount > 0 && <View style={styles.SatellitesContainer}>
               <Image source={satellitesIcon} style={styles.SatellitesIconStyle} />
               <Text style={styles.SatellitesText}>{MainTourneyDetails.satelliteTourneyCount} satellites</Text>
-            </View>
+            </View>}
           </TouchableOpacity>
           {buttonDetails && (
             <View style={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}>

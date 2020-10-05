@@ -52,6 +52,8 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
         preset={item.tourneyStatus}
         showTicket={true}
         onPress={() => {
+          tourney.clearData()
+
           navigation.navigate('HomeTourneyDetails', {
             item: {
               status: item.tourneyStatus,
