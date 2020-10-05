@@ -307,10 +307,6 @@ export class LobbyConnector extends BaseConnector {
     return this.openSocket(url, params)
   }
 
-  getSocketConnectionState(): boolean {
-    return this._socket ? this._socket.connected : false
-  }
-
   getTableConnectorById = tableKeyHash => {
     return this._tableConnectors.get(tableKeyHash)
   }
@@ -494,10 +490,6 @@ export class TableConnector extends BaseConnector {
 
   remove() {
     this._lobbyConnector.removeTableConnector(this)
-  }
-
-  getSocketConnectionState(): boolean {
-    return this._socket ? this._socket.connected : false
   }
 }
 
