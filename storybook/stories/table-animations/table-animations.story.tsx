@@ -360,6 +360,22 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 containerStyle={styles.ButtonContainer}
               />
             </View>
+            <Button
+              title="Highlight"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => dealCardsRef.highlightCards(0, [{
+                seatId: 3,
+                userCards: ['3S', '4S'],
+                winCards: ['3S', '4S'],
+              },
+              {
+                seatId: 1,
+                userCards: ['3S', '4S'],
+                winCards: ['3S', '4S'],
+              }])}
+              containerStyle={styles.ButtonContainer}
+            />
             <View style={styles.Column}>
               <Button
                 title={'remove'}
