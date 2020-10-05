@@ -6,7 +6,7 @@ import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 export const MAX_OPEN_TABLES = 3
 
 const pokerTableMainProps = {
-  activeTable: types.maybe(types.reference(PokerTableViewModel)),
+  activeTable: types.maybe(types.safeReference(PokerTableViewModel)),
   openTables: types.array(PokerTableViewModel),
 }
 
