@@ -429,7 +429,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
       inputRange: [0.9, 1],
       outputRange: [0, 1],
       extrapolate: 'clamp',
-    }) )
+    }))
     return (
       <Animated.View
         key={`highlight-${index}`}
