@@ -1,5 +1,6 @@
 import { Instance, types } from 'mobx-state-tree'
 import { tourneyStatus, tourneyType } from '../constants'
+import { checkUpcomingTorney } from '../../utils/date'
 import merge from 'lodash/merge'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
@@ -194,12 +195,12 @@ export const HomeTourneysFilterModel = types
 
       return (
         (self.format.freezeOut && !item.isRebuy) ||
-        (self.format.reEntry && item.isRebuy && item.isAddon) ||
+        (self.format.reEntry && item.isAddon) ||
         (self.format.reBuyAddOn && item.isRebuy && item.isAddon) ||
         (self.format.timeBomb && item.timerTournament && !item.parentTournamentId) ||
         (self.format.multiFight && item.multiDay === 2) ||
         (self.format.knockOut && item.bountyTournament) ||
-        (self.format.winTheButtons && item.winTheButton) ||
+        (self.format.winTheButtons && item.winTheButtons) ||
         (self.format.liveTournaments && item.activeTournament)
       )
     },
@@ -238,10 +239,10 @@ export const HomeTourneysFilterModel = types
 
       return (
         (self.category.lateRegistration && item.status === tourneyStatus.lateRegistration) ||
-        (self.category.upcoming && item.status === tourneyStatus.upcoming) ||
+        (self.category.upcoming && checkUpcomingTorney(item)) ||
         (self.category.started && item.status === tourneyStatus.started) ||
         (self.category.finished && item.status === tourneyStatus.finished) ||
-        (self.category.hideSatellites && !item.type.includes(tourneyType.satellite))
+        (self.category.hideSatellites && item.type.includes(tourneyType.satellite))
       )
     },
 

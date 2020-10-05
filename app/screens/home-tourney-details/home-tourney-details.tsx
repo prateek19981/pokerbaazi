@@ -37,7 +37,7 @@ export interface CashGamesModalProps {
         tournamentId: number
         serverId: string
         gameType: number
-        serverURL: string
+        serverUrl: string
         name: string
       }
     }
@@ -53,8 +53,6 @@ const getServerId = serverId => {
 export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item } = props.route.params
 
-  console.log(item)
-
   const navigation = useNavigation()
   const store = useStores()
   const unsubscribe = useRef(null)
@@ -65,7 +63,22 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const buttonDetails = Presets[status] && Presets[status]
 
-  console.log(MainTourneyDetails.satelliteTourneyCount)
+  const onButtonPress = () => {
+    const connector = MainTourneyDetails.getTourneyConnector(item.tournamentId, getServerId(item.serverId), item.serverUrl)
+
+    switch (status) {
+      case 3: {
+        connector.once('observeTable', (table) => {
+          navigation.navigate('TableNavigator', table)
+        })
+        MainTourneyDetails.observeTable()
+        break
+      }
+      default:
+        navigation.navigate('HomeTourneyDetailsModal', { item })
+    }
+
+  }
   useEffect(() => {
     return () => {
       MainTourneyDetails.clearData()
@@ -78,7 +91,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         item.tournamentId,
         getServerId(item.serverId),
         item.gameType,
-        item.serverURL,
+        item.serverUrl,
       )
     })
 
@@ -88,7 +101,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         unsubscribe.current()
       }
     }
-  }, [item.gameType, item.serverId, item.serverURL, item.tournamentId, subscribe])
+  }, [item.gameType, item.serverId, item.serverUrl, item.tournamentId, subscribe])
 
   const renderIcon = source => <Image source={source} style={styles.LargeIcon} />
 
@@ -114,7 +127,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
               <TouchableOpacity
                 activeOpacity={buttonActiveOpacity}
                 style={styles.ButtonTriggerTable}
-                onPress={() => navigation.navigate('HomeTourneyDetailsModal', { item: item })}
+                onPress={onButtonPress}
               >
                 <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
                 <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />

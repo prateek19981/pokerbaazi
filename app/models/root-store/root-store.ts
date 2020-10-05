@@ -13,13 +13,12 @@ import { AppState, AppStateStatus } from 'react-native'
 
 const rootStoreProps = {
   AuthDetails: types.optional(AuthStoreModel, {}),
+  PokerModals: types.optional(PokerModalsModel, {}),
+  PokerTables: types.optional(PokerTableMainModel, {}),
   HomeCashGamesGroups: types.optional(HomeCashGamesGroupsListModel, {}),
   HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
   HomeTourneysList: types.optional(HomeTourneysListModel, {}),
   HomeTourneysDetails: types.optional(HomeTourneysDetailsModel, {}),
-
-  PokerModals: types.optional(PokerModalsModel, {}),
-  PokerTableMain: types.optional(PokerTableMainModel, {}),
 }
 
 const rootStoreActions = self => {
@@ -31,7 +30,7 @@ const rootStoreActions = self => {
 
     if (appState !== 'active' && nextAppState === 'active') {
       yield self.AuthDetails.check()
-      yield self.PokerTableMain.checkTableConnections()
+      yield self.PokerTables.checkTableConnections()
     }
 
     if (appState === 'active' && nextAppState !== 'active') {
@@ -69,6 +68,9 @@ const rootStoreViews = self => ({
   get isSessionVerified() {
     return self.AuthDetails && self.AuthDetails.isSessionVerified
   },
+  get lobbyConnector() {
+    return self.AuthDetails.lobbyConnector
+  }
 })
 
 export const RootStoreModel = types

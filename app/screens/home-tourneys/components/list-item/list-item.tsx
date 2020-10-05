@@ -16,7 +16,7 @@ import Presets from './list-item.presets'
 
 import TournamentCardIcon from './assets'
 import { colors } from '@theme'
-import { addKLCToNumber, getDate, getTime } from '../../../../utils/format'
+import { convertNumberToCommasKLC, getDate, getTime } from '../../../../utils/format'
 
 const cashGamesPlayersIcon = require('./assets/cash-games-players-icon.png')
 const cashGamesBuyInIcon = require('./assets/cash-games-buyIn-icon.png')
@@ -68,7 +68,7 @@ export const ListItem: React.FunctionComponent<ListItemProps> = (
               <View style={styles.ContentContainer}>
                 <View>
                   <SmallCupIcon style={styles.ContentIcon}/>
-                  <Text style={styles.ContentValue}>{addKLCToNumber(totalValue)}</Text>
+                  <Text style={styles.ContentValue}>{convertNumberToCommasKLC(totalValue, true, false, true)}</Text>
                 </View>
                 <View>
                   <Image
@@ -89,7 +89,7 @@ export const ListItem: React.FunctionComponent<ListItemProps> = (
                     source={cashGamesBuyInIcon}
                   />
                   <Text style={[styles.ContentValue, styles.BuyInValue, styles.ContentLineHeight]}>
-                    {addKLCToNumber(minBuyInValue)}
+                    {convertNumberToCommasKLC(minBuyInValue, true, false, true)}
                   </Text>
                 </View>
               </View>

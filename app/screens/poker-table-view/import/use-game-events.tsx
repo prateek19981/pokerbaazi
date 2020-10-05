@@ -1,13 +1,15 @@
 import { useCallback, useRef } from 'react'
 import { AudioPlayer } from '@utils'
 
-export const useGameEvents = (blocks, points, table, isFocused) => {
+export const useGameEvents = (table, blocks, points) => {
 
   const timerRef = useRef(null)
 
   const play = useCallback((sound: string) => {
-    isFocused && table.isTableReady && AudioPlayer.playSound(sound).catch()
-  }, [isFocused, table.isTableReady])
+    // if (table.shouldPlaySounds)
+    //   console.log('Playing sound: ', sound, table.roomId)
+    table.shouldPlaySounds && AudioPlayer.playSound(sound).catch()
+  }, [table])
 
   return useCallback((event, params) => {
 
@@ -16,6 +18,12 @@ export const useGameEvents = (blocks, points, table, isFocused) => {
     // console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
 
     switch (event) {
+      case 'flipCardAction': {
+
+        blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
+        break
+
+      }
 
       case 'seatInfo': {
 
@@ -51,18 +59,21 @@ export const useGameEvents = (blocks, points, table, isFocused) => {
       case 'dealCards': {
 
         const userCards = []
-        if (params.currentUserSeatId && params.userCard) {
+        if (params.currentUserSeatId && params.userCards && params.userCards.length > 0) {
           userCards.push({
             userCards: Array.from(params.userCards),
             seatId: params.currentUserSeatId
           })
         }
+        const arraySeatIndices = Array.from(params.seatIndices)
+
         blocks.dealCards.current && blocks.dealCards.current.dealCards(
           time,
-          Array.from(params.seatIndices),
+          arraySeatIndices,
           params.numberOfCards,
           userCards
         )
+        arraySeatIndices.forEach(() => setTimeout(() => play('cardsDeal'), 150))
         break
 
       }
@@ -95,6 +106,7 @@ export const useGameEvents = (blocks, points, table, isFocused) => {
         const status = getCaption(params.status)
         blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, status)
         blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
+        blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, status)
         break
 
       }
@@ -102,12 +114,18 @@ export const useGameEvents = (blocks, points, table, isFocused) => {
       case 'lastUserTurnDetails': {
 
         switch (params.lastUserTurnAction) {
-          case 'call': { break }
+          case 'call': {
+            play('call')
+            break
+          }
           case 'fold': {
             play('fold')
             break
           }
-          case 'raise': { break }
+          case 'raise': {
+            play('raise')
+            break
+          }
           case 'check': {
             play('check')
             break
@@ -127,16 +145,19 @@ export const useGameEvents = (blocks, points, table, isFocused) => {
 
       case 'showSpinner': {
 
-        blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
-        // console.warn((Number(params.time) - 2) * 1000)
-
         timerRef.current = setTimeout(() => {
           play('timeEnding')
         }, (Number(params.time) - 3) * 1000)
 
-        if (params.timeName === 'ExtraTime') {
+        if (params.timerName === 'ExtraTime') {
           blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'extraTime')
+        } else {
+          blocks.playerImage.current && blocks.playerImage.current.bump(time, params.seatId)
         }
+        if (params.timerName === 'DisconnectedTime') {
+          blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'disconnected')
+        }
+        blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
 
         break
 
@@ -196,7 +217,7 @@ export const useGameEvents = (blocks, points, table, isFocused) => {
       case 'potInfo': {
 
         if (params.potAmountList) {
-          blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(0, params.potAmountList)
+          blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(params.isInitial ? null : 0, params.potAmountList)
         }
         break
 
@@ -214,7 +235,7 @@ export const useGameEvents = (blocks, points, table, isFocused) => {
         blocks.winner.current && blocks.winner.current.start(time, params.winnerInfo)
         blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo)
         blocks.moveChips.current && blocks.moveChips.current.winChips(0, params.winnerInfo)
-
+        blocks.dealCards.current && blocks.dealCards.current.highlightCards(0, params.winnerInfo)
         // isFocused && play&& AudioPlayer.playSound('
         play('win')
 

@@ -17,7 +17,8 @@ export interface ModalCommonProps {
   onCloseModal: () => void
 
   /**
-   * Table id of the pop up.
+   * Table index of the pop up.
    */
-  tableId: number
+  // tableIndex: number
+  table: any
 }

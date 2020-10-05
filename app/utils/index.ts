@@ -1,6 +1,5 @@
 export * from './animated'
 export * from './audio-player'
-export * from './currency'
 export * from './hash'
 export * from './navigation'
 export * from './format'

@@ -66,7 +66,10 @@ export const authUserDataActions = self => ({
 })
 
 export const authActions = self => {
-  const setLoginError = error => (self.loginError = error)
+
+  const setLoginError = (error) => {
+    self.loginError = error
+  }
 
   const login = flow(function*(username, password) {
     try {
@@ -106,6 +109,8 @@ export const authActions = self => {
           self.loginError = ''
           self.isLoggedIn = true
           self.autoLogout = false
+          self.rootStore.PokerTables.attachDataListeners()
+          self.rootStore.PokerTables.getUserOpenTableList()
         }
       } else self.setLoginError('Login failed! Please try later.')
     } catch (err) {
@@ -152,6 +157,8 @@ export const authActions = self => {
         self.autoLogout = false
         self.isSessionVerified = true
         self.isAppLoaded = true
+        self.rootStore.PokerTables.attachDataListeners()
+        self.rootStore.PokerTables.getUserOpenTableList()
       }
 
       try {
@@ -182,7 +189,7 @@ export const authActions = self => {
       yield self.env.lobbyConnector.logout()
       if (result.kind === 'ok') {
         yield clearUserSessionData()
-        yield getParent<RootStore>(self).PokerTableMain.removeGameTables()
+        yield getParent<RootStore>(self).PokerTables.removeGameTables()
         getEnv(self).removeLobbyConnector()
       } else {
         self.setLoginError('error')
@@ -201,7 +208,7 @@ export const authActions = self => {
     self.autoLogout = true
 
     yield clearUserSessionData()
-    yield getParent<RootStore>(self).PokerTableMain.removeGameTables()
+    yield getParent<RootStore>(self).PokerTables.removeGameTables()
     getEnv(self).removeLobbyConnector()
   })
 

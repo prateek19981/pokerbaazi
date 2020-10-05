@@ -1,4 +1,5 @@
 import { LobbyConnector } from '../../connector'
+import { hash } from '@utils'
 
 const parseCashGameTableDetails = data => {
   const result = []
@@ -6,7 +7,8 @@ const parseCashGameTableDetails = data => {
   source.map(ele => {
     ele.runItTwiceTable === 0 &&
       result.push({
-        id: ele.id,
+        // id: ele.id,
+        id: 'table-' + hash(`${ele.id}-${ele.tournamentId}-${ele.serverId}-${ele.lobbyId}`),
         averageStack: ele.averageStack,
         runItTwice: ele.runItTwiceTable !== 0,
         currentPlayersCount: ele.currentPlayerCount,

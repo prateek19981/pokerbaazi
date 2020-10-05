@@ -12,6 +12,8 @@ export interface PotProps {
   pointWin: AnimatedPoint
   move: AnimatedValue
   isMove: AnimatedValue
+  index: number
+  potsCount: number
 }
 
 export interface ChipProps {

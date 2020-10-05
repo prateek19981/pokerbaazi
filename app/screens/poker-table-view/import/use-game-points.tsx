@@ -130,13 +130,22 @@ const getEllipsePoints = (a1: number, b1: number, a2: number, b2: number, distan
     points: points,
     layout: {
       2: [halfPoint, 0],
-      3: [halfPoint, Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor)],
-      4: [halfPoint, Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor)],
-      5: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor), Math.round(300 * pointsFactor)],
-      6: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor), Math.round(300 * pointsFactor)],
-      7: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 270 * pointsFactor), Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor), Math.round(270 * pointsFactor), Math.round(350 * pointsFactor)],
-      8: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 270 * pointsFactor), Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor), Math.round(270 * pointsFactor), Math.round(350 * pointsFactor)],
+      3: [halfPoint, Math.round(l - 145 * pointsFactor), Math.round(140 * pointsFactor)],
+      4: [halfPoint, Math.round(l - 145 * pointsFactor), 0, Math.round(140 * pointsFactor)],
+      5: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 145 * pointsFactor), Math.round(140 * pointsFactor), Math.round(300 * pointsFactor)],
+      6: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 145 * pointsFactor), 0, Math.round(140 * pointsFactor), Math.round(300 * pointsFactor)],
+      7: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 145 * pointsFactor), Math.round(140 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
+      8: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 145 * pointsFactor), 0, Math.round(140 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
     },
+    // old points // layout: {
+    //   2: [halfPoint, 0],
+    //   3: [halfPoint, Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor)],
+    //   4: [halfPoint, Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor)],
+    //   5: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor), Math.round(300 * pointsFactor)],
+    //   6: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor), Math.round(300 * pointsFactor)],
+    //   7: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
+    //   8: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
+    // },
   }
 }
 
@@ -146,7 +155,7 @@ export interface AnimatedPoint {
 }
 
 export interface PlayerPoints {
-  initialize: (numberOfSeats: number, numberOfPoints: number) => void,
+  initialize: (numberOfSeats: number, numberOfCards: number, numberOfPoints: number) => void,
 
   shiftSeats?: (seatId: number, startTimeOffset: number, animationDuration: number) => void,
   shiftPoint?: (seatId: number, point: AnimatedPoint) => void,
@@ -154,6 +163,8 @@ export interface PlayerPoints {
   renderTestPoints?: () => JSX.Element,
 
   bank?: AnimatedPoint,
+  numberOfSeats?: number,
+  numberOfCards?: number,
 
   playerImages?: AnimatedPoint[],
   playerBadges?: AnimatedPoint[],
@@ -166,16 +177,16 @@ export interface PlayerPoints {
   pots?: AnimatedPoint[],
 }
 
-const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, numberOfPoints) {
+const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: number, numberOfCards: number, numberOfPoints: number) {
 
   const PI = Math.PI
 
   const bank: AnimatedPoint = {
     x: new Animated.Value(0),
-    y: new Animated.Value(0),
+    y: new Animated.Value(-136),
   }
 
-  const { points, layout } = getEllipsePoints(160, 160, 165, 150, 200, Device.tableHeight / 600, numberOfPoints)
+  const { points, layout } = getEllipsePoints(160, 160, 165, 140, 200, Device.tableHeight / 600, numberOfPoints)
   const pointsFactor = numberOfPoints / 1000
 
   const playerPoints = layout[numberOfSeats]
@@ -288,7 +299,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
       //
       const playerChipsAngle = seatValue.interpolate({
         inputRange: [0, 150, 270, 300, 350, 500, 650, 700, 730, 850, 999, 1150, 1270, 1300, 1350, 1500, 1650, 1700, 1730, 1850, 2000].map(v => v * pointsFactor),
-        outputRange: [0, 0, 0, 0, 0, 90, 15, 0, 365, 20, -90, -210, -160, 0, -200, 0, 0, 0, 0, 0, 0],
+        outputRange: [0, 0, 0, 0, 0, 90, 15, 0, 365, 20, -90, -200, -160, 0, -200, 0, 0, 0, 0, 0, 0],
       })
       // old points // const playerChipsAngle = seatValue.interpolate({
       //   inputRange: [0, 150, 350, 500, 650, 850, 999, 1150, 1350, 1500, 1650, 1850, 2000].map(v => v * pointsFactor),
@@ -338,13 +349,13 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
         const playerDealerAngle = seatValue.interpolate({
           inputRange: [0, 150, 270, 300, 350, 500, 650, 700, 730, 850, 999, 1150, 1270, 1300, 1350, 1500, 1650, 1700, 1730, 1850, 2000].map(v => v * pointsFactor),
           // old points // outputRange: [160, 240, 260, 130, 130, 200, 420, 440, 280, 300, 520, 600, 620, 460, 490, 560, 780, 800, 640, 660, 160],
-          outputRange: [160, 240, 260, 130, 230, 190, 410, 440, 410, 350, 520, 550, 500, 460, 510, 560, 780, 800, 640, 660, 160],
+          outputRange: [160, 240, 260, 130, 230, 190, 420, 440, 425, 300, 495, 210, 500, 460, 485, 560, 780, 800, 640, 660, 160],
         })
 
         const dealerRadiusScaleFromImage = seatValue.interpolate({
           inputRange: [0, 150, 270, 300, 350, 500, 650, 700, 730, 850, 999, 1150, 1270, 1300, 1350, 1500, 1650, 1700, 1730, 1850, 2000].map(v => v * pointsFactor),
           // old points // outputRange: [1, 1.2, 1.2, 1.2, 1, 1, 1, 1.2, 1.2, 1.2, 1, 1.2, 1.2, 1.2, 1, 1, 1, 1.2, 1.2, 1.2, 1],
-          outputRange: [1, 1.2, 1.2, 1.2, 1, 1, 1.4, 1.2, 1.4, 1, 1, 1, 1.2, 1.2, 1.2, 1, 1, 1.2, 1.2, 1.2, 1],
+          outputRange: [1, 1.2, 1.2, 1.2, 1, 1, 1.5, 1.2, 1.5, 1, 1.4, 1, 1.5, 1.2, 1.5, 1, 1, 1.2, 1.2, 1.2, 1],
         })
 
         seatX = Animated.add(seatX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerDealerAngle, PI / 180)), Animated.multiply(dealerRadiusScaleFromImage, dealerDistanceFromImage)))
@@ -448,6 +459,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
   const floatingPositions = createFloatingPositions()
 
   ref.current.bank = bank
+  ref.current.numberOfSeats = numberOfSeats
+  ref.current.numberOfCards = numberOfCards
   ref.current.renderTestPoints = renderTestPoints
   ref.current.shiftSeats = seatBoundPositions.shiftSeats
   ref.current.playerImages = seatBoundPositions.playerImages
@@ -461,10 +474,10 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats, 
   ref.current.pots = floatingPositions.pots
 }
 
-export const useGamePoints = (ready, index): PlayerPoints => {
+export const useGamePoints = (table, isDomReady): PlayerPoints => {
   const points = useRef<PlayerPoints>({
-    initialize: (numberOfSeats = 8, numberOfPoints = 500) => {
-      initialize(points, numberOfSeats, numberOfPoints)
+    initialize: (numberOfSeats = 8, numberOfCards = 5, numberOfPoints = 500) => {
+      initialize(points, numberOfSeats, numberOfCards, numberOfPoints)
     },
     renderTestPoints: () => <></>,
   })

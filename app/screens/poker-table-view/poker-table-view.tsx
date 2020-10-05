@@ -7,9 +7,9 @@ import { colors, Icon } from '@theme'
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
 
+import { useGameEvents } from './import/use-game-events'
 import { useGameModals } from './import/use-game-modals'
 import { useGamePoints } from './import/use-game-points'
-import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
 
 import {
@@ -23,13 +23,18 @@ import {
   BlockWinner,
 } from './blocks'
 
+const PERIMETER_POINTS_COUNT = 500
+
+const SHIFT_SEATS_DURATION = 500
+
 export interface PokerTableViewProps {
-  tableTabIndex: number
-  isFocused: boolean
+  // tableTabIndex: number
+  table: any
 }
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
-  const { tableTabIndex, isFocused } = props
+  // const { tableTabIndex } = props
+  const { table } = props
 
   const blocks = {
     dealCards: useRef(null),
@@ -43,7 +48,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }
 
   const store = useStores()
-  const table = store.PokerTableMain.getTable(tableTabIndex)
+  // const table = store.PokerTables.getTable(tableTabIndex)
   const {
     roomId,
     isConnected,
@@ -53,16 +58,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     roomSpecs,
     isSeated,
     seatId,
-    numberOfSeats,
-    numberOfCards,
     shouldQueueEvents,
   } = table || {}
 
-  const points = useGamePoints(isDomReady, tableTabIndex)
-  const modals = useGameModals(isDomReady, tableTabIndex)
+  const points = useGamePoints(table, isDomReady)
+  const modals = useGameModals(table, isDomReady)
   const tests = useGameTests(table, points, modals)
-  const onTableEvent = useGameEvents(blocks, points, table, isFocused)
-  // const testsCase = useGameTestCase()
+
+  const onTableEvent = useGameEvents(table, blocks, points)
 
   const onPlayerImagePress = seatIdPressed => {
     if (seatIdPressed === seatId) {
@@ -95,7 +98,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }
 
   useEffect(() => {
-    table.initialize()
     return () => {
       table.setDomReady(false)
       table.cleanEventHandler()
@@ -103,13 +105,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [])
 
   useEffect(() => {
+    roomId && table.initialize()
+  }, [roomId])
+
+  useEffect(() => {
     if (isConnected && isInitialized && !isDomReady) {
-      // Debug table connection and game events.
-      // console.log('Table: ', JSON.stringify(roomSpecs))
-      // console.log('TESTING: ', isConnected, isInitialized, isDomReady)
 
       // Initialize points and blocks.
-      points.initialize(roomSpecs.numberOfSeats, 500)
+      points.initialize(roomSpecs.numberOfSeats, roomSpecs.numberOfCards, PERIMETER_POINTS_COUNT)
 
       // Set player seat rotation.
       points.shiftSeats(seatId > -1 ? seatId : 0, 0, 0)
@@ -124,26 +127,30 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       points.shiftPoint(0, points.dealer[1])
 
       table.attachEventHandler(onTableEvent)
+
       table.setDomReady(true)
+
       // testsCase.addCallBack(onTableEvent)
     }
   }, [isConnected, isInitialized, isDomReady])
 
   useEffect(() => {
     if (isTableReady && !shouldQueueEvents) {
+
       // requestAnimationFrame(() => table.executeEventQueue())
       table.executeEventQueue()
+
     }
   }, [isTableReady, shouldQueueEvents])
 
   useEffect(() => {
     if (isSeated && seatId >= 0) {
-      points.shiftSeats && points.shiftSeats(seatId, 0, 500)
+      points.shiftSeats && points.shiftSeats(seatId, 0, SHIFT_SEATS_DURATION)
     }
   }, [isSeated])
 
   useFocusEffect(() => {
-    store.PokerTableMain.setActiveTable(table)
+    store.PokerTables.setActiveTable(table)
     table.setShouldQueueEvents(false)
   })
 
@@ -156,12 +163,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} />
         <BlockTiming ref={blocks.timing} points={points} />
         <BlockPlayerBadge ref={blocks.playerBadge} points={points} />
-        <BlockDealCards
-          ref={blocks.dealCards}
-          points={points}
-          numberOfSeats={numberOfSeats || 8}
-          numberOfCards={numberOfCards || 2}
-        />
+        <BlockDealCards ref={blocks.dealCards} points={points} />
         <BlockDealer ref={blocks.dealer} points={points} />
       </>
     )
@@ -171,24 +173,18 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     <View style={styles.Container}>
       <View style={styles.TableContainer}>
         <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
-
         <View style={styles.Animations}>
           {animations}
           {/* {isTableReady && points.renderTestPoints()} */}
         </View>
-
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
           <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
-
         <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
           <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
       </View>
-
       {/* {isTableReady && tests.renderButtons()} */}
-      {/* {isTableReady && testsCase.renderButtons()} */}
-
       {modals.modals}
     </View>
   )

@@ -30,7 +30,7 @@ export const distanceToTable = size.width * 4
 export const styles = StyleSheet.create({
   Highlight: {
     ...StyleSheet.absoluteFillObject,
-    borderRadius: 5,
+    borderRadius: 7,
     marginLeft: -2,
     marginTop: -2,
     backgroundColor: colors.palette.blue01,

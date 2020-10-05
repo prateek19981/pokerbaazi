@@ -7,7 +7,7 @@ import last from 'lodash/last'
 import { ITEM_HEIGHT, ITEM_WIDTH, styles } from './prize.styles'
 import { colors, Icon } from '../../../../../app/theme'
 import { useStores } from '@models'
-import { getMoneyValue } from '../../../../utils/currency'
+import { convertNumberToCommasKLC } from '@utils'
 
 import { CardView } from '../../../../components'
 
@@ -78,7 +78,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             </View>
             <View style={styles.ThirdItemRowContent}>
               <Image source={moneyIcon} style={styles.MoneyIconStyle} />
-              <Text style={styles.TextPrimaryBlack}>{`${getMoneyValue(+money)}  ${percents}`}</Text>
+              <Text style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(+money, true, false, true)}  ${percents}`}</Text>
             </View>
           </CardView>
         </View>
@@ -95,7 +95,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             <View style={styles.ContainerCentered}>
               <View style={styles.RowContainerCentered}>
                 <Image source={gobletIcon} style={styles.IconHeaderStyle} />
-                <Text style={styles.TextHeadline}>{getMoneyValue(prizeAmount)}</Text>
+                <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</Text>
                 {/* <Image source={starIcon} style={styles.IconHeaderStyle}/> */}
               </View>
             </View>
@@ -155,7 +155,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             <Text style={styles.QueensBoulevardText}>{title}</Text>
             <Image source={moneyIcon} style={styles.MoneyIconStyle} />
             <Text style={styles.LinearGradientText}>
-              {getMoneyValue(+money)} {percents}
+              {convertNumberToCommasKLC(+money, true, false, true)} {percents}
             </Text>
           </View>
         </View>
@@ -173,7 +173,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
         contentContainerStyle={styles.FlatListContentContainer}
         ListEmptyComponent={
           <View style={styles.EmptyList}>
-            <Text style={styles.TextPrimaryBlack}>There are no prizes.</Text>
+            <Text style={styles.TextPrimaryBlack}>No prizes yet</Text>
           </View>
         }
       />

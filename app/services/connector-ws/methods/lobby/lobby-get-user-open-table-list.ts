@@ -1,6 +1,6 @@
 import { LobbyConnector } from '../../connector'
 
-async function getUserOpenTableList(this: LobbyConnector, lobbyId, gameType, gameId) {
+async function getUserOpenTableList(this: LobbyConnector, gameType) {
   const session = this.getSession()
 
   const request = {
@@ -9,8 +9,6 @@ async function getUserOpenTableList(this: LobbyConnector, lobbyId, gameType, gam
       sessionId: session.SESSION_ID,
       userId: session.USER_ID,
       gameType: gameType,
-      lobbyId: lobbyId,
-      gameId: gameId,
     },
   }
 
@@ -18,9 +16,20 @@ async function getUserOpenTableList(this: LobbyConnector, lobbyId, gameType, gam
 }
 
 const userOpenTableListHandler = response => {
+  if (response && response.tableDetails) {
+    return response.tableDetails.map(table => ({
+      id: table.tableId + '',
+      roomId: table.tableId,
+      gameId: table.gameId,
+      tournamentId: table.tournamentId,
+      serverId: +table.serverId,
+      lobbyId: table.lobbyId,
+      gameType: table.gameType,
+      serverUrl: table.serverURL,
+    }))
+  }
   if (!response) return null
-
-  return response.tableDetails
+  return null
 }
 
 export default {

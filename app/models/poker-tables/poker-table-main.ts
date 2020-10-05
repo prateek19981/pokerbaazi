@@ -3,64 +3,114 @@ import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 
-const MAX_OPEN_TABLES = 3
+export const MAX_OPEN_TABLES = 3
 
-export const pokerTableMainActions = self => {
+const pokerTableMainProps = {
+  activeTable: types.maybe(types.reference(PokerTableViewModel)),
+  openTables: types.array(PokerTableViewModel),
+}
 
-  const checkTableConnections = flow(function*() {
-    self.OpenTables.forEach(async table => { table.initialize() })
-  })
+const pokerTableMainActions = self => {
 
-  const addNewTable = () => {
-    if (self.canJoinTable) {
-      self.OpenTables.push({ })
-    } else {
-      console.warn('Already at maximum table models')
+  const cleanTableEventHandlers = () => {
+    for (let i = 0; i < self.openTables.length; i++) {
+      const table = self.openTables[i]
+      table.cleanEventHandler()
+      table.setDomReady(false)
     }
   }
 
-  const openTable = flow(function*(
-    roomId: number,
-    tournamentId: number,
-    serverId: number,
-    lobbyId: number,
-    gameType: number,
-  ) {
-    const existingTable = self.OpenTables.find(table => table.roomId === roomId)
-    if (!existingTable && self.canJoinTable) {
-      self.addNewTable()
-      self.OpenTables[self.OpenTables.length - 1]
-        .setInitialData(roomId, tournamentId, serverId, lobbyId, gameType)
+  const attachDataListeners = () => {
+    const autoLoadTables = (tables) => {
+      tables.forEach(table => self.openTable(table))
+      self.env.lobbyConnector.emit('openGameTables')
     }
+
+    self.env.lobbyConnector
+      .once('userOpenTableList', autoLoadTables)
+      .on('userTourneyTableList', autoLoadTables)
+  }
+
+  const getUserOpenTableList = () => {
+    self.env.lobbyConnector.getUserOpenTableList(1)
+  }
+
+  const checkTableConnections = flow(function*() {
+    self.openTables.forEach(async table => table.initialize())
   })
 
-  const removeGameTables = flow(function*() {
-    if (self.OpenTables.length) {
-      for (let i = 0; i < self.OpenTables.length; i++) {
-        yield self.OpenTables[i].removeConnection()
+  const openTable = flow(function*(tableInfo: any) {
+    const existingTable = self.openTables.find((table) => table.roomId === tableInfo.roomId)
+    if (existingTable) return existingTable
+    if (self.canJoinTables) {
+      const openTable = PokerTableViewModel.create(tableInfo)
+      self.openTables.push(openTable)
+      self.activeTable = openTable
+      return openTable
+    }
+    return null
+  })
+
+  const joinTable = flow(function*() {
+    if (self.canJoinTables) {
+      const similarTableInfo = yield self.env.lobbyConnector.getSimilarTable(self.activeTable)
+      if (similarTableInfo) {
+        const similarTable = PokerTableViewModel.create(similarTableInfo)
+        self.openTables.push(similarTable)
+        self.activeTable = similarTable
+        return similarTable
       }
-      detach(self.OpenTables)
+    }
+    return null
+  })
+
+  const exitTable = flow(function*() {
+
+    console.log('self.openTables.length: ', self.openTables.length)
+    console.log('self.activeTable: ', self.activeTable && self.activeTable.id)
+    const table = self.activeTable
+    yield table.removeConnection()
+
+    const activeTableIndex = self.openTables.findIndex((item) => item.id === table.id)
+
+    console.log('activeTableIndex: ', activeTableIndex)
+
+    self.openTables = self.openTables.splice(activeTableIndex, 1)
+
+    console.log('self.openTables.length: ', self.openTables.length)
+    console.log('assigning active table: ', self.openTables[self.openTables.length - 1])
+    self.activeTable = self.openTables[self.openTables.length - 1]
+    console.log('OK')
+    console.log('self.activeTable: ', self.activeTable && self.activeTable.id)
+
+    // detach(table)
+  })
+
+  // Is called upon logout and eject from AuthStore.
+  const removeGameTables = flow(function*() {
+    if (self.openTables.length) {
+      for (let i = 0; i < self.openTables.length; i++) {
+        yield self.openTables[i].removeConnection()
+      }
+      detach(self.openTables)
     }
   })
 
   const setActiveTable = table => {
-    self.activeTableId = table.identifier
+    self.activeTable = table
   }
 
   const getActiveTable = () => {
     return self.activeTable
   }
 
-  const exitTable = flow(function*() {
-    const table = self.activeTable
-    yield table.removeConnection()
-    detach(table)
-  })
-
   return {
+    cleanTableEventHandlers,
+    attachDataListeners,
+    getUserOpenTableList,
     checkTableConnections,
     openTable,
-    addNewTable,
+    joinTable,
     exitTable,
     setActiveTable,
     getActiveTable,
@@ -68,36 +118,27 @@ export const pokerTableMainActions = self => {
   }
 }
 
-export const pokerTableMainViews = self => ({
+const pokerTableMainViews = self => ({
   get areAllTablesReady() {
-    let allTablesReady = !!self.OpenTables.length
-    self.OpenTables.forEach((table: any) => {
-      allTablesReady = table.isTableReady && allTablesReady
+    let allTablesReady = !!self.openTables.length
+    self.openTables.forEach((table: any) => {
+      allTablesReady = allTablesReady && table.isTableReady
     })
     return allTablesReady
   },
-  get openTablesCount() {
-    return self.OpenTables.length
+  get canJoinTables() {
+    return self.openTables.length < MAX_OPEN_TABLES
   },
-  get canJoinTable() {
-    return self.OpenTables.length < MAX_OPEN_TABLES
+  get hasOpenTables() {
+    return self.openTables.length > 0
   },
-  get activeTable() {
-    return self.OpenTables.find(table => table.identifier === self.activeTableId)
-  },
-  getTable(index) {
-    return self.OpenTables[index]
-  }
 })
 
 export const PokerTableMainModel = types
   .model('OpenGameTable')
   .extend(withRootStore)
   .extend(withEnvironment)
-  .props({
-    activeTableId: 0,
-    OpenTables: types.array(PokerTableViewModel),
-  })
+  .props(pokerTableMainProps)
   .views(pokerTableMainViews)
   .actions(pokerTableMainActions)
 

@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, useCallback, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent as Component, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-buy-in.styles'
 import { RangeSlider, SwipeModal } from '@components'
@@ -35,7 +35,7 @@ export const PokerModalBuyIn: Component = observer(() => {
   const timer = useRef(null)
   const store = useStores()
   const navigation = useNavigation()
-  const table = store.PokerTableMain.activeTable
+  const table = store.PokerTables.getActiveTable()
   const { minBuyIn, maxBuyIn, balance, reserveTimer, smallBlind, bigBlind, reserveSeatActionMessage = '' } = table || {}
 
   const resetTimer = useRef(() => {

@@ -1,10 +1,10 @@
 import * as React from 'react'
 import { forwardRef, FunctionComponent, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, InteractionManager, Easing } from 'react-native'
+import { Animated, Easing, InteractionManager } from 'react-native'
 import { IconCard } from '@components'
 import { DealCardsProps } from './block-deal-cards.props'
-import { styles, cardWidth } from './block-deal-cards.styles'
-import { useRequestAnimationFrames, useAnimatedValue, Device, isNumber } from '@utils'
+import { styles } from './block-deal-cards.styles'
+import { Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 
 const DEALING_DURATION = 150
 const OPEN_DURATION = 250
@@ -13,10 +13,10 @@ const RESET_DURATION = 250
 const HIGHLIGHT_DURATION = 200
 
 const CardDeal: FunctionComponent<any> = memo(props => {
-  const { id, seat, visibleToggle, visibleCount, position, face, dealing, numberOfCards, cardNumber } = props
+  const { id, seat, visibleToggle, visibleCount, position, face, dealing, numberOfCards, cardNumber, highlightAll } = props
 
   const margins = 12.5 * Device.tableScale
-  const center = ((margins * numberOfCards) / 2) + (cardWidth - margins)
+  const center = ((margins * numberOfCards) / 2) + 16
 
   const anim = useMemo(() => {
     const from = Animated.divide(id, visibleCount)
@@ -35,6 +35,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     const isOpen = Animated.multiply(moveEnd, seat.open)
     const isVisible = Animated.multiply(seat.visible, visibleToggle)
     const notCurrentUser = Animated.subtract(1, seat.isCurrentUser)
+    const isHighlight = Animated.multiply(Animated.multiply(highlightAll, seat.highlight), isOpen)
 
     const translateY = Animated.add(Animated.multiply(move, position.y), 0)
     const translateX = Animated.subtract(
@@ -64,7 +65,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
 
     const scale = Animated.subtract(
       isOpen,
-      Animated.multiply(notCurrentUser, 0.1)
+      Animated.multiply(notCurrentUser, 0.16)
     ).interpolate({
       inputRange: [0, 0.5, 1],
       outputRange: [0.3, 0, 1],
@@ -73,9 +74,9 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     return {
       highlight: {
         transform: [{ translateX }, { translateY }, { translateY: +10 }, { rotate }, { translateY: -10 }, { scale }],
-        opacity: Animated.multiply(isOpen, seat.highlight).interpolate({
+        opacity: isHighlight.interpolate({
           inputRange: [0, 1],
-          outputRange: [0, 0.7],
+          outputRange: [0, 1],
           extrapolate: 'clamp',
         }),
       },
@@ -100,8 +101,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
   forwardRef((props, ref) => {
     const {
       points,
-      numberOfSeats,
-      numberOfCards,
       onOpenAnimationStart,
       onOpenAnimationEnd,
       onHighlightAnimationStart,
@@ -120,32 +119,34 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const dealing = useAnimatedValue(0)
     const visibleToggle = useAnimatedValue(0)
     const visibleCount = useAnimatedValue(1)
+    const highlightAll = useAnimatedValue(1)
     const dealingStatus = useRef<number>(0)
     const isOpen = cardId => !!(cardsUsers[cardId])
 
-    const seats = useMemo(() => Array(numberOfSeats).fill(0).map(() => ({
+    const seats = useMemo(() => Array(points.numberOfSeats).fill(0).map(() => ({
       open: new Animated.Value(0),
       visible: new Animated.Value(0),
-      highlight: new Animated.Value(0),
       isCurrentUser: new Animated.Value(0),
-    })), [numberOfSeats])
+      highlight: new Animated.Value(0),
+    })), [points.numberOfSeats])
 
     const metadata = useMemo(
       () => {
-        return Array(numberOfCards * numberOfSeats)
+        return Array(points.numberOfCards * points.numberOfSeats)
           .fill(0)
           .map((_, id) => {
-            const seatID = id % numberOfSeats
+            const seatID = id % points.numberOfSeats
             return {
               seatID,
               seat: seats[seatID],
               id: new Animated.Value(0),
-              cardNumber: Math.floor(id / numberOfSeats),
+              cardNumber: Math.floor(id / points.numberOfSeats),
               position: points.playerCards[seatID],
+
             }
           })
       },
-      [numberOfCards, numberOfSeats, points.playerCards, seats],
+      [points.numberOfCards, points.numberOfSeats, points.playerCards, seats],
     )
 
     const cardUsersMerge = (cards) => {
@@ -164,14 +165,13 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       const openAnims = []
       const opens = [...cardsUsers]
       if (dealingStatus.current < 2) {
-        // console.log('[openCards] Cards not yet dealt')
         return null
       }
 
       cards.forEach(({ seatId, userCards = [] }) => {
         const seat = seats[seatId]
         const cards = userCards.filter((card, index) => {
-          const id = seatId + index * numberOfSeats
+          const id = seatId + index * points.numberOfSeats
           const meta = metadata[id]
           if (!meta || card === 'CB' || isOpen(id)) {
             return false
@@ -239,20 +239,23 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       }
     }
 
-    const highlightCards = (time, seatId) => {
-      const seat = seats[seatId]
+    const highlightCards = (time, cards) => {
       if (dealingStatus.current < 2) {
-        // console.log('[openCards] Cards not yet dealt')
         return null
       }
-      if (!seat) {
-        return null
-      }
+      cards.forEach(({ seatId, userCards = [], winCards }) => {
+        const seat = seats[seatId]
+        userCards.forEach(card => {
+          if (seat && winCards && winCards.length > 0 && winCards.indexOf(card)) {
+            !!seat.highlight && seat.highlight.setValue(1)
+          }
+        })
+      })
       if (isNumber(time) && time < HIGHLIGHT_DURATION) {
         onHighlightAnimationStart && onHighlightAnimationStart()
         animationRequests.create('status', () => {
-          time > 0 && seat.highlight.setValue(time / HIGHLIGHT_DURATION)
-          Animated.timing(seat.highlight, {
+          time > 0 && highlightAll.setValue(time / HIGHLIGHT_DURATION)
+          Animated.timing(highlightAll, {
             toValue: 1,
             duration: HIGHLIGHT_DURATION - time,
             useNativeDriver: true,
@@ -260,14 +263,13 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           }).start(() => onHighlightAnimationEnd && onHighlightAnimationEnd())
         })
       } else {
-        seat.highlight.setValue(1)
+        highlightAll.setValue(1)
       }
     }
 
     const removeCards = (time, seatId) => {
       const seat = seats[seatId]
       if (dealingStatus.current < 2) {
-        // console.log('[removeCards] Cards not yet dealt')
         return null
       }
       if (!seats[seatId]) {
@@ -308,10 +310,11 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         }).start(() => {
           animationRequests.clear('resetCards')
           dealing.setValue(0)
+          highlightAll.setValue(0)
           seats.forEach(seat => {
             seat.visible.setValue(0)
-            seat.highlight.setValue(0)
             seat.open.setValue(0)
+            seat.highlight.setValue(0)
           })
           setCardUsers([])
           onResetAnimationEnd && onResetAnimationEnd()
@@ -321,7 +324,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
     const dealCards = (time, seatIndices, cards, cardUser = []) => {
       if (dealingStatus.current !== 0) {
-        // console.log('[dealCards] Cards have already been dealt')
         return null
       }
       const cardsCount = seatIndices.length * cards
@@ -334,7 +336,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         Array(cards)
           .fill(0)
           .map((_, card) => {
-            const id = seat + card * numberOfSeats
+            const id = seat + card * points.numberOfSeats
             const meta = metadata[id]
             if (meta) {
               meta.id.setValue(index + card * seatIndices.length)
@@ -381,15 +383,17 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
               visibleCount={visibleCount}
               dealing={dealing}
               seatID={meta.seatID}
-              numberOfCards={numberOfCards}
+              numberOfCards={points.numberOfCards}
               cardNumber={meta.cardNumber}
               position={meta.position}
+              highlight={meta.highlight}
+              highlightAll={highlightAll}
               face={cardFace}
               key={`CardDeal-${key}`}
             />
           )
         }),
-      [metadata, cardsUsers, visibleCount, dealing, numberOfCards],
+      [metadata, cardsUsers, visibleCount, dealing, points.numberOfCards],
     )
 
     return <>{components}</>

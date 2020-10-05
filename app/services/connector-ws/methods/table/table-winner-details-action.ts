@@ -115,6 +115,7 @@ function getWinnerDetails(response) {
         winnerHandInfo: potWinnerDetails.winnerDetails.winnersHandInfo,
         userCards: user.userBestHand.userCards && user.userBestHand.userCards,
         bestHandCards: user.userBestHand.bestHandCards && user.userBestHand.bestHandCards,
+        winCards: user.userBestHand.tableCards && user.userBestHand.tableCards,
       })
     })
   })
@@ -161,7 +162,7 @@ const getOpenCards = response => {
     cards.push({
       seatId: info.seatId,
       userCards: info.userCards,
-      bestHandCards: info.bestHandCards,
+      winCards: info.winCards,
     })
   })
 
@@ -169,7 +170,7 @@ const getOpenCards = response => {
     cards.push({
       seatId: info.seatId,
       userCards: info.userCards,
-      bestHandCards: [],
+      winCards: [],
     })
   })
 
@@ -178,7 +179,7 @@ const getOpenCards = response => {
       cards.push({
         seatId: info.seatId,
         userCards: info.cards,
-        bestHandCards: [],
+        winCards: [],
       })
     })
 

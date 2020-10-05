@@ -53,6 +53,14 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     navigation.dispatch(DrawerActions.closeDrawer())
   }, [navigation])
 
+  useEffect(() => {
+    if (authDetails.isLoggedIn) {
+      store.lobbyConnector && store.lobbyConnector.once('openGameTables', () => {
+        navigation.navigate('TableNavigator')
+      })
+    }
+  }, [authDetails.isLoggedIn])
+
   const renderMainItem = useCallback(
     ({ item, animatedIndex, index }) => {
       const transform = [

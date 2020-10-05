@@ -4,7 +4,7 @@ import { styles } from './prize-list.styles'
 import { useObserver } from 'mobx-react-lite'
 import { GameTablePrizeListProps } from './prize-list.props'
 import { useStores } from '@models'
-import { getMoneyValue } from '@utils'
+import { convertNumberToCommasKLC } from '@utils'
 
 const getItemData = (item, isWinnerList) => {
   const position = isWinnerList ? item.rank : item.label
@@ -28,7 +28,7 @@ export const PrizeList: Component<GameTablePrizeListProps> = props => {
     return (
       <TouchableOpacity activeOpacity={1} style={styles.CardWrapper}>
         <Text style={styles.TableDetails}>{position}</Text>
-        <Text style={styles.TableDetails}>{`${getMoneyValue(+money)}  ${percents}`}</Text>
+        <Text style={styles.TableDetails}>{`${convertNumberToCommasKLC(+money, true, false, true)}  ${percents}`}</Text>
       </TouchableOpacity>
     )
   }

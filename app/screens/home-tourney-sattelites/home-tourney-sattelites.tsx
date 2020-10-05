@@ -1,9 +1,9 @@
 import * as React from 'react'
 import { useEffect, useRef, useState } from 'react'
-import { InteractionManager, View, FlatList } from 'react-native'
+import { FlatList, View } from 'react-native'
 
 import { observer } from 'mobx-react-lite'
-import { InternetError, LoadProgress, ScreenHeader } from '../../components'
+import { ScreenHeader } from '../../components'
 
 import { styles } from './home-tourneys.styles'
 
@@ -11,8 +11,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { Device } from '@utils'
 
 import { useStores } from '@models'
-import { prop } from 'ramda'
-import { ListItem, MainTourneysList } from '../home-tourneys/components'
+import { ListItem } from '../home-tourneys/components'
 import { useNavigation } from '@react-navigation/native'
 
 const Tab = createMaterialTopTabNavigator()
@@ -60,7 +59,7 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
               status: item.tourneyStatus,
               tournamentId: item.tourneyId,
               serverId: item.serverId,
-              serverURL: item.serverURL,
+              serverUrl: item.serverUrl,
               name: item.tourneyName,
             },
           })
@@ -70,12 +69,8 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
   }
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(async () => {
-      console.log(tourney.satelliteTourneyList)
-    })
-
     return () => {
-      task.cancel()
+      // task.cancel()
       if (unsubscribe.current) {
         unsubscribe.current()
       }

@@ -21,7 +21,7 @@ const getPotInfo = res => {
   const nonRitPots = res.potBetOrder ? Object.values(res.potBetOrder) : []
   const ritPots = res.potBetOrderRit ? Object.values(res.potBetOrderRit) : []
 
-  return { potAmountList: [...nonRitPots, ...ritPots] }
+  return { isInitial: true, potAmountList: [...nonRitPots, ...ritPots] }
 }
 
 const getNumberOfCards = (gameType: number) => {
@@ -44,7 +44,7 @@ const gameInitData = response => {
   res.isSeated = response.playerInGame
   res.isPlaying = response.playing
   res.dealerSeatId = util.getDealerSeatId(response.spectators.details)
-  res.gameId = response.tournamentId
+  res.gameId = response.gameId
   res.playerNotes = response.players
   res.bigBlind = response.bigBlind
   res.smallBlind = response.smallBlind
@@ -95,7 +95,8 @@ const getStaticBackCards = (res, gameType) => {
 
   const backCards = []
   for (const value in Object.values(res)) {
-    if (Number(res[value].status) === 0) {
+    const user = res[value]
+    if (Number(user.status) === 0 && !user.userFold && !user.isSitOut) {
       backCards.push(Number(res[value].tableIndex))
     }
   }
@@ -106,19 +107,19 @@ const getTableChips = res => {
   if (!res) return []
 
   const chipsInfo: any = []
-  for (const value in Object.values(res)) {
-    if (res[value].betAmount && res[value].betAmount > 0) {
-      chipsInfo.push({
-        seatId: Number(res[value].tableIndex),
-        amount: res[value].betAmount,
-      })
+  Object.keys(res).forEach(key => {
+    if (+res[key].betAmount) {
+      chipsInfo[key] = {
+        seatId: +res[key].tableIndex,
+        amount: +res[key].betAmount,
+      }
     }
-  }
-
+  })
   return chipsInfo
 }
 
 function getInitData(this: TableConnector, response, gameType) {
+  if (!response) return true
   const gameInitResponse = gameInitData(response)
   const seatInfo = util.getSeatInfo(response.spectators)
   const potInfo = getPotInfo(response)
@@ -155,12 +156,12 @@ function getInitData(this: TableConnector, response, gameType) {
     this.emit('staticTableCards', { cards: allTableCards })
   }
 
-  this.emit('tableChips', tableChips)
   this.emit('roomSpecs', roomSpecs)
   this.emit('themeEngine', themeEngine)
   this.emit('gameInitData', gameInitResponse)
   this.emit('potInfo', potInfo)
   this.emit('totalPotInfo', totalPotInfo)
+  this.emit('tableChips', tableChips)
 
   response.playerInGame && this.emit('playerStateChange', playerState)
   response.timerResponse && this.emit('showSpinner', util.getRemainingTime(response.timerResponse))

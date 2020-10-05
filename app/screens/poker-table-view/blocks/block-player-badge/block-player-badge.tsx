@@ -1,12 +1,6 @@
-import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useState } from 'react'
-import { Animated, Image, InteractionManager, Text, Easing, TouchableOpacity } from 'react-native'
-import {
-  convertNumberToCommasKLC,
-  Device,
-  isNumber,
-  useAnimatedValue,
-  useRequestAnimationFrames,
-} from '@utils'
+import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { Animated, Easing, Image, InteractionManager, Text, TouchableOpacity } from 'react-native'
+import { convertNumberToCommasKLC, Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 
 import { styles } from './block-player-badge.styles'
 import { AnimatedPlayerBadgeRef, AnimationPlayerBadgeProps } from './block-player-badge.props'
@@ -50,11 +44,11 @@ const turnsData = [{
   black: true
 }, {
   title: 'Disconnect Time',
-  value: 'disconnectTime',
+  value: 'disconnected',
   black: true
 }, {
   title: 'Waiting for Blind',
-  value: 'waitingForBlind',
+  value: 'WaitForBB',
   black: true
 }]
 
@@ -73,6 +67,8 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
   const userName = (user && user.userName) || ''
   const balance = (user && user.balance) || 0
 
+  // console.log(userName)
+
   const anim = useMemo(() => {
     const isVisible = Animated.multiply(visibleAll, visible)
     const isVisibleAction = Animated.multiply(isVisible, visibleAction)
@@ -87,7 +83,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     const status = {
       opacity: Animated.multiply(isVisibleAction, sitOut).interpolate({
         inputRange: [0, 1],
-        outputRange: [0.85, 0.5],
+        outputRange: [1, 0.5],
         extrapolate: 'clamp',
       })
     }
@@ -114,7 +110,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
       <Animated.View
         key={value}
         style={[
-          black ? styles.BudgeBlack : styles.LastTurnBudge,
+          black ? styles.BadgeBlack : styles.LastTurnBadge,
           !black && getBudgeStyle(value),
           {
             opacity: animatedValue,
@@ -122,7 +118,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
           }
         ]}
       >
-        <Text style={black ? styles.BudgeBlackText : styles.LastTurnBadgeText}>{title}</Text>
+        <Text style={black ? styles.BadgeBlackText : styles.LastTurnBadgeText}>{title}</Text>
       </Animated.View>
     )
 
@@ -186,6 +182,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const animationRequests = useRequestAnimationFrames()
   const visibleAll = useAnimatedValue(0)
   const visibleAction = useAnimatedValue(0)
+  const prevSeatId = useRef(null)
   const metadata = useMemo(() => points.playerBadges.map(point => {
     const visible = new Animated.Value(0)
     const sitOut = new Animated.Value(0)
@@ -196,14 +193,18 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       allin: new Animated.Value(0),
       check: new Animated.Value(0),
       extraTime: new Animated.Value(0),
-      disconnectTime: new Animated.Value(0),
-      waitingForBlind: new Animated.Value(0),
+      disconnected: new Animated.Value(0),
+      WaitForBB: new Animated.Value(0),
     }
     return { point, visible, sitOut, turns, turn: 'none', status: 'none' }
   }), [points])
 
-  const turn = (time, seatId, turn) => {
+  const turn = (time, seatId, turn, previous = true) => {
     const meta = metadata[seatId]
+
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    previous && turnHide(time, seatId)
+
     if (meta) {
       if (meta.turn === turn) {
         return
@@ -244,7 +245,15 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       }
     }
   }
-
+  const turnHide = (time, seatId) => {
+    const prevSeat = metadata[prevSeatId.current]
+    prevSeat &&
+    seatId !== prevSeatId.current &&
+    prevSeat.turn !== 'allin' &&
+    prevSeat.turn !== 'fold' &&
+    turn(time, prevSeatId.current, 'none', false)
+    prevSeatId.current = seatId
+  }
   const status = (time, seatId, status) => {
     const meta = metadata[seatId]
     if (meta) {

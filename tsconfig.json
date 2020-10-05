@@ -63,6 +63,12 @@
       ],
       "react-native-fs": [
         "./typings/react-native-fs.d.ts"
+      ],
+      "react-native-sound": [
+        "./typings/react-native-sound.d.ts"
+      ],
+      "react-native-video": [
+        "./typings/react-native-video.d.ts"
       ]
     }
   },

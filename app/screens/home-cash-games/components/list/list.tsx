@@ -49,8 +49,6 @@ const ListComponent: React.FunctionComponent<HomeCashGamesListProps> = props => 
   const [isShimmerFinished, setShimmerFinished] = useState(true)
   const timer = useRef(null)
 
-  console.log(filteredList)
-
   const self = useRef({
     isLoading,
     isRefreshing,

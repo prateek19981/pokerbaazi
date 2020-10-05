@@ -13,6 +13,7 @@ import { styles } from './home-cash-games-item-modal.styles'
 import { CashGamesModalProps } from './home-cash-games-item-modal.props'
 import Presets from './home-cash-games-item-modal.presets'
 import { getGameVariant } from '../../utils/game'
+import { convertNumberToCommasKLC } from '@utils'
 
 import BlindsIcon from './assets/blinds-icon.svg'
 import PlayerLogo from './assets/player-logo-icon.svg'
@@ -53,6 +54,7 @@ enum lobbyId {
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
+  const { gameId } = item || {}
   const store = useStores()
   const navigation = useNavigation()
 
@@ -61,8 +63,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const loading = store.HomeCashGamesTables.isLoading
   const getCashGameTableList = store.HomeCashGamesTables.getCashGameTableList
 
-  const badgeColors = item && item.gameId && Presets[item.gameId]
-  const gameVariant = item ? getGameVariant(item.gameId) : ' '
+  const badgeColors = gameId && Presets[gameId]
+  const gameVariant = gameId ? getGameVariant(gameId) : ' '
   const scrollViewRef = React.useRef(null)
 
   const buttons = useRef(arrFilters.map(({ key }) => new Animated.Value(filters[key] ? 1 : 0))).current
@@ -125,12 +127,16 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           navigation.goBack()
           setTimeout(() => {
             navigation.navigate('TableNavigator', {
-              roomId: item.roomId,
-              serverId: item.serverId,
-              tournamentId: item.tournamentId,
-              gameType: item.gameType,
-              lobbyId: lobbyId.cashGames,
-              gameVariant: `${gameVariant.toUpperCase()}`,
+              tableInfo: {
+                id: item.id,
+                roomId: item.roomId,
+                serverId: item.serverId,
+                tournamentId: item.tournamentId,
+                gameType: item.gameType,
+                lobbyId: lobbyId.cashGames,
+                serverUrl: '',
+                gameId
+              }
             })
             store.HomeCashGamesTables.clearList()
           }, 0)
@@ -139,7 +145,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       >
         <View style={styles.CardContainer}>
           <View style={styles.TableDetailsContainer}>
-            <Text style={styles.TableDetails}>{averageStackValue}</Text>
+            <Text style={styles.TableDetails}>{convertNumberToCommasKLC(averageStackValue, true, false, true)}</Text>
             <Text style={styles.TableDetailsValues}>Avg Stack</Text>
           </View>
           {isRIT && (
@@ -292,7 +298,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               <View style={styles.ModalHeaderContentValues}>
                 <BlindsIcon height={18} width={18} />
                 <Text style={styles.ContentValue}>
-                  {item && item.smallBlind}/{item && item.bigBlind}
+                  {item && convertNumberToCommasKLC(item.smallBlind, true, false, true)}/{item && convertNumberToCommasKLC(item.bigBlind, true, false, true)}
                 </Text>
               </View>
               <Text style={styles.ContentText}>Blinds</Text>
@@ -302,7 +308,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
                 <PlayerLogo height={18} width={18} />
                 <Text style={styles.ContentValue}>
                   {item && item.playersCount}
-                  {item && item.playersCount > 0 && '+'}
+                  {item && item.playersCount > 0}
                 </Text>
               </View>
               <Text style={styles.ContentText}>Playing</Text>
@@ -310,7 +316,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
                 <StakesIcon height={18} width={18} />
-                <Text style={styles.ContentValue}>{item && item.minBuyIn}K</Text>
+                <Text style={styles.ContentValue}>{item && convertNumberToCommasKLC(item.minBuyIn, true, false, true)}</Text>
               </View>
               <Text style={[styles.ContentText, styles.AlignSelf]}>Min Buy-in</Text>
             </View>

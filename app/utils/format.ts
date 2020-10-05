@@ -1,3 +1,6 @@
+import { moderateScale } from 'react-native-size-matters'
+import { toRound } from './number'
+
 export const formatCurrency = (amount: number) => {
   return String(amount).replace(/(\d)(?=(\d\d)+\d$)/g, '$1,')
 }
@@ -18,15 +21,32 @@ export const addCommasToNumber = (value: number) => {
   return others.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree
 }
 
-export const addKLCToNumber = (value: number) => {
-  let result = value.toString()
+const NumberRange = [
+  { unit: 'Cr', limit: 10000000 },
+  { unit: 'K', limit: 1000 },
+  { unit: 'K', limit: 1000 }
+]
+
+export const addKLCToNumber = (value, afterDot = 0) => {
+
+  let res = value
   const len = value.toString().length
-  if (len === 4 || len === 5) result = Math.round((Math.abs(Number(value)) / 1.0e3) * 100) / 100 + 'K'
-  else if (len === 6 || len === 7) result = Math.round((Math.abs(Number(value)) / 1.0e5) * 100) / 100 + 'L'
-  // else result = Math.round((Math.abs(Number(value)) / 1.0e7) * 100) / 100 + 'Cr'
-  if (result === '100K') result = '1L'
-  else if (result === '100L') result = '1Cr'
-  return result
+  if (len === 4 || len === 5) {
+    res = (Math.abs(Number(value)) / 1.0e3).toFixed(2)
+    res = (Math.round(res * 100) / 100) + "K"
+  } else if (len === 6 || len === 7) {
+    res = (Math.abs(Number(value)) / 1.0e5).toFixed(2)
+    res = (Math.round(res * 100) / 100) + "L"
+  } else {
+    res = (Math.abs(Number(value)) / 1.0e7).toFixed(2)
+    res = (Math.round(res * 100) / 100) + "Cr"
+  }
+  if (res === "100K" || res === "100.00K") {
+    res = "1L"
+  } else if (res === "100L" || res === "100.00L") {
+    res = "1Cr"
+  }
+  return res
 }
 
 export const convertNumberToCommasKLC = (value, forceKLC = false, forceComma = false, forceRound = false) => {
@@ -66,3 +86,5 @@ export const getTime = (timestamp) => {
   }
   return `${hours}:${minutes}`
 }
+
+export const normalizeText = (number, factor = 0.25) => moderateScale(number, factor)

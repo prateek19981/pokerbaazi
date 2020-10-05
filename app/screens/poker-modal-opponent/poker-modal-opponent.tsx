@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, useCallback, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent as Component, useEffect, useRef, useState } from 'react'
 import { FlatList, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import * as Progress from 'react-native-progress'
 import { CardView, IconAvatar, LottieView, SwipeModal } from '@components'
@@ -122,7 +122,7 @@ export const PokerModalOpponent: Component = observer(() => {
   const [playerNote, setPlayerNote] = useState('')
   const store = useStores()
 
-  const table = store.PokerTableMain.activeTable
+  const table = store.PokerTables.getActiveTable()
   const playerNotes = table && table.playerNotes
 
   const { playerInfo, isOpponent, isVisible } = store.PokerModals.showOpponentModal

@@ -1,6 +1,6 @@
 import { TourneyConnector } from '@services'
 
-async function spectateTable(this: TourneyConnector, tableId, serverId, gameType) {
+async function spectateTable(this: TourneyConnector, tableId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -18,7 +18,7 @@ async function spectateTable(this: TourneyConnector, tableId, serverId, gameType
 
   const response = await this._socket.emitAsync('request', request)
   this.emit('tourneyObserveTableResponse', response)
-  this.closeSocket()
+  return response && response.classObj
 }
 
 export default {

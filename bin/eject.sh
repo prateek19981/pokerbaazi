@@ -19,6 +19,8 @@ nodeModules=(
     "react-test-renderer:^16.13.0"
     "@wdio/appium-service:^6.4.0"
     "webdriverio:^6.4.0"
+    "react-native-video:^5.1.0-alpha8"
+    "react-native-sound:^0.11.0"
 )
 
 nodeModulesUninstall=()

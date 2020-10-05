@@ -3,7 +3,7 @@ import { forwardRef, memo, useImperativeHandle, useMemo, Ref, useRef } from 'rea
 import { Animated, Image, TextInput } from 'react-native'
 import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
-import { easing, Device, hash, addKLCToNumber, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
+import { easing, Device, hash, convertNumberToCommasKLC, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 import images from './block-winner.images'
 
 const MIN_RANGE = 0
@@ -240,14 +240,6 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
     </>
   )
 })
-const addKLC = (value: number) => {
-  const result = value.toString()
-  const len = result.length
-  if (len > 4) {
-    return addKLCToNumber(value)
-  }
-  return result
-}
 
 export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwardRef((props: BlockWinnerProps, ref: Ref<BlockWinnerRef>) => {
   const {
@@ -305,7 +297,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
       if (meta) {
         points.shiftPoint(winner.seatId, meta.point)
         meta.amount.current &&
-        meta.amount.current.setNativeProps({ text: `+${addKLC(winner.profit)}` })
+        meta.amount.current.setNativeProps({ text: `+${convertNumberToCommasKLC(winner.profit, false, false, false)}` })
         meta.visible.setValue(1)
       }
     })

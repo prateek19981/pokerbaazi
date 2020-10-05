@@ -7,7 +7,7 @@ const totalPotTextWidth = 150
 const imageMarginLeft = 2
 
 export const chipHeight = 20 * Device.tableScale
-const imageSize = 16 * Device.tableScale
+export const imageSize = 16 * Device.tableScale
 export const chipWidth = 64 * Device.tableScale
 export const textWidth = chipWidth - imageSize
 
@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: totalPotTextWidth,
     left: Device.tableWidth / 2 - totalPotTextWidth / 2,
-    top: Device.tableHeight / 2 - 110,
+    top: Device.tableHeight / 2 - 105,
   },
   Container: {
     position: 'absolute',
@@ -40,9 +40,11 @@ export const styles = StyleSheet.create({
   TextContainer: {
     paddingLeft: imageSize,
   },
-  ChipInd: {
-    marginTop: 2,
-    marginLeft: 2,
+  PotContainer: {
+    borderRadius: chipHeight / 2,
+    backgroundColor: colors.palette.black,
+    height: chipHeight,
+    width: chipWidth
   },
   Background: {
     position: 'absolute',
@@ -61,4 +63,17 @@ export const styles = StyleSheet.create({
     height: imageSize,
     marginLeft: imageMarginLeft,
   },
+  WinContainer: {
+    position: 'absolute',
+    left: Device.tableWidth / 2 - imageSize / 2,
+    top: Device.tableHeight / 2 - imageSize / 2,
+    flexDirection: 'row',
+    overflow: 'hidden',
+    borderRadius: imageSize / 2,
+    width: imageSize,
+    height: imageSize,
+    // marginTop: 2,
+    // marginLeft: 2,
+    alignItems: 'center'
+  }
 })

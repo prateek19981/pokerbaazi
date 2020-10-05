@@ -13,6 +13,7 @@ const getNumberOfCards = (gameType: number) => {
 
 const getSeatIndices = res => {
   const indices = []
+
   for (const values in Object.values(res.details)) {
     if (res.details[values].status === 0) {
       indices.push(Number(res.details[values].tableIndex))

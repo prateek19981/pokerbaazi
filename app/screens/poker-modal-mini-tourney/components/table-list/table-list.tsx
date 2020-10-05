@@ -4,7 +4,7 @@ import { styles } from './table-list.styles'
 import { useObserver } from 'mobx-react-lite'
 import { TableListProps } from './table-list.props'
 import { useStores } from '@models'
-import { addKLCToNumber } from '@utils'
+import { convertNumberToCommasKLC } from '@utils'
 import { colors, Icon } from '@theme'
 
 const chips = require('./assets/chips.png')
@@ -12,15 +12,6 @@ const chips = require('./assets/chips.png')
 export const TableList: Component<TableListProps> = props => {
   const store = useStores()
   const tableList = store.HomeTourneysDetails.tableList
-
-  const addKLC = (value: number) => {
-    const result = value.toString()
-    const len = result.length
-    if (len > 4) {
-      return addKLCToNumber(value)
-    }
-    return result
-  }
 
   const renderItems = ({ item }) => {
     const [skip, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]
@@ -42,7 +33,7 @@ export const TableList: Component<TableListProps> = props => {
             <View style={styles.TableContentIcon}>
               <Image source={chips} style={styles.MR5} />
               <Text style={styles.TableDetails}>
-                {addKLC(item.maxStake)}/{addKLC(item.minStake)}
+                {convertNumberToCommasKLC(item.maxStake, true, false, true)}/{convertNumberToCommasKLC(item.minStake, true, false, true)}
               </Text>
             </View>
           </View>

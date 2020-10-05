@@ -10,7 +10,7 @@ import cloneDeep from 'lodash/cloneDeep'
 import { RangeSlider } from '../../components/range-slider/range-slider'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { Device, getMoneyValue } from '@utils'
+import { Device, convertNumberToCommasKLC } from '@utils'
 
 import { MENU_ITEM_HEIGHT, styles } from './home-tourney-filter-modal.styles'
 import { HomeTourneyFilterModalProps } from './home-tourney-filter-modal.props'
@@ -220,7 +220,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
         <View style={styles.BuyInValuesContainer}>
           <Text style={styles.BuyInTitle}>Buy In</Text>
           <Text style={styles.BuyInRange}>
-            {getMoneyValue(form.buyIn.minBuyIn, 0)} - {getMoneyValue(form.buyIn.maxBuyIn, 0)}
+            {convertNumberToCommasKLC(form.buyIn.minBuyIn, true, false, true)} - {convertNumberToCommasKLC(form.buyIn.maxBuyIn, true, false, true)}
           </Text>
         </View>
         <View style={styles.SliderContainer}>
@@ -308,10 +308,10 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
       render: renderThirdFilterSection,
       modelKey: 'gameType',
     },
-    {
-      render: renderForthFilterSection,
-      modelKey: 'buyIn',
-    },
+    // {
+    //   render: renderForthFilterSection,
+    //   modelKey: 'buyIn',
+    // },
     {
       render: renderFifthFilterSection,
       modelKey: 'category',
@@ -363,8 +363,8 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
               const isCurrentSection = currentSection === index
               const { modelKey } = sections[index]
               const numSelectedFilters = getNumSelectedFilters(modelKey)
-              const minBuyIn = getMoneyValue(form.buyIn.minBuyIn, 0)
-              const maxBuyIn = getMoneyValue(form.buyIn.maxBuyIn, 0)
+              const minBuyIn = convertNumberToCommasKLC(form.buyIn.minBuyIn, true, false, true)
+              const maxBuyIn = convertNumberToCommasKLC(form.buyIn.maxBuyIn, true, false, true)
 
               return (
                 <TouchableOpacity
@@ -395,10 +395,10 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
 
                   <Animated.Text style={styles.SelectedFilterValue}>
                     {index === 0 && form.sortBy}
-                    {(index === 1 || index === 2 || index === 4) && numSelectedFilters
+                    {numSelectedFilters
                       ? `${numSelectedFilters} Selected`
                       : ''}
-                    {index === 3 && minBuyIn + ' - ' + maxBuyIn}
+                    {/* {index === 3 && minBuyIn + ' - ' + maxBuyIn} */}
                   </Animated.Text>
                 </TouchableOpacity>
               )

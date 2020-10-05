@@ -7,11 +7,12 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 
 const PokerModal: Component<ModalCommonProps> = observer(props => {
-  const { showCommonPopup, onCloseModal, tableId } = props
+  const { showCommonPopup, onCloseModal, table } = props
   const { header, description, buttons } = showCommonPopup.current
 
   const store = useStores()
-  const isVisible = store.PokerModals.showCommonModal.isVisible(tableId)
+  // const table = store.PokerTables.getTable(tableIndex)
+  const isVisible = store.PokerModals.showCommonModal.isVisible(table.tableId)
 
   return (
     <SwipeModal isVisible={isVisible} onBackdropPress={onCloseModal} onModalHide={onCloseModal} showHeader={false}>

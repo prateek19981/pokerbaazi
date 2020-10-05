@@ -4,7 +4,7 @@ import { Instance, types } from 'mobx-state-tree'
  * Cash game table item model.
  */
 export const HomeCashGamesTablesItemModel = types.model('HomeCashGamesTablesItemModel').props({
-  id: 0,
+  id: types.identifier,
   averageStack: 0,
   runItTwice: false,
   currentPlayersCount: 0,

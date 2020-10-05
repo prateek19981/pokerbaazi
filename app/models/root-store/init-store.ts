@@ -33,9 +33,10 @@ const setupInitialData = data => {
       isSessionVerified: false,
       isLoggedIn: false,
     },
-    PokerTableMain: {
-      ...data.PokerTableMain,
-      OpenTables: data.PokerTableMain.OpenTables.filter(table => table.roomId),
+    PokerTables: {
+      ...data.PokerTables,
+      activeTable: null,
+      openTables: [],
     },
     PokerModals: {},
   }
@@ -49,6 +50,9 @@ export async function initStore(callback = null) {
 
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
+
+      // console.log('dataFromStorage: ', dataFromStorage.PokerTables)
+
       // Load data from storage
       rootStore = RootStoreModel.create(setupInitialData(dataFromStorage), env)
     } catch (e) {

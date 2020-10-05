@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Image, ScrollView, Switch, Text, TouchableOpacity, View } from 'react-native'
+import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -11,8 +11,6 @@ import { styles } from './poker-drawer.styles'
 import { IconAvatar } from '../../components'
 import { CheckBox, Divider } from 'react-native-elements'
 import { colors, Icon } from '@theme'
-
-import { toJS } from 'mobx'
 
 const userLevel = require('./assets/user-level.png')
 const checkboxIcon = require('./assets/checkbox.png')
@@ -29,7 +27,7 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   const { navigation } = props
   const store = useStores()
   const authDetails = store.AuthDetails
-  const table = store.PokerTableMain.activeTable
+  const table = store.PokerTables.getActiveTable()
   const [isShowDropDown, triggerDropDown] = useState(false)
   const isTournament = false
   const isOFC = false
@@ -44,48 +42,50 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
     setActiveItems(copyList)
   }
 
-  const cleanTableEventHandlers = () => {
-    const openTablesLength = store.PokerTableMain.openTablesCount
-    for (let i = 0; i < openTablesLength; i++) {
-      const table = store.PokerTableMain.getTable(i)
-      table.cleanEventHandler(() => {})
-      table.setDomReady(false)
-    }
-  }
-
   const onPressNavigateToScreen = (screen = null, params = {}) => {
+    navigation.closeDrawer()
     requestAnimationFrame(() => {
-      navigation.closeDrawer()
       screen && navigation.navigate(screen, params)
-      cleanTableEventHandlers()
+      store.PokerTables.cleanTableEventHandlers()
     })
   }
 
   const exitTableHandler = async () => {
     navigation.closeDrawer()
-    if (store.PokerTableMain.openTablesCount === 1) navigation.navigate('LobbyNavigator')
-    await store.PokerTableMain.exitTable()
+    requestAnimationFrame(async () => {
+      await store.PokerTables.exitTable()
+      if (!store.PokerTables.hasOpenTables)
+        navigation.navigate('LobbyNavigator')
+    })
   }
 
   const onThemeSettingsPress = () => {
     navigation.closeDrawer()
-    store.PokerModals.setShowThemeSettings(true)
+    requestAnimationFrame(() => {
+      store.PokerModals.setShowThemeSettings(true)
+    })
   }
 
   const leaveSeatHandler = async () => {
     navigation.closeDrawer()
-    await table.leaveSeat()
+    requestAnimationFrame(async () => {
+      await table.leaveSeat()
+    })
   }
 
   const onTableSettingsPress = () => {
     navigation.closeDrawer()
-    store.PokerModals.setShowTableSettings(true)
-    // showTableSettings && showTableSettings()
+    requestAnimationFrame(() => {
+      store.PokerModals.setShowTableSettings(true)
+      // showTableSettings && showTableSettings()
+    })
   }
 
   const onTopUpPress = () => {
     navigation.closeDrawer()
-    store.PokerModals.setShowTopup(true)
+    requestAnimationFrame(() => {
+      store.PokerModals.setShowTopup(true)
+    })
   }
 
   const updateStepAwayData = (key, type, sitOut: boolean) => {
