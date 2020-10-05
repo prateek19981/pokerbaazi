@@ -118,6 +118,30 @@ const getTableChips = res => {
   return chipsInfo
 }
 
+const getDealCards = (res, gameType) => {
+  const dealCards = {
+    isInitial: true,
+    userCards: [],
+    currentUserSeatId: -1,
+    numberOfCards: 0,
+    seatIndices: []
+  }
+
+  if (res) {
+    dealCards.userCards = util.splitCardsUtil(res.playerCards)
+    dealCards.currentUserSeatId = res.tableIndex
+    dealCards.numberOfCards = getNumberOfCards(gameType)
+    if (res.spectators && res.spectators.details) {
+      Object.values(res.spectators.details).forEach((user: any) => {
+        if (Number(user.status) === 0 && !user.userFold && !user.isSitOut) {
+          dealCards.seatIndices.push(Number(user.tableIndex))
+        }
+      })
+    }
+  }
+  return dealCards
+}
+
 function getInitData(this: TableConnector, response, gameType) {
   if (!response) return true
   const gameInitResponse = gameInitData(response)
@@ -133,6 +157,7 @@ function getInitData(this: TableConnector, response, gameType) {
   const allTableCards = ritTableCards.concat(nonRitTableCards)
 
   const tableChips = getTableChips(response.spectators.details)
+  const dealCards = getDealCards(response, gameType)
 
   function getCaptions(details) {
     if (!details) return []
@@ -162,6 +187,7 @@ function getInitData(this: TableConnector, response, gameType) {
   this.emit('potInfo', potInfo)
   this.emit('totalPotInfo', totalPotInfo)
   this.emit('tableChips', tableChips)
+  this.emit('dealCards', dealCards)
 
   response.playerInGame && this.emit('playerStateChange', playerState)
   response.timerResponse && this.emit('showSpinner', util.getRemainingTime(response.timerResponse))
