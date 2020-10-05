@@ -132,6 +132,9 @@ const pokerTableMainViews = self => ({
   get hasOpenTables() {
     return self.openTables.length > 0
   },
+  get openTablesCount() {
+    return self.openTables.length
+  },
 })
 
 export const PokerTableMainModel = types
