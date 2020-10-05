@@ -29,7 +29,7 @@ async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
       serverId: +table.serverId,
       lobbyId: table.lobbyId,
       gameType: table.gameType,
-      serverUrl: table.serverURL,
+      serverURL: table.serverURL,
     }
     : null
 }

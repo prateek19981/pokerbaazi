@@ -243,7 +243,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       if (action === method.triggerAction) {
         for (const handler of method.responseHandlers) {
           validateEvent(handler.processMethod, handler.mobxEventName, json.classObj) &&
-            this.emit(handler.mobxEventName, handler.processMethod && handler.processMethod(json.classObj))
+          this.emit(handler.mobxEventName, handler.processMethod && handler.processMethod(json.classObj))
         }
         return true
       }
@@ -305,10 +305,6 @@ export class LobbyConnector extends BaseConnector {
     const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + this._session.SESSION_ID } }
     const url = `${config.OLD_LOBBY}/ws/mainLobby`
     return this.openSocket(url, params)
-  }
-
-  getSocketConnectionState(): boolean {
-    return this._socket ? this._socket.connected : false
   }
 
   getTableConnectorById = tableKeyHash => {
@@ -482,7 +478,7 @@ export class TableConnector extends BaseConnector {
       query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID },
     }
     const url =
-      (this._serverURL ? 'wss://' + this._serverURL : config.OLD_TABLE) +
+      ('wss://' + this._serverURL) +
       '/ws/' +
       (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tournamentId}T${this._roomId}`)
     return this.openSocket(url, params)
@@ -494,10 +490,6 @@ export class TableConnector extends BaseConnector {
 
   remove() {
     this._lobbyConnector.removeTableConnector(this)
-  }
-
-  getSocketConnectionState(): boolean {
-    return this._socket ? this._socket.connected : false
   }
 }
 

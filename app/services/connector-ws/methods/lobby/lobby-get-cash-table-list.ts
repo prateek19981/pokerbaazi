@@ -20,9 +20,10 @@ const parseCashGameTableDetails = data => {
         isAnonymous: ele.anonymousTable !== 0,
         straddle: ele.straddle !== 0,
         tournamentName: ele.tournamentName,
+        serverURL: ele.serverURL,
         smallBlind: data.classObj.smallBlind,
         bigBlind: data.classObj.bigBlind,
-        lobbyId: data.classObj.lobbyId,
+        lobbyId: data.classObj.lobbyId
       })
   })
 

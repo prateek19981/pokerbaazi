@@ -389,7 +389,7 @@ const pokerTableViews = self => ({
       self.tournamentId,
       self.serverId,
       self.lobbyId,
-      self.serverUrl,
+      self.serverURL,
     )
   },
 
@@ -427,7 +427,7 @@ const pokerTableProps = {
   serverId: types.integer,
   lobbyId: types.integer,
   gameType: types.integer,
-  serverUrl: types.maybe(types.string),
+  serverURL: types.maybe(types.string),
 }
 
 const pokerTableVolatile = self => ({
