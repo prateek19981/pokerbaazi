@@ -6,7 +6,7 @@ import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 export const MAX_OPEN_TABLES = 3
 
 const pokerTableMainProps = {
-  activeTable: types.maybe(types.safeReference(PokerTableViewModel)),
+  activeTable: types.maybe(types.reference(PokerTableViewModel)),
   openTables: types.array(PokerTableViewModel),
 }
 
@@ -68,8 +68,10 @@ const pokerTableMainActions = self => {
     // console.log('self.activeTable: ', self.activeTable && self.activeTable.id)
     const table = self.activeTable
     yield table.removeConnection()
-    detach(table)
 
+    const remainingTables = self.openTables.filter(openTable => openTable !== table)
+    self.activeTable = remainingTables[remainingTables.length - 1]
+    detach(table)
     // const activeTableIndex = self.openTables.findIndex((item) => item.id === table.id)
 
     // console.log('activeTableIndex: ', activeTableIndex)
@@ -78,7 +80,7 @@ const pokerTableMainActions = self => {
 
     // console.log('self.openTables.length: ', self.openTables.length)
     // console.log('assigning active table: ', self.openTables[self.openTables.length - 1])
-    self.activeTable = self.openTables[self.openTables.length - 1]
+
     // console.log('OK')
     // console.log('self.activeTable: ', self.activeTable && self.activeTable.id)
   })
