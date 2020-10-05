@@ -37,7 +37,7 @@ export interface CashGamesModalProps {
         tournamentId: number
         serverId: string
         gameType: number
-        serverUrl: string
+        serverURL: string
         name: string
       }
     }
@@ -64,11 +64,15 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const buttonDetails = Presets[status] && Presets[status]
 
   const onButtonPress = () => {
-    const connector = MainTourneyDetails.getTourneyConnector(item.tournamentId, getServerId(item.serverId), item.serverUrl)
+    const connector = MainTourneyDetails.getTourneyConnector(
+      item.tournamentId,
+      getServerId(item.serverId),
+      item.serverURL,
+    )
 
     switch (status) {
       case 3: {
-        connector.once('observeTable', (table) => {
+        connector.once('observeTable', table => {
           navigation.navigate('TableNavigator', table)
         })
         MainTourneyDetails.observeTable()
@@ -77,7 +81,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       default:
         navigation.navigate('HomeTourneyDetailsModal', { item })
     }
-
   }
   useEffect(() => {
     return () => {
@@ -91,7 +94,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         item.tournamentId,
         getServerId(item.serverId),
         item.gameType,
-        item.serverUrl,
+        item.serverURL,
       )
     })
 
@@ -101,7 +104,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         unsubscribe.current()
       }
     }
-  }, [item.gameType, item.serverId, item.serverUrl, item.tournamentId, subscribe])
+  }, [item.gameType, item.serverId, item.serverURL, item.tournamentId, subscribe])
 
   const renderIcon = source => <Image source={source} style={styles.LargeIcon} />
 
@@ -114,12 +117,13 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
             style={styles.SatellitesButton}
             disabled={!MainTourneyDetails.satelliteTourneyCount}
             onPress={() => navigation.navigate('TourneySatelliteListing')}
-
           >
-            <View style={styles.SatellitesContainer}>
-              <Image source={satellitesIcon} style={styles.SatellitesIconStyle} />
-              <Text style={styles.SatellitesText}>{MainTourneyDetails.satelliteTourneyCount} satellites</Text>
-            </View>
+            {MainTourneyDetails.satelliteTourneyCount > 0 && (
+              <View style={styles.SatellitesContainer}>
+                <Image source={satellitesIcon} style={styles.SatellitesIconStyle} />
+                <Text style={styles.SatellitesText}>{MainTourneyDetails.satelliteTourneyCount} satellites</Text>
+              </View>
+            )}
           </TouchableOpacity>
           {buttonDetails && (
             <View style={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}>

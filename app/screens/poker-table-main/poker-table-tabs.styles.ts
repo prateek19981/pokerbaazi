@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
     height: 72 * Device.tableScale,
     alignItems: 'center',
     justifyContent: 'center',
-    marginHorizontal: -13,
+    marginHorizontal: -13 * Device.tableScale,
   },
 
   PokerTableTabsButtonImage: {
@@ -53,7 +53,7 @@ export const styles = StyleSheet.create({
     lineHeight: 10 * Device.tableScale,
     color: colors.palette.whiteFF,
     fontSize: 10 * Device.tableScale,
-    paddingLeft: 6,
+    paddingLeft: 6 * Device.tableScale,
   },
 
   PokerTableTabsButtonJoinIcon: {
@@ -64,17 +64,17 @@ export const styles = StyleSheet.create({
 
   Exclamation: {
     color: colors.palette.whiteFF,
-    fontSize: 13,
+    fontSize: 13 * Device.tableScale,
     fontFamily: fonts.regular,
     padding: 1,
   } as TextStyle,
 
   UserTurnNotification: {
     position: 'absolute',
-    left: 80,
-    width: 16,
-    height: 16,
-    top: 20,
+    left: 80 * Device.tableScale,
+    width: 16 * Device.tableScale,
+    height: 16 * Device.tableScale,
+    top: 20 * Device.tableScale,
     backgroundColor: colors.palette.redCC0,
     borderRadius: 500,
     justifyContent: 'center',
@@ -85,8 +85,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 4,
-    paddingTop: 4,
+    paddingHorizontal: 4 * Device.tableScale,
+    paddingTop: 4 * Device.tableScale,
   } as ViewStyle,
 
   TabCards: {

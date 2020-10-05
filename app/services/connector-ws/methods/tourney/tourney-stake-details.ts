@@ -9,7 +9,6 @@ const getTourneyStakeDetails = response => {
     paidPlayers: response.playersPerTable,
   }
   data && (res.stakeDetails = Object.values(data))
-
   return res
 }
 

@@ -36,6 +36,8 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
   const authDetails = store.AuthDetails
   const pokerTable = store.PokerTables.openTables.length && store.PokerTables.getTable(0)
   const { roomId, isInitialized, isConnected, isDomReady } = pokerTable || {}
+  const _visible = store.isAppReady && !store.PokerTableMain.areAllTablesReady
+  const _animationDuration = store.PokerTableMain.openTablesCount === 1 && !store.PokerTableMain.areAllTablesReady ? 0 : 200
 
   const [showBreakPopup, setBreakPopup] = useState(false)
   const [showAddonPopup, setAddonPopup] = useState(false)
@@ -316,7 +318,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
         <PokerModalPlayerAction ref={userActionMain} tableIndex={0} onRaisePress={showRaiseActions} />
         <PokerModalPlayerRaiseAction ref={userActionRaise} tableIndex={0} onCloseModal={showMainActions} />
         <PokerModalPlayerAdvanceAction ref={userActionAdvance} tableIndex={0} onCloseModal={togglePlayerAdvanceActionModal} />
-        <LobbyReconnectingLoader type={'table'} onPress ={() => toggleReconnectModal(false)}/>
+        <LobbyReconnectingLoader animationDuration={_animationDuration} visible={_visible} onPress ={() => toggleReconnectModal(false)}/>
       </View>
     )
   }

@@ -11,20 +11,18 @@ import { useStores } from '@models'
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
 export const LobbyReconnectingLoader: React.FunctionComponent<LobbyReconnectingLoaderProps> = observer((props) => {
-  const { type = 'app', message = 'Please wait...', animationDuration = 200, onPress } = props
+  const { message = 'Please wait...', animationDuration, onPress, visible } = props
   const store = useStores()
-  const _visible = type === 'app' ? !store.isAppReady : store.isAppReady && !store.PokerTables.areAllTablesReady
-  const _animationDuration =
-    (type === 'app' && store.PokerTables.getActiveTable() && !store.PokerTables.getActiveTable().shouldQueueEvents) ? 0
-      : (type === 'table' && !store.PokerTables.areAllTablesReady) ? 0
-        : animationDuration
+  // const _visible = type === 'app' ? !store.isAppReady : store.isAppReady && !store.PokerTables.areAllTablesReady
+  // const _animationDuration = (type === 'app' && store.PokerTables.activeTable && !store.PokerTables.activeTable.shouldQueueEvents) ? 0
+  //   : (type === 'table' && store.PokerTables.openTablesCount === 1 && !store.PokerTables.areAllTablesReady) ? 0 : animationDuration
 
   return (
     <SwipeModal
-      isVisible={_visible}
+      isVisible={visible}
       onBackdropPress={onPress}
       onModalHide={onPress}
-      animationDuration={_animationDuration}
+      animationDuration={animationDuration}
       showHeader={false}
       enableSwipe={false}
       inOutAnimation={'fade'}

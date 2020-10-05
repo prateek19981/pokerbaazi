@@ -76,7 +76,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
         transform: [{ translateX }, { translateY }, { translateY: +10 }, { rotate }, { translateY: -10 }, { scale }],
         opacity: Animated.multiply(opacity, isHighlight).interpolate({
           inputRange: [0, 1],
-          outputRange: [0, 0.7],
+          outputRange: [0, 1],
           extrapolate: 'clamp',
         }),
       },
@@ -386,7 +386,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
               numberOfCards={points.numberOfCards}
               cardNumber={meta.cardNumber}
               position={meta.position}
-              highlight={meta.highlight}
               highlightAll={highlightAll}
               face={cardFace}
               key={`CardDeal-${key}`}

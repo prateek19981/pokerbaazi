@@ -33,20 +33,35 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   const tourneyStartTime = store.HomeTourneysDetails.tourneyStartTime
   const timeDifference = getDateDiffInMiliseconds(Date.now(), tourneyStartTime)
   const [remainsDays, remainsHours, remainsMins] = store.HomeTourneysDetails.tourneyStartTime
-    ? getFormattedDate(timeDifference * (timeDifference > 0 ? 1 : -1)) : []
+    ? getFormattedDate(timeDifference * (timeDifference > 0 ? 1 : -1))
+    : []
   const reBuyInCount = MainTourneyDetails.rebuyInCount === 9999 ? 'Unlimited' : MainTourneyDetails.rebuyInCount
   const lateRegEndTime = MainTourneyDetails.lateRegEndTime
-  const currentLevelFormatted = (MainTourneyDetails.currentLevel) ? convertNumberToCommasKLC(MainTourneyDetails.currentLevel.split("/")[0], true, false, true) + "/" + convertNumberToCommasKLC(MainTourneyDetails.currentLevel.split("/")[1], true, false, true) : '-'
-  const blindsUp = MainTourneyDetails.nextLevelIn > 0 ? MainTourneyDetails.nextLevelIn : MainTourneyDetails.stakeDetails[0].levelPeriod
+  const currentLevelFormatted = MainTourneyDetails.currentLevel
+    ? convertNumberToCommasKLC(MainTourneyDetails.currentLevel.split('/')[0], true, false, true) +
+      '/' +
+      convertNumberToCommasKLC(MainTourneyDetails.currentLevel.split('/')[1], true, false, true)
+    : '-'
+  const blindsUp =
+    MainTourneyDetails.nextLevelIn > 0
+      ? MainTourneyDetails.nextLevelIn
+      : MainTourneyDetails.stakeDetails.length
+        ? MainTourneyDetails.stakeDetails[0].levelPeriod
+        : '-'
   const currentLevelLabel = MainTourneyDetails.tourneyStatus === (0 || 1) ? 'Starting Level' : 'Current Level'
-  const currentLevelValue = MainTourneyDetails.tourneyStatus === (0 || 1) ? convertNumberToCommasKLC(MainTourneyDetails.stakeDetails[0].smallBlind, true, false, true) + "/" + convertNumberToCommasKLC(MainTourneyDetails.stakeDetails[0].bigBlind, true, false, true) : currentLevelFormatted
+  const currentLevelValue =
+    MainTourneyDetails.tourneyStatus === (0 || 1)
+      ? convertNumberToCommasKLC(MainTourneyDetails.stakeDetails[0].smallBlind, true, false, true) +
+        '/' +
+        convertNumberToCommasKLC(MainTourneyDetails.stakeDetails[0].bigBlind, true, false, true)
+      : currentLevelFormatted
   // 0 or 1 registering
   // 2 seating
   // 3 started
   // 5 finished
   // 8 late reg
-  let lateRegValue = "-"
-  let timeHeading = "Finished since"
+  let lateRegValue = '-'
+  let timeHeading = 'Finished since'
   let lateRegAvailable = false
   if (MainTourneyDetails.tourneyStatus === 0 || MainTourneyDetails.tourneyStatus === 1) {
     lateRegValue = MainTourneyDetails.lateRegEndTime > 0 ? MainTourneyDetails.lateRegEndTime + 'm' : 'Not available'
@@ -104,15 +119,11 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
         </View>
         <View style={styles.TimeSecondItem}>
           <Text style={styles.TextMinion}>Blinds Up</Text>
-          <Text style={styles.TextParagraph}>
-            {blindsUp} min
-          </Text>
+          <Text style={styles.TextParagraph}>{blindsUp} min</Text>
         </View>
         <View style={styles.TimeSecondItem}>
           <Text style={styles.TextMinion}>Late Registration</Text>
-          <Text style={styles.TextParagraph}>
-            {lateRegValue}
-          </Text>
+          <Text style={styles.TextParagraph}>{lateRegValue}</Text>
         </View>
       </View>
     </CardView>
@@ -128,14 +139,18 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
               <View style={styles.ContainerItemsFlexStart}>
                 <View style={styles.RowContainerCentered}>
                   <Image source={moneyIcon} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(Number(MainTourneyDetails.buyIn), true, false, true)}</Text>
+                  <Text style={styles.TextHeadline}>
+                    {convertNumberToCommasKLC(Number(MainTourneyDetails.buyIn), true, false, true)}
+                  </Text>
                 </View>
                 <Text style={styles.TextMinion}>Buy in</Text>
               </View>
               <View style={styles.ContainerItemsCenter}>
                 <View style={styles.RowContainerCentered}>
                   <Image source={gobletIcon} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(MainTourneyDetails.prizeAmount, true, false, true)}</Text>
+                  <Text style={styles.TextHeadline}>
+                    {convertNumberToCommasKLC(MainTourneyDetails.prizeAmount, true, false, true)}
+                  </Text>
                 </View>
                 <Text style={styles.TextMinion}>Prize</Text>
               </View>
@@ -161,11 +176,15 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
               </View>
               <View style={styles.RowContainer}>
                 <View style={styles.ContainerItemsFlexEnd}>
-                  <Text style={styles.TextParagraph}>{convertNumberToCommasKLC(MainTourneyDetails.startingStake, true, false, true)}</Text>
+                  <Text style={styles.TextParagraph}>
+                    {convertNumberToCommasKLC(MainTourneyDetails.startingStake, true, false, true)}
+                  </Text>
                 </View>
                 <View style={styles.InsertView} />
                 <View style={styles.ContainerItemsFlexStart}>
-                  <Text style={styles.TextParagraph}>{convertNumberToCommasKLC(MainTourneyDetails.averageStake, true, false, true) || '-'}</Text>
+                  <Text style={styles.TextParagraph}>
+                    {convertNumberToCommasKLC(MainTourneyDetails.averageStake, true, false, true) || '-'}
+                  </Text>
                 </View>
               </View>
               <View style={styles.BreakInContainer}>
@@ -211,12 +230,14 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
                       status: MainTourneyDetails.parentTourneyDetails[0].tourneyStatus,
                       tournamentId: MainTourneyDetails.parentTourneyDetails[0].tourneyId,
                       serverId: MainTourneyDetails.parentTourneyDetails[0].serverId,
-                      serverUrl: MainTourneyDetails.parentTourneyDetails[0].serverUrl,
+                      serverURL: MainTourneyDetails.parentTourneyDetails[0].serverURL,
                       name: MainTourneyDetails.parentTourneyDetails[0].tourneyName,
                     },
                   })
                 }}
-                activeOpacity={buttonActiveOpacity} style={styles.FirstBottomButton}>
+                activeOpacity={buttonActiveOpacity}
+                style={styles.FirstBottomButton}
+              >
                 <View style={styles.FirstBottomButtonContentContainer}>
                   <Text style={styles.LinkText}>
                     Satellite to {MainTourneyDetails.parentTourneyDetails[0].tourneyName}
@@ -232,7 +253,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
             >
               <View style={styles.SecondBottomButtonContentContainer}>
                 <Text style={styles.LinkText}> Blind Structure </Text>
-                <Icon name={'healp'} size={19} color={colors.palette.lightblue}/>
+                <Icon name={'healp'} size={19} color={colors.palette.lightblue} />
               </View>
             </TouchableOpacity>
           </View>

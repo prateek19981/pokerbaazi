@@ -16,24 +16,24 @@ export interface MainTourneysListProps {
   pullToRefresh?: boolean
 }
 
-export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = observer((props) => {
+export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = observer(props => {
   const [refresh, setRefresh] = useState(false)
   const navigation = useNavigation()
   const { tourneyList = [], getTourneyList, setPullToRefresh, pullToRefresh } = props
-  const titles = ["Late reg available", "Starting in next 2 hours", "Starting later", "Started/Finished"]
+  const titles = ['Late reg available', 'Starting in next 2 hours', 'Starting later', 'Started/Finished']
 
   const data = useMemo(() => {
     const DATA = [
       { title: 0, data: [] },
       { title: 1, data: [] },
       { title: 2, data: [] },
-      { title: 3, data: [] }
+      { title: 3, data: [] },
     ]
     tourneyList.forEach((el, index) => {
       if (el.status === 8) {
         DATA[0].data.push(el)
       }
-      if (el.status === 1 && (Date.now() - el.startTime < 7200)) {
+      if (el.status === 1 && Date.now() - el.startTime < 7200) {
         const toStart = el.startTime - new Date().getTime()
         if (toStart < 7200000) {
           DATA[1].data.push(el)
@@ -55,15 +55,22 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
     }
   }, [tourneyList])
 
-  const renderSectionTitle = (title) => {
+  const renderSectionTitle = title => {
     return (
       <View style={styles.Content}>
-        {(title === 0 && data[0].data.length) ? <Icon name={'late-reg-available-icon'} size={20} style={styles.ContentIcon}/> : null}
-        {(title === 1 && data[1].data.length) ? <Icon name={'starting-next-hours-icon'} size={20} style={styles.ContentIcon} color={colors.palette.gray5e}/> : null}
-        {(title === 2 && data[2].data.length) ? <Icon name={'starting-later-icon'} size={20} style={styles.ContentIcon} color={colors.palette.gray52}/> : null}
-        {(title === 3 && data[3].data.length) ? <Icon name={'started-finished-icon'} size={20} style={styles.ContentIcon} color={colors.palette.gray52}/> : null}
-        {(data[title].data.length)
-          ? <Text style={styles.ContentValue}>{titles[title]}</Text> : null}
+        {title === 0 && data[0].data.length ? (
+          <Icon name={'late-reg-available-icon'} size={20} style={styles.ContentIcon} />
+        ) : null}
+        {title === 1 && data[1].data.length ? (
+          <Icon name={'starting-next-hours-icon'} size={20} style={styles.ContentIcon} color={colors.palette.gray5e} />
+        ) : null}
+        {title === 2 && data[2].data.length ? (
+          <Icon name={'starting-later-icon'} size={20} style={styles.ContentIcon} color={colors.palette.gray52} />
+        ) : null}
+        {title === 3 && data[3].data.length ? (
+          <Icon name={'started-finished-icon'} size={20} style={styles.ContentIcon} color={colors.palette.gray52} />
+        ) : null}
+        {data[title].data.length ? <Text style={styles.ContentValue}>{titles[title]}</Text> : null}
       </View>
     )
   }
@@ -87,7 +94,7 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
               tournamentId: item.tournamentId,
               serverId: item.serverId,
               gameType: item.gameType,
-              serverUrl: item.serverUrl,
+              serverURL: item.serverURL,
               name: item.name,
             },
           })
@@ -122,7 +129,7 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
         bounces={true}
         overScrollMode={'always'}
         renderItem={_renderListItem}
-        keyExtractor={(item) => item.id}
+        keyExtractor={item => item.id}
         refreshing={pullToRefresh}
         onRefresh={onRefresh}
         ListEmptyComponent={_renderEmptyListComponent}
