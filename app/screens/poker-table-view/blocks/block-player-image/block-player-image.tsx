@@ -157,27 +157,6 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
           <Icon name={'table-sit-out-state'} size={22} color={colors.palette.white} style={styles.UserSitOut} />
           <Text style={styles.Caption}>Sitting Out</Text>
         </Animated.View>
-        {/* <Animated.View
-          style={[
-            styles.Container,
-            styles.StatusContainer,
-            anim.transform,
-            { opacity: Animated.multiply(anim.isAction, status.disconnected) },
-          ]}
-        >
-          <Icon name={'table-disconnected-state'} size={22} color={colors.palette.white} style={styles.UserSitOut} />
-          <Text style={styles.Caption}>Disconnect</Text>
-        </Animated.View> */}
-        {/* <Animated.Text
-          style={[
-            styles.Caption,
-            styles.Status,
-            anim.transform,
-            { opacity: Animated.multiply(anim.isAction, status.WaitForBB) },
-          ]}
-        >
-          Wait For BB
-        </Animated.Text> */}
       </>
     ),
     [anim, status],
@@ -222,11 +201,8 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       const bump = new Animated.Value(0)
       const status = {
         sitOut: new Animated.Value(0),
-        // disconnected: new Animated.Value(0),
-        // WaitForBB: new Animated.Value(0),
         fold: new Animated.Value(0),
         // Reserved: new Animated.Value(0),
-        // extraTime: new Animated.Value(0),
       }
       return { point, visible, status, bump, statusName: 'none' }
     }), [points])
