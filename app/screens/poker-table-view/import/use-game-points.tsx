@@ -128,25 +128,25 @@ const getEllipsePoints = (a1: number, b1: number, a2: number, b2: number, distan
 
   return {
     points: points,
-    // layout: {
-    // 2: [halfPoint, 0],
-    // 3: [halfPoint, Math.round(l - 145 * pointsFactor), Math.round(140 * pointsFactor)],
-    // 4: [halfPoint, Math.round(l - 145 * pointsFactor), 0, Math.round(140 * pointsFactor)],
-    // 5: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 145 * pointsFactor), Math.round(140 * pointsFactor), Math.round(300 * pointsFactor)],
-    // 6: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 145 * pointsFactor), 0, Math.round(140 * pointsFactor), Math.round(300 * pointsFactor)],
-    // 7: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 145 * pointsFactor), Math.round(140 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
-    // 8: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 145 * pointsFactor), 0, Math.round(140 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
-    // },
-    // old points
     layout: {
       2: [halfPoint, 0],
-      3: [halfPoint, Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor)],
-      4: [halfPoint, Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor)],
-      5: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor), Math.round(300 * pointsFactor)],
-      6: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor), Math.round(300 * pointsFactor)],
-      7: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
-      8: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
+      3: [halfPoint, Math.round(l - 145 * pointsFactor), Math.round(140 * pointsFactor)],
+      4: [halfPoint, Math.round(l - 145 * pointsFactor), 0, Math.round(140 * pointsFactor)],
+      5: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 145 * pointsFactor), Math.round(140 * pointsFactor), Math.round(300 * pointsFactor)],
+      6: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 145 * pointsFactor), 0, Math.round(140 * pointsFactor), Math.round(300 * pointsFactor)],
+      7: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 145 * pointsFactor), Math.round(140 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
+      8: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 145 * pointsFactor), 0, Math.round(140 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
     },
+    // old points
+    // layout: {
+    //   2: [halfPoint, 0],
+    //   3: [halfPoint, Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor)],
+    //   4: [halfPoint, Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor)],
+    //   5: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor), Math.round(300 * pointsFactor)],
+    //   6: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor), Math.round(300 * pointsFactor)],
+    //   7: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
+    //   8: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
+    // },
   }
 }
 
