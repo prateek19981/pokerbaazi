@@ -256,7 +256,7 @@ export const PokerModalOpponent: Component = observer(() => {
   return inputPopup !== true ? (
     <SwipeModal
       isVisible={isVisible}
-      animationOffset={400}
+      // animationOffset={400} // Getting negative travel distance, and thus modal is not visible at all
       animationDuration={400}
       onBackdropPress={() => {
         store.PokerModals.setHideOpponentModal({ isVisible: false })

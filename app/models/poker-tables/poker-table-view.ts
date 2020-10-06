@@ -46,33 +46,11 @@ const pokerTableViewActions = self => {
       self.isSeated = false
       self.seatId = -1
       self.topUpLoad = false
+      self.userCards = []
     }
     const seatInfoDataList = { ...self.seatInfoDataList }
     delete seatInfoDataList[data.seatId]
     self.seatInfoDataList = seatInfoDataList
-  }
-
-  const populateFieldsFromResponse = (identifier: string, data: any) => {
-    if (!data) return
-    if (identifier === 'topUpDetails' && !self.isSeated) return
-    for (const [key, value] of Object.entries(data)) {
-      if (key === 'totalPotAmount' && !value) continue
-      self[key] = value
-    }
-  }
-
-  const setupResponseHandler = (connector) => {
-    TABLE_METHODS.events.map((event: string) => {
-      connector.on(event, data => {
-        self.populateFieldsFromResponse(event, data)
-      })
-    })
-
-    connector.on('leaveSeat', self.onLeaveSeat)
-    connector.on('userJoinGame', self.onJoinSeat)
-    connector.on('disconnect', () => self.setConnected(false))
-    connector.on('connected', () => self.setConnected(true))
-    connector.on('reconnect', () => self.reInitialize())
   }
 
   const joinWaitingList = flow(function*(room: object, session: string, add: boolean) {
@@ -284,6 +262,30 @@ const pokerTableViewActions = self => {
       })
     }
     return eventEmitter
+  }
+
+  const populateFieldsFromResponse = (identifier: string, data: any) => {
+    if (!data) return
+    if (identifier === 'topUpDetails' && !self.isSeated) return
+    for (const [key, value] of Object.entries(data)) {
+      if (key === 'totalPotAmount' && !value) continue
+      self[key] = value
+    }
+  }
+
+  const setupResponseHandler = (connector) => {
+    if (connector.listeners('userJoinGame').length === 0) {
+      TABLE_METHODS.events.map((event: string) => {
+        connector.on(event, data => {
+          self.populateFieldsFromResponse(event, data)
+        })
+      })
+      connector.on('leaveSeat', self.onLeaveSeat)
+      connector.on('userJoinGame', self.onJoinSeat)
+      connector.on('disconnect', () => self.setConnected(false))
+      connector.on('connected', () => self.setConnected(true))
+      connector.on('reconnect', () => self.reInitialize())
+    }
   }
 
   const removeConnection = flow(function*() {

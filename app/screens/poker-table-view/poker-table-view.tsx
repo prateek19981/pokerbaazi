@@ -68,11 +68,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const onTableEvent = useGameEvents(table, blocks, points)
 
   const onPlayerImagePress = seatIdPressed => {
-    if (seatIdPressed === seatId) {
+    if (seatIdPressed === table.seatId) {
+      const seatInfo = Object.values(table.seatInfoDataList).find((user: any) => user.seatId === seatIdPressed)
       store.PokerModals.setShowOpponentModal({
         tableId: table.roomId + '',
         isOpponent: false,
         isVisible: true,
+        playerInfo: seatInfo,
         seatIdPressed,
       })
     } else {
@@ -156,14 +158,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     return (
       isTableReady && (
         <>
-          <BlockMoveChips ref={blocks.moveChips} points={points} />
-          <BlockOpenCards ref={blocks.openCards} />
-          <BlockWinner ref={blocks.winner} points={points} />
-          <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} />
-          <BlockTiming ref={blocks.timing} points={points} />
-          <BlockPlayerBadge ref={blocks.playerBadge} points={points} />
-          <BlockDealCards ref={blocks.dealCards} points={points} />
-          <BlockDealer ref={blocks.dealer} points={points} />
+          <BlockMoveChips ref={blocks.moveChips} points={points}/>
+          <BlockOpenCards ref={blocks.openCards}/>
+          <BlockWinner ref={blocks.winner} points={points}/>
+          <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress}/>
+          <BlockTiming ref={blocks.timing} points={points}/>
+          <BlockPlayerBadge ref={blocks.playerBadge} points={points}/>
+          <BlockDealCards ref={blocks.dealCards} points={points}/>
+          <BlockDealer ref={blocks.dealer} points={points}/>
         </>
       )
     )
@@ -172,16 +174,16 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   return (
     <View style={styles.Container}>
       <View style={styles.TableContainer}>
-        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
+        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'}/>
         <View style={styles.Animations}>
           {animations}
           {/* {isTableReady && points.renderTestPoints()} */}
         </View>
         <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
-          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
+          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
         <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
-          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
+          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
       </View>
       {/* {isTableReady && tests.renderButtons()} */}
