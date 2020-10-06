@@ -60,6 +60,8 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import config from '@config'
 import { Device } from '@utils'
+import { View } from 'react-native'
+import { colors } from '@theme'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -143,8 +145,8 @@ const InitialRoute: React.FunctionComponent<{ navigation: any }> = observer(({ n
 
   ;[
     (authDetails.isLoggedIn && [begin, 'InitialRoute'].includes(route.name) && 'LobbyNavigator') ||
-      (authDetails.autoLogout && 'GuestAutoLogout') ||
-      (route.name === 'InitialRoute' && begin),
+    (authDetails.autoLogout && 'GuestAutoLogout') ||
+    (route.name === 'InitialRoute' && begin),
   ].forEach(redirect => redirect && navigation.navigate(redirect))
 
   return null
@@ -156,44 +158,44 @@ const RootStack = observer(() => {
 
   return (
     <Stack.Navigator initialRouteName={'InitialRoute'} screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="InitialRoute" component={InitialRoute} />
+      <Stack.Screen name="InitialRoute" component={InitialRoute}/>
 
       {!config.IS_RELEASE && (
         <>
-          <Stack.Screen name="AppDebug" component={AppDebug} />
-          <Stack.Screen name="Storybook" component={Storybook} />
+          <Stack.Screen name="AppDebug" component={AppDebug}/>
+          <Stack.Screen name="Storybook" component={Storybook}/>
         </>
       )}
 
       {!authDetails.isLoggedIn ? (
         <>
-          <Stack.Screen name="GuestLoginUsername" component={GuestLoginUsername} />
-          <Stack.Screen name="GuestLoginPassword" component={GuestLoginPassword} />
-          <Stack.Screen name="GuestAutoLogout" component={GuestAutoLogout} />
-          <Stack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword} />
-          <Stack.Screen name="GuestRegister" component={GuestRegister} />
-          <Stack.Screen name="GuestRegisterInvite" component={GuestRegisterInvite} />
-          <Stack.Screen name="GuestResetPassword" component={GuestResetPassword} />
-          <Stack.Screen name="GuestSplash" component={GuestSplash} />
-          <Stack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile} />
-          <Stack.Screen name="GuestWelcome" component={GuestWelcome} options={{ stackAnimation: 'fade' }} />
-          <Stack.Screen name="BrowserView" component={BrowserView} />
+          <Stack.Screen name="GuestLoginUsername" component={GuestLoginUsername}/>
+          <Stack.Screen name="GuestLoginPassword" component={GuestLoginPassword}/>
+          <Stack.Screen name="GuestAutoLogout" component={GuestAutoLogout}/>
+          <Stack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword}/>
+          <Stack.Screen name="GuestRegister" component={GuestRegister}/>
+          <Stack.Screen name="GuestRegisterInvite" component={GuestRegisterInvite}/>
+          <Stack.Screen name="GuestResetPassword" component={GuestResetPassword}/>
+          <Stack.Screen name="GuestSplash" component={GuestSplash}/>
+          <Stack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile}/>
+          <Stack.Screen name="GuestWelcome" component={GuestWelcome} options={{ stackAnimation: 'fade' }}/>
+          <Stack.Screen name="BrowserView" component={BrowserView}/>
         </>
       ) : (
         <>
-          <Stack.Screen name="LobbyNavigator" component={LobbyNavigator} />
-          <Stack.Screen name="HomeCashGames" component={HomeCashGames} />
+          <Stack.Screen name="LobbyNavigator" component={LobbyNavigator}/>
+          <Stack.Screen name="HomeCashGames" component={HomeCashGames}/>
           <Stack.Screen
             name="HomeCashGamesFilterModal"
             component={HomeCashGamesFilterModal}
             options={baseModalConfig}
           />
-          <Stack.Screen name="HomeCashGamesItemModal" component={HomeCashGamesItemModal} options={baseModalConfig} />
-          <Stack.Screen name="HomeTourneys" component={HomeTourneys} />
-          <Stack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={baseModalConfig} />
-          <Stack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={baseModalConfig} />
-          <Stack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails} />
-          <Stack.Screen name="TourneySatelliteListing" component={TourneySatelliteListing} />
+          <Stack.Screen name="HomeCashGamesItemModal" component={HomeCashGamesItemModal} options={baseModalConfig}/>
+          <Stack.Screen name="HomeTourneys" component={HomeTourneys}/>
+          <Stack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={baseModalConfig}/>
+          <Stack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={baseModalConfig}/>
+          <Stack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails}/>
+          <Stack.Screen name="TourneySatelliteListing" component={TourneySatelliteListing}/>
 
           <Stack.Screen
             name="HomeTourneyDetailsModal"
@@ -202,44 +204,46 @@ const RootStack = observer(() => {
               stackPresentation: 'transparentModal',
             }}
           />
-          <Stack.Screen name="HomeOpenFace" component={HomeOpenFace} />
-          <Stack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={fadeModalConfig} />
-          <Stack.Screen name="CashierMain" component={CashierMain} />
-          <Stack.Screen name="CashierAddCash" component={CashierAddCash} />
-          <Stack.Screen name="CashierTransactions" component={CashierTransactions} />
-          <Stack.Screen name="CashierTransferFunds" component={CashierTransferFunds} />
-          <Stack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount} />
-          <Stack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds} />
-          <Stack.Screen name="TableNavigator" component={TableNavigator} />
-          <Stack.Screen name="PokerModalAddon" component={PokerModalAddon} />
-          <Stack.Screen name="PokerModalCommon" component={PokerModalCommon} />
-          <Stack.Screen name="PokerModalGameTableStats" component={PokerModalGameTableStats} />
-          <Stack.Screen name="PokerModalMiniTourney" component={PokerModalMiniTourney} />
-          <Stack.Screen name="PokerModalOpponent" component={PokerModalOpponent} />
-          <Stack.Screen name="PokerModalRebuy" component={PokerModalRebuy} />
-          <Stack.Screen name="PokerModalSettings" component={PokerModalSettings} />
-          <Stack.Screen name="PokerModalTheme" component={PokerModalTheme} />
-          <Stack.Screen name="PokerModalTopup" component={PokerModalTopup} />
-          <Stack.Screen name="PokerModalTourney" component={PokerModalTourney} />
-          <Stack.Screen name="PokerModalTourneyBreak" component={PokerModalTourneyBreak} />
-          <Stack.Screen name="PokerModalBuyIn" component={PokerModalBuyIn} />
-          <Stack.Screen name="BrowserView" component={BrowserView} />
+          <Stack.Screen name="HomeOpenFace" component={HomeOpenFace}/>
+          <Stack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={fadeModalConfig}/>
+          <Stack.Screen name="CashierMain" component={CashierMain}/>
+          <Stack.Screen name="CashierAddCash" component={CashierAddCash}/>
+          <Stack.Screen name="CashierTransactions" component={CashierTransactions}/>
+          <Stack.Screen name="CashierTransferFunds" component={CashierTransferFunds}/>
+          <Stack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount}/>
+          <Stack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds}/>
+          <Stack.Screen name="TableNavigator" component={TableNavigator}/>
+          <Stack.Screen name="PokerModalAddon" component={PokerModalAddon}/>
+          <Stack.Screen name="PokerModalCommon" component={PokerModalCommon}/>
+          <Stack.Screen name="PokerModalGameTableStats" component={PokerModalGameTableStats}/>
+          <Stack.Screen name="PokerModalMiniTourney" component={PokerModalMiniTourney}/>
+          <Stack.Screen name="PokerModalOpponent" component={PokerModalOpponent}/>
+          <Stack.Screen name="PokerModalRebuy" component={PokerModalRebuy}/>
+          <Stack.Screen name="PokerModalSettings" component={PokerModalSettings}/>
+          <Stack.Screen name="PokerModalTheme" component={PokerModalTheme}/>
+          <Stack.Screen name="PokerModalTopup" component={PokerModalTopup}/>
+          <Stack.Screen name="PokerModalTourney" component={PokerModalTourney}/>
+          <Stack.Screen name="PokerModalTourneyBreak" component={PokerModalTourneyBreak}/>
+          <Stack.Screen name="PokerModalBuyIn" component={PokerModalBuyIn}/>
+          <Stack.Screen name="BrowserView" component={BrowserView}/>
         </>
       )}
     </Stack.Navigator>
   )
 })
 
-export const AppNavigator = React.forwardRef<
-  NavigationContainerRef,
-  Partial<React.ComponentProps<typeof NavigationContainer>>
->((props, ref) => {
-  return (
-    <NavigationContainer {...props} ref={ref}>
-      <RootStack />
-    </NavigationContainer>
-  )
-})
+const NavigationWrapper = { flex: 1, backgroundColor: colors.palette.greyF2 }
+
+export const AppNavigator = React.forwardRef<NavigationContainerRef,
+  Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
+    return (
+      <View style={NavigationWrapper}>
+        <NavigationContainer {...props} ref={ref}>
+          <RootStack/>
+        </NavigationContainer>
+      </View>
+    )
+  })
 
 AppNavigator.displayName = 'RootNavigator'
 

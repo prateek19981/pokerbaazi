@@ -46,6 +46,7 @@ const pokerTableViewActions = self => {
       self.isSeated = false
       self.seatId = -1
       self.topUpLoad = false
+      self.userCards = []
     }
     const seatInfoDataList = { ...self.seatInfoDataList }
     delete seatInfoDataList[data.seatId]
