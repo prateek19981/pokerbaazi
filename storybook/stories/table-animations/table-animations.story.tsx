@@ -200,12 +200,12 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     }])
   }
 
-  // setTimeout(() => {
-  //   chipsBet(0)
-  //   userInit(0)
-  //   dealerShow(0, 6)
-  // }
-  // , 2000)
+  setTimeout(() => {
+    // chipsBet(0)
+    userInit(0)
+    // dealerShow(0, 6)
+  }
+  , 2000)
 
   const chipsWin = (time) => {
     chipRef.current.winChips(time, [{
@@ -360,6 +360,22 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 containerStyle={styles.ButtonContainer}
               />
             </View>
+            <Button
+              title="Highlight"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => dealCardsRef.highlightCards(0, [{
+                seatId: 3,
+                userCards: ['3S', '4S'],
+                winCards: ['3S', '4S'],
+              },
+              {
+                seatId: 1,
+                userCards: ['3S', '4S'],
+                winCards: ['3S', '4S'],
+              }])}
+              containerStyle={styles.ButtonContainer}
+            />
             <View style={styles.Column}>
               <Button
                 title={'remove'}
@@ -559,7 +575,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               title="Highlight"
               titleStyle={styles.TableButtonTitle}
               buttonStyle={styles.Button}
-              onPress={() => cardsBetRef.current.highlight(0, cardsArr.slice(1, 3))}
+              onPress={() => cardsBetRef.current.highlight(0, cardsArr.slice(3, 5))}
               containerStyle={styles.ButtonContainer}
             />
             <Button

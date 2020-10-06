@@ -137,7 +137,8 @@ const getEllipsePoints = (a1: number, b1: number, a2: number, b2: number, distan
       7: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 145 * pointsFactor), Math.round(140 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
       8: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 145 * pointsFactor), 0, Math.round(140 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
     },
-    // old points // layout: {
+    // old points
+    // layout: {
     //   2: [halfPoint, 0],
     //   3: [halfPoint, Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor)],
     //   4: [halfPoint, Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor)],
@@ -297,14 +298,15 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
       const playerCardsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))
       // Player chips
       //
-      const playerChipsAngle = seatValue.interpolate({
-        inputRange: [0, 150, 270, 300, 350, 500, 650, 700, 730, 850, 999, 1150, 1270, 1300, 1350, 1500, 1650, 1700, 1730, 1850, 2000].map(v => v * pointsFactor),
-        outputRange: [0, 0, 0, 0, 0, 90, 15, 0, 365, 20, -90, -200, -160, 0, -200, 0, 0, 0, 0, 0, 0],
-      })
-      // old points // const playerChipsAngle = seatValue.interpolate({
-      //   inputRange: [0, 150, 350, 500, 650, 850, 999, 1150, 1350, 1500, 1650, 1850, 2000].map(v => v * pointsFactor),
-      //   outputRange: [270, 180, 180, 90, 0, 0, -90, -180, -180, -270, -360, -360, 270],
+      // const playerChipsAngle = seatValue.interpolate({
+      //   inputRange: [0, 150, 270, 300, 350, 500, 650, 700, 730, 850, 999, 1150, 1270, 1300, 1350, 1500, 1650, 1700, 1730, 1850, 2000].map(v => v * pointsFactor),
+      //   outputRange: [0, 0, 0, 0, 0, 90, 15, 0, 365, 20, -90, -200, -160, 0, -200, 0, 0, 0, 0, 0, 0],
       // })
+      // old points
+      const playerChipsAngle = seatValue.interpolate({
+        inputRange: [0, 150, 350, 500, 650, 850, 999, 1150, 1350, 1500, 1650, 1850, 2000].map(v => v * pointsFactor),
+        outputRange: [270, 180, 180, 90, 0, 0, -90, -180, -180, -270, -360, -360, 270],
+      })
       const playerChipsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerChipsAngle, PI / 180)), chipsDistanceFromImage))
       const playerChipsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerChipsAngle, PI / 180)), -chipsDistanceFromImage + 10))
 

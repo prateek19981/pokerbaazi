@@ -23,7 +23,12 @@ const _sortByValues = [
   { label: 'Stakes: Low to High', value: 2 },
   { label: 'Stakes: High to Low', value: 3 },
 ]
-const _filterOptions = ['Sort By', 'Blinds', 'Game Type', 'Buy In']
+const _filterOptions = [
+  'Sort By',
+  'Blinds',
+  'Game Type',
+  // 'Buy In', // PB-1469
+]
 
 export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModalProps> = observer(props => {
   const {

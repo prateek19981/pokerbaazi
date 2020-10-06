@@ -24,8 +24,9 @@ const pokerTableMainActions = self => {
       tables.forEach(table => self.openTable(table))
       self.env.lobbyConnector.emit('openGameTables')
     }
-
-    self.env.lobbyConnector.once('userOpenTableList', autoLoadTables).on('userTourneyTableList', autoLoadTables)
+    if (self.env.lobbyConnector.listeners('userTourneyTableList') === 0) {
+      self.env.lobbyConnector.once('userOpenTableList', autoLoadTables).on('userTourneyTableList', autoLoadTables)
+    }
   }
 
   const getUserOpenTableList = () => {

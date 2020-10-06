@@ -402,7 +402,12 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
 
   const renderHighlightedItem = useCallback((index) => {
     const positionStyle = positionStyles[index]
-
+    const animatedValue = animatedValues[index]
+    const start = multiply(animatedHighlight, animatedValue ? animatedValue.interpolate({
+      inputRange: [0.9, 1],
+      outputRange: [0, 1],
+      extrapolate: 'clamp',
+    }) : 0)
     return (
       <Animated.View
         key={`highlight-${index}`}
@@ -410,7 +415,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
           positionStyle,
           styles.Highlight,
           {
-            opacity: multiply(animatedHighlight, animatedValueReset.interpolate({
+            opacity: multiply(start, animatedValueReset.interpolate({
               inputRange: [stepsReset.START, stepsReset.END / 4],
               outputRange: [1, 0]
             }))
