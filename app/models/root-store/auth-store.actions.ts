@@ -1,7 +1,7 @@
 import { flow, getEnv, getParent } from 'mobx-state-tree'
 import { Storage } from '@utils'
 import { RootStore } from '@models'
-import {saveCredentials,saveUserSessionData} from './auth-store-secure'
+import { saveCredentials, saveUserSessionData } from './auth-store-secure'
 
 interface InterfaceUserData {
   userId: string
