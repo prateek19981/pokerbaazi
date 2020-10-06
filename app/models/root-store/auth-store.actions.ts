@@ -1,6 +1,7 @@
 import { flow, getEnv, getParent } from 'mobx-state-tree'
 import { Storage } from '@utils'
 import { RootStore } from '@models'
+import {saveCredentials,saveUserSessionData} from './auth-store-secure'
 
 interface InterfaceUserData {
   userId: string
@@ -14,17 +15,17 @@ const SECURE_STORAGE_USER_SESSION = 'USER_SESSION'
 const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
 const ASYNC_STORAGE_TABLE_SETTINGS = 'TABLE_SETTINGS'
 
-const saveUserSessionData = async (
-  userId: string,
-  sessionId: string,
-  userName: string,
-  avatarNumber: number,
-  loyaltyLevelText: string,
-  realTotalBalance: number,
-) => {
-  const sessionData = { userId, sessionId, userName, avatarNumber, loyaltyLevelText, realTotalBalance }
-  const userData = await Storage.save(SECURE_STORAGE_USER_SESSION, sessionData, true)
-}
+// const saveUserSessionData = async (
+//   userId: string,
+//   sessionId: string,
+//   userName: string,
+//   avatarNumber: number,
+//   loyaltyLevelText: string,
+//   realTotalBalance: number,
+// ) => {
+//   const sessionData = { userId, sessionId, userName, avatarNumber, loyaltyLevelText, realTotalBalance }
+//   const userData = await Storage.save(SECURE_STORAGE_USER_SESSION, sessionData, true)
+// }
 
 const getUserSessionData = async (): Promise<InterfaceUserData> => {
   return await Storage.load(SECURE_STORAGE_USER_SESSION, true)
@@ -34,16 +35,16 @@ const clearUserSessionData = async () => {
   return await Storage.remove(SECURE_STORAGE_USER_SESSION, true)
 }
 
-const saveCredentials = async (username: string, password: string) => {
-  const userCredentials = { username, password }
-  const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)) || []
-  const credentialListToSave = [
-    userCredentials,
-    ...credentialListFromStorage.filter(item => item.username.toLowerCase() !== username.toLowerCase()),
-  ]
-  await Storage.save(SECURE_STORAGE_USER_CREDENTIALS, credentialListToSave, true)
-}
-
+// const saveCredentials = async (username: string, password: string) => {
+//   const userCredentials = { username, password }
+//   const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)) || []
+//   const credentialListToSave = [
+//     userCredentials,
+//     ...credentialListFromStorage.filter(item => item.username.toLowerCase() !== username.toLowerCase()),
+//   ]
+//   await Storage.save(SECURE_STORAGE_USER_CREDENTIALS, credentialListToSave, true)
+// }
+//
 const getLastUsername = async (): Promise<string> => {
   const credentialListFromStorage = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)
   return credentialListFromStorage && credentialListFromStorage[0] ? credentialListFromStorage[0].username : ''
@@ -57,10 +58,8 @@ const getLastPassword = async (username: string): Promise<string> => {
 }
 
 export const authUserDataActions = self => ({
-  saveUserSessionData,
   getUserSessionData,
   clearUserSessionData,
-  saveCredentials,
   getLastUsername,
   getLastPassword,
 })
@@ -86,6 +85,7 @@ export const authActions = self => {
           self.userLevel = loginSocketResponse.loyaltyLevelText
           self.userBalance = Number(loginSocketResponse.realTotalBalance)
           yield saveCredentials(username, password)
+
           yield saveUserSessionData(
             userId.toString(),
             loginSocketResponse.sessionId.toString(),
