@@ -144,7 +144,6 @@ export const useGameEvents = (table, blocks, points) => {
       }
 
       case 'showSpinner': {
-        console.log(params)
         timerRef.current = setTimeout(() => {
           play('timeEnding')
         }, (Number(params.time) - 3) * 1000)
