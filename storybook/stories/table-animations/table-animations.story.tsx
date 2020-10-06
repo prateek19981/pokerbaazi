@@ -200,12 +200,12 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     }])
   }
 
-  // setTimeout(() => {
-  //   chipsBet(0)
-  //   userInit(0)
-  //   // dealerShow(0, 6)
-  // }
-  // , 2000)
+  setTimeout(() => {
+    chipsBet(0)
+    userInit(0)
+    // dealerShow(0, 6)
+  }
+  , 2000)
 
   const chipsWin = (time) => {
     chipRef.current.winChips(time, [{
