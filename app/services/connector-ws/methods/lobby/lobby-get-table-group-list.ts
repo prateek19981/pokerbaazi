@@ -19,7 +19,6 @@ export const parseCashGameGroupListData = data => {
 export function parseTourneyGroupListData(data) {
   const result = []
   const source = data.tournamentGroupingDetails
-  console.log('source', source)
   for (const tournamentList of Object.values(source)) {
     // @ts-ignore
     tournamentList.forEach(details => {
