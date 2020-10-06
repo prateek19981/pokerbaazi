@@ -93,6 +93,7 @@ const pokerTableMainActions = self => {
         yield self.openTables[i].removeConnection()
       }
       detach(self.openTables)
+      self.activeTable = undefined
     }
   })
 
