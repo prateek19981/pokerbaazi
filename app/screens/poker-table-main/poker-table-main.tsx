@@ -27,7 +27,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const store = useStores()
   const navigation = useNavigation()
   const _visible = store.isAppReady && !store.PokerTables.areAllTablesReady
-  const _animationDuration = store.PokerTables.openTablesCount === 1 && !store.PokerTables.areAllTablesReady ? 0 : 200
+  const _animationDuration = store.PokerTables.hasOpenTables && !store.PokerTables.areAllTablesReady ? 0 : 200
 
   const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
   const toggleStats = () => store.PokerModals.setShowGameStats({ isVisible: true })
