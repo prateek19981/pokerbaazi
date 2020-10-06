@@ -115,7 +115,7 @@ export const ListItem: React.FunctionComponent<ListItemProps> = (
               styles.RegistrationTextContainer,
               { backgroundColor: Presets[preset].backgroundColor },
             ]}
-          >ii
+          >
             <Text style={styles.RegistrationText}>{Presets[preset].registrationAvailability}</Text>
             <View style={styles.ArrowWrapper}>
               <View
