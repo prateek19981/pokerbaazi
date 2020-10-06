@@ -10,6 +10,7 @@ export const chipHeight = 20 * Device.tableScale
 export const imageSize = 16 * Device.tableScale
 export const chipWidth = 64 * Device.tableScale
 export const textWidth = chipWidth - imageSize
+const zIndex = 5
 
 export const styles = StyleSheet.create({
   TextTotalPot: {
@@ -30,7 +31,8 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
     borderRadius: chipHeight / 2,
     height: chipHeight,
-    alignItems: 'center'
+    alignItems: 'center',
+    zIndex,
   },
   ChipContainer: {
     borderRadius: chipHeight / 2,
@@ -72,8 +74,7 @@ export const styles = StyleSheet.create({
     borderRadius: imageSize / 2,
     width: imageSize,
     height: imageSize,
-    // marginTop: 2,
-    // marginLeft: 2,
+    zIndex,
     alignItems: 'center'
   }
 })
