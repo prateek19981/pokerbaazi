@@ -8,6 +8,7 @@ export const MAX_OPEN_TABLES = 3
 const pokerTableMainProps = {
   activeTable: types.maybe(types.reference(PokerTableViewModel)),
   openTables: types.array(PokerTableViewModel),
+  isBlockerVisible: true,
 }
 
 const pokerTableMainActions = self => {
@@ -33,11 +34,11 @@ const pokerTableMainActions = self => {
     self.env.lobbyConnector.getUserOpenTableList(1)
   }
 
-  const checkTableConnections = flow(function*() {
+  const checkTableConnections = flow(function* () {
     self.openTables.forEach(async table => table.initialize())
   })
 
-  const openTable = flow(function*(tableInfo: any) {
+  const openTable = flow(function* (tableInfo: any) {
     const existingTable = self.openTables.find(table => table.roomId === tableInfo.roomId)
     if (existingTable) return existingTable
     if (self.canJoinTables) {
@@ -49,7 +50,8 @@ const pokerTableMainActions = self => {
     return null
   })
 
-  const joinTable = flow(function*() {
+  const joinTable = flow(function* () {
+    self.isBlockerVisible = false
     if (self.canJoinTables) {
       const similarTableInfo = yield self.env.lobbyConnector.getSimilarTable(
         self.openTables[self.openTables.length - 1],
@@ -58,13 +60,15 @@ const pokerTableMainActions = self => {
         const similarTable = PokerTableViewModel.create(similarTableInfo)
         self.openTables.push(similarTable)
         self.activeTable = similarTable
+        self.isBlockerVisible = true
         return similarTable
       }
     }
+    self.isBlockerVisible = true
     return null
   })
 
-  const exitTable = flow(function*() {
+  const exitTable = flow(function* () {
     // console.log('self.openTables.length: ', self.openTables.length)
     // console.log('self.activeTable: ', self.activeTable && self.activeTable.id)
     const table = self.activeTable
@@ -87,12 +91,13 @@ const pokerTableMainActions = self => {
   })
 
   // Is called upon logout and eject from AuthStore.
-  const removeGameTables = flow(function*() {
+  const removeGameTables = flow(function* () {
     if (self.openTables.length) {
       for (let i = 0; i < self.openTables.length; i++) {
         yield self.openTables[i].removeConnection()
       }
       detach(self.openTables)
+      self.activeTable = undefined
     }
   })
 
@@ -124,7 +129,7 @@ const pokerTableMainViews = self => ({
     self.openTables.forEach((table: any) => {
       allTablesReady = allTablesReady && table.isTableReady
     })
-    return allTablesReady
+    return allTablesReady && self.isBlockerVisible
   },
   get canJoinTables() {
     return self.openTables.length < MAX_OPEN_TABLES

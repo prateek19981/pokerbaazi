@@ -101,6 +101,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
               onActiveScreenChange={onActiveScreenChange}
             />
           )}
+          swipeEnabled={store.PokerTables.areAllTablesReady}
         >
           {store.PokerTables.openTables.map((table, index) => (
             <Tab.Screen key={table.id} name={table.id}>
