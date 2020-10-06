@@ -2,11 +2,14 @@ import { Audio } from 'expo-av'
 import { Asset } from 'expo-asset'
 import Sound from 'react-native-sound'
 import config from '@config'
+import { Device } from './device'
 
 const assets: { [name: string]: Promise<void> | Asset } = {}
 const sounds: Audio.Sound[] = []
 
 const loadSound = async (id: string, source?: string | number): Promise<void | Asset> => {
+  if (Device.isAndroid && config.IS_DEV)
+    return null
   if (assets[id]) {
     return assets[id]
   }
@@ -20,6 +23,8 @@ const loadSound = async (id: string, source?: string | number): Promise<void | A
 }
 
 const unloadSounds = async () => {
+  if (Device.isAndroid && config.IS_DEV)
+    return null
   const ids = Object.keys(assets)
   await Promise.all(
     sounds.map((sound) => sound.unloadAsync())
@@ -34,11 +39,15 @@ const unloadSounds = async () => {
 }
 
 const loadSounds = async (sounds: { [sound: string]: string | number }) => {
+  if (Device.isAndroid && config.IS_DEV)
+    return null
   const keys = Object.keys(sounds)
   await Promise.all(keys.map(id => loadSound(id, sounds[id])))
 }
 
 const playSound = async (id: string): Promise<Audio.Sound | Sound | void> => {
+  if (Device.isAndroid && config.IS_DEV)
+    return null
   try {
     if (assets[id]) {
       if (config.IS_DEV) {
@@ -66,6 +75,8 @@ const playSound = async (id: string): Promise<Audio.Sound | Sound | void> => {
 }
 
 export const initSounds = async () => {
+  if (Device.isAndroid && config.IS_DEV)
+    return null
   await loadSounds({
     flop: require('../screens/poker-table-view/assets/sound-flop.mp3'),
     turn: require('../screens/poker-table-view/assets/sound-turn.mp3'),
