@@ -120,7 +120,7 @@ export const HomeTourneysDetailsModel = types
     const setRegStatus = data => {
       self.isRegistered = data.isRegistered
       self.isRegistrationDone = false
-      self.tourneyStatus = 2
+      self.tourneyStatus = self.tourneyStatus === 1 ? 2 : self.tourneyStatus === 8 ? 0 : 1
     }
 
     const afterCreate = () => {

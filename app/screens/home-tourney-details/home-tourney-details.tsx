@@ -71,9 +71,9 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     )
 
     switch (status) {
-      case 10:
+      case 4:
       case 11:
-      case 3: {
+      case 9: {
         connector.once('observeTable', tableInfo => {
           navigation.navigate('TableNavigator', { tableInfo })
         })
