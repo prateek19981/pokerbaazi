@@ -3,7 +3,6 @@ import { withEnvironment } from '../extensions/with-environment'
 import { TourneyConnector } from '@services'
 import { getGameVariant } from '../../utils/game'
 import { Alert } from 'react-native'
-// import { Tourneys } from '../tourneys'
 
 const initialState = {
   isLoading: false,
@@ -111,10 +110,7 @@ export const HomeTourneysDetailsModel = types
           self[key] = data[key]
         })
 
-      if (self.isUserRegistered && self.tourneyStatus === 3) self.tourneyStatus = 10
-      else if (self.isUserRegistered && self.tourneyStatus === 8) self.tourneyStatus = 11
-      else if (self.isUserRegistered && self.tourneyStatus === 1) self.tourneyStatus = 12
-      if ([10, 11, 12].includes(self.tourneyStatus)) self.isRegistered = true
+      self.isRegistered = self.isUserRegistered
       self.isLoading = false
     },
   }))
@@ -124,7 +120,7 @@ export const HomeTourneysDetailsModel = types
     const setRegStatus = data => {
       self.isRegistered = data.isRegistered
       self.isRegistrationDone = false
-      self.tourneyStatus = self.tourneyStatus === 1 ? 12 : self.tourneyStatus === 8 ? 11 : 1
+      self.tourneyStatus = self.tourneyStatus === 1 ? 2 : self.tourneyStatus === 8 ? 0 : 1
     }
 
     const afterCreate = () => {
