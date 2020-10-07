@@ -126,8 +126,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       points.shiftPoint(0, points.dealer[0])
       points.shiftPoint(0, points.dealer[1])
 
-      table.attachEventHandler(onTableEvent)
-
       table.setDomReady(true)
 
       // testsCase.addCallBack(onTableEvent)
@@ -137,7 +135,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   useEffect(() => {
     if (isTableReady && !shouldQueueEvents) {
       // requestAnimationFrame(() => table.executeEventQueue())
+      table.attachEventHandler(onTableEvent)
       table.executeEventQueue()
+    } else {
+      table.cleanEventHandler()
     }
   }, [isTableReady, shouldQueueEvents])
 
