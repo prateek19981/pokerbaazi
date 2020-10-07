@@ -288,9 +288,11 @@ const pokerTableViewActions = self => {
     }
   }
 
-  const removeConnection = flow(function*() {
+  const removeConnection = flow(function*(quitTable = false) {
     if (self.connector) {
-      yield self.quit()
+      if (quitTable) {
+        yield self.quit()
+      }
       self.connector.removeAllListeners()
       // self.disconnectGameSocket()
       self.env.lobbyConnector.removeTableConnector(self.connector)
@@ -386,6 +388,13 @@ const pokerTableViewActions = self => {
 const pokerTableViews = self => ({
 
   get connector(): TableConnector {
+    console.log(
+      'self.roomId', self.roomId,
+      'self.tournamentId', self.tournamentId,
+      'self.serverId', self.serverId,
+      'self.lobbyId', self.lobbyId,
+      'self.serverURL', self.serverURL,
+    )
     return self.env.lobbyConnector.getTableConnector(
       self.roomId,
       self.tournamentId,
@@ -400,6 +409,7 @@ const pokerTableViews = self => ({
   },
 
   get isTableReady() {
+    console.log(self.isConnected, self.isInitialized, self.isDomReady)
     return self.isConnected && self.isInitialized && self.isDomReady
   },
 
