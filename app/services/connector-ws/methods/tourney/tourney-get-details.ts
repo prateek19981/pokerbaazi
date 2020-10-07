@@ -9,10 +9,11 @@ import { TourneyConnector } from '../../connector'
  */
 
 function getTourneyStatus(type, coinType, isLateReg, status, joinNow) {
-
   if (status === 5 || status === 6) return 0
-  if (type === 1) {
-    if (isLateReg) return 8
+
+  if (type === 1 && status === 8) {
+    return 8
+  } else if (type === 1) {
     return type
   } else if (type === 3) {
     if (coinType === 8) return 5
@@ -63,13 +64,14 @@ function MainTourneyDetailsResponseHandler(response) {
   res.regStartTime = MainTourneyDetails.regStartTime
   res.tourneyStartTime = MainTourneyDetails.tournmentStartTime
   res.lateRegEndLevel = MainTourneyDetails.lateRegEndLevel
-  res.tourneyStatus = getTourneyStatus(data.registerType, MainTourneyDetails.tournmentCoinType, data.lateRegAvailable, MainTourneyDetails.tournmentStatus)
+  res.tourneyStatus = getTourneyStatus(data.registerType, MainTourneyDetails.tournmentCoinType, data.lateRegAvailable, MainTourneyDetails.tournmentStatus, data.joinNow)
   res.smallestStake = +MainTourneyDetails.smallestStake
   res.largestStake = +MainTourneyDetails.largestStake
   res.nextLevel = MainTourneyDetails.nextLevel
   res.entrants = MainTourneyDetails.tournmentRegPlayerCount
   res.tourneyName = MainTourneyDetails.tournmentName
   res.isBounty = !!Number(MainTourneyDetails.bountyTournament)
+  res.lateRegAvailable = data.lateRegAvailable
 
   MainTourneyDetails.nextLevelIn && (res.nextLevelIn = MainTourneyDetails.nextLevelIn)
 
