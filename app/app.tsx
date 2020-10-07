@@ -18,6 +18,7 @@ import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-c
 import { ThemeProvider } from 'react-native-elements'
 import {
   Device,
+  initVideo,
   initImages,
   initSounds,
   setRootNavigation,
@@ -42,8 +43,6 @@ import { type } from 'ramda'
 
 enableScreens()
 
-// See https://github.com/expo/expo/issues/10263
-//
 ;(async () => await SplashScreen.preventAutoHideAsync())()
 
 LogBox.ignoreLogs([
@@ -93,6 +92,7 @@ const App: React.FunctionComponent = observer(() => {
       await initIcons()
       await initSounds()
       await initImages()
+      await initVideo()
       await initTheme(setRootTheme)
       await initStore(setRootStore)
     })()
