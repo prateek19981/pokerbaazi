@@ -2,8 +2,10 @@ import { TourneyConnector } from '../../connector'
 
 function MainTourneyDetailsResponseHandler(response) {
   if (!response) return {}
+
   const res: any = {}
   const data = response.classObj
+
   res.prizeList = data.tournamentPriceList.map(ele => ({
     label: ele.lable,
     visible: ele.visible === 'true',
@@ -98,6 +100,7 @@ function MainTourneyDetailsResponseHandler(response) {
   }
 
   res.isUserRegistered = data.isRegisteredUser === 'true'
+
   return res
 }
 

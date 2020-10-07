@@ -110,7 +110,7 @@ export const authActions = self => {
           self.isLoggedIn = true
           self.autoLogout = false
           self.rootStore.PokerTables.attachDataListeners()
-          self.rootStore.PokerTables.getUserOpenTableList()
+          yield self.rootStore.PokerTables.getUserOpenTableList()
         }
       } else self.setLoginError('Login failed! Please try later.')
     } catch (err) {

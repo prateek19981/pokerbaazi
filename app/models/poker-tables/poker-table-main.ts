@@ -32,9 +32,9 @@ const pokerTableMainActions = self => {
     }
   }
 
-  const getUserOpenTableList = () => {
-    self.env.lobbyConnector.getUserOpenTableList(1)
-  }
+  const getUserOpenTableList = flow(function*() {
+    yield self.env.lobbyConnector.getUserOpenTableList(1)
+  })
 
   const checkTableConnections = flow(function* () {
     self.openTables.forEach(async table => table.initialize())
