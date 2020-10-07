@@ -38,11 +38,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     })
   }
 
-  const handleJoinTable = async () => {
-    store.PokerTables.setIsBlockerVisible(false)
+  const onJoinSimilarPress = async () => {
+    store.PokerTables.setSimilarTableReady(false)
   }
 
-  const handleJoinSimilar = async () => {
+  const handleJoinTable = async () => {
     const table = await store.PokerTables.joinTable()
     if (table) {
       requestAnimationFrame(() => {
@@ -84,7 +84,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         message={'Initializing game table...'}
         animationDuration={_animationDuration}
         visible={_visible}
-        onLoaderShow={!store.PokerTables.isSimilarTableReady && handleJoinSimilar}
+        onLoaderShow={!store.PokerTables.isSimilarTableReady && handleJoinTable}
       />
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
@@ -102,7 +102,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             <PokerTableTabs
               {...props}
               handleOpenTable={handleOpenTable}
-              handleJoinSimilarTable={handleJoinTable}
+              handleJoinSimilarTable={onJoinSimilarPress}
               onActiveScreenChange={onActiveScreenChange}
             />
           )}

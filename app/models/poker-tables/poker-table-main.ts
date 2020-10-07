@@ -51,7 +51,6 @@ const pokerTableMainActions = self => {
   })
 
   const joinTable = flow(function* () {
-    self.isSimilarTableReady = false
     if (self.canJoinTables) {
       const similarTableInfo = yield self.env.lobbyConnector.getSimilarTable(
         self.openTables[self.openTables.length - 1],
@@ -101,7 +100,7 @@ const pokerTableMainActions = self => {
     }
   })
 
-  const setIsBlockerVisible = (visible) => {
+  const setSimilarTableReady = (visible) => {
     self.isSimilarTableReady = visible
   }
 
@@ -124,7 +123,7 @@ const pokerTableMainActions = self => {
     setActiveTable,
     getActiveTable,
     removeGameTables,
-    setIsBlockerVisible
+    setSimilarTableReady
   }
 }
 
