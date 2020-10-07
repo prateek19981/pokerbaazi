@@ -26,6 +26,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     contentContainerStyle,
     onModalOpening,
     onModalClosing,
+    onModalShow,
     onModalHide,
     onBackdropPress,
   } = props
@@ -62,17 +63,21 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     scale.setValue(horizontal ? 1 : 0.5)
     setShowModal(true)
 
-    Animated.spring(scale, {
-      toValue: 1,
-      friction: 4,
-      useNativeDriver: true,
-    }).start()
+    Animated.parallel([
+      Animated.spring(scale, {
+        toValue: 1,
+        friction: 4,
+        useNativeDriver: true,
+      }),
+      Animated.spring(horizontal ? gestureX : gestureY, {
+        toValue: 1.5,
+        friction: 4,
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
+      onModalShow && onModalShow()
+    })
 
-    Animated.spring(horizontal ? gestureX : gestureY, {
-      toValue: 1.5,
-      friction: 4,
-      useNativeDriver: true,
-    }).start()
   }, [animationDuration, fadeInDuration, gestureX, gestureY, horizontal, scale])
 
   const close = useCallback(() => {
@@ -112,9 +117,10 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   }, [close, isVisible, onModalClosing, onModalOpening, open])
 
   return (
-    <Animated.View style={[styles.Container, { opacity, transform: [{ scale }] }]} pointerEvents={!isVisible ? 'none' : 'box-none'}>
+    <Animated.View style={[styles.Container, { opacity, transform: [{ scale }] }]}
+      pointerEvents={!isVisible ? 'none' : 'box-none'}>
       <TouchableWithoutFeedback onPress={onBackdropPress || null}>
-        <View style={[styles.ModalBackground, { backgroundColor: backdropColor }]} />
+        <View style={[styles.ModalBackground, { backgroundColor: backdropColor }]}/>
       </TouchableWithoutFeedback>
       <View style={[styles.SubContainer, containerStyle]} pointerEvents={'box-none'}>
         <PanGestureHandler
@@ -127,7 +133,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
               animatedContainerStyle,
             ]}
           >
-            {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
+            {showHeader ? <View style={styles.CloseButtonContainer}/> : null}
             <View
               style={[
                 {
