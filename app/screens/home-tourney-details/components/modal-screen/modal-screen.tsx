@@ -18,7 +18,7 @@ export interface ModalScreenProps {
         tournamentId: number
         serverId: string
         gameType: number
-        serverUrl: string
+        serverURL: string
         name: string
       }
     }
