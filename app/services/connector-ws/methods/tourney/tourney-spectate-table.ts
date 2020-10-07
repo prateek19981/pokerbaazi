@@ -17,7 +17,6 @@ async function spectateTable(this: TourneyConnector, tableId, gameType) {
   }
 
   const response = await this._socket.emitAsync('request', request)
-  this.emit('tourneyObserveTableResponse', response)
 
   if (response && response.classObj) {
     const table = response.classObj

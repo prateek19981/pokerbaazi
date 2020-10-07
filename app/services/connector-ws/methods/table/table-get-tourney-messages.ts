@@ -7,6 +7,7 @@ const getTourneyMessage = data => {
       message: data.message,
       windowType: data.windowType,
       modalType: data.messageId,
+      hideModal: data.hide,
     },
   }
 }

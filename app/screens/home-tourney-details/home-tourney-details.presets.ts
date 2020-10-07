@@ -5,24 +5,33 @@ export default {
     title: 'Register',
     backgroundColor: colors.palette.blue04,
   },
-  3: {
-    title: 'Observe Table',
+  2: {
+    title: 'Unregister',
+    backgroundColor: colors.palette.green0F,
+  },
+  4: {
+    title: 'Join My Table',
     backgroundColor: colors.palette.redC5,
+  },
+  5: {
+    title: 'Tickets not available',
+    backgroundColor: colors.palette.redC5,
+  },
+  6: {
+    title: 'Buy Chips',
+    backgroundColor: colors.palette.green0F,
   },
   8: {
     title: 'Late Reg',
     backgroundColor: colors.palette.green0F,
   },
-  10: {
-    title: 'Join My Table',
+  9: {
+    title: 'Observe Table',
     backgroundColor: colors.palette.redC5,
   },
   11: {
     title: 'Join My Table',
     backgroundColor: colors.palette.green0F,
   },
-  12: {
-    title: 'Unregister',
-    backgroundColor: colors.palette.green0F,
-  },
+
 }
