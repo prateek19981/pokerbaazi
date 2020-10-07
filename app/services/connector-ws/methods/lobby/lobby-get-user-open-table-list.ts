@@ -25,7 +25,7 @@ const userOpenTableListHandler = response => {
       serverId: +table.serverId,
       lobbyId: table.lobbyId,
       gameType: table.gameType,
-      serverUrl: table.serverURL,
+      serverURL: table.serverURL,
     }))
   }
   if (!response) return null

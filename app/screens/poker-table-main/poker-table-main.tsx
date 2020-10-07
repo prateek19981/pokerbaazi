@@ -38,6 +38,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     })
   }
 
+  const onJoinSimilarPress = async () => {
+    store.PokerTables.setSimilarTableReady(false)
+  }
+
   const handleJoinTable = async () => {
     const table = await store.PokerTables.joinTable()
     if (table) {
@@ -74,20 +78,21 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   return (
     <View style={styles.Container}>
-      <StatusBar hidden={true} />
+      <StatusBar hidden={true}/>
 
       <LobbyReconnectingLoader
         message={'Initializing game table...'}
         animationDuration={_animationDuration}
         visible={_visible}
+        onLoaderShow={!store.PokerTables.isSimilarTableReady && handleJoinTable}
       />
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
-        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
+        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF}/>
       </TouchableOpacity>
 
       <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={() => toggleStats()}>
-        <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+        <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF}/>
       </TouchableOpacity>
 
       {store.PokerTables.hasOpenTables && (
@@ -97,7 +102,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             <PokerTableTabs
               {...props}
               handleOpenTable={handleOpenTable}
-              handleJoinSimilarTable={handleJoinTable}
+              handleJoinSimilarTable={onJoinSimilarPress}
               onActiveScreenChange={onActiveScreenChange}
             />
           )}
@@ -105,17 +110,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         >
           {store.PokerTables.openTables.map((table, index) => (
             <Tab.Screen key={table.id} name={table.id}>
-              {() => <PokerTableView table={table} />}
+              {() => <PokerTableView table={table}/>}
             </Tab.Screen>
           ))}
         </Tab.Navigator>
       )}
 
-      <PokerModalBuyIn />
-      <PokerModalOpponent />
-      <PokerModalGameTableStats />
-      <PokerModalSettings />
-      <PokerModalTopup />
+      <PokerModalBuyIn/>
+      <PokerModalOpponent/>
+      <PokerModalGameTableStats/>
+      <PokerModalSettings/>
+      <PokerModalTopup/>
     </View>
   )
 })
