@@ -49,7 +49,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     bump
   } = props
   const anim = useMemo(() => {
-    
+
     const isVisible = Animated.multiply(Animated.multiply(visibleAll, visible), invert(status.Reserved))
     const opacity = isVisible.interpolate({
       inputRange: [0, 0.01, 1],
