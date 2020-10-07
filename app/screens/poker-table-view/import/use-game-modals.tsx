@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef } from 'react'
 import { useStores } from '@models'
 
 import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-modal-player-action'
@@ -159,6 +159,14 @@ export const useGameModals = function(table, isDomReady) {
     currentStatus.playersCount = Object.keys(seatInfoDataList).length
   }, [seatInfoDataList])
 
+  const removeListeners = useCallback(() => {
+    connector && connector
+      .removeListener('showSpinner', userActionDataListener)
+      .removeListener('winnerInfo', onWinnerInfo)
+      .removeListener('showRebuy', showCommonModal)
+      .removeListener('advancePlayerAction', showAdvanceActions)
+      .removeListener('lastUserTurnDetails', updateCurrentStatus)
+  }, [connector])
   useEffect(() => {
     if (isConnected && isInitialized && connector) {
       connector
@@ -167,17 +175,14 @@ export const useGameModals = function(table, isDomReady) {
         .on('showRebuy', showCommonModal)
         .on('advancePlayerAction', showAdvanceActions)
         .on('lastUserTurnDetails', updateCurrentStatus)
+    } else {
+      removeListeners()
     }
   }, [isConnected, isInitialized, connector])
 
   useEffect(() => {
     return () => {
-      connector && connector
-        .removeListener('showSpinner', userActionDataListener)
-        .removeListener('winnerInfo', onWinnerInfo)
-        .removeListener('showRebuy', showCommonModal)
-        .removeListener('advancePlayerAction', showAdvanceActions)
-        .removeListener('lastUserTurnDetails', updateCurrentStatus)
+      removeListeners()
     }
   }, [])
 
