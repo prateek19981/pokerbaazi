@@ -144,7 +144,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       const nextIndex = index + 1 >= statuses.length ? 0 : index + 1
       const status = statuses[nextIndex]
       playerImageRef.current.status(time, seatId, status)
-      playerBadgeRef.current.status(time, 1, status)
+      playerBadgeRef.current.status(time, seatId, status)
 
       const turn = status === 'fold' ? 'fold' : 'none'
       playerBadgeRef.current.turn(time, seatId, turn)
@@ -575,7 +575,13 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               title="Highlight"
               titleStyle={styles.TableButtonTitle}
               buttonStyle={styles.Button}
-              onPress={() => cardsBetRef.current.highlight(0, cardsArr.slice(3, 5))}
+              onPress={() => cardsBetRef.current.highlight(0, [
+                '3S',
+                // '4S',
+                'QH',
+                'AH',
+                '8H'
+              ])}
               containerStyle={styles.ButtonContainer}
             />
             <Button

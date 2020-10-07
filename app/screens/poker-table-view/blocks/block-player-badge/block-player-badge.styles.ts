@@ -28,13 +28,14 @@ export const styles = StyleSheet.create({
     width: containerWidth,
     borderRadius: 4 * Device.tableScale,
     opacity: 1,
+    borderWidth: 0.5 * Device.tableScale,
+    borderColor: colors.palette.grey70,
+    zIndex: 3,
   },
 
   BadgeContainer: {
     alignItems: 'center',
     justifyContent: 'center',
-    borderColor: colors.palette.grey70,
-    borderWidth: 0.5 * Device.tableScale,
     zIndex: 3,
   },
 
