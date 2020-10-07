@@ -329,7 +329,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       const cardsCount = seatIndices.length * cards
       const duration = DEALING_DURATION * cardsCount
       dealingStatus.current = 1
-      visibleCount.setValue(cardsCount)
+      visibleCount.setValue(cardsCount === 0 ? 1 : cardsCount)
       visibleToggle.setValue(1)
       seatIndices.sort().forEach((seat, index) => {
         seats[seat] && seats[seat].visible.setValue(1)
