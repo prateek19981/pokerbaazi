@@ -114,6 +114,7 @@ export const HomeTourneysDetailsModel = types
       if (self.isUserRegistered && self.tourneyStatus === 3) self.tourneyStatus = 10
       else if (self.isUserRegistered && self.tourneyStatus === 8) self.tourneyStatus = 11
       else if (self.isUserRegistered && self.tourneyStatus === 1) self.tourneyStatus = 12
+      if ([10, 11, 12].includes(self.tourneyStatus)) self.isRegistered = true
       self.isLoading = false
     },
   }))
@@ -123,6 +124,7 @@ export const HomeTourneysDetailsModel = types
     const setRegStatus = data => {
       self.isRegistered = data.isRegistered
       self.isRegistrationDone = false
+      self.tourneyStatus = data.isRegistered ? 12 : self.tourneyStatus === 8 ? 12 : 1
     }
 
     const afterCreate = () => {
@@ -144,7 +146,6 @@ export const HomeTourneysDetailsModel = types
         self.env.lobbyConnector && self.env.lobbyConnector.removeTourneyConnector(tourneyConnector)
       }
 
-      self.isLoading = true
       tourneyConnector.once('tournamentStakeDetails', stakeDetailsListener)
       tourneyConnector.once('MainTourneyDetailsResponse', mainTourneyDetailsListener)
       yield tourneyConnector.getSocket()
@@ -159,7 +160,7 @@ export const HomeTourneysDetailsModel = types
       self.isRegistrationDone = true
 
       const tourneyRegListener = data => {
-        setRegStatus(data)
+        self.setRegStatus(data)
       }
 
       tourneyConnector.once('tourneyRegStatus', tourneyRegListener)

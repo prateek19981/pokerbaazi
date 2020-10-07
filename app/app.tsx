@@ -28,7 +28,7 @@ import {
 import { initFonts, initIcons, initTheme } from '@theme'
 import { AppNavigator, canExit } from '@navigation'
 import { initStore, RootStore, RootStoreProvider, useStores } from '@models'
-// import * as SplashScreen from 'expo-splash-screen'
+import * as SplashScreen from 'expo-splash-screen'
 import { AppUpdate } from '@screens'
 
 // This puts screens in a native ViewController or Activity. If you want fully native
@@ -44,7 +44,7 @@ enableScreens()
 
 // See https://github.com/expo/expo/issues/10263
 //
-// ;(async () => await SplashScreen.preventAutoHideAsync())()
+;(async () => await SplashScreen.preventAutoHideAsync())()
 
 LogBox.ignoreLogs([
   'componentWillMount is deprecated',
@@ -118,8 +118,8 @@ const App: React.FunctionComponent = observer(() => {
   // In the meantime, don't render anything. This will be the background
   // color set in native by rootView's background color. You can replace
   // with your own loading component if you wish.
-  if (!rootTheme || !rootStore || !rootStore.isSessionVerified) return null
 
+  if (!rootTheme || !rootStore || !rootStore.isSessionVerified) return null
   // On Android we use immersive mode, where action bar won't show. Veriable
   // initialWindowMetrics knows nothing about immersive mode and still thinks
   // action bar is there. So, we help it improve.

@@ -47,19 +47,20 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
   }
 
   const register = async () => {
-    const action = isRegistered ? 'REGISTER' : 'UNREGISTER'
-    unsubscribe.current = await setTourneyRegistration(action, route.params.item.tournamentId, getServerId(route.params.item.serverId), route.params.item.gameType, route.params.item.serverUrl)
-
+    const action = isRegistered ? 'UNREGISTER' : 'REGISTER'
+    unsubscribe.current = await setTourneyRegistration(action, route.params.item.tournamentId, getServerId(route.params.item.serverId), route.params.item.gameType, route.params.item.serverURL)
+    close()
   }
-  useEffect(() => {
-    if (!store.HomeTourneysDetails.isRegistrationDone) {
-      if (!store.HomeTourneysDetails.isRegistered) {
-        Alert.alert('Registration failed')
-      } else {
-        close()
-      }
-    }
-  }, [store.HomeTourneysDetails.isRegistrationDone])
+
+  // useEffect(() => {
+  //   if (!store.HomeTourneysDetails.isRegistrationDone) {
+  //     if (!store.HomeTourneysDetails.isRegistered)) {
+  //       Alert.alert('Registration failed')
+  //     } else {
+  //       close()
+  //     }
+  //   }
+  // }, [store.HomeTourneysDetails.isRegistrationDone])
 
   useEffect(() => {
     unsubscribe.current && unsubscribe.current()
@@ -76,7 +77,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
       <View style={styles.ModalContainer}>
         <View style={styles.TitleContainer}>
           <Text style={styles.TitleText}>
-            {isBalance ? 'Are you sure you want to register?' : 'Insufficient balance'}
+            {isBalance ? isRegistered ? 'Are you sure you want to Unregister?' : 'Are you sure you want to register?' : 'Insufficient balance'}
           </Text>
         </View>
         <View style={styles.ContentContainer}>
@@ -84,7 +85,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
             <View style={styles.BuyInContainer}>
               <View style={styles.BuyInRow}>
                 <Image style={styles.TableRoundButton} source={buyInSource}/>
-                <Text style={styles.AmountText}>{buyIn}K</Text>
+                <Text style={styles.AmountText}>{buyIn}</Text>
               </View>
               <Text style={[styles.StaticText, { marginLeft: 11 }]}>Buy in</Text>
             </View>
@@ -92,13 +93,13 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
             <View style={styles.BalanceContainer}>
               <View style={styles.BalanceRow}>
                 <Image style={styles.TableRoundButton} source={buyInSource}/>
-                <Text style={styles.AmountText}>{balance}K</Text>
+                <Text style={styles.AmountText}>{balance}</Text>
               </View>
               <Text style={[styles.StaticText, { marginRight: 11 }]}>Balance</Text>
             </View>
           </View>
           <TouchableOpacity onPress={isBalance ? register : close} style={styles.Button}>
-            <Text style={styles.ButtonText}> {isBalance ? 'REGISTER' : 'ADD CASH'} </Text>
+            <Text style={styles.ButtonText}> {isBalance ? isRegistered ? 'UNREGISTER' : 'REGISTER' : 'ADD CASH'} </Text>
           </TouchableOpacity>
         </View>
         <SafeAreaView edges={Device.isIOS ? ['bottom'] : []}/>
