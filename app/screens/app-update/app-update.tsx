@@ -130,7 +130,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const checkForUpdate = useCallback(async () => {
     try {
       const info = await update.checkForUpdate()
-      !config.IS_DEV && await SplashScreen.hideAsync()
+      await SplashScreen.hideAsync()
       if (info) {
         setInfo(info)
         startFadeIn()

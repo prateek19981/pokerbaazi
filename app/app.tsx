@@ -45,7 +45,7 @@ enableScreens()
 
 // See https://github.com/expo/expo/issues/10263
 //
-;(async () => !config.IS_DEV && await SplashScreen.preventAutoHideAsync())()
+;(async () => await SplashScreen.preventAutoHideAsync())()
 
 LogBox.ignoreLogs([
   'componentWillMount is deprecated',
