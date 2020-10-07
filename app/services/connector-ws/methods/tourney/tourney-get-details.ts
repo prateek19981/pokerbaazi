@@ -8,8 +8,8 @@ import { TourneyConnector } from '../../connector'
  * @param isLateReg = Late registration available or not
  */
 
-function getTourneyStatus(type, coinType, isLateReg, status) {
-  console.log('isLateReg', isLateReg, type)
+function getTourneyStatus(type, coinType, isLateReg, status, joinNow) {
+
   if (status === 5 || status === 6) return 0
   if (type === 1) {
     if (isLateReg) return 8
@@ -18,8 +18,11 @@ function getTourneyStatus(type, coinType, isLateReg, status) {
     if (coinType === 8) return 5
     else return 6
   } else if (type === 4) {
-    if (isLateReg === 1) return 11
-    return type
+    if (joinNow) {
+      if (isLateReg === 1) return 11
+      return type
+    }
+    return 0
   } else if (type === 0) {
     return 9
   } else if (type === 2) return type
