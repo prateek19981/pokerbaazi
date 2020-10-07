@@ -49,7 +49,9 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     bump
   } = props
   const anim = useMemo(() => {
-    const isVisible = Animated.multiply(visibleAll, visible).interpolate({
+    
+    const isVisible = Animated.multiply(Animated.multiply(visibleAll, visible), invert(status.Reserved))
+    const opacity = isVisible.interpolate({
       inputRange: [0, 0.01, 1],
       outputRange: [0, 0.05, 1],
     })
@@ -71,7 +73,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
       avatar: ({
         transform,
         opacity: Animated.multiply(
-          isVisible,
+          opacity,
           Animated.multiply(isAction, status.sitOut).interpolate({
             inputRange: [0, 1],
             outputRange: [1, 0.5],
@@ -80,14 +82,14 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         ),
       } as unknown) as ImageStyle,
       background: {
-        opacity: isVisible.interpolate({
+        opacity: opacity.interpolate({
           inputRange: [0, 0.01, 1],
           outputRange: [0, 0.05, 1],
         }),
         transform: [
           ...transform,
           {
-            scale: isVisible.interpolate({
+            scale: opacity.interpolate({
               inputRange: [0, 1],
               outputRange: [scaleAvatar, 1],
             }),
@@ -95,13 +97,17 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         ],
       },
       cross: {
-        opacity: invert(isVisible),
+        opacity: invert(opacity),
+        transform,
+      },
+      reserved: {
+        opacity: status.Reserved,
         transform,
       },
       blackout: {
         transform,
         opacity: Animated.multiply(
-          Animated.multiply(visibleAction, visible),
+          Animated.multiply(Animated.multiply(visibleAction, visible), invert(status.Reserved)),
           Object.values(status)
             .reduce((prev, c) => (prev ? Animated.add(prev, c) : c), null)
             // @ts-ignore
@@ -123,9 +129,14 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
   ------------------------ */
   const crossImage = useMemo(
     () => (
-      <Animated.View style={[styles.Cross, anim.cross]}>
-        <Icon name={'addition'} size={18} color={colors.palette.whiteFF} />
-      </Animated.View>
+      <>
+        <Animated.View style={[styles.Cross, anim.cross]}>
+          <Icon name={'addition'} size={18} color={colors.palette.whiteFF} />
+        </Animated.View>
+        <Animated.View style={[styles.Cross, anim.reserved]}>
+          <Icon name={'hourglass'} size={18} color={colors.palette.whiteFF} />
+        </Animated.View>
+      </>
     ),
     [anim.cross],
   )
@@ -202,7 +213,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       const status = {
         sitOut: new Animated.Value(0),
         fold: new Animated.Value(0),
-        // Reserved: new Animated.Value(0),
+        Reserved: new Animated.Value(0),
       }
       return { point, visible, status, bump, statusName: 'none' }
     }), [points])
