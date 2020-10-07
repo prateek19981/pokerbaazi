@@ -56,7 +56,7 @@ export const ParentTourneyModel = types.model('ParentTourney').props({
 
 export const TourneyPlayerEntryModel = types.model('TourneyPlayerEntry').props({
   rank: types.maybeNull(types.number),
-  userName: types.maybe(types.string),
+  userName: types.maybeNull(types.string),
   walletAmount: types.maybeNull(types.number),
   bountyAmount: types.maybeNull(types.number),
 })
