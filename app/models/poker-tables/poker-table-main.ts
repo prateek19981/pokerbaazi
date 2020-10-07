@@ -32,7 +32,7 @@ const pokerTableMainActions = self => {
     }
   }
 
-  const getUserOpenTableList = flow(function*() {
+  const getUserOpenTableList = flow(function* () {
     yield self.env.lobbyConnector.getUserOpenTableList(1)
   })
 
