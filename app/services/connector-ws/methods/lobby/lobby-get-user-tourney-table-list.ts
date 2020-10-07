@@ -1,6 +1,4 @@
 const userTourneyTableListHandler = response => {
-  if (!response) return null
-
   if (response && response.tableDetails) {
     return response.tableDetails.map(table => ({
       id: table.tableId + '',
@@ -13,7 +11,7 @@ const userTourneyTableListHandler = response => {
       serverURL: table.serverURL,
     }))
   }
-  if (!response) return null
+
   return null
 }
 
