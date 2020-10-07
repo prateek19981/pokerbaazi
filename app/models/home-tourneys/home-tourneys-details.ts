@@ -178,15 +178,16 @@ export const HomeTourneysDetailsModel = types
       const table = tables[Math.floor(Math.random() * tables.length)]
       if (table) {
         const response = yield tourneyConnector.spectateTable(table.tableId, 2)
-        const { id: roomId, serverId, tournamentId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = response || {}
+        const { id, roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameId, maxPlayers } = response || {}
         if (maxPlayers && maxPlayers <= 8) {
           tourneyConnector.emit('observeTable', {
+            id,
             roomId,
             serverId,
             tournamentId,
             gameType,
             lobbyId,
-            serverUrl,
+            serverURL,
             gameId,
           })
         } else {
