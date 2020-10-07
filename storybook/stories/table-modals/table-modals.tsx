@@ -34,10 +34,10 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
   const store = useStores()
 
   const authDetails = store.AuthDetails
-  const pokerTable = store.PokerTables.openTables.length && store.PokerTables.getTable(0)
+  const pokerTable = store.PokerTables.openTables.length && store.PokerTables.openTables[0]
   const { roomId, isInitialized, isConnected, isDomReady } = pokerTable || {}
-  const _visible = store.isAppReady && !store.PokerTableMain.areAllTablesReady
-  const _animationDuration = store.PokerTableMain.openTablesCount === 1 && !store.PokerTableMain.areAllTablesReady ? 0 : 200
+  const _visible = store.isAppReady && !store.PokerTables.areAllTablesReady
+  const _animationDuration = store.PokerTables.hasOpenTables && !store.PokerTables.areAllTablesReady ? 0 : 200
 
   const [showBreakPopup, setBreakPopup] = useState(false)
   const [showAddonPopup, setAddonPopup] = useState(false)
@@ -104,7 +104,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
 
   useEffect(() => {
     return async () => {
-      store.PokerTables.removeGameTables()
+      store.PokerTables.removeGameTables(true)
     }
   }, [])
 

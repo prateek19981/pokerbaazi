@@ -25,8 +25,10 @@ const pokerTableMainActions = self => {
       tables.forEach(table => self.openTable(table))
       self.env.lobbyConnector.emit('openGameTables')
     }
-    if (self.env.lobbyConnector.listeners('userTourneyTableList') === 0) {
-      self.env.lobbyConnector.once('userOpenTableList', autoLoadTables).on('userTourneyTableList', autoLoadTables)
+    if (self.env.lobbyConnector.listeners('userOpenTableList').length === 0) {
+      self.env.lobbyConnector
+        .once('userOpenTableList', autoLoadTables)
+        .on('userTourneyTableList', autoLoadTables)
     }
   }
 
@@ -55,7 +57,7 @@ const pokerTableMainActions = self => {
       const similarTableInfo = yield self.env.lobbyConnector.getSimilarTable(
         self.openTables[self.openTables.length - 1],
       )
-      if (similarTableInfo) {
+      if (similarTableInfo && !self.openTables.find(table => table.roomId === similarTableInfo.roomId)) {
         const similarTable = PokerTableViewModel.create(similarTableInfo)
         self.openTables.push(similarTable)
         self.activeTable = similarTable
@@ -71,7 +73,7 @@ const pokerTableMainActions = self => {
     // console.log('self.openTables.length: ', self.openTables.length)
     // console.log('self.activeTable: ', self.activeTable && self.activeTable.id)
     const table = self.activeTable
-    yield table.removeConnection()
+    yield table.removeConnection(true)
 
     const remainingTables = self.openTables.filter(openTable => openTable !== table)
     self.activeTable = remainingTables[remainingTables.length - 1]
@@ -90,10 +92,10 @@ const pokerTableMainActions = self => {
   })
 
   // Is called upon logout and eject from AuthStore.
-  const removeGameTables = flow(function* () {
+  const removeGameTables = flow(function* (quitTable = false) {
     if (self.openTables.length) {
       for (let i = 0; i < self.openTables.length; i++) {
-        yield self.openTables[i].removeConnection()
+        yield self.openTables[i].removeConnection(quitTable)
       }
       detach(self.openTables)
       self.activeTable = undefined

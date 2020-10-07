@@ -218,13 +218,17 @@ const pokerTableViewActions = self => {
   }
 
   const addEventToQueue = (eventType: string, eventData?: any) => {
-    self.eventQueue = getEventQueue().filter(event => {
-      if (!event.eventData.timestamp) {
-        eventEmitter.emit(event.eventType, event.eventData)
-        return false
-      }
-      return true
-    })
+    if (eventType === 'resetGameTable') {
+      self.eventQueue = []
+    } else {
+      self.eventQueue = getEventQueue().filter(event => {
+        if (!event.eventData.timestamp) {
+          eventEmitter.emit(event.eventType, event.eventData)
+          return false
+        }
+        return true
+      })
+    }
     eventData.timestamp = Date.now()
     self.eventQueue.push({ eventType, eventData })
   }
@@ -288,9 +292,11 @@ const pokerTableViewActions = self => {
     }
   }
 
-  const removeConnection = flow(function*() {
+  const removeConnection = flow(function*(quitTable = false) {
     if (self.connector) {
-      yield self.quit()
+      if (quitTable) {
+        yield self.quit()
+      }
       self.connector.removeAllListeners()
       // self.disconnectGameSocket()
       self.env.lobbyConnector.removeTableConnector(self.connector)
