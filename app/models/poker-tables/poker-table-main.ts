@@ -57,7 +57,7 @@ const pokerTableMainActions = self => {
       const similarTableInfo = yield self.env.lobbyConnector.getSimilarTable(
         self.openTables[self.openTables.length - 1],
       )
-      if (similarTableInfo) {
+      if (similarTableInfo && !self.openTables.find(table => table.roomId === similarTableInfo.roomId)) {
         const similarTable = PokerTableViewModel.create(similarTableInfo)
         self.openTables.push(similarTable)
         self.activeTable = similarTable
