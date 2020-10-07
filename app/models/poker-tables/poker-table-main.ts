@@ -8,7 +8,7 @@ export const MAX_OPEN_TABLES = 3
 const pokerTableMainProps = {
   activeTable: types.maybe(types.reference(PokerTableViewModel)),
   openTables: types.array(PokerTableViewModel),
-  isBlockerVisible: true,
+  isSimilarTableReady: true,
 }
 
 const pokerTableMainActions = self => {
@@ -51,7 +51,6 @@ const pokerTableMainActions = self => {
   })
 
   const joinTable = flow(function* () {
-    self.isBlockerVisible = false
     if (self.canJoinTables) {
       const similarTableInfo = yield self.env.lobbyConnector.getSimilarTable(
         self.openTables[self.openTables.length - 1],
@@ -60,11 +59,11 @@ const pokerTableMainActions = self => {
         const similarTable = PokerTableViewModel.create(similarTableInfo)
         self.openTables.push(similarTable)
         self.activeTable = similarTable
-        self.isBlockerVisible = true
+        self.isSimilarTableReady = true
         return similarTable
       }
     }
-    self.isBlockerVisible = true
+    self.isSimilarTableReady = true
     return null
   })
 
@@ -101,6 +100,10 @@ const pokerTableMainActions = self => {
     }
   })
 
+  const setSimilarTableReady = (visible) => {
+    self.isSimilarTableReady = visible
+  }
+
   const setActiveTable = table => {
     self.activeTable = table
   }
@@ -120,6 +123,7 @@ const pokerTableMainActions = self => {
     setActiveTable,
     getActiveTable,
     removeGameTables,
+    setSimilarTableReady
   }
 }
 
@@ -129,7 +133,7 @@ const pokerTableMainViews = self => ({
     self.openTables.forEach((table: any) => {
       allTablesReady = allTablesReady && table.isTableReady
     })
-    return allTablesReady && self.isBlockerVisible
+    return allTablesReady && self.isSimilarTableReady
   },
   get canJoinTables() {
     return self.openTables.length < MAX_OPEN_TABLES
