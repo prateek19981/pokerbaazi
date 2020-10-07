@@ -93,4 +93,9 @@ export interface SwipeModalProps {
    * Callback on modal close start.
    */
   onModalClosing?: () => void
+
+  /**
+   * Callback on modal opening and animaiton finished.
+   */
+  onModalShow?: () => void
 }
