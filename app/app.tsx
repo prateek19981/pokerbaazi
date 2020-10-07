@@ -30,7 +30,6 @@ import { AppNavigator, canExit } from '@navigation'
 import { initStore, RootStore, RootStoreProvider, useStores } from '@models'
 import * as SplashScreen from 'expo-splash-screen'
 import { AppUpdate } from '@screens'
-import config from '@config'
 
 // This puts screens in a native ViewController or Activity. If you want fully native
 // stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
