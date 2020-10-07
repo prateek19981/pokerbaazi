@@ -41,7 +41,6 @@ const pokerTableMainActions = self => {
   })
 
   const openTable = flow(function* (tableInfo: any) {
-    console.log(tableInfo)
     const existingTable = self.openTables.find(table => table.roomId === tableInfo.roomId)
     if (existingTable) return existingTable
     if (self.canJoinTables) {

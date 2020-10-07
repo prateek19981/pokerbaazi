@@ -218,13 +218,17 @@ const pokerTableViewActions = self => {
   }
 
   const addEventToQueue = (eventType: string, eventData?: any) => {
-    self.eventQueue = getEventQueue().filter(event => {
-      if (!event.eventData.timestamp) {
-        eventEmitter.emit(event.eventType, event.eventData)
-        return false
-      }
-      return true
-    })
+    if (eventType === 'resetGameTable') {
+      self.eventQueue = []
+    } else {
+      self.eventQueue = getEventQueue().filter(event => {
+        if (!event.eventData.timestamp) {
+          eventEmitter.emit(event.eventType, event.eventData)
+          return false
+        }
+        return true
+      })
+    }
     eventData.timestamp = Date.now()
     self.eventQueue.push({ eventType, eventData })
   }
@@ -388,13 +392,6 @@ const pokerTableViewActions = self => {
 const pokerTableViews = self => ({
 
   get connector(): TableConnector {
-    console.log(
-      'self.roomId', self.roomId,
-      'self.tournamentId', self.tournamentId,
-      'self.serverId', self.serverId,
-      'self.lobbyId', self.lobbyId,
-      'self.serverURL', self.serverURL,
-    )
     return self.env.lobbyConnector.getTableConnector(
       self.roomId,
       self.tournamentId,
@@ -409,7 +406,6 @@ const pokerTableViews = self => ({
   },
 
   get isTableReady() {
-    console.log(self.isConnected, self.isInitialized, self.isDomReady)
     return self.isConnected && self.isInitialized && self.isDomReady
   },
 
