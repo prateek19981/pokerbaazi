@@ -9,22 +9,15 @@ export const styles = StyleSheet.create({
   SpinnerContainer: {
     zIndex: 1.2,
     alignItems: 'center',
-    borderRadius: seatAvatarSize / 2,
-    height: seatAvatarSize,
+    // borderRadius: seatAvatarSize / 2,
+    width: (seatAvatarSize - 7) * Device.tableScale,
+    height: (seatAvatarSize - 7) * Device.tableScale,
     justifyContent: 'center',
     position: 'absolute',
-    width: seatAvatarSize,
-    left: -(seatAvatarSize - 6) / 2 * Device.tableScale + Device.tableWidth / 2,
-    top: -(seatAvatarSize - 6) / 2 * Device.tableScale + Device.tableHeight / 2,
-  } as ViewStyle,
-
-  SpinnerOverlay: {
-    width: seatAvatarSize - 2,
-    height: seatAvatarSize - 2,
-    backgroundColor: colors.palette.black,
-    borderRadius: seatAvatarSize / 2,
-    opacity: 0.5,
-    margin: 2,
+    left: -(seatAvatarSize - 7) / 2 * Device.tableScale + Device.tableWidth / 2,
+    top: -(seatAvatarSize - 7) / 2 * Device.tableScale + Device.tableHeight / 2,
+    backgroundColor: colors.palette.black50,
+    borderRadius: seatAvatarSize * Device.tableScale / 2,
   } as ViewStyle,
 
   Progress: {
@@ -49,7 +42,7 @@ export const styles = StyleSheet.create({
     width: 40,
     height: 31,
     overflow: 'hidden',
-    borderRadius: seatAvatarSize / 2,
+    borderRadius: seatAvatarSize * Device.tableScale / 2,
     position: 'absolute',
     left: -13 * Device.tableScale + Device.tableWidth / 2,
     top: -15 * Device.tableScale + Device.tableHeight / 2,
