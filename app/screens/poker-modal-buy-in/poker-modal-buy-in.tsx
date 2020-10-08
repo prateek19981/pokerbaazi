@@ -50,10 +50,11 @@ export const PokerModalBuyIn: Component = observer(() => {
 
   const closeModal = async () => {
     if (table && reserveTimer) {
-      resetTimer()
       await table.reserveSeat(store.PokerModals.showBuyIn.seatId, false)
+      resetTimer()
     }
   }
+
   const updateActiveItems = index => {
     const copyList = [...itemsList]
     copyList[index].isActive = !itemsList[index].isActive

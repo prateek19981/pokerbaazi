@@ -420,7 +420,7 @@ const pokerTableViews = self => ({
   },
 
   get tableTabCards() {
-    return self.userCards
+    return self.userCards ? (self.userCards.length ? self.userCards : null) : null
   },
 
   get tableTabTimer() {
