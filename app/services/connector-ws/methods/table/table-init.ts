@@ -124,13 +124,14 @@ const getDealCards = (res, gameType) => {
     userCards: [],
     currentUserSeatId: -1,
     numberOfCards: 0,
-    seatIndices: []
+    seatIndices: [],
   }
 
   if (res) {
     dealCards.userCards = util.splitCardsUtil(res.playerCards)
     dealCards.currentUserSeatId = res.tableIndex
     dealCards.numberOfCards = getNumberOfCards(gameType)
+
     if (res.spectators && res.spectators.details) {
       Object.values(res.spectators.details).forEach((user: any) => {
         if (Number(user.status) === 0 && !user.userFold && !user.isSitOut) {
@@ -140,6 +141,18 @@ const getDealCards = (res, gameType) => {
     }
   }
   return dealCards
+}
+
+function getSitOutDetails(response) {
+  return {
+    sitOutMap: {
+      sitOutAll: !!response.sitOutAll,
+      sitOutTourney: !!response.sitOutTourney,
+      sitOutNextHand: !!response.sitOutNextHand,
+      sitOutNextBB: !!response.sitOutNextBB,
+      sitOutCash: !!response.sitOutCash,
+    },
+  }
 }
 
 function getInitData(this: TableConnector, response, gameType) {
@@ -159,33 +172,24 @@ function getInitData(this: TableConnector, response, gameType) {
   const tableChips = getTableChips(response.spectators.details)
   const dealCards = getDealCards(response, gameType)
 
-  function getCaptions(details) {
-    if (!details) return []
-    const captionInfo = []
-    for (const value in Object.values(details)) {
-      captionInfo.push({
-        seatId: Number(details[value].tableIndex),
-        caption: details[value].userAction === null ? details[value].userFold && 'Fold' : details[value].userAction,
-        playerId: details[value].userId,
-      })
-    }
-    return captionInfo
-  }
-
   this.emit('seatInfo', seatInfo)
-  response.timerResponse && this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, gameType))
-  response.spectators.dealerCards && this.emit('staticTableCards', { cards: allTableCards })
-
   this.emit('roomSpecs', roomSpecs)
   this.emit('themeEngine', themeEngine)
   this.emit('gameInitData', gameInitResponse)
   this.emit('potInfo', potInfo)
   this.emit('totalPotInfo', totalPotInfo)
   this.emit('tableChips', tableChips)
+  this.emit('tableChips', tableChips)
+
+  response.timerResponse && this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, gameType))
+  response.spectators.dealerCards && this.emit('staticTableCards', { cards: allTableCards })
+
   dealCards.seatIndices.length && this.emit('dealCards', dealCards)
 
   response.playerInGame && this.emit('playerStateChange', playerState)
   response.timerResponse && this.emit('showSpinner', util.getRemainingTime(response.timerResponse))
+
+  response.sitOutCheckBox && this.emit('sitOutDetails', getSitOutDetails(response.sitOutCheckBox))
   return true
 }
 

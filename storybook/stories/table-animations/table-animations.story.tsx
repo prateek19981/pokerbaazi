@@ -40,31 +40,35 @@ const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
 
 // const seatIds = Array(random(3, 7)).fill(0).map(() => random(0, 7))
 const seatIds = [3, 5, 0, 6, 1, 4, 7, 2]
-const users = seatIds.map((seatId) => Object.assign({}, userInfo, { seatId }))
+const users = seatIds.map((seatId) => Object.assign({}, { ...userInfo, balance: seatId }, { seatId }))
 
 const statuses = ['sitOut', 'Reserved', 'none']
 const turns = ['call', 'check', 'fold', 'raise', 'allin', 'extraTime', 'disconnected', 'WaitForBB', 'none']
 
 storiesOf('Poker Story', module).add('Table Animations', () => {
+
   const chipRef = useRef(null)
   const spinnerRef = useRef(null)
   const playerImageRef = useRef(null)
   const playerBadgeRef = useRef(null)
   const cardsBetRef = useRef(null)
   const dealerRef = useRef(null)
-  let dealCardsRef = useRef(null).current
+  const dealCardsRef = useRef(null)
+
   const self = useRef({
     status: 'none',
     turn: 'none',
   }).current
 
   const [ready, setReady] = useState(false)
-  const points = useGamePoints(ready, 1)
+  const points = useGamePoints(ready, true)
+
+  const numberOfSeats = 7
 
   useEffect(() => {
     if (!ready) {
 
-      points.initialize(8, 2, 500)
+      points.initialize(numberOfSeats, 2, 500)
       points.shiftSeats(0, 0, 0)
       points.shiftPoint(0, points.timing[0])
       points.shiftPoint(1, points.winner[0])
@@ -74,6 +78,13 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       points.shiftPoint(0, points.dealer[1])
 
       setReady(true)
+
+      setTimeout(() => {
+        // eslint-disable-next-line @typescript-eslint/no-use-before-define
+        userInit(0)
+        // eslint-disable-next-line @typescript-eslint/no-use-before-define
+        chipsBet(0)
+      }, 0)
 
     }
   }, [points, ready])
@@ -167,6 +178,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       self.turn = turn
     }
   }
+
   const cleanStatus = (time) => {
     playerImageRef.current.clean(time)
     playerBadgeRef.current.clean(time)
@@ -200,13 +212,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     }])
   }
 
-  // setTimeout(() => {
-  //   chipsBet(0)
-  //   userInit(0)
-  //   // dealerShow(0, 6)
-  // }
-  // , 2000)
-
   const chipsWin = (time) => {
     chipRef.current.winChips(time, [{
       seatId: 1,
@@ -223,7 +228,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
         <BlockDealCards
           points={points}
-          ref={ref => (dealCardsRef = ref)}
+          ref={dealCardsRef}
         />
         <BlockMoveChips
           ref={chipRef}
@@ -255,8 +260,31 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         {/* {points && points.renderTestPoints()} */}
       </View>
       <View style={styles.Buttons}>
-        <ScrollView
-        >
+        <ScrollView>
+          <UseCase text="Should spin seats">
+            <View style={styles.Column}>
+              {
+                new Array(numberOfSeats - 1).fill(0).map((v, i) =>
+                  <Button
+                    key={`shift-${i}`}
+                    title={`${i + 1}`}
+                    titleStyle={styles.TableButtonTitle}
+                    buttonStyle={styles.SpinButton}
+                    onPress={() => points.shiftSeats(i + 1, 0, 10000)}
+                    containerStyle={styles.ButtonContainer}
+                  />
+                )
+              }
+            </View>
+
+            <Button
+              title="Reset Seats Spin"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => points.shiftSeats(0, 0, 0)}
+              containerStyle={styles.ButtonContainer}
+            />
+          </UseCase>
           <UseCase text="Should play winner animation">
             <View style={styles.Column}>
               <Button
@@ -295,7 +323,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'Deal Cards'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.dealCards(0, seatIds, points.numberOfCards, [{
+                onPress={() => dealCardsRef.current.dealCards(0, seatIds, points.numberOfCards, [{
                   seatId: seatIds[1],
                   userCards: ['3S', '4S']
                 }])}
@@ -305,7 +333,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.dealCards(1250, seatIds, points.numberOfCards, [{
+                onPress={() => dealCardsRef.current.dealCards(1250, seatIds, points.numberOfCards, [{
                   seatId: seatIds[2],
                   userCards: ['3S', '4S']
                 }])}
@@ -315,7 +343,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'null'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.dealCards(null, seatIds, points.numberOfCards, [{
+                onPress={() => dealCardsRef.current.dealCards(null, seatIds, points.numberOfCards, [{
                   seatId: seatIds[1],
                   userCards: ['3S', '4S']
                 }])}
@@ -327,7 +355,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'Open'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.openCards(0, [{
+                onPress={() => dealCardsRef.current.openCards(0, [{
                   seatId: 3,
                   bestHandCards: ['3S'],
                   userCards: ['3S', '4S']
@@ -338,7 +366,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.openCards(150, [{
+                onPress={() => dealCardsRef.current.openCards(150, [{
                   seatId: 3,
                   userCards: ['3S', '4S']
                 },
@@ -352,7 +380,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'null'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.openCards(null, [{
+                onPress={() => dealCardsRef.current.openCards(null, [{
                   seatId: 3,
                   userCards: ['3S', '4S']
                 }])}
@@ -364,7 +392,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               title="Highlight"
               titleStyle={styles.TableButtonTitle}
               buttonStyle={styles.Button}
-              onPress={() => dealCardsRef.highlightCards(0, [{
+              onPress={() => dealCardsRef.current.highlightCards(0, [{
                 seatId: 3,
                 userCards: ['3S', '4S'],
                 winCards: ['3S', '4S'],
@@ -380,21 +408,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'remove'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.removeCards(0, 3)}
+                onPress={() => dealCardsRef.current.removeCards(0, 3)}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.removeCards(125, 3)}
+                onPress={() => dealCardsRef.current.removeCards(125, 3)}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'null'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.removeCards(null, 3)}
+                onPress={() => dealCardsRef.current.removeCards(null, 3)}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
@@ -402,7 +430,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             <Button
               title={'Reset'}
               titleStyle={styles.TableButtonTitle}
-              onPress={() => dealCardsRef.resetCards(0)}
+              onPress={() => dealCardsRef.current.resetCards(0)}
               buttonStyle={styles.Button}
               containerStyle={styles.ButtonContainer}
             />
@@ -699,21 +727,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             <View style={styles.Column}>
               <Button
                 title="Toggle Status"
-                onPress={() => onChangeStatus(0, 1)}
+                onPress={() => onChangeStatus(0)}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="50%"
-                onPress={() => onChangeStatus(50, 1)}
+                onPress={() => onChangeStatus(50)}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="null"
-                onPress={() => onChangeStatus(null, 1)}
+                onPress={() => onChangeStatus(null)}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
@@ -722,21 +750,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             <View style={styles.Column}>
               <Button
                 title="Toggle Action"
-                onPress={() => onChangeTurn(0, 1)}
+                onPress={() => onChangeTurn(0)}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="50%"
-                onPress={() => onChangeTurn(1500, 1)}
+                onPress={() => onChangeTurn(1500)}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="null"
-                onPress={() => onChangeTurn(null, 1)}
+                onPress={() => onChangeTurn(null)}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
