@@ -38,8 +38,6 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   // const fadeOutValue = useRef(new Animated.Value(1)).current
   const animatedValue = useRef(new Animated.Value(0)).current
 
-
-
   const [loaded, setLoaded] = useState(false)
   const [remove, setRemove] = useState(false)
   const [info, setInfo] = useState<any>(null)
