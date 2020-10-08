@@ -42,7 +42,7 @@ const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
 const seatIds = [3, 5, 0, 6, 1, 4, 7, 2]
 const users = seatIds.map((seatId) => Object.assign({}, userInfo, { seatId }))
 
-const statuses = ['sitOut', 'none']
+const statuses = ['sitOut', 'Reserved', 'none']
 const turns = ['call', 'check', 'fold', 'raise', 'allin', 'extraTime', 'disconnected', 'WaitForBB', 'none']
 
 storiesOf('Poker Story', module).add('Table Animations', () => {
