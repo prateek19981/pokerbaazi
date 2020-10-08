@@ -14,6 +14,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     children,
     isVisible,
     horizontal,
+    isLoader,
     animationOffset = 0,
     fadeInDuration,
     fadeOutDuration,
@@ -60,23 +61,59 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
 
   const open = useCallback(() => {
 
-    scale.setValue(horizontal ? 1 : 0.5)
+    // scale.setValue(horizontal ? 1 : 0.5)
+
     setShowModal(true)
 
-    Animated.parallel([
-      Animated.spring(scale, {
-        toValue: 1,
-        friction: 4,
-        useNativeDriver: true,
-      }),
-      Animated.spring(horizontal ? gestureX : gestureY, {
-        toValue: 1.5,
-        friction: 4,
-        useNativeDriver: true,
-      }),
-    ]).start(() => {
-      onModalShow && onModalShow()
-    })
+    if (horizontal) {
+      scale.setValue(1)
+      console.log("Inside This blokc")
+
+      Animated.parallel([
+
+        Animated.timing(horizontal ? gestureX : gestureY, {
+          toValue: 0,
+          duration: animationDuration,
+          easing: Easing.inOut(Easing.ease),
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        onModalShow && onModalShow()
+      })
+    } else {
+
+      if (!isLoader) {
+        Animated.parallel([
+          Animated.spring(scale, {
+            toValue: 1,
+            friction: 4,
+            useNativeDriver: true,
+          }),
+          Animated.spring(horizontal ? gestureX : gestureY, {
+            toValue: 1,
+            friction: 4,
+            useNativeDriver: true,
+          }),
+        ]).start(() => {
+          onModalShow && onModalShow()
+        })
+      } else {
+
+        console.log('in loader block')
+    scale.setValue(1)
+        Animated.parallel([
+
+          Animated.timing(horizontal ? gestureX : gestureY, {
+            toValue: 0,
+            duration: animationDuration,
+            easing: Easing.inOut(Easing.ease),
+            useNativeDriver: true,
+          }),
+        ]).start(() => {
+          onModalShow && onModalShow()
+        })
+      }
+    }
 
   }, [animationDuration, fadeInDuration, gestureX, gestureY, horizontal, scale])
 
