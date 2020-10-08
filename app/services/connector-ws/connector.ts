@@ -34,6 +34,7 @@ import tableGetProfitLossDetails from './methods/table/table-get-profit-loss-det
 import tableGetUserAddOnAvailability from './methods/table/table-get-user-add-on-availability'
 import tableGetUserStatistics from './methods/table/table-get-user-statistics'
 import tableGetUserTopUpAvailability from './methods/table/table-get-user-top-up-availability'
+import tableGetTourneyMessage from './methods/table/table-get-tourney-messages'
 import tableInit from './methods/table/table-init'
 import tableJoinGame from './methods/table/table-join-game'
 import tableJoinWaitingList from './methods/table/table-join-waiting-list'
@@ -67,7 +68,6 @@ import tableWinnerDetailsAction from './methods/table/table-winner-details-actio
 import tableBlockUserOnTable from './methods/table/table-block-user-on-table'
 
 import tourneyGetDetails from './methods/tourney/tourney-get-details'
-import tourneyMessages from './methods/tourney/tourney-messages'
 import tourneyRakeAndLoyalty from './methods/tourney/tourney-rake-and-loyalty'
 import tourneyRakeAndLoyaltyTour from './methods/tourney/tourney-rake-and-loyalty-tour'
 import tourneyRejoinTable from './methods/tourney/tourney-rejoin-table'
@@ -468,6 +468,7 @@ export class TableConnector extends BaseConnector {
       tableWinnerDetailsAction,
       tableBlockUserOnTable,
       tableShowNoBalancePopUp,
+      tableGetTourneyMessage
     ]
   }
 
@@ -517,7 +518,7 @@ export class TourneyConnector extends BaseConnector {
   }
 
   getAutoResponseModules() {
-    return [tourneyMessages, tourneyRakeAndLoyalty, tourneyRakeAndLoyaltyTour, tourneyStakeDetails, tourneyUserStatus]
+    return [tourneyRakeAndLoyalty, tourneyRakeAndLoyaltyTour, tourneyStakeDetails, tourneyUserStatus]
   }
 
   getSocket() {

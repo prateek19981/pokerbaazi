@@ -60,22 +60,25 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   // 3 started
   // 5 finished
   // 8 late reg
-  let lateRegValue = '-'
+  const lateRegAvailable = MainTourneyDetails.lateRegAvailable
+  const lateRegValue = lateRegAvailable ? MainTourneyDetails.lateRegEndTime + 'm' : 'Closed'
   let timeHeading = 'Finished since'
-  let lateRegAvailable = false
-  if (MainTourneyDetails.tourneyStatus === 0 || MainTourneyDetails.tourneyStatus === 1) {
-    lateRegValue = MainTourneyDetails.lateRegEndTime > 0 ? MainTourneyDetails.lateRegEndTime + 'm' : 'Not available'
-    lateRegAvailable = MainTourneyDetails.lateRegEndTime > 0
+
+  if (MainTourneyDetails.tourneyStatus === 1) {
+    // lateRegValue = MainTourneyDetails.lateRegEndTime > 0 ? MainTourneyDetails.lateRegEndTime + 'm' : 'Not available'
+    // lateRegAvailable = MainTourneyDetails.lateRegEndTime > 0
     timeHeading = 'Starting in'
-  } else if (MainTourneyDetails.tourneyStatus === 2 || MainTourneyDetails.tourneyStatus === 8) {
-    lateRegValue = MainTourneyDetails.lateRegEndTime > 0 ? MainTourneyDetails.lateRegEndTime + 'm' : '-'
-    lateRegAvailable = MainTourneyDetails.lateRegEndTime > 0
-    timeHeading = 'Running since'
-  } else if (MainTourneyDetails.tourneyStatus === 3) {
-    lateRegValue = 'Closed'
-    lateRegAvailable = false
+  } else if (MainTourneyDetails.tourneyStatus === 4 || MainTourneyDetails.tourneyStatus === 8 || MainTourneyDetails.tourneyStatus === 9 || MainTourneyDetails.tourneyStatus === 11 || MainTourneyDetails.tourneyStatus === 5 || MainTourneyDetails.tourneyStatus === 6) {
+    // lateRegValue = 'Closed'
+    // lateRegAvailable = false
     timeHeading = 'Running since'
   }
+  // else if (MainTourneyDetails.tourneyStatus === 8 || MainTourneyDetails.tourneyStatus === 5 || MainTourneyDetails.tourneyStatus === 6) {
+  //   // lateRegValue = MainTourneyDetails.lateRegEndTime > 0 ? MainTourneyDetails.lateRegEndTime + 'm' : '-'
+  //   // lateRegAvailable = MainTourneyDetails.lateRegEndTime > 0
+  //   timeHeading = 'Running since'
+  // }
+
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       setMount(true)
