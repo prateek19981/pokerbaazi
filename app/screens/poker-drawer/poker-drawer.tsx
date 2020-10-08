@@ -11,6 +11,7 @@ import { styles } from './poker-drawer.styles'
 import { IconAvatar } from '../../components'
 import { CheckBox, Divider } from 'react-native-elements'
 import { colors, Icon } from '@theme'
+import { useIsDrawerOpen } from '@react-navigation/drawer'
 
 const userLevel = require('./assets/user-level.png')
 const checkboxIcon = require('./assets/checkbox.png')
@@ -35,6 +36,11 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   const [itemsList, setActiveItems] = useState([])
   const [stepAwayItems, setStepAwayItems] = useState(InitialStepAwayItems)
   const initialRender = useRef(true)
+  const isDrawerOpen = useIsDrawerOpen()
+
+  useEffect(() => {
+    !isDrawerOpen && isShowDropDown && triggerDropDown(false)
+  }, [isDrawerOpen])
 
   const updateActiveItems = index => {
     const copyList = [...itemsList]
