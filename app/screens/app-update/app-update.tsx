@@ -111,10 +111,17 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
     extrapolate: 'clamp',
   })
 
+  const opacity = animatedValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, 1],
+    extrapolate: 'clamp',
+  })
+
   const checkForUpdate = useCallback(async () => {
     try {
       const info = update.updater ? update.updater : null
       await SplashScreen.hideAsync()
+
       if (info) {
         setInfo(info)
         startFadeIn()
@@ -133,7 +140,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
 
   return remove ? null : (
     <>
-      <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
+      <Animated.View style={[styles.Container, { opacity }]}>
         <Animated.Image
           style={[styles.Logo, { transform: [{ translateY: logoTranslateY }] }]}
           source={splash}
@@ -174,7 +181,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
           <Animated.View style={[styles.ProgressBarContainer, { opacity: progressOpacity }]}>
             <ProgressBar progress={progress} width={Device.windowWidth * 0.6}/>
           </Animated.View>
-          {/* <Image style={styles.FooterImage} source={tourneyDetails}/> */}
+          <Image style={styles.FooterImage} source={tourneyDetails}/>
         </Animated.View>
       </Animated.View>
       <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
