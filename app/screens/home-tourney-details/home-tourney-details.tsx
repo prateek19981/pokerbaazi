@@ -71,11 +71,11 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     )
 
     switch (status) {
-      case 10:
+      case 4:
       case 11:
-      case 3: {
-        connector.once('observeTable', table => {
-          navigation.navigate('TableNavigator', table)
+      case 9: {
+        connector.once('observeTable', tableInfo => {
+          navigation.navigate('TableNavigator', { tableInfo })
         })
         MainTourneyDetails.observeTable()
         break
@@ -135,7 +135,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                 onPress={onButtonPress}
               >
                 <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
-                <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />
+                { status !== 5 && (<Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white}/>)}
               </TouchableOpacity>
             </View>
           )}

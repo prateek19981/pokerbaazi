@@ -198,6 +198,57 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
     return { point, visible, sitOut, turns, turn: 'none', status: 'none' }
   }), [points])
+  const status = (time, seatId, status) => {
+    const meta = metadata[seatId]
+    if (meta) {
+      if (status === 'Reserved' || meta.status === 'Reserved') {
+        const toValue = (status === 'Reserved' && 0) || (meta.status === 'Reserved' && 1)
+        meta.status = status
+        if (isNumber(time) && time < DURATION_SHOW) {
+          onShowAnimationStart && onShowAnimationStart()
+          animationRequests.create('status', () => {
+            time > 0 && meta.visible.setValue(time / DURATION_SHOW)
+            Animated.timing(meta.visible, {
+              toValue,
+              duration: DURATION_SHOW - time,
+              useNativeDriver: true,
+              easing: Easing.linear,
+            }).start(() => {
+              animationRequests.clear('status')
+              onShowAnimationEnd && onShowAnimationEnd()
+            })
+          })
+        } else {
+          meta.visible.setValue(1)
+        }
+      }
+      if (status === 'sitOut' || meta.status === 'sitOut') {
+        onStatusAnimationStart && onStatusAnimationStart()
+        const toValue = (status === 'sitOut' && 1) || (meta.status === 'sitOut' && 0)
+        meta.status = status
+        if (isNumber(time) && time < DURATION_STATUS) {
+          animationRequests.create('status', () => {
+            if (time > 0) {
+              const passed = (time / DURATION_STATUS)
+              const start = toValue > 0 ? passed : (1 - passed)
+              meta.sitOut.setValue(start)
+            }
+            Animated.timing(meta.sitOut, {
+              toValue,
+              duration: DURATION_STATUS - time,
+              useNativeDriver: true,
+              easing: Easing.linear,
+            }).start(() => {
+              animationRequests.clear('status')
+              onStatusAnimationEnd && onStatusAnimationEnd()
+            })
+          })
+        } else {
+          meta.sitOut.setValue(toValue)
+        }
+      }
+    }
+  }
 
   const turn = (time, seatId, turn, previous = true) => {
     const meta = metadata[seatId]
@@ -254,37 +305,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     turn(time, prevSeatId.current, 'none', false)
     prevSeatId.current = seatId
   }
-  const status = (time, seatId, status) => {
-    const meta = metadata[seatId]
-    if (meta) {
-      if (status === 'sitOut' || meta.status === 'sitOut') {
-        onStatusAnimationStart && onStatusAnimationStart()
-        const toValue = (status === 'sitOut' && 1) || (meta.status === 'sitOut' && 0)
-        meta.status = status
-        if (isNumber(time) && time < DURATION_STATUS) {
-          animationRequests.create('status', () => {
-            if (time > 0) {
-              const passed = (time / DURATION_STATUS)
-              const start = toValue > 0 ? passed : (1 - passed)
-              meta.sitOut.setValue(start)
-            }
-            Animated.timing(meta.sitOut, {
-              toValue,
-              duration: DURATION_STATUS - time,
-              useNativeDriver: true,
-              easing: Easing.linear,
-            }).start(() => {
-              animationRequests.clear('status')
-              onStatusAnimationEnd && onStatusAnimationEnd()
-            })
-          })
-        } else {
-          meta.sitOut.setValue(toValue)
-        }
-      }
-    }
-  }
-
   const resetAction = () => {
     metadata.forEach((_, seatId) => {
       turn(null, seatId, 'none')
