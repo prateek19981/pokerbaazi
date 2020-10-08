@@ -15,6 +15,7 @@ export interface SwipeModalProps {
    */
   title?: string
 
+  isLoader?: boolean
   /**
    * Set modal visibility
    */
@@ -98,4 +99,5 @@ export interface SwipeModalProps {
    * Callback on modal opening and animaiton finished.
    */
   onModalShow?: () => void
+
 }
