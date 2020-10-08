@@ -48,9 +48,11 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const isForce = isUpdates && update.force
 
   const play = () => {
-    config.IS_DEV
-      ? player.current.playAsync()
-      : player.current.setNativeProps({ paused: false })
+    if (player.current) {
+      config.IS_DEV
+        ? player.current.playAsync()
+        : player.current.setNativeProps({ paused: false })
+    }
   }
 
   const onDownload = useCallback(async () => {
