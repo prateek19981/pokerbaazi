@@ -27,7 +27,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const store = useStores()
   const navigation = useNavigation()
   const _visible = store.isAppReady && !store.PokerTables.areAllTablesReady
-  const _animationDuration = store.PokerTables.hasOpenTables && !store.PokerTables.areAllTablesReady ? 0 : 200
+  const _animationDuration = !store.PokerTables.hasOpenTables ? 0 : 200
 
   const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
   const toggleStats = () => store.PokerModals.setShowGameStats({ isVisible: true })
@@ -78,7 +78,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   return (
     <View style={styles.Container}>
-      <StatusBar hidden={true}/>
+      <StatusBar hidden={true} />
 
       <LobbyReconnectingLoader
         message={'Initializing game table...'}
@@ -88,11 +88,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       />
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
-        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF}/>
+        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
       <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={() => toggleStats()}>
-        <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF}/>
+        <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
       {store.PokerTables.hasOpenTables && (
@@ -111,18 +111,18 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           {store.PokerTables.openTables.map((table, index) => {
             return (
               <Tab.Screen key={table.id} name={table.id}>
-                {() => <PokerTableView table={table}/>}
+                {() => <PokerTableView table={table} />}
               </Tab.Screen>
             )
           })}
         </Tab.Navigator>
       )}
 
-      <PokerModalBuyIn/>
-      <PokerModalOpponent/>
-      <PokerModalGameTableStats/>
-      <PokerModalSettings/>
-      <PokerModalTopup/>
+      <PokerModalBuyIn />
+      <PokerModalOpponent />
+      <PokerModalGameTableStats />
+      <PokerModalSettings />
+      <PokerModalTopup />
     </View>
   )
 })
