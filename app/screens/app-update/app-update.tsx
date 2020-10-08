@@ -35,7 +35,6 @@ export const update = new Updater({
 export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const player = useRef(null)
   const timeline = useRef(new Animated.Value(0)).current
-  // const fadeOutValue = useRef(new Animated.Value(1)).current
   const animatedValue = useRef(new Animated.Value(0)).current
 
   const [loaded, setLoaded] = useState(false)
