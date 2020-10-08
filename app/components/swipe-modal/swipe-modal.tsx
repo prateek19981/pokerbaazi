@@ -100,7 +100,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
       } else {
 
         console.log('in loader block')
-    scale.setValue(1)
+        scale.setValue(1)
         Animated.parallel([
 
           Animated.timing(horizontal ? gestureX : gestureY, {

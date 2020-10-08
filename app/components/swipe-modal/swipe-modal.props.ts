@@ -100,5 +100,4 @@ export interface SwipeModalProps {
    */
   onModalShow?: () => void
 
-
 }
