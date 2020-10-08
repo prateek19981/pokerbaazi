@@ -63,10 +63,12 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const [ready, setReady] = useState(false)
   const points = useGamePoints(ready, true)
 
+  const numberOfSeats = 7
+
   useEffect(() => {
     if (!ready) {
 
-      points.initialize(7, 2, 500)
+      points.initialize(numberOfSeats, 2, 500)
       points.shiftSeats(0, 0, 0)
       points.shiftPoint(0, points.timing[0])
       points.shiftPoint(1, points.winner[0])
@@ -261,21 +263,27 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <ScrollView>
           <UseCase text="Should spin seats">
             <View style={styles.Column}>
-              <Button
-                title="Spin Seats"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => points.shiftSeats(3, 0, 10000)}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="Reset Seats Spin"
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                onPress={() => points.shiftSeats(0, 0, 0)}
-                containerStyle={styles.ButtonContainer}
-              />
+              {
+                new Array(numberOfSeats - 1).fill(0).map((v, i) =>
+                  <Button
+                    key={`shift-${i}`}
+                    title={`${i + 1}`}
+                    titleStyle={styles.TableButtonTitle}
+                    buttonStyle={styles.SpinButton}
+                    onPress={() => points.shiftSeats(i + 1, 0, 10000)}
+                    containerStyle={styles.ButtonContainer}
+                  />
+                )
+              }
             </View>
+
+            <Button
+              title="Reset Seats Spin"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => points.shiftSeats(0, 0, 0)}
+              containerStyle={styles.ButtonContainer}
+            />
           </UseCase>
           <UseCase text="Should play winner animation">
             <View style={styles.Column}>

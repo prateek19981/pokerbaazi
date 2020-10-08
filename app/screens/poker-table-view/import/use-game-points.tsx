@@ -132,12 +132,12 @@ const getEllipsePoints = (a1: number, b1: number, a2: number, b2: number, distan
     points: points,
     layout: {
       2: [halfPoint, 0],
-      3: [halfPoint, Math.round(l - 155 * pointsFactor), Math.round(155 * pointsFactor)],
-      4: [halfPoint, Math.round(l - 155 * pointsFactor), 0, Math.round(155 * pointsFactor)],
-      5: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 115 * pointsFactor), Math.round(115 * pointsFactor), Math.round(300 * pointsFactor)],
-      6: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 155 * pointsFactor), 0, Math.round(155 * pointsFactor), Math.round(300 * pointsFactor)],
-      7: [halfPoint, Math.round(l - 360 * pointsFactor), Math.round(l - 270 * pointsFactor), Math.round(l - 115 * pointsFactor), Math.round(115 * pointsFactor), Math.round(270 * pointsFactor), Math.round(360 * pointsFactor)],
-      8: [halfPoint, Math.round(l - 360 * pointsFactor), Math.round(l - 270 * pointsFactor), Math.round(l - 155 * pointsFactor), 0, Math.round(155 * pointsFactor), Math.round(270 * pointsFactor), Math.round(360 * pointsFactor)],
+      3: [halfPoint, Math.ceil(l - 155 * pointsFactor), Math.floor(155 * pointsFactor)],
+      4: [halfPoint, Math.ceil(l - 155 * pointsFactor), 0, Math.floor(155 * pointsFactor)],
+      5: [halfPoint, Math.ceil(l - 300 * pointsFactor), Math.ceil(l - 115 * pointsFactor), Math.floor(115 * pointsFactor), Math.floor(300 * pointsFactor)],
+      6: [halfPoint, Math.ceil(l - 300 * pointsFactor), Math.ceil(l - 155 * pointsFactor), 0, Math.floor(155 * pointsFactor), Math.floor(300 * pointsFactor)],
+      7: [halfPoint, Math.ceil(l - 360 * pointsFactor), Math.ceil(l - 270 * pointsFactor), Math.ceil(l - 115 * pointsFactor), Math.floor(115 * pointsFactor), Math.floor(270 * pointsFactor), Math.floor(360 * pointsFactor)],
+      8: [halfPoint, Math.ceil(l - 360 * pointsFactor), Math.ceil(l - 270 * pointsFactor), Math.ceil(l - 155 * pointsFactor), 0, Math.floor(155 * pointsFactor), Math.floor(270 * pointsFactor), Math.floor(360 * pointsFactor)],
     },
   }
 }
@@ -183,7 +183,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
   const pointsFactor = numberOfPoints / 1000
 
   const playerPoints = layout[numberOfSeats]
-  const midPoint = Math.floor((numberOfSeats) / 2) - 1
+  const midPoint = Math.floor(numberOfSeats / 2)
   const playerIndexInputRange = new Array(numberOfSeats * 2).fill(0).map((v, i) => i - midPoint)
   const playerValueInputRange = new Array(points.length * 2).fill(0).map((v, i) => i).filter((item, i) => i % 10 === 0)
   const playerPointOutputRangeX = playerValueInputRange.map(v => points[(points.length + v) % points.length].x)
@@ -194,19 +194,10 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
   const chipsDistanceFromImage = 75 * Device.tableScale
   const dealerDistanceFromImage = 50 * Device.tableScale
 
-  // playerPoints = playerPoints.sort((a, b) => a - b)
-
   const playerIndexOutputRange = []
   for (let i = 0; i < playerPoints.length * 2; i++) {
-    playerIndexOutputRange.push(playerPoints[(playerPoints.length + i - midPoint) % playerPoints.length] + (numberOfPoints * (i >= (playerPoints.length - 1) ? 1 : 0)))
+    playerIndexOutputRange.push(playerPoints[(playerPoints.length + i - midPoint) % playerPoints.length] + (numberOfPoints * (i >= (playerPoints.length) ? 1 : 0)))
   }
-
-  // playerIndexOutputRange.pop()
-  // playerIndexOutputRange.push(1000)
-  // playerIndexOutputRange.unshift(0)
-
-  playerIndexOutputRange.pop()
-  playerIndexOutputRange.unshift(58)
 
   console.log('playerPoints: ', JSON.stringify(playerPoints))
   console.log('playerIndexOutputRange: ', JSON.stringify(playerIndexOutputRange))
@@ -222,7 +213,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
 
     const shiftSeats = function(seatId, startTimeOffset, animationDuration = 500) {
       const shiftSeatId = seatId % numberOfSeats
-      const shift = shiftSeatId < numberOfSeats / 2 ? -shiftSeatId : numberOfSeats - shiftSeatId
+      const shift = shiftSeatId < Math.ceil(numberOfSeats / 2) ? -shiftSeatId : numberOfSeats - shiftSeatId
       animationDuration = Math.abs(shift) * animationDuration
       if (isNumber(startTimeOffset) && startTimeOffset < animationDuration) {
 
