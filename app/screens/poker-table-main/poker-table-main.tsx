@@ -108,13 +108,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           )}
           swipeEnabled={store.PokerTables.areAllTablesReady}
         >
-          {store.PokerTables.openTables.map((table, index) => {
-            return (
-              <Tab.Screen key={table.id} name={table.id}>
-                {() => <PokerTableView table={table} />}
-              </Tab.Screen>
-            )
-          })}
+          {store.PokerTables.openTables.map((table, index) => (
+            <Tab.Screen key={table.id} name={table.id}>
+              {() => <PokerTableView table={table}/>}
+            </Tab.Screen>
+          ))}
         </Tab.Navigator>
       )}
 
