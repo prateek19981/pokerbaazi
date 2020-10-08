@@ -31,6 +31,7 @@ import { AppNavigator, canExit } from '@navigation'
 import { initStore, RootStore, RootStoreProvider, useStores } from '@models'
 import * as SplashScreen from 'expo-splash-screen'
 import { AppUpdate } from '@screens'
+import { update } from '@services'
 
 // This puts screens in a native ViewController or Activity. If you want fully native
 // stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
@@ -93,6 +94,7 @@ const App: React.FunctionComponent = observer(() => {
       await initSounds()
       await initImages()
       await initVideo()
+      await update.checkForUpdate()
       await initTheme(setRootTheme)
       await initStore(setRootStore)
     })()
@@ -137,7 +139,7 @@ const App: React.FunctionComponent = observer(() => {
             onStateChange={onNavigationStateChange}
           />
           <LobbyReconnectingLoader animationDuration={_animationDuration} visible={_visible} />
-          <AppUpdate />
+          <AppUpdate/>
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

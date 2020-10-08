@@ -5,11 +5,9 @@ import { timing } from '@theme'
 import isFunction from 'lodash/isFunction'
 import { LOGO_TRANSLATE_Y, styles } from './app-update.styles'
 import IntroScreenProps from './app-update.props'
-import { ProgressBar } from '../../components'
+import { ProgressBar, Video } from '../../components'
 import { Device } from '@utils'
-
-import config from '@config'
-import { Updater } from '@services'
+import { update } from '@services'
 import { Button } from 'react-native-elements'
 
 import { Carousel } from './components/carousel/carousel'
@@ -17,19 +15,6 @@ import { Carousel } from './components/carousel/carousel'
 const splash = require('./../../../assets/splash.png')
 const tourneyDetails = require('./assets/tourney-details.png')
 
-const update = new Updater({
-  apk: {
-    enabled: config.CHECK_UPDATES_APK,
-    url: `${config.UPDATE_APK_URL}?time=${new Date().getTime()}`,
-  },
-  ipa: {
-    enabled: config.CHECK_UPDATES_IPA,
-    url: `${config.UPDATE_IPA_URL}?time=${new Date().getTime()}`,
-  },
-  app: {
-    enabled: config.CHECK_UPDATES_APP,
-  },
-})
 
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's utilized.
@@ -129,7 +114,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
 
   const checkForUpdate = useCallback(async () => {
     try {
-      const info = await update.checkForUpdate()
+      const info = update.updater ? update.updater : null
       await SplashScreen.hideAsync()
       if (info) {
         setInfo(info)
@@ -148,7 +133,8 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   }, [checkForUpdate, loaded])
 
   return remove ? null : (
-    <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
+    <>
+      <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
       <Animated.Image
         style={[styles.Logo, { transform: [{ translateY: logoTranslateY }] }]}
         source={splash}
@@ -189,8 +175,19 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
         <Animated.View style={[styles.ProgressBarContainer, { opacity: progressOpacity }]}>
           <ProgressBar progress={progress} width={Device.windowWidth * 0.6}/>
         </Animated.View>
-        <Image style={styles.FooterImage} source={tourneyDetails}/>
-      </Animated.View>
+        {/* <Image style={styles.FooterImage} source={tourneyDetails}/> */}
+      </Animated.View> 
     </Animated.View>
+      <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
+        <Video
+          resizeMode="cover"
+          shouldPlay
+          isLooping={false}
+          style={styles.Video}
+          source={require('./assets/splash.mp4')}
+          onLoad={() => setLoaded(true)}
+        />
+      </Animated.View>
+    </>
   )
 }
