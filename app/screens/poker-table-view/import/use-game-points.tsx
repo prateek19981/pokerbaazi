@@ -126,27 +126,19 @@ const getEllipsePoints = (a1: number, b1: number, a2: number, b2: number, distan
   const halfPoint = Math.round(l / 2)
   const pointsFactor = numberOfPoints / 1000
 
+  // IMPORTANT: These values were precisely picked according to https://moonshinetechnology.atlassian.net/browse/PB-1097
+  // Do not change unless ageed with Avneet.
   return {
     points: points,
     layout: {
       2: [halfPoint, 0],
-      3: [halfPoint, Math.round(l - 145 * pointsFactor), Math.round(140 * pointsFactor)],
-      4: [halfPoint, Math.round(l - 145 * pointsFactor), 0, Math.round(140 * pointsFactor)],
-      5: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 145 * pointsFactor), Math.round(140 * pointsFactor), Math.round(300 * pointsFactor)],
-      6: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 145 * pointsFactor), 0, Math.round(140 * pointsFactor), Math.round(300 * pointsFactor)],
-      7: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 145 * pointsFactor), Math.round(140 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
-      8: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 145 * pointsFactor), 0, Math.round(140 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
+      3: [halfPoint, Math.ceil(l - 155 * pointsFactor), Math.floor(155 * pointsFactor)],
+      4: [halfPoint, Math.ceil(l - 155 * pointsFactor), 0, Math.floor(155 * pointsFactor)],
+      5: [halfPoint, Math.ceil(l - 300 * pointsFactor), Math.ceil(l - 115 * pointsFactor), Math.floor(115 * pointsFactor), Math.floor(300 * pointsFactor)],
+      6: [halfPoint, Math.ceil(l - 300 * pointsFactor), Math.ceil(l - 155 * pointsFactor), 0, Math.floor(155 * pointsFactor), Math.floor(300 * pointsFactor)],
+      7: [halfPoint, Math.ceil(l - 360 * pointsFactor), Math.ceil(l - 270 * pointsFactor), Math.ceil(l - 115 * pointsFactor), Math.floor(115 * pointsFactor), Math.floor(270 * pointsFactor), Math.floor(360 * pointsFactor)],
+      8: [halfPoint, Math.ceil(l - 360 * pointsFactor), Math.ceil(l - 270 * pointsFactor), Math.ceil(l - 155 * pointsFactor), 0, Math.floor(155 * pointsFactor), Math.floor(270 * pointsFactor), Math.floor(360 * pointsFactor)],
     },
-    // old points
-    // layout: {
-    //   2: [halfPoint, 0],
-    //   3: [halfPoint, Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor)],
-    //   4: [halfPoint, Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor)],
-    //   5: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor), Math.round(300 * pointsFactor)],
-    //   6: [halfPoint, Math.round(l - 300 * pointsFactor), Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor), Math.round(300 * pointsFactor)],
-    //   7: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 150 * pointsFactor), Math.round(150 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
-    //   8: [halfPoint, Math.round(l - 350 * pointsFactor), Math.round(l - 260 * pointsFactor), Math.round(l - 150 * pointsFactor), 0, Math.round(150 * pointsFactor), Math.round(260 * pointsFactor), Math.round(350 * pointsFactor)],
-    // },
   }
 }
 
@@ -187,11 +179,11 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
     y: new Animated.Value(-136),
   }
 
-  const { points, layout } = getEllipsePoints(160, 160, 165, 140, 200, Device.tableHeight / 600, numberOfPoints)
+  const { points, layout } = getEllipsePoints(160, 120, 160, 92, 290, Device.tableHeight / 600, numberOfPoints)
   const pointsFactor = numberOfPoints / 1000
 
   const playerPoints = layout[numberOfSeats]
-  const midPoint = Math.floor((numberOfSeats) / 2) - 1
+  const midPoint = Math.floor(numberOfSeats / 2)
   const playerIndexInputRange = new Array(numberOfSeats * 2).fill(0).map((v, i) => i - midPoint)
   const playerValueInputRange = new Array(points.length * 2).fill(0).map((v, i) => i).filter((item, i) => i % 10 === 0)
   const playerPointOutputRangeX = playerValueInputRange.map(v => points[(points.length + v) % points.length].x)
@@ -204,8 +196,11 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
 
   const playerIndexOutputRange = []
   for (let i = 0; i < playerPoints.length * 2; i++) {
-    playerIndexOutputRange.push(playerPoints[(playerPoints.length + i - midPoint) % playerPoints.length] + (numberOfPoints * (i >= (playerPoints.length - 1) ? 1 : 0)))
+    playerIndexOutputRange.push(playerPoints[(playerPoints.length + i - midPoint) % playerPoints.length] + (numberOfPoints * (i >= (playerPoints.length) ? 1 : 0)))
   }
+
+  console.log('playerPoints: ', JSON.stringify(playerPoints))
+  console.log('playerIndexOutputRange: ', JSON.stringify(playerIndexOutputRange))
 
   const seatShift = new Animated.Value(0)
 
@@ -218,7 +213,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
 
     const shiftSeats = function(seatId, startTimeOffset, animationDuration = 500) {
       const shiftSeatId = seatId % numberOfSeats
-      const shift = shiftSeatId < numberOfSeats / 2 ? -shiftSeatId : numberOfSeats - shiftSeatId
+      const shift = shiftSeatId < Math.ceil(numberOfSeats / 2) ? -shiftSeatId : numberOfSeats - shiftSeatId
       animationDuration = Math.abs(shift) * animationDuration
       if (isNumber(startTimeOffset) && startTimeOffset < animationDuration) {
 
@@ -289,26 +284,40 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
       // Player cards
       //
       const playerCardsAngle = seatValue.interpolate({
-        inputRange: [0, 500, 650, 850, 999, 1500, 1650, 1850].map(v => v * pointsFactor),
-        outputRange: [-180, -180, 0, 0, 180, 180, 360, 360],
+        // Initial layout for the player cards
+        // inputRange: [0, 115, 360, 500, 640, 885, 1000, 1115, 1360, 1500, 1640, 1885, 2000].map(v => v * pointsFactor),
+        // outputRange: [-180, -180, -180, 0, 0, 0, 180, 180, 180, 360, 360, 360, 540].map(v => v * PI / 180),
+        // inputRange: [0, 115, 360, 500, 640, 885, 1000, 1115, 1360, 1500, 1640, 1885, 2000].map(v => v * pointsFactor),
+        inputRange: [0, 115, 155, 270, 300, 360, 500, 640, 700, 730, 845, 885, 1000, 1115, 1155, 1270, 1300, 1360, 1500, 1640, 1700, 1730, 1845, 1885, 2000].map(v => v * pointsFactor),
+        outputRange: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0].map(v => v * PI / 180),
       })
+      const playerCardsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerCardsAngle), cardsDistanceFromImage))
+      const playerCardsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerCardsAngle), cardsDistanceFromImage))
 
-      // const playerCardsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))
-      const playerCardsX = Animated.add(playerImageX, cardsDistanceFromImage)
-      const playerCardsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerCardsAngle, PI / 180)), cardsDistanceFromImage))
-      // Player chips
+      // Player chips - optimized interpolation
+      //
+      // const playerChipsAngle = seatValue.interpolate({
+      //   inputRange: [0, 115, 360, 500, 640, 885, 1000, 1115, 1360, 1500, 1640, 1885, 2000].map(v => v * pointsFactor),
+      //   outputRange: [270, 180, 180, 90, 0, 0, -90, -180, -180, -270, -360, -360, -450].map(v => v * PI / 180),
+      // })
+      // const playerChipsRadius = seatValue.interpolate({
+      //   inputRange: [0, 115, 360, 500, 640, 885, 1000, 1115, 1360, 1500, 1640, 1885, 2000].map(v => v * pointsFactor),
+      //   outputRange: [1, 1, 1, 0.70, 1, 1, 1, 1, 1, 0.70, 1, 1, 1],
+      // })
+
+      // Player chips - full interpolation
       //
       const playerChipsAngle = seatValue.interpolate({
-        inputRange: [0, 150, 270, 300, 350, 500, 650, 700, 730, 850, 999, 1150, 1270, 1300, 1350, 1500, 1650, 1700, 1730, 1850, 2000].map(v => v * pointsFactor),
-        outputRange: [270, 180, 180, 180, 0, 90, 15, 0, 365, 20, -90, -200, -160, 0, -200, -180, -180, -270, -360, -360, 270],
+        inputRange: [0, 115, 155, 270, 300, 360, 500, 640, 700, 730, 845, 885, 1000, 1115, 1155, 1270, 1300, 1360, 1500, 1640, 1700, 1730, 1845, 1885, 2000].map(v => v * pointsFactor),
+        outputRange: [0, 190, 180, 205, 180, 165, 90, 15, 0, -25, 0, -10, -90, -170, -180, -155, -180, -195, -270, -345, -360, -385, -360, -350, -450].map(v => v * PI / 180),
       })
-      // old points
-      // const playerChipsAngle = seatValue.interpolate({
-      //   inputRange: [0, 150, 350, 500, 650, 850, 999, 1150, 1350, 1500, 1650, 1850, 2000].map(v => v * pointsFactor),
-      //   outputRange: [270, 180, 180, 90, 0, 0, -90, -180, -180, -270, -360, -360, 270],
-      // })
-      const playerChipsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerChipsAngle, PI / 180)), chipsDistanceFromImage))
-      const playerChipsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerChipsAngle, PI / 180)), -chipsDistanceFromImage + 10))
+      const playerChipsRadius = seatValue.interpolate({
+        inputRange: [0, 115, 155, 270, 300, 360, 500, 640, 700, 730, 845, 885, 1000, 1115, 1155, 1270, 1300, 1360, 1500, 1640, 1700, 1730, 1845, 1885, 2000].map(v => v * pointsFactor),
+        outputRange: [1, 1, 1, 1.1, 1, 1, 0.70, 1, 1, 1.1, 1, 1, 1, 1, 1, 1.1, 1, 1, 0.70, 1, 1, 1.1, 1, 1, 1],
+      })
+
+      const playerChipsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerChipsAngle), Animated.multiply(playerChipsRadius, chipsDistanceFromImage)))
+      const playerChipsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerChipsAngle), Animated.multiply(playerChipsRadius, -chipsDistanceFromImage)))
 
       playerImages.push({ x: playerImageX, y: playerImageY })
       playerBadges.push({ x: playerBadgeX, y: playerBadgeY })
@@ -351,17 +360,17 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
         const playerDealerAngle = seatValue.interpolate({
           inputRange: [0, 150, 270, 300, 350, 500, 650, 700, 730, 850, 999, 1150, 1270, 1300, 1350, 1500, 1650, 1700, 1730, 1850, 2000].map(v => v * pointsFactor),
           // old points // outputRange: [160, 240, 260, 130, 130, 200, 420, 440, 280, 300, 520, 600, 620, 460, 490, 560, 780, 800, 640, 660, 160],
-          outputRange: [160, 240, 260, 130, 230, 190, 420, 440, 425, 300, 495, 210, 500, 460, 485, 560, 780, 800, 640, 660, 160],
+          outputRange: [160, 240, 260, 130, 230, 190, 420, 440, 425, 300, 495, 210, 500, 460, 485, 560, 780, 800, 640, 660, 160].map(v => v * PI / 180),
         })
 
-        const dealerRadiusScaleFromImage = seatValue.interpolate({
+        const playerDealerRadius = seatValue.interpolate({
           inputRange: [0, 150, 270, 300, 350, 500, 650, 700, 730, 850, 999, 1150, 1270, 1300, 1350, 1500, 1650, 1700, 1730, 1850, 2000].map(v => v * pointsFactor),
           // old points // outputRange: [1, 1.2, 1.2, 1.2, 1, 1, 1, 1.2, 1.2, 1.2, 1, 1.2, 1.2, 1.2, 1, 1, 1, 1.2, 1.2, 1.2, 1],
           outputRange: [1, 1.2, 1.2, 1.2, 1, 1, 1.5, 1.2, 1.5, 1, 1.4, 1, 1.5, 1.2, 1.5, 1, 1, 1.2, 1.2, 1.2, 1],
         })
 
-        seatX = Animated.add(seatX, Animated.multiply(AnimatedMath.cos(Animated.multiply(playerDealerAngle, PI / 180)), Animated.multiply(dealerRadiusScaleFromImage, dealerDistanceFromImage)))
-        seatY = Animated.add(seatY, Animated.multiply(AnimatedMath.sin(Animated.multiply(playerDealerAngle, PI / 180)), Animated.multiply(dealerRadiusScaleFromImage, dealerDistanceFromImage)))
+        seatX = Animated.add(seatX, Animated.multiply(AnimatedMath.cos(playerDealerAngle), Animated.multiply(playerDealerRadius, dealerDistanceFromImage)))
+        seatY = Animated.add(seatY, Animated.multiply(AnimatedMath.sin(playerDealerAngle), Animated.multiply(playerDealerRadius, dealerDistanceFromImage)))
       }
 
       return {

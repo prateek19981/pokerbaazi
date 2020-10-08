@@ -1,9 +1,9 @@
 import React, { forwardRef, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Easing, InteractionManager, Text, View } from 'react-native'
+import { Animated, Easing, InteractionManager, Text } from 'react-native'
 
 import { convertNumberToCommasKLC, interpolate, isNumber, useRequestAnimationFrames } from '@utils'
 import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
-import { IconChip, IconChipTypes } from "@components"
+import { IconChip, IconChipTypes } from '@components'
 
 import { ChipProps, MoveChipsProps } from './block-move-chips.props'
 
@@ -172,145 +172,144 @@ const Pot: React.FunctionComponent<any> = memo(
   (prevProps, nextProps) => nextProps.amount === prevProps.amount,
 )
 
-const Chip: React.FunctionComponent<ChipProps> = memo(
-  (props: ChipProps) => {
-    const { point, pointPot, animatedBump, animatedValue, amount } = props
+const Chip: React.FunctionComponent<ChipProps> = memo((props: ChipProps) => {
+  const { point, pointPot, animatedBump, animatedValue, amount } = props
 
-    const animatedCollectionStyles = useMemo(() => {
-      const _animatedValue = animatedValue.interpolate({
-        inputRange: [chipsSteps.BET, chipsSteps.COLLECTION, chipsSteps.WIN],
-        outputRange: [0, 1, 2],
-        extrapolate: 'clamp',
-      })
-      const animatedChipMoving = _animatedValue.interpolate({
-        inputRange: [0, 1, 2],
-        outputRange: [0, 1, 0],
-        extrapolate: 'clamp',
-      })
+  const animatedCollectionStyles = useMemo(() => {
+    const _animatedValue = animatedValue.interpolate({
+      inputRange: [chipsSteps.BET, chipsSteps.COLLECTION, chipsSteps.WIN],
+      outputRange: [0, 1, 2],
+      extrapolate: 'clamp',
+    })
+    const animatedChipMoving = _animatedValue.interpolate({
+      inputRange: [0, 1, 2],
+      outputRange: [0, 1, 0],
+      extrapolate: 'clamp',
+    })
 
-      return {
-        opacity: _animatedValue.interpolate({
-          inputRange: [0, 0.7, 1.2, 2],
-          outputRange: [1, 0, 0, 1],
-        }),
+    return {
+      opacity: _animatedValue.interpolate({
+        inputRange: [0, 0.7, 1.2, 2],
+        outputRange: [1, 0, 0, 1],
+      }),
+      transform: [
+        {
+          translateX: interpolate(animatedChipMoving, {
+            inputRange: [0, 1],
+            outputRange: [point.x, pointPot.x],
+          }),
+        },
+        {
+          translateY: interpolate(animatedChipMoving, {
+            inputRange: [0, 1],
+            outputRange: [point.y, pointPot.y],
+          }),
+        },
+        {
+          scale: animatedBump.interpolate({
+            inputRange: [chipsBumpSteps.START, chipsBumpSteps.BUMP],
+            outputRange: [1, 1.4],
+            extrapolate: 'clamp',
+          }),
+        },
+      ],
+    }
+  }, [])
+
+  const animatedBetStyle = useMemo(() => {
+    const animatedBet = animatedValue.interpolate({
+      inputRange: [chipsSteps.START, chipsSteps.BET],
+      outputRange: [0, 1],
+      extrapolate: 'clamp',
+    })
+
+    const opacity = animatedBet.interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, 1],
+      extrapolate: 'clamp',
+    })
+
+    return {
+      background: {
+        opacity,
         transform: [
           {
-            translateX: interpolate(animatedChipMoving, {
+            translateX: animatedBet.interpolate({
               inputRange: [0, 1],
-              outputRange: [point.x, pointPot.x],
-            }),
-          },
-          {
-            translateY: interpolate(animatedChipMoving, {
-              inputRange: [0, 1],
-              outputRange: [point.y, pointPot.y],
-            }),
-          },
-          {
-            scale: animatedBump.interpolate({
-              inputRange: [chipsBumpSteps.START, chipsBumpSteps.BUMP],
-              outputRange: [1, 1.4],
+              outputRange: [textWidth, 0],
               extrapolate: 'clamp',
             }),
           },
         ],
-      }
-    }, [])
+      },
+      image: {
+        opacity,
+        transform: [
+          {
+            translateX: animatedBet.interpolate({
+              inputRange: [0, 1],
+              outputRange: [textWidth, 0],
+              extrapolate: 'clamp',
+            }),
+          },
+          {
+            rotate: animatedBet.interpolate({
+              inputRange: [0, 1],
+              outputRange: ['180deg', '0deg'],
+              extrapolate: 'clamp',
+            }),
+          },
+        ],
+      },
+      text: {
+        opacity: animatedBet.interpolate({
+          inputRange: [0.5, 1, 2],
+          outputRange: [0, 1, 0],
+          extrapolate: 'clamp',
+        }),
+        transform: [
+          {
+            translateX: animatedBet.interpolate({
+              inputRange: [0, 1],
+              outputRange: [chipWidth / 2, 0],
+              extrapolate: 'clamp',
+            }),
+          },
+          {
+            scale: animatedBet.interpolate({
+              inputRange: [0, 1],
+              outputRange: [0.8, 1],
+              extrapolate: 'clamp',
+            }),
+          },
+        ],
+      },
+    }
+  }, [])
 
-    const animatedBetStyle = useMemo(() => {
-      const animatedBet = animatedValue.interpolate({
-        inputRange: [chipsSteps.START, chipsSteps.BET],
-        outputRange: [0, 1],
-        extrapolate: 'clamp',
-      })
+  const backgroundAndImage = useMemo(
+    () => (
+      <>
+        <Animated.View style={[styles.ChipContainer, styles.Background, animatedBetStyle.background]} />
+        <IconChip
+          animated={true}
+          style={[styles.Image, animatedBetStyle.image]}
+        />
+      </>
+    ),
+    [],
+  )
 
-      const opacity = animatedBet.interpolate({
-        inputRange: [0, 1],
-        outputRange: [0, 1],
-        extrapolate: 'clamp',
-      })
-
-      return {
-        background: {
-          opacity,
-          transform: [
-            {
-              translateX: animatedBet.interpolate({
-                inputRange: [0, 1],
-                outputRange: [textWidth, 0],
-                extrapolate: 'clamp',
-              }),
-            },
-          ],
-        },
-        image: {
-          opacity,
-          transform: [
-            {
-              translateX: animatedBet.interpolate({
-                inputRange: [0, 1],
-                outputRange: [textWidth, 0],
-                extrapolate: 'clamp',
-              }),
-            },
-            {
-              rotate: animatedBet.interpolate({
-                inputRange: [0, 1],
-                outputRange: ['180deg', '0deg'],
-                extrapolate: 'clamp',
-              }),
-            },
-          ],
-        },
-        text: {
-          opacity: animatedBet.interpolate({
-            inputRange: [0.5, 1, 2],
-            outputRange: [0, 1, 0],
-            extrapolate: 'clamp',
-          }),
-          transform: [
-            {
-              translateX: animatedBet.interpolate({
-                inputRange: [0, 1],
-                outputRange: [chipWidth / 2, 0],
-                extrapolate: 'clamp',
-              }),
-            },
-            {
-              scale: animatedBet.interpolate({
-                inputRange: [0, 1],
-                outputRange: [0.8, 1],
-                extrapolate: 'clamp',
-              }),
-            },
-          ],
-        },
-      }
-    }, [])
-
-    const backgroundAndImage = useMemo(
-      () => (
-        <>
-          <Animated.View style={[styles.ChipContainer, styles.Background, animatedBetStyle.background]} />
-          <IconChip
-            animated={true}
-            style={[styles.Image, animatedBetStyle.image]}
-          />
-        </>
-      ),
-      [],
-    )
-
-    return (
-      <Animated.View style={[styles.Container, animatedCollectionStyles]}>
-        {backgroundAndImage}
-        <Animated.Text style={[styles.Text, animatedBetStyle.text]}>
-          {`${convertNumberToCommasKLC(amount)} `}
-        </Animated.Text>
-      </Animated.View>
-    )
-  },
-  (prevProps, nextProps) => nextProps.amount === prevProps.amount,
+  return (
+    <Animated.View style={[styles.Container, animatedCollectionStyles]}>
+      {backgroundAndImage}
+      <Animated.Text style={[styles.Text, animatedBetStyle.text]}>
+        {`${convertNumberToCommasKLC(amount)} `}
+      </Animated.Text>
+    </Animated.View>
+  )
+},
+(prevProps, nextProps) => nextProps.amount === prevProps.amount,
 )
 
 const pointDefault = { x: new Value(0), y: new Value(0) }

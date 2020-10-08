@@ -1,9 +1,10 @@
 import * as React from 'react'
-import { forwardRef, memo, useImperativeHandle, useMemo, Ref, useRef } from 'react'
+import { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Image, TextInput } from 'react-native'
 import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
-import { easing, Device, hash, convertNumberToCommasKLC, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
+import { convertNumberToCommasKLC, Device, hash, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
+import AnimatedMath from 'react-native-animated-math'
 import images from './block-winner.images'
 
 const MIN_RANGE = 0
@@ -81,8 +82,8 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
       const particleDelay = Math.random() * MAX_RANGE * 0.75
       const particleInterval = random(MAX_RANGE * 0.25, MAX_RANGE)
       const particleAngle = Math.PI * 2 * (i + 1) / particleCount // + Math.random() * Math.PI / 16 - Math.PI / 8
-      const particleMinRadius = 10 // Math.random() * 20
-      const particleMaxRadius = 40 + Math.random() * 20
+      const particleMinRadius = 30 // Math.random() * 20
+      const particleMaxRadius = 40 + Math.random() * 35
       const startX = Math.cos(particleAngle) * particleMinRadius * Device.tableScale
       const startY = Math.sin(particleAngle) * particleMinRadius * Device.tableScale
       // const deviationValues = [-35, 35]
@@ -145,13 +146,26 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
   }, [particleCount, timeline, point.x, point.y, fadeInParticles])
 
   const textAnimatedStyles = useMemo(() => {
-    const animatedValue = easing.outCubic(timeline.interpolate({
-      inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
-      outputRange: [0, 1, 1, 0],
+    // Initial version with linear movement and a delay
+    // const animatedValue = easing.outCubic(timeline.interpolate({
+    //   inputRange: [MIN_RANGE, MAX_RANGE],
+    //   outputRange: [0, 1, 1, 0],
+    //   extrapolate: 'clamp',
+    // }))
+
+    const animatedValue = AnimatedMath.sin(timeline.interpolate({
+
+      inputRange: [MIN_RANGE, MAX_RANGE / 2, MAX_RANGE],
+      outputRange: [0, Math.PI / 2, Math.PI],
+
+      // Alternative version with a deleay
+      // inputRange: [MIN_RANGE, MAX_RANGE * 0.45, MAX_RANGE / 2, MAX_RANGE * 0.55, MAX_RANGE],
+      // outputRange: [Math.PI / 8, Math.PI / 2, Math.PI / 2, Math.PI / 2, Math.PI * 7 / 8],
+
       extrapolate: 'clamp',
     }))
 
-    const translateY = Animated.multiply(animatedValue, -50)
+    const translateY = Animated.multiply(animatedValue, -30)
 
     return [
       { scale: animatedValue },
@@ -226,7 +240,9 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
       <AnimatedTextInput
         ref={amount}
         editable={false}
-        style={[styles.Container, styles.AmountText, // @ts-ignore
+        style={[
+          styles.Container,
+          styles.AmountText, // @ts-ignore
           {
             opacity: fadeIn,
             transform: [
