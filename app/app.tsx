@@ -43,7 +43,7 @@ import { type } from 'ramda'
 
 enableScreens()
 
-;(async () => await SplashScreen.preventAutoHideAsync())()
+;(async () => await SplashScreen.preventAutoHideAsync().catch(() => {}))()
 
 LogBox.ignoreLogs([
   'componentWillMount is deprecated',
