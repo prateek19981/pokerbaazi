@@ -67,7 +67,6 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
 
     if (horizontal) {
       scale.setValue(1)
-      console.log("Inside This blokc")
 
       Animated.parallel([
 
@@ -99,7 +98,6 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
         })
       } else {
 
-        console.log('in loader block')
         scale.setValue(1)
         Animated.parallel([
 

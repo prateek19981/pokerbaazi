@@ -146,6 +146,7 @@ export const useGameModals = function(table, isDomReady) {
   useEffect(() => {
     if (isSeated && !isPlaying) {
       showPostBlinds()
+      hideAdvanceActions()
     } else {
       hidePostBlinds()
     }

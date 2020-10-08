@@ -1,9 +1,16 @@
+function resetGameTable(response) {
+  return {
+    userCards: [],
+    isPlaying: false
+  }
+}
+
 export default {
   triggerAction: 'RoundStopResponse',
   responseHandlers: [
     {
-      processMethod: null,
-      mobxEventName: 'stopRound',
+      processMethod: resetGameTable,
+      mobxEventName: 'resetGameTable',
     },
   ],
 }

@@ -21,18 +21,20 @@ async function userSitOut(this: TableConnector, roomId, sitOut, type, gameType) 
 }
 
 function getSitOutDetails(response) {
-  if (!response) {
+
+  if (!response.sitOutCheckBox)
     return {
-      sitOutMap: sitOutParams.map(ele => ({
-        [ele]: null,
-      })),
+      sitOutMap: null,
     }
-  }
 
   return {
-    sitOutMap: sitOutParams.map(ele => ({
-      [ele]: !!response.sitOutCheckBox[ele],
-    })),
+    sitOutMap: {
+      sitOutAll: !!response.sitOutCheckBox.sitOutAll,
+      sitOutTourney: !!response.sitOutCheckBox.sitOutTourney,
+      sitOutNextHand: !!response.sitOutCheckBox.sitOutNextHand,
+      sitOutNextBB: !!response.sitOutCheckBox.sitOutNextBB,
+      sitOutCash: !!response.sitOutCheckBox.sitOutCash,
+    },
   }
 }
 

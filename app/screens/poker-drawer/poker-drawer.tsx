@@ -11,16 +11,17 @@ import { styles } from './poker-drawer.styles'
 import { IconAvatar } from '../../components'
 import { CheckBox, Divider } from 'react-native-elements'
 import { colors, Icon } from '@theme'
+import { useIsDrawerOpen } from '@react-navigation/drawer'
 
 const userLevel = require('./assets/user-level.png')
 const checkboxIcon = require('./assets/checkbox.png')
 
 const InitialStepAwayItems = {
-  sitOutNextHand: { title: 'Sitout Next Hand', type: 1, isSelected: false },
-  sitOutNextBB: { title: 'Sitout Next BB', type: 5, isSelected: false },
-  sitOutCash: { title: 'Sitout Cash Tables', type: 2, isSelected: false },
-  sitOutTourney: { title: 'Sitout Tourney Tables', type: 3, isSelected: false },
-  sitOutAll: { title: 'Sitout All Tables', type: 4, isSelected: false },
+  sitOutNextHand: { title: 'Sitout Next Hand', type: 1 },
+  sitOutNextBB: { title: 'Sitout Next BB', type: 5 },
+  sitOutCash: { title: 'Sitout Cash Tables', type: 2 },
+  sitOutTourney: { title: 'Sitout Tourney Tables', type: 3 },
+  sitOutAll: { title: 'Sitout All Tables', type: 4 },
 }
 
 export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(props => {
@@ -35,6 +36,11 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   const [itemsList, setActiveItems] = useState([])
   const [stepAwayItems, setStepAwayItems] = useState(InitialStepAwayItems)
   const initialRender = useRef(true)
+  const isDrawerOpen = useIsDrawerOpen()
+
+  useEffect(() => {
+    !isDrawerOpen && isShowDropDown && triggerDropDown(false)
+  }, [isDrawerOpen])
 
   const updateActiveItems = index => {
     const copyList = [...itemsList]
@@ -88,11 +94,8 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
     })
   }
 
-  const updateStepAwayData = (key, type, sitOut: boolean) => {
-    const copyStepAwayItems = { ...stepAwayItems }
-    copyStepAwayItems[key].isSelected = sitOut
-    setStepAwayItems(copyStepAwayItems)
-    // table.userSitOut(sitOut, type) // with error "table.userSitOut" undefined
+  const updateStepAwayData = async (type: number, sitOut: boolean) => {
+    await table.userSitOut(sitOut, type) // with error "table.userSitOut" undefined
   }
 
   useEffect(() => {
@@ -166,44 +169,49 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
           </TouchableOpacity>
         ) : null}
 
-        <TouchableOpacity onPress={() => triggerDropDown(!isShowDropDown)} style={styles.DrawerRowContainer}>
-          <View style={styles.RightRowContainer}>
-            <Icon name={'table-step-away'} color={colors.palette.white} size={20} />
-            <Text style={styles.MenuItemText}>Step Away</Text>
-          </View>
-          <View style={styles.LeftRowContainer}>
-            {!isShowDropDown ? (
-              <Icon name={'lobby-drawer-arrow'} size={12} style={styles.SitOutArrow} />
-            ) : (
-              <Icon name={'table-arrow-down'} size={12} style={styles.SitOutArrow} />
+        {isSeated ? (
+          <>
+            <TouchableOpacity onPress={() => triggerDropDown(!isShowDropDown)} style={styles.DrawerRowContainer}>
+              <View style={styles.RightRowContainer}>
+                <Icon name={'table-step-away'} color={colors.palette.white} size={20} />
+                <Text style={styles.MenuItemText}>Step Away</Text>
+              </View>
+              <View style={styles.LeftRowContainer}>
+                {!isShowDropDown ? (
+                  <Icon name={'lobby-drawer-arrow'} size={12} style={styles.SitOutArrow} />
+                ) : (
+                  <Icon name={'table-arrow-down'} size={12} style={styles.SitOutArrow} />
+                )}
+              </View>
+            </TouchableOpacity>
+            {isShowDropDown && (
+              <View style={styles.DropDownContainer}>
+                {Object.keys(stepAwayItems).map((key, index) => {
+                  const isSelected: boolean = sitOutMap[key]
+                  const item = stepAwayItems[key]
+                  return (
+                    <TouchableOpacity
+                      key={`item-${key}`}
+                      activeOpacity={0.8}
+                      style={styles.StepAwayItems}
+                      onPress={() => updateStepAwayData(item.type, !isSelected)}
+                    >
+                      <Text style={styles.MenuItemText}>- {item.title}</Text>
+                      <CheckBox
+                        checkedIcon={<Icon name={'tick'} size={20} color={colors.palette.blue2F} />}
+                        uncheckedIcon={<Icon name={'tick'} size={20} color={colors.palette.grey57} />}
+                        checked={isSelected}
+                        onPress={() => updateStepAwayData(item.type, !isSelected)}
+                        containerStyle={styles.CheckBoxContainerStyle}
+                        title={null}
+                      />
+                    </TouchableOpacity>
+                  )
+                })}
+              </View>
             )}
-          </View>
-        </TouchableOpacity>
-        {isShowDropDown && (
-          <View style={styles.DropDownContainer}>
-            {Object.keys(stepAwayItems).map((key, index) => {
-              const isSelected = stepAwayItems[key].isSelected
-              return (
-                <TouchableOpacity
-                  key={`item-${key}`}
-                  activeOpacity={0.8}
-                  style={styles.StepAwayItems}
-                  onPress={() => updateStepAwayData(key, stepAwayItems[key].type, !isSelected)}
-                >
-                  <Text style={styles.MenuItemText}>- {stepAwayItems[key].title}</Text>
-                  <CheckBox
-                    checkedIcon={<Icon name={'tick'} size={20} color={colors.palette.blue2F} />}
-                    uncheckedIcon={<Icon name={'tick'} size={20} color={colors.palette.grey57} />}
-                    checked={isSelected}
-                    onPress={() => updateStepAwayData(key, stepAwayItems[key].type, !isSelected)}
-                    containerStyle={styles.CheckBoxContainerStyle}
-                    title={null}
-                  />
-                </TouchableOpacity>
-              )
-            })}
-          </View>
-        )}
+          </>
+        ) : null}
 
         <TouchableOpacity onPress={onTableSettingsPress} style={styles.Button}>
           <Icon name={'table-drawer-table-settings'} color={colors.palette.white} size={20} />
