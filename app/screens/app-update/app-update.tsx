@@ -15,7 +15,6 @@ import { Carousel } from './components/carousel/carousel'
 const splash = require('./../../../assets/splash.png')
 const tourneyDetails = require('./assets/tourney-details.png')
 
-
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's utilized.
 
@@ -135,49 +134,49 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   return remove ? null : (
     <>
       <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
-      <Animated.Image
-        style={[styles.Logo, { transform: [{ translateY: logoTranslateY }] }]}
-        source={splash}
-        onLoad={() => setLoaded(true)}
-      />
-      <Animated.View style={[styles.LogoTextContainer, { opacity: logoTextOpacity }]}>
-        <Text style={styles.LogoText}>PokerBaazi.com</Text>
-        <Text style={styles.LogoTextSuper}>TM</Text>
+        <Animated.Image
+          style={[styles.Logo, { transform: [{ translateY: logoTranslateY }] }]}
+          source={splash}
+          onLoad={() => setLoaded(true)}
+        />
+        <Animated.View style={[styles.LogoTextContainer, { opacity: logoTextOpacity }]}>
+          <Text style={styles.LogoText}>PokerBaazi.com</Text>
+          <Text style={styles.LogoTextSuper}>TM</Text>
+        </Animated.View>
+        {isUpdates && (<Carousel style={{ opacity: textOpacity }} data={info.promo}/>)}
+        <Animated.View style={[styles.FooterContainer, { opacity: footerOpacity }]}>
+          <Animated.View style={[styles.Confirm, { opacity: confirmOpacity }]}>
+            {
+              !isForce && (
+                <Button
+                  title={"Skip"}
+                  onPress={onSkip}
+                  buttonStyle={styles.Button}
+                />
+              )
+            }
+            {
+              isDownload ? (
+                <Button
+                  title={"Download"}
+                  onPress={onDownload}
+                  buttonStyle={styles.Button}
+                />
+              ) : (
+                <Button
+                  title={"Install"}
+                  onPress={onInstall}
+                  buttonStyle={styles.Button}
+                />
+              )
+            }
+          </Animated.View>
+          <Animated.View style={[styles.ProgressBarContainer, { opacity: progressOpacity }]}>
+            <ProgressBar progress={progress} width={Device.windowWidth * 0.6}/>
+          </Animated.View>
+          {/* <Image style={styles.FooterImage} source={tourneyDetails}/> */}
+        </Animated.View>
       </Animated.View>
-      {isUpdates && (<Carousel style={{ opacity: textOpacity }} data={info.promo}/>)}
-      <Animated.View style={[styles.FooterContainer, { opacity: footerOpacity }]}>
-        <Animated.View style={[styles.Confirm, { opacity: confirmOpacity }]}>
-          {
-            !isForce && (
-              <Button
-                title={"Skip"}
-                onPress={onSkip}
-                buttonStyle={styles.Button}
-              />
-            )
-          }
-          {
-            isDownload ? (
-              <Button
-                title={"Download"}
-                onPress={onDownload}
-                buttonStyle={styles.Button}
-              />
-            ) : (
-              <Button
-                title={"Install"}
-                onPress={onInstall}
-                buttonStyle={styles.Button}
-              />
-            )
-          }
-        </Animated.View>
-        <Animated.View style={[styles.ProgressBarContainer, { opacity: progressOpacity }]}>
-          <ProgressBar progress={progress} width={Device.windowWidth * 0.6}/>
-        </Animated.View>
-        {/* <Image style={styles.FooterImage} source={tourneyDetails}/> */}
-      </Animated.View> 
-    </Animated.View>
       <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
         <Video
           resizeMode="cover"
