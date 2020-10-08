@@ -21,7 +21,8 @@ async function userSitOut(this: TableConnector, roomId, sitOut, type, gameType) 
 }
 
 function getSitOutDetails(response) {
-  if (!response)
+
+  if (!response.sitOutCheckBox)
     return {
       sitOutMap: null,
     }

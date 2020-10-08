@@ -88,10 +88,7 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
     })
   }
 
-  const updateStepAwayData = async (type, sitOut: boolean) => {
-    // const copyStepAwayItems = { ...stepAwayItems }
-    // copyStepAwayItems[key].isSelected = sitOut
-    // setStepAwayItems(copyStepAwayItems)
+  const updateStepAwayData = async (type: number, sitOut: boolean) => {
     await table.userSitOut(sitOut, type) // with error "table.userSitOut" undefined
   }
 
@@ -184,20 +181,21 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
             {isShowDropDown && (
               <View style={styles.DropDownContainer}>
                 {Object.keys(stepAwayItems).map((key, index) => {
-                  const isSelected = sitOutMap[key]
+                  const isSelected: boolean = sitOutMap[key]
+                  const item = stepAwayItems[key]
                   return (
                     <TouchableOpacity
                       key={`item-${key}`}
                       activeOpacity={0.8}
                       style={styles.StepAwayItems}
-                      onPress={() => updateStepAwayData(stepAwayItems[key].type, !isSelected)}
+                      onPress={() => updateStepAwayData(item.type, !isSelected)}
                     >
-                      <Text style={styles.MenuItemText}>- {stepAwayItems[key].title}</Text>
+                      <Text style={styles.MenuItemText}>- {item.title}</Text>
                       <CheckBox
                         checkedIcon={<Icon name={'tick'} size={20} color={colors.palette.blue2F} />}
                         uncheckedIcon={<Icon name={'tick'} size={20} color={colors.palette.grey57} />}
                         checked={isSelected}
-                        onPress={() => updateStepAwayData(key, stepAwayItems[key].type)}
+                        onPress={() => updateStepAwayData(item.type, !isSelected)}
                         containerStyle={styles.CheckBoxContainerStyle}
                         title={null}
                       />

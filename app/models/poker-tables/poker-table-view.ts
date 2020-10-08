@@ -10,8 +10,15 @@ import { getGameVariant } from '../../utils/game'
 
 const EVENT_MAX_AGE = 5000 // In miliseconds
 
-const pokerTableViewActions = self => {
+const sitOutMap = {
+  sitOutAll: false,
+  sitOutTourney: false,
+  sitOutNextHand: false,
+  sitOutNextBB: false,
+  sitOutCash: false,
+}
 
+const pokerTableViewActions = self => {
   const eventEmitter = new EventEmitter.EventEmitter()
 
   const initialize = flow(function*() {
@@ -47,6 +54,7 @@ const pokerTableViewActions = self => {
       self.seatId = -1
       self.topUpLoad = false
       self.userCards = []
+      self.sitOutMap = sitOutMap
     }
     const seatInfoDataList = { ...self.seatInfoDataList }
     delete seatInfoDataList[data.seatId]
@@ -277,7 +285,7 @@ const pokerTableViewActions = self => {
     }
   }
 
-  const setupResponseHandler = (connector) => {
+  const setupResponseHandler = connector => {
     if (connector.listeners('userJoinGame').length === 0) {
       TABLE_METHODS.events.map((event: string) => {
         connector.on(event, data => {
@@ -301,7 +309,6 @@ const pokerTableViewActions = self => {
       // self.disconnectGameSocket()
       self.env.lobbyConnector.removeTableConnector(self.connector)
       self.alreadyOpen = false
-
     }
   })
 
@@ -390,7 +397,6 @@ const pokerTableViewActions = self => {
 }
 
 const pokerTableViews = self => ({
-
   get connector(): TableConnector {
     return self.env.lobbyConnector.getTableConnector(
       self.roomId,
@@ -402,7 +408,7 @@ const pokerTableViews = self => ({
   },
 
   get isTableActive() {
-    return self.rootStore.PokerTables && (self.rootStore.PokerTables.activeTable === self)
+    return self.rootStore.PokerTables && self.rootStore.PokerTables.activeTable === self
   },
 
   get isTableReady() {
@@ -418,13 +424,12 @@ const pokerTableViews = self => ({
   },
 
   get tableTabTimer() {
-    return self.seatId === self.currentTurnSeatId
+    return self.seatId === self.currentTurnSeatId && self.isPlaying
   },
 
   get gameVariant() {
     return getGameVariant(self.gameId).toUpperCase()
-  }
-
+  },
 })
 
 const pokerTableProps = {
@@ -464,13 +469,7 @@ const pokerTableVolatile = self => ({
   ritCheckBox: false,
   topUpLoad: false,
   topUpAvailabilityMessage: '',
-  sitOutMap: {
-    sitOutAll: false,
-    sitOutTourney: false,
-    sitOutNextHand: false,
-    sitOutNextBB: false,
-    sitOutCash: false,
-  },
+  sitOutMap: sitOutMap,
   isPlaying: false,
   addedChips: 0,
   topUpMessage: '',
