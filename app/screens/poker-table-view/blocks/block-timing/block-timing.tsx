@@ -171,9 +171,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
     const components = metadata.map((meta, key) => {
       return (
         <Fragment key={key}>
-          <Animated.View style={[styles.SpinnerContainer, meta.container]}>
-            <View style={styles.SpinnerOverlay} />
-          </Animated.View>
+          <Animated.View style={[styles.SpinnerContainer, meta.container]}/>
 
           <Animated.View style={[styles.TimerContainer, meta.container]}>
             <Ten style={meta.s1} />

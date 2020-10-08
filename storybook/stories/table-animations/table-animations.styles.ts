@@ -42,4 +42,10 @@ export const styles = StyleSheet.create({
   TableButtonTitle: {
     fontSize: 12,
   },
+  SpinButton: {
+    flex: 1,
+    marginVertical: 3,
+    paddingTop: 5,
+    paddingBottom: 5,
+  }
 })

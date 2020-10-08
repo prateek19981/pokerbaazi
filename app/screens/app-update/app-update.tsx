@@ -35,7 +35,6 @@ export const update = new Updater({
 export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const player = useRef(null)
   const timeline = useRef(new Animated.Value(0)).current
-  // const fadeOutValue = useRef(new Animated.Value(1)).current
   const animatedValue = useRef(new Animated.Value(0)).current
 
   const [loaded, setLoaded] = useState(false)
@@ -48,9 +47,11 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const isForce = isUpdates && update.force
 
   const play = () => {
-    config.IS_DEV
-      ? player.current.playAsync()
-      : player.current.setNativeProps({ paused: false })
+    if (player.current) {
+      config.IS_DEV
+        ? player.current.playAsync()
+        : player.current.setNativeProps({ paused: false })
+    }
   }
 
   const onDownload = useCallback(async () => {
