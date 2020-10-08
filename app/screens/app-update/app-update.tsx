@@ -7,9 +7,9 @@ import { LOGO_TRANSLATE_Y, styles } from './app-update.styles'
 import IntroScreenProps from './app-update.props'
 import { ProgressBar, Video } from '../../components'
 import { Device } from '@utils'
-import { update } from '@services'
+import { Updater } from '@services'
 import { Button } from 'react-native-elements'
-
+import config from '@config'
 import { Carousel } from './components/carousel/carousel'
 
 const splash = require('./../../../assets/splash.png')
@@ -18,9 +18,27 @@ const tourneyDetails = require('./assets/tourney-details.png')
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's utilized.
 
+export const update = new Updater({
+  apk: {
+    enabled: config.CHECK_UPDATES_APK,
+    url: `${config.UPDATE_APK_URL}?time=${new Date().getTime()}`,
+  },
+  ipa: {
+    enabled: config.CHECK_UPDATES_IPA,
+    url: `${config.UPDATE_IPA_URL}?time=${new Date().getTime()}`,
+  },
+  app: {
+    enabled: config.CHECK_UPDATES_APP,
+  },
+})
+
 export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
-  const fadeOutValue = useRef(new Animated.Value(1)).current
+  const player = useRef(null)
+  const timeline = useRef(new Animated.Value(0)).current
+  // const fadeOutValue = useRef(new Animated.Value(1)).current
   const animatedValue = useRef(new Animated.Value(0)).current
+
+
 
   const [loaded, setLoaded] = useState(false)
   const [remove, setRemove] = useState(false)
@@ -30,6 +48,12 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const isUpdates = !!info
   const isDownload = isUpdates && (progress <= 1 && info.type !== 'app-store')
   const isForce = isUpdates && update.force
+
+  const play = () => {
+    config.IS_DEV
+      ? player.current.playAsync()
+      : player.current.setNativeProps({ paused: false })
+  }
 
   const onDownload = useCallback(async () => {
     Animated.timing(animatedValue, {
@@ -57,15 +81,16 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   }, [])
 
   const startFadeOut = useCallback(async () => {
-    Animated.timing(fadeOutValue, {
-      toValue: 0,
-      duration: timing.quick,
+    play()
+    Animated.timing(timeline, {
+      toValue: 1,
+      duration: 7000,
       useNativeDriver: true,
     }).start(() => {
       isFunction(props.onFinished) && props.onFinished()
       setRemove(true)
     })
-  }, [fadeOutValue, props])
+  }, [timeline, props])
 
   const startFadeIn = useCallback(async () => {
     Animated.timing(animatedValue, {
@@ -74,6 +99,12 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
       useNativeDriver: true,
     }).start()
   }, [animatedValue])
+
+  const fadeOutValue = timeline.interpolate({
+    inputRange: [0.95, 1],
+    outputRange: [1, 0],
+    extrapolate: 'clamp',
+  })
 
   const logoTranslateY = animatedValue.interpolate({
     inputRange: [0, 1],
@@ -119,9 +150,8 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
 
   const checkForUpdate = useCallback(async () => {
     try {
-      const info = update.updater ? update.updater : null
+      const info = await update.checkForUpdate()
       await SplashScreen.hideAsync()
-
       if (info) {
         setInfo(info)
         startFadeIn()
@@ -140,6 +170,18 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
 
   return remove ? null : (
     <>
+      <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
+        <Video
+          playerRef={player}
+          resizeMode="cover"
+          shouldPlay={false}
+          paused={true}
+          isMuted={false}
+          style={styles.Video}
+          source={require('./assets/splash.mp4')}
+          onLoad={() => setLoaded(true)}
+        />
+      </Animated.View>
       <Animated.View style={[styles.Container, { opacity }]}>
         <Animated.Image
           style={[styles.Logo, { transform: [{ translateY: logoTranslateY }] }]}
@@ -183,16 +225,6 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
           </Animated.View>
           <Image style={styles.FooterImage} source={tourneyDetails}/>
         </Animated.View>
-      </Animated.View>
-      <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
-        <Video
-          resizeMode="cover"
-          shouldPlay
-          isLooping={false}
-          style={styles.Video}
-          source={require('./assets/splash.mp4')}
-          onLoad={() => setLoaded(true)}
-        />
       </Animated.View>
     </>
   )

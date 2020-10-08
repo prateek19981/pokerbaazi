@@ -7,7 +7,6 @@ import { UpdaterApk } from './update-apk'
 import { UpdaterIpa } from './update-ipa'
 import { UpdaterCodePush } from './update-code-push'
 import { isSkippedVersion, isTrueString } from './utils'
-import config from '@config'
 
 const ROOT_STORAGE_KEY = 'UPDATE_VERSION_SKIP'
 
@@ -142,17 +141,3 @@ export class Updater {
     }
   }
 }
-
-export const update = new Updater({
-  apk: {
-    enabled: config.CHECK_UPDATES_APK,
-    url: `${config.UPDATE_APK_URL}?time=${new Date().getTime()}`,
-  },
-  ipa: {
-    enabled: config.CHECK_UPDATES_IPA,
-    url: `${config.UPDATE_IPA_URL}?time=${new Date().getTime()}`,
-  },
-  app: {
-    enabled: config.CHECK_UPDATES_APP,
-  },
-})
