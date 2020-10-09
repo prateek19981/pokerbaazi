@@ -155,10 +155,4 @@ async function getDetails(this: TourneyConnector, tournamentId, serverId, gameTy
 export default {
   requestMethod: getDetails,
   triggerAction: 'TournamentDetailsResponse',
-  responseHandlers: [
-    {
-      processMethod: null,
-      mobxEventName: 'MainTourneyDetails',
-    },
-  ],
 }

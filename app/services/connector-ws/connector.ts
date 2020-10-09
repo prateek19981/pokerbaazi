@@ -10,6 +10,7 @@ import lobbyGetTableGroupList from './methods/lobby/lobby-get-table-group-list'
 import lobbyGetUserCashierDetails from './methods/lobby/lobby-get-user-cashier-details'
 import lobbyGetUserOpenTableList from './methods/lobby/lobby-get-user-open-table-list'
 import lobbyGetUserTourneyTableList from './methods/lobby/lobby-get-user-tourney-table-list'
+import lobbyGetTourneyAllocatedTable from './methods/lobby/lobby-get-tourney-allocated-table'
 import lobbyRejoinTourneyTable from './methods/lobby/lobby-rejoin-tourney-table'
 import lobbyGetSimilarTable from './methods/lobby/lobby-get-similar-table'
 import lobbyRefreshCashGameList from './methods/lobby/lobby-refresh-cash-game-list'
@@ -292,6 +293,7 @@ export class LobbyConnector extends BaseConnector {
       lobbyTourneyRefreshList,
       lobbyGetUserOpenTableList,
       lobbyGetUserTourneyTableList,
+      lobbyGetTourneyAllocatedTable,
       lobbyLogout,
     ]
   }
