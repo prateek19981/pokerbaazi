@@ -8,11 +8,13 @@ import { useStores } from '@models'
 
 const PokerModal: Component<ModalCommonProps> = observer(props => {
   const { showCommonPopup, onCloseModal, table } = props
-  const { header, description, buttons } = showCommonPopup.current
+  const { header, description, buttons } = showCommonPopup.current || showCommonPopup
 
   const store = useStores()
-  // const table = store.PokerTables.getTable(tableIndex)
-  const isVisible = store.PokerModals.showCommonModal.isVisible(table.tableId)
+
+  const isVisible = table
+    ? store.PokerModals.showCommonModal.isVisible(table.tableId)
+    : store.HomeTourneysDetails.isVisible
 
   return (
     <SwipeModal isVisible={isVisible} onBackdropPress={onCloseModal} onModalHide={onCloseModal} showHeader={false}>

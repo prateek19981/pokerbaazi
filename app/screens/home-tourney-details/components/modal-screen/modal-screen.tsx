@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { Alert, Image, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
+import { ActivityIndicator, Alert, Image, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { styles } from './modal-screen.styles'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -29,7 +29,9 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
   const store = useStores()
   const authDetails = store.AuthDetails
   const navigation = useNavigation()
-  const [isModalVisible, setModalVisible] = useState(true)
+  const [isModalVisible, setModalVisible] = useState<boolean>(true)
+  const [isLoading, setLoading] = useState<boolean>(false)
+
   const unsubscribe = useRef(null)
   const balance = authDetails.userBalance
   const { isRegistered, buyIn, setTourneyRegistration } = store.HomeTourneysDetails
@@ -48,7 +50,9 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
 
   const register = async () => {
     const action = isRegistered ? 'UNREGISTER' : 'REGISTER'
+    setLoading(true)
     unsubscribe.current = await setTourneyRegistration(action, route.params.item.tournamentId, getServerId(route.params.item.serverId), route.params.item.gameType, route.params.item.serverURL)
+    setLoading(false)
     close()
   }
 
@@ -99,7 +103,10 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
             </View>
           </View>
           <TouchableOpacity onPress={isBalance ? register : close} style={styles.Button}>
-            <Text style={styles.ButtonText}> {isBalance ? isRegistered ? 'UNREGISTER' : 'REGISTER' : 'ADD CASH'} </Text>
+            { !isLoading
+              ? <Text style={styles.ButtonText}> {isBalance ? isRegistered ? 'UNREGISTER' : 'REGISTER' : 'ADD CASH'} </Text>
+              : <ActivityIndicator />
+            }
           </TouchableOpacity>
         </View>
         <SafeAreaView edges={Device.isIOS ? ['bottom'] : []}/>
