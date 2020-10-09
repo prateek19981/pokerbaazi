@@ -172,14 +172,16 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             <Text style={styles.TableDetails}>{convertNumberToCommasKLC(averageStackValue, true, false, true)}</Text>
             <Text style={styles.TableDetailsValues}>Avg Stack</Text>
           </View>
-          {isRIT && (
-            <View style={styles.TableDetailsContainer}>
-              <View style={styles.TableContentIcon}>
+          <View style={styles.TableDetailsContainer}>
+            <View style={styles.TableContentIcon}>
+              {isRIT && (
                 <Rit />
-              </View>
-              <Text style={styles.TableDetailsValuesRit}>Run it Twice</Text>
+              )}
             </View>
-          )}
+            {isRIT && (
+              <Text style={styles.TableDetailsValuesRit}>Run it Twice</Text>
+            )}
+          </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>{getTableContentIcon(icon)}</View>
             <Text style={styles.TableDetailsValuesMiddle}>{iconTitle}</Text>
