@@ -178,9 +178,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
                 <Rit />
               )}
             </View>
-            {isRIT && (
-              <Text style={styles.TableDetailsValuesRit}>Run it Twice</Text>
-            )}
+            <Text style={styles.TableDetailsValuesRit}>{isRIT ? 'Run it Twice' : '' }</Text>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>{getTableContentIcon(icon)}</View>
