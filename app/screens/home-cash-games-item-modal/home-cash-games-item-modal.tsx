@@ -97,7 +97,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     if (icon === 'anonymous') {
       return <Anonymous height={17} width={16} />
     }
-    return <Features />
+    return <Features height={16} width={16} />
   }
 
   const getLeftComponent = () => (
