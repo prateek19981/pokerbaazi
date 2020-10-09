@@ -5,10 +5,12 @@ export const useGameEvents = (table, blocks, points) => {
 
   const timerRef = useRef(null)
 
-  const play = useCallback((sound: string) => {
+  const play = useCallback((sound: string, timeout = 0) => {
     // if (table.shouldPlaySounds)
     //   console.log('Playing sound: ', sound, table.roomId)
-    table.shouldPlaySounds && AudioPlayer.playSound(sound).catch()
+    return setTimeout(() => {
+      table.shouldPlaySounds && AudioPlayer.playSound(sound).catch()
+    }, timeout)
   }, [table])
 
   return useCallback((event, params) => {
@@ -73,7 +75,7 @@ export const useGameEvents = (table, blocks, points) => {
           params.numberOfCards,
           userCards
         )
-        arraySeatIndices.forEach(() => setTimeout(() => play('cardsDeal'), 150))
+        play('cardsDeal')
         break
 
       }
@@ -144,9 +146,12 @@ export const useGameEvents = (table, blocks, points) => {
       }
 
       case 'showSpinner': {
-        timerRef.current = setTimeout(() => {
-          play('timeEnding')
-        }, (Number(params.time) - 3) * 1000)
+
+        timerRef.current = play('timeEnding', (Number(params.time) - 3) * 1000)
+
+        // timerRef.current = setTimeout(() => {
+        //   play('timeEnding')
+        // }, (Number(params.time) - 3) * 1000)
 
         if (params.timerName === 'TurnTime') {
           blocks.playerImage.current && blocks.playerImage.current.bump(time, params.seatId)

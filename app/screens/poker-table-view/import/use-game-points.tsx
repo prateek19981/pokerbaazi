@@ -199,8 +199,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
     playerIndexOutputRange.push(playerPoints[(playerPoints.length + i - midPoint) % playerPoints.length] + (numberOfPoints * (i >= (playerPoints.length) ? 1 : 0)))
   }
 
-  console.log('playerPoints: ', JSON.stringify(playerPoints))
-  console.log('playerIndexOutputRange: ', JSON.stringify(playerIndexOutputRange))
+  // console.log('playerPoints: ', JSON.stringify(playerPoints))
+  // console.log('playerIndexOutputRange: ', JSON.stringify(playerIndexOutputRange))
 
   const seatShift = new Animated.Value(0)
 
@@ -309,11 +309,11 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
       //
       const playerChipsAngle = seatValue.interpolate({
         inputRange: [0, 115, 155, 270, 300, 360, 500, 640, 700, 730, 845, 885, 1000, 1115, 1155, 1270, 1300, 1360, 1500, 1640, 1700, 1730, 1845, 1885, 2000].map(v => v * pointsFactor),
-        outputRange: [0, 190, 180, 205, 180, 165, 90, 15, 0, -25, 0, -10, -90, -170, -180, -155, -180, -195, -270, -345, -360, -385, -360, -350, -450].map(v => v * PI / 180),
+        outputRange: [90, 190, 180, 210, 180, 170, 90, 10, 0, -30, 0, -10, -90, -170, -180, -150, -180, -190, -270, -350, -360, -390, -360, -350, -450].map(v => v * PI / 180),
       })
       const playerChipsRadius = seatValue.interpolate({
         inputRange: [0, 115, 155, 270, 300, 360, 500, 640, 700, 730, 845, 885, 1000, 1115, 1155, 1270, 1300, 1360, 1500, 1640, 1700, 1730, 1845, 1885, 2000].map(v => v * pointsFactor),
-        outputRange: [1, 1, 1, 1.1, 1, 1, 0.70, 1, 1, 1.1, 1, 1, 1, 1, 1, 1.1, 1, 1, 0.70, 1, 1, 1.1, 1, 1, 1],
+        outputRange: [1, 1, 0.9, 1.1, 1, 0.95, 0.70, 0.95, 1, 1.1, 0.9, 1, 1, 1, 0.9, 1.1, 1, 0.95, 0.70, 0.95, 1, 1.1, 0.9, 1, 1],
       })
 
       const playerChipsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerChipsAngle), Animated.multiply(playerChipsRadius, chipsDistanceFromImage)))
