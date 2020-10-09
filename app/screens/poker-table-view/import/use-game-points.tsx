@@ -199,8 +199,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
     playerIndexOutputRange.push(playerPoints[(playerPoints.length + i - midPoint) % playerPoints.length] + (numberOfPoints * (i >= (playerPoints.length) ? 1 : 0)))
   }
 
-  console.log('playerPoints: ', JSON.stringify(playerPoints))
-  console.log('playerIndexOutputRange: ', JSON.stringify(playerIndexOutputRange))
+  // console.log('playerPoints: ', JSON.stringify(playerPoints))
+  // console.log('playerIndexOutputRange: ', JSON.stringify(playerIndexOutputRange))
 
   const seatShift = new Animated.Value(0)
 
