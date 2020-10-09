@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Image, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useNavigation } from '@react-navigation/native'
@@ -13,6 +13,7 @@ import Presets from './home-tourney-details.presets'
 
 import { colors, Icon } from '@theme'
 import { CardView, IconHeader, ScreenHeader } from '../../components'
+import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 
 const satellitesIcon = require('./assets/satellites.png')
 const gameCardsIcon = require('./assets/game-cards.png')
@@ -62,6 +63,22 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const status = MainTourneyDetails.tourneyStatus
 
   const buttonDetails = Presets[status] && Presets[status]
+
+  const closeCommonModal = () => {
+    store.HomeTourneysDetails.setRegMessage()
+  }
+
+  const [regFeedback, setRegFeedback] = useState({
+    buttons: [{ label: 'Okay', handler: closeCommonModal }],
+    description: store.HomeTourneysDetails.regMessage,
+    header: 'Registration',
+  })
+
+  useEffect(() => {
+    if (store.HomeTourneysDetails.regMessage) {
+      setRegFeedback({ ...regFeedback, description: store.HomeTourneysDetails.regMessage })
+    }
+  }, [store.HomeTourneysDetails.regMessage])
 
   const onButtonPress = () => {
     const connector = MainTourneyDetails.getTourneyConnector(
@@ -224,6 +241,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         </Tab.Navigator>
       </View>
       {renderFooter()}
+      <PokerModalCommon showCommonPopup={regFeedback} />
     </View>
   )
 })

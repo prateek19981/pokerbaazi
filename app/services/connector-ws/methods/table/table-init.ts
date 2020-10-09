@@ -179,7 +179,6 @@ function getInitData(this: TableConnector, response, gameType) {
   this.emit('potInfo', potInfo)
   this.emit('totalPotInfo', totalPotInfo)
   this.emit('tableChips', tableChips)
-  this.emit('tableChips', tableChips)
 
   response.timerResponse && this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, gameType))
   response.spectators.dealerCards && this.emit('staticTableCards', { cards: allTableCards })
