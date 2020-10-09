@@ -19,10 +19,10 @@ export const styles = StyleSheet.create({
     fontSize: 12 * Device.tableScale,
     lineHeight: 19 * Device.tableScale,
     color: colors.palette.white,
-    width: totalPotTextWidth * Device.tableScale,
     position: 'absolute',
-    left: (Device.tableWidth / 2 - totalPotTextWidth / 2) * Device.tableScale,
-    top: (Device.tableHeight / 2 - 111) * Device.tableScale,
+    left: (Device.tableWidth / 4) * Device.tableScale,
+    right: (Device.tableWidth / 4) * Device.tableScale,
+    top: (Device.tableHeight / 2 - 122) * Device.tableScale,
   },
   Container: {
     position: 'absolute',
