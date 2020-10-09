@@ -276,7 +276,22 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 )
               }
             </View>
-
+            {/* <View style={styles.Column}> */}
+            {/*  { */}
+            {/*    new Array(numberOfSeats).fill(0).map((v, i) => */}
+            {/*      <Button */}
+            {/*        key={`shift-${i}`} */}
+            {/*        // title={`${i + 1}`} */}
+            {/*        title={`${i}`} */}
+            {/*        titleStyle={styles.TableButtonTitle} */}
+            {/*        buttonStyle={styles.SpinButton} */}
+            {/*        onPress={() => dealerShow(0, i)} */}
+            {/*        // onPress={() => points.shiftSeats(i + 1, 0, 10000)} */}
+            {/*        containerStyle={styles.ButtonContainer} */}
+            {/*      /> */}
+            {/*    ) */}
+            {/*  } */}
+            {/* </View> */}
             <Button
               title="Reset Seats Spin"
               titleStyle={styles.TableButtonTitle}
