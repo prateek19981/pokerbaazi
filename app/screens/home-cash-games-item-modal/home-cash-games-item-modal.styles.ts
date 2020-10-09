@@ -295,6 +295,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.grey9D,
     marginTop: 2,
+    width: 60,
   } as TextStyle,
 
   TableDetailsValuesMiddle: {
