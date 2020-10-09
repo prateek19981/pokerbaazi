@@ -220,6 +220,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
               barWidth={10}
               containerStyle={styles.Slider}
               onSelectedRangeChange={onSelectedRangeChange}
+              debounceDelay={16}
             />
             <Text style={styles.BuyInLabel}>Max BuyIn</Text>
           </View>

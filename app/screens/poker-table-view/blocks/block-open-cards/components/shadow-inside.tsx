@@ -2,7 +2,16 @@ import React, { memo } from 'react'
 import { Animated } from 'react-native'
 import { colors } from '@theme'
 
-const ShadowInside = memo(({ opacity, height, width, position = 'left', scaleRatio }) => {
+interface ShadowProps {
+  opacity: any
+  height: number
+  width: number
+  position: string
+  scaleRatio: number
+}
+
+const ShadowInside = memo((props: ShadowProps) => {
+  const { opacity, height, width, position = 'left', scaleRatio } = props
   const shadowStyle = {
     left: {
       borderTopLeftRadius: 5,
