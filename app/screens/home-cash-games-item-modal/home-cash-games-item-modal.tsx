@@ -1,9 +1,18 @@
 import * as React from 'react'
 import { useRef } from 'react'
-import { ActivityIndicator, Animated, FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import {
+  ActivityIndicator,
+  Alert,
+  Animated,
+  FlatList,
+  InteractionManager,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { Header } from 'react-native-elements'
-import { useNavigation } from '@react-navigation/native'
+import { DrawerActions, useNavigation } from '@react-navigation/native'
 
 import { CardView } from '../../components'
 import { useStores } from '@models'
@@ -111,6 +120,25 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     </View>
   )
 
+  const navigateToTableNavigator = (item) => {
+    navigation.goBack()
+    setTimeout(() => {
+      navigation.navigate('TableNavigator', {
+        tableInfo: {
+          id: item.id,
+          roomId: item.roomId,
+          serverId: item.serverId,
+          tournamentId: item.tournamentId,
+          gameType: item.gameType,
+          lobbyId: lobbyId.cashGames,
+          serverURL: item.serverURL,
+          gameId
+        }
+      })
+      store.HomeCashGamesTables.clearList()
+    }, 0)
+  }
+
   const _renderListItem = ({ item }) => {
     const averageStackValue = item.averageStack
     const currentPlayersCount = item.currentPlayersCount
@@ -124,22 +152,18 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       <CardView
         isTouchable={true}
         onPress={async () => {
-          navigation.goBack()
-          setTimeout(() => {
-            navigation.navigate('TableNavigator', {
-              tableInfo: {
-                id: item.id,
-                roomId: item.roomId,
-                serverId: item.serverId,
-                tournamentId: item.tournamentId,
-                gameType: item.gameType,
-                lobbyId: lobbyId.cashGames,
-                serverURL: item.serverURL,
-                gameId
-              }
-            })
-            store.HomeCashGamesTables.clearList()
-          }, 0)
+          if (store.PokerTables.canJoinTables) {
+            navigateToTableNavigator(item)
+          } else {
+            Alert.alert(
+              'You are only allowed to open 3 tables at a time',
+              null,
+              [
+                { text: 'Go to my tables', onPress: () => { navigateToTableNavigator(item) } },
+                { text: 'Continue', onPress: () => { } }
+              ]
+            )
+          }
         }}
         style={styles.CardContainerWrapper}
       >
@@ -148,14 +172,14 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             <Text style={styles.TableDetails}>{convertNumberToCommasKLC(averageStackValue, true, false, true)}</Text>
             <Text style={styles.TableDetailsValues}>Avg Stack</Text>
           </View>
-          {isRIT && (
-            <View style={styles.TableDetailsContainer}>
-              <View style={styles.TableContentIcon}>
+          <View style={styles.TableDetailsContainer}>
+            <View style={styles.TableContentIcon}>
+              {isRIT && (
                 <Rit />
-              </View>
-              <Text style={styles.TableDetailsValuesRit}>Run it Twice</Text>
+              )}
             </View>
-          )}
+            <Text style={styles.TableDetailsValuesRit}>{isRIT ? 'Run it Twice' : '' }</Text>
+          </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>{getTableContentIcon(icon)}</View>
             <Text style={styles.TableDetailsValuesMiddle}>{iconTitle}</Text>

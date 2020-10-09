@@ -23,24 +23,22 @@ const pokerTableMainActions = self => {
   const attachDataListeners = () => {
     const autoLoadTables = tables => {
       tables.forEach(table => self.openTable(table))
-      self.env.lobbyConnector.emit('openGameTables')
+      tables.length && self.env.lobbyConnector.emit('openGameTables')
     }
     if (self.env.lobbyConnector.listeners('userOpenTableList').length === 0) {
-      self.env.lobbyConnector
-        .once('userOpenTableList', autoLoadTables)
-        .on('userTourneyTableList', autoLoadTables)
+      self.env.lobbyConnector.once('userOpenTableList', autoLoadTables).on('userTourneyTableList', autoLoadTables)
     }
   }
 
-  const getUserOpenTableList = flow(function* () {
+  const getUserOpenTableList = flow(function*() {
     yield self.env.lobbyConnector.getUserOpenTableList(1)
   })
 
-  const checkTableConnections = flow(function* () {
+  const checkTableConnections = flow(function*() {
     self.openTables.forEach(async table => table.initialize())
   })
 
-  const openTable = flow(function* (tableInfo: any) {
+  const openTable = flow(function*(tableInfo: any) {
     const existingTable = self.openTables.find(table => table.roomId === tableInfo.roomId)
     if (existingTable) return existingTable
     if (self.canJoinTables) {
@@ -52,7 +50,7 @@ const pokerTableMainActions = self => {
     return null
   })
 
-  const joinTable = flow(function* () {
+  const joinTable = flow(function*() {
     if (self.canJoinTables) {
       const similarTableInfo = yield self.env.lobbyConnector.getSimilarTable(
         self.openTables[self.openTables.length - 1],
@@ -69,7 +67,7 @@ const pokerTableMainActions = self => {
     return null
   })
 
-  const exitTable = flow(function* () {
+  const exitTable = flow(function*() {
     // console.log('self.openTables.length: ', self.openTables.length)
     // console.log('self.activeTable: ', self.activeTable && self.activeTable.id)
     const table = self.activeTable
@@ -92,7 +90,7 @@ const pokerTableMainActions = self => {
   })
 
   // Is called upon logout and eject from AuthStore.
-  const removeGameTables = flow(function* (quitTable = false) {
+  const removeGameTables = flow(function*(quitTable = false) {
     if (self.openTables.length) {
       for (let i = 0; i < self.openTables.length; i++) {
         yield self.openTables[i].removeConnection(quitTable)
@@ -102,7 +100,7 @@ const pokerTableMainActions = self => {
     }
   })
 
-  const setSimilarTableReady = (visible) => {
+  const setSimilarTableReady = visible => {
     self.isSimilarTableReady = visible
   }
 
@@ -125,7 +123,7 @@ const pokerTableMainActions = self => {
     setActiveTable,
     getActiveTable,
     removeGameTables,
-    setSimilarTableReady
+    setSimilarTableReady,
   }
 }
 

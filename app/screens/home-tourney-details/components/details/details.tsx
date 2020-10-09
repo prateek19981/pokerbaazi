@@ -64,7 +64,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   const lateRegValue = lateRegAvailable ? MainTourneyDetails.lateRegEndTime + 'm' : 'Closed'
   let timeHeading = 'Finished since'
 
-  if (MainTourneyDetails.tourneyStatus === 1) {
+  if (MainTourneyDetails.tourneyStatus === 1 || MainTourneyDetails.tourneyStatus === 2) {
     // lateRegValue = MainTourneyDetails.lateRegEndTime > 0 ? MainTourneyDetails.lateRegEndTime + 'm' : 'Not available'
     // lateRegAvailable = MainTourneyDetails.lateRegEndTime > 0
     timeHeading = 'Starting in'
