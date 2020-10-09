@@ -17,7 +17,7 @@ const getBudgeStyle = turn => {
 }
 
 const getBalance = user => {
-  if(user && user.balance) {
+  if (user && user.balance) {
     if (user.isSelectedBB) {
       return convertNumberToCommasKLC(Math.round(user.balance / user.bigBlind)) + 'BB'
     } else {
