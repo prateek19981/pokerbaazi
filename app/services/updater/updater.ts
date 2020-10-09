@@ -32,7 +32,7 @@ interface Options {
 
 export class Updater {
   private readonly options: Options
-  private updater: UpdaterApk | UpdaterIpa | UpdaterCodePush
+  public updater: UpdaterApk | UpdaterIpa | UpdaterCodePush
   private skippedVersions: { [key: string]: string[] }
   private readonly updaters: {
     apk: UpdaterApk,

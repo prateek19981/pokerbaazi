@@ -5,6 +5,7 @@ async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reser
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
   requestedSeatId = seatId
+
   const request = {
     type: 'ReservedRequest',
     classObj: {
@@ -25,7 +26,7 @@ function getReservedSeatDetails(response) {
       isReserved: null,
       reserveSeatActionMessage: null,
       balance: -1,
-      reserveTimer: -1,
+      reserveTimer: 0,
       minBuyIn: -1,
       maxBuyIn: -1,
     }
@@ -35,7 +36,7 @@ function getReservedSeatDetails(response) {
     isReserved: !response.message,
     reserveSeatActionMessage: response.message,
     balance: response.balance,
-    reserveTimer: response.reservedTimer,
+    reserveTimer: response.message ? 0 : response.reservedTimer,
     minBuyIn: response.minBuyIn,
     maxBuyIn: response.maxBuyIn,
   }

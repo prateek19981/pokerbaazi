@@ -81,4 +81,10 @@ export const styles = StyleSheet.create({
     marginRight: 5,
     marginLeft: 5,
   } as ViewStyle,
+
+  Video: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%'
+  }
 })

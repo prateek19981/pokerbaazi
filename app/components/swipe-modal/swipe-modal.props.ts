@@ -15,6 +15,7 @@ export interface SwipeModalProps {
    */
   title?: string
 
+  isLoader?: boolean
   /**
    * Set modal visibility
    */

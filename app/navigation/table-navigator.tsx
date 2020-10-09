@@ -10,6 +10,7 @@ const screenWidth = Device.screenWidth
 
 const drawerStyle = {
   width: screenWidth * 0.8,
+  backgroundColor: 'transparent'
 }
 
 const drawerContentOptions = {}
