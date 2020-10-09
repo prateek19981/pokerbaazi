@@ -203,7 +203,7 @@ export const PokerModalBuyIn: Component = observer(() => {
                   inActiveColor={colors.palette.yellow42}
                   value={+sliderContent || 1}
                   onValueChange={setSliderValue}
-                  debounceDelay={50}
+                  debounceDelay={16}
                 />
                 <View style={styles.BuyInLabelContainer}>
                   <Text style={styles.BuyInLabel}>{minBuyIn}</Text>
