@@ -251,7 +251,7 @@ export const styles = StyleSheet.create({
 
   TableContentIcon: {
     alignSelf: 'center',
-    marginVertical: 7,
+    marginTop: 7,
   } as ImageStyle,
 
   TableDetailsContainer: {
@@ -295,6 +295,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.grey9D,
     marginTop: 2,
+    width: 60,
   } as TextStyle,
 
   TableDetailsValuesMiddle: {

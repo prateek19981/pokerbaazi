@@ -178,8 +178,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
     x: new Animated.Value(0),
     y: new Animated.Value(-136),
   }
-
-  const { points, layout } = getEllipsePoints(160, 120, 160, 92, 290, Device.tableHeight / 600, numberOfPoints)
+  const { points, layout } = getEllipsePoints(145, 120, 150, 110, 250, Device.tableScale, numberOfPoints)
   const pointsFactor = numberOfPoints / 1000
 
   const playerPoints = layout[numberOfSeats]
@@ -199,8 +198,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
     playerIndexOutputRange.push(playerPoints[(playerPoints.length + i - midPoint) % playerPoints.length] + (numberOfPoints * (i >= (playerPoints.length) ? 1 : 0)))
   }
 
-  console.log('playerPoints: ', JSON.stringify(playerPoints))
-  console.log('playerIndexOutputRange: ', JSON.stringify(playerIndexOutputRange))
+  // console.log('playerPoints: ', JSON.stringify(playerPoints))
+  // console.log('playerIndexOutputRange: ', JSON.stringify(playerIndexOutputRange))
 
   const seatShift = new Animated.Value(0)
 
