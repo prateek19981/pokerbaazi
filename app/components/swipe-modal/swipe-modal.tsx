@@ -82,12 +82,12 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
         Animated.parallel([
           Animated.spring(scale, {
             toValue: 1,
-            friction: 4,
+            friction: 6,
             useNativeDriver: true,
           }),
           Animated.spring(horizontal ? gestureX : gestureY, {
             toValue: 1,
-            friction: 4,
+            friction: 5,
             useNativeDriver: true,
           }),
         ]).start(() => {
@@ -111,16 +111,40 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   }, [animationDuration, fadeInDuration, gestureX, gestureY, horizontal, scale, onModalShow])
 
   const close = useCallback(() => {
-    Animated.timing(horizontal ? gestureX : gestureY, {
-      toValue: maxGestureAnimationValue,
-      duration: fadeOutDuration || animationDuration,
-      easing: Easing.inOut(Easing.ease),
-      useNativeDriver: true,
-    }).start(() => {
-      scale.setValue(0)
-      setShowModal(false)
-      onModalHide && onModalHide()
-    })
+
+    if (horizontal) {
+      Animated.timing(horizontal ? gestureX : gestureY, {
+        toValue: maxGestureAnimationValue,
+        duration: fadeOutDuration || animationDuration,
+        easing: Easing.inOut(Easing.ease),
+        useNativeDriver: true,
+      }).start(() => {
+        scale.setValue(0)
+        setShowModal(false)
+        onModalHide && onModalHide()
+      })
+    }
+
+    else {
+      Animated.parallel([
+        Animated.spring(scale, {
+          toValue: 0,
+          friction: 6,
+          useNativeDriver: true,
+        }),
+        Animated.spring(horizontal ? gestureX : gestureY, {
+          toValue: maxGestureAnimationValue,
+          friction: 6,
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        scale.setValue(0)
+
+        setShowModal(false)
+
+        onModalHide && onModalHide()
+      })
+    }
   }, [animationDuration, fadeOutDuration, gestureX, gestureY, horizontal, maxGestureAnimationValue, onModalHide, scale])
 
   const handleGestureStateChange = ({ nativeEvent: { oldState, translationX, translationY } }) => {
