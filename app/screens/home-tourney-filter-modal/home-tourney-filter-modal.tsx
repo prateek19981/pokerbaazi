@@ -239,6 +239,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
               snapping={true}
               containerStyle={styles.Slider}
               onSelectedRangeChange={onSelectedRangeChange}
+              debounceDelay={16}
             />
             <Text style={styles.BuyInLabel}> Min BuyIn</Text>
           </View>

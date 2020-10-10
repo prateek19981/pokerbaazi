@@ -23,7 +23,8 @@ export const PokerModalGameTableStats: Component = observer(() => {
   const userStats = table && table.userGameStatisticsDetails
   const profitLossData = table && table.userProfitList
   const [isLoading, setIsLoading] = useState(true)
-  const { isSeated } = table || {}
+  const { isSeated, roomSpecs } = table || {}
+  const time = roomSpecs && roomSpecs.antiBankingTime
 
   useEffect(() => {
     (async () => {
@@ -111,7 +112,7 @@ export const PokerModalGameTableStats: Component = observer(() => {
                 <Text style={styles.HeaderText}>Game Results</Text>
               </View>
               <View style={styles.AntiBankingTimeContainer}>
-                <Text style={styles.AntiBankingTimeText}>Anti Banking Time: 20 mins</Text>
+                <Text style={styles.AntiBankingTimeText}>Anti Banking Time: {time} mins</Text>
               </View>
               <View style={styles.FlatListContainer}>
                 <View style={styles.ListHeaderContainer}>

@@ -78,7 +78,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             </View>
             <View style={styles.ThirdItemRowContent}>
               <Image source={moneyIcon} style={styles.MoneyIconStyle} />
-              <Text style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(+money, true, false, true)}  ${percents}`}</Text>
+              <Text style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(+money, true, false, true)}  ${percents || ''}`}</Text>
             </View>
           </CardView>
         </View>

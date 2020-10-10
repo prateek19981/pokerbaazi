@@ -1,9 +1,11 @@
 import { useCallback, useRef } from 'react'
 import { AudioPlayer } from '@utils'
+import { useStores } from '@models'
 
 export const useGameEvents = (table, blocks, points) => {
 
   const timerRef = useRef(null)
+  const store = useStores()
 
   const play = useCallback((sound: string, timeout = 0) => {
     // if (table.shouldPlaySounds)
@@ -12,6 +14,15 @@ export const useGameEvents = (table, blocks, points) => {
       table.shouldPlaySounds && AudioPlayer.playSound(sound).catch()
     }, timeout)
   }, [table])
+
+  const isSelectedBB = async () => {
+    const data = await store.PokerModals.getPokerTableSettings.loadTableSettings()
+    if (data) {
+      return data.listSwitchItems[1].isSelected
+    } else {
+      return false
+    }
+  }
 
   return useCallback((event, params) => {
 
@@ -30,8 +41,10 @@ export const useGameEvents = (table, blocks, points) => {
       case 'seatInfo': {
 
         const seatInfoDataList = Object.values(params.seatInfoDataList)
-        blocks.playerBadge.current && blocks.playerBadge.current.init(null, seatInfoDataList)
-        blocks.playerImage.current && blocks.playerImage.current.init(null, seatInfoDataList)
+        isSelectedBB().then((isSelected: boolean) => {
+          blocks.playerBadge.current && blocks.playerBadge.current.init(null, seatInfoDataList, isSelected, table.bigBlind)
+          blocks.playerImage.current && blocks.playerImage.current.init(null, seatInfoDataList, isSelected, table.bigBlind)
+        })
         break
 
       }
@@ -187,16 +200,17 @@ export const useGameEvents = (table, blocks, points) => {
       case 'betChips': {
 
         const { eventType, timestamp, ...rest } = params
-        blocks.playerBadge.current && blocks.playerBadge.current.balance([params])
-        blocks.moveChips.current && blocks.moveChips.current.betChips(0, [
-          {
-            seatId: rest.seatId,
-            amount: rest.betAmount,
-          },
-        ])
-        play('betChips')
+        isSelectedBB().then((isSelected: boolean) => {
+          blocks.playerBadge.current && blocks.playerBadge.current.balance([params], isSelected, table.bigBlind)
+          blocks.moveChips.current && blocks.moveChips.current.betChips(0, [
+            {
+              seatId: rest.seatId,
+              amount: rest.betAmount,
+            },
+          ])
+          play('betChips')
+        })
         break
-
       }
 
       case 'collectTableChips': {
@@ -237,27 +251,29 @@ export const useGameEvents = (table, blocks, points) => {
 
       case 'winnerInfo': {
 
-        blocks.winner.current && blocks.winner.current.start(time, params.winnerInfo)
-        blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo)
-        blocks.moveChips.current && blocks.moveChips.current.winChips(0, params.winnerInfo)
-        blocks.dealCards.current && blocks.dealCards.current.highlightCards(0, params.winnerInfo)
-        // isFocused && play&& AudioPlayer.playSound('
-        play('win')
+        isSelectedBB().then((isSelected: boolean) => {
+          blocks.winner.current && blocks.winner.current.start(time, params.winnerInfo)
+          blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo, isSelected, table.bigBlind)
+          blocks.moveChips.current && blocks.moveChips.current.winChips(0, params.winnerInfo)
+          blocks.dealCards.current && blocks.dealCards.current.highlightCards(0, params.winnerInfo)
+          // isFocused && play&& AudioPlayer.playSound('
+          play('win')
 
-        if (params.winnerInfo) {
-          const bestHandCards = []
-          params.winnerInfo.forEach(el => {
-            if (el.bestHandCards) {
-              el.bestHandCards.forEach(card => {
-                if (!bestHandCards.includes(card)) {
-                  bestHandCards.push(card)
-                }
-              })
-            }
-          })
+          if (params.winnerInfo) {
+            const bestHandCards = []
+            params.winnerInfo.forEach(el => {
+              if (el.bestHandCards) {
+                el.bestHandCards.forEach(card => {
+                  if (!bestHandCards.includes(card)) {
+                    bestHandCards.push(card)
+                  }
+                })
+              }
+            })
 
-          blocks.openCards.current && blocks.openCards.current.highlight(0, bestHandCards)
-        }
+            blocks.openCards.current && blocks.openCards.current.highlight(0, bestHandCards)
+          }
+        })
         break
       }
 
@@ -282,7 +298,9 @@ export const useGameEvents = (table, blocks, points) => {
 
       case 'topUpDetails': {
         // console.log('topUpDetails', { params })
-        blocks.playerBadge.current && blocks.playerBadge.current.balance(params.balance)
+        isSelectedBB().then((isSelected: boolean) => {
+          blocks.playerBadge.current && blocks.playerBadge.current.balance(params.balance, isSelected, table.bigBlind)
+        })
         break
       }
 

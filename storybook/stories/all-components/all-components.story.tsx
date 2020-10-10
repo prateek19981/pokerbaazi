@@ -90,6 +90,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
         barWidth={10}
         snapping={true}
         containerStyle={{ height: 50 }}
+        debounceDelay={16}
       />
       <RangeSlider
         activeColor={colors.palette.blue}
@@ -103,6 +104,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
         barWidth={10}
         snapping={true}
         containerStyle={{ height: 50 }}
+        debounceDelay={16}
       />
     </UseCase>
     <UseCase text="Should support vertical sliders" style={styles.VerticalSliders}>
@@ -118,6 +120,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
         barWidth={10}
         snapping={true}
         containerStyle={{ width: 50, height: 200 }}
+        debounceDelay={16}
       />
       <RangeSlider
         activeColor={colors.palette.blue}
@@ -131,6 +134,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
         barWidth={10}
         snapping={true}
         containerStyle={{ width: 50, height: 200 }}
+        debounceDelay={16}
       />
     </UseCase>
     <UseCase text="Should render a pie-chart">

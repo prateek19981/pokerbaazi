@@ -30,10 +30,10 @@ export default {
       processMethod: util.getUserActionDetails,
       mobxEventName: 'lastUserTurnDetails',
     },
-    {
-      processMethod: util.getAdvanceActionDetails,
-      mobxEventName: 'advancePlayerAction',
-    },
+    // {
+    //   processMethod: util.getAdvanceActionDetails,
+    //   mobxEventName: 'advancePlayerAction',
+    // },
     {
       processMethod: null,
       mobxEventName: 'stopSpinner',

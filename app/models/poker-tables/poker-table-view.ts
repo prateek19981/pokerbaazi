@@ -306,7 +306,6 @@ const pokerTableViewActions = self => {
         yield self.quit()
       }
       self.connector.removeAllListeners()
-      // self.disconnectGameSocket()
       self.env.lobbyConnector.removeTableConnector(self.connector)
       self.alreadyOpen = false
     }
