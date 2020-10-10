@@ -96,7 +96,7 @@ export const PokerModalBuyIn: Component = observer(() => {
 
   useEffect(() => {
     if (reserveTimer || reserveSeatActionMessage) {
-      setSliderValue(maxBuyIn)
+      setSliderContent(`${maxBuyIn}`)
       setIsLoading(false)
     }
   }, [reserveTimer, reserveSeatActionMessage, maxBuyIn, setSliderValue])
