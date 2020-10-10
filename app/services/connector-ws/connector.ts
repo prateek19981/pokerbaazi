@@ -520,7 +520,7 @@ export class TourneyConnector extends BaseConnector {
   }
 
   getAutoResponseModules() {
-    return [tourneyRakeAndLoyalty, tourneyRakeAndLoyaltyTour, tourneyStakeDetails, tourneyUserStatus]
+    return [tourneyGetDetails, tourneyRakeAndLoyalty, tourneyRakeAndLoyaltyTour, tourneyStakeDetails, tourneyUserStatus]
   }
 
   getSocket() {

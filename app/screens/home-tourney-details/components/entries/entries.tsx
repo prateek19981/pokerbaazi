@@ -36,10 +36,10 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
       <View style={styles.ItemContainer}>
         <CardView style={styles.CardContainer}>
           <View style={styles.FistItemRowContent}>
-            <Text style={styles.TextParagraph}>{item.rank}</Text>
+            <Text style={styles.TextParagraph}>{item.rank || '-'}</Text>
           </View>
           <View style={styles.SecondItemRowContent}>
-            <Text style={styles.TextPrimary}>{item.userName || `${'User'} ${item.rank}`} </Text>
+            <Text style={styles.TextPrimary}>{item.userName || `${'User'} ${item.rank || '-'}`} </Text>
           </View>
           <View style={styles.ThirdItemRowContent}>
             <Image source={gamesChipIcon} style={styles.GamesChipIconStyle} />
@@ -48,7 +48,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
         </CardView>
       </View>
     )
-  }, [])
+  }, [playerEntriesList])
 
   const renderHeader = () => {
     return (
@@ -65,8 +65,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
     )
   }
 
-  const renderFooter = () => {
-    // eslint-disable-next-line no-unused-expressions
+  const renderFooter = () => (
     <View style={styles.ItemContainer}>
       <CardView style={styles.CardContainer}>
         <View style={styles.FistItemRowContent}>
@@ -81,7 +80,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
         </View>
       </CardView>
     </View>
-  }
+  )
 
   return (
     <View style={styles.Container}>

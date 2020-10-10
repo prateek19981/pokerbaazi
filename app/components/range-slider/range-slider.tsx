@@ -334,16 +334,14 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
   useEffect(() => {
     if (!isGestureActive.current) {
       const updatedValue = normalizeValue(value)
-      setTimeout(() => {
-        if (horizontal) {
-          currentOffsetMin.current = (updatedValue - _sliderMin.current) * pointToValueRatio.current
-          animatedRangeMinX.setOffset(currentOffsetMin.current)
-        } else {
-          currentOffsetMin.current =
+      if (horizontal) {
+        currentOffsetMin.current = (updatedValue - _sliderMin.current) * pointToValueRatio.current
+        animatedRangeMinX.setOffset(currentOffsetMin.current)
+      } else {
+        currentOffsetMin.current =
             maxAnimationValue.current - (updatedValue - _sliderMin.current) * pointToValueRatio.current
-          animatedRangeMinY.setOffset(currentOffsetMin.current)
-        }
-      }, 100)
+        animatedRangeMinY.setOffset(currentOffsetMin.current)
+      }
     }
   }, [animatedRangeMinX, animatedRangeMinY, horizontal, value])
 

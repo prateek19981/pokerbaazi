@@ -46,6 +46,7 @@ export const PokerModalBuyIn: Component = observer(() => {
   }).current
 
   const setSliderValue = useRef((value: number) => {
+    // setSliderContent(value + '')
     inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
   }).current
 
