@@ -30,10 +30,9 @@ function getTourneyStatus(type, coinType, isLateReg, status, joinNow) {
   else return 0
 }
 
-function MainTourneyDetailsResponseHandler(response) {
-  if (!response) return {}
+function MainTourneyDetailsResponseHandler(data) {
+  if (!data) return {}
   const res: any = {}
-  const data = response.classObj
 
   res.prizeList = data.tournamentPriceList.map(ele => ({
     label: ele.lable,
@@ -46,6 +45,7 @@ function MainTourneyDetailsResponseHandler(response) {
     walletAmount: ele.walletAmount,
     userName: ele.userName,
     bountyAmount: ele.bountyAmount,
+    status: +ele.status,
   }))
 
   const MainTourneyDetails: any = data.details
@@ -149,7 +149,7 @@ async function getDetails(this: TourneyConnector, tournamentId, serverId, gameTy
   }
 
   const response = await this._socket.emitAsync('request', request)
-  this.emit('MainTourneyDetailsResponse', MainTourneyDetailsResponseHandler(response))
+  this.emit('MainTourneyDetailsResponse', MainTourneyDetailsResponseHandler(response.classObj))
 }
 
 export default {
@@ -157,8 +157,8 @@ export default {
   triggerAction: 'TournamentDetailsResponse',
   responseHandlers: [
     {
-      processMethod: null,
-      mobxEventName: 'MainTourneyDetails',
+      processMethod: MainTourneyDetailsResponseHandler,
+      mobxEventName: 'MainTourneyDetailsResponse',
     },
   ],
 }

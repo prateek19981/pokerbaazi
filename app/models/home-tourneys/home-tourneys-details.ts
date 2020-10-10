@@ -59,6 +59,7 @@ export const TourneyPlayerEntryModel = types.model('TourneyPlayerEntry').props({
   userName: types.maybeNull(types.string),
   walletAmount: types.maybeNull(types.number),
   bountyAmount: types.maybeNull(types.number),
+  status: types.maybeNull(types.number),
 })
 
 export const TourneyPrizeModel = types.model('MainTourneyDetails').props({
@@ -154,7 +155,7 @@ export const HomeTourneysDetailsModel = types
       }
 
       tourneyConnector.once('tournamentStakeDetails', stakeDetailsListener)
-      tourneyConnector.once('MainTourneyDetailsResponse', mainTourneyDetailsListener)
+      tourneyConnector.on('MainTourneyDetailsResponse', mainTourneyDetailsListener)
 
       yield tourneyConnector.getSocket()
       yield tourneyConnector.getDetails(tournamentId, serverId, gameType)

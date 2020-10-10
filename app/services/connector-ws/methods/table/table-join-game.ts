@@ -25,6 +25,13 @@ function getUserJoinData(data) {
   }
 }
 
+function stateChangeHandler(data) {
+  return {
+    seatId: data.tableIndex,
+    status: 0,
+  }
+}
+
 async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoBuyIn, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
@@ -45,6 +52,7 @@ async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoB
 
   this.emit('userJoinGame', getUserJoinData(response.classObj))
   this.emit('joinedTableInfo', getTableJoinInfo(response.classObj))
+  this.emit('playerStateChange', stateChangeHandler(response.classObj))
 }
 
 export default {
@@ -54,6 +62,10 @@ export default {
     {
       processMethod: getUserJoinData,
       mobxEventName: 'userJoinGame',
+    },
+    {
+      processMethod: stateChangeHandler,
+      mobxEventName: 'playerStateChange',
     },
   ],
 }
