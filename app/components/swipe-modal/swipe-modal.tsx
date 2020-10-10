@@ -123,9 +123,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
         setShowModal(false)
         onModalHide && onModalHide()
       })
-    }
-
-    else {
+    } else {
       Animated.parallel([
         Animated.spring(scale, {
           toValue: 0,
