@@ -112,7 +112,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
 
   const close = useCallback(() => {
 
-    if (horizontal) {
+    if (horizontal || isLoader) {
       Animated.timing(horizontal ? gestureX : gestureY, {
         toValue: maxGestureAnimationValue,
         duration: fadeOutDuration || animationDuration,
