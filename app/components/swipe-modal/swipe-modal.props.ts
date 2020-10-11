@@ -100,4 +100,5 @@ export interface SwipeModalProps {
    */
   onModalShow?: () => void
 
+  isSpring?: boolean
 }

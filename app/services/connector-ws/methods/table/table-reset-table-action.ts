@@ -1,5 +1,5 @@
 const resetGameTable = () => {
-  return { userCards: [] }
+  return { userCards: [], currentTurnSeatId: -1 }
 }
 
 export default {

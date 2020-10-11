@@ -39,6 +39,7 @@ const initialState = {
   isBounty: false,
   playersEliminated: 0,
   bountyCollected: 0,
+  regMessage: '',
 }
 export const ParentTourneyModel = types.model('ParentTourney').props({
   tourneyPlayerCount: types.number,
@@ -58,6 +59,7 @@ export const TourneyPlayerEntryModel = types.model('TourneyPlayerEntry').props({
   userName: types.maybeNull(types.string),
   walletAmount: types.maybeNull(types.number),
   bountyAmount: types.maybeNull(types.number),
+  status: types.maybeNull(types.number),
 })
 
 export const TourneyPrizeModel = types.model('MainTourneyDetails').props({
@@ -103,6 +105,11 @@ export const HomeTourneysDetailsModel = types
     winnerList: types.optional(types.maybeNull(types.array(WinnerListModel)), []),
   })
   .volatile(self => initialState)
+  .views(self => ({
+    get isVisible() {
+      return !!self.regMessage
+    },
+  }))
   .actions(self => ({
     setData: data => {
       data &&
@@ -113,19 +120,24 @@ export const HomeTourneysDetailsModel = types
       self.isRegistered = self.isUserRegistered
       self.isLoading = false
     },
+    setRegStatus(data) {
+      self.isRegistered = data.isRegistered
+      self.regMessage = data.regMessage
+      self.isRegistrationDone = false
+      self.tourneyStatus = self.tourneyStatus === 1 ? 2 : self.tourneyStatus === 8 ? 0 : 1
+    },
+
+    setRegMessage() {
+      self.regMessage = ''
+    },
   }))
   .actions(self => {
     let tourneyConnector: TourneyConnector
 
-    const setRegStatus = data => {
-      self.isRegistered = data.isRegistered
-      self.isRegistrationDone = false
-      self.tourneyStatus = self.tourneyStatus === 1 ? 2 : self.tourneyStatus === 8 ? 0 : 1
-    }
-
     const afterCreate = () => {
       // initialState = getSnapshot(self)
     }
+
     const subscribe = flow(function*(tournamentId, serverId, gameType, serverUrl) {
       tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
       const stakeDetailsListener = data => {
@@ -143,14 +155,15 @@ export const HomeTourneysDetailsModel = types
       }
 
       tourneyConnector.once('tournamentStakeDetails', stakeDetailsListener)
-      tourneyConnector.once('MainTourneyDetailsResponse', mainTourneyDetailsListener)
+      tourneyConnector.on('MainTourneyDetailsResponse', mainTourneyDetailsListener)
+
       yield tourneyConnector.getSocket()
       yield tourneyConnector.getDetails(tournamentId, serverId, gameType)
 
       return unsubscribe
     })
 
-    const setTourneyRegistration = (action, tournamentId, serverId, gameType, serverUrl) => {
+    const setTourneyRegistration = flow(function*(action, tournamentId, serverId, gameType, serverUrl) {
       tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
 
       self.isRegistrationDone = true
@@ -160,14 +173,14 @@ export const HomeTourneysDetailsModel = types
       }
 
       tourneyConnector.once('tourneyRegStatus', tourneyRegListener)
-      tourneyConnector.setUserRegistrationStatus(action, tournamentId, serverId, gameType)
+      yield tourneyConnector.setUserRegistrationStatus(action, tournamentId, serverId, gameType)
 
       const unsubscribe = () => {
         tourneyConnector.removeListener('tourneyRegStatus', tourneyRegListener)
       }
 
       return unsubscribe
-    }
+    })
 
     const observeTable = flow(function*() {
       const tables = self.tableList.filter(table => table.playerCount)
@@ -195,11 +208,12 @@ export const HomeTourneysDetailsModel = types
     const clearData = () => {
       self.setData(initialState)
     }
+
     const getTourneyConnector = (tournamentId, serverId, serverUrl) => {
       return self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
     }
+
     return {
-      setRegStatus,
       afterCreate,
       clearData,
       subscribe,

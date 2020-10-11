@@ -36,33 +36,36 @@ const getNumberOfCards = (gameType: number) => {
 }
 
 const gameInitData = response => {
-  if (!response) return {}
+  if (!response || !response.spectators || !response.spectators.details) return {}
 
-  const res: any = {}
-  res.tableId = response.roomId
-  res.seatId = response.tableIndex
-  res.isSeated = response.playerInGame
-  res.isPlaying = response.playing
-  res.dealerSeatId = util.getDealerSeatId(response.spectators.details)
-  res.gameId = response.gameId
-  res.playerNotes = response.players
-  res.bigBlind = response.bigBlind
-  res.smallBlind = response.smallBlind
-  res.numberOfSeats = response.maxPlayers
+  const spectators: any = Object.values(response.spectators.details)
+
+  const res: any = {
+    tableId: response.roomId,
+    seatId: response.tableIndex,
+    isSeated: response.playerInGame,
+    isPlaying: response.playing,
+    dealerSeatId: util.getDealerSeatId(response.spectators.details),
+    gameId: response.gameId,
+    playerNotes: response.players,
+    bigBlind: response.bigBlind,
+    smallBlind: response.smallBlind,
+    numberOfSeats: response.maxPlayers,
+  }
 
   if (response.spectators.details) {
-    for (const values in Object.values(response.spectators.details)) {
-      if (response.spectators.details[values].sb === true) {
-        res.smallBlindSeatId = Number(response.spectators.details[values].tableIndex)
-      }
-      if (response.spectators.details[values].bb === true) {
-        res.bigBlindSeatId = Number(response.spectators.details[values].tableIndex)
-      }
+    for (const users of spectators) {
+      // Big blind seatId and small blind seatId
+      if (users.sb) res.smallBlindSeatId = +users.tableIndex
+      if (users.bb) res.bigBlindSeatId = +users.tableIndex
     }
   } else {
     res.smallBlindSeatId = null
     res.bigBlindSeatId = null
   }
+
+  if (response.playing && response.playerCards) res.userCards = util.splitCardsUtil(response.playerCards)
+
   return res
 }
 
@@ -157,6 +160,7 @@ function getSitOutDetails(response) {
 
 function getInitData(this: TableConnector, response, gameType) {
   if (!response) return true
+
   const gameInitResponse = gameInitData(response)
   const seatInfo = util.getSeatInfo(response.spectators)
   const potInfo = getPotInfo(response)
@@ -178,7 +182,6 @@ function getInitData(this: TableConnector, response, gameType) {
   this.emit('gameInitData', gameInitResponse)
   this.emit('potInfo', potInfo)
   this.emit('totalPotInfo', totalPotInfo)
-  this.emit('tableChips', tableChips)
   this.emit('tableChips', tableChips)
 
   response.timerResponse && this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, gameType))

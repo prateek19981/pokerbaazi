@@ -60,7 +60,6 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   ).current
 
   const open = useCallback(() => {
-
     // scale.setValue(horizontal ? 1 : 0.5)
 
     setShowModal(true)
@@ -69,7 +68,6 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
       scale.setValue(1)
 
       Animated.parallel([
-
         Animated.timing(horizontal ? gestureX : gestureY, {
           toValue: 0,
           duration: animationDuration,
@@ -80,27 +78,25 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
         onModalShow && onModalShow()
       })
     } else {
-
       if (!isLoader) {
         Animated.parallel([
           Animated.spring(scale, {
             toValue: 1,
-            friction: 4,
+            friction: 6,
             useNativeDriver: true,
           }),
           Animated.spring(horizontal ? gestureX : gestureY, {
             toValue: 1,
-            friction: 4,
+            friction: 5,
             useNativeDriver: true,
           }),
         ]).start(() => {
           onModalShow && onModalShow()
         })
       } else {
-
+        console.log('in other block')
         scale.setValue(1)
         Animated.parallel([
-
           Animated.timing(horizontal ? gestureX : gestureY, {
             toValue: 0,
             duration: animationDuration,
@@ -112,20 +108,41 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
         })
       }
     }
-
-  }, [animationDuration, fadeInDuration, gestureX, gestureY, horizontal, scale])
+  }, [animationDuration, fadeInDuration, gestureX, gestureY, horizontal, scale, onModalShow])
 
   const close = useCallback(() => {
-    Animated.timing(horizontal ? gestureX : gestureY, {
-      toValue: maxGestureAnimationValue,
-      duration: fadeOutDuration || animationDuration,
-      easing: Easing.inOut(Easing.ease),
-      useNativeDriver: true,
-    }).start(() => {
-      scale.setValue(0)
-      setShowModal(false)
-      onModalHide && onModalHide()
-    })
+
+    if (horizontal || isLoader) {
+      Animated.timing(horizontal ? gestureX : gestureY, {
+        toValue: maxGestureAnimationValue,
+        duration: fadeOutDuration || animationDuration,
+        easing: Easing.inOut(Easing.ease),
+        useNativeDriver: true,
+      }).start(() => {
+        scale.setValue(0)
+        setShowModal(false)
+        onModalHide && onModalHide()
+      })
+    } else {
+      Animated.parallel([
+        Animated.spring(scale, {
+          toValue: 0,
+          friction: 6,
+          useNativeDriver: true,
+        }),
+        Animated.spring(horizontal ? gestureX : gestureY, {
+          toValue: maxGestureAnimationValue,
+          friction: 6,
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        scale.setValue(0)
+
+        setShowModal(false)
+
+        onModalHide && onModalHide()
+      })
+    }
   }, [animationDuration, fadeOutDuration, gestureX, gestureY, horizontal, maxGestureAnimationValue, onModalHide, scale])
 
   const handleGestureStateChange = ({ nativeEvent: { oldState, translationX, translationY } }) => {
@@ -152,10 +169,9 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   }, [close, isVisible, onModalClosing, onModalOpening, open])
 
   return (
-    <Animated.View style={[styles.Container, { opacity, transform: [{ scale }] }]}
-      pointerEvents={!isVisible ? 'none' : 'box-none'}>
+    <Animated.View style={[styles.Container, { opacity }]} pointerEvents={!isVisible ? 'none' : 'box-none'}>
       <TouchableWithoutFeedback onPress={onBackdropPress || null}>
-        <View style={[styles.ModalBackground, { backgroundColor: backdropColor }]}/>
+        <View style={[styles.ModalBackground, { backgroundColor: backdropColor }]} />
       </TouchableWithoutFeedback>
       <View style={[styles.SubContainer, containerStyle]} pointerEvents={'box-none'}>
         <PanGestureHandler
@@ -168,13 +184,14 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
               animatedContainerStyle,
             ]}
           >
-            {showHeader ? <View style={styles.CloseButtonContainer}/> : null}
-            <View
+            {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
+            <Animated.View
               style={[
                 {
                   borderTopLeftRadius: showHeader ? 20 : 0,
                   borderTopRightRadius: showHeader ? 20 : 0,
                   overflow: 'hidden',
+                  transform: [{ scale }],
                 },
                 contentContainerStyle,
               ]}
@@ -187,7 +204,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
                 </TouchableWithoutFeedback>
               ) : null}
               {children}
-            </View>
+            </Animated.View>
           </Animated.View>
         </PanGestureHandler>
       </View>

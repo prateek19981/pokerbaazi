@@ -132,7 +132,7 @@ export const PokerModalTopup: Component = observer(() => {
                     onValueChange={(value: any) => {
                       setSliderValue(value)
                     }}
-                    debounceDelay={50}
+                    debounceDelay={16}
                   />
                   <View style={styles.BuyInLabelContainer}>
                     <Text style={styles.BuyInLabel}>{minBuyIn}</Text>

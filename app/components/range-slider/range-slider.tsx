@@ -339,7 +339,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
         animatedRangeMinX.setOffset(currentOffsetMin.current)
       } else {
         currentOffsetMin.current =
-          maxAnimationValue.current - (updatedValue - _sliderMin.current) * pointToValueRatio.current
+            maxAnimationValue.current - (updatedValue - _sliderMin.current) * pointToValueRatio.current
         animatedRangeMinY.setOffset(currentOffsetMin.current)
       }
     }

@@ -51,7 +51,11 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   const onPressNavigateToScreen = (screen = null, params = {}) => {
     navigation.closeDrawer()
     requestAnimationFrame(() => {
-      screen && navigation.navigate(screen, params)
+      if (screen && screen === 'goBack') {
+        navigation.goBack()
+      } else {
+        screen && navigation.navigate(screen, params)
+      }
       store.PokerTables.cleanTableEventHandlers()
     })
   }
@@ -144,7 +148,7 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
       <Divider style={styles.Divider} />
 
       <ScrollView {...props}>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen('LobbyNavigator')} style={styles.Button}>
+        <TouchableOpacity onPress={() => onPressNavigateToScreen('goBack')} style={styles.Button}>
           <Icon name={'table-drawer-back-to-lobby'} color={colors.palette.white} size={20} />
           <Text style={styles.MenuItemText}>Back to Lobby</Text>
         </TouchableOpacity>

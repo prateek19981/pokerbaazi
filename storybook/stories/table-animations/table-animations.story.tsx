@@ -285,7 +285,25 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 )
               }
             </View>
-
+            {/* <View style={styles.Column}> */}
+            {/*  { */}
+            {/*    new Array(6).fill(0).map((v, i) => */}
+            {/*      <Button */}
+            {/*        key={`shift-${i}`} */}
+            {/*        // title={`${i + 1}`} */}
+            {/*        title={`${i + 1}`} */}
+            {/*        titleStyle={styles.TableButtonTitle} */}
+            {/*        buttonStyle={styles.SpinButton} */}
+            {/*        // onPress={() => dealerShow(0, i)} */}
+            {/*        // onPress={() => points.shiftSeats(i + 1, 0, 10000)} */}
+            {/*        containerStyle={styles.ButtonContainer} */}
+            {/*        onPress={() => chipRef.current.updatePotsAmounts(0, */}
+            {/*          Array(i + 1).fill(0).map(() => Math.round(Math.random() * 1000)) */}
+            {/*        )} */}
+            {/*      /> */}
+            {/*    ) */}
+            {/*  } */}
+            {/* </View> */}
             <Button
               title="Reset Seats Spin"
               titleStyle={styles.TableButtonTitle}
@@ -496,7 +514,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               titleStyle={styles.TableButtonTitle}
               buttonStyle={styles.Button}
               onPress={() => chipRef.current.updatePotsAmounts(0,
-                Array(13).fill(0).map(() => Math.round(Math.random() * 1000))
+                Array(2).fill(0).map(() => Math.round(Math.random() * 1000))
               )}
               containerStyle={styles.ButtonContainer}
             />

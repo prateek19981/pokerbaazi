@@ -9,16 +9,17 @@ export interface ModalCommonProps {
   /**
    * Function for text and button handler with label.
    */
-  showCommonPopup: RefObject<{ buttons: { label: string; handler: () => void }[]; header: string; description: string }>
+  // showCommonPopup: RefObject<{ buttons: { label: string; handler: () => void }[]; header: string; description: string }>
+  showCommonPopup: any
 
   /**
    * Close modal callback.
    */
-  onCloseModal: () => void
+  onCloseModal?: () => void
 
   /**
    * Table index of the pop up.
    */
   // tableIndex: number
-  table: any
+  table?: any
 }

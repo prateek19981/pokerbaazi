@@ -306,7 +306,6 @@ const pokerTableViewActions = self => {
         yield self.quit()
       }
       self.connector.removeAllListeners()
-      // self.disconnectGameSocket()
       self.env.lobbyConnector.removeTableConnector(self.connector)
       self.alreadyOpen = false
     }
@@ -420,7 +419,7 @@ const pokerTableViews = self => ({
   },
 
   get tableTabCards() {
-    return self.userCards
+    return self.userCards ? (self.userCards.length ? self.userCards : null) : null
   },
 
   get tableTabTimer() {

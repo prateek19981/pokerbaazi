@@ -33,6 +33,7 @@ export const PokerModalBuyIn: Component = observer(() => {
   const [isAutoReBuy, setAutoReBuy] = useState(false)
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const timer = useRef(null)
+  const inputRef = useRef(null)
   const store = useStores()
   const navigation = useNavigation()
   const table = store.PokerTables.getActiveTable()
@@ -45,15 +46,17 @@ export const PokerModalBuyIn: Component = observer(() => {
   }).current
 
   const setSliderValue = useRef((value: number) => {
-    setSliderContent(value + '')
+    setSliderContent(`${value}`)
+    inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
   }).current
 
   const closeModal = async () => {
     if (table && reserveTimer) {
-      resetTimer()
       await table.reserveSeat(store.PokerModals.showBuyIn.seatId, false)
+      resetTimer()
     }
   }
+
   const updateActiveItems = index => {
     const copyList = [...itemsList]
     copyList[index].isActive = !itemsList[index].isActive
@@ -94,7 +97,7 @@ export const PokerModalBuyIn: Component = observer(() => {
 
   useEffect(() => {
     if (reserveTimer || reserveSeatActionMessage) {
-      setSliderValue(maxBuyIn)
+      setSliderContent(`${maxBuyIn}`)
       setIsLoading(false)
     }
   }, [reserveTimer, reserveSeatActionMessage, maxBuyIn, setSliderValue])
@@ -123,8 +126,8 @@ export const PokerModalBuyIn: Component = observer(() => {
       onModalHide={store.PokerModals.showBuyIn.isVisible && closeModal}
       showHeader={false}
       animationOffset={0}
-      animationDuration={250}
-      isSpring={false}
+      animationDuration={200}
+      isLoader={true}
       containerStyle={{ justifyContent: 'flex-end' }}
     >
       <View style={styles.Container}>
@@ -181,6 +184,7 @@ export const PokerModalBuyIn: Component = observer(() => {
                 <Text style={styles.TopUpText}>Buy-in</Text>
                 <TextInput
                   style={styles.TopUpInput}
+                  ref={ref => (inputRef.current = ref)}
                   onChangeText={text => changeText(text)}
                   keyboardType="number-pad"
                   maxLength={5}
@@ -202,7 +206,7 @@ export const PokerModalBuyIn: Component = observer(() => {
                   inActiveColor={colors.palette.yellow42}
                   value={+sliderContent || 1}
                   onValueChange={setSliderValue}
-                  debounceDelay={50}
+                  debounceDelay={16}
                 />
                 <View style={styles.BuyInLabelContainer}>
                   <Text style={styles.BuyInLabel}>{minBuyIn}</Text>

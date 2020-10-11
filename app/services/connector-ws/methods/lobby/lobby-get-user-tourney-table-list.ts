@@ -1,15 +1,20 @@
 const userTourneyTableListHandler = response => {
+
+  const tables: any = []
   if (response && response.tableDetails) {
-    return response.tableDetails.map(table => ({
-      id: table.tableId + '',
-      roomId: table.tableId,
-      gameId: table.gameId,
-      tournamentId: table.tournamentId,
-      serverId: +table.serverId,
-      lobbyId: table.lobbyId,
-      gameType: table.gameType,
-      serverURL: table.serverURL,
-    }))
+    response.tableDetails.forEach(table => !(table.maxPlayers > 8) &&
+        tables.push({
+          id: table.tableId + '',
+          roomId: table.tableId,
+          gameId: table.gameId,
+          tournamentId: table.tournamentId,
+          serverId: +table.serverId,
+          lobbyId: table.lobbyId,
+          gameType: table.gameType,
+          serverURL: table.serverURL,
+        })
+    )
+    return tables
   }
 
   return null

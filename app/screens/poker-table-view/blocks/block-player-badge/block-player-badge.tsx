@@ -16,6 +16,18 @@ const getBudgeStyle = turn => {
   }
 }
 
+const getBalance = user => {
+  if (user && user.balance) {
+    if (user.isSelectedBB) {
+      return convertNumberToCommasKLC(Math.round(user.balance / user.bigBlind)) + 'BB'
+    } else {
+      return convertNumberToCommasKLC(user.balance)
+    }
+  } else {
+    return 0
+  }
+}
+
 const DURATION_STATUS = 150
 const DURATION_SHOW = 150
 const DURATION_HIDE = 150
@@ -65,7 +77,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     visibleAction,
   } = props
   const userName = (user && user.userName) || ''
-  const balance = (user && user.balance) || 0
+  // const balance = (user && user.balance) || 0
 
   // console.log(userName)
 
@@ -150,7 +162,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
           style={styles.Divider}
         />
         <Text style={styles.BadgeMoney}>
-          {convertNumberToCommasKLC(balance)}
+          {getBalance(user)}
         </Text>
       </Animated.View>
       { badges }
@@ -393,13 +405,13 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const init = (time, userList = []) => {
+  const init = (time, userList = [], isSelectedBB, bigBlind) => {
     const newUsers = [...users]
     visibleAction.setValue(1)
     userList.forEach(user => {
       const meta = metadata[user.seatId]
       if (meta) {
-        newUsers[user.seatId] = user
+        newUsers[user.seatId] = { ...user, isSelectedBB, bigBlind }
         turn(null, user.seatId, user.caption)
         status(null, user.seatId, user.caption)
         meta.visible.setValue(1)
@@ -427,11 +439,11 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const balance = (amounts = []) => {
+  const balance = (amounts = [], isSelectedBB, bigBlind) => {
     const newUser = [...users]
     amounts.forEach(({ seatId, balance }) => {
       if (newUser[seatId]) {
-        newUser[seatId] = Object.assign({}, newUser[seatId], { balance })
+        newUser[seatId] = Object.assign({}, newUser[seatId], { balance, isSelectedBB, bigBlind })
       }
     })
     InteractionManager.runAfterInteractions(() => {
@@ -439,7 +451,19 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     })
   }
 
-  useImperativeHandle(ref, () => ({ hide, init, show, turn, status, balance, clean }))
+  const formatBalance = (isSelectedBB, bigBlind) => {
+    const newUser = [...users]
+    users.forEach(({ seatId, balance }) => {
+      if (newUser[seatId]) {
+        newUser[seatId] = Object.assign({}, newUser[seatId], { balance, isSelectedBB, bigBlind })
+      }
+    })
+    InteractionManager.runAfterInteractions(() => {
+      setUsers(newUser)
+    })
+  }
+
+  useImperativeHandle(ref, () => ({ hide, init, show, turn, status, balance, clean, formatBalance }))
 
   return (
     <>

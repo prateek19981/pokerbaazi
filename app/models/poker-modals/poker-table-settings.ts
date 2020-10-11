@@ -15,6 +15,7 @@ export const PokerTableSettingsModel = types
     preFlopLabels: types.optional(types.array(types.number), [2, 3, 6]),
     postFlopLabels: types.optional(types.array(types.number), [20, 50, 75]),
     raisestep: 1,
+    isBBFormat: false,
   })
   .views(self => ({
     get table() {
@@ -41,6 +42,7 @@ export const PokerTableSettingsModel = types
 
       self.preFlopLabels = preFlop.map(ele => Number(ele.value))
       self.postFlopLabels = postFlop.map(ele => Number(ele.value))
+      self.isBBFormat = tableSettings.listSwitchItems[1].isSelected
 
       const updatedData = yield Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
       const isTableSettingsSame = JSON.stringify(updatedData) === JSON.stringify(tableSettings)
