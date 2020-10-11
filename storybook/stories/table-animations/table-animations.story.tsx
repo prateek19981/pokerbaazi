@@ -37,9 +37,20 @@ const userInfo = {
 }
 
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
+const randomUnique = (prev, min, max) => {
+  const number = random(min, max)
+  if (prev.includes(number)) {
+    return randomUnique(prev, min, max)
+  }
+  return number
+}
+const numberOfSeats = 8
+const seatIds = Array(numberOfSeats).fill(0).reduce((prev) => {
+  const number = randomUnique(prev, 0, 7)
+  prev.push(number)
+  return prev
+}, [])
 
-// const seatIds = Array(random(3, 7)).fill(0).map(() => random(0, 7))
-const seatIds = [3, 5, 0, 6, 1, 4, 7, 2]
 const users = seatIds.map((seatId) => Object.assign({}, { ...userInfo, balance: seatId }, { seatId }))
 
 const statuses = ['sitOut', 'Reserved', 'none']
@@ -63,7 +74,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const [ready, setReady] = useState(false)
   const points = useGamePoints(ready, true)
 
-  const numberOfSeats = 7
 
   useEffect(() => {
     if (!ready) {
