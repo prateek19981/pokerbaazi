@@ -82,7 +82,6 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
 
   const startFadeOut = useCallback(async () => {
     play()
-    console.log('+')
     Animated.timing(timeline, {
       toValue: 1,
       duration: 7000,
