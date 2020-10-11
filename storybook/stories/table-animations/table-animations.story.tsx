@@ -44,7 +44,8 @@ const randomUnique = (prev, min, max) => {
   }
   return number
 }
-const numberOfSeats = 8
+const numberOfSeats = 7
+const numberOfCards = 2
 const seatIds = Array(numberOfSeats).fill(0).reduce((prev) => {
   const number = randomUnique(prev, 0, 7)
   prev.push(number)
@@ -77,7 +78,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   useEffect(() => {
     if (!ready) {
 
-      points.initialize(numberOfSeats, 2, 500)
+      points.initialize(numberOfSeats, numberOfCards, 500)
       points.shiftSeats(0, 0, 0)
       points.shiftPoint(0, points.timing[0])
       points.shiftPoint(1, points.winner[0])
