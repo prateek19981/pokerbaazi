@@ -66,6 +66,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const tests = useGameTests(table, points, modals)
 
   const onTableEvent = useGameEvents(table, blocks, points)
+  const isBBFormat = store.PokerModals.getPokerTableSettings.isBBFormat
 
   const onPlayerImagePress = seatIdPressed => {
     if (seatIdPressed === table.seatId) {
@@ -109,6 +110,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   useEffect(() => {
     roomId && table.initialize()
   }, [roomId])
+
+  useEffect(() => {
+    if (isTableReady) {
+      blocks.playerBadge.current && blocks.playerBadge.current.formatBalance(isBBFormat, table.bigBlind)
+    }
+  }, [isBBFormat, isTableReady])
 
   useEffect(() => {
     if (isConnected && isInitialized && !isDomReady) {
