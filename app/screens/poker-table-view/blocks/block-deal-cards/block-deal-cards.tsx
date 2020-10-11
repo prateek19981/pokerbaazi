@@ -29,19 +29,29 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     const impositionOfRounds = Animated.multiply(lengthOfRounds, 0.2) // %
     const fromOfRounds = Animated.multiply(Animated.subtract(lengthOfRounds, impositionOfRounds), currentOfRounds)
     const speed = Animated.divide(Animated.add(lengthOfRounds, impositionOfRounds), numberOfSeats)
-    const impositionOfCard = Animated.multiply(speed, 0.5) // %
+    // const impositionOfCard = Animated.multiply(speed, 0.5) // %
+    // const from = Animated.add(
+    //   fromOfRounds,
+    //   Animated.multiply(number,
+    //     Animated.subtract(speed, impositionOfCard)
+    //   )
+    // )
+
+    // const to = Animated.add(
+    //   fromOfRounds,
+    //   Animated.multiply(Animated.add(number, 1), Animated.add(speed, impositionOfCard))
+    // )
     const from = Animated.add(
       fromOfRounds,
       Animated.multiply(number,
-        Animated.subtract(speed, impositionOfCard)
+        speed
       )
     )
 
     const to = Animated.add(
       fromOfRounds,
-      Animated.multiply(Animated.add(number, 1), Animated.add(speed, impositionOfCard))
+      Animated.multiply(Animated.add(number, 1), speed)
     )
-
     const move = Animated.divide(Animated.subtract(dealing, from), Animated.subtract(to, from))
       .interpolate({
         inputRange: [0, 1],
