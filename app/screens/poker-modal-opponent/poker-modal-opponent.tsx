@@ -128,12 +128,6 @@ export const PokerModalOpponent: Component = observer(() => {
   const { playerInfo, isOpponent, isVisible } = store.PokerModals.showOpponentModal
   const { userName, level, avatarId } = playerInfo
 
-  // const colorActiveHandler = () => {
-  //   // const color = Object.values(colorLiterals).find(item => item.colorId === colorActive)
-  //   // table && table.updatePlayerNotes(userName, playerNote, 'add', colorActive, 'ADD_PLAYER')
-  //   return colorActive
-  // }
-
   const playerNotesHandler = () => {
     table && table.updatePlayerNotes(userName, playerNote, 'add', colorActive, 'ADD_PLAYER')
     setInputPopup(false)
@@ -161,12 +155,6 @@ export const PokerModalOpponent: Component = observer(() => {
   useEffect(() => {
     isVisible && setPlayerNoteHandler()
   }, [isVisible])
-
-  // useEffect(() => {
-  //   if (store.PokerModals.showOpponentModal.isOpponent) {
-  //     setPlayerNoteHandler()
-  //   }
-  // }, [table, store.PokerModals.showOpponentModal, playerNotes])
 
   const colorTag = () => (
     <View style={styles.ColorContainer}>
@@ -197,7 +185,7 @@ export const PokerModalOpponent: Component = observer(() => {
         <View style={styles.NotesHeader}>
           <Text style={styles.UserDetailText}>{userName}</Text>
         </View>
-        <TouchableOpacity activeOpacity={1} style={styles.NotesTextInput} onPress={() => setPlayerNoteHandler()}>
+        <TouchableOpacity activeOpacity={1} style={styles.NotesTextInput}>
           <TextInput
             multiline={true}
             autoFocus={true}
@@ -323,7 +311,7 @@ export const PokerModalOpponent: Component = observer(() => {
         {isOpponent ? (
           <View>
             <View style={styles.NotesHeader}>
-              <Text style={styles.UserDetailText}>̰Player Notes</Text>
+              <Text style={styles.UserDetailText}>Player Notes</Text>
             </View>
             <View style={styles.NotesContainer}>
               <TouchableOpacity onPress={() => setInputPopup(true)} activeOpacity={1} style={styles.NotesInput}>
