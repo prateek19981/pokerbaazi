@@ -451,7 +451,19 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     })
   }
 
-  useImperativeHandle(ref, () => ({ hide, init, show, turn, status, balance, clean }))
+  const formatBalance = (isSelectedBB, bigBlind) => {
+    const newUser = [...users]
+    users.forEach(({ seatId, balance }) => {
+      if (newUser[seatId]) {
+        newUser[seatId] = Object.assign({}, newUser[seatId], { balance, isSelectedBB, bigBlind })
+      }
+    })
+    InteractionManager.runAfterInteractions(() => {
+      setUsers(newUser)
+    })
+  }
+
+  useImperativeHandle(ref, () => ({ hide, init, show, turn, status, balance, clean, formatBalance }))
 
   return (
     <>

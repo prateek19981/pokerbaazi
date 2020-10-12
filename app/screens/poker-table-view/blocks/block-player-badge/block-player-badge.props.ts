@@ -15,7 +15,8 @@ export interface AnimatedPlayerBadgeRef {
     clean: (time: number) => void
     status: (time: number, seatId: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
     turn: (time: number, seatId: number, turn: 'call' | 'fold' | 'raise' | 'allin' | 'extraTime' | 'disconnectTime' | 'waitingForBlind') => void
-    balance: (amounts: { seatId: number, betAmount: number }[]) => void
+    balance: (amounts: { seatId: number, betAmount: number }[], isSelectedBB: boolean, bigBlind: number) => void
+    formatBalance: (isSelectedBB: boolean, bigBlind: number) => void
 }
 
 export interface AnimationPlayerBadgeProps {
