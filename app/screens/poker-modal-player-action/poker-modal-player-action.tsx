@@ -5,105 +5,107 @@ import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
 import { useStores } from '@models'
 import { Button } from 'react-native-elements'
 
-export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(forwardRef((props, ref) => {
-  const { table, onRaisePress } = props
-  const store = useStores()
-  // const table = store.PokerTables.getTable(tableIndex)
-  const opacity = useRef(new Animated.Value(0)).current
-  const [isHidden, setIsHidden] = useState(false)
-  const [actionData, setActionData] = useState<any>(null)
+export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
+  forwardRef((props, ref) => {
+    const { table, onRaisePress } = props
+    const store = useStores()
+    const opacity = useRef(new Animated.Value(0)).current
+    const [isHidden, setIsHidden] = useState(false)
+    const [actionData, setActionData] = useState<any>(null)
 
-  const start = useCallback(
-    (show: boolean) => {
-      if (show) {
-        setIsHidden(false)
-      }
-      Animated.timing(opacity, {
-        toValue: show ? 1 : 0,
-        duration: 50,
-        easing: Easing.inOut(Easing.ease),
-        useNativeDriver: true,
-      }).start(() => {
-        if (!show) {
-          setIsHidden(true)
-          setActionData(null)
+    const start = useCallback(
+      (show: boolean) => {
+        if (show) {
+          setIsHidden(false)
         }
-      })
-    },
-    [opacity],
-  )
-  const show = useRef(() => {
-    start(true)
-  }).current
-  const hide = useRef(() => {
-    start(false)
-  }).current
-  const setData = useCallback((callAmount, check, fold, raised) => {
-    setActionData({ callAmount, check, fold, raised })
-  }, [])
+        Animated.timing(opacity, {
+          toValue: show ? 1 : 0,
+          duration: 50,
+          easing: Easing.inOut(Easing.ease),
+          useNativeDriver: true,
+        }).start(() => {
+          if (!show) {
+            setIsHidden(true)
+            setActionData(null)
+          }
+        })
+      },
+      [opacity, isHidden, actionData],
+    )
+    const show = useRef(() => {
+      start(true)
+    }).current
 
-  useImperativeHandle(ref, () => ({ show, hide, setData }))
+    const hide = useRef(() => {
+      start(false)
+    }).current
 
-  const onFoldPress = async () => {
-    start(false)
-    await table.gameFoldAction()
-  }
+    const setData = useCallback((callAmount, check, fold, raised) => {
+      setActionData({ callAmount, check, fold, raised })
+    }, [actionData])
 
-  const onCallPress = async () => {
-    start(false)
-    await table.gameCallAction()
-  }
+    useImperativeHandle(ref, () => ({ show, hide, setData }))
 
-  const onCheckPress = async () => {
-    start(false)
-    await table.gameCheckAction()
-  }
+    const onFoldPress = async () => {
+      start(false)
+      await table.gameFoldAction()
+    }
 
-  if (!actionData) return null
+    const onCallPress = async () => {
+      start(false)
+      await table.gameCallAction()
+    }
 
-  return (
-    <View style={[styles.Container, isHidden && { display: 'none' }]}>
-      <Animated.View style={[styles.ButtonContainer, { opacity }]}>
-        <View style={styles.ButtonSubContainer}>
-          {actionData.fold ? (
+    const onCheckPress = async () => {
+      start(false)
+      await table.gameCheckAction()
+    }
+
+    if (!actionData) return null
+
+    return (
+      <View style={[styles.Container, isHidden && { display: 'none' }]}>
+        <Animated.View style={[styles.ButtonContainer, { opacity }]}>
+          <View style={styles.ButtonSubContainer}>
+            {actionData.fold ? (
+              <Button
+                title="Fold"
+                containerStyle={styles.ButtonCommon}
+                buttonStyle={styles.ButtonFold}
+                titleStyle={styles.TableButtonTitle}
+                onPress={onFoldPress}
+              />
+            ) : null}
+            {actionData.callAmount ? (
+              <Button
+                title={`Call ${actionData.callAmount}`}
+                containerStyle={styles.ButtonCommon}
+                buttonStyle={styles.ButtonCall}
+                titleStyle={styles.TableButtonTitle}
+                onPress={onCallPress}
+              />
+            ) : null}
+            {actionData.check ? (
+              <Button
+                title={`Check`}
+                containerStyle={styles.ButtonCommon}
+                buttonStyle={styles.ButtonCall}
+                titleStyle={styles.TableButtonTitle}
+                onPress={onCheckPress}
+              />
+            ) : null}
+          </View>
+          {actionData.raised ? (
             <Button
-              title="Fold"
+              title="Raise"
               containerStyle={styles.ButtonCommon}
-              buttonStyle={styles.ButtonFold}
+              buttonStyle={styles.ButtonRaise}
               titleStyle={styles.TableButtonTitle}
-              onPress={onFoldPress}
+              onPress={onRaisePress}
             />
           ) : null}
-          {actionData.callAmount ? (
-            <Button
-              title={`Call ${actionData.callAmount}`}
-              containerStyle={styles.ButtonCommon}
-              buttonStyle={styles.ButtonCall}
-              titleStyle={styles.TableButtonTitle}
-              onPress={onCallPress}
-            />
-          ) : null}
-          {actionData.check ? (
-            <Button
-              title={`Check`}
-              containerStyle={styles.ButtonCommon}
-              buttonStyle={styles.ButtonCall}
-              titleStyle={styles.TableButtonTitle}
-              onPress={onCheckPress}
-            />
-          ) : null}
-        </View>
-        {actionData.raised ? (
-          <Button
-            title="Raise"
-            containerStyle={styles.ButtonCommon}
-            buttonStyle={styles.ButtonRaise}
-            titleStyle={styles.TableButtonTitle}
-            onPress={onRaisePress}
-          />
-        ) : null}
-      </Animated.View>
-    </View>
-  )
-}),
+        </Animated.View>
+      </View>
+    )
+  }),
 )

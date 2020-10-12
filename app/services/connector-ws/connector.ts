@@ -237,6 +237,10 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
         const data = handler(json)
         return data.totalValue === data.time
       }
+      if (event === 'advancePlayerAction') {
+        const data = handler(json)
+        return data.isPlaying
+      }
       return true
     }
 
