@@ -44,7 +44,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         }
       })
     }
-  }, [store.PokerModals.getPokerTableSettings])
+  }, [store.PokerModals.getPokerTableSettings, isVisible, tableSettingsData])
 
   const show = useRef(() => {
     start(true)
