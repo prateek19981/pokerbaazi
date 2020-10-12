@@ -84,7 +84,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
     play()
     Animated.timing(timeline, {
       toValue: 1,
-      duration: 7000,
+      duration: 6000,
       useNativeDriver: true,
     }).start(() => {
       isFunction(props.onFinished) && props.onFinished()
@@ -101,7 +101,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   }, [animatedValue])
 
   const fadeOutValue = timeline.interpolate({
-    inputRange: [0.95, 1],
+    inputRange: [0.99, 1],
     outputRange: [1, 0],
     extrapolate: 'clamp',
   })
