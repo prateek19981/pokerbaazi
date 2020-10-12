@@ -229,7 +229,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         const prev = meta.status[meta.statusName]
         meta.statusName = statusName
 
-        if (isNumber(time) && time < DURATION_STATUS) {
+        if (time < DURATION_STATUS) {
           if (time > 0) {
             current && current.setValue(time / DURATION_STATUS)
             prev && prev.setValue(time / DURATION_STATUS)
@@ -268,7 +268,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     }
 
     const clean = (time) => {
-      if (isNumber(time) && time < DURATION_CLEAN) {
+      if (time < DURATION_CLEAN) {
         animationRequests.create('hide', () => {
           const start = 1 - (time / DURATION_CLEAN)
           time > 0 && visibleAction.setValue(start)
@@ -302,7 +302,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       InteractionManager.runAfterInteractions(() => {
         setUsers(newUsers)
       })
-      if (isNumber(time) && time < DURATION_SHOW) {
+      if (time < DURATION_SHOW) {
         onInitAnimationStart && onInitAnimationStart()
         time > 0 && visibleAll.setValue(time / DURATION_SHOW)
         animationRequests.create('init', () => {
@@ -330,7 +330,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         InteractionManager.runAfterInteractions(() => {
           setUsers(newUsers)
         })
-        if (isNumber(time) && time < DURATION_SHOW) {
+        if (time < DURATION_SHOW) {
           animationRequests.create('show', () => {
             time > 0 && meta.visible.setValue(time / DURATION_SHOW)
             Animated.timing(meta.visible, {
@@ -353,7 +353,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       const newUsers = [...users]
       const meta = metadata[seatId]
       if (meta) {
-        if (isNumber(time) && time < DURATION_HIDE) {
+        if (time < DURATION_HIDE) {
           const start = 1 - (time / DURATION_HIDE)
           time > 0 && meta.visible.setValue(start)
           onHideAnimationStart && onHideAnimationStart()
@@ -381,7 +381,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     const bump = (time, seatId) => {
       const meta = metadata[seatId]
       const DURATION = 150
-      if (meta && isNumber(time) && time < DURATION) {
+      if (meta && time < DURATION) {
         time > 0 && meta.bump.setValue(time / DURATION)
         animationRequests.create('turn', () => {
           Animated.timing(meta.bump, {
