@@ -40,6 +40,13 @@ const initialState = {
   playersEliminated: 0,
   bountyCollected: 0,
   regMessage: '',
+  playerEntriesList: [],
+  tableList: [],
+  satelliteTourneyList: [],
+  prizeList: [],
+  stakeDetails: [],
+  parentTourneyDetails: [],
+  winnerList: [],
 }
 export const ParentTourneyModel = types.model('ParentTourney').props({
   tourneyPlayerCount: types.number,
@@ -96,13 +103,13 @@ export const HomeTourneysDetailsModel = types
   .model('MainTourneyDetails')
   .extend(withEnvironment)
   .props({
-    playerEntriesList: types.optional(types.array(TourneyPlayerEntryModel), []),
-    tableList: types.optional(types.array(TourneyTableModel), []),
-    satelliteTourneyList: types.optional(types.array(ParentTourneyModel), []),
-    prizeList: types.optional(types.array(TourneyPrizeModel), []),
-    stakeDetails: types.optional(types.array(StakeDetailsModel), []),
-    parentTourneyDetails: types.optional(types.array(ParentTourneyModel), []),
-    winnerList: types.optional(types.maybeNull(types.array(WinnerListModel)), []),
+    // playerEntriesList: types.optional(types.array(TourneyPlayerEntryModel), []),
+    // tableList: types.optional(types.array(TourneyTableModel), []),
+    // satelliteTourneyList: types.optional(types.array(ParentTourneyModel), []),
+    // prizeList: types.optional(types.array(TourneyPrizeModel), []),
+    // stakeDetails: types.optional(types.array(StakeDetailsModel), []),
+    // parentTourneyDetails: types.optional(types.array(ParentTourneyModel), []),
+    // winnerList: types.optional(types.maybeNull(types.array(WinnerListModel)), []),
   })
   .volatile(self => initialState)
   .views(self => ({
