@@ -63,6 +63,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
       extrapolate: 'clamp',
     })
 
+    const transparency = 0.75
     const transform = [{ translateX: point.x }, { translateY: point.y }, { scale }]
     return {
       visible: isVisible,
@@ -76,7 +77,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
           opacity,
           Animated.multiply(isAction, status.sitOut).interpolate({
             inputRange: [0, 1],
-            outputRange: [1, 0.5],
+            outputRange: [1, (1 - transparency)],
             extrapolate: 'clamp',
           }),
         ),
@@ -84,7 +85,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
       background: {
         opacity: opacity.interpolate({
           inputRange: [0, 0.01, 1],
-          outputRange: [0, 0.05, 1],
+          outputRange: [0, transparency, 1],
         }),
         transform: [
           ...transform,
@@ -108,14 +109,11 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         transform,
         opacity: Animated.multiply(
           Animated.multiply(Animated.multiply(visibleAction, visible), invert(status.Reserved)),
-          Object.values(status)
-            .reduce((prev, c) => (prev ? Animated.add(prev, c) : c), null)
-            // @ts-ignore
-            .interpolate({
-              inputRange: [0, 1],
-              outputRange: [0, 0.5],
-              extrapolate: 'clamp',
-            }),
+          status.fold.interpolate({
+            inputRange: [0, 1],
+            outputRange: [0, 0.5],
+            extrapolate: 'clamp',
+          }),
         ),
       },
     }
