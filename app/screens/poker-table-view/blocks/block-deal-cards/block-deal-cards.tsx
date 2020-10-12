@@ -5,7 +5,6 @@ import { IconCard } from '@components'
 import { DealCardsProps } from './block-deal-cards.props'
 import { styles } from './block-deal-cards.styles'
 import { Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
-import { AnimatedButton } from 'app/screens/home-tourneys/components/filter-buttons/animated-button'
 
 const DEALING_DURATION = 75
 const OPEN_DURATION = 150
@@ -26,7 +25,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     const numberOfRounds = Animated.divide(visibleCount, numberOfSeats)
     const currentOfRounds = trunc(Animated.divide(id, numberOfSeats))
     const lengthOfRounds = Animated.divide(1, numberOfRounds)
-    const impositionOfRounds = Animated.multiply(lengthOfRounds, 0.5) // %
+    const impositionOfRounds = Animated.multiply(lengthOfRounds, 0.85) // %
     const fromOfRounds = Animated.multiply(Animated.subtract(lengthOfRounds, impositionOfRounds), currentOfRounds)
     const speed = Animated.divide(Animated.add(lengthOfRounds, impositionOfRounds), numberOfSeats)
     const impositionOfCard = Animated.multiply(speed, 0.5) // %
