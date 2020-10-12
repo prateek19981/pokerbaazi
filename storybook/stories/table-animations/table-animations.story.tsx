@@ -538,7 +538,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="50%"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => chipsWin(500)}
+                onPress={() => chipsWin(250)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
