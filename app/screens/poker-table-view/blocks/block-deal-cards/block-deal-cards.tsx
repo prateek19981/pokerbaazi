@@ -7,11 +7,11 @@ import { styles } from './block-deal-cards.styles'
 import { Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 import { AnimatedButton } from 'app/screens/home-tourneys/components/filter-buttons/animated-button'
 
-const DEALING_DURATION = 150
-const OPEN_DURATION = 250
-const CLOSE_DURATION = 150
-const RESET_DURATION = 250
-const HIGHLIGHT_DURATION = 200
+const DEALING_DURATION = 75
+const OPEN_DURATION = 150
+const CLOSE_DURATION = 75
+const RESET_DURATION = 75
+const HIGHLIGHT_DURATION = 150
 
 const trunc = (v) => Animated.subtract(v, Animated.modulo(v, 1))
 const CardDeal: FunctionComponent<any> = memo(props => {

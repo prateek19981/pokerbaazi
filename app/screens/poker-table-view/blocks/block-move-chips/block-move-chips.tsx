@@ -526,7 +526,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     }
 
     const winChips = (time, chips = []) => {
-      const DURATION = 2000
+      const DURATION = 1000
 
       chips.forEach(({ seatId, profit, winAmount }) => {
         const meta = metadata.wins.chips[Number(seatId)]
@@ -780,8 +780,8 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
             extrapolate: 'clamp',
           })
           const opacity = move.interpolate({
-            inputRange: [0, 0.2],
-            outputRange: [0, 1],
+            inputRange: [0, 0.99, 1],
+            outputRange: [0, 1, 0],
             extrapolate: 'clamp',
           })
 
