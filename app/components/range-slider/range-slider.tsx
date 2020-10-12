@@ -343,7 +343,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
         animatedRangeMinY.setOffset(currentOffsetMin.current)
       }
     }
-  }, [animatedRangeMinX, animatedRangeMinY, horizontal, value])
+  }, [animatedRangeMinX, animatedRangeMinY, horizontal, value, pointToValueRatio.current])
 
   useEffect(() => {
     const disabled = sliderMin === sliderMax
