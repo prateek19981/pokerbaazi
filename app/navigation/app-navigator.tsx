@@ -232,16 +232,12 @@ const RootStack = observer(() => {
   )
 })
 
-const NavigationWrapper = { flex: 1, backgroundColor: colors.palette.greyF2 }
-
 export const AppNavigator = React.forwardRef<NavigationContainerRef,
   Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
     return (
-      <View style={NavigationWrapper}>
-        <NavigationContainer {...props} ref={ref}>
-          <RootStack/>
-        </NavigationContainer>
-      </View>
+      <NavigationContainer {...props} ref={ref}>
+        <RootStack/>
+      </NavigationContainer>
     )
   })
 
