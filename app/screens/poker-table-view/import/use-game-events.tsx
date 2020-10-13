@@ -120,7 +120,7 @@ export const useGameEvents = (table, blocks, points) => {
 
         const status = getCaption(params.status)
         blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, status)
-        blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
+        // fix PB-1556 // blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
         blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, status)
         break
 
