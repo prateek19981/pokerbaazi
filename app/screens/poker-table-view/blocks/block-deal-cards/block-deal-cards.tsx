@@ -87,12 +87,12 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     })
 
     const scale = Animated.subtract(
-      isOpen,
-      Animated.multiply(notCurrentUser, 0.16)
-    ).interpolate({
-      inputRange: [0, 0.5, 1],
-      outputRange: [0.3, 0, 1],
-    })
+      isOpen.interpolate({
+        inputRange: [0, 0.5, 1],
+        outputRange: [0.4, 0, 1],
+      }),
+      Animated.multiply(Animated.multiply(notCurrentUser, isOpen), (1 - 0.85))
+    )
 
     return {
       highlight: {
