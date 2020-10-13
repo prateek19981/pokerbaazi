@@ -454,7 +454,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const formatBalance = (isSelectedBB, bigBlind) => {
     const newUser = [...users]
     users.forEach(({ seatId, balance }) => {
-      if (newUser[seatId]) {
+      if (seatId && newUser[seatId]) {
         newUser[seatId] = Object.assign({}, newUser[seatId], { balance, isSelectedBB, bigBlind })
       }
     })
