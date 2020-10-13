@@ -37,8 +37,8 @@ import {
   HomeTourneyDetailsModal,
   HomeTourneyFilterModal,
   HomeTourneys,
-  TourneySatelliteListing,
   PokerModalAddon,
+  PokerModalBuyIn,
   PokerModalCommon,
   PokerModalGameTableStats,
   PokerModalMiniTourney,
@@ -49,7 +49,7 @@ import {
   PokerModalTopup,
   PokerModalTourney,
   PokerModalTourneyBreak,
-  PokerModalBuyIn,
+  TourneySatelliteListing,
 } from '../screens'
 
 import { LobbyNavigator } from './lobby-navigator'
@@ -126,6 +126,10 @@ export type RootParamList = {
 
 const Stack = createNativeStackNavigator<RootParamList>()
 
+const mainScreenConfig: NativeStackNavigationOptions = {
+  stackAnimation: Device.isIOS ? 'default' : 'fade',
+}
+
 const baseModalConfig: NativeStackNavigationOptions = {
   stackPresentation: Device.isIOS ? 'modal' : 'transparentModal',
 }
@@ -169,33 +173,29 @@ const RootStack = observer(() => {
 
       {!authDetails.isLoggedIn ? (
         <>
-          <Stack.Screen name="GuestLoginUsername" component={GuestLoginUsername}/>
-          <Stack.Screen name="GuestLoginPassword" component={GuestLoginPassword}/>
-          <Stack.Screen name="GuestAutoLogout" component={GuestAutoLogout}/>
-          <Stack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword}/>
-          <Stack.Screen name="GuestRegister" component={GuestRegister}/>
-          <Stack.Screen name="GuestRegisterInvite" component={GuestRegisterInvite}/>
-          <Stack.Screen name="GuestResetPassword" component={GuestResetPassword}/>
-          <Stack.Screen name="GuestSplash" component={GuestSplash}/>
-          <Stack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile}/>
-          <Stack.Screen name="GuestWelcome" component={GuestWelcome} options={{ stackAnimation: 'fade' }}/>
-          <Stack.Screen name="BrowserView" component={BrowserView}/>
+          <Stack.Screen name="GuestLoginUsername" component={GuestLoginUsername} options={mainScreenConfig}/>
+          <Stack.Screen name="GuestLoginPassword" component={GuestLoginPassword} options={mainScreenConfig}/>
+          <Stack.Screen name="GuestAutoLogout" component={GuestAutoLogout} options={mainScreenConfig}/>
+          <Stack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword} options={mainScreenConfig}/>
+          <Stack.Screen name="GuestRegister" component={GuestRegister} options={mainScreenConfig}/>
+          <Stack.Screen name="GuestRegisterInvite" component={GuestRegisterInvite} options={mainScreenConfig}/>
+          <Stack.Screen name="GuestResetPassword" component={GuestResetPassword} options={mainScreenConfig}/>
+          <Stack.Screen name="GuestSplash" component={GuestSplash} options={mainScreenConfig}/>
+          <Stack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile} options={mainScreenConfig}/>
+          <Stack.Screen name="GuestWelcome" component={GuestWelcome} options={mainScreenConfig}/>
+          <Stack.Screen name="BrowserView" component={BrowserView} options={mainScreenConfig}/>
         </>
       ) : (
         <>
-          <Stack.Screen name="LobbyNavigator" component={LobbyNavigator}/>
-          <Stack.Screen name="HomeCashGames" component={HomeCashGames}/>
-          <Stack.Screen
-            name="HomeCashGamesFilterModal"
-            component={HomeCashGamesFilterModal}
-            options={baseModalConfig}
-          />
+          <Stack.Screen name="LobbyNavigator" component={LobbyNavigator} options={mainScreenConfig}/>
+          <Stack.Screen name="HomeCashGames" component={HomeCashGames} options={mainScreenConfig}/>
+          <Stack.Screen name="HomeCashGamesFilterModal" component={HomeCashGamesFilterModal} options={baseModalConfig}/>
           <Stack.Screen name="HomeCashGamesItemModal" component={HomeCashGamesItemModal} options={baseModalConfig}/>
-          <Stack.Screen name="HomeTourneys" component={HomeTourneys}/>
+          <Stack.Screen name="HomeTourneys" component={HomeTourneys} options={mainScreenConfig}/>
           <Stack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={baseModalConfig}/>
           <Stack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={baseModalConfig}/>
-          <Stack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails}/>
-          <Stack.Screen name="TourneySatelliteListing" component={TourneySatelliteListing}/>
+          <Stack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails} options={mainScreenConfig}/>
+          <Stack.Screen name="TourneySatelliteListing" component={TourneySatelliteListing} options={mainScreenConfig}/>
 
           <Stack.Screen
             name="HomeTourneyDetailsModal"
