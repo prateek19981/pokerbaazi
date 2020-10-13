@@ -9,7 +9,7 @@ import images from './block-winner.images'
 
 const MIN_RANGE = 0
 const MAX_RANGE = 2000
-const DURATION = 2000
+const WINNING_ANIM_DURATION = 2000
 
 const DEFAULT_PARTICLE_COUNT = 10
 const random = (min, max) => Math.round(min - 0.5 + Math.random() * (max - min + 1))
@@ -319,11 +319,11 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
     })
 
     animationRequests.create('start', () => {
-      if (isNumber(time) && time < DURATION) {
-        time > 0 && progress.setValue(time / DURATION)
+      if (time < WINNING_ANIM_DURATION) {
+        time > 0 && progress.setValue(time / WINNING_ANIM_DURATION)
         animations.start = Animated.timing(progress, {
           toValue: 1,
-          duration: DURATION - time,
+          duration: WINNING_ANIM_DURATION - time,
           useNativeDriver: true
         })
         animations.start.start(({ finished }) => {

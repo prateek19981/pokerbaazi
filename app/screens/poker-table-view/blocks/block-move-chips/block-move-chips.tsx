@@ -25,6 +25,10 @@ const potsSteps = {
   BUMP: 250,
 }
 
+const POT_UPDATE_DURATION = 100
+const POT_CREATE_DURATION = 200
+const BANK_ANIM_DURATION = 2000
+
 const { add, Value } = Animated
 
 const maxSectionStacks = 7
@@ -420,7 +424,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
       setChipsAmounts(newAmounts)
 
-      if (isNumber(time) && currentChips.update.length && time < chipsBumpSteps.BUMP * 2) {
+      if (currentChips.update.length && time < chipsBumpSteps.BUMP * 2) {
         if (time) {
           currentChips.update.forEach(value => {
             value.setValue(chipsBumpSteps.BUMP > time ? time : time - chipsBumpSteps.BUMP)
@@ -449,7 +453,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       }
 
       if (currentChips.create.length) {
-        if (isNumber(time) && time < chipsSteps.BET) {
+        if (time < chipsSteps.BET) {
           if (time) {
             currentChips.create.forEach(value => {
               value.setValue(time)
@@ -500,7 +504,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
         }
       })
 
-      if (isNumber(time) && time < toValue - fromValue) {
+      if (time < toValue - fromValue) {
         if (time) {
           chips.forEach(value => {
             value.setValue(fromValue + time)
@@ -534,7 +538,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
           meta.visible.setValue(1)
         }
       })
-      if (isNumber(time) && time < DURATION) {
+      if (time < DURATION) {
         time > 0 && metadata.wins.move.setValue(time / DURATION)
         animationRequests.create('winChips', () => {
           Animated.timing(metadata.wins.move, {
@@ -585,11 +589,11 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
         animations.pot = null
       }
 
-      const updateDuration = currentAnimatedPots.update.length ? 100 : 0
-      const createAndRemoveDuration = currentAnimatedPots.create.length || currentAnimatedPots.remove.length ? 200 : 0
+      const updateDuration = currentAnimatedPots.update.length ? POT_UPDATE_DURATION : 0
+      const createAndRemoveDuration = currentAnimatedPots.create.length || currentAnimatedPots.remove.length ? POT_CREATE_DURATION : 0
       const totalDuration = updateDuration + createAndRemoveDuration
 
-      if (isNumber(time) && time < totalDuration) {
+      if (time < totalDuration) {
         if (time && updateDuration) {
           currentAnimatedPots.update.forEach(value => value.setValue(time >= updateDuration ? updateDuration : time))
         }
@@ -668,13 +672,13 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     const bank = () => {
       Animated.timing(metadata.wins.twain, {
         toValue: 1,
-        duration: 2000,
+        duration: BANK_ANIM_DURATION,
         useNativeDriver: true,
         easing: Easing.linear
       }).start(() => {
         Animated.timing(metadata.wins.twain, {
           toValue: 0,
-          duration: 2000,
+          duration: BANK_ANIM_DURATION,
           useNativeDriver: true,
           easing: Easing.linear
         }).start()
