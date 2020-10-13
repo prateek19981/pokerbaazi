@@ -20,35 +20,37 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
   let selectedItem
 
   useEffect(() => {
-
     playerEntriesList.map(element => {
-
       if (element.userName === userName) {
         selectedItem = element
         isElementFound = true
       }
     })
-
   })
 
-  const renderItem = useCallback(item => {
-    return (
-      <View style={styles.ItemContainer}>
-        <CardView style={styles.CardContainer}>
-          <View style={styles.FistItemRowContent}>
-            <Text style={styles.TextParagraph}>{item.rank || '-'}</Text>
-          </View>
-          <View style={styles.SecondItemRowContent}>
-            <Text style={styles.TextPrimary}>{item.userName || `${'User'} ${item.rank || '-'}`} </Text>
-          </View>
-          <View style={styles.ThirdItemRowContent}>
-            <Image source={gamesChipIcon} style={styles.GamesChipIconStyle} />
-            <Text style={styles.TextPrimaryBlack}>{convertNumberToCommasKLC(item.walletAmount, false, false, true)}</Text>
-          </View>
-        </CardView>
-      </View>
-    )
-  }, [playerEntriesList])
+  const renderItem = useCallback(
+    item => {
+      return (
+        <View style={styles.ItemContainer}>
+          <CardView style={styles.CardContainer}>
+            <View style={styles.FistItemRowContent}>
+              <Text style={styles.TextParagraph}>{item.rank || '-'}</Text>
+            </View>
+            <View style={styles.SecondItemRowContent}>
+              <Text style={styles.TextPrimary}>{item.userName || `${'User'} ${item.rank || '-'}`} </Text>
+            </View>
+            <View style={styles.ThirdItemRowContent}>
+              <Image source={gamesChipIcon} style={styles.GamesChipIconStyle} />
+              <Text style={styles.TextPrimaryBlack}>
+                {convertNumberToCommasKLC(item.walletAmount, false, false, true) || ' - '}
+              </Text>
+            </View>
+          </CardView>
+        </View>
+      )
+    },
+    [playerEntriesList],
+  )
 
   const renderHeader = () => {
     return (
@@ -76,7 +78,9 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
         </View>
         <View style={styles.ThirdItemRowContent}>
           <Image source={gamesChipIcon} style={styles.GamesChipIconStyle} />
-          <Text style={styles.TextPrimaryBlack}>{convertNumberToCommasKLC(selectedItem.walletAmount, false, false, true)}</Text>
+          <Text style={styles.TextPrimaryBlack}>
+            {convertNumberToCommasKLC(selectedItem.walletAmount, false, false, true)}
+          </Text>
         </View>
       </CardView>
     </View>
@@ -88,7 +92,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
         data={playerEntriesList.slice()}
         ListHeaderComponent={renderHeader}
         renderItem={({ item }) => renderItem(item)}
-        keyExtractor={item => item.userName}
+        keyExtractor={(item, index) => String((item.userName || '') + index)}
         contentContainerStyle={styles.FlatListContentContainer}
         ListEmptyComponent={
           <View style={styles.EmptyList}>
@@ -97,7 +101,6 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
         }
       />
       {isElementFound && renderFooter()}
-
     </View>
   )
 })
