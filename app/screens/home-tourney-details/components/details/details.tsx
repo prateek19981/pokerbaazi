@@ -24,60 +24,59 @@ const getInFormat = value => [String(value).length === 1 ? `0${value}` : value]
 
 export const Details: React.FunctionComponent<DetailsScreenProps> = observer((props: DetailsScreenProps) => {
   const store = useStores()
-  const [isMount, setMount] = useState(false)
   const navigation = useNavigation()
+  const [isMount, setMount] = useState(false)
 
-  const MainTourneyDetails = store.HomeTourneysDetails
-  const isLoading = store.HomeTourneysDetails.isLoading
+  const {
+    rebuyInCount,
+    lateRegEndTime,
+    currentLevel,
+    nextLevelIn,
+    tourneyStatus,
+    lateRegAvailable,
+    buyIn,
+    prizeAmount,
+    entrants,
+    reEntries,
+    startingStake,
+    averageStake,
+    breakIn,
+    rebuyEndLevel,
+    addonAvailable,
+    tourneyStartTime,
+    isLoading,
+    parentTourneyDetails = [],
+  } = store.HomeTourneysDetails
 
-  const tourneyStartTime = store.HomeTourneysDetails.tourneyStartTime
   const timeDifference = getDateDiffInMiliseconds(Date.now(), tourneyStartTime)
-  const [remainsDays, remainsHours, remainsMins] = store.HomeTourneysDetails.tourneyStartTime
+  const [remainsDays, remainsHours, remainsMins] = tourneyStartTime
     ? getFormattedDate(timeDifference * (timeDifference > 0 ? 1 : -1))
     : []
-  const reBuyInCount = MainTourneyDetails.rebuyInCount === 9999 ? 'Unlimited' : MainTourneyDetails.rebuyInCount
-  const lateRegEndTime = MainTourneyDetails.lateRegEndTime
-  const currentLevelFormatted = MainTourneyDetails.currentLevel
-    ? convertNumberToCommasKLC(MainTourneyDetails.currentLevel.split('/')[0], true, false, true) +
-      '/' +
-      convertNumberToCommasKLC(MainTourneyDetails.currentLevel.split('/')[1], true, false, true)
-    : '-'
-  const blindsUp =
-    MainTourneyDetails.nextLevelIn > 0
-      ? MainTourneyDetails.nextLevelIn
-      : MainTourneyDetails.stakeDetails.length
-        ? MainTourneyDetails.stakeDetails[0].levelPeriod
-        : '-'
-  const currentLevelLabel = MainTourneyDetails.tourneyStatus === (0 || 1) ? 'Starting Level' : 'Current Level'
-  const currentLevelValue =
-    MainTourneyDetails.tourneyStatus === (0 || 1)
-      ? convertNumberToCommasKLC(MainTourneyDetails.stakeDetails[0].smallBlind, true, false, true) +
-        '/' +
-        convertNumberToCommasKLC(MainTourneyDetails.stakeDetails[0].bigBlind, true, false, true)
-      : currentLevelFormatted
-  // 0 or 1 registering
-  // 2 seating
-  // 3 started
-  // 5 finished
-  // 8 late reg
-  const lateRegAvailable = MainTourneyDetails.lateRegAvailable
-  const lateRegValue = lateRegAvailable ? MainTourneyDetails.lateRegEndTime + 'm' : 'Closed'
-  let timeHeading = 'Finished since'
 
-  if (MainTourneyDetails.tourneyStatus === 1 || MainTourneyDetails.tourneyStatus === 2) {
-    // lateRegValue = MainTourneyDetails.lateRegEndTime > 0 ? MainTourneyDetails.lateRegEndTime + 'm' : 'Not available'
-    // lateRegAvailable = MainTourneyDetails.lateRegEndTime > 0
+  const currentLevelValue = currentLevel
+    ? convertNumberToCommasKLC(currentLevel.split('/')[0], true, false, true) +
+      '/' +
+      convertNumberToCommasKLC(currentLevel.split('/')[1], true, false, true)
+    : '-'
+
+  const reBuyInCount = rebuyInCount === 9999 ? 'Unlimited' : rebuyInCount
+  const blindsUp = nextLevelIn > 0 ? nextLevelIn : '-'
+  const currentLevelLabel = tourneyStatus === 1 ? 'Starting Level' : 'Current Level'
+  const lateRegValue = lateRegAvailable ? lateRegEndTime + 'm' : 'Closed'
+
+  let timeHeading = 'Finished since'
+  if (tourneyStatus === 1 || tourneyStatus === 2) {
     timeHeading = 'Starting in'
-  } else if (MainTourneyDetails.tourneyStatus === 4 || MainTourneyDetails.tourneyStatus === 8 || MainTourneyDetails.tourneyStatus === 9 || MainTourneyDetails.tourneyStatus === 11 || MainTourneyDetails.tourneyStatus === 5 || MainTourneyDetails.tourneyStatus === 6) {
-    // lateRegValue = 'Closed'
-    // lateRegAvailable = false
+  } else if (
+    tourneyStatus === 4 ||
+    tourneyStatus === 5 ||
+    tourneyStatus === 6 ||
+    tourneyStatus === 8 ||
+    tourneyStatus === 9 ||
+    tourneyStatus === 11
+  ) {
     timeHeading = 'Running since'
   }
-  // else if (MainTourneyDetails.tourneyStatus === 8 || MainTourneyDetails.tourneyStatus === 5 || MainTourneyDetails.tourneyStatus === 6) {
-  //   // lateRegValue = MainTourneyDetails.lateRegEndTime > 0 ? MainTourneyDetails.lateRegEndTime + 'm' : '-'
-  //   // lateRegAvailable = MainTourneyDetails.lateRegEndTime > 0
-  //   timeHeading = 'Running since'
-  // }
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -86,6 +85,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
 
     return () => task.cancel()
   }, [])
+
   const renderTime = () => (
     <CardView style={styles.TimeContainer}>
       <View style={styles.TimeContentContainer}>
@@ -131,6 +131,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
       </View>
     </CardView>
   )
+
   return (
     <View style={styles.Container}>
       {(isLoading || !isMount) && <LoadProgress />}
@@ -142,27 +143,23 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
               <View style={styles.ContainerItemsFlexStart}>
                 <View style={styles.RowContainerCentered}>
                   <Image source={moneyIcon} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>
-                    {convertNumberToCommasKLC(Number(MainTourneyDetails.buyIn), true, false, true)}
-                  </Text>
+                  <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
                 </View>
                 <Text style={styles.TextMinion}>Buy in</Text>
               </View>
               <View style={styles.ContainerItemsCenter}>
                 <View style={styles.RowContainerCentered}>
                   <Image source={gobletIcon} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>
-                    {convertNumberToCommasKLC(MainTourneyDetails.prizeAmount, true, false, true)}
-                  </Text>
+                  <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</Text>
                 </View>
                 <Text style={styles.TextMinion}>Prize</Text>
               </View>
               <View style={styles.ContainerItemsFlexEnd}>
                 <View style={styles.RowContainerCentered}>
                   <Image source={userIcon} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>{MainTourneyDetails.entrants}</Text>
+                  <Text style={styles.TextHeadline}>{entrants}</Text>
                 </View>
-                <Text style={styles.TextMinion}>{MainTourneyDetails.reEntries} Re-entries</Text>
+                <Text style={styles.TextMinion}>{reEntries} Re-entries</Text>
               </View>
             </CardView>
             <CardView style={styles.SecondCardContainer}>
@@ -179,14 +176,12 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
               </View>
               <View style={styles.RowContainer}>
                 <View style={styles.ContainerItemsFlexEnd}>
-                  <Text style={styles.TextParagraph}>
-                    {convertNumberToCommasKLC(MainTourneyDetails.startingStake, true, false, true)}
-                  </Text>
+                  <Text style={styles.TextParagraph}>{convertNumberToCommasKLC(startingStake, true, false, true)}</Text>
                 </View>
                 <View style={styles.InsertView} />
                 <View style={styles.ContainerItemsFlexStart}>
                   <Text style={styles.TextParagraph}>
-                    {convertNumberToCommasKLC(MainTourneyDetails.averageStake, true, false, true) || '-'}
+                    {convertNumberToCommasKLC(averageStake, true, false, true) || '-'}
                   </Text>
                 </View>
               </View>
@@ -194,12 +189,12 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
                 <Text style={styles.TextMinion}>Break in</Text>
                 <View style={styles.RowContainerCentered}>
                   <Image source={alarmClockIcon} style={styles.IconStyle} />
-                  <Text style={styles.TextParagraph}>{MainTourneyDetails.breakIn || '-'} min</Text>
+                  <Text style={styles.TextParagraph}>{breakIn || '-'} min</Text>
                 </View>
               </View>
               <View style={styles.RowContainer}>
                 <View style={styles.ContainerItemsFlexEnd}>
-                  {MainTourneyDetails.rebuyInCount > 0 ? (
+                  {rebuyInCount > 0 ? (
                     <Text style={styles.TextMinion}>Re-buys</Text>
                   ) : (
                     <Text style={styles.TextMinion}>Re-entries</Text>
@@ -216,25 +211,26 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
               <View style={styles.RowContainer}>
                 <View style={styles.ContainerItemsFlexEnd}>
                   <Text style={styles.TextParagraph}>
-                    {reBuyInCount} until level {MainTourneyDetails.rebuyEndLevel}
+                    {reBuyInCount} until level {rebuyEndLevel}
                   </Text>
                 </View>
                 <View style={styles.InsertView} />
                 <View style={styles.ContainerItemsFlexStart}>
-                  <Text style={styles.TextParagraph}>{MainTourneyDetails.addonAvailable ? 'Yes' : 'No'}</Text>
+                  <Text style={styles.TextParagraph}>{addonAvailable ? 'Yes' : 'No'}</Text>
                 </View>
               </View>
             </CardView>
-            {MainTourneyDetails.parentTourneyDetails.length > 0 && (
+            {parentTourneyDetails.map(tourney => (
               <TouchableOpacity
+                key={tourney.tourneyId}
                 onPress={() => {
                   navigation.navigate('HomeTourneyDetails', {
                     item: {
-                      status: MainTourneyDetails.parentTourneyDetails[0].tourneyStatus,
-                      tournamentId: MainTourneyDetails.parentTourneyDetails[0].tourneyId,
-                      serverId: MainTourneyDetails.parentTourneyDetails[0].serverId,
-                      serverURL: MainTourneyDetails.parentTourneyDetails[0].serverURL,
-                      name: MainTourneyDetails.parentTourneyDetails[0].tourneyName,
+                      status: tourney.tourneyStatus,
+                      tournamentId: tourney.tourneyId,
+                      serverId: tourney.serverId,
+                      serverURL: tourney.serverURL,
+                      name: tourney.tourneyName,
                     },
                   })
                 }}
@@ -242,13 +238,11 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
                 style={styles.FirstBottomButton}
               >
                 <View style={styles.FirstBottomButtonContentContainer}>
-                  <Text style={styles.LinkText}>
-                    Satellite to {MainTourneyDetails.parentTourneyDetails[0].tourneyName}
-                  </Text>
-                  <Icon name={'ios-arrow-forward'} style={styles.ArrowForwardIconStyle} />
+                  <Text style={styles.LinkText}>Satellite to {tourney.tourneyName}</Text>
+                  <Icon name={'ios-arrow-forward'} size={15} color={colors.palette.grey70} />
                 </View>
               </TouchableOpacity>
-            )}
+            ))}
 
             <TouchableOpacity
               activeOpacity={buttonActiveOpacity}

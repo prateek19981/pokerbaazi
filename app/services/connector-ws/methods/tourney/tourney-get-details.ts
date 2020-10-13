@@ -6,6 +6,7 @@ import { TourneyConnector } from '../../connector'
  * observe = 0, register = 1, unRegister = 2, noChips = 3, joinNow = 4, noTickets = 5, lateReg = 6,
  * @param coinType = Type of coin
  * @param isLateReg = Late registration available or not
+ * @param status = Status of tournament
  */
 
 function getTourneyStatus(type, coinType, isLateReg, status, joinNow) {
