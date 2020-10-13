@@ -204,28 +204,28 @@ const RootStack = observer(() => {
               stackPresentation: 'transparentModal',
             }}
           />
-          <Stack.Screen name="HomeOpenFace" component={HomeOpenFace}/>
+          <Stack.Screen name="HomeOpenFace" component={HomeOpenFace} options={mainScreenConfig}/>
           <Stack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={fadeModalConfig}/>
-          <Stack.Screen name="CashierMain" component={CashierMain}/>
-          <Stack.Screen name="CashierAddCash" component={CashierAddCash}/>
-          <Stack.Screen name="CashierTransactions" component={CashierTransactions}/>
-          <Stack.Screen name="CashierTransferFunds" component={CashierTransferFunds}/>
-          <Stack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount}/>
-          <Stack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds}/>
-          <Stack.Screen name="TableNavigator" component={TableNavigator}/>
-          <Stack.Screen name="PokerModalAddon" component={PokerModalAddon}/>
-          <Stack.Screen name="PokerModalCommon" component={PokerModalCommon}/>
-          <Stack.Screen name="PokerModalGameTableStats" component={PokerModalGameTableStats}/>
-          <Stack.Screen name="PokerModalMiniTourney" component={PokerModalMiniTourney}/>
-          <Stack.Screen name="PokerModalOpponent" component={PokerModalOpponent}/>
-          <Stack.Screen name="PokerModalRebuy" component={PokerModalRebuy}/>
-          <Stack.Screen name="PokerModalSettings" component={PokerModalSettings}/>
-          <Stack.Screen name="PokerModalTheme" component={PokerModalTheme}/>
-          <Stack.Screen name="PokerModalTopup" component={PokerModalTopup}/>
-          <Stack.Screen name="PokerModalTourney" component={PokerModalTourney}/>
-          <Stack.Screen name="PokerModalTourneyBreak" component={PokerModalTourneyBreak}/>
-          <Stack.Screen name="PokerModalBuyIn" component={PokerModalBuyIn}/>
-          <Stack.Screen name="BrowserView" component={BrowserView}/>
+          <Stack.Screen name="CashierMain" component={CashierMain} options={mainScreenConfig}/>
+          <Stack.Screen name="CashierAddCash" component={CashierAddCash} options={mainScreenConfig}/>
+          <Stack.Screen name="CashierTransactions" component={CashierTransactions} options={mainScreenConfig}/>
+          <Stack.Screen name="CashierTransferFunds" component={CashierTransferFunds} options={mainScreenConfig}/>
+          <Stack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount} options={mainScreenConfig}/>
+          <Stack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds} options={mainScreenConfig}/>
+          <Stack.Screen name="TableNavigator" component={TableNavigator} options={mainScreenConfig}/>
+          <Stack.Screen name="PokerModalAddon" component={PokerModalAddon} options={mainScreenConfig}/>
+          <Stack.Screen name="PokerModalCommon" component={PokerModalCommon} options={mainScreenConfig}/>
+          <Stack.Screen name="PokerModalGameTableStats" component={PokerModalGameTableStats} options={mainScreenConfig}/>
+          <Stack.Screen name="PokerModalMiniTourney" component={PokerModalMiniTourney} options={mainScreenConfig}/>
+          <Stack.Screen name="PokerModalOpponent" component={PokerModalOpponent} options={mainScreenConfig}/>
+          <Stack.Screen name="PokerModalRebuy" component={PokerModalRebuy} options={mainScreenConfig}/>
+          <Stack.Screen name="PokerModalSettings" component={PokerModalSettings} options={mainScreenConfig}/>
+          <Stack.Screen name="PokerModalTheme" component={PokerModalTheme} options={mainScreenConfig}/>
+          <Stack.Screen name="PokerModalTopup" component={PokerModalTopup} options={mainScreenConfig}/>
+          <Stack.Screen name="PokerModalTourney" component={PokerModalTourney} options={mainScreenConfig}/>
+          <Stack.Screen name="PokerModalTourneyBreak" component={PokerModalTourneyBreak} options={mainScreenConfig}/>
+          <Stack.Screen name="PokerModalBuyIn" component={PokerModalBuyIn} options={mainScreenConfig}/>
+          <Stack.Screen name="BrowserView" component={BrowserView} options={mainScreenConfig}/>
         </>
       )}
     </Stack.Navigator>
