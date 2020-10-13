@@ -206,7 +206,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
         if (seat && cards.length > 0) {
           isCurrentUser && seat.isCurrentUser.setValue(1)
-          if (time < CLOSE_DURATION) {
+          if (isNumber(time) && time < CLOSE_DURATION) {
             time > 0 && seat.open.setValue(time / CLOSE_DURATION / 0.5)
             closeAnims.push(
               Animated.timing(seat.open, {
@@ -222,7 +222,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
           const duration = OPEN_DURATION + (CLOSE_DURATION - time)
 
-          if (time < duration) {
+          if (isNumber(time) && time < duration) {
             time > 0 && seat.open.setValue(time / duration)
             openAnims.push(
               Animated.timing(seat.open, {
@@ -274,7 +274,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           }
         })
       })
-      if (time < HIGHLIGHT_DURATION) {
+      if (isNumber(time) && time < HIGHLIGHT_DURATION) {
         onHighlightAnimationStart && onHighlightAnimationStart()
         animationRequests.create('status', () => {
           time > 0 && highlightAll.setValue(time / HIGHLIGHT_DURATION)
@@ -298,7 +298,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       if (!seats[seatId]) {
         return null
       }
-      if (time < RESET_DURATION) {
+      if (isNumber(time) && time < RESET_DURATION) {
         onRemoveAnimationStart && onRemoveAnimationStart()
         animationRequests.create('removeCards', () => {
           const start = 1 - (time / RESET_DURATION)
