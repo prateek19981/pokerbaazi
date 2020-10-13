@@ -7,38 +7,38 @@ import { styles } from './tables.styles'
 import TableNumbericon from '../../assets/icon/table-number-icon.svg'
 import { useStores } from '@models'
 import { CardView } from '../../../../components'
+import { convertNumberToCommasKLC } from '@utils'
 
 const userIcon = require('../../assets/user.png')
 const gamesChipIcon = require('../../assets/games-сhip.png')
 
-export interface TablesScreenProps {
-}
+export interface TablesScreenProps {}
 
 export const Tables: React.FunctionComponent<TablesScreenProps> = observer(() => {
   const store = useStores()
 
   const tableList = store.HomeTourneysDetails.tableList
 
-  const renderItem = useCallback((item) => {
-    const [skip, tableNumber] = typeof item.tableName === 'string'
-      ? item.tableName.split('#')
-      : [0, 0]
+  const renderItem = useCallback(item => {
+    const [skip, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]
+    const minStake = convertNumberToCommasKLC(item.minStake, true, false, true)
+    const maxStake = convertNumberToCommasKLC(item.maxStake, true, false, true)
 
     return (
       <View style={styles.ItemContainer}>
         <CardView style={styles.ItemContentContainer}>
           <View style={styles.FirstItemOfRow}>
-            <TableNumbericon style={styles.FirstItemOfRowIcon}/>
+            <TableNumbericon style={styles.FirstItemOfRowIcon} />
             <Text style={styles.FirstItemOfRowText}>No. {tableNumber}</Text>
           </View>
           <View style={styles.SecondItemOfRow}>
-            <Image source={userIcon} style={styles.SecondItemOfRowIcon}/>
+            <Image source={userIcon} style={styles.SecondItemOfRowIcon} />
             <Text style={styles.TextPrimary}>{item.playerCount}</Text>
           </View>
           <View style={styles.ThirdItemOfRow}>
-            <Image source={gamesChipIcon} style={styles.ThirdItemOfRowIcon}/>
+            <Image source={gamesChipIcon} style={styles.ThirdItemOfRowIcon} />
             <Text style={styles.ThirdItemOfRowText}>
-              {item.minStake}/{item.maxStake}
+              {minStake}/{maxStake}
             </Text>
           </View>
         </CardView>
@@ -79,7 +79,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer(() =>
         contentContainerStyle={styles.FlatListContentContainer}
         ListEmptyComponent={
           <View style={styles.EmptyList}>
-            <Text style={styles.TextCaption}>There is no tables</Text>
+            <Text style={styles.TextCaption}>There are no tables available.</Text>
           </View>
         }
       />

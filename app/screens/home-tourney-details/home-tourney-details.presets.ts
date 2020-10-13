@@ -33,5 +33,4 @@ export default {
     title: 'Join My Table',
     backgroundColor: colors.palette.green0F,
   },
-
 }

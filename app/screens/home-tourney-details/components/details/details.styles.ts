@@ -195,12 +195,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  ArrowForwardIconStyle: {
-    width: 24,
-    height: 24,
-    color: colors.palette.grey70,
-  },
-
   LargeIcon: {
     width: 24,
     height: 24,
