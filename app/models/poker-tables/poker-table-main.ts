@@ -105,7 +105,10 @@ const pokerTableMainActions = self => {
   }
 
   const setActiveTable = table => {
-    self.activeTable = table
+    // self.activeTable = undefined
+    if (self.openTables.find(openTable => openTable.id === table.id)) {
+      self.activeTable = table
+    }
   }
 
   const getActiveTable = () => {
