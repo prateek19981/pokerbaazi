@@ -64,6 +64,17 @@ const turnsData = [{
   black: true
 }]
 
+const or = (...args) => args.reduce((prev, c) => (prev ? Animated.add(prev, c) : c), null).interpolate({
+  inputRange: [0, 1],
+  outputRange: [0, 1],
+  extrapolate: 'clamp',
+})
+const and = (...args) => args.reduce((prev, c) => (prev ? Animated.multiply(prev, c) : c), null).interpolate({
+  inputRange: [0, 1],
+  outputRange: [0, 1],
+  extrapolate: 'clamp',
+})
+
 const PlayerBadge: React.FunctionComponent<any> = memo(props => {
   const {
     user,
@@ -92,8 +103,9 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     const container = {
       transform: transform.concat([{ scale: isVisible }])
     }
+
     const status = {
-      opacity: Animated.multiply(isVisibleAction, sitOut).interpolate({
+      opacity: and(isVisibleAction, or(sitOut, turns.fold)).interpolate({
         inputRange: [0, 1],
         outputRange: [1, 0.5],
         extrapolate: 'clamp',
