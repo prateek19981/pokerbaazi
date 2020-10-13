@@ -1,4 +1,5 @@
-import { ViewStyle, StyleProp, Animated } from 'react-native'
+import React from 'react'
+import { Animated, StyleProp, ViewStyle } from 'react-native'
 import { SvgProps } from 'react-native-svg'
 
 export enum IconChipTypes {

@@ -1,7 +1,8 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors, cardAspectRatio } from '@theme'
+import { cardAspectRatio, colors } from '@theme'
 import { Device } from '@utils'
 
+// noinspection PointlessArithmeticExpressionJS
 export const styles = StyleSheet.create({
   Container: {
     overflow: 'hidden',
