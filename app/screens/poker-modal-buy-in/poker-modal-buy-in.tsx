@@ -38,6 +38,7 @@ export const PokerModalBuyIn: Component = observer(() => {
   const navigation = useNavigation()
   const table = store.PokerTables.getActiveTable()
   const { minBuyIn, maxBuyIn, balance, reserveTimer, smallBlind, bigBlind, reserveSeatActionMessage = '' } = table || {}
+  const isVisible = store.PokerModals.showBuyIn.isVisible
 
   const resetTimer = useRef(() => {
     setCountDown(0)
@@ -52,8 +53,8 @@ export const PokerModalBuyIn: Component = observer(() => {
 
   const closeModal = async () => {
     if (table && reserveTimer) {
-      await table.reserveSeat(store.PokerModals.showBuyIn.seatId, false)
       resetTimer()
+      await table.reserveSeat(store.PokerModals.showBuyIn.seatId, false)
     }
   }
 
@@ -81,8 +82,9 @@ export const PokerModalBuyIn: Component = observer(() => {
       console.error('Error at joinPlayerHandler: ', error)
     }
   }
+
   useEffect(() => {
-    if (store.PokerModals.showBuyIn.isVisible && reserveTimer && !isLoading) {
+    if (isVisible && reserveTimer && !isLoading) {
       let countDown = reserveTimer
       setCountDown(countDown)
       timer.current = setInterval(() => {
@@ -104,14 +106,14 @@ export const PokerModalBuyIn: Component = observer(() => {
 
   useEffect(() => {
     (async () => {
-      if (store.PokerModals.showBuyIn.isVisible) {
+      if (isVisible) {
         setIsLoading(true)
         await table.reserveSeat(store.PokerModals.showBuyIn.seatId, true)
       } else {
         resetTimer()
       }
     })()
-  }, [store.PokerModals.showBuyIn.isVisible, resetTimer, store.PokerModals, table])
+  }, [isVisible, resetTimer, store.PokerModals, table])
 
   useEffect(() => {
     return () => {
@@ -121,9 +123,9 @@ export const PokerModalBuyIn: Component = observer(() => {
 
   return (
     <SwipeModal
-      isVisible={store.PokerModals.showBuyIn.isVisible}
-      onBackdropPress={store.PokerModals.showBuyIn.isVisible && closeModal}
-      onModalHide={store.PokerModals.showBuyIn.isVisible && closeModal}
+      isVisible={isVisible}
+      onBackdropPress={isVisible && closeModal}
+      onModalHide={isVisible && closeModal}
       showHeader={false}
       animationOffset={0}
       animationDuration={200}
@@ -149,7 +151,7 @@ export const PokerModalBuyIn: Component = observer(() => {
             </View>
             <View style={styles.ContentContainer}>
               <View style={styles.AddCashProgressContainer}>
-                <View style={styles.AddCashBalanceContainer}>
+                <View>
                   <View style={styles.BalanceContainer}>
                     <Text style={styles.Balance}>Balance : </Text>
                     <Text style={[styles.Balance, styles.fs17]}>{convertNumberToCommasKLC(balance)}</Text>
@@ -244,7 +246,7 @@ export const PokerModalBuyIn: Component = observer(() => {
             </View>
           </View>
         ) : (
-          <View style={{ flex: 1, justifyContent: 'space-evenly', paddingHorizontal: 20 }}>
+          <View style={styles.ErrorMessageContainer}>
             <Text style={styles.Message}>
               Message : {reserveSeatActionMessage || 'Cannot reserve seat on the table!'}
             </Text>

@@ -67,9 +67,9 @@ const pokerTableViewActions = self => {
 
   const reserveSeat = flow(function*(seatId: number, reserve: boolean) {
     self.showHideBuyIn = true
-    self.reserveTimer = 0
     self.reserveSeatActionMessage = ''
     yield self.connector.reserveSeat(self.roomId, seatId, self.gameType, reserve)
+    !reserve && (self.reserveTimer = 0)
   })
 
   const joinGame = flow(function*(seatId: number, buyInAmount: number, autoBuyIn: boolean) {
