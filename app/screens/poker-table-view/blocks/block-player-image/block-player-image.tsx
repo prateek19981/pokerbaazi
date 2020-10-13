@@ -377,23 +377,23 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     }
 
     const bump = (time, seatId) => {
-      const meta = metadata[seatId]
-      const DURATION = 150
-      if (meta && isNumber(time) && time < DURATION) {
-        time > 0 && meta.bump.setValue(time / DURATION)
-        animationRequests.create('turn', () => {
-          Animated.timing(meta.bump, {
-            toValue: 1,
-            duration: DURATION - time,
-            easing: Easing.inOut(Easing.ease),
-            useNativeDriver: true
-          }).start(() => {
-            animationRequests.clear('turn')
-            meta.bump.setValue(0)
-          })
-        })
+      // const meta = metadata[seatId]
+      // const DURATION = 150
+      // if (meta && isNumber(time) && time < DURATION) {
+      //   time > 0 && meta.bump.setValue(time / DURATION)
+      //   animationRequests.create('turn', () => {
+      //     Animated.timing(meta.bump, {
+      //       toValue: 1,
+      //       duration: DURATION - time,
+      //       easing: Easing.inOut(Easing.ease),
+      //       useNativeDriver: true
+      //     }).start(() => {
+      //       animationRequests.clear('turn')
+      //       meta.bump.setValue(0)
+      //     })
+      //   })
 
-      }
+      // }
     }
 
     useImperativeHandle(ref, () => ({ init, show, hide, status, bump, clean }))
