@@ -201,13 +201,12 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
 
     const metadata = useMemo(() => points.playerImages.map(point => {
       const visible = new Animated.Value(0)
-      const bump = new Animated.Value(0)
       const status = {
         sitOut: new Animated.Value(0),
         fold: new Animated.Value(0),
         Reserved: new Animated.Value(0),
       }
-      return { point, visible, status, bump, statusName: 'none' }
+      return { point, visible, status, statusName: 'none' }
     }), [points])
 
     const status = (time, seatId, statusName) => {

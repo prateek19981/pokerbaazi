@@ -40,7 +40,7 @@ const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
 
 const Winner: React.FunctionComponent<any> = memo((props) => {
   const { particleCount = DEFAULT_PARTICLE_COUNT, visible, amount, progress, point } = props
-  const timeline = useMemo(() => Animated.multiply(DURATION, Animated.multiply(progress, visible)), [progress, visible])
+  const timeline = useMemo(() => Animated.multiply(WINNING_ANIM_DURATION, Animated.multiply(progress, visible)), [progress, visible])
   const {
     streaksTopRotate,
     streaksBottomRotate,
@@ -76,7 +76,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
       outputRange: [0, 1, 1, 0],
     }),
     fadeInText: timeline.interpolate({
-      inputRange: [MIN_RANGE, START_RANGE, END_RANGE, DURATION],
+      inputRange: [MIN_RANGE, START_RANGE, END_RANGE, WINNING_ANIM_DURATION],
       outputRange: [0, 1, 1, 0],
     }),
     fadeInParticles: timeline.interpolate({
@@ -169,7 +169,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
 
     const animatedValue = AnimatedMath.sin(timeline.interpolate({
 
-      inputRange: [MIN_RANGE, START_RANGE, END_RANGE, MAX_RANGE],
+      inputRange: [MIN_RANGE, START_RANGE, END_RANGE, WINNING_ANIM_DURATION],
       outputRange: [0, Math.PI / 2, Math.PI / 2, Math.PI],
 
       // Alternative version with a deleay

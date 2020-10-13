@@ -121,7 +121,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   }
 
   const spinner = (time, userPositionId, seconds) => {
-    playerImageRef.current.bump(time, userPositionId)
     spinnerRef.current && spinnerRef.current.show(time, userPositionId, seconds)
   }
 
