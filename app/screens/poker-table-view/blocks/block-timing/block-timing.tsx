@@ -163,7 +163,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       if (meta) {
         animationRequests.create('show', () => {
           meta.ms.setValue(DURATION)
-          if (isNumber(time) && time < DURATION) {
+          if (time < DURATION) {
             time > 0 && meta.progress.setValue(time / DURATION)
             Animated.timing(meta.progress, {
               toValue: 1,

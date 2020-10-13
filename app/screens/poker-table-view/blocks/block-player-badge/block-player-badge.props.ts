@@ -9,7 +9,7 @@ export interface UserInfo {
 }
 
 export interface AnimatedPlayerBadgeRef {
-    init: (time: number, userInfo: UserInfo[]) => void
+    init: (time: number, userInfo: UserInfo[], isSelectedBB: boolean, bigBlind: number) => void
     show: (time: number, userInfo: UserInfo) => void
     hide: (time: number, seatId: number) => void
     clean: (time: number) => void

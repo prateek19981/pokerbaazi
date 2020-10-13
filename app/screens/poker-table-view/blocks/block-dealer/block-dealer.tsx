@@ -7,7 +7,7 @@ import { useRequestAnimationFrames, isNumber, useAnimatedValue } from '@utils'
 
 const DURATION = 200
 
-export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(forwardRef((props: AnimationDealerProps, ref: Ref<AnimationDealerRef>) => {
+export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props: AnimationDealerProps, ref: Ref<AnimationDealerRef>) => {
   const {
     points,
     onShowAnimationStart,
@@ -36,7 +36,7 @@ export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(f
     toggleRef.current = (toggleRef.current && 3 - toggleRef.current) || 1
     points.shiftPoint(seatId, points.dealer[toggleRef.current - 1])
     onShowAnimationStart && onShowAnimationStart()
-    if (isNumber(time) && time < DURATION) {
+    if (time < DURATION) {
       animationRequests.create('show', () => {
         dealer.setValue(toggleRef.current - (1 - (time / DURATION)))
         Animated.timing(dealer, {
@@ -56,7 +56,7 @@ export const BlockDealer: React.FunctionComponent<AnimationDealerProps> = memo(f
   const hide = (time) => {
     const toggle = toggleRef.current <= 1 ? 0 : 3
     onHideAnimationStart && onHideAnimationStart()
-    if (isNumber(time) && time < DURATION) {
+    if (time < DURATION) {
       if (toggleRef.current !== toggle) {
         animationRequests.create('hide', () => {
           dealer.setValue(

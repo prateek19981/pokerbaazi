@@ -216,7 +216,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       if (status === 'Reserved' || meta.status === 'Reserved') {
         const toValue = (status === 'Reserved' && 0) || (meta.status === 'Reserved' && 1)
         meta.status = status
-        if (isNumber(time) && time < DURATION_SHOW) {
+        if (time < DURATION_SHOW) {
           onShowAnimationStart && onShowAnimationStart()
           animationRequests.create('status', () => {
             time > 0 && meta.visible.setValue(time / DURATION_SHOW)
@@ -238,7 +238,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         onStatusAnimationStart && onStatusAnimationStart()
         const toValue = (status === 'sitOut' && 1) || (meta.status === 'sitOut' && 0)
         meta.status = status
-        if (isNumber(time) && time < DURATION_STATUS) {
+        if (time < DURATION_STATUS) {
           animationRequests.create('status', () => {
             if (time > 0) {
               const passed = (time / DURATION_STATUS)
@@ -276,7 +276,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       const prev = meta.turns[meta.turn]
       meta.turn = turn
 
-      if (isNumber(time) && time < DURATION_TURN_SHOW) {
+      if (time < DURATION_TURN_SHOW) {
         onTurnAnimationStart && onTurnAnimationStart()
         if (time > 0) {
           current && current.setValue(time / DURATION_TURN_SHOW)
@@ -325,7 +325,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   }
 
   const clean = (time) => {
-    if (isNumber(time) && time < DURATION_CLEAN) {
+    if (time < DURATION_CLEAN) {
       animationRequests.create('hide', () => {
         const start = 1 - (time / DURATION_CLEAN)
         time > 0 && visibleAction.setValue(start)
@@ -349,7 +349,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const newUsers = [...users]
     const meta = metadata[seatId]
     if (meta) {
-      if (isNumber(time) && time < DURATION_HIDE) {
+      if (time < DURATION_HIDE) {
         onHideAnimationStart && onHideAnimationStart()
         animationRequests.create('hide', () => {
           const start = 1 - (time / DURATION_HIDE)
@@ -385,7 +385,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       InteractionManager.runAfterInteractions(() => {
         setUsers(newUsers)
       })
-      if (isNumber(time) && time < DURATION_SHOW) {
+      if (time < DURATION_SHOW) {
         onShowAnimationStart && onShowAnimationStart()
         animationRequests.create('show', () => {
           time > 0 && meta.visible.setValue(time / DURATION_SHOW)
@@ -420,7 +420,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     InteractionManager.runAfterInteractions(() => {
       setUsers(newUsers)
     })
-    if (isNumber(time) && time < DURATION_SHOW) {
+    if (time < DURATION_SHOW) {
       onInitAnimationStart && onInitAnimationStart()
       time > 0 && visibleAll.setValue(time / DURATION_SHOW)
       animationRequests.create('init', () => {
@@ -454,7 +454,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const formatBalance = (isSelectedBB, bigBlind) => {
     const newUser = [...users]
     users.forEach(({ seatId, balance }) => {
-      if (newUser[seatId]) {
+      if (seatId && newUser[seatId]) {
         newUser[seatId] = Object.assign({}, newUser[seatId], { balance, isSelectedBB, bigBlind })
       }
     })

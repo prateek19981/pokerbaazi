@@ -12,6 +12,7 @@ function getRefreshedTourneyList(data) {
       })
     }
   }
+
   return res
 }
 

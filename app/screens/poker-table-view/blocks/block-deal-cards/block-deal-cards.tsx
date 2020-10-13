@@ -5,7 +5,6 @@ import { IconCard } from '@components'
 import { DealCardsProps } from './block-deal-cards.props'
 import { styles } from './block-deal-cards.styles'
 import { Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
-import { AnimatedButton } from 'app/screens/home-tourneys/components/filter-buttons/animated-button'
 
 const DEALING_DURATION = 75
 const OPEN_DURATION = 150
@@ -26,7 +25,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     const numberOfRounds = Animated.divide(visibleCount, numberOfSeats)
     const currentOfRounds = trunc(Animated.divide(id, numberOfSeats))
     const lengthOfRounds = Animated.divide(1, numberOfRounds)
-    const impositionOfRounds = Animated.multiply(lengthOfRounds, 0.5) // %
+    const impositionOfRounds = Animated.multiply(lengthOfRounds, 0.85) // %
     const fromOfRounds = Animated.multiply(Animated.subtract(lengthOfRounds, impositionOfRounds), currentOfRounds)
     const speed = Animated.divide(Animated.add(lengthOfRounds, impositionOfRounds), numberOfSeats)
     const impositionOfCard = Animated.multiply(speed, 0.5) // %
@@ -207,7 +206,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
         if (seat && cards.length > 0) {
           isCurrentUser && seat.isCurrentUser.setValue(1)
-          if (isNumber(time) && time < CLOSE_DURATION) {
+          if (time < CLOSE_DURATION) {
             time > 0 && seat.open.setValue(time / CLOSE_DURATION / 0.5)
             closeAnims.push(
               Animated.timing(seat.open, {
@@ -223,7 +222,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
           const duration = OPEN_DURATION + (CLOSE_DURATION - time)
 
-          if (isNumber(time) && time < duration) {
+          if (time < duration) {
             time > 0 && seat.open.setValue(time / duration)
             openAnims.push(
               Animated.timing(seat.open, {
@@ -275,7 +274,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           }
         })
       })
-      if (isNumber(time) && time < HIGHLIGHT_DURATION) {
+      if (time < HIGHLIGHT_DURATION) {
         onHighlightAnimationStart && onHighlightAnimationStart()
         animationRequests.create('status', () => {
           time > 0 && highlightAll.setValue(time / HIGHLIGHT_DURATION)
@@ -299,7 +298,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       if (!seats[seatId]) {
         return null
       }
-      if (isNumber(time) && time < RESET_DURATION) {
+      if (time < RESET_DURATION) {
         onRemoveAnimationStart && onRemoveAnimationStart()
         animationRequests.create('removeCards', () => {
           const start = 1 - (time / RESET_DURATION)
@@ -322,13 +321,13 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       }
     }
 
-    const resetCards = () => {
+    const resetCards = (time) => {
       dealingStatus.current = 0
       onResetAnimationStart && onResetAnimationStart()
       animationRequests.create('resetCards', () => {
         Animated.timing(visibleToggle, {
           toValue: 0,
-          duration: RESET_DURATION,
+          duration: RESET_DURATION - time,
           useNativeDriver: true,
           easing: Easing.linear
         }).start(() => {
@@ -350,7 +349,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       if (dealingStatus.current !== 0) {
         return null
       }
-
       const cardsCount = seatIndices.length * cards
       const duration = DEALING_DURATION * cardsCount
       dealingStatus.current = 1
@@ -375,7 +373,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           }
         })
 
-      if (isNumber(time) && time < duration) {
+      if (time < duration) {
         animationRequests.create('dealCards', () => {
           onDealAnimationStart && onDealAnimationStart()
           Animated.timing(dealing, {
@@ -388,9 +386,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             onDealAnimationEnd && onDealAnimationEnd()
             if (finished) {
               dealingStatus.current = 2
-              const start = isNumber(time) ? (
-                time > duration ? time - duration : 0
-              ) : time
+              const start = time > duration ? time - duration : 0
               cardUser.length > 0 && openCards(start, cardUser, true)
             }
           })

@@ -46,7 +46,6 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     visible,
     visibleAll,
     visibleAction,
-    bump
   } = props
   const anim = useMemo(() => {
 
@@ -57,14 +56,9 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     })
 
     const isAction = Animated.multiply(isVisible, visibleAction)
-    const scale = bump.interpolate({
-      inputRange: [0, 0.5, 1],
-      outputRange: [1, 1.4, 1],
-      extrapolate: 'clamp',
-    })
 
     const transparency = 0.75
-    const transform = [{ translateX: point.x }, { translateY: point.y }, { scale }]
+    const transform = [{ translateX: point.x }, { translateY: point.y }]
     return {
       visible: isVisible,
       isAction,
@@ -227,7 +221,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         const prev = meta.status[meta.statusName]
         meta.statusName = statusName
 
-        if (isNumber(time) && time < DURATION_STATUS) {
+        if (time < DURATION_STATUS) {
           if (time > 0) {
             current && current.setValue(time / DURATION_STATUS)
             prev && prev.setValue(time / DURATION_STATUS)
@@ -266,7 +260,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     }
 
     const clean = (time) => {
-      if (isNumber(time) && time < DURATION_CLEAN) {
+      if (time < DURATION_CLEAN) {
         animationRequests.create('hide', () => {
           const start = 1 - (time / DURATION_CLEAN)
           time > 0 && visibleAction.setValue(start)
@@ -300,7 +294,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       InteractionManager.runAfterInteractions(() => {
         setUsers(newUsers)
       })
-      if (isNumber(time) && time < DURATION_SHOW) {
+      if (time < DURATION_SHOW) {
         onInitAnimationStart && onInitAnimationStart()
         time > 0 && visibleAll.setValue(time / DURATION_SHOW)
         animationRequests.create('init', () => {
@@ -328,7 +322,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         InteractionManager.runAfterInteractions(() => {
           setUsers(newUsers)
         })
-        if (isNumber(time) && time < DURATION_SHOW) {
+        if (time < DURATION_SHOW) {
           animationRequests.create('show', () => {
             time > 0 && meta.visible.setValue(time / DURATION_SHOW)
             Animated.timing(meta.visible, {
@@ -351,7 +345,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       const newUsers = [...users]
       const meta = metadata[seatId]
       if (meta) {
-        if (isNumber(time) && time < DURATION_HIDE) {
+        if (time < DURATION_HIDE) {
           const start = 1 - (time / DURATION_HIDE)
           time > 0 && meta.visible.setValue(start)
           onHideAnimationStart && onHideAnimationStart()
@@ -376,27 +370,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       }
     }
 
-    const bump = (time, seatId) => {
-      // const meta = metadata[seatId]
-      // const DURATION = 150
-      // if (meta && isNumber(time) && time < DURATION) {
-      //   time > 0 && meta.bump.setValue(time / DURATION)
-      //   animationRequests.create('turn', () => {
-      //     Animated.timing(meta.bump, {
-      //       toValue: 1,
-      //       duration: DURATION - time,
-      //       easing: Easing.inOut(Easing.ease),
-      //       useNativeDriver: true
-      //     }).start(() => {
-      //       animationRequests.clear('turn')
-      //       meta.bump.setValue(0)
-      //     })
-      //   })
-
-      // }
-    }
-
-    useImperativeHandle(ref, () => ({ init, show, hide, status, bump, clean }))
+    useImperativeHandle(ref, () => ({ init, show, hide, status, clean }))
 
     return (
       <>
@@ -410,7 +384,6 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
             point={meta.point}
             user={users[key]}
             status={meta.status}
-            bump={meta.bump}
             onPress={onPress}
           />
         ))}

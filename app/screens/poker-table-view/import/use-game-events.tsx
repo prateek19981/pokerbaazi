@@ -26,7 +26,7 @@ export const useGameEvents = (table, blocks, points) => {
 
   return useCallback((event, params) => {
 
-    const time = params.timestamp ? Date.now() - params.timestamp : null
+    const time = Date.now() - params.timestamp
 
     // console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
 
@@ -42,15 +42,15 @@ export const useGameEvents = (table, blocks, points) => {
 
         const seatInfoDataList = Object.values(params.seatInfoDataList)
         isSelectedBB().then((isSelected: boolean) => {
-          blocks.playerBadge.current && blocks.playerBadge.current.init(null, seatInfoDataList, isSelected, table.bigBlind)
-          blocks.playerImage.current && blocks.playerImage.current.init(null, seatInfoDataList, isSelected, table.bigBlind)
+          blocks.playerBadge.current && blocks.playerBadge.current.init(time, seatInfoDataList, isSelected, table.bigBlind)
+          blocks.playerImage.current && blocks.playerImage.current.init(time, seatInfoDataList, isSelected, table.bigBlind)
         })
         break
 
       }
 
       case 'showStaticBackCards': {
-        blocks.dealCards.current && blocks.dealCards.current.dealCards(null, Array.from(params.seatIndices), params.numberOfCards)
+        blocks.dealCards.current && blocks.dealCards.current.dealCards(time, Array.from(params.seatIndices), params.numberOfCards)
         break
 
       }
@@ -120,7 +120,7 @@ export const useGameEvents = (table, blocks, points) => {
 
         const status = getCaption(params.status)
         blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, status)
-        blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
+        // fix PB-1556 // blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
         blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, status)
         break
 
@@ -223,7 +223,7 @@ export const useGameEvents = (table, blocks, points) => {
 
       case 'resetGameTable': {
 
-        blocks.dealCards.current && blocks.dealCards.current.resetCards()
+        blocks.dealCards.current && blocks.dealCards.current.resetCards(time)
         blocks.moveChips.current && blocks.moveChips.current.reset()
         blocks.openCards.current && blocks.openCards.current.reset(0)
 
@@ -236,7 +236,7 @@ export const useGameEvents = (table, blocks, points) => {
       case 'potInfo': {
 
         if (params.potAmountList) {
-          blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(params.isInitial ? null : 0, params.potAmountList)
+          blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(params.isInitial ? time : 0, params.potAmountList)
         }
         break
 

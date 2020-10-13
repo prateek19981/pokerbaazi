@@ -47,7 +47,6 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   let selectedItem = {}
 
   useEffect(() => {
-
     if (isWinnerList) {
       winnerList.map(element => {
         if (element.playerName === userName) {
@@ -59,7 +58,6 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   })
 
   const renderItem = useCallback(
-
     item => {
       const { position, title, money, percents } = getItemData(item, isWinnerList)
 
@@ -78,7 +76,12 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             </View>
             <View style={styles.ThirdItemRowContent}>
               <Image source={moneyIcon} style={styles.MoneyIconStyle} />
-              <Text style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(+money, true, false, true)}  ${percents || ''}`}</Text>
+              <Text style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(
+                +money,
+                true,
+                false,
+                true,
+              )}  ${percents || ''}`}</Text>
             </View>
           </CardView>
         </View>
@@ -113,7 +116,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             <View style={styles.ContainerCentered}>
               <View style={styles.RowContainerCentered}>
                 <Text style={styles.TextMinion}>Places Paid</Text>
-                <Icon name={'healp'} size={19} color={colors.palette.lightblue} style={styles.IconHeaderStyle}/>
+                <Icon name={'healp'} size={19} color={colors.palette.lightblue} style={styles.IconHeaderStyle} />
               </View>
             </View>
           </View>
@@ -169,7 +172,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
         data={!isAllItemsVisible ? list.slice(0, list.length - 1) : list.slice()}
         ListHeaderComponent={renderHeader}
         renderItem={({ item }) => renderItem(item)}
-        keyExtractor={item => String(isWinnerList ? item.rank : item.label)}
+        keyExtractor={(item, index) => String(((isWinnerList ? item.rank : item.label) || '') + index)}
         contentContainerStyle={styles.FlatListContentContainer}
         ListEmptyComponent={
           <View style={styles.EmptyList}>

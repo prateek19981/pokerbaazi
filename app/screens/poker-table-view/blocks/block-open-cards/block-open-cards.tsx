@@ -126,7 +126,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
   // }, [])
 
   const reset = (time = 0) => {
-    if (isNumber(time) && time < stepsReset.END) {
+    if (time < stepsReset.END) {
       if (time) {
         animatedValueReset.setValue(time)
       }
@@ -148,7 +148,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
     animationRequests.create('openCards', () => {
       const toValue = getValue(newCards.length)
       const duration = toValue - fromValue
-      if (isNumber(time) && steps.END > duration) {
+      if (steps.END > duration) {
         !!onAnimationStart && onAnimationStart()
         if (time > 0) {
           animatedValue.setValue(fromValue)
@@ -183,7 +183,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
     if (!indexes.length) {
       return null
     }
-    if (isNumber(time) && time < HIGHLIGHT_DURATION) {
+    if (time < HIGHLIGHT_DURATION) {
       time > 0 && animatedHighlight.setValue(time / HIGHLIGHT_DURATION)
       animationRequests.create('highlightCards', () => {
         !!onHighlightAnimationStart && onHighlightAnimationStart()

@@ -94,7 +94,6 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
           onModalShow && onModalShow()
         })
       } else {
-        console.log('in other block')
         scale.setValue(1)
         Animated.parallel([
           Animated.timing(horizontal ? gestureX : gestureY, {

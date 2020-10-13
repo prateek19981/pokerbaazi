@@ -87,12 +87,16 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 4 * Device.tableScale,
     paddingTop: 4 * Device.tableScale,
+    marginLeft: -6 * Device.tableScale,
   } as ViewStyle,
 
-  TabCards: {
+  TabCard: {
     width: 16 * Device.tableScale,
     borderRadius: 2 * Device.tableScale,
-    marginHorizontal: 1.5 * Device.tableScale,
+    // marginHorizontal: 1.5 * Device.tableScale,
+    marginRight: -6 * Device.tableScale,
+    borderWidth: Device.tableScale,
+    borderColor: colors.palette.greyDivider,
   } as ViewStyle,
 
 })
