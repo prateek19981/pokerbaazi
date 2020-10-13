@@ -48,7 +48,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const isForce = isUpdates && update.force
 
   const play = () => {
-    if (player.current) {
+    if (player.current && !props.shouldShowSplashScreen) {
       config.IS_DEV
         ? player.current.playAsync()
         : player.current.setNativeProps({ paused: false })
@@ -151,7 +151,10 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const checkForUpdate = useCallback(async () => {
     try {
       const info = await update.checkForUpdate()
-      await SplashScreen.hideAsync()
+      try {
+        await SplashScreen.hideAsync()
+      } catch (e) {
+      }
       if (info) {
         setInfo(info)
         startFadeIn()
