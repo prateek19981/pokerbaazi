@@ -26,8 +26,9 @@ export const TabAll: React.FunctionComponent<LobbyExploreScreenProps> = observer
   const { isLoading, filteredList, fetch, isTimeoutError } = tourney
 
   useEffect(() => {
+    let timeout
     const task = InteractionManager.runAfterInteractions(() => {
-      setTimeout(() => {
+      timeout = setTimeout(() => {
         setLoader(false)
       }, 1000)
       const unsubscribe = props.navigation.addListener('tabPress', e => {
@@ -35,7 +36,10 @@ export const TabAll: React.FunctionComponent<LobbyExploreScreenProps> = observer
       })
       return unsubscribe
     })
-    return () => task.cancel()
+    return () => {
+      timeout && clearTimeout(timeout)
+      return task.cancel()
+    }
   }, [props.navigation])
 
   return (
