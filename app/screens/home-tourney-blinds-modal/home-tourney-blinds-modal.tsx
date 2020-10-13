@@ -16,7 +16,7 @@ export interface MainTourneyBlindsModalProps {
 
 export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalProps> = observer(() => {
   const store = useStores()
-  const stakeDetails = store.HomeTourneysDetails.stakeDetails
+  const stakeDetails = store.HomeTourneysDetails.stakeDetails || []
   const navigation = useNavigation()
 
   const getLeftComponent = () => (
