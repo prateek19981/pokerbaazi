@@ -373,9 +373,11 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           }
         })
 
-      if (time < duration) {
+      if (isNumber(time) && time < duration) {
         animationRequests.create('dealCards', () => {
           onDealAnimationStart && onDealAnimationStart()
+          time > 0 && dealing.setValue(time / duration)
+          console.log(duration)
           Animated.timing(dealing, {
             toValue: 1,
             duration: duration - time,

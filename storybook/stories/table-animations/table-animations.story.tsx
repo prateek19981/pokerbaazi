@@ -350,17 +350,22 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'Deal Cards'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.dealCards(0, seatIds, points.numberOfCards, [{
-                  seatId: seatIds[1],
-                  userCards: ['3S', '4S']
-                }])}
+                onPress={() => dealCardsRef.current.dealCards(
+                  0,
+                  seatIds,
+                  points.numberOfCards,
+                  [{
+                    seatId: seatIds[1],
+                    userCards: ['3S', '4S']
+                  }])}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
+
               <Button
                 title={'50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.dealCards(1250, seatIds, points.numberOfCards, [{
+                onPress={() => dealCardsRef.current.dealCards(numberOfSeats * numberOfCards * 75 / 2, seatIds, points.numberOfCards, [{
                   seatId: seatIds[2],
                   userCards: ['3S', '4S']
                 }])}
