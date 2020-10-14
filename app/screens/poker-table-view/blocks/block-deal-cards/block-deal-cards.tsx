@@ -121,7 +121,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     )
     const animatedShadow = move.interpolate({
       inputRange: [0, 0.5, 1],
-      outputRange: [0.5, 4, 0.5],
+      outputRange: [0, 1, 0],
       extrapolate: 'clamp',
     })
 
