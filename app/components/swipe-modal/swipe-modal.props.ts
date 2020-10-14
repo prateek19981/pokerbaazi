@@ -8,7 +8,7 @@ export interface SwipeModalProps {
   /**
    * In out animation of modal.
    */
-  inOutAnimation?: 'slide' | 'fade'
+  inOutAnimation?: 'slide' | 'fade' | 'spring' | 'none'
 
   /**
    * Header title of modal.
@@ -44,12 +44,12 @@ export interface SwipeModalProps {
   /**
    * Set open animation duration
    */
-  fadeInDuration?: number
+  animationInDuration?: number
 
   /**
    * Set close animation duration
    */
-  fadeOutDuration?: number
+  animationOutDuration?: number
 
   /**
    * Set gesture threshold for closing modal.
