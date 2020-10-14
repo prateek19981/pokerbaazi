@@ -120,7 +120,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
       Animated.multiply(Animated.multiply(notCurrentUser, isOpen), (1 - 0.85))
     )
     const animatedShadow = move.interpolate({
-      inputRange: [0, 0.5, 1],
+      inputRange: [start, 0.5 + (start / 2), 1],
       outputRange: [0, 1, 0],
       extrapolate: 'clamp',
     })
