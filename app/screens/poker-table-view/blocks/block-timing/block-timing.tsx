@@ -58,7 +58,8 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           extrapolate: 'clamp',
         })
 
-        const end = Animated.subtract(ms, timeline).interpolate({
+        const invert = Animated.subtract(ms, timeline)
+        const end = invert.interpolate({
           inputRange: [0, 500],
           outputRange: [0, 1],
           extrapolate: 'clamp',
@@ -75,14 +76,11 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           extrapolate: 'clamp',
         })
 
-        const glow = Animated.multiply(
-          opacity,
-          timeline.interpolate({
-            inputRange: [800, 1000],
-            outputRange: [1, 0],
-            extrapolate: 'clamp',
-          })
-        )
+        const glow = Animated.multiply(Animated.multiply(end, timeline.interpolate({
+          inputRange: [0, 500],
+          outputRange: [0, 1],
+          extrapolate: 'clamp',
+        })), Animated.subtract(1, abort))
 
         return {
           ms,
@@ -105,17 +103,8 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           },
           glow: {
             opacity: glow,
-            transform: [{ translateX: point.x }, { translateY: point.y }, { scale }],
+            transform: [{ translateX: point.x }, { translateY: point.y }],
           },
-          streaks: {
-            opacity: glow,
-            transform: [{ translateX: point.x }, { translateY: point.y }, { scale }, {
-              scale: timeline.interpolate({
-                inputRange: [0, 1000 * 0.5, 1000],
-                outputRange: [0.65, 1.15, 0.65],
-              })
-            }],
-          }
         }
       })
     }, [points])
@@ -205,13 +194,6 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
             <Image
               source={winnerImages.winnerTopGlow}
               style={styles.GlowImage}
-              resizeMode={'contain'}
-            />
-          </Animated.View>
-          <Animated.View style={[styles.GlowImageContainer, meta.streaks]}>
-            <Image
-              source={winnerImages.streaksTop}
-              style={[styles.GlowImageContainer, styles.GlowImage]}
               resizeMode={'contain'}
             />
           </Animated.View>
