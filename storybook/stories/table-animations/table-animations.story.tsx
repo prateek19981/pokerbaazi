@@ -32,7 +32,7 @@ const userInfo = {
   userName: 'User Show',
   avatarId: 1325235,
   avatarImage: null,
-  caption: 'call',
+  caption: 'WaitForBB',
   balance: 300,
 }
 

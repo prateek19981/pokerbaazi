@@ -75,6 +75,12 @@ const and = (...args) => args.reduce((prev, c) => (prev ? Animated.multiply(prev
   extrapolate: 'clamp',
 })
 
+const compliant = (a, b) => Animated.subtract(a, b).interpolate({
+  inputRange: [-1, 0, 1],
+  outputRange: [0, 1, 0],
+  extrapolate: 'clamp',
+})
+
 const PlayerBadge: React.FunctionComponent<any> = memo(props => {
   const {
     user,
@@ -207,9 +213,11 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const visibleAll = useAnimatedValue(0)
   const visibleAction = useAnimatedValue(0)
   const prevSeatId = useRef(null)
+
   const metadata = useMemo(() => points.playerBadges.map(point => {
     const visible = new Animated.Value(0)
     const sitOut = new Animated.Value(0)
+
     const turns = {
       call: new Animated.Value(0),
       fold: new Animated.Value(0),
