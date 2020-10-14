@@ -7,6 +7,7 @@ import { convertNumberToCommasKLC, Device, hash, isNumber, useAnimatedValue, use
 import AnimatedMath from 'react-native-animated-math'
 import images from './block-winner.images'
 
+const DEFAULT_PARTICLE_COUNT = 10
 const WINNING_SHOW_DURATION = 5000
 const WINNING_HIDE_DURATION = 250
 const STEPS = {
@@ -16,7 +17,6 @@ const STEPS = {
   END: WINNING_SHOW_DURATION
 }
 
-const DEFAULT_PARTICLE_COUNT = 10
 const random = (min, max) => Math.round(min - 0.5 + Math.random() * (max - min + 1))
 const uniq = (a, key) => {
   const seen = {}
