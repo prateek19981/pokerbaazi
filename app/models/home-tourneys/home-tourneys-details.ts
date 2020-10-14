@@ -23,7 +23,7 @@ const initialState = {
   regButtonType: 0,
   satelliteTourneyCount: 0,
   isRegistered: false,
-  tourneyStartTime: '',
+  tourneyStartTime: Date.now(),
   isUserRegistered: false,
   lateRegEndLevel: 0,
   rebuyInCount: 0,
@@ -131,7 +131,7 @@ export const HomeTourneysDetailsModel = types
       self.isRegistered = data.isRegistered
       self.regMessage = data.regMessage
       self.isRegistrationDone = false
-      self.tourneyStatus = self.tourneyStatus === 1 ? 2 : self.tourneyStatus === 8 ? 0 : 1
+      self.tourneyStatus = self.tourneyStatus === 1 ? 2 : 0
     },
 
     setRegMessage() {
