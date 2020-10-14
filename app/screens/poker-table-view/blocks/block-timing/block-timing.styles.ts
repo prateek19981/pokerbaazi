@@ -61,4 +61,20 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: 1.3,
   } as TextStyle,
+
+  GlowImageContainer: {
+    position: 'absolute',
+    left: (-60 / 2) * Device.tableScale + Device.tableWidth / 2,
+    top: (-60 / 2) * Device.tableScale + Device.tableHeight / 2,
+    width: 60,
+    height: 60,
+  },
+  GlowImage: {
+    height: 120 * Device.tableScale,
+    left: -30 * Device.tableScale,
+    position: 'absolute',
+    top: -30 * Device.tableScale,
+    width: 120 * Device.tableScale,
+    zIndex: 1,
+  } as ImageStyle,
 })

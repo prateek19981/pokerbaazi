@@ -8,11 +8,20 @@ import AnimatedMath from 'react-native-animated-math'
 import images from './block-winner.images'
 
 const MIN_RANGE = 0
-const MAX_RANGE = 2000
-const WINNING_ANIM_DURATION = 2000
+const MAX_RANGE = 5000
+const START_RANGE = 200
+const END_RANGE = 4800
+const WINNING_ANIM_DURATION = 5000
 
 const DEFAULT_PARTICLE_COUNT = 10
 const random = (min, max) => Math.round(min - 0.5 + Math.random() * (max - min + 1))
+const uniq = (a, key) => {
+  const seen = {}
+  return a.filter(function(item) {
+    const target = item[key]
+    return Object.prototype.hasOwnProperty.call(seen, target) ? false : (seen[target] = true)
+  })
+}
 
 function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentClass<P, S>) {
   return forwardRef<React.Component<P, S>, P>((props, ref) => {
@@ -31,13 +40,14 @@ const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
 
 const Winner: React.FunctionComponent<any> = memo((props) => {
   const { particleCount = DEFAULT_PARTICLE_COUNT, visible, amount, progress, point } = props
-  const timeline = useMemo(() => Animated.multiply(MAX_RANGE, Animated.multiply(progress, visible)), [progress, visible])
+  const timeline = useMemo(() => Animated.multiply(WINNING_ANIM_DURATION, Animated.multiply(progress, visible)), [progress, visible])
   const {
     streaksTopRotate,
     streaksBottomRotate,
     streaksTopScale,
     streaksBottomScale,
     fadeIn,
+    fadeInText,
     fadeInParticles,
     scale,
   } = useMemo(() => ({
@@ -62,15 +72,19 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
       outputRange: [0.65, 1, 0.65],
     }),
     fadeIn: timeline.interpolate({
-      inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
+      inputRange: [MIN_RANGE, START_RANGE, END_RANGE, MAX_RANGE],
+      outputRange: [0, 1, 1, 0],
+    }),
+    fadeInText: timeline.interpolate({
+      inputRange: [MIN_RANGE, START_RANGE, END_RANGE, WINNING_ANIM_DURATION],
       outputRange: [0, 1, 1, 0],
     }),
     fadeInParticles: timeline.interpolate({
-      inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
+      inputRange: [MIN_RANGE, START_RANGE, END_RANGE, MAX_RANGE],
       outputRange: [0, 1, 1, 0],
     }),
     scale: timeline.interpolate({
-      inputRange: [MIN_RANGE, MAX_RANGE * 0.1, MAX_RANGE * 0.9, MAX_RANGE],
+      inputRange: [MIN_RANGE, START_RANGE, END_RANGE, MAX_RANGE],
       outputRange: [0.7, 1, 1, 0.7],
     }),
   }), [timeline])
@@ -155,11 +169,11 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
 
     const animatedValue = AnimatedMath.sin(timeline.interpolate({
 
-      inputRange: [MIN_RANGE, MAX_RANGE / 2, MAX_RANGE],
-      outputRange: [0, Math.PI / 2, Math.PI],
+      inputRange: [MIN_RANGE, START_RANGE, END_RANGE, WINNING_ANIM_DURATION],
+      outputRange: [0, Math.PI / 2, Math.PI / 2, Math.PI],
 
       // Alternative version with a deleay
-      // inputRange: [MIN_RANGE, MAX_RANGE * 0.45, MAX_RANGE / 2, MAX_RANGE * 0.55, MAX_RANGE],
+      // inputRange: [MIN_RANGE, MAX_TIMELINE * 0.45, MAX_TIMELINE / 2, MAX_TIMELINE * 0.55, MAX_TIMELINE],
       // outputRange: [Math.PI / 8, Math.PI / 2, Math.PI / 2, Math.PI / 2, Math.PI * 7 / 8],
 
       extrapolate: 'clamp',
@@ -244,11 +258,11 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
           styles.Container,
           styles.AmountText, // @ts-ignore
           {
-            opacity: fadeIn,
+            opacity: fadeInText,
             transform: [
               { translateX: point.x },
               { translateY: point.y },
-              { scale: scale },
+              // { scale: scale },
               ...textAnimatedStyles,
             ],
           }]}
@@ -295,13 +309,6 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
       animations.start = null
       animationRequests.clear('start')
     }
-  }
-  const uniq = (a, key) => {
-    const seen = {}
-    return a.filter(function(item) {
-      const target = item[key]
-      return Object.prototype.hasOwnProperty.call(seen, target) ? false : (seen[target] = true)
-    })
   }
 
   const start = (time, winners) => {
