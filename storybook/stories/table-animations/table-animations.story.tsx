@@ -101,12 +101,11 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
   // useMemo(() => points.initialize(8, 500), [])
 
-  const cardsDealPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
+  // const cardsDealPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
   const winnerRefs = useRef(null)
-  const winnerAnimationStarted = () => console.log('winner started')
-  const winnerAnimationFinished = () => console.log('winner finished')
-  const startAllAnimations = (time) => {
-    winnerRefs.current.start(
+
+  const winnerShow = (time) => {
+    winnerRefs.current.show(
       time,
       [
         { seatId: 1, profit: 1000 },
@@ -114,6 +113,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         { seatId: 4, profit: 400 },
       ]
     )
+  }
+  const winnerHide = (time) => {
+    winnerRefs.current.hide(time)
   }
 
   const winnerReset = () => {
@@ -318,25 +320,31 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="Winner"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => startAllAnimations(0)}
+                onPress={() => winnerShow(0)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="50%"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => startAllAnimations(1000)}
+                onPress={() => winnerShow(1000)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="null"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => startAllAnimations(null)}
+                onPress={() => winnerShow(null)}
                 containerStyle={styles.ButtonContainer}
               />
             </View>
-
+            <Button
+              title="Hide"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => winnerHide(0)}
+              containerStyle={styles.ButtonContainer}
+            />
             <Button
               title="Reset"
               titleStyle={styles.TableButtonTitle}
