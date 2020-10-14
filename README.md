@@ -2,7 +2,7 @@
 []: # (BADGE START)
 IPA:
 ![BADGE_IPA](https://img.shields.io/badge/deploy-failed-red)
-![BADGE_IPA](https://img.shields.io/badge/test-failed-red)
+![BADGE_IPA](https://img.shields.io/badge/test-success-green)
 
 
 []: # (BADGE END)
