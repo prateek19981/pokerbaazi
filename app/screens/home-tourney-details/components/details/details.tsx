@@ -105,14 +105,10 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
           </View>
         </View>
         <View style={styles.TimeBottomContainer}>
-          {lateRegAvailable && (
-            <>
-              <View style={styles.TimeCircleRed} />
-              <Text style={styles.TimeTitle}>
-                {lateRegEndTime > 0 ? `Late reg ends in ${lateRegEndTime} min` : 'Late reg closed'}
-              </Text>
-            </>
-          )}
+          <View style={styles.TimeCircleRed} />
+          <Text style={styles.TimeTitle}>
+            {lateRegAvailable ? `Late reg ends in ${lateRegEndTime} min` : 'Late reg closed'}
+          </Text>
         </View>
       </View>
       <View style={styles.RowContainer}>
@@ -189,7 +185,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
                 <Text style={styles.TextMinion}>Break in</Text>
                 <View style={styles.RowContainerCentered}>
                   <Image source={alarmClockIcon} style={styles.IconStyle} />
-                  <Text style={styles.TextParagraph}>{breakIn || '-'} min</Text>
+                  <Text style={styles.TextParagraph}>{breakIn || ' - '} min</Text>
                 </View>
               </View>
               <View style={styles.RowContainer}>
