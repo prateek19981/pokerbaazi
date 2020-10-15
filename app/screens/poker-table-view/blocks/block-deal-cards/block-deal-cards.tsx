@@ -16,30 +16,6 @@ const HIGHLIGHT_DURATION = 150
 const trunc = (v) => Animated.subtract(v, Animated.modulo(v, 1))
 const modo = (a, n) => Animated.subtract(a, Animated.multiply(n, trunc(Animated.divide(a, n))))
 
-const shadow = animatedValue => ({
-  shadowColor: colors.palette.shadowColor,
-  shadowOpacity: animatedValue.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0.25, 0.34],
-  }),
-  shadowRadius: animatedValue.interpolate({
-    inputRange: [0, 1],
-    outputRange: [3.84, 6.27],
-  }),
-  shadowOffset: {
-    width: 0,
-    height: animatedValue.interpolate({
-      inputRange: [0, 1],
-      outputRange: [2, 5],
-    }),
-  },
-
-  elevation: animatedValue.interpolate({
-    inputRange: [0, 1],
-    outputRange: [3, 10],
-  }),
-})
-
 const CardDeal: FunctionComponent<any> = memo(props => {
   const { id, seat, visibleToggle, visibleCount, position, face, dealing, numberOfCards, cardNumber, highlightAll } = props
 
@@ -147,7 +123,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
   return (
     <>
       <Animated.View style={[styles.Container, styles.Highlight, anim.highlight]} />
-      <Animated.View style={[styles.Container, anim.card, shadow(anim.shadow)]}>
+      <Animated.View style={[styles.Container, anim.card]}>
         <IconCard style={styles.Card} card={face || 'BK'} />
       </Animated.View>
     </>
