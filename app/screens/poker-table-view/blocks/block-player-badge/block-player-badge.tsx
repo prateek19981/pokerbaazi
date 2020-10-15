@@ -291,7 +291,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
 
   const turn = (time, seatId, turn, previous = true) => {
     const meta = metadata[seatId]
-    console.log(seatId)
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
     previous && turnHide(time, seatId)
 
