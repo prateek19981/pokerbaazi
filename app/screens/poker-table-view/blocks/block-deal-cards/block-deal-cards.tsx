@@ -14,6 +14,7 @@ const RESET_DURATION = 75
 const HIGHLIGHT_DURATION = 150
 
 const trunc = (v) => Animated.subtract(v, Animated.modulo(v, 1))
+const modo = (a, n) => Animated.subtract(a, Animated.multiply(n, trunc(Animated.divide(a, n))))
 
 const shadow = animatedValue => ({
   shadowColor: colors.palette.shadowColor,
@@ -45,7 +46,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
   const margins = 12.5 * Device.tableScale
   const center = ((margins * numberOfCards) / 2) + 16
   const start = 0.5
-  const modo = (a, n) => Animated.subtract(a, Animated.multiply(n, trunc(Animated.divide(a, n))))
+
   const anim = useMemo(() => {
     const numberOfSeats = Animated.divide(visibleCount, numberOfCards)
     const number = modo(id, numberOfSeats)

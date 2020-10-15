@@ -94,10 +94,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         userInit(0)
         // eslint-disable-next-line @typescript-eslint/no-use-before-define
         chipsBet(0)
-        dealCardsRef.current.dealCards(0, seatIds, points.numberOfCards, [{
-          seatId: seatIds[2],
-          userCards: ['3S', '4S']
-        }])
+        // dealCardsRef.current.dealCards(0, seatIds, points.numberOfCards, [{
+        //   seatId: seatIds[2],
+        //   userCards: ['3S', '4S']
+        // }])
       }, 0)
 
     }
