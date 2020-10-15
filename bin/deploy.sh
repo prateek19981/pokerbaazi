@@ -141,7 +141,7 @@ function GetBranch() {
  
 
 function throwErrorsBuild () {
-    if !$1
+    if ! $1
     then
         echo "Build not successful"
         exit 3
