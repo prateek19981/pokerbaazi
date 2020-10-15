@@ -95,7 +95,6 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
   return (
     <SwipeModal
       isVisible={!!store.PokerModals.showTableSettings}
-      isLoader={true}
       onBackdropPress={async () => {
         await saveModalSettings()
         store.PokerModals.setShowTableSettings(false)
@@ -105,6 +104,8 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
         store.PokerModals.setShowTableSettings(false)
       }}
       showHeader={false}
+      animationOffset={-300}
+      animationDuration={200}
       containerStyle={styles.Modal}
     >
       <View style={styles.Container}>

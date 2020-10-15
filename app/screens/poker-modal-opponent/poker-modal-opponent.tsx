@@ -180,6 +180,9 @@ export const PokerModalOpponent: Component = observer(() => {
       onModalHide={() => setInputPopup(false)}
       showHeader={false}
       enableSwipe={false}
+      inOutAnimation={'fade'}
+      animationInDuration={75}
+      animationOutDuration={75}
     >
       <View style={styles.NotesInputContainer}>
         <View style={styles.NotesHeader}>
@@ -253,6 +256,9 @@ export const PokerModalOpponent: Component = observer(() => {
         store.PokerModals.setHideOpponentModal({ isVisible: false })
       }}
       showHeader={false}
+      inOutAnimation={'fade'}
+      animationInDuration={75}
+      animationOutDuration={75}
     >
       <View style={styles.Container}>
         <View style={styles.UserDetailContainer}>

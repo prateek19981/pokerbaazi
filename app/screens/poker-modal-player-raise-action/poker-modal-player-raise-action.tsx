@@ -17,11 +17,12 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
   const [isVisible, setVisible] = useState(false)
   const [tableSettingsData, setTableSettingsData] = useState(null)
 
-  const { loadTableSettings, setRaiseValue } = store.PokerModals.getPokerTableSettings
+  const { loadTableSettings, setRaiseValue, setRaiseLabelRange } = store.PokerModals.getPokerTableSettings
 
   const setData = useRef((minValue, maxValue) => {
     raiseData.min = minValue
     raiseData.max = maxValue
+    setRaiseLabelRange(minValue, maxValue)
     setRaiseValue(minValue)
   }).current
 
@@ -59,7 +60,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
   return useObserver(() => {
     const { table, onCloseModal } = props
 
-    // const table = store.PokerTables.getTable(tableIndex)
     const raiseStep = table ? table.bigBlind || 1 : 1
 
     const {
@@ -121,10 +121,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         inOutAnimation={'fade'}
         backdropColor={colors.transparent}
       >
-        <TouchableWithoutFeedback onPress={() => {
-          console.log("TouchableWithoutFeedback")
-          onCloseModal()
-        }}>
+        <TouchableWithoutFeedback onPress={onCloseModal}>
           <View>
             {raiseData.max && raiseData.min ? (
               <View style={styles.ButtonContainer}>

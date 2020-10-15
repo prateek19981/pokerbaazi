@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useRef } from 'react'
 import { FlatList, Image, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -12,12 +12,33 @@ import { convertNumberToCommasKLC } from '@utils'
 const userIcon = require('../../assets/user.png')
 const gamesChipIcon = require('../../assets/games-сhip.png')
 
-export interface TablesScreenProps {}
+export interface TablesScreenProps {
+  tourneyInfo: any,
+  navigation: any
+}
 
-export const Tables: React.FunctionComponent<TablesScreenProps> = observer(() => {
+const getServerId = serverId => {
+  const [first] = serverId.split('.')
+  return +first[first.length - 1]
+}
+
+export const Tables: React.FunctionComponent<TablesScreenProps> = observer((props: TablesScreenProps) => {
   const store = useStores()
+  const { tourneyInfo, navigation } = props
+  const HomeTourneysDetails = store.HomeTourneysDetails
+  const tableList = HomeTourneysDetails.tableList
 
-  const tableList = store.HomeTourneysDetails.tableList
+  const onTablePress = useRef(item => {
+    const connector = HomeTourneysDetails.getTourneyConnector(
+      tourneyInfo.tournamentId,
+      getServerId(tourneyInfo.serverId),
+      tourneyInfo.serverURL,
+    )
+    connector.once('observeTable', tableInfo => {
+      navigation.navigate('PokerTableMain', { tableInfo })
+    })
+    HomeTourneysDetails.observeTable(item.tableId)
+  }).current
 
   const renderItem = useCallback(item => {
     const [skip, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]
@@ -26,7 +47,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer(() =>
 
     return (
       <View style={styles.ItemContainer}>
-        <CardView style={styles.ItemContentContainer}>
+        <CardView isTouchable={true} style={styles.ItemContentContainer} onPress={() => onTablePress(item)}>
           <View style={styles.FirstItemOfRow}>
             <TableNumbericon style={styles.FirstItemOfRowIcon} />
             <Text style={styles.FirstItemOfRowText}>No. {tableNumber}</Text>

@@ -1,6 +1,7 @@
 import { AccessibilityEvent, AccessibilityInfo, Dimensions, I18nManager, NativeModules, Platform } from 'react-native'
 
 import { initialWindowMetrics } from 'react-native-safe-area-context'
+import { isNumber } from './format'
 
 const orientations = {
   PORTRAIT: 'portrait',
@@ -20,6 +21,7 @@ let windowWidth = Dimensions.get('window').width
 const baseTableWidth = 375
 const baseTableHeight = 560
 const baseTableRatio = baseTableWidth / baseTableHeight
+const verticalScreenRatio = screenHeight / baseTableHeight
 
 let insetTop = 0
 let insetBottom = 0
@@ -143,6 +145,9 @@ export const Device = {
 
   removeDimensionsEventListener: (callback: any) => {
     Dimensions.removeEventListener('change', callback)
+  },
+  verticalScale: (value) => {
+    return isNumber(value) ? verticalScreenRatio * value : value
   },
 
 }

@@ -18,7 +18,9 @@ const alarmClockIcon = require('../../assets/alarm-clock.png')
 
 const buttonActiveOpacity = 0.6
 
-export interface DetailsScreenProps {}
+export interface DetailsScreenProps {
+  tourneyInfo: any
+}
 
 const getInFormat = value => [String(value).length === 1 ? `0${value}` : value]
 
@@ -130,7 +132,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
 
   return (
     <View style={styles.Container}>
-      {(isLoading || !isMount) && <LoadProgress />}
+      {/* {(isLoading || !isMount) && <LoadProgress />} */}
       {!isLoading && isMount && (
         <ScrollView>
           <View style={styles.ContentContainer}>

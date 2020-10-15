@@ -53,7 +53,12 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
     setLoading(true)
     unsubscribe.current = await setTourneyRegistration(action, route.params.item.tournamentId, getServerId(route.params.item.serverId), route.params.item.gameType, route.params.item.serverURL)
     setLoading(false)
-    close()
+    // TODO : Remove alert after the 8 table implementation at BE
+    Alert.alert('Information', "Unfortunately, current app doesn't support 9-player tables. If you get assigned a 9-player table, it won't be open.",
+      [{
+        text: "Ok",
+        onPress: close
+      }])
   }
 
   // useEffect(() => {

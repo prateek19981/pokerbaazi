@@ -9,7 +9,9 @@ import { CardView } from '../../../../components'
 
 const gamesChipIcon = require('../../assets/games-сhip.png')
 
-export interface EntriesScreenProps {}
+export interface EntriesScreenProps {
+  tourneyInfo: any
+}
 
 export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() => {
   const store = useStores()

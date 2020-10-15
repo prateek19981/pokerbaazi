@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
   Container: {
     width: Device.screenWidth,
     position: 'absolute',
-    bottom: 0,
+    bottom: Device.verticalScale(10),
   },
   ButtonContainer: {
     alignItems: 'flex-end',

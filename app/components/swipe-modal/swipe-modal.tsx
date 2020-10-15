@@ -6,6 +6,8 @@ import { Device } from '@utils'
 import { colors } from '@theme'
 import { SwipeModalProps } from './swipe-modal.props'
 
+const SWIPE_DISTANCE_MINIMUM = 5
+
 export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   const {
     enableSwipe = true,
@@ -13,11 +15,10 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     title,
     children,
     isVisible,
-    horizontal,
-    isLoader,
+    slideDirection = 'bottom',
     animationOffset = 0,
-    fadeInDuration,
-    fadeOutDuration,
+    animationInDuration,
+    animationOutDuration,
     animationDuration = 500,
     showHeader = true,
     backdropColor = colors.palette.black90,
@@ -31,128 +32,177 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     onModalHide,
     onBackdropPress,
   } = props
+  const horizontal = slideDirection === 'left' || slideDirection === 'right'
+  const isReversed = slideDirection === 'left' || slideDirection === 'top'
+  const isSlide = inOutAnimation === 'slide'
+  const isSpring = inOutAnimation === 'spring'
+
   const maxGestureValue = (horizontal ? Device.screenWidth : Device.screenHeight) / 2 - animationOffset
-  const maxGestureAnimationValue = maxGestureValue < 0 ? 0 : maxGestureValue
+  const maxGestureAnimationValue = maxGestureValue < 0 ? 0 : isReversed ? -maxGestureValue : maxGestureValue
+
+  const containerRef = useRef(null)
   const gestureX = useRef(new Animated.Value(maxGestureAnimationValue)).current
   const gestureY = useRef(new Animated.Value(maxGestureAnimationValue)).current
-  const scale = useRef(new Animated.Value(1)).current
-  const [showModal, setShowModal] = useState(isVisible)
+
+  const animatedValue = useRef(new Animated.Value(0)).current
+
+  const swipeDuration = useRef({
+    x: 0,
+    y: 0,
+  }).current
+
   const translateInterpolationConfig = useRef({
-    inputRange: [0, maxGestureAnimationValue],
-    outputRange: [0, maxGestureAnimationValue],
+    inputRange: isReversed ? [maxGestureAnimationValue, 0] : [0, maxGestureAnimationValue],
+    outputRange: isReversed ? [maxGestureAnimationValue, 0] : [0, maxGestureAnimationValue],
     extrapolate: 'clamp',
   } as Animated.InterpolationConfigType).current
-  const opacityInterpolationConfig = useRef({
-    inputRange: [0, maxGestureAnimationValue],
-    outputRange: [1, 0],
-    extrapolate: 'clamp',
-  } as Animated.InterpolationConfigType).current
+
+  const getOpacityInterpolationConfig = useRef(() => {
+    const animationConfig = {
+      inputRange: [0, 1],
+      outputRange: [0, 1],
+      extrapolate: 'clamp',
+    }
+    switch (inOutAnimation) {
+      case 'slide': {
+        if (isReversed) {
+          animationConfig.inputRange = [maxGestureAnimationValue, 0]
+          animationConfig.outputRange = [0, 1]
+        } else {
+          animationConfig.inputRange = [0, maxGestureAnimationValue]
+          animationConfig.outputRange = [1, 0]
+        }
+        break
+      }
+      case 'spring': {
+        animationConfig.inputRange = [0, 0.8, 1]
+        animationConfig.outputRange = [0, 1, 1]
+        break
+      }
+      case 'fade': {
+        break
+      }
+    }
+    return animationConfig as Animated.InterpolationConfigType
+  }).current
+
+  const opacityInterpolationConfig = useRef(getOpacityInterpolationConfig()).current
 
   const translateX = gestureX.interpolate(translateInterpolationConfig)
   const translateY = gestureY.interpolate(translateInterpolationConfig)
 
-  const opacity = horizontal
-    ? gestureX.interpolate(opacityInterpolationConfig)
-    : gestureY.interpolate(opacityInterpolationConfig)
+  let opacity
+  if (isSlide) {
+    opacity = horizontal
+      ? gestureX.interpolate(opacityInterpolationConfig)
+      : gestureY.interpolate(opacityInterpolationConfig)
+  } else {
+    opacity = animatedValue.interpolate(opacityInterpolationConfig)
+  }
 
   const handleGestureEvent = useRef(
     Animated.event([{ nativeEvent: { translationX: gestureX, translationY: gestureY } }], { useNativeDriver: true }),
   ).current
 
   const open = useCallback(() => {
-    // scale.setValue(horizontal ? 1 : 0.5)
+    containerRef.current && containerRef.current.setNativeProps({ opacity: 1 })
+    onModalOpening && onModalOpening()
 
-    setShowModal(true)
-
-    if (horizontal) {
-      scale.setValue(1)
-
-      Animated.parallel([
-        Animated.timing(horizontal ? gestureX : gestureY, {
-          toValue: 0,
-          duration: animationDuration,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: true,
-        }),
-      ]).start(() => {
+    if (inOutAnimation === 'none') {
+      animatedValue.setValue(1)
+      onModalShow && onModalShow()
+    } else if (isSpring) {
+      Animated.spring(animatedValue, {
+        toValue: 1,
+        friction: 6,
+        useNativeDriver: true,
+      }).start(() => {
         onModalShow && onModalShow()
       })
     } else {
-      if (!isLoader) {
-        Animated.parallel([
-          Animated.spring(scale, {
-            toValue: 1,
-            friction: 6,
-            useNativeDriver: true,
-          }),
-          Animated.spring(horizontal ? gestureX : gestureY, {
-            toValue: 1,
-            friction: 5,
-            useNativeDriver: true,
-          }),
-        ]).start(() => {
-          onModalShow && onModalShow()
-        })
-      } else {
-        scale.setValue(1)
-        Animated.parallel([
-          Animated.timing(horizontal ? gestureX : gestureY, {
-            toValue: 0,
-            duration: animationDuration,
-            easing: Easing.inOut(Easing.ease),
-            useNativeDriver: true,
-          }),
-        ]).start(() => {
-          onModalShow && onModalShow()
-        })
-      }
-    }
-  }, [animationDuration, fadeInDuration, gestureX, gestureY, horizontal, scale, onModalShow])
-
-  const close = useCallback(() => {
-
-    if (horizontal || isLoader) {
-      Animated.timing(horizontal ? gestureX : gestureY, {
-        toValue: maxGestureAnimationValue,
-        duration: fadeOutDuration || animationDuration,
+      Animated.timing(isSlide ? (horizontal ? gestureX : gestureY) : animatedValue, {
+        toValue: isSlide ? 0 : 1,
+        duration: animationInDuration || animationDuration,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }).start(() => {
-        scale.setValue(0)
-        setShowModal(false)
-        onModalHide && onModalHide()
-      })
-    } else {
-      Animated.parallel([
-        Animated.spring(scale, {
-          toValue: 0,
-          friction: 6,
-          useNativeDriver: true,
-        }),
-        Animated.spring(horizontal ? gestureX : gestureY, {
-          toValue: maxGestureAnimationValue,
-          friction: 6,
-          useNativeDriver: true,
-        }),
-      ]).start(() => {
-        scale.setValue(0)
-
-        setShowModal(false)
-
-        onModalHide && onModalHide()
+        onModalShow && onModalShow()
       })
     }
-  }, [animationDuration, fadeOutDuration, gestureX, gestureY, horizontal, maxGestureAnimationValue, onModalHide, scale])
+  }, [animationDuration, animationInDuration, gestureX, gestureY, horizontal, animatedValue, onModalShow])
 
-  const handleGestureStateChange = ({ nativeEvent: { oldState, translationX, translationY } }) => {
-    if (oldState === State.ACTIVE) {
-      if (
-        (horizontal && translationX > modalCloseGestureThreshhold) ||
-        (!horizontal && translationY > modalCloseGestureThreshhold)
-      ) {
-        close()
+  const close = useCallback(() => {
+    onModalClosing && onModalClosing()
+
+    if (inOutAnimation === 'none') {
+      animatedValue.setValue(0)
+      onModalHide && onModalHide()
+      containerRef.current && containerRef.current.setNativeProps({ opacity: 0 })
+    } else {
+      let toValue
+      let duration
+
+      if (isSlide) {
+        toValue = maxGestureAnimationValue
+        duration = (horizontal ? swipeDuration.x : swipeDuration.y) || animationOutDuration || animationDuration
+        swipeDuration.x = 0
+        swipeDuration.y = 0
       } else {
-        open()
+        toValue = 0
+        duration = animationOutDuration || animationDuration
+      }
+
+      Animated.timing(isSlide ? (horizontal ? gestureX : gestureY) : animatedValue, {
+        toValue: toValue,
+        duration: duration,
+        easing: Easing.inOut(Easing.ease),
+        useNativeDriver: true,
+      }).start(() => {
+        animatedValue.setValue(0)
+        onModalHide && onModalHide()
+        containerRef.current && containerRef.current.setNativeProps({ opacity: 0 })
+      })
+    }
+  }, [
+    animationDuration,
+    animationOutDuration,
+    gestureX,
+    gestureY,
+    horizontal,
+    maxGestureAnimationValue,
+    onModalHide,
+    animatedValue,
+    swipeDuration,
+  ])
+
+  const handleGestureStateChange = ({
+    nativeEvent: { oldState, translationX, translationY, velocityX, velocityY },
+  }) => {
+    swipeDuration.x = Math.abs(velocityX ? (maxGestureAnimationValue - translationX) / velocityX : 0) * 1000
+    swipeDuration.y = Math.abs(velocityY ? (maxGestureAnimationValue - translationY) / velocityY : 0) * 1000
+
+    swipeDuration.x = swipeDuration.x > 250 ? 250 : swipeDuration.x
+    swipeDuration.y = swipeDuration.y > 250 ? 250 : swipeDuration.y
+
+    if (oldState === State.ACTIVE) {
+      if (isReversed) {
+        if (
+          (horizontal && translationX < modalCloseGestureThreshhold) ||
+          (!horizontal && translationY < modalCloseGestureThreshhold)
+        ) {
+          close()
+        } else {
+          open()
+        }
+      } else {
+        if (
+          (horizontal && translationX > modalCloseGestureThreshhold) ||
+          (!horizontal && translationY > modalCloseGestureThreshhold)
+        ) {
+          close()
+        } else {
+          open()
+        }
       }
     }
   }
@@ -168,20 +218,19 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   }, [close, isVisible, onModalClosing, onModalOpening, open])
 
   return (
-    <Animated.View style={[styles.Container, { opacity }]} pointerEvents={!isVisible ? 'none' : 'box-none'}>
+    <View ref={containerRef} style={styles.Container} pointerEvents={!isVisible ? 'none' : 'box-none'}>
       <TouchableWithoutFeedback onPress={onBackdropPress || null}>
-        <View style={[styles.ModalBackground, { backgroundColor: backdropColor }]} />
+        <Animated.View style={[styles.ModalBackground, { backgroundColor: backdropColor, opacity }]} />
       </TouchableWithoutFeedback>
       <View style={[styles.SubContainer, containerStyle]} pointerEvents={'box-none'}>
         <PanGestureHandler
-          onGestureEvent={enableSwipe ? handleGestureEvent : null}
-          onHandlerStateChange={enableSwipe ? handleGestureStateChange : null}
+          // activeOffsetX={[-SWIPE_DISTANCE_MINIMUM, SWIPE_DISTANCE_MINIMUM]}
+          // failOffsetY={[-SWIPE_DISTANCE_MINIMUM, SWIPE_DISTANCE_MINIMUM]}
+          onGestureEvent={isSlide && enableSwipe ? handleGestureEvent : null}
+          onHandlerStateChange={isSlide && enableSwipe ? handleGestureStateChange : null}
         >
           <Animated.View
-            style={[
-              inOutAnimation === 'slide' && { transform: [horizontal ? { translateX } : { translateY }] },
-              animatedContainerStyle,
-            ]}
+            style={[isSlide && { transform: [horizontal ? { translateX } : { translateY }] }, inOutAnimation === 'fade' && { opacity }, animatedContainerStyle]}
           >
             {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
             <Animated.View
@@ -190,8 +239,8 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
                   borderTopLeftRadius: showHeader ? 20 : 0,
                   borderTopRightRadius: showHeader ? 20 : 0,
                   overflow: 'hidden',
-                  transform: [{ scale }],
                 },
+                isSpring && { transform: [{ scale: animatedValue }] },
                 contentContainerStyle,
               ]}
             >
@@ -207,6 +256,6 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
           </Animated.View>
         </PanGestureHandler>
       </View>
-    </Animated.View>
+    </View>
   )
 })

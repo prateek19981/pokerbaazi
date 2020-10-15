@@ -5,7 +5,7 @@ import { getGameVariant } from '../../utils/game'
 import { Alert } from 'react-native'
 
 const initialState = {
-  isLoading: false,
+  isLoading: true,
   description: '',
   prizeAmount: 0,
   reEntries: 0,
@@ -146,6 +146,8 @@ export const HomeTourneysDetailsModel = types
     }
 
     const subscribe = flow(function*(tournamentId, serverId, gameType, serverUrl) {
+      self.isLoading = true
+
       tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
       const stakeDetailsListener = data => {
         self.setData(data)
@@ -189,8 +191,8 @@ export const HomeTourneysDetailsModel = types
       return unsubscribe
     })
 
-    const observeTable = flow(function*() {
-      const tables = self.tableList.filter(table => table.playerCount)
+    const observeTable = flow(function*(roomId?: string) {
+      const tables = self.tableList.filter(table => roomId ? (table.tableId === roomId) : table.playerCount)
       const table = tables[Math.floor(Math.random() * tables.length)]
       if (table) {
         const response = yield tourneyConnector.spectateTable(table.tableId, 2)
@@ -207,8 +209,31 @@ export const HomeTourneysDetailsModel = types
             gameId,
           })
         } else {
-          Alert.alert('No Table found!')
+          // TODO : Remove alert after the 8 table implementation at BE
+          Alert.alert('Information', maxPlayers ? 'Unfortunately, current app doesn\'t support 9-player tables' : 'No Table found!')
         }
+      } else {
+        Alert.alert('Information', 'No Table found!')
+      }
+    })
+
+    const joinMyTable = flow(function*(tournamentId: number, gameType: number) {
+      const tableInfo = yield tourneyConnector.reJoinTable(tournamentId, gameType)
+      const { id, roomId, serverId, lobbyId, serverURL, gameId, maxPlayers } = tableInfo || {}
+      if (maxPlayers && maxPlayers <= 8) {
+        tourneyConnector.emit('observeTable', {
+          id,
+          roomId,
+          serverId,
+          tournamentId,
+          gameType,
+          lobbyId,
+          serverURL,
+          gameId,
+        })
+      } else {
+        // TODO : Remove alert after the 8 table implementation at BE
+        Alert.alert('Information', maxPlayers ? 'Unfortunately, current app doesn\'t support 9-player tables' : 'No Table found!')
       }
     })
 
@@ -224,6 +249,7 @@ export const HomeTourneysDetailsModel = types
       afterCreate,
       clearData,
       subscribe,
+      joinMyTable,
       observeTable,
       setTourneyRegistration,
       getTourneyConnector,

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Alert, StatusBar, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '@models'
@@ -11,6 +11,7 @@ import { observer } from 'mobx-react-lite'
 
 import { LobbyReconnectingLoader } from '@components'
 import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settings'
+import { PokerModalTheme } from './../poker-modal-theme/poker-modal-theme'
 import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
 import { PokerModalBuyIn } from './../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerModalOpponent } from './../poker-modal-opponent/poker-modal-opponent'
@@ -18,6 +19,7 @@ import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
 
 import { PokerTableView } from './../poker-table-view/poker-table-view'
 import { PokerTableTabs } from './poker-table-tabs'
+import { TableNavigator } from '../../navigation/table-navigator'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -28,8 +30,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const navigation = useNavigation()
   const _visible = store.isAppReady && !store.PokerTables.areAllTablesReady
   const _animationDuration = !store.PokerTables.hasOpenTables ? 0 : 200
+  const [isMounted, setMount] = useState(true)
 
-  const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
+  const toggleDrawer = () => {
+    store.PokerModals.setShowPokerDrawer(true)
+  }
+
   const toggleStats = () => store.PokerModals.setShowGameStats({ isVisible: true })
 
   const handleOpenTable = async table => {
@@ -49,7 +55,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         navigation.navigate(table.id)
       })
     } else {
-      Alert.alert('No similar table found!')
+      Alert.alert('Information', 'No similar table found!')
     }
   }
 
@@ -63,13 +69,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     (async () => {
-      if (Object.keys(tableInfo).length) {
-        const table = await store.PokerTables.openTable(tableInfo)
-        // store.PokerTables.openTables.find(table => table.roomId === roomId)
-        if (table) handleOpenTable(table)
+      setMount(true)
+      if (isMounted) {
+        if (Object.keys(tableInfo).length) {
+          const table = await store.PokerTables.openTable(tableInfo)
+          // store.PokerTables.openTables.find(table => table.roomId === roomId)
+          if (table) handleOpenTable(table)
+        }
       }
     })()
     return () => {
+      setMount(false)
       if (store.PokerTables.activeTable) {
         store.PokerTables.activeTable.setShouldQueueEvents(true)
       }
@@ -116,10 +126,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         </Tab.Navigator>
       )}
 
+      <TableNavigator/>
       <PokerModalBuyIn />
       <PokerModalOpponent />
       <PokerModalGameTableStats />
       <PokerModalSettings />
+      <PokerModalTheme/>
       <PokerModalTopup />
     </View>
   )

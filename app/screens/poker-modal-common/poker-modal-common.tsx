@@ -17,7 +17,15 @@ const PokerModal: Component<ModalCommonProps> = observer(props => {
     : store.HomeTourneysDetails.isVisible
 
   return (
-    <SwipeModal isVisible={isVisible} onBackdropPress={onCloseModal} onModalHide={onCloseModal} showHeader={false}>
+    <SwipeModal
+      isVisible={isVisible}
+      onBackdropPress={onCloseModal}
+      onModalHide={onCloseModal}
+      showHeader={false}
+      inOutAnimation={'fade'}
+      animationInDuration={75}
+      animationOutDuration={75}
+    >
       <View style={styles.Container}>
         <Text style={styles.HeaderText}>{header}</Text>
         <Text style={styles.ContentText}>{description}</Text>

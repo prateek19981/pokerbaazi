@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     left: (-10 / 2) * Device.tableScale + Device.tableWidth / 2,
     top: (-10 / 2) * Device.tableScale + Device.tableHeight / 2,
     zIndex: 1,
-  } as ViewStyle,
+  } as ImageStyle,
   WinnerImage: {
     height: 120 * Device.tableScale,
     left: -30 * Device.tableScale,
