@@ -121,10 +121,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         inOutAnimation={'fade'}
         backdropColor={colors.transparent}
       >
-        <TouchableWithoutFeedback onPress={() => {
-          console.log("TouchableWithoutFeedback")
-          onCloseModal()
-        }}>
+        <TouchableWithoutFeedback onPress={onCloseModal}>
           <View>
             {raiseData.max && raiseData.min ? (
               <View style={styles.ButtonContainer}>

@@ -207,8 +207,29 @@ export const HomeTourneysDetailsModel = types
             gameId,
           })
         } else {
-          Alert.alert('No Table found!')
+          Alert.alert(maxPlayers ? 'Unfortunately, current app doesn\'t support 9-player tables' : 'No Table found!')
         }
+      } else {
+        Alert.alert('No Table found!')
+      }
+    })
+
+    const joinMyTable = flow(function*(tournamentId: number, gameType: number) {
+      const tableInfo = yield tourneyConnector.reJoinTable(tournamentId, gameType)
+      const { id, roomId, serverId, lobbyId, serverURL, gameId, maxPlayers } = tableInfo || {}
+      if (maxPlayers && maxPlayers <= 8) {
+        tourneyConnector.emit('observeTable', {
+          id,
+          roomId,
+          serverId,
+          tournamentId,
+          gameType,
+          lobbyId,
+          serverURL,
+          gameId,
+        })
+      } else {
+        Alert.alert(maxPlayers ? 'Unfortunately, current app doesn\'t support 9-player tables' : 'No Table found!')
       }
     })
 
@@ -224,6 +245,7 @@ export const HomeTourneysDetailsModel = types
       afterCreate,
       clearData,
       subscribe,
+      joinMyTable,
       observeTable,
       setTourneyRegistration,
       getTourneyConnector,
