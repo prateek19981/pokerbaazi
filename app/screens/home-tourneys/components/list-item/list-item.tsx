@@ -31,7 +31,7 @@ export const ListItem: React.FunctionComponent<ListItemProps> = (
     totalValue = 15,
     totalPlayersCount = 564,
     minBuyInValue = 5.5,
-    currentDate = 1596652200000,
+    currentDate,
     preset = 0,
     onViewTapped,
     onPress,
