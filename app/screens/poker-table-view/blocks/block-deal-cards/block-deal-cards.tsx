@@ -5,6 +5,7 @@ import { IconCard } from '@components'
 import { DealCardsProps } from './block-deal-cards.props'
 import { styles } from './block-deal-cards.styles'
 import { Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
+import { colors } from '@theme'
 
 const DEALING_DURATION = 75
 const OPEN_DURATION = 150
@@ -13,15 +14,42 @@ const RESET_DURATION = 75
 const HIGHLIGHT_DURATION = 150
 
 const trunc = (v) => Animated.subtract(v, Animated.modulo(v, 1))
+const modo = (a, n) => Animated.subtract(a, Animated.multiply(n, trunc(Animated.divide(a, n))))
+
+const shadow = animatedValue => ({
+  shadowColor: colors.palette.shadowColor,
+  shadowOpacity: animatedValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0.25, 0.34],
+  }),
+  shadowRadius: animatedValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: [3.84, 6.27],
+  }),
+  shadowOffset: {
+    width: 0,
+    height: animatedValue.interpolate({
+      inputRange: [0, 1],
+      outputRange: [2, 5],
+    }),
+  },
+
+  elevation: animatedValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: [3, 10],
+  }),
+})
+
 const CardDeal: FunctionComponent<any> = memo(props => {
-  const { id, seat, visibleToggle, visibleCount, position, face, dealing, numberOfSeats, numberOfCards, cardNumber, highlightAll } = props
+  const { id, seat, visibleToggle, visibleCount, position, face, dealing, numberOfCards, cardNumber, highlightAll } = props
 
   const margins = 12.5 * Device.tableScale
   const center = ((margins * numberOfCards) / 2) + 16
   const start = 0.5
 
   const anim = useMemo(() => {
-    const number = Animated.modulo(id, numberOfSeats)
+    const numberOfSeats = Animated.divide(visibleCount, numberOfCards)
+    const number = modo(id, numberOfSeats)
     const numberOfRounds = Animated.divide(visibleCount, numberOfSeats)
     const currentOfRounds = trunc(Animated.divide(id, numberOfSeats))
     const lengthOfRounds = Animated.divide(1, numberOfRounds)
@@ -87,11 +115,16 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     })
 
     const scale = Animated.subtract(
-      isOpen,
-      Animated.multiply(notCurrentUser, 0.16)
-    ).interpolate({
-      inputRange: [0, 0.5, 1],
-      outputRange: [0.3, 0, 1],
+      isOpen.interpolate({
+        inputRange: [0, 0.5, 1],
+        outputRange: [0.4, 0, 1],
+      }),
+      Animated.multiply(Animated.multiply(notCurrentUser, isOpen), (1 - 0.85))
+    )
+    const animatedShadow = move.interpolate({
+      inputRange: [start, 0.5 + (start / 2), 1],
+      outputRange: [0, 1, 0],
+      extrapolate: 'clamp',
     })
 
     return {
@@ -103,6 +136,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
           extrapolate: 'clamp',
         }),
       },
+      shadow: animatedShadow,
       card: {
         transform: [{ translateX }, { translateY }, { translateY: +10 }, { rotate }, { translateY: -10 }, { scale }],
         opacity,
@@ -113,7 +147,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
   return (
     <>
       <Animated.View style={[styles.Container, styles.Highlight, anim.highlight]} />
-      <Animated.View style={[styles.Container, anim.card]}>
+      <Animated.View style={[styles.Container, anim.card, shadow(anim.shadow)]}>
         <IconCard style={styles.Card} card={face || 'BK'} />
       </Animated.View>
     </>
@@ -206,7 +240,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
         if (seat && cards.length > 0) {
           isCurrentUser && seat.isCurrentUser.setValue(1)
-          if (time < CLOSE_DURATION) {
+          if (isNumber(time) && time < CLOSE_DURATION) {
             time > 0 && seat.open.setValue(time / CLOSE_DURATION / 0.5)
             closeAnims.push(
               Animated.timing(seat.open, {
@@ -222,7 +256,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
           const duration = OPEN_DURATION + (CLOSE_DURATION - time)
 
-          if (time < duration) {
+          if (isNumber(time) && time < duration) {
             time > 0 && seat.open.setValue(time / duration)
             openAnims.push(
               Animated.timing(seat.open, {
@@ -274,7 +308,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           }
         })
       })
-      if (time < HIGHLIGHT_DURATION) {
+      if (isNumber(time) && time < HIGHLIGHT_DURATION) {
         onHighlightAnimationStart && onHighlightAnimationStart()
         animationRequests.create('status', () => {
           time > 0 && highlightAll.setValue(time / HIGHLIGHT_DURATION)
@@ -298,7 +332,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       if (!seats[seatId]) {
         return null
       }
-      if (time < RESET_DURATION) {
+      if (isNumber(time) && time < RESET_DURATION) {
         onRemoveAnimationStart && onRemoveAnimationStart()
         animationRequests.create('removeCards', () => {
           const start = 1 - (time / RESET_DURATION)
@@ -373,9 +407,10 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           }
         })
 
-      if (time < duration) {
+      if (isNumber(time) && time < duration) {
         animationRequests.create('dealCards', () => {
           onDealAnimationStart && onDealAnimationStart()
+          time > 0 && dealing.setValue(time / duration)
           Animated.timing(dealing, {
             toValue: 1,
             duration: duration - time,

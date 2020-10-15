@@ -46,7 +46,6 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     visible,
     visibleAll,
     visibleAction,
-    bump
   } = props
   const anim = useMemo(() => {
 
@@ -57,13 +56,9 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     })
 
     const isAction = Animated.multiply(isVisible, visibleAction)
-    const scale = bump.interpolate({
-      inputRange: [0, 0.5, 1],
-      outputRange: [1, 1.4, 1],
-      extrapolate: 'clamp',
-    })
 
-    const transform = [{ translateX: point.x }, { translateY: point.y }, { scale }]
+    const transparency = 0.75
+    const transform = [{ translateX: point.x }, { translateY: point.y }]
     return {
       visible: isVisible,
       isAction,
@@ -76,7 +71,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
           opacity,
           Animated.multiply(isAction, status.sitOut).interpolate({
             inputRange: [0, 1],
-            outputRange: [1, 0.5],
+            outputRange: [1, (1 - transparency)],
             extrapolate: 'clamp',
           }),
         ),
@@ -84,7 +79,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
       background: {
         opacity: opacity.interpolate({
           inputRange: [0, 0.01, 1],
-          outputRange: [0, 0.05, 1],
+          outputRange: [0, transparency, 1],
         }),
         transform: [
           ...transform,
@@ -108,14 +103,11 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         transform,
         opacity: Animated.multiply(
           Animated.multiply(Animated.multiply(visibleAction, visible), invert(status.Reserved)),
-          Object.values(status)
-            .reduce((prev, c) => (prev ? Animated.add(prev, c) : c), null)
-            // @ts-ignore
-            .interpolate({
-              inputRange: [0, 1],
-              outputRange: [0, 0.5],
-              extrapolate: 'clamp',
-            }),
+          status.fold.interpolate({
+            inputRange: [0, 1],
+            outputRange: [0, 0.5],
+            extrapolate: 'clamp',
+          }),
         ),
       },
     }
@@ -209,13 +201,12 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
 
     const metadata = useMemo(() => points.playerImages.map(point => {
       const visible = new Animated.Value(0)
-      const bump = new Animated.Value(0)
       const status = {
         sitOut: new Animated.Value(0),
         fold: new Animated.Value(0),
         Reserved: new Animated.Value(0),
       }
-      return { point, visible, status, bump, statusName: 'none' }
+      return { point, visible, status, statusName: 'none' }
     }), [points])
 
     const status = (time, seatId, statusName) => {
@@ -378,27 +369,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       }
     }
 
-    const bump = (time, seatId) => {
-      const meta = metadata[seatId]
-      const DURATION = 150
-      if (meta && time < DURATION) {
-        time > 0 && meta.bump.setValue(time / DURATION)
-        animationRequests.create('turn', () => {
-          Animated.timing(meta.bump, {
-            toValue: 1,
-            duration: DURATION - time,
-            easing: Easing.inOut(Easing.ease),
-            useNativeDriver: true
-          }).start(() => {
-            animationRequests.clear('turn')
-            meta.bump.setValue(0)
-          })
-        })
-
-      }
-    }
-
-    useImperativeHandle(ref, () => ({ init, show, hide, status, bump, clean }))
+    useImperativeHandle(ref, () => ({ init, show, hide, status, clean }))
 
     return (
       <>
@@ -412,7 +383,6 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
             point={meta.point}
             user={users[key]}
             status={meta.status}
-            bump={meta.bump}
             onPress={onPress}
           />
         ))}

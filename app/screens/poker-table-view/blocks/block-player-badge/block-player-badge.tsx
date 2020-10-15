@@ -64,6 +64,23 @@ const turnsData = [{
   black: true
 }]
 
+const or = (...args) => args.reduce((prev, c) => (prev ? Animated.add(prev, c) : c), null).interpolate({
+  inputRange: [0, 1],
+  outputRange: [0, 1],
+  extrapolate: 'clamp',
+})
+const and = (...args) => args.reduce((prev, c) => (prev ? Animated.multiply(prev, c) : c), null).interpolate({
+  inputRange: [0, 1],
+  outputRange: [0, 1],
+  extrapolate: 'clamp',
+})
+
+const compliant = (a, b) => Animated.subtract(a, b).interpolate({
+  inputRange: [-1, 0, 1],
+  outputRange: [0, 1, 0],
+  extrapolate: 'clamp',
+})
+
 const PlayerBadge: React.FunctionComponent<any> = memo(props => {
   const {
     user,
@@ -92,8 +109,9 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     const container = {
       transform: transform.concat([{ scale: isVisible }])
     }
+
     const status = {
-      opacity: Animated.multiply(isVisibleAction, sitOut).interpolate({
+      opacity: and(isVisibleAction, or(sitOut, turns.fold)).interpolate({
         inputRange: [0, 1],
         outputRange: [1, 0.5],
         extrapolate: 'clamp',
@@ -174,7 +192,13 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     </>
   )
 })
-
+const uniq = (a, key) => {
+  const seen = {}
+  return a.filter(function(item) {
+    const target = item[key]
+    return Object.prototype.hasOwnProperty.call(seen, target) ? false : (seen[target] = true)
+  })
+}
 export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps> = memo(forwardRef((props: AnimationPlayerBadgeProps, ref: Ref<AnimatedPlayerBadgeRef>) => {
   const {
     points,
@@ -195,9 +219,11 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const visibleAll = useAnimatedValue(0)
   const visibleAction = useAnimatedValue(0)
   const prevSeatId = useRef(null)
+
   const metadata = useMemo(() => points.playerBadges.map(point => {
     const visible = new Animated.Value(0)
     const sitOut = new Animated.Value(0)
+
     const turns = {
       call: new Animated.Value(0),
       fold: new Animated.Value(0),
@@ -210,6 +236,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
     return { point, visible, sitOut, turns, turn: 'none', status: 'none' }
   }), [points])
+
   const status = (time, seatId, status) => {
     const meta = metadata[seatId]
     if (meta) {
@@ -264,7 +291,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
 
   const turn = (time, seatId, turn, previous = true) => {
     const meta = metadata[seatId]
-
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
     previous && turnHide(time, seatId)
 
@@ -310,11 +336,12 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   }
   const turnHide = (time, seatId) => {
     const prevSeat = metadata[prevSeatId.current]
-    prevSeat &&
-    seatId !== prevSeatId.current &&
-    prevSeat.turn !== 'allin' &&
-    prevSeat.turn !== 'fold' &&
-    turn(time, prevSeatId.current, 'none', false)
+    if (prevSeat &&
+      seatId !== prevSeatId.current &&
+      prevSeat.turn !== 'allin' &&
+      prevSeat.turn !== 'fold') {
+      turn(time, prevSeatId.current, 'none', false)
+    }
     prevSeatId.current = seatId
   }
   const resetAction = () => {

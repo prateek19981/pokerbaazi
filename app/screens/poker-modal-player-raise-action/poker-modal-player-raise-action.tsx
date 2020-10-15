@@ -151,40 +151,42 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       onBlur={() => setEditEnabled(false)}
                     />
                   </View>
-                  <View style={styles.SliderContainer}>
-                    <RangeSlider
-                      activeColor={colors.palette.blue}
-                      inActiveColor={colors.palette.grey36}
-                      horizontal={false}
-                      sliderMin={0}
-                      sliderMax={1000}
-                      step={0.01}
-                      handleSize={25}
-                      barWidth={6}
-                      snapping={true}
-                      value={getSliderValueFromRaiseValue(raiseData, raiseValue)}
-                      containerStyle={styles.Slider}
-                      onValueChange={onSliderValueChange}
-                      debounceDelay={16}
-                    />
-                    <View style={styles.SliderButtonContainer}>
-                      <Button
-                        title="+"
-                        containerStyle={{ borderRadius: 0 }}
-                        buttonStyle={styles.SliderButton}
-                        titleStyle={styles.SliderButtonText}
-                        onPress={onSliderIncreasePress}
+                  <TouchableWithoutFeedback style={styles.SliderContainer}>
+                    <View style={styles.SliderContainer}>
+                      <RangeSlider
+                        activeColor={colors.palette.blue}
+                        inActiveColor={colors.palette.grey36}
+                        horizontal={false}
+                        sliderMin={0}
+                        sliderMax={1000}
+                        step={0.01}
+                        handleSize={25}
+                        barWidth={6}
+                        snapping={true}
+                        value={getSliderValueFromRaiseValue(raiseData, raiseValue)}
+                        containerStyle={styles.Slider}
+                        onValueChange={onSliderValueChange}
+                        debounceDelay={16}
                       />
-                      <View style={styles.DividerContainer} />
-                      <Button
-                        title="-"
-                        containerStyle={{ borderRadius: 0 }}
-                        buttonStyle={styles.SliderButton}
-                        titleStyle={styles.SliderButtonText}
-                        onPress={onSliderDecreasePress}
-                      />
+                      <View style={styles.SliderButtonContainer}>
+                        <Button
+                          title="+"
+                          containerStyle={{ borderRadius: 0 }}
+                          buttonStyle={styles.SliderButton}
+                          titleStyle={styles.SliderButtonText}
+                          onPress={onSliderIncreasePress}
+                        />
+                        <View style={styles.DividerContainer} />
+                        <Button
+                          title="-"
+                          containerStyle={{ borderRadius: 0 }}
+                          buttonStyle={styles.SliderButton}
+                          titleStyle={styles.SliderButtonText}
+                          onPress={onSliderDecreasePress}
+                        />
+                      </View>
                     </View>
-                  </View>
+                  </TouchableWithoutFeedback>
                   <Button
                     title="Raise"
                     containerStyle={styles.ButtonRaiseContainer}

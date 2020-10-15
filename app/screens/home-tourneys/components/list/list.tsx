@@ -129,6 +129,7 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
         bounces={true}
         overScrollMode={'always'}
         renderItem={_renderListItem}
+        maxToRenderPerBatch={10}
         keyExtractor={item => item.id}
         refreshing={pullToRefresh}
         onRefresh={onRefresh}

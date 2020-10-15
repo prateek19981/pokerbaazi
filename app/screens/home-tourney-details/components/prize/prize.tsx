@@ -19,7 +19,9 @@ const gobletIcon = require('../../assets/goblet.png')
 const starIcon = require('../../assets/star.png')
 const userIcon = require('../../assets/user.png')
 
-export interface PrizeScreenProps {}
+export interface PrizeScreenProps {
+  tourneyInfo: any
+}
 
 const getItemData = (item, isWinnerList) => {
   const position = isWinnerList ? item.rank : item.label

@@ -166,9 +166,6 @@ export const useGameEvents = (table, blocks, points) => {
         //   play('timeEnding')
         // }, (Number(params.time) - 3) * 1000)
 
-        if (params.timerName === 'TurnTime') {
-          blocks.playerImage.current && blocks.playerImage.current.bump(time, params.seatId)
-        }
         if (params.timerName === 'ExtraTime') {
           blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'extraTime')
         }
@@ -252,7 +249,7 @@ export const useGameEvents = (table, blocks, points) => {
       case 'winnerInfo': {
 
         isSelectedBB().then((isSelected: boolean) => {
-          blocks.winner.current && blocks.winner.current.start(time, params.winnerInfo)
+          blocks.winner.current && blocks.winner.current.show(time, params.winnerInfo)
           blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo, isSelected, table.bigBlind)
           blocks.moveChips.current && blocks.moveChips.current.winChips(0, params.winnerInfo)
           blocks.dealCards.current && blocks.dealCards.current.highlightCards(0, params.winnerInfo)

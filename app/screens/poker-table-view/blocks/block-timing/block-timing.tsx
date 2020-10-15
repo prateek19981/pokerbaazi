@@ -2,6 +2,7 @@ import React, { forwardRef, Fragment, memo, Ref, useImperativeHandle, useMemo, u
 import { Animated, Easing, Image, Text, View } from 'react-native'
 import images from './block-timing.images'
 import { styles } from './block-timing.styles'
+import winnerImages from '../block-winner/block-winner.images'
 import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
 import { isNumber, useRequestAnimationFrames } from '@utils'
 
@@ -57,7 +58,8 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           extrapolate: 'clamp',
         })
 
-        const end = Animated.subtract(ms, timeline).interpolate({
+        const invert = Animated.subtract(ms, timeline)
+        const end = invert.interpolate({
           inputRange: [0, 500],
           outputRange: [0, 1],
           extrapolate: 'clamp',
@@ -67,16 +69,18 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           inputRange: [0, 1],
           outputRange: [0, 1],
         })
-        const bamp = timeline.interpolate({
-          inputRange: [0, 75, 150],
-          outputRange: [1, 1.4, 1],
-          extrapolate: 'clamp',
-        })
+
         const scale = end.interpolate({
           inputRange: [0, 1],
           outputRange: [3, 1],
           extrapolate: 'clamp',
         })
+
+        const glow = Animated.multiply(Animated.multiply(end, timeline.interpolate({
+          inputRange: [0, 500],
+          outputRange: [0, 1],
+          extrapolate: 'clamp',
+        })), Animated.subtract(1, abort))
 
         return {
           ms,
@@ -91,11 +95,15 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           },
           container: {
             opacity,
-            transform: [{ translateX: point.x }, { translateY: point.y }, { scale: bamp }, { scale }],
+            transform: [{ translateX: point.x }, { translateY: point.y }, { scale }],
           },
           progressContainer: {
             opacity,
-            transform: [{ translateX: point.x }, { translateY: point.y }, { rotate }, { scale: bamp }, { scale }],
+            transform: [{ translateX: point.x }, { translateY: point.y }, { rotate }, { scale }],
+          },
+          glow: {
+            opacity: glow,
+            transform: [{ translateX: point.x }, { translateY: point.y }],
           },
         }
       })
@@ -181,6 +189,13 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           <Animated.View style={[styles.Progress, meta.progressContainer]}>
             <Image style={styles.ProgressImage} resizeMode={'contain'} source={images.progress} />
             {/* <Image style={styles.ProgressImage} resizeMode={'contain'} source={images.progressGlow} /> */}
+          </Animated.View>
+          <Animated.View style={[styles.GlowImageContainer, meta.glow]}>
+            <Image
+              source={winnerImages.winnerTopGlow}
+              style={styles.GlowImage}
+              resizeMode={'contain'}
+            />
           </Animated.View>
         </Fragment>
       )

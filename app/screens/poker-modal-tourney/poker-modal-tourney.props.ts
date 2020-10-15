@@ -37,5 +37,5 @@ export interface PokerModalTourneyProps {
   /**
    * Table identifier to send request.
    */
-  tableId: string
+  tableId: number
 }

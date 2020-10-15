@@ -32,7 +32,7 @@ const userInfo = {
   userName: 'User Show',
   avatarId: 1325235,
   avatarImage: null,
-  caption: 'call',
+  caption: 'WaitForBB',
   balance: 300,
 }
 
@@ -44,10 +44,10 @@ const randomUnique = (prev, min, max) => {
   }
   return number
 }
-const numberOfSeats = 8
-const numberOfCards = 2
+const numberOfSeats = 4
+const numberOfCards = 5
 const seatIds = Array(numberOfSeats).fill(0).reduce((prev) => {
-  const number = randomUnique(prev, 0, 7)
+  const number = randomUnique(prev, 0, numberOfSeats - 1)
   prev.push(number)
   return prev
 }, [])
@@ -94,6 +94,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         userInit(0)
         // eslint-disable-next-line @typescript-eslint/no-use-before-define
         chipsBet(0)
+        // dealCardsRef.current.dealCards(0, seatIds, points.numberOfCards, [{
+        //   seatId: seatIds[2],
+        //   userCards: ['3S', '4S']
+        // }])
       }, 0)
 
     }
@@ -101,12 +105,11 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
   // useMemo(() => points.initialize(8, 500), [])
 
-  const cardsDealPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
+  // const cardsDealPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
   const winnerRefs = useRef(null)
-  const winnerAnimationStarted = () => console.log('winner started')
-  const winnerAnimationFinished = () => console.log('winner finished')
-  const startAllAnimations = (time) => {
-    winnerRefs.current.start(
+
+  const winnerShow = (time) => {
+    winnerRefs.current.show(
       time,
       [
         { seatId: 1, profit: 1000 },
@@ -115,13 +118,15 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       ]
     )
   }
+  const winnerHide = (time) => {
+    winnerRefs.current.hide(time)
+  }
 
   const winnerReset = () => {
     winnerRefs.current.reset()
   }
 
   const spinner = (time, userPositionId, seconds) => {
-    playerImageRef.current.bump(time, userPositionId)
     spinnerRef.current && spinnerRef.current.show(time, userPositionId, seconds)
   }
 
@@ -319,25 +324,31 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="Winner"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => startAllAnimations(0)}
+                onPress={() => winnerShow(0)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="50%"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => startAllAnimations(1000)}
+                onPress={() => winnerShow(1000)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="null"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => startAllAnimations(null)}
+                onPress={() => winnerShow(null)}
                 containerStyle={styles.ButtonContainer}
               />
             </View>
-
+            <Button
+              title="Hide"
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              onPress={() => winnerHide(0)}
+              containerStyle={styles.ButtonContainer}
+            />
             <Button
               title="Reset"
               titleStyle={styles.TableButtonTitle}
@@ -351,17 +362,22 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'Deal Cards'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.dealCards(0, seatIds, points.numberOfCards, [{
-                  seatId: seatIds[1],
-                  userCards: ['3S', '4S']
-                }])}
+                onPress={() => dealCardsRef.current.dealCards(
+                  0,
+                  seatIds,
+                  points.numberOfCards,
+                  [{
+                    seatId: seatIds[1],
+                    userCards: ['3S', '4S']
+                  }])}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
+
               <Button
                 title={'50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.dealCards(1250, seatIds, points.numberOfCards, [{
+                onPress={() => dealCardsRef.current.dealCards(numberOfSeats * numberOfCards * 75 / 2, seatIds, points.numberOfCards, [{
                   seatId: seatIds[2],
                   userCards: ['3S', '4S']
                 }])}
@@ -538,7 +554,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="50%"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => chipsWin(500)}
+                onPress={() => chipsWin(250)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button

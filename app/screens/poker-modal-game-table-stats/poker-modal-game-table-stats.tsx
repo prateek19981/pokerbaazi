@@ -95,7 +95,9 @@ export const PokerModalGameTableStats: Component = observer(() => {
       }}
       showHeader={false}
       horizontal={true}
-      animationDuration={200}
+      slideDirection={'right'}
+      animationOffset={-200}
+      animationDuration={300}
       contentContainerStyle={styles.Container}
       animatedContainerStyle={styles.Container}
     >
