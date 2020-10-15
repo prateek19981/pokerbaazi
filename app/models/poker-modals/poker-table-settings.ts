@@ -12,6 +12,8 @@ export const PokerTableSettingsModel = types
   .props({
     raiseButtonsLabels: types.array(types.string),
     raiseLabel: 0,
+    minRaiseLabel: 0,
+    maxRaiseLabel: 0,
     preFlopLabels: types.optional(types.array(types.number), [2, 3, 6]),
     postFlopLabels: types.optional(types.array(types.number), [20, 50, 75]),
     raisestep: 1,
@@ -88,11 +90,18 @@ export const PokerTableSettingsModel = types
       const preset = self.table.flopValue
       if (preset === 'preFlop') {
         raiseStep = self.table.bigBlind
-        self.raiseLabel = Math.ceil(self.preFlopLabels[index] * raiseStep)
+        const value = Math.ceil(self.preFlopLabels[index] * raiseStep)
+        self.raiseLabel = (value > self.maxRaiseLabel || value < self.minRaiseLabel) ? self.raiseLabel : value
       } else {
         raiseStep = self.table.totalPotAmount
-        self.raiseLabel = Math.ceil((self.postFlopLabels[index] / 100) * raiseStep)
+        const value = Math.ceil((self.postFlopLabels[index] / 100) * raiseStep)
+        self.raiseLabel = (value > self.maxRaiseLabel || value < self.minRaiseLabel) ? self.raiseLabel : value
       }
+    }
+
+    const setRaiseLabelRange = (min, max) => {
+      self.minRaiseLabel = min
+      self.maxRaiseLabel = max
     }
 
     return {
@@ -104,5 +113,6 @@ export const PokerTableSettingsModel = types
       onSliderIncrease,
       onSliderDecrease,
       setRaiseValue,
+      setRaiseLabelRange
     }
   })

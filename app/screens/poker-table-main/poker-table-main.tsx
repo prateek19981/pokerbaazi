@@ -125,6 +125,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           ))}
         </Tab.Navigator>
       )}
+
       <TableNavigator/>
       <PokerModalBuyIn />
       <PokerModalOpponent />
