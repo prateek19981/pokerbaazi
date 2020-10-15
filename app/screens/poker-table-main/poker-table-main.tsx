@@ -18,6 +18,7 @@ import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
 
 import { PokerTableView } from './../poker-table-view/poker-table-view'
 import { PokerTableTabs } from './poker-table-tabs'
+import { TableNavigator } from '@navigation'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -29,7 +30,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const _visible = store.isAppReady && !store.PokerTables.areAllTablesReady
   const _animationDuration = !store.PokerTables.hasOpenTables ? 0 : 200
 
-  const toggleDrawer = () => navigation.dispatch(DrawerActions.toggleDrawer())
+  const toggleDrawer = () => {
+    store.PokerModals.setShowPokerDrawer(true)
+  }
+
   const toggleStats = () => store.PokerModals.setShowGameStats({ isVisible: true })
 
   const handleOpenTable = async table => {
@@ -115,7 +119,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           ))}
         </Tab.Navigator>
       )}
-
+      <TableNavigator/>
       <PokerModalBuyIn />
       <PokerModalOpponent />
       <PokerModalGameTableStats />

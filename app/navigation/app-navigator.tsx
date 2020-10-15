@@ -49,6 +49,7 @@ import {
   PokerModalTopup,
   PokerModalTourney,
   PokerModalTourneyBreak,
+  PokerTableMain,
   TourneySatelliteListing,
 } from '../screens'
 
@@ -107,7 +108,7 @@ export type RootParamList = {
   HomeTourneyBlindsModal: undefined
   HomeTourneyFilterModal: undefined
   HomeTourneyDetailsModal: undefined
-  TableNavigator: undefined
+  PokerTableMain: undefined
   PokerModalAddon: undefined
   PokerModalCommon: undefined
   PokerModalGameTableStats: undefined
@@ -212,7 +213,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="CashierTransferFunds" component={CashierTransferFunds} options={mainScreenConfig}/>
           <Stack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount} options={mainScreenConfig}/>
           <Stack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds} options={mainScreenConfig}/>
-          <Stack.Screen name="TableNavigator" component={TableNavigator} options={mainScreenConfig}/>
+          <Stack.Screen name="PokerTableMain" component={PokerTableMain} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalAddon" component={PokerModalAddon} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalCommon" component={PokerModalCommon} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalGameTableStats" component={PokerModalGameTableStats} options={mainScreenConfig}/>

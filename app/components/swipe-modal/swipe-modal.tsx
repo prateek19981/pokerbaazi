@@ -6,6 +6,8 @@ import { Device } from '@utils'
 import { colors } from '@theme'
 import { SwipeModalProps } from './swipe-modal.props'
 
+const SWIPE_DISTANCE_MINIMUM = 5
+
 export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   const {
     enableSwipe = true,
@@ -38,6 +40,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   const maxGestureValue = (horizontal ? Device.screenWidth : Device.screenHeight) / 2 - animationOffset
   const maxGestureAnimationValue = maxGestureValue < 0 ? 0 : isReversed ? -maxGestureValue : maxGestureValue
 
+  const containerRef = useRef(null)
   const gestureX = useRef(new Animated.Value(maxGestureAnimationValue)).current
   const gestureY = useRef(new Animated.Value(maxGestureAnimationValue)).current
 
@@ -102,6 +105,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   ).current
 
   const open = useCallback(() => {
+    containerRef.current && containerRef.current.setNativeProps({ opacity: 1 })
     onModalOpening && onModalOpening()
 
     if (inOutAnimation === 'none') {
@@ -133,6 +137,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     if (inOutAnimation === 'none') {
       animatedValue.setValue(0)
       onModalHide && onModalHide()
+      containerRef.current && containerRef.current.setNativeProps({ opacity: 0 })
     } else {
       let toValue
       let duration
@@ -155,6 +160,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
       }).start(() => {
         animatedValue.setValue(0)
         onModalHide && onModalHide()
+        containerRef.current && containerRef.current.setNativeProps({ opacity: 0 })
       })
     }
   }, [
@@ -178,7 +184,6 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     swipeDuration.x = swipeDuration.x > 250 ? 250 : swipeDuration.x
     swipeDuration.y = swipeDuration.y > 250 ? 250 : swipeDuration.y
 
-    // console.log('swipeDuration.current', maxGestureAnimationValue, swipeDuration, { translationY }, { velocityY })
     if (oldState === State.ACTIVE) {
       if (isReversed) {
         if (
@@ -192,7 +197,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
       } else {
         if (
           (horizontal && translationX > modalCloseGestureThreshhold) ||
-        (!horizontal && translationY > modalCloseGestureThreshhold)
+          (!horizontal && translationY > modalCloseGestureThreshhold)
         ) {
           close()
         } else {
@@ -213,20 +218,19 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   }, [close, isVisible, onModalClosing, onModalOpening, open])
 
   return (
-    <Animated.View style={[styles.Container, { opacity }]} pointerEvents={!isVisible ? 'none' : 'box-none'}>
+    <View ref={containerRef} style={styles.Container} pointerEvents={!isVisible ? 'none' : 'box-none'}>
       <TouchableWithoutFeedback onPress={onBackdropPress || null}>
-        <View style={[styles.ModalBackground, { backgroundColor: backdropColor }]} />
+        <Animated.View style={[styles.ModalBackground, { backgroundColor: backdropColor, opacity }]} />
       </TouchableWithoutFeedback>
       <View style={[styles.SubContainer, containerStyle]} pointerEvents={'box-none'}>
         <PanGestureHandler
+          // activeOffsetX={[-SWIPE_DISTANCE_MINIMUM, SWIPE_DISTANCE_MINIMUM]}
+          // failOffsetY={[-SWIPE_DISTANCE_MINIMUM, SWIPE_DISTANCE_MINIMUM]}
           onGestureEvent={isSlide && enableSwipe ? handleGestureEvent : null}
           onHandlerStateChange={isSlide && enableSwipe ? handleGestureStateChange : null}
         >
           <Animated.View
-            style={[
-              isSlide && { transform: [horizontal ? { translateX } : { translateY }] },
-              animatedContainerStyle,
-            ]}
+            style={[isSlide && { transform: [horizontal ? { translateX } : { translateY }] }, inOutAnimation === 'fade' && { opacity }, animatedContainerStyle]}
           >
             {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
             <Animated.View
@@ -252,6 +256,6 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
           </Animated.View>
         </PanGestureHandler>
       </View>
-    </Animated.View>
+    </View>
   )
 })

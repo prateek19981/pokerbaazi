@@ -123,7 +123,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const navigateToTableNavigator = (item) => {
     navigation.goBack()
     setTimeout(() => {
-      navigation.navigate('TableNavigator', {
+      navigation.navigate('PokerTableMain', {
         tableInfo: {
           id: item.id,
           roomId: item.roomId,
