@@ -32,7 +32,9 @@ function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentCl
     }
 
     const AnimatedWrapper = Animated.createAnimatedComponent(Wrapper)
+    // @ts-ignore
     return <AnimatedWrapper {...props} />
+
   })
 }
 
