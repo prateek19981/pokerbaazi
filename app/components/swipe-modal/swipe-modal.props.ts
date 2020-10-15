@@ -5,6 +5,7 @@ export interface SwipeModalProps {
    * Enable/disable swipe of modal.
    */
   enableSwipe?: boolean
+
   /**
    * In out animation of modal.
    */
@@ -20,7 +21,6 @@ export interface SwipeModalProps {
    */
   title?: string
 
-  isLoader?: boolean
   /**
    * Set modal visibility
    */
@@ -70,6 +70,7 @@ export interface SwipeModalProps {
    * Set container style.
    */
   containerStyle?: ViewStyle
+
   /**
    * Set animated container style.
    */
@@ -104,6 +105,4 @@ export interface SwipeModalProps {
    * Callback on modal opening and animaiton finished.
    */
   onModalShow?: () => void
-
-  isSpring?: boolean
 }
