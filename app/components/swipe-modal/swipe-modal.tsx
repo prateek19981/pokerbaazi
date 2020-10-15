@@ -67,8 +67,8 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
   } else {
     opacity = scale.interpolate(opacityInterpolationConfig)
   }
-  console.log('opacity', opacity)
 
+  console.log('', scale)
   const handleGestureEvent = useRef(
     Animated.event([{ nativeEvent: { translationX: gestureX, translationY: gestureY } }], { useNativeDriver: true }),
   ).current
@@ -111,9 +111,9 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
 
       if (inOutAnimation === 'slide') {
         toValue = maxGestureAnimationValue
-        duration = horizontal ? swipeDuration.x : swipeDuration.y || animationOutDuration || animationDuration
+        duration = (horizontal ? swipeDuration.x : swipeDuration.y) || animationOutDuration || animationDuration
       } else {
-        toValue = animationDuration
+        toValue = 0
         duration = animationOutDuration || animationDuration
       }
 
@@ -138,14 +138,14 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
     maxGestureAnimationValue,
     onModalHide,
     scale,
-    swipeDuration
+    swipeDuration,
   ])
 
   const handleGestureStateChange = ({
     nativeEvent: { oldState, translationX, translationY, velocityX, velocityY },
   }) => {
     swipeDuration.x = (maxGestureAnimationValue - translationX) / velocityX
-    swipeDuration.x = (maxGestureAnimationValue - translationY) / velocityY
+    swipeDuration.y = (maxGestureAnimationValue - translationY) / velocityY
 
     console.log('swipeDuration.current', swipeDuration)
     if (oldState === State.ACTIVE) {
