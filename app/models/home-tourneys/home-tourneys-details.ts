@@ -5,7 +5,7 @@ import { getGameVariant } from '../../utils/game'
 import { Alert } from 'react-native'
 
 const initialState = {
-  isLoading: false,
+  isLoading: true,
   description: '',
   prizeAmount: 0,
   reEntries: 0,
@@ -119,6 +119,7 @@ export const HomeTourneysDetailsModel = types
   }))
   .actions(self => ({
     setData: data => {
+      console.log('setData')
       data &&
         Object.keys(data).forEach(key => {
           self[key] = data[key]
@@ -146,6 +147,8 @@ export const HomeTourneysDetailsModel = types
     }
 
     const subscribe = flow(function*(tournamentId, serverId, gameType, serverUrl) {
+      self.isLoading = true
+
       tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
       const stakeDetailsListener = data => {
         self.setData(data)

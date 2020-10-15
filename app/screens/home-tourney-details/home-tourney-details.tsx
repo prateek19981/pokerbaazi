@@ -13,6 +13,8 @@ import Presets from './home-tourney-details.presets'
 
 import { colors, Icon } from '@theme'
 import { CardView, IconHeader, ScreenHeader } from '../../components'
+import { LoadProgress } from '../../components/load-progress/load-progress'
+
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 
 const satellitesIcon = require('./assets/satellites.png')
@@ -91,7 +93,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       case 4:
       case 11: {
         connector.once('observeTable', tableInfo => {
-          navigation.navigate('TableNavigator', { tableInfo })
+          navigation.navigate('PokerTableMain', { tableInfo })
         })
         MainTourneyDetails.joinMyTable(item.tournamentId, item.gameType)
         break
@@ -220,29 +222,34 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   return (
     <View style={styles.Container}>
       <ScreenHeader title={item.name} rightComponent={getRightComponent()} />
-      <View style={styles.NavigatorContainer}>
-        <Tab.Navigator
-          initialLayout={styles.InitialLayout}
-          lazy={false}
-          tabBarOptions={{
-            style: styles.TabBarStyle,
-            indicatorStyle: styles.IndicatorStyle,
-            showIcon: true,
-            activeTintColor: colors.palette.blue04,
-            inactiveTintColor: colors.palette.grey71,
-            labelStyle: styles.LabelStyle,
-            iconStyle: styles.NavigatorIconStyle,
-            pressColor: colors.palette.transparent,
-          }}
-        >
-          {tabs.map(({ icon, name, Screen }) => (
-            <Tab.Screen key={name} name={name} options={{ tabBarIcon: () => renderIcon(icon) }}>
-              {props => <Screen {...props} tourneyInfo={item} />}
-            </Tab.Screen>
-          ))}
-        </Tab.Navigator>
-      </View>
-      {renderFooter()}
+      {!MainTourneyDetails.isLoading ? (
+        <>
+          <View style={styles.NavigatorContainer}>
+
+            <Tab.Navigator
+              initialLayout={styles.InitialLayout}
+              lazy={false}
+              tabBarOptions={{
+                style: styles.TabBarStyle,
+                indicatorStyle: styles.IndicatorStyle,
+                showIcon: true,
+                activeTintColor: colors.palette.blue04,
+                inactiveTintColor: colors.palette.grey71,
+                labelStyle: styles.LabelStyle,
+                iconStyle: styles.NavigatorIconStyle,
+                pressColor: colors.palette.transparent,
+              }}
+            >
+              {tabs.map(({ icon, name, Screen }) => (
+                <Tab.Screen key={name} name={name} options={{ tabBarIcon: () => renderIcon(icon) }}>
+                  {props => <Screen {...props} tourneyInfo={item} />}
+                </Tab.Screen>
+              ))}
+            </Tab.Navigator>
+
+          </View>
+          {renderFooter()}
+        </>) : <LoadProgress/>}
       <PokerModalCommon showCommonPopup={regFeedback} />
     </View>
   )
