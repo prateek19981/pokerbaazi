@@ -119,7 +119,6 @@ export const HomeTourneysDetailsModel = types
   }))
   .actions(self => ({
     setData: data => {
-      console.log('setData')
       data &&
         Object.keys(data).forEach(key => {
           self[key] = data[key]
