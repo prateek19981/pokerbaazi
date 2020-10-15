@@ -108,11 +108,12 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         navigation.navigate('HomeTourneyDetailsModal', { item })
     }
   }
-  useEffect(() => {
-    return () => {
-      MainTourneyDetails.clearData()
-    }
-  }, [])
+
+  // useEffect(() => {
+  //   return () => {
+  //     MainTourneyDetails.clearData()
+  //   }
+  // }, [])
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
