@@ -11,6 +11,7 @@ import { observer } from 'mobx-react-lite'
 
 import { LobbyReconnectingLoader } from '@components'
 import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settings'
+import { PokerModalTheme } from './../poker-modal-theme/poker-modal-theme'
 import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
 import { PokerModalBuyIn } from './../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerModalOpponent } from './../poker-modal-opponent/poker-modal-opponent'
@@ -18,7 +19,7 @@ import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
 
 import { PokerTableView } from './../poker-table-view/poker-table-view'
 import { PokerTableTabs } from './poker-table-tabs'
-import { TableNavigator } from '@navigation'
+import { TableNavigator } from '../../navigation/table-navigator'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -130,6 +131,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       <PokerModalOpponent />
       <PokerModalGameTableStats />
       <PokerModalSettings />
+      <PokerModalTheme/>
       <PokerModalTopup />
     </View>
   )
