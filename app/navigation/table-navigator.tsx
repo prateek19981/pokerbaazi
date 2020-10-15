@@ -2,7 +2,7 @@ import React from 'react'
 import { Device } from '@utils'
 import { useStores } from '@models'
 
-import { PokerDrawer, PokerTableMain } from '../screens'
+import { PokerDrawer } from '../screens/poker-drawer/poker-drawer'
 import { observer } from 'mobx-react-lite'
 import { SwipeModal } from '@components'
 import { StyleSheet } from 'react-native'

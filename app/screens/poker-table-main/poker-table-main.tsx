@@ -19,7 +19,7 @@ import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
 
 import { PokerTableView } from './../poker-table-view/poker-table-view'
 import { PokerTableTabs } from './poker-table-tabs'
-import { TableNavigator } from '@navigation'
+import { TableNavigator } from '../../navigation/table-navigator'
 
 const Tab = createMaterialTopTabNavigator()
 
