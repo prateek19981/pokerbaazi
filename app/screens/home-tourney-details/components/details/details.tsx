@@ -132,7 +132,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
 
   return (
     <View style={styles.Container}>
-      {(isLoading || !isMount) && <LoadProgress />}
+      {/* {(isLoading || !isMount) && <LoadProgress />} */}
       {!isLoading && isMount && (
         <ScrollView>
           <View style={styles.ContentContainer}>
