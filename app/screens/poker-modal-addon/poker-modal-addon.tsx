@@ -7,7 +7,7 @@ import { SwipeModal } from '@components'
 import { observer } from 'mobx-react-lite'
 
 export const PokerModalAddon: Component<PokerModalAddonProps> = observer(props => {
-  const { visible, onCloseModal, balance = '24.52K', tableId } = props
+  const { visible, onCloseModal, balance = '24.52K' } = props
   const store = useStores()
   const authDetails = store.AuthDetails
   const table = store.PokerTables.getActiveTable()

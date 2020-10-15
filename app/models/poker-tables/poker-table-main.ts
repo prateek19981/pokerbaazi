@@ -26,7 +26,9 @@ const pokerTableMainActions = self => {
       tables.length && self.env.lobbyConnector.emit('openGameTables')
     }
     if (self.env.lobbyConnector.listeners('userOpenTableList').length === 0) {
-      self.env.lobbyConnector.once('userOpenTableList', autoLoadTables).on('userTourneyTableList', autoLoadTables)
+      self.env.lobbyConnector
+        .once('userOpenTableList', autoLoadTables)
+        .on('userTourneyTableList', autoLoadTables)
     }
   }
 
