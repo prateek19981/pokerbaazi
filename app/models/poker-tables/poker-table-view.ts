@@ -450,7 +450,7 @@ const pokerTableVolatile = self => ({
   isSeatInfoReceived: false,
   straddle: false,
   rit: false,
-  roomSpecs: {},
+  roomSpecs: { numberOfSeats: 0 },
   playerNotes: types.frozen(),
   smallBlind: 0,
   bigBlind: 0,
