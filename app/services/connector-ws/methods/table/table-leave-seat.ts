@@ -23,8 +23,6 @@ export function getUserLeaveSeatDetails(response) {
 
   return {
     seatId: response.tableIndex,
-    isSeated: false,
-    // isReserved: false,
   }
 }
 

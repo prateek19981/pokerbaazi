@@ -35,10 +35,6 @@ export interface PokerModalBountyProps {
   onCloseModal: () => void
 
   /**
-   * Table identifier to send request.
-   */
-  tableId: string
-  /**
    * User place.
    */
   place: number

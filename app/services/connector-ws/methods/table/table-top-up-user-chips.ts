@@ -17,12 +17,12 @@ async function topUpUserChips(this: TableConnector, roomId, topUpAmount, gameTyp
   await this._socket.emitAsync('request', request)
 }
 
-function getTopUpAvailability(response) {
+function getTopUpDetails(response) {
   if (!response) return {}
 
   return {
     addedChips: response.addedChip,
-    balance: response.currentTableAmount,
+    balance: response.balance,
     topUpMessage: response.message,
     seatId: Number(response.tableIndex),
   }
@@ -33,7 +33,7 @@ export default {
   triggerAction: 'TopupResponse',
   responseHandlers: [
     {
-      processMethod: getTopUpAvailability,
+      processMethod: getTopUpDetails,
       mobxEventName: 'topUpDetails',
     },
   ],
