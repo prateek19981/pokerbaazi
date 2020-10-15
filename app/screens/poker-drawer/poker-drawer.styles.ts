@@ -1,9 +1,12 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1,
+    // flex: 1,
+    paddingTop: Device.insetTop,
+    height: '100%',
     backgroundColor: colors.palette.green29,
   } as ViewStyle,
 

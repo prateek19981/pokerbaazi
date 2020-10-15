@@ -84,11 +84,10 @@ storiesOf('Poker Story', module).add('Swipe Modals', () => {
         isVisible={isVisibleVertical}
         title={'Vertical Animated'}
         onBackdropPress={toggleVerticalModal}
-        horizontal={false}
         slideDirection={'bottom'}
         onModalHide={onVerticalModalHide}
-        animationOffset={200}
-        inOutAnimation={'spring'}
+        animationOffset={0}
+        inOutAnimation={'slide'}
       >
         <View style={styles.Container} />
       </SwipeModal>
@@ -100,7 +99,7 @@ storiesOf('Poker Story', module).add('Swipe Modals', () => {
         horizontal={true}
         slideDirection={'left'}
         onModalHide={() => setVisibleHorizontal(false)}
-        animationOffset={100}
+        animationOffset={-200}
         showHeader={false}
       >
         <View style={styles.Container} />

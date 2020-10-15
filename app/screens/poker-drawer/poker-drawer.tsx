@@ -1,13 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { Device } from '@utils'
 
-import { PokerDrawerProps } from './poker-drawer.props'
 import { styles } from './poker-drawer.styles'
-// import Presets from './poker-drawer.presets'
 import { IconAvatar } from '../../components'
 import { CheckBox, Divider } from 'react-native-elements'
 import { colors, Icon } from '@theme'
@@ -24,8 +23,10 @@ const InitialStepAwayItems = {
   sitOutAll: { title: 'Sitout All Tables', type: 4 },
 }
 
+interface PokerDrawerProps {}
+
 export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(props => {
-  const { navigation } = props
+  const navigation = useNavigation()
   const store = useStores()
   const authDetails = store.AuthDetails
   const table = store.PokerTables.getActiveTable()
@@ -36,7 +37,7 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   const [itemsList, setActiveItems] = useState([])
   const [stepAwayItems, setStepAwayItems] = useState(InitialStepAwayItems)
   const initialRender = useRef(true)
-  const isDrawerOpen = useIsDrawerOpen()
+  const isDrawerOpen = store.PokerModals.showPokerDrawer
 
   useEffect(() => {
     !isDrawerOpen && isShowDropDown && triggerDropDown(false)
@@ -49,7 +50,7 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   }
 
   const onPressNavigateToScreen = (screen = null, params = {}) => {
-    navigation.closeDrawer()
+    store.PokerModals.setShowPokerDrawer(false)
     requestAnimationFrame(() => {
       if (screen && screen === 'goBack') {
         navigation.goBack()
@@ -61,7 +62,7 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   }
 
   const exitTableHandler = async () => {
-    navigation.closeDrawer()
+    store.PokerModals.setShowPokerDrawer(false)
     requestAnimationFrame(async () => {
       await store.PokerTables.exitTable()
       if (!store.PokerTables.hasOpenTables) navigation.navigate('LobbyNavigator')
@@ -70,21 +71,21 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   }
 
   const onThemeSettingsPress = () => {
-    navigation.closeDrawer()
+    store.PokerModals.setShowPokerDrawer(false)
     requestAnimationFrame(() => {
       store.PokerModals.setShowThemeSettings(true)
     })
   }
 
   const leaveSeatHandler = async () => {
-    navigation.closeDrawer()
+    store.PokerModals.setShowPokerDrawer(false)
     requestAnimationFrame(async () => {
       await table.leaveSeat()
     })
   }
 
   const onTableSettingsPress = () => {
-    navigation.closeDrawer()
+    store.PokerModals.setShowPokerDrawer(false)
     requestAnimationFrame(() => {
       store.PokerModals.setShowTableSettings(true)
       // showTableSettings && showTableSettings()
@@ -92,7 +93,7 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   }
 
   const onTopUpPress = () => {
-    navigation.closeDrawer()
+    store.PokerModals.setShowPokerDrawer(false)
     requestAnimationFrame(() => {
       store.PokerModals.setShowTopup(true)
     })
