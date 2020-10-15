@@ -747,7 +747,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
           return prev ? add(prev, animatedPot || 0) : animatedPot
         }, 0)
 
-        const offsetY = Animated.subtract(chipHeight + margin,Animated.multiply(
+        const offsetY = Animated.subtract(chipHeight + margin, Animated.multiply(
           notWinMove,
           (row % 3) * (chipHeight + margin)
         ))
