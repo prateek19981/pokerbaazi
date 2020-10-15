@@ -7,13 +7,16 @@ import { convertNumberToCommasKLC, Device, hash, isNumber, useAnimatedValue, use
 import AnimatedMath from 'react-native-animated-math'
 import images from './block-winner.images'
 
-const MIN_RANGE = 0
-const MAX_RANGE = 5000
-const START_RANGE = 200
-const END_RANGE = 4800
-const WINNING_ANIM_DURATION = 5000
-
 const DEFAULT_PARTICLE_COUNT = 10
+const WINNING_SHOW_DURATION = 5000
+const WINNING_HIDE_DURATION = 250
+const STEPS = {
+  START: 0,
+  PARTICLES_START: 1000,
+  PARTICLES_END: 2000,
+  END: WINNING_SHOW_DURATION
+}
+
 const random = (min, max) => Math.round(min - 0.5 + Math.random() * (max - min + 1))
 const uniq = (a, key) => {
   const seen = {}
@@ -41,8 +44,12 @@ function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentCl
 const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
 
 const Winner: React.FunctionComponent<any> = memo((props) => {
-  const { particleCount = DEFAULT_PARTICLE_COUNT, visible, amount, progress, point } = props
-  const timeline = useMemo(() => Animated.multiply(WINNING_ANIM_DURATION, Animated.multiply(progress, visible)), [progress, visible])
+  const { particleCount = DEFAULT_PARTICLE_COUNT, abort, visible, amount, progress, point } = props
+  const timeline = useMemo(() =>
+    Animated.multiply(
+      WINNING_SHOW_DURATION,
+      Animated.multiply(progress, Animated.multiply(visible, Animated.subtract(1, abort)))
+    ), [progress, visible])
   const {
     streaksTopRotate,
     streaksBottomRotate,
@@ -54,39 +61,39 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
     scale,
   } = useMemo(() => ({
     streaksTopRotate: timeline.interpolate({
-      inputRange: [MIN_RANGE, MAX_RANGE],
+      inputRange: [STEPS.START, STEPS.END],
       outputRange: ['0deg', '120deg'],
     }),
     streaksBottomRotate: timeline.interpolate({
-      inputRange: [MIN_RANGE, MAX_RANGE],
+      inputRange: [STEPS.START, STEPS.END],
       outputRange: ['0deg', '-45deg'],
     }),
     streaksTopScale: timeline.interpolate({
-      // inputRange: [MIN_RANGE, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.8, MAX_RANGE],
+      // inputRange: [STEPS.START, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.8, MAX_RANGE],
       // outputRange: [0, 1.25, 0.85, 1.15, 0.85, 0],
-      inputRange: [MIN_RANGE, MAX_RANGE * 0.5, MAX_RANGE],
+      inputRange: [STEPS.START, STEPS.END * 0.5, STEPS.END],
       outputRange: [0.65, 1.15, 0.65],
     }),
     streaksBottomScale: timeline.interpolate({
-      // inputRange: [MIN_RANGE, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.9, MAX_RANGE],
+      // inputRange: [STEPS.START, MAX_RANGE * 0.2, MAX_RANGE * 0.4, MAX_RANGE * 0.6, MAX_RANGE * 0.9, MAX_RANGE],
       // outputRange: [1, 0.9, 1.15, 1.1, 0.9, 1],
-      inputRange: [MIN_RANGE, MAX_RANGE * 0.5, MAX_RANGE],
-      outputRange: [0.65, 1, 0.65],
+      inputRange: [STEPS.START, STEPS.PARTICLES_START, STEPS.END * 0.9, STEPS.END],
+      outputRange: [0.65, 1, 1, 0.65],
     }),
     fadeIn: timeline.interpolate({
-      inputRange: [MIN_RANGE, START_RANGE, END_RANGE, MAX_RANGE],
+      inputRange: [STEPS.START, STEPS.PARTICLES_START, STEPS.END * 0.9, STEPS.END],
       outputRange: [0, 1, 1, 0],
     }),
     fadeInText: timeline.interpolate({
-      inputRange: [MIN_RANGE, START_RANGE, END_RANGE, WINNING_ANIM_DURATION],
+      inputRange: [STEPS.START, STEPS.PARTICLES_START, STEPS.END * 0.9, STEPS.END],
       outputRange: [0, 1, 1, 0],
     }),
     fadeInParticles: timeline.interpolate({
-      inputRange: [MIN_RANGE, START_RANGE, END_RANGE, MAX_RANGE],
-      outputRange: [0, 1, 1, 0],
+      inputRange: [STEPS.START, STEPS.PARTICLES_START, STEPS.PARTICLES_END],
+      outputRange: [0, 1, 0],
     }),
     scale: timeline.interpolate({
-      inputRange: [MIN_RANGE, START_RANGE, END_RANGE, MAX_RANGE],
+      inputRange: [STEPS.START, STEPS.END * 0.2, STEPS.END * 0.9, STEPS.END],
       outputRange: [0.7, 1, 1, 0.7],
     }),
   }), [timeline])
@@ -95,8 +102,8 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
     const result = []
     for (let i = 0; i < particleCount; i++) {
       const particleImage = images.stars[Math.floor(Math.random() * images.stars.length)]
-      const particleDelay = Math.random() * MAX_RANGE * 0.75
-      const particleInterval = random(MAX_RANGE * 0.25, MAX_RANGE)
+      const particleDelay = Math.random() * STEPS.PARTICLES_END * 0.75
+      const particleInterval = random(STEPS.PARTICLES_END * 0.25, STEPS.PARTICLES_END)
       const particleAngle = Math.PI * 2 * (i + 1) / particleCount // + Math.random() * Math.PI / 16 - Math.PI / 8
       const particleMinRadius = 30 // Math.random() * 20
       const particleMaxRadius = 40 + Math.random() * 35
@@ -107,7 +114,7 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
       const endX = Math.cos(particleAngle) * particleMaxRadius * Device.tableScale
       const endY = Math.sin(particleAngle) * particleMaxRadius * Device.tableScale
 
-      const particlePosition = Animated.modulo(Animated.diffClamp(Animated.subtract(timeline, particleDelay), MIN_RANGE, MAX_RANGE),
+      const particlePosition = Animated.modulo(Animated.diffClamp(Animated.subtract(timeline, particleDelay), STEPS.START, STEPS.PARTICLES_END),
         particleInterval)
       const particlePositionX = particlePosition.interpolate({
         inputRange: [0, particleInterval],
@@ -164,18 +171,18 @@ const Winner: React.FunctionComponent<any> = memo((props) => {
   const textAnimatedStyles = useMemo(() => {
     // Initial version with linear movement and a delay
     // const animatedValue = easing.outCubic(timeline.interpolate({
-    //   inputRange: [MIN_RANGE, MAX_RANGE],
+    //   inputRange: [STEPS.START, STEPS.END],
     //   outputRange: [0, 1, 1, 0],
     //   extrapolate: 'clamp',
     // }))
 
     const animatedValue = AnimatedMath.sin(timeline.interpolate({
 
-      inputRange: [MIN_RANGE, START_RANGE, END_RANGE, WINNING_ANIM_DURATION],
+      inputRange: [STEPS.START, STEPS.END * 0.2, STEPS.END * 0.9, WINNING_SHOW_DURATION],
       outputRange: [0, Math.PI / 2, Math.PI / 2, Math.PI],
 
       // Alternative version with a deleay
-      // inputRange: [MIN_RANGE, MAX_TIMELINE * 0.45, MAX_TIMELINE / 2, MAX_TIMELINE * 0.55, MAX_TIMELINE],
+      // inputRange: [STEPS.START, MAX_TIMELINE * 0.45, MAX_TIMELINE / 2, MAX_TIMELINE * 0.55, MAX_TIMELINE],
       // outputRange: [Math.PI / 8, Math.PI / 2, Math.PI / 2, Math.PI / 2, Math.PI * 7 / 8],
 
       extrapolate: 'clamp',
@@ -284,6 +291,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
     start: null
   }).current
 
+  const abort = useAnimatedValue(0)
   const progress = useAnimatedValue(0)
   const animationRequests = useRequestAnimationFrames()
   const metadata = useMemo(() => points.winner.map(
@@ -298,6 +306,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
 
   const reset = () => {
     progress.setValue(0)
+    abort.setValue(0)
     metadata.forEach((meta) => {
       if (meta.visible) {
         meta.visible.stopAnimation()
@@ -313,7 +322,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
     }
   }
 
-  const start = (time, winners) => {
+  const show = (time, winners) => {
     onStartAnimationStart && onStartAnimationStart()
     animations.start && reset()
 
@@ -327,17 +336,17 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
       }
     })
 
-    animationRequests.create('start', () => {
-      if (time < WINNING_ANIM_DURATION) {
-        time > 0 && progress.setValue(time / WINNING_ANIM_DURATION)
+    animationRequests.create('show', () => {
+      if (time < WINNING_SHOW_DURATION) {
+        time > 0 && progress.setValue(time / WINNING_SHOW_DURATION)
         animations.start = Animated.timing(progress, {
           toValue: 1,
-          duration: WINNING_ANIM_DURATION - time,
+          duration: WINNING_SHOW_DURATION - time,
           useNativeDriver: true
         })
         animations.start.start(({ finished }) => {
           animations.start = null
-          animationRequests.clear('start')
+          animationRequests.clear('show')
           onStartAnimationEnd && onStartAnimationEnd()
           finished && reset()
         })
@@ -345,11 +354,27 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(forwa
     })
   }
 
-  useImperativeHandle(ref, () => ({ start, reset }))
+  const hide = (time) => {
+    if (animations.start && time < WINNING_HIDE_DURATION) {
+      animationRequests.create('hide', () => {
+        time > 0 && abort.setValue(time / WINNING_SHOW_DURATION)
+        Animated.timing(abort, {
+          toValue: 1,
+          duration: WINNING_HIDE_DURATION - time,
+          useNativeDriver: true
+        }).start(({ finished }) => {
+          finished && reset()
+        })
+      })
+    }
+  }
+
+  useImperativeHandle(ref, () => ({ reset, show, hide }))
 
   const components = metadata.map((meta) => (
     <Winner
       key={meta.id}
+      abort={abort}
       point={meta.point}
       progress={progress}
       visible={meta.visible}
