@@ -5,17 +5,22 @@ export interface SwipeModalProps {
    * Enable/disable swipe of modal.
    */
   enableSwipe?: boolean
+
   /**
    * In out animation of modal.
    */
-  inOutAnimation?: 'slide' | 'fade'
+  inOutAnimation?: 'slide' | 'fade' | 'spring' | 'none'
+
+  /**
+   * Slide direction of modal.
+   */
+  slideDirection?: 'bottom' | 'right' | 'top' | 'left'
 
   /**
    * Header title of modal.
    */
   title?: string
 
-  isLoader?: boolean
   /**
    * Set modal visibility
    */
@@ -44,12 +49,12 @@ export interface SwipeModalProps {
   /**
    * Set open animation duration
    */
-  fadeInDuration?: number
+  animationInDuration?: number
 
   /**
    * Set close animation duration
    */
-  fadeOutDuration?: number
+  animationOutDuration?: number
 
   /**
    * Set gesture threshold for closing modal.
@@ -65,6 +70,7 @@ export interface SwipeModalProps {
    * Set container style.
    */
   containerStyle?: ViewStyle
+
   /**
    * Set animated container style.
    */
@@ -99,6 +105,4 @@ export interface SwipeModalProps {
    * Callback on modal opening and animaiton finished.
    */
   onModalShow?: () => void
-
-  isSpring?: boolean
 }

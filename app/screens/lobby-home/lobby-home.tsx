@@ -56,7 +56,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   useEffect(() => {
     if (authDetails.isLoggedIn) {
       store.lobbyConnector && store.lobbyConnector.once('openGameTables', () => {
-        navigation.navigate('TableNavigator')
+        navigation.navigate('PokerTableMain')
       })
     }
   }, [authDetails.isLoggedIn])

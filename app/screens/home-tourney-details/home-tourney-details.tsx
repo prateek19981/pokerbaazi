@@ -86,13 +86,18 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       getServerId(item.serverId),
       item.serverURL,
     )
-
     switch (status) {
       case 4:
-      case 11:
-      case 9: {
+      case 11: {
         connector.once('observeTable', tableInfo => {
           navigation.navigate('TableNavigator', { tableInfo })
+        })
+        MainTourneyDetails.joinMyTable(item.tournamentId, item.gameType)
+        break
+      }
+      case 9: {
+        connector.once('observeTable', tableInfo => {
+          navigation.navigate('PokerTableMain', { tableInfo })
         })
         MainTourneyDetails.observeTable()
         break
@@ -152,7 +157,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                 onPress={onButtonPress}
               >
                 <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
-                { status !== 5 && (<Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white}/>)}
+                {status !== 5 && <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />}
               </TouchableOpacity>
             </View>
           )}
@@ -190,22 +195,22 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       {
         name: 'Details',
         icon: gameCardsIcon,
-        component: Details,
+        Screen: Details,
       },
       {
         name: 'Entries',
         icon: userIcon,
-        component: Entries,
+        Screen: Entries,
       },
       {
         name: 'Prize',
         icon: gobletIcon,
-        component: Prize,
+        Screen: Prize,
       },
       {
         name: 'Tables',
         icon: tablesIcon,
-        component: Tables,
+        Screen: Tables,
       },
     ],
     [],
@@ -229,14 +234,10 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
             pressColor: colors.palette.transparent,
           }}
         >
-          {tabs.map(({ icon, ...el }) => (
-            <Tab.Screen
-              key={el.name}
-              options={{
-                tabBarIcon: () => renderIcon(icon),
-              }}
-              {...el}
-            />
+          {tabs.map(({ icon, name, Screen }) => (
+            <Tab.Screen key={name} name={name} options={{ tabBarIcon: () => renderIcon(icon) }}>
+              {props => <Screen {...props} tourneyInfo={item} />}
+            </Tab.Screen>
           ))}
         </Tab.Navigator>
       </View>
