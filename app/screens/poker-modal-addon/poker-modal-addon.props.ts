@@ -13,9 +13,4 @@ export interface PokerModalAddonProps {
    * Function to toggle visible state of modal.
    */
   onCloseModal: () => void
-
-  /**
-   * Table identifier to send request.
-   */
-  tableId: string
 }

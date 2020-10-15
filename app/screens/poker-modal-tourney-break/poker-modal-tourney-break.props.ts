@@ -24,8 +24,4 @@ export interface ModalTournamentBreakProps {
    */
   onCloseModal: () => void
 
-  /**
-   * Table identifier to send request.
-   */
-  tableId: string
 }

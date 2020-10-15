@@ -5,7 +5,6 @@ import { Welcome } from './views'
 import { useNavigation } from '@react-navigation/native'
 import { colors } from '../app/theme'
 import { StatusBar } from 'react-native'
-
 declare let module
 
 configure(() => require('./storybook-registry'), module)
@@ -14,7 +13,7 @@ getStorybookUI({
   port: 9001,
   host: 'localhost',
   onDeviceUI: false,
-  asyncStorage: require('react-native').AsyncStorage,
+  asyncStorage: require('@react-native-community/async-storage').default || require('react-native').AsyncStorage || null
 })
 
 const Stack = createStackNavigator()
