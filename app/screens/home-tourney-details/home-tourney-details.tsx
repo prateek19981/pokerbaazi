@@ -86,7 +86,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       getServerId(item.serverId),
       item.serverURL,
     )
-
     switch (status) {
       case 4:
       case 11: {

@@ -207,10 +207,11 @@ export const HomeTourneysDetailsModel = types
             gameId,
           })
         } else {
-          Alert.alert(maxPlayers ? 'Unfortunately, current app doesn\'t support 9-player tables' : 'No Table found!')
+          // TODO : Remove alert after the 8 table implementation at BE
+          Alert.alert('Information', maxPlayers ? 'Unfortunately, current app doesn\'t support 9-player tables' : 'No Table found!')
         }
       } else {
-        Alert.alert('No Table found!')
+        Alert.alert('Information', 'No Table found!')
       }
     })
 
@@ -229,7 +230,8 @@ export const HomeTourneysDetailsModel = types
           gameId,
         })
       } else {
-        Alert.alert(maxPlayers ? 'Unfortunately, current app doesn\'t support 9-player tables' : 'No Table found!')
+        // TODO : Remove alert after the 8 table implementation at BE
+        Alert.alert('Information', maxPlayers ? 'Unfortunately, current app doesn\'t support 9-player tables' : 'No Table found!')
       }
     })
 
