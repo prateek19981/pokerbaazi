@@ -40,14 +40,15 @@ const shadow = animatedValue => ({
 })
 
 const CardDeal: FunctionComponent<any> = memo(props => {
-  const { id, seat, visibleToggle, visibleCount, position, face, dealing, numberOfSeats, numberOfCards, cardNumber, highlightAll } = props
+  const { id, seat, visibleToggle, visibleCount, position, face, dealing, numberOfCards, cardNumber, highlightAll } = props
 
   const margins = 12.5 * Device.tableScale
   const center = ((margins * numberOfCards) / 2) + 16
   const start = 0.5
-
+  const modo = (a, n) => Animated.subtract(a, Animated.multiply(n, trunc(Animated.divide(a, n))))
   const anim = useMemo(() => {
-    const number = Animated.modulo(id, numberOfSeats)
+    const numberOfSeats = Animated.divide(visibleCount, numberOfCards)
+    const number = modo(id, numberOfSeats)
     const numberOfRounds = Animated.divide(visibleCount, numberOfSeats)
     const currentOfRounds = trunc(Animated.divide(id, numberOfSeats))
     const lengthOfRounds = Animated.divide(1, numberOfRounds)

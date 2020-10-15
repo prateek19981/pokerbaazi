@@ -44,10 +44,10 @@ const randomUnique = (prev, min, max) => {
   }
   return number
 }
-const numberOfSeats = 8
-const numberOfCards = 2
+const numberOfSeats = 4
+const numberOfCards = 5
 const seatIds = Array(numberOfSeats).fill(0).reduce((prev) => {
-  const number = randomUnique(prev, 0, 7)
+  const number = randomUnique(prev, 0, numberOfSeats - 1)
   prev.push(number)
   return prev
 }, [])
@@ -94,6 +94,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         userInit(0)
         // eslint-disable-next-line @typescript-eslint/no-use-before-define
         chipsBet(0)
+        dealCardsRef.current.dealCards(0, seatIds, points.numberOfCards, [{
+          seatId: seatIds[2],
+          userCards: ['3S', '4S']
+        }])
       }, 0)
 
     }
