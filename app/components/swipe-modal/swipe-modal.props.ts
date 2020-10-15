@@ -11,6 +11,11 @@ export interface SwipeModalProps {
   inOutAnimation?: 'slide' | 'fade' | 'spring' | 'none'
 
   /**
+   * Slide direction of modal.
+   */
+  slideDirection?: 'bottom' | 'right' | 'top' | 'left'
+
+  /**
    * Header title of modal.
    */
   title?: string

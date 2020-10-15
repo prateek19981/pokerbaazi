@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { StyleSheet, Text, View } from 'react-native'
@@ -36,15 +36,19 @@ storiesOf('Poker Story', module).add('Swipe Modals', () => {
   const toggleHorizontalModal = () => {
     setVisibleHorizontal(!isVisibleHorizontal)
   }
-  const toggleVerticalModal = () => {
+  const toggleVerticalModal = useCallback(() => {
     setVisibleVertical(!isVisibleVertical)
-  }
+  }, [isVisibleVertical])
   const toggleHorizontalReanimatedModal = () => {
     setVisibleHorizontalReanimated(!isVisibleHorizontalReanimated)
   }
   const toggleVerticalReanimatedModal = () => {
     setVisibleVerticalReanimated(!isVisibleVerticalReanimated)
   }
+
+  const onVerticalModalHide = useRef(() => {
+    setVisibleVertical(false)
+  }).current
 
   return (
     <Story>
@@ -81,8 +85,10 @@ storiesOf('Poker Story', module).add('Swipe Modals', () => {
         title={'Vertical Animated'}
         onBackdropPress={toggleVerticalModal}
         horizontal={false}
-        onModalHide={() => setVisibleVertical(false)}
+        slideDirection={'bottom'}
+        onModalHide={onVerticalModalHide}
         animationOffset={200}
+        inOutAnimation={'spring'}
       >
         <View style={styles.Container} />
       </SwipeModal>
@@ -92,6 +98,7 @@ storiesOf('Poker Story', module).add('Swipe Modals', () => {
         title={'Horizontal Animated'}
         onBackdropPress={toggleHorizontalModal}
         horizontal={true}
+        slideDirection={'left'}
         onModalHide={() => setVisibleHorizontal(false)}
         animationOffset={100}
         showHeader={false}
