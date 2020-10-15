@@ -87,7 +87,7 @@ storiesOf('Poker Story', module).add('Swipe Modals', () => {
         slideDirection={'bottom'}
         onModalHide={onVerticalModalHide}
         animationOffset={0}
-        inOutAnimation={'slide'}
+        inOutAnimation={'fade'}
       >
         <View style={styles.Container} />
       </SwipeModal>

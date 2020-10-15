@@ -230,7 +230,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(props => {
           onHandlerStateChange={isSlide && enableSwipe ? handleGestureStateChange : null}
         >
           <Animated.View
-            style={[isSlide && { transform: [horizontal ? { translateX } : { translateY }] }, animatedContainerStyle]}
+            style={[isSlide && { transform: [horizontal ? { translateX } : { translateY }] }, inOutAnimation === 'fade' && { opacity }, animatedContainerStyle]}
           >
             {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
             <Animated.View
