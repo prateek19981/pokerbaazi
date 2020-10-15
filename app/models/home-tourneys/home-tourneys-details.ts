@@ -189,8 +189,8 @@ export const HomeTourneysDetailsModel = types
       return unsubscribe
     })
 
-    const observeTable = flow(function*() {
-      const tables = self.tableList.filter(table => table.playerCount)
+    const observeTable = flow(function*(roomId?: string) {
+      const tables = self.tableList.filter(table => roomId ? (table.tableId === roomId) : table.playerCount)
       const table = tables[Math.floor(Math.random() * tables.length)]
       if (table) {
         const response = yield tourneyConnector.spectateTable(table.tableId, 2)

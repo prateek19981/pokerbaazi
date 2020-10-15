@@ -18,7 +18,9 @@ const alarmClockIcon = require('../../assets/alarm-clock.png')
 
 const buttonActiveOpacity = 0.6
 
-export interface DetailsScreenProps {}
+export interface DetailsScreenProps {
+  tourneyInfo: any
+}
 
 const getInFormat = value => [String(value).length === 1 ? `0${value}` : value]
 
