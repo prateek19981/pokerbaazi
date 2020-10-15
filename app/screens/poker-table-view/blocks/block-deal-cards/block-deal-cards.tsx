@@ -15,7 +15,7 @@ const HIGHLIGHT_DURATION = 150
 
 const trunc = (v) => Animated.subtract(v, Animated.modulo(v, 1))
 
-export const shadow = animatedValue => ({
+const shadow = animatedValue => ({
   shadowColor: colors.palette.shadowColor,
   shadowOpacity: animatedValue.interpolate({
     inputRange: [0, 1],
