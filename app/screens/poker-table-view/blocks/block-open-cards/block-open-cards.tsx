@@ -9,7 +9,7 @@ import React, {
   useRef,
   useState,
 } from 'react'
-
+import { colors } from '@theme'
 import { Animated, InteractionManager, Easing } from 'react-native'
 
 import Card from './components/card'
@@ -56,6 +56,29 @@ const getValue = (cardsLength) => {
   return value
 }
 
+const shadow = animatedValue => ({
+  shadowColor: colors.palette.shadowColor,
+  shadowOpacity: animatedValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0.25, 0.34],
+  }),
+  shadowRadius: animatedValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: [3.84, 6.27],
+  }),
+  shadowOffset: {
+    width: 0,
+    height: animatedValue.interpolate({
+      inputRange: [0, 1],
+      outputRange: [2, 5],
+    }),
+  },
+
+  elevation: animatedValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: [3, 10],
+  }),
+})
 export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forwardRef((props: OpenCardsProps, ref: Ref<OpenCardsRef>) => {
   const {
     onAnimationStart,
@@ -207,6 +230,29 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
     highlight,
     reset,
   }))
+
+  const getProgressValue = index => {
+    switch (index) {
+      case 4:
+        return animatedValue.interpolate({
+          inputRange: [steps.RIVER_POSITION, steps.RIVER],
+          outputRange: [0, 1],
+          extrapolate: 'clamp',
+        })
+      case 3:
+        return animatedValue.interpolate({
+          inputRange: [steps.TURN_POSITION, steps.TURN],
+          outputRange: [0, 1],
+          extrapolate: 'clamp',
+        })
+      default:
+        return animatedValue.interpolate({
+          inputRange: [steps.FLOP_POSITION, steps.FLOP],
+          outputRange: [0, 1],
+          extrapolate: 'clamp',
+        })
+    }
+  }
 
   const positionStyles = useMemo(() => {
     const getAnimatedValue = index => {
@@ -369,15 +415,24 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
       extrapolate: 'clamp',
     })
 
-    return cardsTemplate.map((el, index) => ({
-      opacity: multiply(getOpacity(index), reset),
-      transform: [
-        { translateX: multiply(resetX, x.initial) },
-        { translateX: multiply(getTranslateX(index), reset) },
-        { translateY: getTranslateY(index) },
-        { scale: multiply(getScale(index), reset) },
-      ],
-    }))
+    return cardsTemplate.map((el, index) => {
+      const animatedShadow = getProgressValue(index).interpolate({
+        inputRange: [0, 0.5, 1],
+        outputRange: [0, 1, 0],
+        extrapolate: 'clamp',
+      })
+
+      return {
+        opacity: multiply(getOpacity(index), reset),
+        transform: [
+          { translateX: multiply(resetX, x.initial) },
+          { translateX: multiply(getTranslateX(index), reset) },
+          { translateY: getTranslateY(index) },
+          { scale: multiply(getScale(index), reset) },
+        ],
+        ...shadow(animatedShadow)
+      }
+    })
   }, [animatedValueReset, cardsTemplate, animatedValue, marginX, x.firstCard, x.initial, y.initial, y.opened])
 
   const renderCardTemplate = (template, index) => {
@@ -402,30 +457,8 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
 
   const renderHighlightedItem = useCallback((index) => {
     const positionStyle = positionStyles[index]
-    const getAnimatedValue = index => {
-      switch (index) {
-        case 4:
-          return animatedValue.interpolate({
-            inputRange: [steps.RIVER_POSITION, steps.RIVER],
-            outputRange: [0, 1],
-            extrapolate: 'clamp',
-          })
-        case 3:
-          return animatedValue.interpolate({
-            inputRange: [steps.TURN_POSITION, steps.TURN],
-            outputRange: [0, 1],
-            extrapolate: 'clamp',
-          })
-        default:
-          return animatedValue.interpolate({
-            inputRange: [steps.FLOP_POSITION, steps.FLOP],
-            outputRange: [0, 1],
-            extrapolate: 'clamp',
-          })
-      }
-    }
 
-    const start = multiply(animatedHighlight, getAnimatedValue(index).interpolate({
+    const start = multiply(animatedHighlight, getProgressValue(index).interpolate({
       inputRange: [0.9, 1],
       outputRange: [0, 1],
       extrapolate: 'clamp',

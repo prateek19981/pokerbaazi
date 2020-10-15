@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Alert, StatusBar, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '@models'
@@ -29,6 +29,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const navigation = useNavigation()
   const _visible = store.isAppReady && !store.PokerTables.areAllTablesReady
   const _animationDuration = !store.PokerTables.hasOpenTables ? 0 : 200
+  const [isMounted, setMount] = useState(true)
 
   const toggleDrawer = () => {
     store.PokerModals.setShowPokerDrawer(true)
@@ -53,7 +54,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         navigation.navigate(table.id)
       })
     } else {
-      Alert.alert('No similar table found!')
+      Alert.alert('Information', 'No similar table found!')
     }
   }
 
@@ -67,13 +68,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     (async () => {
-      if (Object.keys(tableInfo).length) {
-        const table = await store.PokerTables.openTable(tableInfo)
-        // store.PokerTables.openTables.find(table => table.roomId === roomId)
-        if (table) handleOpenTable(table)
+      setMount(true)
+      if (isMounted) {
+        if (Object.keys(tableInfo).length) {
+          const table = await store.PokerTables.openTable(tableInfo)
+          // store.PokerTables.openTables.find(table => table.roomId === roomId)
+          if (table) handleOpenTable(table)
+        }
       }
     })()
     return () => {
+      setMount(false)
       if (store.PokerTables.activeTable) {
         store.PokerTables.activeTable.setShouldQueueEvents(true)
       }
