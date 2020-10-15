@@ -227,6 +227,8 @@ export const PokerModalTheme: Component = observer(() => {
         store.PokerModals.setShowThemeSettings(false)
       }}
       showHeader={false}
+      animationOffset={-300}
+      animationDuration={200}
       containerStyle={styles.Modal}
     >
       <View style={styles.Container}>
