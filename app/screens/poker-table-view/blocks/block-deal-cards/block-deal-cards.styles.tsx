@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
     left: Device.tableWidth / 2 - cardWidth / 2 - 2,
-    top: Device.tableHeight / 2 - cardHeight / 2,
+    top: Device.tableHeight / 2 - cardHeight / 2 - 2,
     zIndex: 5,
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
