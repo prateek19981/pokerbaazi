@@ -127,8 +127,7 @@ export const PokerModalBuyIn: Component = observer(() => {
       onBackdropPress={isVisible && closeModal}
       onModalHide={isVisible && closeModal}
       showHeader={false}
-      animationOffset={-200}
-      animationDuration={200}
+      animationOffset={-100}
       containerStyle={{ justifyContent: 'flex-end' }}
     >
       <View style={styles.Container}>

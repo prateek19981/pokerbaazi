@@ -177,12 +177,11 @@ export const PokerModalOpponent: Component = observer(() => {
     <SwipeModal
       isVisible={inputPopup}
       onBackdropPress={() => setInputPopup(false)}
-      onModalHide={() => setInputPopup(false)}
+      // onModalHide={() => setInputPopup(false)}
       showHeader={false}
       enableSwipe={false}
       inOutAnimation={'fade'}
-      animationInDuration={75}
-      animationOutDuration={75}
+      animationDuration={75}
     >
       <View style={styles.NotesInputContainer}>
         <View style={styles.NotesHeader}>
@@ -247,8 +246,6 @@ export const PokerModalOpponent: Component = observer(() => {
   return inputPopup !== true ? (
     <SwipeModal
       isVisible={isVisible}
-      // animationOffset={400} // Getting negative travel distance, and thus modal is not visible at all
-      animationDuration={400}
       onBackdropPress={() => {
         store.PokerModals.setHideOpponentModal({ isVisible: false })
       }}
@@ -257,8 +254,7 @@ export const PokerModalOpponent: Component = observer(() => {
       }}
       showHeader={false}
       inOutAnimation={'fade'}
-      animationInDuration={75}
-      animationOutDuration={75}
+      animationDuration={75}
     >
       <View style={styles.Container}>
         <View style={styles.UserDetailContainer}>

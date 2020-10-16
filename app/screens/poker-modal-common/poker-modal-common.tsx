@@ -23,8 +23,7 @@ const PokerModal: Component<ModalCommonProps> = observer(props => {
       onModalHide={onCloseModal}
       showHeader={false}
       inOutAnimation={'fade'}
-      animationInDuration={75}
-      animationOutDuration={75}
+      animationDuration={75}
     >
       <View style={styles.Container}>
         <Text style={styles.HeaderText}>{header}</Text>
