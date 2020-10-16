@@ -1,5 +1,5 @@
 import React, { useMemo, useRef } from 'react'
-import { Animated } from 'react-native'
+import { Animated, View } from 'react-native'
 
 import { getTransXValue, getY, translateZ } from '@utils'
 
@@ -31,6 +31,7 @@ function CardRiver({
   width,
   scaleRatio = 1,
   animatedValue = new Value(0),
+  shadow,
   style,
   ...props
 }) {
@@ -212,6 +213,7 @@ function CardRiver({
   return (
     <Animated.View
       style={[
+        shadow,
         styles.card,
         size,
         style,
@@ -230,9 +232,11 @@ function CardRiver({
           { width: sideWidth.small * 3 },
           { transform: backLargeTransform },
         ]}>
+
         <IconCard
           style={size}
         />
+
         <ShadowInside
           {...size}
           width={sideWidth.small * 3}
@@ -295,6 +299,7 @@ function CardRiver({
           scaleRatio={scaleRatio}
         />
       </Animated.View>
+      
     </Animated.View>
   )
 }

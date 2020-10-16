@@ -12,14 +12,6 @@ export const styles = StyleSheet.create({
     left: Device.tableWidth / 2 - cardWidth / 2 - 2,
     top: Device.tableHeight / 2 - cardHeight / 2 - 2,
     zIndex: 5,
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
-    shadowOpacity: 0.22,
-    shadowRadius: 2.22,
-    elevation: 3,
   } as ViewStyle,
 
   Highlight: {
@@ -36,7 +28,22 @@ export const styles = StyleSheet.create({
     width: cardWidth,
     aspectRatio: cardWidth / cardHeight,
     borderWidth: 1.5 * Device.tableScale,
-    elevation: 24,
+  } as ViewStyle,
+
+  Shadow: {
+    height: cardHeight,
+    width: cardWidth,
+    aspectRatio: cardWidth / cardHeight,
+    backgroundColor: colors.palette.white,
+    borderRadius: 5 * Device.tableScale,
+    elevation: 5,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
   } as ViewStyle,
 
 })
