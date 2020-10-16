@@ -98,7 +98,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         //   seatId: seatIds[2],
         //   userCards: ['3S', '4S']
         // }])
-        // cardsBetRef.current.open(1250, cardsArr.slice(0, 4))
+        cardsBetRef.current.open(1250, cardsArr.slice(0, 5))
       }, 0)
 
     }
