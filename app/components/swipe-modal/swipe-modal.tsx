@@ -17,7 +17,7 @@ import { SwipeModalProps } from './swipe-modal.props'
 
 const SWIPE_DISTANCE_MINIMUM = 5
 
-export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(forwardRef((props, ref) => {
+export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   const {
     enableSwipe = true,
     inOutAnimation = 'slide',

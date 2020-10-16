@@ -1,4 +1,5 @@
 import { ViewStyle } from 'react-native'
+import { ReactNode, ReactNodeArray } from 'react'
 
 export interface SwipeModalProps {
   /**
@@ -105,4 +106,9 @@ export interface SwipeModalProps {
    * Callback on modal opening and animaiton finished.
    */
   onModalShow?: () => void
+
+  /**
+   * Swipe modal children
+   */
+  children?: ReactNodeArray | ReactNode
 }
