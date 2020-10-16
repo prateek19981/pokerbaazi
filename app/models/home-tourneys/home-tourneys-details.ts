@@ -126,7 +126,7 @@ export const HomeTourneysDetailsModel = types
 
       self.isRegistered = self.isUserRegistered
       self.isLoading = false
-      console.log('tableList', JSON.stringify(self.tableList))
+
     },
     setRegStatus(data) {
       self.isRegistered = data.isRegistered
