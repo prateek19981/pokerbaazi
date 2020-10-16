@@ -20,6 +20,7 @@ function CardTurn({
   perspective = 1000,
   animatedValue = new Value(0),
   style,
+  shadow,
   ...props
 }) {
   const _animatedValue = useRef(animatedValue).current
@@ -69,13 +70,13 @@ function CardTurn({
 
   return (
     <Animated.View style={[styles.card, size, style]}>
-      <Animated.View style={[styles.back, { transform: faceTransform }]}>
+      <Animated.View style={[styles.back, shadow, { transform: faceTransform }]}>
         <IconCard style={size} />
         <Animated.View
           style={[styles.shadow, { opacity, borderRadius: size.radius }]}/>
       </Animated.View>
 
-      <Animated.View style={[styles.face, { transform: backTransform }]}>
+      <Animated.View style={[styles.face, shadow, { transform: backTransform }]}>
         <IconCard
           style={size}
           {...props}

@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { forwardRef, FunctionComponent, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Easing, InteractionManager } from 'react-native'
+import { Animated, Easing, InteractionManager, View } from 'react-native'
 import { IconCard } from '@components'
 import { DealCardsProps } from './block-deal-cards.props'
 import { styles } from './block-deal-cards.styles'
@@ -15,30 +15,6 @@ const HIGHLIGHT_DURATION = 150
 
 const trunc = (v) => Animated.subtract(v, Animated.modulo(v, 1))
 const modo = (a, n) => Animated.subtract(a, Animated.multiply(n, trunc(Animated.divide(a, n))))
-
-const shadow = animatedValue => ({
-  shadowColor: colors.palette.shadowColor,
-  shadowOpacity: animatedValue.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0.25, 0.34],
-  }),
-  shadowRadius: animatedValue.interpolate({
-    inputRange: [0, 1],
-    outputRange: [3.84, 6.27],
-  }),
-  shadowOffset: {
-    width: 0,
-    height: animatedValue.interpolate({
-      inputRange: [0, 1],
-      outputRange: [2, 5],
-    }),
-  },
-
-  elevation: animatedValue.interpolate({
-    inputRange: [0, 1],
-    outputRange: [3, 10],
-  }),
-})
 
 const CardDeal: FunctionComponent<any> = memo(props => {
   const { id, seat, visibleToggle, visibleCount, position, face, dealing, numberOfCards, cardNumber, highlightAll } = props
@@ -147,8 +123,10 @@ const CardDeal: FunctionComponent<any> = memo(props => {
   return (
     <>
       <Animated.View style={[styles.Container, styles.Highlight, anim.highlight]} />
-      <Animated.View style={[styles.Container, anim.card, shadow(anim.shadow)]}>
-        <IconCard style={styles.Card} card={face || 'BK'} />
+      <Animated.View style={[styles.Container, anim.card]}>
+        <View style={styles.Shadow}>
+          <IconCard style={styles.Card} card={face || 'BK'} />
+        </View>
       </Animated.View>
     </>
   )

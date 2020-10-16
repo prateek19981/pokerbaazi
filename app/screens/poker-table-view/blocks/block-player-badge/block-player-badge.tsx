@@ -289,20 +289,24 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const turn = (time, seatId, turn, previous = true) => {
+  const turn = (time, seatId, turnName, previous = true) => {
     const meta = metadata[seatId]
-    // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    previous && turnHide(time, seatId)
+
+    previous && metadata.forEach((meta, id) => {
+      if (!['allin', 'fold', 'none'].includes(meta.turn)) {
+        turn(time, id, 'none', false)
+      }
+    })
 
     if (meta) {
-      if (meta.turn === turn) {
+      if (meta.turn === turnName) {
         return
       }
-      const current = meta.turns[turn]
+      const current = meta.turns[turnName]
       const prev = meta.turns[meta.turn]
-      meta.turn = turn
+      meta.turn = turnName
 
-      if (time < DURATION_TURN_SHOW) {
+      if (isNumber(time) && time < DURATION_TURN_SHOW) {
         onTurnAnimationStart && onTurnAnimationStart()
         if (time > 0) {
           current && current.setValue(time / DURATION_TURN_SHOW)
@@ -334,16 +338,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       }
     }
   }
-  const turnHide = (time, seatId) => {
-    const prevSeat = metadata[prevSeatId.current]
-    if (prevSeat &&
-      seatId !== prevSeatId.current &&
-      prevSeat.turn !== 'allin' &&
-      prevSeat.turn !== 'fold') {
-      turn(time, prevSeatId.current, 'none', false)
-    }
-    prevSeatId.current = seatId
-  }
+
   const resetAction = () => {
     metadata.forEach((_, seatId) => {
       turn(null, seatId, 'none')

@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing, InteractionManager, Text } from 'react-native'
 
-import { convertNumberToCommasKLC, interpolate, isNumber, useRequestAnimationFrames } from '@utils'
+import { convertNumberToCommasKLC, Device, interpolate, isNumber, useRequestAnimationFrames } from '@utils'
 import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
 import { IconChip, IconChipTypes } from '@components'
 
@@ -34,7 +34,7 @@ const { add, Value } = Animated
 const maxSectionStacks = 7
 const maxRowStacks = 3
 
-const margin = 4
+const margin = 4 * Device.tableScale
 const horizontalMargin = 12
 
 const getPotInfo = i => {
@@ -334,7 +334,6 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
     const userAnimatedPoints = points.playerChips
     const bankAnimatedPoint = points.bank
-    const potsAnimatedPoints = points.pots
 
     const animations = useRef({
       bet: null,
@@ -747,10 +746,10 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
           return prev ? add(prev, animatedPot || 0) : animatedPot
         }, 0)
 
-        const offsetY = Animated.multiply(
+        const offsetY = Animated.subtract(chipHeight + margin, Animated.multiply(
           notWinMove,
           (row % 3) * (chipHeight + margin)
-        )
+        ))
 
         const offsetX = Animated.multiply(notWinMove,
           add(
@@ -788,9 +787,8 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
             outputRange: [0, 1, 0],
             extrapolate: 'clamp',
           })
-
           const translateX = add(bankAnimatedPoint.x, Animated.multiply(move, Animated.subtract(meta.seat.x, bankAnimatedPoint.x)))
-          const translateY = add(bankAnimatedPoint.y, Animated.multiply(move, Animated.subtract(meta.seat.y, bankAnimatedPoint.y)))
+          const translateY = Animated.add(add(bankAnimatedPoint.y, Animated.multiply(move, Animated.subtract(meta.seat.y, bankAnimatedPoint.y))), chipHeight + margin)
 
           return (
             <IconChip

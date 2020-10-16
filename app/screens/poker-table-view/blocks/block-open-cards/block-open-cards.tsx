@@ -30,7 +30,7 @@ const _pointInitial = {
 }
 
 const _pointOpened = {
-  y: center.y - 20,
+  y: center.y - 14,
   x: center.x,
 }
 
@@ -60,23 +60,23 @@ const shadow = animatedValue => ({
   shadowColor: colors.palette.shadowColor,
   shadowOpacity: animatedValue.interpolate({
     inputRange: [0, 1],
-    outputRange: [0.25, 0.34],
+    outputRange: [0.34, 0.58],
   }),
   shadowRadius: animatedValue.interpolate({
     inputRange: [0, 1],
-    outputRange: [3.84, 6.27],
+    outputRange: [6.27, 16.00],
   }),
   shadowOffset: {
     width: 0,
     height: animatedValue.interpolate({
       inputRange: [0, 1],
-      outputRange: [2, 5],
+      outputRange: [5, 12],
     }),
   },
 
   elevation: animatedValue.interpolate({
     inputRange: [0, 1],
-    outputRange: [3, 10],
+    outputRange: [10, 24],
   }),
 })
 export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forwardRef((props: OpenCardsProps, ref: Ref<OpenCardsRef>) => {
@@ -421,16 +421,23 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
         outputRange: [0, 1, 0],
         extrapolate: 'clamp',
       })
+      const translateX = getTranslateX(index)
+      const offsetX = index >= 4 ? multiply(size.width / 4, resetX) : 0
 
       return {
-        opacity: multiply(getOpacity(index), reset),
-        transform: [
-          { translateX: multiply(resetX, x.initial) },
-          { translateX: multiply(getTranslateX(index), reset) },
-          { translateY: getTranslateY(index) },
-          { scale: multiply(getScale(index), reset) },
-        ],
-        ...shadow(animatedShadow)
+        card: {
+          opacity: multiply(getOpacity(index), reset),
+          transform: [
+            { translateX: multiply(resetX, x.initial) },
+            { translateX: Animated.add(multiply(translateX, reset), offsetX) },
+            { translateY: getTranslateY(index) },
+            { scale: multiply(getScale(index), reset) },
+          ],
+        },
+        shadow: {
+          backgroundColor: 'transparent',
+          ...shadow(animatedShadow)
+        }
       }
     })
   }, [animatedValueReset, cardsTemplate, animatedValue, marginX, x.firstCard, x.initial, y.initial, y.opened])
@@ -450,7 +457,8 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
         perspective={perspective}
         translateZValue={distanceToTable}
         animatedValue={animatedValue}
-        style={style}
+        style={style.card}
+        shadow={style.shadow}
       />
     )
   }

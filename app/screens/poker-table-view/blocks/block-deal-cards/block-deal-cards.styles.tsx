@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
     left: Device.tableWidth / 2 - cardWidth / 2 - 2,
-    top: Device.tableHeight / 2 - cardHeight / 2,
+    top: Device.tableHeight / 2 - cardHeight / 2 - 2,
     zIndex: 5,
   } as ViewStyle,
 
@@ -27,7 +27,23 @@ export const styles = StyleSheet.create({
     height: cardHeight,
     width: cardWidth,
     aspectRatio: cardWidth / cardHeight,
-    borderWidth: 1.5 * Device.tableScale
+    borderWidth: 1.5 * Device.tableScale,
+  } as ViewStyle,
+
+  Shadow: {
+    height: cardHeight,
+    width: cardWidth,
+    aspectRatio: cardWidth / cardHeight,
+    backgroundColor: colors.palette.white,
+    borderRadius: 5 * Device.tableScale,
+    elevation: 5,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
   } as ViewStyle,
 
 })
