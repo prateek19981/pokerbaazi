@@ -299,7 +299,7 @@ function CardRiver({
           scaleRatio={scaleRatio}
         />
       </Animated.View>
-      
+
     </Animated.View>
   )
 }
