@@ -44,10 +44,10 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
     const [skip, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]
     const minStake = convertNumberToCommasKLC(item.minStake, true, false, true)
     const maxStake = convertNumberToCommasKLC(item.maxStake, true, false, true)
-
+    const isEmptyTable = item.status === 0
     return (
       <View style={styles.ItemContainer}>
-        <CardView isTouchable={true} style={styles.ItemContentContainer} onPress={() => onTablePress(item)}>
+        <CardView isTouchable={!isEmptyTable} style={[styles.ItemContentContainer, { opacity: isEmptyTable ? 0.6 : 1 }]} onPress={() => onTablePress(item)}>
           <View style={styles.FirstItemOfRow}>
             <TableNumbericon style={styles.FirstItemOfRowIcon} />
             <Text style={styles.FirstItemOfRowText}>No. {tableNumber}</Text>
