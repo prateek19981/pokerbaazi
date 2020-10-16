@@ -181,8 +181,8 @@ export const PokerModalOpponent: Component = observer(() => {
       showHeader={false}
       enableSwipe={false}
       inOutAnimation={'fade'}
-      animationInDuration={300}
-      animationOutDuration={300}
+      animationInDuration={75}
+      animationOutDuration={75}
     >
       <View style={styles.NotesInputContainer}>
         <View style={styles.NotesHeader}>
@@ -257,8 +257,8 @@ export const PokerModalOpponent: Component = observer(() => {
       }}
       showHeader={false}
       inOutAnimation={'fade'}
-      animationInDuration={300}
-      animationOutDuration={300}
+      animationInDuration={75}
+      animationOutDuration={75}
     >
       <View style={styles.Container}>
         <View style={styles.UserDetailContainer}>

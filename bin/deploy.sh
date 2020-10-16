@@ -137,3 +137,13 @@ function GetPort() {
 function GetBranch() {
     echo $(git branch | sed -n -e 's/^\* \(.*\)/\1/p')
 }
+
+ 
+
+function throwErrorsBuild () {
+    if (! $1)
+    then
+        echo "Build not successful"
+        exit 3
+    fi
+}

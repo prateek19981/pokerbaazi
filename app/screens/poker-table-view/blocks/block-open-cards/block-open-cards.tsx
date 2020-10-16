@@ -30,7 +30,7 @@ const _pointInitial = {
 }
 
 const _pointOpened = {
-  y: center.y - 20,
+  y: center.y - 14,
   x: center.x,
 }
 

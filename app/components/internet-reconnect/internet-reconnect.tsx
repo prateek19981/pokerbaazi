@@ -24,7 +24,6 @@ const LobbyReconnecting: React.FunctionComponent<LobbyReconnectingLoaderProps> =
       onBackdropPress={onPress}
       onModalShow={onLoaderShow}
       onModalHide={onPress}
-      isLoader={ true}
       animationDuration={animationDuration}
       showHeader={false}
       enableSwipe={false}

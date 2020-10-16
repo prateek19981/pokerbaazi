@@ -45,7 +45,7 @@ const randomUnique = (prev, min, max) => {
   return number
 }
 const numberOfSeats = 4
-const numberOfCards = 5
+const numberOfCards = 2
 const seatIds = Array(numberOfSeats).fill(0).reduce((prev) => {
   const number = randomUnique(prev, 0, numberOfSeats - 1)
   prev.push(number)
@@ -98,6 +98,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         //   seatId: seatIds[2],
         //   userCards: ['3S', '4S']
         // }])
+        // cardsBetRef.current.open(1250, cardsArr.slice(0, 4))
       }, 0)
 
     }
