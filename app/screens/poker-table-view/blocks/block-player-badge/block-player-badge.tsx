@@ -289,18 +289,14 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const turn = (time, seatId, turnName) => {
+  const turn = (time, seatId, turnName, previous = true) => {
     const meta = metadata[seatId]
-    const prevSeat = metadata[prevSeatId.current]
 
-    if (prevSeat &&
-      seatId !== prevSeatId.current &&
-      prevSeat.turn !== 'allin' &&
-      prevSeat.turn !== 'fold' &&
-      prevSeat.turn !== 'none'
-    ) {
-      turn(time, prevSeatId.current, 'none')
-    }
+    previous && metadata.forEach((meta, id) => {
+      if (!['allin', 'fold', 'none'].includes(meta.turn)) {
+        turn(time, id, 'none', false)
+      }
+    })
 
     if (meta) {
       if (meta.turn === turnName) {
@@ -341,8 +337,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         prev && prev.setValue(0)
       }
     }
-
-    prevSeatId.current = seatId
   }
 
   const resetAction = () => {
