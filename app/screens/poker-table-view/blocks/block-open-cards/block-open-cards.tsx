@@ -422,13 +422,13 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
         extrapolate: 'clamp',
       })
       const translateX = getTranslateX(index)
-      const offset = index >= 4 ? multiply(size.width / 4, resetX) : 0
+      const offsetX = index >= 4 ? multiply(size.width / 4, resetX) : 0
 
       return {
         opacity: multiply(getOpacity(index), reset),
         transform: [
           { translateX: multiply(resetX, x.initial) },
-          { translateX: Animated.add(multiply(translateX, reset), offset) },
+          { translateX: Animated.add(multiply(translateX, reset), offsetX) },
           { translateY: getTranslateY(index) },
           { scale: multiply(getScale(index), reset) },
         ],
