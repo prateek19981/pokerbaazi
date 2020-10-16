@@ -28,7 +28,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     animationOffset = 0,
     animationInDuration,
     animationOutDuration,
-    animationDuration = 500,
+    animationDuration = 250,
     showHeader = true,
     backdropColor = colors.palette.black90,
     modalCloseGestureThreshhold = 0,
@@ -123,6 +123,19 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
       if (inOutAnimation === 'none') {
         animatedValue.setValue(1)
         onModalShow && onModalShow()
+      } else if (isSlide) {
+        Animated.spring(horizontal ? gestureX : gestureY, {
+          toValue: 0,
+          useNativeDriver: true,
+          stiffness: 1000,
+          damping: 500,
+          mass: 3,
+          overshootClamping: true,
+          restDisplacementThreshold: 0.01,
+          restSpeedThreshold: 0.01,
+        }).start(() => {
+          onModalShow && onModalShow()
+        })
       } else if (isSpring) {
         Animated.spring(animatedValue, {
           toValue: 1,
@@ -132,8 +145,8 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
           onModalShow && onModalShow()
         })
       } else {
-        Animated.timing(isSlide ? (horizontal ? gestureX : gestureY) : animatedValue, {
-          toValue: isSlide ? 0 : 1,
+        Animated.timing(animatedValue, {
+          toValue: 1,
           duration: animationInDuration || animationDuration,
           easing: Easing.inOut(Easing.ease),
           useNativeDriver: true,
@@ -242,7 +255,11 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
           onHandlerStateChange={isSlide && enableSwipe ? handleGestureStateChange : null}
         >
           <Animated.View
-            style={[isSlide && { transform: [horizontal ? { translateX } : { translateY }] }, inOutAnimation === 'fade' && { opacity }, animatedContainerStyle]}
+            style={[
+              isSlide && { transform: [horizontal ? { translateX } : { translateY }] },
+              inOutAnimation === 'fade' && { opacity },
+              animatedContainerStyle,
+            ]}
           >
             {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
             <Animated.View
