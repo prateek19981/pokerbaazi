@@ -38,8 +38,9 @@ export const NotesInput = memo(
         inOutAnimation={'fade'}
         animationInDuration={75}
         animationOutDuration={75}
+        tag={'PokerModalOpponent NotesInput'}
       >
-        {console.log('PokerModalOpponent Render ***********>')}
+        {console.log('PokerModalOpponent NotesInput Render')}
         <View style={styles.NotesInputContainer}>
           <View style={styles.NotesHeader}>
             <TextInput ref={userNameRef} style={styles.UserDetailText} />

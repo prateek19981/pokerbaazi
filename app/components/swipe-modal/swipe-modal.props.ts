@@ -111,4 +111,9 @@ export interface SwipeModalProps {
    * Swipe modal children
    */
   children?: ReactNodeArray | ReactNode
+
+  /**
+   * Swipe modal tag
+   */
+  tag?: string
 }

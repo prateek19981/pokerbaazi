@@ -2,14 +2,8 @@ import { RefObject } from 'react'
 
 export interface ModalCommonProps {
   /**
-   * Array of buttons.
+   * Common popup object
    */
-  showButtons?: Array<string>
-
-  /**
-   * Function for text and button handler with label.
-   */
-  // showCommonPopup: RefObject<{ buttons: { label: string; handler: () => void }[]; header: string; description: string }>
   showCommonPopup: any
 
   /**
@@ -18,8 +12,7 @@ export interface ModalCommonProps {
   onCloseModal?: () => void
 
   /**
-   * Table index of the pop up.
+   * Table id of the pop up.
    */
-  // tableIndex: number
-  table?: any
+  tableId?: string|number
 }

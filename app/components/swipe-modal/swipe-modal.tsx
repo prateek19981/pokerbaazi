@@ -40,6 +40,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     onModalShow,
     onModalHide,
     onBackdropPress,
+    tag,
   } = props
   const horizontal = slideDirection === 'left' || slideDirection === 'right'
   const isReversed = slideDirection === 'left' || slideDirection === 'top'
@@ -244,6 +245,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
 
   return (
     <View ref={containerRef} style={styles.Container} pointerEvents={'none'}>
+      {/* {console.log('SwipeModal Render - ' + tag)} */}
       <TouchableWithoutFeedback onPress={onBackdropPress || null}>
         <Animated.View style={[styles.ModalBackground, { backgroundColor: backdropColor, opacity }]} />
       </TouchableWithoutFeedback>
