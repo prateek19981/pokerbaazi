@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { forwardRef, FunctionComponent, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Easing, InteractionManager } from 'react-native'
+import { Animated, Easing, InteractionManager, View } from 'react-native'
 import { IconCard } from '@components'
 import { DealCardsProps } from './block-deal-cards.props'
 import { styles } from './block-deal-cards.styles'
@@ -124,7 +124,9 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     <>
       <Animated.View style={[styles.Container, styles.Highlight, anim.highlight]} />
       <Animated.View style={[styles.Container, anim.card]}>
-        <IconCard style={styles.Card} card={face || 'BK'} />
+        <View style={styles.Shadow}>
+          <IconCard style={styles.Card} card={face || 'BK'} />
+        </View>
       </Animated.View>
     </>
   )

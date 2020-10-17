@@ -338,7 +338,6 @@ const pokerTableViewActions = self => {
   }
 
   return {
-    // setInitialData,
     initialize,
     reInitialize,
     joinWaitingList,
@@ -380,7 +379,6 @@ const pokerTableViewActions = self => {
     onJoinSeat,
     setConnected,
     setTableInitialized,
-    // disconnectGameSocket,
     populateFieldsFromResponse,
     setShouldQueueEvents,
     getShouldQueueEvents,

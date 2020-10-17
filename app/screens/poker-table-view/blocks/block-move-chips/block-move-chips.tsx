@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing, InteractionManager, Text } from 'react-native'
 
-import { convertNumberToCommasKLC, interpolate, isNumber, useRequestAnimationFrames } from '@utils'
+import { convertNumberToCommasKLC, Device, interpolate, isNumber, useRequestAnimationFrames } from '@utils'
 import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
 import { IconChip, IconChipTypes } from '@components'
 
@@ -34,7 +34,7 @@ const { add, Value } = Animated
 const maxSectionStacks = 7
 const maxRowStacks = 3
 
-const margin = 4
+const margin = 4 * Device.tableScale
 const horizontalMargin = 12
 
 const getPotInfo = i => {
@@ -334,7 +334,6 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
     const userAnimatedPoints = points.playerChips
     const bankAnimatedPoint = points.bank
-    const potsAnimatedPoints = points.pots
 
     const animations = useRef({
       bet: null,

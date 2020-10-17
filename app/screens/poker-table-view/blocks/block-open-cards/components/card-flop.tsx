@@ -5,7 +5,7 @@ import { IconCard } from '@components'
 
 import { styles } from './card-flop.styles'
 
-function CardFlop({ height, width, scaleRatio = 1, style, ...props }) {
+function CardFlop({ height, width, scaleRatio = 1, shadow, style, ...props }) {
   const size = { width: width * scaleRatio, height: height * scaleRatio }
 
   return (
@@ -13,6 +13,7 @@ function CardFlop({ height, width, scaleRatio = 1, style, ...props }) {
       style={[
         styles.face,
         size,
+        shadow,
         style
       ]}
     >

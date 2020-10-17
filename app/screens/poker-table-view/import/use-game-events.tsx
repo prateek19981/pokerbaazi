@@ -28,7 +28,7 @@ export const useGameEvents = (table, blocks, points) => {
 
     const time = Date.now() - params.timestamp
 
-    // console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}] [${event}]: `, JSON.stringify(params))
+    // console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}/${time}/${event}]: `, JSON.stringify(params))
 
     switch (event) {
       case 'flipCardAction': {
@@ -112,7 +112,7 @@ export const useGameEvents = (table, blocks, points) => {
 
         const getCaption = status => {
           if (status === 1) return 'WaitForBB'
-          else if (status === 2) return 'disconnected'
+          else if (status === 2) return 'Disconnected'
           else if (status === 3) return 'sitOut'
           else if (status === 4) return 'Reserved'
           return 'none'

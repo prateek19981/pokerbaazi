@@ -17,7 +17,7 @@ import { SwipeModalProps } from './swipe-modal.props'
 
 const SWIPE_DISTANCE_MINIMUM = 5
 
-export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(forwardRef((props, ref) => {
+export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   const {
     enableSwipe = true,
     inOutAnimation = 'slide',
@@ -40,6 +40,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(forwardRef((p
     onModalShow,
     onModalHide,
     onBackdropPress,
+    tag,
   } = props
   const horizontal = slideDirection === 'left' || slideDirection === 'right'
   const isReversed = slideDirection === 'left' || slideDirection === 'top'
@@ -244,6 +245,7 @@ export const SwipeModal: FunctionComponent<SwipeModalProps> = memo(forwardRef((p
 
   return (
     <View ref={containerRef} style={styles.Container} pointerEvents={'none'}>
+      {/* {console.log('SwipeModal Render - ' + tag)} */}
       <TouchableWithoutFeedback onPress={onBackdropPress || null}>
         <Animated.View style={[styles.ModalBackground, { backgroundColor: backdropColor, opacity }]} />
       </TouchableWithoutFeedback>
