@@ -3,11 +3,6 @@ import { ReactNode, ReactNodeArray, Ref } from 'react'
 
 export interface SwipeModalProps {
   /**
-   * Reference for swipe modal.
-   */
-  ref?: Ref<{ show: any; hide: any;}>
-
-  /**
    * Enable/disable swipe of modal.
    */
   enableSwipe?: boolean

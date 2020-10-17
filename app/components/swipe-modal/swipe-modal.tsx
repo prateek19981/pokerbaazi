@@ -239,7 +239,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
 
   useEffect(() => {
     isVisible ? show() : hide()
-  }, [hide, isVisible, onModalClosing, onModalOpening, show])
+  }, [isVisible])
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
