@@ -3,6 +3,7 @@ import { Image, View, Animated } from 'react-native'
 
 import { IconAvatarProps } from './icon-avatar.props'
 import { styles } from './icon-avatar.styles'
+import { forwardRef, useImperativeHandle, useRef } from 'react'
 
 const icons = {
   'avatar-0': require('./assets/avatar-0.png'),
@@ -16,15 +17,19 @@ const icons = {
   'avatar-8': require('./assets/avatar-8.png'),
 }
 
-export const IconAvatar: React.FunctionComponent<IconAvatarProps> = (props) => {
+export const IconAvatar = forwardRef((props: IconAvatarProps, ref) => {
   const { icon, style, animated } = props
+  const imageRef = useRef(null)
   const Icon = icons[icon.toLowerCase()]
 
   const Tag = animated ? Animated.View : View
-
+  const setIcon = useRef((icon) => {
+    imageRef.current && imageRef.current.setNativeProps({ source: [Image.resolveAssetSource(icons[icon])] })
+  }).current
+  useImperativeHandle(ref, () => ({ setIcon }))
   return (
     <Tag {...props} style={[styles.Container, style]}>
-      {Icon ? <Image style={styles.Avatar} source={Icon}/> : null}
+      {Icon ? <Image ref={imageRef} style={styles.Avatar} source={Icon}/> : null}
     </Tag>
   )
-}
+})

@@ -21,6 +21,7 @@ export const PokerModalAddon: Component<PokerModalAddonProps> = observer(props =
       onBackdropPress={onCloseModal}
       onModalHide={onCloseModal}
       showHeader={false}
+      animationOffset={-200}
       containerStyle={styles.Modal}
     >
       <View style={styles.Container}>

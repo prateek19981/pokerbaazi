@@ -4,6 +4,8 @@ import { styles } from './poker-modal-player-action.styles'
 import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
 import { useStores } from '@models'
 import { Button } from 'react-native-elements'
+import { SwipeModal } from '@components'
+import { colors } from '@theme'
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
@@ -17,21 +19,14 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
       (show: boolean) => {
         if (show) {
           setIsHidden(false)
+        } else {
+          setIsHidden(true)
+          setActionData(null)
         }
-        Animated.timing(opacity, {
-          toValue: show ? 1 : 0,
-          duration: 50,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: true,
-        }).start(() => {
-          if (!show) {
-            setIsHidden(true)
-            setActionData(null)
-          }
-        })
       },
-      [opacity, isHidden, actionData],
+      [isHidden],
     )
+
     const show = useRef(() => {
       start(true)
     }).current
@@ -65,46 +60,57 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     return (
       <View style={[styles.Container, isHidden && { display: 'none' }]}>
-        <Animated.View style={[styles.ButtonContainer, { opacity }]}>
-          <View style={styles.ButtonSubContainer}>
-            {actionData.fold ? (
+        <SwipeModal
+          isVisible={!isHidden}
+          // onModalShow={show}
+          // onModalHide={hide}
+          enableSwipe={false}
+          showHeader={false}
+          inOutAnimation={'fade'}
+          animationDuration={50}
+          backdropColor={colors.transparent}
+        >
+          <View style={styles.ButtonContainer}>
+            <View style={styles.ButtonSubContainer}>
+              {actionData.fold ? (
+                <Button
+                  title="Fold"
+                  containerStyle={styles.ButtonCommon}
+                  buttonStyle={styles.ButtonFold}
+                  titleStyle={styles.TableButtonTitle}
+                  onPress={onFoldPress}
+                />
+              ) : null}
+              {actionData.callAmount ? (
+                <Button
+                  title={`Call ${actionData.callAmount}`}
+                  containerStyle={styles.ButtonCommon}
+                  buttonStyle={styles.ButtonCall}
+                  titleStyle={styles.TableButtonTitle}
+                  onPress={onCallPress}
+                />
+              ) : null}
+              {actionData.check ? (
+                <Button
+                  title={`Check`}
+                  containerStyle={styles.ButtonCommon}
+                  buttonStyle={styles.ButtonCall}
+                  titleStyle={styles.TableButtonTitle}
+                  onPress={onCheckPress}
+                />
+              ) : null}
+            </View>
+            {actionData.raised ? (
               <Button
-                title="Fold"
+                title="Raise"
                 containerStyle={styles.ButtonCommon}
-                buttonStyle={styles.ButtonFold}
+                buttonStyle={styles.ButtonRaise}
                 titleStyle={styles.TableButtonTitle}
-                onPress={onFoldPress}
-              />
-            ) : null}
-            {actionData.callAmount ? (
-              <Button
-                title={`Call ${actionData.callAmount}`}
-                containerStyle={styles.ButtonCommon}
-                buttonStyle={styles.ButtonCall}
-                titleStyle={styles.TableButtonTitle}
-                onPress={onCallPress}
-              />
-            ) : null}
-            {actionData.check ? (
-              <Button
-                title={`Check`}
-                containerStyle={styles.ButtonCommon}
-                buttonStyle={styles.ButtonCall}
-                titleStyle={styles.TableButtonTitle}
-                onPress={onCheckPress}
+                onPress={onRaisePress}
               />
             ) : null}
           </View>
-          {actionData.raised ? (
-            <Button
-              title="Raise"
-              containerStyle={styles.ButtonCommon}
-              buttonStyle={styles.ButtonRaise}
-              titleStyle={styles.TableButtonTitle}
-              onPress={onRaisePress}
-            />
-          ) : null}
-        </Animated.View>
+        </SwipeModal>
       </View>
     )
   }),

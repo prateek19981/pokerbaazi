@@ -76,6 +76,8 @@ export const PokerModalTourneyBreak: Component<ModalTournamentBreakProps> = memo
       }}
       showHeader={false}
       containerStyle={styles.Modal}
+      inOutAnimation={'fade'}
+      animationDuration={75}
     >
       <View
         style={[

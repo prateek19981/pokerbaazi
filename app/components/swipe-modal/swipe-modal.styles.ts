@@ -10,6 +10,7 @@ export const styles = StyleSheet.create({
     width: '100%',
     elevation: 5,
     overflow: 'hidden',
+    opacity: 0
   } as ViewStyle,
 
   SubContainer: {

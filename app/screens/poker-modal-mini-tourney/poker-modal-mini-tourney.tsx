@@ -49,7 +49,6 @@ export const PokerModalMiniTourney: Component<PokerModalMiniTourneyProps> = memo
       onBackdropPress={onCloseModal}
       onModalHide={onCloseModal}
       showHeader={false}
-      horizontal={true}
       animatedContainerStyle={{ flex: 0.75 }}
       containerStyle={{ flex: 1, flexDirection: 'row', justifyContent: 'flex-end' }}
       contentContainerStyle={{ flex: 1 }}

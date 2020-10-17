@@ -130,12 +130,17 @@ export const styles = StyleSheet.create({
     paddingLeft: 10,
   } as ViewStyle,
 
+  UserNameLevelContainer: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+  } as ViewStyle,
+
   UserGroupText: {
     color: colors.palette.yellow60,
     lineHeight: 12,
     fontSize: 9,
     fontFamily: fonts.regular,
-    marginLeft: 8,
+    marginLeft: 5,
   } as TextStyle,
 
   UserDetailText: {
@@ -416,6 +421,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   LottieContainer: {
+    position: 'absolute',
     backgroundColor: colors.palette.black1C,
     width: Dimensions.get('window').width,
     height: 219,
