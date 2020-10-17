@@ -34,24 +34,40 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
   const store = useStores()
   const authDetails = store.AuthDetails
 
-  const [listSwitchItems, setListSwitchItems] = useState(initialListSwitchItems)
+  // const [listSwitchItems, setListSwitchItems] = useState(initialListSwitchItems)
+  const listSwitchItems = useRef<Array<any>>(initialListSwitchItems)
+
   const [preFlop, setPreFlop] = useState(initialPreFlops)
   const [postFlop, setPostFlop] = useState(initialPostFlops)
 
+  const settingsRef = useRef(null)
+  const flatListRef = useRef<FlatList>(null)
+  // const switchRef = initialListSwitchItems.map(ele => useRef<Switch>(null))
+  const switchRefs = useRef<Array<Switch>>([]).current
+
   const toggle = (index, value) => {
-    const copyListSwitchItems = [...listSwitchItems]
-    copyListSwitchItems[index].isSelected = value
-    setListSwitchItems(copyListSwitchItems)
+    // const copyListSwitchItems = [...listSwitchItems.current]
+    // copyListSwitchItems[index].isSelected = value
+    // setListSwitchItems(copyListSwitchItems)
+    // console.log('listSwitchItems.current', JSON.stringify(listSwitchItems.current))
+    // console.log('copyListSwitchItems', JSON.stringify(copyListSwitchItems))
+    // console.log('copyListSwitchItems', JSON.stringify(flatListRef.current))
+    // listSwitchItems.current = copyListSwitchItems
+    // console.log('', switchRefs[index]._nativeSwitchRef, index)
+    // switchRefs[index]._nativeSwitchRef.setNativeProps({ value })
+    // flatListRef.current.setNativeProps([{ data: copyListSwitchItems }])
   }
 
   const setActiveButton = (index, items, method) => {
-    const copyItems = items.map((item) => { return { ...item, isSelected: false } })
+    const copyItems = items.map(item => {
+      return { ...item, isSelected: false }
+    })
     copyItems[index].isSelected = true
     method(copyItems)
   }
 
   const setSliderValue = (value, method) => {
-    method((state) => {
+    method(state => {
       const updatedItems = state.map((item, index) => {
         if (item.isSelected) return { ...item, value }
         else return item
@@ -60,15 +76,29 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
     })
   }
 
-  const getSliderValue = (items) => {
-    const selectedItem = items.find((item) => item.isSelected === true)
+  const getSliderValue = items => {
+    const selectedItem = items.find(item => item.isSelected === true)
     return selectedItem.value
   }
 
   useEffect(() => {
+    if (store.PokerModals.showTableSettings) {
+      settingsRef.current.show()
+    } else settingsRef.current.hide()
+  }, [store.PokerModals.showTableSettings])
+
+  useEffect(() => {
+    console.log('useEffect')
     store.PokerModals.getPokerTableSettings.loadTableSettings().then(data => {
       if (data) {
-        setListSwitchItems(data.listSwitchItems)
+        // setListSwitchItems(data.listSwitchItems)
+        console.log('', JSON.stringify(listSwitchItems.current))
+        listSwitchItems.current = data.listSwitchItems
+        data.listSwitchItems.forEach((ele, index) => {
+          console.log('', ele.isSelected)
+          // switchRef[index].current.setNativeProps({ value: ele.isSelected })
+        })
+        // flatListRef.current.setNativeProps({ data: listSwitchItems.current })
         setPreFlop(data.preFlop)
         setPostFlop(data.postFlop)
       }
@@ -76,7 +106,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
   }, [store.PokerModals.getPokerTableSettings])
 
   const saveModalSettings = async () => {
-    const tableSettings = { listSwitchItems, preFlop, postFlop }
+    const tableSettings = { listSwitchItems: listSwitchItems.current, preFlop, postFlop }
     await store.PokerModals.getPokerTableSettings.saveTableSettings(tableSettings)
   }
 
@@ -84,17 +114,14 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
     return (
       <View style={styles.ItemContainer}>
         <Text style={styles.ItemText}>{item.title}</Text>
-        <Switch
-          value={item.isSelected}
-          style={styles.SwitchStyle}
-          onValueChange={(value) => toggle(index, value)}
-        />
+        <Switch ref={ref => { switchRefs[index] = ref }} style={styles.SwitchStyle} onValueChange={value => toggle(index, value)} />
       </View>
     )
   }
   return (
     <SwipeModal
-      isVisible={!!store.PokerModals.showTableSettings}
+      ref={settingsRef}
+      // isVisible={!!store.PokerModals.showTableSettings}
       onBackdropPress={async () => {
         await saveModalSettings()
         store.PokerModals.setShowTableSettings(false)
@@ -114,8 +141,9 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
         </View>
         <View style={styles.ContentContainer}>
           <FlatList
+            ref={flatListRef}
             scrollEnabled={false}
-            data={listSwitchItems}
+            data={listSwitchItems.current}
             renderItem={_renderListItem}
             keyExtractor={(item, index) => index.toString()}
           />
@@ -154,8 +182,8 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
             snapping={true}
             inActiveColor={colors.palette.blue}
             activeColor={colors.palette.darkGrey}
-            value={getSliderValue(preFlop)}
-            onValueChange={(value) => setSliderValue(value, setPreFlop)}
+            // value={getSliderValue(preFlop)}
+            onValueChange={value => setSliderValue(value, setPreFlop)}
             debounceDelay={16}
           />
         </View>
@@ -191,7 +219,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
             handleSize={20}
             barWidth={10}
             snapping={true}
-            onValueChange={(value) => setSliderValue(value, setPostFlop)}
+            onValueChange={value => setSliderValue(value, setPostFlop)}
             debounceDelay={16}
           />
         </View>

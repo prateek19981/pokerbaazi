@@ -26,14 +26,18 @@ const items = [
 ]
 
 export const PokerModalBuyIn: Component = observer(() => {
-  const [sliderContent, setSliderContent] = useState('0')
-  const [countDown, setCountDown] = useState(0)
   const [itemsList, setActiveItems] = useState(items)
   const [isAutoTopup, setAutoTopup] = useState(false)
   const [isAutoReBuy, setAutoReBuy] = useState(false)
   const [isLoading, setIsLoading] = useState<boolean>(true)
+
+  const sliderContent = useRef<string>('0')
+
   const timer = useRef(null)
-  const inputRef = useRef(null)
+  const countDownRef = useRef<TextInput>(null)
+  const inputRef = useRef<TextInput>(null)
+  const buyInRef = useRef(null)
+
   const store = useStores()
   const navigation = useNavigation()
   const table = store.PokerTables.getActiveTable()
@@ -41,18 +45,23 @@ export const PokerModalBuyIn: Component = observer(() => {
   const isVisible = store.PokerModals.showBuyIn.isVisible
 
   const resetTimer = useRef(() => {
-    setCountDown(0)
+    // setCountDown(0)
+    countDownRef.current && countDownRef.current.setNativeProps({ text: '0' })
     timer.current && clearInterval(timer.current)
-    store.PokerModals.showBuyIn.isVisible && store.PokerModals.setShowBuyIn({ isVisible: false })
+    isVisible && store.PokerModals.setShowBuyIn({ isVisible: false })
   }).current
 
   const setSliderValue = useRef((value: number) => {
-    setSliderContent(`${value}`)
-    inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
+    // setSliderContent(`${value}`)
+    if (inputRef.current && sliderContent.current) {
+      sliderContent.current = `${value}`
+      inputRef.current.setNativeProps({ text: `${value}` })
+    }
   }).current
 
   const closeModal = async () => {
     if (table && reserveTimer) {
+      console.log('3')
       resetTimer()
       await table.reserveSeat(store.PokerModals.showBuyIn.seatId, false)
     }
@@ -65,18 +74,22 @@ export const PokerModalBuyIn: Component = observer(() => {
   }
 
   const changeText = (value: string | any | ((prevState: string) => string)) => {
-    if (value.length < sliderContent.length || /^\d*$/.test(value)) {
-      if (value >= table.maxBuyIn + '') {
-        setSliderContent(table.maxBuyIn + '')
+    if (value.length < sliderContent.current.length || /^\d*$/.test(value)) {
+      if (value >= `${table.maxBuyIn}`) {
+        sliderContent.current = `${table.maxBuyIn}`
+        // setSliderContent(`${table.maxBuyIn}`)
+        inputRef.current && inputRef.current.setNativeProps({ text: `${table.maxBuyIn}` })
       } else {
-        setSliderContent(value)
+        sliderContent.current = value
+        inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
+        // setSliderContent(value)
       }
     }
   }
 
   const onPressBuyIn = async () => {
     try {
-      await table.joinGame(store.PokerModals.showBuyIn.seatId, +sliderContent, itemsList[1].isActive)
+      await table.joinGame(store.PokerModals.showBuyIn.seatId, +sliderContent.current, itemsList[1].isActive)
       resetTimer()
     } catch (error) {
       console.error('Error at joinPlayerHandler: ', error)
@@ -84,13 +97,25 @@ export const PokerModalBuyIn: Component = observer(() => {
   }
 
   useEffect(() => {
+    console.log('isVisible', isVisible)
+    if (isVisible) {
+      buyInRef.current && buyInRef.current.show()
+    } else buyInRef.current && buyInRef.current.hide()
+  }, [isVisible])
+
+  useEffect(() => {
     if (isVisible && reserveTimer && !isLoading) {
-      let countDown = reserveTimer
-      setCountDown(countDown)
+      let count = reserveTimer
+      // setCountDown(count)
+      countDownRef.current && countDownRef.current.setNativeProps({ text: `${count}` })
+
       timer.current = setInterval(() => {
-        if (countDown > 0) {
-          setCountDown(countDown--)
+        if (count > 0) {
+          // setCountDown(count--)
+          console.log('countDown', count)
+          countDownRef.current && countDownRef.current.setNativeProps({ text: `${count--}` })
         } else {
+          console.log('resetTimer2')
           resetTimer()
         }
       }, 1000)
@@ -99,7 +124,8 @@ export const PokerModalBuyIn: Component = observer(() => {
 
   useEffect(() => {
     if (reserveTimer || reserveSeatActionMessage) {
-      setSliderContent(`${maxBuyIn}`)
+      // setSliderContent(`${maxBuyIn}`)
+      inputRef.current && inputRef.current.setNativeProps({ text: `${maxBuyIn}` })
       setIsLoading(false)
     }
   }, [reserveTimer, reserveSeatActionMessage, maxBuyIn, setSliderValue])
@@ -110,6 +136,7 @@ export const PokerModalBuyIn: Component = observer(() => {
         setIsLoading(true)
         await table.reserveSeat(store.PokerModals.showBuyIn.seatId, true)
       } else {
+        console.log('1')
         resetTimer()
       }
     })()
@@ -123,11 +150,11 @@ export const PokerModalBuyIn: Component = observer(() => {
 
   return (
     <SwipeModal
-      isVisible={isVisible}
-      onBackdropPress={isVisible && closeModal}
-      onModalHide={isVisible && closeModal}
+      ref={buyInRef}
+      onBackdropPress={closeModal}
+      onModalHide={closeModal}
       showHeader={false}
-      animationOffset={-200}
+      animationOffset={-500}
       containerStyle={{ justifyContent: 'flex-end' }}
     >
       <View style={styles.Container}>
@@ -167,29 +194,29 @@ export const PokerModalBuyIn: Component = observer(() => {
                     </TouchableOpacity>
                   </View>
                 </View>
-                <View>
+                <View style={{ height: 40 }}>
                   <AnimatedCircularProgress
                     rotation={0}
                     size={40}
                     width={2}
-                    fill={reserveTimer ? (countDown / reserveTimer) * 100 : 100}
+                    fill={reserveTimer ? (+15 / reserveTimer) * 100 : 100}
                     prefill={100}
                     tintColor={colors.palette.blue06}
                     backgroundColor={colors.palette.black}
                   />
-                  <Text style={styles.ProgressNumber}>{countDown}</Text>
+                  <TextInput ref={countDownRef} style={styles.ProgressNumber} pointerEvents={'none'} editable={false}/>
                 </View>
               </View>
               <View style={styles.TopUpContainer}>
                 <Text style={styles.TopUpText}>Buy-in</Text>
                 <TextInput
                   style={styles.TopUpInput}
-                  ref={ref => (inputRef.current = ref)}
+                  ref={inputRef}
                   onChangeText={text => changeText(text)}
                   keyboardType="number-pad"
                   maxLength={5}
                   returnKeyType={'done'}
-                  value={sliderContent}
+                  // value={sliderContent}
                 />
               </View>
               <View style={styles.SliderContainer}>
@@ -204,7 +231,7 @@ export const PokerModalBuyIn: Component = observer(() => {
                   snapping={true}
                   activeColor={colors.palette.black27}
                   inActiveColor={colors.palette.yellow42}
-                  value={+sliderContent || 1}
+                  value={+sliderContent.current || 1}
                   onValueChange={setSliderValue}
                   debounceDelay={16}
                 />

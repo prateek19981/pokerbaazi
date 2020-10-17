@@ -70,7 +70,7 @@ export const PokerModalTopup: Component = observer(() => {
         store.PokerModals.setShowTopup(false)
       }}
       showHeader={false}
-      animationOffset={-100}
+      animationOffset={-500}
       containerStyle={{ justifyContent: 'flex-end' }}
     >
       <View style={styles.Container}>

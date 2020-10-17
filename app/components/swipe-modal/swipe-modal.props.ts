@@ -1,6 +1,12 @@
 import { ViewStyle } from 'react-native'
+import { Ref } from 'react'
 
 export interface SwipeModalProps {
+  /**
+   * Reference for swipe modal.
+   */
+  ref?: Ref<{ show: any; hide: any;}>
+
   /**
    * Enable/disable swipe of modal.
    */

@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, useEffect, useState } from 'react'
+import React, { FunctionComponent as Component, useEffect, useRef, useState } from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-theme.styles'
 import { Storage } from '@utils'
@@ -45,6 +45,8 @@ export const PokerModalTheme: Component = observer(() => {
 
   const store = useStores()
 
+  const themeRef = useRef(null)
+
   const getValue = async () => {
     const resultTheme = await Storage.load('themeItemsList', true)
     if (resultTheme) {
@@ -77,6 +79,12 @@ export const PokerModalTheme: Component = observer(() => {
     setCardsItemsList(cardsTabItems)
     setCardBackItemsList(cardBackTabItems)
   }
+
+  useEffect(() => {
+    if (store.PokerModals.showThemeSettings) {
+      themeRef.current.show()
+    } else themeRef.current.hide()
+  }, [store.PokerModals.showThemeSettings])
 
   useEffect(() => {
     getValue().catch(error => console.error(error))
@@ -219,7 +227,7 @@ export const PokerModalTheme: Component = observer(() => {
 
   return (
     <SwipeModal
-      isVisible={!!store.PokerModals.showThemeSettings}
+      ref={themeRef}
       onBackdropPress={() => {
         store.PokerModals.setShowThemeSettings(false)
       }}
