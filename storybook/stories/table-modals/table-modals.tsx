@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent as Component, useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { styles } from './table-modals.styles'
@@ -203,9 +203,9 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
   const triggerCommonPopup = () => {
     store.PokerModals.setCommonModal(roomId)
   }
-  const hideCommonPopup = () => {
+  const hideCommonPopup = useCallback(() => {
     store.PokerModals.hideCommonModal(roomId)
-  }
+  }, [roomId])
 
   const triggerMiniLobbyModal = () => {
     setMiniLobbyPopup(true)

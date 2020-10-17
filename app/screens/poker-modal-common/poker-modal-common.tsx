@@ -7,7 +7,7 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { PokerModalCommonComponent } from './poker-modal-common-component'
 
-export const PokerModal: Component<ModalCommonProps> = observer(props => {
+const PokerModal: Component<ModalCommonProps> = observer(props => {
   const { showCommonPopup, onCloseModal, tableId } = props
   const store = useStores()
   const isVisible = tableId
