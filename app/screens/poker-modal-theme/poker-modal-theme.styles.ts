@@ -165,9 +165,8 @@ export const styles = StyleSheet.create({
   },
   ThemesContainer: {
     height: 177,
-    flexDirection: 'row',
     marginTop: 8,
-    alignItems: 'flex-start',
+    alignItems: 'center',
   },
   ThemesItems: {
     alignItems: 'center',
@@ -257,13 +256,20 @@ export const styles = StyleSheet.create({
     height: 3,
     position: 'absolute',
     bottom: 0,
+    opacity: 0,
   },
 
   CardView: {
     flexDirection: 'row',
     position: 'absolute',
   },
-  SmallTableImg: {
-    alignSelf: 'center',
+
+  SmallTableImg: { alignSelf: 'center' },
+
+  TabComponentContainer: { alignItems: 'center' },
+  TabComponent: {
+    flexDirection: 'row',
+    position: 'absolute',
+    opacity: 0
   },
 })
