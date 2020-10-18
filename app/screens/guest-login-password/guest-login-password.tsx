@@ -112,7 +112,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
                     errorText={errorMsgForPassword || authDetails.loginError}
                     onChangeText={handleTextChange}
                     onSubmitEditing={onSubmit}
-                    autoFocus={true}
+                    // autoFocus={true}
                   />
                 </View>
                 <View style={styles.LoginView}>
