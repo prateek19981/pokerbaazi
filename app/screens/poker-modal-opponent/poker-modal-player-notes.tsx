@@ -40,7 +40,6 @@ export const NotesInput = memo(
         animationOutDuration={75}
         tag={'PokerModalOpponent NotesInput'}
       >
-        {console.log('PokerModalOpponent NotesInput Render')}
         <View style={styles.NotesInputContainer}>
           <View style={styles.NotesHeader}>
             <TextInput ref={userNameRef} style={styles.UserDetailText} />
@@ -49,7 +48,7 @@ export const NotesInput = memo(
             <TextInput
               ref={playerNoteRef}
               multiline={true}
-              autoFocus={true}
+              // autoFocus={true}
               maxLength={250}
               placeholder={'Type here for player notes'}
               style={styles.Input}

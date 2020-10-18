@@ -31,7 +31,6 @@ export const PokerModalCommonComponent = memo(forwardRef((props: PokerModalCommo
       animationDuration={75}
       tag={'PokerModalCommon PlayerInfo'}
     >
-      {console.log('PokerModalCommon Render')}
       <View style={styles.Container}>
         <Text style={styles.HeaderText}>{header}</Text>
         <Text style={styles.ContentText}>{description}</Text>
