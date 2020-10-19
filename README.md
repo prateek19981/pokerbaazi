@@ -1,9 +1,5 @@
 # NewPokerBase
 []: # (BADGE START)
-APK:
-![BADGE_IPA](https://img.shields.io/badge/deploy-failed-red)
-![BADGE_IPA](https://img.shields.io/badge/test-failed-red)
-
 IPA:
 ![BADGE_IPA](https://img.shields.io/badge/deploy-failed-red)
 ![BADGE_IPA](https://img.shields.io/badge/test-failed-red)
