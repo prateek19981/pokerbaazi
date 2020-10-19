@@ -84,8 +84,8 @@ function Install()
     npm install --no-progress --cache "/Users/${USER}/Bamboo/temp/npm-cache"
     sh ./bin/eject.sh
     npx jetify
-    # rm -rf ./ios/Pods
-    # rm -rf .ios/Podfile.lock
+    rm -rf ./ios/Pods
+    rm -rf .ios/Podfile.lock
     pod install --repo-update --project-directory="./ios"
     # npm i expo-splash-screen@0.3.1
     cd $FASTLANE_TOOLS_PATH
