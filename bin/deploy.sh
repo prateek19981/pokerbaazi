@@ -95,6 +95,7 @@ function Install()
     mkdir -p ./secrets
     security -v unlock-keychain -p "${KEYCHAIN_PASSWORD}" "${KEYCHAIN_PATH}"
     bundle exec fastlane pull_vault
+    sudo chmod -R 774 $FASTLANE_ROOT_PATH/*
 }
 
 function TestIOS()
