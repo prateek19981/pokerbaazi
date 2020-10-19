@@ -151,7 +151,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
                 errorText={errorMsgForEmailMobileUsername}
                 onChangeText={handleOnTextChange}
                 onSubmitEditing={onSubmit}
-                autoFocus={true}
+                // autoFocus={true}
               />
             </View>
             <View style={styles.LoginButtonWrapperContainer}>

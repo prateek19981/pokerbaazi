@@ -267,7 +267,6 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
       containerStyle={styles.Modal}
       tag={'PokerModalTheme'}
     >
-      {console.log('PokerModalTheme Render')}
       <View style={styles.Container}>
         <View style={styles.Header}>
           <View style={styles.Nodge} />

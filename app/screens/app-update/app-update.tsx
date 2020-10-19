@@ -16,7 +16,7 @@ const splash = require('./../../../assets/splash.png')
 const tourneyDetails = require('./assets/tourney-details.png')
 
 // IMPORTANT: This screen is not a part of the navigation.
-// See app.tsx to understand how it's utilized.
+// See app.tsx to understand how it's used.
 
 export const update = new Updater({
   apk: {
@@ -48,7 +48,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const isForce = isUpdates && update.force
 
   const play = () => {
-    if (player.current && !props.shouldShowSplashScreen) {
+    if (player.current) {
       config.IS_DEV
         ? player.current.playAsync()
         : player.current.setNativeProps({ paused: false })
@@ -173,18 +173,20 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
 
   return remove ? null : (
     <>
-      <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
-        <Video
-          playerRef={player}
-          resizeMode="cover"
-          shouldPlay={false}
-          paused={true}
-          isMuted={false}
-          style={styles.Video}
-          source={require('./assets/splash.mp4')}
-          onLoad={() => setLoaded(true)}
-        />
-      </Animated.View>
+      {props.shouldPlayIntroVideo && (
+        <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
+          <Video
+            playerRef={player}
+            resizeMode="cover"
+            shouldPlay={false}
+            paused={true}
+            isMuted={false}
+            style={styles.Video}
+            source={require('./assets/splash.mp4')}
+            onLoad={() => setLoaded(true)}
+          />
+        </Animated.View>
+      )}
       <Animated.View style={[styles.Container, { opacity }]}>
         <Animated.Image
           style={[styles.Logo, { transform: [{ translateY: logoTranslateY }] }]}
