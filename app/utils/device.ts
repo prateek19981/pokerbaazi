@@ -22,6 +22,7 @@ const baseTableWidth = 375
 const baseTableHeight = 560
 const baseTableRatio = baseTableWidth / baseTableHeight
 const verticalScreenRatio = screenHeight / baseTableHeight
+const horizontalScreenRatio = screenWidth / baseTableWidth
 
 let insetTop = 0
 let insetBottom = 0
@@ -148,6 +149,9 @@ export const Device = {
   },
   verticalScale: (value) => {
     return isNumber(value) ? verticalScreenRatio * value : value
+  },
+  horizontalScale: (value) => {
+    return isNumber(value) ? horizontalScreenRatio * value : value
   },
 
 }

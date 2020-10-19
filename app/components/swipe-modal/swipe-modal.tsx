@@ -156,7 +156,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
         })
       }
     }
-  }, [animationDuration, animationInDuration, gestureX, gestureY, horizontal, animatedValue, onModalShow])
+  }, [animationDuration, animationInDuration, gestureX, gestureY, horizontal, animatedValue, onModalShow, onModalOpening])
 
   const hide = useCallback(() => {
     if (_isVisible.current) {
@@ -203,6 +203,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     onModalHide,
     animatedValue,
     swipeDuration,
+    onModalClosing
   ])
 
   const handleGestureStateChange = ({
@@ -239,12 +240,13 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
 
   useEffect(() => {
     isVisible ? show() : hide()
-  }, [hide, isVisible, onModalClosing, onModalOpening, show])
+  }, [isVisible])
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
     <View ref={containerRef} style={styles.Container} pointerEvents={'none'}>
+      {tag && console.log(`SwipeModal Render - ${tag}`)}
       <TouchableWithoutFeedback onPress={onBackdropPress || null}>
         <Animated.View style={[styles.ModalBackground, { backgroundColor: backdropColor, opacity }]} />
       </TouchableWithoutFeedback>

@@ -274,6 +274,8 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
     header: 'Rebuy',
   })
 
+  const hideBreakModal = useRef(() => setBreakPopup(false)).current
+
   const rendeModals = () => {
     return (
       <View style={styles.ModalsContainer} pointerEvents={'box-none'}>
@@ -285,7 +287,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
         <PokerModalTourneyBreak
           addOnBreak={false}
           visible={showBreakPopup}
-          onCloseModal={() => setBreakPopup(false)}
+          onCloseModal={hideBreakModal}
         />
         <PokerModalTourney
           titleKey="Blind"
