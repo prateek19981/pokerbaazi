@@ -18,9 +18,9 @@ import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-c
 import { ThemeProvider } from 'react-native-elements'
 import {
   Device,
-  initVideo,
   initImages,
   initSounds,
+  initVideo,
   setRootNavigation,
   Storage,
   useBackButtonHandler,
@@ -39,7 +39,6 @@ import { enableScreens } from 'react-native-screens'
 import * as SecureStore from 'expo-secure-store'
 import { observer } from 'mobx-react-lite'
 import { LobbyReconnectingLoader } from '@components'
-import { type } from 'ramda'
 
 enableScreens()
 
@@ -137,7 +136,7 @@ const App: React.FunctionComponent = observer(() => {
             onStateChange={onNavigationStateChange}
           />
           <LobbyReconnectingLoader animationDuration={_animationDuration} visible={_visible} />
-          <AppUpdate shouldShowSplashScreen={!!initialNavigationState} />
+          <AppUpdate shouldPlayIntroVideo={!initialNavigationState} />
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>
