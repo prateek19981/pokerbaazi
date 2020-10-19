@@ -9,13 +9,12 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
     height: 31,
     width: 51,
-    borderWidth: hairlineWidth,
   } as ViewStyle,
 
   Thumb: {
-    height: 29,
-    width: 26,
-    borderRadius: 100,
-    borderWidth: hairlineWidth,
+    height: 27,
+    width: 27,
+    borderRadius: 27 / 2,
+    margin: 2
   } as ViewStyle,
 })
