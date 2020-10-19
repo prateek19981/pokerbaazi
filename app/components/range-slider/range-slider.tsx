@@ -323,7 +323,7 @@ export const RangeSlider = React.memo(
         minimumDifference.current = Math.ceil(minimumDifference.current / snapStep) * snapStep
         setSnapStep(snapStep)
       }
-    }, [sliderMin, sliderMax, step, snapping])
+    }, [step, snapping])
 
     useEffect(() => {
       if (type === 'range') {

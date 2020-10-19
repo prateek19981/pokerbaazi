@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, memo, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent as Component, memo, useCallback, useEffect, useRef } from 'react'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { PokerModalBuyInComponent } from './poker-modal-buy-in-component'
@@ -19,13 +19,13 @@ const PokerModalBuyInInternal: Component = observer(() => {
     store.PokerModals.showBuyIn.isVisible && store.PokerModals.setShowBuyIn({ isVisible: false })
   }).current
 
-  const unReserveSeat = async () => {
+  const unReserveSeat = useCallback(async () => {
     await table.reserveSeat(store.PokerModals.showBuyIn.seatId, false)
-  }
+  }, [table])
 
-  const joinGame = async (buyIn, extraParam) => {
+  const joinGame = useCallback(async (buyIn, extraParam) => {
     await table.joinGame(store.PokerModals.showBuyIn.seatId, buyIn, extraParam)
-  }
+  }, [table])
 
   useEffect(() => {
     if (balance || balance === 0) buyInModalRef.current.setBalance(balance)

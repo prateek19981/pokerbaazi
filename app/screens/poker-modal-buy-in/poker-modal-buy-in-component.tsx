@@ -38,6 +38,8 @@ export const PokerModalBuyInComponent = memo(
     const table = store.PokerTables.getActiveTable()
     const { smallBlind, bigBlind } = table || {}
 
+    const buyInData = useRef({ minBuyIn: 0, maxBuyIn: 0 }).current
+
     const loadingTrueRef = useRef<View>(null)
     const errorTrueRef = useRef<View>(null)
     const errorFalseRef = useRef<View>(null)
@@ -55,7 +57,6 @@ export const PokerModalBuyInComponent = memo(
 
     const sliderRef = useRef(null)
     const maxBuyInRef = useRef(null)
-    const buyInData = useRef({ minBuyIn: 0, maxBuyIn: 0 }).current
 
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
