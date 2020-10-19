@@ -26,19 +26,16 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }
 
     const show = useRef(() => {
-      console.log('show')
       actionsRef.current && actionsRef.current.show()
     }).current
 
     const hide = useRef(() => {
-      console.log('hide')
       actionsRef.current && actionsRef.current.hide()
       setActionData(null)
     }).current
 
     const setData = useCallback(
       (callAmount, check, fold, raised) => {
-        console.log('setActionData')
         setActionData({ callAmount, check, fold, raised })
         // console.log('', JSON.stringify({ callAmount, check, fold, raised }))
       },
@@ -74,7 +71,6 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
           animationDuration={50}
           backdropColor={colors.transparent}
         >
-          {console.log('PLayer action render', JSON.stringify(actionData))}
           <View style={styles.ButtonContainer}>
             <View style={styles.ButtonSubContainer}>
               {actionData.fold ? (

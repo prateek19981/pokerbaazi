@@ -59,7 +59,7 @@ export const PokerModalTourneyBreakComponent = memo(forwardRef((props: ModalTour
       inOutAnimation={'fade'}
       animationDuration={75}
     >
-      {console.log('PokerModalTourneyBreak Render')}
+      {/* {console.log('PokerModalTourneyBreak Render')} */}
       <View
         style={[
           styles.TimerContainer,

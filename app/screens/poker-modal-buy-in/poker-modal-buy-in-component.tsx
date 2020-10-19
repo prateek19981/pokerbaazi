@@ -38,15 +38,18 @@ export const PokerModalBuyInComponent = memo(
     const table = store.PokerTables.getActiveTable()
     const { smallBlind, bigBlind } = table || {}
 
-    const buyInData = useRef({ minBuyIn: 0, maxBuyIn: 0 }).current
+    const buyInData = useRef({
+      minBuyIn: 0,
+      maxBuyIn: 0,
+      sliderContent: '0',
+      reserveSeatActionMessage: '',
+      reserveTimer: 0,
+      itemsList: items,
+    }).current
 
     const loadingTrueRef = useRef<View>(null)
     const errorTrueRef = useRef<View>(null)
     const errorFalseRef = useRef<View>(null)
-
-    const sliderContent = useRef<string>('0')
-    const reserveSeatActionMessage = useRef<string>('')
-    const reserveTimer = useRef<number>(0)
 
     const buyInRef = useRef(null)
 
@@ -61,7 +64,6 @@ export const PokerModalBuyInComponent = memo(
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
 
-    const itemsList = useRef(items)
     const cardViewRef = useRef<Array<TouchableOpacity>>([]).current
     const checkBoxRef = useRef<Array<Image>>([]).current
 
@@ -78,15 +80,15 @@ export const PokerModalBuyInComponent = memo(
     }).current
 
     const setSliderContent = useRef(value => {
-      sliderContent.current = `${value}`
+      buyInData.sliderContent = `${value}`
     }).current
 
     const setReserveTimer = useRef(value => {
-      reserveTimer.current = value
+      buyInData.reserveTimer = value
     }).current
 
     const setReserveSeatMessage = useRef(msg => {
-      reserveSeatActionMessage.current = `${msg}`
+      buyInData.reserveSeatActionMessage = `${msg}`
       reserveSeatMsgRef.current.setNativeProps({ text: `Message: ${msg}` })
     }).current
 
@@ -97,7 +99,7 @@ export const PokerModalBuyInComponent = memo(
         errorTrueRef.current.setNativeProps({ display: 'none' })
       } else {
         loadingTrueRef.current.setNativeProps({ display: 'none' })
-        if (reserveTimer.current) {
+        if (buyInData.reserveTimer) {
           errorFalseRef.current.setNativeProps({ display: 'flex' })
           errorTrueRef.current.setNativeProps({ display: 'none' })
         } else {
@@ -119,6 +121,7 @@ export const PokerModalBuyInComponent = memo(
       buyInData.minBuyIn = minBuyIn
       buyInData.maxBuyIn = maxBuyIn
       sliderRef.current.setSliderRange(minBuyIn, maxBuyIn)
+      sliderRef.current && sliderRef.current.setValue(`${maxBuyIn}`)
     }).current
 
     const setBalance = useRef(balance => {
@@ -142,15 +145,15 @@ export const PokerModalBuyInComponent = memo(
     }))
 
     const setSliderValue = useRef((value: number) => {
-      if (inputRef.current && sliderContent.current) {
-        sliderContent.current = `${value}`
+      if (inputRef.current && buyInData.sliderContent) {
+        buyInData.sliderContent = `${value}`
         inputRef.current.setNativeProps({ text: `${value}` })
       }
     }).current
 
     const updateActiveItems = index => {
-      const copyList = [...itemsList.current]
-      copyList[index].isActive = !itemsList.current[index].isActive
+      const copyList = [...buyInData.itemsList]
+      copyList[index].isActive = !buyInData.itemsList[index].isActive
 
       const tintColor = copyList[index].isActive ? colors.palette.blue : colors.palette.grey57
       const borderColor = copyList[index].isActive ? colors.palette.blue06 : colors.palette.black24
@@ -159,11 +162,11 @@ export const PokerModalBuyInComponent = memo(
       cardViewRef[index] && cardViewRef[index].setNativeProps({ style: { borderColor, backgroundColor } })
       checkBoxRef[index] && checkBoxRef[index].setNativeProps({ style: { tintColor } })
 
-      itemsList.current = copyList
+      buyInData.itemsList = copyList
     }
 
     const changeText = (value: string | any | ((prevState: string) => string)) => {
-      if (value.length < sliderContent.current.length || /^\d*$/.test(value)) {
+      if (value.length < buyInData.sliderContent.length || /^\d*$/.test(value)) {
         if (value >= `${maxBuyInRef.current}`) {
           setSliderContent(`${maxBuyInRef.current}`)
           setBuyInInput(maxBuyInRef.current)
@@ -178,7 +181,7 @@ export const PokerModalBuyInComponent = memo(
 
     const onPressBuyIn = async () => {
       try {
-        await joinGame(+sliderContent.current, itemsList.current[1].isActive)
+        await joinGame(+buyInData.sliderContent, buyInData.itemsList[1].isActive)
         resetTimer()
       } catch (error) {
         console.error('Error at joinPlayerHandler: ', error)
@@ -186,7 +189,7 @@ export const PokerModalBuyInComponent = memo(
     }
 
     const closeModal = async () => {
-      if (table && reserveTimer.current) {
+      if (table && buyInData.reserveTimer) {
         resetTimer()
         await unReserveSeat()
       }
@@ -201,7 +204,7 @@ export const PokerModalBuyInComponent = memo(
         animationOffset={-500}
         containerStyle={{ justifyContent: 'flex-end' }}
       >
-        {console.log('BuyIn render')}
+        {/* {console.log('BuyIn render')} */}
         <View style={styles.Container}>
           <View ref={loadingTrueRef} style={[styles.Container, styles.LoaderContainer]}>
             <ActivityIndicator size="large" />
@@ -247,7 +250,7 @@ export const PokerModalBuyInComponent = memo(
                     rotation={0}
                     size={40}
                     width={2}
-                    fill={reserveTimer.current ? (+15 / reserveTimer.current) * 100 : 100}
+                    fill={buyInData.reserveTimer ? (+15 / buyInData.reserveTimer) * 100 : 100}
                     prefill={100}
                     tintColor={colors.palette.blue06}
                     backgroundColor={colors.palette.black}
@@ -279,7 +282,7 @@ export const PokerModalBuyInComponent = memo(
                   snapping={true}
                   activeColor={colors.palette.black27}
                   inActiveColor={colors.palette.yellow42}
-                  value={+sliderContent.current || 1}
+                  value={+buyInData.sliderContent || 1}
                   onValueChange={setSliderValue}
                   debounceDelay={16}
                 />
@@ -289,7 +292,7 @@ export const PokerModalBuyInComponent = memo(
                 </View>
               </View>
               <View style={styles.AutoButtonContainer}>
-                {itemsList.current.map((item, index) => {
+                {buyInData.itemsList.map((item, index) => {
                   return (
                     <TouchableOpacity
                       ref={ref => {

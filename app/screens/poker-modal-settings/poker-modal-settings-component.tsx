@@ -54,9 +54,7 @@ export const PokerModalSettingsComponent = memo(
     }))
 
     const setValue = (index, value) => {
-      console.log('', index, value)
       listSwitchItems[index].isSelected = value
-      console.log(listSwitchItems[index])
       switchRefs[index].setValue(value)
       // switchRefs[index]._nativeSwitchRef.setNativeProps({ value: value })
     }
@@ -175,7 +173,7 @@ export const PokerModalSettingsComponent = memo(
         animationOffset={-300}
         containerStyle={styles.Modal}
       >
-        {console.log('Settings modal render')}
+        {/* {console.log('Settings modal render')} */}
         <View style={styles.Container}>
           <View style={styles.HeaderContainer}>
             <View style={styles.Nodge} />

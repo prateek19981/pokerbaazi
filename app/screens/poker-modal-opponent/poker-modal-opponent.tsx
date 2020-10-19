@@ -28,7 +28,7 @@ export const PokerModalOpponent: Component = observer(() => {
   const playerNote = useRef('')
   const currentUserName = useRef('')
   const activeColorIndex = useRef(0)
-  const playerNoteRef = useRef(null)
+  const playerNoteRef = useRef<TextInput>(null)
   const colorRefs = useRef([]).current
   const playerNoteTextRef = useRef(null)
   const editNotesEnabled = useRef(true)
