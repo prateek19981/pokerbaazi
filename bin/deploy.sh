@@ -86,6 +86,8 @@ function Install()
     npx jetify
     rm -rf ./ios/Pods
     rm -rf .ios/Podfile.lock
+    chmod -R 774 ./*
+    mkdir -p ./ios/Pods
     pod install --repo-update --project-directory="./ios"
     # npm i expo-splash-screen@0.3.1
     cd $FASTLANE_TOOLS_PATH
