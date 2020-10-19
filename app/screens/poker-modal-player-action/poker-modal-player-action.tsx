@@ -12,32 +12,35 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const { table, onRaisePress } = props
     const store = useStores()
     const opacity = useRef(new Animated.Value(0)).current
-    // const [isHidden, setIsHidden] = useState(false)
     const [actionData, setActionData] = useState<any>(null) // TODO: Not sure if we can remove this useState.
     const actionsRef = useRef(null)
+    const actionButtonRefs = useRef<Array<View>>([]).current
 
     const start = (show: boolean) => {
       if (show) {
-        // setIsHidden(false)
         actionsRef.current && actionsRef.current.show()
       } else {
         actionsRef.current && actionsRef.current.hide()
-        // setIsHidden(true)
         setActionData(null)
       }
     }
 
     const show = useRef(() => {
-      start(true)
+      console.log('show')
+      actionsRef.current && actionsRef.current.show()
     }).current
 
     const hide = useRef(() => {
-      start(false)
+      console.log('hide')
+      actionsRef.current && actionsRef.current.hide()
+      setActionData(null)
     }).current
 
     const setData = useCallback(
       (callAmount, check, fold, raised) => {
+        console.log('setActionData')
         setActionData({ callAmount, check, fold, raised })
+        // console.log('', JSON.stringify({ callAmount, check, fold, raised }))
       },
       [actionData],
     )
@@ -45,17 +48,17 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
     const onFoldPress = async () => {
-      start(false)
+      hide()
       await table.gameFoldAction()
     }
 
     const onCallPress = async () => {
-      start(false)
+      hide()
       await table.gameCallAction()
     }
 
     const onCheckPress = async () => {
-      start(false)
+      hide()
       await table.gameCheckAction()
     }
 
@@ -71,6 +74,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
           animationDuration={50}
           backdropColor={colors.transparent}
         >
+          {console.log('PLayer action render', JSON.stringify(actionData))}
           <View style={styles.ButtonContainer}>
             <View style={styles.ButtonSubContainer}>
               {actionData.fold ? (

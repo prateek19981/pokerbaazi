@@ -34,10 +34,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
   const store = useStores()
   const authDetails = store.AuthDetails
 
-  const listSwitchItems = useRef<Array<any>>(initialListSwitchItems)
-
-  // const [preFlop, setPreFlop] = useState(initialPreFlops)
-  // const [postFlop, setPostFlop] = useState(initialPostFlops)
+  const listSwitchItems = useRef<Array<any>>(initialListSwitchItems).current
 
   const preFlopList = useRef(initialPreFlops)
   const preFlop = useRef<Array<TouchableOpacity>>([]).current
@@ -51,19 +48,12 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
 
   const settingsRef = useRef(null)
   const switchRefs = useRef<Array<Switch>>([]).current
+  const switchContainerRefs = useRef<Array<TouchableOpacity>>([]).current
 
-  const toggle = index => {
-    const copyListSwitchItems = [...listSwitchItems.current]
-    copyListSwitchItems[index].isSelected = !copyListSwitchItems[index].isSelected
-    // setListSwitchItems(copyListSwitchItems)
-    // console.log('listSwitchItems.current', JSON.stringify(listSwitchItems.current))
-    // console.log('copyListSwitchItems', JSON.stringify(copyListSwitchItems))
-    // console.log('copyListSwitchItems', JSON.stringify(flatListRef.current))
-    listSwitchItems.current = copyListSwitchItems
-    // console.log('', switchRefs[index]._nativeSwitchRef.setNativeProps({value: copyListSwitchItems[index].isSelected}), index)
+  const setValue = (index, value) => {
+    listSwitchItems[index].isSelected = value
     // @ts-ignore
-    switchRefs[index]._nativeSwitchRef.setNativeProps({ value: copyListSwitchItems[index].isSelected })
-    // flatListRef.current.setNativeProps([{ data: copyListSwitchItems }])
+    switchRefs[index]._nativeSwitchRef.setNativeProps({ value: value })
   }
 
   const setActiveButton = (index, items, identifier) => {
@@ -74,7 +64,6 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
 
     copyItems.forEach((item, idx) => {
       const borderColor = item.isSelected ? colors.palette.blue : colors.palette.grey
-      // method(copyItems)
       identifier === 'preFlop'
         ? preFlop[idx].setNativeProps({ style: { borderColor } })
         : postFlop[idx].setNativeProps({ style: { borderColor } })
@@ -118,47 +107,47 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
   useEffect(() => {
     store.PokerModals.getPokerTableSettings.loadTableSettings().then(data => {
       if (data) {
-        // setListSwitchItems(data.listSwitchItems)
-
-        listSwitchItems.current = data.listSwitchItems
+        data.listSwitchItems.forEach((item, index) => {
+          listSwitchItems[index] = item
+        })
         data.listSwitchItems.forEach((ele, index) => {
-          // console.log('', ele.isSelected)
-          // console.log('switchRefs[index]._nativeSwitchRef', switchRefs[index]._nativeSwitchRef)
           // @ts-ignore
           switchRefs[index]._nativeSwitchRef.setNativeProps({ value: ele.isSelected })
+          // switchContainerRefs[index].touchableHandlePress()
         })
-
         preFlopList.current = data.preFlop
-        data.preFlop.forEach((item, index) => {
-          if (item.isSelected) {
-            console.log('1', item.value, JSON.stringify(preFlopSliderRef.current))
-            preFlopSliderRef.current.setValue(item.value)
-          }
-          preFlopInputRef[index].setNativeProps({ text: `${item.value}BB` })
-        })
-
         postFlopList.current = data.postFlop
-        data.postFlop.forEach((item, index) => {
-          if (item.isSelected) {
-            console.log('2', item.value)
-            postFlopSliderRef.current.setValue(item.value)
-          }
-          postFlopInputRef[index].setNativeProps({ text: `${item.value}%` })
-        })
-
-        // setPostFlop(data.postFlop)
       }
+
+      preFlopList.current.forEach((item, index) => {
+        if (item.isSelected) {
+          preFlopSliderRef.current.setValue(item.value)
+        }
+        preFlopInputRef[index].setNativeProps({ text: `${item.value}BB` })
+      })
+      postFlopList.current.forEach((item, index) => {
+        if (item.isSelected) {
+          postFlopSliderRef.current.setValue(item.value)
+        }
+        postFlopInputRef[index].setNativeProps({ text: `${item.value}%` })
+      })
     })
-  }, [store.PokerModals.getPokerTableSettings])
+  }, [])
 
   const saveModalSettings = async () => {
-    const tableSettings = { listSwitchItems: listSwitchItems.current, preFlop: preFlopList.current, postFlop: postFlopList.current }
+    const tableSettings = { listSwitchItems, preFlop: preFlopList.current, postFlop: postFlopList.current }
     await store.PokerModals.getPokerTableSettings.saveTableSettings(tableSettings)
   }
 
   const _renderListItem = ({ item, index }) => {
     return (
-      <TouchableOpacity style={styles.ItemContainer} onPress={() => toggle(index)}>
+      <TouchableOpacity
+        ref={ref => {
+          switchContainerRefs[index] = ref
+        }}
+        style={styles.ItemContainer}
+        onPress={() => setValue(index, !item.isSelected)}
+      >
         <Text style={styles.ItemText}>{item.title}</Text>
         <Switch
           pointerEvents={'none'}
@@ -173,7 +162,6 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
   return (
     <SwipeModal
       ref={settingsRef}
-      // isVisible={!!store.PokerModals.showTableSettings}
       onBackdropPress={async () => {
         await saveModalSettings()
         store.PokerModals.setShowTableSettings(false)
@@ -194,7 +182,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
         <View style={styles.ContentContainer}>
           <FlatList
             scrollEnabled={false}
-            data={listSwitchItems.current}
+            data={listSwitchItems}
             renderItem={_renderListItem}
             keyExtractor={(item, index) => index.toString()}
           />
@@ -227,7 +215,6 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
                   pointerEvents={'none'}
                   editable={false}
                 />
-                {/* {`${item.value}BB`}</TextInput> */}
               </TouchableOpacity>
             ))}
           </View>
@@ -245,7 +232,6 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
             snapping={true}
             inActiveColor={colors.palette.blue}
             activeColor={colors.palette.darkGrey}
-            // value={getSliderValue(preFlop)}
             onValueChange={value => setSliderValue(value, preFlopList.current, 'preFlop')}
             debounceDelay={16}
           />
@@ -286,7 +272,6 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
             type={'value'}
             sliderMin={20}
             sliderMax={100}
-            // value={getSliderValue(postFlop)}
             step={5}
             inActiveColor={colors.palette.blue}
             activeColor={colors.palette.darkGrey}

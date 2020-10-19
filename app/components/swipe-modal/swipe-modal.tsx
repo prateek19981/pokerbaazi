@@ -156,7 +156,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
         })
       }
     }
-  }, [animationDuration, animationInDuration, gestureX, gestureY, horizontal, animatedValue, onModalShow])
+  }, [animationDuration, animationInDuration, gestureX, gestureY, horizontal, animatedValue, onModalShow, onModalOpening])
 
   const hide = useCallback(() => {
     if (_isVisible.current) {
@@ -203,6 +203,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     onModalHide,
     animatedValue,
     swipeDuration,
+    onModalClosing
   ])
 
   const handleGestureStateChange = ({
