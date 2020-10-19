@@ -100,6 +100,7 @@ function Install()
 function TestIOS()
 {
     cd $FASTLANE_TOOLS_PATH
+    bundle exec fastlane ios clean all mode:testing
     bundle exec fastlane ios build mode:testing
     bundle exec fastlane ios test mode:testing
 }
@@ -107,6 +108,7 @@ function TestIOS()
 function TestAndroid()
 {
     cd $FASTLANE_TOOLS_PATH
+    bundle exec fastlane android clean all mode:testing
     bundle exec fastlane android build mode:testing
     bundle exec fastlane android test mode:testing
 }
