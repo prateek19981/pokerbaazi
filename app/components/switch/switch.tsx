@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
 import { SwitchProps } from '../switch/switch.props'
 import { TouchableOpacity, View } from 'react-native'
 import { colors } from '@theme'
@@ -8,39 +8,44 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
   const {
     value = false,
     onValueChange,
-    thumbColor = '#f5dd4b',
-    trackColor = '#767577',
+    thumbColor = '#f5dd4b', // TODO: Add colors to the palaette
     disabled = false,
     activeTrackColor = '#5f9ea0',
     inActiveTrackColor = '#3e3e3e',
     thumbStyle,
     style,
-    pointerEvents,
   } = props
 
   const switchRef = useRef<TouchableOpacity>(null)
   const currentStateRef = useRef<boolean>(value)
 
-  const setColor = () => {
+  const setColor = useRef(() => {
+    console.log('setColor', currentStateRef.current)
     switchRef.current.setNativeProps({
-      style: currentStateRef.current
+      style: !currentStateRef.current
         ? { alignItems: 'flex-start', backgroundColor: inActiveTrackColor }
         : { alignItems: 'flex-end', backgroundColor: activeTrackColor },
     })
-  }
+  }).current
 
-  const setValue = value => {
-    currentStateRef.current = value
-    setColor()
-  }
+  const setValue = useCallback(
+    value => {
+      currentStateRef.current = value
+      setColor()
+      onValueChange && onValueChange(currentStateRef.current)
+    },
+    [onValueChange],
+  )
 
   useImperativeHandle(ref, () => ({ setValue }))
 
-  const onPress = () => {
-    setColor()
-    currentStateRef.current = !currentStateRef.current
-    onValueChange && onValueChange(currentStateRef.current)
-  }
+  useEffect(() => {
+    currentStateRef.current !== value && setValue(value)
+  }, [value])
+
+  const onPress = useRef(() => {
+    setValue(!currentStateRef.current)
+  }).current
 
   return (
     <TouchableOpacity
