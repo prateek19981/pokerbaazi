@@ -1,5 +1,5 @@
 import { ViewStyle } from 'react-native'
-import { ReactNode, ReactNodeArray, Ref } from 'react'
+import { ReactNode, ReactNodeArray } from 'react'
 
 export interface SwipeModalProps {
   /**

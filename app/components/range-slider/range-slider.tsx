@@ -9,7 +9,7 @@ import { colors } from '@theme'
 
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 
-export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo(
+export const RangeSlider = React.memo(
   forwardRef((props: RangeSliderProps, ref) => {
     const {
       type = 'value',
@@ -293,7 +293,9 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
       }
     }
 
-    const setValue = useCallback((newValue = value) => {
+    const setValue = useCallback((newValue) => {
+      if (!newValue && newValue !== 0) console.error('Value is required')
+
       if (!isGestureActive.current) {
         const updatedValue = normalizeValue(newValue)
         if (horizontal) {
@@ -350,7 +352,7 @@ export const RangeSlider: React.FunctionComponent<RangeSliderProps> = React.memo
     }, [valueMax])
 
     useEffect(() => {
-      setValue()
+      setValue(value)
     }, [animatedRangeMinX, animatedRangeMinY, horizontal, value, pointToValueRatio.current])
 
     useEffect(() => {

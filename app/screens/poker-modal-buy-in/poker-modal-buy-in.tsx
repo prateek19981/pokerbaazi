@@ -126,7 +126,6 @@ export const PokerModalBuyIn: Component = observer(() => {
   useEffect(() => {
     if (reserveTimer || reserveSeatActionMessage) {
       sliderContent.current = `${maxBuyIn}`
-      console.log('', inputRef.current)
       inputRef.current && inputRef.current.setNativeProps({ text: `${maxBuyIn}` })
       setIsLoading(false)
     }
