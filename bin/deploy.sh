@@ -93,7 +93,7 @@ function Install()
     bundle --version
     bundle exec fastlane --version
     mkdir -p ./secrets
-    # security -v unlock-keychain -p "${KEYCHAIN_PASSWORD}" "${KEYCHAIN_PATH}"
+    security -v unlock-keychain -p "${KEYCHAIN_PASSWORD}" "${KEYCHAIN_PATH}"
     bundle exec fastlane pull_vault
 }
 
