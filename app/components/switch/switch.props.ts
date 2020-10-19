@@ -9,5 +9,6 @@ export interface SwitchProps {
   activeTrackColor?: string
   inActiveTrackColor?: string
   thumbStyle?: StyleProp<ViewStyle>
-  containerStyle?: StyleProp<ViewStyle>
+  style?: StyleProp<ViewStyle>
+  pointerEvents?: 'none' | 'auto' | 'box'
 }

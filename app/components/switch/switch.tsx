@@ -1,10 +1,10 @@
-import React, { memo, useRef } from 'react'
+import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { SwitchProps } from '../switch/switch.props'
 import { TouchableOpacity, View } from 'react-native'
 import { colors } from '@theme'
 import { styles } from './switch.styles'
 
-const SwitchInternal: React.FunctionComponent<SwitchProps> = props => {
+const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
   const {
     value = false,
     onValueChange,
@@ -14,7 +14,8 @@ const SwitchInternal: React.FunctionComponent<SwitchProps> = props => {
     activeTrackColor = '#5f9ea0',
     inActiveTrackColor = '#3e3e3e',
     thumbStyle,
-    containerStyle,
+    style,
+    pointerEvents,
   } = props
 
   const switchRef = useRef<TouchableOpacity>(null)
@@ -28,6 +29,13 @@ const SwitchInternal: React.FunctionComponent<SwitchProps> = props => {
     })
   }
 
+  const setValue = value => {
+    currentStateRef.current = value
+    setColor()
+  }
+
+  useImperativeHandle(ref, () => ({ setValue }))
+
   const onPress = () => {
     setColor()
     currentStateRef.current = !currentStateRef.current
@@ -37,7 +45,12 @@ const SwitchInternal: React.FunctionComponent<SwitchProps> = props => {
   return (
     <TouchableOpacity
       ref={switchRef}
-      style={[styles.Container, { backgroundColor: currentStateRef.current ? activeTrackColor : inActiveTrackColor }, containerStyle]}
+      {...props}
+      style={[
+        styles.Container,
+        { backgroundColor: currentStateRef.current ? activeTrackColor : inActiveTrackColor },
+        style,
+      ]}
       onPress={onPress}
       activeOpacity={1}
       disabled={disabled}
@@ -45,6 +58,6 @@ const SwitchInternal: React.FunctionComponent<SwitchProps> = props => {
       <View style={[styles.Thumb, { backgroundColor: thumbColor }, thumbStyle]} />
     </TouchableOpacity>
   )
-}
+})
 
 export const Switch = memo(SwitchInternal)

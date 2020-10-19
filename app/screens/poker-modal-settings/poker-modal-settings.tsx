@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react'
-import { FlatList, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { colors } from '@theme'
-import { RangeSlider, SwipeModal } from '@components'
+import { RangeSlider, SwipeModal, Switch } from '@components'
 import { styles } from './poker-modal-settings.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -112,7 +112,7 @@ export const PokerModalSettings: React.FunctionComponent = observer(() => {
         })
         data.listSwitchItems.forEach((ele, index) => {
           // @ts-ignore
-          switchRefs[index]._nativeSwitchRef.setNativeProps({ value: ele.isSelected })
+          switchRefs[index].setValue(ele.isSelected)
           // switchContainerRefs[index].touchableHandlePress()
         })
         preFlopList.current = data.preFlop
