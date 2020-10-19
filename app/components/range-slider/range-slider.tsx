@@ -309,6 +309,22 @@ export const RangeSlider = React.memo(
       }
     }, [animatedRangeMinX, animatedRangeMinY, horizontal, value, pointToValueRatio.current])
 
+    const setSliderRange = useCallback((sliderMin, sliderMax) => {
+      const disabled = sliderMin === sliderMax
+      setDisabled(disabled)
+      _sliderMin.current = (sliderMin ? (disabled ? sliderMin - 1 : sliderMin) : sliderMin) || 0
+      _sliderMax.current = sliderMax || _sliderMin.current + 1
+
+      _step.current = step || 1
+
+      pointToValueRatio.current = maxAnimationValue.current / (_sliderMax.current - _sliderMin.current)
+      if (snapping) {
+        const snapStep = _step.current * pointToValueRatio.current
+        minimumDifference.current = Math.ceil(minimumDifference.current / snapStep) * snapStep
+        setSnapStep(snapStep)
+      }
+    }, [sliderMin, sliderMax, step, snapping])
+
     useEffect(() => {
       if (type === 'range') {
         currentOffsetMax.current =
@@ -356,22 +372,10 @@ export const RangeSlider = React.memo(
     }, [animatedRangeMinX, animatedRangeMinY, horizontal, value, pointToValueRatio.current])
 
     useEffect(() => {
-      const disabled = sliderMin === sliderMax
-      setDisabled(disabled)
-      _sliderMin.current = (sliderMin ? (disabled ? sliderMin - 1 : sliderMin) : sliderMin) || 0
-      _sliderMax.current = sliderMax || _sliderMin.current + 1
-
-      _step.current = step || 1
-
-      pointToValueRatio.current = maxAnimationValue.current / (_sliderMax.current - _sliderMin.current)
-      if (snapping) {
-        const snapStep = _step.current * pointToValueRatio.current
-        minimumDifference.current = Math.ceil(minimumDifference.current / snapStep) * snapStep
-        setSnapStep(snapStep)
-      }
+      setSliderRange(sliderMin, sliderMax)
     }, [sliderMin, sliderMax, step, snapping])
 
-    useImperativeHandle(ref, () => ({ setValue }))
+    useImperativeHandle(ref, () => ({ setValue, setSliderRange }))
 
     const onLayout = useRef(
       ({

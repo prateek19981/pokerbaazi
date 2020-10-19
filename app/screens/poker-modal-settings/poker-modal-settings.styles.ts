@@ -6,7 +6,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   Container: {
-    // justifyContent: 'center',
     backgroundColor: colors.palette.black11,
     borderTopLeftRadius: 55,
     borderTopRightRadius: 55,
