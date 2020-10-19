@@ -8,7 +8,6 @@ import { Device } from '@utils'
 import { colors } from '@theme'
 import { Button } from 'react-native-elements'
 
-
 declare const module
 
 const styles = StyleSheet.create({

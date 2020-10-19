@@ -59,12 +59,12 @@ export const CustomisedTabBar: Component<TabsProps> = ({ state, descriptors, nav
             onPress={onPress}
             style={styles.TabBar}
           >
-            <View style={{justifyContent: 'center', flex: 1}} >
+            <View style={{ justifyContent: 'center', flex: 1 }} >
               <Text style={styles.TabLabelText}>
                 {label}
               </Text>
             </View>
-            <View style={{height: 3, width: 45, borderRadius: 4, backgroundColor: isFocused ? colors.palette.blueE7 : colors.palette.black1C}} />
+            <View style={{ height: 3, width: 45, borderRadius: 4, backgroundColor: isFocused ? colors.palette.blueE7 : colors.palette.black1C }} />
           </TouchableOpacity>
         )
       })}

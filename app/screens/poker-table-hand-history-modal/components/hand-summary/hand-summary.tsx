@@ -78,7 +78,8 @@ export const HandSummary: Component<HandSummaryProps> = props => {
                 </View>
               </View>
             </View>
-          )})}
+          )
+        })}
       </View>
     </ScrollView>
   )
