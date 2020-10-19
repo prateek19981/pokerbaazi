@@ -140,10 +140,10 @@ export const styles = StyleSheet.create({
     fontSize: 20,
     textAlign: 'center',
     position: 'absolute',
-    left: 10,
-    top: 9,
-    right: 10,
-    bottom: 10,
+    left: 0,
+    top: 0,
+    right: 0,
+    bottom: 0,
   },
 
   Ranges: {

@@ -12,20 +12,20 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const { table, onRaisePress } = props
     const store = useStores()
     const opacity = useRef(new Animated.Value(0)).current
-    const [isHidden, setIsHidden] = useState(false)
-    const [actionData, setActionData] = useState<any>(null)
+    // const [isHidden, setIsHidden] = useState(false)
+    const [actionData, setActionData] = useState<any>(null) // TODO: Not sure if we can remove this useState.
+    const actionsRef = useRef(null)
 
-    const start = useCallback(
-      (show: boolean) => {
-        if (show) {
-          setIsHidden(false)
-        } else {
-          setIsHidden(true)
-          setActionData(null)
-        }
-      },
-      [isHidden],
-    )
+    const start = (show: boolean) => {
+      if (show) {
+        // setIsHidden(false)
+        actionsRef.current && actionsRef.current.show()
+      } else {
+        actionsRef.current && actionsRef.current.hide()
+        // setIsHidden(true)
+        setActionData(null)
+      }
+    }
 
     const show = useRef(() => {
       start(true)
@@ -35,9 +35,12 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
       start(false)
     }).current
 
-    const setData = useCallback((callAmount, check, fold, raised) => {
-      setActionData({ callAmount, check, fold, raised })
-    }, [actionData])
+    const setData = useCallback(
+      (callAmount, check, fold, raised) => {
+        setActionData({ callAmount, check, fold, raised })
+      },
+      [actionData],
+    )
 
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
@@ -59,11 +62,9 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     if (!actionData) return null
 
     return (
-      <View style={[styles.Container, isHidden && { display: 'none' }]}>
+      <View style={styles.Container}>
         <SwipeModal
-          isVisible={!isHidden}
-          // onModalShow={show}
-          // onModalHide={hide}
+          ref={actionsRef}
           enableSwipe={false}
           showHeader={false}
           inOutAnimation={'fade'}

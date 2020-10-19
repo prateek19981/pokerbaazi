@@ -4,7 +4,6 @@ import { styles } from './poker-modal-buy-in.styles'
 import { RangeSlider, SwipeModal } from '@components'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors, Icon } from '@theme'
-import { CardView } from '../../components'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { convertNumberToCommasKLC } from '@utils'
@@ -26,14 +25,20 @@ const items = [
 ]
 
 export const PokerModalBuyIn: Component = observer(() => {
-  const [sliderContent, setSliderContent] = useState('0')
-  const [countDown, setCountDown] = useState(0)
-  const [itemsList, setActiveItems] = useState(items)
-  const [isAutoTopup, setAutoTopup] = useState(false)
-  const [isAutoReBuy, setAutoReBuy] = useState(false)
-  const [isLoading, setIsLoading] = useState<boolean>(true)
+  const [isLoading, setIsLoading] = useState<boolean>(true) // TODO: Remaining
+
+  const sliderContent = useRef<string>('0')
+
   const timer = useRef(null)
-  const inputRef = useRef(null)
+  const countDownRef = useRef<TextInput>(null)
+  const inputRef = useRef<TextInput>(null)
+  const buyInRef = useRef(null)
+  const sliderRef = useRef(null)
+
+  const itemsList = useRef(items)
+  const cardViewRef = useRef<Array<TouchableOpacity>>([]).current
+  const checkBoxRef = useRef<Array<Image>>([]).current
+
   const store = useStores()
   const navigation = useNavigation()
   const table = store.PokerTables.getActiveTable()
@@ -41,14 +46,16 @@ export const PokerModalBuyIn: Component = observer(() => {
   const isVisible = store.PokerModals.showBuyIn.isVisible
 
   const resetTimer = useRef(() => {
-    setCountDown(0)
+    countDownRef.current && countDownRef.current.setNativeProps({ text: '0' })
     timer.current && clearInterval(timer.current)
     store.PokerModals.showBuyIn.isVisible && store.PokerModals.setShowBuyIn({ isVisible: false })
   }).current
 
   const setSliderValue = useRef((value: number) => {
-    setSliderContent(`${value}`)
-    inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
+    if (inputRef.current && sliderContent.current) {
+      sliderContent.current = `${value}`
+      inputRef.current.setNativeProps({ text: `${value}` })
+    }
   }).current
 
   const closeModal = async () => {
@@ -59,24 +66,36 @@ export const PokerModalBuyIn: Component = observer(() => {
   }
 
   const updateActiveItems = index => {
-    const copyList = [...itemsList]
-    copyList[index].isActive = !itemsList[index].isActive
-    setActiveItems(copyList)
+    const copyList = [...itemsList.current]
+    copyList[index].isActive = !itemsList.current[index].isActive
+
+    const tintColor = copyList[index].isActive ? colors.palette.blue : colors.palette.grey57
+    const borderColor = copyList[index].isActive ? colors.palette.blue06 : colors.palette.black24
+    const backgroundColor = copyList[index].isActive ? colors.palette.blue48 : colors.palette.black24
+
+    cardViewRef[index] && cardViewRef[index].setNativeProps({ style: { borderColor, backgroundColor } })
+    checkBoxRef[index] && checkBoxRef[index].setNativeProps({ style: { tintColor } })
+
+    itemsList.current = copyList
   }
 
   const changeText = (value: string | any | ((prevState: string) => string)) => {
-    if (value.length < sliderContent.length || /^\d*$/.test(value)) {
-      if (value >= table.maxBuyIn + '') {
-        setSliderContent(table.maxBuyIn + '')
+    if (value.length < sliderContent.current.length || /^\d*$/.test(value)) {
+      if (value >= `${table.maxBuyIn}`) {
+        sliderContent.current = `${table.maxBuyIn}`
+        inputRef.current && inputRef.current.setNativeProps({ text: `${table.maxBuyIn}` })
+        sliderRef.current && sliderRef.current.setValue(table.maxBuyIn)
       } else {
-        setSliderContent(value)
+        sliderContent.current = value
+        inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
+        sliderRef.current && sliderRef.current.setValue(value)
       }
     }
   }
 
   const onPressBuyIn = async () => {
     try {
-      await table.joinGame(store.PokerModals.showBuyIn.seatId, +sliderContent, itemsList[1].isActive)
+      await table.joinGame(store.PokerModals.showBuyIn.seatId, +sliderContent.current, itemsList.current[1].isActive)
       resetTimer()
     } catch (error) {
       console.error('Error at joinPlayerHandler: ', error)
@@ -84,25 +103,34 @@ export const PokerModalBuyIn: Component = observer(() => {
   }
 
   useEffect(() => {
+    if (buyInRef.current) {
+      isVisible ? buyInRef.current.show() : buyInRef.current.hide()
+    }
+  }, [isVisible])
+
+  useEffect(() => {
     if (isVisible && reserveTimer && !isLoading) {
-      let countDown = reserveTimer
-      setCountDown(countDown)
+      let count = reserveTimer
+      countDownRef.current && countDownRef.current.setNativeProps({ text: `${count}` })
+
       timer.current = setInterval(() => {
-        if (countDown > 0) {
-          setCountDown(countDown--)
+        if (count > 0) {
+          countDownRef.current && countDownRef.current.setNativeProps({ text: `${count--}` })
         } else {
           resetTimer()
         }
       }, 1000)
     }
-  }, [isLoading, reserveTimer, resetTimer, store.PokerModals])
+  }, [isVisible, isLoading, reserveTimer])
 
   useEffect(() => {
     if (reserveTimer || reserveSeatActionMessage) {
-      setSliderContent(`${maxBuyIn}`)
+      sliderContent.current = `${maxBuyIn}`
+      console.log('', inputRef.current)
+      inputRef.current && inputRef.current.setNativeProps({ text: `${maxBuyIn}` })
       setIsLoading(false)
     }
-  }, [reserveTimer, reserveSeatActionMessage, maxBuyIn, setSliderValue])
+  }, [reserveTimer, reserveSeatActionMessage, maxBuyIn, setSliderValue, isLoading])
 
   useEffect(() => {
     (async () => {
@@ -113,7 +141,7 @@ export const PokerModalBuyIn: Component = observer(() => {
         resetTimer()
       }
     })()
-  }, [isVisible, resetTimer, store.PokerModals, table])
+  }, [isVisible, store.PokerModals, table])
 
   useEffect(() => {
     return () => {
@@ -123,11 +151,11 @@ export const PokerModalBuyIn: Component = observer(() => {
 
   return (
     <SwipeModal
-      isVisible={isVisible}
-      onBackdropPress={isVisible && closeModal}
-      onModalHide={isVisible && closeModal}
+      ref={buyInRef}
+      onBackdropPress={closeModal}
+      onModalHide={closeModal}
       showHeader={false}
-      animationOffset={-200}
+      animationOffset={-500}
       containerStyle={{ justifyContent: 'flex-end' }}
     >
       <View style={styles.Container}>
@@ -167,33 +195,34 @@ export const PokerModalBuyIn: Component = observer(() => {
                     </TouchableOpacity>
                   </View>
                 </View>
-                <View>
+                <View style={{ height: 40 }}>
                   <AnimatedCircularProgress
                     rotation={0}
                     size={40}
                     width={2}
-                    fill={reserveTimer ? (countDown / reserveTimer) * 100 : 100}
+                    fill={reserveTimer ? (+15 / reserveTimer) * 100 : 100}
                     prefill={100}
                     tintColor={colors.palette.blue06}
                     backgroundColor={colors.palette.black}
                   />
-                  <Text style={styles.ProgressNumber}>{countDown}</Text>
+                  <TextInput ref={countDownRef} style={styles.ProgressNumber} pointerEvents={'none'} editable={false} />
                 </View>
               </View>
               <View style={styles.TopUpContainer}>
                 <Text style={styles.TopUpText}>Buy-in</Text>
                 <TextInput
+                  ref={inputRef}
                   style={styles.TopUpInput}
-                  ref={ref => (inputRef.current = ref)}
                   onChangeText={text => changeText(text)}
                   keyboardType="number-pad"
                   maxLength={5}
                   returnKeyType={'done'}
-                  value={sliderContent}
+                  // value={sliderContent}
                 />
               </View>
               <View style={styles.SliderContainer}>
                 <RangeSlider
+                  ref={sliderRef}
                   horizontal={true}
                   type={'value'}
                   sliderMin={minBuyIn || 0}
@@ -204,7 +233,7 @@ export const PokerModalBuyIn: Component = observer(() => {
                   snapping={true}
                   activeColor={colors.palette.black27}
                   inActiveColor={colors.palette.yellow42}
-                  value={+sliderContent || 1}
+                  value={+sliderContent.current || 1}
                   onValueChange={setSliderValue}
                   debounceDelay={16}
                 />
@@ -214,10 +243,13 @@ export const PokerModalBuyIn: Component = observer(() => {
                 </View>
               </View>
               <View style={styles.AutoButtonContainer}>
-                {itemsList.map((item, index) => {
+                {itemsList.current.map((item, index) => {
                   return (
-                    <CardView
-                      isTouchable={true}
+                    <TouchableOpacity
+                      ref={ref => {
+                        cardViewRef[index] = ref
+                      }}
+                      // isTouchable={true}
                       onPress={() => updateActiveItems(index)}
                       key={`item-${index}`}
                       style={[
@@ -227,12 +259,15 @@ export const PokerModalBuyIn: Component = observer(() => {
                       ]}
                     >
                       <Image
+                        ref={ref => {
+                          checkBoxRef[index] = ref
+                        }}
                         style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
                         source={checkboxIcon}
                       />
                       <Text style={styles.AutoButtonLabel}>{item.name}</Text>
                       <Icon name={'info-icon-big'} color={colors.palette.white} size={20} style={styles.InfoIcon} />
-                    </CardView>
+                    </TouchableOpacity>
                   )
                 })}
               </View>
