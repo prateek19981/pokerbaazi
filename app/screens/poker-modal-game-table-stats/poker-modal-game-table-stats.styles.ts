@@ -13,14 +13,16 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.black13,
     justifyContent: 'space-between',
   },
-  GameResultContainer: {
-    flex: 1,
-  },
+
+  StatsContainer: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
+
+  GameResultContainer: { flex: 1 },
+
   HeaderContainer: {
     flexDirection: 'row',
     marginVertical: 10,
     justifyContent: 'center',
-    alignItems: 'flex-start'
+    alignItems: 'flex-start',
   },
   TopButtonIcon: {
     height: 20,
@@ -235,7 +237,7 @@ export const styles = StyleSheet.create({
   },
   PlayerStatsContainer: {
     height: 310,
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   NoDataText: {
     color: colors.palette.white,

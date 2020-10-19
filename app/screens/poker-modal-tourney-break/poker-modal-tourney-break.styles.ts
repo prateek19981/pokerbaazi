@@ -66,7 +66,7 @@ export const styles = StyleSheet.create({
     fontSize: 29,
     textAlign: 'center',
     color: colors.palette.black,
-    lineHeight: 39,
+    height: 39,
   },
   TimerContainer: {
     alignItems: 'center',

@@ -1,8 +1,5 @@
 import React, { FunctionComponent as Component, memo, useEffect, useRef } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './poker-modal-common.styles'
 import { ModalCommonProps } from './poker-modal-common.props'
-import { SwipeModal } from '@components'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { PokerModalCommonComponent } from './poker-modal-common-component'
@@ -21,6 +18,7 @@ const PokerModal: Component<ModalCommonProps> = observer(props => {
       isVisible ? commonModalRef.current.show() : commonModalRef.current.hide()
     }
   }, [isVisible])
+
   return (
     <PokerModalCommonComponent
       ref={commonModalRef}

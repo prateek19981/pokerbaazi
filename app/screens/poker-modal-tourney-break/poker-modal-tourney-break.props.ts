@@ -10,14 +10,9 @@ export interface ModalTournamentBreakProps {
   addOnBreak?: boolean
 
   /**
-   *  route
-   */
-  route?: any
-
-  /**
    * For showing modal
    */
-  visible: boolean
+  visible?: boolean
 
   /**
    * Function to toggle visible state of modal.

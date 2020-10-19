@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, useEffect, useState } from 'react'
+import React, { FunctionComponent as Component, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-topup.styles'
 import { RangeSlider, SwipeModal } from '@components'
@@ -17,38 +17,52 @@ export const PokerModalTopup: Component = observer(() => {
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const navigation = useNavigation()
   const store = useStores()
+
+  const topUpRef = useRef(null)
+  const inputRef = useRef<TextInput>(null)
+  const sliderContent = useRef<string>('0')
+  const sliderRef = useRef(null)
+
   const table = store.PokerTables.getActiveTable()
   const { topUpLoad, balance, minBuyIn, maxBuyIn, bigBlind, topUpAvailabilityMessage, topUpMessageStatus } = table || {}
-  const [sliderContent, setSliderContent] = useState(minBuyIn || 0)
+  const isVisible = store.PokerModals.showTopup
 
   useEffect(() => {
-    if (topUpLoad !== undefined) {
+    if (topUpLoad !== undefined && maxBuyIn) {
+      sliderContent.current = `${maxBuyIn}`
+      inputRef.current && inputRef.current.setNativeProps({ text: `${maxBuyIn}` })
       setIsLoading(false)
     }
-  }, [topUpLoad])
+  }, [maxBuyIn, topUpLoad, isLoading])
 
   const onPressTopUp = async () => {
-    await table.topUpUserChips(Number(sliderContent))
+    await table.topUpUserChips(+sliderContent.current)
     store.PokerModals.showTopup && store.PokerModals.setShowTopup(false)
   }
 
   const setSliderValue = (value: number) => {
-    setSliderContent(value)
+    inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
   }
 
   const changeText = (value: string | any | ((prevState: string) => string)) => {
-    if (value.length < sliderContent.toString().length || /^\d*$/.test(value)) {
+    if (value.length < sliderContent.current.toString().length || /^\d*$/.test(value)) {
       if (+value >= maxBuyIn) {
-        setSliderContent(maxBuyIn)
+        sliderContent.current = `${maxBuyIn}`
+        inputRef.current && inputRef.current.setNativeProps({ text: `${maxBuyIn}` })
+        sliderRef.current && sliderRef.current.setValue(table.maxBuyIn)
       } else {
-        setSliderContent(value)
+        sliderContent.current = value
+        inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
+        sliderRef.current && sliderRef.current.setValue(value)
       }
     }
   }
 
   useEffect(() => {
-    minBuyIn && setSliderContent(minBuyIn)
-  }, [minBuyIn])
+    if (topUpRef.current) {
+      isVisible ? topUpRef.current.show() : topUpRef.current.hide()
+    }
+  }, [isVisible])
 
   useEffect(() => {
     if (store.PokerModals.showTopup && table) {
@@ -62,7 +76,7 @@ export const PokerModalTopup: Component = observer(() => {
 
   return (
     <SwipeModal
-      isVisible={!!store.PokerModals.showTopup}
+      ref={topUpRef}
       onBackdropPress={() => {
         store.PokerModals.setShowTopup(false)
       }}
@@ -70,7 +84,7 @@ export const PokerModalTopup: Component = observer(() => {
         store.PokerModals.setShowTopup(false)
       }}
       showHeader={false}
-      animationOffset={-100}
+      animationOffset={-500}
       containerStyle={{ justifyContent: 'flex-end' }}
     >
       <View style={styles.Container}>
@@ -109,16 +123,17 @@ export const PokerModalTopup: Component = observer(() => {
                 <View style={styles.TopUpContainer}>
                   <Text style={styles.TopUpText}>Top-up to</Text>
                   <TextInput
+                    ref={inputRef}
                     style={styles.TopUpInput}
                     onChangeText={text => changeText(text)}
                     keyboardType="number-pad"
                     maxLength={5}
                     returnKeyType={'done'}
-                    value={sliderContent.toString()}
                   />
                 </View>
                 <View style={styles.SliderContainer}>
                   <RangeSlider
+                    ref={sliderRef}
                     horizontal={true}
                     type={'value'}
                     sliderMin={minBuyIn}
@@ -129,7 +144,7 @@ export const PokerModalTopup: Component = observer(() => {
                     snapping={true}
                     activeColor={colors.palette.black27}
                     inActiveColor={colors.palette.yellow42}
-                    value={sliderContent}
+                    value={+sliderContent.current}
                     onValueChange={(value: any) => {
                       setSliderValue(value)
                     }}
