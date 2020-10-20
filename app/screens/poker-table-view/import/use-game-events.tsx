@@ -26,7 +26,7 @@ export const useGameEvents = (table, blocks, points) => {
 
     const time = Date.now() - params.timestamp
 
-    console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}/${time}/${event}]: `, JSON.stringify(params))
+    // console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}/${time}/${event}]: `, JSON.stringify(params))
 
     switch (event) {
       case 'flipCardAction': {
