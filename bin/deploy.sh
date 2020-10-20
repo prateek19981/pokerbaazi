@@ -140,7 +140,7 @@ function GetBranch() {
     echo $(git branch | sed -n -e 's/^\* \(.*\)/\1/p')
 }
 
- function Lint() {
+function Lint() {
     cd $FASTLANE_ROOT_PATH
     if (! $IS_MASTER)
     then
