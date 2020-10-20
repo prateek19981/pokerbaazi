@@ -8,8 +8,6 @@ export const useGameEvents = (table, blocks, points) => {
   const store = useStores()
 
   const play = useCallback((sound: string, timeout = 0) => {
-    // if (table.shouldPlaySounds)
-    //   console.log('Playing sound: ', sound, table.roomId)
     return setTimeout(() => {
       table.shouldPlaySounds && AudioPlayer.playSound(sound).catch()
     }, timeout)
@@ -28,7 +26,7 @@ export const useGameEvents = (table, blocks, points) => {
 
     const time = Date.now() - params.timestamp
 
-    // console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}/${time}/${event}]: `, JSON.stringify(params))
+    console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}/${time}/${event}]: `, JSON.stringify(params))
 
     switch (event) {
       case 'flipCardAction': {
@@ -294,7 +292,6 @@ export const useGameEvents = (table, blocks, points) => {
       }
 
       case 'topUpDetails': {
-        // console.log('topUpDetails', { params })
         isSelectedBB().then((isSelected: boolean) => {
           blocks.playerBadge.current && blocks.playerBadge.current.balance(params.balance, isSelected, table.bigBlind)
         })

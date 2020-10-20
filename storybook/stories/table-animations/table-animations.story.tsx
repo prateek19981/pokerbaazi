@@ -251,7 +251,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           ref={chipRef}
           points={points}
         />
-        <BlockOpenCards ref={cardsBetRef}/>
+        <BlockOpenCards
+          ref={cardsBetRef}
+        />
         <BlockWinner
           ref={winnerRefs}
           points={points}

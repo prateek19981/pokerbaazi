@@ -54,17 +54,13 @@ import {
 } from '../screens'
 
 // import { PokerTableMain } from '../screens/poker-table-main/poker-table-main'
-
 import { LobbyNavigator } from './lobby-navigator'
-import { TableNavigator } from './table-navigator'
 import { Storybook } from '../../storybook'
 
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import config from '@config'
 import { Device } from '@utils'
-import { View } from 'react-native'
-import { colors } from '@theme'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -148,13 +144,16 @@ const InitialRoute: React.FunctionComponent<{ navigation: any }> = observer(({ n
   const authDetails = store.AuthDetails
   const navigationState = navigation.dangerouslyGetState()
   const route = navigationState.routes[navigationState.index]
-  const begin = config.IS_RELEASE ? 'GuestLoginUsername' : 'AppDebug'
+  const start = config.IS_RELEASE ? 'GuestLoginUsername' : 'AppDebug'
 
-  ;[
-    (authDetails.isLoggedIn && [begin, 'InitialRoute'].includes(route.name) && 'LobbyNavigator') ||
-    (authDetails.autoLogout && 'GuestAutoLogout') ||
-    (route.name === 'InitialRoute' && begin),
-  ].forEach(redirect => redirect && navigation.navigate(redirect))
+  if (authDetails.isLoggedIn && (route.name === 'InitialRoute' || route.name === start))
+    navigation.navigate('LobbyNavigator')
+
+  else if (authDetails.autoLogout)
+    navigation.navigate('GuestAutoLogout')
+
+  else if (route.name === 'InitialRoute')
+    navigation.navigate(start)
 
   return null
 })

@@ -119,6 +119,7 @@ const App: React.FunctionComponent = observer(() => {
   // with your own loading component if you wish.
 
   if (!rootTheme || !rootStore || !rootStore.isSessionVerified) return null
+
   // On Android we use immersive mode, where action bar won't show. Veriable
   // initialWindowMetrics knows nothing about immersive mode and still thinks
   // action bar is there. So, we help it improve.
