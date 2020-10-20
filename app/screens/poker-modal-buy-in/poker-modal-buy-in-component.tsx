@@ -205,7 +205,6 @@ export const PokerModalBuyInComponent = memo(
         animationOffset={-500}
         containerStyle={{ justifyContent: 'flex-end' }}
       >
-        {console.log('BuyIn render')}
         <View style={styles.Container}>
           <View ref={loadingTrueRef} style={[styles.Container, styles.LoaderContainer]}>
             <ActivityIndicator size="large" />

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Alert, StatusBar, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '@models'
-import { DrawerActions, useNavigation } from '@react-navigation/native'
+import { useNavigation } from '@react-navigation/native'
 import { useKeepAwake } from 'expo-keep-awake'
 import { styles } from './poker-table-main.styles'
 import { PokerTableMainProps } from './poker-table-main.props'
@@ -10,6 +10,7 @@ import { colors, Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
 
 import { LobbyReconnectingLoader } from '@components'
+
 import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settings'
 import { PokerModalTheme } from './../poker-modal-theme/poker-modal-theme'
 import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
@@ -24,32 +25,39 @@ import { TableNavigator } from '../../navigation/table-navigator'
 const Tab = createMaterialTopTabNavigator()
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
-  const { route } = props
-  const tableInfo = (route.params && route.params.tableInfo) || {}
+
   const store = useStores()
   const navigation = useNavigation()
-  const _visible = store.isAppReady && !store.PokerTables.areAllTablesReady
-  const _animationDuration = !store.PokerTables.hasOpenTables ? 0 : 200
-  const [isMounted, setMount] = useState(true)
 
-  const toggleDrawer = () => {
-    store.PokerModals.setShowPokerDrawer(true)
-  }
+  const openTables = (props.route && props.route.params && props.route.params.openTables) || []
 
-  const toggleStats = () => store.PokerModals.setShowGameStats({ isVisible: true })
+  const [forceShowBlocker, setForceShowBlocker] = useState(true)
 
-  const handleOpenTable = async table => {
+  const blockerVisible = store.isAppReady && (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
+  const blockerDuration = !store.PokerTables.hasOpenTables ? 0 : 200
+
+  const handleOpenDrawer = () => store.PokerModals.setShowPokerDrawer(true)
+
+  const handleOpenStats = () => store.PokerModals.setShowGameStats({ isVisible: true })
+
+  const handleOpenTable = async (table) => {
     requestAnimationFrame(() => {
       navigation.navigate(table.id)
     })
   }
 
-  const onJoinSimilarPress = async () => {
-    store.PokerTables.setSimilarTableReady(false)
-  }
-
   const handleJoinTable = async () => {
+
+    // Forcefully show blocker screen
+    setForceShowBlocker(false)
+
     const table = await store.PokerTables.joinTable()
+
+    // Once similar table is open, we
+    // let blocker screen hide normally,
+    // once all tables are ready.
+    setForceShowBlocker(true)
+
     if (table) {
       requestAnimationFrame(() => {
         navigation.navigate(table.id)
@@ -62,6 +70,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const onActiveScreenChange = (activeScreens: number[]) => {
     store.PokerTables.openTables.forEach((table, index) => {
       table.setShouldQueueEvents(!activeScreens.includes(index))
+      // TODO: Why aren't we executing a queue here? Queue is handled in the table view.
     })
   }
 
@@ -69,17 +78,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     (async () => {
-      setMount(true)
-      if (isMounted) {
-        if (Object.keys(tableInfo).length) {
-          const table = await store.PokerTables.openTable(tableInfo)
-          // store.PokerTables.openTables.find(table => table.roomId === roomId)
-          if (table) handleOpenTable(table)
-        }
+
+      // TODO: Use Promise.all([...])
+      for (let i = 0; i < openTables.length; i++) {
+        const table = await store.PokerTables.openTable(openTables[i])
+        // store.PokerTables.openTables.find(table => table.roomId === roomId)
+        // if (table) handleOpenTable(table)
       }
+      // TODO: Navigate to the last open table
+
     })()
     return () => {
-      setMount(false)
       if (store.PokerTables.activeTable) {
         store.PokerTables.activeTable.setShouldQueueEvents(true)
       }
@@ -88,35 +97,37 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   return (
     <View style={styles.Container}>
+
       <StatusBar hidden={true} />
 
       <LobbyReconnectingLoader
         message={'Initializing game table...'}
-        animationDuration={_animationDuration}
-        visible={_visible}
-        onLoaderShow={!store.PokerTables.isSimilarTableReady && handleJoinTable}
+        animationDuration={blockerDuration}
+        visible={blockerVisible}
       />
 
-      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => toggleDrawer()}>
+      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => handleOpenDrawer()}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={() => toggleStats()}>
+      <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={() => handleOpenStats()}>
         <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
       {store.PokerTables.hasOpenTables && (
         <Tab.Navigator
+          lazy={false}
+          backBehavior={'none'}
           sceneContainerStyle={{ backgroundColor: colors.palette.black1A }}
+          swipeEnabled={store.PokerTables.areAllTablesReady}
           tabBar={props => (
             <PokerTableTabs
               {...props}
               handleOpenTable={handleOpenTable}
-              handleJoinSimilarTable={onJoinSimilarPress}
+              handleJoinSimilarTable={handleJoinTable}
               onActiveScreenChange={onActiveScreenChange}
             />
           )}
-          swipeEnabled={store.PokerTables.areAllTablesReady}
         >
           {store.PokerTables.openTables.map((table, index) => (
             <Tab.Screen key={table.id} name={table.id}>
@@ -126,13 +137,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         </Tab.Navigator>
       )}
 
-      <TableNavigator/>
+      <TableNavigator />
       <PokerModalBuyIn />
       <PokerModalOpponent />
       <PokerModalGameTableStats />
       <PokerModalSettings />
-      <PokerModalTheme/>
+      <PokerModalTheme />
       <PokerModalTopup />
+
     </View>
   )
 })

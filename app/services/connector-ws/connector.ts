@@ -187,8 +187,8 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
         // socket.on('ping', data => console.log('ping: ', Date.now(), url))
         // socket.on('pong', data => console.log('pong: ', Date.now(), url))
 
-        socket.on('reconnect', data => this.emit('reconnect'))
         socket.on('error', err => reject(err))
+        socket.on('reconnect', data => this.emit('reconnect'))
         socket.on('disconnect', reason => this.emit('disconnect'))
         socket.on('connect', () => {
           clearInterval(this.reconnectInterval)
@@ -237,8 +237,11 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   handleAutoResponse(data) {
+
     const json = JSON.parse(data)
+
     let action = json.classObj.action
+
     if (json.classObj.actionPerformed) {
       action += ':' + json.classObj.actionPerformed
     }

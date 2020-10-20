@@ -246,7 +246,6 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
 
   return (
     <View ref={containerRef} style={styles.Container} pointerEvents={'none'}>
-      {tag && console.log(`SwipeModal Render - ${tag}`)}
       <TouchableWithoutFeedback onPress={onBackdropPress || null}>
         <Animated.View style={[styles.ModalBackground, { backgroundColor: backdropColor, opacity }]} />
       </TouchableWithoutFeedback>

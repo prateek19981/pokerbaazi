@@ -16,13 +16,13 @@ const initialListSwitchItems = [
 ]
 
 const initialPreFlops = [
-  { label: '2BB', value: 2, isSelected: false },
+  { label: '2BB', value: 2, isSelected: true },
   { label: '3BB', value: 3, isSelected: false },
   { label: '6BB', value: 6, isSelected: false },
 ]
 
 const initialPostFlops = [
-  { label: '20%', value: 20, isSelected: false },
+  { label: '20%', value: 20, isSelected: true },
   { label: '50%', value: 50, isSelected: false },
   { label: '75%', value: 75, isSelected: false },
 ]
@@ -124,11 +124,13 @@ export const PokerModalSettingsComponent = memo(
             preFlop[index].setNativeProps({
               style: { borderColor: colors.palette.blue },
             })
+          else preFlop[index].setNativeProps({
+            style: { borderColor: colors.palette.grey },
+          })
         })
 
         postFlopList.current.forEach((item, index) => {
           if (item.isSelected) {
-            console.log('item.value', item.value)
             postFlopSliderRef.current.setValue(item.value)
           }
           postFlopInputRef[index].setNativeProps({ text: `${item.value}%` })
@@ -136,6 +138,9 @@ export const PokerModalSettingsComponent = memo(
             postFlop[index].setNativeProps({
               style: { borderColor: colors.palette.blue },
             })
+          else postFlop[index].setNativeProps({
+            style: { borderColor: colors.palette.grey },
+          })
         })
       })
     }, [store.PokerModals.getPokerTableSettings])

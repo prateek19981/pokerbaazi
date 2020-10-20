@@ -41,7 +41,6 @@ export class UpdaterApk {
 
   checkForUpdate = async (url): Promise<null|UpdateInfo> => {
     if (!url) {
-      // console.log('RNUpdateAPK::checkUpdate - url doesn't exist.')
       return null
     }
 

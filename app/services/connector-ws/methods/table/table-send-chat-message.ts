@@ -21,10 +21,13 @@ function chatMessageDetails(response) {
   if (!response) return {}
 
   return {
-    userName: response.userName,
-    message: response.message,
-    chatBubble: response.chatBubble,
-    avatarNumber: response.avatarNumber,
+    chatMessageDetails: {
+      userName: response.userName,
+      userId: response.userId,
+      message: response.message,
+      chatBubble: response.chatBubble,
+      avatarNumber: response.avatarNumber,
+    },
   }
 }
 

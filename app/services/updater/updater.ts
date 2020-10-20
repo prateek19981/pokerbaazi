@@ -1,6 +1,5 @@
 import { Platform } from 'react-native'
 // import get from 'lodash/get'
-
 import { Storage } from '@utils'
 
 import { UpdaterApk } from './update-apk'
@@ -95,7 +94,7 @@ export class Updater {
       }
     })
 
-    return this.updater
+    return this.updater && this.updater.info
       ? Object.assign({}, this.updater.info)
       : null
   }
