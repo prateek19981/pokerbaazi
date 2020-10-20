@@ -12,12 +12,14 @@ import LeftArrowIcon from './assets/left-arrow.svg'
 import RightArrowIcon from './assets/right-arrow.svg'
 import UpSliderIcon from './assets/up-slider.svg'
 import DownSliderIcon from './assets/down-slider.svg'
+import { observer } from 'mobx-react-lite'
+import { useStores } from '@models'
 
 const Tab = createBottomTabNavigator()
 
-export const PokerTableHandHistoryModal: Component<PokerTableHandHistoryModalProps> = props => {
+export const PokerTableHandHistoryModal: Component<PokerTableHandHistoryModalProps> = observer(() => {
   const [isSliderVisible, setSliderVisible] = useState(false)
-  const { isVisible, onBackdropPress, onModalHide } = props
+  const store = useStores()
 
   const toggleSlider = useCallback(() => {
     setSliderVisible(!isSliderVisible)
@@ -25,10 +27,14 @@ export const PokerTableHandHistoryModal: Component<PokerTableHandHistoryModalPro
 
   return (
     <SwipeModal
-      isVisible={isVisible}
-      onBackdropPress={onBackdropPress}
+      isVisible={!!store.PokerModals.showHandHistory}
+      onBackdropPress={() => {
+        store.PokerModals.setShowHandHistory(false)
+      }}
       horizontal={true}
-      onModalHide={onModalHide}
+      onModalHide={() => {
+        store.PokerModals.setShowHandHistory(false)
+      }}
       animationOffset={100}
       slideDirection={'left'}
       showHeader={false}
@@ -97,4 +103,4 @@ export const PokerTableHandHistoryModal: Component<PokerTableHandHistoryModalPro
       </View>
     </SwipeModal>
   )
-}
+})
