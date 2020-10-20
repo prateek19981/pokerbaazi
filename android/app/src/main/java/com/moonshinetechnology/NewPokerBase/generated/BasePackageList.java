@@ -1,4 +1,4 @@
-package com.moonshinetechnology.NewPokerBase.generated;
+package com.moonshinetechnology.newpokerbase.generated;
 
 import java.util.Arrays;
 import java.util.List;
