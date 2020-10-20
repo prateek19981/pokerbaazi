@@ -269,7 +269,6 @@ export const styles = StyleSheet.create({
   TabComponentContainer: { alignItems: 'center' },
   TabComponent: {
     flexDirection: 'row',
-    position: 'absolute',
-    opacity: 0
+    display: 'none'
   },
 })
