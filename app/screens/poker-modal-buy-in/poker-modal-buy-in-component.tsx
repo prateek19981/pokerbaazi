@@ -120,8 +120,9 @@ export const PokerModalBuyInComponent = memo(
     const setBuyInData = useRef((minBuyIn, maxBuyIn) => {
       buyInData.minBuyIn = minBuyIn
       buyInData.maxBuyIn = maxBuyIn
+      setSliderContent(maxBuyIn)
+      sliderRef.current.setValue(maxBuyIn)
       sliderRef.current.setSliderRange(minBuyIn, maxBuyIn)
-      sliderRef.current && sliderRef.current.setValue(`${maxBuyIn}`)
     }).current
 
     const setBalance = useRef(balance => {
@@ -146,7 +147,7 @@ export const PokerModalBuyInComponent = memo(
 
     const setSliderValue = useRef((value: number) => {
       if (inputRef.current && buyInData.sliderContent) {
-        buyInData.sliderContent = `${value}`
+        setSliderContent(value)
         inputRef.current.setNativeProps({ text: `${value}` })
       }
     }).current
@@ -204,7 +205,7 @@ export const PokerModalBuyInComponent = memo(
         animationOffset={-500}
         containerStyle={{ justifyContent: 'flex-end' }}
       >
-        {/* {console.log('BuyIn render')} */}
+        {console.log('BuyIn render')}
         <View style={styles.Container}>
           <View ref={loadingTrueRef} style={[styles.Container, styles.LoaderContainer]}>
             <ActivityIndicator size="large" />
@@ -274,15 +275,15 @@ export const PokerModalBuyInComponent = memo(
                   ref={sliderRef}
                   horizontal={true}
                   type={'value'}
-                  sliderMin={buyInData.minBuyIn || 0}
-                  sliderMax={buyInData.maxBuyIn || 1}
+                  sliderMin={buyInData.minBuyIn}
+                  sliderMax={buyInData.maxBuyIn}
                   step={bigBlind || 1}
                   handleSize={20}
                   barWidth={10}
                   snapping={true}
                   activeColor={colors.palette.black27}
                   inActiveColor={colors.palette.yellow42}
-                  value={+buyInData.sliderContent || 1}
+                  value={+buyInData.sliderContent}
                   onValueChange={setSliderValue}
                   debounceDelay={16}
                 />

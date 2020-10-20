@@ -89,7 +89,7 @@ export const PokerModalTopupComponent = memo(
       topUpData.minBuyIn = minBuyIn
       topUpData.maxBuyIn = maxBuyIn
       sliderRef.current.setSliderRange(minBuyIn, maxBuyIn)
-      sliderRef.current && sliderRef.current.setValue(`${maxBuyIn}`)
+      sliderRef.current && sliderRef.current.setValue(maxBuyIn)
     }).current
 
     const setIsLoading = useRef(loading => {
