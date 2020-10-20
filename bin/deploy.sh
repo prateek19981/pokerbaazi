@@ -140,9 +140,17 @@ function GetBranch() {
     echo $(git branch | sed -n -e 's/^\* \(.*\)/\1/p')
 }
 
+ function Lint() {
+    cd $FASTLANE_ROOT_PATH
+    if (! $IS_MASTER)
+    then
+      npm run lint
+    fi
+}
+
  
 
-function throwErrorsBuild () {
+function Throw () {
     if (! $1)
     then
         echo "Build not successful"
