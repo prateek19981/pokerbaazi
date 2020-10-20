@@ -86,6 +86,8 @@ function Install()
     npx jetify
     rm -rf ./ios/Pods
     rm -rf .ios/Podfile.lock
+    chmod -R 774 ./*
+    mkdir -p ./ios/Pods
     pod install --repo-update --project-directory="./ios"
     # npm i expo-splash-screen@0.3.1
     cd $FASTLANE_TOOLS_PATH
@@ -100,7 +102,6 @@ function Install()
 function TestIOS()
 {
     cd $FASTLANE_TOOLS_PATH
-    bundle exec fastlane ios clean all mode:testing
     bundle exec fastlane ios build mode:testing
     bundle exec fastlane ios test mode:testing
 }
@@ -108,7 +109,6 @@ function TestIOS()
 function TestAndroid()
 {
     cd $FASTLANE_TOOLS_PATH
-    bundle exec fastlane android clean all mode:testing
     bundle exec fastlane android build mode:testing
     bundle exec fastlane android test mode:testing
 }
