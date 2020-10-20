@@ -254,7 +254,7 @@ const pokerTableViewActions = self => {
   const clearEventQueue = () => {
     self.eventQueue = []
   }
-  const updateData = (data) => {
+  const updateTableData = (data) => {
     // console.log('************************************************************************************')
     // console.log(data.eventType, JSON.stringify(data))
     switch (data.eventType) {
@@ -313,7 +313,7 @@ const pokerTableViewActions = self => {
     if (self.connector && self.connector.listeners('lastUserTurnDetails').length === 0) {
       const eventHandler = data => {
         data.timestamp = new Date().getTime()
-        self.updateData(data)
+        self.updateTableData(data)
         if (self.shouldQueueEvents || !self.isTableReady || !self.isSeatInfoReceived) {
           self.addEventToQueue(data.eventType, data)
         } else {
@@ -447,7 +447,7 @@ const pokerTableViewActions = self => {
     setDomReady,
     setSeatInfoReceived,
     attachEventHandler,
-    updateData,
+    updateTableData,
     setPostBlindStatus,
   }
 }

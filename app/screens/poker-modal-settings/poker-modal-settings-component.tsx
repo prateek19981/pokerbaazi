@@ -144,7 +144,7 @@ export const PokerModalSettingsComponent = memo(
           }}
           style={styles.ItemContainer}
           activeOpacity={1}
-          onPress={() => setValue(index, !item.isSelected)}
+          onPress={() => setValue(index, !listSwitchItems[index].isSelected)}
         >
           <Text style={styles.ItemText}>{item.title}</Text>
           <Switch

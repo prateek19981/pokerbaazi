@@ -246,33 +246,33 @@ export const useGameEvents = (table, blocks, points) => {
         break
       }
 
-      // case 'winnerInfo': {
-      //
-      //   isSelectedBB().then((isSelected: boolean) => {
-      //     blocks.winner.current && blocks.winner.current.show(time, params.winnerInfo)
-      //     blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo, isSelected, table.bigBlind)
-      //     blocks.moveChips.current && blocks.moveChips.current.winChips(0, params.winnerInfo)
-      //     blocks.dealCards.current && blocks.dealCards.current.highlightCards(0, params.winnerInfo)
-      //     // isFocused && play&& AudioPlayer.playSound('
-      //     play('win')
-      //
-      //     if (params.winnerInfo) {
-      //       const bestHandCards = []
-      //       params.winnerInfo.forEach(el => {
-      //         if (el.bestHandCards) {
-      //           el.bestHandCards.forEach(card => {
-      //             if (!bestHandCards.includes(card)) {
-      //               bestHandCards.push(card)
-      //             }
-      //           })
-      //         }
-      //       })
-      //
-      //       blocks.openCards.current && blocks.openCards.current.highlight(0, bestHandCards)
-      //     }
-      //   })
-      //   break
-      // }
+      case 'winnerInfo': {
+
+        isSelectedBB().then((isSelected: boolean) => {
+          blocks.winner.current && blocks.winner.current.show(time, params.winnerInfo)
+          blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo, isSelected, table.bigBlind)
+          blocks.moveChips.current && blocks.moveChips.current.winChips(0, params.winnerInfo)
+          blocks.dealCards.current && blocks.dealCards.current.highlightCards(0, params.winnerInfo)
+          // isFocused && play&& AudioPlayer.playSound('
+          play('win')
+
+          if (params.winnerInfo) {
+            const bestHandCards = []
+            params.winnerInfo.forEach(el => {
+              if (el.bestHandCards) {
+                el.bestHandCards.forEach(card => {
+                  if (!bestHandCards.includes(card)) {
+                    bestHandCards.push(card)
+                  }
+                })
+              }
+            })
+
+            blocks.openCards.current && blocks.openCards.current.highlight(0, bestHandCards)
+          }
+        })
+        break
+      }
 
       case 'staticTableCards': {
         blocks.openCards.current && blocks.openCards.current.open(0, params.cards)

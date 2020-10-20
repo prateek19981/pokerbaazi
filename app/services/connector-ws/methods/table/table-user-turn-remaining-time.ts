@@ -1,12 +1,26 @@
 import * as util from '../../utils/util-functions'
 
 const getUserTurnDetails = response => {
-  if (!response) return {}
+  if (!response) return null
 
   return {
     currentTurnSeatId: response.tableIndex,
-    // TODO: Check usuages
-    // timerCounter: response.timeCounter,
+  }
+}
+
+function getAdvanceActionDetails(response) {
+  if (!response.playing) return null
+
+  const { showList, roundMaxBet, tableIndex: seatId, playing } = response || {}
+  if (!showList) {
+    return {
+      userAdvanceTurnOptions: {},
+    }
+  }
+  const { call, fold, advancedBetDetails } = showList
+  return {
+    userAdvanceTurnOptions: { roundMaxBet, call, fold, advancedBetDetails, seatId },
+    isPlaying: playing,
   }
 }
 
@@ -22,7 +36,7 @@ export default {
       mobxEventName: 'userTurnDetails',
     },
     {
-      processMethod: util.getAdvanceActionDetails,
+      processMethod: getAdvanceActionDetails,
       mobxEventName: 'advancePlayerAction',
     },
   ],
