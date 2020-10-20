@@ -184,7 +184,8 @@ const pokerTableViewActions = self => {
   })
 
   const getGameHandHistory = flow(function*() {
-    yield self.connector.getGameHandHistory(self.roomId, self.gameType)
+    const response = yield self.connector.getGameHandHistory(self.roomId, self.gameType)
+    self.handStrengthDetails = response
   })
 
   const getUserAddOnAvailability = flow(function*(seatId) {
@@ -270,6 +271,7 @@ const pokerTableViewActions = self => {
           userAdvanceTurnOptions.currentBetAmount = self.userLastBetAmount
           if (self.isPlaying && !self.isFolded && self.seatId !== +userAdvanceTurnOptions.seatId) {
             self.advanceActions = userAdvanceTurnOptions
+            self.userActions = null
           } else {
             self.advanceActions = null
           }
@@ -286,6 +288,7 @@ const pokerTableViewActions = self => {
               fold: userTurnOptions.fold,
               raised: userTurnOptions.raised,
             }
+            self.advanceActions = null
           } else {
             self.userActions = null
           }
@@ -293,9 +296,9 @@ const pokerTableViewActions = self => {
         break
       }
       case 'winnerInfo': {
+        self.userActions = null
+        self.advanceActions = null
         if (self.postBlindStatus) {
-          self.userActions = null
-          self.advanceActions = null
           self.setWaitForBigBlindTurn(self.postBlindStatus)
         }
         break
@@ -308,6 +311,7 @@ const pokerTableViewActions = self => {
       }
     }
   }
+
   const getEventEmitter = () => {
     if (self.connector && self.connector.listeners('lastUserTurnDetails').length === 0) {
       const eventHandler = data => {
@@ -540,7 +544,9 @@ const pokerTableVolatile = self => ({
   postBlindStatus: false,
   userLastBetAmount: false,
   userActions: null,
-  advanceActions: null
+  advanceActions: null,
+  handStrengthDetails: {},
+  chatMessageDetails: {}
 })
 
 export const PokerTableViewModel = types

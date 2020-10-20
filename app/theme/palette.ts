@@ -67,6 +67,7 @@ export const palette = {
   whiteA0: '#A3A0A0',
   whiteAD: '#ADADAD',
   white86: '#868686',
+  white60: '#2D4F60',
 
   grey: '#707070',
   grey9A: '#9D9A9A',
@@ -110,6 +111,8 @@ export const palette = {
   greyB3: '#B3B3B3',
   greyFC: '#6F6C6C',
   grey4D: '#4D9394',
+  grey2B: '#2B2B2B',
+  greyCC: '#CCCCCC',
   grey82: '#888282',
   grey3C: '#26333C',
 
