@@ -1,24 +1,77 @@
 import { Audio } from 'expo-av'
 import { Asset } from 'expo-asset'
-import Sound from 'react-native-sound'
+import RNSound from 'react-native-sound'
 import config from '@config'
 import { Device } from './device'
 
-const assets: { [name: string]: Promise<void> | Asset } = {}
+class Sound {
+  adapter: Audio.Sound | RNSound
+  playing: boolean
+
+  load(asset) {
+    if (config.IS_DEV) {
+      this.adapter = new Audio.Sound()
+      return this.adapter.loadAsync(asset as Asset, { shouldPlay: false })
+    } else {
+      return new Promise((resolve, reject) => {
+        this.adapter = new RNSound(asset, error => error ? reject(error) : resolve(this.adapter))
+      })
+    }
+  }
+
+  async replay() {
+    if (this.playing) {
+      return null
+    }
+    try {
+      this.playing = true
+      if (config.IS_DEV) {
+        await (this.adapter as Audio.Sound).setPositionAsync(0)
+        await (this.adapter as Audio.Sound).playAsync()
+      } else {
+        await this.stop()
+        await new Promise((resolve) => (this.adapter as RNSound).play(resolve))
+      }
+    } catch (error) {
+      console.log(error)
+    }
+    this.playing = false
+  }
+
+  async stop() {
+    try {
+      if (config.IS_DEV) {
+        await (this.adapter as Audio.Sound).stopAsync()
+      } else {
+        return new Promise((resolve) => (this.adapter as RNSound).stop(resolve))
+      }
+    } catch (error) {
+      console.log(error)
+    }
+    this.playing = false
+  }
+}
+
+const assets: { [name: string]: Promise<void | Sound> | Sound } = {}
 const sounds: Audio.Sound[] = []
 
-const loadSound = async (id: string, source?: string | number): Promise<void | Asset> => {
+const loadSound = async (id: string, source?: string | number): Promise<void | Sound> => {
   if (Device.isAndroid && config.IS_DEV)
     return null
   if (assets[id]) {
     return assets[id]
   }
+  const sound: Sound = new Sound()
   const asset = Asset.fromModule(source)
-  assets[id] = asset.downloadAsync().then(() => {
-    assets[id] = asset
-  }).catch(() => {
-    delete assets[id]
-  })
+  assets[id] = asset.downloadAsync()
+    .then(() => sound.load(asset as Asset))
+    .then(() => {
+      assets[id] = sound
+      return sound
+    })
+    .catch(() => {
+      delete assets[id]
+    })
   return assets[id]
 }
 
@@ -50,22 +103,9 @@ const playSound = async (id: string): Promise<Audio.Sound | Sound | void> => {
     return null
   try {
     if (assets[id]) {
-      if (config.IS_DEV) {
-        const sound: Audio.Sound = new Audio.Sound()
-        await sound.loadAsync(assets[id] as Asset, { shouldPlay: true })
-        sounds.push(sound)
-        return sound
-      } else {
-        const sound = new Sound(assets[id], (error) => {
-          if (error) {
-            console.error(`Failed to load sound: ${id}`, error)
-            return
-          }
-          sound.play()
-        })
-        return sound
-      }
-
+      const sound = (assets[id] as Sound)
+      sound.replay()
+      return sound
     } else {
       console.error('Audio was not found: ', id)
     }
