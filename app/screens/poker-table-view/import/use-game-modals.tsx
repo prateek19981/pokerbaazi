@@ -25,25 +25,26 @@ export const useGameModals = function(table, isDomReady) {
   } = table
 
   const postBlindStatus = useRef(false)
+  const userActionsData = useRef(null)
 
   const userPostBlinds = useRef(null)
   const userActionMain = useRef(null)
   const userActionRaise = useRef(null)
   const userActionAdvance = useRef(null)
 
-  const showMainActions = useCallback(() => {
+  const showMainActions = useRef(() => {
     userActionAdvance.current && userActionAdvance.current.hide()
     userActionRaise.current && userActionRaise.current.hide()
-    userActionMain.current && userActionMain.current.setData(userActions)
+    userActionMain.current && userActionMain.current.setData(userActionsData.current)
     userActionMain.current && userActionMain.current.show()
-  }, [userActions])
+  }).current
 
-  const showRaiseActions = useCallback(() => {
-    const { min, max } = userActions.raised
+  const showRaiseActions = useRef(() => {
+    const { min, max } = userActionsData.current.raised
     userActionMain.current && userActionMain.current.hide()
     userActionRaise.current && userActionRaise.current.setData(min, max)
     userActionRaise.current && userActionRaise.current.show()
-  }, [userActions])
+  }).current
 
   const hideUserActions = useRef(() => {
     userActionMain.current && userActionMain.current.hide()
@@ -111,6 +112,7 @@ export const useGameModals = function(table, isDomReady) {
 
   useEffect(() => {
     if (userActions) {
+      userActionsData.current = userActions
       hideAdvanceActions()
       showMainActions()
     } else {
