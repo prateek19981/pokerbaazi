@@ -16,33 +16,18 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const actionsRef = useRef(null)
     const actionButtonRefs = useRef<Array<View>>([]).current
 
-    const start = (show: boolean) => {
-      if (show) {
-        actionsRef.current && actionsRef.current.show()
-      } else {
-        actionsRef.current && actionsRef.current.hide()
-        setActionData(null)
-      }
-    }
-
-    const show = useRef(() => {
-      actionsRef.current && actionsRef.current.show()
-    }).current
-
     const hide = useRef(() => {
       actionsRef.current && actionsRef.current.hide()
       setActionData(null)
     }).current
 
-    const setData = useCallback(
-      (callAmount, check, fold, raised) => {
-        setActionData({ callAmount, check, fold, raised })
-        // console.log('', JSON.stringify({ callAmount, check, fold, raised }))
-      },
-      [actionData],
-    )
+    const setData = useRef(userActions => setActionData(userActions)).current
 
-    useImperativeHandle(ref, () => ({ show, hide, setData }))
+    useImperativeHandle(ref, () => ({
+      show: actionsRef.current.show,
+      hide,
+      setData
+    }))
 
     const onFoldPress = async () => {
       hide()
@@ -59,8 +44,6 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
       await table.gameCheckAction()
     }
 
-    if (!actionData) return null
-
     return (
       <View style={styles.Container}>
         <SwipeModal
@@ -71,46 +54,48 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
           animationDuration={50}
           backdropColor={colors.transparent}
         >
-          <View style={styles.ButtonContainer}>
-            <View style={styles.ButtonSubContainer}>
-              {actionData.fold ? (
+          {
+            actionData ? <View style={styles.ButtonContainer}>
+              <View style={styles.ButtonSubContainer}>
+                {actionData.fold ? (
+                  <Button
+                    title="Fold"
+                    containerStyle={styles.ButtonCommon}
+                    buttonStyle={styles.ButtonFold}
+                    titleStyle={styles.TableButtonTitle}
+                    onPress={onFoldPress}
+                  />
+                ) : null}
+                {actionData.callAmount ? (
+                  <Button
+                    title={`Call ${actionData.callAmount}`}
+                    containerStyle={styles.ButtonCommon}
+                    buttonStyle={styles.ButtonCall}
+                    titleStyle={styles.TableButtonTitle}
+                    onPress={onCallPress}
+                  />
+                ) : null}
+                {actionData.check ? (
+                  <Button
+                    title={`Check`}
+                    containerStyle={styles.ButtonCommon}
+                    buttonStyle={styles.ButtonCall}
+                    titleStyle={styles.TableButtonTitle}
+                    onPress={onCheckPress}
+                  />
+                ) : null}
+              </View>
+              {actionData.raised ? (
                 <Button
-                  title="Fold"
+                  title="Raise"
                   containerStyle={styles.ButtonCommon}
-                  buttonStyle={styles.ButtonFold}
+                  buttonStyle={styles.ButtonRaise}
                   titleStyle={styles.TableButtonTitle}
-                  onPress={onFoldPress}
+                  onPress={onRaisePress}
                 />
               ) : null}
-              {actionData.callAmount ? (
-                <Button
-                  title={`Call ${actionData.callAmount}`}
-                  containerStyle={styles.ButtonCommon}
-                  buttonStyle={styles.ButtonCall}
-                  titleStyle={styles.TableButtonTitle}
-                  onPress={onCallPress}
-                />
-              ) : null}
-              {actionData.check ? (
-                <Button
-                  title={`Check`}
-                  containerStyle={styles.ButtonCommon}
-                  buttonStyle={styles.ButtonCall}
-                  titleStyle={styles.TableButtonTitle}
-                  onPress={onCheckPress}
-                />
-              ) : null}
-            </View>
-            {actionData.raised ? (
-              <Button
-                title="Raise"
-                containerStyle={styles.ButtonCommon}
-                buttonStyle={styles.ButtonRaise}
-                titleStyle={styles.TableButtonTitle}
-                onPress={onRaisePress}
-              />
-            ) : null}
-          </View>
+            </View> : null
+          }
         </SwipeModal>
       </View>
     )

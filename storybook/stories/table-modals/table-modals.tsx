@@ -312,7 +312,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
           onCloseModal={() => setBountyPopup(false)}
         />
         <PokerModalTheme />
-        <PokerModalCommon showCommonPopup={commonModalData} onCloseModal={hideCommonPopup} tableId={roomId}/>
+        <PokerModalCommon showCommonPopup={commonModalData} onCloseModal={hideCommonPopup} table={pokerTable}/>
         <PokerModalMiniTourney visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)}/>
         <PokerModalSettings/>
         <PokerModalGameTableStats/>
