@@ -14,7 +14,7 @@ nodeModules=(
     "react-native-code-push:^6.3.0"
     "react-native-fs:^2.16.6"
     "react-native-push-notification:^5.0.1"
-    "react-native-unimodules:^0.10.1"
+    "react-native-unimodules:^0.11.0"
     "rn-update-apk:^4.5.0"
     "react-test-renderer:^16.13.0"
     "@wdio/appium-service:^6.4.0"
