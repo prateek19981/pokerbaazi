@@ -71,7 +71,7 @@ function Catch()
     return $__EXCEPTION__CODE__
 }
 # ===========================
-function PreConfig () {
+function Config () {
     cd $FASTLANE_ROOT_PATH
     git remote add central "https://${BITBUCKET_USERNAME}:${BITBUCKET_PASSWORD}@bitbucket.org/newpoker/new-poker-base.git"
     git config --global user.name ${BITBUCKET_USERNAME}
