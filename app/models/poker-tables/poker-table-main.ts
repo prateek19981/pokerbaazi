@@ -8,7 +8,6 @@ export const MAX_OPEN_TABLES = 3
 const pokerTableMainProps = {
   activeTable: types.maybe(types.reference(PokerTableViewModel)),
   openTables: types.array(PokerTableViewModel),
-  isSimilarTableReady: true,
 }
 
 const pokerTableMainActions = self => {
@@ -20,19 +19,15 @@ const pokerTableMainActions = self => {
     }
   }
 
-  const attachDataListeners = () => {
-    const autoLoadTables = tables => {
-      tables.forEach(table => self.openTable(table))
-      tables.length && self.env.lobbyConnector.emit('openGameTables')
-    }
-    if (self.env.lobbyConnector.listeners('userOpenTableList').length === 0) {
-      self.env.lobbyConnector
-        .once('userOpenTableList', autoLoadTables)
-        .on('userTourneyTableList', autoLoadTables)
-    }
-  }
-
   const getUserOpenTableList = flow(function*() {
+
+    const autoLoadTables = tables => {
+      console.log('Received autoLoadTables: ', Date.now(), JSON.stringify(tables))
+    }
+
+    self.env.lobbyConnector.on('userOpenTableList', autoLoadTables)
+    self.env.lobbyConnector.on('userTourneyTableList', autoLoadTables)
+
     yield self.env.lobbyConnector.getUserOpenTableList(1)
   })
 
@@ -61,34 +56,19 @@ const pokerTableMainActions = self => {
         const similarTable = PokerTableViewModel.create(similarTableInfo)
         self.openTables.push(similarTable)
         self.activeTable = similarTable
-        self.isSimilarTableReady = true
         return similarTable
       }
     }
-    self.isSimilarTableReady = true
     return null
   })
 
   const exitTable = flow(function*() {
-    // console.log('self.openTables.length: ', self.openTables.length)
-    // console.log('self.activeTable: ', self.activeTable && self.activeTable.id)
     const table = self.activeTable
     yield table.removeConnection(true)
 
     const remainingTables = self.openTables.filter(openTable => openTable !== table)
     self.activeTable = remainingTables[remainingTables.length - 1]
     detach(table)
-    // const activeTableIndex = self.openTables.findIndex((item) => item.id === table.id)
-
-    // console.log('activeTableIndex: ', activeTableIndex)
-
-    // self.openTables = self.openTables.splice(activeTableIndex, 1)
-
-    // console.log('self.openTables.length: ', self.openTables.length)
-    // console.log('assigning active table: ', self.openTables[self.openTables.length - 1])
-
-    // console.log('OK')
-    // console.log('self.activeTable: ', self.activeTable && self.activeTable.id)
   })
 
   // Is called upon logout and eject from AuthStore.
@@ -101,10 +81,6 @@ const pokerTableMainActions = self => {
       self.activeTable = undefined
     }
   })
-
-  const setSimilarTableReady = visible => {
-    self.isSimilarTableReady = visible
-  }
 
   const setActiveTable = table => {
     // self.activeTable = undefined
@@ -119,7 +95,6 @@ const pokerTableMainActions = self => {
 
   return {
     cleanTableEventHandlers,
-    attachDataListeners,
     getUserOpenTableList,
     checkTableConnections,
     openTable,
@@ -128,7 +103,6 @@ const pokerTableMainActions = self => {
     setActiveTable,
     getActiveTable,
     removeGameTables,
-    setSimilarTableReady,
   }
 }
 
@@ -138,7 +112,7 @@ const pokerTableMainViews = self => ({
     self.openTables.forEach((table: any) => {
       allTablesReady = allTablesReady && table.isTableReady
     })
-    return allTablesReady && self.isSimilarTableReady
+    return allTablesReady
   },
   get canJoinTables() {
     return self.openTables.length < MAX_OPEN_TABLES

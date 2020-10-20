@@ -124,7 +124,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     navigation.goBack()
     setTimeout(() => {
       navigation.navigate('PokerTableMain', {
-        tableInfo: {
+        openTables: [{
           id: item.id,
           roomId: item.roomId,
           serverId: item.serverId,
@@ -133,7 +133,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           lobbyId: lobbyId.cashGames,
           serverURL: item.serverURL,
           gameId
-        }
+        }]
       })
       store.HomeCashGamesTables.clearList()
     }, 0)
@@ -242,12 +242,12 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
             const titleColor = animatedValue.interpolate({
               inputRange: [0, 1],
-              outputRange: [styles.TableButtonTitle.color, styles.ButtonTitleChecked.color],
+              outputRange: [String(styles.TableButtonTitle.color), String(styles.ButtonTitleChecked.color)],
             })
 
             const borderColor = animatedValue.interpolate({
               inputRange: [0, 1],
-              outputRange: [styles.ButtonBorder.borderColor, styles.ButtonBorderChecked.borderColor],
+              outputRange: [String(styles.ButtonBorder.borderColor), String(styles.ButtonBorderChecked.borderColor)],
             })
 
             const iconWidth = animatedValue.interpolate({

@@ -1,6 +1,7 @@
 import { LobbyConnector } from '../../connector'
 
 async function getUserOpenTableList(this: LobbyConnector, gameType) {
+
   const session = this.getSession()
 
   const request = {
@@ -16,6 +17,7 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
 }
 
 const userOpenTableListHandler = response => {
+
   if (response && response.tableDetails) {
     return response.tableDetails.map(table => ({
       id: table.tableId + '',
@@ -28,8 +30,9 @@ const userOpenTableListHandler = response => {
       serverURL: table.serverURL,
     }))
   }
-  if (!response) return null
+
   return null
+
 }
 
 export default {
@@ -40,5 +43,9 @@ export default {
       processMethod: userOpenTableListHandler,
       mobxEventName: 'userOpenTableList',
     },
+    {
+      processMethod: userOpenTableListHandler,
+      mobxEventName: 'userTourneyTableList',
+    }
   ],
 }

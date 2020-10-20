@@ -546,7 +546,7 @@ const pokerTableVolatile = self => ({
   userActions: null,
   advanceActions: null,
   handStrengthDetails: {},
-  chatMessageDetails: {},
+  chatMessageDetails: [],
   postBlindStatus: 0
 })
 
