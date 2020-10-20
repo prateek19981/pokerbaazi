@@ -94,9 +94,6 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     visibleAction,
   } = props
   const userName = (user && user.userName) || ''
-  // const balance = (user && user.balance) || 0
-
-  // console.log(userName)
 
   const anim = useMemo(() => {
     const isVisible = Animated.multiply(visibleAll, visible)

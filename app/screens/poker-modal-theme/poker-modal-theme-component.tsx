@@ -1,18 +1,9 @@
-import React, {
-  forwardRef,
-  FunctionComponent as Component,
-  memo,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from 'react'
+import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-theme.styles'
 import { Storage } from '@utils'
 import { SwipeModal } from '@components'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
 
 const sheart13 = require('./assets/heart-13.png')
 const club4 = require('./assets/club-4.png')
