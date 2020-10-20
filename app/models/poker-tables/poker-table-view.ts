@@ -255,11 +255,12 @@ const pokerTableViewActions = self => {
     self.eventQueue = []
   }
   const updateTableData = (data) => {
-    // console.log('************************************************************************************')
-    // console.log(data.eventType, JSON.stringify(data))
     switch (data.eventType) {
       case 'seatInfo': {
         self.setSeatInfoReceived(true)
+        if ((self.seatId > -1) && data.seatInfoDataList) {
+          self.isFolded = data.seatInfoDataList[self.seatId] && data.seatInfoDataList[self.seatId].caption === 'fold'
+        }
         break
       }
       case 'lastUserTurnDetails': {
@@ -299,11 +300,15 @@ const pokerTableViewActions = self => {
       }
       case 'winnerInfo': {
         if (self.postBlindStatus) {
+          self.userActions = null
+          self.advanceActions = null
           self.setWaitForBigBlindTurn(self.postBlindStatus)
         }
         break
       }
       case 'showRebuy': {
+        self.userActions = null
+        self.advanceActions = null
         getRoot<RootStore>(self).PokerModals.setCommonModal(self.tableId)
         break
       }
