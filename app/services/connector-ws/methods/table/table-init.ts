@@ -158,6 +158,38 @@ function getSitOutDetails(response) {
   }
 }
 
+function getRemainingTime(response) {
+  if (!response) return null
+
+  const res: any = {}
+
+  function getUserTurnOptions() {
+    const actionList = response.showList
+    const showList: any = {}
+    showList.callAmount = response.callAmount
+    showList.fold = actionList.fold
+    showList.check = actionList.check
+    if (actionList.raised) {
+      showList.raised = { min: actionList.scrollMinVal, max: actionList.scrollMaxVal }
+    } else showList.raised = null
+    return showList
+  }
+
+  function getTimerName() {
+    if (response.extraTime) return 'ExtraTime'
+    else if (response.disconnectExtraTime) return 'DisconnectedTime'
+    else return 'TurnTime'
+  }
+
+  res.seatId = response.tableIndex + ''
+  res.totalValue = response.totalTimerValue
+  res.timerName = getTimerName()
+  res.time = response.timeCounter
+  if (response.playing) res.userTurnOptions = getUserTurnOptions()
+
+  return res
+}
+
 function getInitData(this: TableConnector, response, gameType) {
   if (!response) return true
 
@@ -190,7 +222,7 @@ function getInitData(this: TableConnector, response, gameType) {
   dealCards.seatIndices.length && this.emit('dealCards', dealCards)
 
   response.playerInGame && this.emit('playerStateChange', playerState)
-  response.timerResponse && this.emit('showSpinner', util.getRemainingTime(response.timerResponse))
+  response.timerResponse && this.emit('showSpinner', getRemainingTime(response.timerResponse))
 
   response.sitOutCheckBox && this.emit('sitOutDetails', getSitOutDetails(response.sitOutCheckBox))
   return true
