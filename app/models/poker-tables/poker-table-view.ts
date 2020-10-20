@@ -125,13 +125,7 @@ const pokerTableViewActions = self => {
     yield self.connector.userSitOut(self.roomId, doSitOut, sitOutType, self.gameType)
   })
 
-  const updatePlayerNotes = flow(function*(
-    userName: string,
-    message: string,
-    type: string,
-    color: string,
-    clickAction: string,
-  ) {
+  const updatePlayerNotes = flow(function*(userName: string, message: string, type: string, color: string, clickAction: string) {
     yield self.connector.updatePlayerNotes(userName, self.roomId, message, color, type, self.gameType, clickAction)
   })
 
@@ -340,6 +334,7 @@ const pokerTableViewActions = self => {
 
   const populateFieldsFromResponse = (identifier: string, data: any) => {
     if (!data) return
+    // if (identifier === 'joinedTableInfo') console.log(JSON.stringify(data))
     if (identifier === 'topUpDetails' && !self.isSeated) return
     for (const [key, value] of Object.entries(data)) {
       if (key === 'totalPotAmount' && !value) continue
@@ -399,9 +394,9 @@ const pokerTableViewActions = self => {
     return self.shouldQueueEvents
   }
 
-  const setPostBlindStatus = (status: boolean) => {
-    self.postBlindStatus = status
-  }
+  // const setPostBlindStatus = (status: boolean) => {
+  //   self.postBlindStatus = status
+  // }
 
   return {
     initialize,
@@ -457,7 +452,7 @@ const pokerTableViewActions = self => {
     setSeatInfoReceived,
     attachEventHandler,
     updateTableData,
-    setPostBlindStatus,
+    // setPostBlindStatus,
   }
 }
 
@@ -547,12 +542,12 @@ const pokerTableVolatile = self => ({
   userCards: [],
   flopValue: types.optional(types.enumeration(['preFlop', 'postFlop']), 'preFlop'),
   isFolded: false,
-  postBlindStatus: false,
   userLastBetAmount: false,
   userActions: null,
   advanceActions: null,
   handStrengthDetails: {},
-  chatMessageDetails: {}
+  chatMessageDetails: [],
+  postBlindStatus: 0
 })
 
 export const PokerTableViewModel = types

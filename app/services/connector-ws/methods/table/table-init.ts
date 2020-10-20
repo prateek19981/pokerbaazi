@@ -51,6 +51,7 @@ const gameInitData = response => {
     bigBlind: response.bigBlind,
     smallBlind: response.smallBlind,
     numberOfSeats: response.maxPlayers,
+    postBlindStatus: response.playing ? 0 : response.autoPostBB
   }
 
   if (response.spectators.details) {

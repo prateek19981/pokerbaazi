@@ -18,9 +18,7 @@ export const NotesInput = memo(
     const notesInputModalRef = useRef(null)
     const userNameRef = useRef(null)
 
-    const setUserName = useRef(setUserName => {
-      userNameRef.current.setNativeProps({ text: setUserName })
-    }).current
+    const setUserName = useRef(setUserName => userNameRef.current.setNativeProps({ text: setUserName })).current
 
     useImperativeHandle(ref, () => ({
       show: notesInputModalRef.current.show,

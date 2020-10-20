@@ -7,6 +7,8 @@ const getTableJoinInfo = response => {
     seatId: response.tableIndex,
     isSeated: true,
     ritCheckBox: response.ritCheckBox,
+    // postBlindStatus: response.playAllowed ? 1 : 0
+    postBlindStatus: 1
   }
 }
 
