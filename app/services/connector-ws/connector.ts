@@ -245,24 +245,11 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
     const autoResponseModules = this.getAutoResponseModules()
 
-    function validateEvent(handler, event, json) {
-      if (!handler) return true
-      else if (event === 'showSpinner') {
-        const data = handler(json)
-        return data.totalValue === data.time
-      }
-      if (event === 'advancePlayerAction') {
-        const data = handler(json)
-        return data.isPlaying
-      }
-      return true
-    }
-
     for (const method of autoResponseModules) {
       if (action === method.triggerAction) {
         for (const handler of method.responseHandlers) {
-          validateEvent(handler.processMethod, handler.mobxEventName, json.classObj) &&
-          this.emit(handler.mobxEventName, handler.processMethod && handler.processMethod(json.classObj))
+          const result = handler.processMethod ? handler.processMethod(json.classObj) : -1
+          if (result) this.emit(handler.mobxEventName, result)
         }
         return true
       }
@@ -488,7 +475,7 @@ export class TableConnector extends BaseConnector {
       tableWinnerDetailsAction,
       tableBlockUserOnTable,
       tableShowNoBalancePopUp,
-      tableGetTourneyMessage
+      tableGetTourneyMessage,
     ]
   }
 

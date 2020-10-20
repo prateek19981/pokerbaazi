@@ -73,7 +73,6 @@ const PokerModalBuyInInternal: Component = observer(() => {
       isLoading.current = false
     }
   }, [reserveTimer, reserveSeatActionMessage, maxBuyIn, isLoading.current])
-  // }, [reserveTimer, reserveSeatActionMessage, maxBuyIn, setSliderValue, isLoading])
 
   useEffect(() => {
     if (isVisible && reserveTimer && !isLoading.current) {

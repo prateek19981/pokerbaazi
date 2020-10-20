@@ -8,10 +8,10 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
   const {
     value = false,
     onValueChange,
-    thumbColor = '#f5dd4b', // TODO: Add colors to the palaette
+    thumbColor = colors.palette.whiteFF,
     disabled = false,
-    activeTrackColor = '#5f9ea0',
-    inActiveTrackColor = '#3e3e3e',
+    activeTrackColor = colors.palette.green32,
+    inActiveTrackColor = colors.palette.grey3C,
     thumbStyle,
     style,
   } = props
@@ -20,7 +20,6 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
   const currentStateRef = useRef<boolean>(value)
 
   const setColor = useRef(() => {
-    console.log('setColor', currentStateRef.current)
     switchRef.current.setNativeProps({
       style: !currentStateRef.current
         ? { alignItems: 'flex-start', backgroundColor: inActiveTrackColor }

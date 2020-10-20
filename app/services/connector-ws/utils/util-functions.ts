@@ -131,23 +131,10 @@ export function getUserActionDetails(response) {
   }
 }
 
-export function getAdvanceActionDetails(response) {
-  const { showList, roundMaxBet, tableIndex: seatId } = response || {}
-  if (!showList) {
-    return {
-      // advanceActionId: null,
-      userAdvanceTurnOptions: {},
-    }
-  }
-  const { call, fold, advancedBetDetails } = showList
-  return {
-    userAdvanceTurnOptions: { roundMaxBet, call, fold, advancedBetDetails, seatId },
-    isPlaying: response.playing
-  }
-}
-
 export function getRemainingTime(response) {
   if (!response) return null
+  if (response.totalTimerValue !== response.timeCounter) return null
+
   const res: any = {}
 
   function getUserTurnOptions() {

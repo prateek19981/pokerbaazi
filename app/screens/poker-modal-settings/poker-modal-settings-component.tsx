@@ -16,13 +16,13 @@ const initialListSwitchItems = [
 ]
 
 const initialPreFlops = [
-  { label: '2BB', value: 2, isSelected: true },
+  { label: '2BB', value: 2, isSelected: false },
   { label: '3BB', value: 3, isSelected: false },
   { label: '6BB', value: 6, isSelected: false },
 ]
 
 const initialPostFlops = [
-  { label: '20%', value: 20, isSelected: true },
+  { label: '20%', value: 20, isSelected: false },
   { label: '50%', value: 50, isSelected: false },
   { label: '75%', value: 75, isSelected: false },
 ]
@@ -54,9 +54,7 @@ export const PokerModalSettingsComponent = memo(
     }))
 
     const setValue = (index, value) => {
-      console.log('', index, value)
       listSwitchItems[index].isSelected = value
-      console.log(listSwitchItems[index])
       switchRefs[index].setValue(value)
       // switchRefs[index]._nativeSwitchRef.setNativeProps({ value: value })
     }
@@ -122,16 +120,25 @@ export const PokerModalSettingsComponent = memo(
             preFlopSliderRef.current.setValue(item.value)
           }
           preFlopInputRef[index].setNativeProps({ text: `${item.value}BB` })
+          if (item.isSelected)
+            preFlop[index].setNativeProps({
+              style: { borderColor: colors.palette.blue },
+            })
         })
 
         postFlopList.current.forEach((item, index) => {
           if (item.isSelected) {
+            console.log('item.value', item.value)
             postFlopSliderRef.current.setValue(item.value)
           }
           postFlopInputRef[index].setNativeProps({ text: `${item.value}%` })
+          if (item.isSelected)
+            postFlop[index].setNativeProps({
+              style: { borderColor: colors.palette.blue },
+            })
         })
       })
-    }, [])
+    }, [store.PokerModals.getPokerTableSettings])
 
     const saveModalSettings = async () => {
       const tableSettings = { listSwitchItems, preFlop: preFlopList.current, postFlop: postFlopList.current }
@@ -146,7 +153,7 @@ export const PokerModalSettingsComponent = memo(
           }}
           style={styles.ItemContainer}
           activeOpacity={1}
-          onPress={() => setValue(index, !item.isSelected)}
+          onPress={() => setValue(index, !listSwitchItems[index].isSelected)}
         >
           <Text style={styles.ItemText}>{item.title}</Text>
           <Switch
@@ -175,7 +182,7 @@ export const PokerModalSettingsComponent = memo(
         animationOffset={-300}
         containerStyle={styles.Modal}
       >
-        {console.log('Settings modal render')}
+        {/* {console.log('Settings modal render')} */}
         <View style={styles.Container}>
           <View style={styles.HeaderContainer}>
             <View style={styles.Nodge} />

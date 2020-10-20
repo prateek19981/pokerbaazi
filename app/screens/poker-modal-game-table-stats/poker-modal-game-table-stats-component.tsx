@@ -119,7 +119,7 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
       contentContainerStyle={styles.Container}
       animatedContainerStyle={styles.Container}
     >
-      {console.log('PokerModalGameTableStats Render')}
+      {/* {console.log('PokerModalGameTableStats Render')} */}
       <View style={styles.BgContainer}>
         <View ref = {loaderRef} style={[styles.Container, styles.LoaderContainer]}>
           <ActivityIndicator size="large"/>

@@ -32,7 +32,11 @@ export const NotesInput = memo(
     return (
       <SwipeModal
         ref={notesInputModalRef}
-        onBackdropPress={showPlayerInfo}
+        onBackdropPress={() => {
+          playerNoteRef.current.blur()
+          showPlayerInfo()
+        }}
+        onModalShow={() => playerNoteRef.current.focus()}
         showHeader={false}
         enableSwipe={false}
         inOutAnimation={'fade'}

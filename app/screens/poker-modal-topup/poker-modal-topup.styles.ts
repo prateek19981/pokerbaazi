@@ -183,4 +183,10 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginVertical: 10,
   },
+  SwipeModalWrapper: {
+    justifyContent: 'flex-end',
+  },
+  ButtonWidth: {
+    width: 150,
+  },
 })
