@@ -1,1 +1,1 @@
-export interface PokerTableHandHistoryModalProps {}
+export interface PokerModalHandHistoryProps {}

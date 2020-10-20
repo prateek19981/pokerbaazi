@@ -1,12 +1,12 @@
 import * as React from 'react'
-import { FunctionComponent as Component, useCallback, useState } from 'react'
+import { FunctionComponent as Component, useCallback, useEffect, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { RangeSlider, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
 import { Button } from 'react-native-elements'
-import { PokerTableHandHistoryModalProps } from './poker-table-hand-history.props'
-import { styles } from './poker-table-hand-history-style'
+import { PokerModalHandHistoryProps } from './poker-modal-hand-history.props'
+import { styles } from './poker-modal-hand-history-style'
 import { HandDetail, HandSummary, CustomisedTabBar } from './components'
 import LeftArrowIcon from './assets/left-arrow.svg'
 import RightArrowIcon from './assets/right-arrow.svg'
@@ -17,9 +17,18 @@ import { useStores } from '@models'
 
 const Tab = createBottomTabNavigator()
 
-export const PokerTableHandHistoryModal: Component<PokerTableHandHistoryModalProps> = observer(() => {
+export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = observer(() => {
   const [isSliderVisible, setSliderVisible] = useState(false)
   const store = useStores()
+  const table = store.PokerTables.getActiveTable()
+
+  useEffect(() => {
+    (async () => {
+      if (table && store.PokerModals.showHandHistory) {
+        await table.getGameHandHistory()
+      }
+    })()
+  }, [table, store.PokerModals.showHandHistory])
 
   const toggleSlider = useCallback(() => {
     setSliderVisible(!isSliderVisible)
