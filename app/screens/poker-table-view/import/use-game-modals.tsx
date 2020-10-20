@@ -113,7 +113,6 @@ export const useGameModals = function(table, isDomReady) {
   useEffect(() => {
     if (userActions) {
       userActionsData.current = userActions
-      hideAdvanceActions()
       showMainActions()
     } else {
       hideUserActions()
@@ -122,7 +121,6 @@ export const useGameModals = function(table, isDomReady) {
 
   useEffect(() => {
     if (advanceActions) {
-      hideUserActions()
       showAdvanceActions(advanceActions)
     } else {
       hideAdvanceActions()
