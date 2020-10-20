@@ -1,4 +1,4 @@
-import { flow, Instance, types } from 'mobx-state-tree'
+import { flow, getRoot, Instance, types } from 'mobx-state-tree'
 import { PokerTableViewTourneyMessageDetailsModel } from './poker-table-view-tourney-message-details'
 import * as TABLE_METHODS from './poker-table-view-methods'
 import { TableConnector } from '@services'
@@ -7,6 +7,7 @@ import { animationEvents } from './../../services/connector-ws/connector'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { getGameVariant } from '../../utils/game'
+import { RootStore } from '@models'
 
 const EVENT_MAX_AGE = 5000 // In miliseconds
 
@@ -253,16 +254,68 @@ const pokerTableViewActions = self => {
   const clearEventQueue = () => {
     self.eventQueue = []
   }
-
+  const updateTableData = (data) => {
+    // console.log('************************************************************************************')
+    // console.log(data.eventType, JSON.stringify(data))
+    switch (data.eventType) {
+      case 'seatInfo': {
+        self.setSeatInfoReceived(true)
+        break
+      }
+      case 'lastUserTurnDetails': {
+        if (data && (data.seatId === self.seatId)) {
+          self.userLastBetAmount = data.betAmount
+          self.isFolded = data.lastUserTurnAction === 'fold'
+        }
+        break
+      }
+      case 'advancePlayerAction': {
+        if (data) {
+          const userAdvanceTurnOptions = data.userAdvanceTurnOptions
+          userAdvanceTurnOptions.currentBetAmount = self.userLastBetAmount
+          if (self.isPlaying && !self.isFolded && self.seatId !== +userAdvanceTurnOptions.seatId) {
+            self.advanceActions = userAdvanceTurnOptions
+          } else {
+            self.advanceActions = null
+          }
+        }
+        break
+      }
+      case 'showSpinner': {
+        if (data) {
+          const { seatId, userTurnOptions } = data
+          if (userTurnOptions && self.seatId === +seatId) {
+            self.userActions = {
+              callAmount: userTurnOptions.callAmount,
+              check: userTurnOptions.check,
+              fold: userTurnOptions.fold,
+              raised: userTurnOptions.raised,
+            }
+          } else {
+            self.userActions = null
+          }
+        }
+        break
+      }
+      case 'winnerInfo': {
+        if (self.postBlindStatus) {
+          self.setWaitForBigBlindTurn(self.postBlindStatus)
+        }
+        break
+      }
+      case 'showRebuy': {
+        getRoot<RootStore>(self).PokerModals.setCommonModal(self.tableId)
+        break
+      }
+    }
+  }
   const getEventEmitter = () => {
     if (self.connector && self.connector.listeners('lastUserTurnDetails').length === 0) {
       const eventHandler = data => {
         data.timestamp = new Date().getTime()
+        self.updateTableData(data)
         if (self.shouldQueueEvents || !self.isTableReady || !self.isSeatInfoReceived) {
           self.addEventToQueue(data.eventType, data)
-          if (data.eventType === 'seatInfo') {
-            self.setSeatInfoReceived(true)
-          }
         } else {
           eventEmitter.emit(data.eventType, data)
         }
@@ -337,6 +390,10 @@ const pokerTableViewActions = self => {
     return self.shouldQueueEvents
   }
 
+  const setPostBlindStatus = (status: boolean) => {
+    self.postBlindStatus = status
+  }
+
   return {
     initialize,
     reInitialize,
@@ -390,6 +447,8 @@ const pokerTableViewActions = self => {
     setDomReady,
     setSeatInfoReceived,
     attachEventHandler,
+    updateTableData,
+    setPostBlindStatus,
   }
 }
 
@@ -478,6 +537,11 @@ const pokerTableVolatile = self => ({
   tournamentMessageDetails: types.optional(PokerTableViewTourneyMessageDetailsModel, {}),
   userCards: [],
   flopValue: types.optional(types.enumeration(['preFlop', 'postFlop']), 'preFlop'),
+  isFolded: false,
+  postBlindStatus: false,
+  userLastBetAmount: false,
+  userActions: null,
+  advanceActions: null
 })
 
 export const PokerTableViewModel = types
