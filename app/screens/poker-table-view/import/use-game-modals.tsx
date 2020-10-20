@@ -113,7 +113,7 @@ export const useGameModals = function(table, isDomReady) {
   // }, [isSeated, isPlaying])
 
   useEffect(() => {
-    console.log('postBlindStatus', postBlindStatus)
+    // console.log('postBlindStatus', postBlindStatus)
     if (postBlindStatus && !isPlaying) {
       showPostBlinds(postBlindStatus)
     } else {
@@ -122,7 +122,6 @@ export const useGameModals = function(table, isDomReady) {
   }, [postBlindStatus])
 
   useEffect(() => {
-    console.log('userActions')
     if (userActions) {
       userActionsData.current = userActions
       showMainActions()
