@@ -60,11 +60,11 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
 
   const toggleLoader = useRef((show: boolean) => {
     if (show) {
-      loaderRef.current && loaderRef.current.setNativeProps({ opacity: 1, pointerEvents: 'box-none' })
-      contentRef.current && contentRef.current.setNativeProps({ opacity: 0, pointerEvents: 'none' })
+      loaderRef.current && loaderRef.current.setNativeProps({ display: 'flex' })
+      contentRef.current && contentRef.current.setNativeProps({ display: 'none' })
     } else {
-      contentRef.current && contentRef.current.setNativeProps({ opacity: 1, pointerEvents: 'box-none' })
-      loaderRef.current && loaderRef.current.setNativeProps({ opacity: 0, pointerEvents: 'none' })
+      contentRef.current && contentRef.current.setNativeProps({ display: 'flex' })
+      loaderRef.current && loaderRef.current.setNativeProps({ display: 'none' })
     }
   }).current
 
@@ -74,7 +74,7 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
     toggleLoader
   }))
 
-  const _renderListItem = ({ item }) => {
+  const renderListItem = ({ item }) => {
     return (
       <View style={styles.ContentListItem}>
         <View style={styles.ContentItem}>
@@ -119,7 +119,6 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
       contentContainerStyle={styles.Container}
       animatedContainerStyle={styles.Container}
     >
-      {/* {console.log('PokerModalGameTableStats Render')} */}
       <View style={styles.BgContainer}>
         <View ref = {loaderRef} style={[styles.Container, styles.LoaderContainer]}>
           <ActivityIndicator size="large"/>
@@ -148,7 +147,7 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
               <FlatList
                 style={styles.FlatList}
                 data={profitLossData}
-                renderItem={_renderListItem}
+                renderItem={renderListItem}
                 overScrollMode={'never'}
                 bounces={true}
                 keyExtractor={item => item.userName}

@@ -125,13 +125,7 @@ const pokerTableViewActions = self => {
     yield self.connector.userSitOut(self.roomId, doSitOut, sitOutType, self.gameType)
   })
 
-  const updatePlayerNotes = flow(function*(
-    userName: string,
-    message: string,
-    type: string,
-    color: string,
-    clickAction: string,
-  ) {
+  const updatePlayerNotes = flow(function*(userName: string, message: string, type: string, color: string, clickAction: string) {
     yield self.connector.updatePlayerNotes(userName, self.roomId, message, color, type, self.gameType, clickAction)
   })
 

@@ -229,11 +229,11 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
     if (newIndex !== selectedTabIndex.current) {
       if (selectedTabIndex.current > -1) {
         tabItemsList[selectedTabIndex.current].isActive = false
-        tabRefs[selectedTabIndex.current].setNativeProps({ opacity: 0, pointerEvents: 'none' })
+        tabRefs[selectedTabIndex.current].setNativeProps({ display: 'none' })
         bottomBarRefs[selectedTabIndex.current].setNativeProps({ opacity: 0 })
       }
       tabItemsList[newIndex].isActive = true
-      tabRefs[newIndex].setNativeProps({ opacity: 1, pointerEvents: 'auto' })
+      tabRefs[newIndex].setNativeProps({ display: 'flex' })
       bottomBarRefs[newIndex].setNativeProps({ opacity: 1 })
       selectedTabIndex.current = newIndex
     }

@@ -421,7 +421,6 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   LottieContainer: {
-    position: 'absolute',
     backgroundColor: colors.palette.black1C,
     width: Dimensions.get('window').width,
     height: 219,
