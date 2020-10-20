@@ -20,7 +20,6 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
   const currentStateRef = useRef<boolean>(value)
 
   const setColor = useRef(() => {
-    console.log('setColor', currentStateRef.current)
     switchRef.current.setNativeProps({
       style: !currentStateRef.current
         ? { alignItems: 'flex-start', backgroundColor: inActiveTrackColor }
