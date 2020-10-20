@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
 
-  StatsContainer: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
+  StatsContainer: { flex: 1 },
 
   GameResultContainer: { flex: 1 },
 
