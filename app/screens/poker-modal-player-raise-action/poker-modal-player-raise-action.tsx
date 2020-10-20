@@ -12,10 +12,8 @@ import { AudioPlayer } from '@utils'
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> = memo(
   forwardRef((props, ref) => {
     const store = useStores()
-    // const [editEnabled, setEditEnabled] = useState(false)
     const fadeValue = useRef(new Animated.Value(1)).current
     const raiseData = useRef({ min: 0, max: 1000 }).current
-    // const [tableSettingsData, setTableSettingsData] = useState(null)
     const raiseActionRef = useRef(null)
     const raiseLabelRef = useRef(null)
 

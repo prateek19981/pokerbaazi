@@ -12,7 +12,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const { table, onRaisePress } = props
     const store = useStores()
     const opacity = useRef(new Animated.Value(0)).current
-    const [actionData, setActionData] = useState<any>(null) // TODO: Not sure if we can remove this useState.
+    const [actionData, setActionData] = useState<any>(null)
     const actionsRef = useRef(null)
     const actionButtonRefs = useRef<Array<View>>([]).current
 
@@ -37,7 +37,6 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const setData = useCallback(
       (callAmount, check, fold, raised) => {
         setActionData({ callAmount, check, fold, raised })
-        // console.log('', JSON.stringify({ callAmount, check, fold, raised }))
       },
       [actionData],
     )
