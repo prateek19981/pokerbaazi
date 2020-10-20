@@ -1,5 +1,11 @@
 import * as util from '../../utils/util-functions'
 
+function getPostBlindStatus(response: any) {
+  if (!response.autoPostBB) return 0
+  else if (response.autoPostBB && !response.autoPostBBButtonClicked) return 1
+  else return 2
+}
+
 function getInitData(response) {
   if (!response.details) {
     return {
@@ -7,6 +13,7 @@ function getInitData(response) {
       smallBlindSeatId: -1,
       bigBlindSeatId: -1,
       isPlaying: false,
+      postBlindStatus: 0,
       // straddleSeatId: -1,
     }
   }
@@ -23,11 +30,13 @@ function getInitData(response) {
     if (response.details[entries].bb === true) {
       res.bigBlindSeatId = response.details[entries].tableIndex
     }
-    if (response.details[entries].straddle === true) {
-      res.straddleSeatId = response.details[entries].tableIndex
-    }
+    // if (response.details[entries].straddle === true) {
+    //   res.straddleSeatId = response.details[entries].tableIndex
+    // }
   }
+
   res.isPlaying = true
+  res.postBlindStatus = getPostBlindStatus(response)
 
   return res
 }
