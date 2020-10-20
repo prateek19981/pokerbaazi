@@ -25,6 +25,7 @@ export const PokerModalOpponent: Component = observer(() => {
 
   const playerInfoModalRef = useRef(null)
   const notesInputModalRef = useRef(null)
+  const initialPlayerNote = useRef('')
   const playerNote = useRef('')
   const currentUserName = useRef('')
   const activeColorIndex = useRef(0)
@@ -61,6 +62,7 @@ export const PokerModalOpponent: Component = observer(() => {
   }).current
 
   const showPlayerInfo = useRef(() => {
+    setPlayerNote(initialPlayerNote.current)
     if (editNotesEnabled.current) {
       playerInfoModalRef.current && playerInfoModalRef.current.show()
       notesInputModalRef.current && notesInputModalRef.current.hide()
@@ -75,7 +77,7 @@ export const PokerModalOpponent: Component = observer(() => {
     store.PokerModals.setHideOpponentModal({ isVisible: false })
   }).current
 
-  const playerNotesHandler = useRef(() => {
+  const savePlayerNotes = useCallback(() => {
     table &&
       table.updatePlayerNotes(
         currentUserName.current,
@@ -84,39 +86,37 @@ export const PokerModalOpponent: Component = observer(() => {
         colorLiterals[activeColorIndex.current],
         'ADD_PLAYER',
       )
-    playerNoteTextRef.current && playerNoteTextRef.current.setNativeProps({ text: playerNote.current })
+    initialPlayerNote.current = playerNote.current
     showPlayerInfo()
-  }).current
+  }, [table])
 
-  const setPlayerNoteHandler = () => {
+  const getPlayerNote = useCallback(() => {
     const playerNotes = table && table.playerNotes
     if (playerNotes) {
       const player = store.PokerModals.showOpponentModal.playerInfo
       if (player) {
         const playerNote = playerNotes[player.userName]
         const { message, color } = playerNote || {}
+        initialPlayerNote.current = message || ''
         setPlayerNote(message)
         setColorActive(colorLiterals.findIndex(cl => color === cl))
       } else {
         setPlayerNote('')
-        setPlayerNote(-1)
       }
     }
-  }
+  }, [table])
 
-  const smileyHandler = useRef((smileyId, index) => {
+  const smileyHandler = useCallback((smileyId, index) => {
     lottiesRef[index].play()
     table && table.sendSmiley(smileyId)
-  }).current
+  }, [table])
 
   useEffect(() => {
     if (isVisible) {
-      colorRefs.forEach(color => {
-        color.setNativeProps({ opacity: 0 })
-      })
+      colorRefs.forEach(color => color.setNativeProps({ opacity: 0 }))
       colorRefs[0] && colorRefs[0].setNativeProps({ opacity: 1 })
       showPlayerInfo()
-      setPlayerNoteHandler()
+      getPlayerNote()
     } else {
       editNotesEnabled.current = true
     }
@@ -150,7 +150,7 @@ export const PokerModalOpponent: Component = observer(() => {
         ref={notesInputModalRef}
         showPlayerInfo={showPlayerInfo}
         setPlayerNote={setPlayerNote}
-        playerNotesHandler={playerNotesHandler}
+        playerNotesHandler={savePlayerNotes}
         playerNoteRef={playerNoteRef}
       />
     </>
