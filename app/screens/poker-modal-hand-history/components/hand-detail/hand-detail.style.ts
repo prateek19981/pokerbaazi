@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ItemInfoContainer: {
-    marginBottom: 7
+    marginBottom: 7,
   } as ViewStyle,
 
   cardIcon: {
@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LastCardsMargin: {
-    marginLeft: 12
+    marginLeft: 26
   } as ViewStyle,
 
   ThirdCardMargin: {
@@ -73,15 +73,17 @@ export const styles = StyleSheet.create({
 
   PlayerEventInfo: {
     flexDirection: 'row',
-    width: 125
+    width: 140
   } as ViewStyle,
 
   PlayerNameConatiner: {
-    width: 75,
+    width: 90,
+    paddingRight: 15,
   } as ViewStyle,
 
   EventTextContainer: {
-    width: 30,
+    width: 33,
+    height: 15,
     marginVertical: 2,
     backgroundColor: colors.palette.black46,
     alignItems: 'center',
@@ -89,8 +91,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ActionTextContainer: {
-    paddingHorizontal: 8,
-    marginVertical: 2,
+    width: 33,
+    height: 15,
     backgroundColor: colors.palette.black46,
     alignItems: 'center',
     justifyContent: 'center'
@@ -103,7 +105,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 10,
     lineHeight: 13,
-    color: colors.palette.grey9A
+    color: colors.palette.white
   } as TextStyle,
 
   ItemHeaderCardContainer: {
@@ -114,6 +116,6 @@ export const styles = StyleSheet.create({
     marginLeft: 12,
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: 2,
+    marginTop: 8,
   } as ViewStyle
 })

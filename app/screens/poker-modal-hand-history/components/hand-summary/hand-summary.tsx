@@ -4,78 +4,53 @@ import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './hand-summary.style'
 import { IconCard } from '@components'
 import card from '../../../poker-table-view/blocks/block-open-cards/components/card'
+import { convertNumberToCommasKLC } from '@utils'
 
 export interface HandSummaryProps {
-
+  handRecord?: any
 }
 
-const cards = ['2H', '9C', 'JD', 'KC', '7H']
-const items = [
-  {
-    name: 'Cardquant',
-    event: 'CO',
-    cards: ['2H', '9C', 'JD', 'KC', '7H'],
-    action: 'Fold',
-    point: -16
-  },
-  {
-    name: 'Lucifer',
-    event: 'UTG',
-    cards: [],
-    action: 'Fold',
-    point: 0
-  },
-  {
-    name: 'Coronavirus',
-    event: 'SB',
-    cards: ['2H', '9C', 'JD', 'KC', '7H'],
-    action: 'Fold',
-    point: +44.80
-  },
-  {
-    name: 'KingKong',
-    event: 'BB',
-    cards: ['2H', '9C', 'JD', 'KC', '7H'],
-    action: 'Fold',
-    point: -16
-  },
-  {
-    name: 'Winterhascome',
-    event: 'BTN',
-    cards: ['2H', '9C', 'JD', 'KC', '7H'],
-    action: 'Fold',
-    point: -16
-  },
-]
-
 export const HandSummary: Component<HandSummaryProps> = props => {
+  const { playerDetails = [], communityCards = [], communityCardsRIT = [], totalPot = 0 } = props.handRecord || {}
   return (
     <ScrollView style={styles.ScrollView} >
-      <View style={styles.Container} >
-        {items.map((item, index) => {
+      <View style={styles.Container}>
+        <View style={styles.HeaderContainer}>
+          <View style={styles.LeftHeaderBox} >
+            <View style={styles.PlayerNameContainer}>
+              <Text numberOfLines={1} style={styles.ItemText}>Community Cards</Text>
+            </View>
+            <View style={styles.CommunityCardContainer}>
+              {communityCards.map((card, index) => {
+                return <IconCard key={`${card}-${index}`} card={card} style={styles.cardIcon}/>
+              })}
+            </View>
+            <View style={styles.CommunityCardRITContainer}>
+              {communityCardsRIT && communityCardsRIT.map((card, index) => {
+                return <IconCard key={`${card}-${index}`} card={card} style={[styles.cardIcon, styles.RITCard]}/>
+              })}
+            </View>
+          </View>
+          <View style={styles.RightHeaderBox}>
+            <Text style={styles.PotAmountText}>{convertNumberToCommasKLC(+totalPot)}</Text>
+            <Text style={styles.TotalPotText}>Total Pot</Text>
+          </View>
+        </View>
+        {playerDetails.map((item, index) => {
           return (
-            <View key={item.name} style={styles.ItemContainer}>
+            <View key={item.username} style={styles.ItemContainer}>
               <View style={styles.ItemLeftBox} >
                 <View style={styles.PlayerNameContainer}>
-                  <Text numberOfLines={1} style={styles.ItemText}>{item.name}</Text>
-                </View>
-                <View style={styles.LeftBoxDataContainer}>
                   <View style={styles.HandTypeContainer}>
-                    <Text style={styles.ItemText}>{item.event}</Text>
+                    <Text style={styles.PositionText}>{item.playerPosition}</Text>
                   </View>
-                  <BackCards numberOfCards={4} />
+                  <Text numberOfLines={1} style={styles.ItemText}>{item.username}</Text>
                 </View>
+                <HoleCards holeCards={item.holeCards}/>
               </View>
               <View style={styles.ItemRightBox}>
-                <View style={styles.ItemRightBoxTitleContainer}>
-                  <Text style={styles.ItemText}>{item.action}</Text>
-                  <Text style={[styles.ItemText, styles.PointText, item.point < -1 ? styles.RedText : styles.GreenText]}>{item.point}</Text>
-                </View>
-                <View style={styles.RightBoxCardContainer}>
-                  {item.cards.map((card, index) => {
-                    return <IconCard key={`${card}-${index}`} card={card} style={[styles.cardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}/>
-                  })}
-                </View>
+                <Text style={[styles.PointText, +item.winnings < -1 ? styles.RedText : styles.GreenText]}>{`${+item.winnings >= 0 ? '+' : '-'}`}{convertNumberToCommasKLC(Math.abs(+item.winnings))}</Text>
+                <Text style={styles.WinTypeText}>{item.winType}</Text>
               </View>
             </View>
           )
@@ -85,14 +60,14 @@ export const HandSummary: Component<HandSummaryProps> = props => {
   )
 }
 
-const BackCards = (props) => {
-  const { numberOfCards = 1 } = props
+const HoleCards = (props) => {
+  const { holeCards } = props
   const cards = []
-  for (let i = 0; i < numberOfCards; i++) {
-    cards.push(<IconCard key={`key${i}`} style={[styles.cardIcon, styles.AbsolutePosition, { left: i * 10 }]} />)
+  for (let i = 0; i < holeCards.length; i++) {
+    cards.push(<IconCard key={`key${i}`} card={holeCards[i]} style={[styles.cardIcon, styles.AbsolutePosition, { left: i * 15 }]} />)
   }
   return (
-    <View style={styles.BackCardContainer} >
+    <View style={styles.HoleCardsContainer} >
       {cards}
     </View>
   )

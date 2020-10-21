@@ -1,26 +1,24 @@
 import * as React from 'react'
 import { FunctionComponent as Component, useCallback, useEffect, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
+import { Button } from 'react-native-elements'
+import { observer } from 'mobx-react-lite'
+import { useStores } from '@models'
 import { RangeSlider, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
-import { Button } from 'react-native-elements'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import { PokerModalHandHistoryProps } from './poker-modal-hand-history.props'
 import { styles } from './poker-modal-hand-history-style'
 import { HandDetail, HandSummary, CustomisedTabBar } from './components'
 import LeftArrowIcon from './assets/left-arrow.svg'
 import RightArrowIcon from './assets/right-arrow.svg'
-import UpSliderIcon from './assets/up-slider.svg'
-import DownSliderIcon from './assets/down-slider.svg'
-import { observer } from 'mobx-react-lite'
-import { useStores } from '@models'
-
-const Tab = createBottomTabNavigator()
+import { Device } from '@utils'
 
 export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = observer(() => {
-  const [isSliderVisible, setSliderVisible] = useState(false)
+  const [hands, setHands] = useState([])
+  const [currentHandIndex, setCurrentHandIndex] = useState(0)
   const store = useStores()
-  const table = store.PokerTables.getActiveTable()
+  const table = store.PokerTables.getActiveTable() || {}
 
   useEffect(() => {
     (async () => {
@@ -30,9 +28,21 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
     })()
   }, [table, store.PokerModals.showHandHistory])
 
-  const toggleSlider = useCallback(() => {
-    setSliderVisible(!isSliderVisible)
-  }, [setSliderVisible, isSliderVisible])
+  useEffect(() => {
+    setHands(Object.keys(table.handStrengthDetails?.handStrengthDetails || []))
+  }, [table.handStrengthDetails])
+
+  const goToNextHand = () => {
+    if (currentHandIndex < hands.length - 1) {
+      setCurrentHandIndex(currentHandIndex + 1)
+    }
+  }
+
+  const goToPreviousHand = () => {
+    if (currentHandIndex > 0) {
+      setCurrentHandIndex(currentHandIndex - 1)
+    }
+  }
 
   return (
     <SwipeModal
@@ -49,67 +59,60 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
       showHeader={false}
       containerStyle={styles.ModalContainer}
     >
-      <View style={styles.Container} >
-        <View style={styles.HeaderContainer} >
-          <View style={styles.HeaderTextContainer} >
-            <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
-            <Text style={styles.HeaderText} >Hand History</Text>
-          </View>
-          <View style={styles.HeaderInfoContainer}>
-            <View style={styles.StakeContainer} >
-              <Text style={styles.StakeText}>Stakes</Text>
-              <Text style={styles.IdText}>(25/50 NLH)</Text>
+      <SafeAreaView
+        style={styles.SafeAreaContainer}
+        edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
+      >
+        <View style={styles.Container} >
+          <View style={styles.HeaderContainer} >
+            <View style={styles.HeaderTextContainer} >
+              <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
+              <Text style={styles.HeaderText} >Hand History</Text>
             </View>
-            <View style={styles.IdContainer} >
-              <Text style={styles.IdText} >12456790</Text>
+            <View style={styles.HeaderInfoContainer}>
+              <View style={styles.StakeContainer} >
+                <Text style={styles.IdText}>
+                  <Text style={styles.StakeText}>Stakes </Text>
+                  {`(${table.smallBlind}/${table.bigBlind} NLH)`}
+                </Text>
+              </View>
+              <View style={styles.IdContainer} >
+                <Text style={styles.IdText}>
+                  <Text style={styles.StakeText}>Hand ID </Text>
+                  {hands[currentHandIndex]}
+                </Text>
+              </View>
             </View>
           </View>
-        </View>
-        <View style={styles.TabContainer} >
-          <Tab.Navigator tabBar={props => <CustomisedTabBar {...props} />}>
-            <Tab.Screen name="Hand Summary" component={HandSummary} />
-            <Tab.Screen name="Hand Details" component={HandDetail} />
-          </Tab.Navigator>
-        </View>
-        {isSliderVisible &&
-          <View style={styles.RangeSliderCotainer}>
-            <RangeSlider
-              horizontal={true}
-              type={'value'}
-              sliderMin={0}
-              sliderMax={100}
-              step={1}
-              handleSize={21}
-              barWidth={4}
-              snapping={true}
-              inActiveColor={colors.palette.yellow42}
-              activeColor={colors.palette.black27}
-              value={55}
-              onValueChange={(value) => {}}
-              debounceDelay={16}
+          <View style={styles.TabContainer} >
+            <CustomisedTabBar
+              state={{
+                routes: [
+                  { name: 'Hand Summary', key: 'Summary' },
+                  { name: 'Hand Detail', key: 'Detail' }
+                ]
+              }}
+              tabs={[
+                { Tab: HandSummary, props: { handRecord: (table.handStrengthDetails?.handStrengthDetails || [])[hands[currentHandIndex]] } },
+                { Tab: HandDetail, props: { handRecord: (table.handStrengthDetails?.handStrengthDetails || [])[hands[currentHandIndex]] } },
+              ]}
             />
           </View>
-        }
-        <View style={styles.FooterContainer} >
-          <View style={styles.FooterActionContainer} >
-            <View style={styles.ArrowButtonContainer}>
-              <TouchableOpacity onPress={() => {}}>
-                <LeftArrowIcon height={30} width={30}/>
-              </TouchableOpacity>
-              <Text style={styles.RecordText} >23/50</Text>
-              <TouchableOpacity onPress={() => {}}>
-                <RightArrowIcon height={30} width={30}/>
-              </TouchableOpacity>
-            </View>
-            <View style={styles.SlideContainer}>
-              <TouchableOpacity onPress={toggleSlider}>
-                {isSliderVisible ? <UpSliderIcon height={20} width={17}/> : <DownSliderIcon height={20} width={17}/>}
-              </TouchableOpacity>
-              <Text style={styles.SliderText}>Slider</Text>
+          <View style={styles.FooterContainer} >
+            <View style={styles.FooterActionContainer} >
+              <View style={styles.ArrowButtonContainer}>
+                <TouchableOpacity onPress={goToPreviousHand}>
+                  <LeftArrowIcon height={30} width={30}/>
+                </TouchableOpacity>
+                <Text style={styles.RecordText} >{`${currentHandIndex + 1} / ${hands.length}`}</Text>
+                <TouchableOpacity onPress={goToNextHand}>
+                  <RightArrowIcon height={30} width={30}/>
+                </TouchableOpacity>
+              </View>
             </View>
           </View>
         </View>
-      </View>
+      </SafeAreaView>
     </SwipeModal>
   )
 })

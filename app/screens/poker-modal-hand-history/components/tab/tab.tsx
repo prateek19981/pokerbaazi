@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FunctionComponent as Component } from 'react'
+import { FunctionComponent as Component, useState } from 'react'
 import { StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle } from 'react-native'
 import { TabsProps } from './tab.props'
 import { colors, fonts } from '@theme'
@@ -21,53 +21,43 @@ const styles = StyleSheet.create({
   } as TextStyle
 })
 
-export const CustomisedTabBar: Component<TabsProps> = ({ state, descriptors, navigation }) => {
-  const focusedOptions = descriptors[state.routes[state.index].key].options
-  if (focusedOptions.tabBarVisible === false) {
-    return null
-  }
+export const CustomisedTabBar: Component<TabsProps> = ({ state, tabs }) => {
+  const [currentTabIndex, setCurrentTabIndex] = useState(0)
 
   return (
-    <View style={{ flexDirection: 'row' }}>
-      {state.routes.map((route, index) => {
-        const { options } = descriptors[route.key]
-        const label =
-          options.tabBarLabel !== undefined
-            ? options.tabBarLabel
-            : options.title !== undefined
-              ? options.title
-              : route.name
+    <View style={{ flex: 1 }}>
+      <View style={{ flex: 1 }}>
+        {tabs.map(({ Tab, props }, index) => {
+          if (index !== currentTabIndex) return null
+          return <Tab key={`tab${index}`} {...props} />
+        })}
+      </View>
+      <View style={{ flexDirection: 'row' }}>
+        {state.routes.map((route, index) => {
+          const label = route.name
+          const isFocused = currentTabIndex === index
 
-        const isFocused = state.index === index
-
-        const onPress = () => {
-          const event = navigation.emit({
-            type: 'tabPress',
-            target: route.key,
-            canPreventDefault: true,
-          })
-
-          if (!isFocused && !event.defaultPrevented) {
-            navigation.navigate(route.name)
+          const onPress = (tabIndex) => {
+            setCurrentTabIndex(tabIndex)
           }
-        }
 
-        return (
-          <TouchableOpacity
-            key={route.name}
-            accessibilityState={isFocused ? { selected: true } : {}}
-            onPress={onPress}
-            style={styles.TabBar}
-          >
-            <View style={{ justifyContent: 'center', flex: 1 }} >
-              <Text style={styles.TabLabelText}>
-                {label}
-              </Text>
-            </View>
-            <View style={{ height: 3, width: 45, borderRadius: 4, backgroundColor: isFocused ? colors.palette.blueE7 : colors.palette.black1C }} />
-          </TouchableOpacity>
-        )
-      })}
+          return (
+            <TouchableOpacity
+              key={route.name}
+              accessibilityState={isFocused ? { selected: true } : {}}
+              onPress={() => onPress(index)}
+              style={styles.TabBar}
+            >
+              <View style={{ justifyContent: 'center', flex: 1 }} >
+                <Text style={styles.TabLabelText}>
+                  {label}
+                </Text>
+              </View>
+              <View style={{ height: 3, width: 45, borderRadius: 4, backgroundColor: isFocused ? colors.palette.blueE7 : colors.palette.black1C }} />
+            </TouchableOpacity>
+          )
+        })}
+      </View>
     </View>
   )
 }

@@ -10,16 +10,37 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.palette.black18,
     borderTopWidth: 1,
-    borderColor: colors.palette.grey
+    borderColor: colors.palette.grey34
   } as ViewStyle,
 
   ItemContainer: {
-    marginTop: 11,
+    marginTop: 6,
     height: 65,
-    paddingLeft: 14,
+    paddingLeft: 20,
     borderBottomWidth: 1,
-    borderColor: colors.palette.grey,
+    borderColor: colors.palette.grey34,
     flexDirection: 'row'
+  } as ViewStyle,
+
+  HeaderContainer: {
+    paddingVertical: 11,
+    minHeight: 78,
+    paddingLeft: 20,
+    borderBottomWidth: 1,
+    borderColor: colors.palette.grey34,
+    backgroundColor: colors.palette.black1C,
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  LeftHeaderBox: {
+    alignItems: 'center'
+  } as ViewStyle,
+
+  RightHeaderBox: {
+    flex: 1,
+    marginTop: 21,
+    marginRight: 30,
+    alignItems: 'flex-end',
   } as ViewStyle,
 
   ItemLeftBox: {
@@ -27,26 +48,61 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ItemRightBox: {
-    flex: 1
+    flex: 1,
+    marginRight: 30,
+    alignItems: 'flex-end',
   } as ViewStyle,
 
   ItemRightBoxTitleContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    // flexDirection: 'row',
+    // justifyContent: 'space-between',
   } as ViewStyle,
 
-  RightBoxCardContainer: {
-    flexDirection: 'row'
+  CommunityCardContainer: {
+    flexDirection: 'row',
+    marginTop: 7
+  } as ViewStyle,
+
+  CommunityCardRITContainer: {
+    flexDirection: 'row',
+    marginTop: -12,
+  } as ViewStyle,
+
+  RITCard: {
+    borderColor: colors.palette.grey,
+    borderWidth: StyleSheet.hairlineWidth
   } as ViewStyle,
 
   PlayerNameContainer: {
-    width: 62
+    flexDirection: 'row',
+    alignItems: 'center'
   } as ViewStyle,
 
   ItemText: {
     fontFamily: fonts.regular,
+    fontSize: 11,
+    lineHeight: 16,
+    color: colors.palette.white
+  } as TextStyle,
+
+  TotalPotText: {
+    fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 17,
+    color: colors.palette.grey82
+  } as TextStyle,
+
+  PotAmountText: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.palette.white
+  } as TextStyle,
+
+  PositionText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 15,
     color: colors.palette.white
   } as TextStyle,
 
@@ -59,8 +115,18 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   PointText: {
-    textAlign: 'center',
-    width: 36
+    marginTop: 18,
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.palette.green78
+  } as TextStyle,
+
+  WinTypeText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.yellow0A
   } as TextStyle,
 
   cardIcon: {
@@ -78,15 +144,16 @@ export const styles = StyleSheet.create({
     position: 'absolute',
   } as ViewStyle,
 
-  BackCardContainer: {
-    flexDirection: 'row'
+  HoleCardsContainer: {
+    flexDirection: 'row',
+    marginTop: 7
   } as ViewStyle,
 
   HandTypeContainer: {
-    marginTop: 6,
-    marginRight: 3,
-    width: 32,
-    height: 20,
+    marginRight: 13,
+    width: 33,
+    height: 15,
+    borderRadius: 2,
     backgroundColor: colors.palette.black46,
     justifyContent: 'center',
     alignItems: 'center'

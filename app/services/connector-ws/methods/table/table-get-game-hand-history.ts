@@ -1,11 +1,22 @@
 import { TableConnector } from '../../connector'
+import { splitCardsUtil } from '../../utils/util-functions'
 
-function getGameHandHistoryDetails(response) {
-  if (!response || response.data.hands) return {}
+function getGameHandHistoryDetails(response: any) {
+  if (!response || !response.data.hands) return {}
 
-  return {
-    handStrengthDetails: response.data.hands
+  const handStrengthDetails: any = {}
+  const data: any = response.data.hands
+  for (const [key, value] of Object.entries(data)) {
+    const communityCards = splitCardsUtil(value.communityCards.join())
+    const communityCardsRIT = splitCardsUtil(value.communityCardsRIT.join())
+    const playerDetails = value.playerDetails.map(player => {
+      const holeCards = splitCardsUtil(player.holeCards.join())
+      return { ...player, holeCards }
+    })
+    handStrengthDetails[key] = { ...value, communityCards, communityCardsRIT, playerDetails }
   }
+
+  return { handStrengthDetails }
 }
 
 async function getGameHandHistory(this: TableConnector, roomId, gameType) {

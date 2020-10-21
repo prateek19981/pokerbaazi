@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30"><defs><style>.a{fill:#1d7be7;}.b,.d{fill:none;}.b{stroke:#1d7be7;}.c{stroke:none;}</style></defs><g transform="translate(-90 -750)"><path class="a" d="M6.372,10.04a.884.884,0,0,0,1.39,0l6.257-9C14.338.582,13.95,0,13.324,0H.809C.183,0-.205.582.114,1.042Z" transform="translate(109.042 757.755) rotate(90)"/><g class="b" transform="translate(90 750)"><circle class="c" cx="15" cy="15" r="15"/><circle class="d" cx="15" cy="15" r="14.5"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30">
+  <defs>
+    <style>.a{fill:#829FAD;}.b,.d{fill:none;}.b{stroke:#829FAD;}.c{stroke:none;}</style>
+  </defs>
+  <g transform="translate(-90 -750)">
+    <path class="a"
+          d="M6.372,10.04a.884.884,0,0,0,1.39,0l6.257-9C14.338.582,13.95,0,13.324,0H.809C.183,0-.205.582.114,1.042Z"
+          transform="translate(109.042 757.755) rotate(90)"/>
+    <g class="b" transform="translate(90 750)">
+      <circle class="c" cx="15" cy="15" r="15"/>
+      <circle class="d" cx="15" cy="15" r="14.5"/>
+    </g>
+  </g>
+</svg>
