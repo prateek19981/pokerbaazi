@@ -79,7 +79,7 @@ export const styles = StyleSheet.create({
 
   Edging: {
     position: 'absolute',
-    borderColor: colors.palette.black1,
+    borderColor: colors.palette.black25,
     borderWidth: 1,
     width: edgingSize,
     height: edgingSize,
