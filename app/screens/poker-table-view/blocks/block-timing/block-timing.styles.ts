@@ -4,10 +4,11 @@ import { Device } from '@utils'
 
 const seatAvatarSize = 60
 const spinnerImageSize = 120
+const edgingSize = seatAvatarSize + 2
 
 export const styles = StyleSheet.create({
   SpinnerContainer: {
-    zIndex: 1.2,
+    zIndex: 1.3,
     alignItems: 'center',
     // borderRadius: seatAvatarSize / 2,
     width: (seatAvatarSize - 7) * Device.tableScale,
@@ -18,6 +19,7 @@ export const styles = StyleSheet.create({
     top: -(seatAvatarSize - 7) / 2 * Device.tableScale + Device.tableHeight / 2,
     backgroundColor: colors.palette.black50,
     borderRadius: seatAvatarSize * Device.tableScale / 2,
+
   } as ViewStyle,
 
   Progress: {
@@ -26,15 +28,12 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     left: -spinnerImageSize / 2 * Device.tableScale + Device.tableWidth / 2,
     top: -spinnerImageSize / 2 * Device.tableScale + Device.tableHeight / 2,
-    zIndex: 1.2,
+    zIndex: 1.3,
   } as ViewStyle,
 
   ProgressImage: {
     width: '100%',
     height: '100%',
-    // position: 'absolute',
-    // left: -seatAvatarRadius / 2,
-    // top: -seatAvatarRadius / 2,
   } as ImageStyle,
 
   TimerContainer: {
@@ -46,7 +45,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     left: -13 * Device.tableScale + Device.tableWidth / 2,
     top: -15 * Device.tableScale + Device.tableHeight / 2,
-    zIndex: 1.3,
+    zIndex: 1.4,
   },
   TimerNumber: {
     height: 30,
@@ -59,15 +58,15 @@ export const styles = StyleSheet.create({
     fontSize: 25,
     fontWeight: 'normal',
     position: 'absolute',
-    zIndex: 1.3,
+    zIndex: 1.4,
   } as TextStyle,
 
   GlowImageContainer: {
     position: 'absolute',
-    left: (-60 / 2) * Device.tableScale + Device.tableWidth / 2,
-    top: (-60 / 2) * Device.tableScale + Device.tableHeight / 2,
-    width: 60,
-    height: 60,
+    width: seatAvatarSize,
+    height: seatAvatarSize,
+    left: (-seatAvatarSize / 2) * Device.tableScale + Device.tableWidth / 2,
+    top: (-seatAvatarSize / 2) * Device.tableScale + Device.tableHeight / 2,
   },
   GlowImage: {
     height: 120 * Device.tableScale,
@@ -75,6 +74,19 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: -30 * Device.tableScale,
     width: 120 * Device.tableScale,
-    zIndex: 1,
+    zIndex: 1.3,
   } as ImageStyle,
+
+  Edging: {
+    position: 'absolute',
+    borderColor: colors.palette.black1,
+    borderWidth: 1,
+    width: edgingSize,
+    height: edgingSize,
+    left: (-edgingSize / 2) * Device.tableScale + Device.tableWidth / 2,
+    top: (-edgingSize / 2) * Device.tableScale + Device.tableHeight / 2,
+    borderRadius: edgingSize * Device.tableScale / 2,
+    backgroundColor: colors.palette.transparent,
+    zIndex: 1,
+  }
 })
