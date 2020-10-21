@@ -62,22 +62,19 @@ export const useGameModals = function(table, isDomReady) {
   }).current
 
   const showPostBlinds = useRef((postBlindStatus) => {
+    userPostBlinds.current && userPostBlinds.current.setChecked(postBlindStatus === 2)
+    userPostBlinds.current && userPostBlinds.current.show()
 
-    userPostBlinds.current && userPostBlinds.current.show(postBlindStatus)
   }).current
 
-  const hidePostBlinds = useRef((postBlindStatus) => {
-    userPostBlinds.current && userPostBlinds.current.hide(postBlindStatus)
+  const hidePostBlinds = useRef(() => {
+    userPostBlinds.current && userPostBlinds.current.hide()
   }).current
-
-  // const onPostBlindStatusChange = useRef((status) => {
-  //   table.setPostBlindStatus(status)
-  // }).current
 
   const hideAllModals = useRef(() => {
     hideUserActions()
     hideAdvanceActions()
-    hidePostBlinds(postBlindStatus)
+    hidePostBlinds()
   }).current
 
   const closeCommonModal = useCallback(() => {
@@ -104,19 +101,18 @@ export const useGameModals = function(table, isDomReady) {
     header: 'Rebuy',
   })
 
-  // useEffect(() => {
-  //   if (isSeated && !isPlaying) {
-  //     showPostBlinds()
-  //   } else {
-  //     hidePostBlinds()
-  //   }
-  // }, [isSeated, isPlaying])
+  useEffect(() => {
+    if (!isSeated || !isPlaying) {
+      hideUserActions()
+      hideAdvanceActions()
+    }
+  }, [isSeated, isPlaying])
 
   useEffect(() => {
     if (postBlindStatus && !isPlaying) {
       showPostBlinds(postBlindStatus)
     } else {
-      hidePostBlinds(postBlindStatus)
+      hidePostBlinds()
     }
   }, [postBlindStatus, isPlaying])
 

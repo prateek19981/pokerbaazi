@@ -14,22 +14,18 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
   const [isChecked, setChecked] = useState(false)
 
   const start = useCallback(
-    (postBlindStatus: number) => {
-      if (postBlindStatus) {
+    (show: boolean) => {
+      if (show) {
         setIsHidden(false)
-        if (postBlindStatus === 2) {
-          // onStateChange && onStateChange(!isChecked)
-          setChecked(true)
-        }
       }
 
       Animated.timing(opacity, {
-        toValue: postBlindStatus ? 1 : 0,
+        toValue: show ? 1 : 0,
         duration: 50,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }).start(() => {
-        if (!postBlindStatus) {
+        if (!show) {
           setIsHidden(true)
           setChecked(false)
         }
@@ -37,15 +33,15 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
     },
     [opacity],
   )
-  const show = useRef((postBlindStatus) => {
-    start(postBlindStatus)
+  const show = useRef(() => {
+    start(true)
   }).current
 
-  const hide = useRef((postBlindStatus) => {
-    start(postBlindStatus)
+  const hide = useRef(() => {
+    start(false)
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide }))
+  useImperativeHandle(ref, () => ({ show, hide, setChecked }))
 
   const onPostBlindPress = useCallback(() => {
     table.setWaitForBigBlindState(true, !isChecked)

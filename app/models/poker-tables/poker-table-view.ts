@@ -125,6 +125,7 @@ const pokerTableViewActions = self => {
       isAutoPost,
       self.gameType,
     )
+    self.postBlindStatus = status ? 2 : 1
   })
 
   const userSitOut = flow(function*(doSitOut: boolean, sitOutType: number) {
