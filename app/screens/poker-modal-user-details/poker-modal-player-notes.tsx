@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { CardView, SwipeModal } from '@components'
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { styles } from './poker-modal-opponent.styles'
+import { styles } from './poker-modal-user-details.styles'
 import { colors } from '@theme'
 
 interface NotesInputProps {
