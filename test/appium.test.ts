@@ -4,7 +4,7 @@ import webdriverConfig from '../wdio.config'
 let client: WebdriverIO.BrowserObject
 const isBrowserstack: boolean = String(process.env.BROWSERSTACK) === 'true'
 
-jest.setTimeout(isBrowserstack ? 120000 : 60000)
+jest.setTimeout(isBrowserstack ? 160000 : 60000)
 
 beforeAll(async () => {
   try {

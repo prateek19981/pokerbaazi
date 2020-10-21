@@ -205,8 +205,6 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
   const highlight = (time, bestHandCards) => {
     // const indexes = []
 
-    console.log(1, bestHandCards, bestHandCards.forEach)
-
     const indexes = bestHandCards
       .map(bestHandCard => cards.findIndex((card) => card === bestHandCard))
       .filter(index => index !== -1)
@@ -214,55 +212,29 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
     HIGHLIGHT_INDICES.forEach(index => animatedHighlightCard[index].setValue(0))
     indexes.forEach(index => animatedHighlightCard[index].setValue(1))
 
-    // bestHandCards.forEach(bestHandCard => {
-    //   const index = cards.findIndex((card) => card === bestHandCard)
-    //   if (index !== -1) indexes.push(index)
-    //   console.log(bestHandCard, index, indexes)
-    // })
-
-    // bestHandCards.forEach(bestHandCard => {
-    //   console.log(bestHandCard)
-    //   const index = cards.findIndex((card) => card === bestHandCard)
-    //   console.log(index)
-    //   if (index !== -1) {
-    //     indexes.push(index)
-    //   }
-    // })
-
-    console.log(2, indexes)
-
     if (!indexes.length) {
       return null
     }
-
-    console.log(3, indexes)
 
     // InteractionManager.runAfterInteractions(() => {
     // setHighlighted(indexes)
     // })
 
-    console.log(4)
     if (time < HIGHLIGHT_DURATION) {
-      console.log(5)
       time > 0 && animatedHighlightMain.setValue(time / HIGHLIGHT_DURATION)
-      console.log(6)
       animationRequests.create('highlightCards', () => {
-        console.log(7)
         !!onHighlightAnimationStart && onHighlightAnimationStart()
-        console.log(8)
         Animated.timing(animatedHighlightMain, {
           toValue: 1,
           duration: HIGHLIGHT_DURATION - time,
           useNativeDriver: true,
           easing: Easing.linear,
         }).start(() => {
-          console.log(9)
           animationRequests.clear('highlightCards')
           !!onHighlightAnimationEnd && onHighlightAnimationEnd()
         })
       })
     } else {
-      console.log(10)
       animatedHighlightMain.setValue(1)
     }
   }

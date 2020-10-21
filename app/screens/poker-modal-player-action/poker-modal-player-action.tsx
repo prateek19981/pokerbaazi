@@ -10,24 +10,25 @@ import { colors } from '@theme'
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
     const { table, onRaisePress } = props
-    const store = useStores()
     const opacity = useRef(new Animated.Value(0)).current
     const [actionData, setActionData] = useState<any>(null)
     const actionsRef = useRef(null)
+    const actionsContainerRef = useRef(null)
     const actionButtonRefs = useRef<Array<View>>([]).current
 
     const hide = useRef(() => {
       actionsRef.current && actionsRef.current.hide()
-      setActionData(null)
+      actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'none' })
+    }).current
+
+    const show = useRef(() => {
+      actionsRef.current && actionsRef.current.show()
+      actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'flex' })
     }).current
 
     const setData = useRef(userActions => setActionData(userActions)).current
 
-    useImperativeHandle(ref, () => ({
-      show: actionsRef.current.show,
-      hide,
-      setData
-    }))
+    useImperativeHandle(ref, () => ({ show, hide, setData }))
 
     const onFoldPress = async () => {
       hide()
@@ -45,7 +46,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }
 
     return (
-      <View style={styles.Container}>
+      <View style={styles.Container} ref={actionsContainerRef}>
         <SwipeModal
           ref={actionsRef}
           enableSwipe={false}

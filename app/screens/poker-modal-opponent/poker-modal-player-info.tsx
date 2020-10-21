@@ -150,8 +150,8 @@ export const PlayerInfo = memo(
     }).current
 
     const setIsOpponent = useRef(isOpponent => {
-      opponentViewRef.current.setNativeProps({ opacity: isOpponent ? 1 : 0, pointerEvents: isOpponent ? 'auto' : 'none' })
-      lottiesViewRef.current.setNativeProps({ opacity: isOpponent ? 0 : 1, pointerEvents: isOpponent ? 'none' : 'auto' })
+      opponentViewRef.current.setNativeProps({ display: isOpponent ? 'flex' : 'none' })
+      lottiesViewRef.current.setNativeProps({ display: isOpponent ? 'none' : 'flex' })
     }).current
 
     useImperativeHandle(ref, () => ({

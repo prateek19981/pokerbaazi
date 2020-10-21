@@ -7,13 +7,13 @@ function getGameHandHistoryDetails(response: any) {
   const handStrengthDetails: any = {}
   const data: any = response.data.hands
   for (const [key, value] of Object.entries(data)) {
-    const communityCards = splitCardsUtil(value.communityCards.join())
-    const communityCardsRIT = splitCardsUtil(value.communityCardsRIT.join())
-    const playerDetails = value.playerDetails.map(player => {
+    const communityCards = splitCardsUtil((value as any).communityCards.join())
+    const communityCardsRIT = splitCardsUtil((value as any).communityCardsRIT.join())
+    const playerDetails = (value as any).playerDetails.map(player => {
       const holeCards = splitCardsUtil(player.holeCards.join())
       return { ...player, holeCards }
     })
-    handStrengthDetails[key] = { ...value, communityCards, communityCardsRIT, playerDetails }
+    handStrengthDetails[key] = { ...(value as any), communityCards, communityCardsRIT, playerDetails }
   }
 
   return { handStrengthDetails }
