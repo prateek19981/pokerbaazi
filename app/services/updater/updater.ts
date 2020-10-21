@@ -67,7 +67,7 @@ export class Updater {
   public async checkForUpdate() {
     const updatersKeys = this.getKeysUpdaters()
 
-    this.skippedVersions = (await Storage.load(ROOT_STORAGE_KEY)) || {}
+    this.skippedVersions = (await Storage.load(ROOT_STORAGE_KEY, false)) || {}
 
     const res = await Promise.all(
       updatersKeys.map(key => {
@@ -112,13 +112,11 @@ export class Updater {
   }
 
   public get version() {
-    const { info: version } = this.updater
-    return version
+    return this.updater.info.version
   }
 
   public get type() {
-    const { info: type } = this.updater
-    return type
+    return this.updater.info.type
   }
 
   public get force() {
@@ -133,7 +131,7 @@ export class Updater {
           this.skippedVersions[this.type] = []
         }
         this.skippedVersions[this.type].push(this.version)
-        await Storage.save(ROOT_STORAGE_KEY, this.skippedVersions)
+        await Storage.save(ROOT_STORAGE_KEY, this.skippedVersions, false)
       } catch (err) {
         console.error('Updater skip: ', err)
       }
