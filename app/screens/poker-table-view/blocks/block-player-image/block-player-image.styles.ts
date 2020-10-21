@@ -93,7 +93,7 @@ export const styles = StyleSheet.create({
     left: Device.tableWidth / 2 - ((35 / 2) * Device.tableScale),
   },
   Blackout: {
-    zIndex: 1.3,
-    backgroundColor: colors.palette.black,
+    zIndex: 1.2,
+    backgroundColor: colors.palette.black50,
   }
 })
