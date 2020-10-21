@@ -18,13 +18,14 @@ export const useGameModals = function(table, isDomReady) {
     isSeated,
     isPlaying,
     isFolded,
+    isAutoPostBB,
     seatInfoDataList,
     userActions,
     advanceActions,
-    lastBetAmount
+    lastBetAmount,
+    postBlindStatus
   } = table
 
-  const postBlindStatus = useRef(false)
   const userActionsData = useRef(null)
 
   const userPostBlinds = useRef(null)
@@ -60,22 +61,23 @@ export const useGameModals = function(table, isDomReady) {
     userActionAdvance.current && userActionAdvance.current.hide()
   }).current
 
-  const showPostBlinds = useRef(() => {
-    userPostBlinds.current && userPostBlinds.current.show()
+  const showPostBlinds = useRef((postBlindStatus) => {
+
+    userPostBlinds.current && userPostBlinds.current.show(postBlindStatus)
   }).current
 
-  const hidePostBlinds = useRef(() => {
-    userPostBlinds.current && userPostBlinds.current.hide()
+  const hidePostBlinds = useRef((postBlindStatus) => {
+    userPostBlinds.current && userPostBlinds.current.hide(postBlindStatus)
   }).current
 
-  const onPostBlindStatusChange = useRef((status) => {
-    table.setPostBlindStatus(status)
-  }).current
+  // const onPostBlindStatusChange = useRef((status) => {
+  //   table.setPostBlindStatus(status)
+  // }).current
 
   const hideAllModals = useRef(() => {
     hideUserActions()
     hideAdvanceActions()
-    hidePostBlinds()
+    hidePostBlinds(postBlindStatus)
   }).current
 
   const closeCommonModal = useCallback(() => {
@@ -102,13 +104,22 @@ export const useGameModals = function(table, isDomReady) {
     header: 'Rebuy',
   })
 
+  // useEffect(() => {
+  //   if (isSeated && !isPlaying) {
+  //     showPostBlinds()
+  //   } else {
+  //     hidePostBlinds()
+  //   }
+  // }, [isSeated, isPlaying])
+
   useEffect(() => {
-    if (isSeated && !isPlaying) {
-      showPostBlinds()
+    // console.log('postBlindStatus', postBlindStatus)
+    if (postBlindStatus && !isPlaying) {
+      showPostBlinds(postBlindStatus)
     } else {
-      hidePostBlinds()
+      hidePostBlinds(postBlindStatus)
     }
-  }, [isSeated, isPlaying])
+  }, [postBlindStatus])
 
   useEffect(() => {
     if (userActions) {
@@ -132,7 +143,7 @@ export const useGameModals = function(table, isDomReady) {
 
   const modals = useMemo(() => (
     <>
-      <PokerModalPlayerPostBlinds ref={userPostBlinds} table={table} onStateChange={onPostBlindStatusChange}/>
+      <PokerModalPlayerPostBlinds ref={userPostBlinds} table={table}/>
       <PokerModalPlayerAction ref={userActionMain} table={table} onRaisePress={showRaiseActions} />
       <PokerModalPlayerRaiseAction ref={userActionRaise} table={table} onCloseModal={showMainActions} />
       <PokerModalPlayerAdvanceAction ref={userActionAdvance} table={table} onCloseModal={hideAdvanceActions} />

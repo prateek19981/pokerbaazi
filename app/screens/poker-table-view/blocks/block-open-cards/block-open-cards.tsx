@@ -18,6 +18,7 @@ import { Device, translateZ, useRequestAnimationFrames, useAnimatedValue, isNumb
 import { OpenCardsRef, OpenCardsProps } from './block-open-cards.props'
 
 const HIGHLIGHT_DURATION = 100
+const HIGHLIGHT_INDICES = [0, 1, 2, 3, 4]
 
 const center = {
   y: Device.tableHeight / 2 - size.height / 2,
@@ -79,6 +80,7 @@ const shadow = animatedValue => ({
     outputRange: [10, 24],
   }),
 })
+
 export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forwardRef((props: OpenCardsProps, ref: Ref<OpenCardsRef>) => {
   const {
     onAnimationStart,
@@ -92,9 +94,16 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
 
   const [cardsTemplate] = useState(['flop', 'flop', 'flop', 'turn', 'river'])
   const [cards, setCards] = useState([])
-  const [highlighted, setHighlighted] = useState([])
+  // const [highlighted, setHighlighted] = useState([])
 
-  const animatedHighlight = useAnimatedValue(0)
+  const animatedHighlightMain = useAnimatedValue(0)
+  const animatedHighlightCard = [
+    useRef(new Animated.Value(0)).current,
+    useRef(new Animated.Value(0)).current,
+    useRef(new Animated.Value(0)).current,
+    useRef(new Animated.Value(0)).current,
+    useRef(new Animated.Value(0)).current,
+  ]
   const animatedValue = useAnimatedValue(steps.START)
   const animatedValueReset = useAnimatedValue(stepsReset.START)
   const animationRequests = useRequestAnimationFrames()
@@ -134,7 +143,8 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
     animatedValueReset.setValue(stepsReset.START)
     InteractionManager.runAfterInteractions(() => {
       setCards([])
-      setHighlighted([])
+      animatedHighlightMain.setValue(0)
+      // setHighlighted([])
     })
   }
 
@@ -193,35 +203,67 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
   }
 
   const highlight = (time, bestHandCards) => {
-    const indexes = []
-    bestHandCards.forEach(bestHandCard => {
-      const index = cards.findIndex((card) => card === bestHandCard)
-      if (index !== -1) {
-        indexes.push(index)
-      }
-    })
-    InteractionManager.runAfterInteractions(() => {
-      setHighlighted(indexes)
-    })
+    // const indexes = []
+
+    console.log(1, bestHandCards, bestHandCards.forEach)
+
+    const indexes = bestHandCards
+      .map(bestHandCard => cards.findIndex((card) => card === bestHandCard))
+      .filter(index => index !== -1)
+
+    HIGHLIGHT_INDICES.forEach(index => animatedHighlightCard[index].setValue(0))
+    indexes.forEach(index => animatedHighlightCard[index].setValue(1))
+
+    // bestHandCards.forEach(bestHandCard => {
+    //   const index = cards.findIndex((card) => card === bestHandCard)
+    //   if (index !== -1) indexes.push(index)
+    //   console.log(bestHandCard, index, indexes)
+    // })
+
+    // bestHandCards.forEach(bestHandCard => {
+    //   console.log(bestHandCard)
+    //   const index = cards.findIndex((card) => card === bestHandCard)
+    //   console.log(index)
+    //   if (index !== -1) {
+    //     indexes.push(index)
+    //   }
+    // })
+
+    console.log(2, indexes)
+
     if (!indexes.length) {
       return null
     }
+
+    console.log(3, indexes)
+
+    // InteractionManager.runAfterInteractions(() => {
+    // setHighlighted(indexes)
+    // })
+
+    console.log(4)
     if (time < HIGHLIGHT_DURATION) {
-      time > 0 && animatedHighlight.setValue(time / HIGHLIGHT_DURATION)
+      console.log(5)
+      time > 0 && animatedHighlightMain.setValue(time / HIGHLIGHT_DURATION)
+      console.log(6)
       animationRequests.create('highlightCards', () => {
+        console.log(7)
         !!onHighlightAnimationStart && onHighlightAnimationStart()
-        Animated.timing(animatedHighlight, {
+        console.log(8)
+        Animated.timing(animatedHighlightMain, {
           toValue: 1,
           duration: HIGHLIGHT_DURATION - time,
           useNativeDriver: true,
           easing: Easing.linear,
         }).start(() => {
+          console.log(9)
           animationRequests.clear('highlightCards')
           !!onHighlightAnimationEnd && onHighlightAnimationEnd()
         })
       })
     } else {
-      animatedHighlight.setValue(1)
+      console.log(10)
+      animatedHighlightMain.setValue(1)
     }
   }
 
@@ -463,34 +505,47 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
     )
   }
 
-  const renderHighlightedItem = useCallback((index) => {
-    const positionStyle = positionStyles[index]
-
-    const start = multiply(animatedHighlight, getProgressValue(index).interpolate({
-      inputRange: [0.9, 1],
-      outputRange: [0, 1],
-      extrapolate: 'clamp',
-    }))
-    return (
-      <Animated.View
-        key={`highlight-${index}`}
-        style={[
-          positionStyle,
-          styles.Highlight,
-          {
-            opacity: multiply(start, animatedValueReset.interpolate({
-              inputRange: [stepsReset.START, stepsReset.END / 4],
-              outputRange: [1, 0]
-            }))
-          }
-        ]}
-      />
-    )
-  }, [animatedHighlight, animatedValueReset, positionStyles])
+  // const renderHighlightedItem = useCallback((index) => {
+  //   const positionStyle = positionStyles[index]
+  //
+  //   const start = multiply(animatedHighlight, getProgressValue(index).interpolate({
+  //     inputRange: [0.9, 1],
+  //     outputRange: [0, 1],
+  //     extrapolate: 'clamp',
+  //   }))
+  //   return (
+  //     <Animated.View
+  //       key={`highlight-${index}`}
+  //       style={[
+  //         positionStyle,
+  //         styles.Highlight,
+  //         {
+  //           opacity: multiply(start, animatedValueReset.interpolate({
+  //             inputRange: [stepsReset.START, stepsReset.END / 4],
+  //             outputRange: [1, 0]
+  //           }))
+  //         }
+  //       ]}
+  //     />
+  //   )
+  // }, [animatedHighlight, animatedValueReset, positionStyles])
 
   return (
     <>
-      {highlighted.map(renderHighlightedItem)}
+      {/* {highlighted.map(renderHighlightedItem)} */}
+      {/* {[0, 1, 2, 3, 4].forEach(index => ( */}
+      {/*  */}
+      {/* ))} */}
+
+      {HIGHLIGHT_INDICES.map(index => {
+        const positionStyle = positionStyles[index]
+        const opacityStyle = { opacity: multiply(animatedHighlightMain, animatedHighlightCard[index]) }
+        return (
+          <Animated.View key={`highlight-${index}`} style={[styles.Highlight, positionStyle.card, opacityStyle]}>
+          </Animated.View>
+        )
+      })}
+
       {cardsTemplate.map(renderCardTemplate)}
     </>
   )

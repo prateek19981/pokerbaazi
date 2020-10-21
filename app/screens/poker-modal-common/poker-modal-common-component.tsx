@@ -1,10 +1,7 @@
-import React, { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-common.styles'
-import { ModalCommonProps } from './poker-modal-common.props'
 import { SwipeModal } from '@components'
-import { observer } from 'mobx-react-lite'
-import { useStores } from '@models'
 
 interface PokerModalCommonComponentProps{
   showCommonPopup: any

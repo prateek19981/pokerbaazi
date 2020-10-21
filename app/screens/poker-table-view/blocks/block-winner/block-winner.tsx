@@ -9,7 +9,7 @@ import images from './block-winner.images'
 
 const DEFAULT_PARTICLE_COUNT = 10
 const WINNING_SHOW_DURATION = 5000
-const WINNING_HIDE_DURATION = 250
+const WINNING_HIDE_DURATION = 50
 const STEPS = {
   START: 0,
   SHOW: 250,

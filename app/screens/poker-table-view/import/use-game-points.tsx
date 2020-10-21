@@ -198,9 +198,6 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
     playerIndexOutputRange.push(playerPoints[(playerPoints.length + i - midPoint) % playerPoints.length] + (numberOfPoints * (i >= (playerPoints.length) ? 1 : 0)))
   }
 
-  // console.log('playerPoints: ', JSON.stringify(playerPoints))
-  // console.log('playerIndexOutputRange: ', JSON.stringify(playerIndexOutputRange))
-
   const seatShift = new Animated.Value(0)
 
   const createSeatBoundPositions = () => {
@@ -233,8 +230,6 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
         //   useNativeDriver: true,
         // }).start()
 
-        // console.log('Animating to: ', seatId, shift)
-
         Animated.spring(seatShift, {
           toValue: shift,
           tension: 0,
@@ -242,13 +237,11 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
         }).start()
 
       } else {
-        // console.log('Jumping to: ', seatId, shift)
         Animated.timing(seatShift, {
           toValue: shift,
           duration: 0,
           useNativeDriver: true,
         }).start()
-        // seatShift.setValue(shift)
       }
     }
 
