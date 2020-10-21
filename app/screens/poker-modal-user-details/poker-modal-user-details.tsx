@@ -19,7 +19,7 @@ const colorLiterals = [
   colors.palette.turquoiseBF,
 ]
 
-export const PokerModalOpponent: Component = observer(() => {
+export const PokerModalUserDetails: Component = observer(() => {
   const store = useStores()
   const table = store.PokerTables.getActiveTable()
 

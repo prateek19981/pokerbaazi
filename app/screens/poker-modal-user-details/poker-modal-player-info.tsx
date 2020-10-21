@@ -242,7 +242,7 @@ export const PlayerInfo = memo(
         inOutAnimation={'fade'}
         animationInDuration={75}
         animationOutDuration={75}
-        tag={'PokerModalOpponent PlayerInfo'}
+        tag={'PokerModalUserDetails PlayerInfo'}
       >
         <View style={styles.Container}>
           <View style={styles.UserDetailContainer}>
