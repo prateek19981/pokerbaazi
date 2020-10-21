@@ -56,10 +56,16 @@ const pokerTableViewActions = self => {
       self.topUpLoad = false
       self.userCards = []
       self.sitOutMap = sitOutMap
+      self.postBlindStatus = 0
     }
     const seatInfoDataList = { ...self.seatInfoDataList }
     delete seatInfoDataList[data.seatId]
     self.seatInfoDataList = seatInfoDataList
+  }
+  const setPostBlindStatus = data => {
+    if (data.seatId === self.seatId) {
+      self.postBlindStatus = data.postBlindStatus
+    }
   }
 
   const joinWaitingList = flow(function*(room: object, session: string, add: boolean) {
@@ -200,7 +206,7 @@ const pokerTableViewActions = self => {
     yield self.connector.setAutoReBuy(self.roomId, seatId, self.gameType)
   })
 
-  const setWaitForBigBlindTurn = flow(function*(bbTarget) {
+  const setWaitForBigBlindTurn = flow(function*(bbTarget: boolean) {
     yield self.connector.setWaitForBigBlindTurn(self.roomId, bbTarget, self.gameType)
   })
 
@@ -299,7 +305,8 @@ const pokerTableViewActions = self => {
         self.userActions = null
         self.advanceActions = null
         if (self.postBlindStatus) {
-          self.setWaitForBigBlindTurn(self.postBlindStatus)
+          self.setWaitForBigBlindTurn(!!self.postBlindStatus)
+          self.setWaitForBigBlindState(true, self.postBlindStatus === 2)
         }
         break
       }
@@ -351,6 +358,7 @@ const pokerTableViewActions = self => {
       })
       connector.on('leaveSeat', self.onLeaveSeat)
       connector.on('userJoinGame', self.onJoinSeat)
+      connector.on('postBlindStatus', self.setPostBlindStatus)
       connector.on('disconnect', () => self.setConnected(false))
       connector.on('connected', () => self.setConnected(true))
       connector.on('reconnect', () => self.reInitialize())
@@ -438,6 +446,7 @@ const pokerTableViewActions = self => {
     removeConnection,
     onLeaveSeat,
     onJoinSeat,
+    setPostBlindStatus,
     setConnected,
     setTableInitialized,
     populateFieldsFromResponse,

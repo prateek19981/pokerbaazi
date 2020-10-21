@@ -45,5 +45,4 @@ export const events = [
   CANCEL_RESERVED_SEAT,
   SIT_OUT_ACTION,
   SHOW_CHAT_MESSAGE,
-  POST_BLIND_STATUS
 ]
