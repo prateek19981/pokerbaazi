@@ -7,6 +7,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-end',
     marginHorizontal: 20 * Device.tableScale,
+    zIndex: 6,
   },
   RaiseMultipleContainer: {
     flex: 2,

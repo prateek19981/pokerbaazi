@@ -8,6 +8,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     bottom: Device.verticalScale(10),
     height: 40 * Device.tableScale,
+    zIndex: 6,
   },
   ButtonContainer: {
     // alignItems: 'flex-end',
