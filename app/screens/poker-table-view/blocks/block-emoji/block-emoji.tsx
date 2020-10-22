@@ -1,36 +1,11 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
 import { LottieView } from '@components'
-import { Device } from '@utils'
-import { colors } from '@theme'
 import Preset from '../../../poker-modal-opponent/poker-modal-opponent.presets'
 import { PlayerPoints } from '../../import/use-game-points'
+import { styles } from './block-emoji.styles'
+import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
 
-interface BlockEmojiProps {
-  points: PlayerPoints
-  emojiRef: any
-  lottieRef: any
-}
-
-interface EmojiProps {
-  point: {x: Animated.Value, y: Animated.Value} | any
-  emojiRef: any
-  lottieRef: any
-  hide: (seatId: number) => void
-  index: number
-}
-
-interface EmojiRef {
-  current: {}
-  setEmojiId: (emojiId: number) => void
-}
-
-interface BlockEmojiRef {
-  show: (seatId: number, index: number) => void
-  hide: (index: number) => void
-}
-
-const seatEmojiRadius = 75 * Device.tableScale
 const Emoji = memo(forwardRef((props: EmojiProps, ref: any) => {
   const { point, emojiRef, lottieRef, hide, index } = props
 
@@ -55,15 +30,7 @@ const Emoji = memo(forwardRef((props: EmojiProps, ref: any) => {
         emojiRef[index] = ref
       }}
       style={[
-        {
-          position: 'absolute',
-          zIndex: 100,
-          top: Device.tableHeight / 2 - seatEmojiRadius / 2,
-          left: Device.tableWidth / 2 - seatEmojiRadius / 2,
-          height: seatEmojiRadius,
-          width: seatEmojiRadius,
-          display: 'none'
-        },
+        styles.Container,
         { transform: anim.transform },
       ]}
     >
@@ -73,7 +40,7 @@ const Emoji = memo(forwardRef((props: EmojiProps, ref: any) => {
           lottieRef[index] = ref
         }}
         source={emojiSource}
-        style={{ height: seatEmojiRadius, width: seatEmojiRadius }}
+        style={styles.LottieView}
         onAnimationFinish={() => hide(index)}
       />
     </Animated.View>

@@ -110,7 +110,7 @@ export const PokerModalOpponent: Component = observer(() => {
   const smileyHandler = useCallback(
     (smileyId, index) => {
       hideModal()
-      const table = store.PokerTables.getActiveTable()
+      const table = store.PokerTables.getActiveTable() // FIXME: Fix this, do not take table again.
       table.sendSmiley(smileyId)
     },
     [table],
