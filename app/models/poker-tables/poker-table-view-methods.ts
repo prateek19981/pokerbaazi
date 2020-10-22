@@ -22,6 +22,7 @@ export const CANCEL_RESERVED_SEAT = 'cancelReservedSeat'
 export const SIT_OUT_ACTION = 'sitOutAction'
 export const SHOW_CHAT_MESSAGE = 'showChatMessage'
 export const POST_BLIND_STATUS = 'postBlindStatus'
+export const RESERVED_TIMER_ACTION = 'reservedTimerAction'
 
 export const events = [
   ROOM_SPECS,
@@ -45,4 +46,5 @@ export const events = [
   CANCEL_RESERVED_SEAT,
   SIT_OUT_ACTION,
   SHOW_CHAT_MESSAGE,
+  RESERVED_TIMER_ACTION,
 ]

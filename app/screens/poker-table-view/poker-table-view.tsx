@@ -22,6 +22,7 @@ import {
   BlockTiming,
   BlockWinner,
 } from './blocks'
+import { BlockEmoji } from './blocks/block-emoji/block-emoji'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -45,6 +46,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     timing: useRef(null),
     winner: useRef(null),
     dealer: useRef(null),
+    emoji: useRef(null)
   }
 
   const store = useStores()
@@ -174,6 +176,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           <BlockPlayerBadge ref={blocks.playerBadge} points={points}/>
           <BlockDealCards ref={blocks.dealCards} points={points}/>
           <BlockDealer ref={blocks.dealer} points={points}/>
+          <BlockEmoji ref={blocks.emoji} points={points}/>
         </>
       )
     )
