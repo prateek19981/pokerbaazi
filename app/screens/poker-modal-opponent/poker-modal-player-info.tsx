@@ -184,7 +184,7 @@ export const PlayerInfo = memo(
     )
 
     const renderItem = ({ item, index }) => (
-      <TouchableOpacity onFocus={(e) => console.log('focused')} activeOpacity={1} style={styles.EmojiContainer} onPress={() => smileyHandler(item.id, index)}>
+      <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => smileyHandler(item.id, index)}>
         <LottieView
           ref={ref => {
             lottiesRef[index] = ref

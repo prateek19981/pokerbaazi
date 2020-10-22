@@ -299,7 +299,6 @@ export const useGameEvents = (table, blocks, points) => {
       }
 
       case 'showSmiley': {
-        console.log('showSmiley', JSON.stringify(params))
         blocks.emoji.current && blocks.emoji.current.show(params.smileySeatId, params.smileyId)
         break
       }
