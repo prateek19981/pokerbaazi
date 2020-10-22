@@ -40,11 +40,13 @@ export const NotesInput = memo(
         animationInDuration={75}
         animationOutDuration={75}
         tag={'PokerModalUserDetails NotesInput'}
+        avoidKeyboard={true}
       >
         <View style={styles.NotesInputContainer}>
           <View style={styles.NotesHeader}>
             <TextInput ref={userNameRef} style={styles.UserDetailText} />
           </View>
+
           <TouchableOpacity activeOpacity={1} style={styles.NotesTextInput}>
             <TextInput
               ref={playerNoteRef}
@@ -57,6 +59,7 @@ export const NotesInput = memo(
               onChangeText={setPlayerNote}
             />
           </TouchableOpacity>
+
           <Text style={styles.StaticNoteText}>Maximum characters allowed for notes is 250 characters</Text>
 
           <View style={styles.ButtonContainer}>
