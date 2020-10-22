@@ -39,7 +39,6 @@ const gameInitData = response => {
   if (!response || !response.spectators || !response.spectators.details) return {}
 
   const spectators: any = Object.values(response.spectators.details)
-
   const res: any = {
     tableId: response.roomId,
     seatId: response.tableIndex,
@@ -51,6 +50,7 @@ const gameInitData = response => {
     bigBlind: response.bigBlind,
     smallBlind: response.smallBlind,
     numberOfSeats: response.maxPlayers,
+    // postBlindStatus: response.playing ? 0 : response.autoPostBB
     postBlindStatus: response.playing ? 0 : response.autoPostBB
   }
 
@@ -191,6 +191,19 @@ function getRemainingTime(response) {
   return res
 }
 
+const getWaitingList = (response) => {
+  if (!response) {
+    return {
+      waitingListUserIds: [],
+      waitingListEnabled: false
+    }
+  }
+  return {
+    waitingListUserIds: response.waitingListUserId,
+    waitingListEnabled: response.waitingList,
+  }
+}
+
 function getInitData(this: TableConnector, response, gameType) {
   if (!response) return true
 
@@ -208,6 +221,7 @@ function getInitData(this: TableConnector, response, gameType) {
 
   const tableChips = getTableChips(response.spectators.details)
   const dealCards = getDealCards(response, gameType)
+  const waitListStatus = getWaitingList(response)
 
   this.emit('seatInfo', seatInfo)
   this.emit('roomSpecs', roomSpecs)
@@ -216,6 +230,7 @@ function getInitData(this: TableConnector, response, gameType) {
   this.emit('potInfo', potInfo)
   this.emit('totalPotInfo', totalPotInfo)
   this.emit('tableChips', tableChips)
+  this.emit('waitListStatus', waitListStatus)
 
   response.timerResponse && this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, gameType))
   response.spectators.dealerCards && this.emit('staticTableCards', { cards: allTableCards })

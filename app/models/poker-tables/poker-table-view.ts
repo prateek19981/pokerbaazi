@@ -56,14 +56,20 @@ const pokerTableViewActions = self => {
       self.topUpLoad = false
       self.userCards = []
       self.sitOutMap = sitOutMap
+      self.postBlindStatus = 0
     }
     const seatInfoDataList = { ...self.seatInfoDataList }
     delete seatInfoDataList[data.seatId]
     self.seatInfoDataList = seatInfoDataList
   }
+  const setPostBlindStatus = data => {
+    if (data.seatId === self.seatId && Object.entries(self.seatInfoDataList).length > 1) {
+      self.postBlindStatus = data.postBlindStatus
+    }
+  }
 
-  const joinWaitingList = flow(function*(room: object, session: string, add: boolean) {
-    yield self.connector.joinWaitingList(self.roomId, add, self.gameType)
+  const joinWaitingList = flow(function*(add: boolean) {
+    yield self.connector.joinWaitingList(self.roomId, self.gameType, add)
   })
 
   const reserveSeat = flow(function*(seatId: number, reserve: boolean) {
@@ -119,6 +125,7 @@ const pokerTableViewActions = self => {
       isAutoPost,
       self.gameType,
     )
+    self.postBlindStatus = status ? 2 : 1
   })
 
   const userSitOut = flow(function*(doSitOut: boolean, sitOutType: number) {
@@ -200,7 +207,7 @@ const pokerTableViewActions = self => {
     yield self.connector.setAutoReBuy(self.roomId, seatId, self.gameType)
   })
 
-  const setWaitForBigBlindTurn = flow(function*(bbTarget) {
+  const setWaitForBigBlindTurn = flow(function*(bbTarget: boolean) {
     yield self.connector.setWaitForBigBlindTurn(self.roomId, bbTarget, self.gameType)
   })
 
@@ -299,7 +306,8 @@ const pokerTableViewActions = self => {
         self.userActions = null
         self.advanceActions = null
         if (self.postBlindStatus) {
-          self.setWaitForBigBlindTurn(self.postBlindStatus)
+          self.setWaitForBigBlindTurn(!!self.postBlindStatus)
+          self.setWaitForBigBlindState(true, self.postBlindStatus === 2)
         }
         break
       }
@@ -334,7 +342,6 @@ const pokerTableViewActions = self => {
 
   const populateFieldsFromResponse = (identifier: string, data: any) => {
     if (!data) return
-    // if (identifier === 'joinedTableInfo') console.log(JSON.stringify(data))
     if (identifier === 'topUpDetails' && !self.isSeated) return
     for (const [key, value] of Object.entries(data)) {
       if (key === 'totalPotAmount' && !value) continue
@@ -344,13 +351,10 @@ const pokerTableViewActions = self => {
 
   const setupResponseHandler = connector => {
     if (connector.listeners('userJoinGame').length === 0) {
-      TABLE_METHODS.events.map((event: string) => {
-        connector.on(event, data => {
-          self.populateFieldsFromResponse(event, data)
-        })
-      })
+      TABLE_METHODS.events.map((event: string) => connector.on(event, data => self.populateFieldsFromResponse(event, data)))
       connector.on('leaveSeat', self.onLeaveSeat)
       connector.on('userJoinGame', self.onJoinSeat)
+      connector.on('postBlindStatus', self.setPostBlindStatus)
       connector.on('disconnect', () => self.setConnected(false))
       connector.on('connected', () => self.setConnected(true))
       connector.on('reconnect', () => self.reInitialize())
@@ -438,6 +442,7 @@ const pokerTableViewActions = self => {
     removeConnection,
     onLeaveSeat,
     onJoinSeat,
+    setPostBlindStatus,
     setConnected,
     setTableInitialized,
     populateFieldsFromResponse,
@@ -489,6 +494,10 @@ const pokerTableViews = self => ({
 
   get gameVariant() {
     return getGameVariant(self.gameId).toUpperCase()
+  },
+
+  get userId() {
+    return getRoot<RootStore>(self).AuthDetails.userId
   },
 })
 
@@ -547,7 +556,9 @@ const pokerTableVolatile = self => ({
   advanceActions: null,
   handStrengthDetails: {},
   chatMessageDetails: [],
-  postBlindStatus: 0
+  postBlindStatus: 0,
+  waitingListUserIds: [],
+  waitingListEnabled: false
 })
 
 export const PokerTableViewModel = types

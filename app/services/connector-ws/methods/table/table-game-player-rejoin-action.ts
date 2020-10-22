@@ -8,7 +8,7 @@ function getPostBlindStatus(data) {
   else if (data.autoPostBB && !data.autoPostBBButtonClicked) status = 1
   else status = 2
 
-  return { postBlindStatus: status }
+  return { postBlindStatus: status, seatId: +data.tableIndex }
 }
 
 export default {
