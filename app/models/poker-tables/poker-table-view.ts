@@ -63,7 +63,7 @@ const pokerTableViewActions = self => {
     self.seatInfoDataList = seatInfoDataList
   }
   const setPostBlindStatus = data => {
-    if (data.seatId === self.seatId) {
+    if (data.seatId === self.seatId && Object.entries(self.seatInfoDataList).length > 1) {
       self.postBlindStatus = data.postBlindStatus
     }
   }
@@ -342,7 +342,6 @@ const pokerTableViewActions = self => {
 
   const populateFieldsFromResponse = (identifier: string, data: any) => {
     if (!data) return
-    // if (identifier === 'joinedTableInfo') console.log(JSON.stringify(data))
     if (identifier === 'topUpDetails' && !self.isSeated) return
     for (const [key, value] of Object.entries(data)) {
       if (key === 'totalPotAmount' && !value) continue

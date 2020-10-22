@@ -39,7 +39,6 @@ const gameInitData = response => {
   if (!response || !response.spectators || !response.spectators.details) return {}
 
   const spectators: any = Object.values(response.spectators.details)
-
   const res: any = {
     tableId: response.roomId,
     seatId: response.tableIndex,
@@ -51,6 +50,7 @@ const gameInitData = response => {
     bigBlind: response.bigBlind,
     smallBlind: response.smallBlind,
     numberOfSeats: response.maxPlayers,
+    // postBlindStatus: response.playing ? 0 : response.autoPostBB
     postBlindStatus: response.playing ? 0 : response.autoPostBB
   }
 

@@ -185,7 +185,6 @@ export const PlayerInfo = memo(
 
     const renderItem = ({ item, index }) => (
       <TouchableOpacity onFocus={(e) => console.log('focused')} activeOpacity={1} style={styles.EmojiContainer} onPress={() => smileyHandler(item.id, index)}>
-        {/* <View style={styles.EmojiView}> */}
         <LottieView
           ref={ref => {
             lottiesRef[index] = ref
@@ -194,7 +193,6 @@ export const PlayerInfo = memo(
           source={item.source}
           loop={false}
         />
-        {/* </View> */}
       </TouchableOpacity>
     )
 
@@ -221,7 +219,6 @@ export const PlayerInfo = memo(
     )).current
 
     const renderLotties = useRef(() => (
-      // <View style={styles.LottieContainer}>
       <FlatList
         ref={lottiesViewRef}
         data={Preset.lottie}
@@ -230,9 +227,7 @@ export const PlayerInfo = memo(
         keyExtractor={item => item.id.toString()}
         maxToRenderPerBatch={8}
         style={styles.LottieContainer}
-        // contentContainerStyle={{ justifyContent: 'flex-start' }}
       />
-      // </View>
     )).current
 
     return (
