@@ -23,6 +23,7 @@ export const SIT_OUT_ACTION = 'sitOutAction'
 export const SHOW_CHAT_MESSAGE = 'showChatMessage'
 export const POST_BLIND_STATUS = 'postBlindStatus'
 export const RESERVED_TIMER_ACTION = 'reservedTimerAction'
+export const WAIT_LIST_STATUS = 'waitListStatus'
 
 export const events = [
   ROOM_SPECS,
@@ -47,4 +48,6 @@ export const events = [
   SIT_OUT_ACTION,
   SHOW_CHAT_MESSAGE,
   RESERVED_TIMER_ACTION,
+  POST_BLIND_STATUS,
+  WAIT_LIST_STATUS
 ]

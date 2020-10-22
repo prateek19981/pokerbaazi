@@ -48,7 +48,8 @@ export const PokerModalsModel = types
     showGameStats: types.optional(GamePokerModalsCommonModel, {}),
     showBuyIn: types.optional(BuyInModalModel, {}),
     showCommonModal: types.optional(CommonModalModel, {}),
-    showPokerDrawer: types.maybeNull(EmptyModel)
+    showPokerDrawer: types.maybeNull(EmptyModel),
+    showHandHistory: types.maybeNull(EmptyModel)
   })
   .views(self => ({
     get getPokerTableSettings() {
@@ -78,6 +79,9 @@ export const PokerModalsModel = types
           },
         }
       }
+    },
+    setShowHandHistory(value) {
+      self.showHandHistory = value ? {} : null
     },
 
     setHideOpponentModal({ isVisible }) {

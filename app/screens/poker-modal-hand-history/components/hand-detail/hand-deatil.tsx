@@ -1,0 +1,96 @@
+import * as React from 'react'
+import { FunctionComponent as Component } from 'react'
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { styles } from './hand-detail.style'
+import { IconCard } from '@components'
+import { colors } from '@theme'
+
+const getActionColorTheme = (action) => {
+  switch (action) {
+    case 'FOLD': return { backgroundColor: colors.palette.grey4D }
+    case 'BET': return { backgroundColor: colors.palette.blueC9 }
+    case 'RAISE': return { backgroundColor: colors.palette.orangeD3 }
+    case 'CALL': return { backgroundColor: colors.palette.green4C }
+    case 'CHECK': return { backgroundColor: colors.palette.green4C }
+    case 'ALL IN': return { backgroundColor: colors.palette.redA8 }
+    default: return { backgroundColor: colors.palette.black46 }
+  }
+}
+
+const RoundNameText = {
+  'FLOP': 'Flop',
+  'PRE FLOP': 'Preflop',
+  'RIVER': 'River',
+  'TURN': 'Turn'
+}
+
+const playerActionText = (action) => {
+  switch (action) {
+    case 'SB': return 'SB'
+    case 'BB': return 'BB'
+    case 'CALL': return 'Call'
+    case 'FOLD': return 'Fold'
+    case 'CHECK': return 'Check'
+    case 'OTHER': return 'Other'
+    case 'RAISE': return 'Raise'
+    case 'ALL IN': return 'All in'
+    default: return action
+  }
+}
+
+export interface HandDetailProps {
+  handRecord?: any
+}
+
+export const HandDetail: Component<HandDetailProps> = props => {
+  let { roundDetails = {}, communityCards = [] } = props.handRecord || {}
+  roundDetails = Object.entries(roundDetails)
+  return (
+    <ScrollView style={styles.ScrollView} >
+      <View style={styles.Container}>
+        {roundDetails.map(([roundName, roundInfo], index) => {
+          if (!roundInfo || roundInfo.length === 0) return null
+          return (
+            <View key={roundName} style={styles.ItemContainer}>
+              <View style={styles.ItemHeader}>
+                <View style={styles.HeaderItemEventContainer}>
+                  <Text style={styles.ItemHeaderText} >{RoundNameText[roundName]}</Text>
+                </View>
+                <View style={styles.ItemHeaderCardContainer}>
+                  {communityCards.map((card, index) => {
+                    return <IconCard key={`${card}-${index}`} card={card} style={[styles.cardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}/>
+                  })}
+                </View>
+              </View>
+              <View style={styles.ItemInfoContainer}>
+                {roundInfo.map((infoRow, indexRow) => {
+                  const { backgroundColor } = getActionColorTheme(infoRow.ACTION)
+                  return (
+                    <View key={`itemRow${indexRow}`} style={styles.ItemInfoRow}>
+                      <View style={styles.InfoRowLeftBox}>
+                        <View style={styles.EventTextContainer}>
+                          <Text style={styles.EventText}>{infoRow.POSITION}</Text>
+                        </View>
+                      </View>
+                      <View style={styles.InfoRowRightBox}>
+                        <View style={styles.PlayerEventInfo} >
+                          <View style={styles.PlayerNameConatiner}>
+                            <Text numberOfLines={1} style={styles.ItemText} >{infoRow.USERNAME}</Text>
+                          </View>
+                          <View style={[styles.ActionTextContainer, { backgroundColor }]}>
+                            <Text style={styles.EventText}>{playerActionText(infoRow.ACTION)}</Text>
+                          </View>
+                        </View>
+                        <Text style={styles.ItemText} >{+infoRow.AMOUNT}</Text>
+                      </View>
+                    </View>
+                  )
+                })}
+              </View>
+            </View>
+          )
+        })}
+      </View>
+    </ScrollView>
+  )
+}

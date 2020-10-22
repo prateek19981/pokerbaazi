@@ -6,6 +6,7 @@ import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-ac
 import { PokerModalPlayerAdvanceAction } from './../../poker-modal-player-advance-action/poker-modal-player-advance-action'
 import { PokerModalCommon } from '../../poker-modal-common/poker-modal-common'
 import { PokerModalPlayerPostBlinds } from '../../poker-modal-player-post-blinds/poker-modal-player-post-blinds'
+import { PokerModalJoinWaitingList } from '../../poker-modal-join-waiting-list/poker-modal-join-waiting-list'
 
 const rebuyModalDescription = 'You need to add more chips to the table in order to continue.'
 
@@ -23,12 +24,15 @@ export const useGameModals = function(table, isDomReady) {
     userActions,
     advanceActions,
     lastBetAmount,
-    postBlindStatus
+    postBlindStatus,
+    waitingListUserIds,
+    waitingListEnabled
   } = table
 
   const userActionsData = useRef(null)
 
   const userPostBlinds = useRef(null)
+  const joinWaitingList = useRef(null)
   const userActionMain = useRef(null)
   const userActionRaise = useRef(null)
   const userActionAdvance = useRef(null)
@@ -101,6 +105,15 @@ export const useGameModals = function(table, isDomReady) {
     header: 'Rebuy',
   })
 
+  const showJoinWaitingList = useRef((waitingListUserIds) => {
+    joinWaitingList.current.show()
+    joinWaitingList.current.setData(waitingListUserIds)
+  }).current
+
+  const hideJoinWaitingList = useRef(() => {
+    joinWaitingList.current.hide()
+  }).current
+
   useEffect(() => {
     if (!isSeated || !isPlaying) {
       hideUserActions()
@@ -133,12 +146,21 @@ export const useGameModals = function(table, isDomReady) {
     }
   }, [advanceActions])
 
+  useEffect(() => {
+    if (!isSeated && waitingListEnabled) {
+      showJoinWaitingList(waitingListUserIds)
+    } else {
+      hideJoinWaitingList()
+    }
+  }, [waitingListEnabled, waitingListUserIds, isSeated])
+
   const testUserTurnModal = useRef(() => showMainActions()).current
   const testBuyInModal = useRef(() => store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 0 })).current
 
   const modals = useMemo(() => (
     <>
       <PokerModalPlayerPostBlinds ref={userPostBlinds} table={table}/>
+      <PokerModalJoinWaitingList ref={joinWaitingList} table={table}/>
       <PokerModalPlayerAction ref={userActionMain} table={table} onRaisePress={showRaiseActions} />
       <PokerModalPlayerRaiseAction ref={userActionRaise} table={table} onCloseModal={showMainActions} />
       <PokerModalPlayerAdvanceAction ref={userActionAdvance} table={table} onCloseModal={hideAdvanceActions} />

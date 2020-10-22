@@ -68,8 +68,8 @@ const pokerTableViewActions = self => {
     }
   }
 
-  const joinWaitingList = flow(function*(room: object, session: string, add: boolean) {
-    yield self.connector.joinWaitingList(self.roomId, add, self.gameType)
+  const joinWaitingList = flow(function*(add: boolean) {
+    yield self.connector.joinWaitingList(self.roomId, self.gameType, add)
   })
 
   const reserveSeat = flow(function*(seatId: number, reserve: boolean) {
@@ -352,11 +352,7 @@ const pokerTableViewActions = self => {
 
   const setupResponseHandler = connector => {
     if (connector.listeners('userJoinGame').length === 0) {
-      TABLE_METHODS.events.map((event: string) => {
-        connector.on(event, data => {
-          self.populateFieldsFromResponse(event, data)
-        })
-      })
+      TABLE_METHODS.events.map((event: string) => connector.on(event, data => self.populateFieldsFromResponse(event, data)))
       connector.on('leaveSeat', self.onLeaveSeat)
       connector.on('userJoinGame', self.onJoinSeat)
       connector.on('postBlindStatus', self.setPostBlindStatus)
@@ -500,6 +496,10 @@ const pokerTableViews = self => ({
   get gameVariant() {
     return getGameVariant(self.gameId).toUpperCase()
   },
+
+  get userId() {
+    return getRoot<RootStore>(self).AuthDetails.userId
+  },
 })
 
 const pokerTableProps = {
@@ -557,7 +557,9 @@ const pokerTableVolatile = self => ({
   advanceActions: null,
   handStrengthDetails: {},
   chatMessageDetails: [],
-  postBlindStatus: 0
+  postBlindStatus: 0,
+  waitingListUserIds: [],
+  waitingListEnabled: false
 })
 
 export const PokerTableViewModel = types

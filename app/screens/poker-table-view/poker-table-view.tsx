@@ -23,6 +23,7 @@ import {
   BlockWinner,
 } from './blocks'
 import { BlockEmoji } from './blocks/block-emoji/block-emoji'
+import { PokerModalHandHistory } from '..'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -164,6 +165,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     table.setShouldQueueEvents(false)
   })
 
+  const triggerHandHistoryModal = () => {
+    store.PokerModals.setShowHandHistory(true)
+  }
   const animations = useMemo(() => {
     return (
       isTableReady && (
@@ -190,7 +194,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           {animations}
           {/* {isTableReady && points.renderTestPoints()} */}
         </View>
-        <TouchableOpacity style={styles.ButtonHand} onPress={() => {}}>
+        <TouchableOpacity style={styles.ButtonHand} onPress={triggerHandHistoryModal}>
           <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
         <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>

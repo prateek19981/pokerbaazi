@@ -4,3 +4,15 @@ export const toRound = (x, n) => {
   }
   return null
 }
+
+export const toPosition = (number) => {
+  const numberString = number.toString()
+  const length = numberString.length
+
+  if (length !== 2 || numberString[length - 2] !== '1') {
+    if (numberString[length - 1] === '1') return numberString + 'st'
+    if (numberString[length - 1] === '2') return numberString + 'nd'
+    if (numberString[length - 1] === '3') return numberString + 'rd'
+  }
+  return numberString + 'th'
+}

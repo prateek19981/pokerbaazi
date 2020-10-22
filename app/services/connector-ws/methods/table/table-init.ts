@@ -191,6 +191,19 @@ function getRemainingTime(response) {
   return res
 }
 
+const getWaitingList = (response) => {
+  if (!response) {
+    return {
+      waitingListUserIds: [],
+      waitingListEnabled: false
+    }
+  }
+  return {
+    waitingListUserIds: response.waitingListUserId,
+    waitingListEnabled: response.waitingList,
+  }
+}
+
 function getInitData(this: TableConnector, response, gameType) {
   if (!response) return true
 
@@ -208,6 +221,7 @@ function getInitData(this: TableConnector, response, gameType) {
 
   const tableChips = getTableChips(response.spectators.details)
   const dealCards = getDealCards(response, gameType)
+  const waitListStatus = getWaitingList(response)
 
   this.emit('seatInfo', seatInfo)
   this.emit('roomSpecs', roomSpecs)
@@ -216,6 +230,7 @@ function getInitData(this: TableConnector, response, gameType) {
   this.emit('potInfo', potInfo)
   this.emit('totalPotInfo', totalPotInfo)
   this.emit('tableChips', tableChips)
+  this.emit('waitListStatus', waitListStatus)
 
   response.timerResponse && this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, gameType))
   response.spectators.dealerCards && this.emit('staticTableCards', { cards: allTableCards })
