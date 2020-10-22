@@ -1,9 +1,11 @@
 import * as React from 'react'
-import { FunctionComponent as Component } from 'react'
+import { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef, useState } from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './hand-detail.style'
 import { IconCard } from '@components'
 import { colors } from '@theme'
+import { HandSummaryProps } from '..'
+import { convertNumberToCommasKLC } from '@utils'
 
 const getActionColorTheme = (action) => {
   switch (action) {
@@ -39,12 +41,23 @@ const playerActionText = (action) => {
 }
 
 export interface HandDetailProps {
-  handRecord?: any
+  handStrengthDetailsRef?: any
 }
 
-export const HandDetail: Component<HandDetailProps> = props => {
-  let { roundDetails = {}, communityCards = [] } = props.handRecord || {}
+export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
+  const [handID, setHandID] = useState('')
+  let { roundDetails = {}, communityCards = [] } = props.handStrengthDetailsRef.current?.[handID] || {}
   roundDetails = Object.entries(roundDetails)
+
+  const updateHandID = useRef((id) => {
+    setHandID(id)
+  }).current
+
+  useImperativeHandle(ref, () => ({
+    updateHandID,
+    currentHandID: handID
+  }))
+
   return (
     <ScrollView style={styles.ScrollView} >
       <View style={styles.Container}>
@@ -93,4 +106,4 @@ export const HandDetail: Component<HandDetailProps> = props => {
       </View>
     </ScrollView>
   )
-}
+}))

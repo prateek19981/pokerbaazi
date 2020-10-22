@@ -59,14 +59,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     alignItems: 'flex-end',
     marginRight: 5,
-    marginBottom: 8
+    marginBottom: 8,
+    flexDirection: 'row'
   } as ViewStyle,
 
   IdText: {
     color: colors.palette.grey82,
     fontSize: 11,
     fontFamily: fonts.regular,
-    lineHeight: 19
   } as TextStyle,
 
   TabContainer: {

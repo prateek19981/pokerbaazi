@@ -1,59 +1,50 @@
 import * as React from 'react'
-import { FunctionComponent as Component, useState } from 'react'
-import { StyleSheet, Text, TextStyle, TouchableOpacity, View, ViewStyle } from 'react-native'
+import { FunctionComponent as Component, useRef, useState } from 'react'
+import { StyleSheet, Text, TextInput, TextStyle, TouchableOpacity, View, ViewStyle } from 'react-native'
 import { TabsProps } from './tab.props'
 import { colors, fonts } from '@theme'
+import { styles } from './tab.style'
 
-const styles = StyleSheet.create({
-  TabBar: {
-    flex: 1,
-    alignItems: 'center',
-    height: 38,
-    marginTop: 3,
-    backgroundColor: colors.palette.black1C
-  } as ViewStyle,
-
-  TabLabelText: {
-    color: colors.palette.white,
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    lineHeight: 20
-  } as TextStyle
-})
-
-export const CustomisedTabBar: Component<TabsProps> = ({ state, tabs }) => {
-  const [currentTabIndex, setCurrentTabIndex] = useState(0)
+export const CustomisedTabBar: Component<TabsProps> = ({ state, tabs, onTabPress }) => {
+  const tabRefs = useRef<Array<View>>([]).current
+  const activeTabIndicatorRef = useRef<Array<View>>([]).current
+  const activeTabIndex = useRef(0)
 
   return (
-    <View style={{ flex: 1 }}>
-      <View style={{ flex: 1 }}>
+    <View style={styles.FullFex}>
+      <View style={styles.FullFex}>
         {tabs.map(({ Tab, props }, index) => {
-          if (index !== currentTabIndex) return null
-          return <Tab key={`tab${index}`} {...props} />
+          return (
+            <View key={`tab${index}`} ref={ref => { tabRefs[index] = ref }} style={ [StyleSheet.absoluteFill, { display: index === activeTabIndex.current ? 'flex' : 'none' }]} >
+              <Tab {...props} />
+            </View>
+          )
         })}
       </View>
-      <View style={{ flexDirection: 'row' }}>
+      <View style={styles.RowDirectionBox}>
         {state.routes.map((route, index) => {
           const label = route.name
-          const isFocused = currentTabIndex === index
-
           const onPress = (tabIndex) => {
-            setCurrentTabIndex(tabIndex)
+            tabRefs[activeTabIndex.current].setNativeProps({ display: 'none' })
+            activeTabIndicatorRef[activeTabIndex.current].setNativeProps({ backgroundColor: colors.palette.black1C })
+            tabRefs[tabIndex].setNativeProps({ display: 'flex' })
+            activeTabIndicatorRef[tabIndex].setNativeProps({ backgroundColor: colors.palette.blueE7 })
+            activeTabIndex.current = tabIndex
+            onTabPress(tabIndex)
           }
 
           return (
             <TouchableOpacity
               key={route.name}
-              accessibilityState={isFocused ? { selected: true } : {}}
               onPress={() => onPress(index)}
               style={styles.TabBar}
             >
-              <View style={{ justifyContent: 'center', flex: 1 }} >
+              <View style={styles.TabLabelContainer} >
                 <Text style={styles.TabLabelText}>
                   {label}
                 </Text>
               </View>
-              <View style={{ height: 3, width: 45, borderRadius: 4, backgroundColor: isFocused ? colors.palette.blueE7 : colors.palette.black1C }} />
+              <View ref={ref => { activeTabIndicatorRef[index] = ref }} style={[styles.ActiveTabIndicator, { backgroundColor: index === activeTabIndex.current ? colors.palette.blueE7 : colors.palette.black1C }]} />
             </TouchableOpacity>
           )
         })}

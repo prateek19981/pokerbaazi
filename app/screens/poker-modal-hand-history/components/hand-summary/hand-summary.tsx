@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FunctionComponent as Component } from 'react'
+import { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef, useState } from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './hand-summary.style'
 import { IconCard } from '@components'
@@ -7,11 +7,21 @@ import card from '../../../poker-table-view/blocks/block-open-cards/components/c
 import { convertNumberToCommasKLC } from '@utils'
 
 export interface HandSummaryProps {
-  handRecord?: any
+  handStrengthDetailsRef?: any
 }
 
-export const HandSummary: Component<HandSummaryProps> = props => {
-  const { playerDetails = [], communityCards = [], communityCardsRIT = [], totalPot = 0 } = props.handRecord || {}
+export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
+  const [handID, setHandID] = useState('')
+  const { communityCards = [], communityCardsRIT = [], totalPot = 0, playerDetails = [] } = props.handStrengthDetailsRef.current?.[handID] || {}
+  const updateHandID = useRef((id) => {
+    setHandID(id)
+  }).current
+
+  useImperativeHandle(ref, () => ({
+    updateHandID,
+    currentHandID: handID
+  }))
+
   return (
     <ScrollView style={styles.ScrollView} >
       <View style={styles.Container}>
@@ -58,7 +68,7 @@ export const HandSummary: Component<HandSummaryProps> = props => {
       </View>
     </ScrollView>
   )
-}
+}))
 
 const HoleCards = (props) => {
   const { holeCards } = props

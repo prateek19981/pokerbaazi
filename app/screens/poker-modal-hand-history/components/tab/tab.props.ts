@@ -1,4 +1,5 @@
 export interface TabsProps {
   state?: any,
-  tabs?: any
+  tabs?: any,
+  onTabPress?: any
 }
