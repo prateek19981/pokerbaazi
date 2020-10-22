@@ -298,6 +298,11 @@ export const useGameEvents = (table, blocks, points) => {
         break
       }
 
+      case 'showSmiley': {
+        blocks.emoji.current && blocks.emoji.current.show(params.smileySeatId, params.smileyId)
+        break
+      }
+
       default:
         break
     }

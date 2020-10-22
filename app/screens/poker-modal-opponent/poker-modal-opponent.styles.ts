@@ -18,6 +18,7 @@ export const styles = StyleSheet.create({
     margin: 0,
     zIndex: 400,
   } as ViewStyle,
+
   NoteInputModal: {
     justifyContent: 'flex-start',
   },
@@ -27,6 +28,7 @@ export const styles = StyleSheet.create({
   EmojiContainer: {
     alignItems: 'center',
     flex: 1,
+    // justifyContent: 'space-between',
   },
   EmojiView: {
     width: '25%',
@@ -422,7 +424,7 @@ export const styles = StyleSheet.create({
 
   LottieContainer: {
     backgroundColor: colors.palette.black1C,
-    width: Dimensions.get('window').width,
+    // width: Dimensions.get('window').width,
     height: 219,
   } as ViewStyle,
 

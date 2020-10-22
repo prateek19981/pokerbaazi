@@ -24,7 +24,7 @@ const PokerModalBuyInInternal: Component = observer(() => {
   }, [table])
 
   const joinGame = useCallback(async (buyIn, extraParam) => {
-    await table.joinGame(store.PokerModals.showBuyIn.seatId, buyIn, extraParam)
+    await table.joinGame(table.reservedSeatId, buyIn, extraParam)
   }, [table])
 
   useEffect(() => {
@@ -40,9 +40,11 @@ const PokerModalBuyInInternal: Component = observer(() => {
   useEffect(() => {
     (async () => {
       if (isVisible) {
-        buyInModalRef.current.setIsLoading(true)
-        isLoading.current = true
-        await table.reserveSeat(store.PokerModals.showBuyIn.seatId, true)
+        if (store.PokerModals.showBuyIn.seatId !== -1) {
+          buyInModalRef.current.setIsLoading(true)
+          isLoading.current = true
+          await table.reserveSeat(store.PokerModals.showBuyIn.seatId, true)
+        }
       } else {
         resetTimer()
       }
