@@ -18,7 +18,7 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
     const waitingListMsgRef = useRef(null)
 
     const setVisible = useRef((visible: boolean) => {
-      containerRef.current.setNativeProps({ display: visible ? 'flex' : 'none' })
+      containerRef.current && containerRef.current.setNativeProps({ display: visible ? 'flex' : 'none' })
     }).current
 
     const start = useCallback(
@@ -53,7 +53,7 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
       } else {
         text = `${count} player${count === 1 ? '' : 's'} in the waiting list`
       }
-      waitingListMsgRef.current.setNativeProps({ text })
+      waitingListMsgRef.current && waitingListMsgRef.current.setNativeProps({ text })
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide, setData }))

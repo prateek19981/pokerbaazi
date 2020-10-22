@@ -340,10 +340,14 @@ const pokerTableViewActions = self => {
     return eventEmitter
   }
 
+  const showBuyInPopUp = () => {
+    getRoot<RootStore>(self).PokerModals.setShowBuyIn({ tableId: self.roomId + '', isVisible: true, seatId: -1 })
+  }
+
   const populateFieldsFromResponse = (identifier: string, data: any) => {
     if (!data) return
-    // if (identifier === 'joinedTableInfo') console.log(JSON.stringify(data))
     if (identifier === 'topUpDetails' && !self.isSeated) return
+    else if (identifier === 'reservedTimerAction') self.showBuyInPopUp()
     for (const [key, value] of Object.entries(data)) {
       if (key === 'totalPotAmount' && !value) continue
       self[key] = value
@@ -458,7 +462,7 @@ const pokerTableViewActions = self => {
     setSeatInfoReceived,
     attachEventHandler,
     updateTableData,
-    // setPostBlindStatus,
+    showBuyInPopUp,
   }
 }
 
@@ -526,6 +530,7 @@ const pokerTableVolatile = self => ({
   smallBlind: 0,
   bigBlind: 0,
   isReserved: false,
+  reservedSeatId: -1,
   reserveSeatActionMessage: '',
   balance: 0,
   reserveTimer: 0,
