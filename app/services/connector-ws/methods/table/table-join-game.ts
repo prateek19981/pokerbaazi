@@ -7,8 +7,7 @@ const getTableJoinInfo = response => {
     seatId: response.tableIndex,
     isSeated: true,
     ritCheckBox: response.ritCheckBox,
-    // postBlindStatus: response.playAllowed ? 1 : 0
-    postBlindStatus: 1
+    postBlindStatus: !!response.autoPostBB,
   }
 }
 
@@ -34,6 +33,14 @@ function stateChangeHandler(data) {
   }
 }
 
+const getPostBlindStatus = response => {
+  if (!response) return null
+  return {
+    seatId: response.tableIndex,
+    postBlindStatus: 1,
+  }
+}
+
 async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoBuyIn, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
@@ -55,6 +62,7 @@ async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoB
   this.emit('userJoinGame', getUserJoinData(response.classObj))
   this.emit('joinedTableInfo', getTableJoinInfo(response.classObj))
   this.emit('playerStateChange', stateChangeHandler(response.classObj))
+  this.emit('postBlindStatus', getPostBlindStatus(response.classObj))
 }
 
 export default {

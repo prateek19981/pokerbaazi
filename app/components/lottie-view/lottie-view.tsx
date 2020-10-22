@@ -62,12 +62,13 @@ export const LottieView: React.FunctionComponent<LottieProps> = forwardRef(
       resume: getAction('resume'),
     }), [getAction])
 
-    return config.IS_DEV ? (
-      <View style={props.style}>
-        <Image style={{ width: '100%', height: '100%' }} source={stub}/>
-      </View>
-    ) : (
-      // @ts-ignore
-      <RealLottieView {...props} ref={lottieRef} />
-    )
+    // return config.IS_DEV ? (
+    //   <View style={props.style}>
+    //     <Image style={{ width: '100%', height: '100%' }} source={stub}/>
+    //   </View>
+    // ) : (
+    //
+    // )
+    // @ts-ignore
+    return <RealLottieView {...props} ref={lottieRef} />
   })

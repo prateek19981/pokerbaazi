@@ -124,13 +124,5 @@ export default {
       source: Fox11,
       id: 28,
     },
-    {
-      source: Fox11,
-      id: 29,
-    },
-    {
-      source: Fox11,
-      id: 30,
-    },
   ],
 }

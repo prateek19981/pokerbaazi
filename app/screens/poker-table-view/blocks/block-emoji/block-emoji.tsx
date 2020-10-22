@@ -1,34 +1,15 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
+import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
 import { LottieView } from '@components'
-import { Device } from '@utils'
-import { colors } from '@theme'
 import Preset from '../../../poker-modal-opponent/poker-modal-opponent.presets'
 import { PlayerPoints } from '../../import/use-game-points'
+import { styles } from './block-emoji.styles'
+import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
 
-interface BlockEmojiProps {
-  points: PlayerPoints
-  emojiRef: any
-  lottieRef: any
-}
+const Emoji = memo(forwardRef((props: EmojiProps, ref: any) => {
+  const { point, emojiRef, lottieRef, hide, index } = props
 
-interface EmojiProps {
-  point: {x: Animated.Value, y: Animated.Value}
-  emojiRef: any
-  lottieRef: any
-  hide: (seatId: number) => void
-  index: number
-  emojiIdRef: any
-}
-
-interface BlockEmojiRef {
-  show: (seatId: number, index: number) => void
-  hide: (index: number) => void
-}
-
-const seatEmojiRadius = 75 * Device.tableScale
-const Emoji: React.FunctionComponent<EmojiProps> = memo(props => {
-  const { point, emojiRef, lottieRef, hide, index, emojiIdRef } = props
+  const [emojiSource, setEmojiSource] = useState(Preset.lottie[0].source)
 
   const anim = useMemo(() => {
     const transform = [{ translateX: point.x }, { translateY: point.y }]
@@ -36,22 +17,20 @@ const Emoji: React.FunctionComponent<EmojiProps> = memo(props => {
       transform,
     }
   }, [point])
-  console.log('emojiIdRef.current', emojiIdRef.current)
+
+  const setEmojiId = useCallback((id) => {
+    setEmojiSource(Preset.lottie[id].source)
+  }, [emojiSource])
+
+  useImperativeHandle(ref, () => ({ setEmojiId }))
+
   return (
     <Animated.View
       ref={ref => {
         emojiRef[index] = ref
       }}
       style={[
-        {
-          position: 'absolute',
-          zIndex: 100,
-          top: Device.tableHeight / 2 - seatEmojiRadius / 2,
-          left: Device.tableWidth / 2 - seatEmojiRadius / 2,
-          height: seatEmojiRadius,
-          width: seatEmojiRadius,
-          display: 'none'
-        },
+        styles.Container,
         { transform: anim.transform },
       ]}
     >
@@ -60,28 +39,29 @@ const Emoji: React.FunctionComponent<EmojiProps> = memo(props => {
         ref={ref => {
           lottieRef[index] = ref
         }}
-        source={Preset.lottie[emojiIdRef.current].source}
-        style={{ height: seatEmojiRadius, width: seatEmojiRadius }}
+        source={emojiSource}
+        style={styles.LottieView}
         onAnimationFinish={() => hide(index)}
       />
     </Animated.View>
   )
-})
+}))
 
-export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = memo(
+export const BlockEmoji: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockEmojiProps, ref: Ref<BlockEmojiRef>) => {
     const { points } = props
-    const emojiRef = useRef<Array<View>>([]).current
+    const emojiContainerRef = useRef<Array<any>>([]).current
+    const emojiComponentRef = useRef<any>([]).current
     const lottieRef = useRef([]).current
-    const emojiIdRef = useRef(0)
 
     const show = useRef((seatId: number, emojiId: number) => {
-      emojiIdRef.current = emojiId
-      emojiRef[seatId] && emojiRef[seatId].setNativeProps({ display: 'flex' })
+      emojiContainerRef[seatId] && emojiContainerRef[seatId].setNativeProps({ display: 'flex' })
+      emojiComponentRef[seatId] && emojiComponentRef[seatId].setEmojiId(emojiId)
+      lottieRef[seatId] && lottieRef[seatId].play()
     }).current
 
     const hide = useRef(index => {
-      emojiRef[index] && emojiRef[index].setNativeProps({ display: 'none' })
+      emojiContainerRef[index] && emojiContainerRef[index].setNativeProps({ display: 'none' })
       lottieRef[index] && lottieRef[index].pause()
     }).current
 
@@ -91,13 +71,13 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = memo(
       <>
         {points.playerImages.map((point, key) => (
           <Emoji
+            ref={ref => { emojiComponentRef[key] = ref }}
             key={`player-emoji-${key}`}
             point={point}
-            emojiRef={emojiRef}
+            emojiRef={emojiContainerRef}
             lottieRef={lottieRef}
             hide={hide}
             index={key}
-            emojiIdRef={emojiIdRef}
           />
         ))}
       </>
