@@ -80,7 +80,7 @@ const Emoji = memo(forwardRef((props: EmojiProps, ref: any) => {
   )
 }))
 
-export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = memo(
+export const BlockEmoji: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockEmojiProps, ref: Ref<BlockEmojiRef>) => {
     const { points } = props
     const emojiContainerRef = useRef<Array<any>>([]).current
