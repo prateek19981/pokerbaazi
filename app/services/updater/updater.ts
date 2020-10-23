@@ -93,9 +93,9 @@ export class Updater {
         this.updater = this.updaters[key]
       }
     })
-
-    return this.updater && this.updater.info
-      ? Object.assign({}, this.updater.info)
+    const { info } = this.updater || {}
+    return info
+      ? Object.assign({}, info)
       : null
   }
 
