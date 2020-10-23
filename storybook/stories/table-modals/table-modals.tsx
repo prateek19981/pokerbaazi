@@ -32,12 +32,19 @@ interface TableModalsProps {
 
 export const TableModals: Component<TableModalsProps> = observer(props => {
   const store = useStores()
-
+  const lobbyReconnectingLoaderRef = useRef(null)
   const authDetails = store.AuthDetails
   const pokerTable = store.PokerTables.openTables.length && store.PokerTables.openTables[0]
   const { roomId, isInitialized, isConnected, isDomReady } = pokerTable || {}
-  const _visible = store.isAppReady && !store.PokerTables.areAllTablesReady
-  const _animationDuration = store.PokerTables.hasOpenTables && !store.PokerTables.areAllTablesReady ? 0 : 200
+
+  useEffect(() => {
+    lobbyReconnectingLoaderRef.current.setAnimationDuration(store.PokerTables.hasOpenTables && !store.PokerTables.areAllTablesReady ? 0 : 200)
+  }, [store.PokerTables.hasOpenTables, store.PokerTables.areAllTablesReady])
+
+  useEffect(() => {
+    const blockerVisible = store.isAppReady && !store.PokerTables.areAllTablesReady
+    blockerVisible ? lobbyReconnectingLoaderRef.current.show() : lobbyReconnectingLoaderRef.current.hide()
+  }, [store.isAppReady, store.PokerTables.areAllTablesReady])
 
   const [showBreakPopup, setBreakPopup] = useState(false)
   const [showAddonPopup, setAddonPopup] = useState(false)
@@ -325,7 +332,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
         <PokerModalPlayerAction ref={userActionMain} onRaisePress={showRaiseActions} table={pokerTable} />
         <PokerModalPlayerRaiseAction ref={userActionRaise} onCloseModal={showMainActions} table={pokerTable} />
         <PokerModalPlayerAdvanceAction ref={userActionAdvance} onCloseModal={togglePlayerAdvanceActionModal} table={pokerTable} />
-        <LobbyReconnectingLoader animationDuration={_animationDuration} visible={_visible} onPress ={() => toggleReconnectModal(false)}/>
+        <LobbyReconnectingLoader ref={lobbyReconnectingLoaderRef} onPress ={() => toggleReconnectModal(false)}/>
       </View>
     )
   }

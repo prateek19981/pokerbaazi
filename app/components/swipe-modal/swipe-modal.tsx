@@ -54,6 +54,10 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   const containerRef = useRef<View>(null)
   const gestureX = useRef(new Animated.Value(maxGestureAnimationValue)).current
   const gestureY = useRef(new Animated.Value(maxGestureAnimationValue)).current
+  const animationDurationRef = useRef(animationDuration)
+  const setAnimationDurationRef = useRef((duration) => {
+    animationDurationRef.current = duration
+  }).current
 
   const animatedValue = useRef(new Animated.Value(0)).current
 
@@ -148,7 +152,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
       } else {
         Animated.timing(animatedValue, {
           toValue: 1,
-          duration: animationInDuration || animationDuration,
+          duration: animationInDuration || animationDurationRef.current,
           easing: Easing.inOut(Easing.ease),
           useNativeDriver: true,
         }).start(() => {
@@ -156,7 +160,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
         })
       }
     }
-  }, [animationDuration, animationInDuration, gestureX, gestureY, horizontal, animatedValue, onModalShow, onModalOpening])
+  }, [animationDurationRef.current, animationInDuration, gestureX, gestureY, horizontal, animatedValue, onModalShow, onModalOpening])
 
   const hide = useCallback(() => {
     if (_isVisible.current) {
@@ -173,12 +177,12 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
 
         if (isSlide) {
           toValue = maxGestureAnimationValue
-          duration = (horizontal ? swipeDuration.x : swipeDuration.y) || animationOutDuration || animationDuration
+          duration = (horizontal ? swipeDuration.x : swipeDuration.y) || animationOutDuration || animationDurationRef.current
           swipeDuration.x = 0
           swipeDuration.y = 0
         } else {
           toValue = 0
-          duration = animationOutDuration || animationDuration
+          duration = animationOutDuration || animationDurationRef.current
         }
 
         Animated.timing(isSlide ? (horizontal ? gestureX : gestureY) : animatedValue, {
@@ -194,7 +198,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
       }
     }
   }, [
-    animationDuration,
+    animationDurationRef.current,
     animationOutDuration,
     gestureX,
     gestureY,
@@ -242,7 +246,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     isVisible ? show() : hide()
   }, [isVisible])
 
-  useImperativeHandle(ref, () => ({ show, hide }))
+  useImperativeHandle(ref, () => ({ show, hide, setAnimationDurationRef }))
 
   return (
     <View ref={containerRef} style={styles.Container} pointerEvents={'none'}>

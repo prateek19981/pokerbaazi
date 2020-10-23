@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { Button } from 'react-native-elements'
@@ -24,6 +24,7 @@ const styles = StyleSheet.create({
 
 export const InternetConnection: React.FunctionComponent = () => {
   const [indexComponent, setIndexComponent] = useState(-1)
+  const lobbyReconnectingLoaderRef = useRef(null)
 
   const navigation = useNavigation()
   navigation.setOptions({
@@ -52,7 +53,7 @@ export const InternetConnection: React.FunctionComponent = () => {
       case 1:
         return (
           <TouchableOpacity onPress={() => setIndexComponent(-1)} style={styles.DarkContainer}>
-            <LobbyReconnectingLoader visible={true} />
+            <LobbyReconnectingLoader ref={lobbyReconnectingLoaderRef} />
           </TouchableOpacity>
         )
       case 2:
