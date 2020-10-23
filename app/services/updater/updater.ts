@@ -93,9 +93,9 @@ export class Updater {
         this.updater = this.updaters[key]
       }
     })
-
-    return this.updater && this.updater.info
-      ? Object.assign({}, this.updater.info)
+    const { info } = this.updater || {}
+    return info
+      ? Object.assign({}, info)
       : null
   }
 
@@ -112,15 +112,17 @@ export class Updater {
   }
 
   public get version() {
-    return this.updater.info.version
+    const { version } = this.updater.info
+    return version
   }
 
   public get type() {
-    return this.updater.info.type
+    const { type } = this.updater.info
+    return type
   }
 
   public get force() {
-    const { info: force } = this.updater
+    const { force } = this.updater.info
     return force
   }
 
