@@ -119,7 +119,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
-      {store.PokerTables.hasOpenTables && isDataLoaded &&  (
+      {store.PokerTables.hasOpenTables && isDataLoaded && (
         <Tab.Navigator
           lazy={false}
           backBehavior={'none'}
