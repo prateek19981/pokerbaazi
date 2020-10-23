@@ -4,5 +4,4 @@ export interface LobbyReconnectingLoaderProps {
   onPress?: () => void
   onLoaderShow?: () => void
   animationDuration?: number,
-  visible: boolean
 }

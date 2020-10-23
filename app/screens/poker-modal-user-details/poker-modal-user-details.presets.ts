@@ -9,6 +9,11 @@ import Fox8 from './assets/emojis/fox-8.json'
 import Fox9 from './assets/emojis/fox-9.json'
 import Fox10 from './assets/emojis/fox-10.json'
 import Fox11 from './assets/emojis/fox-11.json'
+import Fox12 from './assets/emojis/fox-12.json'
+import Fox13 from './assets/emojis/fox-13.json'
+import Fox14 from './assets/emojis/fox-14.json'
+import Fox15 from './assets/emojis/fox-15.json'
+import Fox16 from './assets/emojis/fox-16.json'
 
 export default {
   lottie: [
@@ -57,63 +62,63 @@ export default {
       id: 11,
     },
     {
-      source: Fox11,
+      source: Fox12,
       id: 12,
     },
     {
-      source: Fox11,
+      source: Fox13,
       id: 13,
     },
     {
-      source: Fox11,
+      source: Fox14,
       id: 14,
     },
     {
-      source: Fox11,
+      source: Fox15,
       id: 15,
     },
     {
-      source: Fox1,
+      source: Fox16,
       id: 16,
     },
     {
-      source: Fox2,
+      source: Fox1,
       id: 17,
     },
     {
-      source: Fox3,
+      source: Fox2,
       id: 18,
     },
     {
-      source: Fox4,
+      source: Fox3,
       id: 19,
     },
     {
-      source: Fox5,
+      source: Fox4,
       id: 20,
     },
     {
-      source: Fox6,
+      source: Fox5,
       id: 21,
     },
     {
-      source: Fox7,
+      source: Fox6,
       id: 22,
     },
     {
-      source: Fox8,
+      source: Fox7,
       id: 23,
     },
     {
-      source: Fox9,
+      source: Fox8,
       id: 24,
     },
     {
-      source: Fox10,
+      source: Fox9,
       id: 25,
     },
     {
-      source: Fox11,
+      source: Fox10,
       id: 26,
     },
     {
@@ -121,8 +126,24 @@ export default {
       id: 27,
     },
     {
-      source: Fox11,
+      source: Fox12,
       id: 28,
+    },
+    {
+      source: Fox13,
+      id: 29,
+    },
+    {
+      source: Fox14,
+      id: 30,
+    },
+    {
+      source: Fox15,
+      id: 31,
+    },
+    {
+      source: Fox16,
+      id: 32,
     },
   ],
 }
