@@ -99,7 +99,6 @@ export const useGameEvents = (table, blocks, points) => {
       }
 
       case 'userJoinGame': {
-
         blocks.playerImage.current && blocks.playerImage.current.show(time, params)
         blocks.playerBadge.current && blocks.playerBadge.current.show(time, params)
         break
@@ -118,8 +117,7 @@ export const useGameEvents = (table, blocks, points) => {
 
         const status = getCaption(params.status)
         blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, status)
-        // fix PB-1556 // blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
-        blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, status)
+        blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
         break
 
       }
@@ -146,10 +144,9 @@ export const useGameEvents = (table, blocks, points) => {
           case 'allin': { break }
         }
 
-        blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, params.lastUserTurnAction)
+        blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, params.lastUserTurnAction)
         if (params.lastUserTurnAction === 'fold') {
           blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, 'fold')
-          blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, 'fold')
           blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
         }
         break
@@ -165,10 +162,10 @@ export const useGameEvents = (table, blocks, points) => {
         // }, (Number(params.time) - 3) * 1000)
 
         if (params.timerName === 'ExtraTime') {
-          blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'extraTime')
+          blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, 'extraTime')
         }
         if (params.timerName === 'DisconnectedTime') {
-          blocks.playerBadge.current && blocks.playerBadge.current.turn(time, params.seatId, 'disconnected')
+          blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, 'disconnected')
         }
         blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
 
