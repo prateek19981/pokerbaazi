@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react'
+import React, { useEffect, useMemo, useCallback, useRef } from 'react'
 import { Image, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -71,7 +71,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const onTableEvent = useGameEvents(table, blocks, points)
   const isBBFormat = store.PokerModals.getPokerTableSettings.isBBFormat
 
-  const onPlayerImagePress = seatIdPressed => {
+  const onPlayerImagePress = useCallback(seatIdPressed => {
 
     if (seatIdPressed === table.seatId) {
       const seatInfo = Object.values(table.seatInfoDataList).find((user: any) => user.seatId === seatIdPressed)
@@ -102,7 +102,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         })
       }
     }
-  }
+  }, [table.seatInfoDataList])
 
   useEffect(() => {
     return () => {
