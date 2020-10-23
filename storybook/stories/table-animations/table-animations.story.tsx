@@ -176,7 +176,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     }
   }
 
-
   const cleanStatus = (time) => {
     playerImageRef.current.clean(time)
     playerBadgeRef.current.clean(time)
