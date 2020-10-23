@@ -67,6 +67,7 @@ export const PokerModalUserDetails: Component = observer(() => {
       playerInfoModalRef.current && playerInfoModalRef.current.show()
       notesInputModalRef.current && notesInputModalRef.current.hide()
       editNotesEnabled.current = false
+      Preset.lottie.forEach((lottie, index) => lottiesRef[index].play())
     }
   }).current
 
@@ -106,10 +107,14 @@ export const PokerModalUserDetails: Component = observer(() => {
     }
   }, [table])
 
-  const smileyHandler = useCallback((smileyId, index) => {
-    lottiesRef[index].play()
-    table && table.sendSmiley(smileyId)
-  }, [table])
+  const smileyHandler = useCallback(
+    (smileyId, index) => {
+      hideModal()
+      const table = store.PokerTables.getActiveTable() // FIX ME: Fix this, do not take table again.
+      table.sendSmiley(smileyId)
+    },
+    [table],
+  )
 
   useEffect(() => {
     if (isVisible) {
@@ -128,9 +133,15 @@ export const PokerModalUserDetails: Component = observer(() => {
     notesInputModalRef.current.setUserName(userName)
   }, [userName])
 
-  useEffect(() => { playerInfoModalRef.current.setIsOpponent(isOpponent) }, [isOpponent])
-  useEffect(() => { playerInfoModalRef.current.setUserLevel(level) }, [level])
-  useEffect(() => { playerInfoModalRef.current.setAvatarId(avatarId) }, [avatarId])
+  useEffect(() => {
+    playerInfoModalRef.current.setIsOpponent(isOpponent)
+  }, [isOpponent])
+  useEffect(() => {
+    playerInfoModalRef.current.setUserLevel(level)
+  }, [level])
+  useEffect(() => {
+    playerInfoModalRef.current.setAvatarId(avatarId)
+  }, [avatarId])
 
   return (
     <>

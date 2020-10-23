@@ -6,7 +6,6 @@ function getGameHandHistoryDetails(response: any) {
 
   const handStrengthDetails: any = {}
   const data: any = response.data.hands
-
   for (const [key, value] of Object.entries(data)) {
     const communityCards = splitCardsUtil((value as any).communityCards.join())
     const communityCardsRIT = splitCardsUtil((value as any).communityCardsRIT.join())

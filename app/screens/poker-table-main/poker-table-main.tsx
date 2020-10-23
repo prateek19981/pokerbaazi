@@ -17,6 +17,7 @@ import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poke
 import { PokerModalBuyIn } from './../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerModalUserDetails } from './../poker-modal-user-details/poker-modal-user-details'
 import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
+import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-hand-history'
 
 import { PokerTableView } from './../poker-table-view/poker-table-view'
 import { PokerTableTabs } from './poker-table-tabs'
@@ -144,7 +145,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       <PokerModalSettings />
       <PokerModalTheme />
       <PokerModalTopup />
-
+      <PokerModalHandHistory />
     </View>
   )
 })

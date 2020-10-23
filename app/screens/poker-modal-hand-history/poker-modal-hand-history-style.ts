@@ -7,11 +7,14 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth * 0.8,
   } as ViewStyle,
 
+  SafeAreaContainer: {
+    backgroundColor: colors.palette.black1C,
+  } as ViewStyle,
+
   Container: {
     height: '100%',
     backgroundColor: colors.palette.black18,
     justifyContent: 'space-between',
-
   } as ViewStyle,
 
   HeaderTextContainer: {
@@ -23,30 +26,31 @@ export const styles = StyleSheet.create({
     marginTop: 4,
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 16,
+    fontSize: 17,
     lineHeight: 23
   } as TextStyle,
 
   HeaderContainer: {
-    height: 71,
-    marginTop: 44,
+    height: 95,
+    paddingTop: 20,
+    backgroundColor: colors.palette.black1C
   } as ViewStyle,
 
   HeaderInfoContainer: {
     flexDirection: 'row',
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   StakeContainer: {
     marginLeft: 14,
-    marginBottom: 5,
+    marginBottom: 8,
     justifyContent: 'flex-end',
     alignItems: 'center',
   } as ViewStyle,
 
   StakeText: {
     color: colors.palette.white,
-    fontSize: 13,
+    fontSize: 11,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -55,14 +59,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     alignItems: 'flex-end',
     marginRight: 5,
-    marginBottom: 5
+    marginBottom: 8,
+    flexDirection: 'row'
   } as ViewStyle,
 
   IdText: {
     color: colors.palette.grey82,
-    fontSize: 13,
+    fontSize: 11,
     fontFamily: fonts.regular,
-    lineHeight: 19
   } as TextStyle,
 
   TabContainer: {
@@ -70,10 +74,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FooterContainer: {
-    height: 80,
-    marginLeft: Device.horizontalScale(77),
-    marginRight: Device.horizontalScale(18),
-    justifyContent: 'center'
+    height: 60,
+    paddingLeft: Device.horizontalScale(77),
+    paddingRight: Device.horizontalScale(18),
+    justifyContent: 'center',
+    backgroundColor: colors.palette.black1C,
   } as ViewStyle,
 
   RecordText: {
@@ -94,7 +99,7 @@ export const styles = StyleSheet.create({
   FooterActionContainer: {
     justifyContent: 'space-between',
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   ArrowButtonContainer: {
@@ -103,7 +108,6 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginRight: 34,
-    marginBottom: 15
   } as ViewStyle,
 
   RangeSliderCotainer: {

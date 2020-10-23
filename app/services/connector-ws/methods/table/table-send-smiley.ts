@@ -33,7 +33,7 @@ function getSmileyDetails(response) {
 
 export default {
   requestMethod: sendSmiley,
-  triggerAction: 'SmileyResponse',
+  triggerAction: 'SmilyResponse',
   responseHandlers: [
     {
       processMethod: getSmileyDetails,

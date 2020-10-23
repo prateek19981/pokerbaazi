@@ -9,7 +9,7 @@ import {
   PokerModalBounty,
   PokerModalBuyIn,
   PokerModalCommon,
-  PokerModalGameTableStats,
+  PokerModalGameTableStats, PokerModalHandHistory,
   PokerModalMiniTourney,
   PokerModalUserDetails,
   PokerModalPlayerAction,
@@ -221,6 +221,11 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
       isVisible: true,
     })
   }
+
+  const triggerHandHistoryModal = () => {
+    store.PokerModals.setShowHandHistory(true)
+  }
+
   const showMainActions = useRef(() => {
     userActionRaise.current.hide()
     userActionMain.current.setData(150, false, true, true)
@@ -279,6 +284,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
   const rendeModals = () => {
     return (
       <View style={styles.ModalsContainer} pointerEvents={'box-none'}>
+        <PokerModalHandHistory/>
         <PokerModalUserDetails/>
         <PokerModalTopup/>
         <PokerModalBuyIn/>
@@ -345,6 +351,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
           <Button title="Advance Actions" containerStyle={styles.MarkupButton} onPress={togglePlayerAdvanceActionModal}/>
           <Button title="Reconnect" containerStyle={styles.MarkupButton} onPress={toggleReconnectModal}/>
           <Button title="Game Stats" containerStyle={styles.MarkupButton} onPress={triggerGameStatsModal}/>
+          <Button title="Hand History" containerStyle={styles.MarkupButton} onPress={triggerHandHistoryModal}/>
         </View>
         <View style={styles.JoinTableContainer}>
           <Button

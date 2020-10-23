@@ -21,7 +21,7 @@ async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reser
 }
 
 function getReservedSeatDetails(response) {
-  if (!response || response.tableIndex !== requestedSeatId) {
+  if (!response || (response.tableIndex !== requestedSeatId && !response.calledFromWaitList)) {
     return {
       isReserved: null,
       reserveSeatActionMessage: null,
@@ -29,6 +29,7 @@ function getReservedSeatDetails(response) {
       reserveTimer: 0,
       minBuyIn: -1,
       maxBuyIn: -1,
+      reservedSeatId: -1,
     }
   }
 
@@ -39,6 +40,7 @@ function getReservedSeatDetails(response) {
     reserveTimer: response.message ? 0 : response.reservedTimer,
     minBuyIn: response.minBuyIn,
     maxBuyIn: response.maxBuyIn,
+    reservedSeatId: response.tableIndex,
   }
 }
 

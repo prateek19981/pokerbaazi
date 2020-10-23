@@ -128,11 +128,9 @@ export const PlayerInfo = memo(
       smileyHandler,
     } = props
 
-    // const [headerActive, setHeaderActive] = useState('stats')
-
     const playerInfoModalRef = useRef(null)
     const avatarRef = useRef(null)
-    const lottiesViewRef = useRef(null)
+    const lottiesViewRef = useRef<FlatList>(null)
     const opponentViewRef = useRef(null)
     const userNameRef = useRef(null)
     const userLevelRef = useRef(null)
@@ -186,17 +184,15 @@ export const PlayerInfo = memo(
     )
 
     const renderItem = ({ item, index }) => (
-      <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => smileyHandler(item.id, index)}>
-        <View style={styles.EmojiView}>
-          <LottieView
-            ref={ref => {
-              lottiesRef[index] = ref
-            }}
-            style={styles.LottieIcon}
-            source={item.source}
-            loop={false}
-          />
-        </View>
+      <TouchableOpacity onFocus={(e) => console.log('focused')} activeOpacity={1} style={styles.EmojiContainer} onPress={() => smileyHandler(item.id, index)}>
+        <LottieView
+          ref={ref => {
+            lottiesRef[index] = ref
+          }}
+          style={styles.LottieIcon}
+          source={item.source}
+          loop={false}
+        />
       </TouchableOpacity>
     )
 
@@ -223,14 +219,15 @@ export const PlayerInfo = memo(
     )).current
 
     const renderLotties = useRef(() => (
-      <View ref={lottiesViewRef} style={styles.LottieContainer}>
-        <FlatList
-          data={Preset.lottie}
-          numColumns={4}
-          renderItem={renderItem}
-          keyExtractor={item => item.id.toString()}
-        />
-      </View>
+      <FlatList
+        ref={lottiesViewRef}
+        data={Preset.lottie}
+        numColumns={4}
+        renderItem={renderItem}
+        keyExtractor={item => item.id.toString()}
+        maxToRenderPerBatch={8}
+        style={styles.LottieContainer}
+      />
     )).current
 
     return (
