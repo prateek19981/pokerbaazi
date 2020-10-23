@@ -33,6 +33,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const openTables = (props.route && props.route.params && props.route.params.openTables) || []
 
   const [forceShowBlocker, setForceShowBlocker] = useState(true)
+  const [isDataLoaded, setDataLoaded] = useState(false)
 
   const blockerVisible = store.isAppLoaded && (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
   const blockerDuration = !store.PokerTables.hasOpenTables ? 0 : 200
@@ -86,6 +87,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         // store.PokerTables.openTables.find(table => table.roomId === roomId)
         // if (table) handleOpenTable(table)
       }
+      setDataLoaded(true)
       // TODO: Navigate to the last open table
 
     })()
@@ -117,7 +119,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
-      {store.PokerTables.hasOpenTables && (
+      {store.PokerTables.hasOpenTables && isDataLoaded &&  (
         <Tab.Navigator
           lazy={false}
           backBehavior={'none'}
