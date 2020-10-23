@@ -112,11 +112,11 @@ export class Updater {
   }
 
   public get version() {
-    return this.updater.info.version
+    return this.updater ? this.updater.info.version : ''
   }
 
   public get type() {
-    return this.updater.info.type
+    return this.updater ? this.updater.info.type : ''
   }
 
   public get force() {
