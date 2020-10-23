@@ -34,7 +34,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const [forceShowBlocker, setForceShowBlocker] = useState(true)
 
-  const blockerVisible = store.isAppReady && (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
+  const blockerVisible = store.isAppLoaded && (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
   const blockerDuration = !store.PokerTables.hasOpenTables ? 0 : 200
 
   const handleOpenDrawer = () => store.PokerModals.setShowPokerDrawer(true)
