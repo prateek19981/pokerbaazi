@@ -120,8 +120,7 @@ export class Updater {
   }
 
   public get force() {
-    const { info: force } = this.updater
-    return force
+    return this.updater ? this.updater.info.force : false
   }
 
   public async skip() {
