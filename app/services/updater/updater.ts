@@ -102,7 +102,7 @@ export class Updater {
         this.updater = this.updaters[key]
       }
     })
-    const info = this.updater && this.updater.info
+    const info = getPropertyByPath(this.updater, ['info'], null)
     return info
       ? Object.assign({}, info)
       : null
