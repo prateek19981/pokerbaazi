@@ -76,8 +76,6 @@ const App: React.FunctionComponent = observer(() => {
   setRootNavigation(navigationRef)
   useBackButtonHandler(navigationRef, canExit)
   const store = useStores()
-  let _animationDuration
-  let _visible
 
   const { initialNavigationState, onNavigationStateChange } = useNavigationPersistence(
     Storage,
@@ -99,8 +97,6 @@ const App: React.FunctionComponent = observer(() => {
 
   // Init #2: thigs that depend on the root store
   useEffect(() => {
-    _visible = !store.isAppReady
-    _animationDuration = 0
     if (rootStore && rootStore.AuthDetails) {
       (async () => {
         await rootStore.AuthDetails.check()
@@ -136,7 +132,6 @@ const App: React.FunctionComponent = observer(() => {
             initialState={null}
             onStateChange={onNavigationStateChange}
           />
-          <LobbyReconnectingLoader animationDuration={_animationDuration} visible={_visible} />
           <AppUpdate shouldPlayIntroVideo={!initialNavigationState} />
         </SafeAreaProvider>
       </RootStoreProvider>
