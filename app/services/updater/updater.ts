@@ -29,6 +29,15 @@ interface Options {
   app: OptionsApp
 }
 
+const getPropertyByPath = (object, path = [], byDefault) => {
+  let index = 0
+  const length = path.length
+  while (object != null && index < length) {
+    object = object[path[index++]]
+  }
+  return (index && index === length) ? object : byDefault || undefined
+}
+
 export class Updater {
   private readonly options: Options
   public updater: UpdaterApk | UpdaterIpa | UpdaterCodePush
@@ -93,7 +102,7 @@ export class Updater {
         this.updater = this.updaters[key]
       }
     })
-    const { info } = this.updater || {}
+    const info = this.updater && this.updater.info
     return info
       ? Object.assign({}, info)
       : null
@@ -112,18 +121,15 @@ export class Updater {
   }
 
   public get version() {
-    const { version } = this.updater.info
-    return version
+    return getPropertyByPath(this.updater, ['info', 'version'], '')
   }
 
   public get type() {
-    const { type } = this.updater.info
-    return type
+    return getPropertyByPath(this.updater, ['info', 'type'], '')
   }
 
   public get force() {
-    const { force } = this.updater.info
-    return force
+    return getPropertyByPath(this.updater, ['info', 'force'], '')
   }
 
   public async skip() {
