@@ -48,6 +48,7 @@ export const PokerModalBuyInComponent = memo(
     }).current
 
     const loadingTrueRef = useRef<View>(null)
+    const circularProgressRef = useRef<AnimatedCircularProgress>(null)
     const errorTrueRef = useRef<View>(null)
     const errorFalseRef = useRef<View>(null)
 
@@ -69,6 +70,7 @@ export const PokerModalBuyInComponent = memo(
 
     const setCountDown = useRef(value => {
       countDownRef.current && countDownRef.current.setNativeProps({ text: `${value}` })
+      circularProgressRef.current.animate(100 * value / buyInData.reserveTimer, 500)
     }).current
 
     const setBuyInInput = useRef(value => {
@@ -247,10 +249,11 @@ export const PokerModalBuyInComponent = memo(
                 </View>
                 <View style={{ height: 40 }}>
                   <AnimatedCircularProgress
+                    ref = {circularProgressRef}
                     rotation={0}
                     size={40}
                     width={2}
-                    fill={buyInData.reserveTimer ? (+15 / buyInData.reserveTimer) * 100 : 100}
+                    fill={100}
                     prefill={100}
                     tintColor={colors.palette.blue06}
                     backgroundColor={colors.palette.black}

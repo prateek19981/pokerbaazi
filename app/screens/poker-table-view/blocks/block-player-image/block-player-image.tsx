@@ -36,6 +36,18 @@ const invert = animatedValue =>
     extrapolate: 'clamp',
   })
 
+const or = (...args) => args.reduce((prev, c) => (prev ? Animated.add(prev, c) : c), null).interpolate({
+  inputRange: [0, 1],
+  outputRange: [0, 1],
+  extrapolate: 'clamp',
+})
+
+const and = (...args) => args.reduce((prev, c) => (prev ? Animated.multiply(prev, c) : c), null).interpolate({
+  inputRange: [0, 1],
+  outputRange: [0, 1],
+  extrapolate: 'clamp',
+})
+
 export const PlayerImage: React.FunctionComponent<any> = memo(props => {
   const {
     user,
@@ -67,14 +79,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
       },
       avatar: ({
         transform,
-        opacity: Animated.multiply(
-          opacity,
-          Animated.multiply(isAction, status.sitOut).interpolate({
-            inputRange: [0, 1],
-            outputRange: [1, (1 - transparency)],
-            extrapolate: 'clamp',
-          }),
-        ),
+        opacity,
       } as unknown) as ImageStyle,
       background: {
         opacity: opacity.interpolate({
@@ -101,14 +106,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
       },
       blackout: {
         transform,
-        opacity: Animated.multiply(
-          Animated.multiply(Animated.multiply(visibleAction, visible), invert(status.Reserved)),
-          status.fold.interpolate({
-            inputRange: [0, 1],
-            outputRange: [0, 0.5],
-            extrapolate: 'clamp',
-          }),
-        ),
+        opacity: and(opacity, isAction, or(status.sitOut, status.fold))
       },
     }
   }, [point, status, visible, visibleAll])
@@ -143,9 +141,10 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     ),
     [anim.background],
   )
-  const blackout = useMemo(() => <Animated.View style={[styles.AvatarInner, styles.Blackout, anim.blackout]} />, [
-    anim.blackout,
-  ])
+  const blackout = useMemo(() => <Animated.View style={[
+    styles.AvatarInner,
+    styles.Blackout, anim.blackout
+  ]} />, [anim.blackout])
   const statuses = useMemo(
     () => (
       <>
@@ -168,8 +167,10 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     <>
       {crossImage}
       {backgroundImage}
+
       <IconAvatar animated={true} icon={getAvatarIcon(user)} style={[styles.AvatarInner, anim.avatar]} />
       {blackout}
+
       {statuses}
       <AnimatedTouchableOpacity
         activeOpacity={1}

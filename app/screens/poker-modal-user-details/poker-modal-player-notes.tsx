@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { CardView, SwipeModal } from '@components'
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { styles } from './poker-modal-opponent.styles'
+import { styles } from './poker-modal-user-details.styles'
 import { colors } from '@theme'
 
 interface NotesInputProps {
@@ -39,12 +39,14 @@ export const NotesInput = memo(
         inOutAnimation={'fade'}
         animationInDuration={75}
         animationOutDuration={75}
-        tag={'PokerModalOpponent NotesInput'}
+        tag={'PokerModalUserDetails NotesInput'}
+        avoidKeyboard={true}
       >
         <View style={styles.NotesInputContainer}>
           <View style={styles.NotesHeader}>
             <TextInput ref={userNameRef} style={styles.UserDetailText} />
           </View>
+
           <TouchableOpacity activeOpacity={1} style={styles.NotesTextInput}>
             <TextInput
               ref={playerNoteRef}
@@ -57,6 +59,7 @@ export const NotesInput = memo(
               onChangeText={setPlayerNote}
             />
           </TouchableOpacity>
+
           <Text style={styles.StaticNoteText}>Maximum characters allowed for notes is 250 characters</Text>
 
           <View style={styles.ButtonContainer}>

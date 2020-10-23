@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black67,
     height: '100%',
     justifyContent: 'center',
+    zIndex: 6,
   },
 
   Container: {

@@ -15,7 +15,7 @@ import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settin
 import { PokerModalTheme } from './../poker-modal-theme/poker-modal-theme'
 import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
 import { PokerModalBuyIn } from './../poker-modal-buy-in/poker-modal-buy-in'
-import { PokerModalOpponent } from './../poker-modal-opponent/poker-modal-opponent'
+import { PokerModalUserDetails } from './../poker-modal-user-details/poker-modal-user-details'
 import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
 import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-hand-history'
 
@@ -34,13 +34,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const openTables = (props.route && props.route.params && props.route.params.openTables) || []
 
   const [forceShowBlocker, setForceShowBlocker] = useState(true)
+  const [isDataLoaded, setDataLoaded] = useState(false)
 
-  // const blockerVisible = store.isAppReady && (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
-  // const blockerDuration = !store.PokerTables.hasOpenTables ? 0 : 200
   useEffect(() => {
-    const blockerVisible = store.isAppReady && (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
+    const blockerVisible = store.isAppLoaded && (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
     blockerVisible ? lobbyReconnectingLoaderRef.current.show() : lobbyReconnectingLoaderRef.current.hide()
-  }, [store.isAppReady, store.PokerTables.areAllTablesReady, forceShowBlocker])
+  }, [store.isAppLoaded, store.PokerTables.areAllTablesReady, forceShowBlocker])
 
   useEffect(() => {
     lobbyReconnectingLoaderRef.current.setAnimationDuration(!store.PokerTables.hasOpenTables ? 0 : 200)
@@ -94,6 +93,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         // store.PokerTables.openTables.find(table => table.roomId === roomId)
         // if (table) handleOpenTable(table)
       }
+      setDataLoaded(true)
       // TODO: Navigate to the last open table
 
     })()
@@ -112,6 +112,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       <LobbyReconnectingLoader
         ref={lobbyReconnectingLoaderRef}
         message={'Initializing game table...'}
+        onLoaderShow={() => store.PokerTables.setBlockerVisible(true)}
+        onPress={() => store.PokerTables.setBlockerVisible(false)}
       />
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => handleOpenDrawer()}>
@@ -122,7 +124,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
-      {store.PokerTables.hasOpenTables && (
+      {store.PokerTables.hasOpenTables && isDataLoaded && (
         <Tab.Navigator
           lazy={false}
           backBehavior={'none'}
@@ -152,7 +154,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       <PokerModalTheme />{/* 135ms + 15ms */}
       <PokerModalTopup />{/* 135ms + 30ms */}
       <PokerModalHandHistory />{/* 135ms + 10ms */}
-      <PokerModalOpponent />{/* 135ms + 1965ms */}
+      <PokerModalUserDetails />{/* 135ms + 1965ms */}
     </View>
   )
 })

@@ -16,6 +16,7 @@ export const styles = StyleSheet.create({
   SubContainer: {
     flex: 1,
     justifyContent: 'center',
+    transform: [{ translateY: 0 }]
   },
 
   ModalBackground: {

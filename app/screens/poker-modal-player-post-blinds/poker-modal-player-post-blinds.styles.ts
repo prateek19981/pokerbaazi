@@ -7,6 +7,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: Device.screenWidth,
     bottom: Device.verticalScale(10),
+    zIndex: 6,
   },
   ButtonContainer: {
     alignItems: 'center',

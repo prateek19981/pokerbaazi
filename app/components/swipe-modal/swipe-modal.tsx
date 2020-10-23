@@ -8,7 +8,7 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { Animated, Easing, Text, TouchableWithoutFeedback, View } from 'react-native'
+import { Animated, Easing, Text, KeyboardAvoidingView, TouchableWithoutFeedback, View } from 'react-native'
 import { PanGestureHandler, State } from 'react-native-gesture-handler'
 import { styles } from './swipe-modal.styles'
 import { Device } from '@utils'
@@ -40,12 +40,15 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     onModalShow,
     onModalHide,
     onBackdropPress,
+    avoidKeyboard,
     tag,
   } = props
   const horizontal = slideDirection === 'left' || slideDirection === 'right'
   const isReversed = slideDirection === 'left' || slideDirection === 'top'
   const isSlide = inOutAnimation === 'slide'
   const isSpring = inOutAnimation === 'spring'
+
+  const SubContainer = avoidKeyboard ? KeyboardAvoidingView : View
 
   const maxGestureValue = (horizontal ? Device.screenWidth : Device.screenHeight) / 2 - animationOffset
   const maxGestureAnimationValue = maxGestureValue < 0 ? 0 : isReversed ? -maxGestureValue : maxGestureValue
@@ -253,7 +256,8 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
       <TouchableWithoutFeedback onPress={onBackdropPress || null}>
         <Animated.View style={[styles.ModalBackground, { backgroundColor: backdropColor, opacity }]} />
       </TouchableWithoutFeedback>
-      <View style={[styles.SubContainer, containerStyle]} pointerEvents={'box-none'}>
+
+      <SubContainer behavior={ Device.isIOS ? 'padding' : undefined} style={[styles.SubContainer, containerStyle]} pointerEvents={'box-none'}>
         <PanGestureHandler
           // activeOffsetX={[-SWIPE_DISTANCE_MINIMUM, SWIPE_DISTANCE_MINIMUM]}
           // failOffsetY={[-SWIPE_DISTANCE_MINIMUM, SWIPE_DISTANCE_MINIMUM]}
@@ -290,7 +294,8 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
             </Animated.View>
           </Animated.View>
         </PanGestureHandler>
-      </View>
+
+      </SubContainer>
     </View>
   )
 }))

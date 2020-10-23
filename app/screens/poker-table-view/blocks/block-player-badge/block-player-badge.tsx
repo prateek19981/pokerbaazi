@@ -189,13 +189,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     </>
   )
 })
-const uniq = (a, key) => {
-  const seen = {}
-  return a.filter(function(item) {
-    const target = item[key]
-    return Object.prototype.hasOwnProperty.call(seen, target) ? false : (seen[target] = true)
-  })
-}
+
 export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps> = memo(forwardRef((props: AnimationPlayerBadgeProps, ref: Ref<AnimatedPlayerBadgeRef>) => {
   const {
     points,
@@ -215,7 +209,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const animationRequests = useRequestAnimationFrames()
   const visibleAll = useAnimatedValue(0)
   const visibleAction = useAnimatedValue(0)
-  const prevSeatId = useRef(null)
 
   const metadata = useMemo(() => points.playerBadges.map(point => {
     const visible = new Animated.Value(0)
@@ -239,6 +232,9 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     if (meta) {
       if (status === 'Reserved' || meta.status === 'Reserved') {
         const toValue = (status === 'Reserved' && 0) || (meta.status === 'Reserved' && 1)
+        if (meta.status === status) {
+          return
+        }
         meta.status = status
         if (time < DURATION_SHOW) {
           onShowAnimationStart && onShowAnimationStart()

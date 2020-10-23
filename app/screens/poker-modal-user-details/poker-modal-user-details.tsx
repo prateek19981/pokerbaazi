@@ -2,8 +2,8 @@ import React, { FunctionComponent as Component, memo, useCallback, useEffect, us
 import { FlatList, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import * as Progress from 'react-native-progress'
 import { CardView, IconAvatar, LottieView, SwipeModal } from '@components'
-import { styles } from './poker-modal-opponent.styles'
-import Preset from './poker-modal-opponent.presets'
+import { styles } from './poker-modal-user-details.styles'
+import Preset from './poker-modal-user-details.presets'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -19,7 +19,7 @@ const colorLiterals = [
   colors.palette.turquoiseBF,
 ]
 
-export const PokerModalOpponent: Component = observer(() => {
+export const PokerModalUserDetails: Component = observer(() => {
   const store = useStores()
   const table = store.PokerTables.getActiveTable()
 
