@@ -72,6 +72,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const isBBFormat = store.PokerModals.getPokerTableSettings.isBBFormat
 
   const onPlayerImagePress = seatIdPressed => {
+
     if (seatIdPressed === table.seatId) {
       const seatInfo = Object.values(table.seatInfoDataList).find((user: any) => user.seatId === seatIdPressed)
       store.PokerModals.setShowOpponentModal({
@@ -79,7 +80,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         isOpponent: false,
         isVisible: true,
         playerInfo: seatInfo,
-        seatIdPressed,
+        seatId: seatIdPressed,
       })
     } else {
       const seatInfo = Object.values(table.seatInfoDataList).find((user: any) => user.seatId === seatIdPressed)
@@ -177,7 +178,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           <BlockWinner ref={blocks.winner} points={points}/>
           <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress}/>
           <BlockTiming ref={blocks.timing} points={points}/>
-          <BlockPlayerBadge ref={blocks.playerBadge} points={points}/>
+          <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress}/>
           <BlockDealCards ref={blocks.dealCards} points={points}/>
           <BlockDealer ref={blocks.dealer} points={points}/>
           <BlockEmoji ref={blocks.emoji} points={points}/>
