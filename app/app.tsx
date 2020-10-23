@@ -72,7 +72,6 @@ const App: React.FunctionComponent = observer(() => {
   const navigationRef = useRef<NavigationContainerRef>()
   const [rootStore, setRootStore] = useState<RootStore | undefined>(undefined)
   const [rootTheme, setRootTheme] = useState(null)
-  const lobbyReconnectingLoaderRef = useRef(null)
   // const { AuthDetails } = rootStore || {}
   setRootNavigation(navigationRef)
   useBackButtonHandler(navigationRef, canExit)
@@ -98,7 +97,6 @@ const App: React.FunctionComponent = observer(() => {
 
   // Init #2: thigs that depend on the root store
   useEffect(() => {
-    lobbyReconnectingLoaderRef.current && lobbyReconnectingLoaderRef.current.setAnimationDuration(0)
     if (rootStore && rootStore.AuthDetails) {
       (async () => {
         await rootStore.AuthDetails.check()
@@ -110,16 +108,6 @@ const App: React.FunctionComponent = observer(() => {
     }
     return undefined
   }, [rootStore])
-
-  useEffect(() => {
-    if (lobbyReconnectingLoaderRef.current) {
-      if (store.isAppReady) {
-        lobbyReconnectingLoaderRef.current.hide()
-      } else {
-        lobbyReconnectingLoaderRef.current.show()
-      }
-    }
-  }, [store.isAppReady, lobbyReconnectingLoaderRef.current])
 
   // Before we show the app, we have to wait for our state to be ready.
   // In the meantime, don't render anything. This will be the background
@@ -144,7 +132,6 @@ const App: React.FunctionComponent = observer(() => {
             initialState={null}
             onStateChange={onNavigationStateChange}
           />
-          <LobbyReconnectingLoader ref={lobbyReconnectingLoaderRef}/>
           <AppUpdate shouldPlayIntroVideo={!initialNavigationState} />
         </SafeAreaProvider>
       </RootStoreProvider>
