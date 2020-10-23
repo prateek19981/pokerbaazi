@@ -105,6 +105,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         message={'Initializing game table...'}
         animationDuration={blockerDuration}
         visible={blockerVisible}
+        onLoaderShow={() => store.PokerTables.setBlockerVisible(true)}
+        onPress={() => store.PokerTables.setBlockerVisible(false)}
       />
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => handleOpenDrawer()}>

@@ -8,6 +8,7 @@ export const MAX_OPEN_TABLES = 3
 const pokerTableMainProps = {
   activeTable: types.maybe(types.reference(PokerTableViewModel)),
   openTables: types.array(PokerTableViewModel),
+  blockerVisible: false
 }
 
 const pokerTableMainActions = self => {
@@ -93,6 +94,10 @@ const pokerTableMainActions = self => {
     return self.activeTable
   }
 
+  const setBlockerVisible = (visible: boolean) => {
+    self.blockerVisible = visible
+  }
+
   return {
     cleanTableEventHandlers,
     getUserOpenTableList,
@@ -103,6 +108,7 @@ const pokerTableMainActions = self => {
     setActiveTable,
     getActiveTable,
     removeGameTables,
+    setBlockerVisible,
   }
 }
 

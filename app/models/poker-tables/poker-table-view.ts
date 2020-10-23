@@ -486,7 +486,7 @@ const pokerTableViews = self => ({
   },
 
   get shouldPlaySounds() {
-    return self.isTableActive && self.rootStore.PokerTables.areAllTablesReady
+    return self.isTableActive && self.rootStore.PokerTables.areAllTablesReady && !self.rootStore.PokerTables.blockerVisible
   },
 
   get tableTabCards() {
@@ -564,7 +564,6 @@ const pokerTableVolatile = self => ({
   chatMessageDetails: [],
   postBlindStatus: 0,
   waitingListUserIds: [],
-  waitingListEnabled: false
 })
 
 export const PokerTableViewModel = types
