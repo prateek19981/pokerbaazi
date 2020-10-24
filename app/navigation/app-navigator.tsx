@@ -4,7 +4,7 @@
  * and a "main" flow (which is contained in your PrimaryNavigator) which the user
  * will use once logged in.
  */
-import React, { useEffect } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
 import { createNativeStackNavigator, NativeStackNavigationOptions } from 'react-native-screens/native-stack'
 
@@ -149,47 +149,49 @@ const InitialRoute: React.FunctionComponent<{ navigation: any }> = observer(({ n
   const navigationState = navigation.dangerouslyGetState()
   const route = navigationState.routes[navigationState.index]
 
-  useEffect(() => {
-    const listener = (table) => {
-      if (store.PokerTables.openTables.length <= MAX_OPEN_TABLES) {
-        Alert.alert('Tournament starting',
-          'The tournament is now starting. Would you like to open game table right away?',
-          [
-            {
-              text: 'Yes',
-              onPress: () => {
-                navigation.navigate('PokerTableMain', { openTableIds: table })
-              },
-              style: 'default'
-            }, {
-              text: 'No',
-              onPress: () => console.log('No'),
-              style: 'destructive'
-            }
-          ])
-      } else {
-        const buttons = store.PokerTables.openTables.map((table, index): AlertButton => ({
-          text: `Table-${index + 1}`,
-          onPress: () => {
-            store.PokerTables.exitTable(table)
-            navigation.navigate('PokerTableMain', { openTableIds: table })
-          },
-          style: 'destructive'
-        }))
-        Alert.alert('Tournament starting',
-          'The tournament is now starting. Would you like to replace one of your open tables with this tournament?',
-          [...buttons, {
+  const listener = useCallback((table) => {
+    if (store.PokerTables.openTables.length <= MAX_OPEN_TABLES) {
+      Alert.alert('Tournament starting',
+        'The tournament is now starting. Would you like to open game table right away?',
+        [
+          {
+            text: 'Yes',
+            onPress: () => {
+              navigation.navigate('PokerTableMain', { openTableIds: table })
+            },
+            style: 'default'
+          }, {
             text: 'No',
             onPress: () => console.log('No'),
             style: 'destructive'
           }
-          ])
-      }
+        ])
+    } else {
+      const buttons = store.PokerTables.openTables.map((table, index): AlertButton => ({
+        text: `Table-${index + 1}`,
+        onPress: () => {
+          store.PokerTables.exitTable(table)
+          navigation.navigate('PokerTableMain', { openTableIds: table })
+        },
+        style: 'destructive'
+      }))
+      Alert.alert('Tournament starting',
+        'The tournament is now starting. Would you like to replace one of your open tables with this tournament?',
+        [...buttons, {
+          text: 'No',
+          onPress: () => console.log('No'),
+          style: 'destructive'
+        }
+        ])
     }
+  })
+
+  useEffect(() => {
     if (authDetails.isLoggedIn) {
       store.lobbyConnector.on('openPokerTable', listener)
     } else {
-      store.lobbyConnector.removeListener('openPokerTable', listener)
+      if (store.lobbyConnector)
+        store.lobbyConnector.removeListener('openPokerTable', listener)
     }
   }, [authDetails.isLoggedIn])
 

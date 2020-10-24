@@ -26,36 +26,38 @@ const pokerTableMainActions = self => {
     }
   }
 
-  const setPlayTables1 = flow(function*(value) {
+  const setPlayTables1 = flow(function*(value: array) {
     self.playTables1 = value
   })
 
-  const setPlayTables2 = flow(function*(value) {
+  const setPlayTables2 = flow(function*(value: array) {
     self.playTables2 = value
   })
 
   const getUserOpenTableList = flow(function*() {
 
-    // - auto/TournamentTableStartResponse - should redirect to a tournament table on start (userTourneyTableList, lobby-get-tourney-allocated-table.ts)
-    // - userPlayedTableRequest/CashGamePlayedTablesResponse - redirect to a game table upon login (userOpenTableList, lobby-get-user-open-table-list.ts)
-    // - OfcCashGamePlayedTablesResponse - redirect to a game table upon login (doesn't exist)
-
     self.env.lobbyConnector.once('userOpenTableList', (tables) => {
-      // console.log('userOpenTableList: ', Date.now(), JSON.stringify(tables))
       self.setPlayTables1(tables)
     })
 
-    self.env.lobbyConnector.on('userTourneyTableList', (table) => {
-      // console.log('userTourneyTableList: ', Date.now(), JSON.stringify(tables))
-      self.env.lobbyConnector.emit('openPokerTable', Array.isArray(table) ? table : [table])
-    })
-
     self.env.lobbyConnector.on('userOpenOfcTableList', (tables) => {
-      // console.log('userOpenOfcTableList: ', Date.now(), JSON.stringify(tables))
       self.setPlayTables2(tables)
     })
 
-    // console.log('Sending getUserOpenTableList requests: ', Date.now())
+    // Auto-opening tournament alert (triggers when tournament stars)
+    self.env.lobbyConnector.on('userTourneyTableList', (table) => {
+      self.env.lobbyConnector.emit('openPokerTable', Array.isArray(table) ? table : [table])
+    })
+
+    // If for some reason we don't receive open tables in under 5 seconds,
+    // proceed to lobby assuming there are no open tables. This also help
+    // application load while new open-table feature isn't updated on the
+    // backend.
+    setTimeout(() => {
+      self.setPlayTables1([])
+      self.setPlayTables2([])
+    }, 5000)
+
     yield self.env.lobbyConnector.getUserOpenTableList(1)
 
   })
