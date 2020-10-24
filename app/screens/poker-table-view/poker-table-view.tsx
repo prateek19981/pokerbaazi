@@ -197,7 +197,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         <TouchableOpacity style={styles.ButtonHand} onPress={triggerHandHistoryModal}>
           <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
+        <TouchableOpacity style={styles.ButtonChat} onPress={() => { store.PokerModals.setShowChatDrawer(true) }}>
           <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
       </View>

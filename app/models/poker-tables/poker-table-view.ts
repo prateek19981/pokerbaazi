@@ -229,6 +229,16 @@ const pokerTableViewActions = self => {
     }
   }
 
+  const setChatMessageDetails = (data) => {
+
+    console.log('inner data', JSON.stringify(data))
+
+    const details = [...self.chatMessageDetails, data]
+    self.chatMessageDetails = details
+
+    console.log('chat array', JSON.stringify(self.chatMessageDetails))
+  }
+
   const getEventQueue = () => {
     const currentTime = Date.now()
     return self.eventQueue.map(event => ({
@@ -385,6 +395,8 @@ const pokerTableViewActions = self => {
       connector.on('disconnect', () => self.setConnected(false))
       connector.on('connected', () => self.setConnected(true))
       connector.on('reconnect', () => self.reInitialize())
+      connector.on('showChatMessage', (data) => self.setChatMessageDetails(data))
+
     }
   }
 
@@ -486,6 +498,7 @@ const pokerTableViewActions = self => {
     attachEventHandler,
     updateTableData,
     showBuyInPopUp,
+    setChatMessageDetails
   }
 }
 
@@ -535,7 +548,8 @@ const pokerTableViews = self => ({
 
 const pokerTableProps = {
   identifier: types.identifier,
-  id: PokerTableIdModel
+  id: PokerTableIdModel,
+  chatMessageDetails: types.optional(types.array(types.frozen()), []),
 }
 
 const pokerTableVolatile = self => ({
@@ -582,7 +596,6 @@ const pokerTableVolatile = self => ({
   userActions: null,
   advanceActions: null,
   handStrengthDetails: {},
-  chatMessageDetails: [],
   postBlindStatus: 0,
   waitingListUserIds: [],
 })

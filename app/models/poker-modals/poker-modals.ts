@@ -49,6 +49,7 @@ export const PokerModalsModel = types
     showBuyIn: types.optional(BuyInModalModel, {}),
     showCommonModal: types.optional(CommonModalModel, {}),
     showPokerDrawer: types.maybeNull(EmptyModel),
+    showChatDrawer: types.maybeNull(EmptyModel),
     showHandHistory: types.maybeNull(EmptyModel)
   })
   .views(self => ({
@@ -98,6 +99,10 @@ export const PokerModalsModel = types
 
     setShowPokerDrawer(value) {
       self.showPokerDrawer = value ? {} : null
+    },
+
+    setShowChatDrawer(value) {
+      self.showChatDrawer = value ? {} : null
     },
 
     setShowGameStats(value) {
