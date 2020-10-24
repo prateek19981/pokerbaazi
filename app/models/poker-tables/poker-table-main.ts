@@ -54,8 +54,10 @@ const pokerTableMainActions = self => {
     // application load while new open-table feature isn't updated on the
     // backend.
     setTimeout(() => {
-      self.setPlayTables1([])
-      self.setPlayTables2([])
+      if (!self.getPlayTables) {
+        self.setPlayTables1([])
+        self.setPlayTables2([])
+      }
     }, 5000)
 
     yield self.env.lobbyConnector.getUserOpenTableList(1)
