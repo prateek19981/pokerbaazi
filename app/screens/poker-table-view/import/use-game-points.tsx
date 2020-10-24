@@ -163,6 +163,8 @@ export interface PlayerPoints {
   playerBadges?: AnimatedPoint[],
   playerCards?: AnimatedPoint[],
   playerChips?: AnimatedPoint[],
+  playerChatBubbles?: AnimatedPoint[],
+  playerChatBubblesDownArrow?: AnimatedPoint[],
 
   timing?: AnimatedPoint[],
   winner?: AnimatedPoint[],
@@ -192,6 +194,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
   const cardsDistanceFromImage = 22 * Device.tableScale
   const chipsDistanceFromImage = 75 * Device.tableScale
   const dealerDistanceFromImage = 50 * Device.tableScale
+  const chatBubbleDistanceFromImage = 100 * Device.tableScale
+  const chatBubbleDownArrowDistanceFromImage = 38 * Device.tableScale
 
   const playerIndexOutputRange = []
   for (let i = 0; i < playerPoints.length * 2; i++) {
@@ -206,6 +210,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
     const playerBadges = []
     const playerCards = []
     const playerChips = []
+    const playerChatBubbles = []
+    const playerChatBubblesDownArrow = []
 
     const shiftSeats = function(seatId, startTimeOffset, animationDuration = 500) {
       const shiftSeatId = seatId % numberOfSeats
@@ -311,10 +317,42 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
       const playerChipsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerChipsAngle), Animated.multiply(playerChipsRadius, chipsDistanceFromImage)))
       const playerChipsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerChipsAngle), Animated.multiply(playerChipsRadius, -chipsDistanceFromImage)))
 
+      // Player chat bubbles
+      //
+      const playerChatBubblesAngle = seatValue.interpolate({
+        inputRange: [0, 115, 360, 500, 640, 885, 1000, 1115, 1360, 1500, 1640, 1885, 2000].map(v => v * pointsFactor),
+        outputRange: [120, 130, 130, 120, 115, 115, 120, 130, 130, 120, 115, 115, 120].map(v => v * PI / 180),
+      })
+
+      const playerChatBubblesRadius = seatValue.interpolate({
+        inputRange: [0, 115, 360, 500, 640, 885, 1000, 1115, 1360, 1500, 1640, 1885, 2000].map(v => v * pointsFactor),
+        outputRange: [0.89, 1.04, 1.04, 0.9, 0.88, 0.88, 0.89, 1.04, 1.04, 0.9, 0.88, 0.88, 0.89]
+      })
+
+      const playerChatBubblesX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerChatBubblesAngle), Animated.multiply(playerChatBubblesRadius, chatBubbleDistanceFromImage)))
+      const playerChatBubblesY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerChatBubblesAngle), Animated.multiply(playerChatBubblesRadius, -chatBubbleDistanceFromImage)))
+
+      // Player chat bubbles down arrow
+      //
+      const playerChatBubblesDownArrowAngle = seatValue.interpolate({
+        inputRange: [0, 115, 360, 500, 640, 885, 1000, 1115, 1360, 1500, 1640, 1885, 2000].map(v => v * pointsFactor),
+        outputRange: [140, 95, 95, 140, 135, 135, 140, 95, 95, 140, 135, 135, 140].map(v => v * PI / 180),
+      })
+
+      const playerChatBubblesDownArrowRadius = seatValue.interpolate({
+        inputRange: [0, 115, 360, 500, 640, 885, 1000, 1115, 1360, 1500, 1640, 1885, 2000].map(v => v * pointsFactor),
+        outputRange: [1.28, 0.89, 0.89, 1.3, 1.26, 1.26, 1.28, 0.89, 0.89, 1.3, 1.26, 1.26, 1.28]
+      })
+
+      const playerChatBubblesDownArrowX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerChatBubblesDownArrowAngle), Animated.multiply(playerChatBubblesDownArrowRadius, chatBubbleDownArrowDistanceFromImage)))
+      const playerChatBubblesDownArrowY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerChatBubblesDownArrowAngle), Animated.multiply(playerChatBubblesDownArrowRadius, -chatBubbleDownArrowDistanceFromImage)))
+
       playerImages.push({ x: playerImageX, y: playerImageY })
       playerBadges.push({ x: playerBadgeX, y: playerBadgeY })
       playerCards.push({ x: playerCardsX, y: playerCardsY })
       playerChips.push({ x: playerChipsX, y: playerChipsY })
+      playerChatBubbles.push({ x: playerChatBubblesX, y: playerChatBubblesY })
+      playerChatBubblesDownArrow.push({ x: playerChatBubblesDownArrowX, y: playerChatBubblesDownArrowY })
     }
 
     // result.shiftSeats = shiftSeats
@@ -325,6 +363,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
       playerBadges,
       playerCards,
       playerChips,
+      playerChatBubbles,
+      playerChatBubblesDownArrow
     }
   }
 
@@ -468,6 +508,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
   ref.current.playerBadges = seatBoundPositions.playerBadges
   ref.current.playerCards = seatBoundPositions.playerCards
   ref.current.playerChips = seatBoundPositions.playerChips
+  ref.current.playerChatBubbles = seatBoundPositions.playerChatBubbles
+  ref.current.playerChatBubblesDownArrow = seatBoundPositions.playerChatBubblesDownArrow
   ref.current.shiftPoint = floatingPositions.shiftPoint
   ref.current.timing = floatingPositions.timing
   ref.current.winner = floatingPositions.winner
