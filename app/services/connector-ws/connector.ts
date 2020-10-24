@@ -251,8 +251,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     for (const method of autoResponseModules) {
       for (const handler of method.responseHandlers) {
         if (action === handler.triggerAction) {
-          const result = handler.processMethod && handler.processMethod(json.classObj)
-          if (result) this.emit(handler.mobxEventName, result)
+          this.emit(handler.mobxEventName, handler.processMethod && handler.processMethod(json.classObj))
         }
       }
     }

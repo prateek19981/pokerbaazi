@@ -295,7 +295,7 @@ const pokerTableViewActions = self => {
         break
       }
       case 'advancePlayerAction': {
-        if (data) {
+        if (data && data.userAdvanceTurnOptions) {
           const userAdvanceTurnOptions = data.userAdvanceTurnOptions
           userAdvanceTurnOptions.currentBetAmount = self.userLastBetAmount
           if (self.isPlaying && !self.isFolded && self.seatId !== +userAdvanceTurnOptions.seatId) {
