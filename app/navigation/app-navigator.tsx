@@ -4,7 +4,7 @@
  * and a "main" flow (which is contained in your PrimaryNavigator) which the user
  * will use once logged in.
  */
-import React from 'react'
+import React, { useEffect } from 'react'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
 import { createNativeStackNavigator, NativeStackNavigationOptions } from 'react-native-screens/native-stack'
 
@@ -61,6 +61,8 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import config from '@config'
 import { Device } from '@utils'
+import { MAX_OPEN_TABLES } from '../models/poker-tables/poker-table-main'
+import { Alert, AlertButton } from 'react-native'
 
 /**
  * This type allows TypeScript to know what routes are defined in this navigator
@@ -141,19 +143,70 @@ const fadeModalConfig: NativeStackNavigationOptions = {
 
 const InitialRoute: React.FunctionComponent<{ navigation: any }> = observer(({ navigation }) => {
   const store = useStores()
+  const startRoute = config.IS_RELEASE ? 'GuestWelcome' : 'AppDebug'
+  const playTables = store.PokerTables.getPlayTables
   const authDetails = store.AuthDetails
   const navigationState = navigation.dangerouslyGetState()
   const route = navigationState.routes[navigationState.index]
-  const start = config.IS_RELEASE ? 'GuestLoginUsername' : 'AppDebug'
 
-  if (authDetails.isLoggedIn && (route.name === 'InitialRoute' || route.name === start))
+  useEffect(() => {
+    const listener = (table) => {
+      if (store.PokerTables.openTables.length <= MAX_OPEN_TABLES) {
+        Alert.alert('Tournament starting',
+          'The tournament is now starting. Would you like to open game table right away?',
+          [
+            {
+              text: 'Yes',
+              onPress: () => {
+                navigation.navigate('PokerTableMain', { openTableIds: table })
+              },
+              style: 'default'
+            }, {
+              text: 'No',
+              onPress: () => console.log('No'),
+              style: 'destructive'
+            }
+          ])
+      } else {
+        const buttons = store.PokerTables.openTables.map((table, index): AlertButton => ({
+          text: `Table-${index + 1}`,
+          onPress: () => {
+            store.PokerTables.exitTable(table)
+            navigation.navigate('PokerTableMain', { openTableIds: table })
+          },
+          style: 'destructive'
+        }))
+        Alert.alert('Tournament starting',
+          'The tournament is now starting. Would you like to replace one of your open tables with this tournament?',
+          [...buttons, {
+            text: 'No',
+            onPress: () => console.log('No'),
+            style: 'destructive'
+          }
+          ])
+      }
+    }
+    if (authDetails.isLoggedIn) {
+      store.lobbyConnector.on('openPokerTable', listener)
+    } else {
+      store.lobbyConnector.removeListener('openPokerTable', listener)
+    }
+  }, [authDetails.isLoggedIn])
+
+  if (authDetails.isLoggedIn && playTables.length)
+    navigation.navigate('PokerTableMain', { openTableIds: playTables })
+
+  else if (authDetails.isLoggedIn && route.name === 'InitialRoute')
     navigation.navigate('LobbyNavigator')
 
-  else if (authDetails.autoLogout)
+  else if (authDetails.isLoggedIn && route.name === startRoute)
+    navigation.navigate('LobbyNavigator')
+
+  else if (!authDetails.isLoggedIn && authDetails.autoLogout)
     navigation.navigate('GuestAutoLogout')
 
-  else if (route.name === 'InitialRoute')
-    navigation.navigate(start)
+  else if (!authDetails.isLoggedIn && route.name === 'InitialRoute')
+    navigation.navigate(startRoute)
 
   return null
 })
@@ -164,7 +217,7 @@ const RootStack = observer(() => {
 
   return (
     <Stack.Navigator initialRouteName={'InitialRoute'} screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="InitialRoute" component={InitialRoute}/>
+      <Stack.Screen name="InitialRoute" component={InitialRoute} />
 
       {!config.IS_RELEASE && (
         <>

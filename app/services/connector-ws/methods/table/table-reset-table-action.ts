@@ -3,11 +3,9 @@ const resetGameTable = () => {
 }
 
 export default {
-  triggerAction: 'ResetResponse',
-  responseHandlers: [
-    {
-      processMethod: resetGameTable,
-      mobxEventName: 'resetGameTable',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'ResetResponse',
+    mobxEventName: 'resetGameTable',
+    processMethod: resetGameTable,
+  }],
 }

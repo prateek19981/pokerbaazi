@@ -21,5 +21,5 @@ async function autoReBuyUserChips(this: TableConnector, roomId, gameType, finalR
 
 export default {
   requestMethod: autoReBuyUserChips,
-  triggerAction: 'rebuyButtonResponse',
+  // triggerAction: 'rebuyButtonResponse',
 }

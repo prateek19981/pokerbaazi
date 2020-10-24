@@ -33,11 +33,9 @@ function chatMessageDetails(response) {
 
 export default {
   requestMethod: sendChatMessage,
-  triggerAction: 'ChatMessageResponse',
-  responseHandlers: [
-    {
-      processMethod: chatMessageDetails,
-      mobxEventName: 'showChatMessage',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'ChatMessageResponse',
+    mobxEventName: 'showChatMessage',
+    processMethod: chatMessageDetails,
+  }],
 }

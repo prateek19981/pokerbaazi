@@ -20,5 +20,5 @@ async function setUserAdvanceAction(this: TableConnector, roomId, checkKey, betA
 
 export default {
   requestMethod: setUserAdvanceAction,
-  triggerAction: 'advancePlayerActionResponse',
+  // triggerAction: 'advancePlayerActionResponse',
 }

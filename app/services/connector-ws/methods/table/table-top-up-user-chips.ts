@@ -30,11 +30,9 @@ function getTopUpDetails(response) {
 
 export default {
   requestMethod: topUpUserChips,
-  triggerAction: 'TopupResponse',
-  responseHandlers: [
-    {
-      processMethod: getTopUpDetails,
-      mobxEventName: 'topUpDetails',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'TopupResponse',
+    mobxEventName: 'topUpDetails',
+    processMethod: getTopUpDetails,
+  }],
 }

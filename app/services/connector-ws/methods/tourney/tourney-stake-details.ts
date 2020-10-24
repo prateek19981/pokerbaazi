@@ -13,11 +13,9 @@ const getTourneyStakeDetails = response => {
 }
 
 export default {
-  triggerAction: 'TournamentInfoResponse',
-  responseHandlers: [
-    {
-      processMethod: getTourneyStakeDetails,
-      mobxEventName: 'tournamentStakeDetails',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'TournamentInfoResponse',
+    mobxEventName: 'tournamentStakeDetails',
+    processMethod: getTourneyStakeDetails,
+  }],
 }

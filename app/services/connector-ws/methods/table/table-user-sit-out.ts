@@ -40,11 +40,9 @@ function getSitOutDetails(response) {
 
 export default {
   requestMethod: userSitOut,
-  triggerAction: 'SitOutResponse',
-  responseHandlers: [
-    {
-      processMethod: getSitOutDetails,
-      mobxEventName: 'sitOutDetails',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'SitOutResponse',
+    mobxEventName: 'sitOutDetails',
+    processMethod: getSitOutDetails,
+  }],
 }

@@ -57,7 +57,7 @@ export const getDealerSeatId = res => {
 }
 
 export const getSeatInfo = response => {
-  response = response.details
+  response = response && response.details
 
   if (!response) return {}
   const seatInfo = {}

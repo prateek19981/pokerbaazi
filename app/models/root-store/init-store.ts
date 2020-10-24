@@ -25,7 +25,6 @@ export async function createEnvironment() {
 let rootStore: RootStore
 
 const setupInitialData = data => {
-  // Cleaning data before loading to MST
   return {
     ...data,
     AuthDetails: {
@@ -41,33 +40,25 @@ const setupInitialData = data => {
     PokerModals: {},
   }
 }
+
 export async function initStore(callback = null) {
   if (!rootStore) {
     let dataFromStorage
 
-    // Prepare the environment that will be associated with the RootStore
     const env = await createEnvironment()
 
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
-
-      // Load data from storage
       rootStore = RootStoreModel.create(setupInitialData(dataFromStorage), env)
     } catch (e) {
-      // If there's any problems loading, then let's at least fallback to
-      // an empty state instead of crashing
       rootStore = RootStoreModel.create({}, env)
-
-      // But please inform us what happened
       config.IS_DEV && console.tron.error(e.message, null)
     }
 
     if (config.IS_DEV) {
-      //
       env.reactotron.setRootStore(rootStore, dataFromStorage)
     }
 
-    // Track changes & save to storage
     onSnapshot(rootStore, snapshot => Storage.save(ROOT_STATE_STORAGE_KEY, snapshot, false))
 
     if (callback) {

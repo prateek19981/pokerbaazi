@@ -19,5 +19,5 @@ async function quit(this: TableConnector, roomId, gameType) {
 
 export default {
   requestMethod: quit,
-  triggerAction: 'quitTableResponse',
+  // triggerAction: 'quitTableResponse',
 }

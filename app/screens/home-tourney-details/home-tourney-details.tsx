@@ -92,14 +92,14 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       case 4:
       case 11: {
         connector.once('observeTable', tableInfo => {
-          navigation.navigate('PokerTableMain', { openTables: [tableInfo] })
+          navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
         })
         MainTourneyDetails.joinMyTable(item.tournamentId, item.gameType)
         break
       }
       case 9: {
         connector.once('observeTable', tableInfo => {
-          navigation.navigate('PokerTableMain', { tableInfo: [tableInfo] })
+          navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
         })
         MainTourneyDetails.observeTable()
         break

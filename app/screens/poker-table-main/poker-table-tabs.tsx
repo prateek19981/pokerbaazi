@@ -98,7 +98,7 @@ export const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props
 
         return (
           <TouchableOpacity
-            key={table.id}
+            key={table.hashId}
             activeOpacity={1}
             disabled={isFocused}
             onPress={() => handleOpenTable(table)}

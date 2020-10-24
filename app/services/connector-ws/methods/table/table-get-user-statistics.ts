@@ -53,5 +53,5 @@ async function getUserStatistics(this: TableConnector, roomId, gameType) {
 
 export default {
   requestMethod: getUserStatistics,
-  triggerAction: 'userStatisticsResponse',
+  // triggerAction: 'userStatisticsResponse',
 }

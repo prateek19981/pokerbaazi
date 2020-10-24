@@ -64,19 +64,17 @@ function getPlayerState(data) {
 
 export default {
   requestMethod: reserveSeat,
-  triggerAction: 'UserSeatActionResponse:reservedaction',
-  responseHandlers: [
-    {
-      processMethod: getReservedSeatDetails,
-      mobxEventName: 'reserveSeat',
-    },
-    {
-      processMethod: getAutoPostBBDetails,
-      mobxEventName: 'autoPostBigBlind',
-    },
-    {
-      processMethod: getPlayerState,
-      mobxEventName: 'playerStateChange',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'UserSeatActionResponse:reservedaction',
+    mobxEventName: 'reserveSeat',
+    processMethod: getReservedSeatDetails,
+  }, {
+    triggerAction: 'UserSeatActionResponse:reservedaction',
+    mobxEventName: 'autoPostBigBlind',
+    processMethod: getAutoPostBBDetails,
+  }, {
+    triggerAction: 'UserSeatActionResponse:reservedaction',
+    mobxEventName: 'playerStateChange',
+    processMethod: getPlayerState,
+  }],
 }

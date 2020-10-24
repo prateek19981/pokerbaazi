@@ -90,11 +90,11 @@ export function useBackButtonHandler(
  * Custom hook for persisting navigation state.
  */
 export function useNavigationPersistence(storage: any, persistenceKey: string) {
-  const [initialNavigationState, setInitialNavigationState] = useState()
+  const [initialNavState, setInitialNavState] = useState()
   const [isRestoringNavigationState, setIsRestoringNavigationState] = useState(true)
 
   const routeNameRef = useRef()
-  const onNavigationStateChange = state => {
+  const onNavStateChange = state => {
     const previousRouteName = routeNameRef.current
     const currentRouteName = getActiveRouteName(state)
 
@@ -113,7 +113,7 @@ export function useNavigationPersistence(storage: any, persistenceKey: string) {
   const restoreState = async () => {
     try {
       const state = await storage.load(persistenceKey)
-      if (state) setInitialNavigationState(config.IS_DEV ? state : null)
+      if (state) setInitialNavState(config.IS_DEV ? state : null)
     } finally {
       setIsRestoringNavigationState(false)
     }
@@ -125,5 +125,5 @@ export function useNavigationPersistence(storage: any, persistenceKey: string) {
     }
   }, [isRestoringNavigationState])
 
-  return { onNavigationStateChange, restoreState, initialNavigationState }
+  return { initialNavState, setInitialNavState, onNavStateChange, restoreState }
 }

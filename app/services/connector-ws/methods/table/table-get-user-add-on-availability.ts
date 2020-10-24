@@ -19,5 +19,5 @@ async function getUserAddOnAvailability(this: TableConnector, roomId, tableIndex
 
 export default {
   requestMethod: getUserAddOnAvailability,
-  triggerAction: 'addOnLoadResponse',
+  // triggerAction: 'addOnLoadResponse',
 }

@@ -15,9 +15,6 @@ const LobbyReconnecting = forwardRef((props: LobbyReconnectingLoaderProps, ref) 
   const { message = 'Please wait...', onPress, onLoaderShow } = props
   const store = useStores()
   const swipeModalRef = useRef(null)
-  // const _visible = type === 'app' ? !store.isAppReady : store.isAppReady && !store.PokerTables.areAllTablesReady
-  // const _animationDuration = (type === 'app' && store.PokerTables.activeTable && !store.PokerTables.activeTable.shouldQueueEvents) ? 0
-  //   : (type === 'table' && store.PokerTables.openTablesCount === 1 && !store.PokerTables.areAllTablesReady) ? 0 : animationDuration
 
   useImperativeHandle(ref, () => ({
     show: swipeModalRef.current.show,

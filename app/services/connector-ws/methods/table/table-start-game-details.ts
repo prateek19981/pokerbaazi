@@ -7,7 +7,7 @@ function getPostBlindStatus(response: any) {
 }
 
 function getInitData(response) {
-  if (!response.details) {
+  if (!response || !response.details) {
     return {
       dealerSeatId: -1,
       smallBlindSeatId: -1,
@@ -76,31 +76,29 @@ const getTotalPotInfo = response => {
 }
 
 export default {
-  triggerAction: 'StartGameResponse',
-  responseHandlers: [
-    {
-      processMethod: util.getSeatInfo,
-      mobxEventName: 'seatInfo',
-    },
-    {
-      processMethod: getInitData,
-      mobxEventName: 'gameInitData',
-    },
-    {
-      processMethod: getSeatIndices,
-      mobxEventName: 'dealCards',
-    },
-    {
-      processMethod: getTotalPotInfo,
-      mobxEventName: 'totalPotInfo',
-    },
-    {
-      processMethod: util.getTableChips,
-      mobxEventName: 'tableChips',
-    },
-    {
-      processMethod: util.flopValueHandler,
-      mobxEventName: 'flopValue',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'StartGameResponse',
+    mobxEventName: 'seatInfo',
+    processMethod: util.getSeatInfo,
+  }, {
+    triggerAction: 'StartGameResponse',
+    mobxEventName: 'gameInitData',
+    processMethod: getInitData,
+  }, {
+    triggerAction: 'StartGameResponse',
+    mobxEventName: 'dealCards',
+    processMethod: getSeatIndices,
+  }, {
+    triggerAction: 'StartGameResponse',
+    mobxEventName: 'totalPotInfo',
+    processMethod: getTotalPotInfo,
+  }, {
+    triggerAction: 'StartGameResponse',
+    mobxEventName: 'tableChips',
+    processMethod: util.getTableChips,
+  }, {
+    triggerAction: 'StartGameResponse',
+    mobxEventName: 'flopValue',
+    processMethod: util.flopValueHandler,
+  }],
 }

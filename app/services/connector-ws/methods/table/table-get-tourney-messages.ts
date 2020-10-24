@@ -13,11 +13,9 @@ const getTourneyMessage = data => {
 }
 
 export default {
-  triggerAction: 'TournamentMessageResponse',
-  responseHandlers: [
-    {
-      processMethod: getTourneyMessage,
-      mobxEventName: 'tourneyMessage',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'TournamentMessageResponse',
+    mobxEventName: 'tourneyMessage',
+    processMethod: getTourneyMessage,
+  }],
 }

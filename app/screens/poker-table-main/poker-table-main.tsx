@@ -31,11 +31,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const navigation = useNavigation()
   const lobbyReconnectingLoaderRef = useRef(null)
 
-  const openTables = (props.route && props.route.params && props.route.params.openTables) || []
-
   const [forceShowBlocker, setForceShowBlocker] = useState(true)
+  const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
+  const blockerVisible = store.isAppLoaded && (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
+  const blockerDuration = !store.PokerTables.hasOpenTables ? 0 : 200
+
   const [isDataLoaded, setDataLoaded] = useState(false)
   const [isBlockerVisible, setIsBlockerVisible] = useState(false)
+
   useEffect(() => {
     const blockerVisible = store.isAppReady && (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
     if (blockerVisible) {
@@ -56,7 +59,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const handleOpenTable = async (table) => {
     requestAnimationFrame(() => {
-      navigation.navigate(table.id)
+      navigation.navigate(table.identifier)
     })
   }
 
@@ -74,7 +77,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
     if (table) {
       requestAnimationFrame(() => {
-        navigation.navigate(table.id)
+        navigation.navigate(table.identifier)
       })
     } else {
       Alert.alert('Information', 'No similar table found!')
@@ -92,15 +95,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     (async () => {
-      // TODO: Use Promise.all([...])
-      for (let i = 0; i < openTables.length; i++) {
-        const table = await store.PokerTables.openTable(openTables[i])
-        // store.PokerTables.openTables.find(table => table.roomId === roomId)
-        // if (table) handleOpenTable(table)
-      }
+      const result = await Promise.all(openTableIds.map(tableInfo => store.PokerTables.openTable(tableInfo)))
+      if (result[result.length - 1]) handleOpenTable(result[result.length - 1])
       setDataLoaded(true)
-      // TODO: Navigate to the last open table
-
     })()
     return () => {
       if (store.PokerTables.activeTable) {
@@ -160,7 +157,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           )}
         >
           {store.PokerTables.openTables.map((table, index) => (
-            <Tab.Screen key={table.id} name={table.id}>
+            <Tab.Screen key={table.identifier} name={table.identifier}>
               {() => <PokerTableView table={table}/>}
             </Tab.Screen>
           ))}

@@ -38,5 +38,5 @@ async function getGameHandHistory(this: TableConnector, roomId, gameType) {
 
 export default {
   requestMethod: getGameHandHistory,
-  triggerAction: 'handHistoryResponse',
+  // triggerAction: 'handHistoryResponse',
 }

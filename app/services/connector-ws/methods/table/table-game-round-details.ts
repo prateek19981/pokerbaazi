@@ -68,27 +68,25 @@ const getFlopValue = response => {
 }
 
 export default {
-  triggerAction: 'RoundResponse',
-  responseHandlers: [
-    {
-      processMethod: null,
-      mobxEventName: 'collectTableChips',
-    },
-    {
-      processMethod: getPotInfo,
-      mobxEventName: 'potInfo',
-    },
-    {
-      processMethod: getDealerCardsDetails,
-      mobxEventName: 'revealCards',
-    },
-    {
-      processMethod: getHandStrengthDetails,
-      mobxEventName: 'handStrengthDetails',
-    },
-    {
-      processMethod: getFlopValue,
-      mobxEventName: 'flopValue',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'RoundResponse',
+    mobxEventName: 'collectTableChips',
+    processMethod: null,
+  }, {
+    triggerAction: 'RoundResponse',
+    mobxEventName: 'potInfo',
+    processMethod: getPotInfo,
+  }, {
+    triggerAction: 'RoundResponse',
+    mobxEventName: 'revealCards',
+    processMethod: getDealerCardsDetails,
+  }, {
+    triggerAction: 'RoundResponse',
+    mobxEventName: 'handStrengthDetails',
+    processMethod: getHandStrengthDetails,
+  }, {
+    triggerAction: 'RoundResponse',
+    mobxEventName: 'flopValue',
+    processMethod: getFlopValue,
+  }],
 }

@@ -33,11 +33,9 @@ function getSmileyDetails(response) {
 
 export default {
   requestMethod: sendSmiley,
-  triggerAction: 'SmilyResponse',
-  responseHandlers: [
-    {
-      processMethod: getSmileyDetails,
-      mobxEventName: 'showSmiley',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'SmileyResponse',
+    mobxEventName: 'showSmiley',
+    processMethod: getSmileyDetails,
+  }],
 }

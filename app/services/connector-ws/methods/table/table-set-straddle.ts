@@ -20,5 +20,5 @@ async function setStraddle(this: TableConnector, roomId, straddle, gameType) {
 
 export default {
   requestMethod: setStraddle,
-  triggerAction: 'straddleResponse',
+  // triggerAction: 'straddleResponse',
 }

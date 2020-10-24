@@ -18,5 +18,5 @@ async function reBuyChips(this: TableConnector, roomId, gameType) {
 
 export default {
   requestMethod: reBuyChips,
-  triggerAction: 'rebuyResponse',
+  // triggerAction: 'rebuyResponse',
 }

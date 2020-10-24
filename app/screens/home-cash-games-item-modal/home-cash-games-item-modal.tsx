@@ -124,7 +124,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     navigation.goBack()
     setTimeout(() => {
       navigation.navigate('PokerTableMain', {
-        openTables: [{
+        openTableIds: [{
           id: item.id,
           roomId: item.roomId,
           serverId: item.serverId,

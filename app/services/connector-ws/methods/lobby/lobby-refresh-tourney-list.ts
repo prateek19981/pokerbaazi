@@ -17,11 +17,9 @@ function getRefreshedTourneyList(data) {
 }
 
 export default {
-  triggerAction: 'TournamentRoomRefreshResponse',
-  responseHandlers: [
-    {
-      processMethod: getRefreshedTourneyList,
-      mobxEventName: 'refreshTourneyList',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'TournamentRoomRefreshResponse',
+    mobxEventName: 'refreshTourneyList',
+    processMethod: getRefreshedTourneyList,
+  }],
 }

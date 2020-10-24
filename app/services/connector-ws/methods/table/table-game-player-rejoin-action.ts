@@ -12,15 +12,13 @@ function getPostBlindStatus(data) {
 }
 
 export default {
-  triggerAction: 'UserSeatActionResponse:backAction',
-  responseHandlers: [
-    {
-      processMethod: getPlayerState,
-      mobxEventName: 'playerStateChange',
-    },
-    {
-      processMethod: getPostBlindStatus,
-      mobxEventName: 'postBlindStatus',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'UserSeatActionResponse:backAction',
+    mobxEventName: 'playerStateChange',
+    processMethod: getPlayerState,
+  }, {
+    triggerAction: 'UserSeatActionResponse:backAction',
+    mobxEventName: 'postBlindStatus',
+    processMethod: getPostBlindStatus,
+  }],
 }
