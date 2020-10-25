@@ -90,40 +90,28 @@ export function useBackButtonHandler(
  * Custom hook for persisting navigation state.
  */
 export function useNavigationPersistence(storage: any, persistenceKey: string) {
-  const [initialNavState, setInitialNavState] = useState()
-  const [isRestoringNavigationState, setIsRestoringNavigationState] = useState(true)
-
+  const initialNavStateRef = useRef()
   const routeNameRef = useRef()
+
   const onNavStateChange = state => {
     const previousRouteName = routeNameRef.current
     const currentRouteName = getActiveRouteName(state)
-
     if (previousRouteName !== currentRouteName) {
-      // track screens.
       config.IS_DEV && console.tron.log(currentRouteName)
     }
-
-    // Save the current route name for later comparision
     routeNameRef.current = currentRouteName
-
-    // Persist state to storage
     storage.save(persistenceKey, state, false)
   }
 
-  const restoreState = async () => {
+  const initNavigation = async () => {
     try {
       const state = await storage.load(persistenceKey)
-      if (state) setInitialNavState(config.IS_DEV ? state : null)
+      if (state) {
+        initialNavStateRef.current = state
+      }
     } finally {
-      setIsRestoringNavigationState(false)
     }
   }
 
-  useEffect(() => {
-    if (isRestoringNavigationState) {
-      (async () => await restoreState())()
-    }
-  }, [isRestoringNavigationState])
-
-  return { initialNavState, setInitialNavState, onNavStateChange, restoreState }
+  return { initialNavState: initialNavStateRef.current, onNavStateChange, initNavigation }
 }

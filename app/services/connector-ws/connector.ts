@@ -151,8 +151,6 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   _socket: SocketClient
 
-  reconnectInterval = null
-
   constructor(config: ConnectorConfig) {
     super()
     this._config = config
@@ -170,9 +168,6 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     return new Promise((resolve, reject) => {
       if (!this._socket || !this._socket.connected) {
         const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
-        // socket.on('reconnecting', (data) => console.log('reconnecting', data))
-        // socket.on('reconnect_attempt', (data) => console.log('reconnect_attempt', data))
-        // socket.on('reconnect_failed', (data) => console.log('reconnect_failed', data))
 
         // socket.on('connect', data => console.log('connect: ', Date.now(), url))
         // socket.on('reconnect', data => console.log('reconnect: ', Date.now(), url))
@@ -187,43 +182,43 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
         // socket.on('ping', data => console.log('ping: ', Date.now(), url))
         // socket.on('pong', data => console.log('pong: ', Date.now(), url))
 
+        socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
+          return new Promise((resolve, reject) => {
+            const timer = setTimeout(
+              () => reject(new Error(`Request ${request.type} timed out: ${timeout}`)),
+              timeout,
+            )
+            if (socket.connected) {
+              socket.emit(eventName, request, (err, data) => {
+                clearTimeout(timer)
+                if (err) reject(err)
+                else {
+                  if (!data) resolve(true)
+                  try {
+                    resolve(JSON.parse(data))
+                  } catch (err) {
+                    resolve(true)
+                    // reject(new Error(`Error at ${request.type}: ${err} : ${data}`))
+                  }
+                }
+              })
+            } else {
+              clearTimeout(timer)
+              reject(new Error(`Error at ${request.type}: Socket is not connected`))
+            }
+          })
+        }
+
         socket.on('error', err => reject(err))
         socket.on('reconnect', data => this.emit('reconnect'))
         socket.on('disconnect', reason => this.emit('disconnect'))
+        socket.on('response', data => this.handleAutoResponse(data))
         socket.on('connect', () => {
-          clearInterval(this.reconnectInterval)
           this.emit('connected')
-          socket.on('response', data => this.handleAutoResponse(data))
-          socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
-            return new Promise((resolve, reject) => {
-              const timer = setTimeout(
-                () => reject(new Error(`Request ${request.type} timed out: ${timeout}`)),
-                timeout,
-              )
-              if (socket.connected) {
-                socket.emit(eventName, request, (err, data) => {
-                  clearTimeout(timer)
-                  if (err) reject(err)
-                  else {
-                    if (!data) resolve(true)
-                    try {
-                      resolve(JSON.parse(data))
-                    } catch (err) {
-                      resolve(true)
-                      // reject(new Error(`Error at ${request.type}: ${err} : ${data}`))
-                    }
-                  }
-                })
-              } else {
-                clearTimeout(timer)
-                reject(new Error(`Error at ${request.type}: Socket is not connected`))
-              }
-            })
-          }
-
           this._socket = socket
           resolve(this._socket)
         })
+
       } else {
         resolve(this._socket)
       }

@@ -231,12 +231,12 @@ const pokerTableViewActions = self => {
 
   const setChatMessageDetails = (data) => {
 
-    console.log('inner data', JSON.stringify(data))
+    // console.log('inner data', JSON.stringify(data))
 
     const details = [...self.chatMessageDetails, data]
     self.chatMessageDetails = details
 
-    console.log('chat array', JSON.stringify(self.chatMessageDetails))
+    // console.log('chat array', JSON.stringify(self.chatMessageDetails))
   }
 
   const getEventQueue = () => {

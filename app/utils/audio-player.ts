@@ -33,7 +33,7 @@ class Sound {
         await new Promise((resolve) => (this.adapter as RNSound).play(resolve))
       }
     } catch (error) {
-      console.log(error)
+      console.error(error)
     }
     this.playing = false
   }
@@ -46,7 +46,7 @@ class Sound {
         return new Promise((resolve) => (this.adapter as RNSound).stop(resolve))
       }
     } catch (error) {
-      console.log(error)
+      console.error(error)
     }
     this.playing = false
   }

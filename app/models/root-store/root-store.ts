@@ -9,32 +9,54 @@ import { HomeTourneysDetailsModel } from '../home-tourneys/home-tourneys-details
 import { PokerModalsModel } from '../poker-modals/poker-modals'
 import { PokerTableMainModel } from '../poker-tables/poker-table-main'
 import { AuthStoreModel } from './auth-store'
+import { PlayerStatsModel } from './player-stats'
 import { AppState, AppStateStatus } from 'react-native'
 
 const rootStoreProps = {
   AuthDetails: types.optional(AuthStoreModel, {}),
   PokerModals: types.optional(PokerModalsModel, {}),
   PokerTables: types.optional(PokerTableMainModel, {}),
+  PlayerStats: types.optional(PlayerStatsModel, {}),
   HomeCashGamesGroups: types.optional(HomeCashGamesGroupsListModel, {}),
   HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
   HomeTourneysList: types.optional(HomeTourneysListModel, {}),
   HomeTourneysDetails: types.optional(HomeTourneysDetailsModel, {}),
 }
 
-const rootStoreActions = self => {
+const rootStoreViews = self => ({
+  get canStartApp() {
+    return self.AuthDetails.isSessionVerified && (
+      !self.AuthDetails.isLoggedIn || (!!self.PokerTables.autoOpenTables)
+    )
+  },
+  get isPlayingTable() {
+    return self.PokerTables.autoOpenTables && self.PokerTables.autoOpenTables.length > 0
+  },
+  get lobbyConnector() {
+    return self.AuthDetails.lobbyConnector
+  },
+})
+
+const authAppStateActions = self => {
   let appState = AppState.currentState
 
   const appStateListener = flow(function*(nextAppState: AppStateStatus) {
 
-    // NOTE: Following code has been check to work consistently across iOS/Android.
+    // NOTE: Following conditions for minimize/maximize has been checked
+    // to work consistently across iOS/Android. Do not change.
 
     if (appState !== 'active' && nextAppState === 'active') {
       yield self.AuthDetails.check()
       yield self.PokerTables.checkTableConnections()
     }
 
+    // Whenever user minimizes the app, we need to discard
+    // current session validity state. In other words, as soon
+    // as they minimizes the app, we set a flag indicating that
+    // session should be rechecked.
+    //
     if (appState === 'active' && nextAppState !== 'active') {
-      self.AuthDetails.setAppLoaded(false)
+      yield self.AuthDetails.reset()
     }
 
     appState = nextAppState
@@ -54,36 +76,17 @@ const rootStoreActions = self => {
 
   return {
     appStateListener,
-    // checkLobbyConnection,
-    // checkTableConnections,
     attachAppStateListener,
     detachAppStateListener,
   }
 }
-
-const rootStoreViews = self => ({
-  get isAppLoaded() {
-    return self.AuthDetails && self.AuthDetails.isAppLoaded
-  },
-  get canStartApp() {
-    return self.AuthDetails && self.AuthDetails.isSessionVerified && (
-      !self.AuthDetails.isLoggedIn || (self.PokerTables && !!self.PokerTables.getPlayTables)
-    )
-  },
-  get isPlayingTable() {
-    return self.PokerTables && self.PokerTables.getPlayTables && self.PokerTables.getPlayTables.length > 0
-  },
-  get lobbyConnector() {
-    return self.AuthDetails && self.AuthDetails.lobbyConnector
-  },
-})
 
 export const RootStoreModel = types
   .model('RootStore')
   .extend(withEnvironment)
   .props(rootStoreProps)
   .views(rootStoreViews)
-  .actions(rootStoreActions)
+  .actions(authAppStateActions)
 
 export interface RootStore extends Instance<typeof RootStoreModel> {}
 

@@ -46,9 +46,5 @@ export const initTheme = async (callback = null) => {
     return React.cloneElement(origin, { style: [defaultTextStyle, origin.props.style] })
   }
 
-  if (callback) {
-    callback(theme)
-  }
-
   return theme
 }

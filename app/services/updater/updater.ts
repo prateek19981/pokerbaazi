@@ -112,18 +112,15 @@ export class Updater {
   }
 
   public get version() {
-    const { version } = this.updater.info
-    return version
+    return this.updater && this.updater.info && this.updater.info.version
   }
 
   public get type() {
-    const { type } = this.updater.info
-    return type
+    return this.updater && this.updater.info && this.updater.info.type
   }
 
   public get force() {
-    const { force } = this.updater.info
-    return force
+    return this.updater && this.updater.info && this.updater.info.force
   }
 
   public async skip() {

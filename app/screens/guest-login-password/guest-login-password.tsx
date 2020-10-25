@@ -45,8 +45,21 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
       setErrorMsgForPassword(error.password[0])
       setIsloading(false)
     } else {
-      await authDetails.login(username, password)
-      !authDetails.isLoggedIn && setIsloading(false)
+      try {
+        await authDetails.login(username, password)
+
+        // SM:
+        //
+        // NOTE: If we call following, a memory leak exception will raise,
+        // because this screen will unmount after sucessful login. For more
+        // info see the RootStack render function in app-navigator.tsx.
+        //
+        // setIsloading(false)
+
+      } catch (err) {
+        setErrorMsgForPassword(err.message)
+        setIsloading(false)
+      }
       // RootNavigation.navigate('RedirectRoute')
     }
   }
@@ -63,19 +76,6 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
     }
   }, [navigation])
 
-  const handleTextChange = text => {
-    setPassword(text)
-    errorMsgForPassword.length && setErrorMsgForPassword('')
-    authDetails.loginError.length && authDetails.setLoginError('')
-  }
-
-  const goToContactUs = () => {
-    navigation.navigate('BrowserView', {
-      uri: 'https://www.pokerbaazi.com/support',
-      title: 'Contact Us',
-    })
-  }
-
   useEffect(() => {
     (async () => {
       const userPassword = await authDetails.getLastPassword(username)
@@ -85,9 +85,21 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
 
     return () => {
       setIsloading(false)
-      authDetails.loginError.length && authDetails.setLoginError('')
     }
   }, [authDetails, username])
+
+  const handleTextChange = text => {
+    setPassword(text)
+    errorMsgForPassword.length && setErrorMsgForPassword('')
+  }
+
+  const goToContactUs = () => {
+    navigation.navigate('BrowserView', {
+      uri: 'https://www.pokerbaazi.com/support',
+      title: 'Contact Us',
+    })
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Password'}/>
@@ -108,8 +120,8 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
                     returnKeyType={'done'}
                     secureTextEntry={true}
                     descriptiveText="Must be 8 to 16 characters with 1 number, 1 alphabet & 1 symbol"
-                    isError={errorMsgForPassword || authDetails.loginError}
-                    errorText={errorMsgForPassword || authDetails.loginError}
+                    isError={errorMsgForPassword}
+                    errorText={errorMsgForPassword}
                     onChangeText={handleTextChange}
                     onSubmitEditing={onSubmit}
                     // autoFocus={true}
@@ -120,7 +132,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
                     title="LOGIN"
                     type="solid"
                     raised={true}
-                    disabled={!password || !!errorMsgForPassword || isLoading}
+                    disabled={!password || isLoading}
                     buttonStyle={styles.NextButtonContainer}
                     titleStyle={styles.NextText}
                     onPress={onSubmit}

@@ -41,7 +41,7 @@ const setupInitialData = data => {
   }
 }
 
-export async function initStore(callback = null) {
+export async function initStore() {
   if (!rootStore) {
     let dataFromStorage
 
@@ -49,7 +49,8 @@ export async function initStore(callback = null) {
 
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
-      rootStore = RootStoreModel.create(setupInitialData(dataFromStorage), env)
+      const postProcessedData = setupInitialData(dataFromStorage)
+      rootStore = RootStoreModel.create(postProcessedData, env)
     } catch (e) {
       rootStore = RootStoreModel.create({}, env)
       config.IS_DEV && console.tron.error(e.message, null)
@@ -60,10 +61,6 @@ export async function initStore(callback = null) {
     }
 
     onSnapshot(rootStore, snapshot => Storage.save(ROOT_STATE_STORAGE_KEY, snapshot, false))
-
-    if (callback) {
-      callback(rootStore)
-    }
   }
   return rootStore
 }

@@ -34,9 +34,15 @@ export const update = new Updater({
 
 export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const player = useRef(null)
-  const timeline = useRef(new Animated.Value(0)).current
-  // const fadeOutValue = useRef(new Animated.Value(1)).current
-  const animatedValue = useRef(new Animated.Value(0)).current
+
+  // Fade out video after playing.
+  const introVideoFadeValue = useRef(new Animated.Value(1)).current
+
+  // Fade out logo if there is no update.
+  const introImageFadeValue = useRef(new Animated.Value(1)).current
+
+  // App update animation.
+  const appUpdateMovieValue = useRef(new Animated.Value(0)).current
 
   const [loaded, setLoaded] = useState(false)
   const [remove, setRemove] = useState(false)
@@ -47,16 +53,8 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const isDownload = isUpdates && (progress <= 1 && info.type !== 'app-store')
   const isForce = isUpdates && update.force
 
-  const play = () => {
-    if (player.current) {
-      config.IS_DEV
-        ? player.current.playAsync()
-        : player.current.setNativeProps({ paused: false })
-    }
-  }
-
   const onDownload = useCallback(async () => {
-    Animated.timing(animatedValue, {
+    Animated.timing(appUpdateMovieValue, {
       toValue: 3,
       duration: timing.quick,
       useNativeDriver: true,
@@ -64,13 +62,13 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
       await update.download((progress) => {
         setProgress(Math.round(progress * 100))
       })
-      Animated.timing(animatedValue, {
+      Animated.timing(appUpdateMovieValue, {
         toValue: 4,
         duration: timing.quick,
         useNativeDriver: true,
       }).start()
     })
-  }, [animatedValue])
+  }, [appUpdateMovieValue])
 
   const onInstall = useCallback(async () => {
     await update.install()
@@ -80,92 +78,108 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
     await update.skip()
   }, [])
 
-  const startFadeOut = useCallback(async () => {
-    play()
-    Animated.timing(timeline, {
-      toValue: 1,
-      duration: 6000,
+  const playIntroVideo = useCallback(async () => {
+    introImageFadeValue.setValue(0)
+    if (player.current) {
+      config.IS_DEV
+        ? player.current.playAsync()
+        : player.current.setNativeProps({ paused: false })
+    }
+    Animated.timing(introVideoFadeValue, {
+      toValue: 0,
+      duration: 150,
+      delay: 5500,
       useNativeDriver: true,
     }).start(() => {
       isFunction(props.onFinished) && props.onFinished()
       setRemove(true)
     })
-  }, [timeline, props])
+  }, [introVideoFadeValue, props])
+
+  const fadeSplashLogo = useCallback(async () => {
+    Animated.timing(introImageFadeValue, {
+      toValue: 0,
+      duration: 150,
+      useNativeDriver: true,
+    }).start(() => {
+      isFunction(props.onFinished) && props.onFinished()
+      setRemove(true)
+    })
+  }, [introImageFadeValue, props])
 
   const startFadeIn = useCallback(async () => {
-    Animated.timing(animatedValue, {
+    introImageFadeValue.setValue(0)
+    Animated.timing(appUpdateMovieValue, {
       toValue: 2,
       duration: timing.quick,
       useNativeDriver: true,
     }).start()
-  }, [animatedValue])
+  }, [appUpdateMovieValue])
 
-  const fadeOutValue = timeline.interpolate({
-    inputRange: [0.99, 1],
-    outputRange: [1, 0],
-    extrapolate: 'clamp',
-  })
-
-  const logoTranslateY = animatedValue.interpolate({
+  const logoTranslateY = appUpdateMovieValue.interpolate({
     inputRange: [0, 1],
     outputRange: [0, -LOGO_TRANSLATE_Y],
     extrapolate: 'clamp',
   })
 
-  const logoTextOpacity = animatedValue.interpolate({
+  const logoTextOpacity = appUpdateMovieValue.interpolate({
     inputRange: [1, 1.5],
     outputRange: [0, 1],
     extrapolate: 'clamp',
   })
 
-  const textOpacity = animatedValue.interpolate({
+  const textOpacity = appUpdateMovieValue.interpolate({
     inputRange: [1.5, 2],
     outputRange: [0, 1],
     extrapolate: 'clamp',
   })
 
-  const footerOpacity = animatedValue.interpolate({
+  const footerOpacity = appUpdateMovieValue.interpolate({
     inputRange: [0, 1],
     outputRange: [0, 1],
     extrapolate: 'clamp',
   })
 
-  const progressOpacity = animatedValue.interpolate({
+  const progressOpacity = appUpdateMovieValue.interpolate({
     inputRange: [2, 3, 4],
     outputRange: [0, 1, 0],
     extrapolate: 'clamp',
   })
 
-  const confirmOpacity = animatedValue.interpolate({
+  const confirmOpacity = appUpdateMovieValue.interpolate({
     inputRange: [1, 2, 3, 4],
     outputRange: [0, 1, 0, 1],
     extrapolate: 'clamp',
   })
 
-  const opacity = animatedValue.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, 1],
-    extrapolate: 'clamp',
-  })
+  const mainContainerOpacity = Animated.add(
+    introImageFadeValue,
+    appUpdateMovieValue.interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, 1],
+      extrapolate: 'clamp',
+    })
+  )
 
   const checkForUpdate = useCallback(async () => {
     try {
       const info = await update.checkForUpdate()
-      try {
-        await SplashScreen.hideAsync()
-      } catch (e) {
-      }
+      try { await SplashScreen.hideAsync() } catch (e) {}
       if (info) {
         setInfo(info)
         startFadeIn()
       } else {
-        startFadeOut()
+        if (props.shouldPlayIntroVideo) {
+          playIntroVideo()
+        } else {
+          fadeSplashLogo()
+        }
       }
     } catch (err) {
       // skip this screen if err ?
       console.error('err', err)
     }
-  }, [startFadeIn, startFadeOut])
+  }, [startFadeIn, playIntroVideo])
 
   useEffect(() => {
     loaded && checkForUpdate()
@@ -174,7 +188,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   return remove ? null : (
     <>
       {props.shouldPlayIntroVideo && (
-        <Animated.View style={[styles.Container, { opacity: fadeOutValue }]}>
+        <Animated.View style={[styles.Container, { opacity: introVideoFadeValue }]}>
           <Video
             playerRef={player}
             resizeMode="cover"
@@ -187,7 +201,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
           />
         </Animated.View>
       )}
-      <Animated.View style={[styles.Container, { opacity }]}>
+      <Animated.View style={[styles.Container, { opacity: mainContainerOpacity }]}>
         <Animated.Image
           style={[styles.Logo, { transform: [{ translateY: logoTranslateY }] }]}
           source={splash}
@@ -201,27 +215,13 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
         <Animated.View style={[styles.FooterContainer, { opacity: footerOpacity }]}>
           <Animated.View style={[styles.Confirm, { opacity: confirmOpacity }]}>
             {
-              !isForce && (
-                <Button
-                  title={"Skip"}
-                  onPress={onSkip}
-                  buttonStyle={styles.Button}
-                />
-              )
+              !isForce && (<Button title={'Skip'} onPress={onSkip} buttonStyle={styles.Button} />)
             }
             {
               isDownload ? (
-                <Button
-                  title={"Download"}
-                  onPress={onDownload}
-                  buttonStyle={styles.Button}
-                />
+                <Button title={'Download'} onPress={onDownload} buttonStyle={styles.Button} />
               ) : (
-                <Button
-                  title={"Install"}
-                  onPress={onInstall}
-                  buttonStyle={styles.Button}
-                />
+                <Button title={'Install'} onPress={onInstall} buttonStyle={styles.Button} />
               )
             }
           </Animated.View>

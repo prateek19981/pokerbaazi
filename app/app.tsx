@@ -31,6 +31,7 @@ import { AppNavigator, canExit } from '@navigation'
 import { initStore, RootStore, RootStoreProvider, useStores } from '@models'
 import * as SplashScreen from 'expo-splash-screen'
 import { AppUpdate } from '@screens'
+import config from '@config'
 
 // This puts screens in a native ViewController or Activity. If you want fully native
 // stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
@@ -69,71 +70,82 @@ export const getItemAsync = async (key: string, options?: SecureStore.SecureStor
  * This is the root component of our app.
  */
 const App: React.FunctionComponent = observer(() => {
+
+  // After React Suspense stable release, we should update to it.
+  // Read more: https://reactjs.org/docs/concurrent-mode-suspense.html
+  const [canRender, setCanRender] = useState(false)
+
+  const navPersistence = useNavigationPersistence(Storage, NAV_PERSISTENCE_KEY)
+  const { initialNavState, onNavStateChange, initNavigation } = navPersistence
+
   const appNavRef = useRef<NavigationContainerRef>()
-  const [rootStore, setRootStore] = useState<RootStore | undefined>(undefined)
-  const [rootTheme, setRootTheme] = useState(null)
+  const rootStoreRef = useRef<RootStore>(null)
+  const rootThemeRef = useRef<any>(null)
+
+  let rootStore = rootStoreRef.current
+  let rootTheme = rootThemeRef.current
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
 
-  const {
-    initialNavState,
-    setInitialNavState,
-    onNavStateChange
-  } = useNavigationPersistence(Storage, NAV_PERSISTENCE_KEY)
-
-  // Init #1: fonts, icons, theme and the root store
   useEffect(() => {
+
     (async () => {
+
       await initFonts()
       await initIcons()
       await initSounds()
       await initImages()
       await initVideo()
-      await initTheme(setRootTheme)
-      await initStore(setRootStore)
-    })()
-  }, [])
+      await initNavigation()
 
-  // Init #2: thigs that depend on the root store
-  useEffect(() => {
-    if (rootStore && rootStore.AuthDetails) {
-      (async () => {
-        await rootStore.AuthDetails.check()
-        await rootStore.attachAppStateListener()
-      })()
-      return async () => {
-        rootStore && await rootStore.detachAppStateListener()
-      }
+      rootTheme = rootThemeRef.current = await initTheme()
+      rootStore = rootStoreRef.current = await initStore()
+
+      await rootStore.AuthDetails.check()
+      await rootStore.attachAppStateListener()
+
+      setCanRender(true) // Go!
+
+    })()
+
+    return async () => {
+      rootStore && await rootStore.detachAppStateListener()
     }
-    return undefined
-  }, [rootStore])
+
+  }, [])
 
   // Before we show the app, we have to wait for our state to be ready.
   // In the meantime, don't render anything. This will be the background
   // color set in native by rootView's background color. You can replace
   // with your own loading component if you wish.
-
-  if (!rootTheme || !rootStore || !rootStore.canStartApp) return null
+  if (!canRender) return null
 
   // On Android we use immersive mode, where action bar won't show. Veriable
   // initialWindowMetrics knows nothing about immersive mode and still thinks
   // action bar is there. So, we help it improve.
   if (Device.isAndroid) initialWindowMetrics.insets.bottom = 0
 
-  // We ignore initialNavState when player is sitting at at least one table.
-  // Then we open tables player is sitting at, in app-navigator.tsx:
-  const initialState = rootStore.isPlayingTable ? null : initialNavState
+  // Get initial navigation state from AsyncStorage.
+  let initialState = initialNavState
 
-  // Otherwise, we're ready to render the app
+  // We ignore initialState when player is sitting at at least one table.
+  // Then we open tables player is sitting at, in app-navigator.tsx:
+  if (rootStore.isPlayingTable) initialState = null
+
+  // We also ignore initialState in production, to precisely control app
+  // loading and initialization process. Maybe, we could reuse navigation
+  // persistence mechanism later in prod too.
+  if (!config.IS_DEV) initialState = null
+
+  // Otherwise, we're ready to render the app.
   // noinspection RequiredAttributes
   return (
     <ThemeProvider theme={rootTheme}>
       <RootStoreProvider value={rootStore}>
         <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
           <AppNavigator ref={appNavRef} initialState={initialState} onStateChange={onNavStateChange} />
-          <LobbyReconnectingLoader animationDuration={0} visible={!rootStore.isAppLoaded} />
-          <AppUpdate shouldPlayIntroVideo={!initialNavState} />
+          <AppUpdate shouldPlayIntroVideo={!initialNavState && !rootStore.AuthDetails.isLoggedIn} />
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

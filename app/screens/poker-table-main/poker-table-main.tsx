@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Alert, StatusBar, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '@models'
@@ -17,9 +17,9 @@ import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poke
 import { PokerGameTableChat } from '../poker-modal-chat/poker-table-chat'
 
 import { PokerModalBuyIn } from './../poker-modal-buy-in/poker-modal-buy-in'
-import { PokerModalUserDetails } from './../poker-modal-user-details/poker-modal-user-details'
 import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
 import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-hand-history'
+import { PokerModalUserDetails } from '../poker-modal-user-details/poker-modal-user-details'
 
 import { PokerTableView } from './../poker-table-view/poker-table-view'
 import { PokerTableTabs } from './poker-table-tabs'
@@ -35,25 +35,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const [forceShowBlocker, setForceShowBlocker] = useState(true)
   const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
-  const blockerVisible = store.isAppLoaded && (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
-  const blockerDuration = !store.PokerTables.hasOpenTables ? 0 : 200
+
+  // const blockerVisible = store.isAppLoaded && (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
+  // const blockerDuration = !store.PokerTables.hasOpenTables ? 0 : 200
 
   const [isDataLoaded, setDataLoaded] = useState(false)
-  const [isBlockerVisible, setIsBlockerVisible] = useState(false)
-
-  useEffect(() => {
-    const blockerVisible = store.isAppReady && (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
-    if (blockerVisible) {
-      setTimeout(() => { setIsBlockerVisible(true) }, 0)
-      lobbyReconnectingLoaderRef.current.show()
-    } else {
-      lobbyReconnectingLoaderRef.current.hide()
-    }
-  }, [store.isAppReady, store.PokerTables.areAllTablesReady, forceShowBlocker])
-
-  useEffect(() => {
-    lobbyReconnectingLoaderRef.current.setAnimationDuration(!store.PokerTables.hasOpenTables ? 0 : 200)
-  }, [store.PokerTables.hasOpenTables])
+  // const [isBlockerVisible, setIsBlockerVisible] = useState(false)
 
   const handleOpenDrawer = () => store.PokerModals.setShowPokerDrawer(true)
 
@@ -95,6 +82,20 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useKeepAwake()
 
+  // useEffect(() => {
+  //   const blockerVisible = store.isAppLoaded && (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
+  //   if (blockerVisible) {
+  //     // setTimeout(() => { setIsBlockerVisible(true) }, 0)
+  //     lobbyReconnectingLoaderRef.current.show()
+  //   } else {
+  //     lobbyReconnectingLoaderRef.current.hide()
+  //   }
+  // }, [store.isAppLoaded, store.PokerTables.areAllTablesReady, forceShowBlocker])
+  //
+  // useEffect(() => {
+  //   lobbyReconnectingLoaderRef.current.setAnimationDuration(!store.PokerTables.hasOpenTables ? 0 : 200)
+  // }, [store.PokerTables.hasOpenTables])
+
   useEffect(() => {
     (async () => {
       const result = await Promise.all(openTableIds.map(tableInfo => store.PokerTables.openTable(tableInfo)))
@@ -108,22 +109,22 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }
   }, [])
 
-  const modals = useMemo(() => {
-    return (
-      <>
-        <TableNavigator />{/* 135ms */}
-        <PokerModalBuyIn />{/* 135ms + 30ms */}
-        <PokerModalGameTableStats />{/* 135ms + 0ms */}
-        <PokerModalSettings />{/* 135ms + 50ms */}
-        <PokerModalTheme />{/* 135ms + 15ms */}
-        <PokerModalTopup />{/* 135ms + 30ms */}
-        <PokerGameTableChat/>{/* 135ms + 30ms */}
-        <PokerModalHandHistory />{/* 135ms + 10ms */}
-        <PokerModalUserDetails />{/* 135ms + 1965ms */}
-        <PokerGameTableChat/>
-      </>
-    )
-  }, [])
+  // const modals = useMemo(() => {
+  //   return (
+  //     <>
+  //       <TableNavigator />{/* 135ms */}
+  //       <PokerModalBuyIn />{/* 135ms + 30ms */}
+  //       <PokerModalGameTableStats />{/* 135ms + 0ms */}
+  //       <PokerModalSettings />{/* 135ms + 50ms */}
+  //       <PokerModalTheme />{/* 135ms + 15ms */}
+  //       <PokerModalTopup />{/* 135ms + 30ms */}
+  //       <PokerGameTableChat/>{/* 135ms + 30ms */}
+  //       <PokerModalHandHistory />{/* 135ms + 10ms */}
+  //       <PokerModalUserDetails />{/* 135ms + 1965ms */}
+  //       <PokerGameTableChat/>
+  //     </>
+  //   )
+  // }, [])
 
   return (
     <View style={styles.Container}>
@@ -133,8 +134,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       <LobbyReconnectingLoader
         ref={lobbyReconnectingLoaderRef}
         message={'Initializing game table...'}
-        onLoaderShow={() => store.PokerTables.setBlockerVisible(true)}
-        onPress={() => store.PokerTables.setBlockerVisible(false)}
+        // onLoaderShow={() => store.PokerTables.setBlockerVisible(true)}
+        // onPress={() => store.PokerTables.setBlockerVisible(false)}
       />
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => handleOpenDrawer()}>
@@ -162,13 +163,26 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         >
           {store.PokerTables.openTables.map((table, index) => (
             <Tab.Screen key={table.identifier} name={table.identifier}>
-              {() => <PokerTableView table={table}/>}
+              {() => <PokerTableView table={table} />}
             </Tab.Screen>
           ))}
 
         </Tab.Navigator>
       )}
-      { isBlockerVisible && modals }
+
+      {/* { isBlockerVisible && modals } */}
+
+      <TableNavigator />{/* 135ms */}
+      <PokerModalBuyIn />{/* 135ms + 30ms */}
+      <PokerModalGameTableStats />{/* 135ms + 0ms */}
+      <PokerModalSettings />{/* 135ms + 50ms */}
+      <PokerModalTheme />{/* 135ms + 15ms */}
+      <PokerModalTopup />{/* 135ms + 30ms */}
+      <PokerGameTableChat />{/* 135ms + 30ms */}
+      <PokerModalHandHistory />{/* 135ms + 10ms */}
+      <PokerModalUserDetails />{/* 135ms + 1965ms */}
+      <PokerGameTableChat />
+
     </View>
   )
 })

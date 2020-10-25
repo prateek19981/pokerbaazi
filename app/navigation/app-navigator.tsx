@@ -144,10 +144,15 @@ const fadeModalConfig: NativeStackNavigationOptions = {
 const InitialRoute: React.FunctionComponent<{ navigation: any }> = observer(({ navigation }) => {
   const store = useStores()
   const startRoute = config.IS_RELEASE ? 'GuestWelcome' : 'AppDebug'
-  const playTables = store.PokerTables.getPlayTables
   const authDetails = store.AuthDetails
+  const autoOpenTables = store.PokerTables.autoOpenTables
   const navigationState = navigation.dangerouslyGetState()
   const route = navigationState.routes[navigationState.index]
+
+  // FIXME: This is a very rough assumption that we'll always hit InitialRoute.
+  //        For example, when we're in DEV mode and there is an initial navigation state,
+  //        we may easily navigate directly to an open table, for example. Should move
+  //        this code somewhere else. E.g. a separate component used from app.tsx.
 
   const listener = useCallback((table) => {
     if (store.PokerTables.openTables.length <= MAX_OPEN_TABLES) {
@@ -162,7 +167,7 @@ const InitialRoute: React.FunctionComponent<{ navigation: any }> = observer(({ n
             style: 'default'
           }, {
             text: 'No',
-            onPress: () => console.log('No'),
+            onPress: () => {},
             style: 'destructive'
           }
         ])
@@ -179,12 +184,12 @@ const InitialRoute: React.FunctionComponent<{ navigation: any }> = observer(({ n
         'The tournament is now starting. Would you like to replace one of your open tables with this tournament?',
         [...buttons, {
           text: 'No',
-          onPress: () => console.log('No'),
+          onPress: () => {},
           style: 'destructive'
         }
         ])
     }
-  })
+  }, [])
 
   useEffect(() => {
     if (authDetails.isLoggedIn) {
@@ -195,8 +200,8 @@ const InitialRoute: React.FunctionComponent<{ navigation: any }> = observer(({ n
     }
   }, [authDetails.isLoggedIn])
 
-  if (authDetails.isLoggedIn && playTables.length)
-    navigation.navigate('PokerTableMain', { openTableIds: playTables })
+  if (authDetails.isLoggedIn && autoOpenTables.length)
+    navigation.navigate('PokerTableMain', { openTableIds: autoOpenTables })
 
   else if (authDetails.isLoggedIn && route.name === 'InitialRoute')
     navigation.navigate('LobbyNavigator')
