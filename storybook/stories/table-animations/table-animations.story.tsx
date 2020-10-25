@@ -54,8 +54,7 @@ const seatIds = Array(numberOfSeats).fill(0).reduce((prev) => {
 
 const users = seatIds.map((seatId) => Object.assign({}, { ...userInfo, balance: seatId }, { seatId }))
 
-const statuses = ['sitOut', 'Reserved', 'none']
-const turns = ['call', 'check', 'fold', 'raise', 'allin', 'extraTime', 'disconnected', 'WaitForBB', 'none']
+const statuses = ['call', 'check', 'fold', 'raise', 'allin', 'extraTime', 'disconnected', 'Reserved', 'WaitForBB', 'sitOut', 'none']
 
 storiesOf('Poker Story', module).add('Table Animations', () => {
 
@@ -164,7 +163,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   }
 
   const onChangeStatus = (time) => {
-    const seatId = seatIds[Math.round(Math.random() * seatIds.length)]
+    const seatId = 1
 
     const index = statuses.findIndex(el => el === self.status)
 
@@ -173,26 +172,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       const status = statuses[nextIndex]
       playerImageRef.current.status(time, seatId, status)
       playerBadgeRef.current.status(time, seatId, status)
-
-      const turn = status === 'fold' ? 'fold' : 'none'
-      playerBadgeRef.current.turn(time, seatId, turn)
       self.status = status
-    }
-  }
-
-  const onChangeTurn = (time) => {
-    const seatId = seatIds[Math.round(Math.random() * seatIds.length)]
-
-    const index = turns.findIndex(el => el === self.turn)
-
-    if (index !== -1) {
-      const nextIndex = index + 1 >= turns.length ? 0 : index + 1
-      const turn = turns[nextIndex]
-
-      const status = turn === 'fold' ? 'fold' : 'none'
-      playerImageRef.current.status(time, seatId, status)
-      playerBadgeRef.current.turn(time, seatId, turn)
-      self.turn = turn
     }
   }
 
@@ -790,29 +770,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title="null"
                 onPress={() => onChangeStatus(null)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-            </View>
-            <View style={styles.Column}>
-              <Button
-                title="Toggle Action"
-                onPress={() => onChangeTurn(0)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="50%"
-                onPress={() => onChangeTurn(1500)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="null"
-                onPress={() => onChangeTurn(null)}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}

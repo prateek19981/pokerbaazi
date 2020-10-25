@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react'
+import React, { useEffect, useMemo, useCallback, useRef } from 'react'
 import { Image, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -22,6 +22,7 @@ import {
   BlockTiming,
   BlockWinner,
 } from './blocks'
+import { BlockChatBubble } from './blocks/block-chat-bubble/block-chat-bubble'
 import { BlockEmoji } from './blocks/block-emoji/block-emoji'
 import { PokerModalHandHistory } from '..'
 
@@ -47,6 +48,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     timing: useRef(null),
     winner: useRef(null),
     dealer: useRef(null),
+    chatBubble: useRef(null),
     emoji: useRef(null)
   }
 
@@ -71,7 +73,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const onTableEvent = useGameEvents(table, blocks, points)
   const isBBFormat = store.PokerModals.getPokerTableSettings.isBBFormat
 
-  const onPlayerImagePress = seatIdPressed => {
+  const onPlayerImagePress = useCallback(seatIdPressed => {
+
     if (seatIdPressed === table.seatId) {
       const seatInfo = Object.values(table.seatInfoDataList).find((user: any) => user.seatId === seatIdPressed)
       store.PokerModals.setShowOpponentModal({
@@ -79,7 +82,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         isOpponent: false,
         isVisible: true,
         playerInfo: seatInfo,
-        seatIdPressed,
+        seatId: seatIdPressed,
       })
     } else {
       const seatInfo = Object.values(table.seatInfoDataList).find((user: any) => user.seatId === seatIdPressed)
@@ -101,7 +104,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         })
       }
     }
-  }
+  }, [table.seatInfoDataList])
 
   useEffect(() => {
     return () => {
@@ -177,9 +180,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           <BlockWinner ref={blocks.winner} points={points}/>
           <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress}/>
           <BlockTiming ref={blocks.timing} points={points}/>
-          <BlockPlayerBadge ref={blocks.playerBadge} points={points}/>
+          <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress}/>
           <BlockDealCards ref={blocks.dealCards} points={points}/>
           <BlockDealer ref={blocks.dealer} points={points}/>
+          <BlockChatBubble ref={blocks.chatBubble} points={points}/>
           <BlockEmoji ref={blocks.emoji} points={points}/>
         </>
       )

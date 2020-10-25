@@ -29,6 +29,15 @@ interface Options {
   app: OptionsApp
 }
 
+const getPropertyByPath = (object, path = [], byDefault) => {
+  let index = 0
+  const length = path.length
+  while (object != null && index < length) {
+    object = object[path[index++]]
+  }
+  return (index && index === length) ? object : byDefault || undefined
+}
+
 export class Updater {
   private readonly options: Options
   public updater: UpdaterApk | UpdaterIpa | UpdaterCodePush
@@ -93,7 +102,7 @@ export class Updater {
         this.updater = this.updaters[key]
       }
     })
-    const { info } = this.updater || {}
+    const info = getPropertyByPath(this.updater, ['info'], null)
     return info
       ? Object.assign({}, info)
       : null
