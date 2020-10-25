@@ -19,23 +19,21 @@ async function gameCallAction(this: TableConnector, roomId, gameType) {
 
 export default {
   requestMethod: gameCallAction,
-  triggerAction: 'UserButtonActionResponse:Call',
-  responseHandlers: [
-    {
-      processMethod: util.getTotalPotInfo,
-      mobxEventName: 'totalPotInfo',
-    },
-    {
-      processMethod: util.getUserActionDetails,
-      mobxEventName: 'lastUserTurnDetails',
-    },
-    {
-      processMethod: null,
-      mobxEventName: 'stopSpinner',
-    },
-    {
-      processMethod: util.getBetChips,
-      mobxEventName: 'betChips',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'UserButtonActionResponse:Call',
+    mobxEventName: 'totalPotInfo',
+    processMethod: util.getTotalPotInfo,
+  }, {
+    triggerAction: 'UserButtonActionResponse:Call',
+    mobxEventName: 'lastUserTurnDetails',
+    processMethod: util.getUserActionDetails,
+  }, {
+    triggerAction: 'UserButtonActionResponse:Call',
+    mobxEventName: 'stopSpinner',
+    processMethod: null,
+  }, {
+    triggerAction: 'UserButtonActionResponse:Call',
+    mobxEventName: 'betChips',
+    processMethod: util.getBetChips,
+  }],
 }

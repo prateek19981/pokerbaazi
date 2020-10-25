@@ -21,11 +21,9 @@ const userTourneyTableListHandler = response => {
 }
 
 export default {
-  triggerAction: 'TournamentGamePlayedTablesResponse',
-  responseHandlers: [
-    {
-      processMethod: userTourneyTableListHandler,
-      mobxEventName: 'userTourneyTableList',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'TournamentGamePlayedTablesResponse',
+    mobxEventName: 'userTourneyTableList',
+    processMethod: userTourneyTableListHandler,
+  }],
 }

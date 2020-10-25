@@ -26,11 +26,9 @@ const getNoBalancePopUpDetails = response => {
 
 export default {
   requestMethod: showNoBalancePopUp,
-  triggerAction: 'BurstPopupResponse',
-  responseHandlers: [
-    {
-      processMethod: getNoBalancePopUpDetails,
-      mobxEventName: 'showRebuy',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'BurstPopupResponse',
+    mobxEventName: 'showRebuy',
+    processMethod: getNoBalancePopUpDetails,
+  }],
 }

@@ -44,15 +44,13 @@ function getPlayerState(data) {
 
 export default {
   requestMethod: setWaitForBigBlindState,
-  triggerAction: 'WaitBBStateResponse',
-  responseHandlers: [
-    {
-      processMethod: getBlindState,
-      mobxEventName: 'autoPostBB',
-    },
-    {
-      processMethod: getPlayerState,
-      mobxEventName: 'playerStateChange',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'WaitBBStateResponse',
+    mobxEventName: 'autoPostBB',
+    processMethod: getBlindState,
+  }, {
+    triggerAction: 'WaitBBStateResponse',
+    mobxEventName: 'playerStateChange',
+    processMethod: getPlayerState,
+  }],
 }

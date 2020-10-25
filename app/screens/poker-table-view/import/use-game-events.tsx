@@ -155,6 +155,8 @@ export const useGameEvents = (table, blocks, points) => {
 
       case 'showSpinner': {
 
+        if (!params.time) break
+
         timerRef.current = play('timeEnding', (Number(params.time) - 3) * 1000)
 
         // timerRef.current = setTimeout(() => {
@@ -295,6 +297,10 @@ export const useGameEvents = (table, blocks, points) => {
         break
       }
 
+      case 'showChatMessage': {
+        if (params.seatId !== -1) blocks.chatBubble.current && blocks.chatBubble.current.show(params.seatId, params.message)
+        break
+      }
       case 'showSmiley': {
         blocks.emoji.current && blocks.emoji.current.show(params.smileySeatId, params.smileyId)
         break

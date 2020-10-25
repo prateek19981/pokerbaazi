@@ -59,11 +59,9 @@ async function updateGameSettings(this: LobbyConnector, config, gameType) {
 
 export default {
   requestMethod: updateGameSettings,
-  triggerAction: 'ThemeEngineResponse',
-  responseHandlers: [
-    {
-      processMethod: getGameSettings,
-      mobxEventName: 'updatedGameSettings',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'ThemeEngineResponse',
+    mobxEventName: 'updatedGameSettings',
+    processMethod: getGameSettings,
+  }],
 }

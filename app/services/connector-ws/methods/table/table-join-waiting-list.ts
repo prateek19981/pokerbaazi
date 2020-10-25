@@ -32,11 +32,9 @@ const getWaitingList = (response) => {
 
 export default {
   requestMethod: joinWaitingList,
-  triggerAction: 'WaitingListResponse',
-  responseHandlers: [
-    {
-      processMethod: getWaitingList,
-      mobxEventName: 'waitListStatus',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'WaitingListResponse',
+    mobxEventName: 'waitListStatus',
+    processMethod: getWaitingList,
+  }],
 }

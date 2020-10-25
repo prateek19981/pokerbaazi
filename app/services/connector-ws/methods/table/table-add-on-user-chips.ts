@@ -18,5 +18,5 @@ async function addOnUserChips(this: TableConnector, roomId, gameType) {
 
 export default {
   requestMethod: addOnUserChips,
-  triggerAction: 'addOnResponse',
+  // triggerAction: 'addOnResponse',
 }

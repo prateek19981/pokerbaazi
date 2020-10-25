@@ -27,5 +27,5 @@ async function setUserShowCard(this: TableConnector, roomId, showCardNo1, showCa
 
 export default {
   requestMethod: setUserShowCard,
-  triggerAction: 'showCardResponse',
+  // triggerAction: 'showCardResponse',
 }

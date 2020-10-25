@@ -40,12 +40,14 @@ const gameInitData = response => {
 
   const spectators: any = Object.values(response.spectators.details)
   const res: any = {
-    tableId: response.roomId,
+    id: {
+      gameId: response.gameId,
+      tableId: response.roomId,
+    },
     seatId: response.tableIndex,
     isSeated: response.playerInGame,
     isPlaying: response.playing,
     dealerSeatId: util.getDealerSeatId(response.spectators.details),
-    gameId: response.gameId,
     playerNotes: response.players,
     bigBlind: response.bigBlind,
     smallBlind: response.smallBlind,
@@ -88,7 +90,7 @@ const getRoomSpecs = (response, gameType) => {
 
 const getThemeEngineObject = response => {
   const res = {}
-  params.map(ele => {
+  response && params.forEach(ele => {
     res[ele] = response[ele]
   })
   return { themeEngineDetails: res }
@@ -207,33 +209,25 @@ const getWaitingList = (response) => {
 function getInitData(this: TableConnector, response, gameType) {
   if (!response) return true
 
-  const gameInitResponse = gameInitData(response)
-  const seatInfo = util.getSeatInfo(response.spectators)
-  const potInfo = getPotInfo(response)
-  const totalPotInfo = util.getTotalPotInfo(response)
-  const roomSpecs = getRoomSpecs(response, gameType)
-  const themeEngine = getThemeEngineObject(response.themeEngineObject)
   const playerState = { seatId: Number(response.tableIndex), status: 0 }
 
   const ritTableCards = (response.timerResponse && util.splitCardsUtil(response.timerResponse.dealerCardsRit)) || []
   const nonRitTableCards = (response.timerResponse && util.splitCardsUtil(response.timerResponse.dealerCards)) || []
   const allTableCards = ritTableCards.concat(nonRitTableCards)
 
-  const tableChips = getTableChips(response.spectators.details)
   const dealCards = getDealCards(response, gameType)
-  const waitListStatus = getWaitingList(response)
 
-  this.emit('seatInfo', seatInfo)
-  this.emit('roomSpecs', roomSpecs)
-  this.emit('themeEngine', themeEngine)
-  this.emit('gameInitData', gameInitResponse)
-  this.emit('potInfo', potInfo)
-  this.emit('totalPotInfo', totalPotInfo)
-  this.emit('tableChips', tableChips)
-  this.emit('waitListStatus', waitListStatus)
+  this.emit('seatInfo', util.getSeatInfo(response.spectators))
+  this.emit('roomSpecs', getRoomSpecs(response, gameType))
+  this.emit('themeEngine', getThemeEngineObject(response.themeEngineObject))
+  this.emit('gameInitData', gameInitData(response))
+  this.emit('potInfo', getPotInfo(response))
+  this.emit('totalPotInfo', util.getTotalPotInfo(response))
+  response.spectators && this.emit('tableChips', getTableChips(response.spectators.details))
+  this.emit('waitListStatus', getWaitingList(response))
 
-  response.timerResponse && this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, gameType))
-  response.spectators.dealerCards && this.emit('staticTableCards', { cards: allTableCards })
+  response.timerResponse && response.spectators && this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, gameType))
+  response.spectator && response.spectators.dealerCards && this.emit('staticTableCards', { cards: allTableCards })
 
   dealCards.seatIndices.length && this.emit('dealCards', dealCards)
 

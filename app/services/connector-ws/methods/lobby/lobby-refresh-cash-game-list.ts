@@ -1,11 +1,9 @@
 import { parseCashGameGroupListData } from './lobby-get-table-group-list'
 
 export default {
-  triggerAction: 'RoomRefreshResponse',
-  responseHandlers: [
-    {
-      processMethod: parseCashGameGroupListData,
-      mobxEventName: 'refreshCashGameGroup',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'RoomRefreshResponse',
+    mobxEventName: 'refreshCashGameGroup',
+    processMethod: parseCashGameGroupListData,
+  }],
 }

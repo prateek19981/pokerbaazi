@@ -1,11 +1,9 @@
 const blockUser = response => response
 
 export default {
-  triggerAction: 'IpBlockResponse',
-  responseHandlers: [
-    {
-      processMethod: blockUser,
-      mobxEventName: 'blockUserOnTable',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'IpBlockResponse',
+    mobxEventName: 'blockUserOnTable',
+    processMethod: blockUser,
+  }],
 }

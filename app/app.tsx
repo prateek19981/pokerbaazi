@@ -52,7 +52,7 @@ LogBox.ignoreLogs([
   'Cannot update a component from inside the function body of a different component.',
 ])
 
-export const NAVIGATION_PERSISTENCE_KEY = 'NAVIGATION_STATE'
+export const NAV_PERSISTENCE_KEY = 'NAVIGATION_STATE'
 
 export const USER_SESSION_ID = 'USER_SESSION_ID'
 export const USER_ID = 'USER_ID'
@@ -69,18 +69,18 @@ export const getItemAsync = async (key: string, options?: SecureStore.SecureStor
  * This is the root component of our app.
  */
 const App: React.FunctionComponent = observer(() => {
-  const navigationRef = useRef<NavigationContainerRef>()
+  const appNavRef = useRef<NavigationContainerRef>()
   const [rootStore, setRootStore] = useState<RootStore | undefined>(undefined)
   const [rootTheme, setRootTheme] = useState(null)
-  // const { AuthDetails } = rootStore || {}
-  setRootNavigation(navigationRef)
-  useBackButtonHandler(navigationRef, canExit)
-  const store = useStores()
 
-  const { initialNavigationState, onNavigationStateChange } = useNavigationPersistence(
-    Storage,
-    NAVIGATION_PERSISTENCE_KEY,
-  )
+  setRootNavigation(appNavRef)
+  useBackButtonHandler(appNavRef, canExit)
+
+  const {
+    initialNavState,
+    setInitialNavState,
+    onNavStateChange
+  } = useNavigationPersistence(Storage, NAV_PERSISTENCE_KEY)
 
   // Init #1: fonts, icons, theme and the root store
   useEffect(() => {
@@ -114,12 +114,16 @@ const App: React.FunctionComponent = observer(() => {
   // color set in native by rootView's background color. You can replace
   // with your own loading component if you wish.
 
-  if (!rootTheme || !rootStore || !rootStore.isSessionVerified) return null
+  if (!rootTheme || !rootStore || !rootStore.canStartApp) return null
 
   // On Android we use immersive mode, where action bar won't show. Veriable
   // initialWindowMetrics knows nothing about immersive mode and still thinks
   // action bar is there. So, we help it improve.
   if (Device.isAndroid) initialWindowMetrics.insets.bottom = 0
+
+  // We ignore initialNavState when player is sitting at at least one table.
+  // Then we open tables player is sitting at, in app-navigator.tsx:
+  const initialState = rootStore.isPlayingTable ? null : initialNavState
 
   // Otherwise, we're ready to render the app
   // noinspection RequiredAttributes
@@ -127,12 +131,9 @@ const App: React.FunctionComponent = observer(() => {
     <ThemeProvider theme={rootTheme}>
       <RootStoreProvider value={rootStore}>
         <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
-          <AppNavigator
-            ref={navigationRef}
-            initialState={null}
-            onStateChange={onNavigationStateChange}
-          />
-          <AppUpdate shouldPlayIntroVideo={!initialNavigationState} />
+          <AppNavigator ref={appNavRef} initialState={initialState} onStateChange={onNavStateChange} />
+          <LobbyReconnectingLoader animationDuration={0} visible={!rootStore.isAppLoaded} />
+          <AppUpdate shouldPlayIntroVideo={!initialNavState} />
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

@@ -21,6 +21,7 @@ import {
   PokerModalTopup,
   PokerModalTourney,
   PokerModalTourneyBreak,
+  PokerGameTableChat
 } from '@screens'
 import { Story } from '../../views'
 import { LobbyReconnectingLoader } from '@components'
@@ -222,6 +223,9 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
     store.PokerModals.setShowTableSettings(true)
   }
 
+  const triggerChatModal = () => {
+    store.PokerModals.setShowChatDrawer(true)
+  }
   const triggerGameStatsModal = () => {
     store.PokerModals.setShowGameStats({
       tableId: roomId,
@@ -328,6 +332,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
         <PokerModalCommon showCommonPopup={commonModalData} onCloseModal={hideCommonPopup} table={pokerTable}/>
         <PokerModalMiniTourney visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)}/>
         <PokerModalSettings/>
+        <PokerGameTableChat/>
         <PokerModalGameTableStats/>
         <PokerModalPlayerAction ref={userActionMain} onRaisePress={showRaiseActions} table={pokerTable} />
         <PokerModalPlayerRaiseAction ref={userActionRaise} onCloseModal={showMainActions} table={pokerTable} />
@@ -358,6 +363,8 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
           <Button title="Advance Actions" containerStyle={styles.MarkupButton} onPress={togglePlayerAdvanceActionModal}/>
           <Button title="Reconnect" containerStyle={styles.MarkupButton} onPress={toggleReconnectModal}/>
           <Button title="Game Stats" containerStyle={styles.MarkupButton} onPress={triggerGameStatsModal}/>
+          <Button title="Chat" containerStyle={styles.MarkupButton} onPress={triggerChatModal}/>
+
           <Button title="Hand History" containerStyle={styles.MarkupButton} onPress={triggerHandHistoryModal}/>
         </View>
         <View style={styles.JoinTableContainer}>

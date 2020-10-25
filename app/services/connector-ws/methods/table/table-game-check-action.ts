@@ -19,15 +19,13 @@ async function gameCheckAction(this: TableConnector, roomId, gameType) {
 
 export default {
   requestMethod: gameCheckAction,
-  triggerAction: 'UserButtonActionResponse:Check',
-  responseHandlers: [
-    {
-      processMethod: util.getUserActionDetails,
-      mobxEventName: 'lastUserTurnDetails',
-    },
-    {
-      processMethod: null,
-      mobxEventName: 'stopSpinner',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'UserButtonActionResponse:Check',
+    mobxEventName: 'lastUserTurnDetails',
+    processMethod: util.getUserActionDetails,
+  }, {
+    triggerAction: 'UserButtonActionResponse:Check',
+    mobxEventName: 'stopSpinner',
+    processMethod: null,
+  }],
 }

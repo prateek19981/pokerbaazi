@@ -187,27 +187,25 @@ const getOpenCards = response => {
 }
 
 export default {
-  triggerAction: 'WinnerResponse',
-  responseHandlers: [
-    {
-      processMethod: null,
-      mobxEventName: 'collectTableChips',
-    },
-    {
-      processMethod: getWinnerBalance,
-      mobxEventName: 'winnerBalance',
-    },
-    {
-      processMethod: getWinnerDetails,
-      mobxEventName: 'winnerInfo',
-    },
-    {
-      processMethod: getAutoMuckCards,
-      mobxEventName: 'autoMuckCards',
-    },
-    {
-      processMethod: getOpenCards,
-      mobxEventName: 'openCards',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'WinnerResponse',
+    mobxEventName: 'collectTableChips',
+    processMethod: null,
+  }, {
+    triggerAction: 'WinnerResponse',
+    mobxEventName: 'winnerBalance',
+    processMethod: getWinnerBalance,
+  }, {
+    triggerAction: 'WinnerResponse',
+    mobxEventName: 'winnerInfo',
+    processMethod: getWinnerDetails,
+  }, {
+    triggerAction: 'WinnerResponse',
+    mobxEventName: 'autoMuckCards',
+    processMethod: getAutoMuckCards,
+  }, {
+    triggerAction: 'WinnerResponse',
+    mobxEventName: 'openCards',
+    processMethod: getOpenCards,
+  }],
 }

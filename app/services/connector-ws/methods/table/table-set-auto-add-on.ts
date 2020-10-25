@@ -19,5 +19,5 @@ async function setAutoAddOn(this: TableConnector, roomId, addonTarget, gameType)
 
 export default {
   requestMethod: setAutoAddOn,
-  triggerAction: 'autoAddOnTargetResponse',
+  // triggerAction: 'autoAddOnTargetResponse',
 }

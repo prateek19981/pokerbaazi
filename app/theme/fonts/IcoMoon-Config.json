@@ -1660,6 +1660,7 @@
       "setId": 2,
       "iconIdx": 82
     },
+
     {
       "icon": {
         "paths": [
@@ -1708,4 +1709,5 @@
     },
     "historySize": 50
   }
+
 }

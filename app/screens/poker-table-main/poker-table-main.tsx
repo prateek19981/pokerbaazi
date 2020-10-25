@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, StatusBar, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useStores } from '@models'
@@ -14,6 +14,8 @@ import { LobbyReconnectingLoader } from '@components'
 import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settings'
 import { PokerModalTheme } from './../poker-modal-theme/poker-modal-theme'
 import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
+import { PokerGameTableChat } from '../poker-modal-chat/poker-table-chat'
+
 import { PokerModalBuyIn } from './../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerModalUserDetails } from './../poker-modal-user-details/poker-modal-user-details'
 import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
@@ -31,15 +33,23 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const navigation = useNavigation()
   const lobbyReconnectingLoaderRef = useRef(null)
 
-  const openTables = (props.route && props.route.params && props.route.params.openTables) || []
-
   const [forceShowBlocker, setForceShowBlocker] = useState(true)
+  const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
+  const blockerVisible = store.isAppLoaded && (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
+  const blockerDuration = !store.PokerTables.hasOpenTables ? 0 : 200
+
   const [isDataLoaded, setDataLoaded] = useState(false)
+  const [isBlockerVisible, setIsBlockerVisible] = useState(false)
 
   useEffect(() => {
-    const blockerVisible = store.isAppLoaded && (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
-    blockerVisible ? lobbyReconnectingLoaderRef.current.show() : lobbyReconnectingLoaderRef.current.hide()
-  }, [store.isAppLoaded, store.PokerTables.areAllTablesReady, forceShowBlocker])
+    const blockerVisible = store.isAppReady && (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
+    if (blockerVisible) {
+      setTimeout(() => { setIsBlockerVisible(true) }, 0)
+      lobbyReconnectingLoaderRef.current.show()
+    } else {
+      lobbyReconnectingLoaderRef.current.hide()
+    }
+  }, [store.isAppReady, store.PokerTables.areAllTablesReady, forceShowBlocker])
 
   useEffect(() => {
     lobbyReconnectingLoaderRef.current.setAnimationDuration(!store.PokerTables.hasOpenTables ? 0 : 200)
@@ -51,7 +61,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const handleOpenTable = async (table) => {
     requestAnimationFrame(() => {
-      navigation.navigate(table.id)
+      navigation.navigate(table.identifier)
     })
   }
 
@@ -69,7 +79,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
     if (table) {
       requestAnimationFrame(() => {
-        navigation.navigate(table.id)
+        navigation.navigate(table.identifier)
       })
     } else {
       Alert.alert('Information', 'No similar table found!')
@@ -87,21 +97,32 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     (async () => {
-      // TODO: Use Promise.all([...])
-      for (let i = 0; i < openTables.length; i++) {
-        const table = await store.PokerTables.openTable(openTables[i])
-        // store.PokerTables.openTables.find(table => table.roomId === roomId)
-        // if (table) handleOpenTable(table)
-      }
+      const result = await Promise.all(openTableIds.map(tableInfo => store.PokerTables.openTable(tableInfo)))
+      if (result[result.length - 1]) handleOpenTable(result[result.length - 1])
       setDataLoaded(true)
-      // TODO: Navigate to the last open table
-
     })()
     return () => {
       if (store.PokerTables.activeTable) {
         store.PokerTables.activeTable.setShouldQueueEvents(true)
       }
     }
+  }, [])
+
+  const modals = useMemo(() => {
+    return (
+      <>
+        <TableNavigator />{/* 135ms */}
+        <PokerModalBuyIn />{/* 135ms + 30ms */}
+        <PokerModalGameTableStats />{/* 135ms + 0ms */}
+        <PokerModalSettings />{/* 135ms + 50ms */}
+        <PokerModalTheme />{/* 135ms + 15ms */}
+        <PokerModalTopup />{/* 135ms + 30ms */}
+        <PokerGameTableChat/>{/* 135ms + 30ms */}
+        <PokerModalHandHistory />{/* 135ms + 10ms */}
+        <PokerModalUserDetails />{/* 135ms + 1965ms */}
+        <PokerGameTableChat/>
+      </>
+    )
   }, [])
 
   return (
@@ -140,21 +161,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           )}
         >
           {store.PokerTables.openTables.map((table, index) => (
-            <Tab.Screen key={table.id} name={table.id}>
+            <Tab.Screen key={table.identifier} name={table.identifier}>
               {() => <PokerTableView table={table}/>}
             </Tab.Screen>
           ))}
+
         </Tab.Navigator>
       )}
-
-      <TableNavigator />{/* 135ms */}
-      <PokerModalBuyIn />{/* 135ms + 30ms */}
-      <PokerModalGameTableStats />{/* 135ms + 0ms */}
-      <PokerModalSettings />{/* 135ms + 50ms */}
-      <PokerModalTheme />{/* 135ms + 15ms */}
-      <PokerModalTopup />{/* 135ms + 30ms */}
-      <PokerModalHandHistory />{/* 135ms + 10ms */}
-      <PokerModalUserDetails />{/* 135ms + 1965ms */}
+      { isBlockerVisible && modals }
     </View>
   )
 })

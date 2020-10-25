@@ -19,5 +19,5 @@ async function setWaitForBigBlindTurn(this: TableConnector, roomId, bbTarget, ga
 
 export default {
   requestMethod: setWaitForBigBlindTurn,
-  triggerAction: 'BBTargetResponse',
+  // triggerAction: 'BBTargetResponse',
 }

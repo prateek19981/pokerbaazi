@@ -22,6 +22,7 @@ import {
   BlockTiming,
   BlockWinner,
 } from './blocks'
+import { BlockChatBubble } from './blocks/block-chat-bubble/block-chat-bubble'
 import { BlockEmoji } from './blocks/block-emoji/block-emoji'
 import { PokerModalHandHistory } from '..'
 
@@ -47,6 +48,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     timing: useRef(null),
     winner: useRef(null),
     dealer: useRef(null),
+    chatBubble: useRef(null),
     emoji: useRef(null)
   }
 
@@ -181,6 +183,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress}/>
           <BlockDealCards ref={blocks.dealCards} points={points}/>
           <BlockDealer ref={blocks.dealer} points={points}/>
+          <BlockChatBubble ref={blocks.chatBubble} points={points}/>
           <BlockEmoji ref={blocks.emoji} points={points}/>
         </>
       )
@@ -198,7 +201,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         <TouchableOpacity style={styles.ButtonHand} onPress={triggerHandHistoryModal}>
           <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.ButtonChat} onPress={() => {}}>
+        <TouchableOpacity style={styles.ButtonChat} onPress={() => { store.PokerModals.setShowChatDrawer(true) }}>
           <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
       </View>

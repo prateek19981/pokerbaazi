@@ -43,11 +43,9 @@ async function getUserCashierDetails(this: LobbyConnector, gameType) {
 
 export default {
   requestMethod: getUserCashierDetails,
-  triggerAction: 'BalanceRefreshResponse',
-  responseHandlers: [
-    {
-      processMethod: getCashierDetails,
-      mobxEventName: 'cashierDetails',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'BalanceRefreshResponse',
+    mobxEventName: 'cashierDetails',
+    processMethod: getCashierDetails,
+  }],
 }

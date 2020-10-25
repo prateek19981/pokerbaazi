@@ -53,31 +53,30 @@ const getTotalPotInfo = response => {
 }
 
 export default {
-  triggerAction: 'SpectatorResponse',
-  responseHandlers: [
-    {
-      processMethod: util.getSeatInfo,
-      mobxEventName: 'seatInfo',
-    },
-    {
-      processMethod: getInitData,
-      mobxEventName: 'gameInitData',
-    },
-    {
-      processMethod: getSeatIndices,
-      mobxEventName: 'dealCards',
-    },
-    {
-      processMethod: getTotalPotInfo,
-      mobxEventName: 'totalPotInfo',
-    },
-    {
-      processMethod: util.getTableChips,
-      mobxEventName: 'tableChips',
-    },
-    {
-      processMethod: util.flopValueHandler,
-      mobxEventName: 'flopValue',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'SpectatorResponse',
+    mobxEventName: 'seatInfo',
+    processMethod: util.getSeatInfo,
+  }, {
+    triggerAction: 'SpectatorResponse',
+    mobxEventName: 'gameInitData',
+    processMethod: getInitData,
+  }, {
+    triggerAction: 'SpectatorResponse',
+    mobxEventName: 'dealCards',
+    processMethod: getSeatIndices,
+  },
+  {
+    triggerAction: 'SpectatorResponse',
+    mobxEventName: 'totalPotInfo',
+    processMethod: getTotalPotInfo,
+  }, {
+    triggerAction: 'SpectatorResponse',
+    mobxEventName: 'tableChips',
+    processMethod: util.getTableChips,
+  }, {
+    triggerAction: 'SpectatorResponse',
+    mobxEventName: 'flopValue',
+    processMethod: util.flopValueHandler,
+  }],
 }

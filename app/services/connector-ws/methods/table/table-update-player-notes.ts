@@ -32,11 +32,9 @@ export function getPlayerNotes(response) {
 
 export default {
   requestMethod: updatePlayerNotes,
-  triggerAction: 'PlayerNotesResponse',
-  responseHandlers: [
-    {
-      processMethod: getPlayerNotes,
-      mobxEventName: 'updatePlayerNotes',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'PlayerNotesResponse',
+    mobxEventName: 'updatePlayerNotes',
+    processMethod: getPlayerNotes,
+  }],
 }

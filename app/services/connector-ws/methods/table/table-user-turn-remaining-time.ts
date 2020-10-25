@@ -25,19 +25,17 @@ function getAdvanceActionDetails(response) {
 }
 
 export default {
-  triggerAction: 'TimeRemainResponse',
-  responseHandlers: [
-    {
-      processMethod: util.getRemainingTime,
-      mobxEventName: 'showSpinner',
-    },
-    {
-      processMethod: getUserTurnDetails,
-      mobxEventName: 'userTurnDetails',
-    },
-    {
-      processMethod: getAdvanceActionDetails,
-      mobxEventName: 'advancePlayerAction',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'TimeRemainResponse',
+    mobxEventName: 'showSpinner',
+    processMethod: util.getRemainingTime,
+  }, {
+    triggerAction: 'TimeRemainResponse',
+    mobxEventName: 'userTurnDetails',
+    processMethod: getUserTurnDetails,
+  }, {
+    triggerAction: 'TimeRemainResponse',
+    mobxEventName: 'advancePlayerAction',
+    processMethod: getAdvanceActionDetails,
+  }],
 }

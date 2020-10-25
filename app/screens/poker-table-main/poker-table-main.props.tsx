@@ -1,7 +1,7 @@
 export interface PokerTableMainProps {
   route?: {
     params?: {
-      openTables?: [{
+      openTableIds?: {
         id?: string
         roomId?: number
         serverId?: number
@@ -10,7 +10,7 @@ export interface PokerTableMainProps {
         lobbyId?: number
         gameVariant?: string
         serverUrl?: string
-      }]
+      }[]
     }
   }
 }

@@ -24,5 +24,5 @@ async function setRunItTwice(this: TableConnector, roomId, runItTwice, gameType)
 
 export default {
   requestMethod: setRunItTwice,
-  triggerAction: 'runItTwiceResponse',
+  // triggerAction: 'runItTwiceResponse',
 }

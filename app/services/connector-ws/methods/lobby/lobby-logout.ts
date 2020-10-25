@@ -22,11 +22,9 @@ function logoutResponseHandler(data) {
 
 export default {
   requestMethod: logout,
-  triggerAction: 'LogoutResponse',
-  responseHandlers: [
-    {
-      processMethod: logoutResponseHandler,
-      mobxEventName: 'logout',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'LogoutResponse',
+    mobxEventName: 'logout',
+    processMethod: logoutResponseHandler,
+  }],
 }

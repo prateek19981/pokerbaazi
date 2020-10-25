@@ -20,5 +20,5 @@ async function setAutoReBuy(this: TableConnector, roomId, rebuyTarget, gameType)
 
 export default {
   requestMethod: setAutoReBuy,
-  triggerAction: 'autoRebuyTargetResponse',
+  // triggerAction: 'autoRebuyTargetResponse',
 }

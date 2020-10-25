@@ -6,11 +6,9 @@ function stateChangeHandler(data) {
 }
 
 export default {
-  triggerAction: 'StateChangeResponse',
-  responseHandlers: [
-    {
-      processMethod: stateChangeHandler,
-      mobxEventName: 'playerStateChange',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'StateChangeResponse',
+    mobxEventName: 'playerStateChange',
+    processMethod: stateChangeHandler,
+  }],
 }

@@ -1,9 +1,7 @@
 export default {
-  triggerAction: 'KenisisRakeAndLoyalty',
-  responseHandlers: [
-    {
-      processMethod: null,
-      mobxEventName: 'kenisisRakeAndLoyalty',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'KenisisRakeAndLoyalty',
+    mobxEventName: 'kenisisRakeAndLoyalty',
+    processMethod: null,
+  }],
 }

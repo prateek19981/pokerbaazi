@@ -13,11 +13,9 @@ function getFlipCardsDetails(response) {
 }
 
 export default {
-  triggerAction: 'FlipCardResponse',
-  responseHandlers: [
-    {
-      processMethod: getFlipCardsDetails,
-      mobxEventName: 'flipCardAction',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'FlipCardResponse',
+    mobxEventName: 'flipCardAction',
+    processMethod: getFlipCardsDetails,
+  }],
 }

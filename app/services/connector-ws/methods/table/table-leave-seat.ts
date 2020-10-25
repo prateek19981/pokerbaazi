@@ -28,11 +28,9 @@ export function getUserLeaveSeatDetails(response) {
 
 export default {
   requestMethod: leaveSeat,
-  triggerAction: 'UserStandActionResponse',
-  responseHandlers: [
-    {
-      processMethod: getUserLeaveSeatDetails,
-      mobxEventName: 'leaveSeat',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'UserStandActionResponse',
+    mobxEventName: 'leaveSeat',
+    processMethod: getUserLeaveSeatDetails,
+  }],
 }

@@ -1,9 +1,7 @@
 export default {
-  triggerAction: 'NextRoundResponse',
-  responseHandlers: [
-    {
-      processMethod: null,
-      mobxEventName: 'gameReady',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'NextRoundResponse',
+    mobxEventName: 'gameReady',
+    processMethod: null,
+  }],
 }

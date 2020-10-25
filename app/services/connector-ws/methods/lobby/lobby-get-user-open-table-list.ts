@@ -37,15 +37,13 @@ const userOpenTableListHandler = response => {
 
 export default {
   requestMethod: getUserOpenTableList,
-  triggerAction: 'CashGamePlayedTablesResponse',
-  responseHandlers: [
-    {
-      processMethod: userOpenTableListHandler,
-      mobxEventName: 'userOpenTableList',
-    },
-    {
-      processMethod: userOpenTableListHandler,
-      mobxEventName: 'userTourneyTableList',
-    }
-  ],
+  responseHandlers: [{
+    triggerAction: 'CashGamePlayedTablesResponse',
+    mobxEventName: 'userOpenTableList',
+    processMethod: userOpenTableListHandler,
+  }, {
+    triggerAction: 'OfcCashGamePlayedTablesResponse',
+    mobxEventName: 'userOpenOfcTableList',
+    processMethod: userOpenTableListHandler,
+  }],
 }

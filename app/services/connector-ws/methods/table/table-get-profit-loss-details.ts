@@ -25,5 +25,5 @@ async function getProfitLossDetails(this: TableConnector, roomId, gameType) {
 
 export default {
   requestMethod: getProfitLossDetails,
-  triggerAction: 'userProfitLossResponse',
+  // triggerAction: 'userProfitLossResponse',
 }

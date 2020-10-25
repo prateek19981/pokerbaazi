@@ -35,7 +35,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
       tourneyInfo.serverURL,
     )
     connector.once('observeTable', tableInfo => {
-      navigation.navigate('PokerTableMain', { openTables: [tableInfo] })
+      navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
     })
     HomeTourneysDetails.observeTable(item.tableId)
   }).current

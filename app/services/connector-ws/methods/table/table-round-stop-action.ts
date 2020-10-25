@@ -6,11 +6,9 @@ function resetGameTable(response) {
 }
 
 export default {
-  triggerAction: 'RoundStopResponse',
-  responseHandlers: [
-    {
-      processMethod: resetGameTable,
-      mobxEventName: 'resetGameTable',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'RoundStopResponse',
+    mobxEventName: 'resetGameTable',
+    processMethod: resetGameTable,
+  }],
 }

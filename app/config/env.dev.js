@@ -2,11 +2,11 @@
 //   // Auth API
 //   API_URL: 'https://qamain.alphabetabox.com:80',
 //   API_TIMEOUT: 10000,
-
+//
 //   // Old connector
 //   OLD_LOBBY: 'wss://qamain.alphabetabox.com:80',
 //   OLD_TABLE: 'wss://qacash.alphabetabox.com:80',
-
+//
 //   // New connector
 //   NEW_HOST: '13.127.131.128',
 //   NEW_PORT: 8080, // 9933?

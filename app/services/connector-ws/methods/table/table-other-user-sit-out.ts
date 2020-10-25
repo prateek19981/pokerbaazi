@@ -18,18 +18,18 @@ function getPostBlindStatus(data) {
 }
 
 export default {
-  triggerAction: 'UserSeatActionResponse:sitaction',
-  responseHandlers: [
-    {
-      processMethod: getSitOutDetails,
-      mobxEventName: 'playerStateChange',
-    }, {
-      processMethod: setSitOutState,
-      mobxEventName: 'sitOutAction',
-    },
-    {
-      processMethod: getPostBlindStatus,
-      mobxEventName: 'postBlindStatus',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'UserSeatActionResponse:sitaction',
+    mobxEventName: 'playerStateChange',
+    processMethod: getSitOutDetails,
+  }, {
+    triggerAction: 'UserSeatActionResponse:sitaction',
+    mobxEventName: 'sitOutAction',
+    processMethod: setSitOutState,
+  },
+  {
+    triggerAction: 'UserSeatActionResponse:sitaction',
+    mobxEventName: 'postBlindStatus',
+    processMethod: getPostBlindStatus,
+  }],
 }

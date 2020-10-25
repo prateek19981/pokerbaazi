@@ -13,11 +13,9 @@ const getAddOnDetails = response => {
 }
 
 export default {
-  triggerAction: 'AddonAutoButtonShowHideResponse',
-  responseHandlers: [
-    {
-      processMethod: getAddOnDetails,
-      mobxEventName: 'showAddOnDetails',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'AddonAutoButtonShowHideResponse',
+    mobxEventName: 'showAddOnDetails',
+    processMethod: getAddOnDetails,
+  }],
 }

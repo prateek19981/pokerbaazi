@@ -62,15 +62,20 @@ const rootStoreActions = self => {
 }
 
 const rootStoreViews = self => ({
-  get isAppReady() {
+  get isAppLoaded() {
     return self.AuthDetails && self.AuthDetails.isAppLoaded
   },
-  get isSessionVerified() {
-    return self.AuthDetails && self.AuthDetails.isSessionVerified
+  get canStartApp() {
+    return self.AuthDetails && self.AuthDetails.isSessionVerified && (
+      !self.AuthDetails.isLoggedIn || (self.PokerTables && !!self.PokerTables.getPlayTables)
+    )
+  },
+  get isPlayingTable() {
+    return self.PokerTables && self.PokerTables.getPlayTables && self.PokerTables.getPlayTables.length > 0
   },
   get lobbyConnector() {
-    return self.AuthDetails.lobbyConnector
-  }
+    return self.AuthDetails && self.AuthDetails.lobbyConnector
+  },
 })
 
 export const RootStoreModel = types

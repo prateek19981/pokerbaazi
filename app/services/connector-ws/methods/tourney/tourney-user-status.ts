@@ -1,9 +1,7 @@
 export default {
-  triggerAction: 'UserTournamentStatusResponse',
-  responseHandlers: [
-    {
-      processMethod: null,
-      mobxEventName: 'tourneyUserStatus',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'UserTournamentStatusResponse',
+    mobxEventName: 'tourneyUserStatus',
+    processMethod: null,
+  }],
 }

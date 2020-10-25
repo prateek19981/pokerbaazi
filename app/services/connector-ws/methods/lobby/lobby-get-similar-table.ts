@@ -1,5 +1,5 @@
 import { LobbyConnector } from '../../connector'
-import { hash } from '@utils'
+// import { hash } from '@utils'
 
 async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
   const session = this.getSession()
@@ -23,7 +23,8 @@ async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
   return table
     ? {
       ...table,
-      id: 'table-' + hash(`${table.id}-${table.tournamentId}-${table.serverId}-${table.lobbyId}`),
+      // id: 'table-' + hash(`${table.id}-${table.tournamentId}-${table.serverId}-${table.lobbyId}`),
+      id: table.id + '',
       roomId: table.id,
       tournamentId: table.tournamentId,
       serverId: +table.serverId,

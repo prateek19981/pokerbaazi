@@ -19,15 +19,13 @@ async function gameFoldAction(this: TableConnector, roomId, gameType) {
 
 export default {
   requestMethod: gameFoldAction,
-  triggerAction: 'UserButtonActionResponse:Fold',
-  responseHandlers: [
-    {
-      processMethod: util.getUserActionDetails,
-      mobxEventName: 'lastUserTurnDetails',
-    },
-    {
-      processMethod: null,
-      mobxEventName: 'stopSpinner',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'UserButtonActionResponse:Fold',
+    mobxEventName: 'lastUserTurnDetails',
+    processMethod: util.getUserActionDetails,
+  }, {
+    triggerAction: 'UserButtonActionResponse:Fold',
+    mobxEventName: 'stopSpinner',
+    processMethod: null,
+  }],
 }

@@ -19,5 +19,5 @@ async function reBuyAvailability(this: TableConnector, roomId, gameType, tableIn
 
 export default {
   requestMethod: reBuyAvailability,
-  triggerAction: 'rebuyLoadResponse',
+  // triggerAction: 'rebuyLoadResponse',
 }

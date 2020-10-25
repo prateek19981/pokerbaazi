@@ -67,15 +67,13 @@ async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoB
 
 export default {
   requestMethod: joinGame,
-  triggerAction: 'UserJoinActionResponse',
-  responseHandlers: [
-    {
-      processMethod: getUserJoinData,
-      mobxEventName: 'userJoinGame',
-    },
-    {
-      processMethod: stateChangeHandler,
-      mobxEventName: 'playerStateChange',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'UserJoinActionResponse',
+    mobxEventName: 'userJoinGame',
+    processMethod: getUserJoinData,
+  }, {
+    triggerAction: 'UserJoinActionResponse',
+    mobxEventName: 'playerStateChange',
+    processMethod: stateChangeHandler,
+  }],
 }

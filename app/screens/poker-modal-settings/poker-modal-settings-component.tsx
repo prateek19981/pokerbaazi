@@ -105,7 +105,7 @@ export const PokerModalSettingsComponent = memo(
 
     useEffect(() => {
       store.PokerModals.getPokerTableSettings.loadTableSettings().then(data => {
-        if (data) {
+        if (data && data.listSwitchItems) {
           data.listSwitchItems.forEach((ele, index) => {
             listSwitchItems[index] = ele
             switchRefs[index].setValue(ele.isSelected)

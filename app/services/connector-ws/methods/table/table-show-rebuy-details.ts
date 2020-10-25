@@ -16,11 +16,9 @@ const getRebuyDetails = response => {
 }
 
 export default {
-  triggerAction: 'RebuyAutoButtonResponse',
-  responseHandlers: [
-    {
-      processMethod: getRebuyDetails,
-      mobxEventName: 'showReBuyDetails',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'RebuyAutoButtonResponse',
+    mobxEventName: 'showReBuyDetails',
+    processMethod: getRebuyDetails,
+  }],
 }

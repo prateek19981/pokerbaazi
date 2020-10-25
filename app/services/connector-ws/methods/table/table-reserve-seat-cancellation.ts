@@ -10,15 +10,13 @@ function getPlayerState(data) {
 }
 
 export default {
-  triggerAction: 'UserSeatActionResponse:reservedcancelaction',
-  responseHandlers: [
-    {
-      processMethod: cancelReservedSeat,
-      mobxEventName: 'cancelReservedSeat',
-    },
-    {
-      processMethod: getPlayerState,
-      mobxEventName: 'playerStateChange',
-    },
-  ],
+  responseHandlers: [{
+    triggerAction: 'UserSeatActionResponse:reservedcancelaction',
+    mobxEventName: 'cancelReservedSeat',
+    processMethod: cancelReservedSeat,
+  }, {
+    triggerAction: 'UserSeatActionResponse:reservedcancelaction',
+    mobxEventName: 'playerStateChange',
+    processMethod: getPlayerState,
+  }],
 }
