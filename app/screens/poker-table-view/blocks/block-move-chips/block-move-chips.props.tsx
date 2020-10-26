@@ -22,6 +22,7 @@ export interface ChipProps {
   animatedValue?: AnimatedValue
   animatedBump?: AnimatedValue
   amount: number | string
+  amountRef: any
 }
 
 interface Seat {

@@ -1,10 +1,9 @@
 import React, { forwardRef, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Easing, InteractionManager, Text } from 'react-native'
+import { Animated, Easing, InteractionManager, TextInput, Text } from 'react-native'
 
-import { convertNumberToCommasKLC, Device, interpolate, isNumber, useRequestAnimationFrames } from '@utils'
+import { convertNumberToCommasKLC, Device, interpolate, isNumber, createAnimatedComponentFrowardingRef, useRequestAnimationFrames } from '@utils'
 import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
 import { IconChip, IconChipTypes } from '@components'
-
 import { ChipProps, MoveChipsProps } from './block-move-chips.props'
 
 const chipsSteps = {
@@ -55,12 +54,13 @@ const getChipType = index => {
     default: return IconChipTypes.Default
   }
 }
+const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
 
 const Pot: React.FunctionComponent<any> = memo(
   (props) => {
     const {
       animatedValue,
-      amount,
+      amountRef,
       isMove,
       point,
       notMove,
@@ -142,21 +142,6 @@ const Pot: React.FunctionComponent<any> = memo(
       // eslint-disable-next-line react-hooks/exhaustive-deps
       [],
     )
-    const image = useMemo(
-      () => (
-        <IconChip
-          animated={true}
-          type={getChipType(potsCount < 2 ? 1 : index)}
-          style={[
-            styles.WinContainer,
-            animatedStyles.chip,
-            styles.Image,
-          ]}
-        />
-      ),
-      [],
-    )
-
     return (<>
       <Animated.View style={[
         styles.Container,
@@ -168,16 +153,24 @@ const Pot: React.FunctionComponent<any> = memo(
         styles.TextContainer,
         animatedStyles.container
       ]}>
-        <Text style={styles.Text}>{`${convertNumberToCommasKLC(amount)}  `}</Text>
+        <AnimatedTextInput ref={amountRef} style={styles.Text} />
       </Animated.View>
-      {image}
+      <IconChip
+        animated={true}
+        type={getChipType(potsCount < 2 ? 1 : index)}
+        style={[
+          styles.WinContainer,
+          animatedStyles.chip,
+          styles.Image,
+        ]}
+      />
     </>)
   },
   (prevProps, nextProps) => nextProps.amount === prevProps.amount,
 )
 
 const Chip: React.FunctionComponent<ChipProps> = memo((props: ChipProps) => {
-  const { point, pointPot, animatedBump, animatedValue, amount } = props
+  const { point, pointPot, amountRef, animatedBump, animatedValue } = props
 
   const animatedCollectionStyles = useMemo(() => {
     const _animatedValue = animatedValue.interpolate({
@@ -291,25 +284,14 @@ const Chip: React.FunctionComponent<ChipProps> = memo((props: ChipProps) => {
     }
   }, [])
 
-  const backgroundAndImage = useMemo(
-    () => (
-      <>
-        <Animated.View style={[styles.ChipContainer, styles.Background, animatedBetStyle.background]} />
-        <IconChip
-          animated={true}
-          style={[styles.Image, animatedBetStyle.image]}
-        />
-      </>
-    ),
-    [],
-  )
-
   return (
     <Animated.View style={[styles.Container, animatedCollectionStyles]}>
-      {backgroundAndImage}
-      <Animated.Text style={[styles.Text, animatedBetStyle.text]}>
-        {`${convertNumberToCommasKLC(amount)} `}
-      </Animated.Text>
+      <Animated.View style={[styles.ChipContainer, styles.Background, animatedBetStyle.background]} />
+      <IconChip
+        animated={true}
+        style={[styles.Image, animatedBetStyle.image]}
+      />
+      <AnimatedTextInput ref={amountRef} style={[styles.Text, animatedBetStyle.text]} />
     </Animated.View>
   )
 },
@@ -344,21 +326,50 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
     const animationRequests = useRequestAnimationFrames()
 
-    const [totalPotAmount, setTotalPotAmount] = useState(0)
-    const [potsAmounts, setPotsAmounts] = useState([0])
-    const [chipsAmounts, setChipsAmounts] = useState(initialChips)
+    const totalPotAmountRef = useRef(null)
     const totalChipsAmounts = useRef(initialChips.map(() => []))
-
-    const animatedChips = useRef(initialChips.map(() => new Value(0))).current
-    const animatedChipsBump = useRef(initialChips.map(() => new Value(0))).current
+    const potsAmounts = useRef([])
 
     const metadata = useRef({
+      chips: initialChips.map((index) => {
+        const amountCache = { current: null }
+        const amountRef = { current: null }
+        const setAmount = (amount: string) => {
+          if (amountRef.current) {
+            amountCache.current = amount
+            const text = `${convertNumberToCommasKLC(amount)} `
+            amountRef.current.setNativeProps({ text })
+          }
+        }
+        return {
+          amountRef,
+          setAmount,
+          amount: amountCache,
+          move: new Value(0),
+          bump: new Value(0),
+        }
+      }),
       movePots: new Value(0),
-      pots: initialPots.map((_, i) => ({
-        pointWin: points.pots[i],
-        visible: new Value(i === 0 ? potsSteps.ACTIVE : potsSteps.HIDDEN),
-        isMove: new Value(0),
-      })),
+      pots: initialPots.map((_, i) => {
+        const amountCache = { current: null }
+        const amountRef = { current: null }
+        const setAmount = (amount: string) => {
+          if (amountRef.current) {
+            amountCache.current = amount
+            const text = `${convertNumberToCommasKLC(amount)} `
+            amountRef.current.setNativeProps({ text })
+          }
+        }
+        return {
+          amountRef,
+          setAmount,
+          amount: amountCache,
+          pointWin: points.pots[i],
+          visible: new Value(0),
+          // isMove: new Value(0),
+          move: new Value(i === 0 ? potsSteps.ACTIVE : potsSteps.HIDDEN),
+        }
+      }),
       wins: {
         move: new Value(0),
         twain: new Value(0),
@@ -373,8 +384,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     }).current
 
     const resetChips = () => {
-      animatedChips.forEach(value => value.setValue(0))
-      setChipsAmounts([...initialChips])
+      metadata.chips.forEach(meta => meta.move.setValue(0))
     }
 
     const resetPots = () => {
@@ -386,7 +396,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       metadata.wins.chips.forEach((meta, i) => {
         meta.visible.setValue(0)
       })
-      setPotsAmounts([0])
+      potsAmounts.current = [0]
       totalChipsAmounts.current = initialChips.map(() => [])
     }
 
@@ -397,7 +407,6 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     }
 
     const betChips = (time, chips = []) => {
-      const newAmounts = [...chipsAmounts]
 
       const currentChips = {
         update: [],
@@ -405,10 +414,15 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       }
 
       chips.forEach(({ seatId, amount }) => {
-        if (chipsAmounts[seatId] && chipsAmounts[seatId] !== amount) {
-          currentChips.update.push(animatedChipsBump[seatId])
+        const meta = metadata.chips[seatId]
+        if (!meta) {
+          return null
+        }
+
+        if (meta.amount.current && meta.amount.current !== amount) {
+          currentChips.update.push(meta.bump)
         } else {
-          currentChips.create.push(animatedChips[seatId])
+          currentChips.create.push(meta.move)
         }
 
         const seatAmounts = totalChipsAmounts.current[seatId]
@@ -418,10 +432,8 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
         } else {
           seatAmounts[seatAmounts.length - 1] = Number(amount)
         }
-        newAmounts[seatId] = amount
+        meta.setAmount(amount)
       })
-
-      setChipsAmounts(newAmounts)
 
       if (currentChips.update.length && time < chipsBumpSteps.BUMP * 2) {
         if (time) {
@@ -429,6 +441,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
             value.setValue(chipsBumpSteps.BUMP > time ? time : time - chipsBumpSteps.BUMP)
           })
         }
+
         animationRequests.create('updateChips', () => {
           Animated.parallel(
             currentChips.update.map(value =>
@@ -497,9 +510,9 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       const toValue = chipsSteps.COLLECTION
 
       const chips = []
-      chipsAmounts.forEach((amount, index) => {
-        if (amount) {
-          chips.push(animatedChips[index])
+      metadata.chips.forEach(meta => {
+        if (meta.amount.current) {
+          chips.push(meta.move)
         }
       })
 
@@ -555,9 +568,6 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     }
 
     const updatePotsAmounts = (time, newPots) => {
-      InteractionManager.runAfterInteractions(() => {
-        setPotsAmounts(newPots)
-      })
 
       animationRequests.clear('stack')
 
@@ -569,19 +579,30 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       }
 
       newPots.forEach((amount, index) => {
-        if (!isNumber(potsAmounts[index])) {
-          currentAnimatedPots.create.push(metadata.pots[index].visible)
-        } else if (potsAmounts[index] !== amount) {
-          currentAnimatedPots.update.push(metadata.pots[index].visible)
+        const meta = metadata.pots[index]
+        const update = () => {
+          meta.setAmount(amount)
+          meta.visible.setValue(index === 0 ? potsSteps.ACTIVE : potsSteps.HIDDEN)
         }
+        if (!isNumber(potsAmounts.current[index])) {
+          update()
+          currentAnimatedPots.create.push(meta.visible)
+        } else if (potsAmounts.current[index] !== amount) {
+          update()
+          currentAnimatedPots.update.push(meta.visible)
+        }
+
       })
 
       // find pots which should be removed
-      potsAmounts.forEach((amount, index) => {
+      potsAmounts.current.forEach((amount, index) => {
         if (!newPots[index]) {
-          currentAnimatedPots.remove.push(metadata.pots[index].visible)
+          const visible = metadata.pots[index].visible
+          currentAnimatedPots.remove.push(visible)
         }
       })
+
+      potsAmounts.current = newPots
 
       if (animations.pot) {
         animations.pot.stop()
@@ -650,22 +671,20 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
           animations.pot = Animated.sequence(arr).start(() => {
             animations.pot = null
             resetChips()
-            // animatedChips.forEach(value => value.setValue(0))
+            // metadata.chips.move.forEach(value => value.setValue(0))
             animationRequests.clear('stack')
           })
         })
       } else {
         resetChips()
-        // animatedChips.forEach(value => value.setValue(0))
+        // metadata.chips.move.forEach(value => value.setValue(0))
         currentAnimatedPots.create.forEach(value => value.setValue(potsSteps.ACTIVE))
         currentAnimatedPots.remove.forEach(value => value.setValue(potsSteps.HIDDEN))
       }
     }
 
     const updateTotalPotAmount = newTotalPotAmount => {
-      InteractionManager.runAfterInteractions(() => {
-        setTotalPotAmount(newTotalPotAmount)
-      })
+      totalPotAmountRef.current && totalPotAmountRef.current.setNativeProps({ text: `Pot: ${newTotalPotAmount}` })
     }
 
     const bank = () => {
@@ -811,51 +830,47 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     const potsComponents = useMemo(
       () =>
         metadata.pots.map((meta, index) => {
-          const amount = potsAmounts[index] || 0
           const { point, notTwain, isTwain, notWinMove, winMove } = potsPositions[index]
 
-          return amount > 0 ? (
+          return (
             <Pot
               key={index}
               index={index}
-              potsCount={potsAmounts.length}
+              potsCount={potsAmounts.current.length}
               point={point}
               isMove={winMove}
               notMove={notWinMove}
               notTwain={notTwain}
               isTwain={isTwain}
               animatedValue={meta.visible}
-              amount={amount}
+              amountRef={meta.amountRef}
             />
-          ) : null
+          )
         }),
       [potsAmounts],
     )
 
     const chipsComponents = useMemo(
       () =>
-        animatedChips.map((animatedValue, index) => {
-          const point = userAnimatedPoints[index] || pointDefault
-          const amount = chipsAmounts[index] || 0
-          const animatedBump = animatedChipsBump[index]
-
+        metadata.chips.map((meta, index) => {
           return (
             <Chip
               key={index}
-              point={point}
+              point={userAnimatedPoints[index] || pointDefault}
               pointPot={bankAnimatedPoint}
-              animatedValue={animatedValue}
-              animatedBump={animatedBump}
-              amount={amount}
+              animatedValue={meta.move}
+              animatedBump={meta.bump}
+              amount={meta.amount.current}
+              amountRef={meta.amountRef}
             />
           )
         }),
-      [chipsAmounts],
+      [],
     )
 
     return (
       <>
-        <Animated.Text style={styles.TextTotalPot}>Pot: {totalPotAmount}</Animated.Text>
+        <AnimatedTextInput ref={totalPotAmountRef} style={styles.TextTotalPot} />
         {winComponents}
         {potsComponents}
         {chipsComponents}

@@ -3,9 +3,10 @@ import { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } from 'rea
 import { Animated, Image, TextInput } from 'react-native'
 import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
-import { convertNumberToCommasKLC, Device, hash, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
+import { createAnimatedComponentFrowardingRef, convertNumberToCommasKLC, Device, hash, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 import AnimatedMath from 'react-native-animated-math'
 import images from './block-winner.images'
+// eslint-disable-next-line import/no-duplicates
 
 const DEFAULT_PARTICLE_COUNT = 10
 const WINNING_SHOW_DURATION = 5000
@@ -24,21 +25,6 @@ const uniq = (a, key) => {
   return a.filter(function(item) {
     const target = item[key]
     return Object.prototype.hasOwnProperty.call(seen, target) ? false : (seen[target] = true)
-  })
-}
-
-function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentClass<P, S>) {
-  return forwardRef<React.Component<P, S>, P>((props, ref) => {
-    class Wrapper extends React.Component<P, S> {
-      render() {
-        return <Component {...this.props} ref={ref} />
-      }
-    }
-
-    const AnimatedWrapper = Animated.createAnimatedComponent(Wrapper)
-    // @ts-ignore
-    return <AnimatedWrapper {...props} />
-
   })
 }
 
