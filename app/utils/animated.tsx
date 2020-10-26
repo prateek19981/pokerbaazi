@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef } from 'react'
+import * as React from 'react'
+import { useCallback, useEffect, useRef, forwardRef } from 'react'
 import { Animated, Easing } from 'react-native'
 
 const {
@@ -107,6 +108,21 @@ export const useRequestAnimationFrames = () => {
     clear,
     create,
   }
+}
+
+export function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentClass<P, S>) {
+  return forwardRef<React.Component<P, S>, P>((props, ref) => {
+    class Wrapper extends React.Component<P, S> {
+      render() {
+        return <Component {...this.props} ref={ref} />
+      }
+    }
+
+    const AnimatedWrapper = Animated.createAnimatedComponent(Wrapper)
+    // @ts-ignore
+    return <AnimatedWrapper {...props} />
+
+  })
 }
 
 export const useAnimatedValue = initialValue => {

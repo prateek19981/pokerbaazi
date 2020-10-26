@@ -18,8 +18,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
   Particle: {
     position: 'absolute',
-    width: 10,
-    height: 10,
+    width: 10 * Device.tableScale,
+    height: 10 * Device.tableScale,
     left: (-10 / 2) * Device.tableScale + Device.tableWidth / 2,
     top: (-10 / 2) * Device.tableScale + Device.tableHeight / 2,
     zIndex: 1,

@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Easing, Image, InteractionManager, Text, TouchableOpacity } from 'react-native'
+import { Animated, Easing, Image, InteractionManager, Text, TextInput, TouchableOpacity } from 'react-native'
 import { convertNumberToCommasKLC, Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 
 import { styles } from './block-player-badge.styles'
@@ -24,7 +24,7 @@ const getBalance = user => {
       return convertNumberToCommasKLC(user.balance)
     }
   } else {
-    return 0
+    return '0'
   }
 }
 
@@ -82,7 +82,6 @@ const invert = animatedValue =>
 
 const PlayerBadge: React.FunctionComponent<any> = memo(props => {
   const {
-    user,
     status,
     onPress,
     point,
@@ -90,8 +89,9 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     visible,
     visibleAll,
     visibleAction,
+    nameRef,
+    balanceRef,
   } = props
-  const userName = (user && user.userName) || ''
 
   const anim = useMemo(() => {
     const isVisible = and(visibleAll, visible, invert(status.Reserved))
@@ -159,21 +159,13 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
         styles.BadgeContainer,
         anim.badge
       ]}>
-        <Text
-          ellipsizeMode={'tail'}
-          numberOfLines={1}
-          style={styles.BadgeTitle}
-        >
-          {userName}
-        </Text>
+        <TextInput ref={nameRef} numberOfLines={1} style={styles.BadgeTitle}> </TextInput>
         <Image
           source={divider}
           defaultSource={Device.isIOS ? divider : null}
           style={styles.Divider}
         />
-        <Text style={styles.BadgeMoney}>
-          {getBalance(user)}
-        </Text>
+        <TextInput ref={balanceRef} style={styles.BadgeMoney} />
       </Animated.View>
       { labelsComponents }
       <AnimatedTouchableOpacity
@@ -203,10 +195,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const visibleAll = useAnimatedValue(0)
   const visibleAction = useAnimatedValue(0)
 
-  const works = useRef({
-    status: null
-  }).current
-
   const metadata = useMemo(() => points.playerBadges.map(point => {
     const visible = new Animated.Value(0)
 
@@ -222,8 +210,17 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       WaitForBB: new Animated.Value(0),
       Reserved: new Animated.Value(0),
     }
+    const nameRef = { current: null }
+    const balanceRef = { current: null }
 
-    return { point, visible, statusName: 'none', status }
+    const setName = (name?: string) => {
+      nameRef.current && nameRef.current.setNativeProps({ text: `${name || ''}` })
+    }
+    const setBalance = (balance?: string) => {
+      balanceRef.current && balanceRef.current.setNativeProps({ text: `${balance || '0'}` })
+    }
+
+    return { point, visible, statusName: 'none', status, nameRef, balanceRef, setName, setBalance }
   }), [points])
 
   const turns = ['call', 'fold', 'raise', 'allin', 'check']
@@ -281,13 +278,10 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const resetAction = () => {
-    metadata.forEach((_, seatId) => {
-      status(null, seatId, 'none')
-    })
-  }
-
   const clean = (time) => {
+    const cleanStatus = () => {
+      metadata.forEach((_, seatId) => status(null, seatId, 'none'))
+    }
     if (time < DURATION_CLEAN) {
       animationRequests.create('hide', () => {
         const start = 1 - (time / DURATION_CLEAN)
@@ -298,20 +292,23 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
           useNativeDriver: true,
           easing: Easing.linear,
         }).start(() => {
-          resetAction()
+          cleanStatus()
           animationRequests.clear('clean')
           onHideAnimationEnd && onHideAnimationEnd()
         })
       })
     } else {
-      resetAction()
+      cleanStatus()
     }
   }
 
   const hide = (time, seatId) => {
-    const newUsers = [...users]
     const meta = metadata[seatId]
     if (meta) {
+      const update = () => {
+        meta.nameRef.current && meta.nameRef.current.setNativeProps('')
+        meta.balanceRef.current && meta.balanceRef.current.setNativeProps('0')
+      }
       if (time < DURATION_HIDE) {
         onHideAnimationStart && onHideAnimationStart()
         animationRequests.create('hide', () => {
@@ -323,30 +320,26 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
             useNativeDriver: true,
             easing: Easing.linear,
           }).start(() => {
-            newUsers[seatId] = undefined
-            InteractionManager.runAfterInteractions(() => {
-              setUsers(newUsers)
-            })
+            update()
             animationRequests.clear('hide')
             onHideAnimationEnd && onHideAnimationEnd()
           })
         })
       } else {
         meta.visible.setValue(0)
+        update()
       }
 
     }
   }
 
   const show = (time, user) => {
-    const newUsers = [...users]
     const meta = metadata[user.seatId]
     if (meta) {
       status(time, user.seatId, user.caption)
-      newUsers[user.seatId] = user
-      InteractionManager.runAfterInteractions(() => {
-        setUsers(newUsers)
-      })
+      meta.setName(user.userName)
+      meta.setBalance(getBalance(user))
+
       if (time < DURATION_SHOW) {
         onShowAnimationStart && onShowAnimationStart()
         animationRequests.create('show', () => {
@@ -368,19 +361,17 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   }
 
   const init = (time, userList = [], isSelectedBB, bigBlind) => {
-    const newUsers = [...users]
     visibleAction.setValue(1)
     userList.forEach(user => {
       const meta = metadata[user.seatId]
       if (meta) {
-        newUsers[user.seatId] = { ...user, isSelectedBB, bigBlind }
+        meta.setName(user.userName)
+        meta.setBalance(getBalance({ ...user, isSelectedBB, bigBlind }))
         status(null, user.seatId, user.caption)
         meta.visible.setValue(1)
       }
     })
-    InteractionManager.runAfterInteractions(() => {
-      setUsers(newUsers)
-    })
+
     if (time < DURATION_SHOW) {
       onInitAnimationStart && onInitAnimationStart()
       time > 0 && visibleAll.setValue(time / DURATION_SHOW)
@@ -401,14 +392,9 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   }
 
   const balance = (amounts = [], isSelectedBB, bigBlind) => {
-    const newUser = [...users]
     amounts.forEach(({ seatId, balance }) => {
-      if (newUser[seatId]) {
-        newUser[seatId] = Object.assign({}, newUser[seatId], { balance, isSelectedBB, bigBlind })
-      }
-    })
-    InteractionManager.runAfterInteractions(() => {
-      setUsers(newUser)
+      const meta = metadata[seatId]
+      meta && meta.setBalance(getBalance({ balance, isSelectedBB, bigBlind }))
     })
   }
 
@@ -429,16 +415,17 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   return (
     <>
       {metadata.map((meta, key) => {
-        const user = users[key]
+
         return (
           <PlayerBadge
             key={key}
-            user={user}
             seatId={key}
             status={meta.status}
             visible={meta.visible}
             visibleAll={visibleAll}
             visibleAction={visibleAction}
+            nameRef={meta.nameRef}
+            balanceRef={meta.balanceRef}
             point={meta.point}
             onPress={onPress}
           />

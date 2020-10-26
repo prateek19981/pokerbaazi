@@ -61,7 +61,6 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     color: colors.palette.white,
     fontSize: 12 * Device.tableScale,
-    lineHeight: 19 * Device.tableScale,
     width: textWidth,
   },
   Image: {
