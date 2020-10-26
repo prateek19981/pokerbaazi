@@ -26,6 +26,13 @@ const RoundNameText = {
   'TURN': 'Turn'
 }
 
+const FrontCardCount = {
+  'PRE FLOP': 0,
+  'FLOP': 3,
+  'TURN': 4,
+  'RIVER': 5
+}
+
 const playerActionText = (action) => {
   switch (action) {
     case 'SB': return 'SB'
@@ -71,6 +78,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
                 </View>
                 <View style={styles.ItemHeaderCardContainer}>
                   {communityCards.map((card, index) => {
+                    card = FrontCardCount[roundName] > index ? card : 'CB'
                     return <IconCard key={`${card}-${index}`} card={card} style={[styles.cardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}/>
                   })}
                 </View>
