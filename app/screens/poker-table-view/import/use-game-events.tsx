@@ -272,7 +272,6 @@ export const useGameEvents = (table, blocks, points) => {
       }
 
       case 'staticTableCards': {
-        console.log('staticTableCards')
         blocks.openCards.current && blocks.openCards.current.open(null, params.cards)
         break
       }

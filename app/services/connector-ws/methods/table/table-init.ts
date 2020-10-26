@@ -35,6 +35,33 @@ const getNumberOfCards = (gameType: number) => {
   }
 }
 
+/**
+ *
+ * Here status = 0 means no postBlind button, 1 means postBlind button is visible and unchecked and 2 means postBlind button is visible and checked.
+ */
+const getPostBlindStatus = (response: any) => {
+  if (!response) return {}
+
+  let status = 0
+  const userId = response.userId
+  const userDetails = response.spectators ? response.spectators.details : {}
+  const autoPostBB = response.autoPostBB
+  const numberOfPlayersPlaying = Object.values(userDetails).length
+
+  for (const user in userDetails) {
+    if (userDetails[user].userId === userId) {
+      status = userDetails[user].status
+
+      if (status === 1 && autoPostBB === 1) return 2
+      else if (!userDetails[user].tableCards && numberOfPlayersPlaying > 2 && autoPostBB === 1) return 2
+      else if (status === 1 && (!autoPostBB || autoPostBB === 2)) return 1
+      else return 0
+    }
+  }
+
+  return 0
+}
+
 const gameInitData = response => {
   if (!response || !response.spectators || !response.spectators.details) return {}
 
@@ -52,13 +79,12 @@ const gameInitData = response => {
     bigBlind: response.bigBlind,
     smallBlind: response.smallBlind,
     numberOfSeats: response.maxPlayers,
-    // postBlindStatus: response.playing ? 0 : response.autoPostBB
-    postBlindStatus: response.playing ? 0 : response.autoPostBB
   }
+
+  if (response.autoPostBB || response.autoPostBB === 0) { res.postBlindStatus = getPostBlindStatus(response) }
 
   if (response.spectators.details) {
     for (const users of spectators) {
-      // Big blind seatId and small blind seatId
       if (users.sb) res.smallBlindSeatId = +users.tableIndex
       if (users.bb) res.bigBlindSeatId = +users.tableIndex
     }
@@ -90,9 +116,10 @@ const getRoomSpecs = (response, gameType) => {
 
 const getThemeEngineObject = response => {
   const res = {}
-  response && params.forEach(ele => {
-    res[ele] = response[ele]
-  })
+  response &&
+    params.forEach(ele => {
+      res[ele] = response[ele]
+    })
   return { themeEngineDetails: res }
 }
 
@@ -193,11 +220,11 @@ function getRemainingTime(response) {
   return res
 }
 
-const getWaitingList = (response) => {
+const getWaitingList = response => {
   if (!response) {
     return {
       waitingListUserIds: [],
-      waitingListEnabled: false
+      waitingListEnabled: false,
     }
   }
   return {
@@ -226,7 +253,9 @@ function getInitData(this: TableConnector, response, gameType) {
   response.spectators && this.emit('tableChips', getTableChips(response.spectators.details))
   this.emit('waitListStatus', getWaitingList(response))
 
-  response.timerResponse && response.spectators && this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, gameType))
+  response.timerResponse &&
+    response.spectators &&
+    this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, gameType))
   response.spectators && response.spectators.dealerCards && this.emit('staticTableCards', { cards: allTableCards })
 
   dealCards.seatIndices.length && this.emit('dealCards', dealCards)
