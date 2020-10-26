@@ -42,7 +42,7 @@ import {
   PokerModalCommon,
   PokerModalGameTableStats,
   PokerModalMiniTourney,
-  PokerModalUserDetails,
+  PokerModalPlayerDetails,
   PokerModalRebuy,
   PokerModalSettings,
   PokerModalTheme,
@@ -113,7 +113,7 @@ export type RootParamList = {
   PokerModalCommon: undefined
   PokerModalGameTableStats: undefined
   PokerModalMiniTourney: undefined
-  PokerModalUserDetails: undefined
+  PokerModalPlayerDetails: undefined
   PokerModalRebuy: undefined
   PokerModalSettings: undefined
   PokerModalTheme: undefined
@@ -279,7 +279,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="PokerModalCommon" component={PokerModalCommon} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalGameTableStats" component={PokerModalGameTableStats} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalMiniTourney" component={PokerModalMiniTourney} options={mainScreenConfig}/>
-          <Stack.Screen name="PokerModalUserDetails" component={PokerModalUserDetails} options={mainScreenConfig}/>
+          <Stack.Screen name="PokerModalUserDetails" component={PokerModalPlayerDetails} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalRebuy" component={PokerModalRebuy} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalSettings" component={PokerModalSettings} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalTheme" component={PokerModalTheme} options={mainScreenConfig}/>

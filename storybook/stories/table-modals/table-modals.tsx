@@ -11,7 +11,7 @@ import {
   PokerModalCommon,
   PokerModalGameTableStats, PokerModalHandHistory,
   PokerModalMiniTourney,
-  PokerModalUserDetails,
+  PokerModalPlayerDetails,
   PokerModalPlayerAction,
   PokerModalPlayerAdvanceAction,
   PokerModalPlayerRaiseAction,
@@ -296,7 +296,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
     return (
       <View style={styles.ModalsContainer} pointerEvents={'box-none'}>
         <PokerModalHandHistory/>
-        <PokerModalUserDetails/>
+        <PokerModalPlayerDetails/>
         <PokerModalTopup/>
         <PokerModalBuyIn/>
         <PokerModalAddon visible={showAddonPopup} onCloseModal={() => setAddonPopup(false)}/>

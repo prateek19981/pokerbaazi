@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { CardView, SwipeModal } from '@components'
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { styles } from './poker-modal-user-details.styles'
+import { styles } from './poker-modal-player-details.styles'
 import { colors } from '@theme'
 
 interface NotesInputProps {
@@ -39,7 +39,7 @@ export const NotesInput = memo(
         inOutAnimation={'fade'}
         animationInDuration={75}
         animationOutDuration={75}
-        tag={'PokerModalUserDetails NotesInput'}
+        tag={'PokerModalPlayerDetails NotesInput'}
         avoidKeyboard={true}
       >
         <View style={styles.NotesInputContainer}>

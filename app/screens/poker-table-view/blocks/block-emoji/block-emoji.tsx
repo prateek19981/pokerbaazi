@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
 import { LottieView } from '@components'
-import Preset from '../../../poker-modal-user-details/poker-modal-user-details.presets'
+import Preset from '../../../poker-modal-player-details/poker-modal-player-details.presets'
 import { PlayerPoints } from '../../import/use-game-points'
 import { styles } from './block-emoji.styles'
 import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'

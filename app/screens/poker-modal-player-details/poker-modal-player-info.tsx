@@ -1,9 +1,9 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { IconAvatar, LottieView, SwipeModal } from '@components'
 import { FlatList, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { styles } from './poker-modal-user-details.styles'
+import { styles } from './poker-modal-player-details.styles'
 import { colors } from '@theme'
-import Preset from './poker-modal-user-details.presets'
+import Preset from './poker-modal-player-details.presets'
 import Progress from 'react-native-progress'
 
 const sunFlare = require('./assets/sun-flare.png')
@@ -239,7 +239,7 @@ export const PlayerInfo = memo(
         inOutAnimation={'fade'}
         animationInDuration={75}
         animationOutDuration={75}
-        tag={'PokerModalUserDetails PlayerInfo'}
+        tag={'PokerModalPlayerDetails PlayerInfo'}
       >
         <View style={styles.Container}>
           <View style={styles.UserDetailContainer}>

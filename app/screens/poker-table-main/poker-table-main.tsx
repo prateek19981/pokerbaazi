@@ -19,7 +19,7 @@ import { PokerGameTableChat } from '../poker-modal-chat/poker-table-chat'
 import { PokerModalBuyIn } from './../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
 import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-hand-history'
-import { PokerModalUserDetails } from '../poker-modal-user-details/poker-modal-user-details'
+import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-modal-player-details'
 
 import { PokerTableView } from './../poker-table-view/poker-table-view'
 import { PokerTableTabs } from './poker-table-tabs'
@@ -120,7 +120,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   //       <PokerModalTopup />{/* 135ms + 30ms */}
   //       <PokerGameTableChat/>{/* 135ms + 30ms */}
   //       <PokerModalHandHistory />{/* 135ms + 10ms */}
-  //       <PokerModalUserDetails />{/* 135ms + 1965ms */}
+  //       <PokerModalPlayerDetails />{/* 135ms + 1965ms */}
   //       <PokerGameTableChat/>
   //     </>
   //   )
@@ -180,7 +180,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       <PokerModalTopup />{/* 135ms + 30ms */}
       <PokerGameTableChat />{/* 135ms + 30ms */}
       <PokerModalHandHistory />{/* 135ms + 10ms */}
-      <PokerModalUserDetails />{/* 135ms + 1965ms */}
+      <PokerModalPlayerDetails />{/* 135ms + 1965ms */}
       <PokerGameTableChat />
 
     </View>
