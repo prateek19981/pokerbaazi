@@ -38,8 +38,8 @@ export const styles = StyleSheet.create({
 
   TimerContainer: {
     flexDirection: 'row',
-    width: 40,
-    height: 31,
+    width: 40 * Device.tableScale,
+    height: 31 * Device.tableScale,
     overflow: 'hidden',
     borderRadius: seatAvatarSize * Device.tableScale / 2,
     position: 'absolute',

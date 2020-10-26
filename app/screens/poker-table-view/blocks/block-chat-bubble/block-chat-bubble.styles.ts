@@ -56,7 +56,7 @@ export const styles = StyleSheet.create({
 
   MessageTextInput: {
     color: colors.palette.whiteFF,
-    fontSize: isIOS ? 7.5 : 7.5,
+    fontSize: isIOS ? 7.5 * Device.tableScale : 7.5 * Device.tableScale,
     backgroundColor: colors.palette.black,
     marginHorizontal: isIOS ? 4 : 5.3,
     paddingHorizontal: 0,

@@ -69,18 +69,23 @@ const ActionSheet = (props) => {
                   borderBottomLeftRadius: 12,
                   borderBottomRightRadius: 12,
                 },
+                index === actionSheetItems.length - 2 && {
+                  borderBottomWidth: 0,
+                  backgroundColor: colors.palette.black46,
+                  borderBottomLeftRadius: 12,
+                  borderBottomRightRadius: 12,
+                },
                 index === actionSheetItems.length - 1 && {
                   borderBottomWidth: 0,
                   justifyContent: 'center',
                   backgroundColor: colors.palette.black46,
                   marginTop: 8,
-                  paddingLeft: -20,
+                  paddingLeft: isOptions ? 20 : 20,
                   borderTopLeftRadius: 12,
                   borderTopRightRadius: 12,
                   borderBottomLeftRadius: 12,
                   borderBottomRightRadius: 12,
                 }]}
-              activeOpacity={1}
               key={index} onPress={ () => actionItem.onPress(index)}
             >
               <Text allowFontScaling={false} style={styles.ActionSheetText}>
