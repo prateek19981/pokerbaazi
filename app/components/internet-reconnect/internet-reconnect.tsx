@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { ActivityIndicator, Image, Text, View } from 'react-native'
+import { ActivityIndicator, Image, TextInput, View } from 'react-native'
 
 import { styles } from './internet-reconnect.styles'
 import { colors, Icon } from '@theme'
@@ -15,11 +15,21 @@ const LobbyReconnecting = forwardRef((props: LobbyReconnectingLoaderProps, ref) 
   const { message = 'Please wait...', onPress, onLoaderShow } = props
   const store = useStores()
   const swipeModalRef = useRef(null)
+  const messageRef = useRef(null)
+  const show = useRef((duration, text = message) => {
+    swipeModalRef.current.setAnimationDurationRef(duration)
+    messageRef.current.setNativeProps({ text })
+    swipeModalRef.current.show()
+  }).current
+
+  const hide = useRef((duration) => {
+    swipeModalRef.current.setAnimationDurationRef(duration)
+    swipeModalRef.current.hide()
+  }).current
 
   useImperativeHandle(ref, () => ({
-    show: swipeModalRef.current.show,
-    hide: swipeModalRef.current.hide,
-    setAnimationDuration: swipeModalRef.current.setAnimationDurationRef
+    show,
+    hide
   }))
 
   return (
@@ -39,7 +49,7 @@ const LobbyReconnecting = forwardRef((props: LobbyReconnectingLoaderProps, ref) 
           <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
         </View>
         <ActivityIndicator color={colors.palette.white} size={'large'}/>
-        <Text style={styles.LoadingText}>{message}</Text>
+        <TextInput ref={messageRef} editable={false} style={styles.LoadingText}/>
       </View>
     </SwipeModal>
   )

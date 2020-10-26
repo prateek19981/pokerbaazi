@@ -84,17 +84,15 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     const blockerVisible = (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
+    const duration = !store.PokerTables.hasOpenTables ? 0 : 200
+    const text = 'Initializing game table...'
     if (blockerVisible) {
       setTimeout(() => { setIsBlockerVisible(true) }, 0)
-      lobbyReconnectingLoaderRef.current.show()
+      lobbyReconnectingLoaderRef.current.show(duration, text)
     } else {
-      lobbyReconnectingLoaderRef.current.hide()
+      lobbyReconnectingLoaderRef.current.hide(duration)
     }
   }, [store.PokerTables.areAllTablesReady, forceShowBlocker])
-
-  useEffect(() => {
-    lobbyReconnectingLoaderRef.current.setAnimationDuration(!store.PokerTables.hasOpenTables ? 0 : 200)
-  }, [store.PokerTables.hasOpenTables])
 
   useEffect(() => {
     (async () => {
@@ -133,7 +131,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       <LobbyReconnectingLoader
         ref={lobbyReconnectingLoaderRef}
-        message={'Initializing game table...'}
         // onLoaderShow={() => store.PokerTables.setBlockerVisible(true)}
         // onPress={() => store.PokerTables.setBlockerVisible(false)}
       />
