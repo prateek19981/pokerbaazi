@@ -45,9 +45,56 @@ const authAppStateActions = self => {
     // NOTE: Following conditions for minimize/maximize has been checked
     // to work consistently across iOS/Android. Do not change.
 
+    // - Session is invalid
+    // - erase all state in AsyncStorage (except username/password)
+    // - not even check table socket connections
+    // - terminate any running game table socket connections
+    //
+    // - Session is valid (we have tables in MobX):
+    // - Check game table socket connections
+    // - We may or may not have sockets connected
+    // - Tables are not connected -> try to reconnect tables
+    // - Connected successfully
+    // - Could not connect -> same as if session is invalid
+    // - Tables were connected ->
+    //   - Connected successfully
+    // - initRequest/Response (Promise.all) + no animation
+    // - No need to re-render game tables
+    //
+    // * [SM] [PB-1467] Handle session and app open (Minimise/Maximise/App Opens) correctly
+    // + Back to lobby -> tab not working
+    // - Open without state
+    // - Open with state
+    // - Open after close
+    //
+    // - Minimize/maximize
+    // - Disconnect/reconnect
+    // - Live reload in DEV mode
+    // - Force reload in DEV mode
+    //
+    // - Application states
+    // - Navigation state (persists in AsyncStorage)
+    // - May contain open tables
+    // - User session info (sessionId + userId + isLoggedIn)
+    // - User session validity flag (whether session needs to re-validate - check)
+    // - Persisted username/password for easier login
+    // - Auto-open tables state (retrieve eith on successfull login or successfull session check)
+
     if (appState !== 'active' && nextAppState === 'active') {
+
+      // TODO: We're not clearing game table states after app is maximized.
+      // TODO: How do we use NavigationState persistence?
+
+      // FIXME: If session is not valid, we should redirect to login.
+      // If session re-validation fails, we should erase following states:
+      // - Navigation state in AsyncStorage, including open tables
+      // - User session info (sessionId + userId + isLoggedIn)
+      // - User session validity flag = true
       yield self.AuthDetails.check()
+
+      // FIXME: We're checking table connections even when session is invalid.
       yield self.PokerTables.checkTableConnections()
+
     }
 
     // Whenever user minimizes the app, we need to discard
