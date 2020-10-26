@@ -165,7 +165,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
           defaultSource={Device.isIOS ? divider : null}
           style={styles.Divider}
         />
-        <TextInput ref={balanceRef} style={styles.BadgeMoney}>0</TextInput>
+        <TextInput ref={balanceRef} style={styles.BadgeMoney} />
       </Animated.View>
       { labelsComponents }
       <AnimatedTouchableOpacity
@@ -282,7 +282,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     metadata.forEach((meta, seatId) => {
       status(null, seatId, 'none')
       meta.setName('')
-      meta.setBalance('00')
+      meta.setBalance(0)
     })
   }
 
