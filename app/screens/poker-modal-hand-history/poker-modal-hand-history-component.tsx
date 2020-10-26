@@ -37,17 +37,16 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
   const updateNewRecord = (newIndex) => {
     tabsRef[activeTabIndex.current].updateHandID(handsId.current[newIndex])
     headerHandIDTextRef.current.setNativeProps({ text: handsId.current[newIndex] })
-    footerRecordIndexRef.current.setNativeProps({ text: `${newIndex + 1} / ${handsId.current.length}` })
+    footerRecordIndexRef.current.setNativeProps({ text: `${handsId.current.length - newIndex} / ${handsId.current.length}` })
   }
 
   useEffect(() => {
     handStrengthDetailsRef.current = props.handStrengthDetails
     handsId.current = Object.keys(handStrengthDetailsRef.current)
-    currentHandIndex.current = handsId.current.length - 1
     updateNewRecord(currentHandIndex.current)
   }, [props.handStrengthDetails])
 
-  const goToNextHand = () => {
+  const goToPreviousHand = () => {
     if (currentHandIndex.current < handsId.current.length - 1) {
       const nextIndex = currentHandIndex.current + 1
       updateNewRecord(nextIndex)
@@ -55,7 +54,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
     }
   }
 
-  const goToPreviousHand = () => {
+  const goToNextHand = () => {
     if (currentHandIndex.current > 0) {
       const previousIndex = currentHandIndex.current - 1
       updateNewRecord(previousIndex)
