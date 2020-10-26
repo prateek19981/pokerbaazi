@@ -43,6 +43,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
   useEffect(() => {
     handStrengthDetailsRef.current = props.handStrengthDetails
     handsId.current = Object.keys(handStrengthDetailsRef.current)
+    currentHandIndex.current = handsId.current.length - 1
     updateNewRecord(currentHandIndex.current)
   }, [props.handStrengthDetails])
 
