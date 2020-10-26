@@ -1,14 +1,11 @@
 import * as util from '../../utils/util-functions'
 
-const getNumberOfCards = (gameType: number) => {
-  switch (gameType) {
-    case 1:
-      return 2
-    case 2:
-      return 4
-    default:
-      return 5
-  }
+function getNumberOfCards(res: any) {
+  if (!res.details) return 0
+
+  const details: any = Object.values(res.details)[0]
+  const cards: string = details.playersCards
+  return cards.split(',').length
 }
 
 const getSeatIndices = res => {
@@ -19,7 +16,8 @@ const getSeatIndices = res => {
       indices.push(Number(res.details[values].tableIndex))
     }
   }
-  return { seatIndices: indices, numberOfCards: getNumberOfCards(1) }
+
+  return { seatIndices: indices, numberOfCards: getNumberOfCards(res) }
 }
 
 function getInitData(response) {
