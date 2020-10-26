@@ -253,7 +253,9 @@ export const PokerTableChatModal = memo(forwardRef((props: PokerTableChatProps, 
         <SwipeModal
           isVisible={actionSheet}
           animationOffset={-500}
+          onBackdropPress={closeActionSheet}
           showHeader={false}
+          backdropColor={colors.palette.transparent}
           containerStyle={styles.ActionSheetContainer}
         >
           <ActionSheet
@@ -265,6 +267,8 @@ export const PokerTableChatModal = memo(forwardRef((props: PokerTableChatProps, 
         <SwipeModal
           isVisible={optionSheet}
           animationOffset={-500}
+          onBackdropPress={closeOptionSheet}
+          backdropColor={colors.palette.transparent}
           showHeader={false}
           containerStyle={styles.ActionSheetContainer}
         >

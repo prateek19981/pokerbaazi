@@ -185,3 +185,14 @@ export const getBetChips = res => {
     balance: res.tempBetBalance,
   }
 }
+
+export const getNumberOfCards = (gameId: number) => {
+  switch (gameId) {
+    case 2:
+      return 4
+    case 17:
+      return 5
+    default:
+      return 2
+  }
+}
