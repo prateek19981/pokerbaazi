@@ -281,8 +281,8 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const reset = () => {
     metadata.forEach((meta, seatId) => {
       status(null, seatId, 'none')
-      meta.setName('')
-      meta.setBalance(0)
+      // meta.setName('')
+      // meta.setBalance(0)
     })
   }
 
