@@ -369,7 +369,7 @@ export const RangeSlider = React.memo(
 
     useEffect(() => {
       setValue(value)
-    }, [animatedRangeMinX, animatedRangeMinY, horizontal, value, pointToValueRatio.current])
+    }, [animatedRangeMinX, animatedRangeMinY, horizontal, value])
 
     useEffect(() => {
       setSliderRange(sliderMin, sliderMax)

@@ -36,7 +36,8 @@ function getInitData(response) {
   }
 
   res.isPlaying = true
-  res.postBlindStatus = getPostBlindStatus(response)
+
+  if (response.autoPostBB || response.autoPostBB === 0) { (res.postBlindStatus = getPostBlindStatus(response)) }
 
   return res
 }

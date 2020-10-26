@@ -20,7 +20,6 @@ export const RESET_GAME_TABLE = 'resetGameTable'
 export const SEAT_INFO = 'seatInfo'
 export const CANCEL_RESERVED_SEAT = 'cancelReservedSeat'
 export const SIT_OUT_ACTION = 'sitOutAction'
-export const POST_BLIND_STATUS = 'postBlindStatus'
 export const RESERVED_TIMER_ACTION = 'reservedTimerAction'
 export const WAIT_LIST_STATUS = 'waitListStatus'
 
@@ -46,6 +45,5 @@ export const events = [
   CANCEL_RESERVED_SEAT,
   SIT_OUT_ACTION,
   RESERVED_TIMER_ACTION,
-  POST_BLIND_STATUS,
   WAIT_LIST_STATUS
 ]

@@ -7,7 +7,6 @@ const getTableJoinInfo = response => {
     seatId: response.tableIndex,
     isSeated: true,
     ritCheckBox: response.ritCheckBox,
-    postBlindStatus: !!response.autoPostBB,
   }
 }
 

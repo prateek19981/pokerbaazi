@@ -37,7 +37,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
   const updateNewRecord = (newIndex) => {
     tabsRef[activeTabIndex.current].updateHandID(handsId.current[newIndex])
     headerHandIDTextRef.current.setNativeProps({ text: handsId.current[newIndex] })
-    footerRecordIndexRef.current.setNativeProps({ text: `${newIndex + 1} / ${handsId.current.length}` })
+    footerRecordIndexRef.current.setNativeProps({ text: `${handsId.current.length - newIndex} / ${handsId.current.length}` })
   }
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
     updateNewRecord(currentHandIndex.current)
   }, [props.handStrengthDetails])
 
-  const goToNextHand = () => {
+  const goToPreviousHand = () => {
     if (currentHandIndex.current < handsId.current.length - 1) {
       const nextIndex = currentHandIndex.current + 1
       updateNewRecord(nextIndex)
@@ -54,7 +54,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
     }
   }
 
-  const goToPreviousHand = () => {
+  const goToNextHand = () => {
     if (currentHandIndex.current > 0) {
       const previousIndex = currentHandIndex.current - 1
       updateNewRecord(previousIndex)
@@ -84,7 +84,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
       onModalHide={() => {
         store.PokerModals.setShowHandHistory(false)
       }}
-      animationOffset={100}
+      animationOffset={-100}
       slideDirection={'left'}
       showHeader={false}
       containerStyle={styles.ModalContainer}

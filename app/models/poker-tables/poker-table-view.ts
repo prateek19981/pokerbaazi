@@ -75,7 +75,7 @@ const pokerTableViewActions = self => {
     self.seatInfoDataList = seatInfoDataList
   }
   const setPostBlindStatus = data => {
-    if (data.seatId === self.seatId && Object.entries(self.seatInfoDataList).length > 1) {
+    if (data.seatId === self.seatId && Object.entries(self.seatInfoDataList).length > 2 && self.lobbyId === 1) {
       self.postBlindStatus = data.postBlindStatus
     }
   }
@@ -436,10 +436,6 @@ const pokerTableViewActions = self => {
   const getShouldQueueEvents = () => {
     return self.shouldQueueEvents
   }
-
-  // const setPostBlindStatus = (status: boolean) => {
-  //   self.postBlindStatus = status
-  // }
 
   return {
     initialize,

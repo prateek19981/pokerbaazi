@@ -2,8 +2,6 @@ import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo
 import { Animated, Text, TextInput, View } from 'react-native'
 import { Device } from '@utils'
 import { styles } from './block-chat-bubble.styles'
-import { colors } from '@theme'
-import { PlayerPoints } from '../../import/use-game-points'
 import { BlockChatBubbleProps } from './block-chat-bubble.props'
 
 export const ChatBubble: React.FunctionComponent<any> = memo(
