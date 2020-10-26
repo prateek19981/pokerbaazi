@@ -420,7 +420,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   return (
     <>
       {metadata.map((meta, key) => {
- 
+
         return (
           <PlayerBadge
             key={key}
