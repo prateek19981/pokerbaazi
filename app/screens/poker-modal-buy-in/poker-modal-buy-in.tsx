@@ -91,7 +91,6 @@ const PokerModalBuyInInternal: Component = observer(() => {
     }
   }, [isVisible, isLoading.current, reserveTimer])
 
-  // console.log('isVisible', store.PokerModals.showBuyIn.isVisible)
   return (
     <PokerModalBuyInComponent
       ref={buyInModalRef}

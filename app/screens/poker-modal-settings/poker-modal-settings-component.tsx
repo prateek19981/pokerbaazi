@@ -26,6 +26,7 @@ const initialPostFlops = [
   { label: '50%', value: 50, isSelected: false },
   { label: '75%', value: 75, isSelected: false },
 ]
+
 interface PokerModalSettingsProps {}
 
 export const PokerModalSettingsComponent = memo(
