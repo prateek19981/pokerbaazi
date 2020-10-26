@@ -272,7 +272,8 @@ export const useGameEvents = (table, blocks, points) => {
       }
 
       case 'staticTableCards': {
-        blocks.openCards.current && blocks.openCards.current.open(0, params.cards)
+        console.log('staticTableCards')
+        blocks.openCards.current && blocks.openCards.current.open(null, params.cards)
         break
       }
 
@@ -284,7 +285,7 @@ export const useGameEvents = (table, blocks, points) => {
           else if (numberOfCards === 4) play('turn')
           else if (numberOfCards >= 0) play('flop')
 
-          blocks.openCards.current.open(0, params.cards)
+          blocks.openCards.current.open(time, params.cards)
         }
         // blocks.openCards.current && blocks.openCards.current.open(0, params.cards)
         break

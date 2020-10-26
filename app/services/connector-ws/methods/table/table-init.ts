@@ -227,7 +227,7 @@ function getInitData(this: TableConnector, response, gameType) {
   this.emit('waitListStatus', getWaitingList(response))
 
   response.timerResponse && response.spectators && this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, gameType))
-  response.spectator && response.spectators.dealerCards && this.emit('staticTableCards', { cards: allTableCards })
+  response.spectators && response.spectators.dealerCards && this.emit('staticTableCards', { cards: allTableCards })
 
   dealCards.seatIndices.length && this.emit('dealCards', dealCards)
 
