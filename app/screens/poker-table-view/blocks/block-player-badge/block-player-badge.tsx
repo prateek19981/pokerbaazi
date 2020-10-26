@@ -24,7 +24,7 @@ const getBalance = user => {
       return convertNumberToCommasKLC(user.balance)
     }
   } else {
-    return 0
+    return '0'
   }
 }
 
@@ -213,7 +213,14 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const nameRef = { current: null }
     const balanceRef = { current: null }
 
-    return { point, visible, statusName: 'none', status, nameRef, balanceRef }
+    const setName = (name?: string) => {
+      nameRef.current && nameRef.current.setNativeProps({ text: `${name || ''}` })
+    }
+    const setBalance = (balance?: string) => {
+      balanceRef.current && balanceRef.current.setNativeProps({ text: `${balance || '0'}` })
+    }
+
+    return { point, visible, statusName: 'none', status, nameRef, balanceRef, setName, setBalance }
   }), [points])
 
   const turns = ['call', 'fold', 'raise', 'allin', 'check']
@@ -274,8 +281,8 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const reset = () => {
     metadata.forEach((meta, seatId) => {
       status(null, seatId, 'none')
-      meta.nameRef.current && meta.nameRef.current.setNativeProps('')
-      meta.balanceRef.current && meta.balanceRef.current.setNativeProps('0')
+      meta.setName('')
+      meta.setBalance('00')
     })
   }
 
@@ -335,8 +342,8 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const meta = metadata[user.seatId]
     if (meta) {
       status(time, user.seatId, user.caption)
-      meta.nameRef.current && meta.nameRef.current.setNativeProps(user.userName || '')
-      meta.balanceRef.current && meta.balanceRef.current.setNativeProps(getBalance(user))
+      meta.setName(user.userName)
+      meta.setBalance(getBalance(user))
 
       if (time < DURATION_SHOW) {
         onShowAnimationStart && onShowAnimationStart()
@@ -363,10 +370,8 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     userList.forEach(user => {
       const meta = metadata[user.seatId]
       if (meta) {
-        meta.nameRef.current && meta.nameRef.current.setNativeProps(user.userName || '')
-        meta.balanceRef.current && meta.balanceRef.current.setNativeProps(
-          getBalance({ ...user, isSelectedBB, bigBlind })
-        )
+        meta.setName(user.userName)
+        meta.setBalance(getBalance({ ...user, isSelectedBB, bigBlind }))
         status(null, user.seatId, user.caption)
         meta.visible.setValue(1)
       }
@@ -394,9 +399,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const balance = (amounts = [], isSelectedBB, bigBlind) => {
     amounts.forEach(({ seatId, balance }) => {
       const meta = metadata[seatId]
-      meta && meta.balanceRef.current && meta.balanceRef.current.setNativeProps(
-        getBalance({ balance, isSelectedBB, bigBlind })
-      )
+      meta && meta.setBalance(getBalance({ balance, isSelectedBB, bigBlind }))
     })
   }
 
@@ -417,7 +420,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   return (
     <>
       {metadata.map((meta, key) => {
-        const user = users[key]
+ 
         return (
           <PlayerBadge
             key={key}
