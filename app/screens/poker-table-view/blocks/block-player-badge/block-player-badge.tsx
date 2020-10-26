@@ -278,15 +278,10 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const reset = () => {
-    metadata.forEach((meta, seatId) => {
-      status(null, seatId, 'none')
-      // meta.setName('')
-      // meta.setBalance(0)
-    })
-  }
-
   const clean = (time) => {
+    const cleanStatus = () => {
+      metadata.forEach((_, seatId) => status(null, seatId, 'none'))
+    }
     if (time < DURATION_CLEAN) {
       animationRequests.create('hide', () => {
         const start = 1 - (time / DURATION_CLEAN)
@@ -297,13 +292,13 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
           useNativeDriver: true,
           easing: Easing.linear,
         }).start(() => {
-          reset()
+          cleanStatus()
           animationRequests.clear('clean')
           onHideAnimationEnd && onHideAnimationEnd()
         })
       })
     } else {
-      reset()
+      cleanStatus()
     }
   }
 
