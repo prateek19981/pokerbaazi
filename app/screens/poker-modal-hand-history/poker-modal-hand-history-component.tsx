@@ -84,7 +84,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
       onModalHide={() => {
         store.PokerModals.setShowHandHistory(false)
       }}
-      animationOffset={100}
+      animationOffset={-100}
       slideDirection={'left'}
       showHeader={false}
       containerStyle={styles.ModalContainer}
