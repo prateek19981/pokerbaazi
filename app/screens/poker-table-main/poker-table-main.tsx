@@ -134,6 +134,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       <LobbyReconnectingLoader
         ref={lobbyReconnectingLoaderRef}
         message={'Initializing game table...'}
+        onLoaderShow={() => console.log('onLoaderShow')}
         // onLoaderShow={() => store.PokerTables.setBlockerVisible(true)}
         // onPress={() => store.PokerTables.setBlockerVisible(false)}
       />

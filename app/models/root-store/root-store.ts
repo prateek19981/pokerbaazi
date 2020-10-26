@@ -80,6 +80,11 @@ const authAppStateActions = self => {
     // - Persisted username/password for easier login
     // - Auto-open tables state (retrieve eith on successfull login or successfull session check)
 
+    // If disconnect/reconnect happens -> same scenario as with min/max the app
+    // If user force-closes the app, we forcefully invalidate his session
+
+    // Everytime user opens the app, we show login
+
     if (appState !== 'active' && nextAppState === 'active') {
 
       // TODO: We're not clearing game table states after app is maximized.
