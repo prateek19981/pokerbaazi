@@ -384,13 +384,17 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     }).current
 
     const resetChips = () => {
-      metadata.chips.forEach(meta => meta.move.setValue(0))
+      metadata.chips.forEach(meta => {
+        meta.move.setValue(0)
+        meta.setAmount(0)
+      })
     }
 
     const resetPots = () => {
       metadata.movePots.setValue(0)
       metadata.pots.forEach((meta, i) => {
-        meta.visible.setValue(i === 0 ? potsSteps.ACTIVE : potsSteps.HIDDEN)
+        meta.visible.setValue(0)
+        meta.setAmount(0)
       })
       metadata.wins.move.setValue(0)
       metadata.wins.chips.forEach((meta, i) => {
@@ -584,9 +588,12 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       newPots.forEach((amount, index) => {
         const meta = metadata.pots[index]
         const update = () => {
-          meta.setAmount(amount)
-          meta.visible.setValue(index === 0 ? potsSteps.ACTIVE : potsSteps.HIDDEN)
+          if (amount > 0) {
+            meta.setAmount(amount)
+            meta.visible.setValue(index === 0 ? potsSteps.ACTIVE : potsSteps.HIDDEN)
+          }
         }
+
         if (!isNumber(potsAmounts.current[index])) {
           update()
           currentAnimatedPots.create.push(meta.visible)
