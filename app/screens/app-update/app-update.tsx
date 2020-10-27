@@ -35,6 +35,11 @@ export const update = new Updater({
 export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const player = useRef(null)
 
+  // TODO: Only use ONE animated variable to control all animations:
+  //  - Intro video play and fade out
+  //  - Splash screen logo fade out
+  //  - App update animation
+
   // Fade out video after playing.
   const introVideoFadeValue = useRef(new Animated.Value(1)).current
 
@@ -46,7 +51,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
 
   const [loaded, setLoaded] = useState(false)
   const [remove, setRemove] = useState(false)
-  const [info, setInfo] = useState<any>(null)
+  const [info, setUpdateInfo] = useState<any>(null)
   const [progress, setProgress] = useState<number>(0)
 
   const isUpdates = !!info
@@ -107,7 +112,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
     })
   }, [introImageFadeValue, props])
 
-  const startFadeIn = useCallback(async () => {
+  const startUpdateMovie = useCallback(async () => {
     introImageFadeValue.setValue(0)
     Animated.timing(appUpdateMovieValue, {
       toValue: 2,
@@ -163,11 +168,11 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
 
   const checkForUpdate = useCallback(async () => {
     try {
-      const info = await update.checkForUpdate()
+      const updateInfo = !config.IS_DEV ? await update.checkForUpdate() : null
       try { await SplashScreen.hideAsync() } catch (e) {}
-      if (info) {
-        setInfo(info)
-        startFadeIn()
+      if (updateInfo) {
+        setUpdateInfo(updateInfo)
+        startUpdateMovie()
       } else {
         if (props.shouldPlayIntroVideo) {
           playIntroVideo()
@@ -179,7 +184,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
       // skip this screen if err ?
       console.error('err', err)
     }
-  }, [startFadeIn, playIntroVideo])
+  }, [startUpdateMovie, playIntroVideo])
 
   useEffect(() => {
     loaded && checkForUpdate()
