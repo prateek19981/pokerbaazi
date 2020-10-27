@@ -16,7 +16,7 @@ export const useGameEvents = (table, blocks, points) => {
         if (appState.current === "active")
           table.shouldPlaySounds && AudioPlayer.playSound(sound)
       } catch (ex) {
-
+        console.log("app is in background")
       }
     }, timeout)
   }, [table])
