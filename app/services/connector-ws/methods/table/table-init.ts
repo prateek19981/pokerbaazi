@@ -24,17 +24,6 @@ const getPotInfo = res => {
   return { isInitial: true, potAmountList: [...nonRitPots, ...ritPots] }
 }
 
-const getNumberOfCards = (gameType: number) => {
-  switch (gameType) {
-    case 1:
-      return 2
-    case 2:
-      return 4
-    default:
-      return 5
-  }
-}
-
 /**
  *
  * Here status = 0 means no postBlind button, 1 means postBlind button is visible and unchecked and 2 means postBlind button is visible and checked.
@@ -98,7 +87,7 @@ const gameInitData = response => {
   return res
 }
 
-const getRoomSpecs = (response, gameType) => {
+const getRoomSpecs = (response) => {
   if (!response) return {}
   // res.ante = response.ante
   // res.rake = response.rake
@@ -109,7 +98,7 @@ const getRoomSpecs = (response, gameType) => {
       ritCheckBox: response.ritCheckBox,
       playerHandTime: response.playerHandTime,
       antiBankingTime: response.antiBankingTime,
-      numberOfCards: getNumberOfCards(gameType),
+      numberOfCards: util.getNumberOfCards(response.gameId),
     },
   }
 }
@@ -123,7 +112,7 @@ const getThemeEngineObject = response => {
   return { themeEngineDetails: res }
 }
 
-const getStaticBackCards = (res, gameType) => {
+const getStaticBackCards = (res, gameId) => {
   if (!res) return {}
 
   const backCards = []
@@ -133,7 +122,7 @@ const getStaticBackCards = (res, gameType) => {
       backCards.push(Number(res[value].tableIndex))
     }
   }
-  return { seatIndices: backCards, numberOfCards: getNumberOfCards(gameType) }
+  return { seatIndices: backCards, numberOfCards: util.getNumberOfCards(gameId) }
 }
 
 const getTableChips = res => {
@@ -151,7 +140,7 @@ const getTableChips = res => {
   return chipsInfo
 }
 
-const getDealCards = (res, gameType) => {
+const getDealCards = (res) => {
   const dealCards = {
     isInitial: true,
     userCards: [],
@@ -163,7 +152,7 @@ const getDealCards = (res, gameType) => {
   if (res) {
     dealCards.userCards = util.splitCardsUtil(res.playerCards)
     dealCards.currentUserSeatId = res.tableIndex
-    dealCards.numberOfCards = getNumberOfCards(gameType)
+    dealCards.numberOfCards = util.getNumberOfCards(res.gameId)
 
     if (res.spectators && res.spectators.details) {
       Object.values(res.spectators.details).forEach((user: any) => {
@@ -173,6 +162,7 @@ const getDealCards = (res, gameType) => {
       })
     }
   }
+
   return dealCards
 }
 
@@ -242,28 +232,27 @@ function getInitData(this: TableConnector, response, gameType) {
   const nonRitTableCards = (response.timerResponse && util.splitCardsUtil(response.timerResponse.dealerCards)) || []
   const allTableCards = ritTableCards.concat(nonRitTableCards)
 
-  const dealCards = getDealCards(response, gameType)
+  const dealCards = getDealCards(response)
 
   this.emit('seatInfo', util.getSeatInfo(response.spectators))
-  this.emit('roomSpecs', getRoomSpecs(response, gameType))
+  this.emit('roomSpecs', getRoomSpecs(response))
   this.emit('themeEngine', getThemeEngineObject(response.themeEngineObject))
   this.emit('gameInitData', gameInitData(response))
   this.emit('potInfo', getPotInfo(response))
   this.emit('totalPotInfo', util.getTotalPotInfo(response))
-  response.spectators && this.emit('tableChips', getTableChips(response.spectators.details))
   this.emit('waitListStatus', getWaitingList(response))
 
-  response.timerResponse &&
-    response.spectators &&
-    this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, gameType))
-  response.spectators && response.spectators.dealerCards && this.emit('staticTableCards', { cards: allTableCards })
+  response.spectators && this.emit('tableChips', getTableChips(response.spectators.details))
 
+  response.timerResponse && response.spectators && this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, response.gameId))
+  response.spectators && response.spectators.dealerCards && this.emit('staticTableCards', { cards: allTableCards })
   dealCards.seatIndices.length && this.emit('dealCards', dealCards)
 
   response.playerInGame && this.emit('playerStateChange', playerState)
   response.timerResponse && this.emit('showSpinner', getRemainingTime(response.timerResponse))
 
   response.sitOutCheckBox && this.emit('sitOutDetails', getSitOutDetails(response.sitOutCheckBox))
+
   return true
 }
 
