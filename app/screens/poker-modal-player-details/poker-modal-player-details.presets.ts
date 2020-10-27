@@ -16,7 +16,6 @@ import Fox15 from './assets/emojis/fox-15.json'
 import Fox16 from './assets/emojis/fox-16.json'
 import foxImage from './assets/gun-fox.png'
 
-
 export default {
   lottie: [
     {
