@@ -119,7 +119,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
               <View style={styles.StakeContainer} >
                 <Text style={styles.IdText}>
                   <Text style={styles.StakeText}>Stakes </Text>
-                  {`(${props.smallBlind}/${props.bigBlind} NLH)`}
+                  {`(${props.smallBlind}/${props.bigBlind} ${props.gameVariant})`}
                 </Text>
               </View>
               <View style={styles.IdContainer}>
