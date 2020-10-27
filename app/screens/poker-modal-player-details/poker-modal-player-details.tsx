@@ -67,7 +67,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
       playerInfoModalRef.current && playerInfoModalRef.current.show()
       notesInputModalRef.current && notesInputModalRef.current.hide()
       editNotesEnabled.current = false
-      Preset.lottie.forEach((lottie, index) => lottiesRef[index].play())
+      // Preset.lottie.forEach((lottie, index) => lottiesRef[index].play())
     }
   }).current
 
