@@ -11,9 +11,8 @@ export const styles = StyleSheet.create({
   },
   ButtonContainer: {
     alignItems: 'center',
-    marginHorizontal: 5 * Device.tableScale,
   },
   Button: {
-    width: 150 * Device.tableScale
+    width: 150 * Device.tableScale,
   }
 })
