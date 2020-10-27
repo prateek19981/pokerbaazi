@@ -168,7 +168,7 @@ export const PokerModalTopupComponent = memo(
                 <Image source={chips} />
                 <Text style={styles.Title}>
                   {smallBlind}/{bigBlind}
-                  (gameVariant)
+                  ({gameVariant})
                 </Text>
               </View>
             </View>
