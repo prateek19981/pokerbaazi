@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef, useState } from 'react'
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './hand-detail.style'
 import { IconCard } from '@components'
 import { colors } from '@theme'
@@ -55,19 +55,30 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
   const [handID, setHandID] = useState('')
   let { roundDetails = {}, communityCards = [] } = props.handStrengthDetailsRef.current?.[handID] || {}
   roundDetails = Object.entries(roundDetails)
-
+  const noRecordAvailable = useRef(null)
   const updateHandID = useRef((id) => {
     setHandID(id)
   }).current
 
+  const setNoRecordAvailable = (bool) => {
+    noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' })
+  }
+
+
   useImperativeHandle(ref, () => ({
     updateHandID,
-    currentHandID: handID
+    currentHandID: handID,
+    setNoRecordAvailable
   }))
 
   return (
-    <ScrollView style={styles.ScrollView} >
+    <ScrollView style={styles.ScrollView} contentContainerStyle={styles.ScrollContentContainer}>
       <View style={styles.Container}>
+        <View ref={noRecordAvailable} style={[styles.Center, { display: 'none' }]}>
+          <Text style={styles.NoHandText}>
+            No Hand Detail Available.
+          </Text>
+        </View>
         {roundDetails.map(([roundName, roundInfo], index) => {
           if (!roundInfo || roundInfo.length === 0) return null
           return (

@@ -6,6 +6,16 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black18,
   } as ViewStyle,
 
+  ScrollContentContainer: {
+    flex: 1
+  } as ViewStyle,
+
+  Center: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
   Container: {
     flex: 1,
     backgroundColor: colors.palette.black18,
@@ -77,6 +87,13 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center'
   } as ViewStyle,
+
+  NoHandText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.white
+  } as TextStyle,
 
   ItemText: {
     fontFamily: fonts.regular,

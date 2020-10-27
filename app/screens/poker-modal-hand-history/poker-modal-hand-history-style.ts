@@ -11,6 +11,16 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black1C,
   } as ViewStyle,
 
+  AbsoluteCenter: {
+    position: 'absolute',
+    top: 0,
+    bottom: 40,
+    right: 0,
+    left: 0,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
   Container: {
     height: '100%',
     backgroundColor: colors.palette.black18,
