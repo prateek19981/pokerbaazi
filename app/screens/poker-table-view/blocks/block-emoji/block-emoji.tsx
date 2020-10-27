@@ -9,7 +9,7 @@ import config from '@config'
 
 const Emoji = memo(
   forwardRef((props: EmojiProps, ref: any) => {
-    const { point, emojiRef, lottieRef, hide, index } = props
+    const { point, emojiAnimatedContainerRef, emojiContainerRef, lottieRef, hide, index } = props
 
     const [emojiSource, setEmojiSource] = useState(Preset.lottie[0].source)
 
@@ -30,10 +30,10 @@ const Emoji = memo(
     useImperativeHandle(ref, () => ({ setEmojiId }))
 
     return (
-      <Animated.View style={[styles.AnimatedContainer, { transform: anim.transform }]}>
+      <Animated.View ref={ref => { emojiAnimatedContainerRef[index] = ref }} style={[styles.AnimatedContainer, { transform: anim.transform }]}>
         <View
           ref={ref => {
-            emojiRef[index] = ref
+            emojiContainerRef[index] = ref
           }}
           style={styles.Container}
         >
@@ -55,16 +55,19 @@ const Emoji = memo(
 export const BlockEmoji: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockEmojiProps, ref: Ref<BlockEmojiRef>) => {
     const { points } = props
+    const emojiAnimatedContainerRef = useRef<Array<any>>([]).current
     const emojiContainerRef = useRef<Array<any>>([]).current
     const emojiComponentRef = useRef<any>([]).current
     const lottieRef = useRef([]).current
 
     const hide = useRef(seatId => {
+      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'none' })
       emojiContainerRef[seatId] && emojiContainerRef[seatId].setNativeProps({ display: 'none' })
       lottieRef[seatId] && lottieRef[seatId].pause()
     }).current
 
     const show = useRef((seatId: number, emojiId: number) => {
+      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'flex' })
       emojiContainerRef[seatId] && emojiContainerRef[seatId].setNativeProps({ display: 'flex' })
       emojiComponentRef[seatId] && emojiComponentRef[seatId].setEmojiId(emojiId)
       lottieRef[seatId] && lottieRef[seatId].play()
@@ -84,7 +87,8 @@ export const BlockEmoji: React.FunctionComponent<any> = memo(
             }}
             key={`player-emoji-${key}`}
             point={point}
-            emojiRef={emojiContainerRef}
+            emojiAnimatedContainerRef={emojiAnimatedContainerRef}
+            emojiContainerRef={emojiContainerRef}
             lottieRef={lottieRef}
             hide={hide}
             index={key}
