@@ -184,8 +184,15 @@ export const PokerModalBuyInComponent = memo(
 
     const onPressBuyIn = async () => {
       try {
-        await joinGame(+buyInData.sliderContent, buyInData.itemsList[1].isActive)
-        resetTimer()
+        console.log('slider content', buyInData.minBuyIn)
+
+        if (+buyInData.sliderContent ! > buyInData.maxBuyIn && +buyInData.sliderContent ! < buyInData.minBuyIn) {
+          await joinGame(+buyInData.sliderContent, buyInData.itemsList[1].isActive)
+          resetTimer()
+        }
+        else {
+          console.error("Please input a value in range")
+        }
       } catch (error) {
         console.error('Error at joinPlayerHandler: ', error)
       }
