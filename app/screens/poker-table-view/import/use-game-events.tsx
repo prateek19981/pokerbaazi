@@ -1,17 +1,44 @@
-import { useCallback, useRef } from 'react'
+import { useCallback, useRef, useState, useEffect } from 'react'
 import { AudioPlayer } from '@utils'
 import { useStores } from '@models'
+import { AppState } from 'react-native'
 
 export const useGameEvents = (table, blocks, points) => {
 
   const timerRef = useRef(null)
   const store = useStores()
+  const appState = useRef(AppState.currentState)
+  const [appStateVisible, setAppStateVisible] = useState(appState.current)
 
   const play = useCallback((sound: string, timeout = 0) => {
     return setTimeout(() => {
-      table.shouldPlaySounds && AudioPlayer.playSound(sound).catch()
+      try {
+        if (appState.current === "active")
+          table.shouldPlaySounds && AudioPlayer.playSound(sound)
+      } catch (ex) {
+
+      }
     }, timeout)
   }, [table])
+
+  const handleAppStateChange = (nextAppState) => {
+    if (
+      appState.current.match(/inactive|background/) &&
+      nextAppState === "active"
+    ) {
+    }
+
+    appState.current = nextAppState
+    setAppStateVisible(appState.current)
+  }
+
+  useEffect(() => {
+    AppState.addEventListener("change", handleAppStateChange)
+
+    return () => {
+      AppState.removeEventListener("change", handleAppStateChange)
+    }
+  }, [])
 
   const isSelectedBB = async () => {
     const data = await store.PokerModals.getPokerTableSettings.loadTableSettings()
