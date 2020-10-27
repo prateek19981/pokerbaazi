@@ -11,6 +11,7 @@ export const styles = {
     left: Device.tableWidth / 2 - seatEmojiRadius / 2,
     height: seatEmojiRadius,
     width: seatEmojiRadius,
+    display: 'none',
   } as ViewStyle,
 
   Container: {

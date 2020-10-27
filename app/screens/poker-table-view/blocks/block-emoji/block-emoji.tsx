@@ -5,6 +5,7 @@ import Preset from '../../../poker-modal-player-details/poker-modal-player-detai
 import { PlayerPoints } from '../../import/use-game-points'
 import { styles } from './block-emoji.styles'
 import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
+import config from '@config'
 
 const Emoji = memo(
   forwardRef((props: EmojiProps, ref: any) => {
@@ -58,15 +59,18 @@ export const BlockEmoji: React.FunctionComponent<any> = memo(
     const emojiComponentRef = useRef<any>([]).current
     const lottieRef = useRef([]).current
 
+    const hide = useRef(seatId => {
+      emojiContainerRef[seatId] && emojiContainerRef[seatId].setNativeProps({ display: 'none' })
+      lottieRef[seatId] && lottieRef[seatId].pause()
+    }).current
+
     const show = useRef((seatId: number, emojiId: number) => {
       emojiContainerRef[seatId] && emojiContainerRef[seatId].setNativeProps({ display: 'flex' })
       emojiComponentRef[seatId] && emojiComponentRef[seatId].setEmojiId(emojiId)
       lottieRef[seatId] && lottieRef[seatId].play()
-    }).current
-
-    const hide = useRef(index => {
-      emojiContainerRef[index] && emojiContainerRef[index].setNativeProps({ display: 'none' })
-      lottieRef[index] && lottieRef[index].pause()
+      config.IS_DEV && setTimeout(() => {
+        hide(seatId)
+      }, 2000)
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide }))
