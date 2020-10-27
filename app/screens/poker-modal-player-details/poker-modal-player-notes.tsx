@@ -44,19 +44,19 @@ export const NotesInput = memo(
       >
         <View style={styles.NotesInputContainer}>
           <View style={styles.NotesHeader}>
-            <TextInput ref={userNameRef} style={styles.UserDetailText} />
+            <TextInput ref={userNameRef} style={styles.UserDetailText} editable={false} pointerEvents={'none'}/>
           </View>
 
           <TouchableOpacity activeOpacity={1} style={styles.NotesTextInput}>
             <TextInput
               ref={playerNoteRef}
               multiline={true}
-              // autoFocus={true}
               maxLength={250}
               placeholder={'Type here for player notes'}
               style={styles.Input}
               placeholderTextColor={colors.palette.grey83}
               onChangeText={setPlayerNote}
+              underlineColorAndroid={null}
             />
           </TouchableOpacity>
 

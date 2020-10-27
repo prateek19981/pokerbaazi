@@ -41,34 +41,38 @@ export interface LottieProps {
   onAnimationFinish?: (isCancelled: boolean) => void
   onLayout?: (event: LayoutChangeEvent) => void
   colorFilters?: Array<ColorFilter>
-  testID?: string,
+  testID?: string
   ref?: any
 }
 
-export const LottieView: React.FunctionComponent<LottieProps> = forwardRef(
-  (props, ref) => {
-    const lottieRef = useRef(null)
+export const LottieView: React.FunctionComponent<LottieProps> = forwardRef((props, ref) => {
+  const lottieRef = useRef(null)
 
-    const getAction = useCallback((actionName) => () => {
+  const getAction = useCallback(
+    actionName => () => {
       if (lottieRef.current && lottieRef.current[actionName]) {
         lottieRef.current[actionName]()
       }
-    }, [])
+    },
+    [],
+  )
 
-    useImperativeHandle(ref, () => ({
-      play: getAction('play'),
-      reset: getAction('reset'),
-      pause: getAction('pause'),
-      resume: getAction('resume'),
-    }), [getAction])
+  useImperativeHandle(ref, () => ({
+    play: getAction('play'),
+    reset: getAction('reset'),
+    pause: getAction('pause'),
+    resume: getAction('resume'),
+  }), [getAction])
 
-    // return !config.IS_DEV ? (
-    //   <View style={props.style}>
-    //     <Image style={{ width: '100%', height: '100%' }} source={stub}/>
-    //   </View>
-    // ) : (
-    //
-    // )
+  // The Lottie SDK is currently considered to be under Expo's "DangerZone" because it's implementation is still in Alpha.
+  // Importing Lottie 3 files causes the previewer to crash without a visible error, because Expo relies on lottie-react-native v2.
+
+  return config.IS_DEV ? (
+    <View style={props.style}>
+      <Image style={{ width: '100%', height: '100%' }} source={stub} />
+    </View>
+  ) : (
     // @ts-ignore
-    return <RealLottieView {...props} ref={lottieRef} />
-  })
+    <RealLottieView {...props} ref={lottieRef} />
+  )
+})
