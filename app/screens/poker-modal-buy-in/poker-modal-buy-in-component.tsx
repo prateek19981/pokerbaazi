@@ -59,7 +59,6 @@ export const PokerModalBuyInComponent = memo(
     const balanceTextRef = useRef<TextInput>(null)
 
     const sliderRef = useRef(null)
-    const maxBuyInRef = useRef(null)
 
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
@@ -74,10 +73,6 @@ export const PokerModalBuyInComponent = memo(
 
     const setBuyInInput = useRef(value => {
       inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
-    }).current
-
-    const setMaxBuyIn = useRef(value => {
-      maxBuyInRef.current = value
     }).current
 
     const setSliderContent = useRef(value => {
@@ -135,7 +130,6 @@ export const PokerModalBuyInComponent = memo(
       hide: buyInRef.current.hide,
       setCountDown,
       setBuyInInput,
-      setMaxBuyIn,
       setSliderContent,
       setReserveSeatMessage,
       setIsLoading,
@@ -169,10 +163,10 @@ export const PokerModalBuyInComponent = memo(
 
     const changeText = (value: string | any | ((prevState: string) => string)) => {
       if (value.length < buyInData.sliderContent.length || /^\d*$/.test(value)) {
-        if (value >= `${maxBuyInRef.current}`) {
-          setSliderContent(`${maxBuyInRef.current}`)
-          setBuyInInput(maxBuyInRef.current)
-          sliderRef.current && sliderRef.current.setValue(maxBuyInRef.current)
+        if (value >= `${buyInData.maxBuyIn}`) {
+          setSliderContent(`${buyInData.maxBuyIn}`)
+          setBuyInInput(buyInData.maxBuyIn)
+          sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
         } else {
           setSliderContent(value)
           setBuyInInput(value)
@@ -194,6 +188,8 @@ export const PokerModalBuyInComponent = memo(
       if (table && buyInData.reserveTimer) {
         resetTimer()
         await unReserveSeat()
+        setSliderContent(buyInData.maxBuyIn)
+        sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
       }
     }
 

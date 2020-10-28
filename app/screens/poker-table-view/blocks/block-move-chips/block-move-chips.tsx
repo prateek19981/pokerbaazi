@@ -153,7 +153,7 @@ const Pot: React.FunctionComponent<any> = memo(
         styles.TextContainer,
         animatedStyles.container
       ]}>
-        <AnimatedTextInput ref={amountRef} style={styles.Text} />
+        <AnimatedTextInput ref={amountRef} style={styles.Text} editable={false} underlineColorAndroid={null}/>
       </Animated.View>
       <IconChip
         animated={true}
@@ -291,7 +291,7 @@ const Chip: React.FunctionComponent<ChipProps> = memo((props: ChipProps) => {
         animated={true}
         style={[styles.Image, animatedBetStyle.image]}
       />
-      <AnimatedTextInput ref={amountRef} style={[styles.Text, animatedBetStyle.text]} />
+      <AnimatedTextInput ref={amountRef} style={[styles.Text, animatedBetStyle.text]} editable={false} underlineColorAndroid={null}/>
     </Animated.View>
   )
 },
@@ -880,7 +880,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
     return (
       <>
-        <AnimatedTextInput ref={totalPotAmountRef} style={styles.TextTotalPot} />
+        <AnimatedTextInput ref={totalPotAmountRef} style={styles.TextTotalPot} editable={false} underlineColorAndroid={null}/>
         {winComponents}
         {potsComponents}
         {chipsComponents}

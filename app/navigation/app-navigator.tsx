@@ -149,7 +149,7 @@ const InitialRoute: React.FunctionComponent<{ navigation: any }> = observer(({ n
   const navigationState = navigation.dangerouslyGetState()
   const route = navigationState.routes[navigationState.index]
 
-  if (authDetails.isLoggedIn && autoOpenTables.length)
+  if (authDetails.isLoggedIn && autoOpenTables && autoOpenTables.length)
     navigation.navigate('PokerTableMain', { openTableIds: autoOpenTables })
 
   else if (authDetails.isLoggedIn && route.name === 'InitialRoute')

@@ -40,7 +40,7 @@ const pokerTableMainActions = self => {
       self.setPlayTables1(tables)
     })
 
-    self.env.lobbyConnector.on('userOpenOfcTableList', (tables) => {
+    self.env.lobbyConnector.once('userOpenOfcTableList', (tables) => {
       self.setPlayTables2(tables)
     })
 
