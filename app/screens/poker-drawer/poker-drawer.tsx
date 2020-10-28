@@ -64,9 +64,9 @@ export const PokerDrawer: React.FunctionComponent<PokerDrawerProps> = observer(p
   const exitTableHandler = async () => {
     store.PokerModals.setShowPokerDrawer(false)
     requestAnimationFrame(async () => {
-      await store.PokerTables.exitTable()
+      await store.PokerTables.exitTable(store.PokerTables.getActiveTable())
       if (!store.PokerTables.hasOpenTables) navigation.navigate('LobbyNavigator')
-      else navigation.navigate(store.PokerTables.getActiveTable().id)
+      else navigation.navigate(store.PokerTables.getActiveTable().identifier)
     })
   }
 

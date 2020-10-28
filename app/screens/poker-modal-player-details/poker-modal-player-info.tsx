@@ -185,13 +185,12 @@ export const PlayerInfo = memo(
 
     const renderItem = ({ item, index }) => (
       <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => smileyHandler(item.id, index)} onFocus={(e) => {}}>
-        <LottieView
+        <Image
           ref={ref => {
             lottiesRef[index] = ref
           }}
           style={styles.LottieIcon}
-          source={item.source}
-          loop={false}
+          source={item.image}
         />
       </TouchableOpacity>
     )
@@ -210,6 +209,7 @@ export const PlayerInfo = memo(
               style={styles.NotesPlaceholder}
               placeholder={'Type here for player notes'}
               placeholderTextColor={colors.palette.grey83}
+              underlineColorAndroid={null}
             />
           </TouchableOpacity>
           {colorTag()}
@@ -251,8 +251,8 @@ export const PlayerInfo = memo(
               </View>
               <View style={styles.UserDetailView}>
                 <View style={styles.UserNameLevelContainer}>
-                  <TextInput ref={userNameRef} style={styles.UserDetailText} />
-                  <TextInput ref={userLevelRef} style={styles.UserGroupText} />
+                  <TextInput ref={userNameRef} style={styles.UserDetailText} editable={false}/>
+                  <TextInput ref={userLevelRef} style={styles.UserGroupText} editable={false}/>
                 </View>
                 <View style={styles.DeviceDetailContainer}>
                   <Text style={styles.UserDetailText}>New Delhi</Text>

@@ -9,7 +9,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import { Text, TouchableOpacity, View, TextInput } from 'react-native'
+import { Text, TouchableOpacity, View, TextInput, ActivityIndicator, StyleSheet } from 'react-native'
 import { Button } from 'react-native-elements'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -33,6 +33,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
   const headerHandIDTextRef = useRef(null)
   const footerRecordIndexRef = useRef(null)
   const swipeModalRef = useRef(null)
+  const loaderRef = useRef(null)
 
   const updateNewRecord = (newIndex) => {
     tabsRef[activeTabIndex.current].updateHandID(handsId.current[newIndex])
@@ -41,9 +42,19 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
   }
 
   useEffect(() => {
-    handStrengthDetailsRef.current = props.handStrengthDetails
-    handsId.current = Object.keys(handStrengthDetailsRef.current)
-    updateNewRecord(currentHandIndex.current)
+    if (props.handStrengthDetails) {
+      loaderRef.current.setNativeProps({ display: 'none' })
+      handStrengthDetailsRef.current = props.handStrengthDetails
+      handsId.current = Object.keys(handStrengthDetailsRef.current)
+      if (handsId.current.length === 0) {
+        tabsRef[activeTabIndex.current].setNoRecordAvailable(true)
+      } else {
+        tabsRef[activeTabIndex.current].setNoRecordAvailable(false)
+      }
+      updateNewRecord(currentHandIndex.current)
+    } else {
+      loaderRef.current.setNativeProps({ display: 'flex' })
+    }
   }, [props.handStrengthDetails])
 
   const goToPreviousHand = () => {
@@ -64,6 +75,11 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
 
   const onTabPress = (index) => {
     if (activeTabIndex.current !== index && tabsRef[index].currentHandID !== handsId.current[currentHandIndex.current]) {
+      if (handsId.current.length === 0) {
+        !!props.handStrengthDetails && tabsRef[index].setNoRecordAvailable(true)
+      } else {
+        tabsRef[index].setNoRecordAvailable(false)
+      }
       tabsRef[index].updateHandID(handsId.current[currentHandIndex.current])
     }
     activeTabIndex.current = index
@@ -103,7 +119,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
               <View style={styles.StakeContainer} >
                 <Text style={styles.IdText}>
                   <Text style={styles.StakeText}>Stakes </Text>
-                  {`(${props.smallBlind}/${props.bigBlind} NLH)`}
+                  {`(${props.smallBlind}/${props.bigBlind} ${props.gameVariant})`}
                 </Text>
               </View>
               <View style={styles.IdContainer}>
@@ -126,6 +142,9 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
                 { Tab: HandDetail, props: { ref: (ref) => { tabsRef[1] = ref }, handStrengthDetailsRef } },
               ]}
             />
+            <View ref={loaderRef} style={[styles.AbsoluteCenter, { display: 'none' }]}>
+              <ActivityIndicator/>
+            </View>
           </View>
           <View style={styles.FooterContainer} >
             <View style={styles.FooterActionContainer} >

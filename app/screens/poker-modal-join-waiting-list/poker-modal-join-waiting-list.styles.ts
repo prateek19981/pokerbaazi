@@ -5,13 +5,11 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
-    left: 90 * Device.tableScale,
-    right: 90 * Device.tableScale,
-    bottom: Device.verticalScale(10),
+    width: Device.screenWidth,
+    bottom: Device.verticalScale(10) - 5,
   },
   ButtonContainer: {
     alignItems: 'center',
-    marginHorizontal: 5 * Device.tableScale,
   },
   Button: {
     width: 170 * Device.tableScale,

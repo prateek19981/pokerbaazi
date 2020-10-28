@@ -36,8 +36,7 @@ export const PokerModalBuyInComponent = memo(
     const navigation = useNavigation()
 
     const table = store.PokerTables.getActiveTable()
-    const { smallBlind, bigBlind } = table || {}
-
+    const { smallBlind, bigBlind, gameVariant } = table || {}
     const buyInData = useRef({
       minBuyIn: 0,
       maxBuyIn: 0,
@@ -218,7 +217,7 @@ export const PokerModalBuyInComponent = memo(
                 <Image source={chips} />
                 <Text style={styles.Title}>
                   {smallBlind}/{bigBlind}
-                  (NLH)
+                  ({gameVariant})
                 </Text>
               </View>
             </View>
