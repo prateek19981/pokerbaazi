@@ -3,9 +3,8 @@ import { forwardRef, FunctionComponent, memo, useImperativeHandle, useMemo, useR
 import { Animated, Easing, InteractionManager, View } from 'react-native'
 import { IconCard } from '@components'
 import { DealCardsProps } from './block-deal-cards.props'
-import { styles, cardWidth } from './block-deal-cards.styles'
+import { styles } from './block-deal-cards.styles'
 import { Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
-import { colors } from '@theme'
 
 const DEALING_DURATION = 75
 const OPEN_DURATION = 150
