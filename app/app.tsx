@@ -24,7 +24,6 @@ import {
   setRootNavigation,
   Storage,
   useBackButtonHandler,
-  // useNavigationPersistence,
 } from '@utils'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { AppNavigator, canExit } from '@navigation'
