@@ -10,6 +10,7 @@ const AutoLoadPokerTableComponent = observer((props: AutoLoadPokerTableProps, re
   const isLoggedIn = store.AuthDetails.isLoggedIn
   const openTables = store.PokerTables.openTables
   const { getNavigation } = props
+  const loggedIn = useRef(false)
 
   const openTableListener = (table) => {
     if (openTables.length <= MAX_OPEN_TABLES) {
@@ -49,15 +50,15 @@ const AutoLoadPokerTableComponent = observer((props: AutoLoadPokerTableProps, re
   }
 
   useEffect(() => {
-    if (isLoggedIn) {
+    if (isLoggedIn && !loggedIn.current) {
       store.lobbyConnector.on('openPokerTable', openTableListener)
       // TODO : need an alternate for setTimeout
       // - Reason - Alert is blocking the splash screen hide
       setTimeout(store.PokerTables.getUserOpenTableList, 1000)
     } else {
       store.lobbyConnector && store.lobbyConnector.removeListener('openPokerTable', openTableListener)
-
     }
+    loggedIn.current = isLoggedIn
   }, [isLoggedIn])
 
   useEffect(() => {
