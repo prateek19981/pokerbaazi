@@ -49,7 +49,7 @@ const pokerTableMainActions = self => {
       self.env.lobbyConnector.emit('openPokerTable', Array.isArray(table) ? table : [table])
     })
 
-    yield self.env.lobbyConnector.getUserOpenTableList(1)
+    const response = yield self.env.lobbyConnector.getUserOpenTableList(1)
 
     // If for some reason we don't receive open tables in under 5 seconds,
     // proceed to lobby assuming there are no open tables. This also help

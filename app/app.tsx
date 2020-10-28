@@ -74,8 +74,8 @@ const App: React.FunctionComponent = observer(() => {
   // Read more: https://reactjs.org/docs/concurrent-mode-suspense.html
   const [canRender, setCanRender] = useState(false)
 
-  const navPersistence = useNavigationPersistence(Storage, NAV_PERSISTENCE_KEY)
-  const { initialNavState, onNavStateChange, initNavigation } = navPersistence
+  // const navPersistence = useNavigationPersistence(Storage, NAV_PERSISTENCE_KEY)
+  // const { initialNavState, onNavStateChange, initNavigation } = navPersistence
 
   const appNavRef = useRef<NavigationContainerRef>()
   const rootStoreRef = useRef<RootStore>(null)
@@ -96,7 +96,7 @@ const App: React.FunctionComponent = observer(() => {
       await initSounds()
       await initImages()
       await initVideo()
-      await initNavigation()
+      // await initNavigation()
 
       rootTheme = rootThemeRef.current = await initTheme()
       rootStore = rootStoreRef.current = await initStore()
@@ -120,13 +120,17 @@ const App: React.FunctionComponent = observer(() => {
   // with your own loading component if you wish.
   if (!canRender) return null
 
+  // Here we takeout the initial navigation state from root store and an action to perform
+  // when our app navigation state changes and store it in storage.
+  const { onNavStateChange, initialNavState } = rootStore.navigationStore
+
   // On Android we use immersive mode, where action bar won't show. Veriable
   // initialWindowMetrics knows nothing about immersive mode and still thinks
   // action bar is there. So, we help it improve.
   if (Device.isAndroid) initialWindowMetrics.insets.bottom = 0
 
   // Get initial navigation state from AsyncStorage.
-  let initialState = initialNavState
+  let initialState = initialNavState()
 
   // We ignore initialState when player is sitting at at least one table.
   // Then we open tables player is sitting at, in app-navigator.tsx:
