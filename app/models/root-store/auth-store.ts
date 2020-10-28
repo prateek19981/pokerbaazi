@@ -45,7 +45,12 @@ const authSessionActions = self => {
 
     const loginRestApiResponse = yield self.env.api.login(username, password)
     if (loginRestApiResponse.kind !== 'ok' || !loginRestApiResponse.data) {
-      throw new Error(loginRestApiResponse)
+      /**
+       * If loginRestApiResponse is not a string that means its coming from api-problem
+       * and problem doesn't contain any error meassge
+       */
+      const errorMessage = typeof loginRestApiResponse === 'string' ? loginRestApiResponse : 'Wrong username or password'
+      throw new Error(errorMessage)
     }
 
     const { authToken, userId } = loginRestApiResponse.data
