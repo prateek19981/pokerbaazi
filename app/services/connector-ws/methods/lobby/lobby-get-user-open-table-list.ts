@@ -1,7 +1,5 @@
 import { LobbyConnector } from '../../connector'
 
-const error = new Error('Played table response not received!')
-
 const userOpenTableListHandler = response => {
   if (response && response.tableDetails) {
     return response.tableDetails.map(table => ({
@@ -30,43 +28,44 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
     },
   }
 
-  // TODO: Uncomment once auto-open table is implemented in prod backend.
-  // const timeOut = setTimeout(() => {
-  //   throw error
-  // }, 5000)
-  //
-  // let isCashTableResolved = false
-  // let isOfcTableResolved = false
+  const result = new Promise((resolve, reject) => {
 
-  // const userOpenTableList = new Promise((resolve, reject) =>
-  //   this.once('userOpenTableList', data => {
-  //     if (data) {
-  //       isCashTableResolved = true
-  //       if (isCashTableResolved && isOfcTableResolved) clearTimeout(timeOut)
-  //       console.log('', data)
-  //       resolve(data)
-  //     } else reject(error)
-  //   }),
-  // )
+    this._socket.emitAsync('request', request).catch()
 
-  // const userOpenOfcTableList = new Promise((resolve, reject) =>
-  //   this.once('userOpenOfcTableList', data => {
-  //     if (data) {
-  //       isOfcTableResolved = true
-  //       if (isCashTableResolved && isOfcTableResolved) clearTimeout(timeOut)
-  //       console.log('', data)
-  //       resolve(data)
-  //     } else reject(error)
-  //   }),
-  // )
+    let timeout = null
 
-  // const result = Promise.all([userOpenTableList, userOpenOfcTableList]).then(res => {
-  //   return { cashTableList: res[0], ofcTableList: res[1] }
-  // })
+    let autoResponseCount = 0
+    let userOpenTableList = []
 
-  await this._socket.emitAsync('request', request)
+    const handler = (name, data) => {
+      autoResponseCount++
+      userOpenTableList = userOpenTableList.concat(data)
+      if (autoResponseCount >= 2) {
+        clearTimeout(timeout)
+        resolve(userOpenTableList)
+      }
+    }
 
-  // return result
+    const handleUserOpenTableList = handler.bind(this, 'userOpenTableList')
+    const handleUserOpenOfcTableList = handler.bind(this, 'userOpenOfcTableList')
+
+    timeout = setTimeout(() => {
+
+      this.off('userOpenTableList', handleUserOpenTableList)
+      this.off('userOpenOfcTableList', handleUserOpenOfcTableList)
+
+      // TODO: Replace with a rejection once this is in prod.
+      // reject(new Error('Played table response not received!'))
+      resolve([])
+
+    }, 5000)
+
+    this.once('userOpenTableList', handleUserOpenTableList)
+    this.once('userOpenOfcTableList', handleUserOpenOfcTableList)
+
+  })
+
+  return result
 }
 
 export default {

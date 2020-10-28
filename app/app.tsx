@@ -24,7 +24,7 @@ import {
   setRootNavigation,
   Storage,
   useBackButtonHandler,
-  useNavigationPersistence,
+  // useNavigationPersistence,
 } from '@utils'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { AppNavigator, canExit } from '@navigation'
@@ -122,7 +122,7 @@ const App: React.FunctionComponent = observer(() => {
 
   // Here we takeout the initial navigation state from root store and an action to perform
   // when our app navigation state changes and store it in storage.
-  const { onNavStateChange, initialNavState } = rootStore.navigationStore
+  // const { onNavStateChange, initialNavState } = rootStore
 
   // On Android we use immersive mode, where action bar won't show. Veriable
   // initialWindowMetrics knows nothing about immersive mode and still thinks
@@ -130,7 +130,10 @@ const App: React.FunctionComponent = observer(() => {
   if (Device.isAndroid) initialWindowMetrics.insets.bottom = 0
 
   // Get initial navigation state from AsyncStorage.
-  let initialState = initialNavState()
+  let initialState = rootStore.initialNavState()
+
+  // Whether to play intro video
+  const hasInitialState = !initialState
 
   // We ignore initialState when player is sitting at at least one table.
   // Then we open tables player is sitting at, in app-navigator.tsx:
@@ -147,8 +150,8 @@ const App: React.FunctionComponent = observer(() => {
     <ThemeProvider theme={rootTheme}>
       <RootStoreProvider value={rootStore}>
         <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
-          <AppNavigator ref={appNavRef} initialState={initialState} onStateChange={onNavStateChange} />
-          <AppUpdate shouldPlayIntroVideo={!initialNavState && !rootStore.AuthDetails.isLoggedIn} />
+          <AppNavigator ref={appNavRef} initialState={initialState} onStateChange={rootStore.onNavStateChange} />
+          <AppUpdate shouldPlayIntroVideo={hasInitialState && !rootStore.AuthDetails.isLoggedIn} />
           <AutoLoadPokerTable getNavigation={() => appNavRef.current} />
         </SafeAreaProvider>
       </RootStoreProvider>
