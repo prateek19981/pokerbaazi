@@ -3,7 +3,7 @@ import { forwardRef, FunctionComponent, memo, useImperativeHandle, useMemo, useR
 import { Animated, Easing, InteractionManager, View } from 'react-native'
 import { IconCard } from '@components'
 import { DealCardsProps } from './block-deal-cards.props'
-import { styles } from './block-deal-cards.styles'
+import { styles, cardWidth } from './block-deal-cards.styles'
 import { Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 import { colors } from '@theme'
 
@@ -74,16 +74,16 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     const opacity = Animated.multiply(
       Animated.multiply(isVisible, move.interpolate({
         inputRange: [start, 1],
-        outputRange: [0, 1],
         extrapolate: 'clamp',
+        outputRange: [0, 1],
       })),
       isOpen.interpolate({
         inputRange: [0, 0.5, 1],
         outputRange: [1, 0, 1],
       }),
     )
-
-    const deg = cardNumber * 15
+    const offset = 15
+    const deg = -(numberOfCards * offset) / 2 + (cardNumber + 1) * offset
     const angle = Animated.multiply(move, Animated.subtract(1, isOpen))
     const rotate = angle.interpolate({
       inputRange: [0, 1],
@@ -97,24 +97,20 @@ const CardDeal: FunctionComponent<any> = memo(props => {
       }),
       Animated.multiply(Animated.multiply(notCurrentUser, isOpen), (1 - 0.85))
     )
-    const animatedShadow = move.interpolate({
-      inputRange: [start, 0.5 + (start / 2), 1],
-      outputRange: [0, 1, 0],
-      extrapolate: 'clamp',
-    })
+
+    const transform = [{ translateX }, { translateY }, { translateY: +10 }, { rotate }, { translateY: -10 }, { scale }]
 
     return {
       highlight: {
-        transform: [{ translateX }, { translateY }, { translateY: +10 }, { rotate }, { translateY: -10 }, { scale }],
+        transform,
         opacity: Animated.multiply(opacity, isHighlight).interpolate({
           inputRange: [0, 1],
           outputRange: [0, 1],
           extrapolate: 'clamp',
         }),
       },
-      shadow: animatedShadow,
       card: {
-        transform: [{ translateX }, { translateY }, { translateY: +10 }, { rotate }, { translateY: -10 }, { scale }],
+        transform,
         opacity,
       },
     }
