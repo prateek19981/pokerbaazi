@@ -43,19 +43,20 @@ export const styles = StyleSheet.create({
   HeaderContainer: {
     height: 95,
     paddingTop: 20,
-    backgroundColor: colors.palette.black1C
+    backgroundColor: colors.palette.black1C,
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   HeaderInfoContainer: {
     flexDirection: 'row',
-    flex: 1
   } as ViewStyle,
 
   StakeContainer: {
+    flexDirection: 'row',
     marginLeft: 14,
-    marginBottom: 8,
+    marginBottom: Device.isIOS ? 8 : 0,
     justifyContent: 'flex-end',
-    alignItems: 'center',
+    // alignItems: 'center',
   } as ViewStyle,
 
   StakeText: {
@@ -69,7 +70,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     alignItems: 'flex-end',
     marginRight: 5,
-    marginBottom: 8,
+    marginBottom: Device.isIOS ? 8 : 0,
     flexDirection: 'row'
   } as ViewStyle,
 
