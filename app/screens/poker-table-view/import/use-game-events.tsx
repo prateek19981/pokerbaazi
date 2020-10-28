@@ -89,6 +89,10 @@ export const useGameEvents = (table, blocks, points) => {
 
       case 'leaveSeat': {
 
+        if (params.seatId === table.currentTurnSeatId) {
+          clearTimeout(timerRef.current)
+          blocks.timing.current && blocks.timing.current.hide()
+        }
         blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
         blocks.playerImage.current && blocks.playerImage.current.hide(time, params.seatId)
         blocks.playerBadge.current && blocks.playerBadge.current.hide(time, params.seatId)
