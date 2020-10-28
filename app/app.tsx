@@ -30,7 +30,7 @@ import { initFonts, initIcons, initTheme } from '@theme'
 import { AppNavigator, canExit } from '@navigation'
 import { initStore, RootStore, RootStoreProvider, useStores } from '@models'
 import * as SplashScreen from 'expo-splash-screen'
-import { AppUpdate } from '@screens'
+import { AppUpdate, AutoLoadPokerTable } from '@screens'
 import config from '@config'
 
 // This puts screens in a native ViewController or Activity. If you want fully native
@@ -145,6 +145,7 @@ const App: React.FunctionComponent = observer(() => {
         <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
           <AppNavigator ref={appNavRef} initialState={initialState} onStateChange={onNavStateChange} />
           <AppUpdate shouldPlayIntroVideo={!initialNavState && !rootStore.AuthDetails.isLoggedIn} />
+          <AutoLoadPokerTable getNavigation={() => appNavRef.current} />
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

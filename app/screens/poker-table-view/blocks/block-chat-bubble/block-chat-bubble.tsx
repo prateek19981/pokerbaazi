@@ -32,7 +32,7 @@ export const ChatBubble: React.FunctionComponent<any> = memo(
     const hideBubble = useRef(() => {
       bubbleContainerRef.current && bubbleContainerRef.current.setNativeProps({ display: 'none' })
       arrowContainerRef.current && arrowContainerRef.current.setNativeProps({ display: 'none' })
-      messageRef[index] && messageRef[index].setNativeProps({ text: '' })
+      // messageRef[index] && messageRef[index].setNativeProps({ text: '' })
     }).current
 
     const fadeOutAnimation = () => {
@@ -74,10 +74,9 @@ export const ChatBubble: React.FunctionComponent<any> = memo(
     return (
       <>
         <Animated.View
-          ref={bubbleContainerRef}
           style={[styles.Container, { transform: anim.bubbleTransform, opacity: opacity }]}
         >
-          <View style={styles.MessageInputTextContainer}>
+          <View ref={bubbleContainerRef} style={styles.MessageInputTextContainer}>
             <TextInput
               ref={ref => {
                 messageRef[index] = ref

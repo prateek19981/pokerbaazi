@@ -70,7 +70,8 @@ const authSessionActions = self => {
 
     yield self.saveCredentials(username, password)
 
-    yield self.rootStore.PokerTables.getUserOpenTableList()
+    // This call is moved to the auto-load-poker-table componennt
+    // yield self.rootStore.PokerTables.getUserOpenTableList()
 
     self.sessionId = loginSocketResponse.sessionId
     self.userId = userId
@@ -105,11 +106,11 @@ const authSessionActions = self => {
         if (!lobbyConnector.listenerCount('logout'))
           lobbyConnector.once('logout', () => self.eject())
 
-        yield self.rootStore.PokerTables.getUserOpenTableList()
-
         self.isLoggedIn = true
         self.autoLogout = false
         self.isSessionVerified = true
+        // This call is moved to the auto-load-poker-table componennt
+        // yield self.rootStore.PokerTables.getUserOpenTableList()
 
       } catch (err) {
 

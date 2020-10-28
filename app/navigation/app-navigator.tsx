@@ -149,57 +149,6 @@ const InitialRoute: React.FunctionComponent<{ navigation: any }> = observer(({ n
   const navigationState = navigation.dangerouslyGetState()
   const route = navigationState.routes[navigationState.index]
 
-  // FIXME: This is a very rough assumption that we'll always hit InitialRoute.
-  //        For example, when we're in DEV mode and there is an initial navigation state,
-  //        we may easily navigate directly to an open table, for example. Should move
-  //        this code somewhere else. E.g. a separate component used from app.tsx.
-
-  const listener = useCallback((table) => {
-    if (store.PokerTables.openTables.length <= MAX_OPEN_TABLES) {
-      Alert.alert('Tournament starting',
-        'The tournament is now starting. Would you like to open game table right away?',
-        [
-          {
-            text: 'Yes',
-            onPress: () => {
-              navigation.navigate('PokerTableMain', { openTableIds: table })
-            },
-            style: 'default'
-          }, {
-            text: 'No',
-            onPress: () => {},
-            style: 'destructive'
-          }
-        ])
-    } else {
-      const buttons = store.PokerTables.openTables.map((table, index): AlertButton => ({
-        text: `Table-${index + 1}`,
-        onPress: () => {
-          store.PokerTables.exitTable(table)
-          navigation.navigate('PokerTableMain', { openTableIds: table })
-        },
-        style: 'destructive'
-      }))
-      Alert.alert('Tournament starting',
-        'The tournament is now starting. Would you like to replace one of your open tables with this tournament?',
-        [...buttons, {
-          text: 'No',
-          onPress: () => {},
-          style: 'destructive'
-        }
-        ])
-    }
-  }, [])
-
-  useEffect(() => {
-    if (authDetails.isLoggedIn) {
-      store.lobbyConnector.on('openPokerTable', listener)
-    } else {
-      if (store.lobbyConnector)
-        store.lobbyConnector.removeListener('openPokerTable', listener)
-    }
-  }, [authDetails.isLoggedIn])
-
   if (authDetails.isLoggedIn && autoOpenTables.length)
     navigation.navigate('PokerTableMain', { openTableIds: autoOpenTables })
 
@@ -279,7 +228,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="PokerModalCommon" component={PokerModalCommon} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalGameTableStats" component={PokerModalGameTableStats} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalMiniTourney" component={PokerModalMiniTourney} options={mainScreenConfig}/>
-          <Stack.Screen name="PokerModalUserDetails" component={PokerModalPlayerDetails} options={mainScreenConfig}/>
+          <Stack.Screen name="PokerModalPlayerDetails" component={PokerModalPlayerDetails} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalRebuy" component={PokerModalRebuy} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalSettings" component={PokerModalSettings} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalTheme" component={PokerModalTheme} options={mainScreenConfig}/>

@@ -161,7 +161,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   getAutoResponseModules() {
-    return []
+    return { }
   }
 
   openSocket(url, params): SocketClient {
@@ -243,14 +243,21 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
     const autoResponseModules = this.getAutoResponseModules()
 
-    for (const method of autoResponseModules) {
+    // for (const method of autoResponseModules) {
+    //   for (const handler of method.responseHandlers) {
+    //     if (action === handler.triggerAction) {
+    //       this.emit(handler.mobxEventName, handler.processMethod && handler.processMethod(json.classObj))
+    //     }
+    //   }
+    // }
+    const method = autoResponseModules[action]
+    if (method) {
       for (const handler of method.responseHandlers) {
         if (action === handler.triggerAction) {
           this.emit(handler.mobxEventName, handler.processMethod && handler.processMethod(json.classObj))
         }
       }
     }
-
     return false
   }
 }
@@ -288,16 +295,17 @@ export class LobbyConnector extends BaseConnector {
   }
 
   getAutoResponseModules() {
-    return [
-      lobbyRefreshCashGameList,
-      lobbyGetUserCashierDetails,
-      lobbyUpdateGameSettings,
-      lobbyTourneyRefreshList,
-      lobbyGetUserOpenTableList,
-      lobbyGetUserTourneyTableList,
-      lobbyGetTourneyAllocatedTable,
-      lobbyLogout,
-    ]
+    return {
+      RoomRefreshResponse: lobbyRefreshCashGameList,
+      BalanceRefreshResponse: lobbyGetUserCashierDetails,
+      ThemeEngineResponse: lobbyUpdateGameSettings,
+      TournamentRoomRefreshResponse: lobbyTourneyRefreshList,
+      CashGamePlayedTablesResponse: lobbyGetUserOpenTableList,
+      OfcCashGamePlayedTablesResponse: lobbyGetUserOpenTableList,
+      TournamentGamePlayedTablesResponse: lobbyGetUserTourneyTableList,
+      TournamentTableStartResponse: lobbyGetTourneyAllocatedTable,
+      LogoutResponse: lobbyLogout,
+    }
   }
 
   getSession(): SessionData {
@@ -440,40 +448,40 @@ export class TableConnector extends BaseConnector {
   }
 
   getAutoResponseModules() {
-    return [
-      tableDetailsForSpectators,
-      tableFlipCardAction,
-      tableGamePlayerRejoinAction,
-      tableGameRoundDetails,
+    return {
+      SpectatorResponse: tableDetailsForSpectators,
+      FlipCardResponse: tableFlipCardAction,
+      RoundResponse: tableGameRoundDetails,
       // tableNextRoundAction,
-      tablePlayerStateChange,
-      tableReserveSeatCancellation,
-      tableReserveSeatTimerAction,
-      tableResetTableAction,
-      tableRoundStopAction,
-      tableStartGameDetails,
-      tableUserTurnRemainingTime,
-      tableGameCallAction,
-      tableGameCheckAction,
-      tableGameFoldAction,
-      tableGameRaiseAction,
-      tableGameAllInAction,
-      tableJoinGame,
-      tableJoinWaitingList,
-      tableLeaveSeat,
-      tableReserveSeat,
-      tableSendChatMessage,
-      tableSendSmiley,
-      tableSetWaitForBigBlindState,
-      tableTopUpUserChips,
-      tableUpdatePlayerNotes,
-      tableUserSitOut,
-      tableOtherUserSitOut,
-      tableWinnerDetailsAction,
-      tableBlockUserOnTable,
-      tableShowNoBalancePopUp,
-      tableGetTourneyMessage,
-    ]
+      StateChangeResponse: tablePlayerStateChange,
+      ResetResponse: tableResetTableAction,
+      RoundStopResponse: tableRoundStopAction,
+      StartGameResponse: tableStartGameDetails,
+      TimeRemainResponse: tableUserTurnRemainingTime,
+      UserJoinActionResponse: tableJoinGame,
+      WaitingListResponse: tableJoinWaitingList,
+      UserStandActionResponse: tableLeaveSeat,
+      ChatMessageResponse: tableSendChatMessage,
+      SmilyResponse: tableSendSmiley,
+      WaitBBStateResponse: tableSetWaitForBigBlindState,
+      TopupResponse: tableTopUpUserChips,
+      PlayerNotesResponse: tableUpdatePlayerNotes,
+      SitOutResponse: tableUserSitOut,
+      WinnerResponse: tableWinnerDetailsAction,
+      IpBlockResponse: tableBlockUserOnTable,
+      BurstPopupResponse: tableShowNoBalancePopUp,
+      TournamentMessageResponse: tableGetTourneyMessage,
+      'UserButtonActionResponse:Call': tableGameCallAction,
+      'UserButtonActionResponse:Check': tableGameCheckAction,
+      'UserButtonActionResponse:Fold': tableGameFoldAction,
+      'UserButtonActionResponse:Raise': tableGameRaiseAction,
+      'UserButtonActionResponse:AllIn': tableGameAllInAction,
+      'UserSeatActionResponse:sitaction': tableOtherUserSitOut,
+      'UserSeatActionResponse:reservedaction': tableReserveSeat,
+      'UserSeatActionResponse:backAction': tableGamePlayerRejoinAction,
+      'UserSeatActionResponse:reservedcancelaction': tableReserveSeatCancellation,
+      'UserSeatActionResponse:reservedtimeraction': tableReserveSeatTimerAction,
+    }
   }
 
   getSocket() {
@@ -522,7 +530,13 @@ export class TourneyConnector extends BaseConnector {
   }
 
   getAutoResponseModules() {
-    return [tourneyGetDetails, tourneyRakeAndLoyalty, tourneyRakeAndLoyaltyTour, tourneyStakeDetails, tourneyUserStatus]
+    return {
+      TournamentDetailsResponse: tourneyGetDetails,
+      KenisisRakeAndLoyalty: tourneyRakeAndLoyalty,
+      KenisisRakeAndLoyaltyTour: tourneyRakeAndLoyaltyTour,
+      TournamentInfoResponse: tourneyStakeDetails,
+      UserTournamentStatusResponse: tourneyUserStatus
+    }
   }
 
   getSocket() {

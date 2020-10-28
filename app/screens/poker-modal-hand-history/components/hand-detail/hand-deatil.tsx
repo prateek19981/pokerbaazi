@@ -64,7 +64,6 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
     noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' })
   }
 
-
   useImperativeHandle(ref, () => ({
     updateHandID,
     currentHandID: handID,
