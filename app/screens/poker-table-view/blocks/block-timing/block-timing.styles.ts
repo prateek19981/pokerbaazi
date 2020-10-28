@@ -4,13 +4,12 @@ import { Device } from '@utils'
 
 const seatAvatarSize = 60
 const spinnerImageSize = 120
-const edgingSize = seatAvatarSize + 2
+const EDGING_SIZE_RADIUS = 64
 
 export const styles = StyleSheet.create({
   SpinnerContainer: {
     zIndex: 1.3,
     alignItems: 'center',
-    // borderRadius: seatAvatarSize / 2,
     width: (seatAvatarSize - 7) * Device.tableScale,
     height: (seatAvatarSize - 7) * Device.tableScale,
     justifyContent: 'center',
@@ -32,8 +31,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ProgressImage: {
-    width: '100%',
-    height: '100%',
+    width: spinnerImageSize * Device.tableScale,
+    height: spinnerImageSize * Device.tableScale,
   } as ImageStyle,
 
   TimerContainer: {
@@ -79,14 +78,11 @@ export const styles = StyleSheet.create({
 
   Edging: {
     position: 'absolute',
-    borderColor: colors.palette.black25,
-    borderWidth: 1,
-    width: edgingSize,
-    height: edgingSize,
-    left: (-edgingSize / 2) * Device.tableScale + Device.tableWidth / 2,
-    top: (-edgingSize / 2) * Device.tableScale + Device.tableHeight / 2,
-    borderRadius: edgingSize * Device.tableScale / 2,
-    backgroundColor: colors.palette.transparent,
-    zIndex: 1,
+    width: EDGING_SIZE_RADIUS * Device.tableScale,
+    height: EDGING_SIZE_RADIUS * Device.tableScale,
+    left: -(EDGING_SIZE_RADIUS / 2) * Device.tableScale + Device.tableWidth / 2,
+    top: -(EDGING_SIZE_RADIUS / 2) * Device.tableScale + Device.tableHeight / 2,
+    borderRadius: EDGING_SIZE_RADIUS * Device.tableScale / 2,
+    backgroundColor: colors.palette.black75,
   }
 })
