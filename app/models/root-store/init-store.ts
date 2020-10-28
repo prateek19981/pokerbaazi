@@ -24,22 +24,22 @@ export async function createEnvironment() {
 
 let rootStore: RootStore
 
-const setupInitialData = data => {
-  return {
-    ...data,
-    AuthDetails: {
-      ...data.AuthDetails,
-      isSessionVerified: false,
-      isLoggedIn: false,
-    },
-    PokerTables: {
-      ...data.PokerTables,
-      activeTable: null,
-      openTables: [],
-    },
-    PokerModals: {},
-  }
-}
+// const setupInitialData = data => {
+//   return {
+//     ...data,
+//     AuthDetails: {
+//       ...data.AuthDetails,
+//       isSessionVerified: false,
+//       isLoggedIn: false,
+//     },
+//     PokerTables: {
+//       ...data.PokerTables,
+//       activeTable: null,
+//       openTables: [],
+//     },
+//     PokerModals: {},
+//   }
+// }
 
 export async function initStore() {
   if (!rootStore) {
@@ -49,8 +49,9 @@ export async function initStore() {
 
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
-      const postProcessedData = setupInitialData(dataFromStorage)
-      rootStore = RootStoreModel.create(postProcessedData, env)
+      rootStore = RootStoreModel.create(dataFromStorage, env)
+      // const postProcessedData = setupInitialData(dataFromStorage)
+      // rootStore = RootStoreModel.create(postProcessedData, env)
     } catch (e) {
       rootStore = RootStoreModel.create({}, env)
       config.IS_DEV && console.tron.error(e.message, null)
