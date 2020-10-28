@@ -10,6 +10,7 @@ export interface PokerTableMainProps {
         lobbyId?: number
         gameVariant?: string
         serverUrl?: string
+        isFromTourney?: false
       }[]
     }
   }

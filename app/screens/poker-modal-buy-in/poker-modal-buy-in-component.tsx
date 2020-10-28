@@ -189,8 +189,7 @@ export const PokerModalBuyInComponent = memo(
         if (+buyInData.sliderContent ! > buyInData.maxBuyIn && +buyInData.sliderContent ! < buyInData.minBuyIn) {
           await joinGame(+buyInData.sliderContent, buyInData.itemsList[1].isActive)
           resetTimer()
-        }
-        else {
+        } else {
           console.error("Please input a value in range")
         }
       } catch (error) {

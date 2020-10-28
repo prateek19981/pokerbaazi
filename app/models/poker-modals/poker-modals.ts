@@ -50,7 +50,8 @@ export const PokerModalsModel = types
     showCommonModal: types.optional(CommonModalModel, {}),
     showPokerDrawer: types.maybeNull(EmptyModel),
     showChatDrawer: types.maybeNull(EmptyModel),
-    showHandHistory: types.maybeNull(EmptyModel)
+    showHandHistory: types.maybeNull(EmptyModel),
+    showMiniTourneyLobby: types.maybeNull(EmptyModel)
   })
   .views(self => ({
     get getPokerTableSettings() {
@@ -104,7 +105,9 @@ export const PokerModalsModel = types
     setShowChatDrawer(value) {
       self.showChatDrawer = value ? {} : null
     },
-
+    showMiniTourneyLobby(value) {
+      self.showChatDrawer = value ? {} : null
+    },
     setShowGameStats(value) {
       self.showGameStats = {
         tableId: value && value.tableId + '',
