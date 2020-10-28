@@ -10,6 +10,7 @@ import { PokerModalsModel } from '../poker-modals/poker-modals'
 import { PokerTableMainModel } from '../poker-tables/poker-table-main'
 import { AuthStoreModel } from './auth-store'
 import { PlayerStatsModel } from './player-stats'
+import { NavigationStoreModel } from './navigation-store'
 import { AppState, AppStateStatus } from 'react-native'
 
 const rootStoreProps = {
@@ -21,6 +22,7 @@ const rootStoreProps = {
   HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
   HomeTourneysList: types.optional(HomeTourneysListModel, {}),
   HomeTourneysDetails: types.optional(HomeTourneysDetailsModel, {}),
+  navigationStore: types.optional(NavigationStoreModel, {}),
 }
 
 const rootStoreViews = self => ({
