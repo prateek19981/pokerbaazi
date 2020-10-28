@@ -144,7 +144,8 @@ const App: React.FunctionComponent = observer(() => {
       <RootStoreProvider value={rootStore}>
         <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
           <AppNavigator ref={appNavRef} initialState={initialState} onStateChange={onNavStateChange} />
-          <AppUpdate shouldPlayIntroVideo={!initialNavState && !rootStore.AuthDetails.isLoggedIn} />
+          {/* <AppUpdate shouldPlayIntroVideo={!initialNavState && !rootStore.AuthDetails.isLoggedIn} /> */}
+          <AppUpdate shouldPlayIntroVideo={true} />
           <AutoLoadPokerTable getNavigation={() => appNavRef.current} />
         </SafeAreaProvider>
       </RootStoreProvider>

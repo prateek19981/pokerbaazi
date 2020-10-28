@@ -83,6 +83,16 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
     await update.skip()
   }, [])
 
+  const hideVideo = () => {
+    Animated.timing(introVideoFadeValue, {
+      toValue: 0,
+      duration: 150,
+      useNativeDriver: true,
+    }).start(() => {
+      isFunction(props.onFinished) && props.onFinished()
+      setRemove(true)
+    })
+  }
   const playIntroVideo = useCallback(async () => {
     introImageFadeValue.setValue(0)
     if (player.current) {
@@ -90,16 +100,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
         ? player.current.playAsync()
         : player.current.setNativeProps({ paused: false })
     }
-    Animated.timing(introVideoFadeValue, {
-      toValue: 0,
-      duration: 150,
-      delay: 5500,
-      useNativeDriver: true,
-    }).start(() => {
-      isFunction(props.onFinished) && props.onFinished()
-      setRemove(true)
-    })
-  }, [introVideoFadeValue, props])
+  }, [props])
 
   const fadeSplashLogo = useCallback(async () => {
     Animated.timing(introImageFadeValue, {
@@ -195,6 +196,8 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
       {props.shouldPlayIntroVideo && (
         <Animated.View style={[styles.Container, { opacity: introVideoFadeValue }]}>
           <Video
+            onPlaybackStatusUpdate={status => status.didJustFinish && hideVideo()}
+            onEnd={() => hideVideo()}
             playerRef={player}
             resizeMode="cover"
             shouldPlay={false}
