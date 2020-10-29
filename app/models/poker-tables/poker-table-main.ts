@@ -33,10 +33,10 @@ const pokerTableMainActions = self => {
 
     try {
       self.autoOpenTables = yield self.env.lobbyConnector.getUserOpenTableList(1)
-      console.log('Received autoOpenTables: ', self.autoOpenTables)
+      // console.log('Received autoOpenTables: ', self.autoOpenTables)
     } catch (err) {
       self.autoOpenTables = []
-      console.log('Received autoOpenTables: ', self.autoOpenTables)
+      // console.log('Received autoOpenTables: ', self.autoOpenTables)
     }
 
   })

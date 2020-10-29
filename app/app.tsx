@@ -73,9 +73,6 @@ const App: React.FunctionComponent = observer(() => {
   // Read more: https://reactjs.org/docs/concurrent-mode-suspense.html
   const [canRender, setCanRender] = useState(false)
 
-  // const navPersistence = useNavigationPersistence(Storage, NAV_PERSISTENCE_KEY)
-  // const { initialNavState, onNavStateChange, initNavigation } = navPersistence
-
   const appNavRef = useRef<NavigationContainerRef>()
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
@@ -95,7 +92,6 @@ const App: React.FunctionComponent = observer(() => {
       await initSounds()
       await initImages()
       await initVideo()
-      // await initNavigation()
 
       rootTheme = rootThemeRef.current = await initTheme()
       rootStore = rootStoreRef.current = await initStore()
@@ -108,6 +104,7 @@ const App: React.FunctionComponent = observer(() => {
     })()
 
     return async () => {
+      console.log('Unmounting app')
       rootStore && await rootStore.detachAppStateListener()
     }
 
@@ -152,10 +149,10 @@ const App: React.FunctionComponent = observer(() => {
       <RootStoreProvider value={rootStore}>
         <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
           {isLoggedIn
-            ? <AppNavigator ref={appNavRef} initialState={initialState} onStateChange={rootStore.onNavStateChange}/>
-            : <GuestNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange}/>}
+            ? <AppNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />
+            : <GuestNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />}
           <AppUpdate shouldPlayIntroVideo={hasInitialState && !isLoggedIn} />
-          <AutoLoadPokerTable getNavigation={() => appNavRef.current} />
+          {isLoggedIn && <AutoLoadPokerTable getNavigation={() => appNavRef.current} />}
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

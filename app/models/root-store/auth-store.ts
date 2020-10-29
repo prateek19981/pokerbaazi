@@ -114,6 +114,7 @@ const authSessionActions = self => {
         self.isLoggedIn = true
         self.autoLogout = false
         self.isSessionVerified = true
+
         // This call is moved to the auto-load-poker-table componennt
         // yield self.rootStore.PokerTables.getUserOpenTableList()
 
