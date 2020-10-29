@@ -153,7 +153,7 @@ const App: React.FunctionComponent = observer(() => {
             ? <AppNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />
             : <GuestNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />}
           <AppUpdate shouldPlayIntroVideo={hasInitialState && !isLoggedIn} onFinished={autoOpenRef.current && autoOpenRef.current.getUserOpenTableList}/>
-          {isLoggedIn && <AutoLoadPokerTable ref={autoOpenRef} getNavigation={() => appNavRef.current} />}
+          {isLoggedIn && <AutoLoadPokerTable ref={autoOpenRef} />}
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>
