@@ -26,7 +26,7 @@ import {
   useBackButtonHandler,
 } from '@utils'
 import { initFonts, initIcons, initTheme } from '@theme'
-import { AppNavigator, canExit } from '@navigation'
+import { AppNavigator, canExit, GuestNavigator } from '@navigation'
 import { initStore, RootStore, RootStoreProvider, useStores } from '@models'
 import * as SplashScreen from 'expo-splash-screen'
 import { AppUpdate, AutoLoadPokerTable } from '@screens'
@@ -145,12 +145,16 @@ const App: React.FunctionComponent = observer(() => {
 
   // Otherwise, we're ready to render the app.
   // noinspection RequiredAttributes
+  const isLoggedIn = rootStore.AuthDetails.isLoggedIn
+
   return (
     <ThemeProvider theme={rootTheme}>
       <RootStoreProvider value={rootStore}>
         <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
-          <AppNavigator ref={appNavRef} initialState={initialState} onStateChange={rootStore.onNavStateChange} />
-          <AppUpdate shouldPlayIntroVideo={hasInitialState && !rootStore.AuthDetails.isLoggedIn} />
+          {isLoggedIn
+            ? <AppNavigator ref={appNavRef} initialState={initialState} onStateChange={rootStore.onNavStateChange}/>
+            : <GuestNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange}/>}
+          <AppUpdate shouldPlayIntroVideo={hasInitialState && !isLoggedIn} />
           <AutoLoadPokerTable getNavigation={() => appNavRef.current} />
         </SafeAreaProvider>
       </RootStoreProvider>
