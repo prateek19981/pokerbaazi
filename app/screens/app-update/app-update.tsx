@@ -132,17 +132,6 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
     }
   }, [])
 
-  const hideVideo = () => {
-    Animated.timing(timeline, {
-      toValue: 0,
-      duration: 150,
-      useNativeDriver: true,
-    }).start(() => {
-      isFunction(props.onFinished) && props.onFinished()
-      setRemove(true)
-    })
-  }
-
   const playIntroVideo = useCallback(async () => {
     timeline.setValue(1)
     if (player.current) {
@@ -155,7 +144,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const fadeSplashLogo = useCallback(async () => {
     Animated.timing(timeline, {
       toValue: 0,
-      duration: 150,
+      duration: 500,
       useNativeDriver: true,
     }).start(() => {
       isFunction(props.onFinished) && props.onFinished()
@@ -225,8 +214,8 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const componentVideo = useMemo(() => props.shouldPlayIntroVideo && !isUpdates && (
     <Animated.View style={[styles.Container, animation.Video]}>
       <Video
-        onPlaybackStatusUpdate={status => status.didJustFinish && hideVideo()}
-        onEnd={() => hideVideo()}
+        onPlaybackStatusUpdate={status => status.didJustFinish && fadeSplashLogo()}
+        onEnd={() => fadeSplashLogo()}
         playerRef={player}
         resizeMode="cover"
         shouldPlay={false}
@@ -237,10 +226,10 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
         onLoad={() => setLoaded(true)}
       />
     </Animated.View>
-  ), [props.shouldPlayIntroVideo])
+  ), [props.shouldPlayIntroVideo, isUpdates])
 
   const componentContainer = useMemo(() => {
-    return (
+    return isUpdates && (
       <>
         <Animated.View style={[styles.Container, animation.Container]} />
         <Animated.Image
@@ -250,7 +239,14 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
         />
       </>
     )
-  }, [props.shouldPlayIntroVideo])
+  }, [props.shouldPlayIntroVideo, isUpdates])
+
+  const componentProgress = useMemo(() => isUpdates && (
+    <Animated.View style={[styles.ProgressBarContainer, animation.Progress]}>
+      <ProgressBar progress={progress} width={Device.windowWidth * 0.6}/>
+    </Animated.View>
+  ), [isUpdates, progress])
+
   const componentUpdates = useMemo(() => isUpdates && (
     <>
       <Carousel style={animation.Carousel} data={info.promo}/>
@@ -278,11 +274,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
     <>
       {componentContainer}
       {componentUpdates}
-      { isUpdates && (
-        <Animated.View style={[styles.ProgressBarContainer, animation.Progress]}>
-          <ProgressBar progress={progress} width={Device.windowWidth * 0.6}/>
-        </Animated.View>
-      )}
+      {componentProgress}
       {componentVideo}
     </>
   )
