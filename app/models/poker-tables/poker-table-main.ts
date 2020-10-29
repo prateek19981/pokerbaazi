@@ -24,21 +24,13 @@ const pokerTableMainActions = self => {
     }
   }
 
-  const getUserOpenTableList = flow(function*() {
-
-    // Auto-opening tournament alert (triggers when tournament stars)
-    self.env.lobbyConnector.on('userTourneyTableList', (table) => {
-      self.env.lobbyConnector.emit('openPokerTable', Array.isArray(table) ? table : [table])
-    })
-
+  const getPlayerOpenTables = flow(function*() {
     try {
       self.autoOpenTables = yield self.env.lobbyConnector.getUserOpenTableList(1)
-      // console.log('Received autoOpenTables: ', self.autoOpenTables)
     } catch (err) {
       self.autoOpenTables = []
-      // console.log('Received autoOpenTables: ', self.autoOpenTables)
     }
-
+    return self.autoOpenTables
   })
 
   const checkTableConnections = flow(function*() {
@@ -120,7 +112,7 @@ const pokerTableMainActions = self => {
 
   return {
     cleanTableEventHandlers,
-    getUserOpenTableList,
+    getPlayerOpenTables,
     checkTableConnections,
     openTable,
     joinTable,

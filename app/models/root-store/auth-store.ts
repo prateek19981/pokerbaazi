@@ -1,7 +1,7 @@
 import { Instance, types, flow, getEnv, getParent } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
-import { Storage } from '@utils'
+import { Storage, RootNavigation } from '@utils'
 import { RootStore } from '@models'
 import { AppState, AppStateStatus } from 'react-native'
 
@@ -75,9 +75,6 @@ const authSessionActions = self => {
 
     yield self.saveCredentials(username, password)
 
-    // This call is moved to the auto-load-poker-table componennt
-    // yield self.rootStore.PokerTables.getUserOpenTableList()
-
     self.sessionId = loginSocketResponse.sessionId
     self.userId = userId
     self.isLoggedIn = true
@@ -87,6 +84,13 @@ const authSessionActions = self => {
     self.avatarId = Number(loginSocketResponse.avatarNumber)
     self.userLevel = loginSocketResponse.loyaltyLevelText
     self.userBalance = Number(loginSocketResponse.realTotalBalance)
+
+    // This call is moved to the auto-load-poker-table componennt
+    yield self.rootStore.PokerTables.getPlayerOpenTables()
+
+    const openTableIds = self.rootStore.PokerTables.autoOpenTables
+    if (openTableIds && openTableIds.length)
+      RootNavigation.navigate('PokerTableMain', { openTableIds })
 
     return true
 
@@ -116,7 +120,11 @@ const authSessionActions = self => {
         self.isSessionVerified = true
 
         // This call is moved to the auto-load-poker-table componennt
-        // yield self.rootStore.PokerTables.getUserOpenTableList()
+        yield self.rootStore.PokerTables.getPlayerOpenTables()
+
+        const openTableIds = self.rootStore.PokerTables.autoOpenTables
+        if (openTableIds && openTableIds.length)
+          RootNavigation.navigate('PokerTableMain', { openTableIds })
 
       } catch (err) {
 
