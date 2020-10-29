@@ -9,7 +9,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import { storiesOf } from '@storybook/react-native'
 import { SwipeModalReanimated, SwipeModal, IconAvatar } from '@components'
 import {
   Keyboard,
@@ -21,20 +20,18 @@ import {
   ViewStyle,
   FlatList,
   KeyboardAvoidingView,
+  Easing,
+  Animated
 } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts, Icon } from '@theme'
-import { Button } from 'react-native-elements'
 import { Entypo } from '@expo/vector-icons'
 import ActionSheet from './components/action-sheet'
 import Modal from 'react-native-modal'
 import SendButton from './assets/send-button.svg'
-import Animated, { Easing, timing } from 'react-native-reanimated'
 import { styles } from './poker-table-chat-style'
 import { PokerTableChatProps } from './poker-table-chat.props'
 import { useStores } from '@models'
-
-declare const module
 
 const optionItems = [
   {
@@ -141,16 +138,18 @@ export const PokerTableChatModal = memo(forwardRef((props: PokerTableChatProps, 
   useEffect(() => {
 
     Keyboard.addListener('keyboardWillShow', (event) => {
-      timing(translateY, {
+      Animated.timing(translateY, {
         toValue: -1 * event.endCoordinates.height,
         duration: event.duration,
+        useNativeDriver: true,
         easing: Easing.inOut(Easing.ease),
       }).start()
     })
     Keyboard.addListener('keyboardWillHide', (event) => {
-      timing(translateY, {
+      Animated.timing(translateY, {
         toValue: 0,
         duration: event.duration,
+        useNativeDriver: true,
         easing: Easing.inOut(Easing.ease),
       }).start()
     })

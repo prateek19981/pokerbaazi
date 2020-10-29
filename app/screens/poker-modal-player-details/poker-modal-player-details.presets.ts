@@ -15,107 +15,128 @@ import Fox14 from './assets/emojis/fox-14.json'
 import Fox15 from './assets/emojis/fox-15.json'
 import Fox16 from './assets/emojis/fox-16.json'
 import foxImage from './assets/gun-fox.png'
+import angry from './assets/emoji-images/angry.png'
+import cash from './assets/emoji-images/cash.png'
+import chillingShark from './assets/emoji-images/chilling-shark-in-tub.png'
+import crying from './assets/emoji-images/crying.png'
+import drinkingShark from './assets/emoji-images/drinking-shark.png'
+import gun from './assets/emoji-images/gun.png'
+import hehe from './assets/emoji-images/he-he.png'
+import iLoveYou from './assets/emoji-images/i-love-you.png'
+import laughing from './assets/emoji-images/laughing.png'
+import omg from './assets/emoji-images/omg.png'
+import prayingShark from './assets/emoji-images/praying-shark.png'
+import radio from './assets/emoji-images/radio.png'
+import relaxing from './assets/emoji-images/relaxing.png'
+import salute from './assets/emoji-images/salute.png'
+import sharkBeatingFish from './assets/emoji-images/shark-beating-fish.png'
+import sharkPhoneBreak from './assets/emoji-images/shark-phone-break.png'
+import sharkPuuch from './assets/emoji-images/shark-puuch.png'
+import thugLife from './assets/emoji-images/thug-life.png'
+import thumbsUp from './assets/emoji-images/thumbs-up.png'
+
+
 
 export default {
   lottie: [
     {
       source: Fox1,
-      image: foxImage,
+      image: angry,
       id: 1,
     },
     {
       source: Fox2,
-      image: foxImage,
+      image: cash,
       id: 2,
     },
     {
       source: Fox3,
-      image: foxImage,
+      image: chillingShark,
       id: 3,
     },
     {
       source: Fox4,
-      image: foxImage,
+      image: crying,
       id: 4,
     },
     {
       source: Fox5,
-      image: foxImage,
+      image: drinkingShark,
       id: 5,
     },
     {
       source: Fox6,
-      image: foxImage,
+      image: gun,
       id: 6,
     },
     {
       source: Fox7,
-      image: foxImage,
+      image: hehe,
       id: 7,
     },
     {
       source: Fox8,
-      image: foxImage,
+      image: iLoveYou,
       id: 8,
     },
     {
       source: Fox9,
-      image: foxImage,
+      image: laughing,
       id: 9,
     },
     {
       source: Fox10,
-      image: foxImage,
+      image: omg,
       id: 10,
     },
     {
       source: Fox11,
-      image: foxImage,
+      image: prayingShark,
       id: 11,
     },
     {
       source: Fox12,
-      image: foxImage,
+      image: radio,
       id: 12,
     },
     {
       source: Fox13,
-      image: foxImage,
+      image: relaxing,
       id: 13,
     },
     {
       source: Fox14,
-      image: foxImage,
+      image: salute,
       id: 14,
     },
     {
       source: Fox15,
-      image: foxImage,
+      image: sharkBeatingFish,
       id: 15,
     },
     {
       source: Fox16,
-      image: foxImage,
+      image: sharkPhoneBreak,
       id: 16,
     },
     {
       source: Fox1,
-      image: foxImage,
+      image: sharkPuuch,
       id: 17,
     },
     {
       source: Fox2,
-      image: foxImage,
+      image: thugLife,
       id: 18,
     },
     {
       source: Fox3,
-      image: foxImage,
+      image: thumbsUp,
       id: 19,
     },
     {
       source: Fox4,
-      image: foxImage,
+      image: thumbsUp,
       id: 20,
     },
     {
