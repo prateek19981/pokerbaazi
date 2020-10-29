@@ -106,7 +106,7 @@ export const PokerModalsModel = types
       self.showChatDrawer = value ? {} : null
     },
     setShowMiniTourneyLobby(value) {
-      self.showChatDrawer = value ? {} : null
+      self.showMiniTourneyLobby = value ? {} : null
     },
     setShowGameStats(value) {
       self.showGameStats = {

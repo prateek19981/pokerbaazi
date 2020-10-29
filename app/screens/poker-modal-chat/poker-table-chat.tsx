@@ -36,6 +36,8 @@ export const PokerGameTableChat: Component = observer(() => {
     })()
   }, [table, store.PokerModals.showChatDrawer])
 
+  console.log('Chat messages',chatMessageDetails)
+
   return (
     <PokerTableChatModal
       ref = {gameChatModalRef}

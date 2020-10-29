@@ -121,7 +121,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     () => (
       <>
         <Animated.View style={[styles.Cross, anim.cross]}>
-          <Icon name={'addition'}  size={18} color={colors.palette.whiteFF} />
+          <Icon name={'addition'} size={18} color={colors.palette.whiteFF} />
         </Animated.View>
         <Animated.View style={[styles.Cross, anim.reserved]}>
           <Icon name={'hourglass'} size={18} color={colors.palette.whiteFF} />

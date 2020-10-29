@@ -34,6 +34,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (store.PokerTables.activeTable.lobbyId === 1) {
       store.PokerModals.setShowGameStats({ isVisible: true })
     }
+    else {
+      store.PokerModals.setShowMiniTourneyLobby(true)
+    }
   }
   const handleOpenTable = async (table) => {
     requestAnimationFrame(() => {
