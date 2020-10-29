@@ -2,16 +2,16 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
-const height = 60 * Device.tableScale
-const width = 60 * Device.tableScale
+const height = 60
+const width = 60
 
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
     left: (-width / 2) * Device.tableScale + Device.tableWidth / 2,
     top: (-height / 2) * Device.tableScale + Device.tableHeight / 2,
-    width,
-    height,
+    width: width * Device.tableScale,
+    height: height * Device.tableScale,
   } as ViewStyle,
   CloudBlob: {
     ...StyleSheet.absoluteFillObject,
@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
 
   AmountText: {
     width: 60 * Device.tableScale,
-    marginTop: -25,
+    marginTop: -25 * Device.tableScale,
     color: colors.palette.yellowE3,
     fontFamily: 'FiraSans-Medium',
     textAlign: 'center',
