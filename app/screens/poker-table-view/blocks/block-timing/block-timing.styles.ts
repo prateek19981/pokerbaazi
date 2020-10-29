@@ -4,7 +4,7 @@ import { Device } from '@utils'
 
 const seatAvatarSize = 60
 const spinnerImageSize = 120
-const EDGING_SIZE_RADIUS = 64
+const EDGING_SIZE_RADIUS = 63.25
 
 export const styles = StyleSheet.create({
   SpinnerContainer: {
@@ -62,8 +62,8 @@ export const styles = StyleSheet.create({
 
   GlowImageContainer: {
     position: 'absolute',
-    width: seatAvatarSize,
-    height: seatAvatarSize,
+    width: seatAvatarSize * Device.tableScale,
+    height: seatAvatarSize * Device.tableScale,
     left: (-seatAvatarSize / 2) * Device.tableScale + Device.tableWidth / 2,
     top: (-seatAvatarSize / 2) * Device.tableScale + Device.tableHeight / 2,
   },
@@ -83,6 +83,6 @@ export const styles = StyleSheet.create({
     left: -(EDGING_SIZE_RADIUS / 2) * Device.tableScale + Device.tableWidth / 2,
     top: -(EDGING_SIZE_RADIUS / 2) * Device.tableScale + Device.tableHeight / 2,
     borderRadius: EDGING_SIZE_RADIUS * Device.tableScale / 2,
-    backgroundColor: colors.palette.black75,
+    backgroundColor: colors.palette.black50,
   }
 })
