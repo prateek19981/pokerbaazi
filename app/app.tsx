@@ -76,7 +76,6 @@ const App: React.FunctionComponent = observer(() => {
   const appNavRef = useRef<NavigationContainerRef>()
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
-
   const autoOpenRef = useRef(null)
 
   let rootStore = rootStoreRef.current
@@ -152,8 +151,8 @@ const App: React.FunctionComponent = observer(() => {
           {isLoggedIn
             ? <AppNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />
             : <GuestNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />}
-          <AppUpdate shouldPlayIntroVideo={hasInitialState && !isLoggedIn} onFinished={autoOpenRef.current && autoOpenRef.current.getUserOpenTableList}/>
-          {isLoggedIn && <AutoLoadPokerTable ref={autoOpenRef} getNavigation={() => appNavRef.current} />}
+          <AutoLoadPokerTable ref={autoOpenRef} getNavigation={() => appNavRef.current} />
+          <AppUpdate shouldPlayIntroVideo={hasInitialState && !isLoggedIn} onFinished={() => autoOpenRef.current.showTourneyAlerts()}/>
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

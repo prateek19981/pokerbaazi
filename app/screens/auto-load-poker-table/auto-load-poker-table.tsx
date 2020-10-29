@@ -4,86 +4,103 @@ import { useStores } from '@models'
 import { AutoLoadPokerTableProps } from './auto-load-poker-table.props'
 import { MAX_OPEN_TABLES } from '../../models/poker-tables/poker-table-main'
 import { observer } from 'mobx-react-lite'
+import { RootNavigation } from '@utils'
 
-const AutoLoadPokerTableComponent = observer(
-  forwardRef((props: AutoLoadPokerTableProps, ref) => {
-    const store = useStores()
-    const openTables = store.PokerTables.openTables
-    const { getNavigation } = props
+const AutoLoadPokerTableComponent = observer((props: AutoLoadPokerTableProps, ref) => {
+  const store = useStores()
+  const { getNavigation } = props
 
-    const openTableListener = table => {
-      if (openTables.length <= MAX_OPEN_TABLES) {
-        Alert.alert(
-          'Tournament starting',
-          'The tournament is now starting. Would you like to open game table right away?',
-          [
-            {
-              text: 'Yes',
-              onPress: () => {
-                getNavigation().navigate('PokerTableMain', { openTableIds: table })
-              },
-              style: 'default',
-            },
-            {
-              text: 'No',
-              onPress: () => {},
-              style: 'destructive',
-            },
-          ],
-        )
-      } else {
-        const buttons = openTables.map(
-          (table, index): AlertButton => ({
-            text: `Table-${index + 1}`,
+  const tourneyTables = useRef(null)
+  const canShowAlerts = useRef(false)
+
+  const showTourneyStartAlert = useCallback(table => {
+    if (store.PokerTables.openTables.length <= MAX_OPEN_TABLES) {
+      Alert.alert(
+        'Tournament starting',
+        'The tournament is now starting. Would you like to open game table right away?',
+        [
+          {
+            text: 'Yes',
             onPress: () => {
-              store.PokerTables.exitTable(table)
               getNavigation().navigate('PokerTableMain', { openTableIds: table })
             },
+            style: 'default',
+          },
+          {
+            text: 'No',
+            onPress: () => {},
             style: 'destructive',
-          }),
-        )
-        Alert.alert(
-          'Tournament starting',
-          'The tournament is now starting. Would you like to replace one of your open tables with this tournament?',
-          [
-            ...buttons,
-            {
-              text: 'No',
-              onPress: () => {},
-              style: 'destructive',
-            },
-          ],
-        )
-      }
+          },
+        ],
+      )
+    } else {
+      const buttons = store.PokerTables.openTables.map(
+        (table, index): AlertButton => ({
+          text: `Table-${index + 1}`,
+          onPress: () => {
+            store.PokerTables.exitTable(table)
+            getNavigation().navigate('PokerTableMain', { openTableIds: table })
+          },
+          style: 'destructive',
+        }),
+      )
+      Alert.alert(
+        'Tournament starting',
+        'The tournament is now starting. Would you like to replace one of your open tables with this tournament?',
+        [
+          ...buttons,
+          {
+            text: 'No',
+            onPress: () => {},
+            style: 'destructive',
+          },
+        ],
+      )
     }
+  }, [store.PokerTables.openTables])
 
-    const getUserOpenTableList = useRef(() => {
-      store.PokerTables.getUserOpenTableList()
-    }).current
+  const handleTourneyStarting = useCallback(table => {
+    if (canShowAlerts.current) {
+      // If we receive tourney start event AFTER splash screen is hidden, we can show the alert right away.
+      showTourneyStartAlert(table)
+    } else {
+      // If we receive tourney start event BEFORE splash screen is hidden, we should postpone alert display and remember tables.
+      tourneyTables.current = table
+    }
+  }, [canShowAlerts])
 
-    useImperativeHandle(ref, () => ({ getUserOpenTableList }))
+  const showTourneyAlerts = useRef(() => {
+    if (tourneyTables.current) {
+      // If we already have tourney tables AFTER splash hid, we can show the alert right away.
+      showTourneyStartAlert(tourneyTables.current)
+    } else {
+      // If we DO NOT tourney tables AFTER splash hid, we allow showing alert right after receiving an event from server.
+      canShowAlerts.current = true
+    }
+  }).current
 
-    useEffect(() => {
-      store.lobbyConnector.on('openPokerTable', openTableListener)
+  useImperativeHandle(ref, () => ({ showTourneyAlerts }))
 
-      // TODO : need an alternate for setTimeout
-      // - Reason - Alert is blocking the splash screen hide
-      // setTimeout(store.PokerTables.getUserOpenTableList, 0)
+  useEffect(() => {
+    if (store.AuthDetails.isLoggedIn) {
+      store.lobbyConnector.on('userTourneyTableList', handleTourneyStarting)
+    }
+    return () => {
+      store.lobbyConnector && store.lobbyConnector.removeListener('userTourneyTableList', handleTourneyStarting)
+    }
+  }, [store.AuthDetails.isLoggedIn])
 
-      return () => {
-        store.lobbyConnector && store.lobbyConnector.removeListener('openPokerTable', openTableListener)
-      }
-    }, [])
+  // useEffect(() => {
+  //   // const navigation = getNavigation()
+  //   const openTableIds = store.PokerTables.autoOpenTables
+  //   if (openTableIds && openTableIds.length)
+  //     RootNavigation.navigate('PokerTableMain', { openTableIds })
+  // }, [store.PokerTables.autoOpenTables])
 
-    useEffect(() => {
-      const navigation = getNavigation()
-      const openTableIds = store.PokerTables.autoOpenTables
+  return null
 
-      if (openTableIds && openTableIds.length) navigation.navigate('PokerTableMain', { openTableIds })
-    }, [store.PokerTables.autoOpenTables])
+}, {
+  forwardRef: true
+})
 
-    return null
-  }),
-)
-
-export const AutoLoadPokerTable = memo(AutoLoadPokerTableComponent)
+export const AutoLoadPokerTable = AutoLoadPokerTableComponent

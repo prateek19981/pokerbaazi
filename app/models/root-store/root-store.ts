@@ -29,9 +29,7 @@ const rootStoreProps = {
 
 const rootStoreViews = self => ({
   get canStartApp() {
-    return self.AuthDetails.isSessionVerified && (
-      !self.AuthDetails.isLoggedIn || (!!self.PokerTables.autoOpenTables)
-    )
+    return self.AuthDetails.isSessionVerified
   },
   get isPlayingTable() {
     return self.PokerTables.autoOpenTables && self.PokerTables.autoOpenTables.length > 0

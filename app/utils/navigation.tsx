@@ -4,10 +4,7 @@ import { NavigationContainerRef, NavigationState, PartialState } from '@react-na
 import config from '@config'
 
 export const RootNavigation = {
-  navigate(name: string) {
-    // noinspection BadExpressionStatementJS
-    name // eslint-disable-line no-unused-expressions
-  },
+  navigate(name: string, params: any) {},
   goBack() {},
   resetRoot(state?: PartialState<NavigationState> | NavigationState) {},
   getRootState(): NavigationState { return {} as any },
