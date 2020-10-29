@@ -151,8 +151,8 @@ const App: React.FunctionComponent = observer(() => {
           {isLoggedIn
             ? <AppNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />
             : <GuestNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />}
-          <AutoLoadPokerTable ref={autoOpenRef} getNavigation={() => appNavRef.current} />
-          <AppUpdate shouldPlayIntroVideo={hasInitialState && !isLoggedIn} onFinished={() => autoOpenRef.current.showTourneyAlerts()}/>
+          <AutoLoadPokerTable ref={autoOpenRef} />
+          <AppUpdate shouldPlayIntroVideo={hasInitialState && !isLoggedIn} onFinished={() => autoOpenRef.current && autoOpenRef.current.showTourneyAlerts() }/>
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

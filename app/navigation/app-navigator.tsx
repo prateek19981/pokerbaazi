@@ -195,11 +195,9 @@ const GuestStack = (props) => {
 
 const AppStack = (props) => {
   const store = useStores()
-  // const initialRouteName = store.PokerTables.hasOpenTables ? null : 'LobbyNavigator'
-  // console.log('initialRouteName: ', initialRouteName)
 
   return (
-    <Stack.Navigator /* initialRouteName={initialRouteName} */ screenOptions={{ headerShown: false }}>
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
       {/* <Stack.Screen name="InitialRoute" component={InitialRoute} /> */}
 
       {!config.IS_RELEASE && (
