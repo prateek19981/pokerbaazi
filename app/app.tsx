@@ -18,7 +18,7 @@ import { flow } from 'mobx-state-tree'
 
 enableScreens()
 
-SplashScreen.preventAutoHideAsync().catch(() => {})
+SplashScreen.preventAutoHideAsync().catch()
 
 const App: React.FunctionComponent = observer(() => {
 
