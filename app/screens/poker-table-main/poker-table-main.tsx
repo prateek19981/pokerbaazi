@@ -41,6 +41,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }
   const handleOpenTable = async (table) => {
     requestAnimationFrame(() => {
+      console.log('handleOpenTable - navigation.navigate causing the re-render')
       navigation.navigate(table.identifier)
     })
   }
@@ -104,6 +105,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     !isBlockerVisible && setIsBlockerVisible(true)
   }, [])
 
+  console.log('RENDER', JSON.stringify({
+    isBlockerVisible,
+    areAllTablesReady: store.PokerTables.areAllTablesReady,
+    openTables: store.PokerTables.openTables.length
+  }))
   return (
     <View style={styles.Container}>
 
@@ -111,7 +117,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       <LobbyReconnectingLoader
         ref={lobbyReconnectingLoaderRef}
-        onLoaderShow={onLoaderShow}
+        // onLoaderShow={onLoaderShow}
         // onPress={() => store.PokerTables.setBlockerVisible(false)}
       />
 
@@ -124,32 +130,35 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       </TouchableOpacity>
 
       {store.PokerTables.hasOpenTables && (
-        <Tab.Navigator
-          lazy={false}
-          backBehavior={'none'}
-          sceneContainerStyle={{ backgroundColor: colors.palette.black1A }}
-          // Commenting this out, since while at least one table is loading,
-          // our TabNavigator is behind the blocker screen. Eliminates re-render.
-          // swipeEnabled={store.PokerTables.areAllTablesReady}
-          tabBar={props => (
-            <PokerTableTabs
-              {...props}
-              handleOpenTable={handleOpenTable}
-              handleJoinSimilarTable={handleJoinTable}
-              onActiveScreenChange={onActiveScreenChange}
-            />
-          )}
-        >
-          {store.PokerTables.openTables.map((table, index) => (
-            <Tab.Screen key={table.identifier} name={table.identifier}>
-              {() => <PokerTableView table={table} />}
-            </Tab.Screen>
-          ))}
+        <>
+          <Tab.Navigator
+            lazy={false}
+            backBehavior={'none'}
+            sceneContainerStyle={{ backgroundColor: colors.palette.black1A }}
+            // Commenting this out, since while at least one table is loading,
+            // our TabNavigator is behind the blocker screen. Eliminates re-render.
+            // swipeEnabled={store.PokerTables.areAllTablesReady}
+            tabBar={props => (
+              <PokerTableTabs
+                {...props}
+                handleOpenTable={handleOpenTable}
+                handleJoinSimilarTable={handleJoinTable}
+                onActiveScreenChange={onActiveScreenChange}
+              />
+            )}
+          >
+            {store.PokerTables.openTables.map((table, index) => (
+              <Tab.Screen key={table.identifier} name={table.identifier}>
+                {() => <PokerTableView table={table} />}
+              </Tab.Screen>
+            ))}
 
-        </Tab.Navigator>
+          </Tab.Navigator>
+          <PokerTableModals/>
+        </>
       )}
 
-      { isBlockerVisible && <PokerTableModals/> }
+      {/* { isBlockerVisible && <PokerTableModals/> } */}
     </View>
   )
 })
