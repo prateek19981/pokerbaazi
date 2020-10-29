@@ -1,75 +1,28 @@
-/**
- * Welcome to the main entry point of the app. In this file, we'll
- * be kicking off our app or storybook.
- *
- * Most of this file is boilerplate and you shouldn't need to modify
- * it very often. But take some time to look through and understand
- * what is going on here.
- *
- * The app navigation resides in ./app/navigation, so head over there
- * if you're interested in adding screens and navigators.
- */
 import './i18n'
-import React, { useEffect, useRef, useState } from 'react'
-// @ts-ignore
-import { LogBox } from 'react-native'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { AppState, AppStateStatus, LogBox } from 'react-native'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
-import {
-  Device,
-  initImages,
-  initSounds,
-  initVideo,
-  setRootNavigation,
-  Storage,
-  useBackButtonHandler,
-} from '@utils'
+import { enableScreens } from 'react-native-screens'
+import { observer } from 'mobx-react-lite'
+import * as SplashScreen from 'expo-splash-screen'
+import * as SecureStore from 'expo-secure-store'
+import { Device, Storage, initImages, initSounds, initVideo, setRootNavigation, useBackButtonHandler } from '@utils'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { AppNavigator, canExit, GuestNavigator } from '@navigation'
-import { initStore, RootStore, RootStoreProvider, useStores } from '@models'
-import * as SplashScreen from 'expo-splash-screen'
 import { AppUpdate, AutoLoadPokerTable } from '@screens'
+import { RootStoreProvider, RootStore, initStore, useStores } from '@models'
 import config from '@config'
-
-// This puts screens in a native ViewController or Activity. If you want fully native
-// stack navigation, use `createNativeStackNavigator` in place of `createStackNavigator`:
-// https://github.com/kmagiera/react-native-screens#using-native-stack-navigator
-import { enableScreens } from 'react-native-screens'
-import * as SecureStore from 'expo-secure-store'
-import { observer } from 'mobx-react-lite'
+import { flow } from 'mobx-state-tree'
 
 enableScreens()
 
-;(async () => await SplashScreen.preventAutoHideAsync().catch(() => {}))()
+SplashScreen.preventAutoHideAsync().catch(() => {})
 
-LogBox.ignoreLogs([
-  'componentWillMount is deprecated',
-  'componentWillReceiveProps is deprecated',
-  'Require cycle:',
-  'Require cycle are allowed,',
-  'Cannot update a component from inside the function body of a different component.',
-])
-
-export const NAV_PERSISTENCE_KEY = 'NAVIGATION_STATE'
-
-export const USER_SESSION_ID = 'USER_SESSION_ID'
-export const USER_ID = 'USER_ID'
-
-export const getItemAsync = async (key: string, options?: SecureStore.SecureStoreOptions): Promise<string | null> => {
-  try {
-    return await SecureStore.getItemAsync(key, options)
-  } catch {
-    return null
-  }
-}
-
-/**
- * This is the root component of our app.
- */
 const App: React.FunctionComponent = observer(() => {
 
-  // After React Suspense stable release, we should update to it.
+  // After suspense mode stable release, we should update to it.
   // Read more: https://reactjs.org/docs/concurrent-mode-suspense.html
   const [canRender, setCanRender] = useState(false)
 
@@ -77,6 +30,7 @@ const App: React.FunctionComponent = observer(() => {
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
   const autoOpenRef = useRef(null)
+  const appStateRef = useRef(AppState.currentState)
 
   let rootStore = rootStoreRef.current
   let rootTheme = rootThemeRef.current
@@ -84,9 +38,27 @@ const App: React.FunctionComponent = observer(() => {
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
 
+  const appStateListener = useCallback(async (nextAppState: AppStateStatus) => {
+
+    const appState = appStateRef.current
+
+    if (appState !== 'active' && nextAppState === 'active') {
+      await rootStore.AuthDetails.check()
+    }
+
+    if (appState === 'active' && nextAppState !== 'active') {
+      await rootStore.AuthDetails.reset()
+    }
+
+    appStateRef.current = nextAppState
+
+  }, [])
+
   useEffect(() => {
 
-    (async () => {
+    AppState.addEventListener('change', appStateListener)
+
+    ;(async () => {
 
       await initFonts()
       await initIcons()
@@ -98,14 +70,13 @@ const App: React.FunctionComponent = observer(() => {
       rootStore = rootStoreRef.current = await initStore()
 
       await rootStore.AuthDetails.check()
-      await rootStore.attachAppStateListener()
 
       setCanRender(true) // Go!
 
     })()
 
-    return async () => {
-      rootStore && await rootStore.detachAppStateListener()
+    return () => { // Hmm, is this ever getting called?!
+      AppState.removeEventListener('change', appStateListener)
     }
 
   }, [])
