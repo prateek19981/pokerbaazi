@@ -64,7 +64,7 @@ const pokerTableMainActions = self => {
         }
       })
       self.openTables.push(openTable)
-      self.activeTable = openTable
+      self.setActiveTable(openTable)
       return openTable
     }
     return null
@@ -110,6 +110,7 @@ const pokerTableMainActions = self => {
     // self.activeTable = undefined
     if (self.openTables.find(openTable => openTable.identifier === table.identifier)) {
       self.activeTable = table
+      self.openTables.forEach(openTable => openTable.setShouldQueueEvents(openTable.identifier !== table.identifier))
     }
   }
 

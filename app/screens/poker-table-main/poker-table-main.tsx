@@ -71,7 +71,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const onActiveScreenChange = (activeScreens: number[]) => {
     store.PokerTables.openTables.forEach((table, index) => {
       table.setShouldQueueEvents(!activeScreens.includes(index))
-      // TODO: Why aren't we executing a queue here? Queue is handled in the table view.
     })
   }
 
@@ -104,12 +103,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const onLoaderShow = useCallback(() => {
     !isBlockerVisible && setIsBlockerVisible(true)
   }, [])
-
-  console.log('RENDER', JSON.stringify({
-    isBlockerVisible,
-    areAllTablesReady: store.PokerTables.areAllTablesReady,
-    openTables: store.PokerTables.openTables.length
-  }))
+  //
+  // console.log('RENDER', JSON.stringify({
+  //   isBlockerVisible,
+  //   areAllTablesReady: store.PokerTables.areAllTablesReady,
+  //   openTables: store.PokerTables.openTables.length
+  // }))
   return (
     <View style={styles.Container}>
 
