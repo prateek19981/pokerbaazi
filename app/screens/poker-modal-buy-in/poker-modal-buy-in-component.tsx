@@ -180,7 +180,6 @@ export const PokerModalBuyInComponent = memo(
 
         await joinGame(+buyInData.sliderContent, buyInData.itemsList[1].isActive)
         resetTimer()
-        console.error("Please input a value in range")
 
       } catch (error) {
         console.error('Error at joinPlayerHandler: ', error)
