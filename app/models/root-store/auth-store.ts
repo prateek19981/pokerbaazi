@@ -75,6 +75,8 @@ const authSessionActions = self => {
 
     yield self.saveCredentials(username, password)
 
+    self.rootStore.PokerTables.getPlayerOpenTables()
+
     self.sessionId = loginSocketResponse.sessionId
     self.userId = userId
     self.isLoggedIn = true
@@ -84,13 +86,6 @@ const authSessionActions = self => {
     self.avatarId = Number(loginSocketResponse.avatarNumber)
     self.userLevel = loginSocketResponse.loyaltyLevelText
     self.userBalance = Number(loginSocketResponse.realTotalBalance)
-
-    // This call is moved to the auto-load-poker-table componennt
-    yield self.rootStore.PokerTables.getPlayerOpenTables()
-
-    const openTableIds = self.rootStore.PokerTables.autoOpenTables
-    if (openTableIds && openTableIds.length)
-      RootNavigation.navigate('PokerTableMain', { openTableIds })
 
     return true
 
@@ -120,11 +115,7 @@ const authSessionActions = self => {
         self.isSessionVerified = true
 
         // This call is moved to the auto-load-poker-table componennt
-        yield self.rootStore.PokerTables.getPlayerOpenTables()
-
-        const openTableIds = self.rootStore.PokerTables.autoOpenTables
-        if (openTableIds && openTableIds.length)
-          RootNavigation.navigate('PokerTableMain', { openTableIds })
+        self.rootStore.PokerTables.getPlayerOpenTables()
 
       } catch (err) {
 

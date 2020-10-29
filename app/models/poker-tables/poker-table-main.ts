@@ -25,12 +25,14 @@ const pokerTableMainActions = self => {
   }
 
   const getPlayerOpenTables = flow(function*() {
+    self.autoOpenTables = null
+
     try {
       self.autoOpenTables = yield self.env.lobbyConnector.getUserOpenTableList(1)
     } catch (err) {
       self.autoOpenTables = []
     }
-    return self.autoOpenTables
+
   })
 
   const checkTableConnections = flow(function*() {
