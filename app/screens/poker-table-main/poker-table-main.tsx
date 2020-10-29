@@ -30,8 +30,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const handleOpenDrawer = () => store.PokerModals.setShowPokerDrawer(true)
 
-  const handleOpenStats = () => store.PokerModals.setShowGameStats({ isVisible: true })
-
+  const handleOpenStats = () => {
+    if (store.PokerTables.activeTable.lobbyId === 1)
+      store.PokerModals.setShowGameStats({ isVisible: true })
+  }
   const handleOpenTable = async (table) => {
     requestAnimationFrame(() => {
       navigation.navigate(table.identifier)
@@ -44,7 +46,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     setForceShowBlocker(false)
 
     const table = await store.PokerTables.joinTable()
-
     // Once similar table is open, we
     // let blocker screen hide normally,
     // once all tables are ready.

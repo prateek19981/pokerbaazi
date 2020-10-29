@@ -41,7 +41,7 @@ import {
   PokerModalBuyIn,
   PokerModalCommon,
   PokerModalGameTableStats,
-  PokerModalMiniTourney,
+  PokerModalMiniTourneyComponent,
   PokerModalPlayerDetails,
   PokerModalRebuy,
   PokerModalSettings,
@@ -278,7 +278,7 @@ const RootStack = observer(() => {
           <Stack.Screen name="PokerModalAddon" component={PokerModalAddon} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalCommon" component={PokerModalCommon} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalGameTableStats" component={PokerModalGameTableStats} options={mainScreenConfig}/>
-          <Stack.Screen name="PokerModalMiniTourney" component={PokerModalMiniTourney} options={mainScreenConfig}/>
+          <Stack.Screen name="PokerModalMiniTourney" component={PokerModalMiniTourneyComponent} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalUserDetails" component={PokerModalPlayerDetails} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalRebuy" component={PokerModalRebuy} options={mainScreenConfig}/>
           <Stack.Screen name="PokerModalSettings" component={PokerModalSettings} options={mainScreenConfig}/>

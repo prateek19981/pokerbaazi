@@ -9,7 +9,7 @@ import { PokerModalBuyIn } from './../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
 import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-hand-history'
 import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-modal-player-details'
-import { PokerModalMiniTourney } from '../poker-modal-mini-tourney/poker-modal-mini-tourney'
+import { PokerModalMiniTourneyComponent } from '../poker-modal-mini-tourney/poker-modal-mini-tourney-component'
 
 export const PokerTableModals: React.FunctionComponent = memo(() => {
   return (

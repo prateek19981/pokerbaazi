@@ -88,11 +88,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       const seatInfo = Object.values(table.seatInfoDataList).find((user: any) => user.seatId === seatIdPressed)
       if (!seatInfo) {
         if (!isSeated) {
-          store.PokerModals.setShowBuyIn({
-            tableId: roomId,
-            isVisible: true,
-            seatId: seatIdPressed,
-          })
+
+          if (table.lobbyId === 1) {
+            store.PokerModals.setShowBuyIn({
+              tableId: roomId,
+              isVisible: true,
+              seatId: seatIdPressed,
+            })
+          }
         }
       } else {
         store.PokerModals.setShowOpponentModal({
