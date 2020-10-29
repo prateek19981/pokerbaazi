@@ -231,7 +231,6 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
 
       }
     })()
-
   }, [startUpdateMovie, playVideo, loaded])
 
   const componentVideo = useMemo(() => props.shouldPlayIntroVideo && !isUpdates && (
@@ -263,6 +262,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
       </>
     )
   }, [props.shouldPlayIntroVideo])
+
   const componentUpdates = useMemo(() => isUpdates && (
     <>
       <Carousel style={animation.Carousel} data={info.promo}/>
@@ -290,7 +290,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
     <>
       {componentContainer}
       {componentUpdates}
-      { isUpdates && (
+      {isUpdates && (
         <Animated.View style={[styles.ProgressBarContainer, animation.Progress]}>
           <ProgressBar progress={progress} width={Device.windowWidth * 0.6}/>
         </Animated.View>
