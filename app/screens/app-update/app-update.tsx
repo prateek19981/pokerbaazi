@@ -144,7 +144,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   const fadeSplashLogo = useCallback(async () => {
     Animated.timing(timeline, {
       toValue: 0,
-      duration: 500,
+      duration: 150,
       useNativeDriver: true,
     }).start(() => {
       isFunction(props.onFinished) && props.onFinished()
@@ -228,6 +228,19 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
     </Animated.View>
   ), [props.shouldPlayIntroVideo, isUpdates])
 
+  const componentContainer = useMemo(() => {
+    return isUpdates && (
+      <>
+        <Animated.View style={[styles.Container, animation.Container]} />
+        <Animated.Image
+          style={[styles.Logo, animation.LogoImage]}
+          source={splash}
+          onLoad={() => setLoaded(true)}
+        />
+      </>
+    )
+  }, [props.shouldPlayIntroVideo, isUpdates])
+
   const componentProgress = useMemo(() => isUpdates && (
     <Animated.View style={[styles.ProgressBarContainer, animation.Progress]}>
       <ProgressBar progress={progress} width={Device.windowWidth * 0.6}/>
@@ -236,12 +249,6 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
 
   const componentUpdates = useMemo(() => isUpdates && (
     <>
-      <Animated.View style={[styles.Container, animation.Container]} />
-      <Animated.Image
-        style={[styles.Logo, animation.LogoImage]}
-        source={splash}
-        onLoad={() => setLoaded(true)}
-      />
       <Carousel style={animation.Carousel} data={info.promo}/>
       <Animated.View style={[styles.LogoTextContainer, animation.LogoText]}>
         <Text style={styles.LogoText}>PokerBaazi.com</Text>
@@ -265,6 +272,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
 
   return remove ? null : (
     <>
+      {componentContainer}
       {componentUpdates}
       {componentProgress}
       {componentVideo}
