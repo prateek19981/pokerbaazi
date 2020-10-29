@@ -35,8 +35,6 @@ import sharkPuuch from './assets/emoji-images/shark-puuch.png'
 import thugLife from './assets/emoji-images/thug-life.png'
 import thumbsUp from './assets/emoji-images/thumbs-up.png'
 
-
-
 export default {
   lottie: [
     {
