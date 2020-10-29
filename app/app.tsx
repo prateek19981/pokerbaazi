@@ -72,18 +72,15 @@ const App: React.FunctionComponent = observer(() => {
   // After React Suspense stable release, we should update to it.
   // Read more: https://reactjs.org/docs/concurrent-mode-suspense.html
   const [canRender, setCanRender] = useState(false)
-  const [isSplashScreenVisible, setSplashScreenVisible] = useState(false)
 
   const appNavRef = useRef<NavigationContainerRef>()
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
 
+  const autoOpenRef = useRef(null)
+
   let rootStore = rootStoreRef.current
   let rootTheme = rootThemeRef.current
-
-  const setSplashScreenStatus = useRef(() => {
-    setSplashScreenVisible(true)
-  }).current
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
@@ -109,7 +106,6 @@ const App: React.FunctionComponent = observer(() => {
     })()
 
     return async () => {
-      console.log('Unmounting app')
       rootStore && await rootStore.detachAppStateListener()
     }
 
@@ -156,8 +152,8 @@ const App: React.FunctionComponent = observer(() => {
           {isLoggedIn
             ? <AppNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />
             : <GuestNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />}
-          <AppUpdate shouldPlayIntroVideo={hasInitialState && !isLoggedIn} setSplashScreenStatus={setSplashScreenStatus}/>
-          {isLoggedIn && isSplashScreenVisible && <AutoLoadPokerTable getNavigation={() => appNavRef.current} />}
+          <AppUpdate shouldPlayIntroVideo={hasInitialState && !isLoggedIn} onFinished={autoOpenRef.current && autoOpenRef.current.getUserOpenTableList}/>
+          {isLoggedIn && <AutoLoadPokerTable ref={autoOpenRef} getNavigation={() => appNavRef.current} />}
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

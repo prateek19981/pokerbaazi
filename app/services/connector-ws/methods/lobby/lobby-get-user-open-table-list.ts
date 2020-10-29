@@ -13,6 +13,7 @@ const userOpenTableListHandler = response => {
       serverURL: table.serverURL,
     }))
   }
+
   return []
 }
 

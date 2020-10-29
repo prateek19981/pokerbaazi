@@ -203,7 +203,6 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
 
       try {
         await SplashScreen.hideAsync()
-        props.setSplashScreenStatus()
       } catch (e) { }
 
       if (updateInfo) {
