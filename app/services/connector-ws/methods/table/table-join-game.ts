@@ -26,6 +26,7 @@ function getUserJoinData(data) {
 }
 
 function stateChangeHandler(data) {
+  if (!data) return {}
   return {
     seatId: data.tableIndex,
     status: 0,

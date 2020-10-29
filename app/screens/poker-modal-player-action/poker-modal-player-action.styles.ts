@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
   Container: {
     width: Device.screenWidth,
     position: 'absolute',
-    bottom: Device.verticalScale(10),
+    bottom: Device.verticalScale(10) + 12,
     height: 40 * Device.tableScale,
     zIndex: 6,
   },

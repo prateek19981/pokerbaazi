@@ -28,7 +28,8 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
       ref={handHistoryRef}
       smallBlind={table.smallBlind}
       bigBlind={table.bigBlind}
-      handStrengthDetails={(table.handStrengthDetails?.handStrengthDetails || [])}
+      gameVariant={table.gameVariant}
+      handStrengthDetails={table.handStrengthDetails?.handStrengthDetails}
     />
   )
 })

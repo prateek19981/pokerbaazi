@@ -13,14 +13,13 @@ export const styles = StyleSheet.create({
     left: Device.tableWidth / 2,
     height: 46 * tableScale,
     width: 100 * tableScale,
-    display: 'none',
     justifyContent: 'flex-end',
   } as ViewStyle,
 
   MessageTextContainer: {
     position: 'absolute',
     zIndex: 100,
-    opacity: 0
+    opacity: 0,
   } as ViewStyle,
 
   DownArrow: {
@@ -52,6 +51,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.black,
     borderRadius: 4 * tableScale,
+    display: 'none',
   } as ViewStyle,
 
   MessageTextInput: {

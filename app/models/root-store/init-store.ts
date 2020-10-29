@@ -49,6 +49,7 @@ export async function initStore() {
 
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
+      // rootStore = RootStoreModel.create(dataFromStorage, env)
       const postProcessedData = setupInitialData(dataFromStorage)
       rootStore = RootStoreModel.create(postProcessedData, env)
     } catch (e) {

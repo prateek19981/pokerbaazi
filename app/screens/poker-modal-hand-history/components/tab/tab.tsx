@@ -15,7 +15,7 @@ export const CustomisedTabBar: Component<TabsProps> = ({ state, tabs, onTabPress
       <View style={styles.FullFex}>
         {tabs.map(({ Tab, props }, index) => {
           return (
-            <View key={`tab${index}`} ref={ref => { tabRefs[index] = ref }} style={ [StyleSheet.absoluteFill, { display: index === activeTabIndex.current ? 'flex' : 'none' }]} >
+            <View key={`tab${index}`} ref={ref => { tabRefs[index] = ref }} style={{ height: '100%' }} >
               <Tab {...props} />
             </View>
           )

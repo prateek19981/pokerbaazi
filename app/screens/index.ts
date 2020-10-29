@@ -3,6 +3,7 @@ export * from './stubs'
 export * from './app-debug/app-debug'
 export * from './app-update/app-update'
 export * from './browser-view/browser-view'
+export * from './auto-load-poker-table/auto-load-poker-table'
 
 export * from './guest-auto-logout/guest-auto-logout'
 export * from './guest-register-invite/guest-register-invite'

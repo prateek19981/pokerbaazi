@@ -24,13 +24,12 @@ import {
   setRootNavigation,
   Storage,
   useBackButtonHandler,
-  useNavigationPersistence,
 } from '@utils'
 import { initFonts, initIcons, initTheme } from '@theme'
-import { AppNavigator, canExit } from '@navigation'
+import { AppNavigator, canExit, GuestNavigator } from '@navigation'
 import { initStore, RootStore, RootStoreProvider, useStores } from '@models'
 import * as SplashScreen from 'expo-splash-screen'
-import { AppUpdate } from '@screens'
+import { AppUpdate, AutoLoadPokerTable } from '@screens'
 import config from '@config'
 
 // This puts screens in a native ViewController or Activity. If you want fully native
@@ -74,8 +73,8 @@ const App: React.FunctionComponent = observer(() => {
   // Read more: https://reactjs.org/docs/concurrent-mode-suspense.html
   const [canRender, setCanRender] = useState(false)
 
-  const navPersistence = useNavigationPersistence(Storage, NAV_PERSISTENCE_KEY)
-  const { initialNavState, onNavStateChange, initNavigation } = navPersistence
+  // const navPersistence = useNavigationPersistence(Storage, NAV_PERSISTENCE_KEY)
+  // const { initialNavState, onNavStateChange, initNavigation } = navPersistence
 
   const appNavRef = useRef<NavigationContainerRef>()
   const rootStoreRef = useRef<RootStore>(null)
@@ -96,7 +95,7 @@ const App: React.FunctionComponent = observer(() => {
       await initSounds()
       await initImages()
       await initVideo()
-      await initNavigation()
+      // await initNavigation()
 
       rootTheme = rootThemeRef.current = await initTheme()
       rootStore = rootStoreRef.current = await initStore()
@@ -120,13 +119,20 @@ const App: React.FunctionComponent = observer(() => {
   // with your own loading component if you wish.
   if (!canRender) return null
 
+  // Here we takeout the initial navigation state from root store and an action to perform
+  // when our app navigation state changes and store it in storage.
+  // const { onNavStateChange, initialNavState } = rootStore
+
   // On Android we use immersive mode, where action bar won't show. Veriable
   // initialWindowMetrics knows nothing about immersive mode and still thinks
   // action bar is there. So, we help it improve.
   if (Device.isAndroid) initialWindowMetrics.insets.bottom = 0
 
   // Get initial navigation state from AsyncStorage.
-  let initialState = initialNavState
+  let initialState = rootStore.initialNavState()
+
+  // Whether to play intro video
+  const hasInitialState = !initialState
 
   // We ignore initialState when player is sitting at at least one table.
   // Then we open tables player is sitting at, in app-navigator.tsx:
@@ -139,12 +145,17 @@ const App: React.FunctionComponent = observer(() => {
 
   // Otherwise, we're ready to render the app.
   // noinspection RequiredAttributes
+  const isLoggedIn = rootStore.AuthDetails.isLoggedIn
+
   return (
     <ThemeProvider theme={rootTheme}>
       <RootStoreProvider value={rootStore}>
         <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
-          <AppNavigator ref={appNavRef} initialState={initialState} onStateChange={onNavStateChange} />
-          <AppUpdate shouldPlayIntroVideo={!initialNavState && !rootStore.AuthDetails.isLoggedIn} />
+          {isLoggedIn
+            ? <AppNavigator ref={appNavRef} initialState={initialState} onStateChange={rootStore.onNavStateChange}/>
+            : <GuestNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange}/>}
+          <AppUpdate shouldPlayIntroVideo={hasInitialState && !isLoggedIn} />
+          <AutoLoadPokerTable getNavigation={() => appNavRef.current} />
         </SafeAreaProvider>
       </RootStoreProvider>
     </ThemeProvider>

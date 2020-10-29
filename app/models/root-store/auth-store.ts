@@ -45,7 +45,12 @@ const authSessionActions = self => {
 
     const loginRestApiResponse = yield self.env.api.login(username, password)
     if (loginRestApiResponse.kind !== 'ok' || !loginRestApiResponse.data) {
-      throw new Error(loginRestApiResponse)
+      /**
+       * If loginRestApiResponse is not a string that means its coming from api-problem
+       * and problem doesn't contain any error meassge
+       */
+      const errorMessage = typeof loginRestApiResponse === 'string' ? loginRestApiResponse : 'Wrong username or password'
+      throw new Error(errorMessage)
     }
 
     const { authToken, userId } = loginRestApiResponse.data
@@ -70,7 +75,8 @@ const authSessionActions = self => {
 
     yield self.saveCredentials(username, password)
 
-    yield self.rootStore.PokerTables.getUserOpenTableList()
+    // This call is moved to the auto-load-poker-table componennt
+    // yield self.rootStore.PokerTables.getUserOpenTableList()
 
     self.sessionId = loginSocketResponse.sessionId
     self.userId = userId
@@ -105,11 +111,11 @@ const authSessionActions = self => {
         if (!lobbyConnector.listenerCount('logout'))
           lobbyConnector.once('logout', () => self.eject())
 
-        yield self.rootStore.PokerTables.getUserOpenTableList()
-
         self.isLoggedIn = true
         self.autoLogout = false
         self.isSessionVerified = true
+        // This call is moved to the auto-load-poker-table componennt
+        // yield self.rootStore.PokerTables.getUserOpenTableList()
 
       } catch (err) {
 

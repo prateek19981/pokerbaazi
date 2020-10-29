@@ -27,7 +27,7 @@ export const PokerModalTopupComponent = memo(
     const store = useStores()
     const navigation = useNavigation()
     const table = store.PokerTables.getActiveTable()
-    const { smallBlind, bigBlind } = table || {}
+    const { smallBlind, bigBlind, gameVariant } = table || {}
 
     const topUpRef = useRef(null)
     const inputRef = useRef<TextInput>(null)
@@ -168,7 +168,7 @@ export const PokerModalTopupComponent = memo(
                 <Image source={chips} />
                 <Text style={styles.Title}>
                   {smallBlind}/{bigBlind}
-                  (NLH)
+                  ({gameVariant})
                 </Text>
               </View>
             </View>

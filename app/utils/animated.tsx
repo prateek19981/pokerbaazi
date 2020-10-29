@@ -125,7 +125,7 @@ export function createAnimatedComponentFrowardingRef<P, S>(Component: React.Comp
   })
 }
 
-export const useAnimatedValue = initialValue => {
+export const useAnimatedValue = (initialValue): Animated.Value => {
   const ref = useRef(null)
   if (ref.current === null) {
     ref.current = new Animated.Value(initialValue)

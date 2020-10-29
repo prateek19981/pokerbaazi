@@ -159,13 +159,13 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
         styles.BadgeContainer,
         anim.badge
       ]}>
-        <TextInput ref={nameRef} numberOfLines={1} style={styles.BadgeTitle}> </TextInput>
+        <TextInput ref={nameRef} numberOfLines={1} style={styles.BadgeTitle} editable={false} underlineColorAndroid={null} textAlignVertical={'bottom'}/>
         <Image
           source={divider}
           defaultSource={Device.isIOS ? divider : null}
           style={styles.Divider}
         />
-        <TextInput ref={balanceRef} style={styles.BadgeMoney} />
+        <TextInput ref={balanceRef} style={styles.BadgeMoney} editable={false} underlineColorAndroid={null} textAlignVertical={'top'}/>
       </Animated.View>
       { labelsComponents }
       <AnimatedTouchableOpacity

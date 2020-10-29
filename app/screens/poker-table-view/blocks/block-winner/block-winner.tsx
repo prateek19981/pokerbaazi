@@ -249,6 +249,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
       <AnimatedTextInput
         ref={amount}
         editable={false}
+        underlineColorAndroid={null}
         style={[
           styles.Container,
           styles.AmountText, // @ts-ignore
