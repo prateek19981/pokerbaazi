@@ -229,7 +229,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
   ), [props.shouldPlayIntroVideo, isUpdates])
 
   const componentContainer = useMemo(() => {
-    return isUpdates && (
+    return (
       <>
         <Animated.View style={[styles.Container, animation.Container]} />
         <Animated.Image
