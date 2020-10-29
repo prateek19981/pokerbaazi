@@ -201,7 +201,11 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = props => {
     try {
       const updateInfo = !config.IS_DEV ? await update.checkForUpdate() : null
 
-      try { await SplashScreen.hideAsync() } catch (e) {}
+      try {
+        await SplashScreen.hideAsync()
+        props.setSplashScreenStatus()
+      } catch (e) { }
+
       if (updateInfo) {
         setUpdateInfo(updateInfo)
         startUpdateMovie()

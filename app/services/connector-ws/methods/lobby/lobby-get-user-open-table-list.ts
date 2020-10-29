@@ -37,7 +37,7 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
     let autoResponseCount = 0
     let userOpenTableList = []
 
-    const handler = (name, data) => {
+    const handler = (data) => {
       autoResponseCount++
       userOpenTableList = userOpenTableList.concat(data)
       if (autoResponseCount >= 2) {
@@ -46,8 +46,8 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
       }
     }
 
-    const handleUserOpenTableList = handler.bind(this, 'userOpenTableList')
-    const handleUserOpenOfcTableList = handler.bind(this, 'userOpenOfcTableList')
+    const handleUserOpenTableList = handler
+    const handleUserOpenOfcTableList = handler
 
     timeout = setTimeout(() => {
 

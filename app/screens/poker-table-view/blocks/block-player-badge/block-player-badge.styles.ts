@@ -43,6 +43,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.yellow0B,
     fontSize: 12 * Device.tableScale,
     lineHeight: 14 * Device.tableScale,
+    height: containerHeight / 2,
+    includeFontPadding: false
   },
 
   BadgeTitle: {
@@ -50,6 +52,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 10 * Device.tableScale,
     lineHeight: 12 * Device.tableScale,
+    height: containerHeight / 2,
+    includeFontPadding: false,
   },
 
   BadgeWrapper: {

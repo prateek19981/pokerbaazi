@@ -152,9 +152,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                         value={`${raiseValue === raiseData.max ? 'All In' : raiseValue || 0}`}
                         inputStyle={styles.InputText}
                         onChangeText={onChangeText}
-                        // TODO: Discuss with BJ
-                        // onFocus={() => raiseLabelRef.current.setNativeProps({ editable: true }) }
-                        // onBlur={() => raiseLabelRef.current.setNativeProps({ editable: false })}
                       />
                     </View>
                     <TouchableWithoutFeedback style={styles.SliderContainer}>

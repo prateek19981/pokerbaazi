@@ -54,8 +54,8 @@ const AutoLoadPokerTableComponent = observer((props: AutoLoadPokerTableProps, re
 
     // TODO : need an alternate for setTimeout
     // - Reason - Alert is blocking the splash screen hide
-    // setTimeout(store.PokerTables.getUserOpenTableList, 1000)
-    // loggedIn.current = isLoggedIn
+    // setTimeout(store.PokerTables.getUserOpenTableList, 0)
+    store.PokerTables.getUserOpenTableList()
 
     return () => {
       store.lobbyConnector && store.lobbyConnector.removeListener('openPokerTable', openTableListener)
