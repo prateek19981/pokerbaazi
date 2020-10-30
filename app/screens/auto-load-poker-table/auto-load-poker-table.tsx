@@ -96,8 +96,8 @@ const AutoLoadPokerTableComponent = observer(
     }, [store.PokerTables.autoOpenTables])
 
     return null
-  },
-  {
+
+  }, {
     forwardRef: true,
   },
 )

@@ -15,9 +15,9 @@ interface InterfaceUserData {
 }
 
 const authProps = {
-  isSessionVerified: false,
-  sessionId: '',
-  userId: -1,
+  isVerified: false,
+  sessionId: types.maybeNull(types.string),
+  userId: types.maybeNull(types.number),
   isLoggedIn: false,
   autoLogout: false,
   userNickname: '',
@@ -45,10 +45,7 @@ const authSessionActions = self => {
 
     const loginRestApiResponse = yield self.env.api.login(username, password)
     if (loginRestApiResponse.kind !== 'ok' || !loginRestApiResponse.data) {
-      /**
-       * If loginRestApiResponse is not a string that means its coming from api-problem
-       * and problem doesn't contain any error meassge
-       */
+      // If loginRestApiResponse is not a string, we should provide our own error message.
       const errorMessage = typeof loginRestApiResponse === 'string' ? loginRestApiResponse : 'Wrong username or password'
       throw new Error(errorMessage)
     }
@@ -75,100 +72,109 @@ const authSessionActions = self => {
 
     yield self.saveCredentials(username, password)
 
-    self.rootStore.PokerTables.getPlayerOpenTables()
-
+    self.userNickname = loginSocketResponse.userName
+    self.avatarId = Number(loginSocketResponse.avatarNumber)
+    self.userLevel = loginSocketResponse.loyaltyLevelText
+    self.userBalance = Number(loginSocketResponse.realTotalBalance)
     self.sessionId = loginSocketResponse.sessionId
     self.userId = userId
     self.isLoggedIn = true
     self.autoLogout = false
 
-    self.userNickname = loginSocketResponse.userName
-    self.avatarId = Number(loginSocketResponse.avatarNumber)
-    self.userLevel = loginSocketResponse.loyaltyLevelText
-    self.userBalance = Number(loginSocketResponse.realTotalBalance)
+    // TODO: Can we move this outside of the AuthStore?
+    self.rootStore.PokerTables.getPlayerOpenTables()
 
     return true
 
   })
 
-  const check = flow(function*() {
+  const check = flow(function*(force = false) {
 
-    if (self.sessionId && self.userId) {
+    if (!self.isVerified || force) {
 
-      const lobbyConnector = getEnv(self).getLobbyConnector({
-        SESSION_ID: self.sessionId,
-        USERNAME: self.userNickname,
-        USER_ID: self.userId,
-      })
+      self.isVerified = false
 
-      try {
+      if (self.sessionId && self.userId) {
 
-        // This is weird, but we're checking SessionID by trying to connect to a WebSocket.
-        // What about using REST API for the same?
-        const lobbySocket = yield lobbyConnector.getSocket()
+        const lobbyConnector = getEnv(self).getLobbyConnector({
+          SESSION_ID: self.sessionId,
+          USERNAME: self.userNickname,
+          USER_ID: self.userId,
+        })
 
-        if (!lobbyConnector.listenerCount('logout'))
-          lobbyConnector.once('logout', () => self.eject())
+        try {
 
-        self.isLoggedIn = true
-        self.autoLogout = false
-        self.isSessionVerified = true
+          // This is weird, but we're checking SessionID by trying to connect to a WebSocket.
+          // What about using REST API for the same?
+          const lobbySocket = yield lobbyConnector.getSocket()
 
-        // This call is moved to the auto-load-poker-table componennt
-        self.rootStore.PokerTables.getPlayerOpenTables()
+          if (!lobbyConnector.listenerCount('logout'))
+            lobbyConnector.once('logout', () => self.eject())
 
-      } catch (err) {
+          self.isLoggedIn = true
+          self.autoLogout = false
+          self.isVerified = true
 
-        lobbyConnector.closeSocket()
+          // This call is moved to the auto-load-poker-table componennt
+          // TODO: Can we move this outside of the AuthStore?
+          self.rootStore.PokerTables.getPlayerOpenTables()
 
-        getEnv(self).removeLobbyConnector()
+          return true
 
-        self.sessionId = ''
-        self.userId = -1
-        self.isLoggedIn = false
-        self.autoLogout = false
-        self.isSessionVerified = true
+        } catch (err) {
+
+          lobbyConnector.closeSocket()
+          getEnv(self).removeLobbyConnector()
+
+        }
       }
 
-    } else {
-      self.isSessionVerified = true
+      yield self.reset(true, false)
     }
+
+    return false
   })
 
   const logout = flow(function*() {
 
-    self.sessionId = ''
-    self.userId = -1
-    self.isLoggedIn = false
-    self.autoLogout = false
-    self.isSessionVerified = true
+    yield self.reset(true, false)
 
     const result = yield self.env.api.logout('')
 
     yield self.env.lobbyConnector.logout()
 
     if (result.kind === 'ok') {
-      yield self.rootStore.PokerTables.removeGameTables(true)
+      // TODO: Can we move this outside of the AuthStore?
+      yield self.rootStore.PokerTables.resetOpenTables(true)
       getEnv(self).removeLobbyConnector()
     }
+
+    return true
 
   })
 
   const eject = flow(function*() {
 
-    self.sessionId = ''
-    self.userId = -1
-    self.isLoggedIn = false
-    self.autoLogout = true
+    yield self.reset(true, true)
 
-    yield self.rootStore.PokerTables.removeGameTables(false)
+    // TODO: Can we move this outside of the AuthStore?
+    yield self.rootStore.PokerTables.resetOpenTables(false)
     getEnv(self).removeLobbyConnector()
+
+    return true
 
   })
 
   // Reset session validity e.g. when app is minimized
-  const reset = flow(function*() {
-    self.isSessionVerified = false
+  const reset = flow(function*(force = false, autoLogout = false) {
+    self.isVerified = false
+    if (force) {
+      self.sessionId = null
+      self.userId = null
+      self.isLoggedIn = false
+      self.autoLogout = autoLogout
+      self.isVerified = true
+    }
   })
 
   return {

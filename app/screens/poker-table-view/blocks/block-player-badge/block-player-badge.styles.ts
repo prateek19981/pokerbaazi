@@ -41,8 +41,8 @@ export const styles = StyleSheet.create({
 
   BadgeMoney: {
     color: colors.palette.yellow0B,
-    fontSize: 12 * Device.tableScale,
-    lineHeight: 14 * Device.tableScale,
+    fontSize: 10 * Device.tableScale,
+    lineHeight: 11 * Device.tableScale,
     height: containerHeight / 2,
     includeFontPadding: false
   },

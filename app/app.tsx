@@ -42,11 +42,11 @@ const App: React.FunctionComponent = observer(() => {
 
     const appState = appStateRef.current
 
-    if (appState !== 'active' && nextAppState === 'active') {
+    if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
       await rootStore.AuthDetails.check()
     }
 
-    if (appState === 'active' && nextAppState !== 'active') {
+    if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
       await rootStore.AuthDetails.reset()
     }
 
@@ -69,7 +69,10 @@ const App: React.FunctionComponent = observer(() => {
       rootTheme = rootThemeRef.current = await initTheme()
       rootStore = rootStoreRef.current = await initStore()
 
-      await rootStore.AuthDetails.check()
+      if (!await rootStore.AuthDetails.check(true)) {
+        await rootStore.PokerTables.resetOpenTables(false)
+        rootStore.resetNavState()
+      }
 
       setCanRender(true) // Go!
 
@@ -87,14 +90,14 @@ const App: React.FunctionComponent = observer(() => {
   // with your own loading component if you wish.
   if (!canRender) return null
 
-  // Here we takeout the initial navigation state from root store and an action to perform
-  // when our app navigation state changes and store it in storage.
-  // const { onNavStateChange, initialNavState } = rootStore
-
   // On Android we use immersive mode, where action bar won't show. Veriable
   // initialWindowMetrics knows nothing about immersive mode and still thinks
   // action bar is there. So, we help it improve.
   if (Device.isAndroid) initialWindowMetrics.insets.bottom = 0
+
+  // Otherwise, we're ready to render the app.
+  // noinspection RequiredAttributes
+  const isLoggedIn = rootStore.AuthDetails.isLoggedIn
 
   // Get initial navigation state from AsyncStorage.
   let initialState = rootStore.initialNavState()
@@ -111,9 +114,7 @@ const App: React.FunctionComponent = observer(() => {
   // persistence mechanism later in prod too.
   if (!config.IS_DEV) initialState = null
 
-  // Otherwise, we're ready to render the app.
-  // noinspection RequiredAttributes
-  const isLoggedIn = rootStore.AuthDetails.isLoggedIn
+  console.log('03 - initialState: ', JSON.stringify(initialState))
 
   return (
     <ThemeProvider theme={rootTheme}>

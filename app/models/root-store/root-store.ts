@@ -23,7 +23,7 @@ const rootStoreProps = {
   HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
   HomeTourneysList: types.optional(HomeTourneysListModel, {}),
   HomeTourneysDetails: types.optional(HomeTourneysDetailsModel, {}),
-  NavigationState: types.frozen({ state: undefined })
+  NavigationState: types.frozen({ state: null })
 }
 
 const rootStoreViews = self => ({
@@ -42,13 +42,11 @@ const rootNavStateActions = self => {
   let routeName = null
 
   const onNavStateChange = (navState) => {
-
     const previousRouteName = routeName
     const currentRouteName = getActiveRouteName(navState)
     if (previousRouteName !== currentRouteName) {
       config.IS_DEV && console.tron.log(currentRouteName)
     }
-
     routeName = currentRouteName
     self.NavigationState = { state: navState }
   }
@@ -57,9 +55,14 @@ const rootNavStateActions = self => {
     return self.NavigationState.state
   }
 
+  const resetNavState = () => {
+    self.NavigationState = { state: null }
+  }
+
   return {
     onNavStateChange,
-    initialNavState
+    initialNavState,
+    resetNavState,
   }
 
 }
