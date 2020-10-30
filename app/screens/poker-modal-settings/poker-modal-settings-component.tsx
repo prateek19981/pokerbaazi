@@ -1,5 +1,5 @@
 import { styles } from './poker-modal-settings.styles'
-import { FlatList, Text, TextInput, TouchableOpacity, Vibration, View } from 'react-native'
+import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { RangeSlider, SwipeModal, Switch } from '@components'
 import { colors } from '@theme'
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
@@ -56,7 +56,6 @@ export const PokerModalSettingsComponent = memo(
 
     const setValue = (index, value) => {
       listSwitchItems[index].isSelected = value
-      Vibration.vibrate(200)
       switchRefs[index].setValue(value)
       // switchRefs[index]._nativeSwitchRef.setNativeProps({ value: value })
     }
@@ -110,7 +109,7 @@ export const PokerModalSettingsComponent = memo(
         if (data && data.listSwitchItems) {
           data.listSwitchItems.forEach((ele, index) => {
             listSwitchItems[index] = ele
-            switchRefs[index].setValue(ele.isSelected)
+            switchRefs[index].setValue(ele.isSelected, false)
           })
 
           preFlopList.current = data.preFlop

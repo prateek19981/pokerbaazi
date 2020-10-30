@@ -1,6 +1,6 @@
 import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
 import { SwitchProps } from '../switch/switch.props'
-import { TouchableOpacity, View } from 'react-native'
+import { TouchableOpacity, Vibration, View } from 'react-native'
 import { colors } from '@theme'
 import { styles } from './switch.styles'
 
@@ -28,8 +28,9 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
   }).current
 
   const setValue = useCallback(
-    value => {
+    (value, shouldVibrate = true) => {
       currentStateRef.current = value
+      shouldVibrate && Vibration.vibrate(100)
       setColor()
       onValueChange && onValueChange(currentStateRef.current)
     },
