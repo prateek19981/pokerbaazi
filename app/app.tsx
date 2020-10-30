@@ -12,7 +12,7 @@ import { flow } from 'mobx-state-tree'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { Device, Storage, initImages, initSounds, initVideo, setRootNavigation, useBackButtonHandler } from '@utils'
 import { AppNavigator, canExit, GuestNavigator } from '@navigation'
-import { AppUpdate, SetTables } from '@screens'
+import { AppUpdate, PokerSetTables as SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore, useStores } from '@models'
 import config from '@config'
 
@@ -161,16 +161,16 @@ const App: React.FunctionComponent = observer(() => {
     if (rootStore.isPlayingTable) initialState = null
 
     // The moment of truth...
-    console.log(
-      Date.now(),
-      'useMemo - RENDER: ',
-      JSON.stringify({
-        activeTable: rootStore.PokerTables.activeTable ? '[TABLE]' : null,
-        openTables: rootStore.PokerTables.openTables.length,
-        isLoggedIn,
-        canRender,
-      }),
-    )
+    // console.log(
+    //   Date.now(),
+    //   'useMemo - RENDER: ',
+    //   JSON.stringify({
+    //     activeTable: rootStore.PokerTables.activeTable ? '[TABLE]' : null,
+    //     openTables: rootStore.PokerTables.openTables.length,
+    //     isLoggedIn,
+    //     canRender,
+    //   }),
+    // )
 
     return (
       <ThemeProvider theme={rootTheme}>

@@ -12,8 +12,10 @@ import { useGamePoints } from './import/use-game-points'
 import { useGameTests } from './import/use-game-tests'
 
 import {
+  BlockChatBubble,
   BlockDealCards,
   BlockDealer,
+  BlockEmoji,
   BlockMoveChips,
   BlockOpenCards,
   BlockPlayerBadge,
@@ -21,9 +23,6 @@ import {
   BlockTiming,
   BlockWinner,
 } from './blocks'
-import { BlockChatBubble } from './blocks/block-chat-bubble/block-chat-bubble'
-import { BlockEmoji } from './blocks/block-emoji/block-emoji'
-import { PokerModalHandHistory } from '..'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -168,6 +167,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const triggerHandHistoryModal = () => {
     store.PokerModals.setShowHandHistory(true)
   }
+
   const animations = useMemo(() => {
     return (
       isTableReady && (

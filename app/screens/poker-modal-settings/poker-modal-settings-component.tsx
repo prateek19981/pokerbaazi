@@ -81,18 +81,19 @@ export const PokerModalSettingsComponent = memo(
       }
     }
 
+    // FIXME: Do not use loop everytime we update value - SY
     const setSliderValue = (value, items, identifier) => {
       if (identifier === 'preFlop') {
         preFlopList.current = items.map((item, index) => {
           if (item.isSelected) {
-            preFlopInputRef[index].setNativeProps({ text: `${item.value}BB` })
+            preFlopInputRef[index].setNativeProps({ text: `${value}BB` })
             return { ...item, value }
           } else return item
         })
       } else {
         postFlopList.current = items.map((item, index) => {
           if (item.isSelected) {
-            postFlopInputRef[index].setNativeProps({ text: `${item.value}%` })
+            postFlopInputRef[index].setNativeProps({ text: `${value}%` })
             return { ...item, value }
           } else return item
         })
