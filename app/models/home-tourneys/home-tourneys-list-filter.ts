@@ -270,8 +270,8 @@ export const HomeTourneysFilterModel = types
       )
     },
   }))
-  .actions(self => {
-    const setFilter = (identifier, key, value) => {
+  .actions(self => ({
+    setFilter: (identifier, key, value) => {
       if (identifier === 'sortBy') {
         self.sortBy = key
       } else {
@@ -286,20 +286,18 @@ export const HomeTourneysFilterModel = types
           self.category.counter = self.getCounter(identifier)
         }
       }
-    }
+    },
 
-    function resetFilter() {
+    resetFilter: () => {
       merge(self, defaultFilterValues)
-    }
+    },
 
-    function applyFilter(filter) {
+    applyFilter: filter => {
       merge(self, filter)
       self.gameType.counter = self.getCounter('gameType')
       self.format.counter = self.getCounter('format')
       self.category.counter = self.getCounter('category')
-    }
-
-    return { setFilter, applyFilter, resetFilter }
-  })
+    },
+  }))
 
 type TourneyFilterModelType = Instance<typeof HomeTourneysFilterModel>

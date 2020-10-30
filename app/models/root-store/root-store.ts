@@ -40,31 +40,25 @@ const rootStoreViews = self => ({
 
 const rootNavStateActions = self => {
   let routeName = null
-
-  const onNavStateChange = (navState) => {
-    const previousRouteName = routeName
-    const currentRouteName = getActiveRouteName(navState)
-    if (previousRouteName !== currentRouteName) {
-      config.IS_DEV && console.tron.log(currentRouteName)
-    }
-    routeName = currentRouteName
-    self.NavigationState = { state: navState }
-  }
-
-  const initialNavState = () => {
-    return self.NavigationState.state
-  }
-
-  const resetNavState = flow(function*() {
-    self.NavigationState = { state: null }
-  })
-
   return {
-    onNavStateChange,
-    initialNavState,
-    resetNavState,
-  }
+    onNavStateChange: (navState) => {
+      const previousRouteName = routeName
+      const currentRouteName = getActiveRouteName(navState)
+      if (previousRouteName !== currentRouteName) {
+        config.IS_DEV && console.tron.log(currentRouteName)
+      }
+      routeName = currentRouteName
+      self.NavigationState = { state: navState }
+    },
 
+    initialNavState: () => {
+      return self.NavigationState.state
+    },
+
+    resetNavState: () => {
+      self.NavigationState = { state: null }
+    }
+  }
 }
 
 export const RootStoreModel = types
