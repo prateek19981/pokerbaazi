@@ -4,20 +4,19 @@ import { AppState, AppStateStatus, LogBox } from 'react-native'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
-import { enableScreens } from 'react-native-screens'
-import { observer } from 'mobx-react-lite'
+import * as ReactScreens from 'react-native-screens'
 import * as SplashScreen from 'expo-splash-screen'
 import * as SecureStore from 'expo-secure-store'
-import { Device, Storage, initImages, initSounds, initVideo, setRootNavigation, useBackButtonHandler } from '@utils'
+import { observer } from 'mobx-react-lite'
+import { flow } from 'mobx-state-tree'
 import { initFonts, initIcons, initTheme } from '@theme'
+import { Device, Storage, initImages, initSounds, initVideo, setRootNavigation, useBackButtonHandler } from '@utils'
 import { AppNavigator, canExit, GuestNavigator } from '@navigation'
 import { AppUpdate, AutoLoadPokerTable } from '@screens'
 import { RootStoreProvider, RootStore, initStore, useStores } from '@models'
 import config from '@config'
-import { flow } from 'mobx-state-tree'
 
-enableScreens()
-
+ReactScreens.enableScreens()
 SplashScreen.preventAutoHideAsync().catch(() => {})
 
 const App: React.FunctionComponent = observer(() => {
@@ -35,10 +34,15 @@ const App: React.FunctionComponent = observer(() => {
   let rootStore = rootStoreRef.current
   let rootTheme = rootThemeRef.current
 
+  let isLoggedIn =
+    rootStore &&
+    rootStore.AuthDetails &&
+    rootStore.AuthDetails.isLoggedIn
+
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
 
-  const appInitialize = useCallback(async () => {
+  const appInitialize = async () => {
 
     await initFonts()
     await initIcons()
@@ -49,23 +53,32 @@ const App: React.FunctionComponent = observer(() => {
     rootTheme = rootThemeRef.current = await initTheme()
     rootStore = rootStoreRef.current = await initStore()
 
+    return true
+
+  }
+
+  const appCheckSession = async () => {
+
     if (!await rootStore.AuthDetails.check(true)) {
       await rootStore.PokerTables.resetOpenTables(false)
       await rootStore.resetNavState()
+      isLoggedIn = false
+    } else {
+      isLoggedIn = true
     }
 
-    setCanRender(true)
+  }
 
-    return true
-
-  }, [])
-
-  const appStateListener = useCallback(async (nextAppState: AppStateStatus) => {
+  const appStateListener = async (nextAppState: AppStateStatus) => {
 
     const appState = appStateRef.current
 
     if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
+
+      // We don't know for how long our app was minimized,
+      // so need to make sure our session is still valid.
       await rootStore.AuthDetails.check()
+
     }
 
     if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
@@ -74,21 +87,51 @@ const App: React.FunctionComponent = observer(() => {
 
     appStateRef.current = nextAppState
 
-  }, [])
+  }
 
   useEffect(() => {
 
-    (async () => {
-      if (await appInitialize()) {
-        AppState.addEventListener('change', appStateListener)
+    // console.log(Date.now(), 'useEffect - Attaching appStateListener')
+    AppState.addEventListener('change', appStateListener)
+
+    ;(async () => {
+
+      // console.log(Date.now(), 'useEffect - Before appInitialize, canRender: ', canRender)
+
+      // After initializing the app, we check whether
+      // our session (from AsyncStorage) is valid.
+      if (!canRender && await appInitialize()) {
+
+        // console.log(Date.now(), 'useEffect - appInitialize OK, now calling appCheckSession')
+        await appCheckSession()
+
+        // console.log(Date.now(), 'useEffect - Now setCanRender(true)!')
+
+        // Now can render
+        setCanRender(true)
+
+      } else {
+
+        // console.log(Date.now(), 'useEffect - appInitialize SKIP, now can clear open table state')
+
+        // After logout or eject, we need to clear open
+        // table information, persisted in MST.
+        if (!isLoggedIn && rootStore.PokerTables.hasOpenTables) {
+          // console.log(Date.now(), 'useEffect - Clearing open tables information #2: ', rootStore.PokerTables.hasOpenTables)
+          await rootStore.PokerTables.resetOpenTables(false)
+          await rootStore.resetNavState()
+        }
+
       }
+
     })()
 
     return () => { // Hmm, is this ever getting called?!
+      // console.log(Date.now(), 'useEffect - Detaching appStateListener')
       AppState.removeEventListener('change', appStateListener)
     }
 
-  }, [])
+  }, [isLoggedIn])
 
   return useMemo(() => {
 
@@ -104,7 +147,7 @@ const App: React.FunctionComponent = observer(() => {
     if (Device.isAndroid) initialWindowMetrics.insets.bottom = 0
 
     // Otherwise, we're ready to render the app.
-    const isLoggedIn = rootStore.AuthDetails.isLoggedIn
+    isLoggedIn = rootStore.AuthDetails.isLoggedIn
 
     // Get initial navigation state from AsyncStorage.
     let initialState = rootStore.initialNavState()
@@ -117,8 +160,17 @@ const App: React.FunctionComponent = observer(() => {
     // This requires rootStore.PokerTables.autoOpenTables to be resolved!
     if (rootStore.isPlayingTable) initialState = null
 
-    // FIXME: We need to understand exactly why following triggers two times during logout.
-    console.log('Re-rendering app.tsx')
+    // The moment of truth...
+    console.log(
+      Date.now(),
+      'useMemo - RENDER: ',
+      JSON.stringify({
+        activeTable: rootStore.PokerTables.activeTable ? '[TABLE]' : null,
+        openTables: rootStore.PokerTables.openTables.length,
+        isLoggedIn,
+        canRender,
+      }),
+    )
 
     return (
       <ThemeProvider theme={rootTheme}>
@@ -134,9 +186,7 @@ const App: React.FunctionComponent = observer(() => {
       </ThemeProvider>
     )
 
-  }, [
-    canRender, rootStore && rootStore.AuthDetails && rootStore.AuthDetails.isLoggedIn
-  ])
+  }, [isLoggedIn, canRender])
 
 })
 

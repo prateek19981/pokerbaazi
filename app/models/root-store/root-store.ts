@@ -27,9 +27,6 @@ const rootStoreProps = {
 }
 
 const rootStoreViews = self => ({
-  get canStartApp() {
-    return self.AuthDetails.isSessionVerified
-  },
   get isPlayingTable() {
     return self.PokerTables.autoOpenTables && self.PokerTables.autoOpenTables.length > 0
   },
@@ -55,9 +52,9 @@ const rootNavStateActions = self => {
       return self.NavigationState.state
     },
 
-    resetNavState: () => {
+    resetNavState: flow(function*() {
       self.NavigationState = { state: null }
-    }
+    })
   }
 }
 

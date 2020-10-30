@@ -38,7 +38,10 @@ export async function initStore() {
     if (config.IS_DEV) {
       env.reactotron.setRootStore(rootStore, dataFromStorage)
     }
-    onSnapshot(rootStore, snapshot => Storage.save(ROOT_STATE_STORAGE_KEY, snapshot, false))
+    onSnapshot(rootStore, snapshot => {
+      // console.log(Date.now(), 'Saving SNAPSHOT: ', JSON.stringify(snapshot).length)
+      Storage.save(ROOT_STATE_STORAGE_KEY, snapshot, false)
+    })
   }
   return rootStore
 }
