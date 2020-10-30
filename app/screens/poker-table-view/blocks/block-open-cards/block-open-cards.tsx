@@ -14,15 +14,13 @@ import { Animated, InteractionManager, Easing } from 'react-native'
 
 import Card from './components/card'
 import { distanceToTable, perspective, scaleRatio, size, stepsReset, styles } from './block-open-cards.styles'
-import { Device, translateZ, useRequestAnimationFrames, useAnimatedValue, isNumber } from '@utils'
+import { Device, translateZ, isNumber } from '@utils'
 import { OpenCardsRef, OpenCardsProps } from './block-open-cards.props'
 
 const center = {
   y: Device.tableHeight / 2 - size.height / 2,
   x: Device.tableWidth / 2,
 }
-
-const getId = (index: number) => index % 5
 
 enum DURATION {
   HIGHLIGHT = 100
@@ -437,23 +435,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         animatedValue={meta.isOpen}
       />
     )
-    // const renderCard = (card, key) => {
-    //   const meta = metadata.items[key]
-    //   return (
-    //     <Card
-    //       {...size}
-    //       card={card}
-    //       type={meta.template}
-    //       style={meta.style.card}
-    //       shadow={meta.style.shadow}
-    //       key={`card-${key}`}
-    //       scaleRatio={scaleRatio}
-    //       perspective={perspective}
-    //       translateZValue={distanceToTable}
-    //       animatedValue={meta.isOpen}
-    //     />
-    //   )
-    // }
+
     const preRenderHighlights = useMemo(() => (
       <>{metadata.items.map(
         (meta, key) => (
