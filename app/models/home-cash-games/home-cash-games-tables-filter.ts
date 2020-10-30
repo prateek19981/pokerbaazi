@@ -14,35 +14,35 @@ export const HomeCashGamesTablesFilterModel = types
     hideFullTables: types.boolean,
   })
   .actions(self => ({
-    set(key, value) {
+    set: (key, value) => {
       self[key] = value
     },
 
-    sortList(list) {
+    sortList: (list) => {
       return list.slice().sort((minPlayer, maxPlayer) => maxPlayer.currentPlayersCount - minPlayer.currentPlayersCount)
     },
 
-    setHeadsUp(value) {
+    setHeadsUp: (value) => {
       self.headsUp = value
     },
 
-    setRunItTwice(value) {
+    setRunItTwice: (value) => {
       self.runItTwice = value
     },
 
-    setHideFullTables(value) {
+    setHideFullTables: (value) => {
       self.hideFullTables = value
     },
 
-    getHeadsUpFilteredResult(item) {
+    getHeadsUpFilteredResult: (item) => {
       return item.maxPlayersCount === 2
     },
 
-    getRunItTwiceFilteredResult(item) {
+    getRunItTwiceFilteredResult: (item) => {
       return item.runItTwice
     },
 
-    getHideFullTablesFilteredResult(item) {
+    getHideFullTablesFilteredResult: (item) => {
       return item.currentPlayersCount !== item.maxPlayersCount
     },
   }))

@@ -70,15 +70,15 @@ export const HomeTourneysListModel = types
       })
     },
   }))
-  .actions(self => {
-    const setList = list => {
+  .actions(self => ({
+    setList: list => {
       self.list = list
       self.filterDetails.setBuyInRange(list)
       self.isLoading = false
       self.isTimeoutError = false
-    }
+    },
 
-    const updateList = list => {
+    updateList: list => {
       for (let i = 0; i < list.length; i++) {
         for (let j = 0; j < self.list.length; j++) {
           if (list[i].tournamentId === self.list[j].tournamentId) {
@@ -89,20 +89,19 @@ export const HomeTourneysListModel = types
           }
         }
       }
-    }
+    },
 
-    const clearList = () => {
+    clearList: () => {
       self.list.clear()
-    }
+    },
 
-    return { setList, updateList, clearList }
-  })
-  .actions(self => {
-    const fetch = flow(function*() {
+    fetch: flow(function*() {
       yield self.env.lobbyConnector.getTableGroupList(lobbyType.tourney, 1)
-    })
+    }),
 
-    const subscribe = flow(function*() {
+  }))
+  .actions(self => ({
+    subscribe: flow(function*() {
       self.isLoading = true
       self.isTimeoutError = false
 
@@ -123,10 +122,8 @@ export const HomeTourneysListModel = types
 
       self.env.lobbyConnector.once('tourneyGroupListResponse', groupListListener)
       self.env.lobbyConnector.on('refreshTourneyList', refreshTourneyListListener)
-      yield fetch()
+      yield self.fetch()
 
       return unsubscribe
     })
-
-    return { subscribe, fetch }
-  })
+  }))

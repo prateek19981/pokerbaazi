@@ -30,27 +30,24 @@ export const HomeCashGamesGroupsListModel = types
       return filteredListData
     },
   }))
-  .actions(self => {
-    const setList = list => {
+  .actions(self => ({
+    setList: list => {
       self.list = list
       self.filterDetails.setBuyInRange(list)
       self.isLoading = false
       self.isTimeoutError = false
-    }
+    },
 
-    const clearList = () => {
+    clearList: () => {
       self.list.clear()
-    }
+    },
 
-    return { setList, clearList }
-  })
-  .actions(self => {
-    const fetch = flow(function*() {
-      // yield self.env.lobbyConnector.getSocket()
+    fetch: flow(function*() {
       yield self.env.lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
     })
 
-    const subscribe = flow(function*() {
+  })).actions(self => ({
+    subscribe: flow(function*() {
       self.isTimeoutError = false
       self.isLoading = true
 
@@ -67,12 +64,10 @@ export const HomeCashGamesGroupsListModel = types
 
       self.env.lobbyConnector.once('cashGameGroupListResponse', listener)
       self.env.lobbyConnector.on('refreshCashGameGroup', listener)
-      yield fetch()
+      yield self.fetch()
 
       return unsubscribe
     })
-
-    return { subscribe, fetch }
-  })
+  }))
 
 export interface CashGamesGroupList extends Instance<typeof HomeCashGamesGroupsListModel> {}
