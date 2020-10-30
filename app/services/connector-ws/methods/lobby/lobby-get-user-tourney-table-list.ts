@@ -14,6 +14,7 @@ const userTourneyTableListHandler = response => {
           serverURL: table.serverURL,
         })
     )
+
     return tables
   }
 

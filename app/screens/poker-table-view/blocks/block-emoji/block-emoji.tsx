@@ -7,50 +7,48 @@ import { styles } from './block-emoji.styles'
 import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
 import config from '@config'
 
-const Emoji = memo(
-  forwardRef((props: EmojiProps, ref: any) => {
-    const { point, emojiAnimatedContainerRef, emojiContainerRef, lottieRef, hide, index } = props
+const Emoji = memo(forwardRef((props: EmojiProps, ref: any) => {
+  const { point, emojiAnimatedContainerRef, emojiContainerRef, lottieRef, hide, index } = props
 
-    const [emojiSource, setEmojiSource] = useState(Preset.lottie[0].source)
+  const [emojiSource, setEmojiSource] = useState(Preset.lottie[0].source)
 
-    const anim = useMemo(() => {
-      const transform = [{ translateX: point.x }, { translateY: point.y }]
-      return {
-        transform,
-      }
-    }, [point])
+  const anim = useMemo(() => {
+    const transform = [{ translateX: point.x }, { translateY: point.y }]
+    return {
+      transform,
+    }
+  }, [point])
 
-    const setEmojiId = useCallback(
-      id => {
-        setEmojiSource(Preset.lottie[id].source)
-      },
-      [emojiSource],
-    )
+  const setEmojiId = useCallback(
+    id => {
+      setEmojiSource(Preset.lottie[id].source)
+    },
+    [emojiSource],
+  )
 
-    useImperativeHandle(ref, () => ({ setEmojiId }))
+  useImperativeHandle(ref, () => ({ setEmojiId }))
 
-    return (
-      <Animated.View ref={ref => { emojiAnimatedContainerRef[index] = ref }} style={[styles.AnimatedContainer, { transform: anim.transform }]}>
-        <View
+  return (
+    <Animated.View ref={ref => { emojiAnimatedContainerRef[index] = ref }} style={[styles.AnimatedContainer, { transform: anim.transform }]}>
+      <View
+        ref={ref => {
+          emojiContainerRef[index] = ref
+        }}
+        style={styles.Container}
+      >
+        <LottieView
+          loop={false}
           ref={ref => {
-            emojiContainerRef[index] = ref
+            lottieRef[index] = ref
           }}
-          style={styles.Container}
-        >
-          <LottieView
-            loop={false}
-            ref={ref => {
-              lottieRef[index] = ref
-            }}
-            source={emojiSource}
-            style={styles.LottieView}
-            onAnimationFinish={() => hide(index)}
-          />
-        </View>
-      </Animated.View>
-    )
-  }),
-)
+          source={emojiSource}
+          style={styles.LottieView}
+          onAnimationFinish={() => hide(index)}
+        />
+      </View>
+    </Animated.View>
+  )
+}))
 
 export const BlockEmoji: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockEmojiProps, ref: Ref<BlockEmojiRef>) => {

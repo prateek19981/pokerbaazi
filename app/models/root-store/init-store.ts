@@ -24,44 +24,24 @@ export async function createEnvironment() {
 
 let rootStore: RootStore
 
-const setupInitialData = data => {
-  return {
-    ...data,
-    AuthDetails: {
-      ...data.AuthDetails,
-      isSessionVerified: false,
-      isLoggedIn: false,
-    },
-    PokerTables: {
-      ...data.PokerTables,
-      activeTable: null,
-      openTables: [],
-    },
-    PokerModals: {},
-  }
-}
-
 export async function initStore() {
   if (!rootStore) {
     let dataFromStorage
-
     const env = await createEnvironment()
-
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
-      // rootStore = RootStoreModel.create(dataFromStorage, env)
-      const postProcessedData = setupInitialData(dataFromStorage)
-      rootStore = RootStoreModel.create(postProcessedData, env)
+      rootStore = RootStoreModel.create(dataFromStorage, env)
     } catch (e) {
       rootStore = RootStoreModel.create({}, env)
       config.IS_DEV && console.tron.error(e.message, null)
     }
-
     if (config.IS_DEV) {
       env.reactotron.setRootStore(rootStore, dataFromStorage)
     }
-
-    onSnapshot(rootStore, snapshot => Storage.save(ROOT_STATE_STORAGE_KEY, snapshot, false))
+    onSnapshot(rootStore, snapshot => {
+      // console.log(Date.now(), 'Saving SNAPSHOT: ', JSON.stringify(snapshot).length)
+      Storage.save(ROOT_STATE_STORAGE_KEY, snapshot, false)
+    })
   }
   return rootStore
 }

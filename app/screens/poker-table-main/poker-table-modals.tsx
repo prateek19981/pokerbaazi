@@ -23,7 +23,6 @@ export const PokerTableModals: React.FunctionComponent = memo(() => {
       <PokerGameTableChat/>{/* 135ms + 30ms */}
       <PokerModalHandHistory />{/* 135ms + 10ms */}
       <PokerModalPlayerDetails />{/* 135ms + 1965ms */}
-      <PokerGameTableChat/>
     </>
   )
 })

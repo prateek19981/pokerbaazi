@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { memo } from 'react'
 import { Device } from '@utils'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
@@ -62,7 +62,7 @@ const getTabOptions = (icon, label) => {
 const LobbyTabs = createBottomTabNavigator()
 const Drawer = createDrawerNavigator()
 
-const LobbyTabsNavigator = () => {
+const LobbyTabsNavigator = memo((props: any) => {
   return (
     <LobbyTabs.Navigator lazy={false} tabBarOptions={tabBarOptions}>
       <LobbyTabs.Screen name="Home" component={LobbyHome} options={getTabOptions('footer-home', 'Home')}/>
@@ -72,7 +72,7 @@ const LobbyTabsNavigator = () => {
       <LobbyTabs.Screen name="More" component={LobbyMoreStub} options={getTabOptions('footer-more', 'More')}/>
     </LobbyTabs.Navigator>
   )
-}
+})
 
 const LobbyDrawerNavigator = () => {
   return (
@@ -80,6 +80,7 @@ const LobbyDrawerNavigator = () => {
       drawerStyle={drawerStyle}
       drawerContentOptions={drawerContentOptions}
       drawerContent={props => <LobbyDrawer/>}
+      drawerType={'back'}
     >
       <Drawer.Screen name="lobby-drawer" component={LobbyTabsNavigator}/>
     </Drawer.Navigator>

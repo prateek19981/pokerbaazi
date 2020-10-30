@@ -1,49 +1,36 @@
-import React, { FunctionComponent as Component, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { FunctionComponent as Component, useCallback, useEffect, useRef } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { PokerTableChatModal } from './poker-table-chat-modal'
 
-// @ts-ignore
 export const PokerGameTableChat: Component = observer(() => {
-
   const store = useStores()
-  const table = store.PokerTables.getActiveTable()
   const gameChatModalRef = useRef(null)
-  const chatMessageDetails = table ? table.chatMessageDetails : []
-  const onBackdropPress = () => {
+  const table = store.PokerTables.getActiveTable()
+  const onBackdropPress = useCallback(() => {
     store.PokerModals.setShowChatDrawer(false)
-  }
-  const onModalHide = () => {
+  }, [])
+
+  const onModalHide = useCallback(() => {
     store.PokerModals.setShowChatDrawer(false)
-
-  }
-  const onTextSubmitted = (text) => {
-
-    if (text !== '')
-      table.sendChatMessage(text)
-  }
+  }, [])
 
   useEffect(() => {
     (async () => {
-      if (table && store.PokerModals.showChatDrawer) {
-
+      if (store.PokerModals.showChatDrawer) {
         gameChatModalRef.current && gameChatModalRef.current.show()
-
       } else {
         gameChatModalRef.current && gameChatModalRef.current.hide()
-
       }
     })()
-  }, [table, store.PokerModals.showChatDrawer])
+  }, [store.PokerModals.showChatDrawer])
 
   return (
     <PokerTableChatModal
       ref = {gameChatModalRef}
-      onTextSubmitted = {onTextSubmitted}
-      chatMessageDetails={chatMessageDetails}
-      isVisible={!!store.PokerModals.showChatDrawer}
       onBackdropPress={onBackdropPress}
       onModalHide={onModalHide}
+      chatMessageDetails={table.chatMessageDetails}
     />
   )
 

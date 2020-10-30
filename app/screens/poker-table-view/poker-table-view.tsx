@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useCallback, useRef } from 'react'
 import { Image, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { useFocusEffect } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
@@ -165,11 +164,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       points.shiftSeats && points.shiftSeats(seatId, 0, SHIFT_SEATS_DURATION)
     }
   }, [isSeated])
-
-  useFocusEffect(() => {
-    store.PokerTables.setActiveTable(table)
-    table.setShouldQueueEvents(false)
-  })
 
   const triggerHandHistoryModal = () => {
     store.PokerModals.setShowHandHistory(true)

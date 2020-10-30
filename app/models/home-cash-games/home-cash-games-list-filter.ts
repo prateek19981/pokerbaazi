@@ -118,8 +118,8 @@ export const HomeCashGamesListFilterModel = types
       )
     },
   }))
-  .actions(self => {
-    const setFilter = (identifier, key, value) => {
+  .actions(self => ({
+    setFilter: (identifier, key, value) => {
       if (identifier === 'sortBy') {
         self.sortBy = key
       } else {
@@ -131,9 +131,9 @@ export const HomeCashGamesListFilterModel = types
           self.blinds.counter = self.getCounter(identifier)
         }
       }
-    }
+    },
 
-    const setBuyInRange = list => {
+    setBuyInRange: list => {
       let maxBuyIn = 50000
       let minBuyIn = 20
       list.map(ele => {
@@ -142,17 +142,16 @@ export const HomeCashGamesListFilterModel = types
       })
       self.buyInRange.minBuyIn = minBuyIn
       self.buyInRange.maxBuyIn = maxBuyIn
-    }
+    },
 
-    function resetFilter() {
+    resetFilter: () => {
       merge(self, defaultFilterValues)
-    }
+    },
 
-    function applyFilter(filter) {
+    applyFilter: (filter) => {
       merge(self, filter)
       self.gameType.counter = self.getCounter('gameType')
       self.blinds.counter = self.getCounter('blinds')
     }
 
-    return { setFilter, resetFilter, applyFilter, setBuyInRange }
-  })
+  }))
