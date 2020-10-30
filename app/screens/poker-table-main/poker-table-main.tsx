@@ -70,12 +70,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useEffect(() => {
     (async () => {
       const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
-      console.log('Opening tables: ', JSON.stringify(openTableIds))
       const openTablePromise = await Promise.all(openTableIds.map(tableInfo => store.PokerTables.openTable(tableInfo)))
-      console.log('Resolved open promise(s): ', JSON.stringify(openTablePromise))
-      // if (openTablePromise[openTablePromise.length - 1]) handleOpenTable(openTablePromise[openTablePromise.length - 1])
       handleOpenTable(store.PokerTables.activeTable)
-      console.log('Open tables: ', store.PokerTables.openTables.length)
     })()
     return () => {
       if (store.PokerTables.activeTable) {

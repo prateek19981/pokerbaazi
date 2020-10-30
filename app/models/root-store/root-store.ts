@@ -55,9 +55,9 @@ const rootNavStateActions = self => {
     return self.NavigationState.state
   }
 
-  const resetNavState = () => {
+  const resetNavState = flow(function*() {
     self.NavigationState = { state: null }
-  }
+  })
 
   return {
     onNavStateChange,
