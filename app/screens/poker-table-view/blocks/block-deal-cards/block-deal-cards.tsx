@@ -83,8 +83,8 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     )
 
     const offset = 15
-    const initAlpha = (offset * (numberOfCards - 1)) / 2
-    const deg = (cardNumber * offset) - initAlpha
+    const initAlpha = offset * (numberOfCards - 1) / 2
+    const deg = cardNumber * offset - initAlpha
     const angle = Animated.multiply(move, Animated.subtract(1, isOpen))
     const rotate = angle.interpolate({
       inputRange: [0, 1],
