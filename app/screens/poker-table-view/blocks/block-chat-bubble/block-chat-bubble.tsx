@@ -12,7 +12,7 @@ export const ChatBubble: React.FunctionComponent<any> = memo(
 
     const bubbleContainerRef = useRef<View>(null)
     const arrowContainerRef = useRef<View>(null)
-    const opacity = new Animated.Value(1)
+    const opacity = useRef(new Animated.Value(0)).current
 
     const onTextLayout = useCallback(
       e => {

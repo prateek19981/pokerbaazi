@@ -9,11 +9,7 @@ export interface BlockEmojiProps {
 
 export interface EmojiProps {
   point: { x: Animated.Value; y: Animated.Value } | any
-  emojiContainerRef: any
-  emojiAnimatedContainerRef: any
-  lottieRef: any
-  hide: (seatId: number) => void
-  index: number
+  seatId: number
 }
 
 export interface EmojiRef {
