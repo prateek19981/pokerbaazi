@@ -25,12 +25,14 @@ export const PokerGameTableChat: Component = observer(() => {
     })()
   }, [store.PokerModals.showChatDrawer])
 
+  // console.log('Chat messages', JSON.stringify(table.chatMessageDetails))
+
   return (
     <PokerTableChatModal
       ref = {gameChatModalRef}
       onBackdropPress={onBackdropPress}
       onModalHide={onModalHide}
-      chatMessageDetails={table.chatMessageDetails}
+      chatMessageDetails={table.chatMessageDetails.slice()}
     />
   )
 
