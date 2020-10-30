@@ -3,10 +3,8 @@ import React, {
   memo,
   Ref,
   useCallback,
-  useEffect,
   useImperativeHandle,
   useMemo,
-  useRef,
   useState,
 } from 'react'
 import { colors } from '@theme'
